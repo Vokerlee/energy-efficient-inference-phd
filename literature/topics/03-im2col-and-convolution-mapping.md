@@ -275,3 +275,12 @@ and low-bit FPGA execution; the current reading covers abstracts/tables only.
 [Biookaghazadeh et al., Section3.2](../papers/2021-biookaghazadeh-multi-fpga.md)
 show that frame/channel scheduling and weight capacity affect3D convolution
 reuse. A third transform axis cannot be evaluated only by multiplication count.
+
+
+## Generative video decoders, 2026-11-30
+
+[LTX-Video](../papers/2024-hacohen-ltx-video.md) and
+[Wan](../papers/2025-wan-team-video.md) supply3D convolution workloads beyond
+image decoding. First-frame handling, causal caches, chunk boundaries and
+timestep conditioning constrain admissible transformations. Their papers do
+not establish the eligible MAC or energy fraction of a later checkpoint.
