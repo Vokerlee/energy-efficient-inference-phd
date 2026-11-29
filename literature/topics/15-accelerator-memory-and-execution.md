@@ -180,3 +180,12 @@ remove a persistent producer/consumer rate mismatch.
 frame-major and output-channel-major3D mappings and split weights that exceed
 local storage. The comparator includes partial-output writeback; external
 FPGA memory and its measured ratios do not specify an on-chip-memory design.
+
+
+## Causal video-VAE state, 2026-11-30
+
+[Wan, Section4.1.3](../papers/2025-wan-team-video.md) retains historical feature
+frames for chunked causal convolution. These lifetimes and boundary cases
+belong in the activation-memory schedule; cached frames cannot be treated as
+free capacity. [LTX-Video](../papers/2024-hacohen-ltx-video.md) additionally
+requires respecting the actual decoder's timestep/noise contract.
