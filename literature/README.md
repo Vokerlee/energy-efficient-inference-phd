@@ -299,3 +299,5 @@ or access date and a distinct documentation-reading status.
 | [`yu2017instructionwinograd`](papers/2017-yu-instruction-winograd.md) | 03, 11, 12, 15 | Instruction-driven Winograd and memory/fusion support; limited reading scope explicit. |
 | [`lin2021winograd3d`](papers/2021-lin-3d-winograd.md) | 03, 04, 10 | Existing low-bit3D Winograd FPGA direction; limited reading and inconsistent headline ratios explicit. |
 | [`biookaghazadeh2021multifpga`](papers/2021-biookaghazadeh-multi-fpga.md) | 03, 10, 15 |3D frame/channel scheduling, weight splitting and memory-dependent reuse. |
+| [`hacohen2024ltxvideo`](papers/2024-hacohen-ltx-video.md) | 01, 03, 13, 15 |3D denoising decoder, first-frame handling and timestep-conditioned video reconstruction. |
+| [`wanteam2025video`](papers/2025-wan-team-video.md) | 03, 11, 15 | Causal VAE feature caches and chunk-boundary constraints; Wan2.1/version scope explicit. |
