@@ -235,3 +235,14 @@ for weight programming, retained operands, conversions and result retirement.
 Broadcast and accumulation change this balance only with compatible physical
 resources. Integer-code precision and analog arithmetic/noise are separate
 contracts; a photonic backend does not imply exact integer products.
+
+
+## Hardware Winograd versus GPU software availability
+
+Supplement reviewed **2026-11-30**. The [Arm Ethos-N78 specification](../papers/2020-arm-ethos-n78-winograd.md)
+explicitly lists Winograd support in commercial NPU IP. Alongside NVDLA's
+published RTL, this establishes real hardware design precedents, not a
+universal speed ranking. A cuDNN restriction on a named GPU algorithm is not
+evidence that Winograd is obsolete or inferior in specialized hardware.
+Compare the same formats, area/resources, precision, buffers and workload
+before selecting direct/implicit lowering or transform hardware.
