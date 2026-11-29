@@ -172,3 +172,11 @@ configuration is not a bandwidth specification for another accelerator.
 Compare weight reconfiguration amortization, sustainable local delivery and
 post-core reduction as well as core frequency; FIFO capacity alone cannot
 remove a persistent producer/consumer rate mismatch.
+
+
+## Frame/channel reuse, 2026-11-30
+
+[Biookaghazadeh et al.](../papers/2021-biookaghazadeh-multi-fpga.md) compare
+frame-major and output-channel-major3D mappings and split weights that exceed
+local storage. The comparator includes partial-output writeback; external
+FPGA memory and its measured ratios do not specify an on-chip-memory design.
