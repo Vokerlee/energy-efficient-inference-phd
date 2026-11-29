@@ -308,3 +308,14 @@ Their weight-precision preparation differs from live activation decisions,
 and neither supplies a universal error certificate or a target-chip energy
 objective. Error propagation can inform a new cost/decision model, but its
 use in offline bit assignment is not itself a novelty claim.
+
+## Temporal correction and within-network propagation
+
+Supplement reviewed **2026-11-30**. [TCEC](../papers/2025-liu-tcec.md)
+fits timestep/channel corrections offline and applies them during denoising.
+Its simplified temporal recurrence and low-rank quantization backend are
+important comparison conditions. Temporal correction does not automatically
+model the layerwise propagation inside a denoiser. Conversely, a layerwise
+error model does not establish a novel diffusion correction scheme. Keep
+these two axes and their costs explicit; a smaller norm upper bound is not
+an input-by-input guarantee that actual errors decrease.
