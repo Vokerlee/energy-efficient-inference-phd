@@ -49,6 +49,8 @@ or access date and a distinct documentation-reading status.
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
 | [`rombach2022latentdiffusion`](papers/2022-rombach-latent-diffusion.md) | 01, 13, 14 | Latent compression, repeated denoising and single decoder pass; component profiles need a complete-pipeline denominator. |
+| [`deng2025clado`](papers/2025-deng-clado.md) | 04, 13, 14 | Offline cross-layer weight-error sensitivities and integer quadratic precision assignment. |
+| [`zhao2026coopq`](papers/2026-zhao-coopq.md) | 04, 13, 14 | Formerly IMPQ; permutation-based sensitivity/interaction proxy and memory-constrained precision assignment. |
 | [`zhang2019qpytorch`](papers/2019-zhang-qpytorch.md) | 13, 14 | QPyTorch methodology comparator; reading scope and limits in canonical note. |
 | [`moreau2017qappa`](papers/2017-moreau-qappa.md) | 13, 14 | QAPPA methodology comparator; reading scope and limits in canonical note. |
 | [`inci2022qappa`](papers/2022-inci-qappa.md) | 13, 14 | QAPPA methodology comparator; reading scope and limits in canonical note. |

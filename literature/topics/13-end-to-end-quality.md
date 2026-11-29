@@ -296,3 +296,15 @@ separate perceptual reconstruction and latent generative modeling. Paired
 decoder output error diagnoses an intervention but does not establish preserved
 generation quality. Match sampler, conditioning, compression and evaluation
 sample counts before comparing a complete pipeline.
+
+## Interaction-aware offline precision assignment
+
+Supplement reviewed **2026-11-30**. [CLADO](../papers/2025-deng-clado.md)
+uses individual/pairwise loss interventions and an integer quadratic program.
+[CoopQ, previously IMPQ](../papers/2026-zhao-coopq.md), estimates interactions
+from progressive-quantization permutations and solves a memory-constrained
+allocation. Both already go beyond independent per-layer sensitivity scores.
+Their weight-precision preparation differs from live activation decisions,
+and neither supplies a universal error certificate or a target-chip energy
+objective. Error propagation can inform a new cost/decision model, but its
+use in offline bit assignment is not itself a novelty claim.
