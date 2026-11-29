@@ -288,3 +288,11 @@ model-independent preparation and training. [Concentration–alignment analysis]
 provides a direct geometry comparator at abstract-reading scope. These broad
 connections are established; a new live mechanism needs a specific difference
 and matched numerical/cost evidence. Individual records state reading limits.
+
+## Reconstruction and generation are separate tests
+
+Supplement reviewed **2026-11-30**. [Rombach et al.](../papers/2022-rombach-latent-diffusion.md)
+separate perceptual reconstruction and latent generative modeling. Paired
+decoder output error diagnoses an intervention but does not establish preserved
+generation quality. Match sampler, conditioning, compression and evaluation
+sample counts before comparing a complete pipeline.

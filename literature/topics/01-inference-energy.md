@@ -369,3 +369,11 @@ The [hybrid CIM manuscript](../papers/2025-guo-winograd-hybrid-cim.md), reviewed
 **2026-11-24**, reports a design-specific post-macro power fraction of72.2%.
 This cannot be transferred to another accelerator, but demonstrates why logical
 MAC shares alone cannot establish the energy target after matrix-core changes.
+
+## Latent diffusion component boundaries
+
+Supplement reviewed **2026-11-30**. [Latent diffusion models](../papers/2022-rombach-latent-diffusion.md)
+perform repeated latent denoising and one final decoder pass. A decoder-only
+MAC profile is not its share of pipeline energy. Keep compression factor,
+sampler steps, guidance and implementation fixed when measuring the full
+pipeline, and distinguish convolution-heavy decoders from later denoisers.
