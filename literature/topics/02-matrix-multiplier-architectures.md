@@ -63,10 +63,12 @@ It excludes time, K behavior, sparsity, and communication. It is not total
 utilization. A single long streaming reduction and many short independent
 reductions can have different overhead even with equal useful MAC counts.
 
-The example modes discussed in this project—128×128 BF16 and 256×256 FP8—are
-illustrative target constraints, not specifications of every accelerator.
-Mode-dependent shapes may change occupancy and delivery requirements as well
-as arithmetic cost. Their throughput/energy ratio must be established.
+The current target uses a reduction block of 128 BF16 or 256 FP8 values,
+with 128 output columns in both cases. The LHS interface carries 256 bytes
+per cycle; each result transaction contains 128 FP32 scalars, with cadence
+specified separately. M is streamed and is not another fixed array dimension.
+Mode-dependent reduction capacity changes padding and delivery requirements;
+its throughput/energy ratio must be established.
 
 ## Where adaptivity fits
 
@@ -218,3 +220,18 @@ cross-call state for free.
 [NVDLA v1 documentation](../papers/2026-nvidia-nvdla-winograd.md), reviewed
 **2026-11-24**, separates atomic MAC work, shared operand buffering and accumulation.
 Its release-dependent dimensions should not be inherited by another array.
+
+
+## Photonic cores and sustainable operand delivery
+
+Reviewed **2026-11-30**. [Lightening-Transformer](../papers/2024-zhu-lightening-transformer.md)
+uses clock-domain buffers, optical operand broadcast and pre-ADC accumulation
+to address costs surrounding its photonic core. The focused reading covers
+architecture/dataflow and simulation assumptions, not reproduced hardware.
+
+A faster core cannot accept independent fresh vectors faster than the feeder
+supplies them. Distinguish propagation latency from initiation interval; charge
+for weight programming, retained operands, conversions and result retirement.
+Broadcast and accumulation change this balance only with compatible physical
+resources. Integer-code precision and analog arithmetic/noise are separate
+contracts; a photonic backend does not imply exact integer products.

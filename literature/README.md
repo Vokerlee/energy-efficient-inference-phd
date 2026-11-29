@@ -293,3 +293,4 @@ or access date and a distinct documentation-reading status.
 | [`di2020winotransconv`](papers/2020-di-winograd-transposed.md) | 03, 07, 10 | Existing structural-zero removal and Winograd FPGA dataflow. |
 | [`shi2023winogradsr`](papers/2023-shi-quantized-winograd-sr.md) | 03, 07, 10 | Abstract-only joint upsampling/Winograd/quantization FPGA comparator. |
 | [`cao2026multifpga`](papers/2026-cao-multi-fpga-3d.md) | 03, 07, 10 | 3D compute-heavy mapping and structural transposed-convolution sparsity. |
+| [`zhu2024lightening`](papers/2024-zhu-lightening-transformer.md) | 02, 15 | Photonic operand broadcast, clock-domain buffering and pre-ADC accumulation; simulation and training assumptions explicit. |
