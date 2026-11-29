@@ -28,3 +28,12 @@ Formats, layouts, alignment and kernel families have specific support limits.
 GPU tiles and arithmetic are not an ASIC systolic-array model. Library support
 does not establish performance for a particular customized kernel; no kernel
 was compiled or benchmarked in this documentation review.
+
+
+## Blackwell convolution follow-up
+
+Focused source inspection **2026-11-30**: the pinned v4.8.0 release contains
+[SM100 forward convolution](https://github.com/NVIDIA/cutlass/blob/v4.8.0/examples/76_blackwell_conv/76_blackwell_conv_fprop.cu),
+an implicit-GEMM example using TMA and Tensor Core operations. This is a concrete
+modern implementation reference, not a reproduced performance comparison or
+a claim that implicit GEMM wins every convolution shape.

@@ -252,3 +252,17 @@ structural-sparsity comparator at abstract/indexed-excerpt scope. Distinguish
 zero insertion from repeated nearest-neighbor values, and prepared transforms
 from actual current-input decisions; broad scope does not settle every such
 case. Neither unavailable code nor an unread full method establishes novelty.
+
+
+## Modern GPU baseline and algorithm support
+
+Reviewed **2026-11-30**. [cuDNN documentation](../papers/2026-nvidia-cudnn-convolution.md)
+distinguishes implicit GEMM from explicit im2col and transform-based algorithms.
+Avoid treating an expanded im2col allocation as the only modern direct baseline.
+The version9.22.0 restriction on `FWD_ALGO_WINOGRAD` for Hopper and later applies
+to that named legacy algorithm; it is not a universal hardware impossibility.
+Availability, parameter-based selection and measured speed are distinct claims.
+
+The pinned [CUTLASS record](../papers/2026-nvidia-cutlass-kernels.md) includes
+a Blackwell SM100 convolution example using implicit-GEMM TMA/MMA scheduling.
+GPU support does not decide the best mapping for a fixed-vector custom array.
