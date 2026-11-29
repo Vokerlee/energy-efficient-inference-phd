@@ -335,3 +335,11 @@ A further deduction is that fixed weights may permit preparing some receiving
 geometry once. Whether a specific method still factorizes a live fractional
 subproblem depends on its construction. Neither “all preparation is offline” nor
 “every activation requires a new SVD” is a valid conclusion for the entire family.
+
+## Quantized transform placement, 2026-11-30
+
+[Pan et al., equations14–16](../papers/2025-pan-group-quantized-winograd.md)
+already quantize spatial inputs, transformed operands and inverse-transform
+inputs, using live group ranges with learned transform-scale preparation.
+Pre-transform quantization is therefore a baseline. Compare the actual
+integer graph, scale alignment and traffic rather than placement alone.
