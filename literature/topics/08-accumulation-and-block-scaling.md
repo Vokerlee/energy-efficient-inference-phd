@@ -228,3 +228,12 @@ The [ARCQuant abstract](../papers/2026-meng-arcquant.md) adds residual channels
 inside GEMM. A single issued product can still contain additional reduction
 work; compare expanded K, metadata, traffic and output accumulation, not only
 the number of matrix-kernel launches.
+
+## Block floating-point Winograd baseline
+
+Screened **2026-11-30**. [Wong et al.](../papers/2021-wong-bfp-winograd.md)
+report BFP Winograd hardware; the related institutional thesis abstract also
+mentions integer encoding/channel accumulation. Shared-exponent transforms
+are not a new direction by themselves. Full-text source-grid layout and scale
+reconciliation remain unread; an abstract cannot rule out overlap with a
+more specific feeder or quantized-storage proposal.
