@@ -277,3 +277,11 @@ losslessly narrows existing activation codes and explicitly schedules dynamic
 zero-point correction and bounded precision matching. These mechanisms are
 prior art even when their calibrated setup or bit-serial mapping differs from
 a proposed live BF16 source converter.
+
+
+## Programmable Winograd precedent, 2026-11-30
+
+[Yu et al., FPT2017](../papers/2017-yu-instruction-winograd.md) already describe
+instruction-driven Winograd and cross-layer memory scheduling. Programmability
+is distinct from a live numerical/energy-aware selector; the limited reading
+does not establish the complete policy or instruction semantics.
