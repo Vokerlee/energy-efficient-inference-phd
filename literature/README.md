@@ -297,3 +297,5 @@ or access date and a distinct documentation-reading status.
 | [`nvidia2026cudnnconvolution`](papers/2026-nvidia-cudnn-convolution.md) | 02, 03, 10 | Implicit versus explicit lowering and the precise legacy Winograd restriction on Hopper and later GPUs. |
 | [`arm2020ethosn78`](papers/2020-arm-ethos-n78-winograd.md) | 02, 03 | Commercial NPU Winograd support; vendor peak specification separated from whole-network performance. |
 | [`yu2017instructionwinograd`](papers/2017-yu-instruction-winograd.md) | 03, 11, 12, 15 | Instruction-driven Winograd and memory/fusion support; limited reading scope explicit. |
+| [`lin2021winograd3d`](papers/2021-lin-3d-winograd.md) | 03, 04, 10 | Existing low-bit3D Winograd FPGA direction; limited reading and inconsistent headline ratios explicit. |
+| [`biookaghazadeh2021multifpga`](papers/2021-biookaghazadeh-multi-fpga.md) | 03, 10, 15 |3D frame/channel scheduling, weight splitting and memory-dependent reuse. |

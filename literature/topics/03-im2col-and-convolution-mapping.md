@@ -266,3 +266,12 @@ Availability, parameter-based selection and measured speed are distinct claims.
 The pinned [CUTLASS record](../papers/2026-nvidia-cutlass-kernels.md) includes
 a Blackwell SM100 convolution example using implicit-GEMM TMA/MMA scheduling.
 GPU support does not decide the best mapping for a fixed-vector custom array.
+
+
+## Video convolution mapping precedents, 2026-11-30
+
+[Lin et al.](../papers/2021-lin-3d-winograd.md) already combine3D Winograd
+and low-bit FPGA execution; the current reading covers abstracts/tables only.
+[Biookaghazadeh et al., Section3.2](../papers/2021-biookaghazadeh-multi-fpga.md)
+show that frame/channel scheduling and weight capacity affect3D convolution
+reuse. A third transform axis cannot be evaluated only by multiplication count.
