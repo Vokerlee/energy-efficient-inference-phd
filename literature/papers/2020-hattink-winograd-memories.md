@@ -4,7 +4,7 @@
 - Authors: Maarten Hattink; Giuseppe Di Guglielmo; Luca P. Carloni; Keren Bergman.
 - Publication: HPEC 2020.
 - Source: [author PDF](https://sld.cs.columbia.edu/pubs/hattink_hpec20.pdf).
-- Reviewed: 2026-11-24. Status: **full-text focused reading**, Section III and Figures 1–3.
+- Reviewed: 2026-11-30. Status: **full-text focused reading**, refreshed Section III-A/B and Figures 1–3.
 
 ## Contribution and relevance
 
@@ -12,6 +12,12 @@ Implements Winograd with input/output row buffers, pretransformed weights and
 high-bandwidth memory. Spatial output contributions are accumulated after
 inverse transformation. Its unrolled variant can first combine multiple
 contributions before transforming, trading additions against parallel resources.
+
+The row-buffer schedule retains two overlapping input samples per iteration,
+reducing read-port demand. Input 16-bit fixed point grows to 18 bits after the
+transform; output contributions accumulate at 32 bits before truncation to 16.
+Thus overlap retention, width growth and transform placement are all part of
+the existing implementation, not automatically benefits of a new quantizer.
 
 ## Comparison boundary
 
