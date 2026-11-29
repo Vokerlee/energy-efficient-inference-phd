@@ -220,6 +220,12 @@ LSTM/MLP input ranges while keeping CNN ranges and layer bit widths prepared.
 Specify runtime range selection, representation lifetime and prepared choices
 separately; neither paper establishes every possible live tile controller.
 
+Rechecked **2026-11-30**: the CNN-LSTM design also requantizes outputs before
+storage and packs channels according to precision. Its online scale/zero-point
+updates must not be described as online selection of layer bit widths. The
+observer's extrema-based textual description does not establish a particular
+histogram-tail or outlier-routing algorithm.
+
 ## Range-aware hardware and error-feedback scope
 
 Supplement reviewed **2026-11-23**. [BFP-CIM](../papers/2024-chang-bfp-cim.md)
