@@ -296,3 +296,4 @@ or access date and a distinct documentation-reading status.
 | [`zhu2024lightening`](papers/2024-zhu-lightening-transformer.md) | 02, 15 | Photonic operand broadcast, clock-domain buffering and pre-ADC accumulation; simulation and training assumptions explicit. |
 | [`nvidia2026cudnnconvolution`](papers/2026-nvidia-cudnn-convolution.md) | 02, 03, 10 | Implicit versus explicit lowering and the precise legacy Winograd restriction on Hopper and later GPUs. |
 | [`arm2020ethosn78`](papers/2020-arm-ethos-n78-winograd.md) | 02, 03 | Commercial NPU Winograd support; vendor peak specification separated from whole-network performance. |
+| [`yu2017instructionwinograd`](papers/2017-yu-instruction-winograd.md) | 03, 11, 12, 15 | Instruction-driven Winograd and memory/fusion support; limited reading scope explicit. |
