@@ -161,3 +161,14 @@ The [hybrid Winograd/CIM manuscript](../papers/2025-guo-winograd-hybrid-cim.md)
 is an additional implemented transform/accumulation comparator. Its circuits
 and memory configuration are distinct; inspect boundary-specific costs rather
 than transplanting a TOPS/W headline. Reviewed **2026-11-24**.
+
+
+## Photonic execution across digital memory boundaries
+
+Supplement reviewed **2026-11-30**. [Lightening-Transformer](../papers/2024-zhu-lightening-transformer.md)
+describes SRAM subdivision, clock-domain buffering, shared optical operands
+and output-stationary analog accumulation. Its simulated memory/converter
+configuration is not a bandwidth specification for another accelerator.
+Compare weight reconfiguration amortization, sustainable local delivery and
+post-core reduction as well as core frequency; FIFO capacity alone cannot
+remove a persistent producer/consumer rate mismatch.
