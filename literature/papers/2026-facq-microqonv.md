@@ -18,3 +18,14 @@ A direct baseline for combining quantization with convolution lowering; quantize
 ## Limits and transfer conditions
 
 A hardware-agnostic layout method, not a fabricated feeder. Its conclusion leaves a dedicated accelerator as future work. That does not erase its algorithmic contribution. Per-tensor maxima and group-scale application have implementation costs. Training/transposition benefits and DRAM estimates do not establish live tile selection, short-vector utilization, or energy savings in an on-chip-resident inference design.
+
+## Focused refresh: repeated values and representation consistency
+
+Re-read **2026-12-01**: Introduction and Sections IV-A–IV-C. The Introduction
+explicitly identifies that overlapping im2col copies can receive different
+quantized values because their groups differ. Consequently, neither observing
+this inconsistency nor quantizing once before expansion is a new contribution.
+Our narrower comparison must address whether preserving producer-created
+repetition also preserves useful transform zeros, and whether a shared-reader
+implementation retains a benefit after scale alignment, buffering and packing.
+These are research questions, not established novelty or measured hardware gains.
