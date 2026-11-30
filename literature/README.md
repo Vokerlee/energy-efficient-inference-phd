@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`chen2026hbq`](papers/2026-chen-hbq.md) | 04, 08, 15 | Hierarchical significand scaling, pipelined online activation quantization and compressed partial-sum storage in a modeled systolic accelerator. |
 | [`delmas2024atalanta`](papers/2024-delmas-atalanta.md) | 07, 11, 14, 15 | Lossless symbol/offset coding over quantized tensors with profiled tables and implementation-based memory-cost accounting. |
 | [`delmas2018dpred`](papers/2018-delmas-dpred.md) | 03, 04, 07, 15 | Live hardware bit-width detection, sparse variable-width containers and bit-serial execution; initial numeric grid remains separate. |
 | [`rombach2022latentdiffusion`](papers/2022-rombach-latent-diffusion.md) | 01, 13, 14 | Latent compression, repeated denoising and single decoder pass; component profiles need a complete-pipeline denominator. |
