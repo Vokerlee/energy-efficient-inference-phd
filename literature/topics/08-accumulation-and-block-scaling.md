@@ -254,3 +254,11 @@ predicts partial-sum scales from current activations using calibrated projection
 vectors. It explicitly compares prediction against max-reduction delay buffers.
 Distinguish output encoding from wider accumulated state, and price predictor
 work, raw retention, alignment and packing before claiming traffic savings.
+
+## Grouped compressed accumulation
+
+Supplement reviewed **2026-11-30**. [APSQ](../papers/2025-tan-apsq.md)
+combines QAT-prepared power-of-two scales, recurrent accumulation and grouped
+partial-sum storage. Group size changes repeated rounding and state organization;
+compare matched dataflow, buffer capacity and quality. Its control schedule is
+separate from live range estimation.
