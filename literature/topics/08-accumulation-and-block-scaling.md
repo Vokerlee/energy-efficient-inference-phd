@@ -262,3 +262,11 @@ combines QAT-prepared power-of-two scales, recurrent accumulation and grouped
 partial-sum storage. Group size changes repeated rounding and state organization;
 compare matched dataflow, buffer capacity and quality. Its control schedule is
 separate from live range estimation.
+
+## Guarded narrow internal accumulation
+
+Supplement reviewed **2026-11-30**. [MGS](../papers/2026-natesh-mgs.md)
+uses narrow accumulators with overflow-triggered wide transfers and a separate
+exponent-binned floating-point path. This concerns internal reduction hardware;
+it does not itself compress output-buffer accesses. Preserve its product and
+normalization semantics when choosing a numerical reference.
