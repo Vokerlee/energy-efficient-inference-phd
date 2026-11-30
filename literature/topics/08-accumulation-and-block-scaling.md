@@ -246,3 +246,11 @@ stored partial sums between high-precision updates. Compare both numerical
 and memory boundaries: local result compression can increase resident tile
 size and reduce reloads. Format names such as W4A5 do not imply integer
 codebooks or direct compatibility with an INT8-only primitive.
+
+## Live output-scale prediction and its buffering baseline
+
+Supplement reviewed **2026-11-30**. [PsumQuant](../papers/2026-hwang-psumquant.md)
+predicts partial-sum scales from current activations using calibrated projection
+vectors. It explicitly compares prediction against max-reduction delay buffers.
+Distinguish output encoding from wider accumulated state, and price predictor
+work, raw retention, alignment and packing before claiming traffic savings.
