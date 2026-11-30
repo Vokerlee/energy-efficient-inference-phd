@@ -349,3 +349,12 @@ already quantize spatial inputs, transformed operands and inverse-transform
 inputs, using live group ranges with learned transform-scale preparation.
 Pre-transform quantization is therefore a baseline. Compare the actual
 integer graph, scale alignment and traffic rather than placement alone.
+
+## Detecting width is not selecting a new numeric grid
+
+Supplement reviewed **2026-11-30**. [DPRed](../papers/2018-delmas-dpred.md)
+already detects per-group activation precision in hardware and combines width
+metadata, sparsity masks and compressed transfers. Distinguish lossless
+narrowing on an existing fixed-point grid from choosing the scale/bitwidth of
+a lossy BF16 activation conversion. Reconstructed local width and bit-serial
+execution are separate costs and capabilities.
