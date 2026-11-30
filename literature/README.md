@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`delmas2018dpred`](papers/2018-delmas-dpred.md) | 03, 04, 07, 15 | Live hardware bit-width detection, sparse variable-width containers and bit-serial execution; initial numeric grid remains separate. |
 | [`rombach2022latentdiffusion`](papers/2022-rombach-latent-diffusion.md) | 01, 13, 14 | Latent compression, repeated denoising and single decoder pass; component profiles need a complete-pipeline denominator. |
 | [`deng2025clado`](papers/2025-deng-clado.md) | 04, 13, 14 | Offline cross-layer weight-error sensitivities and integer quadratic precision assignment. |
 | [`zhao2026coopq`](papers/2026-zhao-coopq.md) | 04, 13, 14 | Formerly IMPQ; permutation-based sensitivity/interaction proxy and memory-constrained precision assignment. |
