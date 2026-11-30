@@ -173,6 +173,12 @@ already quantizes before modified lowering. Its square-block formulation also
 makes the scale-application direction part of the compute contract. Compare
 with that mechanism, not only an expanded full-precision im2col baseline.
 
+Refresh **2026-12-01**: its Introduction also explicitly identifies different
+quantized values for copies of one activation in different lowering groups.
+Treat duplicate-value consistency as prior art. A narrower producer-aware
+Winograd comparison must test transform-zero preservation and actual shared
+reader costs rather than claim quantize-before-expansion as a new algorithm.
+
 [Zhou et al.](../papers/2021-zhou-implicit-convolution.md) provide a channel-first
 implicit algorithm: nine spatial taps do not imply a nine-element complete
 reduction when multiple input channels belong to the group. A feeder that
