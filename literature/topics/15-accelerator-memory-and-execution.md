@@ -189,3 +189,12 @@ frames for chunked causal convolution. These lifetimes and boundary cases
 belong in the activation-memory schedule; cached frames cannot be treated as
 free capacity. [LTX-Video](../papers/2024-hacohen-ltx-video.md) additionally
 requires respecting the actual decoder's timestep/noise contract.
+
+## Lossless compression after numerical quantization
+
+Supplement reviewed **2026-11-30**. [Atalanta](../papers/2024-delmas-atalanta.md)
+compresses already quantized tensor values with profiled symbol tables. It
+supplies a strong comparison for compressed transfers without changing the
+chosen numeric values. Count codec logic, stream/chunk access and table
+preparation. Its modeled off-die savings cannot be copied onto a different
+on-chip memory hierarchy.
