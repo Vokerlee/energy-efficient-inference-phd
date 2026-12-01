@@ -418,3 +418,10 @@ Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation 
 ## Online rotations with prepared layout
 
 Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ fits angles online but selects tree layouts using calibration.
+
+Reviewed **2026-12-01**. [Tuncer et al.](../papers/2026-tuncer-quantized-keys-bias.md)
+derive a runtime attention-score bias correction from key quantization steps
+and query squared norms. This is an existing receiving-operation-aware
+alternative to minimizing tensor MSE. Uniform independent noise is an
+assumption; grouped reductions and score updates need hardware accounting.
+It does not directly correct ordinary convolution outputs.

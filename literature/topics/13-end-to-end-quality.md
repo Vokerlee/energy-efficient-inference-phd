@@ -341,3 +341,10 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 ## Input error versus receiving error
 
 Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video World Models](../papers/2026-zhao-quantwm.md): QuantWM reports different key-reconstruction and attention-output error rankings.
+
+Reviewed **2026-12-01**. [Tuncer et al.](../papers/2026-tuncer-quantized-keys-bias.md)
+derive a runtime attention-score bias correction from key quantization steps
+and query squared norms. This is an existing receiving-operation-aware
+alternative to minimizing tensor MSE. Uniform independent noise is an
+assumption; grouped reductions and score updates need hardware accounting.
+It does not directly correct ordinary convolution outputs.
