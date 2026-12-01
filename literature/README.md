@@ -359,3 +359,4 @@ or access date and a distinct documentation-reading status.
 | [`ding2025quantcache`](papers/2025-ding-quantization-meets-cache.md) | 04, 11, 13 | Cache/quantization variance compensation already has calibrated baselines. |
 | [`zhang2025qbasicvsr`](papers/2025-zhang-qbasicvsr.md) | 04, 06, 13 | Temporal bit adaptation mixes runtime decisions and calibrated layer factors. |
 | [`sun2021dynamicvideoquant`](papers/2021-sun-dynamic-video-quantization.md) | 04, 12, 13 | Frame-dependent precision selection has trained-policy baselines. |
+| [`napolean2026fpsketch`](papers/2026-napolean-fp-sketch.md) | 08, 12, 14 | Projected checking/statistics: floating-point noise and complete observer costs. |
