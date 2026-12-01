@@ -176,3 +176,9 @@ extensions; do not transfer communication gains into SRAM/energy claims.
 quantized Winograd hardware comparator. Only its abstract was accessible;
 runtime activation policies and whole-chip energy remain unverified.
 
+## General fixed-point inner-product reformulation
+
+[FFIP](../papers/2024-pogue-ffip.md) already changes systolic processing
+elements to exploit fast inner products beyond convolution. Include width,
+state and controller costs; multiplier reduction alone is not energy evidence.
+
