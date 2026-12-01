@@ -386,3 +386,11 @@ transition alone is not a new inference algorithm.
 Section 3, also stores integer representations for later precision changes.
 Its joint-QAT outcome should be compared separately from a bitwise
 raw-activation rounding contract or a live hardware range controller.
+
+## Live integer compression after a prepared quantizer
+
+Reviewed **2026-12-01**. [QuaRTZ](../papers/2025-kim-quartz.md), Sections 3–4,
+already combines prepared diffusion quantization with live subgroup shifts
+and packed INT4 payload. Distinguish lossless width detection from its lossy
+truncation, and its subgroup accumulation scales from a physical K256 INT8
+interface. Flag, shift and register costs are part of the comparison.
