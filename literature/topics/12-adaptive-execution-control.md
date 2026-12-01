@@ -306,3 +306,7 @@ before comparing its power with a banked SRAM matrix engine.
 ## Metric direction and controller availability
 
 Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache requires careful checking of metric direction and observer costs.
+
+## Online adaptation versus offline preparation
+
+Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ explicitly separates fitted angles and calibrated tree layout.

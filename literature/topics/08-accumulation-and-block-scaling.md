@@ -283,3 +283,7 @@ neither an extra bit nor truncation-based rounding alone establishes novelty.
 ## Exact residue-domain integer filtering
 
 [Liu and Mattina 2020](../papers/2020-liu-residue-winograd.md) is a strong baseline for large-tile integer Winograd without transform clipping. Multiple residue products and a sufficient signed reconstruction range are required; include modular conversion, additional weight planes, buffering and reconstruction rather than counting only the smaller transform grid.
+
+## Structured transforms and format contracts
+
+Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ avoids a dense transform; forward/inverse costs still matter.
