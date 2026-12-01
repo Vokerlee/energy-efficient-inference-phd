@@ -107,7 +107,8 @@ separate per-block low ranks do not solve that reuse problem. Reduced-state
 feedback needs independent accuracy, tail-error and full-network validation.
 [AQuant](../papers/2023-li-aquant.md) instead learns shared border parameters
 from calibration. Runtime execution and parameter preparation must be separated.
-# Residual-conditioned repair comparison, 2026-12-01
+
+## Residual-conditioned repair comparison, 2026-12-01
 
 [ResCom](../papers/2026-yang-rescom.md), Sections 3.1–3.4, adds an output-aware
 low-rank correction driven by live activation rounding residuals. The fit is
