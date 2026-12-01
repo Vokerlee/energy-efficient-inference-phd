@@ -208,3 +208,11 @@ layer timings are not chip timing or whole-network quality evidence.
 width using complex interpolation and conjugate reuse. Compare legal
 physical operands and reconstruction traffic, rather than choosing an
 identity solely by scalar multiplication count.
+
+## One-axis fusion and workload grouping already exist
+
+[WinRS](../papers/2025-zhang-winrs.md), screened2026-12-01 at primary indexed
+excerpt scope, uses one-dimensional decomposition and fused Tensor-Core
+kernels for filter gradients. Choosing one-axis filtering or small workspace
+alone is not a new inference contribution. Check current-range decisions,
+fixed integer interfaces and actual source/weight/output paths separately.

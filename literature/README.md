@@ -339,3 +339,4 @@ or access date and a distinct documentation-reading status.
 | [`yao2022rsq`](papers/2022-yao-range-scaled-winograd.md) | 04, 10, 13 | Prepared QAT activation/weight headroom and long-kernel Winograd/direct decomposition. |
 | [`meng2019integerwinograd`](papers/2019-meng-integer-winograd.md) | 04, 08, 10 | Complex integer filtering and prepared shift scaling: product counts trade against width. |
 | [`chen2026wush`](papers/2026-chen-wush.md) | 04, 05, 09, 13 | Calibration-driven block transforms with online dense application; extra GEMMs must be priced. |
+| [`zhang2025winrs`](papers/2025-zhang-winrs.md) | 03, 10, 14 | One-axis/fused filter-gradient kernels and adaptive grouping; indexed reading scope. |
