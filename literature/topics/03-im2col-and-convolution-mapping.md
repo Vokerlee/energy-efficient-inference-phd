@@ -305,3 +305,11 @@ reuse. A third transform axis cannot be evaluated only by multiplication count.
 image decoding. First-frame handling, causal caches, chunk boundaries and
 timestep conditioning constrain admissible transformations. Their papers do
 not establish the eligible MAC or energy fraction of a later checkpoint.
+
+## Configurable Winograd datapaths are an existing baseline
+
+Reviewed **2026-12-01**. [WinoGen](../papers/2024-li-winogen.md) provides
+controller-selectable supported tile/kernel sizes, pipelined add/shift
+transforms, explicit buffers and resource/latency modeling. Distinguish such
+configuration from live source-dependent numerical eligibility; include both
+buffer and transformation costs when comparing matrix input work.
