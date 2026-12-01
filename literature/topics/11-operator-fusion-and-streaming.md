@@ -189,3 +189,7 @@ separate analysis; precomputation itself is an existing baseline.
 ## Real-time decoder baseline
 
 Reviewed **2026-12-01**. An [author decoder optimization report](../papers/2026-reactor-wan-decoder.md) combines layout, copy elimination and temporal batching. Compare a workload's actual decoder share and numerical reference; GPU timings are not accelerator energy.
+
+## Concrete causal cache ownership
+
+Reviewed **2026-12-01**. The pinned [NVIDIA Cosmos implementation](../papers/2026-nvidia-cosmos-wan-cache.md) exposes clone ownership, two-frame history and first-chunk behavior. Cache reuse itself is an existing baseline.
