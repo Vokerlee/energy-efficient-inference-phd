@@ -319,3 +319,9 @@ buffer and transformation costs when comparing matrix input work.
 bank/address/reuse comparator. Changing algorithms cannot create read ports;
 validate channel and spatial concurrency against the actual feeder mapping.
 
+## Decomposition counts require matching geometry
+
+[Sreya et al.2022](../papers/2022-sreya-winograd-pe.md) reports nearby
+stride/decomposition counts with consistency limitations. A matching
+multiplication count is not evidence that two kernels solve the same problem.
+
