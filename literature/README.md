@@ -350,3 +350,4 @@ or access date and a distinct documentation-reading status.
 | [`gu2026lightvae`](papers/2026-gu-lightvae.md) | 09, 11, 13 | LightVAE: Towards Compact and Efficient Video Autoencoders; reading scope in review,2026-12-01 |
 | [`yao2026lrqcache`](papers/2026-yao-lrq-cache.md) | 09, 11, 13 | LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization; reading scope in review,2026-12-01 |
 | [`wu2025quantcache`](papers/2025-wu-quantcache.md) | 04, 11, 12 | QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation; reading scope in review,2026-12-01 |
+| [`xi2026quantvideogen`](papers/2026-xi-quant-videogen.md) | 04, 11 | Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization; reading scope in review,2026-12-01 |
