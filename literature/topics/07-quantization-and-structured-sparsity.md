@@ -287,3 +287,11 @@ structural-sparsity comparator at abstract/indexed-excerpt scope. Distinguish
 zero insertion from repeated nearest-neighbor values, and prepared transforms
 from actual current-input decisions; broad scope does not settle every such
 case. Neither unavailable code nor an unread full method establishes novelty.
+
+## Existing joint Winograd pruning and precision
+
+Screened **2026-12-01**, publisher abstract only.
+[BISWSRBS](../papers/2021-yang-biswsrbs.md) combines trained sub-row-balanced
+Winograd weight sparsity, layer mixed precision and FPGA execution. Generic
+combination is existing work. Transient source-dependent transform zeros or
+range exceptions require a more specific comparison and full-text follow-up.

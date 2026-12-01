@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`yang2021biswsrbs`](papers/2021-yang-biswsrbs.md) | 03, 04, 07, 14 | Publisher abstract: trained structured Winograd sparsity plus layer mixed precision on FPGA; detailed contracts unread. |
 | [`zeng2026ufo`](papers/2026-zeng-ufo.md) | 03, 04, 05, 10, 14 | Secure-inference Winograd headroom, trained precision allocation and bit re-weighting; protocol cost differs from SRAM energy. |
 | [`kim2021mobileint8`](papers/2021-kim-mobile-int8.md) | 03, 04, 14 | Institutional abstract: INT4 weights/INT6 inputs for INT8 Winograd; detailed range policy remains unread. |
 | [`li2024winogen`](papers/2024-li-winogen.md) | 03, 10, 12, 14 | Configurable Winograd hardware, explicit transform buffers and resource/latency modeling. |
