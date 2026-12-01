@@ -329,3 +329,4 @@ or access date and a distinct documentation-reading status.
 | [`tseng2026yaqa`](papers/2026-tseng-yaqa.md) | 04, 09, 13 | Offline output-sensitive rounding; quadratic-proxy guarantees distinguished from exact model quality. |
 | [`yan2025winogradhardware`](papers/2025-yan-winograd-hardware.md) | 04, 10, 15 | Abstract-only quantized Winograd hardware and approximate multiplier comparator. |
 | [`liu2021winocnn`](papers/2021-liu-winocnn.md) | 02, 03, 10, 15 | Kernel-size sharing and banked planar access for a Winograd systolic array. |
+| [`yan2020batchedwinograd`](papers/2020-yan-batched-winograd.md) | 03, 10, 14, 15 | Explicit layout, bank, register and implicit-padding costs in GPU Winograd. |
