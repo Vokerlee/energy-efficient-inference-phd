@@ -198,3 +198,7 @@ supplies a strong comparison for compressed transfers without changing the
 chosen numeric values. Count codec logic, stream/chunk access and table
 preparation. Its modeled off-die savings cannot be copied onto a different
 on-chip memory hierarchy.
+
+## Cache allocation versus alias retention
+
+Reviewed **2026-12-01**. A [pinned streaming VAE source](../papers/2026-nvidia-cosmos-wan-cache.md) distinguishes independent small cache allocations from views retaining larger backing storage. Account for both lifetime and format when estimating memory.
