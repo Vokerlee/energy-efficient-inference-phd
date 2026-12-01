@@ -29,3 +29,13 @@ Our narrower comparison must address whether preserving producer-created
 repetition also preserves useful transform zeros, and whether a shared-reader
 implementation retains a benefit after scale alignment, buffering and packing.
 These are research questions, not established novelty or measured hardware gains.
+
+## Focused refresh: delayed precision and rounding contracts
+
+Re-read **2026-12-01**, Sections II-C4 and IV-A–IV-B. The stated activation
+quantization-work reduction already reaches ninefold; early encoding and this
+reuse factor are established baselines. Its producer-block representation
+should be distinguished from recovering independently rounded, receiver-specific
+POT grids later. Compare retained information, group boundaries, changed
+quantizer semantics and metadata, rather than treating layout changes or
+fewer repeated observations as a new contribution by themselves.
