@@ -313,3 +313,9 @@ controller-selectable supported tile/kernel sizes, pipelined add/shift
 transforms, explicit buffers and resource/latency modeling. Distinguish such
 configuration from live source-dependent numerical eligibility; include both
 buffer and transformation costs when comparing matrix input work.
+## Banked planar access for shared Winograd resources
+
+[WinoCNN](../papers/2021-liu-winocnn.md), Section IV-C, is a concrete
+bank/address/reuse comparator. Changing algorithms cannot create read ports;
+validate channel and spatial concurrency against the actual feeder mapping.
+

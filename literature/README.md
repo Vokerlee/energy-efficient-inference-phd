@@ -328,3 +328,4 @@ or access date and a distinct documentation-reading status.
 | [`kim2025quartz`](papers/2025-kim-quartz.md) | 01, 04, 08, 13 | Calibrated INT8-to-INT4 diffusion compression with subgroup flags and explicit shift/register costs. |
 | [`tseng2026yaqa`](papers/2026-tseng-yaqa.md) | 04, 09, 13 | Offline output-sensitive rounding; quadratic-proxy guarantees distinguished from exact model quality. |
 | [`yan2025winogradhardware`](papers/2025-yan-winograd-hardware.md) | 04, 10, 15 | Abstract-only quantized Winograd hardware and approximate multiplier comparator. |
+| [`liu2021winocnn`](papers/2021-liu-winocnn.md) | 02, 03, 10, 15 | Kernel-size sharing and banked planar access for a Winograd systolic array. |
