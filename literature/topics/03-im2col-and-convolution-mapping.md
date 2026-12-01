@@ -168,6 +168,11 @@ compressibility or profitable sparse execution.
 
 ## Microscaling reuse and short-vector boundaries
 
+Supplement reviewed **2026-12-01**. [Mori et al.](../papers/2024-mori-edge-winograd.md)
+implement integer F4 input transforms and requantization on an edge GPU.
+Clipping is learned during training. Integer transformations alone are prior
+art; a live controller needs separate quality and dataflow comparisons.
+
 Supplement reviewed **2026-12-01**. [Shi et al.](../papers/2019-shi-winograd-super-resolution.md)
 already combine phase decomposition, Winograd and FPGA execution for
 transposed convolution. Their zero-insertion operator differs from nearest2;
