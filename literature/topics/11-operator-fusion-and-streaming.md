@@ -209,3 +209,7 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 ## Combined denoiser caching and precision
 
 Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache already combines caching, precision and redundancy handling.
+
+## Long-history KV state
+
+Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization](../papers/2026-xi-quant-videogen.md): Quant VideoGen concerns autoregressive attention history, not VAE stencils.

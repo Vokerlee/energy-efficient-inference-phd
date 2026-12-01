@@ -410,3 +410,7 @@ legality from these prepared QAT scales; narrowing inputs alone is not new.
 ## Joint runtime quantization and caching
 
 Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache is an existing content-dependent activation-bit allocation baseline.
+
+## Video KV-cache quantization comparator
+
+Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization](../papers/2026-xi-quant-videogen.md): Quant VideoGen is indexed with abstract-only reading scope.
