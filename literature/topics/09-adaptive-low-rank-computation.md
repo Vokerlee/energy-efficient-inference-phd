@@ -116,3 +116,11 @@ calibrated; inference still executes two smaller products and retains factors.
 Compare those costs against the physical K/N array, scalar units and memory
 schedule. Reusing discarded information alone is already a reconstruction idea.
 
+
+## Data-aware transforms versus live parameter selection
+
+[WUSH](../papers/2026-chen-wush.md), focused review2026-12-01, prepares
+block transforms from calibration moments, then applies them online in a
+fused dense-transform/quantization kernel. This is relevant prior art for
+output-aware transforms. Its GPU overhead does not establish a cheap live
+controller or free extra matrix products on another architecture.
