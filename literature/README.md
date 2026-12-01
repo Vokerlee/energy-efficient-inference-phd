@@ -336,3 +336,4 @@ or access date and a distinct documentation-reading status.
 | [`sreya2022winogradpe`](papers/2022-sreya-winograd-pe.md) | 02, 03, 10 | Stride/decomposition count precedent with explicit consistency and validation limitations. |
 | [`wang2025karatsuba`](papers/2025-wang-karatsuba-convolution.md) | 10 | Existing integer Karatsuba convolution hardware; overlap geometry and resource/throughput boundaries. |
 | [`zhao2018strassenwinograd`](papers/2018-zhao-strassen-winograd.md) | 10 | Winograd plus Strassen is established; MATLAB random-input layer tests do not establish live integer hardware cost. |
+| [`yao2022rsq`](papers/2022-yao-range-scaled-winograd.md) | 04, 10, 13 | Prepared QAT activation/weight headroom and long-kernel Winograd/direct decomposition. |
