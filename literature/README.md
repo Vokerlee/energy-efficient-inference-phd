@@ -324,3 +324,4 @@ or access date and a distinct documentation-reading status.
 | [`shalby2026dqt`](papers/2026-shalby-dqt.md) | 04, 08, 12 | Nested integer precision changes and a trained input-dependent layer controller. |
 | [`kornerup2012rn`](papers/2012-kornerup-rn-representation.md) | 04, 08 | Appended rounding information is established arithmetic prior art; its tie semantics differ from IEEE ties-to-even. |
 | [`huang2025doublerounding`](papers/2025-huang-double-rounding.md) | 04, 08, 12, 13 | Trained integer bit switching and double rounding, separated from arbitrary-activation bitwise equivalence. |
+| [`yang2026rescom`](papers/2026-yang-rescom.md) | 04, 09, 13 | Calibrated output-aware residual correction; extra low-rank products and storage are explicit costs. |
