@@ -319,3 +319,9 @@ model the layerwise propagation inside a denoiser. Conversely, a layerwise
 error model does not establish a novel diffusion correction scheme. Keep
 these two axes and their costs explicit; a smaller norm upper bound is not
 an input-by-input guarantee that actual errors decrease.
+## Output-sensitive rounding and local guarantees
+
+[YAQA](../papers/2026-tseng-yaqa.md) is a prepared weight-rounding comparator.
+Keep its local Hessian-proxy guarantees separate from exact full-model
+quality and live activation precision selection.
+
