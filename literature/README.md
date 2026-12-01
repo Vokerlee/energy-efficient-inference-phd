@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`sassie2026vulkandenoising`](papers/2026-sassie-vulkan-denoising.md) | 03, 11, 14 | Fused nearest2 implicit convolution and profiled cooperative-matrix schedules. |
 | [`natesh2026mgs`](papers/2026-natesh-mgs.md) | 02, 08, 14 | Overflow-triggered wide accumulation and exponent-binned mantissa sums with physical implementation cost estimates. |
 | [`tan2025apsq`](papers/2025-tan-apsq.md) | 08, 12, 15 | QAT-prepared additive partial-sum quantization with grouped updates and reconfigurable banked accumulation. |
 | [`hwang2026psumquant`](papers/2026-hwang-psumquant.md) | 04, 06, 08, 15 | Input-adaptive output-scale prediction with calibrated projection vectors; max-tree/FIFO and wider accumulation costs. |
