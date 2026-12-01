@@ -124,3 +124,7 @@ block transforms from calibration moments, then applies them online in a
 fused dense-transform/quantization kernel. This is relevant prior art for
 output-aware transforms. Its GPU overhead does not establish a cheap live
 controller or free extra matrix products on another architecture.
+
+## Temporal correction with projected history
+
+Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoencoders](../papers/2026-gu-lightvae.md): LightVAE already combines temporal low-rank correction and projected-history caching.
