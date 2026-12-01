@@ -185,3 +185,7 @@ separates fixed text K/V reuse from approximate attention/block reuse.
 Limited-cache precision, branch ownership and replacement costs require
 separate analysis; precomputation itself is an existing baseline.
 
+
+## Real-time decoder baseline
+
+Reviewed **2026-12-01**. An [author decoder optimization report](../papers/2026-reactor-wan-decoder.md) combines layout, copy elimination and temporal batching. Compare a workload's actual decoder share and numerical reference; GPU timings are not accelerator energy.
