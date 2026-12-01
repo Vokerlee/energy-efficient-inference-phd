@@ -201,3 +201,7 @@ Reviewed **2026-12-01**. The [vLLM-Omni fast paths](../papers/2026-vllm-wan-vae-
 ## Folded video-decoder history
 
 Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoencoders](../papers/2026-gu-lightvae.md): LightVAE is a prepared projected-history and weight-folding comparator.
+
+## Denoiser cache versus convolution history
+
+Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache concerns step-wise denoiser caches, a different lifetime.

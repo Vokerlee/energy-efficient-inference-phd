@@ -333,3 +333,7 @@ Reviewed **2026-12-01**. The [Reactor decoder report](../papers/2026-reactor-wan
 ## Teacher-suffix sensitivity in decoder compression
 
 Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoencoders](../papers/2026-gu-lightvae.md): LightVAE already uses downstream gradients and signed discrepancies during recovery.
+
+## Storage error inside predictive reuse
+
+Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache separately analyzes storage and predictor error amplification.
