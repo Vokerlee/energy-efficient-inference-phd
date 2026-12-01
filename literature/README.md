@@ -326,3 +326,4 @@ or access date and a distinct documentation-reading status.
 | [`huang2025doublerounding`](papers/2025-huang-double-rounding.md) | 04, 08, 12, 13 | Trained integer bit switching and double rounding, separated from arbitrary-activation bitwise equivalence. |
 | [`yang2026rescom`](papers/2026-yang-rescom.md) | 04, 09, 13 | Calibrated output-aware residual correction; extra low-rank products and storage are explicit costs. |
 | [`kim2025quartz`](papers/2025-kim-quartz.md) | 01, 04, 08, 13 | Calibrated INT8-to-INT4 diffusion compression with subgroup flags and explicit shift/register costs. |
+| [`tseng2026yaqa`](papers/2026-tseng-yaqa.md) | 04, 09, 13 | Offline output-sensitive rounding; quadratic-proxy guarantees distinguished from exact model quality. |
