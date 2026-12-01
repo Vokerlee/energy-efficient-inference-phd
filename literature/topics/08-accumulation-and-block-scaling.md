@@ -289,3 +289,5 @@ neither an extra bit nor truncation-based rounding alone establishes novelty.
 Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ avoids a dense transform; forward/inverse costs still matter.
 
 Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-01**. [Sketching the Error, Not the Product: Post Hoc Fault Recovery for Half Precision GPU Matrix Multiplication](../papers/2026-napolean-fp-sketch.md): projected numerical observers require explicit noise assumptions and complete runtime cost accounting.
