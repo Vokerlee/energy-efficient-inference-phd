@@ -293,3 +293,12 @@ clusters current tiles and reuses centroid computations. It prices online
 work and exposes a quality/granularity trade-off; its LSH projection is an
 extra GEMM. Exact equal-code reuse or guarded filtering needs a distinct
 contract and a stronger baseline than ordinary unshared dense convolution.
+
+## Feature-conditioned arithmetic selection in hardware
+
+[Triangle-based convolution](../papers/2022-thomas-triangle-convolution.md),
+reviewed2026-12-01 at publisher-indexed excerpt scope, already schedules
+approximate/accurate multipliers using current feature/weight relations.
+Generic hardware adaptivity is not novel. Distinguish heuristic suitability
+from exact range certificates, and inspect activity/memory assumptions
+before comparing its power with a banked SRAM matrix engine.
