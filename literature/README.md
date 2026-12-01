@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`kim2021mobileint8`](papers/2021-kim-mobile-int8.md) | 03, 04, 14 | Institutional abstract: INT4 weights/INT6 inputs for INT8 Winograd; detailed range policy remains unread. |
 | [`li2024winogen`](papers/2024-li-winogen.md) | 03, 10, 12, 14 | Configurable Winograd hardware, explicit transform buffers and resource/latency modeling. |
 | [`an2026livevae`](papers/2026-an-livevae.md) | 01, 04, 11, 13, 14 | Distilled causal-window video VAE, bounded KV cache, fused inference and selective FFN FP8 QAT. |
 | [`mori2024edgewinograd`](papers/2024-mori-edge-winograd.md) | 03, 04, 14 | Learned clipping and integer F4 CUDA deployment; separates training adaptation from live range selection. |
