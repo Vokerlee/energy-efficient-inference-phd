@@ -285,3 +285,11 @@ a proposed live BF16 source converter.
 instruction-driven Winograd and cross-layer memory scheduling. Programmability
 is distinct from a live numerical/energy-aware selector; the limited reading
 does not establish the complete policy or instruction semantics.
+
+## Online Winograd reuse is established
+
+[DREW](../papers/2023-zhang-drew.md), focused review2026-12-01, already
+clusters current tiles and reuses centroid computations. It prices online
+work and exposes a quality/granularity trade-off; its LSH projection is an
+extra GEMM. Exact equal-code reuse or guarded filtering needs a distinct
+contract and a stronger baseline than ordinary unshared dense convolution.
