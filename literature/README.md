@@ -341,3 +341,4 @@ or access date and a distinct documentation-reading status.
 | [`chen2026wush`](papers/2026-chen-wush.md) | 04, 05, 09, 13 | Calibration-driven block transforms with online dense application; extra GEMMs must be priced. |
 | [`zhang2025winrs`](papers/2025-zhang-winrs.md) | 03, 10, 14 | One-axis/fused filter-gradient kernels and adaptive grouping; indexed reading scope. |
 | [`zhang2023drew`](papers/2023-zhang-drew.md) | 03, 10, 12, 13 | Online approximate tile reuse with explicit projection GEMM, clustering and reconstruction costs. |
+| [`thomas2022triangle`](papers/2022-thomas-triangle-convolution.md) | 02, 04, 12, 14 | Input-dependent multiplier selection in hardware; heuristic accuracy and memory/power scope. |
