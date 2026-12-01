@@ -178,3 +178,10 @@ convolutions through distillation, then combines bounded causal-window caches,
 fusion, static-region compilation and selective FFN FP8 QAT. This is a
 training-dependent alternative, not a measured energy baseline for unchanged
 integer convolutions. Keep encoder and decoder scope explicit.
+## Fixed conditioning versus approximate feature caching
+
+[Diffusers caching documentation](../papers/2026-huggingface-diffusion-caching.md)
+separates fixed text K/V reuse from approximate attention/block reuse.
+Limited-cache precision, branch ownership and replacement costs require
+separate analysis; precomputation itself is an existing baseline.
+
