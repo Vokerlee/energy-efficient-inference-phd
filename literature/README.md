@@ -333,3 +333,4 @@ or access date and a distinct documentation-reading status.
 | [`xiang2023wramf`](papers/2023-xiang-wra-mf.md) | 02, 10, 15 | Abstract-only Winograd weight decomposition and multiplication-free FPGA comparator. |
 | [`huggingface2026diffusioncache`](papers/2026-huggingface-diffusion-caching.md) | 11, 12, 13, 15 | Exact text K/V reuse versus approximate caching; model/version/ownership boundaries. |
 | [`pogue2024ffip`](papers/2024-pogue-ffip.md) | 02, 08, 10, 15 | Existing general fixed-point fast-inner-product hardware and interleaved memory controllers. |
+| [`sreya2022winogradpe`](papers/2022-sreya-winograd-pe.md) | 02, 03, 10 | Stride/decomposition count precedent with explicit consistency and validation limitations. |
