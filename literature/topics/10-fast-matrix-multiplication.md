@@ -182,3 +182,12 @@ runtime activation policies and whole-chip energy remain unverified.
 elements to exploit fast inner products beyond convolution. Include width,
 state and controller costs; multiplier reduction alone is not energy evidence.
 
+
+## Polynomial convolution and overlapping output geometry
+
+[Wang et al.](../papers/2025-wang-karatsuba-convolution.md), reviewed
+2026-12-01, already implement integer Karatsuba convolution in FPGA hardware.
+Their overlapping partial-output construction differs from valid filtering
+on independent output tiles. Compare the same completed output region,
+intermediate widths and output-accumulation traffic; neither scalar product
+counts nor FPGA LUT savings determine matrix-array energy.
