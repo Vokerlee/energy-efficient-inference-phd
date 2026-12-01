@@ -200,3 +200,11 @@ integer proposal needs a more specific contribution than combining known
 fast identities. Match legal intermediate precision, fixed physical K/N,
 source scans, prepared weight traffic and output updates; the paper's CPU
 layer timings are not chip timing or whole-network quality evidence.
+
+## Intermediate width can change the preferred identity
+
+[Meng and Brothers](../papers/2019-meng-integer-winograd.md), reviewed
+2026-12-01, already trade extra real products for smaller integer filter
+width using complex interpolation and conjugate reuse. Compare legal
+physical operands and reconstruction traffic, rather than choosing an
+identity solely by scalar multiplication count.

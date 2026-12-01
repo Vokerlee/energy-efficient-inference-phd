@@ -337,3 +337,4 @@ or access date and a distinct documentation-reading status.
 | [`wang2025karatsuba`](papers/2025-wang-karatsuba-convolution.md) | 10 | Existing integer Karatsuba convolution hardware; overlap geometry and resource/throughput boundaries. |
 | [`zhao2018strassenwinograd`](papers/2018-zhao-strassen-winograd.md) | 10 | Winograd plus Strassen is established; MATLAB random-input layer tests do not establish live integer hardware cost. |
 | [`yao2022rsq`](papers/2022-yao-range-scaled-winograd.md) | 04, 10, 13 | Prepared QAT activation/weight headroom and long-kernel Winograd/direct decomposition. |
+| [`meng2019integerwinograd`](papers/2019-meng-integer-winograd.md) | 04, 08, 10 | Complex integer filtering and prepared shift scaling: product counts trade against width. |
