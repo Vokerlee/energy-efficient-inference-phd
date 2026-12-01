@@ -197,3 +197,7 @@ Reviewed **2026-12-01**. The pinned [NVIDIA Cosmos implementation](../papers/202
 ## Fused input and cache assembly baseline
 
 Reviewed **2026-12-01**. The [vLLM-Omni fast paths](../papers/2026-vllm-wan-vae-fastpath.md) already combine normalization, causal assembly and cache refresh. Compare source compression with these fused paths rather than only an unfused graph.
+
+## Folded video-decoder history
+
+Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoencoders](../papers/2026-gu-lightvae.md): LightVAE is a prepared projected-history and weight-folding comparator.
