@@ -331,3 +331,4 @@ or access date and a distinct documentation-reading status.
 | [`liu2021winocnn`](papers/2021-liu-winocnn.md) | 02, 03, 10, 15 | Kernel-size sharing and banked planar access for a Winograd systolic array. |
 | [`yan2020batchedwinograd`](papers/2020-yan-batched-winograd.md) | 03, 10, 14, 15 | Explicit layout, bank, register and implicit-padding costs in GPU Winograd. |
 | [`xiang2023wramf`](papers/2023-xiang-wra-mf.md) | 02, 10, 15 | Abstract-only Winograd weight decomposition and multiplication-free FPGA comparator. |
+| [`huggingface2026diffusioncache`](papers/2026-huggingface-diffusion-caching.md) | 11, 12, 13, 15 | Exact text K/V reuse versus approximate caching; model/version/ownership boundaries. |
