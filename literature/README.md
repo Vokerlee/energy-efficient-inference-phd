@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`an2026livevae`](papers/2026-an-livevae.md) | 01, 04, 11, 13, 14 | Distilled causal-window video VAE, bounded KV cache, fused inference and selective FFN FP8 QAT. |
 | [`mori2024edgewinograd`](papers/2024-mori-edge-winograd.md) | 03, 04, 14 | Learned clipping and integer F4 CUDA deployment; separates training adaptation from live range selection. |
 | [`shi2019winogradsr`](papers/2019-shi-winograd-super-resolution.md) | 03, 10, 12 | Phase-decomposed transposed convolution, Winograd and input-dependent image-path dispatch. |
 | [`sassie2026vulkandenoising`](papers/2026-sassie-vulkan-denoising.md) | 03, 11, 14 | Fused nearest2 implicit convolution and profiled cooperative-matrix schedules. |
