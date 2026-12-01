@@ -205,3 +205,7 @@ Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoenco
 ## Denoiser cache versus convolution history
 
 Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache concerns step-wise denoiser caches, a different lifetime.
+
+## Combined denoiser caching and precision
+
+Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache already combines caching, precision and redundancy handling.

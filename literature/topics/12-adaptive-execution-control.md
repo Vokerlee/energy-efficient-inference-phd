@@ -302,3 +302,7 @@ approximate/accurate multipliers using current feature/weight relations.
 Generic hardware adaptivity is not novel. Distinguish heuristic suitability
 from exact range certificates, and inspect activity/memory assumptions
 before comparing its power with a banked SRAM matrix engine.
+
+## Metric direction and controller availability
+
+Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache requires careful checking of metric direction and observer costs.
