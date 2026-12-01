@@ -337,3 +337,9 @@ recognition check. Keep the labeled reference gallery strictly in the evaluator.
 Record preprocessing, balanced selections, neighbor/vote ties and independent
 query allocations. Descriptor MSE, constructed kNN accuracy and an official
 model benchmark are distinct evidence; none is an ASIC energy measurement.
+## Implicit-padding and implementation baselines
+
+[Yan et al.2020](../papers/2020-yan-batched-winograd.md) makes layout,
+register and padding overhead explicit. Known boundary zeros must be
+separated from data sparsity when evaluating compressed activation sources.
+
