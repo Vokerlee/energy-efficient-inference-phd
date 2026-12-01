@@ -270,3 +270,11 @@ uses narrow accumulators with overflow-triggered wide transfers and a separate
 exponent-binned floating-point path. This concerns internal reduction hardware;
 it does not itself compress output-buffer accesses. Preserve its product and
 normalization semantics when choosing a numerical reference.
+
+## Stored rounding information and future precision changes
+
+Reviewed **2026-12-01**. [Kornerup et al., Sections 2–3](../papers/2012-kornerup-rn-representation.md)
+already encode rounding information with an appended bit. Its RN tie rule is
+not IEEE ties-to-even. For a compressed intermediate or source representation,
+specify which later roundings remain valid and compare matched semantics;
+neither an extra bit nor truncation-based rounding alone establishes novelty.
