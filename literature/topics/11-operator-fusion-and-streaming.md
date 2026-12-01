@@ -213,3 +213,5 @@ Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization wi
 ## Long-history KV state
 
 Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization](../papers/2026-xi-quant-videogen.md): Quant VideoGen concerns autoregressive attention history, not VAE stencils.
+
+Reviewed **2026-12-01**. [CacheQuant: Comprehensively Accelerated Diffusion Models](../papers/2025-liu-cachequant.md): Joint caching/quantization error optimization precedes a new controller. Reading scope and limits are stated in the canonical review.
