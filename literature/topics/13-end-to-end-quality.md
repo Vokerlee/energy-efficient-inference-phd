@@ -337,3 +337,7 @@ Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoenco
 ## Storage error inside predictive reuse
 
 Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache separately analyzes storage and predictor error amplification.
+
+## Input error versus receiving error
+
+Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video World Models](../papers/2026-zhao-quantwm.md): QuantWM reports different key-reconstruction and attention-output error rankings.
