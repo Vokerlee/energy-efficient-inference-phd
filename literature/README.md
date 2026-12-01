@@ -345,3 +345,4 @@ or access date and a distinct documentation-reading status.
 
 | [`liu2020rnswinograd`](papers/2020-liu-residue-winograd.md) | 03, 04, 08, 10 | Exact integer Winograd via multiple residue domains; finite reconstruction range and extra products/traffic. |
 | [`reactor2026wandecoder`](papers/2026-reactor-wan-decoder.md) | 11, 13 | Optimizing the Wan VAE decoder for real-time world models; focused author-source reading,2026-12-01 |
+| [`nvidia2026cosmoswancache`](papers/2026-nvidia-cosmos-wan-cache.md) | 11, 15 | Cosmos framework: Wan2.2 streaming VAE cache implementation; focused author-source reading,2026-12-01 |
