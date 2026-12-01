@@ -343,3 +343,7 @@ model benchmark are distinct evidence; none is an ASIC energy measurement.
 register and padding overhead explicit. Known boundary zeros must be
 separated from data sparsity when evaluating compressed activation sources.
 
+
+## Bitwise contract and fusion probes
+
+Reviewed **2026-12-01**. The [vLLM-Omni guide](../papers/2026-vllm-wan-vae-fastpath.md) distinguishes lossless and changed-accumulation paths and validates SiLU fusion on the active toolkit. Preserve explicit layout, chunking and rounding references.

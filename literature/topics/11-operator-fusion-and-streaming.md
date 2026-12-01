@@ -193,3 +193,7 @@ Reviewed **2026-12-01**. An [author decoder optimization report](../papers/2026-
 ## Concrete causal cache ownership
 
 Reviewed **2026-12-01**. The pinned [NVIDIA Cosmos implementation](../papers/2026-nvidia-cosmos-wan-cache.md) exposes clone ownership, two-frame history and first-chunk behavior. Cache reuse itself is an existing baseline.
+
+## Fused input and cache assembly baseline
+
+Reviewed **2026-12-01**. The [vLLM-Omni fast paths](../papers/2026-vllm-wan-vae-fastpath.md) already combine normalization, causal assembly and cache refresh. Compare source compression with these fused paths rather than only an unfused graph.
