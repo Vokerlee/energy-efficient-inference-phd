@@ -293,3 +293,5 @@ Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-s
 Reviewed **2026-12-01**. [Sketching the Error, Not the Product: Post Hoc Fault Recovery for Half Precision GPU Matrix Multiplication](../papers/2026-napolean-fp-sketch.md): projected numerical observers require explicit noise assumptions and complete runtime cost accounting.
 
 Reviewed **2026-12-01**. [On the Robustness of Sparse Randomized Sketching to FP16 Rounding on GPUs](../papers/2026-jeendgar-sparse-sketch-rounding.md): projected numerical observers require explicit noise assumptions and complete runtime cost accounting.
+
+Reviewed **2026-12-01**. [Asymmetric quantization of multiple-and-accumulate operations in deep learning processing](../papers/2019-lin-asymmetric-mac.md): Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. Reading scope and limits are stated in the canonical review.
