@@ -394,3 +394,10 @@ already combines prepared diffusion quantization with live subgroup shifts
 and packed INT4 payload. Distinguish lossless width detection from its lossy
 truncation, and its subgroup accumulation scales from a physical K256 INT8
 interface. Flag, shift and register costs are part of the comparison.
+
+## Pre-transform range scaling is already established
+
+[Yao et al.](../papers/2022-yao-range-scaled-winograd.md), reviewed2026-12-01,
+already train A7 and restricted weight ranges to enable integer F(2,3).
+A live proposal must distinguish source-range selection and receiving-path
+legality from these prepared QAT scales; narrowing inputs alone is not new.
