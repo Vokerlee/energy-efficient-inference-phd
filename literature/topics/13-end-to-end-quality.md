@@ -350,3 +350,5 @@ assumption; grouped reductions and score updates need hardware accounting.
 It does not directly correct ordinary convolution outputs.
 
 Reviewed **2026-12-01**. [CacheQuant: Comprehensively Accelerated Diffusion Models](../papers/2025-liu-cachequant.md): Joint caching/quantization error optimization precedes a new controller. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image Generation](../papers/2025-ding-quantization-meets-cache.md): Cache/quantization variance compensation already has calibrated baselines. Reading scope and limits are stated in the canonical review.
