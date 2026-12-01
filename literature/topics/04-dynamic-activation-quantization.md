@@ -358,3 +358,11 @@ metadata, sparsity masks and compressed transfers. Distinguish lossless
 narrowing on an existing fixed-point grid from choosing the scale/bitwidth of
 a lossy BF16 activation conversion. Reconstructed local width and bit-serial
 execution are separate costs and capabilities.
+
+## Reduced source widths before INT8 transforms
+
+Screened **2026-12-01**, abstract only. [Kim et al.](../papers/2021-kim-mobile-int8.md)
+already describe INT4 weights and INT6 inputs for INT8 F2 Winograd on mobile
+GPUs. A narrower source range alone is not a new algorithm. The available
+institutional abstract does not determine its range-observation policy or
+support any claim about exact causal-video switching.
