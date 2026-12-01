@@ -168,6 +168,11 @@ compressibility or profitable sparse execution.
 
 ## Microscaling reuse and short-vector boundaries
 
+Supplement reviewed **2026-12-01**. [Shi et al.](../papers/2019-shi-winograd-super-resolution.md)
+already combine phase decomposition, Winograd and FPGA execution for
+transposed convolution. Their zero-insertion operator differs from nearest2;
+neither this distinction nor a new application alone establishes novelty.
+
 Supplement reviewed **2026-12-01**. [Sassie et al.](../papers/2026-sassie-vulkan-denoising.md)
 provide a fused nearest2 implicit-convolution baseline that never stores the
 expanded image. Charge savings relative to such fusion, not only an explicit
