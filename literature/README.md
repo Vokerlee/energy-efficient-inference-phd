@@ -358,3 +358,4 @@ or access date and a distinct documentation-reading status.
 | [`liu2025cachequant`](papers/2025-liu-cachequant.md) | 04, 11, 12, 13 | Joint caching/quantization error optimization precedes a new controller. |
 | [`ding2025quantcache`](papers/2025-ding-quantization-meets-cache.md) | 04, 11, 13 | Cache/quantization variance compensation already has calibrated baselines. |
 | [`zhang2025qbasicvsr`](papers/2025-zhang-qbasicvsr.md) | 04, 06, 13 | Temporal bit adaptation mixes runtime decisions and calibrated layer factors. |
+| [`sun2021dynamicvideoquant`](papers/2021-sun-dynamic-video-quantization.md) | 04, 12, 13 | Frame-dependent precision selection has trained-policy baselines. |
