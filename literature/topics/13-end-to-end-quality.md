@@ -325,3 +325,7 @@ an input-by-input guarantee that actual errors decrease.
 Keep its local Hessian-proxy guarantees separate from exact full-model
 quality and live activation precision selection.
 
+
+## Reference backend versus accuracy
+
+Reviewed **2026-12-01**. The [Reactor decoder report](../papers/2026-reactor-wan-decoder.md) compares alternate accumulation paths against both the original and FP32. Larger disagreement with the original need not mean larger mathematical error.
