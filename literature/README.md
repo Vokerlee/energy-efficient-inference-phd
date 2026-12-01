@@ -354,3 +354,4 @@ or access date and a distinct documentation-reading status.
 | [`zhao2026quantwm`](papers/2026-zhao-quantwm.md) | 05, 13 | QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video World Models; reading scope in review,2026-12-01 |
 | [`lucas2026trq`](papers/2026-lucas-temporal-rotations.md) | 04, 08, 12 | Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers; reading scope in review,2026-12-01 |
 | [`tuncer2026quantizedkeys`](papers/2026-tuncer-quantized-keys-bias.md) | 04, 13 | Analytic runtime correction of quantized-key softmax bias; noise assumptions and hardware reduction costs. |
+| [`sheikh2024chipletquantization`](papers/2024-sheikh-chiplet-adaptable-quantization.md) | 04, 06, 08, 15 | Producer-side previous-statistic quantization is existing hardware disclosure. |
