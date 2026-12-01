@@ -366,3 +366,10 @@ already describe INT4 weights and INT6 inputs for INT8 F2 Winograd on mobile
 GPUs. A narrower source range alone is not a new algorithm. The available
 institutional abstract does not determine its range-observation policy or
 support any claim about exact causal-video switching.
+
+## Adaptive formats and prepared layer decisions
+
+Reviewed **2026-12-01**. [DyBit, Section III](../papers/2023-zhou-dybit.md)
+separates value-dependent encoding and runtime configurable hardware from
+searched/QAT layer bitwidths. Distinguish those three meanings of dynamic;
+its array-boundary codecs and resource reuse are relevant hardware baselines.
