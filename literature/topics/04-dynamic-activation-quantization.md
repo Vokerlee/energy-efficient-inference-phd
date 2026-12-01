@@ -414,3 +414,7 @@ Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization wi
 ## Video KV-cache quantization comparator
 
 Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation via 2-Bit KV-Cache Quantization](../papers/2026-xi-quant-videogen.md): Quant VideoGen is indexed with abstract-only reading scope.
+
+## Online rotations with prepared layout
+
+Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ fits angles online but selects tree layouts using calibration.
