@@ -373,3 +373,11 @@ Reviewed **2026-12-01**. [DyBit, Section III](../papers/2023-zhou-dybit.md)
 separates value-dependent encoding and runtime configurable hardware from
 searched/QAT layer bitwidths. Distinguish those three meanings of dynamic;
 its array-boundary codecs and resource reuse are relevant hardware baselines.
+
+## Integer-only dynamic precision transitions
+
+Reviewed **2026-12-01**. [DQT, Sections 4–5](../papers/2026-shalby-dqt.md)
+already combines cheap nested-integer shifts with learned per-input layer
+width decisions. Training/prepared scales and its rounding contract are
+separate from untrained live source-range selection. A dequantization-free
+transition alone is not a new inference algorithm.

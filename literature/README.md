@@ -321,3 +321,4 @@ or access date and a distinct documentation-reading status.
 | [`hacohen2024ltxvideo`](papers/2024-hacohen-ltx-video.md) | 01, 03, 13, 15 |3D denoising decoder, first-frame handling and timestep-conditioned video reconstruction. |
 | [`wanteam2025video`](papers/2025-wan-team-video.md) | 03, 11, 15 | Causal VAE feature caches and chunk-boundary constraints; Wan2.1/version scope explicit. |
 | [`zhou2023dybit`](papers/2023-zhou-dybit.md) | 02, 04, 08, 12, 15 | Adaptive numeric encoding and configurable systolic modes, distinguished from searched/QAT layer precision. |
+| [`shalby2026dqt`](papers/2026-shalby-dqt.md) | 04, 08, 12 | Nested integer precision changes and a trained input-dependent layer controller. |
