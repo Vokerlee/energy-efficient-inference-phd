@@ -170,3 +170,11 @@ an inverse transform across a reduction. Reviewed **2026-11-24**.
 [Winograd tile fusion](../papers/2021-ji-winograd-tile-fusion.md) supplies an
 additional selection comparator at explicitly limited reading scope. Reviewed
 **2026-11-24**; do not infer exact live-buffer behavior from its abstract.
+
+## Streaming video architecture as an alternative
+
+Reviewed **2026-12-01**. [LiveVAE](../papers/2026-an-livevae.md) replaces
+convolutions through distillation, then combines bounded causal-window caches,
+fusion, static-region compilation and selective FFN FP8 QAT. This is a
+training-dependent alternative, not a measured energy baseline for unchanged
+integer convolutions. Keep encoder and decoder scope explicit.
