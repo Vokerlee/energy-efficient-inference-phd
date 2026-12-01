@@ -33,3 +33,13 @@ Group-wise scaling already exists. Distinguish calibration, runtime scale genera
 A physical reduction spanning several independently scaled vectors needs
 scaled partial sums or prior scale reconciliation. The result cannot be
 transferred to a single-scale wider dot product without that cost.
+
+## Scale-format refresh, 2026-12-01
+
+Re-read equations7a–7d, Tables5–7 and the PPU description in Section5.
+The single-level scale is maximum magnitude divided by the integer limit;
+it is not restricted to powers of two. FP16/FP32 scale controls are explicit,
+and the PPU uses maximum reduction, reciprocal and shifting. Consequently,
+POT-only errors in our prototypes do not establish that the same integer
+width is intrinsically inadequate. Charge richer scale metadata and logic,
+then compare it as established prior art rather than a new quantization idea.
