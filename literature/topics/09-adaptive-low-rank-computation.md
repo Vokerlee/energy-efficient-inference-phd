@@ -128,3 +128,7 @@ controller or free extra matrix products on another architecture.
 ## Temporal correction with projected history
 
 Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoencoders](../papers/2026-gu-lightvae.md): LightVAE already combines temporal low-rank correction and projected-history caching.
+
+## Online low-rank feature-cache compression
+
+Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache requires online factorization and reconstruction products.
