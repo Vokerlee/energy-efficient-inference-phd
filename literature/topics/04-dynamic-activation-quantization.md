@@ -427,3 +427,5 @@ assumption; grouped reductions and score updates need hardware accounting.
 It does not directly correct ordinary convolution outputs.
 
 Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-01**. [CacheQuant: Comprehensively Accelerated Diffusion Models](../papers/2025-liu-cachequant.md): Joint caching/quantization error optimization precedes a new controller. Reading scope and limits are stated in the canonical review.

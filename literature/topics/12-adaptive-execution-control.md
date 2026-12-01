@@ -310,3 +310,5 @@ Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization wi
 ## Online adaptation versus offline preparation
 
 Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ explicitly separates fitted angles and calibrated tree layout.
+
+Reviewed **2026-12-01**. [CacheQuant: Comprehensively Accelerated Diffusion Models](../papers/2025-liu-cachequant.md): Joint caching/quantization error optimization precedes a new controller. Reading scope and limits are stated in the canonical review.
