@@ -124,3 +124,7 @@ weight-stationary array. Its evaluated clipping thresholds use profiled data.
 A new live short-window rule must differ in its selection, representation or
 execution mechanism; substituting deterministic padding for ReLU zeros alone
 is insufficient evidence of a new approach.
+
+## Receiver-sensitive video cache errors
+
+Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video World Models](../papers/2026-zhao-quantwm.md): QuantWM is a relevant abstract-only sensitivity/compensation comparator.
