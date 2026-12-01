@@ -287,3 +287,5 @@ neither an extra bit nor truncation-based rounding alone establishes novelty.
 ## Structured transforms and format contracts
 
 Reviewed **2026-12-01**. [Online Temporal Rotations for 2 Bit KV-Cache Quantization in Video Diffusion Transformers](../papers/2026-lucas-temporal-rotations.md): TRQ avoids a dense transform; forward/inverse costs still matter.
+
+Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
