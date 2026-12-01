@@ -325,3 +325,8 @@ validate channel and spatial concurrency against the actual feeder mapping.
 stride/decomposition counts with consistency limitations. A matching
 multiplication count is not evidence that two kernels solve the same problem.
 
+
+
+## Exact residue-domain integer filtering
+
+[Liu and Mattina 2020](../papers/2020-liu-residue-winograd.md) is a strong baseline for large-tile integer Winograd without transform clipping. Multiple residue products and a sufficient signed reconstruction range are required; include modular conversion, additional weight planes, buffering and reconstruction rather than counting only the smaller transform grid.
