@@ -357,3 +357,4 @@ or access date and a distinct documentation-reading status.
 | [`sheikh2024chipletquantization`](papers/2024-sheikh-chiplet-adaptable-quantization.md) | 04, 06, 08, 15 | Producer-side previous-statistic quantization is existing hardware disclosure. |
 | [`liu2025cachequant`](papers/2025-liu-cachequant.md) | 04, 11, 12, 13 | Joint caching/quantization error optimization precedes a new controller. |
 | [`ding2025quantcache`](papers/2025-ding-quantization-meets-cache.md) | 04, 11, 13 | Cache/quantization variance compensation already has calibrated baselines. |
+| [`zhang2025qbasicvsr`](papers/2025-zhang-qbasicvsr.md) | 04, 06, 13 | Temporal bit adaptation mixes runtime decisions and calibrated layer factors. |
