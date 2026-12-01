@@ -170,3 +170,9 @@ explicitly bounds extra transform bits and jointly selects quantized Winograd
 with trained precision/outlier handling. Its secure-inference bit-serial
 protocol differs from fixed integer arrays. Transfer the need to charge bit
 extensions; do not transfer communication gains into SRAM/energy claims.
+## Precision growth and approximate hardware arithmetic
+
+[Yan et al.2025](../papers/2025-yan-winograd-hardware.md) is another
+quantized Winograd hardware comparator. Only its abstract was accessible;
+runtime activation policies and whole-chip energy remain unverified.
+
