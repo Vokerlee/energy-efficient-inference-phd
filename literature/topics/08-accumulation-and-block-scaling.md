@@ -278,3 +278,8 @@ already encode rounding information with an appended bit. Its RN tie rule is
 not IEEE ties-to-even. For a compressed intermediate or source representation,
 specify which later roundings remain valid and compare matched semantics;
 neither an extra bit nor truncation-based rounding alone establishes novelty.
+
+
+## Exact residue-domain integer filtering
+
+[Liu and Mattina 2020](../papers/2020-liu-residue-winograd.md) is a strong baseline for large-tile integer Winograd without transform clipping. Multiple residue products and a sufficient signed reconstruction range are required; include modular conversion, additional weight planes, buffering and reconstruction rather than counting only the smaller transform grid.
