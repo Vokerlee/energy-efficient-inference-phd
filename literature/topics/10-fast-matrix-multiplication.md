@@ -191,3 +191,12 @@ Their overlapping partial-output construction differs from valid filtering
 on independent output tiles. Compare the same completed output region,
 intermediate widths and output-accumulation traffic; neither scalar product
 counts nor FPGA LUT savings determine matrix-array energy.
+
+## Existing Winograd–Strassen combination
+
+[Zhao et al.](../papers/2018-zhao-strassen-winograd.md), reviewed2026-12-01,
+already combine Winograd and Strassen with transform reuse. A runtime
+integer proposal needs a more specific contribution than combining known
+fast identities. Match legal intermediate precision, fixed physical K/N,
+source scans, prepared weight traffic and output updates; the paper's CPU
+layer timings are not chip timing or whole-network quality evidence.
