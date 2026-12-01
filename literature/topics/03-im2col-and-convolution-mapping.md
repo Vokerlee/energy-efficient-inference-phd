@@ -168,6 +168,11 @@ compressibility or profitable sparse execution.
 
 ## Microscaling reuse and short-vector boundaries
 
+Supplement reviewed **2026-12-01**. [Sassie et al.](../papers/2026-sassie-vulkan-denoising.md)
+provide a fused nearest2 implicit-convolution baseline that never stores the
+expanded image. Charge savings relative to such fusion, not only an explicit
+upsampling allocation. Their GPU latency does not quantify our target energy.
+
 Supplement reviewed **2026-11-23**. [MicroQonv](../papers/2026-facq-microqonv.md)
 already quantizes before modified lowering. Its square-block formulation also
 makes the scale-application direction part of the compute contract. Compare
