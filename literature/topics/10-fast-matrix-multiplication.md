@@ -162,3 +162,11 @@ structural-sparsity comparator at abstract/indexed-excerpt scope. Distinguish
 zero insertion from repeated nearest-neighbor values, and prepared transforms
 from actual current-input decisions; broad scope does not settle every such
 case. Neither unavailable code nor an unread full method establishes novelty.
+
+## Transform headroom under another cost model
+
+Reviewed **2026-12-01**. [UFO](../papers/2026-zeng-ufo.md), Sections IV-A/V,
+explicitly bounds extra transform bits and jointly selects quantized Winograd
+with trained precision/outlier handling. Its secure-inference bit-serial
+protocol differs from fixed integer arrays. Transfer the need to charge bit
+extensions; do not transfer communication gains into SRAM/energy claims.
