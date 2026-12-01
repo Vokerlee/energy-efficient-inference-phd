@@ -323,3 +323,4 @@ or access date and a distinct documentation-reading status.
 | [`zhou2023dybit`](papers/2023-zhou-dybit.md) | 02, 04, 08, 12, 15 | Adaptive numeric encoding and configurable systolic modes, distinguished from searched/QAT layer precision. |
 | [`shalby2026dqt`](papers/2026-shalby-dqt.md) | 04, 08, 12 | Nested integer precision changes and a trained input-dependent layer controller. |
 | [`kornerup2012rn`](papers/2012-kornerup-rn-representation.md) | 04, 08 | Appended rounding information is established arithmetic prior art; its tie semantics differ from IEEE ties-to-even. |
+| [`huang2025doublerounding`](papers/2025-huang-double-rounding.md) | 04, 08, 12, 13 | Trained integer bit switching and double rounding, separated from arbitrary-activation bitwise equivalence. |
