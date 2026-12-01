@@ -349,3 +349,4 @@ or access date and a distinct documentation-reading status.
 | [`vllm2026wanvaefastpath`](papers/2026-vllm-wan-vae-fastpath.md) | 11, 14 | vLLM-Omni: Wan VAE encoder and decoder fast paths; focused author-source reading,2026-12-01 |
 | [`gu2026lightvae`](papers/2026-gu-lightvae.md) | 09, 11, 13 | LightVAE: Towards Compact and Efficient Video Autoencoders; reading scope in review,2026-12-01 |
 | [`yao2026lrqcache`](papers/2026-yao-lrq-cache.md) | 09, 11, 13 | LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization; reading scope in review,2026-12-01 |
+| [`wu2025quantcache`](papers/2025-wu-quantcache.md) | 04, 11, 12 | QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation; reading scope in review,2026-12-01 |

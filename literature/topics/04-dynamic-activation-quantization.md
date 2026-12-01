@@ -406,3 +406,7 @@ legality from these prepared QAT scales; narrowing inputs alone is not new.
 ## Exact residue-domain integer filtering
 
 [Liu and Mattina 2020](../papers/2020-liu-residue-winograd.md) is a strong baseline for large-tile integer Winograd without transform clipping. Multiple residue products and a sufficient signed reconstruction range are required; include modular conversion, additional weight planes, buffering and reconstruction rather than counting only the smaller transform grid.
+
+## Joint runtime quantization and caching
+
+Reviewed **2026-12-01**. [QuantCache: Adaptive Importance-Guided Quantization with Hierarchical Latent and Layer Caching for Video Generation](../papers/2025-wu-quantcache.md): QuantCache is an existing content-dependent activation-bit allocation baseline.
