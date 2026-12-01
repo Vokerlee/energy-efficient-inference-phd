@@ -161,3 +161,5 @@ for adaptive noise-shaping claims; its full method remains a reading dependency.
 Prepared weight correction and causal live activation feedback are distinct.
 
 Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization for Video Super-Resolution](../papers/2025-zhang-qbasicvsr.md): Temporal bit adaptation mixes runtime decisions and calibrated layer factors. Reading scope and limits are stated in the canonical review.
