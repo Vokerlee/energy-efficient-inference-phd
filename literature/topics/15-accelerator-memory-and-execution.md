@@ -202,3 +202,5 @@ on-chip memory hierarchy.
 ## Cache allocation versus alias retention
 
 Reviewed **2026-12-01**. A [pinned streaming VAE source](../papers/2026-nvidia-cosmos-wan-cache.md) distinguishes independent small cache allocations from views retaining larger backing storage. Account for both lifetime and format when estimating memory.
+
+Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.

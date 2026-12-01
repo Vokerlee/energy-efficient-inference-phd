@@ -425,3 +425,5 @@ and query squared norms. This is an existing receiving-operation-aware
 alternative to minimizing tensor MSE. Uniform independent noise is an
 assumption; grouped reductions and score updates need hardware accounting.
 It does not directly correct ordinary convolution outputs.
+
+Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.

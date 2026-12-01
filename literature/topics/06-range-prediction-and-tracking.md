@@ -159,3 +159,5 @@ Supplement reviewed **2026-11-23**: the English abstract of
 training-data-dependent weight error redistribution. This adds a comparator
 for adaptive noise-shaping claims; its full method remains a reading dependency.
 Prepared weight correction and causal live activation feedback are distinct.
+
+Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
