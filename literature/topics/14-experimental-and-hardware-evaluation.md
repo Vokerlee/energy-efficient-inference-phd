@@ -347,3 +347,5 @@ separated from data sparsity when evaluating compressed activation sources.
 ## Bitwise contract and fusion probes
 
 Reviewed **2026-12-01**. The [vLLM-Omni guide](../papers/2026-vllm-wan-vae-fastpath.md) distinguishes lossless and changed-accumulation paths and validates SiLU fusion on the active toolkit. Preserve explicit layout, chunking and rounding references.
+
+Reviewed **2026-12-01**. [Sketching the Error, Not the Product: Post Hoc Fault Recovery for Half Precision GPU Matrix Multiplication](../papers/2026-napolean-fp-sketch.md): projected numerical observers require explicit noise assumptions and complete runtime cost accounting.
