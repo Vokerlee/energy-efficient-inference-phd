@@ -381,3 +381,8 @@ already combines cheap nested-integer shifts with learned per-input layer
 width decisions. Training/prepared scales and its rounding contract are
 separate from untrained live source-range selection. A dequantization-free
 transition alone is not a new inference algorithm.
+
+[Nearly Lossless Adaptive Bit Switching](../papers/2025-huang-double-rounding.md),
+Section 3, also stores integer representations for later precision changes.
+Its joint-QAT outcome should be compared separately from a bitwise
+raw-activation rounding contract or a live hardware range controller.
