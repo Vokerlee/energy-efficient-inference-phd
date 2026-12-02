@@ -369,3 +369,4 @@ or access date and a distinct documentation-reading status.
 | [`peltekis2023reordering`](papers/2023-peltekis-encoding-reordering.md) | 01, 02, 12, 15 | Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. |
 | [`shi2018sparsesystolicwinograd`](papers/2018-shi-sparse-small-systolic-winograd.md) | 02, 03, 07, 15 | Sparse Winograd, recursive memory layout and small-array co-design; fixed-model FPGA scope. |
 | [`shih2026maskpe`](papers/2026-shih-maskpe.md) | 02, 07, 12, 15 | Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. |
+| [`liu2026aemac`](papers/2026-liu-aemac.md) | 04, 06, 08, 12, 13 | Hardware magnitude dispatch and fixed bias injection; scales/thresholds prepared offline, mixture assumptions explicit. |
