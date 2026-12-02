@@ -367,3 +367,4 @@ or access date and a distinct documentation-reading status.
 | [`lam2020precisionbatching`](papers/2020-lam-precision-batching.md) | 04, 08, 12, 14 | Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller. |
 | [`pan2026quantizedwinogradpatent`](papers/2026-pan-quantized-winograd-patent.md) | 03, 04, 12, 15 | Learned transform scales, live min/max activation quantization and explicit integer-SIMD shape selection. |
 | [`peltekis2023reordering`](papers/2023-peltekis-encoding-reordering.md) | 01, 02, 12, 15 | Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. |
+| [`shi2018sparsesystolicwinograd`](papers/2018-shi-sparse-small-systolic-winograd.md) | 02, 03, 07, 15 | Sparse Winograd, recursive memory layout and small-array co-design; fixed-model FPGA scope. |
