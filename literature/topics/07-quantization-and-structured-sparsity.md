@@ -295,3 +295,8 @@ Screened **2026-12-01**, publisher abstract only.
 Winograd weight sparsity, layer mixed precision and FPGA execution. Generic
 combination is existing work. Transient source-dependent transform zeros or
 range exceptions require a more specific comparison and full-text follow-up.
+
+
+## Sparse Winograd Convolutional neural networks on small-scale systolic arrays — 2026-12-02
+
+[Canonical review](../papers/2018-shi-sparse-small-systolic-winograd.md). Sparse Winograd, recursive memory layout and small-array co-design; fixed-model FPGA scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
