@@ -371,3 +371,4 @@ or access date and a distinct documentation-reading status.
 | [`shih2026maskpe`](papers/2026-shih-maskpe.md) | 02, 07, 12, 15 | Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. |
 | [`liu2026aemac`](papers/2026-liu-aemac.md) | 04, 06, 08, 12, 13 | Hardware magnitude dispatch and fixed bias injection; scales/thresholds prepared offline, mixture assumptions explicit. |
 | [`fernandezmarques2020winas`](papers/2020-fernandez-marques-winas.md) | 03, 04, 12, 14 | Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. |
+| [`lopes2019bootstrapmatmul`](papers/2019-lopes-bootstrap-matrix-error.md) | 12, 13, 14 | Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. |

@@ -360,3 +360,8 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 ## Searching for Winograd-aware Quantized Networks — 2026-12-02
 
 [Canonical review](../papers/2020-fernandez-marques-winas.md). Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+
+## A Bootstrap Method for Error Estimation in Randomized Matrix Multiplication — 2026-12-02
+
+[Canonical review](../papers/2019-lopes-bootstrap-matrix-error.md). Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. Keep original preparation, error source and cost scope explicit before transferring conclusions.
