@@ -355,3 +355,8 @@ Reviewed **2026-12-01**. [On the Robustness of Sparse Randomized Sketching to FP
 Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mixed-accumulation.md): Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist.
 
 Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision-batching.md): Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller.
+
+
+## Searching for Winograd-aware Quantized Networks — 2026-12-02
+
+[Canonical review](../papers/2020-fernandez-marques-winas.md). Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. Keep original preparation, error source and cost scope explicit before transferring conclusions.
