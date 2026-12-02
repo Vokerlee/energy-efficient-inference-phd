@@ -237,3 +237,13 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
 
 - [`mcquillan2022bufferaddress`](../papers/2022-mcquillan-convolution-buffer-addressing.md): Kernel-dependent bank rotation, packed-word formats and layer control are existing disclosure.
+
+
+## Current FP8 comparison baseline — 2026-12-03
+
+[NVIDIA current/blockwise/MXFP8 recipes](../papers/2026-nvidia-current-block-fp8.md)
+provide live maximum-based FP8 encoding with tensor,128-value and32-value
+scales. Compare these established formats before attributing eight-bit traffic
+reduction to a new integer selector. Scale grouping, physical dot-product width,
+metadata and partial-rescaling costs must be distinguished. The canonical review
+records reading scope and architecture-specific limitations.

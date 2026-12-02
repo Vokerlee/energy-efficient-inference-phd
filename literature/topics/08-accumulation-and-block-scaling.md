@@ -320,3 +320,13 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 ## Calibrated scaling and live approximate-MAC modes — 2026-12-02
 
 [AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.
+
+
+## Current FP8 comparison baseline — 2026-12-03
+
+[NVIDIA current/blockwise/MXFP8 recipes](../papers/2026-nvidia-current-block-fp8.md)
+provide live maximum-based FP8 encoding with tensor,128-value and32-value
+scales. Compare these established formats before attributing eight-bit traffic
+reduction to a new integer selector. Scale grouping, physical dot-product width,
+metadata and partial-rescaling costs must be distinguished. The canonical review
+records reading scope and architecture-specific limitations.
