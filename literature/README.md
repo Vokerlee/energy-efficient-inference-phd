@@ -395,3 +395,4 @@ or access date and a distinct documentation-reading status.
 | [`lohar2023soundfixedpoint`](papers/2023-lohar-sound-fixed-point.md) | 04, 08, 13, 14 | Offline MILP and interval ranges produce error-bounded fixed-point networks; target arithmetic is part of the proof. |
 | [`yang2026deformablenoise`](papers/2026-yang-deformable-noise-scheduler.md) | 04, 12, 13 | Calibrated noise correction and timestep remapping; distribution preservation is different from trajectory identity. |
 | [`wang2022niti`](papers/2022-wang-niti.md) | 04, 08, 15 | Integer training uses dynamic shifts and input-bit pseudo-stochastic rounding; changing-input histograms do not prove conditional independence. |
+| [`morisaki2026aetherfloat`](papers/2026-morisaki-aetherfloat.md) | 02, 04, 08, 14 | Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation. |
