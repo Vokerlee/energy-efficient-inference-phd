@@ -248,9 +248,8 @@ Compare the same formats, area/resources, precision, buffers and workload
 before selecting direct/implicit lowering or transform hardware.
 ## Decomposed arithmetic with fast convolution
 
-[WRA-MF](../papers/2023-xiang-wra-mf.md) is an abstract-only comparator for
-moving work from multipliers to shared addition logic. Its FPGA resource
-tradeoff requires separate validation for a fixed INT8 matrix interface.
+[WRA-MF](../papers/2023-xiang-wra-mf.md), full-text refreshed 2026-12-02:
+price additions, wider coefficients and transform hardware alongside DSP savings.
 
 
 
