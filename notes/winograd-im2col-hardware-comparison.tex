@@ -1,0 +1,145 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\title{Winograd and im2col: a hardware comparison contract}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Established convolution mappings and derived
+operation/interface counts under explicit assumptions. No universal algorithm
+ranking or new convolution algorithm is claimed.
+
+\section{Common convolution and output region}
+Consider a dense two-dimensional convolution with unit stride, an $r\times r$
+kernel, $C$ input channels and $O$ output channels. All are positive integers.
+Compare $T\geq1$ complete non-overlapping output tiles, each of size
+$m\times m$, where $m\geq1$. Bias is omitted from both paths. Boundary,
+dilation, grouping, layout and tail work must be added when present.
+
+Direct convolution can be expressed using a lowered activation matrix
+$A\in\mathbb R^{Tm^2\times Cr^2}$ and a filter matrix
+$W\in\mathbb R^{Cr^2\times O}$. The product $AW$ produces the same output
+region and contains
+\begin{equation}
+ P_{\mathrm d}=Tm^2Cr^2O
+\end{equation}
+scalar multiplications contributing to output reductions. Materializing $A$ is one implementation;
+implicit im2col generates its entries without storing the entire expanded
+matrix. Address generation and overlap reuse still have costs~\cite{zhou2021implicitconv}.
+
+For Winograd $F(m\times m,r\times r)$, set $\alpha=m+r-1$. There are
+$\alpha^2$ transformed coordinates. At each coordinate
+$p\in\{1,\ldots,\alpha^2\}$, an activation
+matrix $V_p\in\mathbb R^{T\times C}$ multiplies a transformed filter matrix
+$U_p\in\mathbb R^{C\times O}$. Inverse transforms recover the same $Tm^2O$
+outputs. The corresponding product count is~\cite{lavin2016fastconv}
+\begin{equation}
+ P_{\mathrm w}=T\alpha^2CO,\qquad
+ P_{\mathrm d}/P_{\mathrm w}=m^2r^2/\alpha^2.
+\end{equation}
+For $r=3$, this ratio is $36/16$ for $m=2$ and $144/36$ for $m=4$.
+It excludes input/filter/output transforms, precision changes and movement.
+
+\section{Physical reduction blocks and output panels}
+Let a selected matrix interface reduce at most $K\geq1$ scalar inputs and
+produce at most $N\geq1$ output columns per primitive. The input type determines
+the legal $K$; it must not be inferred for an unsupported format. Under dense
+flattened direct lowering and dense Winograd coordinates, nominal primitive
+partial-vector counts are
+\begin{align}
+ V_{\mathrm d}&=Tm^2\left\lceil Cr^2/K\right\rceil
+                         \left\lceil O/N\right\rceil,\\
+ V_{\mathrm w}&=T\alpha^2\left\lceil C/K\right\rceil
+                         \left\lceil O/N\right\rceil.
+\end{align}
+Each counted vector is one row's reduction block and output-column panel.
+These formulas include channel/reduction tails but assume one consistent
+scale/arithmetic contract per primitive. They do not model issue cycles,
+pipelining or the scalar instruction implementation of transforms.
+If the two paths use different input types, substitute each path's legal
+reduction width and account for its conversions separately.
+
+Few channels can leave a transformed primitive underfilled. Conversely,
+direct lowering can pack contributions from several spatial taps; a short
+spatial kernel does not require that most physical lanes remain empty.
+Specialized im2col routing must be compared with the best legal packed
+implicit baseline, including its workspace and bank access costs.
+
+For example, set $T=1$, $C=1$, $O=N$ and $K\geq r^2$ in these mappings.
+Then $V_{\mathrm d}=m^2$ and $V_{\mathrm w}=\alpha^2$. For $m=2$, $r=3$,
+direct lowering issues four partial vectors and Winograd issues sixteen,
+despite their 36-versus-16 scalar multiplication counts. This is a consequence
+of the stated plane-wise mapping, not a lower bound against all possible
+specialized packings. It illustrates why an arithmetic advantage can disappear
+on a wide physical primitive.
+
+\section{Data movement can reverse the arithmetic ranking}
+Transformed dense filter storage has $\alpha^2CO$ coefficients, compared
+with $r^2CO$ direct coefficients before padding and metadata. Thus the raw
+coefficient expansion factor is $\alpha^2/r^2$. Filters can be prepared from
+fixed weights, but their storage, loading and switching are runtime costs.
+
+For one isolated output tile, both paths require an $\alpha\times\alpha$
+source footprint per input channel. Overlap between adjacent tiles or
+windows introduces reuse opportunities. Compare line/window caches and
+producer fanout on both paths. An implicit baseline already avoids writing
+the entire im2col matrix. Extra transformed coordinates do not create new
+independent source information or additional SRAM ports.
+
+Plane-major scheduling can reuse one $U_p$ across many source rows, while
+tile-major scheduling simplifies local inverse assembly. The schedules
+trade filter residency against transformed-source and inverse-state lifetimes.
+State whether reduction partials remain near the multiplier or are emitted to
+memory; fewer products do not imply proportionally fewer result-memory writes.
+
+\section{Quantization changes the algorithm contract}
+Let $x$ be a vector of source values, $L$ an input-transform matrix and $Q$
+a specified quantizer. Generally,
+\begin{equation}
+ Q(Lx)\ne LQ(x).
+\end{equation}
+For example, with $L=[1\ \ 1]$, $x=(0.4,0.4)^T$ and unit-step nearest
+rounding, the two sides are $1$ and $0$. This constructed example concerns
+rounding placement, not how often a model exhibits a particular error.
+
+Quantizing unique producer values before overlapping windows can share
+observations and stored codes. Different source scales then need reconciliation
+before a common transform or dot product. Quantizing after transformation
+exposes a different range and error geometry. Integer transforms require
+explicit intermediate headroom; intermediate widening, shifts and inverse
+scaling must be accounted for. A low-bit retained source expanded into an
+eight-bit operand does not automatically enable a lower-bit multiplier.
+
+Larger Winograd tiles can reduce nominal products while worsening numerical
+conditioning. Compare actual complete outputs at matched quality, including
+fixed stronger algorithms and a symmetric treatment of zero groups. The
+\href{fair-optimization-comparisons.pdf}{comparison-principles note} states
+the general quality, resource and cost contract.
+
+\section{What would establish an advantage?}
+A candidate needs a legal precision/scale representation, bank-feasible
+source schedule, bounded buffers, priced filter setup and inverse work, and
+complete-model quality. Winograd can be appropriate when those costs are
+amortized; implicit direct computation can be preferable for other shapes or
+numerical requirements. A selectable interface is useful, but a mode bit alone
+does not establish the value or novelty of its selection algorithm.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{2}
+\bibitem{lavin2016fastconv} A. Lavin and S. Gray.
+\emph{Fast Algorithms for Convolutional Neural Networks}.
+CVPR, 2016, Sections 3--5.
+\url{https://arxiv.org/abs/1509.09308v2}.
+\bibitem{zhou2021implicitconv} Y. Zhou et al.
+\emph{Characterizing and Demystifying the Implicit Convolution Algorithm on
+Commercial Matrix-Multiplication Accelerators}.
+2021, Sections III--IV.
+\url{https://arxiv.org/abs/2110.03901v1}.
+\end{thebibliography}
+\endgroup
+\end{document}
