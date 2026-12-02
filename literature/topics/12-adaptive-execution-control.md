@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [AutoEMatic](../papers/2026-ramachandran-autoematic.md).
+
 ## Runtime configuration versus live-value selection
 
 Supplement reviewed **2026-11-23**. [DBFS](../papers/2024-yu-dbfs.md) adapts

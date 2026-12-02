@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [AutoEMatic](../papers/2026-ramachandran-autoematic.md).
+
 Reviewed: **2026-11-08**. Six new full-text focused notes and two explicitly
 pending full-text records; shared diffusion and energy sources are reused.
 
