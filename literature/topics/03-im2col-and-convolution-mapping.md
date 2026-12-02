@@ -358,3 +358,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [`mcquillan2022bufferaddress`](../papers/2022-mcquillan-convolution-buffer-addressing.md): Kernel-dependent bank rotation, packed-word formats and layer control are existing disclosure.
 
 - [`shen2026wavefront`](../papers/2026-shen-wavefront-datapath.md): Bank/byte addressing, padding validity and locally reconstructed overlap streams; RTL/FPGA scope.
+
+- [`gui2026airwino`](../papers/2026-gui-airwino.md): Indexed primary excerpts describe 2D/3D ARMv8 Winograd; full method and target-hardware transfer remain unreviewed.
