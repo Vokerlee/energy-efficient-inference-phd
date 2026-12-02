@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\title{Generative inference: workload scope and optimization relevance}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Grouped architectural observations from pinned model
+implementations and dated operation profiles. MAC fractions are neither measured
+energy fractions nor a proof that a workload is compute-bound.
+
+\section{The request, not the component name, sets the denominator}
+A text-conditioned latent generator can include prompt encoding, repeated
+latent denoising and one final decode. Let $M_{\mathrm{text}}$ and
+$M_{\mathrm{dec}}$ count mathematical matrix/convolution MACs in prompt
+encoding and decoding. Let $S\geq1$ be the number of denoiser invocations and
+$M_{\mathrm{den},t}$ the corresponding count at invocation
+$t\in\{1,\ldots,S\}$. Then the chosen request denominator is
+\begin{equation}
+ M_{\mathrm{req}}=M_{\mathrm{text}}+
+       \sum_{t=1}^{S}M_{\mathrm{den},t}+M_{\mathrm{dec}},\qquad
+ f_{\mathrm{dec}}^{\mathrm{MAC}}=M_{\mathrm{dec}}/M_{\mathrm{req}}.
+\end{equation}
+The ratio assumes $M_{\mathrm{req}}>0$. A MAC means one scalar multiply with
+its contribution to a sum. These counts omit non-matmul arithmetic, memory
+actions and control. Guidance batching, sequence length, resolution and masks
+belong to each recorded invocation. Cached prompts change the request scope.
+
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}r}
+\toprule
+Pinned pipeline & Profiled complete request & Decoder MAC share\\
+\midrule
+SANA-Sprint 0.6B &300 prompt tokens, two denoiser calls, 1024$\times$1024 image
+ &70.6490\%\\
+LTX-Video 0.9.7-dev &128 positive/negative prompt tokens, 50 denoiser calls,
+ guidance batch 2, 161 frames at 512$\times$704 &0.346181\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+These values come from separate configuration-only profiles with independent
+dispatch/formula checks~\cite{sanaprofile,ltxprofile}. They describe the stated
+checkpoints and request settings, not all image or video generators. The native
+numerical captures have their own, sometimes smaller, geometries and must not
+be substituted silently for these profiles.
+
+A decoder optimization therefore has very different whole-request relevance
+in these examples. An arbitrary reduction of denoising steps is not a valid
+quality-preserving workload change: use the checkpoint's supported inference
+regime. The complete cost argument also needs memory and energy evidence,
+as explained in \href{fair-optimization-comparisons.pdf}{the comparison note}.
+
+\section{Convolution-heavy and matrix-heavy regions coexist}
+The SANA decoder's spatial convolutions account for most of its profiled MACs,
+whereas its denoiser is dominated by dense channel mixing and attention-related
+products~\cite{sanaprofile}. Thus ``a transformer-based generator'' does not
+mean that every important component is a transformer.
+
+Conversely, an almost entirely convolutional decoder can be a small fraction
+of a complete many-step generator. The LTX profile identifies a gated
+last-projection subset, with 48 FFN output projections and 48 self-attention
+output projections per denoiser invocation. It accounts for 28.134\% of the
+default request's matrix/convolution MACs~\cite{ltxprofile}. This is a geometric
+scope result, not a measured acceptance rate for low precision or an energy
+improvement. Cross-attention outputs are not included in that subset.
+
+The LTX FFN output has reduction dimension $16\,384$ and output width $4096$;
+the self-attention output has reduction dimension $4096$ and output width $4096$.
+These dimensions describe logical operations. Physical multipliers still
+require bounded reduction blocks, output panels and a memory-feasible schedule.
+
+\section{Temporal structure changes legal transformations and retained state}
+The pinned Wan 2.2 TI2V decoder uses causal, chunked execution and retained
+convolution inputs; the pinned LTX decoder's captured convolution path is
+noncausal~\cite{wanprofile,ltxprofile}. Temporal transform pairs must respect
+the actual operator's available frames, padding and chunk/cache boundaries.
+Do not treat each boundary as an ordinary interior window or infer one decoder's
+schedule from another model's similar Conv3d shapes.
+
+A causal convolutional stack with bounded temporal kernels is not automatically
+an indefinitely recurrent dynamical system. On an unrolled time/layer graph,
+trace the actual dependency paths, including resampling and any attention.
+Cache error can propagate along those paths. A stateful precision controller,
+for example one using historical smoothed statistics, introduces another
+dependency whose lifetime can differ from the neural receptive field.
+This is a structural distinction, not a guarantee of harmless error.
+
+\section{Stored precision belongs to all consumers}
+An activation can feed several matrix operations and vector operations such
+as normalization, residual addition or nonlinear activation. Quantizing a
+shared stored value changes the inputs to every affected consumer. Different
+fanout views can require duplicated encodings, scales or conversions.
+Count these representations and their lifetimes rather than attributing all
+benefit to the next matrix multiplier.
+
+The range statistics needed by a consumer may be shared with a producer, but
+availability and precision of those statistics must be checked in the installed
+implementation. A complete current-frame maximum is unavailable when its first
+cell is produced unless the implementation buffers, revisits or predicts.
+
+\section{Rules for extending the knowledge base}
+Group related observations by architecture or mechanism. For each numerical
+claim record checkpoint revision, software, input shape, execution mode,
+denominator, evidence type and limits. Retain per-model details in the linked
+model cards. A shared observation across two configurations motivates a
+generalization test; it does not establish a universal neural-network property.
+Numerical fidelity, generated-content quality and target energy remain separate
+evaluation questions. Closely matched trajectories help diagnose arithmetic;
+diverse prompts, seeds and temporal content are required for broader quality.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{3}
+\bibitem{sanaprofile} Tensor inference experiments.
+\emph{SANA-Sprint 0.6B}: Complete cold-prompt request.
+Checkpoint revision \texttt{aa76e7f4f4928f378716b6716a2130fba3caf5b1}.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/sana-sprint-06b/README.md}.
+\bibitem{ltxprofile} Tensor inference experiments.
+\emph{LTX-Video 0.9.7 decoder}: Complete-request scope and residual-branch
+projection scope, 2 December 2026.
+Checkpoint revision \texttt{2101082f5eb5540770a2df43747feadb6f69b889}.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/ltx-video-097-decoder/README.md}.
+\bibitem{wanprofile} Tensor inference experiments.
+\emph{Wan 2.2 TI2V decoder}: causal full-video controls and preserved evidence.
+Checkpoint revision \texttt{b8fff7315c768468a5333511427288870b2e9635}.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/wan22-ti2v-decoder/README.md}.
+\end{thebibliography}
+\endgroup
+\end{document}
