@@ -11,6 +11,7 @@ in its experiment report or model record.
 
 | Note | What it explains | Files |
 |---|---|---|
+| Generative inference: workload scope and optimization relevance | Pinned SANA/LTX whole-request profiles, decoder versus denoiser relevance, temporal causality and chunking, and shared activation consumers; exact evidence boundaries. | [PDF](generative-workload-scope.pdf) · [LaTeX](generative-workload-scope.tex) |
 | Winograd and im2col: a hardware comparison contract | Common output regions, multiplication and fixed-block issue counts; tails, transforms, quantization placement, filter expansion, reuse and bank/buffer obligations. | [PDF](winograd-im2col-hardware-comparison.pdf) · [LaTeX](winograd-im2col-hardware-comparison.tex) |
 | Principles for comparing inference optimizations | Matched quality/resource contracts; representation versus physical traffic; whole-workload relevance; cost interactions between combined optimizations; strong controls and negative results. | [PDF](fair-optimization-comparisons.pdf) · [LaTeX](fair-optimization-comparisons.tex) |
 | Activation-error direction and matrix-output error | Why equal activation-error norms can produce different matrix-output errors; the Gram-matrix identity, reinforcement and cancellation, spectral bounds, and cross terms between finite reduction blocks. | [PDF](activation-error-direction.pdf) · [LaTeX](activation-error-direction.tex) |
