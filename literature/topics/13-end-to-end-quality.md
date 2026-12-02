@@ -363,3 +363,8 @@ Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mi
 ## Calibrated scaling and live approximate-MAC modes — 2026-12-02
 
 [AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.
+
+
+## A Bootstrap Method for Error Estimation in Randomized Matrix Multiplication — 2026-12-02
+
+[Canonical review](../papers/2019-lopes-bootstrap-matrix-error.md). Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. Keep original preparation, error source and cost scope explicit before transferring conclusions.
