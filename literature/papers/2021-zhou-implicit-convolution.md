@@ -4,8 +4,8 @@
 - Authors: Yangjie Zhou; Mengtian Yang; Cong Guo; Jingwen Leng; Yun Liang; Quan Chen; Minyi Guo; Yuhao Zhu.
 - Publication: 2021.
 - Source: [paper](https://arxiv.org/abs/2110.03901v1); [reviewed text](https://arxiv.org/html/2110.03901v1).
-- Reviewed: 2026-11-30. Status: **full-text focused reading**.
-- Reading focus: Refreshed §§III–IV, especially wide words and multi-tile computation; original evaluation scope retained.
+- Reviewed: 2026-12-02. Status: **full-text focused reading**.
+- Reading focus: Refreshed §§III–IV, especially independent SRAM ports, address skew, wide words and multi-tile computation; original evaluation scope retained.
 
 ## What it establishes
 
@@ -33,3 +33,14 @@ The commercial-algorithm attribution is an inference, not access to proprietary 
 Compare alternative convolution transforms against this packed implicit
 baseline, including its duplicated workspace, rather than assuming that a
 small spatial kernel necessarily leaves most multiplier inputs unused.
+
+
+## Port and layout contract
+
+The modeled TPU-v2 memory has128independent single-read/write-port arrays,
+fixed PE-row destinations and eight elements per word. Address timing is
+skewed rather than repeatedly changing the physical tensor layout. The
+paper warns that physical skew/restore can burden pooling and normalization.
+Thus independent bank addresses do not imply arbitrary lane routing or
+free concurrent reads/writes. A rotated-layout experiment needs its own
+routing and non-GEMM-consumer costs.
