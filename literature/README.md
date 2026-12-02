@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`aws2026adalnquant`](papers/2026-aws-adaln-quant.md) | 04, 08, 11, 12, 14, 15 | Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail. |
 | [`hsu2012quadratic`](papers/2012-hsu-quadratic-tail.md) | 04, 08, 13, 14 | Known subgaussian quadratic-form tail bounds; explicit probability assumptions for randomized numerical controls. |
 | [`lewandowski2026tmpdiff`](papers/2026-lewandowski-tmpdiff.md) | 04, 12, 13, 14 | Offline calibrated temporal precision schedules, additive-error approximation and adaptive bisection search. |
 | [`su2026sixbitdiffusion`](papers/2026-su-sixbit-diffusion.md) | 04, 05, 06, 11, 12, 13, 14 | Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching. |
