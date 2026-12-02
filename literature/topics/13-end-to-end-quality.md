@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
+
 Reviewed: **2026-11-09**. Five new full-text focused notes and shared
 quantization/low-rank evidence. Web discovery began 2026-11-08.
 

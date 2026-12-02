@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
+
 Additional comparator: [AutoEMatic](../papers/2026-ramachandran-autoematic.md).
 
 Reviewed: **2026-11-08**. Six new full-text focused notes and two explicitly

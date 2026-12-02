@@ -1,5 +1,7 @@
 # 05 — Runtime outliers and selective precision
 
+Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
+
 Reviewed: **2026-11-08**. Five primary full-text focused notes. Focus:
 activation-driven decisions, retaining weight handling as a controlled baseline.
 
