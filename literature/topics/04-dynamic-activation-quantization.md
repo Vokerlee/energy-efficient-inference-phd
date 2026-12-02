@@ -462,3 +462,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 Winograd points without activation calibration. Include alternative verified
 transforms before attributing a poor large-tile result to every transform
 family. Offline point preparation is distinct from current-input decisions.
+
+## Frequency-wise quantization and preparation
+
+[SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. The classification evaluation uses calibration and PTQ fine-tuning. Frequency-specific scales do not by themselves establish autonomous current-block precision selection.

@@ -344,3 +344,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Searching for Winograd-aware Quantized Networks — 2026-12-02
 
 [Canonical review](../papers/2020-fernandez-marques-winas.md). Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+## Symbolic Fourier lowering is an existing alternative
+
+[SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. Compare complete output regions and charge circular-to-linear corrections, real-product decomposition and expanded weights before choosing a convolution mapping.
