@@ -371,3 +371,7 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 ## BOPs and FPGA synthesis have limited scope
 
 [SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. Transform-inclusive BOPs and synthesis comparisons across different devices and precisions are useful evidence, but do not determine energy on another fixed matrix-array interface.
+
+## Network–policy interaction
+
+[Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
