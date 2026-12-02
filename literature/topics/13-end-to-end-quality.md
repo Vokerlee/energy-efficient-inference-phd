@@ -375,3 +375,7 @@ Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mi
 conditioning from representability and quantization granularity. Its reported
 classification gains need reproduction and do not settle generative quality
 or the validity of a live switching policy.
+
+## Fixed Point Quantization of Deep Convolutional Networks — 2026-12-02
+
+[Canonical review](../papers/2016-lin-fixed-point-quantization.md). Prepared statistics and approximate noise propagation underpin analytical bit allocation; not a current-block hardware guarantee. Reading scope and preparation/runtime distinctions are recorded there.
