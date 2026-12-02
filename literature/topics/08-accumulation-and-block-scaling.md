@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [NITI: Training Integer Neural Networks Using Integer-only Arithmetic](../papers/2022-wang-niti.md) — Integer training uses dynamic shifts and input-bit pseudo-stochastic rounding; changing-input histograms do not prove conditional independence.
+
 Additional comparator: [Sound Mixed Fixed-Point Quantization of Neural Networks](../papers/2023-lohar-sound-fixed-point.md) — Offline MILP and interval ranges produce error-bounded fixed-point networks; target arithmetic is part of the proof.
 
 Additional comparator: [Stochastic rounding: implementation, error analysis and applications](../papers/2022-croci-stochastic-rounding.md) — Established stochastic rounding theory and implementations; finite random-bit precision and dependence remain explicit.
