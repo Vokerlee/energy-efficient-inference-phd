@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Quantization Error as a Metric for Dynamic Precision Scaling in Neural Net Training](../papers/2018-taras-quantization-error-dps.md) — Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound.
+
 Additional comparator: [A tail inequality for quadratic forms of subgaussian random vectors](../papers/2012-hsu-quadratic-tail.md) — Known subgaussian quadratic-form tail bounds; explicit probability assumptions for randomized numerical controls.
 
 Additional comparator: [TMPDiff](../papers/2026-lewandowski-tmpdiff.md) — Offline calibrated temporal precision schedules, additive-error approximation and adaptive bisection search.
