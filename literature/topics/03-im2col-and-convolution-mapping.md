@@ -352,3 +352,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Symbolic transform implementation baseline
 
 [Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.
+
+- [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
