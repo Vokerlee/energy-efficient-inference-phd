@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
+
 Reviewed: **2026-11-08**. Four new full-text focused notes, one pending
 competitor record, and official scaling documentation.
 
