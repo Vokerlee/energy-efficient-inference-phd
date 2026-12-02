@@ -233,3 +233,7 @@ model-independent point-search comparator. Verify convolution identities,
 constant-transform arithmetic, intermediate widths and prepared-weight
 storage; unchanged elementwise multiplication counts do not imply free
 hardware substitution.
+
+## Symbolic Fourier convolution and error identities
+
+[SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. An existing real-product alternative to Winograd. The canonical review records an independently checked inconsistency in the printed error identity; keep algebra and invertibility assumptions explicit.

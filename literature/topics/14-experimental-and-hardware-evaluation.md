@@ -365,3 +365,7 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 ## A Bootstrap Method for Error Estimation in Randomized Matrix Multiplication — 2026-12-02
 
 [Canonical review](../papers/2019-lopes-bootstrap-matrix-error.md). Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+## BOPs and FPGA synthesis have limited scope
+
+[SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. Transform-inclusive BOPs and synthesis comparisons across different devices and precisions are useful evidence, but do not determine energy on another fixed matrix-array interface.

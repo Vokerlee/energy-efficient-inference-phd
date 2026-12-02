@@ -373,3 +373,4 @@ or access date and a distinct documentation-reading status.
 | [`fernandezmarques2020winas`](papers/2020-fernandez-marques-winas.md) | 03, 04, 12, 14 | Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. |
 | [`lopes2019bootstrapmatmul`](papers/2019-lopes-bootstrap-matrix-error.md) | 12, 13, 14 | Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. |
 | [`lohia2025nova`](papers/2025-lohia-nova.md) | 04, 10, 13 | Model-independent prepared interpolation points; conditioning and actual quantization error remain distinct. |
+| [`he2024sfc`](papers/2024-he-symbolic-fourier-convolution.md) | 03, 04, 10, 14 | Symbolic Fourier lowering, frequency-wise quantization and explicit correction costs; calibrated PTQ and FPGA synthesis scope. |
