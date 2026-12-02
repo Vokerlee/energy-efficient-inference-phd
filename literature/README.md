@@ -363,3 +363,4 @@ or access date and a distinct documentation-reading status.
 | [`jeendgar2026sparsesketchrounding`](papers/2026-jeendgar-sparse-sketch-rounding.md) | 08, 12, 14 | Projected checking/statistics: floating-point noise and complete observer costs. |
 | [`lin2019asymmetricmac`](papers/2019-lin-asymmetric-mac.md) | 04, 08, 10, 15 | Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. |
 | [`lg2021efficientwinograd`](papers/2021-lg-efficient-winograd.md) | 03, 04, 10 | Winograd affine parameters and QAT without bit expansion are existing disclosure. |
+| [`elarar2025mixedaccumulation`](papers/2025-el-arar-mixed-accumulation.md) | 04, 08, 12, 13, 14 | Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist. |
