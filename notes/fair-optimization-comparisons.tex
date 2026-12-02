@@ -1,0 +1,126 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\title{Principles for comparing inference optimizations}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Reusable experimental principles and accounting
+identities. This note does not claim a new optimization or an energy measurement.
+
+\section{Declare the comparison contract}
+An inference candidate comprises its numerical algorithm, representation,
+hardware mapping and decision policy. A useful comparison fixes the workload:
+checkpoint, inputs, preprocessing, output dimensions, generation schedule,
+random-stream policy and evaluation metric. It also names the reference
+arithmetic, including accumulation, rescaling, bias and output rounding.
+An implementation change can otherwise be mistaken for an approximation effect.
+
+Let candidate $i$ have cost $C_i$, degradation $d_i$ under a declared
+complete-output or task metric, and resource requirements $R_{i,j}$ for
+resources indexed by $j$. Let $H_j$ be each resource's capacity and $\tau$
+the permitted degradation. The feasible comparison set is
+\begin{equation}
+ \mathcal F=\{i:d_i\leq\tau,\ R_{i,j}\leq H_j\text{ for every }j\}.
+\end{equation}
+Here $C_i$ must retain one declared unit, such as joules, transferred bytes
+at a specified interface, or elapsed cycles. Different units require separate
+comparisons. A mathematical multiply count is not an energy measurement.
+The threshold $\tau$ should be chosen before examining held-out outcomes.
+
+Compare several feasible points on the quality--cost frontier. A method
+with lower error and greater cost need not dominate a cheaper method.
+Published component/mapping frameworks already support this distinction
+between workload, architecture and mapping~\cite{parashar2019timeloop}.
+
+\section{Separate representation, traffic, work and energy}
+An eight-bit code inventory describes a representation. Physical transfers
+also depend on metadata, transaction padding, duplicate views, reuse and
+buffer residency. A zero value or unused lane saves work only if the schedule
+and datapath can suppress the corresponding action.
+
+Let $a$ index mutually accounted hardware actions, $n_a$ their executed counts,
+and $e_a$ the assumed energy per action in a declared implementation context.
+A component model has the form
+\begin{equation}
+ E=\sum_a n_a e_a.
+\end{equation}
+The equation defines an estimate when $e_a$ are model parameters. They can
+depend on precision, memory level, operands and technology; historical costs
+must not be treated as current universal constants~\cite{horowitz2014energy}.
+Observer work, scale/header handling, extra weight forms, conversion and result
+traffic belong in the same accounting as the saved products.
+
+For latency, serial addition of all action times can overcount overlap.
+Conversely, an optimistic bottleneck bound need not be achievable. For a
+resource $j$ that must perform $A_j$ actions at a maximum rate $r_j>0$, any
+execution duration $T$ satisfies
+\begin{equation}
+ T\geq\max_j A_j/r_j.
+\end{equation}
+Dependencies, bank conflicts and synchronization can increase $T$ beyond
+this lower bound. GPU prototype timing does not identify another device's
+rates or energy coefficients.
+
+\section{Charge the complete workload}
+Suppose a reference energy $E_0>0$ partitions into an affected component
+with fraction $f\in[0,1]$ and unchanged remaining work. If the component
+retains a fraction $\rho\geq0$ of its energy after optimization, then
+\begin{equation}
+ E_1/E_0=1-f+f\rho,\qquad (E_0-E_1)/E_0=f(1-\rho).
+\end{equation}
+These are bookkeeping identities under the stated partition. If other
+components change, include those effects. A component's share of MACs cannot
+replace $f$ without an energy model connecting those MACs to all other costs.
+
+\section{Evaluate combinations explicitly}
+Two mechanisms may share observations or packed operands, but can also create
+additional formats, incompatible scales or conflicting buffer lifetimes.
+Let $C_{uv}$ be the same declared cost for the same workload with mechanisms
+A and B enabled according to $u,v\in\{0,1\}$. All four configurations must
+satisfy the declared quality/resource contract. Define the cost interaction
+\begin{equation}
+ I=C_{11}-C_{10}-C_{01}+C_{00}.
+\end{equation}
+This derived difference isolates departure from additive cost savings:
+$I<0$ means that the combined cost is lower than the additive prediction;
+$I>0$ means that the mechanisms interfere in this cost measure. It is not a
+statistical significance test, nor does it quantify quality interaction.
+When measurements are noisy, estimate uncertainty in the same paired design.
+
+Use ablations for the observer, source format, weight format, execution layout
+and policy separately. Dynamic scaling itself is an established baseline,
+including live FP8 groups~\cite{nvidia2026currentblockfp8}. An existing
+algorithm can still motivate a substantive new hardware contribution; the
+specific mechanism and comparison boundary must be identified.
+
+\section{Transferable lessons}
+Retain an unsuccessful comparison with its assumptions and the stronger
+baseline that changed its interpretation. A local error surrogate, a free
+oracle, a numerical kernel check and a complete task evaluation answer
+different questions. Cancellation can improve a paired output without
+establishing a better controller; the related error-direction identities are
+developed in \href{activation-error-direction.pdf}{the activation-error note}.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{3}
+\bibitem{parashar2019timeloop} A. Parashar et al.
+\emph{Timeloop: A Systematic Approach to DNN Accelerator Evaluation}.
+ISPASS, 2019, Sections IV--VI.
+\url{https://ysshao.github.io/assets/papers/ispass_2019.pdf}.
+\bibitem{horowitz2014energy} M. Horowitz.
+\emph{Computing's Energy Problem (and What We Can Do About It)}.
+ISSCC, 2014, Sections 5--6.
+\url{https://doi.org/10.1109/ISSCC.2014.6757323}.
+\bibitem{nvidia2026currentblockfp8} NVIDIA.
+\emph{Transformer Engine: FP8 Blockwise Scaling}. Version 2.21.0 documentation,
+reviewed 3 December 2026, Data Format and Scaling factors.
+\url{https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/fp8_blockwise_scaling/fp8_blockwise_scaling.html}.
+\end{thebibliography}
+\endgroup
+\end{document}
