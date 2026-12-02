@@ -339,3 +339,8 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Sparse Winograd Convolutional neural networks on small-scale systolic arrays — 2026-12-02
 
 [Canonical review](../papers/2018-shi-sparse-small-systolic-winograd.md). Sparse Winograd, recursive memory layout and small-array co-design; fixed-model FPGA scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
+
+
+## Searching for Winograd-aware Quantized Networks — 2026-12-02
+
+[Canonical review](../papers/2020-fernandez-marques-winas.md). Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. Keep original preparation, error source and cost scope explicit before transferring conclusions.
