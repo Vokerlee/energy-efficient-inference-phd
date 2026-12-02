@@ -363,3 +363,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Network–policy interaction
 
 [Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
+
+## Residual dynamics and precision placement
+
+[DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.
