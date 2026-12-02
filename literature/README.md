@@ -382,3 +382,4 @@ or access date and a distinct documentation-reading status.
 | [`chen2026coffee`](papers/2026-chen-coffee-elastic-precision.md) | 02, 04, 12, 15 | Calibrated paired-input statistics guide real online widths and nested reads. |
 | [`frank2025catastrophicdptq`](papers/2025-frank-catastrophic-dynamic-ptq.md) | 12, 13, 14 | Learned input-dependent width policies and fixed-budget network interaction. |
 | [`zhao2026dynamicptq`](papers/2026-zhao-dynamicptq.md) | 04, 12, 13 | Residual-dynamics-guided calibrated layer widths; per-token ranges remain distinct. |
+| [`ware2024winogradconversion`](papers/2024-ware-winograd-conversion-pipeline.md) | 03, 04, 15 | Hardware exponent search, alignment buffering and integer Winograd conversion. |
