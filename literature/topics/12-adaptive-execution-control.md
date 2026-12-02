@@ -359,3 +359,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Paired-input runtime control
 
 [Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
+
+## Network–policy interaction
+
+[Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
