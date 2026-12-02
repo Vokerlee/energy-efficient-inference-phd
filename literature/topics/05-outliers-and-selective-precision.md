@@ -128,3 +128,7 @@ is insufficient evidence of a new approach.
 ## Receiver-sensitive video cache errors
 
 Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantization for Video World Models](../papers/2026-zhao-quantwm.md): QuantWM is a relevant abstract-only sensitivity/compensation comparator.
+
+## Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals — 2026-12-02
+
+[Canonical review](../papers/2026-narita-activation-guided-residuals.md). Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. Reading scope and preparation/runtime distinctions are recorded there.
