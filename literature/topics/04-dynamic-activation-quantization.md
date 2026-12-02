@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Stochastic rounding: implementation, error analysis and applications](../papers/2022-croci-stochastic-rounding.md) — Established stochastic rounding theory and implementations; finite random-bit precision and dependence remain explicit.
+
 Additional comparator: [Quantization Error as a Metric for Dynamic Precision Scaling in Neural Net Training](../papers/2018-taras-quantization-error-dps.md) — Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound.
 
 Additional comparator: [AWS Neuron: fused AdaLN, gated residual and FP8 quantization](../papers/2026-aws-adaln-quant.md) — Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail.
