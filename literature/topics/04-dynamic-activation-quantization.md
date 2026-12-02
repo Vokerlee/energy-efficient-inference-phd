@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [NITI: Training Integer Neural Networks Using Integer-only Arithmetic](../papers/2022-wang-niti.md) — Integer training uses dynamic shifts and input-bit pseudo-stochastic rounding; changing-input histograms do not prove conditional independence.
+
 Additional comparator: [Absorbing Quantization Error by Deformable Noise Scheduler for Diffusion Models](../papers/2026-yang-deformable-noise-scheduler.md) — Calibrated noise correction and timestep remapping; distribution preservation is different from trajectory identity.
 
 Additional comparator: [Sound Mixed Fixed-Point Quantization of Neural Networks](../papers/2023-lohar-sound-fixed-point.md) — Offline MILP and interval ranges produce error-bounded fixed-point networks; target arithmetic is part of the proof.
