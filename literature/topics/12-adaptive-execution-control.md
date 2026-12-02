@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [Efficient Quantization Training with Stochastic Rounding via Structured Subspace Randomness](../papers/2026-wang-s3r.md) — Training shares per-token thresholds and corrects realized mean error; RNG/VPU costs and induced covariance matter.
+
 Additional comparator: [Absorbing Quantization Error by Deformable Noise Scheduler for Diffusion Models](../papers/2026-yang-deformable-noise-scheduler.md) — Calibrated noise correction and timestep remapping; distribution preservation is different from trajectory identity.
 
 Additional comparator: [Quantization Error as a Metric for Dynamic Precision Scaling in Neural Net Training](../papers/2018-taras-quantization-error-dps.md) — Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound.
