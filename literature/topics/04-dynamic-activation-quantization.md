@@ -466,3 +466,7 @@ family. Offline point preparation is distinct from current-input decisions.
 ## Frequency-wise quantization and preparation
 
 [SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. The classification evaluation uses calibration and PTQ fine-tuning. Frequency-specific scales do not by themselves establish autonomous current-block precision selection.
+
+## Fixed Point Quantization of Deep Convolutional Networks — 2026-12-02
+
+[Canonical review](../papers/2016-lin-fixed-point-quantization.md). Prepared statistics and approximate noise propagation underpin analytical bit allocation; not a current-block hardware guarantee. Reading scope and preparation/runtime distinctions are recorded there.
