@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [Quantization Error as a Metric for Dynamic Precision Scaling in Neural Net Training](../papers/2018-taras-quantization-error-dps.md) — Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound.
+
 Additional comparator: [AWS Neuron: fused AdaLN, gated residual and FP8 quantization](../papers/2026-aws-adaln-quant.md) — Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail.
 
 Additional comparator: [TMPDiff](../papers/2026-lewandowski-tmpdiff.md) — Offline calibrated temporal precision schedules, additive-error approximation and adaptive bisection search.

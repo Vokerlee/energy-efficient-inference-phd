@@ -390,3 +390,4 @@ or access date and a distinct documentation-reading status.
 | [`mcquillan2022bufferaddress`](papers/2022-mcquillan-convolution-buffer-addressing.md) | 03, 15 | Kernel-dependent bank rotation, packed-word formats and layer control are existing disclosure. |
 | [`shen2026wavefront`](papers/2026-shen-wavefront-datapath.md) | 03, 11 | Bank/byte addressing, padding validity and locally reconstructed overlap streams; RTL/FPGA scope. |
 | [`gui2026airwino`](papers/2026-gui-airwino.md) | 03, 10, 14 | Primary indexed excerpts: ARMv8 2D/3D software Winograd; full method inaccessible. |
+| [`taras2018quantizationdps`](papers/2018-taras-quantization-error-dps.md) | 04, 12, 13 | Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound. |
