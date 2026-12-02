@@ -455,3 +455,10 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Searching for Winograd-aware Quantized Networks — 2026-12-02
 
 [Canonical review](../papers/2020-fernandez-marques-winas.md). Prepared Winograd-aware precision/tile/algorithm search; transform overhead and static selection are established. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+## Prepared transform families are another baseline
+
+[NOVA](../papers/2025-lohia-nova.md), reviewed 2026-12-02, searches rational
+Winograd points without activation calibration. Include alternative verified
+transforms before attributing a poor large-tile result to every transform
+family. Offline point preparation is distinct from current-input decisions.

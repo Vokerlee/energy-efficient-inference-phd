@@ -368,3 +368,10 @@ Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mi
 ## A Bootstrap Method for Error Estimation in Randomized Matrix Multiplication — 2026-12-02
 
 [Canonical review](../papers/2019-lopes-bootstrap-matrix-error.md). Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+## Conditioning is not a task-quality guarantee
+
+[NOVA](../papers/2025-lohia-nova.md), reviewed 2026-12-02, explicitly separates
+conditioning from representability and quantization granularity. Its reported
+classification gains need reproduction and do not settle generative quality
+or the validity of a live switching policy.
