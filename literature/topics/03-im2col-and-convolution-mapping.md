@@ -334,3 +334,8 @@ multiplication count is not evidence that two kernels solve the same problem.
 Reviewed **2026-12-01**. [Method and apparatus for efficient winograd convolution](../papers/2021-lg-efficient-winograd.md): Winograd affine parameters and QAT without bit expansion are existing disclosure. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../papers/2026-pan-quantized-winograd-patent.md) separates prepared transform scales from live activation ranges and matches arithmetic dimensions to integer instructions.
+
+
+## Sparse Winograd Convolutional neural networks on small-scale systolic arrays — 2026-12-02
+
+[Canonical review](../papers/2018-shi-sparse-small-systolic-winograd.md). Sparse Winograd, recursive memory layout and small-array co-design; fixed-model FPGA scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
