@@ -29,3 +29,7 @@ or image similarity does not reproduce FID or GenEval. Text encoder, denoiser
 and VAE have different operator mixes; denoiser-only accounting is not an
 end-to-end energy measurement. The reviewed paper does not establish tolerance
 to an arbitrary runtime quantization or accumulator policy.
+
+## Checkpoint inference protocol — 2026-12-02 refresh
+
+The [official 0.6B checkpoint card](https://huggingface.co/Efficient-Large-Model/Sana_Sprint_0.6B_1024px_diffusers) describes one-to-four-step inference and demonstrates two steps. This is a distilled few-step checkpoint: a two-step baseline is not inherently an under-converged version of a conventional twenty-step generator. Broader input coverage and generation-quality evaluation remain separate requirements. Reading scope: checkpoint-card model description and inference example; no new generation experiment.
