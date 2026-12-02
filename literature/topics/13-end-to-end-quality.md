@@ -379,3 +379,7 @@ or the validity of a live switching policy.
 ## Fixed Point Quantization of Deep Convolutional Networks — 2026-12-02
 
 [Canonical review](../papers/2016-lin-fixed-point-quantization.md). Prepared statistics and approximate noise propagation underpin analytical bit allocation; not a current-block hardware guarantee. Reading scope and preparation/runtime distinctions are recorded there.
+
+## Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals — 2026-12-02
+
+[Canonical review](../papers/2026-narita-activation-guided-residuals.md). Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. Reading scope and preparation/runtime distinctions are recorded there.
