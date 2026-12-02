@@ -514,3 +514,13 @@ family. Offline point preparation is distinct from current-input decisions.
 [DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.
 
 - [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
+
+
+## Current FP8 comparison baseline — 2026-12-03
+
+[NVIDIA current/blockwise/MXFP8 recipes](../papers/2026-nvidia-current-block-fp8.md)
+provide live maximum-based FP8 encoding with tensor,128-value and32-value
+scales. Compare these established formats before attributing eight-bit traffic
+reduction to a new integer selector. Scale grouping, physical dot-product width,
+metadata and partial-rescaling costs must be distinguished. The canonical review
+records reading scope and architecture-specific limitations.

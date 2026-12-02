@@ -393,3 +393,13 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 [Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
 
 - [`gui2026airwino`](../papers/2026-gui-airwino.md): Indexed primary excerpts describe 2D/3D ARMv8 Winograd; full method and target-hardware transfer remain unreviewed.
+
+
+## Current FP8 comparison baseline — 2026-12-03
+
+[NVIDIA current/blockwise/MXFP8 recipes](../papers/2026-nvidia-current-block-fp8.md)
+provide live maximum-based FP8 encoding with tensor,128-value and32-value
+scales. Compare these established formats before attributing eight-bit traffic
+reduction to a new integer selector. Scale grouping, physical dot-product width,
+metadata and partial-rescaling costs must be distinguished. The canonical review
+records reading scope and architecture-specific limitations.
