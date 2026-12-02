@@ -1,0 +1,137 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\title{A controlled search process for inference optimizations}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Research reflection and a reusable working method,
+consolidating experiments from 1--3 December 2026. Individual principles have
+established precedents; novelty and comparative success of the combined search
+method have not been established.
+
+\section{The object being searched}
+A candidate can comprise several interacting mechanisms: source encoding,
+convolution lowering, memory layout, reuse, a live precision controller and
+software-visible execution modes. An original contribution may concern their
+coordination or the method for finding viable combinations. Each mechanism
+need not be a new mathematical algorithm. The combined result still needs a
+specific problem, closest prior work and measurable benefits.
+
+The search should retain transferable experience as well as numerical arrays:
+which assumption changed, what exposed the mistake, where a result applies,
+which stronger comparator mattered, and which next experiment became necessary.
+This reasoning is useful for later articles even when a candidate is rejected.
+
+\section{A sequence of evidence gates}
+\begin{enumerate}
+ \item \textbf{Locate a significant opportunity.} Profile the complete request
+ and state the affected operators, interfaces and data lifetimes. A large
+ decoder speed opportunity can have little influence on a many-step generator.
+ Workload, architecture and mapping remain separate objects~\cite{parashar2019timeloop}.
+ \item \textbf{Establish strong controls.} Include existing fixed algorithms,
+ current dynamic scaling, implicit lowering, line-buffer reuse and supported
+ low-precision formats. Prepare a mechanism-specific prior-art comparison;
+ an existing software algorithm does not exclude a substantive hardware result.
+ \item \textbf{Bound the opportunity before building its controller.} A free
+ offline oracle can estimate a candidate set's best attainable outcome under
+ the chosen local criterion. Such a local oracle does not bound every possible
+ task-level policy. If even this relaxed opportunity is small, investigate
+ another mechanism before implementing expensive live observation.
+ \item \textbf{Specify a causal, priced decision.} List available inputs,
+ retained state, buffering deadline, statistics, formats and fallback behavior.
+ Future values, a second receiving matrix product or an unreported full-frame
+ prepass cannot be used as free decision inputs.
+ \item \textbf{Execute changed data through the complete model.} Observe the
+ controller on the modified trajectory. Separate weight approximation,
+ activation encoding, backend arithmetic and policy effects. An operand-only
+ BF16 control does not validate packed integer partial/rescaling arithmetic.
+ \item \textbf{Test transfer and the physical benefit.} Use additional inputs
+ and relevant architectures, fixed evaluation rules, complete cost accounting
+ and uncertainty. Reserve expensive device simulation for a mechanism that
+ survives numerical and analytical checks.
+\end{enumerate}
+These are gates for a research decision, not a requirement to construct a
+large framework before examining a simple candidate. Reuse an existing tool
+when it already answers the next scientific question.
+
+\section{Lessons that changed the search}
+\paragraph{The workload denominator changes priorities.}
+Complete-request profiles gave very different convolution-decoder relevance
+for few-step SANA and 50-step LTX. This motivates distinct workload families,
+described in \href{generative-workload-scope.pdf}{the workload-scope note},
+rather than a single claim about generative inference.
+
+\paragraph{Adaptivity must improve a useful frontier.}
+SANA experiments compare fixed F2, existing fixed SFC paths and current-input
+routing. Fixed stronger algorithms already explain part of the attainable
+product reduction~\cite{sanacontrols}. A dynamic policy must justify its
+quality--cost tradeoff after observer and format costs; a favorable comparison
+only against a weaker fixed algorithm is insufficient.
+
+\paragraph{Representation sharing can matter independently of product count.}
+Shared source/weight encodings and live row groups change storage and copies,
+while mixed precision can retain duplicate views. Record actual representation
+lifetimes and physical interface actions. Smaller code inventory alone does
+not establish traffic or energy savings. The
+\href{winograd-im2col-hardware-comparison.pdf}{Winograd/im2col note} describes
+the corresponding transform, filter and partial-sum obligations.
+
+\paragraph{Observed accuracy can improve through compensation.}
+An implementation error can partially cancel existing model/reconstruction
+error. Also, a backend's partitioning can change arithmetic before quantization
+is enabled. Matched A16 controls, multiple references and fixed-policy
+ablations help distinguish these effects~\cite{projectioncontrols}. The
+\href{activation-error-direction.pdf}{error-direction note} gives the
+underlying cross-term identity. A better paired PSNR is useful evidence,
+but is not by itself a causal explanation or a task-quality guarantee.
+
+\paragraph{Causality constrains precision recovery.}
+A source representation chosen when data are produced constrains all later
+consumers. A later gate cannot recover discarded information unless extra
+precision was retained or recomputation is available and charged. Whole-frame
+statistics also arrive too late for a single-pass first-cell decision without
+buffering, revisiting or prediction. These constraints can eliminate an
+attractive numerical scheme before device implementation.
+
+\section{Preserving and evaluating the method}
+For each completed research decision, keep a compact record of the question,
+initial assumption, comparator, numerical evidence, representation/schedule
+contract, revised interpretation and next action. Preserve failed controls,
+partial runs and source versions. Group reusable lessons into thematic notes;
+retain detailed raw observations in experiment reports and model records.
+
+To evaluate the search process as a potential contribution, predeclare candidate
+families and an investigation budget. Compare decisions made with and without
+scope checks, arithmetic controls and full movement costs. Record rejected
+false wins, useful mechanisms recovered, missed opportunities and effort
+required to reach a reproducible decision. Removing a gate is a methodological
+ablation; producing more measurements alone does not demonstrate its benefit.
+
+Successful optimization combinations and a validated search method can be
+complementary contributions. This note organizes accumulated experience; it
+does not establish that the current search method is itself novel or already
+successful on an independent evaluation.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{3}
+\bibitem{parashar2019timeloop} A. Parashar et al.
+\emph{Timeloop: A Systematic Approach to DNN Accelerator Evaluation}.
+ISPASS, 2019, Sections IV--VI.
+\url{https://ysshao.github.io/assets/papers/ispass_2019.pdf}.
+\bibitem{sanacontrols} Tensor inference experiments.
+\emph{DC-AE decoder in SANA-Sprint 0.6B}: Current-region filter routing and
+observer cost, experiments dated 2 December 2026. Scoped numerical evidence.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/dc-ae-sana-decoder/README.md}.
+\bibitem{projectioncontrols} Tensor inference experiments.
+\emph{Complete LTX projection controls}: receiving arithmetic, row/source
+representations and independent saved-evidence audits. Source snapshot.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/651da36576ebcc61011d267409960e8df1637ecd/docs/ltx-adaptive-projection.md}.
+\end{thebibliography}
+\endgroup
+\end{document}
