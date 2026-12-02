@@ -376,3 +376,4 @@ or access date and a distinct documentation-reading status.
 | [`he2024sfc`](papers/2024-he-symbolic-fourier-convolution.md) | 03, 04, 10, 14 | Symbolic Fourier lowering, frequency-wise quantization and explicit correction costs; calibrated PTQ and FPGA synthesis scope. |
 | [`lin2016fixedpoint`](papers/2016-lin-fixed-point-quantization.md) | 04, 13 | Prepared statistics and approximate noise propagation underpin analytical bit allocation; not a current-block hardware guarantee. |
 | [`narita2026quantizationresiduals`](papers/2026-narita-activation-guided-residuals.md) | 04, 05, 13 | Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. |
+| [`hill2026saturq`](papers/2026-hill-saturq.md) | 04, 12, 13 | Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. |
