@@ -11,6 +11,7 @@ in its experiment report or model record.
 
 | Note | What it explains | Files |
 |---|---|---|
+| A controlled search process for inference optimizations | Evidence gates, lessons from stronger baselines and arithmetic controls, recording negative outcomes, combined contributions and evaluation of the search method itself. | [PDF](optimization-search-methodology.pdf) · [LaTeX](optimization-search-methodology.tex) |
 | Generative inference: workload scope and optimization relevance | Pinned SANA/LTX whole-request profiles, decoder versus denoiser relevance, temporal causality and chunking, and shared activation consumers; exact evidence boundaries. | [PDF](generative-workload-scope.pdf) · [LaTeX](generative-workload-scope.tex) |
 | Winograd and im2col: a hardware comparison contract | Common output regions, multiplication and fixed-block issue counts; tails, transforms, quantization placement, filter expansion, reuse and bank/buffer obligations. | [PDF](winograd-im2col-hardware-comparison.pdf) · [LaTeX](winograd-im2col-hardware-comparison.tex) |
 | Principles for comparing inference optimizations | Matched quality/resource contracts; representation versus physical traffic; whole-workload relevance; cost interactions between combined optimizations; strong controls and negative results. | [PDF](fair-optimization-comparisons.pdf) · [LaTeX](fair-optimization-comparisons.tex) |
