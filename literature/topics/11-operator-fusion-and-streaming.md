@@ -217,3 +217,7 @@ Reviewed **2026-12-01**. [Quant VideoGen: Auto-Regressive Long Video Generation 
 Reviewed **2026-12-01**. [CacheQuant: Comprehensively Accelerated Diffusion Models](../papers/2025-liu-cachequant.md): Joint caching/quantization error optimization precedes a new controller. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image Generation](../papers/2025-ding-quantization-meets-cache.md): Cache/quantization variance compensation already has calibrated baselines. Reading scope and limits are stated in the canonical review.
+
+## Symbolic transform implementation baseline
+
+[Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.

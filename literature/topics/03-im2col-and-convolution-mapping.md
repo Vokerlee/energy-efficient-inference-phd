@@ -348,3 +348,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Symbolic Fourier lowering is an existing alternative
 
 [SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. Compare complete output regions and charge circular-to-linear corrections, real-product decomposition and expanded weights before choosing a convolution mapping.
+
+## Symbolic transform implementation baseline
+
+[Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.
