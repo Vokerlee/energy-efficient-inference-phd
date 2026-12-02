@@ -478,3 +478,7 @@ family. Offline point preparation is distinct from current-input decisions.
 ## SaturQ: Saturation-Aware Mixed-Precision Quantization — 2026-12-02
 
 [Canonical review](../papers/2026-hill-saturq.md). Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. Reading scope and preparation/runtime distinctions are recorded there.
+
+## Paired-input runtime control
+
+[Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
