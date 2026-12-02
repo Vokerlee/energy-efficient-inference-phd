@@ -439,3 +439,5 @@ Reviewed **2026-12-01**. [Dynamic Network Quantization for Efficient Video Infer
 Reviewed **2026-12-01**. [Asymmetric quantization of multiple-and-accumulate operations in deep learning processing](../papers/2019-lin-asymmetric-mac.md): Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-01**. [Method and apparatus for efficient winograd convolution](../papers/2021-lg-efficient-winograd.md): Winograd affine parameters and QAT without bit expansion are existing disclosure. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mixed-accumulation.md): Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist.
