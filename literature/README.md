@@ -396,3 +396,4 @@ or access date and a distinct documentation-reading status.
 | [`yang2026deformablenoise`](papers/2026-yang-deformable-noise-scheduler.md) | 04, 12, 13 | Calibrated noise correction and timestep remapping; distribution preservation is different from trajectory identity. |
 | [`wang2022niti`](papers/2022-wang-niti.md) | 04, 08, 15 | Integer training uses dynamic shifts and input-bit pseudo-stochastic rounding; changing-input histograms do not prove conditional independence. |
 | [`morisaki2026aetherfloat`](papers/2026-morisaki-aetherfloat.md) | 02, 04, 08, 14 | Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation. |
+| [`chatelain2026roundinginference`](papers/2026-chatelain-rounding-inference.md) | 04, 08, 13, 14 | Site-dependent rounding in CPU arithmetic emulation; operand quantization, reduction order and final quality require separate controls. |
