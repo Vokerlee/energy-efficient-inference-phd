@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`nvidia2026currentblockfp8`](papers/2026-nvidia-current-block-fp8.md) | 04, 08, 14, 15 | Current FP8, 128-value blockwise and32-value MXFP8 baselines; scale granularity differs from physical dot-product width. |
 | [`aws2026adalnquant`](papers/2026-aws-adaln-quant.md) | 04, 08, 11, 12, 14, 15 | Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail. |
 | [`hsu2012quadratic`](papers/2012-hsu-quadratic-tail.md) | 04, 08, 13, 14 | Known subgaussian quadratic-form tail bounds; explicit probability assumptions for randomized numerical controls. |
 | [`lewandowski2026tmpdiff`](papers/2026-lewandowski-tmpdiff.md) | 04, 12, 13, 14 | Offline calibrated temporal precision schedules, additive-error approximation and adaptive bisection search. |
