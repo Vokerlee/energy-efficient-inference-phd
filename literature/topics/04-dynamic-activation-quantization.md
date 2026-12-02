@@ -484,3 +484,7 @@ family. Offline point preparation is distinct from current-input decisions.
 ## Paired-input runtime control
 
 [Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
+
+## Residual dynamics and precision placement
+
+[DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.

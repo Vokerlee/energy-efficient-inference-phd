@@ -381,3 +381,4 @@ or access date and a distinct documentation-reading status.
 | [`mazaheri2020symbolicwinograd`](papers/2020-mazaheri-symbolic-winograd.md) | 03, 10, 11 | Symbolic transform generation and CSE are established; compare optimized recipes and bounded storage. |
 | [`chen2026coffee`](papers/2026-chen-coffee-elastic-precision.md) | 02, 04, 12, 15 | Calibrated paired-input statistics guide real online widths and nested reads. |
 | [`frank2025catastrophicdptq`](papers/2025-frank-catastrophic-dynamic-ptq.md) | 12, 13, 14 | Learned input-dependent width policies and fixed-budget network interaction. |
+| [`zhao2026dynamicptq`](papers/2026-zhao-dynamicptq.md) | 04, 12, 13 | Residual-dynamics-guided calibrated layer widths; per-token ranges remain distinct. |
