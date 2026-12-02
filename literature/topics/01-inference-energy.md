@@ -377,3 +377,8 @@ perform repeated latent denoising and one final decoder pass. A decoder-only
 MAC profile is not its share of pipeline energy. Keep compression factor,
 sampler steps, guidance and implementation fixed when measuring the full
 pipeline, and distinguish convolution-heavy decoders from later denoisers.
+
+
+## Exploiting data encoding and reordering for low-power streaming in systolic arrays — 2026-12-02
+
+[Canonical review](../papers/2023-peltekis-encoding-reordering.md). Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.

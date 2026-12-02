@@ -366,3 +366,4 @@ or access date and a distinct documentation-reading status.
 | [`elarar2025mixedaccumulation`](papers/2025-el-arar-mixed-accumulation.md) | 04, 08, 12, 13, 14 | Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist. |
 | [`lam2020precisionbatching`](papers/2020-lam-precision-batching.md) | 04, 08, 12, 14 | Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller. |
 | [`pan2026quantizedwinogradpatent`](papers/2026-pan-quantized-winograd-patent.md) | 03, 04, 12, 15 | Learned transform scales, live min/max activation quantization and explicit integer-SIMD shape selection. |
+| [`peltekis2023reordering`](papers/2023-peltekis-encoding-reordering.md) | 01, 02, 12, 15 | Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. |
