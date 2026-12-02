@@ -375,3 +375,5 @@ Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision
 ## Network–policy interaction
 
 [Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
+
+- [`gui2026airwino`](../papers/2026-gui-airwino.md): Indexed primary excerpts describe 2D/3D ARMv8 Winograd; full method and target-hardware transfer remain unreviewed.
