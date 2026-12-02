@@ -331,7 +331,7 @@ or access date and a distinct documentation-reading status.
 | [`yan2025winogradhardware`](papers/2025-yan-winograd-hardware.md) | 04, 10, 15 | Abstract-only quantized Winograd hardware and approximate multiplier comparator. |
 | [`liu2021winocnn`](papers/2021-liu-winocnn.md) | 02, 03, 10, 15 | Kernel-size sharing and banked planar access for a Winograd systolic array. |
 | [`yan2020batchedwinograd`](papers/2020-yan-batched-winograd.md) | 03, 10, 14, 15 | Explicit layout, bank, register and implicit-padding costs in GPU Winograd. |
-| [`xiang2023wramf`](papers/2023-xiang-wra-mf.md) | 02, 10, 15 | Abstract-only Winograd weight decomposition and multiplication-free FPGA comparator. |
+| [`xiang2023wramf`](papers/2023-xiang-wra-mf.md) | 02, 10, 15 | Full-text Winograd bit decomposition; explicit addition and transform costs. |
 | [`huggingface2026diffusioncache`](papers/2026-huggingface-diffusion-caching.md) | 11, 12, 13, 15 | Exact text K/V reuse versus approximate caching; model/version/ownership boundaries. |
 | [`pogue2024ffip`](papers/2024-pogue-ffip.md) | 02, 08, 10, 15 | Existing general fixed-point fast-inner-product hardware and interleaved memory controllers. |
 | [`sreya2022winogradpe`](papers/2022-sreya-winograd-pe.md) | 02, 03, 10 | Stride/decomposition count precedent with explicit consistency and validation limitations. |
