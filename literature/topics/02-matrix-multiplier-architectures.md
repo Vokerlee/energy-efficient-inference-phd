@@ -1,5 +1,7 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+Additional comparator: [The AetherFloat Family: Block-Scale-Free Quad-Radix Floating-Point Architectures for AI Accelerators](../papers/2026-morisaki-aetherfloat.md) — Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation.
+
 Reviewed: **2026-11-08**. Targeted primary-source review. Systolic arrays are
 the central target; alternatives test the limits and portability of our ideas.
 Seven new paper notes complement the shared evidence from topic 01.
