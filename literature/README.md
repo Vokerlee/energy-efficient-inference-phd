@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`su2026sixbitdiffusion`](papers/2026-su-sixbit-diffusion.md) | 04, 05, 06, 11, 12, 13, 14 | Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching. |
 | [`ramachandran2026autoematic`](papers/2026-ramachandran-autoematic.md) | 04, 12, 14 | Online policy versus calibrated preparation; explicit refinement work. |
 | [`yang2021biswsrbs`](papers/2021-yang-biswsrbs.md) | 03, 04, 07, 14 | Publisher abstract: trained structured Winograd sparsity plus layer mixed precision on FPGA; detailed contracts unread. |
 | [`zeng2026ufo`](papers/2026-zeng-ufo.md) | 03, 04, 05, 10, 14 | Secure-inference Winograd headroom, trained precision allocation and bit re-weighting; protocol cost differs from SRAM energy. |
