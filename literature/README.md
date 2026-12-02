@@ -393,3 +393,4 @@ or access date and a distinct documentation-reading status.
 | [`taras2018quantizationdps`](papers/2018-taras-quantization-error-dps.md) | 04, 12, 13 | Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound. |
 | [`croci2022stochasticrounding`](papers/2022-croci-stochastic-rounding.md) | 04, 08, 13 | Established stochastic rounding theory and implementations; finite random-bit precision and dependence remain explicit. |
 | [`lohar2023soundfixedpoint`](papers/2023-lohar-sound-fixed-point.md) | 04, 08, 13, 14 | Offline MILP and interval ranges produce error-bounded fixed-point networks; target arithmetic is part of the proof. |
+| [`yang2026deformablenoise`](papers/2026-yang-deformable-noise-scheduler.md) | 04, 12, 13 | Calibrated noise correction and timestep remapping; distribution preservation is different from trajectory identity. |
