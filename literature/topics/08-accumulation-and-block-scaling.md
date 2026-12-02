@@ -297,3 +297,5 @@ Reviewed **2026-12-01**. [On the Robustness of Sparse Randomized Sketching to FP
 Reviewed **2026-12-01**. [Asymmetric quantization of multiple-and-accumulate operations in deep learning processing](../papers/2019-lin-asymmetric-mac.md): Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mixed-accumulation.md): Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist.
+
+Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision-batching.md): Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller.
