@@ -364,3 +364,4 @@ or access date and a distinct documentation-reading status.
 | [`lin2019asymmetricmac`](papers/2019-lin-asymmetric-mac.md) | 04, 08, 10, 15 | Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. |
 | [`lg2021efficientwinograd`](papers/2021-lg-efficient-winograd.md) | 03, 04, 10 | Winograd affine parameters and QAT without bit expansion are existing disclosure. |
 | [`elarar2025mixedaccumulation`](papers/2025-el-arar-mixed-accumulation.md) | 04, 08, 12, 13, 14 | Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist. |
+| [`lam2020precisionbatching`](papers/2020-lam-precision-batching.md) | 04, 08, 12, 14 | Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller. |
