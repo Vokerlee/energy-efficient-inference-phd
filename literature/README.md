@@ -378,3 +378,4 @@ or access date and a distinct documentation-reading status.
 | [`narita2026quantizationresiduals`](papers/2026-narita-activation-guided-residuals.md) | 04, 05, 13 | Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. |
 | [`hill2026saturq`](papers/2026-hill-saturq.md) | 04, 12, 13 | Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. |
 | [`mazaheri2020symbolicwinograd`](papers/2020-mazaheri-symbolic-winograd.md) | 03, 10, 11 | Symbolic transform generation and CSE are established; compare optimized recipes and bounded storage. |
+| [`chen2026coffee`](papers/2026-chen-coffee-elastic-precision.md) | 02, 04, 12, 15 | Calibrated paired-input statistics guide real online widths and nested reads. |

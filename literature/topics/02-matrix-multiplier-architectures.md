@@ -267,3 +267,7 @@ tradeoff requires separate validation for a fixed INT8 matrix interface.
 ## MaskPE: One Mask, Two Roles: Weight Placement and MAC Gating in Systolic Arrays — 2026-12-02
 
 [Canonical review](../papers/2026-shih-maskpe.md). Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
+
+## Paired-input runtime control
+
+[Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
