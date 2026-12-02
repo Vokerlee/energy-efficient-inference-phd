@@ -206,3 +206,5 @@ Reviewed **2026-12-01**. A [pinned streaming VAE source](../papers/2026-nvidia-c
 Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-01**. [Asymmetric quantization of multiple-and-accumulate operations in deep learning processing](../papers/2019-lin-asymmetric-mac.md): Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. Reading scope and limits are stated in the canonical review.
+
+Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../papers/2026-pan-quantized-winograd-patent.md) separates prepared transform scales from live activation ranges and matches arithmetic dimensions to integer instructions.

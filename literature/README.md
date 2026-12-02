@@ -365,3 +365,4 @@ or access date and a distinct documentation-reading status.
 | [`lg2021efficientwinograd`](papers/2021-lg-efficient-winograd.md) | 03, 04, 10 | Winograd affine parameters and QAT without bit expansion are existing disclosure. |
 | [`elarar2025mixedaccumulation`](papers/2025-el-arar-mixed-accumulation.md) | 04, 08, 12, 13, 14 | Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist. |
 | [`lam2020precisionbatching`](papers/2020-lam-precision-batching.md) | 04, 08, 12, 14 | Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller. |
+| [`pan2026quantizedwinogradpatent`](papers/2026-pan-quantized-winograd-patent.md) | 03, 04, 12, 15 | Learned transform scales, live min/max activation quantization and explicit integer-SIMD shape selection. |
