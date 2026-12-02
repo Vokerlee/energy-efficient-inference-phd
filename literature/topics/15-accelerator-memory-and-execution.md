@@ -208,3 +208,8 @@ Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-s
 Reviewed **2026-12-01**. [Asymmetric quantization of multiple-and-accumulate operations in deep learning processing](../papers/2019-lin-asymmetric-mac.md): Hardware asymmetric MAC and explicit Winograd offset correction precede a new range selector. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../papers/2026-pan-quantized-winograd-patent.md) separates prepared transform scales from live activation ranges and matches arithmetic dimensions to integer instructions.
+
+
+## Exploiting data encoding and reordering for low-power streaming in systolic arrays — 2026-12-02
+
+[Canonical review](../papers/2023-peltekis-encoding-reordering.md). Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.

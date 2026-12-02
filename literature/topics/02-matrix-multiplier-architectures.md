@@ -252,3 +252,8 @@ before selecting direct/implicit lowering or transform hardware.
 moving work from multipliers to shared addition logic. Its FPGA resource
 tradeoff requires separate validation for a fixed INT8 matrix interface.
 
+
+
+## Exploiting data encoding and reordering for low-power streaming in systolic arrays — 2026-12-02
+
+[Canonical review](../papers/2023-peltekis-encoding-reordering.md). Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
