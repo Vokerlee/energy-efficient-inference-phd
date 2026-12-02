@@ -353,3 +353,5 @@ Reviewed **2026-12-01**. [Sketching the Error, Not the Product: Post Hoc Fault R
 Reviewed **2026-12-01**. [On the Robustness of Sparse Randomized Sketching to FP16 Rounding on GPUs](../papers/2026-jeendgar-sparse-sketch-rounding.md): projected numerical observers require explicit noise assumptions and complete runtime cost accounting.
 
 Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mixed-accumulation.md): Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist.
+
+Reviewed **2026-12-02**. [lam2020precisionbatching](../papers/2020-lam-precision-batching.md): Runtime-selectable bit-plane execution with offline precision search; no autonomous current-block error controller.
