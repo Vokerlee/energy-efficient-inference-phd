@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [AWS Neuron: fused AdaLN, gated residual and FP8 quantization](../papers/2026-aws-adaln-quant.md) — Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail.
+
 Reviewed: **2026-11-14**. Initial targeted review of primary papers and official
 documentation. TPU is the central production reference; Trainium2, Blackwell
 SM100, and Gemmini provide bounded comparisons. This is not an exhaustive
