@@ -356,3 +356,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
 
 - [`mcquillan2022bufferaddress`](../papers/2022-mcquillan-convolution-buffer-addressing.md): Kernel-dependent bank rotation, packed-word formats and layer control are existing disclosure.
+
+- [`shen2026wavefront`](../papers/2026-shen-wavefront-datapath.md): Bank/byte addressing, padding validity and locally reconstructed overlap streams; RTL/FPGA scope.
