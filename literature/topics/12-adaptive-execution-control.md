@@ -329,3 +329,8 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Exploiting data encoding and reordering for low-power streaming in systolic arrays — 2026-12-02
 
 [Canonical review](../papers/2023-peltekis-encoding-reordering.md). Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
+
+
+## MaskPE: One Mask, Two Roles: Weight Placement and MAC Gating in Systolic Arrays — 2026-12-02
+
+[Canonical review](../papers/2026-shih-maskpe.md). Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
