@@ -474,3 +474,7 @@ family. Offline point preparation is distinct from current-input decisions.
 ## Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals — 2026-12-02
 
 [Canonical review](../papers/2026-narita-activation-guided-residuals.md). Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. Reading scope and preparation/runtime distinctions are recorded there.
+
+## SaturQ: Saturation-Aware Mixed-Precision Quantization — 2026-12-02
+
+[Canonical review](../papers/2026-hill-saturq.md). Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. Reading scope and preparation/runtime distinctions are recorded there.

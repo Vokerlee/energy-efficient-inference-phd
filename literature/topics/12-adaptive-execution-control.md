@@ -349,3 +349,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## A Bootstrap Method for Error Estimation in Randomized Matrix Multiplication — 2026-12-02
 
 [Canonical review](../papers/2019-lopes-bootstrap-matrix-error.md). Input-specific statistical error/cost estimation; confidence and bootstrap costs require explicit assumptions. Keep original preparation, error source and cost scope explicit before transferring conclusions.
+
+## SaturQ: Saturation-Aware Mixed-Precision Quantization — 2026-12-02
+
+[Canonical review](../papers/2026-hill-saturq.md). Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. Reading scope and preparation/runtime distinctions are recorded there.
