@@ -229,3 +229,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 [Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
 
 - [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
+
+- [`mcquillan2022bufferaddress`](../papers/2022-mcquillan-convolution-buffer-addressing.md): Kernel-dependent bank rotation, packed-word formats and layer control are existing disclosure.
