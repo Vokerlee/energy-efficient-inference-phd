@@ -1,19 +1,24 @@
-# Mathematical notes
+# Research notes
 
-Independent pieces of mathematical background for reuse in research and
-publications. Each note contains its context, assumptions, notation, derivation,
-examples, limits, and references in one standalone LaTeX source.
+Independent pieces of theory, comparison principles, research methodology and
+grouped observations about neural workloads, for reuse in research and
+publications. Each note keeps its context, assumptions, definitions, supporting
+reasoning, evidence limits and references in one standalone LaTeX source.
+Related observations belong together; an individual measurement normally stays
+in its experiment report or model record.
 
 ## Index
 
 | Note | What it explains | Files |
 |---|---|---|
+| Principles for comparing inference optimizations | Matched quality/resource contracts; representation versus physical traffic; whole-workload relevance; cost interactions between combined optimizations; strong controls and negative results. | [PDF](fair-optimization-comparisons.pdf) · [LaTeX](fair-optimization-comparisons.tex) |
 | Activation-error direction and matrix-output error | Why equal activation-error norms can produce different matrix-output errors; the Gram-matrix identity, reinforcement and cancellation, spectral bounds, and cross terms between finite reduction blocks. | [PDF](activation-error-direction.pdf) · [LaTeX](activation-error-direction.tex) |
 | Systematic and random components of propagated error | How mean error and centered fluctuations propagate through fixed linear maps; cross-covariance terms, directional versus RMS gains, normalization, and the assumptions behind linear versus square-root growth. Includes a first-order network interpretation and literature references. | [PDF](systematic-and-random-error-propagation.pdf) · [LaTeX](systematic-and-random-error-propagation.tex) |
 
-These are mathematical background notes. A worked example or identity does not
-by itself establish behavior in trained networks, a new inference algorithm,
-or preserved task quality. Check each note's assumptions before reusing it.
+Notes distinguish established theory, conditional reasoning, measured properties
+of specific configurations and proposed methodology. An identity, reflection or
+small experiment does not establish a new algorithm, general model behavior,
+preserved task quality or energy savings. Check the evidence scope before reuse.
 
 ## Build
 
@@ -32,8 +37,14 @@ again to regenerate them. Published sources and their compiled PDFs are tracked.
 
 ## Reuse
 
-Use the source linked in the index to copy a derivation together with its symbol
-definitions and assumptions. Retain the citations supporting reused results and
+Use the source linked in the index to reuse a derivation, methodological rule or
+grouped observation together with its definitions and assumptions. Retain the
+citations supporting reused results and
 distinguish them from the note's own derivations and examples. Each source embeds
 its bibliography so it can compile independently. Update this index when adding
 a note; describe its precise content so related results can be found quickly.
+
+Keep raw statistics and model-specific reproduction details in the experiment
+repository. Private goals, plans and unapproved architecture details stay outside
+published notes. The notes support the search for useful dissertation results;
+maintaining them is not a substitute for that search.
