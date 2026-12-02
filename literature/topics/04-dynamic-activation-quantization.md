@@ -488,3 +488,5 @@ family. Offline point preparation is distinct from current-input decisions.
 ## Residual dynamics and precision placement
 
 [DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.
+
+- [`ware2024winogradconversion`](../papers/2024-ware-winograd-conversion-pipeline.md): Hardware exponent search and buffered integer Winograd conversion.
