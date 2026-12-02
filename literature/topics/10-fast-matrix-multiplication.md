@@ -237,3 +237,7 @@ hardware substitution.
 ## Symbolic Fourier convolution and error identities
 
 [SFC](../papers/2024-he-symbolic-fourier-convolution.md), reviewed 2026-12-02. An existing real-product alternative to Winograd. The canonical review records an independently checked inconsistency in the printed error identity; keep algebra and invertibility assumptions explicit.
+
+## Symbolic transform implementation baseline
+
+[Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.
