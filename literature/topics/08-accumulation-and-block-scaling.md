@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [Stochastic Rounding in Low-Precision Transformer Inference: A Variable-Precision Emulation Study of a Small GPT-2](../papers/2026-chatelain-rounding-inference.md) — Site-dependent rounding in CPU arithmetic emulation; operand quantization, reduction order and final quality require separate controls.
+
 Additional comparator: [The AetherFloat Family: Block-Scale-Free Quad-Radix Floating-Point Architectures for AI Accelerators](../papers/2026-morisaki-aetherfloat.md) — Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation.
 
 Additional comparator: [NITI: Training Integer Neural Networks Using Integer-only Arithmetic](../papers/2022-wang-niti.md) — Integer training uses dynamic shifts and input-bit pseudo-stochastic rounding; changing-input histograms do not prove conditional independence.
