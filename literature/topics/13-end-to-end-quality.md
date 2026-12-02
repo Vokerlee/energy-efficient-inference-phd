@@ -387,3 +387,7 @@ or the validity of a live switching policy.
 ## SaturQ: Saturation-Aware Mixed-Precision Quantization — 2026-12-02
 
 [Canonical review](../papers/2026-hill-saturq.md). Calibrated nonlinear damage prediction and allocation; activation interactions challenge additive error budgets. Reading scope and preparation/runtime distinctions are recorded there.
+
+## Network–policy interaction
+
+[Frank and Ardis](../papers/2025-frank-catastrophic-dynamic-ptq.md): trained per-example policies under a summed-width constraint; distinguish that budget from energy.
