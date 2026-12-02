@@ -334,3 +334,8 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## MaskPE: One Mask, Two Roles: Weight Placement and MAC Gating in Systolic Arrays — 2026-12-02
 
 [Canonical review](../papers/2026-shih-maskpe.md). Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
+
+
+## Calibrated scaling and live approximate-MAC modes — 2026-12-02
+
+[AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.

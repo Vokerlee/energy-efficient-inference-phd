@@ -163,3 +163,8 @@ Prepared weight correction and causal live activation feedback are distinct.
 Reviewed **2026-12-01**. [Chiplet aware adaptable quantization](../papers/2024-sheikh-chiplet-adaptable-quantization.md): Producer-side previous-statistic quantization is existing hardware disclosure. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization for Video Super-Resolution](../papers/2025-zhang-qbasicvsr.md): Temporal bit adaptation mixes runtime decisions and calibrated layer factors. Reading scope and limits are stated in the canonical review.
+
+
+## Calibrated scaling and live approximate-MAC modes — 2026-12-02
+
+[AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.

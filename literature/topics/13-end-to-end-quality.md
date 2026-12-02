@@ -358,3 +358,8 @@ Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization 
 Reviewed **2026-12-01**. [Dynamic Network Quantization for Efficient Video Inference](../papers/2021-sun-dynamic-video-quantization.md): Frame-dependent precision selection has trained-policy baselines. Reading scope and limits are stated in the canonical review.
 
 Reviewed **2026-12-02**. [elarar2025mixedaccumulation](../papers/2025-el-arar-mixed-accumulation.md): Low-precision first pass, output-based sensitivity estimates and selective higher-precision recomputation already exist.
+
+
+## Calibrated scaling and live approximate-MAC modes — 2026-12-02
+
+[AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.
