@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [AutoEMatic](../papers/2026-ramachandran-autoematic.md).
+
 Reviewed: **2026-11-09**. Four new full-text focused notes and shared modeling
 and energy-measurement evidence. This review proposes an evaluation approach;
 it does not implement an engine or establish energy savings.
