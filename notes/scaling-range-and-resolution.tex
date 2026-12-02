@@ -1,0 +1,117 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Scaling granularity, range and quantization resolution}
+\author{}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Established binary-format properties and a derived
+conditional invariance statement. No new quantization algorithm is claimed.
+
+\section{Why smaller groups need a representation-specific explanation}
+Block quantization assigns one scale to a group of values. Smaller groups can
+follow local magnitudes more closely, but the numerical benefit depends on
+the format, scale representation and finite exponent range. A group size alone
+does not identify the quantization error or the cost of a physical dot product.
+FP8 distinguishes exponent range from significand precision~\cite{micikevicius2022fp8};
+current blockwise and MXFP8 recipes use different group and scale formats~\cite{nvidia2026currentblockfp8}.
+
+Let $x\in\mathbb R$ be a scalar and $s>0$ its reconstruction scale. Write
+\begin{equation}
+ Q_s(x)=s\,\operatorname{RN}_{F}(x/s),
+\end{equation}
+where $\operatorname{RN}_{F}$ rounds to the nearest representable number of
+format $F$, breaking ties toward the even significand. This expression isolates
+operand encoding in exact real scale arithmetic. Accumulation, subsequent
+rescaling and storage rounding require their own contracts.
+
+\section{Uniform integer steps change absolute resolution}
+For signed integer codes with positive limit $q_{\max}$, the corresponding
+quantizer inside its unclipped range is
+\begin{equation}
+ Q_s^{\mathrm{int}}(x)=s\operatorname{round}(x/s),
+ \qquad |\operatorname{round}(x/s)|\leq q_{\max}.
+\end{equation}
+The representable real values lie on the lattice $s\mathbb Z$. Decreasing $s$
+reduces its absolute spacing while also reducing the available range at fixed
+$q_{\max}$. For example, $x=0.6$ rounds to $1$ with $s=1$, and to $0.5$ with
+$s=0.5$. Smaller containing groups can thus change the resolution of ordinary
+values without clipping being present.
+
+\section{Binary scales can leave normal floating-point rounding unchanged}
+Consider a binary floating-point format with $p\geq2$ significand bits,
+including the leading bit, and a finite normal exponent range. In the interior
+of a binade $[2^e,2^{e+1})$, normal values have spacing
+$2^{e-(p-1)}$. Here $e$ is an integer exponent. Let $s=2^k$ for integer $k$.
+
+\begin{proposition}
+Let $s_1=2^{k_1}$ and $s_2=2^{k_2}$. Suppose the representable neighbors
+bracketing each of $x/s_1$ and $x/s_2$ are finite normal numbers, and binary
+exponent shifting maps those brackets to each other without reaching a format
+boundary. Then $Q_{s_1}(x)=Q_{s_2}(x)$.
+\end{proposition}
+\begin{proof}
+Multiplying a normal floating-point value by a power of two preserves its
+significand and shifts its exponent. Under the assumptions, the two pairs of
+bracketing values are related by $s_1/s_2$. Distances to their respective
+inputs therefore have the same ordering. At a tie, the even significand also
+corresponds. Rounding followed by the inverse scale selects the same real value.
+Equivalently, if $|x|$ lies in binade $e_x$, the physical spacing is
+\begin{equation}
+ 2^k 2^{e_x-k-(p-1)}=2^{e_x-(p-1)},
+\end{equation}
+which is independent of $k$ in this normal interior.
+\end{proof}
+
+The proposition gives a sufficient condition, not an unconditional identity
+over the finite format. Zero is separately preserved by all positive scales.
+Negative finite inputs follow by symmetry. For E4M3, $p=4$; its finite range
+and special encodings still have to be respected.
+
+\section{Where a finer floating-point group can help}
+Changing a binary scale can move small values away from subnormal rounding or
+underflow, or prevent large values from clipping or overflowing. These range
+effects can improve accuracy even though normal-interior significand rounding
+is invariant. Nonbinary scales can also move the physical rounding grid, so
+the proposition does not apply to arbitrary FP32 scale values.
+
+Consequently, a finer binary-scaled FP8 group need not improve every tensor's
+operand approximation. Check subnormal/zero counts, clipping, exponent spread,
+actual reconstructed values and receiving-output effects. Similar aggregate
+errors for several group sizes are not automatically an implementation bug or
+evidence that grouping is irrelevant for other distributions.
+
+\section{Numerically equal operands can have different hardware costs}
+Let a physical reduction cover $K$ values, while encoding uses groups of
+$G$ values, with positive integers $K,G$. If the block starts at offset
+$a\in\{0,\ldots,G-1\}$ within a scale group, it intersects
+$\lceil(a+K)/G\rceil$ groups; an aligned start has $a=0$. Independently scaled
+terms require compatible scale reconciliation or separately scaled partial
+sums. Metadata, packing and rescaling costs can differ even when reconstructed
+operands happen to be equal.
+
+Floating-point finite accumulation can also make two partial-sum schedules
+differ after identical operand reconstruction. The invariance proposition
+therefore concerns the defined operand quantizer only. It does not establish
+equal kernel outputs, equal native FP8 arithmetic or equal energy. Compare
+these effects separately, as in the
+\href{fair-optimization-comparisons.pdf}{comparison-principles note}.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{2}
+\bibitem{micikevicius2022fp8} P. Micikevicius et al.
+\emph{FP8 Formats for Deep Learning}. 2022, format definitions and scaling.
+\url{https://arxiv.org/abs/2209.05433v2}.
+\bibitem{nvidia2026currentblockfp8} NVIDIA.
+\emph{Transformer Engine: FP8 Blockwise Scaling and MXFP8}.
+Version 2.21.0 documentation, reviewed 3 December 2026.
+\url{https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/mxfp8/mxfp8.html}.
+\end{thebibliography}
+\endgroup
+\end{document}
