@@ -391,3 +391,4 @@ or access date and a distinct documentation-reading status.
 | [`shen2026wavefront`](papers/2026-shen-wavefront-datapath.md) | 03, 11 | Bank/byte addressing, padding validity and locally reconstructed overlap streams; RTL/FPGA scope. |
 | [`gui2026airwino`](papers/2026-gui-airwino.md) | 03, 10, 14 | Primary indexed excerpts: ARMv8 2D/3D software Winograd; full method inaccessible. |
 | [`taras2018quantizationdps`](papers/2018-taras-quantization-error-dps.md) | 04, 12, 13 | Stochastic fixed-point training with live overflow/error feedback; not a current inference contribution bound. |
+| [`croci2022stochasticrounding`](papers/2022-croci-stochastic-rounding.md) | 04, 08, 13 | Established stochastic rounding theory and implementations; finite random-bit precision and dependence remain explicit. |
