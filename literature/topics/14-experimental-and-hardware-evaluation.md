@@ -403,3 +403,9 @@ scales. Compare these established formats before attributing eight-bit traffic
 reduction to a new integer selector. Scale grouping, physical dot-product width,
 metadata and partial-rescaling costs must be distinguished. The canonical review
 records reading scope and architecture-specific limitations.
+
+
+## Activation-guided residual refinement — 2026-12-03
+
+[DecDEC](../papers/2025-park-decdec.md): see the canonical review for the
+implementation contract and transfer limits.

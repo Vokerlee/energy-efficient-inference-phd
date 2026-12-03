@@ -134,3 +134,9 @@ Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantiza
 ## Understanding LLM Quantization through Activation-Guided Compensation and Orthogonal Residuals — 2026-12-02
 
 [Canonical review](../papers/2026-narita-activation-guided-residuals.md). Exact compensation/residual split and second-moment scaling; backpropagation-free preparation still uses calibration. Reading scope and preparation/runtime distinctions are recorded there.
+
+
+## Activation-guided residual refinement — 2026-12-03
+
+[DecDEC](../papers/2025-park-decdec.md): see the canonical review for the
+implementation contract and transfer limits.
