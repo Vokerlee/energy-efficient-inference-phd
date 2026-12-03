@@ -44,6 +44,10 @@ This reasoning is useful for later articles even when a candidate is rejected.
  another mechanism before implementing expensive live observation.
  \item \textbf{Specify a causal, priced decision.} List available inputs,
  retained state, buffering deadline, statistics, formats and fallback behavior.
+ Check whether a producer already computes a useful statistic. Reuse needs a
+ verified relation to the required quantity, tensor version, row mapping,
+ arithmetic domain and valid lifetime. Inverting a rounded reciprocal need
+ not recover its original input; a conservative decision needs an error bound.
  Future values, a second receiving matrix product or an unreported full-frame
  prepass cannot be used as free decision inputs.
  \item \textbf{Execute changed data through the complete model.} Observe the
