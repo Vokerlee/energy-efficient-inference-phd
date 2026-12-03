@@ -258,3 +258,5 @@ implementation contract and transfer limits.
 ## Approximate normalization providers — 2026-12-03
 
 [Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
+
+- [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
