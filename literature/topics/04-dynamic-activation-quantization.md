@@ -532,3 +532,8 @@ records reading scope and architecture-specific limitations.
 implementation contract and transfer limits.
 
 - [`chang2025inputerrors`](../papers/2025-chang-input-quantization-errors.md): residual sensitivity and normalization; runtime transfer requires a separate contract.
+
+## Randomness quantity and rounding contracts
+
+[Fitzgibbon and Felix](../papers/2025-fitzgibbon-few-bit-stochastic-rounding.md) and
+[Lumbroso](../papers/2013-lumbroso-random-bit-sampling.md): see the canonical reviews.

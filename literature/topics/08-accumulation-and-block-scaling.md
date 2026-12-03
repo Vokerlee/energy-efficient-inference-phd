@@ -335,3 +335,8 @@ records reading scope and architecture-specific limitations.
 ## Approximate normalization providers — 2026-12-03
 
 [Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
+
+## Randomness quantity and rounding contracts
+
+[Fitzgibbon and Felix](../papers/2025-fitzgibbon-few-bit-stochastic-rounding.md) and
+[Lumbroso](../papers/2013-lumbroso-random-bit-sampling.md): see the canonical reviews.
