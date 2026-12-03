@@ -25,3 +25,11 @@ These are probabilistic backward-error bounds, not the exact RMS of additive
 neural errors. Their probability parameters and higher-order terms matter.
 Model 2.1 is not universally valid for deterministic rounding; it establishes
 neither isotropic activation noise nor preserved end-to-end task quality.
+
+## Focused revisit: producer statistics, 2026-12-03
+
+Equations (1.1), (1.2) and Lemma 2.2 also state the standard deterministic
+`gamma_n = n*u/(1-n*u)` bound. This part does not require Model 2.1's statistical
+assumptions. Applying it to a normalization statistic still requires explicit
+reduction-count, normal-arithmetic and overflow assumptions; it does not certify
+an unspecified hardware implementation.
