@@ -541,3 +541,5 @@ implementation contract and transfer limits.
 - [Performing Arithmetic Operations on Round-to-Nearest Representations](../papers/2011-kornerup-rn-arithmetic.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+- [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
