@@ -140,3 +140,5 @@ Reviewed **2026-12-01**. [QuantWM: Temporally Consistent 2-Bit KV Cache Quantiza
 
 [DecDEC](../papers/2025-park-decdec.md): see the canonical review for the
 implementation contract and transfer limits.
+
+- [`chang2025inputerrors`](../papers/2025-chang-input-quantization-errors.md): residual sensitivity and normalization; runtime transfer requires a separate contract.

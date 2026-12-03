@@ -401,3 +401,4 @@ or access date and a distinct documentation-reading status.
 | [`morisaki2026aetherfloat`](papers/2026-morisaki-aetherfloat.md) | 02, 04, 08, 14 | Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation. |
 | [`chatelain2026roundinginference`](papers/2026-chatelain-rounding-inference.md) | 04, 08, 13, 14 | Site-dependent rounding in CPU arithmetic emulation; operand quantization, reduction order and final quality require separate controls. |
 | [`wang2026s3r`](papers/2026-wang-s3r.md) | 04, 08, 12, 14, 15 | Training shares per-token thresholds and corrects realized mean error; RNG/VPU costs and induced covariance matter. |
+| [`chang2025inputerrors`](papers/2025-chang-input-quantization-errors.md) | 04, 05, 12, 13 | Residual sensitivity, learned normalization gains and diagnostic activation patching. |
