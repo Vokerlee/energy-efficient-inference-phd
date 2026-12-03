@@ -262,3 +262,5 @@ implementation contract and transfer limits.
 - [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+- [PlaneZip: Lossless Bit-Plane Compression of Training Activations Offloaded over PCIe](../papers/2026-gu-planezip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
