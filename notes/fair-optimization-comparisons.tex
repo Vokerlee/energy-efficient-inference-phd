@@ -32,10 +32,8 @@ at a specified interface, or elapsed cycles. Different units require separate
 comparisons. A mathematical multiply count is not an energy measurement.
 The threshold $\tau$ should be chosen before examining held-out outcomes.
 
-Compare several feasible points on the quality--cost frontier. A method
-with lower error and greater cost need not dominate a cheaper method.
-Published component/mapping frameworks already support this distinction
-between workload, architecture and mapping~\cite{parashar2019timeloop}.
+Compare the feasible quality--cost frontier, retaining workload, architecture
+and mapping as separate objects~\cite{parashar2019timeloop}.
 
 \section{Separate representation, traffic, work and energy}
 An eight-bit code inventory describes a representation. Physical transfers
@@ -49,11 +47,9 @@ A component model has the form
 \begin{equation}
  E=\sum_a n_a e_a.
 \end{equation}
-The equation defines an estimate when $e_a$ are model parameters. They can
-depend on precision, memory level, operands and technology; historical costs
-must not be treated as current universal constants~\cite{horowitz2014energy}.
-Observer work, scale/header handling, extra weight forms, conversion and result
-traffic belong in the same accounting as the saved products.
+Model parameters $e_a$ depend on precision, memory level, operands and
+technology; historical values are not universal costs~\cite{horowitz2014energy}.
+Include observers, headers, extra weight forms, conversion and result traffic.
 
 For latency, serial addition of all action times can overcount overlap.
 Conversely, an optimistic bottleneck bound need not be achievable. For a
@@ -73,9 +69,8 @@ retains a fraction $\rho\geq0$ of its energy after optimization, then
 \begin{equation}
  E_1/E_0=1-f+f\rho,\qquad (E_0-E_1)/E_0=f(1-\rho).
 \end{equation}
-These are bookkeeping identities under the stated partition. If other
-components change, include those effects. A component's share of MACs cannot
-replace $f$ without an energy model connecting those MACs to all other costs.
+These identities require the stated partition. Include effects on other
+components; a MAC share cannot replace $f$ without an energy model.
 
 \section{Evaluate combinations explicitly}
 Two mechanisms may share observations or packed operands, but can also create
@@ -86,11 +81,9 @@ satisfy the declared quality/resource contract. Define the cost interaction
 \begin{equation}
  I=C_{11}-C_{10}-C_{01}+C_{00}.
 \end{equation}
-This derived difference isolates departure from additive cost savings:
-$I<0$ means that the combined cost is lower than the additive prediction;
-$I>0$ means that the mechanisms interfere in this cost measure. It is not a
-statistical significance test, nor does it quantify quality interaction.
-When measurements are noisy, estimate uncertainty in the same paired design.
+Here $I<0$ means lower combined cost than the additive prediction; $I>0$
+indicates interference. This is neither a significance test nor a quality
+interaction measure. Estimate uncertainty using the same paired design.
 
 Use ablations for the observer, source format, weight format, execution layout
 and policy separately. Dynamic scaling itself is an established baseline,
@@ -98,13 +91,31 @@ including live FP8 groups~\cite{nvidia2026currentblockfp8}. An existing
 algorithm can still motivate a substantive new hardware contribution; the
 specific mechanism and comparison boundary must be identified.
 
-\section{Transferable lessons}
-Retain an unsuccessful comparison with its assumptions and the stronger
-baseline that changed its interpretation. A local error surrogate, a free
-oracle, a numerical kernel check and a complete task evaluation answer
-different questions. Cancellation can improve a paired output without
-establishing a better controller; the related error-direction identities are
-developed in \href{activation-error-direction.pdf}{the activation-error note}.
+\section{Capacity can couple precision to weight reuse}
+For a declared whole-source-row-resident schedule, let $M\geq1$ be the number
+of streamed rows and $K\geq1$ their length. Let $B_A, B_C$ be argument/result
+positive buffer capacities in bytes, $w, s\geq0$ fixed receiver/scratch bytes, $b>0$ source
+bytes per scalar, $h\geq0$ per-row metadata bytes, and $c>0$ live result bytes
+per row. Under these additive allocations, the resident-row limit is
+\begin{equation}
+ L_{\max}=\max\left(0,\min\left(M,
+ \left\lfloor\frac{B_A-w-s}{Kb+h}\right\rfloor,
+ \left\lfloor\frac{B_C}{c}\right\rfloor\right)\right).
+\end{equation}
+If $L_{\max}>0$ and each row batch reloads a receiver of canonical payload
+$W_{\mathrm{tot}}$ bytes, logical receiver reads are
+$\lceil M/L_{\max}\rceil W_{\mathrm{tot}}$. Thus reducing source width can
+reduce weight refills even with unchanged weights. If result capacity fixes
+$L_{\max}$, that benefit can disappear. Metadata and conversion scratch can
+also offset it. This is a cache-capacity accounting example, not a new mapping
+algorithm. Compare stronger source-/result-resident and streamed-epilogue
+schedules~\cite{parashar2019timeloop}; refill, bank and spill assumptions must
+remain explicit. Logical payload counts alone do not measure energy.
+
+Retain negative results, changed assumptions and stronger controls. Distinguish
+local surrogates, free oracles, kernel checks and complete task evaluations.
+The \href{activation-error-direction.pdf}{error-direction note} also explains
+why cancellation can improve a paired output without establishing a better policy.
 
 \begingroup
 \raggedright
