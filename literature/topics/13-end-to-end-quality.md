@@ -411,3 +411,8 @@ or the validity of a live switching policy.
 ## Residual dynamics and precision placement
 
 [DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.
+
+
+## Approximate normalization providers — 2026-12-03
+
+[Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.

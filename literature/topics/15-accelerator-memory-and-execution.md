@@ -253,3 +253,8 @@ records reading scope and architecture-specific limitations.
 
 [DecDEC](../papers/2025-park-decdec.md): see the canonical review for the
 implementation contract and transfer limits.
+
+
+## Approximate normalization providers — 2026-12-03
+
+[Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.

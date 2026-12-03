@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`kang2026softmaxrmsnorm`](papers/2026-kang-softmax-rmsnorm.md) | 08, 11, 13, 15 | Fixed-point normalization pipeline, producer-statistic contracts and restricted scale-error absorption. |
 | [`park2025decdec`](papers/2025-park-decdec.md) | 04, 05, 12, 14, 15 | Live activation-guided weight-residual fetch and correction; calibrated buckets and memory-bound overlap limit transfer to compute-bound arrays. |
 | [`nvidia2026currentblockfp8`](papers/2026-nvidia-current-block-fp8.md) | 04, 08, 14, 15 | Current FP8, 128-value blockwise and32-value MXFP8 baselines; scale granularity differs from physical dot-product width. |
 | [`aws2026adalnquant`](papers/2026-aws-adaln-quant.md) | 04, 08, 11, 12, 14, 15 | Trainium fused gated residual/norm and live row FP8 packing; separate BF16 residual and explicit scale tail. |

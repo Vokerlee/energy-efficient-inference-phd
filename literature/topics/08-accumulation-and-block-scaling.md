@@ -330,3 +330,8 @@ scales. Compare these established formats before attributing eight-bit traffic
 reduction to a new integer selector. Scale grouping, physical dot-product width,
 metadata and partial-rescaling costs must be distinguished. The canonical review
 records reading scope and architecture-specific limitations.
+
+
+## Approximate normalization providers — 2026-12-03
+
+[Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
