@@ -105,21 +105,26 @@ attractive numerical scheme before device implementation.
 \section{Preserving and evaluating the method}
 For each completed research decision, keep a compact record of the question,
 initial assumption, comparator, numerical evidence, representation/schedule
-contract, revised interpretation and next action. Preserve failed controls,
-partial runs and source versions. Group reusable lessons into thematic notes;
-retain detailed raw observations in experiment reports and model records.
+contract, revised interpretation and next action. Link the reasoning explicitly:
+observation $\rightarrow$ possible explanation $\rightarrow$ discriminating
+test $\rightarrow$ research decision. Keep competing explanations and the
+condition that would reopen a rejected candidate. Distinguish a failed
+implementation, an unfavorable tested configuration and a disproved mechanism.
+They justify different conclusions.
 
-To evaluate the search process as a potential contribution, predeclare candidate
-families and an investigation budget. Compare decisions made with and without
-scope checks, arithmetic controls and full movement costs. Record rejected
-false wins, useful mechanisms recovered, missed opportunities and effort
-required to reach a reproducible decision. Removing a gate is a methodological
-ablation; producing more measurements alone does not demonstrate its benefit.
+Preserve failed controls, partial runs and source versions. Group reusable
+lessons into thematic notes; retain raw observations in experiment reports and
+model records. Documentation should support the next scientific decision.
 
-Successful optimization combinations and a validated search method can be
-complementary contributions. This note organizes accumulated experience; it
-does not establish that the current search method is itself novel or already
-successful on an independent evaluation.
+Evaluate the method using predeclared candidate families and an investigation
+budget. Ablate scope checks, arithmetic controls and movement costs; record
+false wins rejected, useful mechanisms recovered, missed opportunities and
+effort to reach reproducible decisions. More measurements alone do not
+demonstrate methodological benefit.
+
+Optimization combinations and a validated search method can be complementary
+contributions. This reflection establishes neither methodological novelty nor
+success on an independent evaluation.
 
 \begingroup
 \raggedright
@@ -129,13 +134,11 @@ successful on an independent evaluation.
 ISPASS, 2019, Sections IV--VI.
 \url{https://ysshao.github.io/assets/papers/ispass_2019.pdf}.
 \bibitem{sanacontrols} Tensor inference experiments.
-\emph{DC-AE decoder in SANA-Sprint 0.6B}: Current-region filter routing and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/dc-ae-sana-decoder/README.md}{\emph{DC-AE decoder in SANA-Sprint 0.6B}}: Current-region filter routing and
 observer cost, experiments dated 2 December 2026. Scoped numerical evidence.
-\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/models/dc-ae-sana-decoder/README.md}.
 \bibitem{projectioncontrols} Tensor inference experiments.
-\emph{Complete LTX projection controls}: receiving arithmetic, row/source
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/651da36576ebcc61011d267409960e8df1637ecd/docs/ltx-adaptive-projection.md}{\emph{Complete LTX projection controls}}: receiving arithmetic, row/source
 representations and independent saved-evidence audits. Source snapshot.
-\url{https://github.com/Vokerlee/tensor-inference-experiments/blob/651da36576ebcc61011d267409960e8df1637ecd/docs/ltx-adaptive-projection.md}.
 \end{thebibliography}
 \endgroup
 \end{document}
