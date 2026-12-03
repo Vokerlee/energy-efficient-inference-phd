@@ -19,3 +19,15 @@ A principled overflow baseline and a warning that narrow accumulation can requir
 ## Limits and transfer conditions
 
 It is weight/training based, not autonomous activation adaptation. Overflow avoidance is not equivalent to preserving floating-point model outputs.
+
+## Focused revisit: receiver arithmetic, 2026-12-03
+
+Section 3, equation (5), bounds intermediate partial sums by the sum of absolute
+products, rather than the possibly cancelled final sum. Section 3.2, equation
+(11), combines an activation-type bound with the weight L1 norm; section 4
+enforces a corresponding weight constraint during training.
+
+This is close prior for norm-based receiver safety checks. Dyadic FP32 exactness
+additionally requires a common scale lattice, sufficient significand precision
+and an explicit exponent/arithmetic domain. A runtime test of that condition
+must not be presented as a new absolute-sum bounding principle.
