@@ -416,3 +416,5 @@ implementation contract and transfer limits.
 [Lumbroso](../papers/2013-lumbroso-random-bit-sampling.md): see the canonical reviews.
 
 - [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+- [PlaneZip: Lossless Bit-Plane Compression of Training Activations Offloaded over PCIe](../papers/2026-gu-planezip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
