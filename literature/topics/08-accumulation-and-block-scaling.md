@@ -340,3 +340,5 @@ records reading scope and architecture-specific limitations.
 
 [Fitzgibbon and Felix](../papers/2025-fitzgibbon-few-bit-stochastic-rounding.md) and
 [Lumbroso](../papers/2013-lumbroso-random-bit-sampling.md): see the canonical reviews.
+
+- [Performing Arithmetic Operations on Round-to-Nearest Representations](../papers/2011-kornerup-rn-arithmetic.md): see the canonical review and its comparison limits (reviewed2026-12-04).
