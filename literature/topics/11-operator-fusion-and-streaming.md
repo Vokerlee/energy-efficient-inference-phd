@@ -227,3 +227,8 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 [Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.
 
 - [`shen2026wavefront`](../papers/2026-shen-wavefront-datapath.md): Bank/byte addressing, padding validity and locally reconstructed overlap streams; RTL/FPGA scope.
+
+
+## Approximate normalization providers — 2026-12-03
+
+[Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
