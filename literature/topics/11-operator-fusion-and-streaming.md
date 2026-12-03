@@ -232,3 +232,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 ## Approximate normalization providers — 2026-12-03
 
 [Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
+
+- [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).

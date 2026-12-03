@@ -406,3 +406,4 @@ or access date and a distinct documentation-reading status.
 | [`lumbroso2013randomsampling`](papers/2013-lumbroso-random-bit-sampling.md) | 04, 08, 12, 14 | Exact random-bit sampling; parallel hardware requires a separate schedule. |
 | [`kornerup2011rnarithmetic`](papers/2011-kornerup-rn-arithmetic.md) | 04, 08 | Rounding metadata and tie-rule boundaries. |
 | [`fox2021blockminifloat`](papers/2021-fox-block-minifloat.md) | 02, 04, 08, 15 | Shared-bias minifloat arithmetic is established. |
+| [`guo2026splitzip`](papers/2026-guo-splitzip.md) | 04, 11, 14, 15 | Calibrated lossless activation coding with sparse escapes. |
