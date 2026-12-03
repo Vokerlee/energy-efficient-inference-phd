@@ -416,3 +416,5 @@ or the validity of a live switching policy.
 ## Approximate normalization providers — 2026-12-03
 
 [Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
+
+- [`chang2025inputerrors`](../papers/2025-chang-input-quantization-errors.md): residual sensitivity and normalization; runtime transfer requires a separate contract.
