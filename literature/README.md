@@ -404,3 +404,4 @@ or access date and a distinct documentation-reading status.
 | [`chang2025inputerrors`](papers/2025-chang-input-quantization-errors.md) | 04, 05, 12, 13 | Residual sensitivity, learned normalization gains and diagnostic activation patching. |
 | [`fitzgibbon2025fewbits`](papers/2025-fitzgibbon-few-bit-stochastic-rounding.md) | 04, 08, 12, 14 | Finite-randomness bias and its averaging contract. |
 | [`lumbroso2013randomsampling`](papers/2013-lumbroso-random-bit-sampling.md) | 04, 08, 12, 14 | Exact random-bit sampling; parallel hardware requires a separate schedule. |
+| [`kornerup2011rnarithmetic`](papers/2011-kornerup-rn-arithmetic.md) | 04, 08 | Rounding metadata and tie-rule boundaries. |
