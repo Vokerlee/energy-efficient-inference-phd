@@ -379,3 +379,9 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 ## Residual dynamics and precision placement
 
 [DynamicPTQ](../papers/2026-zhao-dynamicptq.md): calibrated layer-width placement differs from per-token ranges and an online current-block width selector.
+
+
+## Activation-guided residual refinement — 2026-12-03
+
+[DecDEC](../papers/2025-park-decdec.md): see the canonical review for the
+implementation contract and transfer limits.
