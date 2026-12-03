@@ -405,3 +405,4 @@ or access date and a distinct documentation-reading status.
 | [`fitzgibbon2025fewbits`](papers/2025-fitzgibbon-few-bit-stochastic-rounding.md) | 04, 08, 12, 14 | Finite-randomness bias and its averaging contract. |
 | [`lumbroso2013randomsampling`](papers/2013-lumbroso-random-bit-sampling.md) | 04, 08, 12, 14 | Exact random-bit sampling; parallel hardware requires a separate schedule. |
 | [`kornerup2011rnarithmetic`](papers/2011-kornerup-rn-arithmetic.md) | 04, 08 | Rounding metadata and tie-rule boundaries. |
+| [`fox2021blockminifloat`](papers/2021-fox-block-minifloat.md) | 02, 04, 08, 15 | Shared-bias minifloat arithmetic is established. |

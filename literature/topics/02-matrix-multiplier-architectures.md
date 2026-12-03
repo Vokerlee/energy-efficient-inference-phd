@@ -272,3 +272,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 ## Paired-input runtime control
 
 [Coffee](../papers/2026-chen-coffee-elastic-precision.md): calibrated online estimation and selection.
+
+- [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
