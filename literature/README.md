@@ -449,3 +449,5 @@ or access date and a distinct documentation-reading status.
 | [`chen2021actnn`](papers/2021-chen-actnn.md) | 04, 11, 12, 14 | Live training activation retention and allocation; gradient estimates and solver cost remain explicit. |
 
 | [`delmas2018bittactical`](papers/2018-delmas-bit-tactical.md) | 02, 04, 07, 12, 15 | Prepared weight scheduling plus live activation precision; lookahead competes with activation synchronization. |
+
+| [`shi2026sparsecol`](papers/2026-shi-sparsecol.md) | 02, 04, 07, 14, 15 | Fabricated bit-column sparse processor with configurable dataflow, explicit metadata/reordering and memory costs. |
