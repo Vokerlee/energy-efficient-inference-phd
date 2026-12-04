@@ -172,3 +172,5 @@ Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization 
 ## Calibrated scaling and live approximate-MAC modes — 2026-12-02
 
 [AEMAC](../papers/2026-liu-aemac.md) combines online magnitude dispatch and fixed bias injection with offline-prepared scales/thresholds. Distinguish current-mode selection from autonomous range adaptation; the uniform-error mixture is conditional, not a general output-quality guarantee.
+
+[batcher1968sorting](../papers/1968-batcher-sorting-networks.md): Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. See the canonical review for reading scope and transfer limits.
