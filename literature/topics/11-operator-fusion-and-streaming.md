@@ -284,3 +284,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 [StyleGAN2](../papers/2020-karras-stylegan2.md): Moving input-dependent channel gains between activations and weights is established and implemented; current integer weight recoding, context reuse and programming require a separate comparison (reviewed2026-12-04).
 
 [FlashNorm: Fast Normalization for Transformers](../papers/2024-graef-flashnorm.md): Known norm-weight folding, deferred row scaling and bias/centering handling; distinguish finite-precision and graph eligibility. Reading scope and limits are in the canonical review (2026-12-04).
+
+[Application Aware Tuning of Reconfigurable Multi-Layer Perceptron Architectures](../papers/2018-sanaullah-mlp-tuning.md): Existing streaming maximum search, deferred requantization and coupled buffer/interface costs. Reading scope and transfer limits are in the canonical review (2026-12-05).
