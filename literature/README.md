@@ -424,3 +424,5 @@ or access date and a distinct documentation-reading status.
 | [`yu2026quarkwan22`](papers/2026-yu-quark-wan22.md) | 04, 12, 13, 14 | Vendor quality study; calibration-selected expert/block precision and QDQ limits. |
 
 | [`bhalgat2020lsqplus`](papers/2020-bhalgat-lsq-plus.md) | 04, 05, 12 | Learned asymmetric activation ranges; runtime offsets require separate control and cost. |
+
+| [`peng2025gcqvit`](papers/2025-peng-gcq-vit.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
