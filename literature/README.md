@@ -426,3 +426,5 @@ or access date and a distinct documentation-reading status.
 | [`bhalgat2020lsqplus`](papers/2020-bhalgat-lsq-plus.md) | 04, 05, 12 | Learned asymmetric activation ranges; runtime offsets require separate control and cost. |
 
 | [`peng2025gcqvit`](papers/2025-peng-gcq-vit.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
+
+| [`nagel2019datafree`](papers/2019-nagel-data-free-quantization.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
