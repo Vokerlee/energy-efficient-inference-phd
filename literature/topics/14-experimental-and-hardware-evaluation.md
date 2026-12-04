@@ -418,3 +418,5 @@ implementation contract and transfer limits.
 - [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [PlaneZip: Lossless Bit-Plane Compression of Training Activations Offloaded over PCIe](../papers/2026-gu-planezip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+- [Base-Delta-Immediate compression](../papers/2012-pekhimenko-bdi.md): base-relative coding and reconstruction latency are established; see the canonical review (2026-12-04).
