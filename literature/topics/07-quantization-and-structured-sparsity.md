@@ -335,3 +335,5 @@ inverse costs, rather than presented as a new commutation identity.
 [hotfilter2023sparseblox](../papers/2023-hotfilter-sparse-blox.md): Prepared thresholds, live block pruning and sparse-address cache at the producer. Reading scope and limits are in the canonical review.
 
 [tai2023jointactivation](../papers/2023-tai-joint-activation-compression.md): Joint activation dimension/precision search; dynamic branches change during training. Reading scope and limits are in the canonical review.
+
+[Input-dependent IDWT1998](../papers/1998-fernandez-input-dependent-idwt.md): inverse zero skipping is established; bitmap, buffering and output service remain costs.
