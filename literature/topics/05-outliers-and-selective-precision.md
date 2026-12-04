@@ -154,3 +154,5 @@ implementation contract and transfer limits.
 [valsalam2013sorting](../papers/2013-valsalam-sorting-networks.md): Comparator-count minimization and historical stronger small-network controls; no current optimum or device-PPA claim. See the canonical review for reading scope and transfer limits.
 
 [OrbitQuant: Data-Agnostic Quantization for Image and Video Diffusion Transformers](../papers/2026-lee-orbitquant.md): Calibration-free normalized/rotated codebooks with live token norms; reported products dequantize to BF16, and dynamic AdaLN has a separate path. Reading scope and limits are in the canonical review (2026-12-04).
+
+[M2XFP: A Metadata-Augmented Microscaling Data Format for Efficient Low-bit Quantization](../papers/2026-hu-m2xfp.md): Online activation refinement, packed metadata and explicit systolic decoder/PE/encoder support. Reading scope and transfer limits are in the canonical review (2026-12-05).
