@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`seo2024versa`](papers/2024-seo-versa.md) | 02, 07, 14, 15 | Configurable subarrays and intermediate output buffers; condensed weights and software restoration differ from live activation sparsity. |
 | [`qin2025lowrankwinograd`](papers/2025-qin-low-rank-winograd-3d.md) | 03, 07, 09, 10, 14 | Trained low-rank3D Winograd updates and coordinate-column sparsity with ARM implementation; final2025letter distinguished from2023preprint. |
 | [`lan2017winograd3dgpu`](papers/2017-lan-winograd-3d-gpu.md) | 03, 10, 14 | Established3D transform, per-coordinate GEMMs and inverse-addition overhead; GPU execution differs from fixed-width array cost. |
 | [`kuzmin2023pruningquantization`](papers/2023-kuzmin-pruning-vs-quantization.md) | 04, 07, 13, 14, 15 | Error/SNR and ideal-rate comparison; weight results and omitted mask cost do not settle live activation policies. |

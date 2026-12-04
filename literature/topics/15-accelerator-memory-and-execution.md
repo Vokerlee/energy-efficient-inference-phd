@@ -285,3 +285,5 @@ implementation contract and transfer limits.
 [WACT](../papers/2026-lee-wact.md): see the canonical review for calibration, runtime guard and evaluation boundaries.
 
 [ComPIM](../papers/2026-lee-compim.md): see the canonical review for compressed-domain placement and reader limits.
+
+- [`seo2024versa`](../papers/2024-seo-versa.md): Intermediate output paths and buffered subarrays support sparse/dense execution, with condensed weights and software output restoration. Charge preparation, buffering and partial accumulation.
