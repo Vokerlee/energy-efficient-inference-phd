@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`graef2024flashnorm`](papers/2024-graef-flashnorm.md) | 04, 08, 11, 14 | Known norm-weight folding, deferred row scaling and bias/centering handling; distinguish finite-precision and graph eligibility. |
 | [`karras2020stylegan2`](papers/2020-karras-stylegan2.md) | 04, 11, 14, 15 | Implemented input-dependent weight modulation and activation-side alternative; integer recoding/programming remains a separate cost. |
 | [`qi2026frimxmoe`](papers/2026-qi-fri-mxmoe.md) | 04, 12, 14 | Sparse calibrated cost/error prediction and Lagrangian bit allocation; preparation differs from per-packet hardware selection. |
 | [`feinberg2018scientific`](papers/2018-feinberg-memristive-scientific.md) | 02, 04, 08, 14 | Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer. |
