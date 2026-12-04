@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`lan2017winograd3dgpu`](papers/2017-lan-winograd-3d-gpu.md) | 03, 10, 14 | Established3D transform, per-coordinate GEMMs and inverse-addition overhead; GPU execution differs from fixed-width array cost. |
 | [`kuzmin2023pruningquantization`](papers/2023-kuzmin-pruning-vs-quantization.md) | 04, 07, 13, 14, 15 | Error/SNR and ideal-rate comparison; weight results and omitted mask cost do not settle live activation policies. |
 | [`xie2025nestquant`](papers/2025-xie-nestquant.md) | 04, 08, 12, 14, 15 | Nested weight fields, extra reconstruction bit and paging; distinguish activation query preservation and live control. |
 | [`xiao2019zac`](papers/2019-xiao-zac.md) | 04, 08, 12, 14, 15 | Distinct storage/computation types and conversion placement are established; runtime-statistic contracts remain separate. |

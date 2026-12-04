@@ -243,3 +243,5 @@ hardware substitution.
 [Mazaheri et al.](../papers/2020-mazaheri-symbolic-winograd.md) establish symbolic recipes and CSE; charge storage and changed rounding explicitly.
 
 - [`gui2026airwino`](../papers/2026-gui-airwino.md): Indexed primary excerpts describe 2D/3D ARMv8 Winograd; full method and target-hardware transfer remain unreviewed.
+
+- [`lan2017winograd3dgpu`](../papers/2017-lan-winograd-3d-gpu.md): Established tensor-product3D transforms, separate-coordinate matrix products and inverse-transform overhead; GPU timing is not target-array cost.
