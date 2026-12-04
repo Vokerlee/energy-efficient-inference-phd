@@ -386,3 +386,5 @@ pipeline, and distinguish convolution-heavy decoders from later denoisers.
 [Canonical review](../papers/2023-peltekis-encoding-reordering.md). Runtime encoding/gating plus offline switching-aware weight reordering; publisher excerpts only. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
 
 - [`sanchezflores2024systolicenergy`](../papers/2024-sanchez-flores-systolic-energy.md): FP16/INT16 FPGA comparison with CPU quantization, selectable partial-sum narrowing and explicit PMBus measurement. Arithmetic type, storage width and current-range control are distinct.
+
+[solimine2026precisionmemory](../papers/2026-solimine-precision-memory.md): Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. Scope/assumptions are in the canonical review.
