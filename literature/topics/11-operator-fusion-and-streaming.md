@@ -274,3 +274,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 [gao2023dpacs](../papers/2023-gao-dpacs.md): Hardware-aware live pruning and sparse dataflow; abstract-level review, not a cheap-controller implementation proof. Access and transfer limits are in the canonical review.
 
 [urban2026approximatehaar](../papers/2026-urban-approximate-haar.md): Approximate-add/subtract Haar hardware; public abstract/intro scope, no transferred quality or energy numbers. Access and transfer limits are in the canonical review.
+
+[wang2026mfsa](../papers/2026-wang-mfsa.md): Shared multi-format dot-product PEs and live block-scale rebasing; separate arithmetic support from autonomous statistics/policy. Scope/assumptions are in the canonical review.
