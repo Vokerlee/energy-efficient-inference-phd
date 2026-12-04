@@ -242,3 +242,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 [WACT](../papers/2026-lee-wact.md): see the canonical review for calibration, runtime guard and evaluation boundaries.
 
 [ComPIM](../papers/2026-lee-compim.md): see the canonical review for compressed-domain placement and reader limits.
+
+[ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.

@@ -443,3 +443,5 @@ implementation contract and transfer limits.
 [DYNASTY](../papers/2023-liu-dynasty.md): see the canonical review for training statistics, decision timing and hardware comparison limits.
 
 [Quark Wan2.2](../papers/2026-yu-quark-wan22.md): see the canonical review for calibration, expert coverage and numerical-versus-native evaluation boundaries.
+
+[ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.

@@ -428,3 +428,5 @@ or access date and a distinct documentation-reading status.
 | [`peng2025gcqvit`](papers/2025-peng-gcq-vit.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
 
 | [`nagel2019datafree`](papers/2019-nagel-data-free-quantization.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
+
+| [`chen2021actnn`](papers/2021-chen-actnn.md) | 04, 11, 12, 14 | Live training activation retention and allocation; gradient estimates and solver cost remain explicit. |
