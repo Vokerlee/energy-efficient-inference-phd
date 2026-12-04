@@ -497,3 +497,5 @@ implementation contract and transfer limits.
 [valsalam2013sorting](../papers/2013-valsalam-sorting-networks.md): Comparator-count minimization and historical stronger small-network controls; no current optimum or device-PPA claim. See the canonical review for reading scope and transfer limits.
 
 [yang2019dasnet](../papers/2019-yang-dasnet.md): Energy-ranked live activation masks and quantized deployment are existing mechanisms; rate preparation, finetuning, matrix-axis and ranking costs remain explicit.
+
+[inayat2021cpafactored](../papers/2021-inayat-cpa-gemmini.md): Factored carry/rounding logic trades PE arithmetic against doubled carry-save state and migration registers. Scope/assumptions are in the canonical review.

@@ -311,3 +311,5 @@ implementation contract and transfer limits.
 [batcher1968sorting](../papers/1968-batcher-sorting-networks.md): Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. See the canonical review for reading scope and transfer limits.
 
 [yang2019dasnet](../papers/2019-yang-dasnet.md): Energy-ranked live activation masks and quantized deployment are existing mechanisms; rate preparation, finetuning, matrix-axis and ranking costs remain explicit.
+
+[inayat2021cpafactored](../papers/2021-inayat-cpa-gemmini.md): Factored carry/rounding logic trades PE arithmetic against doubled carry-save state and migration registers. Scope/assumptions are in the canonical review.
