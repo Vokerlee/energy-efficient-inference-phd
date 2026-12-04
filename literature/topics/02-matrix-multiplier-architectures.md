@@ -1,5 +1,7 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+Additional comparator: [BitSys](../papers/2026-liu-bitsys.md) — Runtime precision/channel configuration requires explicit accumulator and output-interface accounting.
+
 Additional comparator: [The AetherFloat Family: Block-Scale-Free Quad-Radix Floating-Point Architectures for AI Accelerators](../papers/2026-morisaki-aetherfloat.md) — Preprint proposes custom formats and shared training RNG; deterministic inference and limited synthesis/QAT evidence require separate interpretation.
 
 Reviewed: **2026-11-08**. Targeted primary-source review. Systolic arrays are
