@@ -314,3 +314,10 @@ range exceptions require a more specific comparison and full-text follow-up.
 - [`qin2025lowrankwinograd`](../papers/2025-qin-low-rank-winograd-3d.md): Final2025letter plus supplement combine trained low-rank3D Winograd updates, coordinate-column sparsity and compact ARM inference. Do not equate arithmetic-reduction ratios with hardware cycles.
 
 - [`seo2024versa`](../papers/2024-seo-versa.md): Intermediate output paths and buffered subarrays support sparse/dense execution, with condensed weights and software output restoration. Charge preparation, buffering and partial accumulation.
+
+## Bounded scheduling and activation precision
+
+Supplement reviewed **2026-12-04**. [Bit-Tactical](../papers/2018-delmas-bit-tactical.md)
+already combines bounded weight movement with live activation precision or
+bit sparsity. Its lookahead/precision tradeoff is a useful comparator; generic
+combination and bounded buffering are not sufficient novelty claims.

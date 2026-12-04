@@ -447,3 +447,5 @@ or access date and a distinct documentation-reading status.
 | [`nagel2019datafree`](papers/2019-nagel-data-free-quantization.md) | 04, 12, 13 | Residual mean compensation; verify acquisition timing and runtime-transfer assumptions. |
 
 | [`chen2021actnn`](papers/2021-chen-actnn.md) | 04, 11, 12, 14 | Live training activation retention and allocation; gradient estimates and solver cost remain explicit. |
+
+| [`delmas2018bittactical`](papers/2018-delmas-bit-tactical.md) | 02, 04, 07, 12, 15 | Prepared weight scheduling plus live activation precision; lookahead competes with activation synchronization. |
