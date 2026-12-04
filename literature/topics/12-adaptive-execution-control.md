@@ -438,3 +438,5 @@ implementation contract and transfer limits.
 [batcher1968sorting](../papers/1968-batcher-sorting-networks.md): Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. See the canonical review for reading scope and transfer limits.
 
 [valsalam2013sorting](../papers/2013-valsalam-sorting-networks.md): Comparator-count minimization and historical stronger small-network controls; no current optimum or device-PPA claim. See the canonical review for reading scope and transfer limits.
+
+[yang2019dasnet](../papers/2019-yang-dasnet.md): Energy-ranked live activation masks and quantized deployment are existing mechanisms; rate preparation, finetuning, matrix-axis and ranking costs remain explicit.
