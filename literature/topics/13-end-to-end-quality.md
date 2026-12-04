@@ -427,3 +427,5 @@ or the validity of a live switching policy.
 [Quark Wan2.2](../papers/2026-yu-quark-wan22.md): see the canonical review for calibration, expert coverage and numerical-versus-native evaluation boundaries.
 
 [GCQ-ViT](../papers/2025-peng-gcq-vit.md): see the canonical review for mean-error correction and its comparison limits.
+
+[Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
