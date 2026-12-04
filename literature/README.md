@@ -458,3 +458,4 @@ or access date and a distinct documentation-reading status.
 
 | [`federici2025stamp`](papers/2025-federici-stamp.md) | 04, 05, 10, 12, 14, 15 | Sequence Haar transforms, unchanged channel weights and mixed-precision activation/KV coding already coexist. |
 | [`hotfilter2023sparseblox`](papers/2023-hotfilter-sparse-blox.md) | 02, 07, 12, 15 | Prepared thresholds, live block pruning and sparse-address cache at the producer. |
+| [`tai2023jointactivation`](papers/2023-tai-joint-activation-compression.md) | 04, 07, 12, 15 | Joint activation dimension/precision search; dynamic branches change during training. |
