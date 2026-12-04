@@ -132,3 +132,5 @@ Reviewed **2026-12-01**. [LightVAE: Towards Compact and Efficient Video Autoenco
 ## Online low-rank feature-cache compression
 
 Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](../papers/2026-yao-lrq-cache.md): LRQ-Cache requires online factorization and reconstruction products.
+
+- [`qin2025lowrankwinograd`](../papers/2025-qin-low-rank-winograd-3d.md): Final2025letter plus supplement combine trained low-rank3D Winograd updates, coordinate-column sparsity and compact ARM inference. Do not equate arithmetic-reduction ratios with hardware cycles.
