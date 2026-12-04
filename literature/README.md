@@ -408,3 +408,4 @@ or access date and a distinct documentation-reading status.
 | [`fox2021blockminifloat`](papers/2021-fox-block-minifloat.md) | 02, 04, 08, 15 | Shared-bias minifloat arithmetic is established. |
 | [`guo2026splitzip`](papers/2026-guo-splitzip.md) | 04, 11, 14, 15 | Calibrated lossless activation coding with sparse escapes. |
 | [`gu2026planezip`](papers/2026-gu-planezip.md) | 11, 12, 14, 15 | Compression-aware transfer and recomputation planning. |
+| [`pekhimenko2012bdi`](papers/2012-pekhimenko-bdi.md) | 11, 14, 15 | Base-relative cache coding and reconstruction cost. |
