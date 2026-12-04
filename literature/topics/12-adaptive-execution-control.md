@@ -412,3 +412,5 @@ implementation contract and transfer limits.
 [Quark Wan2.2](../papers/2026-yu-quark-wan22.md): see the canonical review for calibration, expert coverage and numerical-versus-native evaluation boundaries.
 
 [LSQ+](../papers/2020-bhalgat-lsq-plus.md): see the canonical review for skewed activation ranges, prepared offsets and runtime-transfer limits.
+
+[GCQ-ViT](../papers/2025-peng-gcq-vit.md): see the canonical review for mean-error correction and its comparison limits.
