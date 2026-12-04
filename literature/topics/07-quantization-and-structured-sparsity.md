@@ -321,3 +321,8 @@ Supplement reviewed **2026-12-04**. [Bit-Tactical](../papers/2018-delmas-bit-tac
 already combines bounded weight movement with live activation precision or
 bit sparsity. Its lookahead/precision tradeoff is a useful comparator; generic
 combination and bounded buffering are not sufficient novelty claims.
+
+[SparseCol](../papers/2026-shi-sparsecol.md) supplies a fabricated comparator
+for structured weight-bit sparsity, configurable dataflow and memory layout.
+Its dense dynamic-attention path and prepared Bit-Flip weights must be separated
+from live activation statistics; BTOPS/W uses bit-normalized operations.
