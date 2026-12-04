@@ -588,3 +588,8 @@ implementation contract and transfer limits.
 [ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.
 
 - [`sanchezflores2024systolicenergy`](../papers/2024-sanchez-flores-systolic-energy.md): FP16/INT16 FPGA comparison with CPU quantization, selectable partial-sum narrowing and explicit PMBus measurement. Arithmetic type, storage width and current-range control are distinct.
+
+[ASC](../papers/2024-yao-asc.md) already implements live range observation and
+L1-selected representations in compression hardware. Separate prepared channel
+reordering and endpoint configuration from its genuinely current-block
+interpolation decision. Decoder work and block retention must be priced.
