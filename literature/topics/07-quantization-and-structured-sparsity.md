@@ -326,3 +326,8 @@ combination and bounded buffering are not sufficient novelty claims.
 for structured weight-bit sparsity, configurable dataflow and memory layout.
 Its dense dynamic-attention path and prepared Bit-Flip weights must be separated
 from live activation statistics; BTOPS/W uses bit-normalized operations.
+
+[WCC](../papers/2022-finder-wavelet-compression.md) already combines Haar,
+input-dependent joint shrinkage and quantization for pointwise convolutions.
+Spatial row reduction must be compared with its shared-channel selection and
+inverse costs, rather than presented as a new commutation identity.
