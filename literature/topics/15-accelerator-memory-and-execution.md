@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [SystolicAttention](../papers/2025-lin-systolicattention.md) — Fused array-native attention avoids matrix/vector exchanges; its RTL, synthesis and CUDA numerical checks have distinct scopes.
+
 Additional comparator: [Bélády replacement analysis](../papers/1966-belady-replacement.md) — Known future-reference bounds strengthen fixed-loop operand-residency baselines.
 
 Additional comparator: [Linearly Compressed Pages](../papers/2013-pekhimenko-lcp.md) — Fixed slots, exception pools, cached metadata and overflow handling are established memory-system mechanisms.
