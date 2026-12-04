@@ -266,3 +266,8 @@ implementation contract and transfer limits.
 - [PlaneZip: Lossless Bit-Plane Compression of Training Activations Offloaded over PCIe](../papers/2026-gu-planezip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [Base-Delta-Immediate compression](../papers/2012-pekhimenko-bdi.md): base-relative coding and reconstruction latency are established; see the canonical review (2026-12-04).
+
+
+## Storage versus computation types — 2026-12-04
+
+[Zac](../papers/2019-xiao-zac.md): see the canonical review for established representation-conversion optimization and its runtime-control comparison boundary.

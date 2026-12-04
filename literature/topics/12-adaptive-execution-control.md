@@ -394,3 +394,8 @@ implementation contract and transfer limits.
 [Lumbroso](../papers/2013-lumbroso-random-bit-sampling.md): see the canonical reviews.
 
 - [PlaneZip: Lossless Bit-Plane Compression of Training Activations Offloaded over PCIe](../papers/2026-gu-planezip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+
+## Storage versus computation types — 2026-12-04
+
+[Zac](../papers/2019-xiao-zac.md): see the canonical review for established representation-conversion optimization and its runtime-control comparison boundary.
