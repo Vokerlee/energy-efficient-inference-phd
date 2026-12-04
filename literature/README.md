@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`qi2026frimxmoe`](papers/2026-qi-fri-mxmoe.md) | 04, 12, 14 | Sparse calibrated cost/error prediction and Lagrangian bit allocation; preparation differs from per-packet hardware selection. |
 | [`feinberg2018scientific`](papers/2018-feinberg-memristive-scientific.md) | 02, 04, 08, 14 | Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer. |
 | [`li2020operandshamming`](papers/2020-li-operands-hamming.md) | 01, 02, 12, 14 | Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope. |
 | [`foreland2026streamattention`](papers/2026-foreland-streamattention.md) | 02, 11, 14 | Author-listed systolic attention workshop comparator; full method inaccessible and unread. |
