@@ -467,3 +467,4 @@ or access date and a distinct documentation-reading status.
 | [`buratti2026trewa`](papers/2026-buratti-trewa.md) | 07, 09, 10, 12, 13, 14 | Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. |
 | [`urban2026approximatehaar`](papers/2026-urban-approximate-haar.md) | 02, 08, 10, 11, 13, 14 | Approximate-add/subtract Haar hardware; public abstract/intro scope, no transferred quality or energy numbers. |
 | [`batcher1968sorting`](papers/1968-batcher-sorting-networks.md) | 05, 06, 12, 14, 15 | Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. |
+| [`valsalam2013sorting`](papers/2013-valsalam-sorting-networks.md) | 05, 12, 14 | Comparator-count minimization and historical stronger small-network controls; no current optimum or device-PPA claim. |
