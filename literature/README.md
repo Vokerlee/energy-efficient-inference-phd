@@ -420,3 +420,5 @@ or access date and a distinct documentation-reading status.
 | [`lee2026compim`](papers/2026-lee-compim.md) | 02, 11, 15 | Base-relative compressed-domain path; partial method review. |
 
 | [`liu2023dynasty`](papers/2023-liu-dynasty.md) | 04, 12, 14 | Online training sensitivity; distinguish minibatch statistics from epoch map updates. |
+
+| [`yu2026quarkwan22`](papers/2026-yu-quark-wan22.md) | 04, 12, 13, 14 | Vendor quality study; calibration-selected expert/block precision and QDQ limits. |
