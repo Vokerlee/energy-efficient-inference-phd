@@ -560,3 +560,5 @@ implementation contract and transfer limits.
 [Kuzmin et al.](../papers/2023-kuzmin-pruning-vs-quantization.md): see the canonical review for the error/compression comparison and limits of transferring weight results to live activation control.
 
 [MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
+
+[WACT](../papers/2026-lee-wact.md): see the canonical review for calibration, runtime guard and evaluation boundaries.
