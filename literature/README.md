@@ -416,3 +416,5 @@ or access date and a distinct documentation-reading status.
 | [`usman2026mint`](papers/2026-usman-mint.md) | 02, 04, 12, 14 | Digit-serial termination; prepared layer map and modeled array costs. |
 
 | [`lee2026wact`](papers/2026-lee-wact.md) | 04, 11, 14, 15 | Frozen lossless policy, live RAW guard and complete packet costs. |
+
+| [`lee2026compim`](papers/2026-lee-compim.md) | 02, 11, 15 | Base-relative compressed-domain path; partial method review. |
