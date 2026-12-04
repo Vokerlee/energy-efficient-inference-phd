@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Multi-Level Packing](../papers/2023-zhao-multilevel-packing.md) — Array/head packing and memory-constrained stage partition are established hardware techniques.
+
 Additional comparator: [BitSys](../papers/2026-liu-bitsys.md) — Runtime precision/channel configuration requires explicit accumulator and output-interface accounting.
 
 Additional comparator: [Bélády replacement analysis](../papers/1966-belady-replacement.md) — Known future-reference bounds strengthen fixed-loop operand-residency baselines.
