@@ -463,3 +463,4 @@ or access date and a distinct documentation-reading status.
 | [`fernandez1998inputdependentidwt`](papers/1998-fernandez-input-dependent-idwt.md) | 07, 10, 11, 14 | Live bitmap-guided inverse skipping with explicit testing and preparation costs. |
 | [`shi2026hatq`](papers/2026-shi-hatq.md) | 04, 05, 10, 11, 14 | Folded transform normalization; distinguish live PTQ ranges, prepared strategies and deployment overhead. |
 | [`marchand2001haarhardware`](papers/2001-marchand-haar-hardware.md) | 10, 11, 14 | Pipelined Haar cells and cheap dyadic normalization are established technical mechanisms. |
+| [`gao2023dpacs`](papers/2023-gao-dpacs.md) | 07, 11, 12, 14, 15 | Hardware-aware live pruning and sparse dataflow; abstract-level review, not a cheap-controller implementation proof. |
