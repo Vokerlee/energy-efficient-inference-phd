@@ -439,3 +439,5 @@ implementation contract and transfer limits.
 [MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
 
 [WACT](../papers/2026-lee-wact.md): see the canonical review for calibration, runtime guard and evaluation boundaries.
+
+[DYNASTY](../papers/2023-liu-dynasty.md): see the canonical review for training statistics, decision timing and hardware comparison limits.
