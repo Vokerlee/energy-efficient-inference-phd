@@ -461,3 +461,4 @@ or access date and a distinct documentation-reading status.
 | [`tai2023jointactivation`](papers/2023-tai-joint-activation-compression.md) | 04, 07, 12, 15 | Joint activation dimension/precision search; dynamic branches change during training. |
 | [`krishna2026zerodspwavelet`](papers/2026-krishna-zero-dsp-wavelet.md) | 10, 11, 14 | Multiplier-free LL frontend; same-flow AvgPool and arithmetic replay expose transfer limits. |
 | [`fernandez1998inputdependentidwt`](papers/1998-fernandez-input-dependent-idwt.md) | 07, 10, 11, 14 | Live bitmap-guided inverse skipping with explicit testing and preparation costs. |
+| [`shi2026hatq`](papers/2026-shi-hatq.md) | 04, 05, 10, 11, 14 | Folded transform normalization; distinguish live PTQ ranges, prepared strategies and deployment overhead. |
