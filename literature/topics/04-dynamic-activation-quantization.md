@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [QuaRot](../papers/2024-ashkboos-quarot.md) — Check the transform axis, affine parameters and physical cost of the unfused operations.
+
 Additional comparator: [Sparse quantization neural network coding mode identification method and system](../papers/2021-zhou-bit-bottleneck-patent.md) — Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection.
 
 Additional comparator: [FRI-MxMoE](../papers/2026-qi-fri-mxmoe.md) — Sparse calibrated error/cost interpolation and dual-price allocation; offline preparation, live decisions and discrete optimality require separate evidence.

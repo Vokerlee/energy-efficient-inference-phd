@@ -476,3 +476,4 @@ or access date and a distinct documentation-reading status.
 | [`zhou2021bitbottleneck`](papers/2021-zhou-bit-bottleneck-patent.md) | 04, 07, 12, 14 | Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection. |
 | [`yu2006ratecontrol`](papers/2006-yu-jpeg2000-rate-control.md) | 10, 12, 14 | Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs. |
 | [`chang2006precompression`](papers/2006-chang-precompression-quality.md) | 10, 12, 14 | Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering. |
+| [`ashkboos2024quarot`](papers/2024-ashkboos-quarot.md) | 04, 05, 10, 11, 13, 14 | Normalization-compatible basis changes; preparation, online quantization and rounding costs remain distinct. |
