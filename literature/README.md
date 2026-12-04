@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zhang2025sageattention2`](papers/2025-zhang-sageattention2.md) | 04, 05, 08, 11, 14 | Runtime INT4/FP8 attention, instruction-layout quantization and separate FP32 accumulation. |
 | [`lin2025systolicattention`](papers/2025-lin-systolicattention.md) | 02, 11, 12, 14, 15 | Array-native FlashAttention with distinct RTL, synthesis and numerical evaluation scopes. |
 | [`zhao2023multilevelpacking`](papers/2023-zhao-multilevel-packing.md) | 02, 11, 12, 14 | Reconfigurable columns, head/mask packing and memory-constrained pipeline partition. |
 | [`liu2026bitsys`](papers/2026-liu-bitsys.md) | 02, 04, 12, 14 | Runtime multiplier channel packing; accelerator sums channels into one accumulator. |

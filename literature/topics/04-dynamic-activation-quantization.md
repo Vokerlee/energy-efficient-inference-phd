@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [zhang2025sageattention2](../papers/2025-zhang-sageattention2.md) — Runtime INT4/FP8 attention, instruction-layout quantization and separate FP32 accumulation.
+
 Additional comparator: [BitSys](../papers/2026-liu-bitsys.md) — Runtime precision/channel configuration requires explicit accumulator and output-interface accounting.
 
 Additional technical disclosures: [lossless hardware compression](../papers/2025-subramanian-lossless-hardware-compression.md) and [partial-sum compression](../papers/2024-li-partial-sum-compression.md). Treat these as technical prior art, not measured implementations.
