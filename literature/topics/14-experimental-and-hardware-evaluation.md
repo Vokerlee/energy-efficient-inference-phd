@@ -445,3 +445,5 @@ implementation contract and transfer limits.
 [Quark Wan2.2](../papers/2026-yu-quark-wan22.md): see the canonical review for calibration, expert coverage and numerical-versus-native evaluation boundaries.
 
 [ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.
+
+- [`lan2017winograd3dgpu`](../papers/2017-lan-winograd-3d-gpu.md): Established tensor-product3D transforms, separate-coordinate matrix products and inverse-transform overhead; GPU timing is not target-array cost.
