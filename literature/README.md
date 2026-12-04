@@ -469,3 +469,4 @@ or access date and a distinct documentation-reading status.
 | [`batcher1968sorting`](papers/1968-batcher-sorting-networks.md) | 05, 06, 12, 14, 15 | Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. |
 | [`valsalam2013sorting`](papers/2013-valsalam-sorting-networks.md) | 05, 12, 14 | Comparator-count minimization and historical stronger small-network controls; no current optimum or device-PPA claim. |
 | [`yang2019dasnet`](papers/2019-yang-dasnet.md) | 04, 07, 12, 13, 14, 15 | Live energy-ranked activation masks; separate prepared winner rates/finetuning and ARM ranking costs from target hardware. |
+| [`inayat2021cpafactored`](papers/2021-inayat-cpa-gemmini.md) | 02, 08, 14, 15 | Factored carry/rounding logic trades PE arithmetic against doubled carry-save state and migration registers. |
