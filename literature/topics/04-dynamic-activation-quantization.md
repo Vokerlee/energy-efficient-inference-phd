@@ -593,3 +593,8 @@ implementation contract and transfer limits.
 L1-selected representations in compression hardware. Separate prepared channel
 reordering and endpoint configuration from its genuinely current-block
 interpolation decision. Decoder work and block retention must be priced.
+
+[STaMP](../papers/2025-federici-stamp.md) already combines sequence transforms
+and mixed activation precision without retraining. Its dynamic range setting
+and fixed high-precision token budget must be distinguished from local live
+budget policies and from their physical implementation costs.
