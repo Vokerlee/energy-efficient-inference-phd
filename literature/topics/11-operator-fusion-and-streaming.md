@@ -262,3 +262,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 [ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.
 
 - Refreshed 2026-12-04: [NVDLA CMAC/CACC](../papers/2026-nvidia-nvdla-winograd.md) places Winograd inverse post-additions before buffered accumulation. Assembly-SRAM feedback, prefetch and backpressure are strong output-lifetime baselines; not every coordinate requires a separate spill.
+
+[krishna2026zerodspwavelet](../papers/2026-krishna-zero-dsp-wavelet.md): Multiplier-free LL frontend; same-flow AvgPool and arithmetic replay expose transfer limits. Reading scope and limits are in the canonical review.
