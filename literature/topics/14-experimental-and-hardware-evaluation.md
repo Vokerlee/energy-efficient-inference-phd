@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [feinberg2018scientific](../papers/2018-feinberg-memristive-scientific.md) — Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer.
+
 Additional comparator: [li2020operandshamming](../papers/2020-li-operands-hamming.md) — Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope.
 
 Additional comparator: [foreland2026streamattention](../papers/2026-foreland-streamattention.md) — Author-listed systolic attention workshop comparator; full method inaccessible and unread.

@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`feinberg2018scientific`](papers/2018-feinberg-memristive-scientific.md) | 02, 04, 08, 14 | Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer. |
 | [`li2020operandshamming`](papers/2020-li-operands-hamming.md) | 01, 02, 12, 14 | Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope. |
 | [`foreland2026streamattention`](papers/2026-foreland-streamattention.md) | 02, 11, 14 | Author-listed systolic attention workshop comparator; full method inaccessible and unread. |
 | [`anonymous2026attentionsigmadelta`](papers/2026-anonymous-attention-sigma-delta.md) | 04, 06, 08, 11, 14 | Disclosure abstract: fixed-scale tile quantization and tile-shaped error feedback; proof unread. |
