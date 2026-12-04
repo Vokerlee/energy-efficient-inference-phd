@@ -543,3 +543,8 @@ implementation contract and transfer limits.
 - [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [SplitZip: Ultra Fast Lossless KV Compression for Disaggregated LLM Serving](../papers/2026-guo-splitzip.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+
+## Storage versus computation types — 2026-12-04
+
+[Zac](../papers/2019-xiao-zac.md): see the canonical review for established representation-conversion optimization and its runtime-control comparison boundary.

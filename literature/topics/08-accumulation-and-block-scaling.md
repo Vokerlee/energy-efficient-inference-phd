@@ -344,3 +344,8 @@ records reading scope and architecture-specific limitations.
 - [Performing Arithmetic Operations on Round-to-Nearest Representations](../papers/2011-kornerup-rn-arithmetic.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 - [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
+
+
+## Storage versus computation types — 2026-12-04
+
+[Zac](../papers/2019-xiao-zac.md): see the canonical review for established representation-conversion optimization and its runtime-control comparison boundary.
