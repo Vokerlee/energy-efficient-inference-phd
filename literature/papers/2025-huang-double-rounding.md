@@ -10,7 +10,7 @@
 ## Mechanism and comparison boundary
 
 Double Rounding derives lower-width representations from a stored highest-width
-integer model, using power-of-two-related quantization scales. Multi-precision
+integer weight model, using power-of-two-related weight scales. Multi-precision
 joint QAT, precision-specific learning-rate control and Hessian-informed
 sampling support the trained models.
 
@@ -21,3 +21,14 @@ BF16 activations. Compare initial quantization, learned scale/zero-point,
 tie and clipping rules, activation versus weight storage, and hardware packing.
 Neither its title nor accuracy results establish an untrained runtime source
 controller or a particular im2col memory organization.
+
+## Activation-specific clarification — 2026-12-04
+
+Section3.1, Equations4–5, treats activations separately: their scale and zero
+point can be learned independently for each width from the floating-point
+activation. The shared power-of-two weight transition must not be attributed
+to every activation path. Independent activation scales are therefore already
+covered; the narrower comparison concerns preserving direct current-input
+rounding after compact storage, without learning those scales or keeping the
+original floating-point activation. This clarification uses the versioned primary
+text above; no new implementation or quality result was reproduced.
