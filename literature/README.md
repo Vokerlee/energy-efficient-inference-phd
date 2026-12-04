@@ -465,3 +465,4 @@ or access date and a distinct documentation-reading status.
 | [`marchand2001haarhardware`](papers/2001-marchand-haar-hardware.md) | 10, 11, 14 | Pipelined Haar cells and cheap dyadic normalization are established technical mechanisms. |
 | [`gao2023dpacs`](papers/2023-gao-dpacs.md) | 07, 11, 12, 14, 15 | Hardware-aware live pruning and sparse dataflow; abstract-level review, not a cheap-controller implementation proof. |
 | [`buratti2026trewa`](papers/2026-buratti-trewa.md) | 07, 09, 10, 12, 13, 14 | Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. |
+| [`urban2026approximatehaar`](papers/2026-urban-approximate-haar.md) | 02, 08, 10, 11, 13, 14 | Approximate-add/subtract Haar hardware; public abstract/intro scope, no transferred quality or energy numbers. |
