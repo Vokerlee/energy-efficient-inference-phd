@@ -453,3 +453,5 @@ or access date and a distinct documentation-reading status.
 | [`shi2026sparsecol`](papers/2026-shi-sparsecol.md) | 02, 04, 07, 14, 15 | Fabricated bit-column sparse processor with configurable dataflow, explicit metadata/reordering and memory costs. |
 
 | [`finder2022waveletcompression`](papers/2022-finder-wavelet-compression.md) | 04, 07, 10, 11, 14 | Haar, shared spatial shrinkage and quantized pointwise computation are established together. |
+
+| [`yao2024asc`](papers/2024-yao-asc.md) | 04, 06, 11, 12, 14, 15 | Live endpoint ranges and L1-based interpolation selection with explicit hardware queues/thresholds. |
