@@ -460,3 +460,4 @@ or access date and a distinct documentation-reading status.
 | [`hotfilter2023sparseblox`](papers/2023-hotfilter-sparse-blox.md) | 02, 07, 12, 15 | Prepared thresholds, live block pruning and sparse-address cache at the producer. |
 | [`tai2023jointactivation`](papers/2023-tai-joint-activation-compression.md) | 04, 07, 12, 15 | Joint activation dimension/precision search; dynamic branches change during training. |
 | [`krishna2026zerodspwavelet`](papers/2026-krishna-zero-dsp-wavelet.md) | 10, 11, 14 | Multiplier-free LL frontend; same-flow AvgPool and arithmetic replay expose transfer limits. |
+| [`fernandez1998inputdependentidwt`](papers/1998-fernandez-input-dependent-idwt.md) | 07, 10, 11, 14 | Live bitmap-guided inverse skipping with explicit testing and preparation costs. |
