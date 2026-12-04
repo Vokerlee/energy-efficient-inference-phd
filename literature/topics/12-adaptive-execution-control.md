@@ -404,3 +404,5 @@ implementation contract and transfer limits.
 ## Nested integer representations — 2026-12-04
 
 [NestQuant](../papers/2025-xie-nestquant.md): see the canonical review for weight nesting, residual-bit precedent and the activation-control comparison boundary.
+
+[MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
