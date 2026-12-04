@@ -354,3 +354,5 @@ records reading scope and architecture-specific limitations.
 ## Nested integer representations — 2026-12-04
 
 [NestQuant](../papers/2025-xie-nestquant.md): see the canonical review for weight nesting, residual-bit precedent and the activation-control comparison boundary.
+
+- [`sanchezflores2024systolicenergy`](../papers/2024-sanchez-flores-systolic-energy.md): FP16/INT16 FPGA comparison with CPU quantization, selectable partial-sum narrowing and explicit PMBus measurement. Arithmetic type, storage width and current-range control are distinct.
