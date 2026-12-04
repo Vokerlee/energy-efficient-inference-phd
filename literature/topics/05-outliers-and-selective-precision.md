@@ -148,3 +148,5 @@ implementation contract and transfer limits.
 [LSQ+](../papers/2020-bhalgat-lsq-plus.md): see the canonical review for skewed activation ranges, prepared offsets and runtime-transfer limits.
 
 [shi2026hatq](../papers/2026-shi-hatq.md): Folded transform normalization; distinguish live PTQ ranges, prepared strategies and deployment overhead.
+
+[batcher1968sorting](../papers/1968-batcher-sorting-networks.md): Static comparator networks for bounded statistics ordering; compare width, routing and state, not only node count. See the canonical review for reading scope and transfer limits.
