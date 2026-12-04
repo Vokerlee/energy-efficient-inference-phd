@@ -305,3 +305,8 @@ range exceptions require a more specific comparison and full-text follow-up.
 ## MaskPE: One Mask, Two Roles: Weight Placement and MAC Gating in Systolic Arrays — 2026-12-02
 
 [Canonical review](../papers/2026-shih-maskpe.md). Position-preserving compressed weights and shared bitmap gating with RTL and bounded energy scope. Separate the inspected mechanism, original evaluation scope and any proposed transfer to another datapath.
+
+
+## Matched pruning/quantization comparison — 2026-12-04
+
+[Kuzmin et al.](../papers/2023-kuzmin-pruning-vs-quantization.md): see the canonical review for the error/compression comparison and limits of transferring weight results to live activation control.
