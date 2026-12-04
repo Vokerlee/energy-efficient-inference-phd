@@ -418,3 +418,8 @@ or the validity of a live switching policy.
 [Kang and Wang (2026)](../papers/2026-kang-softmax-rmsnorm.md): see the canonical review.
 
 - [`chang2025inputerrors`](../papers/2025-chang-input-quantization-errors.md): residual sensitivity and normalization; runtime transfer requires a separate contract.
+
+
+## Matched pruning/quantization comparison — 2026-12-04
+
+[Kuzmin et al.](../papers/2023-kuzmin-pruning-vs-quantization.md): see the canonical review for the error/compression comparison and limits of transferring weight results to live activation control.
