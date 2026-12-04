@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Sparse quantization neural network coding mode identification method and system](../papers/2021-zhou-bit-bottleneck-patent.md) — Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection.
+
 Additional comparator: [FRI-MxMoE](../papers/2026-qi-fri-mxmoe.md) — Sparse calibrated error/cost interpolation and dual-price allocation; offline preparation, live decisions and discrete optimality require separate evidence.
 
 Additional comparator: [feinberg2018scientific](../papers/2018-feinberg-memristive-scientific.md) — Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer.
