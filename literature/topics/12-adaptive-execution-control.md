@@ -408,3 +408,5 @@ implementation contract and transfer limits.
 [MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
 
 [DYNASTY](../papers/2023-liu-dynasty.md): see the canonical review for training statistics, decision timing and hardware comparison limits.
+
+[Quark Wan2.2](../papers/2026-yu-quark-wan22.md): see the canonical review for calibration, expert coverage and numerical-versus-native evaluation boundaries.
