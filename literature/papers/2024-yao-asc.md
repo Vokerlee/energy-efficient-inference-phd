@@ -5,7 +5,7 @@
 - Publication: IEEE TCSI71(3),1417–1428,2024; DOI `10.1109/TCSI.2023.3337283`.
 - Source: [author version](https://arxiv.org/abs/2312.08176v1); [full text](https://arxiv.org/html/2312.08176v1).
 - Reviewed: 2026-12-04. Status: **full-text focused reading**.
-- Reading focus: SectionsII-C–H,III-A–C and IV-B/C. No reproduction.
+- Reading focus: SectionsII-C–H,III-A–D and IV-B/C. No reproduction.
 
 ## Mechanism and relevance
 
@@ -23,3 +23,11 @@ does not validate our array or energy model. Compression/decompression is not
 direct matrix execution on indices. This is hardware precedent for current
 ranges, outlier-sensitive representation selection and lightweight loss
 observers, rather than an offline-only algorithm.
+
+## Encoder throughput and retained state
+
+Focused hardware refresh: Section III-D widens and shortens three queues while
+retaining complete blocks. Endpoint/loss reduction trees are pipelined;
+selection logic is replicated. Higher throughput therefore needs explicit
+parallel logic and queue ports. A smaller arithmetic expression alone does
+not establish a sustained encoder rate or eliminate retained candidates.
