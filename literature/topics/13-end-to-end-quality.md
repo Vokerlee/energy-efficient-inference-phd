@@ -431,3 +431,5 @@ or the validity of a live switching policy.
 [Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
 
 [buratti2026trewa](../papers/2026-buratti-trewa.md): Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. Access and transfer limits are in the canonical review.
+
+[urban2026approximatehaar](../papers/2026-urban-approximate-haar.md): Approximate-add/subtract Haar hardware; public abstract/intro scope, no transferred quality or energy numbers. Access and transfer limits are in the canonical review.
