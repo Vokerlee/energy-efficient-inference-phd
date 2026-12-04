@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`lee2026orbitquant`](papers/2026-lee-orbitquant.md) | 04, 05, 13, 14 | Calibration-free normalized/rotated codebooks with live token norms; reported products dequantize to BF16, and dynamic AdaLN has a separate path. |
 | [`graef2024flashnorm`](papers/2024-graef-flashnorm.md) | 04, 08, 11, 14 | Known norm-weight folding, deferred row scaling and bias/centering handling; distinguish finite-precision and graph eligibility. |
 | [`karras2020stylegan2`](papers/2020-karras-stylegan2.md) | 04, 11, 14, 15 | Implemented input-dependent weight modulation and activation-side alternative; integer recoding/programming remains a separate cost. |
 | [`qi2026frimxmoe`](papers/2026-qi-fri-mxmoe.md) | 04, 12, 14 | Sparse calibrated cost/error prediction and Lagrangian bit allocation; preparation differs from per-packet hardware selection. |
