@@ -426,3 +426,5 @@ implementation contract and transfer limits.
 [Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
 
 [ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.
+
+[hotfilter2023sparseblox](../papers/2023-hotfilter-sparse-blox.md): Prepared thresholds, live block pruning and sparse-address cache at the producer. Reading scope and limits are in the canonical review.

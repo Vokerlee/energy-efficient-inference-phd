@@ -292,3 +292,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 [ComPIM](../papers/2026-lee-compim.md): see the canonical review for compressed-domain placement and reader limits.
 
 - [`seo2024versa`](../papers/2024-seo-versa.md): Intermediate output paths and buffered subarrays support sparse/dense execution, with condensed weights and software output restoration. Charge preparation, buffering and partial accumulation.
+
+[hotfilter2023sparseblox](../papers/2023-hotfilter-sparse-blox.md): Prepared thresholds, live block pruning and sparse-address cache at the producer. Reading scope and limits are in the canonical review.
