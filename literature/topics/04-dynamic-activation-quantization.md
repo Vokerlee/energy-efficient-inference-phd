@@ -598,3 +598,5 @@ interpolation decision. Decoder work and block retention must be priced.
 and mixed activation precision without retraining. Its dynamic range setting
 and fixed high-precision token budget must be distinguished from local live
 budget policies and from their physical implementation costs.
+
+[tai2023jointactivation](../papers/2023-tai-joint-activation-compression.md): Joint activation dimension/precision search; dynamic branches change during training. Reading scope and limits are in the canonical review.

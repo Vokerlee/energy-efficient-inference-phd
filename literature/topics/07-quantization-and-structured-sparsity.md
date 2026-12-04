@@ -333,3 +333,5 @@ Spatial row reduction must be compared with its shared-channel selection and
 inverse costs, rather than presented as a new commutation identity.
 
 [hotfilter2023sparseblox](../papers/2023-hotfilter-sparse-blox.md): Prepared thresholds, live block pruning and sparse-address cache at the producer. Reading scope and limits are in the canonical review.
+
+[tai2023jointactivation](../papers/2023-tai-joint-activation-compression.md): Joint activation dimension/precision search; dynamic branches change during training. Reading scope and limits are in the canonical review.
