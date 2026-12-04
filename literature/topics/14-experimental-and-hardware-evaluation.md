@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Efficient Rate Control for JPEG-2000](../papers/2006-yu-jpeg2000-rate-control.md) — Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs.
+
 Additional comparator: [Sparse quantization neural network coding mode identification method and system](../papers/2021-zhou-bit-bottleneck-patent.md) — Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection.
 
 Additional comparator: [FRI-MxMoE](../papers/2026-qi-fri-mxmoe.md) — Sparse calibrated error/cost interpolation and dual-price allocation; offline preparation, live decisions and discrete optimality require separate evidence.

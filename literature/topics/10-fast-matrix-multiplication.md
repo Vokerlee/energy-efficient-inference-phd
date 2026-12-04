@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Additional comparator: [Efficient Rate Control for JPEG-2000](../papers/2006-yu-jpeg2000-rate-control.md) — Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs.
+
 Reviewed: **2026-11-08**. Five new focused primary sources.
 This is a distinct research pilot, not an extension to implement alongside
 every quantization and sparsity experiment.
