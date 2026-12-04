@@ -475,3 +475,4 @@ or access date and a distinct documentation-reading status.
 | [`solimine2026precisionmemory`](papers/2026-solimine-precision-memory.md) | 01, 02, 03, 04, 11, 14, 15 | Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. |
 | [`zhou2021bitbottleneck`](papers/2021-zhou-bit-bottleneck-patent.md) | 04, 07, 12, 14 | Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection. |
 | [`yu2006ratecontrol`](papers/2006-yu-jpeg2000-rate-control.md) | 10, 12, 14 | Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs. |
+| [`chang2006precompression`](papers/2006-chang-precompression-quality.md) | 10, 12, 14 | Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering. |
