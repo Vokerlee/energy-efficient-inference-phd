@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`liu2026bitsys`](papers/2026-liu-bitsys.md) | 02, 04, 12, 14 | Runtime multiplier channel packing; accelerator sums channels into one accumulator. |
 | [`belady1966replacement`](papers/1966-belady-replacement.md) | 11, 14, 15 | Future-reference replacement as a known lower-bound baseline; misses differ from energy. |
 | [`pekhimenko2013lcp`](papers/2013-pekhimenko-lcp.md) | 11, 14, 15 | Fixed compressed slots, exceptions, metadata cache and explicit overflow handling; simulated CPU evidence. |
 | [`subramanian2025lhc`](papers/2025-subramanian-lossless-hardware-compression.md) | 04, 08, 14, 15 | Published disclosure: exact exponent coding, exceptions and indexed blocks; no measured energy. |

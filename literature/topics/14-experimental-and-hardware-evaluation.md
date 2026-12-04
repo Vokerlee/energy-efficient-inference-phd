@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [BitSys](../papers/2026-liu-bitsys.md) — Runtime precision/channel configuration requires explicit accumulator and output-interface accounting.
+
 Additional comparator: [Bélády replacement analysis](../papers/1966-belady-replacement.md) — Known future-reference bounds strengthen fixed-loop operand-residency baselines.
 
 Additional comparator: [Linearly Compressed Pages](../papers/2013-pekhimenko-lcp.md) — Fixed slots, exception pools, cached metadata and overflow handling are established memory-system mechanisms.
