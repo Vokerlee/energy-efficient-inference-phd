@@ -276,3 +276,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 - [A Block Minifloat Representation for Training Deep Neural Networks](../papers/2021-fox-block-minifloat.md): see the canonical review and its comparison limits (reviewed2026-12-04).
 
 [MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
+
+[ComPIM](../papers/2026-lee-compim.md): see the canonical review for compressed-domain placement and reader limits.
