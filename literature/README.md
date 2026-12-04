@@ -474,3 +474,4 @@ or access date and a distinct documentation-reading status.
 | [`wang2026mfsa`](papers/2026-wang-mfsa.md) | 02, 04, 08, 11, 12, 14, 15 | Shared multi-format dot-product PEs and live block-scale rebasing; separate arithmetic support from autonomous statistics/policy. |
 | [`solimine2026precisionmemory`](papers/2026-solimine-precision-memory.md) | 01, 02, 03, 04, 11, 14, 15 | Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. |
 | [`zhou2021bitbottleneck`](papers/2021-zhou-bit-bottleneck-patent.md) | 04, 07, 12, 14 | Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection. |
+| [`yu2006ratecontrol`](papers/2006-yu-jpeg2000-rate-control.md) | 10, 12, 14 | Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs. |
