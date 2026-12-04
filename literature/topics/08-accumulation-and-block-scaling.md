@@ -349,3 +349,8 @@ records reading scope and architecture-specific limitations.
 ## Storage versus computation types — 2026-12-04
 
 [Zac](../papers/2019-xiao-zac.md): see the canonical review for established representation-conversion optimization and its runtime-control comparison boundary.
+
+
+## Nested integer representations — 2026-12-04
+
+[NestQuant](../papers/2025-xie-nestquant.md): see the canonical review for weight nesting, residual-bit precedent and the activation-control comparison boundary.

@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`xie2025nestquant`](papers/2025-xie-nestquant.md) | 04, 08, 12, 14, 15 | Nested weight fields, extra reconstruction bit and paging; distinguish activation query preservation and live control. |
 | [`xiao2019zac`](papers/2019-xiao-zac.md) | 04, 08, 12, 14, 15 | Distinct storage/computation types and conversion placement are established; runtime-statistic contracts remain separate. |
 | [`kang2026softmaxrmsnorm`](papers/2026-kang-softmax-rmsnorm.md) | 08, 11, 13, 15 | Fixed-point normalization pipeline, producer-statistic contracts and restricted scale-error absorption. |
 | [`park2025decdec`](papers/2025-park-decdec.md) | 04, 05, 12, 14, 15 | Live activation-guided weight-residual fetch and correction; calibrated buckets and memory-bound overlap limit transfer to compute-bound arrays. |
