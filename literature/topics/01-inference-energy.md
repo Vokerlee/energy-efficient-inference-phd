@@ -1,5 +1,7 @@
 # 01 — Energy of compute-bound versus memory-bound inference
 
+Additional comparator: [li2020operandshamming](../papers/2020-li-operands-hamming.md) — Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope.
+
 Reviewed: **2026-11-08**. Scope: targeted literature review, including public
 preprints available by this date. Initial evidence base: **17 papers**, with focused
 reading of their full texts. A three-paper supplement was reviewed on
