@@ -255,3 +255,5 @@ hardware substitution.
 [shi2026hatq](../papers/2026-shi-hatq.md): Folded transform normalization; distinguish live PTQ ranges, prepared strategies and deployment overhead.
 
 [marchand2001haarhardware](../papers/2001-marchand-haar-hardware.md): Pipelined Haar cells and cheap dyadic normalization are established technical mechanisms.
+
+[buratti2026trewa](../papers/2026-buratti-trewa.md): Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. Access and transfer limits are in the canonical review.

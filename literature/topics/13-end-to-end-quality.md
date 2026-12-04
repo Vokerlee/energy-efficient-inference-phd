@@ -429,3 +429,5 @@ or the validity of a live switching policy.
 [GCQ-ViT](../papers/2025-peng-gcq-vit.md): see the canonical review for mean-error correction and its comparison limits.
 
 [Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
+
+[buratti2026trewa](../papers/2026-buratti-trewa.md): Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. Access and transfer limits are in the canonical review.
