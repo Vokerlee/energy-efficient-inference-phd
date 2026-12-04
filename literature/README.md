@@ -48,6 +48,8 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`subramanian2025lhc`](papers/2025-subramanian-lossless-hardware-compression.md) | 04, 08, 14, 15 | Published disclosure: exact exponent coding, exceptions and indexed blocks; no measured energy. |
+| [`li2024partialsumdisclosure`](papers/2024-li-partial-sum-compression.md) | 04, 08, 14, 15 | Published disclosure: return-path partial-sum encodings, including lossy examples. |
 | [`lim2022zfpe`](papers/2022-lim-zfpe.md) | 04, 08, 11, 14, 15 | FPGA live-activation compression; lossy arithmetic and estimated power. |
 | [`sanchezflores2024systolicenergy`](papers/2024-sanchez-flores-systolic-energy.md) | 01, 04, 08, 14, 15 | Physical FPGA energy instrumentation, CPU-prepared INT16 and explicit partial-sum narrowing; equal-width formats do not imply fewer bytes. |
 | [`seo2024versa`](papers/2024-seo-versa.md) | 02, 07, 14, 15 | Configurable subarrays and intermediate output buffers; condensed weights and software restoration differ from live activation sparsity. |
