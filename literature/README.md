@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`li2020operandshamming`](papers/2020-li-operands-hamming.md) | 01, 02, 12, 14 | Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope. |
 | [`foreland2026streamattention`](papers/2026-foreland-streamattention.md) | 02, 11, 14 | Author-listed systolic attention workshop comparator; full method inaccessible and unread. |
 | [`anonymous2026attentionsigmadelta`](papers/2026-anonymous-attention-sigma-delta.md) | 04, 06, 08, 11, 14 | Disclosure abstract: fixed-scale tile quantization and tile-shaped error feedback; proof unread. |
 | [`zhang2025sageattention2`](papers/2025-zhang-sageattention2.md) | 04, 05, 08, 11, 14 | Runtime INT4/FP8 attention, instruction-layout quantization and separate FP32 accumulation. |

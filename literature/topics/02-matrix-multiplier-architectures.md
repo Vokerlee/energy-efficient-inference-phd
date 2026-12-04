@@ -1,5 +1,7 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+Additional comparator: [li2020operandshamming](../papers/2020-li-operands-hamming.md) — Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope.
+
 Additional comparator: [foreland2026streamattention](../papers/2026-foreland-streamattention.md) — Author-listed systolic attention workshop comparator; full method inaccessible and unread.
 
 Additional comparator: [SystolicAttention](../papers/2025-lin-systolicattention.md) — Fused array-native attention avoids matrix/vector exchanges; its RTL, synthesis and CUDA numerical checks have distinct scopes.
