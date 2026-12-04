@@ -451,3 +451,5 @@ implementation contract and transfer limits.
 - [`qin2025lowrankwinograd`](../papers/2025-qin-low-rank-winograd-3d.md): Final2025letter plus supplement combine trained low-rank3D Winograd updates, coordinate-column sparsity and compact ARM inference. Do not equate arithmetic-reduction ratios with hardware cycles.
 
 - [`seo2024versa`](../papers/2024-seo-versa.md): Intermediate output paths and buffered subarrays support sparse/dense execution, with condensed weights and software output restoration. Charge preparation, buffering and partial accumulation.
+
+- [`sanchezflores2024systolicenergy`](../papers/2024-sanchez-flores-systolic-energy.md): FP16/INT16 FPGA comparison with CPU quantization, selectable partial-sum narrowing and explicit PMBus measurement. Arithmetic type, storage width and current-range control are distinct.
