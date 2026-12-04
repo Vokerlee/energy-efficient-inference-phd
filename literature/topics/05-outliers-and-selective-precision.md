@@ -1,5 +1,7 @@
 # 05 — Runtime outliers and selective precision
 
+Additional comparator: [zhang2025sageattention2](../papers/2025-zhang-sageattention2.md) — Runtime INT4/FP8 attention, instruction-layout quantization and separate FP32 accumulation.
+
 Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
 
 Reviewed: **2026-11-08**. Five primary full-text focused notes. Focus:
