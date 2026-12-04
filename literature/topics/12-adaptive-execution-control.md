@@ -406,3 +406,5 @@ implementation contract and transfer limits.
 [NestQuant](../papers/2025-xie-nestquant.md): see the canonical review for weight nesting, residual-bit precedent and the activation-control comparison boundary.
 
 [MINT](../papers/2026-usman-mint.md): see the canonical review for decision timing and arithmetic scope.
+
+[DYNASTY](../papers/2023-liu-dynasty.md): see the canonical review for training statistics, decision timing and hardware comparison limits.
