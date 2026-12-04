@@ -1,5 +1,7 @@
 # 07 — Joint activation quantization and structured sparsity
 
+Additional comparator: [Sparse quantization neural network coding mode identification method and system](../papers/2021-zhou-bit-bottleneck-patent.md) — Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection.
+
 Reviewed: **2026-11-08**. Four additional focused paper notes and shared
 systolic, feeder, outlier, and decomposition sources.
 

@@ -473,3 +473,4 @@ or access date and a distinct documentation-reading status.
 | [`inayat2021cpafactored`](papers/2021-inayat-cpa-gemmini.md) | 02, 08, 14, 15 | Factored carry/rounding logic trades PE arithmetic against doubled carry-save state and migration registers. |
 | [`wang2026mfsa`](papers/2026-wang-mfsa.md) | 02, 04, 08, 11, 12, 14, 15 | Shared multi-format dot-product PEs and live block-scale rebasing; separate arithmetic support from autonomous statistics/policy. |
 | [`solimine2026precisionmemory`](papers/2026-solimine-precision-memory.md) | 01, 02, 03, 04, 11, 14, 15 | Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. |
+| [`zhou2021bitbottleneck`](papers/2021-zhou-bit-bottleneck-patent.md) | 04, 07, 12, 14 | Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection. |
