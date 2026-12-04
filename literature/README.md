@@ -455,3 +455,5 @@ or access date and a distinct documentation-reading status.
 | [`finder2022waveletcompression`](papers/2022-finder-wavelet-compression.md) | 04, 07, 10, 11, 14 | Haar, shared spatial shrinkage and quantized pointwise computation are established together. |
 
 | [`yao2024asc`](papers/2024-yao-asc.md) | 04, 06, 11, 12, 14, 15 | Live endpoint ranges and L1-based interpolation selection with explicit hardware queues/thresholds. |
+
+| [`federici2025stamp`](papers/2025-federici-stamp.md) | 04, 05, 10, 12, 14, 15 | Sequence Haar transforms, unchanged channel weights and mixed-precision activation/KV coding already coexist. |
