@@ -572,3 +572,5 @@ implementation contract and transfer limits.
 [GCQ-ViT](../papers/2025-peng-gcq-vit.md): see the canonical review for mean-error correction and its comparison limits.
 
 [Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
+
+[ActNN](../papers/2021-chen-actnn.md): see the canonical review for runtime allocation, activation lifetime and training-versus-inference limits.
