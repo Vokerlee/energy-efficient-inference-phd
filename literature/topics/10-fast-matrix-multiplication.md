@@ -247,3 +247,5 @@ hardware substitution.
 - [`lan2017winograd3dgpu`](../papers/2017-lan-winograd-3d-gpu.md): Established tensor-product3D transforms, separate-coordinate matrix products and inverse-transform overhead; GPU timing is not target-array cost.
 
 - [`qin2025lowrankwinograd`](../papers/2025-qin-low-rank-winograd-3d.md): Final2025letter plus supplement combine trained low-rank3D Winograd updates, coordinate-column sparsity and compact ARM inference. Do not equate arithmetic-reduction ratios with hardware cycles.
+
+[krishna2026zerodspwavelet](../papers/2026-krishna-zero-dsp-wavelet.md): Multiplier-free LL frontend; same-flow AvgPool and arithmetic replay expose transfer limits. Reading scope and limits are in the canonical review.
