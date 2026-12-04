@@ -519,3 +519,5 @@ implementation contract and transfer limits.
 [FlashNorm: Fast Normalization for Transformers](../papers/2024-graef-flashnorm.md): Known norm-weight folding, deferred row scaling and bias/centering handling; distinguish finite-precision and graph eligibility. Reading scope and limits are in the canonical review (2026-12-04).
 
 [OrbitQuant: Data-Agnostic Quantization for Image and Video Diffusion Transformers](../papers/2026-lee-orbitquant.md): Calibration-free normalized/rotated codebooks with live token norms; reported products dequantize to BF16, and dynamic AdaLN has a separate path. Reading scope and limits are in the canonical review (2026-12-04).
+
+[When Double Rounding is Correct](../papers/2026-saiki-correct-double-rounding.md): Mechanized rerounding conditions and format inference; distinguish query carriers from general simulation. Reading scope and transfer limits are in the canonical review (2026-12-05).

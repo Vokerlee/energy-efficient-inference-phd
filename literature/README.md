@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`saiki2026doublerounding`](papers/2026-saiki-correct-double-rounding.md) | 08, 14 | Mechanized rerounding conditions and format inference; distinguish query carriers from general simulation. |
 | [`hu2026m2xfp`](papers/2026-hu-m2xfp.md) | 04, 05, 08, 11, 15 | Online activation refinement, packed metadata and explicit systolic decoder/PE/encoder support. |
 | [`sanaullah2018mlptuning`](papers/2018-sanaullah-mlp-tuning.md) | 02, 04, 11, 15 | Existing streaming maximum search, deferred requantization and coupled buffer/interface costs. |
 | [`lee2026orbitquant`](papers/2026-lee-orbitquant.md) | 04, 05, 13, 14 | Calibration-free normalized/rotated codebooks with live token norms; reported products dequantize to BF16, and dynamic AdaLN has a separate path. |
