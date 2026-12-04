@@ -414,3 +414,5 @@ implementation contract and transfer limits.
 [LSQ+](../papers/2020-bhalgat-lsq-plus.md): see the canonical review for skewed activation ranges, prepared offsets and runtime-transfer limits.
 
 [GCQ-ViT](../papers/2025-peng-gcq-vit.md): see the canonical review for mean-error correction and its comparison limits.
+
+[Data-Free Quantization Through Weight Equalization and Bias Correction](../papers/2019-nagel-data-free-quantization.md): see the canonical review for mean-error correction and its comparison limits.
