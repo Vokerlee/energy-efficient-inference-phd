@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`pekhimenko2013lcp`](papers/2013-pekhimenko-lcp.md) | 11, 14, 15 | Fixed compressed slots, exceptions, metadata cache and explicit overflow handling; simulated CPU evidence. |
 | [`subramanian2025lhc`](papers/2025-subramanian-lossless-hardware-compression.md) | 04, 08, 14, 15 | Published disclosure: exact exponent coding, exceptions and indexed blocks; no measured energy. |
 | [`li2024partialsumdisclosure`](papers/2024-li-partial-sum-compression.md) | 04, 08, 14, 15 | Published disclosure: return-path partial-sum encodings, including lossy examples. |
 | [`lim2022zfpe`](papers/2022-lim-zfpe.md) | 04, 08, 11, 14, 15 | FPGA live-activation compression; lossy arithmetic and estimated power. |
