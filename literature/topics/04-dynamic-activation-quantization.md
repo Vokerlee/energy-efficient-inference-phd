@@ -553,3 +553,8 @@ implementation contract and transfer limits.
 ## Nested integer representations — 2026-12-04
 
 [NestQuant](../papers/2025-xie-nestquant.md): see the canonical review for weight nesting, residual-bit precedent and the activation-control comparison boundary.
+
+
+## Matched pruning/quantization comparison — 2026-12-04
+
+[Kuzmin et al.](../papers/2023-kuzmin-pruning-vs-quantization.md): see the canonical review for the error/compression comparison and limits of transferring weight results to live activation control.
