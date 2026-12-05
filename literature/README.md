@@ -489,3 +489,4 @@ or access date and a distinct documentation-reading status.
 | [`xiao2026wincim`](papers/2026-xiao-win-cim.md) | 02, 03, 10, 12 | Abstract-only GWino/digital-CIM/RISC-V comparator; live activation policy and full-system cost remain unread. |
 | [`xue2026rowcache`](papers/2026-xue-winograd-row-cache.md) | 03, 04, 10, 12, 15 | Publisher snippets: configurable Winograd row buffers and layer-dependent reuse with INT8; exact runtime range/precision policy unread. |
 | [`lee2025winogradbuffer`](papers/2025-lee-winograd-buffer.md) | 03, 04, 10, 15 | Institutional abstract: stride-two Winograd/tile access and PTQ; compare inter-layer layout costs, not just multiplication counts. |
+| [`chen2025conceal`](papers/2025-chen-conceal.md) | 02, 03, 10, 11 | Primary abstracts: GCU Winograd partition/layout/parallel template; software speedups do not imply target-array costs. |
