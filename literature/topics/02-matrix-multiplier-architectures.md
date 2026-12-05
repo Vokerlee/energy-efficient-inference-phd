@@ -304,3 +304,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 [solimine2026precisionmemory](../papers/2026-solimine-precision-memory.md): Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. Scope/assumptions are in the canonical review.
 
 [Application Aware Tuning of Reconfigurable Multi-Layer Perceptron Architectures](../papers/2018-sanaullah-mlp-tuning.md): Existing streaming maximum search, deferred requantization and coupled buffer/interface costs. Reading scope and transfer limits are in the canonical review (2026-12-05).
+
+- Refreshed 2026-12-05: [Win-CIM: A Winograd-optimized full-Digital Computing-in-Memory accelerator for general convolution in CNNs](../papers/2026-xiao-win-cim.md). Abstract-only GWino/digital-CIM/RISC-V comparator; live activation policy and full-system cost remain unread.
