@@ -437,3 +437,5 @@ or the validity of a live switching policy.
 [yang2019dasnet](../papers/2019-yang-dasnet.md): Energy-ranked live activation masks and quantized deployment are existing mechanisms; rate preparation, finetuning, matrix-axis and ranking costs remain explicit.
 
 [OrbitQuant: Data-Agnostic Quantization for Image and Video Diffusion Transformers](../papers/2026-lee-orbitquant.md): Calibration-free normalized/rotated codebooks with live token norms; reported products dequantize to BF16, and dynamic AdaLN has a separate path. Reading scope and limits are in the canonical review (2026-12-04).
+
+- Refreshed 2026-12-05: [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.

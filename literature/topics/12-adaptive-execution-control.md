@@ -458,3 +458,5 @@ implementation contract and transfer limits.
 - Refreshed 2026-12-05: [A high-energy-efficiency object detection accelerator based on the winograd algorithm and deep configurable row cache](../papers/2026-xue-winograd-row-cache.md). Publisher snippets: configurable Winograd row buffers and layer-dependent reuse with INT8; exact runtime range/precision policy unread.
 
 - Refreshed 2026-12-05: [Residue number system in a photonic matrix accelerator](../papers/2023-hein-photonic-rns.md). Existing photonic/RNS/optional-Winograd disclosure; no reproduced cost or live residue-policy result.
+
+- Refreshed 2026-12-05: [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
