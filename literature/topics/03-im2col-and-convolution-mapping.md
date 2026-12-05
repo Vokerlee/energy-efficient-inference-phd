@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+Additional technical disclosure: [gong2021winogradcalibration](../papers/2021-gong-winograd-calibration.md) — Calibrated transformed-domain scales and FP32 quantize/dequantize operations; distinguish live integer transforms and exact path compatibility.
+
 Additional comparator: [choi2018jointwinograd](../papers/2018-choi-joint-spatial-winograd.md) — One compressed model for spatial and Winograd deployment; joint regularization, codebook fine-tuning and domain-specific pruning are preparation costs.
 
 Reviewed: **2026-11-08**. Targeted review of six additional primary papers,
