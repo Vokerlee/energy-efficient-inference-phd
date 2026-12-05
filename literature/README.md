@@ -495,3 +495,4 @@ or access date and a distinct documentation-reading status.
 | [`hein2023photonicrns`](papers/2023-hein-photonic-rns.md) | 02, 04, 10, 12 | Technical disclosure already combines photonic residue-vector operations and optional Winograd; reconstruction range and live policy need separate checks. |
 | [`shewchuk1997adaptive`](papers/1997-shewchuk-adaptive-predicates.md) | 06, 12, 13 | Adaptive exact filtering is established; distinguish operation-graph contracts, uncertainty and fallback cost from neural hardware results. |
 | [`bronnimann2001filters`](papers/2001-bronnimann-interval-filters.md) | 06, 12, 13 | Adaptive exact filtering is established; distinguish operation-graph contracts, uncertainty and fallback cost from neural hardware results. |
+| [`mori2026dasq`](papers/2026-mori-dasq.md) | 04, 05, 07, 14 | Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. |

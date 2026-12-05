@@ -638,3 +638,5 @@ budget policies and from their physical implementation costs.
 - Refreshed 2026-12-05: [Residue number system in a photonic matrix accelerator](../papers/2023-hein-photonic-rns.md). Existing photonic/RNS/optional-Winograd disclosure; no reproduced cost or live residue-policy result.
 
 - Refreshed 2026-12-05: [`lin2021asymmetricmac`](../papers/2021-lin-asymmetric-mac-hardware.md) explicitly discloses two-sided affine Winograd correction in hardware. A current-input legality/cost policy remains a separate question.
+
+[Rethinking Asymmetric Quantization: Hidden Symmetry in Vision Model Weights](../papers/2026-mori-dasq.md): Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. Reading scope and limits are in the canonical review (2026-12-05).
