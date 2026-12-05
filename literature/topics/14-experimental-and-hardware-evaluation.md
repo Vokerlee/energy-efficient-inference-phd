@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [knuth1995twoway](../papers/1995-knuth-two-way-rounding.md) — Known floor/ceil rounding preserving two ordered sets of partial sums; bounded filter rounding is a reuse of established mathematics.
+
 Additional comparator: [QuaRot](../papers/2024-ashkboos-quarot.md) — Check the transform axis, affine parameters and physical cost of the unfused operations.
 
 Additional comparator: [Precompression Quality-Control Algorithm for JPEG 2000](../papers/2006-chang-precompression-quality.md) — Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering.

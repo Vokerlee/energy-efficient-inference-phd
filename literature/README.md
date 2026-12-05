@@ -506,3 +506,4 @@ or access date and a distinct documentation-reading status.
 | [`kim2024quick`](papers/2024-kim-quick.md) | 03, 15 | Offline weight interleaving avoids dequantized shared-memory writeback; compare dynamic activation writer costs separately. |
 | [`ocp2023mxspec`](papers/2023-ocp-microscaling-specification.md) | 04, 08, 15 | MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator. |
 | [`nvidia2026cutlassscales`](papers/2026-nvidia-cutlass-scale-layout.md) | 04, 08, 15 | Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking. |
+| [`knuth1995twoway`](papers/1995-knuth-two-way-rounding.md) | 08, 14 | Known floor/ceil rounding preserving two ordered sets of partial sums; bounded filter rounding is a reuse of established mathematics. |
