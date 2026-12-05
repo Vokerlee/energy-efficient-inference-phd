@@ -652,3 +652,5 @@ budget policies and from their physical implementation costs.
 
 - [Unified Hessian-guided PTQ](../papers/2026-toftrup-unified-hessian-ptq.md)
   separates current-input scales from calibrated clipping and sensitivity.
+
+- [OCP Microscaling Formats (MX) Specification, Version 1.0](../papers/2023-ocp-microscaling-specification.md): MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator.
