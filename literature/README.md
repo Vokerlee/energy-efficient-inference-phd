@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`kim2024hyq`](papers/2024-kim-hyq.md) | 05, 11 | Calibrated receiving-error scaling and integer softmax RTL; distinguish live policies and component energy. |
 | [`cao2025hmsa`](papers/2025-cao-hmsa.md) | 02, 04 | DSP/LUT systolic packing and hardware-equivalent precision search; indexed excerpts, no live activation-policy claim. |
 | [`lai2023arraywinograd`](papers/2023-lai-array-winograd.md) | 02, 03, 04, 14 | Primary abstract: FPGA Winograd/kernel decomposition and configurable multiplier; detailed digit/runtime contract unread. |
 | [`lin2021asymmetricmac`](papers/2021-lin-asymmetric-mac-hardware.md) | 03, 04, 08, 12, 14 | Disclosed two-sided affine Winograd correction, source sums and prepared terms; generic hardware compensation is established. |
