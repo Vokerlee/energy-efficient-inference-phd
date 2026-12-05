@@ -5,6 +5,7 @@
 - Source: [official unit description](https://nvdla.org/hw/v1/ias/unit_description).
 - Reviewed: 2026-11-24. Status: **primary documentation, focused reading** of Convolution Pipeline, Direct Convolution and Winograd Convolution; release scope `nvdlav1`. Refreshed 2026-12-04 with focused reading of CMAC and CACC working flow, buffering and backpressure.
 - Refreshed 2026-12-05: [precision-preservation programming documentation](https://nvdla.org/hw/v1/ias/precision.html), focused converter, convolution and FP16-error sections.
+- Refreshed 2026-12-05: focused primary reading of Convolution DMA, Convolution Buffer and Convolution Sequence Controller for compressed weights.
 
 ## Contribution and relevance
 
@@ -54,3 +55,17 @@ live offsets per transformed plane are not established by this documentation.
 It also gives error tolerances for FP16 direct and Winograd convolution rather
 than assuming floating bit identity. A new exact integer recoding experiment
 must keep its own rounding, accumulator-width and padding contracts explicit.
+
+## Compressed-buffer boundary, refreshed 2026-12-05
+
+CDMA fetches compressed weights and their WMB/WGS metadata. CBUF retains
+weight and WMB buffers; compressed mode reserves bank 15 for WMB, reducing
+the banks available to weights and activations. CSC_WL reads the buffered
+weights and decompresses them before delivering values to CMAC.
+
+This is an established compressed-resident buffer with a loader-side decoder,
+not evidence that every compressed operand must first be expanded into dense
+argument SRAM. A comparison should price both dense-bank materialization and
+inline decoding, including metadata capacity and final coefficient delivery.
+CDMA's documented reads are 64-byte aligned; that is a release-specific
+architectural fact, not a universal transaction size or an energy result.

@@ -4,7 +4,7 @@
 - Authors: Nathan Bell; Michael Garland.
 - Publication: NVIDIA Technical Report NVR-2008-004, 11 December 2008.
 - Primary sources: [NVIDIA record](https://research.nvidia.com/publication/2008-12_efficient-sparse-matrix-vector-multiplication-cuda), [report PDF](https://www.nvidia.com/docs/IO/66889/nvr-2008-004.pdf).
-- Reviewed: 2026-12-05. **Focused primary full-text reading: Sections 3.2, 3.5, 4.2 and 4.5**; not the entire report.
+- Reviewed: 2026-12-05. **Focused primary full-text reading: Sections 3.2, 3.4, 3.5, 4.2 and 4.5**; not the entire report. Section 3.4 was additionally checked for CSR pointers and canonical row structure.
 
 ## Contribution and relevance
 
