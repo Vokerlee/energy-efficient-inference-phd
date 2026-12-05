@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional technical disclosure: [gong2021winogradcalibration](../papers/2021-gong-winograd-calibration.md) — Calibrated transformed-domain scales and FP32 quantize/dequantize operations; distinguish live integer transforms and exact path compatibility.
+
 Additional comparator: [knuth1995twoway](../papers/1995-knuth-two-way-rounding.md) — Known floor/ceil rounding preserving two ordered sets of partial sums; bounded filter rounding is a reuse of established mathematics.
 
 Additional comparator: [feinberg2018scientific](../papers/2018-feinberg-memristive-scientific.md) — Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer.
