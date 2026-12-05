@@ -267,3 +267,5 @@ hardware substitution.
 [urban2026approximatehaar](../papers/2026-urban-approximate-haar.md): Approximate-add/subtract Haar hardware; public abstract/intro scope, no transferred quality or energy numbers. Access and transfer limits are in the canonical review.
 
 - Refreshed 2026-12-05: [WiFlow: A Precision-Scalable DNN Training Accelerator Through Winograd Algorithm and Dataflow Co-Design](../papers/2026-wang-wiflow.md). Abstract-only training comparator for precision-scalable Winograd, channel augmentation and hierarchical reuse; detailed live policy unread.
+
+- Refreshed 2026-12-05: [Win-CIM: A Winograd-optimized full-Digital Computing-in-Memory accelerator for general convolution in CNNs](../papers/2026-xiao-win-cim.md). Abstract-only GWino/digital-CIM/RISC-V comparator; live activation policy and full-system cost remain unread.
