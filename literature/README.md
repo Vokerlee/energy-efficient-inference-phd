@@ -486,3 +486,4 @@ or access date and a distinct documentation-reading status.
 | [`chang2006precompression`](papers/2006-chang-precompression-quality.md) | 10, 12, 14 | Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering. |
 | [`ashkboos2024quarot`](papers/2024-ashkboos-quarot.md) | 04, 05, 10, 11, 13, 14 | Normalization-compatible basis changes; preparation, online quantization and rounding costs remain distinct. |
 | [`wang2026wiflow`](papers/2026-wang-wiflow.md) | 03, 04, 10, 12, 15 | Abstract-only training comparator for precision-scalable Winograd, channel augmentation and hierarchical reuse; detailed live policy unread. |
+| [`xiao2026wincim`](papers/2026-xiao-win-cim.md) | 02, 03, 10, 12 | Abstract-only GWino/digital-CIM/RISC-V comparator; live activation policy and full-system cost remain unread. |
