@@ -335,3 +335,7 @@ implementation contract and transfer limits.
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
 
 - Refreshed2026-12-05: [`guo2025winogradcim`](../papers/2025-guo-winograd-hybrid-cim.md): Prepared weight reuse and pre/inner/post-macro cost boundaries; verify original power figures before transferring them.
+
+
+- [NVIDIA TMA im2col](../papers/2026-nvidia-tma-im2col.md) provides descriptor-driven
+  gathering; match its layout and transfer constraints before comparison.

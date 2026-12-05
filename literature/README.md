@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`nvidia2026tmaim2col`](papers/2026-nvidia-tma-im2col.md) | 03, 15 | Descriptor-driven hardware im2col gathering, layouts and swizzles; distinguish range adaptation. |
 | [`toftrup2026unifiedhessian`](papers/2026-toftrup-unified-hessian-ptq.md) | 04, 13 | Output-sensitive joint PTQ; current scales with an offline-selected clipping factor. |
 | [`kim2024hyq`](papers/2024-kim-hyq.md) | 05, 11 | Calibrated receiving-error scaling and integer softmax RTL; distinguish live policies and component energy. |
 | [`cao2025hmsa`](papers/2025-cao-hmsa.md) | 02, 04 | DSP/LUT systolic packing and hardware-equivalent precision search; indexed excerpts, no live activation-policy claim. |
