@@ -382,3 +382,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - Refreshed 2026-12-05: [ConCeal: A Winograd convolution code template for optimising GCU in parallel](../papers/2025-chen-conceal.md). Primary abstracts: GCU Winograd partition/layout/parallel template; software speedups do not imply target-array costs.
 
 - Refreshed 2026-12-05: [`lin2021asymmetricmac`](../papers/2021-lin-asymmetric-mac-hardware.md) explicitly discloses two-sided affine Winograd correction in hardware. A current-input legality/cost policy remains a separate question.
+
+- Refreshed 2026-12-05: [`lai2023arraywinograd`](../papers/2023-lai-array-winograd.md) gives an abstract-level hardware comparator for Winograd/kernel decomposition and configurable precision; exact multiplier and live-control details remain unread.
