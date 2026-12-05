@@ -26,3 +26,12 @@ already architectural techniques. A numerical experiment comparing these orders
 must not claim the reordering itself as new. Fixed-point widths, buffering and
 external-memory configuration differ from a BF16/FP32 matrix interface. The
 review does not reproduce the FPGA performance measurements.
+
+
+## Source-retention refresh —2026-12-06
+
+Focused rereading of III-B–III-C: the row buffers retain rows from all input
+features to avoid intermediate output spills while iterating output features.
+Moving channel sums across the inverse is already an explicit resource tradeoff.
+A K-stripe comparison must therefore charge source reloads across output panels
+or the alternative partial-output residency. Buffer fit alone does not settle it.

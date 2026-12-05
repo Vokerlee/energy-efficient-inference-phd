@@ -345,3 +345,5 @@ implementation contract and transfer limits.
 - [OCP Microscaling Formats (MX) Specification, Version 1.0](../papers/2023-ocp-microscaling-specification.md): MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator.
 
 - [CUTLASS block-scaled scale layout](../papers/2026-nvidia-cutlass-scale-layout.md): Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking.
+
+- [Hattink2020 source retention](../papers/2020-hattink-winograd-memories.md): all-input row residency and pre/post-inverse summation are existing controls; charge rereads or output state in stripe comparisons (refreshed2026-12-06).
