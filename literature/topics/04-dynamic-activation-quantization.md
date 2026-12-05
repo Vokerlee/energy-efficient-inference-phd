@@ -644,3 +644,5 @@ budget policies and from their physical implementation costs.
 [S2D: Selective Spectral Decay for Quantization-Friendly Conditioning of Neural Activations](../papers/2026-chavan-spectral-decay.md): Training-time selective spectral conditioning for activation outliers; compare model families and avoid transferring spectral correlations into live guarantees. Reading scope and limits are in the canonical review (2026-12-05).
 
 [Hardware-Friendly Quantization via Outlier Scaling in Convolution-Attention-Based Hybrid Networks](../papers/2025-kim-hybrid-outlier-scaling.md): Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. Reading scope and limits are in the canonical review (2026-12-05).
+
+- Refreshed2026-12-05: [`cao2025hmsa`](../papers/2025-cao-hmsa.md): Architecture-equivalent precision selection is prior art; the examined policy chooses and requantizes layers before deployment.
