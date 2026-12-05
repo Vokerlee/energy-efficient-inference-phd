@@ -503,3 +503,4 @@ or access date and a distinct documentation-reading status.
 | [`chavan2026s2d`](papers/2026-chavan-spectral-decay.md) | 04, 05, 09, 13 | Training-time selective spectral conditioning for activation outliers; compare model families and avoid transferring spectral correlations into live guarantees. |
 | [`kim2025outlierscaling`](papers/2025-kim-hybrid-outlier-scaling.md) | 04, 05, 11, 14 | Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. |
 | [`bell2008spmv`](papers/2008-bell-garland-spmv.md) | 03, 07, 10, 14, 15 | Established ELL/HYB padding, indices and gather costs; historical GPU thresholds are not target-array costs. |
+| [`kim2024quick`](papers/2024-kim-quick.md) | 03, 15 | Offline weight interleaving avoids dequantized shared-memory writeback; compare dynamic activation writer costs separately. |
