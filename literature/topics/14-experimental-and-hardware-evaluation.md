@@ -523,3 +523,5 @@ implementation contract and transfer limits.
 [When Double Rounding is Correct](../papers/2026-saiki-correct-double-rounding.md): Mechanized rerounding conditions and format inference; distinguish query carriers from general simulation. Reading scope and transfer limits are in the canonical review (2026-12-05).
 
 [Gaussian Error Linear Units (GELUs)](../papers/2016-hendrycks-gelu.md): Exact activation definition versus approximations; source-range contracts require separate rounding and graph checks. Scope and inspected sections are recorded in the canonical review (2026-12-05).
+
+[Rethinking Asymmetric Quantization: Hidden Symmetry in Vision Model Weights](../papers/2026-mori-dasq.md): Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. Reading scope and limits are in the canonical review (2026-12-05).
