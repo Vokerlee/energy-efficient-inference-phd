@@ -394,3 +394,7 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 
 - Feeder refresh2026-12-05: [Andri](../papers/2022-andri-tap-wise-winograd.md)
   explicitly prices transform parallelism, repeated intermediate reads and rate matching.
+
+
+- [NVIDIA TMA im2col](../papers/2026-nvidia-tma-im2col.md) provides descriptor-driven
+  gathering; match its layout and transfer constraints before comparison.
