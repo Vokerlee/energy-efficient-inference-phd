@@ -485,3 +485,4 @@ or access date and a distinct documentation-reading status.
 | [`yu2006ratecontrol`](papers/2006-yu-jpeg2000-rate-control.md) | 10, 12, 14 | Greedy marginal allocation and integrated coding expose search, discarded-work and buffering costs. |
 | [`chang2006precompression`](papers/2006-chang-precompression-quality.md) | 10, 12, 14 | Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering. |
 | [`ashkboos2024quarot`](papers/2024-ashkboos-quarot.md) | 04, 05, 10, 11, 13, 14 | Normalization-compatible basis changes; preparation, online quantization and rounding costs remain distinct. |
+| [`wang2026wiflow`](papers/2026-wang-wiflow.md) | 03, 04, 10, 12, 15 | Abstract-only training comparator for precision-scalable Winograd, channel augmentation and hierarchical reuse; detailed live policy unread. |
