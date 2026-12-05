@@ -525,3 +525,5 @@ implementation contract and transfer limits.
 [Gaussian Error Linear Units (GELUs)](../papers/2016-hendrycks-gelu.md): Exact activation definition versus approximations; source-range contracts require separate rounding and graph checks. Scope and inspected sections are recorded in the canonical review (2026-12-05).
 
 [Rethinking Asymmetric Quantization: Hidden Symmetry in Vision Model Weights](../papers/2026-mori-dasq.md): Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. Reading scope and limits are in the canonical review (2026-12-05).
+
+[Hardware-Friendly Quantization via Outlier Scaling in Convolution-Attention-Based Hybrid Networks](../papers/2025-kim-hybrid-outlier-scaling.md): Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. Reading scope and limits are in the canonical review (2026-12-05).

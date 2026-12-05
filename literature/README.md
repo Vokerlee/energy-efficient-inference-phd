@@ -497,3 +497,4 @@ or access date and a distinct documentation-reading status.
 | [`bronnimann2001filters`](papers/2001-bronnimann-interval-filters.md) | 06, 12, 13 | Adaptive exact filtering is established; distinguish operation-graph contracts, uncertainty and fallback cost from neural hardware results. |
 | [`mori2026dasq`](papers/2026-mori-dasq.md) | 04, 05, 07, 14 | Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. |
 | [`chavan2026s2d`](papers/2026-chavan-spectral-decay.md) | 04, 05, 09, 13 | Training-time selective spectral conditioning for activation outliers; compare model families and avoid transferring spectral correlations into live guarantees. |
+| [`kim2025outlierscaling`](papers/2025-kim-hybrid-outlier-scaling.md) | 04, 05, 11, 14 | Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. |
