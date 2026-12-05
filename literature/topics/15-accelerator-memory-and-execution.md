@@ -334,4 +334,4 @@ implementation contract and transfer limits.
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
 
-- Refreshed2026-12-05: [`guo2025wsfcim`](../papers/2025-guo-winograd-standard-cim.md): Prepared weight reuse and pre/inner/post-macro cost boundaries; verify original power figures before transferring them.
+- Refreshed2026-12-05: [`guo2025winogradcim`](../papers/2025-guo-winograd-hybrid-cim.md): Prepared weight reuse and pre/inner/post-macro cost boundaries; verify original power figures before transferring them.

@@ -387,6 +387,6 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
 
-- Refreshed2026-12-05: [`guo2025wsfcim`](../papers/2025-guo-winograd-standard-cim.md): Winograd/standard CIM with input sharing, bit-serial preprocessing and overlapped inverse work; indexed manuscript, figures unread.
+- Refreshed2026-12-05: [`guo2025winogradcim`](../papers/2025-guo-winograd-hybrid-cim.md): Winograd/standard CIM with input sharing, bit-serial preprocessing and overlapped inverse work; indexed manuscript, figures unread.
 
 - Refreshed2026-12-05: [`wong2021bfpwinograd`](../papers/2021-wong-bfp-winograd.md): Related thesis Sections4.1–4.6 disclose spatial-channel BFP, integer transforms and buffered reuse; producer-pixel ownership remains a separate comparison.
