@@ -333,3 +333,5 @@ implementation contract and transfer limits.
 - Refreshed 2026-12-05: [A Winograd-Convolution-Based Accelerator on FPGA for Real-time Object Detection with Effective On-chip Buffer Access Patterns](../papers/2025-lee-winograd-buffer.md). Institutional abstract: stride-two Winograd/tile access and PTQ; compare inter-layer layout costs, not just multiplication counts.
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
+
+- Refreshed2026-12-05: [`guo2025wsfcim`](../papers/2025-guo-winograd-standard-cim.md): Prepared weight reuse and pre/inner/post-macro cost boundaries; verify original power figures before transferring them.
