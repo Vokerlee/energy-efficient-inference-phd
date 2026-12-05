@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`lin2021asymmetricmac`](papers/2021-lin-asymmetric-mac-hardware.md) | 03, 04, 08, 12, 14 | Disclosed two-sided affine Winograd correction, source sums and prepared terms; generic hardware compensation is established. |
 | [`elfwing2017silu`](papers/2017-elfwing-silu.md) | 03, 04, 11, 15 | Primary SiLU definition for source-range reasoning; distinguish ideal nonlinearities from gated products and hardware approximations. |
 | [`hendrycks2016gelu`](papers/2016-hendrycks-gelu.md) | 04, 11, 14 | Exact activation definition versus approximations; source-range contracts require separate rounding and graph checks. |
 | [`saiki2026doublerounding`](papers/2026-saiki-correct-double-rounding.md) | 08, 14 | Mechanized rerounding conditions and format inference; distinguish query carriers from general simulation. |
