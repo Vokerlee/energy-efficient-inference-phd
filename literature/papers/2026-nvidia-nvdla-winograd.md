@@ -4,6 +4,7 @@
 - Author: NVIDIA.
 - Source: [official unit description](https://nvdla.org/hw/v1/ias/unit_description).
 - Reviewed: 2026-11-24. Status: **primary documentation, focused reading** of Convolution Pipeline, Direct Convolution and Winograd Convolution; release scope `nvdlav1`. Refreshed 2026-12-04 with focused reading of CMAC and CACC working flow, buffering and backpressure.
+- Refreshed 2026-12-05: [precision-preservation programming documentation](https://nvdla.org/hw/v1/ias/precision.html), focused converter, convolution and FP16-error sections.
 
 ## Contribution and relevance
 
@@ -36,3 +37,20 @@ Compare the actual boundary before attributing savings to partial compression.
 The document uses inconsistent FP44/FP48 naming across prose and tables;
 verify RTL before adopting an exact floating accumulator format. These facts
 are scoped to the documented release, not another accelerator's timing.
+
+## Affine corrections and arithmetic contracts, refreshed 2026-12-05
+
+NVDLA documents integer offset/scale/shift conversion, with rounding ties
+away from zero rather than nearest-even. Software programs converter registers;
+this is not evidence of autonomous input-dependent range selection. The
+Winograd pretransform has an integer truncation stage; weight conversion is
+software-owned and does not permit an offset.
+
+For offset-coded inputs, padding must encode real zero consistently. The
+convolution output correction uses sums of the **quantized** weights, separately
+for each output channel; SDP ALUs apply that correction. Scalar/vector
+weight-sum compensation therefore already has a hardware precedent. Arbitrary
+live offsets per transformed plane are not established by this documentation.
+It also gives error tolerances for FP16 direct and Winograd convolution rather
+than assuming floating bit identity. A new exact integer recoding experiment
+must keep its own rounding, accumulator-width and padding contracts explicit.
