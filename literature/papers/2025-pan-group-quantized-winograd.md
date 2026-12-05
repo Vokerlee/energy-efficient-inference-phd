@@ -32,3 +32,18 @@ Current activation min/max scales are computed during the forward pass. Thus
 pre-transform quantization itself is already covered, alongside offline learned
 diagonal transform scales. A fixed-integer shift/add implementation must compare
 scale sharing, alignment, buffering and traffic, not claim a new placement rule.
+
+## Inverse and kernel contract refresh, 2026-12-05
+
+Re-read primary Sections3.2–4.1, equations14–16 and Appendix13. The inverse
+requantizes the Winograd-domain product, with dynamic activation min/max;
+learned transform scales address its coordinate-range imbalance. The CPU
+kernels also reuse operands across output channels, reorder prepared weights
+and reduce explicit SIMD reductions. Those optimizations are established
+baselines, rather than costs that a new method may ignore.
+
+An exact integer inverse using scales shared across all transform coordinates
+has a different numerical contract: avoid attributing improvement simply to
+removing that product requantization. Its coarser original-input groups can
+lose quality, and exact wide terms require extra products/banks. Compare the
+complete quality/resource frontier, including preparation and output lifetime.
