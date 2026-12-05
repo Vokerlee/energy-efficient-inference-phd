@@ -341,3 +341,5 @@ implementation contract and transfer limits.
   gathering; match its layout and transfer constraints before comparison.
 
 - [QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference](../papers/2024-kim-quick.md): Offline weight interleaving avoids dequantized shared-memory writeback; compare dynamic activation writer costs separately.
+
+- [OCP Microscaling Formats (MX) Specification, Version 1.0](../papers/2023-ocp-microscaling-specification.md): MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator.
