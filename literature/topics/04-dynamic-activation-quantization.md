@@ -646,3 +646,5 @@ budget policies and from their physical implementation costs.
 [Hardware-Friendly Quantization via Outlier Scaling in Convolution-Attention-Based Hybrid Networks](../papers/2025-kim-hybrid-outlier-scaling.md): Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. Reading scope and limits are in the canonical review (2026-12-05).
 
 - Refreshed2026-12-05: [`cao2025hmsa`](../papers/2025-cao-hmsa.md): Architecture-equivalent precision selection is prior art; the examined policy chooses and requantizes layers before deployment.
+
+- Refreshed2026-12-05: [`wong2021bfpwinograd`](../papers/2021-wong-bfp-winograd.md): Related thesis Section5.1 evaluates without retraining/calibration; calibration-free integer Winograd is established, not an unexplored generic combination.

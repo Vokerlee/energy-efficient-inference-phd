@@ -107,7 +107,7 @@ or access date and a distinct documentation-reading status.
 | [`deng2025clado`](papers/2025-deng-clado.md) | 04, 13, 14 | Offline cross-layer weight-error sensitivities and integer quadratic precision assignment. |
 | [`zhao2026coopq`](papers/2026-zhao-coopq.md) | 04, 13, 14 | Formerly IMPQ; permutation-based sensitivity/interaction proxy and memory-constrained precision assignment. |
 | [`liu2025tcec`](papers/2025-liu-tcec.md) | 04, 13, 14 | Calibrated timestep/channel correction and approximate diffusion error propagation; runtime correction differs from online fitting. |
-| [`wong2021bfpwinograd`](papers/2021-wong-bfp-winograd.md) | 03, 04, 08, 10 | Institutional abstracts: BFP Winograd encoding/channel accumulation on FPGA; detailed source-grid scope remains unread. |
+| [`wong2021bfpwinograd`](papers/2021-wong-bfp-winograd.md) | 03, 04, 08, 10 | Related thesis focused reading: calibration-free BFP/integer Winograd, spatial-channel exponent blocks and buffered FPGA pipeline; conference abstract only. |
 | [`zhang2019qpytorch`](papers/2019-zhang-qpytorch.md) | 13, 14 | QPyTorch methodology comparator; reading scope and limits in canonical note. |
 | [`moreau2017qappa`](papers/2017-moreau-qappa.md) | 13, 14 | QAPPA methodology comparator; reading scope and limits in canonical note. |
 | [`inci2022qappa`](papers/2022-inci-qappa.md) | 13, 14 | QAPPA methodology comparator; reading scope and limits in canonical note. |
