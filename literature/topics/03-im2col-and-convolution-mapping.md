@@ -380,3 +380,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - Refreshed 2026-12-05: [A Winograd-Convolution-Based Accelerator on FPGA for Real-time Object Detection with Effective On-chip Buffer Access Patterns](../papers/2025-lee-winograd-buffer.md). Institutional abstract: stride-two Winograd/tile access and PTQ; compare inter-layer layout costs, not just multiplication counts.
 
 - Refreshed 2026-12-05: [ConCeal: A Winograd convolution code template for optimising GCU in parallel](../papers/2025-chen-conceal.md). Primary abstracts: GCU Winograd partition/layout/parallel template; software speedups do not imply target-array costs.
+
+- Refreshed 2026-12-05: [`lin2021asymmetricmac`](../papers/2021-lin-asymmetric-mac-hardware.md) explicitly discloses two-sided affine Winograd correction in hardware. A current-input legality/cost policy remains a separate question.
