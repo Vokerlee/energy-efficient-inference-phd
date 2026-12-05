@@ -505,3 +505,4 @@ or access date and a distinct documentation-reading status.
 | [`bell2008spmv`](papers/2008-bell-garland-spmv.md) | 03, 07, 10, 14, 15 | Established ELL/HYB padding, indices and gather costs; historical GPU thresholds are not target-array costs. |
 | [`kim2024quick`](papers/2024-kim-quick.md) | 03, 15 | Offline weight interleaving avoids dequantized shared-memory writeback; compare dynamic activation writer costs separately. |
 | [`ocp2023mxspec`](papers/2023-ocp-microscaling-specification.md) | 04, 08, 15 | MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator. |
+| [`nvidia2026cutlassscales`](papers/2026-nvidia-cutlass-scale-layout.md) | 04, 08, 15 | Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking. |
