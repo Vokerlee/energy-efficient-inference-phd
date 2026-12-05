@@ -492,3 +492,4 @@ or access date and a distinct documentation-reading status.
 | [`chen2025conceal`](papers/2025-chen-conceal.md) | 02, 03, 10, 11 | Primary abstracts: GCU Winograd partition/layout/parallel template; software speedups do not imply target-array costs. |
 | [`hein2023photonicrns`](papers/2023-hein-photonic-rns.md) | 02, 04, 10, 12 | Technical disclosure already combines photonic residue-vector operations and optional Winograd; reconstruction range and live policy need separate checks. |
 | [`shewchuk1997adaptive`](papers/1997-shewchuk-adaptive-predicates.md) | 06, 12, 13 | Adaptive exact filtering is established; distinguish operation-graph contracts, uncertainty and fallback cost from neural hardware results. |
+| [`bronnimann2001filters`](papers/2001-bronnimann-interval-filters.md) | 06, 12, 13 | Adaptive exact filtering is established; distinguish operation-graph contracts, uncertainty and fallback cost from neural hardware results. |

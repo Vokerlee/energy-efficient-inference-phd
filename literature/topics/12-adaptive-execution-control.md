@@ -460,3 +460,5 @@ implementation contract and transfer limits.
 - Refreshed 2026-12-05: [Residue number system in a photonic matrix accelerator](../papers/2023-hein-photonic-rns.md). Existing photonic/RNS/optional-Winograd disclosure; no reproduced cost or live residue-policy result.
 
 - Refreshed 2026-12-05: [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
+
+- Refreshed 2026-12-05: [Interval arithmetic yields efficient dynamic filters for computational geometry](../papers/2001-bronnimann-interval-filters.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
