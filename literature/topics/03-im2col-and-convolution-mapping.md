@@ -386,3 +386,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - Refreshed 2026-12-05: [`lai2023arraywinograd`](../papers/2023-lai-array-winograd.md) gives an abstract-level hardware comparator for Winograd/kernel decomposition and configurable precision; exact multiplier and live-control details remain unread.
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
+
+- Refreshed2026-12-05: [`guo2025wsfcim`](../papers/2025-guo-winograd-standard-cim.md): Winograd/standard CIM with input sharing, bit-serial preprocessing and overlapped inverse work; indexed manuscript, figures unread.
