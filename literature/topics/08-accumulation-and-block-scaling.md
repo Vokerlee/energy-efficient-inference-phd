@@ -382,3 +382,5 @@ records reading scope and architecture-specific limitations.
 [When Double Rounding is Correct](../papers/2026-saiki-correct-double-rounding.md): Mechanized rerounding conditions and format inference; distinguish query carriers from general simulation. Reading scope and transfer limits are in the canonical review (2026-12-05).
 
 - [OCP Microscaling Formats (MX) Specification, Version 1.0](../papers/2023-ocp-microscaling-specification.md): MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator.
+
+- [CUTLASS block-scaled scale layout](../papers/2026-nvidia-cutlass-scale-layout.md): Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking.
