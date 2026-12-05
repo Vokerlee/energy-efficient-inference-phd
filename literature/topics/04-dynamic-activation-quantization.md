@@ -640,3 +640,5 @@ budget policies and from their physical implementation costs.
 - Refreshed 2026-12-05: [`lin2021asymmetricmac`](../papers/2021-lin-asymmetric-mac-hardware.md) explicitly discloses two-sided affine Winograd correction in hardware. A current-input legality/cost policy remains a separate question.
 
 [Rethinking Asymmetric Quantization: Hidden Symmetry in Vision Model Weights](../papers/2026-mori-dasq.md): Dense/additive sparse weight quantization and FPGA evaluation are existing; distinguish prepared outliers from live source routing. Reading scope and limits are in the canonical review (2026-12-05).
+
+[S2D: Selective Spectral Decay for Quantization-Friendly Conditioning of Neural Activations](../papers/2026-chavan-spectral-decay.md): Training-time selective spectral conditioning for activation outliers; compare model families and avoid transferring spectral correlations into live guarantees. Reading scope and limits are in the canonical review (2026-12-05).
