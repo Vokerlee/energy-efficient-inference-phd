@@ -20,3 +20,16 @@ A strong hardware comparator: adding Winograd to im2col or moving quantization
 into a transform engine is insufficient as a novelty claim. Reproduce its
 rate-matching logic before attributing savings to fewer products. Reported
 hardware results are source claims, not independently reproduced here.
+
+
+## Feeder comparison refresh — 2026-12-05
+
+SectionsIV-B1–IV-B2 explicitly compare row-wise and tap-wise resource/bandwidth
+tradeoffs. Sharing input reads across simultaneous taps requires parallel
+transform resources; it is not free throughput. The output path favors row-wise
+processing because repeatedly reading INT32 intermediates is expensive.
+Diagonal staging, token synchronization and simultaneous source/weight/output
+rate matching are existing architectural mechanisms. Therefore a finite source
+cache witness must be combined with transform resources and output service
+before it can support an accelerator-level benefit. This refresh adds no
+reproduction or new visual inspection of figures.
