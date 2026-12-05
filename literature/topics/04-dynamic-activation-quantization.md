@@ -648,3 +648,7 @@ budget policies and from their physical implementation costs.
 - Refreshed2026-12-05: [`cao2025hmsa`](../papers/2025-cao-hmsa.md): Architecture-equivalent precision selection is prior art; the examined policy chooses and requantizes layers before deployment.
 
 - Refreshed2026-12-05: [`wong2021bfpwinograd`](../papers/2021-wong-bfp-winograd.md): Related thesis Section5.1 evaluates without retraining/calibration; calibration-free integer Winograd is established, not an unexplored generic combination.
+
+
+- [Unified Hessian-guided PTQ](../papers/2026-toftrup-unified-hessian-ptq.md)
+  separates current-input scales from calibrated clipping and sensitivity.
