@@ -1,5 +1,7 @@
 # 07 — Joint activation quantization and structured sparsity
 
+Additional comparator: [choi2018jointwinograd](../papers/2018-choi-joint-spatial-winograd.md) — One compressed model for spatial and Winograd deployment; joint regularization, codebook fine-tuning and domain-specific pruning are preparation costs.
+
 Additional comparator: [Sparse quantization neural network coding mode identification method and system](../papers/2021-zhou-bit-bottleneck-patent.md) — Training-derived sparse bit coefficients with disclosed accelerator integration; distinguish prepared masks from live mode selection.
 
 Reviewed: **2026-11-08**. Four additional focused paper notes and shared
