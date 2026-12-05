@@ -48,7 +48,6 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
-| [`guo2025wsfcim`](papers/2025-guo-winograd-standard-cim.md) | 03, 15 | Winograd/standard hybrid CIM input sharing and inverse pipeline; separate macro, postprocessing and whole-chip scopes. |
 | [`cao2025hmsa`](papers/2025-cao-hmsa.md) | 02, 04 | DSP/LUT systolic packing and hardware-equivalent precision search; indexed excerpts, no live activation-policy claim. |
 | [`lai2023arraywinograd`](papers/2023-lai-array-winograd.md) | 02, 03, 04, 14 | Primary abstract: FPGA Winograd/kernel decomposition and configurable multiplier; detailed digit/runtime contract unread. |
 | [`lin2021asymmetricmac`](papers/2021-lin-asymmetric-mac-hardware.md) | 03, 04, 08, 12, 14 | Disclosed two-sided affine Winograd correction, source sums and prepared terms; generic hardware compensation is established. |
@@ -346,7 +345,7 @@ or access date and a distinct documentation-reading status.
 | [`protsenko2024winograd`](papers/2024-protsenko-quantization-friendly-winograd.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
 | [`mori2024wino`](papers/2024-mori-wino-vidi-vici.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
 | [`federici2026alignment`](papers/2026-federici-concentration-alignment.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
-| [`guo2025winogradcim`](papers/2025-guo-winograd-hybrid-cim.md) | 01, 10, 15 | Design-specific transform/postprocessing power and hybrid CIM architecture. |
+| [`guo2025winogradcim`](papers/2025-guo-winograd-hybrid-cim.md) | 01, 03, 10, 15 | Winograd/standard hybrid CIM input sharing, inverse pipeline and design-specific component power. |
 | [`ji2021winogradfusion`](papers/2021-ji-winograd-tile-fusion.md) | 03, 10, 11 | Existing layer-shape tile selection; full-paper reading remains pending. |
 | [`park2025wins`](papers/2025-park-wins.md) | 03, 07, 10 | Prepared transform-domain structured pruning and sub-GEMM workload balance. |
 | [`liu2018sparsewinograd`](papers/2018-liu-sparse-winograd.md) | 03, 07, 10 | Dynamic Winograd activation sparsity through changed ReLU placement and retraining. |
