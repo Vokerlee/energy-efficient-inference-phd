@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`geng2024quq`](papers/2024-geng-quadruplet-uniform-quantization.md) | 02, 04, 05, 15 | Calibrated piecewise fine/coarse ranges, fixed-length bytes and decoded signed-product shifts. |
 | [`shafiee2024sparseoutlier`](papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) | 02, 04, 07, 15 | Disclosed narrow LOW products, shared HIGH correction, residue buffering and structured weight sparsity. |
 | [`sharma2018bitfusion`](papers/2018-sharma-bit-fusion.md) | 02, 12, 15 | Signed/unsigned bit-level composition, precision ISA and explicit shift-add/memory costs. |
 | 01 — Energy of compute-bound versus memory-bound inference | Reviewed 2026-11-08; expanded 2026-11-22 | [Review](topics/01-inference-energy.md) |

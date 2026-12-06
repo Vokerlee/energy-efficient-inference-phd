@@ -687,3 +687,7 @@ so its detailed runtime contract remains an explicit full-text follow-up.
 See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
 
 [Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) establishes hardware processing of activation HIGH parts; an autonomous FP32 range-to-policy controller is a separate question.
+
+[QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) is a fixed-length
+piecewise-format comparator with explicit decoder/product-shift support. Its
+calibrated range parameters differ from an autonomous current-row controller.

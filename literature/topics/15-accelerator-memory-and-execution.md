@@ -368,3 +368,7 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 composition against storage access width and shift-add costs.
 
 [Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) makes excess-outlier buffering, metadata selection and correction service explicit.
+
+[QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) is a fixed-length
+piecewise-format comparator with explicit decoder/product-shift support. Its
+calibrated range parameters differ from an autonomous current-row controller.
