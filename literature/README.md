@@ -7,7 +7,6 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
-| [`chou1985dbmin`](papers/1985-chou-dbmin-buffer-management.md) | 11, 14, 15 | Established MRU control for cyclic scans; separate backing fetches from array programming. |
 | 01 — Energy of compute-bound versus memory-bound inference | Reviewed 2026-11-08; expanded 2026-11-22 | [Review](topics/01-inference-energy.md) |
 | 02 — Systolic arrays and alternative matrix multipliers | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/02-matrix-multiplier-architectures.md) |
 | 03 — Efficient hardware im2col and convolution mapping | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/03-im2col-and-convolution-mapping.md) |
@@ -49,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`chou1985dbmin`](papers/1985-chou-dbmin-buffer-management.md) | 11, 14, 15 | Established MRU control for cyclic scans; separate backing fetches from array programming. |
 | [`nvidia2026tmaim2col`](papers/2026-nvidia-tma-im2col.md) | 03, 15 | Descriptor-driven hardware im2col gathering, layouts and swizzles; distinguish range adaptation. |
 | [`toftrup2026unifiedhessian`](papers/2026-toftrup-unified-hessian-ptq.md) | 04, 13 | Output-sensitive joint PTQ; current scales with an offline-selected clipping factor. |
 | [`kim2024hyq`](papers/2024-kim-hyq.md) | 05, 11 | Calibrated receiving-error scaling and integer softmax RTL; distinguish live policies and component energy. |
