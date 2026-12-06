@@ -410,3 +410,6 @@ records reading scope and architecture-specific limitations.
 unequal-width decomposition and reconfiguration. Their approximate merger is
 an additional arithmetic change, so its FPGA result cannot substitute for an
 exact native-odd-bit comparator or determine live activation-selection quality.
+
+
+- [Integer-exact microscaling](../papers/2026-kang-integer-exact-microscaling.md): prepared-weight scale folding; distinguish live-activation control and simulated bypass.
