@@ -52,6 +52,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`nvidia2026sharedpadding`](papers/2026-nvidia-shared-memory-padding.md) | 03, 14, 15 | Established padded-layout comparator; separate bank mapping from numerical precision. |
 | [`gilbert2024looptree`](papers/2024-gilbert-looptree.md) | 11, 14, 15 | Joint retention/recomputation taxonomy and analytical action model; separate finite-bank readiness. |
 | [`kang2026integerexact`](papers/2026-kang-integer-exact-microscaling.md) | 02, 04, 08 | Exact prepared-weight scale folding into INT8; simulated activation bypass remains a separate boundary. |
 | [`nvidia2026autoquantize`](papers/2026-nvidia-autoquantize.md) | 04, 12, 13, 14 | Prepared output-sensitive format search; calibrated diagonal-Fisher scoring and effective-bit cost boundary. |
