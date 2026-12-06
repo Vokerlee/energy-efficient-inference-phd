@@ -695,3 +695,12 @@ calibrated range parameters differ from an autonomous current-row controller.
 [FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
 with live workload-driven precision ratios and optional online bit extraction.
 Separate those runtime mechanisms from autonomous current-row selection.
+
+
+## Automatic assignment and its interaction boundary — 2026-12-06
+
+[NVIDIA AutoQuantize](../papers/2026-nvidia-autoquantize.md) prepares assignments
+using gradient-weighted output errors and an effective-weight-bit ILP budget.
+It explicitly identifies joint quantization effects and hardware costs as open
+extensions. Distinguish this calibrated search from cheap current-row control;
+its score and bit budget are not universal accuracy or physical-energy bounds.
