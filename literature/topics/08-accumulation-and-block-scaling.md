@@ -423,3 +423,5 @@ exact native-odd-bit comparator or determine live activation-selection quality.
 - [GAMP](../papers/2026-shafi-gamp.md): offline guided-output activation allocation; distinguish gap-only, branch-wise and final guided metrics, and test actual fixed-width controls.
 
 Additional comparator: [zou2026mixfp4](../papers/2026-zou-mixfp4.md).
+
+Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.md).
