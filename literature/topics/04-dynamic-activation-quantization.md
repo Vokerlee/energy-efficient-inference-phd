@@ -704,3 +704,6 @@ using gradient-weighted output errors and an effective-weight-bit ILP budget.
 It explicitly identifies joint quantization effects and hardware costs as open
 extensions. Distinguish this calibrated search from cheap current-row control;
 its score and bit budget are not universal accuracy or physical-energy bounds.
+
+
+- [Integer-exact microscaling](../papers/2026-kang-integer-exact-microscaling.md): prepared-weight scale folding; distinguish live-activation control and simulated bypass.
