@@ -314,3 +314,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 - Refreshed 2026-12-05: [`lai2023arraywinograd`](../papers/2023-lai-array-winograd.md) gives an abstract-level hardware comparator for Winograd/kernel decomposition and configurable precision; exact multiplier and live-control details remain unread.
 
 - Refreshed2026-12-05: [`cao2025hmsa`](../papers/2025-cao-hmsa.md): DSP/LUT systolic packing and hardware-guided precision plateaus are established; distinguish deployment search from live activation control.
+
+- [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.

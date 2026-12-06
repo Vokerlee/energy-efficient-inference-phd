@@ -301,3 +301,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 - Refreshed2026-12-05: [HyQ](../papers/2024-kim-hyq.md) combines calibrated
   receiving-error scaling with an integer softmax path; its component RTL
   evaluation is not whole-network energy or autonomous runtime adaptation.
+
+- [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.
