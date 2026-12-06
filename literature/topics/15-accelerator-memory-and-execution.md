@@ -396,3 +396,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 
 Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
+
+[LT-OAQ](../papers/2025-xu-ltoaq.md) combines learned thresholds, online outlier coding and systolic PE fusion; compare training policy and live hardware separately.
