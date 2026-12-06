@@ -549,3 +549,5 @@ implementation contract and transfer limits.
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
 
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
+
+- [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
