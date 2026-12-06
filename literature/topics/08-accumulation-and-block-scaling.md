@@ -402,3 +402,11 @@ records reading scope and architecture-specific limitations.
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
 
 - [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
+
+
+## Unequal operand widths and approximate merging — 2026-12-06
+
+[Guo et al.](../papers/2021-guo-asymmetric-signed-multiplier.md) describe signed
+unequal-width decomposition and reconfiguration. Their approximate merger is
+an additional arithmetic change, so its FPGA result cannot substitute for an
+exact native-odd-bit comparator or determine live activation-selection quality.

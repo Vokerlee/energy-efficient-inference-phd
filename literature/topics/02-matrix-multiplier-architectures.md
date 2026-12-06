@@ -338,3 +338,11 @@ calibrated range parameters differ from an autonomous current-row controller.
 [FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
 with live workload-driven precision ratios and optional online bit extraction.
 Separate those runtime mechanisms from autonomous current-row selection.
+
+
+## Unequal operand widths and approximate merging — 2026-12-06
+
+[Guo et al.](../papers/2021-guo-asymmetric-signed-multiplier.md) describe signed
+unequal-width decomposition and reconfiguration. Their approximate merger is
+an additional arithmetic change, so its FPGA result cannot substitute for an
+exact native-odd-bit comparator or determine live activation-selection quality.
