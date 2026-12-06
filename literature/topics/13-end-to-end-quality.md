@@ -449,3 +449,12 @@ or the validity of a live switching policy.
   separates current-input scales from calibrated clipping and sensitivity.
 
 Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).
+
+
+## Automatic assignment and its interaction boundary — 2026-12-06
+
+[NVIDIA AutoQuantize](../papers/2026-nvidia-autoquantize.md) prepares assignments
+using gradient-weighted output errors and an effective-weight-bit ILP budget.
+It explicitly identifies joint quantization effects and hardware costs as open
+extensions. Distinguish this calibrated search from cheap current-row control;
+its score and bit budget are not universal accuracy or physical-energy bounds.

@@ -555,3 +555,12 @@ implementation contract and transfer limits.
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
 
 - [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
+
+
+## Automatic assignment and its interaction boundary — 2026-12-06
+
+[NVIDIA AutoQuantize](../papers/2026-nvidia-autoquantize.md) prepares assignments
+using gradient-weighted output errors and an effective-weight-bit ILP budget.
+It explicitly identifies joint quantization effects and hardware costs as open
+extensions. Distinguish this calibrated search from cheap current-row control;
+its score and bit budget are not universal accuracy or physical-energy bounds.
