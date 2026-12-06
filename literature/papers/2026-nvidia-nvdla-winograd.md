@@ -69,3 +69,27 @@ argument SRAM. A comparison should price both dense-bank materialization and
 inline decoding, including metadata capacity and final coefficient delivery.
 CDMA's documented reads are 64-byte aligned; that is a release-specific
 architectural fact, not a universal transaction size or an energy result.
+
+
+## Atomic mapping and conversion boundary, refreshed 2026-12-06
+
+Focused rereading of Winograd Convolution/Table45 and the
+[official memory-format rules](https://nvdla.org/hw/format.html).
+
+The native Winograd atom groups4x4 spatial coordinates with4 channels per MAC
+cell. It first sums channel products into16 coordinate partials, then performs
+the inverse transform to produce4 spatial partials. This differs from a generic
+64-product dot reduced to one scalar. Native Winograd grouping and inverse
+reduction therefore already have a hardware precedent; a matrix-interface
+extension must identify its actual difference.
+
+The format rules specify corresponding transformed-weight cube mappings and
+restrict convolution-pipeline precision conversion to image-input mode. They do
+not document autonomous BF16-to-INT8 range selection in Winograd mode. Programmable
+conversion registers elsewhere do not establish that particular mechanism.
+
+For our comparison, source packing, reduction shape, output rate and retained
+partial state must be evaluated together. Do not transfer the documented atom
+or assume its output handling fits an unchanged128-scalar matrix-result port.
+The arithmetic multiplication reduction alone does not establish end-to-end
+speed or energy; these conclusions remain release/configuration specific.
