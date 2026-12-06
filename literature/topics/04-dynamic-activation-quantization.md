@@ -666,3 +666,5 @@ budget policies and from their physical implementation costs.
 - [BitFair](../papers/2026-li-bitfair.md): trained ReLU-zero prediction; post-layout evidence, not fabricated-silicon measurements.
 
 - [Adaptive Ozaki](../papers/2026-carson-ma-adaptive-ozaki.md): established bound-driven splitting; see comparison limits.
+
+- [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.

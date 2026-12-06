@@ -547,3 +547,5 @@ implementation contract and transfer limits.
 - [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.
 
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
+
+- [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.

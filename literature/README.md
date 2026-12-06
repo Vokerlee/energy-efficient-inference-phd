@@ -522,3 +522,5 @@ or access date and a distinct documentation-reading status.
 | [`li2023photofourier`](papers/2023-li-photofourier.md) | 02, 08, 11, 14 | Pre-ADC accumulation and conversion-aware reuse. |
 
 | [`mehrabian2023opticalwinograd`](papers/2023-mehrabian-optical-winograd-disclosure.md) | 02, 03, 08, 14 | Explicit inverse-transform-before-ADC disclosure. |
+
+| [`li2021lowino`](papers/2021-li-lowino.md) | 03, 04, 11, 14 | Calibrated materialized-T and fused conversion baseline. |
