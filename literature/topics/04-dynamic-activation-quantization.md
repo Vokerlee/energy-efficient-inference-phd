@@ -707,3 +707,5 @@ its score and bit budget are not universal accuracy or physical-energy bounds.
 
 
 - [Integer-exact microscaling](../papers/2026-kang-integer-exact-microscaling.md): prepared-weight scale folding; distinguish live-activation control and simulated bypass.
+
+- [Boldo and Melquiond](../papers/2008-boldo-rounding-to-odd.md): established round-to-odd intermediates; verify the exact downstream rounding contract before reusing a compact carrier.

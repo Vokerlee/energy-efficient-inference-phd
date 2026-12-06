@@ -1,0 +1,20 @@
+# Emulation of a FMA and Correctly Rounded Sums: Proved Algorithms Using Rounding to Odd
+
+- Citation key: `boldo2008roundingodd`.
+- Authors: Sylvie Boldo; Guillaume Melquiond.
+- Publication: IEEE Transactions on Computers57(4),462–471,2008; DOI10.1109/TC.2007.70819.
+- Sources: [author manuscript](https://guillaume.melquiond.fr/doc/08-tc.pdf); [author bibliography](https://guillaume.melquiond.fr/biblio.html).
+- Reviewed: 2026-12-06. Status: **focused primary-text reading**, §III.A–C and Theorem3; later FMA/summation algorithms not audited. The manuscript's placeholder running header is not its publication date.
+
+## Mechanism and comparison boundary
+
+Round-to-odd preserves exact values and forces an odd low bit on inexact
+intermediates. The paper proves safe final rounding under explicit precision
+and exponent conditions, and describes truncation plus sticky-bit hardware.
+This is established arithmetic, not a new inference optimization.
+
+It supports checking a compact carrier against downstream rounding boundaries.
+It does not establish our carrier width, nonuniform codebook thresholds,
+activation-range policy, physical traffic, energy or complete-network quality.
+Those require separate proofs and measurements. A narrow query-preserving
+carrier does not recover the original activation for arbitrary consumers.
