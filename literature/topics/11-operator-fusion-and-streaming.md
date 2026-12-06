@@ -307,3 +307,11 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
 
 Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).
+
+
+## LUT preparation and live correction boundary — 2026-12-06
+
+[T-MAC](../papers/2024-wei-t-mac.md) and
+[LUT-GEMM](../papers/2024-park-lut-gemm.md) construct activation-dependent
+subset tables online. Compare their preparation, memory and reduction costs
+with demanded carry-result reuse; a lookup identity is not a new contribution.
