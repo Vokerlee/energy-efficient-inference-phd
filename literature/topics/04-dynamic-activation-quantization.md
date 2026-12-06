@@ -680,3 +680,8 @@ budget policies and from their physical implementation costs.
 hardware outlier detection and compensation; do not classify the full system
 as offline. [Omni-LUT](../papers/2026-tsai-omni-lut.md) is screened only,
 so its detailed runtime contract remains an explicit full-text follow-up.
+
+
+## Token-wise adaptive hardware comparator — 2026-12-06
+
+See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.

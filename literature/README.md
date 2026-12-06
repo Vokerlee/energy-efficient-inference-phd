@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`han2025lightnobel`](papers/2025-han-lightnobel.md) | 02, 04, 12, 15 | Prepared activation-group schemes with live token scales/outliers and reconfigurable execution. |
 | [`wei2024tmac`](papers/2024-wei-t-mac.md) | 07, 11, 15 | Online activation tables, prepared weight indices and explicit table/aggregation errors. |
 | [`park2024lutgemm`](papers/2024-park-lut-gemm.md) | 07, 11, 15 | GPU subset-sum tables and their construction, storage and reduction obligations. |
 | [`wu2026oasis`](papers/2026-wu-oasis.md) | 04, 05, 12, 15 | Hardware live outlier selection with prepared centroids and explicit compensation costs. |
