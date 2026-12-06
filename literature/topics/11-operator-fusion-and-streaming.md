@@ -323,3 +323,5 @@ with demanded carry-result reuse; a lookup identity is not a new contribution.
 
 See [LoopTree](../papers/2024-gilbert-looptree.md). Treat live numeric policies
 and finite-bank service as explicit additional obligations.
+
+- Reviewed2026-12-06: [Colbert2023](../papers/2023-colbert-upsampling-thesis.md), Sections6.4.2/6.5.1. Established unexpanded-source/resize-folding comparator; perfect-overlap GPU cost assumptions do not establish finite-array service or energy.
