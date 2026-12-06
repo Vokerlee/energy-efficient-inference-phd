@@ -590,3 +590,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Refreshed2026-12-06: [`sglang2026vaewinograd`](../papers/2026-sglang-video-vae-winograd.md): pinned video-VAE spatial F2/F4 source uses FP16 packing, cached filters and guarded causal reuse. Compare intermediate storage and quality fallback; no producer-grid INT or target-energy result is established.
 
 - Refreshed2026-12-06: [`abati2023resq`](../papers/2023-abati-resq.md), equations9–11 and Appendix8: current norm-surrogate selection avoids candidate receiving convolutions, with calibrated quantizers and adjacent-precision stopping. Fixed-precision Snapdragon-NPU simulation is additional hardware evidence, not a measured cost for another window controller.
+
+- Reviewed2026-12-06: [`reed2022torchfx`](../papers/2022-reed-torch-fx.md): established graph rewriting infrastructure; visible users do not prove general alias safety or physical memory savings.
