@@ -468,3 +468,5 @@ its score and bit budget are not universal accuracy or physical-energy bounds.
 - [GAMP](../papers/2026-shafi-gamp.md): offline guided-output activation allocation; distinguish gap-only, branch-wise and final guided metrics, and test actual fixed-width controls.
 
 Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adaptive-quantizer.md).
+
+- Refreshed2026-12-06: [`sglang2026vaewinograd`](../papers/2026-sglang-video-vae-winograd.md): pinned video-VAE spatial F2/F4 source uses FP16 packing, cached filters and guarded causal reuse. Compare intermediate storage and quality fallback; no producer-grid INT or target-energy result is established.

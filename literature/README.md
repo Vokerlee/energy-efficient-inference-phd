@@ -565,3 +565,5 @@ or access date and a distinct documentation-reading status.
 | [`yuan2026sparsewinograd`](papers/2026-yuan-sparse-winograd-fpga.md) | 03, 07 | Public sparse matching/scoreboard algorithms; full text and precision controller unread. |
 
 | [`zhang2026tcdwc`](papers/2026-zhang-tc-dwc.md) | 03, 11 | Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates. |
+
+| [`sglang2026vaewinograd`](papers/2026-sglang-video-vae-winograd.md) | 03, 11, 13, 14 | Pinned video-VAE spatial F2/F4 implementation; FP16 packing, causal reuse and quality fallback. |
