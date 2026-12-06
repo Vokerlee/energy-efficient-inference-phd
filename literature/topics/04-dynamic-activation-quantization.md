@@ -709,3 +709,5 @@ its score and bit budget are not universal accuracy or physical-energy bounds.
 - [Integer-exact microscaling](../papers/2026-kang-integer-exact-microscaling.md): prepared-weight scale folding; distinguish live-activation control and simulated bypass.
 
 - [Boldo and Melquiond](../papers/2008-boldo-rounding-to-odd.md): established round-to-odd intermediates; verify the exact downstream rounding contract before reusing a compact carrier.
+
+- [Diff4Diff](../papers/2026-bich-diff4diff.md): fixed, unfitted CFG mean/difference coordinates already exist; paired-source availability and hardware costs remain explicit.
