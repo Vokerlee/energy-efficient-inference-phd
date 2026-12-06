@@ -408,3 +408,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
 
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
+
+- Reviewed 2026-12-06: [`yuan2026sparsewinograd`](../papers/2026-yuan-sparse-winograd-fpga.md). Public sparse matching/scoreboard algorithms; full text and precision controller unread.
