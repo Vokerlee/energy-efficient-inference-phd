@@ -392,3 +392,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Reviewed2026-12-06: [Colbert2023](../papers/2023-colbert-upsampling-thesis.md), Sections6.4.2/6.5.1. Established unexpanded-source/resize-folding comparator; perfect-overlap GPU cost assumptions do not establish finite-array service or energy.
 
 - Hardware monitoring comparator: [Padaki2014](../papers/2014-padaki-hardware-range-monitor.md), reviewed2026-12-06.
+
+Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
