@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`kim2026flexiq`](papers/2026-kim-flexiq.md) | 02, 04, 12, 15 | Prepared channel/layout choices with live workload-driven precision ratios and optional online bit extraction. |
 | [`geng2024quq`](papers/2024-geng-quadruplet-uniform-quantization.md) | 02, 04, 05, 15 | Calibrated piecewise fine/coarse ranges, fixed-length bytes and decoded signed-product shifts. |
 | [`shafiee2024sparseoutlier`](papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) | 02, 04, 07, 15 | Disclosed narrow LOW products, shared HIGH correction, residue buffering and structured weight sparsity. |
 | [`sharma2018bitfusion`](papers/2018-sharma-bit-fusion.md) | 02, 12, 15 | Signed/unsigned bit-level composition, precision ISA and explicit shift-add/memory costs. |

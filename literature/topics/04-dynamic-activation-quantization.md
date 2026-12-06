@@ -691,3 +691,7 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 [QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) is a fixed-length
 piecewise-format comparator with explicit decoder/product-shift support. Its
 calibrated range parameters differ from an autonomous current-row controller.
+
+[FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
+with live workload-driven precision ratios and optional online bit extraction.
+Separate those runtime mechanisms from autonomous current-row selection.
