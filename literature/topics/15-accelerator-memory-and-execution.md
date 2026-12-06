@@ -394,3 +394,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Hardware monitoring comparator: [Padaki2014](../papers/2014-padaki-hardware-range-monitor.md), reviewed2026-12-06.
 
 Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
+
+Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
