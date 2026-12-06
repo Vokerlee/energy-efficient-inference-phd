@@ -458,3 +458,5 @@ using gradient-weighted output errors and an effective-weight-bit ILP budget.
 It explicitly identifies joint quantization effects and hardware costs as open
 extensions. Distinguish this calibrated search from cheap current-row control;
 its score and bit budget are not universal accuracy or physical-energy bounds.
+
+- [Boldo and Melquiond](../papers/2008-boldo-rounding-to-odd.md): established round-to-odd intermediates; verify the exact downstream rounding contract before reusing a compact carrier.
