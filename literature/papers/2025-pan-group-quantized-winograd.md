@@ -47,3 +47,13 @@ has a different numerical contract: avoid attributing improvement simply to
 removing that product requantization. Its coarser original-input groups can
 lose quality, and exact wide terms require extra products/banks. Compare the
 complete quality/resource frontier, including preparation and output lifetime.
+
+## Live ranges versus exact storage refresh — 2026-12-06
+
+Re-read primary Sections3.2–4.2, especially the text after equations14–16:
+activation min/max scales are recomputed during the forward pass. Do not call
+this an offline-only activation method. Prepared transform scales are a separate
+part of the approach. Lossless retention of an already rounded integer stage
+has a different arithmetic contract from introducing another quantization step,
+but preserving that contract does not prove better quality against the original
+network or lower total cost than this comparator.
