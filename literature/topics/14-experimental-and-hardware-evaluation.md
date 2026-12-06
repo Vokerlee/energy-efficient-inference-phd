@@ -545,3 +545,5 @@ implementation contract and transfer limits.
 - [Ozaki posterior validation](../papers/2016-ozaki-posteriori-validation.md): abstract-level numerical exactness prior.
 
 - [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.
+
+- [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
