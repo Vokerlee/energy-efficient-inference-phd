@@ -526,3 +526,5 @@ or access date and a distinct documentation-reading status.
 | [`li2021lowino`](papers/2021-li-lowino.md) | 03, 04, 11, 14 | Calibrated materialized-T and fused conversion baseline. |
 
 | [`rojkov2026gainranging`](papers/2026-rojkov-gain-ranging-mac.md) | 02, 04, 08, 14 | Live exponent normalization and modeled conversion costs. |
+
+| [`hong2025adaptiveadc`](papers/2025-hong-adaptive-adc.md) | 04, 06, 08, 14 | Programmable thresholds; update timing unread. |

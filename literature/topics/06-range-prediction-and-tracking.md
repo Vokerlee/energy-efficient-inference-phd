@@ -178,3 +178,5 @@ Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization 
 - Refreshed 2026-12-05: [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
 
 - Refreshed 2026-12-05: [Interval arithmetic yields efficient dynamic filters for computational geometry](../papers/2001-bronnimann-interval-filters.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
+
+- [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
