@@ -468,3 +468,5 @@ implementation contract and transfer limits.
 - [BitFair](../papers/2026-li-bitfair.md): trained ReLU-zero prediction; post-layout evidence, not fabricated-silicon measurements.
 
 - [Adaptive Ozaki](../papers/2026-carson-ma-adaptive-ozaki.md): established bound-driven splitting; see comparison limits.
+
+- [Ozaki posterior validation](../papers/2016-ozaki-posteriori-validation.md): abstract-level numerical exactness prior.
