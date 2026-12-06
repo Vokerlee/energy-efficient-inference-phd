@@ -328,3 +328,5 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 
 [Bit Fusion](../papers/2018-sharma-bit-fusion.md) is a strong configurable-width
 and signedness comparator; count its shift-add and memory-interface costs.
+
+[Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) already combines narrow LOW products and shared HIGH correction with residue buffers. Compare resident-PE repair against this existing architecture.
