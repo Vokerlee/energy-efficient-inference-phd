@@ -539,3 +539,5 @@ implementation contract and transfer limits.
 - [ProgressiveNN](../papers/2021-suzuki-progressivenn.md): distinguish prepared entropy control from local certified refinement.
 
 - [BitFair](../papers/2026-li-bitfair.md): trained ReLU-zero prediction; post-layout evidence, not fabricated-silicon measurements.
+
+- [Adaptive Ozaki](../papers/2026-carson-ma-adaptive-ozaki.md): established bound-driven splitting; see comparison limits.

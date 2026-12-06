@@ -514,3 +514,5 @@ or access date and a distinct documentation-reading status.
 | [`suzuki2021progressivenn`](papers/2021-suzuki-progressivenn.md) | 04, 12, 14 | Progressive bits and prepared entropy control. |
 
 | [`li2026bitfair`](papers/2026-li-bitfair.md) | 04, 12, 14 | Learned termination, prepared bit ordering and post-layout evaluation. |
+
+| [`carson2026adaptiveozaki`](papers/2026-carson-ma-adaptive-ozaki.md) | 04, 08, 12, 14 | Bound-driven split counts and prefix-norm adaptation. |
