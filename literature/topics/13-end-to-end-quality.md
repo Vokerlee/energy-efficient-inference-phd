@@ -466,3 +466,5 @@ its score and bit budget are not universal accuracy or physical-energy bounds.
 - [GCBT](../papers/2026-jiang-gcbt.md): calibrated guidance-aware branch rotations are prior art; current-block adaptation and its cost need separate evidence.
 
 - [GAMP](../papers/2026-shafi-gamp.md): offline guided-output activation allocation; distinguish gap-only, branch-wise and final guided metrics, and test actual fixed-width controls.
+
+Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adaptive-quantizer.md).
