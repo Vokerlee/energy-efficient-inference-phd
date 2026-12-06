@@ -382,3 +382,9 @@ Separate those runtime mechanisms from autonomous current-row selection.
 
 See [LoopTree](../papers/2024-gilbert-looptree.md). Treat live numeric policies
 and finite-bank service as explicit additional obligations.
+
+
+## Padding as a same-precision layout control — 2026-12-06
+
+See [CUDA shared-memory padding](../papers/2026-nvidia-shared-memory-padding.md).
+Separate layout-induced conflict changes from numeric-format effects.
