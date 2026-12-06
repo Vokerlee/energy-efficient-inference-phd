@@ -20,3 +20,12 @@ format/hardware design. Its extra bits improve low-bit representation; they are
 not a guarantee of exact future coarser-grid queries. Compare actual encoding,
 PE changes, correction work and access layout. LLM evaluation and synthesized
 component estimates do not establish a different workload's measured energy.
+
+## Correction placement reread — 2026-12-06
+
+Section5.4/Figure11 already combines an eight-element baseline FP4 datapath
+with an auxiliary correction MAC and fixed-point partials before FP32
+retirement. Section5.3 resolves subgroup top-1 ties deterministically; Section5.5
+generates candidates and packs refinement in two encoding stages. Moving a
+correction before FP32 conversion is therefore not a new principle. A separate
+bounded signed-integer correction path still needs its own resource comparison.
