@@ -729,3 +729,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 
 Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
+
+[Oiso](../papers/2026-zou-oiso.md) separates prepared thresholds from live aligned dual-exponent encoding; compare regular delivery with sparse-repair state.
