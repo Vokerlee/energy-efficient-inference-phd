@@ -406,3 +406,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [QUICK: Quantization-aware Interleaving and Conflict-free Kernel for efficient LLM inference](../papers/2024-kim-quick.md): Offline weight interleaving avoids dequantized shared-memory writeback; compare dynamic activation writer costs separately.
 
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
+
+- [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
