@@ -366,3 +366,5 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 
 [Bit Fusion](../papers/2018-sharma-bit-fusion.md) explicitly trades bit-level
 composition against storage access width and shift-add costs.
+
+[Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) makes excess-outlier buffering, metadata selection and correction service explicit.

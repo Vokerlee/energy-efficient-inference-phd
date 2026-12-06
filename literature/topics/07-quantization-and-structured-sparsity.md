@@ -353,3 +353,5 @@ inverse costs, rather than presented as a new commutation identity.
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
 
 Additional comparator: [ISTS](../papers/2026-wang-ists.md).
+
+[Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) already combines activation outliers and structured weight sparsity. That combination alone is not a new contribution.
