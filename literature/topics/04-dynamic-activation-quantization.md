@@ -670,3 +670,5 @@ budget policies and from their physical implementation costs.
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
 
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
+
+- [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
