@@ -523,3 +523,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - Reviewed2026-12-06: [`reed2022torchfx`](../papers/2022-reed-torch-fx.md): established graph rewriting infrastructure; visible users do not prove general alias safety or physical memory savings.
 
 [SPS](../papers/2022-huang-structured-precision-skipping.md) establishes budget-aware trained precision skipping; inspect full scheduling before stronger comparisons.
+
+[Stimpack](../papers/2023-kal-stimpack.md) already adapts inference precision to service load with on-chip conversion; detailed queue rules remain unread.
