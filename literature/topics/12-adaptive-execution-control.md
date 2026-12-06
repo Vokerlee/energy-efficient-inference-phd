@@ -464,3 +464,5 @@ implementation contract and transfer limits.
 - Refreshed 2026-12-05: [Interval arithmetic yields efficient dynamic filters for computational geometry](../papers/2001-bronnimann-interval-filters.md). Adaptive filtering/refinement prior; inspected scope and neural-hardware limitations recorded explicitly.
 
 - [ProgressiveNN](../papers/2021-suzuki-progressivenn.md): distinguish prepared entropy control from local certified refinement.
+
+- [BitFair](../papers/2026-li-bitfair.md): trained ReLU-zero prediction; post-layout evidence, not fabricated-silicon measurements.
