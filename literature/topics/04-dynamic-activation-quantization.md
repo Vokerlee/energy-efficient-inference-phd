@@ -717,3 +717,5 @@ its score and bit budget are not universal accuracy or physical-energy bounds.
 - [GAMP](../papers/2026-shafi-gamp.md): offline guided-output activation allocation; distinguish gap-only, branch-wise and final guided metrics, and test actual fixed-width controls.
 
 Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adaptive-quantizer.md).
+
+Additional comparator: [zou2026mixfp4](../papers/2026-zou-mixfp4.md).

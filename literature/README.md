@@ -553,3 +553,5 @@ or access date and a distinct documentation-reading status.
 | [`shafi2026gamp`](papers/2026-shafi-gamp.md) | 04, 08, 12, 13, 14 | Offline guided-output bit allocation; metric null space, small-model and interpolated-control limits. |
 
 | [`jin2026precisionasyouneed`](papers/2026-jin-stochastic-adaptive-quantizer.md) | 02, 04, 12, 13, 14 | Stream-length selection with prepared thresholds and compensation. |
+
+| [`zou2026mixfp4`](papers/2026-zou-mixfp4.md) | 02, 04, 08, 12, 14 | MSE-selected dual microformats and shared compute; selector and system-cost boundaries. |
