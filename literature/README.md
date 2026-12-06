@@ -524,3 +524,5 @@ or access date and a distinct documentation-reading status.
 | [`mehrabian2023opticalwinograd`](papers/2023-mehrabian-optical-winograd-disclosure.md) | 02, 03, 08, 14 | Explicit inverse-transform-before-ADC disclosure. |
 
 | [`li2021lowino`](papers/2021-li-lowino.md) | 03, 04, 11, 14 | Calibrated materialized-T and fused conversion baseline. |
+
+| [`rojkov2026gainranging`](papers/2026-rojkov-gain-ranging-mac.md) | 02, 04, 08, 14 | Live exponent normalization and modeled conversion costs. |
