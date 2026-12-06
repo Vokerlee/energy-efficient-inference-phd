@@ -417,3 +417,5 @@ exact native-odd-bit comparator or determine live activation-selection quality.
 - [Boldo and Melquiond](../papers/2008-boldo-rounding-to-odd.md): established round-to-odd intermediates; verify the exact downstream rounding contract before reusing a compact carrier.
 
 - [Diff4Diff](../papers/2026-bich-diff4diff.md): fixed, unfitted CFG mean/difference coordinates already exist; paired-source availability and hardware costs remain explicit.
+
+- [GCBT](../papers/2026-jiang-gcbt.md): calibrated guidance-aware branch rotations are prior art; current-block adaptation and its cost need separate evidence.
