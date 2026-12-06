@@ -574,3 +574,4 @@ or access date and a distinct documentation-reading status.
 | [`zou2026oiso`](papers/2026-zou-oiso.md) | 04, 05 | Unified dual-exponent format; prepared thresholds and live aligned encoding. |
 | [`wang2026offq`](papers/2026-wang-offq.md) | 04, 05 | Prepared rotations/grouping with online offset absorption; ViT extension remains future work. |
 | [`huang2022sps`](papers/2022-huang-structured-precision-skipping.md) | 04, 12 | Trained budget-aware structured precision skipping; full hardware rules unread. |
+| [`kal2023stimpack`](papers/2023-kal-stimpack.md) | 04, 12 | Load-driven BF16/INT8 inference and on-chip conversion; full text unread. |
