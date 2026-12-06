@@ -572,3 +572,9 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 Additional comparator: [zou2026mixfp4](../papers/2026-zou-mixfp4.md).
 
 Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.md).
+
+
+## Joint retention and recomputation comparator — 2026-12-06
+
+See [LoopTree](../papers/2024-gilbert-looptree.md). Treat live numeric policies
+and finite-bank service as explicit additional obligations.
