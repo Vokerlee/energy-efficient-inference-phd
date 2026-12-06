@@ -572,3 +572,4 @@ or access date and a distinct documentation-reading status.
 | [`koo2024opal`](papers/2024-koo-opal.md) | 04, 05, 15 | Live microscaling/outlier hardware; prepared weights and bit choices. |
 | [`chen2025oalama`](papers/2025-chen-oa-lama.md) | 02, 04, 08, 15 | Calibrated allocation plus live encoding and hierarchical systolic accumulation. |
 | [`zou2026oiso`](papers/2026-zou-oiso.md) | 04, 05 | Unified dual-exponent format; prepared thresholds and live aligned encoding. |
+| [`wang2026offq`](papers/2026-wang-offq.md) | 04, 05 | Prepared rotations/grouping with online offset absorption; ViT extension remains future work. |
