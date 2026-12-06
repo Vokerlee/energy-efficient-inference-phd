@@ -400,3 +400,5 @@ records reading scope and architecture-specific limitations.
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
 
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
+
+- [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
