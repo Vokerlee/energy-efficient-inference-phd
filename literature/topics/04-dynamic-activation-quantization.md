@@ -727,3 +727,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - Refreshed2026-12-06: [`abati2023resq`](../papers/2023-abati-resq.md), equations9–11 and Appendix8: current norm-surrogate selection avoids candidate receiving convolutions, with calibrated quantizers and adjacent-precision stopping. Fixed-precision Snapdragon-NPU simulation is additional hardware evidence, not a measured cost for another window controller.
 
 Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
+
+Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
