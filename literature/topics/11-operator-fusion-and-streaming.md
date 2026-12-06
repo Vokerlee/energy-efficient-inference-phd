@@ -315,3 +315,5 @@ Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant
 [LUT-GEMM](../papers/2024-park-lut-gemm.md) construct activation-dependent
 subset tables online. Compare their preparation, memory and reduction costs
 with demanded carry-result reuse; a lookup identity is not a new contribution.
+
+- Reviewed 2026-12-06: [`zhang2026tcdwc`](../papers/2026-zhang-tc-dwc.md). Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates.

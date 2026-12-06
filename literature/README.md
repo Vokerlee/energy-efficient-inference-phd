@@ -559,3 +559,5 @@ or access date and a distinct documentation-reading status.
 | [`jang2025blockdialect`](papers/2025-jang-blockdialect.md) | 02, 04, 08, 12, 14 | Live two-stage block-format selection with logic counters and synthesized modules. |
 
 | [`yuan2026sparsewinograd`](papers/2026-yuan-sparse-winograd-fpga.md) | 03, 07 | Public sparse matching/scoreboard algorithms; full text and precision controller unread. |
+
+| [`zhang2026tcdwc`](papers/2026-zhang-tc-dwc.md) | 03, 11 | Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates. |

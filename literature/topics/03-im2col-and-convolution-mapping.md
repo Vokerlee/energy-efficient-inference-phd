@@ -410,3 +410,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
 
 - Reviewed 2026-12-06: [`yuan2026sparsewinograd`](../papers/2026-yuan-sparse-winograd-fpga.md). Public sparse matching/scoreboard algorithms; full text and precision controller unread.
+
+- Reviewed 2026-12-06: [`zhang2026tcdwc`](../papers/2026-zhang-tc-dwc.md). Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates.
