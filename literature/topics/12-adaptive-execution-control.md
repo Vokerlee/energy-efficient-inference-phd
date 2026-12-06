@@ -490,3 +490,7 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 [Bit Fusion](../papers/2018-sharma-bit-fusion.md) supplies a precision-aware ISA
 and composable arithmetic; distinguish that support from autonomous row-level
 range and outlier selection.
+
+[FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
+with live workload-driven precision ratios and optional online bit extraction.
+Separate those runtime mechanisms from autonomous current-row selection.

@@ -334,3 +334,7 @@ and signedness comparator; count its shift-add and memory-interface costs.
 [QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) is a fixed-length
 piecewise-format comparator with explicit decoder/product-shift support. Its
 calibrated range parameters differ from an autonomous current-row controller.
+
+[FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
+with live workload-driven precision ratios and optional online bit extraction.
+Separate those runtime mechanisms from autonomous current-row selection.
