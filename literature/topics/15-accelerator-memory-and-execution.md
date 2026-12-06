@@ -376,3 +376,9 @@ calibrated range parameters differ from an autonomous current-row controller.
 [FlexiQ](../papers/2026-kim-flexiq.md) combines prepared channel/layout choices
 with live workload-driven precision ratios and optional online bit extraction.
 Separate those runtime mechanisms from autonomous current-row selection.
+
+
+## Joint retention and recomputation comparator — 2026-12-06
+
+See [LoopTree](../papers/2024-gilbert-looptree.md). Treat live numeric policies
+and finite-bank service as explicit additional obligations.

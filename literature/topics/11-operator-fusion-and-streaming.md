@@ -317,3 +317,9 @@ subset tables online. Compare their preparation, memory and reduction costs
 with demanded carry-result reuse; a lookup identity is not a new contribution.
 
 - Reviewed 2026-12-06: [`zhang2026tcdwc`](../papers/2026-zhang-tc-dwc.md). Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates.
+
+
+## Joint retention and recomputation comparator — 2026-12-06
+
+See [LoopTree](../papers/2024-gilbert-looptree.md). Treat live numeric policies
+and finite-bank service as explicit additional obligations.
