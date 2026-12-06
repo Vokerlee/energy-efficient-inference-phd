@@ -545,3 +545,5 @@ or access date and a distinct documentation-reading status.
 | [`hong2025adaptiveadc`](papers/2025-hong-adaptive-adc.md) | 04, 06, 08, 14 | Programmable thresholds; update timing unread. |
 
 | [`boldo2008roundingodd`](papers/2008-boldo-rounding-to-odd.md) | 04, 08, 12, 13 | Established sticky-bit intermediate rounding; query boundaries and hardware costs require separate checks. |
+
+| [`bich2026diff4diff`](papers/2026-bich-diff4diff.md) | 04, 08, 12, 13 | Data-free mean/difference CFG coordinates; paired-data, host-calibration and hardware boundaries. |
