@@ -48,6 +48,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`wang2026ists`](papers/2026-wang-ists.md) | 07, 12, 15 | Hardware pattern reuse with prepared references and live matching. |
 | [`chou1985dbmin`](papers/1985-chou-dbmin-buffer-management.md) | 11, 14, 15 | Established MRU control for cyclic scans; separate backing fetches from array programming. |
 | [`nvidia2026tmaim2col`](papers/2026-nvidia-tma-im2col.md) | 03, 15 | Descriptor-driven hardware im2col gathering, layouts and swizzles; distinguish range adaptation. |
 | [`toftrup2026unifiedhessian`](papers/2026-toftrup-unified-hessian-ptq.md) | 04, 13 | Output-sensitive joint PTQ; current scales with an offline-selected clipping factor. |
