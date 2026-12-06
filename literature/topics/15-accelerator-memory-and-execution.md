@@ -347,3 +347,5 @@ implementation contract and transfer limits.
 - [CUTLASS block-scaled scale layout](../papers/2026-nvidia-cutlass-scale-layout.md): Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking.
 
 - [Hattink2020 source retention](../papers/2020-hattink-winograd-memories.md): all-input row residency and pre/post-inverse summation are existing controls; charge rereads or output state in stripe comparisons (refreshed2026-12-06).
+
+Additional comparator: [ISTS](../papers/2026-wang-ists.md).
