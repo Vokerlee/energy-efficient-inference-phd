@@ -357,3 +357,8 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 [LUT-GEMM](../papers/2024-park-lut-gemm.md) construct activation-dependent
 subset tables online. Compare their preparation, memory and reduction costs
 with demanded carry-result reuse; a lookup identity is not a new contribution.
+
+
+## Token-wise adaptive hardware comparator — 2026-12-06
+
+See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
