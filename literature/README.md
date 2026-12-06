@@ -555,3 +555,5 @@ or access date and a distinct documentation-reading status.
 | [`jin2026precisionasyouneed`](papers/2026-jin-stochastic-adaptive-quantizer.md) | 02, 04, 12, 13, 14 | Stream-length selection with prepared thresholds and compensation. |
 
 | [`zou2026mixfp4`](papers/2026-zou-mixfp4.md) | 02, 04, 08, 12, 14 | MSE-selected dual microformats and shared compute; selector and system-cost boundaries. |
+
+| [`jang2025blockdialect`](papers/2025-jang-blockdialect.md) | 02, 04, 08, 12, 14 | Live two-stage block-format selection with logic counters and synthesized modules. |
