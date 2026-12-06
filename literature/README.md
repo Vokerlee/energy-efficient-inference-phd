@@ -549,3 +549,5 @@ or access date and a distinct documentation-reading status.
 | [`bich2026diff4diff`](papers/2026-bich-diff4diff.md) | 04, 08, 12, 13 | Data-free mean/difference CFG coordinates; paired-data, host-calibration and hardware boundaries. |
 
 | [`jiang2026gcbt`](papers/2026-jiang-gcbt.md) | 04, 08, 12, 13 | Prepared guidance/covariance rotations; surrogate assumptions and live-estimation boundary. |
+
+| [`shafi2026gamp`](papers/2026-shafi-gamp.md) | 04, 08, 12, 13, 14 | Offline guided-output bit allocation; metric null space, small-model and interpolated-control limits. |

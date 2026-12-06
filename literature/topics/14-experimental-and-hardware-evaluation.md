@@ -564,3 +564,5 @@ using gradient-weighted output errors and an effective-weight-bit ILP budget.
 It explicitly identifies joint quantization effects and hardware costs as open
 extensions. Distinguish this calibrated search from cheap current-row control;
 its score and bit budget are not universal accuracy or physical-energy bounds.
+
+- [GAMP](../papers/2026-shafi-gamp.md): offline guided-output activation allocation; distinguish gap-only, branch-wise and final guided metrics, and test actual fixed-width controls.
