@@ -535,3 +535,5 @@ implementation contract and transfer limits.
 [Hardware-Friendly Quantization via Outlier Scaling in Convolution-Attention-Based Hybrid Networks](../papers/2025-kim-hybrid-outlier-scaling.md): Abstract-level hybrid vision PTQ/outlier scaling and objective-based power-of-two approximation comparator; runtime implementation unread. Reading scope and limits are in the canonical review (2026-12-05).
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
+
+- [ProgressiveNN](../papers/2021-suzuki-progressivenn.md): distinguish prepared entropy control from local certified refinement.
