@@ -320,3 +320,8 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 - [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
 
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
+
+
+## Token-wise adaptive hardware comparator — 2026-12-06
+
+See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
