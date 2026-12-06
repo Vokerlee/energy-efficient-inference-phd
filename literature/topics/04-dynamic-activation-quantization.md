@@ -731,3 +731,5 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 
 [Oiso](../papers/2026-zou-oiso.md) separates prepared thresholds from live aligned dual-exponent encoding; compare regular delivery with sparse-repair state.
+
+[OffQ](../papers/2026-wang-offq.md) uses calibrated rotations/grouping and online offset absorption; recentering alone is insufficient novelty.
