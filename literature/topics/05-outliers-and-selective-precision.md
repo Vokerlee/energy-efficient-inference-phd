@@ -183,3 +183,5 @@ fixed-length fine/coarse alternative to explicit outlier metadata, with
 calibrated range parameters and hardware decoded-product shifts.
 
 Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
+
+[Oiso](../papers/2026-zou-oiso.md) separates prepared thresholds from live aligned dual-exponent encoding; compare regular delivery with sparse-repair state.
