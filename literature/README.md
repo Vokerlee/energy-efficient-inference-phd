@@ -569,3 +569,4 @@ or access date and a distinct documentation-reading status.
 | [`sglang2026vaewinograd`](papers/2026-sglang-video-vae-winograd.md) | 03, 11, 13, 14 | Pinned video-VAE spatial F2/F4 implementation; FP16 packing, causal reuse and quality fallback. |
 
 | [`reed2022torchfx`](papers/2022-reed-torch-fx.md) | 11, 12, 14 | Configurable graph capture for numeric rewriting; mutation and lifetime boundaries. |
+| [`koo2024opal`](papers/2024-koo-opal.md) | 04, 05, 15 | Live microscaling/outlier hardware; prepared weights and bit choices. |

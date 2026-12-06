@@ -181,3 +181,5 @@ so its detailed runtime contract remains an explicit full-text follow-up.
 [QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) supplies a
 fixed-length fine/coarse alternative to explicit outlier metadata, with
 calibrated range parameters and hardware decoded-product shifts.
+
+Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
