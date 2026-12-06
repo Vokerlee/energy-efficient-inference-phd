@@ -167,3 +167,5 @@ implementation contract and transfer limits.
 - Refreshed2026-12-05: [HyQ](../papers/2024-kim-hyq.md) combines calibrated
   receiving-error scaling with an integer softmax path; its component RTL
   evaluation is not whole-network energy or autonomous runtime adaptation.
+
+Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).

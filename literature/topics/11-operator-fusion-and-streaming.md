@@ -305,3 +305,5 @@ Reviewed **2026-12-01**. [Q&C: When Quantization Meets Cache in Efficient Image 
 - [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.
 
 - [li2021lowino](../papers/2021-li-lowino.md): Calibrated materialized-T and fused conversion baseline.
+
+Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).

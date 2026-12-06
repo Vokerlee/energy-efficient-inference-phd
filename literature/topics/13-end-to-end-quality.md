@@ -447,3 +447,5 @@ or the validity of a live switching policy.
 
 - [Unified Hessian-guided PTQ](../papers/2026-toftrup-unified-hessian-ptq.md)
   separates current-input scales from calibrated clipping and sensitivity.
+
+Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).
