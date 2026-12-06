@@ -485,3 +485,8 @@ so its detailed runtime contract remains an explicit full-text follow-up.
 ## Token-wise adaptive hardware comparator — 2026-12-06
 
 See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
+## Precision configuration versus live selection — 2026-12-06
+
+[Bit Fusion](../papers/2018-sharma-bit-fusion.md) supplies a precision-aware ISA
+and composable arithmetic; distinguish that support from autonomous row-level
+range and outlier selection.

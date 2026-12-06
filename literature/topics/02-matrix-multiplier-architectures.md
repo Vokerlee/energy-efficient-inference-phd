@@ -325,3 +325,6 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 ## Token-wise adaptive hardware comparator — 2026-12-06
 
 See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
+
+[Bit Fusion](../papers/2018-sharma-bit-fusion.md) is a strong configurable-width
+and signedness comparator; count its shift-add and memory-interface costs.

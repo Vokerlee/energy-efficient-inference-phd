@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`sharma2018bitfusion`](papers/2018-sharma-bit-fusion.md) | 02, 12, 15 | Signed/unsigned bit-level composition, precision ISA and explicit shift-add/memory costs. |
 | 01 — Energy of compute-bound versus memory-bound inference | Reviewed 2026-11-08; expanded 2026-11-22 | [Review](topics/01-inference-energy.md) |
 | 02 — Systolic arrays and alternative matrix multipliers | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/02-matrix-multiplier-architectures.md) |
 | 03 — Efficient hardware im2col and convolution mapping | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/03-im2col-and-convolution-mapping.md) |

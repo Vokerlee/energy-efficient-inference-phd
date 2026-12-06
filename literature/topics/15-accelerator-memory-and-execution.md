@@ -362,3 +362,7 @@ with demanded carry-result reuse; a lookup identity is not a new contribution.
 ## Token-wise adaptive hardware comparator — 2026-12-06
 
 See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime boundaries.
+## Configurable arithmetic and memory widths — 2026-12-06
+
+[Bit Fusion](../papers/2018-sharma-bit-fusion.md) explicitly trades bit-level
+composition against storage access width and shift-add costs.
