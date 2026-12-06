@@ -33,3 +33,13 @@ rate matching are existing architectural mechanisms. Therefore a finite source
 cache witness must be combined with transform resources and output service
 before it can support an accelerator-level benefit. This refresh adds no
 reproduction or new visual inspection of figures.
+
+## Intermediate width and retention refresh — 2026-12-06
+
+Re-read primary SectionIV-B1 and TableI. The design explicitly minimizes
+intermediate bit widths and describes retaining first-stage results in registers
+before the second separable stage, with alternative resource/latency choices.
+Separable caching and range-based width minimization are therefore established
+hardware controls. A different live metadata-bound representation still needs
+its own packing, bank service, lifetime and complete cost comparison; neither
+retaining a column nor reducing its declared width establishes novelty alone.
