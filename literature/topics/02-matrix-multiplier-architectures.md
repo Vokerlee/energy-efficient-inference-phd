@@ -351,3 +351,5 @@ exact native-odd-bit comparator or determine live activation-selection quality.
 - [Integer-exact microscaling](../papers/2026-kang-integer-exact-microscaling.md): prepared-weight scale folding; distinguish live-activation control and simulated bypass.
 
 Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adaptive-quantizer.md).
+
+Additional comparator: [zou2026mixfp4](../papers/2026-zou-mixfp4.md).
