@@ -570,3 +570,4 @@ or access date and a distinct documentation-reading status.
 
 | [`reed2022torchfx`](papers/2022-reed-torch-fx.md) | 11, 12, 14 | Configurable graph capture for numeric rewriting; mutation and lifetime boundaries. |
 | [`koo2024opal`](papers/2024-koo-opal.md) | 04, 05, 15 | Live microscaling/outlier hardware; prepared weights and bit choices. |
+| [`chen2025oalama`](papers/2025-chen-oa-lama.md) | 02, 04, 08, 15 | Calibrated allocation plus live encoding and hierarchical systolic accumulation. |
