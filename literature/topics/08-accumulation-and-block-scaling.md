@@ -392,3 +392,5 @@ records reading scope and architecture-specific limitations.
 - [CUTLASS block-scaled scale layout](../papers/2026-nvidia-cutlass-scale-layout.md): Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking.
 
 - [Adaptive Ozaki](../papers/2026-carson-ma-adaptive-ozaki.md): established bound-driven splitting; see comparison limits.
+
+- [Ozaki posterior validation](../papers/2016-ozaki-posteriori-validation.md): abstract-level numerical exactness prior.
