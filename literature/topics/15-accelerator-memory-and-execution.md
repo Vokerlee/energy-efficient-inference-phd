@@ -349,3 +349,11 @@ implementation contract and transfer limits.
 - [Hattink2020 source retention](../papers/2020-hattink-winograd-memories.md): all-input row residency and pre/post-inverse summation are existing controls; charge rereads or output state in stripe comparisons (refreshed2026-12-06).
 
 Additional comparator: [ISTS](../papers/2026-wang-ists.md).
+
+
+## LUT preparation and live correction boundary — 2026-12-06
+
+[T-MAC](../papers/2024-wei-t-mac.md) and
+[LUT-GEMM](../papers/2024-park-lut-gemm.md) construct activation-dependent
+subset tables online. Compare their preparation, memory and reduction costs
+with demanded carry-result reuse; a lookup identity is not a new contribution.

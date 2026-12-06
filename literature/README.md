@@ -48,6 +48,10 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`wei2024tmac`](papers/2024-wei-t-mac.md) | 07, 11, 15 | Online activation tables, prepared weight indices and explicit table/aggregation errors. |
+| [`park2024lutgemm`](papers/2024-park-lut-gemm.md) | 07, 11, 15 | GPU subset-sum tables and their construction, storage and reduction obligations. |
+| [`wu2026oasis`](papers/2026-wu-oasis.md) | 04, 05, 12, 15 | Hardware live outlier selection with prepared centroids and explicit compensation costs. |
+| [`tsai2026omnilut`](papers/2026-tsai-omni-lut.md) | 02, 12, 15 | Screened LUT architecture beyond activation–weight products; full-text gate remains open. |
 | [`hu2026mosaicquant`](papers/2026-hu-mosaicquant.md) | 05, 11, 13 | Calibrated sparse weight residuals and fused execution; version boundary with ZipperQuant. |
 | [`wang2026ists`](papers/2026-wang-ists.md) | 07, 12, 15 | Hardware pattern reuse with prepared references and live matching. |
 | [`chou1985dbmin`](papers/1985-chou-dbmin-buffer-management.md) | 11, 14, 15 | Established MRU control for cyclic scans; separate backing fetches from array programming. |

@@ -672,3 +672,11 @@ budget policies and from their physical implementation costs.
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
 
 - [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
+
+
+## LUT preparation and live correction boundary — 2026-12-06
+
+[OASIS](../papers/2026-wu-oasis.md) combines prepared centroids with live
+hardware outlier detection and compensation; do not classify the full system
+as offline. [Omni-LUT](../papers/2026-tsai-omni-lut.md) is screened only,
+so its detailed runtime contract remains an explicit full-text follow-up.
