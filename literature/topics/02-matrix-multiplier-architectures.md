@@ -330,3 +330,7 @@ See [LightNobel](../papers/2025-han-lightnobel.md) for preparation/runtime bound
 and signedness comparator; count its shift-add and memory-interface costs.
 
 [Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) already combines narrow LOW products and shared HIGH correction with residue buffers. Compare resident-PE repair against this existing architecture.
+
+[QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) is a fixed-length
+piecewise-format comparator with explicit decoder/product-shift support. Its
+calibrated range parameters differ from an autonomous current-row controller.

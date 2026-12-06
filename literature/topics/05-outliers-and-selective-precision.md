@@ -177,3 +177,7 @@ Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant
 hardware outlier detection and compensation; do not classify the full system
 as offline. [Omni-LUT](../papers/2026-tsai-omni-lut.md) is screened only,
 so its detailed runtime contract remains an explicit full-text follow-up.
+
+[QUQ](../papers/2024-geng-quadruplet-uniform-quantization.md) supplies a
+fixed-length fine/coarse alternative to explicit outlier metadata, with
+calibrated range parameters and hardware decoded-product shifts.
