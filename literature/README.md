@@ -551,3 +551,5 @@ or access date and a distinct documentation-reading status.
 | [`jiang2026gcbt`](papers/2026-jiang-gcbt.md) | 04, 08, 12, 13 | Prepared guidance/covariance rotations; surrogate assumptions and live-estimation boundary. |
 
 | [`shafi2026gamp`](papers/2026-shafi-gamp.md) | 04, 08, 12, 13, 14 | Offline guided-output bit allocation; metric null space, small-model and interpolated-control limits. |
+
+| [`jin2026precisionasyouneed`](papers/2026-jin-stochastic-adaptive-quantizer.md) | 02, 04, 12, 13, 14 | Stream-length selection with prepared thresholds and compensation. |
