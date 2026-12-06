@@ -567,3 +567,5 @@ or access date and a distinct documentation-reading status.
 | [`zhang2026tcdwc`](papers/2026-zhang-tc-dwc.md) | 03, 11 | Fused GPU Winograd trades shared-memory/layout costs against materialized intermediates. |
 
 | [`sglang2026vaewinograd`](papers/2026-sglang-video-vae-winograd.md) | 03, 11, 13, 14 | Pinned video-VAE spatial F2/F4 implementation; FP16 packing, causal reuse and quality fallback. |
+
+| [`reed2022torchfx`](papers/2022-reed-torch-fx.md) | 11, 12, 14 | Configurable graph capture for numeric rewriting; mutation and lifetime boundaries. |
