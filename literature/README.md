@@ -52,6 +52,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`nvidia2026autoquantize`](papers/2026-nvidia-autoquantize.md) | 04, 12, 13, 14 | Prepared output-sensitive format search; calibrated diagonal-Fisher scoring and effective-bit cost boundary. |
 | [`guo2021asymmetricmultiplier`](papers/2021-guo-asymmetric-signed-multiplier.md) | 02, 08 | Signed unequal-width decomposition with approximate merging; arithmetic boundary for exact controls. |
 | [`han2025lightnobel`](papers/2025-han-lightnobel.md) | 02, 04, 12, 15 | Prepared activation-group schemes with live token scales/outliers and reconfigurable execution. |
 | [`wei2024tmac`](papers/2024-wei-t-mac.md) | 07, 11, 15 | Online activation tables, prepared weight indices and explicit table/aggregation errors. |
