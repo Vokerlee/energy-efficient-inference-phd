@@ -557,3 +557,5 @@ or access date and a distinct documentation-reading status.
 | [`zou2026mixfp4`](papers/2026-zou-mixfp4.md) | 02, 04, 08, 12, 14 | MSE-selected dual microformats and shared compute; selector and system-cost boundaries. |
 
 | [`jang2025blockdialect`](papers/2025-jang-blockdialect.md) | 02, 04, 08, 12, 14 | Live two-stage block-format selection with logic counters and synthesized modules. |
+
+| [`yuan2026sparsewinograd`](papers/2026-yuan-sparse-winograd-fpga.md) | 03, 07 | Public sparse matching/scoreboard algorithms; full text and precision controller unread. |
