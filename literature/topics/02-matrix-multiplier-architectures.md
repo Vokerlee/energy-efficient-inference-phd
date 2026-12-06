@@ -316,3 +316,5 @@ price additions, wider coefficients and transform hardware alongside DSP savings
 - Refreshed2026-12-05: [`cao2025hmsa`](../papers/2025-cao-hmsa.md): DSP/LUT systolic packing and hardware-guided precision plateaus are established; distinguish deployment search from live activation control.
 
 - [PhotoFourier](../papers/2023-li-photofourier.md): established pre-ADC accumulation; model-specific conversion costs.
+
+- [Optical Winograd disclosure](../papers/2023-mehrabian-optical-winograd-disclosure.md): inverse before ADC already described.
