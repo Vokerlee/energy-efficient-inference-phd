@@ -509,3 +509,4 @@ or access date and a distinct documentation-reading status.
 | [`knuth1995twoway`](papers/1995-knuth-two-way-rounding.md) | 08, 14 | Known floor/ceil rounding preserving two ordered sets of partial sums; bounded filter rounding is a reuse of established mathematics. |
 | [`choi2018jointwinograd`](papers/2018-choi-joint-spatial-winograd.md) | 03, 07, 14 | One compressed model for spatial and Winograd deployment; joint regularization, codebook fine-tuning and domain-specific pruning are preparation costs. |
 | [`gong2021winogradcalibration`](papers/2021-gong-winograd-calibration.md) | 03, 04, 08 | Calibrated transformed-domain scales and FP32 quantize/dequantize operations; distinguish live integer transforms and exact path compatibility. |
+| [`conway1982latticedecoding`](papers/1982-conway-sloane-lattice-decoding.md) | 04, 08, 14 | Known D_n parity correction and coset decoding; a transformed coefficient box needs separate bounded checks. |
