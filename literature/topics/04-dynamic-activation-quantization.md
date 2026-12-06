@@ -660,3 +660,5 @@ budget policies and from their physical implementation costs.
 - [OCP Microscaling Formats (MX) Specification, Version 1.0](../papers/2023-ocp-microscaling-specification.md): MX numeric semantics leave physical scale placement and detailed scale-selection algorithms open; separate scale planes are a required comparator.
 
 - [CUTLASS block-scaled scale layout](../papers/2026-nvidia-cutlass-scale-layout.md): Existing quantizer-produced swizzled scale storage with explicit padding; distinguish producer obligations from API tags and target banking.
+
+- [ProgressiveNN](../papers/2021-suzuki-progressivenn.md): distinguish prepared entropy control from local certified refinement.
