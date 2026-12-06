@@ -355,3 +355,5 @@ inverse costs, rather than presented as a new commutation identity.
 Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 
 [Sparse/outlier hardware disclosure](../papers/2024-shafiee-sparse-outlier-hardware-disclosure.md) already combines activation outliers and structured weight sparsity. That combination alone is not a new contribution.
+
+- Reviewed 2026-12-06: [`yuan2026sparsewinograd`](../papers/2026-yuan-sparse-winograd-fpga.md). Public sparse matching/scoreboard algorithms; full text and precision controller unread.
