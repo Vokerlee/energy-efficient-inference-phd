@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`chou1985dbmin`](papers/1985-chou-dbmin-buffer-management.md) | 11, 14, 15 | Established MRU control for cyclic scans; separate backing fetches from array programming. |
 | 01 — Energy of compute-bound versus memory-bound inference | Reviewed 2026-11-08; expanded 2026-11-22 | [Review](topics/01-inference-energy.md) |
 | 02 — Systolic arrays and alternative matrix multipliers | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/02-matrix-multiplier-architectures.md) |
 | 03 — Efficient hardware im2col and convolution mapping | Reviewed 2026-11-08; expanded 2026-11-23 | [Review](topics/03-im2col-and-convolution-mapping.md) |
