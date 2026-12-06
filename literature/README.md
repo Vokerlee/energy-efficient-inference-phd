@@ -512,3 +512,5 @@ or access date and a distinct documentation-reading status.
 | [`conway1982latticedecoding`](papers/1982-conway-sloane-lattice-decoding.md) | 04, 08, 14 | Known D_n parity correction and coset decoding; a transformed coefficient box needs separate bounded checks. |
 
 | [`suzuki2021progressivenn`](papers/2021-suzuki-progressivenn.md) | 04, 12, 14 | Progressive bits and prepared entropy control. |
+
+| [`li2026bitfair`](papers/2026-li-bitfair.md) | 04, 12, 14 | Learned termination, prepared bit ordering and post-layout evaluation. |
