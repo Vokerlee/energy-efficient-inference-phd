@@ -418,3 +418,5 @@ Reviewed **2026-12-02**. [Pan, Tuzi and Gope: quantized Winograd disclosure](../
 
 See [CUDA shared-memory padding](../papers/2026-nvidia-shared-memory-padding.md).
 Separate layout-induced conflict changes from numeric-format effects.
+
+- Reviewed2026-12-06: [Colbert2023](../papers/2023-colbert-upsampling-thesis.md), Sections6.4.2/6.5.1. Established unexpanded-source/resize-folding comparator; perfect-overlap GPU cost assumptions do not establish finite-array service or energy.
