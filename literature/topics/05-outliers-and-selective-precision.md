@@ -169,3 +169,11 @@ implementation contract and transfer limits.
   evaluation is not whole-network energy or autonomous runtime adaptation.
 
 Additional comparator: [MosaicQuant / ZipperQuant](../papers/2026-hu-mosaicquant.md).
+
+
+## LUT preparation and live correction boundary — 2026-12-06
+
+[OASIS](../papers/2026-wu-oasis.md) combines prepared centroids with live
+hardware outlier detection and compensation; do not classify the full system
+as offline. [Omni-LUT](../papers/2026-tsai-omni-lut.md) is screened only,
+so its detailed runtime contract remains an explicit full-text follow-up.

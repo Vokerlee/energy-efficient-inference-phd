@@ -472,3 +472,11 @@ implementation contract and transfer limits.
 - [Ozaki posterior validation](../papers/2016-ozaki-posteriori-validation.md): abstract-level numerical exactness prior.
 
 Additional comparator: [ISTS](../papers/2026-wang-ists.md).
+
+
+## LUT preparation and live correction boundary — 2026-12-06
+
+[OASIS](../papers/2026-wu-oasis.md) combines prepared centroids with live
+hardware outlier detection and compensation; do not classify the full system
+as offline. [Omni-LUT](../papers/2026-tsai-omni-lut.md) is screened only,
+so its detailed runtime contract remains an explicit full-text follow-up.
