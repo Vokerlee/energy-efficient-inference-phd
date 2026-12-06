@@ -575,3 +575,4 @@ or access date and a distinct documentation-reading status.
 | [`wang2026offq`](papers/2026-wang-offq.md) | 04, 05 | Prepared rotations/grouping with online offset absorption; ViT extension remains future work. |
 | [`huang2022sps`](papers/2022-huang-structured-precision-skipping.md) | 04, 12 | Trained budget-aware structured precision skipping; full hardware rules unread. |
 | [`kal2023stimpack`](papers/2023-kal-stimpack.md) | 04, 12 | Load-driven BF16/INT8 inference and on-chip conversion; full text unread. |
+| [`xu2025ltoaq`](papers/2025-xu-ltoaq.md) | 04, 05, 15 | Learned thresholds, live outlier codec and fused systolic PEs for training. |
