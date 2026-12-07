@@ -52,6 +52,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`xie2022hawc`](papers/2022-xie-hawc.md) | 03, 10, 14 | FP16 Winograd packing/kernel comparator; synthetic layer accuracy differs from task validation. |
 | [`padaki2014rangemonitor`](papers/2014-padaki-hardware-range-monitor.md) | 04, 06, 12, 15 | Inline hardware range/common-bit monitoring; distinguish scaling from NN precision control. |
 | [`colbert2023upsamplingthesis`](papers/2023-colbert-upsampling-thesis.md) | 03, 11, 14, 15 | Prepared resize-convolution folding and explicitly optimistic compute/memory cost assumptions. |
 | [`nvidia2026sharedpadding`](papers/2026-nvidia-shared-memory-padding.md) | 03, 14, 15 | Established padded-layout comparator; separate bank mapping from numerical precision. |
