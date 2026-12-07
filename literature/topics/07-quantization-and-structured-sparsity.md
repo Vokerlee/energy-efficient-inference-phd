@@ -359,3 +359,5 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 - Reviewed 2026-12-06: [`yuan2026sparsewinograd`](../papers/2026-yuan-sparse-winograd-fpga.md). Public sparse matching/scoreboard algorithms; full text and precision controller unread.
 
 - [`vanbaalen2020bayesianbits`](../papers/2020-van-baalen-bayesian-bits.md): Learned residual precision gates and zero-bit pruning; distinguish power-of-two bit widths from binary scales.
+
+- [Activation-density quantization](../papers/2021-vasquez-activation-density.md): Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions.
