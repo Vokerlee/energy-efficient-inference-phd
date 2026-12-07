@@ -406,3 +406,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`amd2026twolevel`](../papers/2026-amd-quark-two-level.md): Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support.
 
 - [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
+
+- [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.

@@ -449,3 +449,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [DVD-Quant](../papers/2026-li-dvd-quant.md): Primary activation-scaling and bit-switching rules reviewed; implementation and hardware cost remain unverified.
 
 - [`urbinati2024sumtogether`](../papers/2024-urbinati-sum-together-design.md): Prepared precision and affine-correction hardware.
+
+- [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.

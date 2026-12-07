@@ -779,3 +779,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`hu2025signmagnitude`](../papers/2025-hu-sign-magnitude-dual-trees.md): SM/BLCS hardware; live selector unresolved.
 
 - [`jiang2026collaborativekws`](../papers/2026-jiang-collaborative-kws-compression.md): Calibrated joint compression; FP16 deployment boundary.
+
+- [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.
