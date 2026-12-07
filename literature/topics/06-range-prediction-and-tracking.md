@@ -184,3 +184,11 @@ Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization 
 - Hardware monitoring comparator: [Padaki2014](../papers/2014-padaki-hardware-range-monitor.md), reviewed2026-12-06.
 
 - [QuantDemoire](../papers/2025-chen-quantdemoire.md): Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked.
+
+
+## Signed-extrema observers require state and service accounting
+
+Refreshed **2026-12-07**. [OASIS/Orizuru](../papers/2026-wu-oasis.md) collects
+current maxima and minima with shared-leaf tournament trees and retained masks.
+Comparison count alone does not determine vector throughput or holding storage.
+[LightNobel](../papers/2025-han-lightnobel.md) provides a bitonic hardware comparator.
