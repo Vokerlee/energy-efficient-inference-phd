@@ -410,3 +410,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.
 
 - [ATRQ](../papers/2025-cai-atrq.md): Embedded mixed-range records, split outlier PE and accumulator comparator; screened abstract, exact policy/format pending.
+
+- [Deltoris](../papers/2026-liu-deltoris.md): Temporal bit-sparse execution with cached-state and verification traffic; operator semantics and memory costs remain explicit.

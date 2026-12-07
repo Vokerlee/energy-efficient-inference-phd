@@ -611,3 +611,4 @@ or access date and a distinct documentation-reading status.
 | [`song2026aquantcodec`](papers/2026-song-aquant-codec.md) | 04, 06, 11, 12, 14 | Exponent similarity, visual-token differences and CODEC/NPU co-design; screened abstract, distinct from AQuant rounding. |
 | [`cai2025atrq`](papers/2025-cai-atrq.md) | 02, 04, 05, 08, 15 | Embedded mixed-range identifier, split-bit PE and local accumulator; screened abstract only. |
 | [`geens2026kameleo`](papers/2026-geens-kameleo.md) | 02, 04, 12, 13, 14 | Online prefix-based precision search using bit-serial candidate states; fixed post-warmup policy and empirical quality boundary. |
+| [`liu2026deltoris`](papers/2026-liu-deltoris.md) | 01, 02, 07, 11, 12, 14, 15 | Temporal difference bit sparsity with systolic execution and paid state/verification traffic. |
