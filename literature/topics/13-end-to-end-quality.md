@@ -484,3 +484,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [ORQ-ViT](../papers/2025-he-orq-vit.md): ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending.
 
 - [DVD-Quant](../papers/2026-li-dvd-quant.md): Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending.
+
+- [HGA-Quant](../papers/2026-liu-hga-quant.md): Tail-aware weight calibration plus coarse-to-fine generation-stage activation scheduling; abstract-level comparison.
