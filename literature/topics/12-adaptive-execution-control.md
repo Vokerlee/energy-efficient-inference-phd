@@ -577,3 +577,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
 
 - Refreshed2026-12-07: [Fasolino DPS](../papers/2026-fasolino-overflow-dps.md), focused per-MAC truncating control and slower block-exponent hysteresis; hierarchical hardware adaptation is existing prior.
+
+Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) separates offline data-free allocation from live activation control.
