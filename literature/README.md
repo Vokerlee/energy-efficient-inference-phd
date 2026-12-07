@@ -616,3 +616,4 @@ or access date and a distinct documentation-reading status.
 | [`qi2025mhdiff`](papers/2025-qi-mhdiff.md) | 04, 11, 12, 14, 15 | Focal-pixel precision, packing and reconstruction-traffic motivation; official conference-description screening. |
 | [`wang2026mobiquant`](papers/2026-wang-mobiquant.md) | 04, 05, 08, 12, 13, 14 | Learned token routing over weight residual slices; calibration and conditional remainder bounds. |
 | [`wang2025mcbp`](papers/2025-wang-mcbp.md) | 02, 07, 15 | Hardware pattern matching, shared sums and bit-oriented memory layout; focused primary reading. |
+| [`khadem2021codr`](papers/2021-khadem-codr.md) | 02, 03, 07, 15 | Combined computation reuse and stationary activation dataflow; prepared weight encoding. |
