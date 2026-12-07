@@ -569,3 +569,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
 
 - Reviewed2026-12-07: [park2020winogradzeroskip](../papers/2020-park-winograd-zero-skip-disclosure.md): Winograd zero-density control with explicit accumulator-write costs.
+
+- Reviewed2026-12-07: [zhang2020multimodeconv](../papers/2020-zhang-multimode-convolution-disclosure.md): Producer-side statistics select sparse direct convolution or Winograd.
