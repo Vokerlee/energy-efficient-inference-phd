@@ -4,7 +4,7 @@
 - Authors: Seunghee Han; Soongyu Choi; Joo-Young Kim.
 - Version: arXiv2505.05893v1,9 May2025; ISCA2025, DOI10.1145/3695053.3731006.
 - Source: [primary full text](https://arxiv.org/html/2505.05893v1).
-- Reviewed:2026-12-06. **Full-text focused reading**, Sections4–7. Results not reproduced.
+- Reviewed:2026-12-06. **Full-text focused reading**, Sections4–7; Sections4.1–4.2 and5.3 refreshed2026-12-07. Results not reproduced.
 
 ## Mechanism and comparison boundary
 
@@ -23,3 +23,17 @@ allocation is established. Distinguish it from a calibration-free row controller
 using range resolution and bounded carries. Sorting, vector service, packet
 alignment and accumulation remain mandatory costs. Reported synthesis/simulation
 results are not target-chip measurements.
+
+## Causal ordering and preparation boundary
+
+Section5.3 explicitly puts top-k identification and scale selection before
+per-value quantization. Thus our early-admission comparison must address this
+ordering, not claim that existing hardware always quantizes the whole vector
+before deciding exceptions. Section4.2 derives activation groups from sampled
+protein datasets, while runtime positions remain input-dependent.
+
+The comparison is narrower: our fixed shared-grid admission rule, compact
+fallback state and complete service costs. Bitonic selection with tracked
+indices is not a free observer or proof of128-lane/cycle throughput. See
+[OPAL](2024-koo-opal.md) for a ranked-exponent scale comparator and
+[OASIS](2026-wu-oasis.md) for shared min/max trees.
