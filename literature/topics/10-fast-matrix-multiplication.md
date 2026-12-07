@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — Prepared floating kernels and cache/register blocking are established controls.
+
 Additional comparator: [QuaRot](../papers/2024-ashkboos-quarot.md) — Check the transform axis, affine parameters and physical cost of the unfused operations.
 
 Additional comparator: [Precompression Quality-Control Algorithm for JPEG 2000](../papers/2006-chang-precompression-quality.md) — Predicting truncation before entropy coding separates saved downstream work from estimator error and buffering.
