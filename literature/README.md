@@ -621,3 +621,5 @@ or access date and a distinct documentation-reading status.
 | [`park2020winogradzeroskip`](papers/2020-park-winograd-zero-skip-disclosure.md) | 03, 07, 12, 15 | Zero-density-dependent Winograd execution and accumulator-write trade-offs. |
 
 | [`zhang2020multimodeconv`](papers/2020-zhang-multimode-convolution-disclosure.md) | 03, 07, 12, 15 | Producer-side zero counts and sparse-direct/Winograd mode selection. |
+
+| [`wang2026spqt`](papers/2026-wang-spqt.md) | 07, 11, 15 | Joint quantized layout, active-column scheduling and fused detection; calibrated GEMV scope. |
