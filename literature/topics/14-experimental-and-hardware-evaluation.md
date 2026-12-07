@@ -602,3 +602,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): CUDA simulation speed does not establish hardware efficiency.
 
 - [`oh2026qflash`](../papers/2026-oh-qflash.md): Live scales and fused integer accumulation; granularity costs.
+
+- [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
