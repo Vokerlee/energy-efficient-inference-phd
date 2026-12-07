@@ -598,3 +598,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`amd2026twolevel`](../papers/2026-amd-quark-two-level.md): Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support.
 
 - [`nvidia2026ptxreciprocal`](../papers/2026-nvidia-ptx-reciprocal.md): Explicit reciprocal rounding/FTZ contracts; virtual ISA operations do not establish native latency or energy.
+
+- [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): CUDA simulation speed does not establish hardware efficiency.
