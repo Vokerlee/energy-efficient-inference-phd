@@ -367,3 +367,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`hu2025signmagnitude`](../papers/2025-hu-sign-magnitude-dual-trees.md): SM/BLCS hardware; live selector unresolved.
 
 - [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Analog slice reconstruction and peripheral precision are coupled hardware costs.
+
+- [BSDiT](../papers/2026-wang-bsdit.md): Diffusion-specific rotation/quantization hardware comparator; screened abstract only, exact runtime policy unresolved.
