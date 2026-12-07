@@ -575,3 +575,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [TM-IQR](../papers/2022-el-kurdi-zero-shot-dynamic-quantization.md): live clipping with sorted token maxima; hardware observation costs remain explicit.
 
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
+
+- Refreshed2026-12-07: [Fasolino DPS](../papers/2026-fasolino-overflow-dps.md), focused per-MAC truncating control and slower block-exponent hysteresis; hierarchical hardware adaptation is existing prior.
