@@ -28,3 +28,18 @@ FP32 accumulator feedback. Its baseline post-training quantizer does not
 represent every modern quantization method. Section 5.7 power comes from
 Lattice Diamond estimation, not physical measurement. Scalar throughput does
 not establish a 128-lane design's cost.
+
+## Storage/transport refresh — 2026-12-08
+
+Rechecked primary Sections4.1–4.3. The arbiter uses256-byte bursts and waits
+until a read buffer can accept a complete burst. The codec's scalar output
+rate is separate from compressed-block arrival. Section4.3 also combines
+interleaved input batches with stationary partial sums and weight-column
+layout to support reuse.
+
+Compression ratio, issued memory requests and decoded operand rate are thus
+distinct quantities already addressed in hardware. A row-alignment/stream
+comparison must account for buffering, arbitration and repeated reads rather
+than crediting each saved byte as a removed transaction. Neither burst
+coalescing nor output-stationary reuse is a novelty claim. These published
+rates and memory choices do not establish another accelerator's bandwidth.
