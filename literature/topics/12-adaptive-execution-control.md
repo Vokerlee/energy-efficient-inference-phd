@@ -537,3 +537,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [RoMeo](../papers/2026-zhang-romeo.md): rotations plus dynamic exceptional-token handling; abstract/artifact evidence, full method and hardware transfer costs pending.
 
 - [SignRot](../papers/2026-gim-signrot.md): Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary.
+
+- [DVD-Quant](../papers/2026-li-dvd-quant.md): Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending.

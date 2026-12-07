@@ -598,3 +598,4 @@ or access date and a distinct documentation-reading status.
 | [`cohen2026visionmx`](papers/2026-cohen-visionmx.md) | 04, 05, 08, 13 | Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending. |
 | [`chen2025quantdemoire`](papers/2025-chen-quantdemoire.md) | 04, 05, 06, 13, 14 | Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked. |
 | [`he2025orqvit`](papers/2025-he-orq-vit.md) | 04, 05, 13, 14 | ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending. |
+| [`li2026dvdquant`](papers/2026-li-dvd-quant.md) | 04, 08, 12, 13, 14 | Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending. |
