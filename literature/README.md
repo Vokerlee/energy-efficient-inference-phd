@@ -604,3 +604,4 @@ or access date and a distinct documentation-reading status.
 | [`urbinati2024sumtogether`](papers/2024-urbinati-sum-together-design.md) | 02, 04, 08, 12, 14 | Prepared precision and affine-correction hardware. |
 | [`hu2025signmagnitude`](papers/2025-hu-sign-magnitude-dual-trees.md) | 02, 04, 07, 12, 14 | SM/BLCS hardware; live selector unresolved. |
 | [`jiang2026collaborativekws`](papers/2026-jiang-collaborative-kws-compression.md) | 04, 14 | Calibrated joint compression; FP16 deployment boundary. |
+| [`xie2025amove`](papers/2025-xie-amove.md) | 04, 08, 12, 15 | Online cluster scales and coupled dequantization. |
