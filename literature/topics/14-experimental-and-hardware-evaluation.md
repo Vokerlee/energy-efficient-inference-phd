@@ -642,3 +642,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [MHDiff](../papers/2025-qi-mhdiff.md): Spatial precision/packing and reconstruction traffic comparator; official description only, full method pending.
 
 - [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
+
+- [Guo2026](../papers/2026-guo-inherited-quantization-compensation.md): conditional compensation guarantees; local improvement is not a network guarantee.

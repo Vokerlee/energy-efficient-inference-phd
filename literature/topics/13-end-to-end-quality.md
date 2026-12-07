@@ -494,3 +494,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
 
 - [CentriQ](../papers/2026-jovanovic-centriq.md): live mean/range estimation with original-weight rank-1 restoration.
+
+- [Guo2026](../papers/2026-guo-inherited-quantization-compensation.md): conditional compensation guarantees; local improvement is not a network guarantee.

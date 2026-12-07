@@ -625,3 +625,4 @@ or access date and a distinct documentation-reading status.
 | [`wang2026spqt`](papers/2026-wang-spqt.md) | 07, 11, 15 | Joint quantized layout, active-column scheduling and fused detection; calibrated GEMV scope. |
 
 | [`jovanovic2026centriq`](papers/2026-jovanovic-centriq.md) | 04, 05, 11, 13 | Live mean/range estimation, prepared original-weight correction and rotation costs. |
+| [`guo2026inheritedcompensation`](papers/2026-guo-inherited-quantization-compensation.md) | 13, 14 | Conditional error-compensation guarantees and local-to-network comparison limits. |
