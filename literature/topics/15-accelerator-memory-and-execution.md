@@ -400,3 +400,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 [LT-OAQ](../papers/2025-xu-ltoaq.md) combines learned thresholds, online outlier coding and systolic PE fusion; compare training policy and live hardware separately.
 
 - [`habi2020hmq`](../papers/2020-habi-hmq.md): Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection.
+
+- [`rouhani2023microexponents`](../papers/2023-rouhani-shared-microexponents.md): Hardware-selected two-level exponents and modified dot reductions; calibration-free casting already exists.
