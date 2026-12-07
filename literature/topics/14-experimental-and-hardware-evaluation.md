@@ -640,3 +640,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [Deltoris](../papers/2026-liu-deltoris.md): Temporal bit-sparse execution with cached-state and verification traffic; operator semantics and memory costs remain explicit.
 
 - [MHDiff](../papers/2025-qi-mhdiff.md): Spatial precision/packing and reconstruction traffic comparator; official description only, full method pending.
+
+- [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
