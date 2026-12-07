@@ -388,3 +388,5 @@ pipeline, and distinguish convolution-heavy decoders from later denoisers.
 - [`sanchezflores2024systolicenergy`](../papers/2024-sanchez-flores-systolic-energy.md): FP16/INT16 FPGA comparison with CPU quantization, selectable partial-sum narrowing and explicit PMBus measurement. Arithmetic type, storage width and current-range control are distinct.
 
 [solimine2026precisionmemory](../papers/2026-solimine-precision-memory.md): Precision-dependent bandwidth, packing and SRAM skew layout can change the ranking of compute-array architectures. Scope/assumptions are in the canonical review.
+
+- [Deltoris](../papers/2026-liu-deltoris.md): Temporal bit-sparse execution with cached-state and verification traffic; operator semantics and memory costs remain explicit.
