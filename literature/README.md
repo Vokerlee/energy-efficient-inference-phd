@@ -602,3 +602,4 @@ or access date and a distinct documentation-reading status.
 | [`liu2026hgaquant`](papers/2026-liu-hga-quant.md) | 04, 12, 13, 14 | Primary CAPS stage-plan construction and runtime switching reviewed; current-value-dependent planning is distinct. |
 | [`vasquez2021activationdensity`](papers/2021-vasquez-activation-density.md) | 04, 07, 12, 14 | Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions. |
 | [`urbinati2024sumtogether`](papers/2024-urbinati-sum-together-design.md) | 02, 04, 08, 12, 14 | Prepared precision and affine-correction hardware. |
+| [`hu2025signmagnitude`](papers/2025-hu-sign-magnitude-dual-trees.md) | 02, 04, 07, 12, 14 | SM/BLCS hardware; live selector unresolved. |
