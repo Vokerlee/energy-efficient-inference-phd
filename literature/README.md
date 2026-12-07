@@ -582,3 +582,5 @@ or access date and a distinct documentation-reading status.
 | [`vanbaalen2020bayesianbits`](papers/2020-van-baalen-bayesian-bits.md) | 04, 07, 08, 12 | Learned residual precision gates and zero-bit pruning; distinguish power-of-two bit widths from binary scales. |
 
 | [`rouhani2023microexponents`](papers/2023-rouhani-shared-microexponents.md) | 02, 04, 08, 14, 15 | Hardware-selected two-level exponents and modified dot reductions; calibration-free casting already exists. |
+
+| [`amd2026twolevel`](papers/2026-amd-quark-two-level.md) | 04, 08, 14, 15 | Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support. |
