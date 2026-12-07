@@ -608,3 +608,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [MixQuant](../papers/2026-misra-mixquant.md): randomized upstream quantized contexts for offline sensitivity scoring; budget-adaptive allocation is distinct from calibration-free live activation control.
 
 - [RoMeo](../papers/2026-zhang-romeo.md): rotations plus dynamic exceptional-token handling; abstract/artifact evidence, full method and hardware transfer costs pending.
+
+- [Activation sensitivity framework](../papers/2026-xu-activation-sensitivity.md): gradient-weighted PTQ covariance and propagation analysis; abstract-level evidence, not a verified live hardware estimator.

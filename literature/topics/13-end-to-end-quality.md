@@ -474,3 +474,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): Arithmetic-emulation comparator; distinguish retraining from unchanged-network acceptance.
 
 - [MixQuant](../papers/2026-misra-mixquant.md): randomized upstream quantized contexts for offline sensitivity scoring; budget-adaptive allocation is distinct from calibration-free live activation control.
+
+- [Activation sensitivity framework](../papers/2026-xu-activation-sensitivity.md): gradient-weighted PTQ covariance and propagation analysis; abstract-level evidence, not a verified live hardware estimator.
