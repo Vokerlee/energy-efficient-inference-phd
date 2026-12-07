@@ -418,3 +418,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [MCBP](../papers/2025-wang-mcbp.md): CAM pattern matching, shared intermediate sums and execution-aligned compressed storage are established hardware mechanisms; group and reconstruction costs remain explicit.
 
 - [CoDR](../papers/2021-khadem-codr.md): combined weight reuse with stationary inputs/outputs; prepared encoding and metadata costs distinguish it from live activation-range control.
+
+- Reviewed2026-12-07: [park2020winogradzeroskip](../papers/2020-park-winograd-zero-skip-disclosure.md): Winograd zero-density control with explicit accumulator-write costs.
