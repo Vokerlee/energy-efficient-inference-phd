@@ -459,3 +459,5 @@ Refreshed **2026-12-07**. [Hattink et al.](../papers/2020-hattink-winograd-memor
 accumulate spatial contributions in32-bit fixed point and narrow memory output
 to16 bits. This is not evidence that every recurrent partial update is stored
 at16 bits; precision claims must identify the exact stage and rounding order.
+
+- [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Shifted slice errors must be included alongside quantization and stored-state rounding.
