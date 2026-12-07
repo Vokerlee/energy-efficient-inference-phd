@@ -594,3 +594,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Reviewed2026-12-06: [`reed2022torchfx`](../papers/2022-reed-torch-fx.md): established graph rewriting infrastructure; visible users do not prove general alias safety or physical memory savings.
 
 - [`rouhani2023microexponents`](../papers/2023-rouhani-shared-microexponents.md): Hardware-selected two-level exponents and modified dot reductions; calibration-free casting already exists.
+
+- [`amd2026twolevel`](../papers/2026-amd-quark-two-level.md): Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support.
