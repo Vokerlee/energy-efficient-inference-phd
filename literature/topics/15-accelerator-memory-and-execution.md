@@ -414,3 +414,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [Deltoris](../papers/2026-liu-deltoris.md): Temporal bit-sparse execution with cached-state and verification traffic; operator semantics and memory costs remain explicit.
 
 - [MHDiff](../papers/2025-qi-mhdiff.md): Spatial precision/packing and reconstruction traffic comparator; official description only, full method pending.
+
+- [MCBP](../papers/2025-wang-mcbp.md): CAM pattern matching, shared intermediate sums and execution-aligned compressed storage are established hardware mechanisms; group and reconstruction costs remain explicit.
