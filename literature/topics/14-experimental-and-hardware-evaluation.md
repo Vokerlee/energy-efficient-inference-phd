@@ -600,3 +600,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`nvidia2026ptxreciprocal`](../papers/2026-nvidia-ptx-reciprocal.md): Explicit reciprocal rounding/FTZ contracts; virtual ISA operations do not establish native latency or energy.
 
 - [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): CUDA simulation speed does not establish hardware efficiency.
+
+- [`oh2026qflash`](../papers/2026-oh-qflash.md): Live scales and fused integer accumulation; granularity costs.
