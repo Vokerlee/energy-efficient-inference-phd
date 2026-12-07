@@ -600,3 +600,4 @@ or access date and a distinct documentation-reading status.
 | [`he2025orqvit`](papers/2025-he-orq-vit.md) | 04, 05, 13, 14 | ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending. |
 | [`li2026dvdquant`](papers/2026-li-dvd-quant.md) | 04, 08, 12, 13, 14 | Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending. |
 | [`liu2026hgaquant`](papers/2026-liu-hga-quant.md) | 04, 12, 13, 14 | Tail-aware weight calibration plus coarse-to-fine generation-stage activation scheduling; abstract-level comparison. |
+| [`vasquez2021activationdensity`](papers/2021-vasquez-activation-density.md) | 04, 07, 12, 14 | Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions. |
