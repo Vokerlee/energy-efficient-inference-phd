@@ -478,3 +478,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [Activation sensitivity framework](../papers/2026-xu-activation-sensitivity.md): gradient-weighted PTQ covariance and propagation analysis; abstract-level evidence, not a verified live hardware estimator.
 
 - [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.
+
+- [QuantDemoire](../papers/2025-chen-quantdemoire.md): Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked.
