@@ -490,3 +490,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Exact digital reconstruction does not prove analog fidelity; retain slice-error correlations.
 
 - [Kameleo](../papers/2026-geens-kameleo.md): Online workload-prefix precision selection; compare current-block adaptation, candidate-state costs and empirical quality guarantees.
+
+- [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
