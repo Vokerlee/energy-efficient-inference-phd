@@ -576,3 +576,5 @@ or access date and a distinct documentation-reading status.
 | [`huang2022sps`](papers/2022-huang-structured-precision-skipping.md) | 04, 12 | Trained budget-aware structured precision skipping; full hardware rules unread. |
 | [`kal2023stimpack`](papers/2023-kal-stimpack.md) | 04, 12 | Load-driven BF16/INT8 inference and on-chip conversion; full text unread. |
 | [`xu2025ltoaq`](papers/2025-xu-ltoaq.md) | 04, 05, 15 | Learned thresholds, live outlier codec and fused systolic PEs for training. |
+
+| [`habi2020hmq`](papers/2020-habi-hmq.md) | 04, 08, 12, 15 | Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection. |
