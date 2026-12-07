@@ -193,3 +193,5 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 - [RoMeo](../papers/2026-zhang-romeo.md): rotations plus dynamic exceptional-token handling; abstract/artifact evidence, full method and hardware transfer costs pending.
 
 - [SignRot](../papers/2026-gim-signrot.md): Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary.
+
+- [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.
