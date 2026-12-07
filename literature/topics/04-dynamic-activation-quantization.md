@@ -773,3 +773,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [HGA-Quant](../papers/2026-liu-hga-quant.md): Primary CAPS stage-plan construction and runtime switching reviewed; current-value-dependent planning is distinct.
 
 - [Activation-density quantization](../papers/2021-vasquez-activation-density.md): Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions.
+
+- [`urbinati2024sumtogether`](../papers/2024-urbinati-sum-together-design.md): Prepared precision and affine-correction hardware.
