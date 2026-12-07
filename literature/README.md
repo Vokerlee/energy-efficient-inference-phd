@@ -592,3 +592,4 @@ or access date and a distinct documentation-reading status.
 | [`oh2026qflash`](papers/2026-oh-qflash.md) | 04, 08, 11, 14 | Live scales and integer fused attention; granularity/accumulation trade-offs. |
 | [`lou2026qflashfpga`](papers/2026-lou-qflash-fpga.md) | 02, 04, 08, 11, 14, 15 | Separate FPGA QFlash: prepared quantization, live softmax state and fused HLS engines. |
 | [`misra2026mixquant`](papers/2026-misra-mixquant.md) | 04, 12, 13, 14 | Offline upstream-context averaging and budget allocation; distinguish live activation control and true joint loss. |
+| [`zhang2026romeo`](papers/2026-zhang-romeo.md) | 04, 05, 12, 14 | Rotated token-outlier mixed precision; official abstract and artifact reviewed, full method pending. |
