@@ -626,3 +626,4 @@ or access date and a distinct documentation-reading status.
 
 | [`jovanovic2026centriq`](papers/2026-jovanovic-centriq.md) | 04, 05, 11, 13 | Live mean/range estimation, prepared original-weight correction and rotation costs. |
 | [`guo2026inheritedcompensation`](papers/2026-guo-inherited-quantization-compensation.md) | 13, 14 | Conditional error-compensation guarantees and local-to-network comparison limits. |
+| [`elkurdi2022zeroshotdynamic`](papers/2022-el-kurdi-zero-shot-dynamic-quantization.md) | 04, 06, 12 | Runtime token-maximum IQR clipping without activation calibration; sorting and buffering costs. |

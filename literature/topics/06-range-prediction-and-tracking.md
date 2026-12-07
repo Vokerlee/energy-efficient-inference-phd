@@ -194,3 +194,5 @@ Comparison count alone does not determine vector throughput or holding storage.
 [LightNobel](../papers/2025-han-lightnobel.md) provides a bitonic hardware comparator.
 
 - [AQuant CODEC](../papers/2026-song-aquant-codec.md): Exponent-similarity and delta-quantization hardware; screened abstract, full reconstruction/scheduling costs pending.
+
+- [TM-IQR](../papers/2022-el-kurdi-zero-shot-dynamic-quantization.md): live clipping with sorted token maxima; hardware observation costs remain explicit.
