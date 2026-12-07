@@ -605,3 +605,4 @@ or access date and a distinct documentation-reading status.
 | [`hu2025signmagnitude`](papers/2025-hu-sign-magnitude-dual-trees.md) | 02, 04, 07, 12, 14 | SM/BLCS hardware; live selector unresolved. |
 | [`jiang2026collaborativekws`](papers/2026-jiang-collaborative-kws-compression.md) | 04, 14 | Calibrated joint compression; FP16 deployment boundary. |
 | [`xie2025amove`](papers/2025-xie-amove.md) | 04, 08, 12, 15 | Online cluster scales and coupled dequantization. |
+| [`mannocci2026aimcprecision`](papers/2026-mannocci-aimc-precision.md) | 02, 08, 13, 14 | Slice-error amplification and converter/correction costs; target backend remains uncharacterized. |

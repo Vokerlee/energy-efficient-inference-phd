@@ -486,3 +486,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [DVD-Quant](../papers/2026-li-dvd-quant.md): Primary activation-scaling and bit-switching rules reviewed; implementation and hardware cost remain unverified.
 
 - [HGA-Quant](../papers/2026-liu-hga-quant.md): Primary CAPS stage-plan construction and runtime switching reviewed; current-value-dependent planning is distinct.
+
+- [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Exact digital reconstruction does not prove analog fidelity; retain slice-error correlations.

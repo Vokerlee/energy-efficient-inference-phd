@@ -626,3 +626,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`hu2025signmagnitude`](../papers/2025-hu-sign-magnitude-dual-trees.md): SM/BLCS hardware; live selector unresolved.
 
 - [`jiang2026collaborativekws`](../papers/2026-jiang-collaborative-kws-compression.md): Calibrated joint compression; FP16 deployment boundary.
+
+- [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): AIMC review coefficients do not characterize another digital or photonic backend.
