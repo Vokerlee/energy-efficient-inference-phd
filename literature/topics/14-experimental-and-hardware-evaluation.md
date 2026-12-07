@@ -615,8 +615,8 @@ Separate layout-induced conflict changes from numeric-format effects.
 
 - [ORQ-ViT](../papers/2025-he-orq-vit.md): ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending.
 
-- [DVD-Quant](../papers/2026-li-dvd-quant.md): Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending.
+- [DVD-Quant](../papers/2026-li-dvd-quant.md): Primary activation-scaling and bit-switching rules reviewed; implementation and hardware cost remain unverified.
 
-- [HGA-Quant](../papers/2026-liu-hga-quant.md): Tail-aware weight calibration plus coarse-to-fine generation-stage activation scheduling; abstract-level comparison.
+- [HGA-Quant](../papers/2026-liu-hga-quant.md): Primary CAPS stage-plan construction and runtime switching reviewed; current-value-dependent planning is distinct.
 
 - [Activation-density quantization](../papers/2021-vasquez-activation-density.md): Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions.

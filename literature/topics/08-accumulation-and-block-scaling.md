@@ -444,6 +444,6 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 
 - [SignRot](../papers/2026-gim-signrot.md): Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary.
 
-- [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.
+- [VisionMX](../papers/2026-cohen-visionmx.md): Primary AAC calibration objective reviewed; prepared channel correction is distinct from dynamic block scales.
 
-- [DVD-Quant](../papers/2026-li-dvd-quant.md): Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending.
+- [DVD-Quant](../papers/2026-li-dvd-quant.md): Primary activation-scaling and bit-switching rules reviewed; implementation and hardware cost remain unverified.
