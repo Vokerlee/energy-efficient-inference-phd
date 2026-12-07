@@ -592,3 +592,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Refreshed2026-12-06: [`abati2023resq`](../papers/2023-abati-resq.md), equations9–11 and Appendix8: current norm-surrogate selection avoids candidate receiving convolutions, with calibrated quantizers and adjacent-precision stopping. Fixed-precision Snapdragon-NPU simulation is additional hardware evidence, not a measured cost for another window controller.
 
 - Reviewed2026-12-06: [`reed2022torchfx`](../papers/2022-reed-torch-fx.md): established graph rewriting infrastructure; visible users do not prove general alias safety or physical memory savings.
+
+- [`rouhani2023microexponents`](../papers/2023-rouhani-shared-microexponents.md): Hardware-selected two-level exponents and modified dot reductions; calibration-free casting already exists.
