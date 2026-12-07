@@ -4,7 +4,7 @@
 - Authors: Maarten Hattink; Giuseppe Di Guglielmo; Luca P. Carloni; Keren Bergman.
 - Publication: HPEC 2020.
 - Source: [author PDF](https://sld.cs.columbia.edu/pubs/hattink_hpec20.pdf).
-- Reviewed: 2026-11-30. Status: **full-text focused reading**, refreshed Section III-A/B and Figures 1–3.
+- Reviewed: 2026-11-30; refreshed 2026-12-07. Status: **full-text focused reading**, refreshed Section III-A/B and Figures 1–3.
 
 ## Contribution and relevance
 
@@ -35,3 +35,18 @@ features to avoid intermediate output spills while iterating output features.
 Moving channel sums across the inverse is already an explicit resource tradeoff.
 A K-stripe comparison must therefore charge source reloads across output panels
 or the alternative partial-output residency. Buffer fit alone does not settle it.
+
+## Final output narrowing versus recurrent state — 2026-12-07
+
+Re-read III-A/B/D in the [author-hosted copy](https://www.cs.columbia.edu/~luca/research/hattink_HPEC20.pdf).
+The 32-bit fixed-point accumulation and 16-bit memory output are different
+stages. The output serialization applies bias/ReLU after contributions have
+been accumulated. This does not establish rounding every intermediate
+channel/K-group feedback state to 16 bits, and neither format is FP16.
+
+The bandwidth-matching path uses multiple shallow FIFOs, parallel row-buffer
+access and serialization, with ping-pong buffers/backpressure. Aggregate
+throughput therefore depends on explicit parallel storage and interfaces;
+input overlap retention alone does not add ports or prove a multiplier for
+another bank mapping. Compare those resources with both im2col and Winograd,
+including enlarged transformed weights and intermediate widths.
