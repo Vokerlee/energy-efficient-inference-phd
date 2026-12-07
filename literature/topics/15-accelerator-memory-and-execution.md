@@ -420,3 +420,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [CoDR](../papers/2021-khadem-codr.md): combined weight reuse with stationary inputs/outputs; prepared encoding and metadata costs distinguish it from live activation-range control.
 
 - Reviewed2026-12-07: [park2020winogradzeroskip](../papers/2020-park-winograd-zero-skip-disclosure.md): Winograd zero-density control with explicit accumulator-write costs.
+
+- Reviewed2026-12-07: [zhang2020multimodeconv](../papers/2020-zhang-multimode-convolution-disclosure.md): Producer-side statistics select sparse direct convolution or Winograd.
