@@ -201,3 +201,5 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 - [ORQ-ViT](../papers/2025-he-orq-vit.md): ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending.
 
 - [BSDiT](../papers/2026-wang-bsdit.md): Diffusion-specific rotation/quantization hardware comparator; screened abstract only, exact runtime policy unresolved.
+
+- [ATRQ](../papers/2025-cai-atrq.md): Embedded mixed-range records, split outlier PE and accumulator comparator; screened abstract, exact policy/format pending.

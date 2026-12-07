@@ -463,3 +463,5 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 - [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Shifted slice errors must be included alongside quantization and stored-state rounding.
 
 - [ALOHA-FP2I](../papers/2024-rathor-aloha-fp2i.md): Hardware rounding comparator; indexed excerpts only, without target-cycle or divider equivalence.
+
+- [ATRQ](../papers/2025-cai-atrq.md): Embedded mixed-range records, split outlier PE and accumulator comparator; screened abstract, exact policy/format pending.
