@@ -527,3 +527,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 [Stimpack](../papers/2023-kal-stimpack.md) already adapts inference precision to service load with on-chip conversion; detailed queue rules remain unread.
 
 - [`habi2020hmq`](../papers/2020-habi-hmq.md): Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection.
+
+- [`vanbaalen2020bayesianbits`](../papers/2020-van-baalen-bayesian-bits.md): Learned residual precision gates and zero-bit pruning; distinguish power-of-two bit widths from binary scales.
