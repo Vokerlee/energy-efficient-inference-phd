@@ -461,3 +461,5 @@ to16 bits. This is not evidence that every recurrent partial update is stored
 at16 bits; precision claims must identify the exact stage and rounding order.
 
 - [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): Shifted slice errors must be included alongside quantization and stored-state rounding.
+
+- [ALOHA-FP2I](../papers/2024-rathor-aloha-fp2i.md): Hardware rounding comparator; indexed excerpts only, without target-cycle or divider equivalence.

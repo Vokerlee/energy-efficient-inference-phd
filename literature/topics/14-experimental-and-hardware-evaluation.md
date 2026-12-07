@@ -628,3 +628,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`jiang2026collaborativekws`](../papers/2026-jiang-collaborative-kws-compression.md): Calibrated joint compression; FP16 deployment boundary.
 
 - [Mannocci et al.](../papers/2026-mannocci-aimc-precision.md): AIMC review coefficients do not characterize another digital or photonic backend.
+
+- [ALOHA-FP2I](../papers/2024-rathor-aloha-fp2i.md): Hardware rounding comparator; indexed excerpts only, without target-cycle or divider equivalence.
