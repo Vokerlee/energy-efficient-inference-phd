@@ -578,3 +578,5 @@ or access date and a distinct documentation-reading status.
 | [`xu2025ltoaq`](papers/2025-xu-ltoaq.md) | 04, 05, 15 | Learned thresholds, live outlier codec and fused systolic PEs for training. |
 
 | [`habi2020hmq`](papers/2020-habi-hmq.md) | 04, 08, 12, 15 | Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection. |
+
+| [`vanbaalen2020bayesianbits`](papers/2020-van-baalen-bayesian-bits.md) | 04, 07, 08, 12 | Learned residual precision gates and zero-bit pruning; distinguish power-of-two bit widths from binary scales. |
