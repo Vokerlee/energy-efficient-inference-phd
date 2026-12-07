@@ -595,9 +595,9 @@ or access date and a distinct documentation-reading status.
 | [`zhang2026romeo`](papers/2026-zhang-romeo.md) | 04, 05, 12, 14 | Rotated token-outlier mixed precision; official abstract and artifact reviewed, full method pending. |
 | [`xu2026activationsensitivity`](papers/2026-xu-activation-sensitivity.md) | 04, 13, 14 | Loss-derived PTQ sensitivity framework; abstract checked, theorem assumptions and full evaluation pending. |
 | [`gim2026signrot`](papers/2026-gim-signrot.md) | 04, 05, 08, 12 | Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary. |
-| [`cohen2026visionmx`](papers/2026-cohen-visionmx.md) | 04, 05, 08, 13 | Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending. |
+| [`cohen2026visionmx`](papers/2026-cohen-visionmx.md) | 04, 05, 08, 13 | Primary AAC calibration objective reviewed; prepared channel correction is distinct from dynamic block scales. |
 | [`chen2025quantdemoire`](papers/2025-chen-quantdemoire.md) | 04, 05, 06, 13, 14 | Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked. |
 | [`he2025orqvit`](papers/2025-he-orq-vit.md) | 04, 05, 13, 14 | ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending. |
-| [`li2026dvdquant`](papers/2026-li-dvd-quant.md) | 04, 08, 12, 13, 14 | Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending. |
-| [`liu2026hgaquant`](papers/2026-liu-hga-quant.md) | 04, 12, 13, 14 | Tail-aware weight calibration plus coarse-to-fine generation-stage activation scheduling; abstract-level comparison. |
+| [`li2026dvdquant`](papers/2026-li-dvd-quant.md) | 04, 08, 12, 13, 14 | Primary activation-scaling and bit-switching rules reviewed; implementation and hardware cost remain unverified. |
+| [`liu2026hgaquant`](papers/2026-liu-hga-quant.md) | 04, 12, 13, 14 | Primary CAPS stage-plan construction and runtime switching reviewed; current-value-dependent planning is distinct. |
 | [`vasquez2021activationdensity`](papers/2021-vasquez-activation-density.md) | 04, 07, 12, 14 | Training-time density-guided precision/pruning and discrete PIM cost comparison; distinct from per-row inference decisions. |
