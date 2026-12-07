@@ -607,3 +607,4 @@ or access date and a distinct documentation-reading status.
 | [`xie2025amove`](papers/2025-xie-amove.md) | 04, 08, 12, 15 | Online cluster scales and coupled dequantization. |
 | [`mannocci2026aimcprecision`](papers/2026-mannocci-aimc-precision.md) | 02, 08, 13, 14 | Slice-error amplification and converter/correction costs; target backend remains uncharacterized. |
 | [`rathor2024alohafp2i`](papers/2024-rathor-aloha-fp2i.md) | 04, 08, 14 | FPGA rounding circuitry; indexed publisher excerpts, normalization and target service remain separate. |
+| [`wang2026bsdit`](papers/2026-wang-bsdit.md) | 02, 04, 05, 12, 14 | Diffusion hardware co-design with dynamic rotation; abstract/metadata screening, full method pending. |
