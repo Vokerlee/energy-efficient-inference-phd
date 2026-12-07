@@ -579,3 +579,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - Refreshed2026-12-07: [Fasolino DPS](../papers/2026-fasolino-overflow-dps.md), focused per-MAC truncating control and slower block-exponent hysteresis; hierarchical hardware adaptation is existing prior.
 
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) separates offline data-free allocation from live activation control.
+
+Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md) uses prepared JVP responses, not a live activation observer.

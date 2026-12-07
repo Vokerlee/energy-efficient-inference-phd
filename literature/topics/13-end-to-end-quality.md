@@ -502,3 +502,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
 
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) distinguishes local-objective prediction from final allocation quality.
+
+Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md) tests directional interference and decision-level validity beyond ranking.

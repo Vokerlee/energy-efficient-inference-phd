@@ -633,3 +633,5 @@ or access date and a distinct documentation-reading status.
 | [`chung2026tokengroup`](papers/2026-chung-token-group-quantization.md) | 04, 06, 12 | Prepared token-group routing comparator. |
 
 | [`kennedy2026ram`](papers/2026-kennedy-ram.md) | 12, 13, 14 | Data-free offline weight allocation; isolated/propagated sensitivity and decision-quality boundaries. |
+
+| [`dhiman2026functionspace`](papers/2026-dhiman-function-space-sensitivity.md) | 12, 13, 14 | Calibrated directional weight-error propagation; interaction and allocation-validity controls. |

@@ -648,3 +648,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [Guo2026](../papers/2026-guo-inherited-quantization-compensation.md): conditional compensation guarantees; local improvement is not a network guarantee.
 
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md): isolated probe accuracy does not establish propagated-control reliability.
+
+Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md): calibrated weight-only results do not establish device costs.
