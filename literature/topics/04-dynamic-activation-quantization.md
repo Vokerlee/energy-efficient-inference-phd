@@ -763,3 +763,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [SignRot](../papers/2026-gim-signrot.md): Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary.
 
 - [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.
+
+- [QuantDemoire](../papers/2025-chen-quantdemoire.md): Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked.
