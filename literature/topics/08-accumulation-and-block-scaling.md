@@ -471,3 +471,5 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 - [MoBiQuant](../papers/2026-wang-mobiquant.md): Learned runtime weight-slice routing; distinguish activation control, preparation and conditional residue guarantees.
 
 - [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
+
+- Refreshed2026-12-07: [Fasolino DPS](../papers/2026-fasolino-overflow-dps.md), focused per-MAC truncating control and slower block-exponent hysteresis; hierarchical hardware adaptation is existing prior.
