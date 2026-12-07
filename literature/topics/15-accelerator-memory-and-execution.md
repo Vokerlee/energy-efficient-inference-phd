@@ -408,3 +408,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
 
 - [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.
+
+- [ATRQ](../papers/2025-cai-atrq.md): Embedded mixed-range records, split outlier PE and accumulator comparator; screened abstract, exact policy/format pending.
