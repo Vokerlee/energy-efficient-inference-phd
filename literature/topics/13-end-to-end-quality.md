@@ -476,3 +476,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [MixQuant](../papers/2026-misra-mixquant.md): randomized upstream quantized contexts for offline sensitivity scoring; budget-adaptive allocation is distinct from calibration-free live activation control.
 
 - [Activation sensitivity framework](../papers/2026-xu-activation-sensitivity.md): gradient-weighted PTQ covariance and propagation analysis; abstract-level evidence, not a verified live hardware estimator.
+
+- [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.

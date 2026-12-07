@@ -443,3 +443,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
 
 - [SignRot](../papers/2026-gim-signrot.md): Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary.
+
+- [VisionMX](../papers/2026-cohen-visionmx.md): Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending.
