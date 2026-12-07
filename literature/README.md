@@ -290,7 +290,7 @@ or access date and a distinct documentation-reading status.
 | [`aws2026trainium2architecture`](papers/2026-aws-trainium2-architecture.md) | 15 | Operand/partial-sum buffers and precision-dependent logical tiles. |
 | [`nvidia2026blackwelltmem`](papers/2026-nvidia-blackwell-tensor-memory.md) | 15 | Accumulator transport and matrix/vector epilogue resource competition. |
 | [`hooper2025fgmp`](papers/2025-hooper-fgmp.md) | 04, 12 | Calibrated sensitivity with live activation-block precision selection and hardware support. |
-| [`li2023aquant`](papers/2023-li-aquant.md) | 04 | Activation-dependent rounding borders targeting output error. |
+| [`li2023aquant`](papers/2023-li-aquant.md) | 04, 08, 11, 13 | Activation-dependent rounding borders targeting output error. |
 | [`peters2023qbitopt`](papers/2023-peters-qbitopt.md) | 12 | Sensitivity-based training-time allocation and its activation extension. |
 | [`moon2024igqvit`](papers/2024-moon-igq-vit.md) | 04, 12 | Live channel/token assignment to prepared quantizer groups. |
 | [`zhao2025specquant`](papers/2025-zhao-specquant.md) | 05, 09 | Fourier-derived weight/residual decomposition; runtime interpretation requires care. |

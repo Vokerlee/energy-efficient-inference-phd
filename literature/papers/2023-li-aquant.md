@@ -26,3 +26,15 @@ This changes rounding rather than selecting a live bitwidth. Its ideal
 elementwise analysis includes distribution assumptions; coarse calibration is
 not a universal unbiased-error guarantee. Separate rounding improvements from
 weight optimization and include border evaluation and conversion costs.
+
+## Focused refresh — 2026-12-07
+
+Rechecked Sections4.2–4.3 of the primary v3 PDF. The practical border is
+activation-dependent at runtime but fitted on calibration inputs. Sharing
+one border across output channels avoids one extra operation per weight;
+fusion with im2col or a preceding activation is an explicit comparator.
+
+This supports error-cancellation motivation without establishing a new
+calibration-free hardware observer. Charge border evaluation, normalization,
+metadata and storage. A different live row-mean/offset mechanism still needs
+its own numerical and hardware comparison.
