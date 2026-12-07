@@ -557,3 +557,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [Kameleo](../papers/2026-geens-kameleo.md): Online workload-prefix precision selection; compare current-block adaptation, candidate-state costs and empirical quality guarantees.
 
 - [Deltoris](../papers/2026-liu-deltoris.md): Temporal bit-sparse execution with cached-state and verification traffic; operator semantics and memory costs remain explicit.
+
+- [BSViT accelerator](../papers/2024-wang-bsvit.md): Patch precision and dense/sparse bit-serial hardware; screened abstract, exact policy and code domains pending.

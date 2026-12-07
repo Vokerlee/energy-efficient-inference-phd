@@ -612,3 +612,4 @@ or access date and a distinct documentation-reading status.
 | [`cai2025atrq`](papers/2025-cai-atrq.md) | 02, 04, 05, 08, 15 | Embedded mixed-range identifier, split-bit PE and local accumulator; screened abstract only. |
 | [`geens2026kameleo`](papers/2026-geens-kameleo.md) | 02, 04, 12, 13, 14 | Online prefix-based precision search using bit-serial candidate states; fixed post-warmup policy and empirical quality boundary. |
 | [`liu2026deltoris`](papers/2026-liu-deltoris.md) | 01, 02, 07, 11, 12, 14, 15 | Temporal difference bit sparsity with systolic execution and paid state/verification traffic. |
+| [`wang2024bsvit`](papers/2024-wang-bsvit.md) | 02, 04, 05, 07, 12 | Dynamic visual-patch precision and dense/sparse bit-serial paths; indexed abstract, full policy pending. |
