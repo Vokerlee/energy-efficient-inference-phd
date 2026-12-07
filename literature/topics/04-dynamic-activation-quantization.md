@@ -805,3 +805,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
 
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
+
+- [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
