@@ -500,3 +500,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
 
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
+
+Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) distinguishes local-objective prediction from final allocation quality.

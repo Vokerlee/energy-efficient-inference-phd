@@ -631,3 +631,5 @@ or access date and a distinct documentation-reading status.
 | [`kim2026ssdi8`](papers/2026-kim-ssdi8.md) | 04, 07, 11, 13, 15 | Persistent INT8 dataflow and prepared mean correction; distinguish current-input adaptation. |
 
 | [`chung2026tokengroup`](papers/2026-chung-token-group-quantization.md) | 04, 06, 12 | Prepared token-group routing comparator. |
+
+| [`kennedy2026ram`](papers/2026-kennedy-ram.md) | 12, 13, 14 | Data-free offline weight allocation; isolated/propagated sensitivity and decision-quality boundaries. |
