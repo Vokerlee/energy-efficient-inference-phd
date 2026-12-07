@@ -614,3 +614,4 @@ or access date and a distinct documentation-reading status.
 | [`liu2026deltoris`](papers/2026-liu-deltoris.md) | 01, 02, 07, 11, 12, 14, 15 | Temporal difference bit sparsity with systolic execution and paid state/verification traffic. |
 | [`wang2024bsvit`](papers/2024-wang-bsvit.md) | 02, 04, 05, 07, 12 | Dynamic visual-patch precision and dense/sparse bit-serial paths; indexed abstract, full policy pending. |
 | [`qi2025mhdiff`](papers/2025-qi-mhdiff.md) | 04, 11, 12, 14, 15 | Focal-pixel precision, packing and reconstruction-traffic motivation; official conference-description screening. |
+| [`wang2026mobiquant`](papers/2026-wang-mobiquant.md) | 04, 05, 08, 12, 13, 14 | Learned token routing over weight residual slices; calibration and conditional remainder bounds. |
