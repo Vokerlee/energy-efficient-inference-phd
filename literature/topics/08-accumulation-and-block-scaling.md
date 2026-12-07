@@ -437,3 +437,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`amd2026twolevel`](../papers/2026-amd-quark-two-level.md): Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support.
 
 - [`nvidia2026ptxreciprocal`](../papers/2026-nvidia-ptx-reciprocal.md): Explicit reciprocal rounding/FTZ contracts; virtual ISA operations do not establish native latency or energy.
+
+- [`oh2026qflash`](../papers/2026-oh-qflash.md): Live scales and fused integer accumulation; granularity costs.

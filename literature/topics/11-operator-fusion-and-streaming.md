@@ -329,3 +329,5 @@ and finite-bank service as explicit additional obligations.
 - Refreshed2026-12-06: [`sglang2026vaewinograd`](../papers/2026-sglang-video-vae-winograd.md): pinned video-VAE spatial F2/F4 source uses FP16 packing, cached filters and guarded causal reuse. Compare intermediate storage and quality fallback; no producer-grid INT or target-energy result is established.
 
 - Reviewed2026-12-06: [`reed2022torchfx`](../papers/2022-reed-torch-fx.md): established graph rewriting infrastructure; visible users do not prove general alias safety or physical memory savings.
+
+- [`oh2026qflash`](../papers/2026-oh-qflash.md): Live scales and fused integer accumulation; granularity costs.
