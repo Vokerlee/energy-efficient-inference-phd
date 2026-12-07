@@ -189,3 +189,5 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 [OffQ](../papers/2026-wang-offq.md) uses calibrated rotations/grouping and online offset absorption; recentering alone is insufficient novelty.
 
 [LT-OAQ](../papers/2025-xu-ltoaq.md) combines learned thresholds, online outlier coding and systolic PE fusion; compare training policy and live hardware separately.
+
+- [RoMeo](../papers/2026-zhang-romeo.md): rotations plus dynamic exceptional-token handling; abstract/artifact evidence, full method and hardware transfer costs pending.
