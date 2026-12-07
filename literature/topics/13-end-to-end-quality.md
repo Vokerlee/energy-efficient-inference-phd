@@ -498,3 +498,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - [Guo2026](../papers/2026-guo-inherited-quantization-compensation.md): conditional compensation guarantees; local improvement is not a network guarantee.
 
 - [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
+
+- [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
