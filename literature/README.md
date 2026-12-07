@@ -590,3 +590,4 @@ or access date and a distinct documentation-reading status.
 | [`ma2026approxtorch2`](papers/2026-ma-approxtorch2.md) | 13, 14 | CUDA arithmetic emulation; simulation speed and validity boundaries. |
 
 | [`oh2026qflash`](papers/2026-oh-qflash.md) | 04, 08, 11, 14 | Live scales and integer fused attention; granularity/accumulation trade-offs. |
+| [`lou2026qflashfpga`](papers/2026-lou-qflash-fpga.md) | 02, 04, 08, 11, 14, 15 | Separate FPGA QFlash: prepared quantization, live softmax state and fused HLS engines. |

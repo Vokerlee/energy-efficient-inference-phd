@@ -359,3 +359,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 
 - [`rouhani2023microexponents`](../papers/2023-rouhani-shared-microexponents.md): Hardware-selected two-level exponents and modified dot reductions; calibration-free casting already exists.
+
+- [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
