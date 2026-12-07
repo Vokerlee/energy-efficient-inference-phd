@@ -529,3 +529,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 - [`habi2020hmq`](../papers/2020-habi-hmq.md): Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection.
 
 - [`vanbaalen2020bayesianbits`](../papers/2020-van-baalen-bayesian-bits.md): Learned residual precision gates and zero-bit pruning; distinguish power-of-two bit widths from binary scales.
+
+- [`nvidia2026ptxreciprocal`](../papers/2026-nvidia-ptx-reciprocal.md): Explicit reciprocal rounding/FTZ contracts; virtual ISA operations do not establish native latency or energy.
