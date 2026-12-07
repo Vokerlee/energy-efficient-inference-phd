@@ -451,3 +451,11 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [`urbinati2024sumtogether`](../papers/2024-urbinati-sum-together-design.md): Prepared precision and affine-correction hardware.
 
 - [`xie2025amove`](../papers/2025-xie-amove.md): Online cluster scales; coupled dequantization.
+
+
+## Distinguish final narrowing from feedback-state compression
+
+Refreshed **2026-12-07**. [Hattink et al.](../papers/2020-hattink-winograd-memories.md)
+accumulate spatial contributions in32-bit fixed point and narrow memory output
+to16 bits. This is not evidence that every recurrent partial update is stored
+at16 bits; precision claims must identify the exact stage and rounding order.
