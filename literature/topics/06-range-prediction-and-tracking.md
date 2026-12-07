@@ -182,3 +182,5 @@ Reviewed **2026-12-01**. [QBasicVSR: Temporal Awareness Adaptation Quantization 
 - [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
 
 - Hardware monitoring comparator: [Padaki2014](../papers/2014-padaki-hardware-range-monitor.md), reviewed2026-12-06.
+
+- [QuantDemoire](../papers/2025-chen-quantdemoire.md): Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked.

@@ -596,3 +596,4 @@ or access date and a distinct documentation-reading status.
 | [`xu2026activationsensitivity`](papers/2026-xu-activation-sensitivity.md) | 04, 13, 14 | Loss-derived PTQ sensitivity framework; abstract checked, theorem assumptions and full evaluation pending. |
 | [`gim2026signrot`](papers/2026-gim-signrot.md) | 04, 05, 08, 12 | Prepared sign alignment plus asymmetric activation quantization; single-pass calibration and online sign-flip boundary. |
 | [`cohen2026visionmx`](papers/2026-cohen-visionmx.md) | 04, 05, 08, 13 | Vision microscaling and foldable activation affine correction; abstract checked, preparation details pending. |
+| [`chen2025quantdemoire`](papers/2025-chen-quantdemoire.md) | 04, 05, 06, 13, 14 | Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked. |
