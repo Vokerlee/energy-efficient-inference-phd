@@ -628,3 +628,5 @@ or access date and a distinct documentation-reading status.
 | [`guo2026inheritedcompensation`](papers/2026-guo-inherited-quantization-compensation.md) | 13, 14 | Conditional error-compensation guarantees and local-to-network comparison limits. |
 | [`elkurdi2022zeroshotdynamic`](papers/2022-el-kurdi-zero-shot-dynamic-quantization.md) | 04, 06, 12 | Runtime token-maximum IQR clipping without activation calibration; sorting and buffering costs. |
 | [`kim2026ssdi8`](papers/2026-kim-ssdi8.md) | 04, 07, 11, 13, 15 | Persistent INT8 dataflow and prepared mean correction; distinguish current-input adaptation. |
+
+| [`chung2026tokengroup`](papers/2026-chung-token-group-quantization.md) | 04, 06, 12 | Prepared token-group routing comparator. |
