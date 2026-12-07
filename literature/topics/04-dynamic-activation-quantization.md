@@ -801,3 +801,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [CentriQ](../papers/2026-jovanovic-centriq.md): live mean/range estimation with original-weight rank-1 restoration.
 
 - [TM-IQR](../papers/2022-el-kurdi-zero-shot-dynamic-quantization.md): live clipping with sorted token maxima; hardware observation costs remain explicit.
+
+- [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
