@@ -614,3 +614,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [QuantDemoire](../papers/2025-chen-quantdemoire.md): Sampling-based activation ranges and frequency-aware image restoration calibration; revised2026 abstract checked.
 
 - [ORQ-ViT](../papers/2025-he-orq-vit.md): ViT outlier decomposition and dequantization overhead; publisher excerpts/DOI metadata, full text pending.
+
+- [DVD-Quant](../papers/2026-li-dvd-quant.md): Data-free video DiT quantization with grid refinement, rotated online scaling and bit switching; full method pending.
