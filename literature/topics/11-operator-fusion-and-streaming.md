@@ -341,3 +341,5 @@ and finite-bank service as explicit additional obligations.
 - [MHDiff](../papers/2025-qi-mhdiff.md): Spatial precision/packing and reconstruction traffic comparator; official description only, full method pending.
 
 - Reviewed2026-12-07: [wang2026spqt](../papers/2026-wang-spqt.md): SpQt jointly changes quantized layout, sparse GEMV and producer detection.
+
+- [CentriQ](../papers/2026-jovanovic-centriq.md): live mean/range estimation with original-weight rank-1 restoration.
