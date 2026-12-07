@@ -472,3 +472,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 - Refreshed2026-12-06: [`sglang2026vaewinograd`](../papers/2026-sglang-video-vae-winograd.md): pinned video-VAE spatial F2/F4 source uses FP16 packing, cached filters and guarded causal reuse. Compare intermediate storage and quality fallback; no producer-grid INT or target-energy result is established.
 
 - [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): Arithmetic-emulation comparator; distinguish retraining from unchanged-network acceptance.
+
+- [MixQuant](../papers/2026-misra-mixquant.md): randomized upstream quantized contexts for offline sensitivity scoring; budget-adaptive allocation is distinct from calibration-free live activation control.
