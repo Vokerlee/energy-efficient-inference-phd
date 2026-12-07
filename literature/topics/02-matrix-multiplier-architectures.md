@@ -1,5 +1,7 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+Additional comparator: [Cavoluche](../papers/2019-wang-cavoluche.md) — Publisher-abstract screen of weight-pattern preparation, live activation preprocessing and intermediate-product cache banks; detailed lifetime costs remain unverified.
+
 Additional comparator: [Transitive Array](../papers/2025-guo-transitive-array.md) — Multiplication-free partial-sum reuse with live hardware scoreboards, prefix buffers and dependency-aware scheduling.
 
 Additional comparator: [feinberg2018scientific](../papers/2018-feinberg-memristive-scientific.md) — Crossbar complement recovery, precision scheduling and modeled ADC limits; no digital-bus energy transfer.
