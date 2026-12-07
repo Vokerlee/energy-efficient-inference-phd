@@ -739,3 +739,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 [Stimpack](../papers/2023-kal-stimpack.md) already adapts inference precision to service load with on-chip conversion; detailed queue rules remain unread.
 
 [LT-OAQ](../papers/2025-xu-ltoaq.md) combines learned thresholds, online outlier coding and systolic PE fusion; compare training policy and live hardware separately.
+
+- [`habi2020hmq`](../papers/2020-habi-hmq.md): Learned power-of-two thresholds and memory-constrained activation bit widths; distinguish live range selection.
