@@ -619,3 +619,5 @@ or access date and a distinct documentation-reading status.
 | [`khadem2021codr`](papers/2021-khadem-codr.md) | 02, 03, 07, 15 | Combined computation reuse and stationary activation dataflow; prepared weight encoding. |
 
 | [`park2020winogradzeroskip`](papers/2020-park-winograd-zero-skip-disclosure.md) | 03, 07, 12, 15 | Zero-density-dependent Winograd execution and accumulator-write trade-offs. |
+
+| [`zhang2020multimodeconv`](papers/2020-zhang-multimode-convolution-disclosure.md) | 03, 07, 12, 15 | Producer-side zero counts and sparse-direct/Winograd mode selection. |
