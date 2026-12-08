@@ -508,3 +508,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.
 
 - [DropSW](../papers/2026-andersen-dropsw.md): outlier pairing, reverse contamination and batch-invariance limits.
+
+- Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.

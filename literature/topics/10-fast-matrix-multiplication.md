@@ -283,3 +283,5 @@ hardware substitution.
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
 
 - [DropSW](../papers/2026-andersen-dropsw.md): traffic-aware fast-GEMM crossover; distinct from convolution Winograd.
+
+- Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
