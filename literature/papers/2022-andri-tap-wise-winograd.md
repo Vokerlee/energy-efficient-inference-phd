@@ -43,3 +43,19 @@ Separable caching and range-based width minimization are therefore established
 hardware controls. A different live metadata-bound representation still needs
 its own packing, bank service, lifetime and complete cost comparison; neither
 retaining a column nor reducing its declared width establishes novelty alone.
+
+## Explicit output-service threshold, refreshed — 2026-12-08
+
+Focused primary rereading of SectionIV-B2 and SectionV-B3 makes the rate-matching
+baseline concrete. The output engine runs up to16 channel transforms in parallel.
+Its row-wise alternatives require10 or6 cycles per transform; matching the
+matrix producer requires at least192 or96 input channels, respectively, in that
+architecture. The fast engine is selected because many layers have fewer than
+192 input channels. These thresholds depend on that producer's fractal geometry
+and memory bandwidth; they are not thresholds for another matrix interface.
+
+This directly constrains comparisons using a general vector unit: price a
+rate-matched dedicated output engine as a strong existing alternative. A large
+sum of vector additions does not establish an unavoidable bottleneck or a new
+transform accelerator. Source/weight delivery and retained-output bandwidth
+remain part of the comparison. No independent hardware reproduction is added.
