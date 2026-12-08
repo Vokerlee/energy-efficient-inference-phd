@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [zeng2026samplingaware](../papers/2026-zeng-sampling-aware-quantization.md) — Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control.
+
 Additional technical disclosure: [activation prediction](../papers/2022-chong-activation-prediction.md) — Adaptive residual modes and signaling are established comparators.
 
 Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — FPGA live token maxima and scale FIFOs alongside prepared smoothing; hardware quantization alone is established.
