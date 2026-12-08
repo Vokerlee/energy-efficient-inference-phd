@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`gao2026vabft`](papers/2026-gao-v-abft.md) | 08, 14 | Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates. |
 | [`parger2022deltacnn`](papers/2022-parger-deltacnn.md) | 03, 13, 15 | Sparse incremental inference already addresses state, masks and floating-point drift with periodic resets. |
 | [`gao2025modiff`](papers/2025-gao-modulated-diffusion.md) | 04, 13, 15 | Compensated temporal quantization with two retained states; finite arithmetic and cache costs remain explicit. |
 | [`zeng2026samplingaware`](papers/2026-zeng-sampling-aware-quantization.md) | 04, 13 | Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control. |

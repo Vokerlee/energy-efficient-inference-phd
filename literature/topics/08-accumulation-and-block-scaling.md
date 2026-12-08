@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [gao2026vabft](../papers/2026-gao-v-abft.md) — Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates.
+
 Additional comparator: [Pedram et al. partial-sum encoding](../papers/2022-pedram-partial-sum-encoding.md) — Publisher-preview evidence for magnitude-based encoding and mixed-precision IPUs; discarded low bits must be distinguished from lossless integer-field bounds.
 
 Additional mathematical comparator: [conway1982latticedecoding](../papers/1982-conway-sloane-lattice-decoding.md) — Known D_n parity correction and coset decoding; a transformed coefficient box needs separate bounded checks.
