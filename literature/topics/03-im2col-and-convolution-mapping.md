@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Unified-input decomposition and reuse loader.
+
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — FP16 blocked transform-to-matrix layout; distinguish CPU locality from array service.
 
 Additional comparator: [Diffy](../papers/2018-mahmoud-diffy.md) — Abstract-screened hardware differential convolution jointly reduces activation representation, communication and arithmetic; detailed buffer and numeric contracts remain unverified.
