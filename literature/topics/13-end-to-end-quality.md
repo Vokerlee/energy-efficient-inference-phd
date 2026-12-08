@@ -510,3 +510,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - [DropSW](../papers/2026-andersen-dropsw.md): outlier pairing, reverse contamination and batch-invariance limits.
 
 - Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
+
+- Complex-quantization comparator: [geng2026complexfield](../papers/2026-geng-complex-field-quantization.md) — Trained real/imaginary coupling and layer widths; indexed training/method sections, not autonomous current-group range selection.

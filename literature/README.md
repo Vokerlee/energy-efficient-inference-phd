@@ -649,3 +649,5 @@ or access date and a distinct documentation-reading status.
 | [`park2022rare`](papers/2022-park-rare-computing.md) | 02, 07, 10, 15 | Live activation/weight repetition detection; institutional abstract and metadata, full mechanism unread. |
 
 | [`medina2025sirena`](papers/2025-medina-sirena.md) | 02, 07, 10, 15 | Nibble-level repetition and sparsity hardware; publisher abstract/snippets, full implementation unread. |
+
+| [`geng2026complexfield`](papers/2026-geng-complex-field-quantization.md) | 04, 10, 13 | Training-based algebra-aware complex quantization; publisher-indexed methods, not a reproduced online controller. |
