@@ -811,3 +811,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.
 
 - [Threshold compilation](../papers/2026-berganski-multithreshold-activation-compilation.md): prepared layer tails; online threshold updates remain separate.
+
+- Complex-quantization comparator: [geng2026complexfield](../papers/2026-geng-complex-field-quantization.md) — Trained real/imaginary coupling and layer widths; indexed training/method sections, not autonomous current-group range selection.
