@@ -651,3 +651,5 @@ or access date and a distinct documentation-reading status.
 | [`medina2025sirena`](papers/2025-medina-sirena.md) | 02, 07, 10, 15 | Nibble-level repetition and sparsity hardware; publisher abstract/snippets, full implementation unread. |
 
 | [`geng2026complexfield`](papers/2026-geng-complex-field-quantization.md) | 04, 10, 13 | Training-based algebra-aware complex quantization; publisher-indexed methods, not a reproduced online controller. |
+
+| [`lee2023paq`](papers/2023-lee-polar-form-aware-quantization.md) | 02, 04, 10, 15 | Polar-aware complex quantization with hardware and scheduling; institutional abstract, full circuit unread. |
