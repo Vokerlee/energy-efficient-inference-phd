@@ -441,3 +441,9 @@ Separate layout-induced conflict changes from numeric-format effects.
 - Reviewed2026-12-07: [zhang2020multimodeconv](../papers/2020-zhang-multimode-convolution-disclosure.md): Producer-side statistics select sparse direct convolution or Winograd.
 
 - Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
+
+- Reviewed2026-12-09: [Inline Winograd weight generation](../papers/2019-janedula-inline-winograd-weights.md)
+  splits compact kernel preparation from hardware shift/add expansion. Include
+  this baseline when pricing different convolution paths: fully expanded weights
+  need not all be fetched from backing memory. Independently quantized weight
+  codes, intermediate widths and current activation scales need separate checks.
