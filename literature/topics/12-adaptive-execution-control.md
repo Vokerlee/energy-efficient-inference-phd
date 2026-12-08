@@ -585,3 +585,9 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.
 
 - Complex-layout comparator: [yi2025halo](../papers/2025-yi-halo-complex-systolic.md) — HALO: Hybrid Systolic Arrays via Logical Partitioning for Acceleration of Complex-Valued Neural Networks; see canonical review for accessed sections and comparison limits.
+
+## Precision gating comparison — 2026-12-08
+
+[Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
+comparator for bit decomposition and live refinement; learned gates differ from
+calibration-free control. Retention and hardware scheduling require pricing.
