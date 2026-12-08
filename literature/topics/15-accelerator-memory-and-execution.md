@@ -430,3 +430,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
 
 - [QUINN](../papers/2026-petrolo-quinn.md): DMA-managed near-memory dataflows, partial-output spills and measured traffic; operator/cold-cache limits remain explicit.
+
+- [Wino Vidi Vici](../papers/2024-mori-wino-vidi-vici.md), refreshed 2026-12-08 through the accepted manuscript: Supplement S2 explicitly packs conjugate bases; include derived-code, scale and scheduling costs separately.
