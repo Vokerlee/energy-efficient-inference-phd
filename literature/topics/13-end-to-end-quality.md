@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [zeng2026samplingaware](../papers/2026-zeng-sampling-aware-quantization.md) — Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control.
+
 Additional comparator: [shi2026quake](../papers/2026-shi-quake.md) — History-based filtering with calibrated statistics; distinguish model-conditional estimation from execution guarantees.
 
 Additional comparator: [Stochastic Rounding in Low-Precision Transformer Inference: A Variable-Precision Emulation Study of a Small GPT-2](../papers/2026-chatelain-rounding-inference.md) — Site-dependent rounding in CPU arithmetic emulation; operand quantization, reduction order and final quality require separate controls.

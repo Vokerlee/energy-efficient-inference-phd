@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zeng2026samplingaware`](papers/2026-zeng-sampling-aware-quantization.md) | 04, 13 | Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control. |
 | [`shi2026quake`](papers/2026-shi-quake.md) | 13, 14 | History-based filtering with calibrated statistics; distinguish model-conditional estimation from execution guarantees. |
 | [`langhammer2024gateswitching`](papers/2024-langhammer-sparse-gate-switching.md) | 07, 12, 14, 15 | Disclosed zero bypass with held multiplier inputs, delayed control and separate accumulation semantics. |
 | [`jahierpagliari2020sensor`](papers/2020-jahier-pagliari-sensor-approximation.md) | 01, 04, 14 | Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute. |
