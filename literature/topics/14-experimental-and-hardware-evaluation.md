@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [li2026certifiedsparse](../papers/2026-li-certified-sparse-attention.md) — Certified nested sampling already shares GQA scans; retained originals, scan floor and physical packing remain costs.
+
 Additional comparator: [doshi2010functional](../papers/2010-doshi-functional-compression.md) — Established function-preserving coding foundation; distinguish asymptotic rates from fixed-width hardware contracts.
 
 Additional comparator: [gao2026vabft](../papers/2026-gao-v-abft.md) — Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates.
