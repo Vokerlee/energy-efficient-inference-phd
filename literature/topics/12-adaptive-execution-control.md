@@ -595,3 +595,5 @@ calibration-free control. Retention and hardware scheduling require pricing.
 Additional switching comparator: [A Theoretical Framework for Stochastic Activity Prediction in Tensor Accelerator Wallace-Tree Multipliers](../papers/2026-metku-stochastic-activity-prediction.md) — Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits.
 
 Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-Offs in Configurable MAC Architectures for AI Acceleration](../papers/2026-alnuayri-configurable-mac-energy.md) — Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility.
+
+- Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
