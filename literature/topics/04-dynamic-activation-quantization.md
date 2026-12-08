@@ -807,3 +807,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
 
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
+
+- [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.

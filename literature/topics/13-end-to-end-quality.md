@@ -504,3 +504,5 @@ Additional comparator: [Stochastic precision](../papers/2026-jin-stochastic-adap
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) distinguishes local-objective prediction from final allocation quality.
 
 Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md) tests directional interference and decision-level validity beyond ranking.
+
+- [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.
