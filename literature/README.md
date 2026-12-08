@@ -635,3 +635,5 @@ or access date and a distinct documentation-reading status.
 | [`kennedy2026ram`](papers/2026-kennedy-ram.md) | 12, 13, 14 | Data-free offline weight allocation; isolated/propagated sensitivity and decision-quality boundaries. |
 
 | [`dhiman2026functionspace`](papers/2026-dhiman-function-space-sensitivity.md) | 12, 13, 14 | Calibrated directional weight-error propagation; interaction and allocation-validity controls. |
+
+| [`lam2026fixedpointsmoothing`](papers/2026-lam-fixed-point-smoothing.md) | 04, 05, 13 | Calibration-based group-coupled smoothing comparator. |
