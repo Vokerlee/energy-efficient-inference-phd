@@ -332,6 +332,12 @@ implementation contract and transfer limits.
 
 - Refreshed 2026-12-05: [WiFlow: A Precision-Scalable DNN Training Accelerator Through Winograd Algorithm and Dataflow Co-Design](../papers/2026-wang-wiflow.md). Abstract-only training comparator for precision-scalable Winograd, channel augmentation and hierarchical reuse; detailed live policy unread.
 
+- [Win-CIM processor-offload boundary](../papers/2026-xiao-win-cim.md), primary
+  indexed section excerpts refreshed2026-12-08: processor preprocessing and
+  reconstruction, CPU-managed coprocessor and DMA over256-bit AXI. Charge
+  transforms and delivery separately from multiplication efficiency; complete
+  scheduling, instruction fields and live quantization rules remain unread.
+
 - Refreshed 2026-12-05: [A high-energy-efficiency object detection accelerator based on the winograd algorithm and deep configurable row cache](../papers/2026-xue-winograd-row-cache.md). Publisher snippets: configurable Winograd row buffers and layer-dependent reuse with INT8; exact runtime range/precision policy unread.
 
 - Refreshed 2026-12-05: [A Winograd-Convolution-Based Accelerator on FPGA for Real-time Object Detection with Effective On-chip Buffer Access Patterns](../papers/2025-lee-winograd-buffer.md). Institutional abstract: stride-two Winograd/tile access and PTQ; compare inter-layer layout costs, not just multiplication counts.
