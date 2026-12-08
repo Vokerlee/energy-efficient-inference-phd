@@ -394,3 +394,5 @@ pipeline, and distinguish convolution-heavy decoders from later denoisers.
 - [QUINN](../papers/2026-petrolo-quinn.md): DMA-managed near-memory dataflows, partial-output spills and measured traffic; operator/cold-cache limits remain explicit.
 
 Additional switching comparator: [Layer-wise Weight Selection for Power-Efficient Neural Network Acceleration](../papers/2025-fang-layerwise-weight-energy.md) — Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope.
+
+Additional switching comparator: [A Theoretical Framework for Stochastic Activity Prediction in Tensor Accelerator Wallace-Tree Multipliers](../papers/2026-metku-stochastic-activity-prediction.md) — Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits.

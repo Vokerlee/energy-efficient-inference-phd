@@ -591,3 +591,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 [Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
 comparator for bit decomposition and live refinement; learned gates differ from
 calibration-free control. Retention and hardware scheduling require pricing.
+
+Additional switching comparator: [A Theoretical Framework for Stochastic Activity Prediction in Tensor Accelerator Wallace-Tree Multipliers](../papers/2026-metku-stochastic-activity-prediction.md) — Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits.
