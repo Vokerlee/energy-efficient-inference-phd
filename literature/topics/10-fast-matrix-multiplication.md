@@ -281,3 +281,5 @@ hardware substitution.
 - Refreshed 2026-12-05: [Residue number system in a photonic matrix accelerator](../papers/2023-hein-photonic-rns.md). Existing photonic/RNS/optional-Winograd disclosure; no reproduced cost or live residue-policy result.
 
 [Bell–Garland sparse vector kernels](../papers/2008-bell-garland-spmv.md): ELL/HYB padding and gather costs are established; transfer limits are explicit (2026-12-05).
+
+- [DropSW](../papers/2026-andersen-dropsw.md): traffic-aware fast-GEMM crossover; distinct from convolution Winograd.

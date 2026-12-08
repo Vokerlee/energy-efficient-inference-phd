@@ -650,3 +650,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md): isolated probe accuracy does not establish propagated-control reliability.
 
 Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md): calibrated weight-only results do not establish device costs.
+
+- [DropSW](../papers/2026-andersen-dropsw.md): separate multiplication savings, traffic and complete-model quality.
