@@ -440,3 +440,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Additional repetition comparator: [medina2025sirena](../papers/2025-medina-sirena.md) — Nibble-level repetition and sparsity hardware; publisher abstract/snippets, full implementation unread.
 
 - Complex-hardware comparator: [lee2023paq](../papers/2023-lee-polar-form-aware-quantization.md) — Polar-aware representation, accelerator support and complex-layer scheduling; institutional abstract only, detailed encoding/circuit unread.
+
+- Further complex-hardware comparator: [lee2025cvmax](../papers/2025-lee-cvmax.md) — Polar shift quantization and dedicated acceleration; publisher abstract only, not a verified live Cartesian range controller.
