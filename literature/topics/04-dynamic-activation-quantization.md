@@ -809,3 +809,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
 
 - [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.
+
+- [Threshold compilation](../papers/2026-berganski-multithreshold-activation-compilation.md): prepared layer tails; online threshold updates remain separate.
