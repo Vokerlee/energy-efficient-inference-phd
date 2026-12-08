@@ -25,3 +25,17 @@ integer Winograd or shift-based rescaling claim is already covered. The
 paper's width-based efficiency analysis is not measured energy for a
 fixed-INT8 systolic or photonic backend. Published results were not
 reproduced here.
+
+## Primary refresh: the 46-product F4 comparator
+
+Reread2026-12-08, Sections3.2–3.4. The F4 construction uses interpolation
+points0,1,-1,i,-i and conjugate symmetry. Sixteen rational products and ten
+three-real-product complex products give46 real multiplications, rather than
+49 from an unoptimized tensor product of two seven-product real transforms.
+It is a required stronger comparator for higher-degree polynomial filtering.
+
+The width-based analysis compares transformed filter growth of4 versus10 bits
+and derives an efficiency ratio from product count and operand width. It does
+not demonstrate46 native fixed-INT8 matrix issues, measured array energy or a
+live activation range policy. Preserve the distinction between exact integer
+construction, lossy filter preparation and requantization at a chosen boundary.
