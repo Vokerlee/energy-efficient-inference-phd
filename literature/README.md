@@ -637,3 +637,5 @@ or access date and a distinct documentation-reading status.
 | [`dhiman2026functionspace`](papers/2026-dhiman-function-space-sensitivity.md) | 12, 13, 14 | Calibrated directional weight-error propagation; interaction and allocation-validity controls. |
 
 | [`lam2026fixedpointsmoothing`](papers/2026-lam-fixed-point-smoothing.md) | 04, 05, 13 | Calibration-based group-coupled smoothing comparator. |
+
+| [`andersen2026dropsw`](papers/2026-andersen-dropsw.md) | 10, 13, 14 | Traffic crossover, shallow fast GEMM and outlier isolation. |
