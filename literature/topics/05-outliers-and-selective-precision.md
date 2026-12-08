@@ -211,3 +211,9 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 - [CentriQ](../papers/2026-jovanovic-centriq.md): live mean/range estimation with original-weight rank-1 restoration.
 
 - [Fixed-point smoothing](../papers/2026-lam-fixed-point-smoothing.md): calibrated group interactions, distinct from live control.
+
+## Precision gating comparison — 2026-12-08
+
+[Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
+comparator for bit decomposition and live refinement; learned gates differ from
+calibration-free control. Retention and hardware scheduling require pricing.

@@ -819,3 +819,9 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Complex-hardware comparator: [lee2023paq](../papers/2023-lee-polar-form-aware-quantization.md) — Polar-aware representation, accelerator support and complex-layer scheduling; institutional abstract only, detailed encoding/circuit unread.
 
 - Further complex-hardware comparator: [lee2025cvmax](../papers/2025-lee-cvmax.md) — Polar shift quantization and dedicated acceleration; publisher abstract only, not a verified live Cartesian range controller.
+
+## Precision gating comparison — 2026-12-08
+
+[Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
+comparator for bit decomposition and live refinement; learned gates differ from
+calibration-free control. Retention and hardware scheduling require pricing.
