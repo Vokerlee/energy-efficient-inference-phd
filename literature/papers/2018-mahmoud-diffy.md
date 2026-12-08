@@ -3,22 +3,25 @@
 - Citation key: `mahmoud2018diffy`.
 - Authors: Mostafa Mahmoud; Kevin Siu; Andreas Moshovos.
 - Publication: MICRO 2018, pp. 134–147; DOI `10.1109/MICRO.2018.00020`.
-- Sources: [publisher abstract](https://ieeexplore.ieee.org/abstract/document/8574537), [author lightning-talk description](https://www.youtube.com/watch?v=xE2BOnMXlac), [bibliographic record](https://dblp.org/rec/conf/micro/MahmoudSM18.html).
-- Screened: 2026-12-07. **Abstract screening only**; primary full implementation details not accessed. Results not reproduced.
+- Sources: [publisher](https://ieeexplore.ieee.org/abstract/document/8574537), [paper text mirror](https://www.academia.edu/76801572/Diffy_a_D%C3%A9j%C3%A0_vu_Free_Differential_Deep_Neural_Network_Accelerator), [bibliographic record](https://dblp.org/rec/conf/micro/MahmoudSM18.html).
+- Screened: 2026-12-07; refreshed 2026-12-08. **Focused paper-text reading**, §§III-C, III-E and III-F, through the mirrored manuscript transcription. Publisher PDF not retrieved; results not reproduced.
 
 ## Mechanism and comparison boundary
 
-Exploits spatial correlation in computational-imaging CNN activations through
-differential convolution. Deltas replace much of the original activation
-representation in storage, communication and computation. Its abstract compares
-storage and bandwidth with both profiled layer precision and dynamic per-group
-precision controls.
+Diffy extends Bit-Pragmatic. Raw anchors and differential products feed cascaded
+output reconstruction; multiplexers allow ordinary convolution. The paper
+discusses complete or partial row reconstruction to balance adders and buffers.
 
-This is direct hardware prior for combining activation differences, less
-communication and reduced arithmetic. Spatial differential processing cannot
-be claimed as new merely because the target application is generative imagery.
+Deltas are produced after the layer's activation function and stored in activation
+memory, avoiding repeated subtraction at each read. Groups of sixteen carry a
+four-bit dynamically detected precision header. Its row-buffering scheme overlaps
+current processing with loading and writing neighboring rows. Reconstruction,
+buffering, producer-side subtraction and width detection are explicit hardware
+mechanisms, not absent implementation details.
 
-Retrieve the full paper before comparing reset/granularity rules, buffers,
-numeric exactness or predictor costs. The abstract does not establish those
-details or performance on modern video transformers. Different workloads may
-justify a specific new mechanism, but not a generic reuse claim.
+## Comparison boundary
+
+Generic differential execution or compressed storage is already hardware prior.
+Changing per-row BF16-to-INT scales, fixed-width systolic service and modern
+generative workloads need separate comparison. The focused reading does not
+establish matching arithmetic, exactness for our receiver, or a new contribution.

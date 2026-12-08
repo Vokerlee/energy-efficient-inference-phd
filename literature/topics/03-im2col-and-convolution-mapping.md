@@ -4,7 +4,7 @@ Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) 
 
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — FP16 blocked transform-to-matrix layout; distinguish CPU locality from array service.
 
-Additional comparator: [Diffy](../papers/2018-mahmoud-diffy.md) — Abstract-screened hardware differential convolution jointly reduces activation representation, communication and arithmetic; detailed buffer and numeric contracts remain unverified.
+Additional comparator: [Diffy](../papers/2018-mahmoud-diffy.md) — Focused manuscript reading now covers differential reconstruction, producer-side delta storage and dynamic group-width headers; target arithmetic equivalence remains unverified.
 
 Additional technical disclosure: [gong2021winogradcalibration](../papers/2021-gong-winograd-calibration.md) — Calibrated transformed-domain scales and FP32 quantize/dequantize operations; distinguish live integer transforms and exact path compatibility.
 
