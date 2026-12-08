@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`chong2022bandwidth`](papers/2022-chong-activation-prediction.md) | 04, 14 | Disclosed adaptive activation prediction, raw fallback and metadata costs. |
 | [`barabasz2019polynomials`](papers/2019-barabasz-nonlinear-polynomial-winograd.md) | 03, 10, 13, 14 | Higher-degree polynomial Winograd controls; accuracy/product tradeoffs do not determine fixed-array traffic or energy. |
 | [`kim2026flexiq`](papers/2026-kim-flexiq.md) | 02, 04, 12, 15 | Prepared channel/layout choices with live workload-driven precision ratios and optional online bit extraction. |
 | [`geng2024quq`](papers/2024-geng-quadruplet-uniform-quantization.md) | 02, 04, 05, 15 | Calibrated piecewise fine/coarse ranges, fixed-length bytes and decoded signed-product shifts. |

@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional technical disclosure: [activation prediction](../papers/2022-chong-activation-prediction.md) — Adaptive residual modes and signaling are established comparators.
+
 Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — FPGA live token maxima and scale FIFOs alongside prepared smoothing; hardware quantization alone is established.
 
 Additional mathematical comparator: [conway1982latticedecoding](../papers/1982-conway-sloane-lattice-decoding.md) — Known D_n parity correction and coset decoding; a transformed coefficient box needs separate bounded checks.
