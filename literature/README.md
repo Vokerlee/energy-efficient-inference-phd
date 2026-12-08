@@ -53,6 +53,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`lyu2026vimq`](papers/2026-lyu-vim-q.md) | 04, 11, 15 | FPGA live token scaling, FIFO scale propagation and tiled LUT execution with prepared smoothing/APoT weights. |
 | [`petrolo2026quinn`](papers/2026-petrolo-quinn.md) | 01, 11, 14, 15 | Measured DMA/dataflow and partial-output spill tradeoffs on near-memory vector hardware. |
 | [`li2025unifiedwinograd`](papers/2025-li-unified-input-winograd.md) | 02, 03, 11, 15 | Decomposable Winograd frontend and buffer-reuse comparator. |
 | [`xie2022hawc`](papers/2022-xie-hawc.md) | 03, 10, 14 | FP16 Winograd packing/kernel comparator; synthetic layer accuracy differs from task validation. |
