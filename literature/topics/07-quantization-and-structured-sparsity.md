@@ -379,3 +379,5 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 - Reviewed2026-12-07: [wang2026spqt](../papers/2026-wang-spqt.md): SpQt jointly changes quantized layout, sparse GEMV and producer detection.
 
 - [SSDi8](../papers/2026-kim-ssdi8.md): persistent integer dataflow with prepared mean correction; online statistics and physical costs remain separate.
+
+- Additional repetition comparator: [hegde2018ucnn](../papers/2018-hegde-ucnn.md) — Repeated-weight factorization, prepared indirection and paid dataflow/width costs; focused primary reading.

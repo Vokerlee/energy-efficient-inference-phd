@@ -387,3 +387,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [MCBP](../papers/2025-wang-mcbp.md): CAM pattern matching, shared intermediate sums and execution-aligned compressed storage are established hardware mechanisms; group and reconstruction costs remain explicit.
 
 - [CoDR](../papers/2021-khadem-codr.md): combined weight reuse with stationary inputs/outputs; prepared encoding and metadata costs distinguish it from live activation-range control.
+
+- Additional repetition comparator: [hegde2018ucnn](../papers/2018-hegde-ucnn.md) — Repeated-weight factorization, prepared indirection and paid dataflow/width costs; focused primary reading.

@@ -285,3 +285,5 @@ hardware substitution.
 - [DropSW](../papers/2026-andersen-dropsw.md): traffic-aware fast-GEMM crossover; distinct from convolution Winograd.
 
 - Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
+
+- Additional repetition comparator: [hegde2018ucnn](../papers/2018-hegde-ucnn.md) — Repeated-weight factorization, prepared indirection and paid dataflow/width costs; focused primary reading.

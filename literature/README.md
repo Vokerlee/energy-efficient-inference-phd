@@ -643,3 +643,5 @@ or access date and a distinct documentation-reading status.
 | [`lam2026fixedpointsmoothing`](papers/2026-lam-fixed-point-smoothing.md) | 04, 05, 13 | Calibration-based group-coupled smoothing comparator. |
 
 | [`andersen2026dropsw`](papers/2026-andersen-dropsw.md) | 10, 13, 14 | Traffic crossover, shallow fast GEMM and outlier isolation. |
+
+| [`hegde2018ucnn`](papers/2018-hegde-ucnn.md) | 02, 07, 10, 15 | Repeated-weight factorization, prepared indirection and paid dataflow/width costs; focused primary reading. |
