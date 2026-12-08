@@ -825,3 +825,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 [Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
 comparator for bit decomposition and live refinement; learned gates differ from
 calibration-free control. Retention and hardware scheduling require pricing.
+
+Additional activity/approximation comparator: [On the impact of smart sensor approximations on the accuracy of machine learning tasks](../papers/2020-jahier-pagliari-sensor-approximation.md) — Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute.

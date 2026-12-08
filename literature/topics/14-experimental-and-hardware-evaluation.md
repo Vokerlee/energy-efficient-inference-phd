@@ -664,3 +664,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 Additional switching comparator: [A Theoretical Framework for Stochastic Activity Prediction in Tensor Accelerator Wallace-Tree Multipliers](../papers/2026-metku-stochastic-activity-prediction.md) — Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits.
 
 Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-Offs in Configurable MAC Architectures for AI Acceleration](../papers/2026-alnuayri-configurable-mac-energy.md) — Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility.
+
+Additional activity/approximation comparator: [On the impact of smart sensor approximations on the accuracy of machine learning tasks](../papers/2020-jahier-pagliari-sensor-approximation.md) — Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute.

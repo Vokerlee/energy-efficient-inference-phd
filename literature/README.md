@@ -53,6 +53,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`jahierpagliari2020sensor`](papers/2020-jahier-pagliari-sensor-approximation.md) | 01, 04, 14 | Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute. |
 | [`alnuayri2026configurable`](papers/2026-alnuayri-configurable-mac-energy.md) | 02, 12, 14 | Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility. |
 | [`metku2026sap`](papers/2026-metku-stochastic-activity-prediction.md) | 01, 12, 14 | Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits. |
 | [`fang2025weightenergy`](papers/2025-fang-layerwise-weight-energy.md) | 01, 14, 15 | Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope. |
