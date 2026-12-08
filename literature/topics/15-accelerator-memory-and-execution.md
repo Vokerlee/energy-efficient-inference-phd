@@ -460,3 +460,8 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
 
 - Retention/order comparison refreshed2026-12-08: [zhang2025integerfpaccum](../papers/2025-zhang-integer-fp-accumulation.md), Figures30–32, explicitly includes resident accumulation and cache-access reductions. Its deferred final rounding must not be equated to an arbitrary original FP32 addition order.
+
+- Reviewed2026-12-09: [janedula2019inlinewinograd](../papers/2019-janedula-inline-winograd-weights.md)
+  discloses compact prepared-weight storage and expansion near the compute
+  units. Compare backing fetches, local materialization and matrix programming
+  as distinct events; compact storage alone does not remove expanded core loads.
