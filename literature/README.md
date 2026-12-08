@@ -657,3 +657,5 @@ or access date and a distinct documentation-reading status.
 | [`lee2025cvmax`](papers/2025-lee-cvmax.md) | 02, 04, 10, 15 | Polar shift quantization with dedicated complex hardware; publisher abstract, full circuit unread. |
 
 | [`xie2026prefixfmm`](papers/2026-xie-prefix-invariant-fmm.md) | 08, 10, 12, 13, 14 | Certified bounded-integer fast products, exact reference semantics and separate GPU speed evidence; focused v2 reading. |
+
+| [`vanzee2020onem`](papers/2020-vanzee-induced-complex-packing.md) | 02, 10, 11, 15 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |

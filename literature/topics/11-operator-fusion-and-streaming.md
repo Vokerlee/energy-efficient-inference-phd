@@ -353,3 +353,5 @@ and finite-bank service as explicit additional obligations.
 - [QUINN](../papers/2026-petrolo-quinn.md): DMA-managed near-memory dataflows, partial-output spills and measured traffic; operator/cold-cache limits remain explicit.
 
 - [Threshold compilation](../papers/2026-berganski-multithreshold-activation-compilation.md): nonlinear fusion with explicit parameter/address costs.
+
+- Complex-layout comparator: [vanzee2020onem](../papers/2020-vanzee-induced-complex-packing.md) — Implementing High-Performance Complex Matrix Multiplication via the 1M Method; see canonical review for accessed sections and comparison limits.
