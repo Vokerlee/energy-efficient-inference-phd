@@ -605,6 +605,12 @@ Separate layout-induced conflict changes from numeric-format effects.
 
 - [`ma2026approxtorch2`](../papers/2026-ma-approxtorch2.md): CUDA simulation speed does not establish hardware efficiency.
 
+- Reviewed2026-12-09: [Hawkeye](../papers/2026-badash-hawkeye.md) reconstructs
+  Tensor Core arithmetic for exact CPU replay. Its deferred whole-model and
+  integer-GPU extensions are useful leads; existing Arbitor and MMA-Sim remain
+  mandatory comparisons. Instruction agreement, complete execution fidelity,
+  simulator runtime and validity of optimization rankings are distinct questions.
+
 - [`oh2026qflash`](../papers/2026-oh-qflash.md): Live scales and fused integer accumulation; granularity costs.
 
 - [FPGA QFlash](../papers/2026-lou-qflash-fpga.md): prepared quantization and live softmax state in fused HLS engines; distinct from the GPU QFlash current-scale implementation.
