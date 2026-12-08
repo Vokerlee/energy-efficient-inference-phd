@@ -813,3 +813,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - [Threshold compilation](../papers/2026-berganski-multithreshold-activation-compilation.md): prepared layer tails; online threshold updates remain separate.
 
 - Complex-quantization comparator: [geng2026complexfield](../papers/2026-geng-complex-field-quantization.md) — Trained real/imaginary coupling and layer widths; indexed training/method sections, not autonomous current-group range selection.
+
+- Complex-hardware comparator: [lee2023paq](../papers/2023-lee-polar-form-aware-quantization.md) — Polar-aware representation, accelerator support and complex-layer scheduling; institutional abstract only, detailed encoding/circuit unread.

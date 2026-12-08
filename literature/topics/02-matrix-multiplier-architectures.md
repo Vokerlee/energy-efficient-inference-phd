@@ -393,3 +393,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Additional repetition comparator: [park2022rare](../papers/2022-park-rare-computing.md) — Live activation/weight repetition detection; institutional abstract and metadata, full mechanism unread.
 
 - Additional repetition comparator: [medina2025sirena](../papers/2025-medina-sirena.md) — Nibble-level repetition and sparsity hardware; publisher abstract/snippets, full implementation unread.
+
+- Complex-hardware comparator: [lee2023paq](../papers/2023-lee-polar-form-aware-quantization.md) — Polar-aware representation, accelerator support and complex-layer scheduling; institutional abstract only, detailed encoding/circuit unread.
