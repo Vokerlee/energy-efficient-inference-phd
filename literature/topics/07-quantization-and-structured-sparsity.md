@@ -1,5 +1,7 @@
 # 07 — Joint activation quantization and structured sparsity
 
+Additional comparator: [cohen2015multiobjective](../papers/2015-cohen-multiobjective-sampling.md) — Known coordinated max-envelope sampling and ForEach/ForAll distinctions; sample size is not physical tile cost.
+
 Additional comparator: [li2026certifiedsparse](../papers/2026-li-certified-sparse-attention.md) — Certified nested sampling already shares GQA scans; retained originals, scan floor and physical packing remain costs.
 
 Additional comparator: [choi2018jointwinograd](../papers/2018-choi-joint-spatial-winograd.md) — One compressed model for spatial and Winograd deployment; joint regularization, codebook fine-tuning and domain-specific pruning are preparation costs.
