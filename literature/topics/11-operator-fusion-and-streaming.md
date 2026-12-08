@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — Tiled quantizer/LUT/postprocessing pipeline; finite buffering and rate matching need separate accounting.
+
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Transform-stage pipelining; distinguish network-operator fusion.
 
 Additional comparator: [QuaRot](../papers/2024-ashkboos-quarot.md) — Check the transform axis, affine parameters and physical cost of the unfused operations.

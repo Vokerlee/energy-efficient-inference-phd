@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — Token/tile buffering, scale FIFOs and a LUT-based linear engine; precision support differs from autonomous policy selection.
+
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Configured operand reuse and buffering.
 
 Additional comparator: [SystolicAttention](../papers/2025-lin-systolicattention.md) — Fused array-native attention avoids matrix/vector exchanges; its RTL, synthesis and CUDA numerical checks have distinct scopes.

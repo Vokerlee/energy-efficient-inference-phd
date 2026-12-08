@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — FPGA live token maxima and scale FIFOs alongside prepared smoothing; hardware quantization alone is established.
+
 Additional mathematical comparator: [conway1982latticedecoding](../papers/1982-conway-sloane-lattice-decoding.md) — Known D_n parity correction and coset decoding; a transformed coefficient box needs separate bounded checks.
 
 Additional technical disclosure: [gong2021winogradcalibration](../papers/2021-gong-winograd-calibration.md) — Calibrated transformed-domain scales and FP32 quantize/dequantize operations; distinguish live integer transforms and exact path compatibility.
