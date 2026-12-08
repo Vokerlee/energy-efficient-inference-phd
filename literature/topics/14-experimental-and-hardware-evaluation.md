@@ -658,3 +658,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - [QUINN](../papers/2026-petrolo-quinn.md): DMA-managed near-memory dataflows, partial-output spills and measured traffic; operator/cold-cache limits remain explicit.
 
 - Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.
+
+Additional switching comparator: [Layer-wise Weight Selection for Power-Efficient Neural Network Acceleration](../papers/2025-fang-layerwise-weight-energy.md) — Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope.

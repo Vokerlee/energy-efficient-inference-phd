@@ -448,3 +448,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Complex-layout comparator: [vanzee2020onem](../papers/2020-vanzee-induced-complex-packing.md) — Implementing High-Performance Complex Matrix Multiplication via the 1M Method; see canonical review for accessed sections and comparison limits.
 
 - Complex-layout comparator: [yi2025halo](../papers/2025-yi-halo-complex-systolic.md) — HALO: Hybrid Systolic Arrays via Logical Partitioning for Acceleration of Complex-Valued Neural Networks; see canonical review for accessed sections and comparison limits.
+
+Additional switching comparator: [Layer-wise Weight Selection for Power-Efficient Neural Network Acceleration](../papers/2025-fang-layerwise-weight-energy.md) — Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope.
