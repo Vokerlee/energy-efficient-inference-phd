@@ -661,3 +661,5 @@ or access date and a distinct documentation-reading status.
 | [`vanzee2020onem`](papers/2020-vanzee-induced-complex-packing.md) | 02, 10, 11, 15 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
 
 | [`caday2026twom`](papers/2026-caday-modular-two-m.md) | 02, 08, 10 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
+
+| [`yi2025halo`](papers/2025-yi-halo-complex-systolic.md) | 02, 10, 12, 15 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
