@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`doshi2010functional`](papers/2010-doshi-functional-compression.md) | 04, 14, 15 | Established function-preserving coding foundation; distinguish asymptotic rates from fixed-width hardware contracts. |
 | [`gao2026vabft`](papers/2026-gao-v-abft.md) | 08, 14 | Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates. |
 | [`parger2022deltacnn`](papers/2022-parger-deltacnn.md) | 03, 13, 15 | Sparse incremental inference already addresses state, masks and floating-point drift with periodic resets. |
 | [`gao2025modiff`](papers/2025-gao-modulated-diffusion.md) | 04, 13, 15 | Compensated temporal quantization with two retained states; finite arithmetic and cache costs remain explicit. |
