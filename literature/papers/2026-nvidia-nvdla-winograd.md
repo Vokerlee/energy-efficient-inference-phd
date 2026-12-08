@@ -93,3 +93,27 @@ partial state must be evaluated together. Do not transfer the documented atom
 or assume its output handling fits an unchanged128-scalar matrix-result port.
 The arithmetic multiplication reduction alone does not establish end-to-end
 speed or energy; these conclusions remain release/configuration specific.
+
+
+## First-stripe zero selection, refreshed 2026-12-08
+
+Focused rereading of the official CACC working flow, step2: the prior
+accumulative sum is zero for a first stripe. The same flow still describes
+prefetch, an adder and assembly SRAM writes. It therefore establishes a
+first-contribution zero-selection precedent, **not** proof that a particular
+implementation suppresses every first-stripe SRAM read, initialization write
+or floating-point addition.
+
+A first-write comparison should explicitly distinguish zero selection from
+payload-read/initialization elision. For a finite FP32 contribution under
+round-to-nearest-even, copying an initial negative zero differs from adding
+positive zero. Canonicalizing FP32 zeros before the typed store can preserve
+that recurrence; canonicalizing after narrowing can incorrectly erase the
+sign of a negative nonzero value that underflows. This is a requirement of
+the declared numerical comparison, not a feature attributed to NVDLA.
+
+Charge predicate/control state, finite metadata/zero-processing resources and
+all subsequent K updates when evaluating such a bypass. This focused refresh
+does not establish autonomous precision selection, new full-model accuracy
+or physical energy savings. The primary source remains the documented
+`nvdlav1` release and its configuration-specific accumulator.
