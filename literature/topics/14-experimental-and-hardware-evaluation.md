@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [shi2026quake](../papers/2026-shi-quake.md) — History-based filtering with calibrated statistics; distinguish model-conditional estimation from execution guarantees.
+
 Additional technical disclosure: [activation prediction](../papers/2022-chong-activation-prediction.md) — Compare mode signaling and reconstruction service; disclosure is not measured energy.
 
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — Synthetic layer errors do not establish end-to-end generative quality.
