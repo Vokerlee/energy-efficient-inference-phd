@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional technical disclosure: [activation prediction](../papers/2022-chong-activation-prediction.md) — Compare mode signaling and reconstruction service; disclosure is not measured energy.
+
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — Synthetic layer errors do not establish end-to-end generative quality.
 
 Additional comparator: [chou1985dbmin](../papers/1985-chou-dbmin-buffer-management.md) — Known MRU scan control prevents a weak cyclic-weight baseline.
