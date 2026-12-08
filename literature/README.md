@@ -369,7 +369,7 @@ or access date and a distinct documentation-reading status.
 | [`nvidia2026nvdla`](papers/2026-nvidia-nvdla-winograd.md) | 02, 03, 15 | Official convolution pipeline, buffer and atomic-work documentation. |
 | [`chikin2022balancing`](papers/2022-chikin-winograd-balancing.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
 | [`protsenko2024winograd`](papers/2024-protsenko-quantization-friendly-winograd.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
-| [`mori2024wino`](papers/2024-mori-wino-vidi-vici.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
+| [`mori2024wino`](papers/2024-mori-wino-vidi-vici.md) | 04, 10, 13, 15 | Learned complex clipping and explicit conjugate-base storage; distinguish live inference control. |
 | [`federici2026alignment`](papers/2026-federici-concentration-alignment.md) | 04, 10, 13 | Prepared transforms/coefficients and live decision boundaries. |
 | [`guo2025winogradcim`](papers/2025-guo-winograd-hybrid-cim.md) | 01, 03, 10, 15 | Winograd/standard hybrid CIM input sharing, inverse pipeline and design-specific component power. |
 | [`ji2021winogradfusion`](papers/2021-ji-winograd-tile-fusion.md) | 03, 10, 11 | Existing layer-shape tile selection; full-paper reading remains pending. |
