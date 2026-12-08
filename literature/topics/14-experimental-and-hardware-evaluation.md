@@ -654,3 +654,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - [DropSW](../papers/2026-andersen-dropsw.md): separate multiplication savings, traffic and complete-model quality.
 
 - Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
+
+- [QUINN](../papers/2026-petrolo-quinn.md): DMA-managed near-memory dataflows, partial-output spills and measured traffic; operator/cold-cache limits remain explicit.
