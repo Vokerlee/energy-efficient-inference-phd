@@ -645,3 +645,5 @@ or access date and a distinct documentation-reading status.
 | [`andersen2026dropsw`](papers/2026-andersen-dropsw.md) | 10, 13, 14 | Traffic crossover, shallow fast GEMM and outlier isolation. |
 
 | [`hegde2018ucnn`](papers/2018-hegde-ucnn.md) | 02, 07, 10, 15 | Repeated-weight factorization, prepared indirection and paid dataflow/width costs; focused primary reading. |
+
+| [`park2022rare`](papers/2022-park-rare-computing.md) | 02, 07, 10, 15 | Live activation/weight repetition detection; institutional abstract and metadata, full mechanism unread. |
