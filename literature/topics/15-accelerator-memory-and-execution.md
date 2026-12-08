@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [gao2025modiff](../papers/2025-gao-modulated-diffusion.md) — Compensated temporal quantization with two retained states; finite arithmetic and cache costs remain explicit.
+
 Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — Token/tile buffering, scale FIFOs and a LUT-based linear engine; precision support differs from autonomous policy selection.
 
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Configured operand reuse and buffering.

@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [gao2025modiff](../papers/2025-gao-modulated-diffusion.md) — Compensated temporal quantization with two retained states; finite arithmetic and cache costs remain explicit.
+
 Additional comparator: [zeng2026samplingaware](../papers/2026-zeng-sampling-aware-quantization.md) — Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control.
 
 Additional technical disclosure: [activation prediction](../papers/2022-chong-activation-prediction.md) — Adaptive residual modes and signaling are established comparators.
