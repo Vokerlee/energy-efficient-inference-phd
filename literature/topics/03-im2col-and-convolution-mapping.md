@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+Additional comparator: [parger2022deltacnn](../papers/2022-parger-deltacnn.md) — Sparse incremental inference already addresses state, masks and floating-point drift with periodic resets.
+
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Unified-input decomposition and reuse loader.
 
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — FP16 blocked transform-to-matrix layout; distinguish CPU locality from array service.

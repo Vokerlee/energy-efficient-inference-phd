@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`parger2022deltacnn`](papers/2022-parger-deltacnn.md) | 03, 13, 15 | Sparse incremental inference already addresses state, masks and floating-point drift with periodic resets. |
 | [`gao2025modiff`](papers/2025-gao-modulated-diffusion.md) | 04, 13, 15 | Compensated temporal quantization with two retained states; finite arithmetic and cache costs remain explicit. |
 | [`zeng2026samplingaware`](papers/2026-zeng-sampling-aware-quantization.md) | 04, 13 | Prepared mixed-order trajectory alignment; solver-aware quantization is established, not autonomous hardware control. |
 | [`shi2026quake`](papers/2026-shi-quake.md) | 13, 14 | History-based filtering with calibrated statistics; distinguish model-conditional estimation from execution guarantees. |
