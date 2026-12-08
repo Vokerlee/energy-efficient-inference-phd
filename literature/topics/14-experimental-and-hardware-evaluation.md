@@ -676,3 +676,9 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 Additional activity/approximation comparator: [On the impact of smart sensor approximations on the accuracy of machine learning tasks](../papers/2020-jahier-pagliari-sensor-approximation.md) — Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute.
 
 - Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
+
+- Reviewed2026-12-09: [Multifidelity importance sampling](../papers/2016-peherstorfer-multifidelity-importance.md)
+  uses cheap surrogate information to guide expensive reference evaluations.
+  Abstract/metadata coverage establishes the comparator; full sampling/support
+  assumptions remain to be inspected before adopting its estimator. Statistical
+  agreement is a different contract from per-execution arithmetic fidelity.
