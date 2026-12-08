@@ -512,3 +512,5 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 - Refreshed 2026-12-08: [Beyond linear polynomials](../papers/2019-barabasz-nonlinear-polynomial-winograd.md) broadens the Winograd transform/accuracy comparator; simulated BF16 recognition and product counts do not establish fixed-array traffic or energy.
 
 - Complex-quantization comparator: [geng2026complexfield](../papers/2026-geng-complex-field-quantization.md) — Trained real/imaginary coupling and layer widths; indexed training/method sections, not autonomous current-group range selection.
+
+- Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.

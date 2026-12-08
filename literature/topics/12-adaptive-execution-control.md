@@ -581,3 +581,5 @@ Additional comparator: [jang2025blockdialect](../papers/2025-jang-blockdialect.m
 Reviewed **2026-12-08**. [RAM](../papers/2026-kennedy-ram.md) separates offline data-free allocation from live activation control.
 
 Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-function-space-sensitivity.md) uses prepared JVP responses, not a live activation observer.
+
+- Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.

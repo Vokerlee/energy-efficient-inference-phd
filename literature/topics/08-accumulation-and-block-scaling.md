@@ -473,3 +473,5 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 - [AQuant](../papers/2023-li-aquant.md): calibrated rounding borders evaluated on current activations; fused preparation remains a strong comparator.
 
 - Refreshed2026-12-07: [Fasolino DPS](../papers/2026-fasolino-overflow-dps.md), focused per-MAC truncating control and slower block-exponent hysteresis; hierarchical hardware adaptation is existing prior.
+
+- Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.
