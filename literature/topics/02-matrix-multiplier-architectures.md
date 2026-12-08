@@ -403,3 +403,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Complex-layout comparator: [caday2026twom](../papers/2026-caday-modular-two-m.md) — The 2M Multiplication Algorithm for Complex Matrices; see canonical review for accessed sections and comparison limits.
 
 - Complex-layout comparator: [yi2025halo](../papers/2025-yi-halo-complex-systolic.md) — HALO: Hybrid Systolic Arrays via Logical Partitioning for Acceleration of Complex-Valued Neural Networks; see canonical review for accessed sections and comparison limits.
+
+Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-Offs in Configurable MAC Architectures for AI Acceleration](../papers/2026-alnuayri-configurable-mac-energy.md) — Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility.

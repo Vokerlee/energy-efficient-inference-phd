@@ -53,6 +53,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`alnuayri2026configurable`](papers/2026-alnuayri-configurable-mac-energy.md) | 02, 12, 14 | Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility. |
 | [`metku2026sap`](papers/2026-metku-stochastic-activity-prediction.md) | 01, 12, 14 | Theoretical activity prediction plus a separate isolation guard; empirical and signal-level safety limits. |
 | [`fang2025weightenergy`](papers/2025-fang-layerwise-weight-energy.md) | 01, 14, 15 | Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope. |
 | [`zhang2020precisiongating`](papers/2020-zhang-precision-gating.md) | 04, 05, 12 | Learned output gates with live high-bit computation and reused low-bit refinement; chip deployment remains separate. |
