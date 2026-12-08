@@ -452,3 +452,5 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 Additional switching comparator: [Layer-wise Weight Selection for Power-Efficient Neural Network Acceleration](../papers/2025-fang-layerwise-weight-energy.md) — Layer-specific activation/partial-sum switching model and prepared weight restrictions; simulated layer scope.
 
 - Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
+
+- Retention/order comparison refreshed2026-12-08: [zhang2025integerfpaccum](../papers/2025-zhang-integer-fp-accumulation.md), Figures30–32, explicitly includes resident accumulation and cache-access reductions. Its deferred final rounding must not be equated to an arbitrary original FP32 addition order.
