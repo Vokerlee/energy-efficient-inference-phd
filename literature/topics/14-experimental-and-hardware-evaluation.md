@@ -682,3 +682,9 @@ Additional activity/approximation comparator: [On the impact of smart sensor app
   Abstract/metadata coverage establishes the comparator; full sampling/support
   assumptions remain to be inspected before adopting its estimator. Statistical
   agreement is a different contract from per-execution arithmetic fidelity.
+
+- Reviewed2026-12-09: [Optimal multi-fidelity best-arm identification](../papers/2024-poiani-optimal-multifidelity-identification.md)
+  already formalizes joint alternative/fidelity allocation with confidence and
+  cost guarantees. Its known bias envelopes and observation assumptions must
+  be checked before transfer to adaptive numerical simulation or optimization
+  rankings. A new application alone does not establish a new allocation method.

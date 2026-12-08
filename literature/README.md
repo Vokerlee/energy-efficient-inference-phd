@@ -7,6 +7,7 @@ research, centered on systolic hardware and portable numerical experiments.
 
 | Topic | Status | Synthesis |
 |---|---|---|
+| [`poiani2024optimalmf`](papers/2024-poiani-optimal-multifidelity-identification.md) | 14 | Cost-optimal fidelity allocation for best-mean identification, with known fidelity bias bounds and explicit statistical assumptions. |
 | [`peherstorfer2016mfis`](papers/2016-peherstorfer-multifidelity-importance.md) | 14 | Surrogate-guided reference sampling; abstract-level unbiasedness claim is distinct from instruction or controller fidelity. |
 | [`badash2026hawkeye`](papers/2026-badash-hawkeye.md) | 14 | Hardware arithmetic characterization and exact CPU replay; complete-model integration and integer GPU emulation are deferred extensions. |
 | [`janedula2019inlinewinograd`](papers/2019-janedula-inline-winograd-weights.md) | 03, 15 | Compact prepared kernels and inline shift/add expansion; backing fetches differ from expanded matrix programming. |
