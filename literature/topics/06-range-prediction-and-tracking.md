@@ -208,3 +208,5 @@ Comparison count alone does not determine vector throughput or holding storage.
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
 
 - [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
+
+- [Fast Fourier Transform LogiCORE IP Product Guide PG109: Finite Word Length Considerations](../papers/2026-amd-fft-word-length.md): Existing hardware FFT automatic block scaling; range safety differs from adaptive width and neural quality.
