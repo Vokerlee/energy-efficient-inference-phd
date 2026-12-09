@@ -842,3 +842,5 @@ or access date and a distinct documentation-reading status.
 - [`amd2026fftscaling`](papers/2026-amd-fft-word-length.md): Existing hardware FFT automatic block scaling; range safety differs from adaptive width and neural quality.
 
 - [`liu2018frequencypruning`](papers/2018-liu-frequency-dynamic-pruning.md): DCT patch/kernel basis and training-time reversible spectral masks; distinguish inference-time activation decisions.
+
+- [`dziedzic2019bandlimited`](papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
