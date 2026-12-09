@@ -748,3 +748,8 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   real/finite-reference deviation and the certifier's arithmetic; classifier
   robustness is a different observation contract from internal code/scale
   agreement or complete simulator-state equivalence.
+
+- [FPRev](../papers/2025-xie-fprev.md): reconstructs fixed accumulation trees
+  through masking probes; Section 3.2 explicitly excludes value-dependent and
+  randomized accumulation orders. Compare this declared scope before extending
+  arithmetic reconstruction to adaptive controllers.
