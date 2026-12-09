@@ -461,3 +461,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [Arithmetic Packing on Wide Integer Datapaths in DSP Primitives of Modern FPGA Devices](../papers/2026-borntraeger-arithmetic-packing.md): Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint.
 
 - [Data Locality Optimization of Depthwise Separable Convolutions for CNN Inference Accelerators](../papers/2019-wu-depthwise-locality.md): Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations.
+
+- [Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs](../papers/2024-qararyah-fuseplanner.md): Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered.
