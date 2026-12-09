@@ -215,6 +215,10 @@ that comparison from a redesign with different area or throughput resources.
 
 ## Measurement and reproducibility
 
+[Pro-Active Inference](../papers/2026-wu-pro-active-inference.md) already combines
+without-replacement finite-pool sampling with online predictor updates. Its
+finite unbiasedness and asymptotic confidence intervals have different scopes.
+
 [Prediction-powered active testing](../papers/2026-ashouritaklimi-prediction-powered-active-testing.md)
 already treats finite-pool residualized risk estimation with adaptive acquisition.
 Its fixed-coefficient unbiasedness does not establish finite-budget coverage;
