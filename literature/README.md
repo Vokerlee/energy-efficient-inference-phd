@@ -72,6 +72,11 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`mahmoud2018diffy`](papers/2018-mahmoud-diffy.md) | 02, 04, 15 | Producer-side deltas, live width headers and explicit reconstruction/buffering; focused mirrored-text reading. |
+| [`wang2019cavoluche`](papers/2019-wang-cavoluche.md) | 02, 15 | Prepared weight patterns and live intermediate caching; abstract and indexed excerpts only. |
+| [`pedram2022partialsumencoding`](papers/2022-pedram-partial-sum-encoding.md) | 04, 08, 15 | Mixed precision and partial-sum encoding; publisher preview only, complete methods unavailable. |
+| [`guo2025transitivearray`](papers/2025-guo-transitive-array.md) | 02, 15 | Result reuse with prepared graphs, live scoreboards and explicit dependency/buffer costs. |
+| [`du2026temporalspatialcache`](papers/2026-du-temporal-spatial-joint-cache.md) | 09, 12 | Training-free temporal/adjacent-block caching; abstract-only scope, hardware mapping unverified. |
 | [`vadhan2012pseudorandomness`](papers/2012-vadhan-pairwise-independence.md) | 13, 14 | Classical finite-field construction; variance and higher-order guarantees have different assumptions. |
 | [`salehi2020lowcostsng`](papers/2020-salehi-low-cost-sng.md) | 2, 14 | Prepared LFSR permutations minimize average correlation; not full independence or a tail certificate. |
 | [`manohar2015stochasticcost`](papers/2015-manohar-stochastic-deterministic-cost.md) | 1, 2, 14, 15 | Matched accuracy/reliability comparison includes representation and communication. |
