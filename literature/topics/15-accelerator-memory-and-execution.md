@@ -528,3 +528,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [Ecco](../papers/2025-cheng-ecco.md): codec placement in the GPU hierarchy, fixed compressed blocks and embedded activation metadata; physical codec costs are explicit.
 
 - [Enabling Long FFT Convolutions on Memory-Constrained FPGAs via Chunking](../papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.
+
+- [`wu2026namsi`](../papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
