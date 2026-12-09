@@ -848,3 +848,5 @@ or access date and a distinct documentation-reading status.
 - [`ibrahim2026adaptiveoperators`](papers/2026-ibrahim-adaptive-neural-operators.md): Calibrated mode/width decisions with paid reference and static controls; no general adaptive runtime advantage.
 
 - [`chen2025freqmoe`](papers/2025-chen-freqmoe.md): Trained live top-K spectral experts with shared base/low-rank changes; differs from transparent fixed-network control.
+
+- [`wen2026spectralrram`](papers/2026-wen-rram-spectral-convolution.md): Hermitian redundancy halt and prepared variability-aware domain mapping; current-input quality stopping is a different contract.
