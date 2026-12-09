@@ -465,3 +465,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs](../papers/2024-qararyah-fuseplanner.md): Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered.
 
 - [DWM](../papers/2020-huang-dwm.md): small-kernel and stride decomposition; finite quantized product refinement requires a separate contract.
+
+- [FlashFFTConv: Efficient Convolutions for Long Sequences with Tensor Cores](../papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.

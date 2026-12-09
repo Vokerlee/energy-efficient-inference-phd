@@ -834,3 +834,5 @@ or access date and a distinct documentation-reading status.
 - [`fasi2021tensorcorenumerics`](papers/2021-fasi-tensor-core-numerics.md): historical hardware arithmetic probes, interpreted alongside later refinements.
 
 - [`krupp2026fftcnn`](papers/2026-krupp-fft-cnn-fp8.md): Prepared FFT stage scaling and calibrated layer biases; current-block autonomous selection remains a separate question.
+
+- [`fu2024flashfftconv`](papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.
