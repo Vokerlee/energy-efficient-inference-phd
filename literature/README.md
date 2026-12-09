@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Active statistical inference](papers/2024-zrnic-active-statistical-inference.md): adaptive residual sampling, explicit acquisition probabilities and an existing nonasymptotic bounded-mean extension.
+
 - [Output-constrained source coding](papers/2015-saldi-output-constrained-coding.md): asymptotic iid rate/distortion with limited common randomness; distinct from a short current-activation container.
 
 - [Maximal couplings](papers/2020-jacob-maximal-couplings.md): prescribed marginal laws, optimal vector agreement and explicit sampling-cost limits.
