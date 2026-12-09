@@ -630,3 +630,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 
 - [Quant-PIM](../papers/2021-lee-quant-pim.md) receives precision in host commands; separate this control from an online statistics-based choice.
 - [SIMD-CP](../papers/2026-kaneko-simd-cp.md) combines live operand-width handling with prepared quantization choices; do not label the complete mechanism offline.
+
+- [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
