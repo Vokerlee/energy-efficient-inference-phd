@@ -844,3 +844,5 @@ or access date and a distinct documentation-reading status.
 - [`liu2018frequencypruning`](papers/2018-liu-frequency-dynamic-pruning.md): DCT patch/kernel basis and training-time reversible spectral masks; distinguish inference-time activation decisions.
 
 - [`dziedzic2019bandlimited`](papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
+
+- [`ibrahim2026adaptiveoperators`](papers/2026-ibrahim-adaptive-neural-operators.md): Calibrated mode/width decisions with paid reference and static controls; no general adaptive runtime advantage.

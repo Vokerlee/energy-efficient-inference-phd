@@ -642,3 +642,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.
 
 - [vLLM-Omni diffusion batching](../papers/2026-vllm-omni-diffusion-batching.md): Pinned execution/admission documentation; batch compatibility and persistent request state are existing mechanisms.
+
+- [Conformally Calibrated Adaptive Computation in Neural Operators](../papers/2026-ibrahim-adaptive-neural-operators.md): Calibrated mode/width decisions with paid reference and static controls; no general adaptive runtime advantage.
