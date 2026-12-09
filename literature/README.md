@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Bus-Invert](papers/1995-stan-bus-invert.md): classic redundant polarity coding, bus-width effects and codec/capacitance accounting; random switching is not chip energy.
+
 - [Matrix metamorphic relations](papers/2018-rahman-matrix-metamorphic-relations.md): graph-kernel prediction of relation labels; Table 1's permutation predicate concerns output size, rather than exact arithmetic equivalence.
 
 - [TAO](papers/2026-yao-tao.md): operator-local tolerance verification and graph dispute localization; calibrated agreement differs from complete custom-arithmetic state equivalence.
