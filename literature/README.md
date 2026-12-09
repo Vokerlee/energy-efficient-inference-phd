@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`papadopoulou2026fifoprecision`](papers/2026-papadopoulou-fifo-precision.md) | 04, 12, 14 | Congestion-driven FSM; isolated synthesis and co-simulation have separate scopes. |
 | [`kashikar2023exponentsharing`](papers/2023-kashikar-exponent-sharing.md) | 04, 15 | Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable. |
 | [`fan2026zipserv`](papers/2026-fan-zipserv.md) | 04, 15 | Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout. |
 | [`zhang2025dfloat11`](papers/2025-zhang-dfloat11.md) | 04, 15 | Prepared Huffman exponent coding with exact BF16 reconstruction; metadata and materialization are explicit costs. |

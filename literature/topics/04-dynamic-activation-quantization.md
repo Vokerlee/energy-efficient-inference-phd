@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [FIFO precision control](../papers/2026-papadopoulou-fifo-precision.md) — Congestion-driven modes differ from activation-range selection.
+
 Additional comparator: [kashikar2023exponentsharing](../papers/2023-kashikar-exponent-sharing.md) — Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable.
 
 Additional comparator: [fan2026zipserv](../papers/2026-fan-zipserv.md) — Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout.
