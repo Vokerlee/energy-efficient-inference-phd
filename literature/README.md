@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zhang2025fpannetworks`](papers/2025-zhang-accumulation-network-verification.md) | 08, 14 | Arithmetic-network verification through a conservative integer abstraction. |
 | [`xie2026mmasimv3`](papers/2026-xie-mma-sim-v3.md) | 08, 14 | GPU-accelerated exact simulation exists; instruction arithmetic contracts differ. |
 | [`khodaiemehr2026zivsumcheck`](papers/2026-khodaiemehr-ziv-sumcheck.md) | 08, 14 | Once-rounded reference; generic guards leave native-order certification open. |
 | [`kapre2007optimistic`](papers/2007-kapre-optimistic-fp-accumulation.md) | 08, 14 | Exact ordered sum via speculative prefixes and iterative correction. |
