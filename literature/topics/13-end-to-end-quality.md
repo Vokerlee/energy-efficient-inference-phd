@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [huang2026comixkv](../papers/2026-huang-comixkv.md) — Online range-based sensitivity and byte-budgeted cache widths; observed-window bound is distinct from future-block planning.
+
 Additional comparator: [yu2026mxattention](../papers/2026-yu-mxattention.md) — Data-free analytical scale optimum and quantized-mass consistency for video attention; the defined objective differs from every tensor's empirical optimum.
 
 Additional comparator: [wei2026compressionrisk](../papers/2026-wei-runtime-compression-risk.md) — Anytime cumulative-loss admission for KV writes; local served-TV laws and unresolved network propagation have distinct scopes.
