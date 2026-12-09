@@ -5,17 +5,21 @@
 - Publication: 2025; DOI `10.1145/3763118`.
 - Source: [publisher](https://doi.org/10.1145/3763118).
 - Author full text: [PDF](https://ddana.net.technion.ac.il/files/2025/08/CoMPAQt.pdf).
-- Reviewed: 2026-11-23. Status: **full-text focused reading**.
-- Reading focus: Sections 3–5, especially Algorithm 2: prepared QEF bounds and online precision refinement.
+- Reviewed: 2026-12-10; refreshed from the 23 November focused review. Reading focus: Sections 3–5, Algorithm 2 and indexed primary Algorithm 4 (Continuous APR). Direct PDF access is intermittent. No reproduction.
 
-## What it establishes
+## Mechanism and comparison boundary
 
-Computes class/precision-specific confidence bounds using MILP-based analysis. At inference, adaptive precision refinement accepts a sufficiently confident quantized prediction or executes another precision, ultimately using the reference network when needed.
+MILP-based analysis prepares class/precision-specific confidence bounds. Online
+adaptive precision refinement accepts a sufficiently confident classification
+or evaluates another precision, ultimately using the reference network.
+Continuous APR also retains a precision state between inputs and updates it
+using current confidence and the prepared bounds.
 
-## Relevance to our goals
-
-Online refinement and claimed classification consistency already have formal-method precedents; this is not an offline-only algorithm.
-
-## Limits and transfer conditions
-
-Bounds and quantization schemes are prepared for a specified network. Classification consistency is not a general diffusion-quality certificate. The network abstraction uses real-valued neuron expressions with explicit quantization; do not infer bit-accurate accelerator arithmetic from the title. Solver, repeated-inference and fallback costs belong in comparisons.
+Thus formal preparation can coexist with genuine online, stateful decisions;
+this is not an offline-only algorithm or a new discovery for this repository.
+The guarantee concerns classification consistency under the encoded network
+semantics. Real-valued neuron expressions and explicit quantization do not
+establish bit-accurate accelerator arithmetic or diffusion output quality.
+Compare solver preparation, repeated inference, fallback and retained state.
+Synthesizing a policy from current internal activation statistics is a distinct
+question, whose novelty and practical cost remain to be established.

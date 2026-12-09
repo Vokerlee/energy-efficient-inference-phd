@@ -335,7 +335,7 @@ or access date and a distinct documentation-reading status.
 | [`lo2023bucketgetter`](papers/2023-lo-bucket-getter.md) | 02, 08 | Direct hardware precedent for exponent grouping and deferred floating-point accumulation; these primitives cannot be presented as new. |
 | [`andrulis2023raella`](papers/2023-andrulis-raella.md) | 04, 08, 12 | Demonstrates that data-dependent recovery can save energy without saving execution cycles. Useful for separating conversion, array activity and numerical fidelity. |
 | [`zhang2021fast`](papers/2021-zhang-fast.md) | 02, 08, 12 | Established live precision decisions coupled to a native arithmetic implementation, with explicit conversion and multi-pass work. |
-| [`kabaha2025compaqt`](papers/2025-kabaha-compaqt.md) | 12, 13 | Online refinement and claimed classification consistency already have formal-method precedents; this is not an offline-only algorithm. |
+| [`kabaha2025compaqt`](papers/2025-kabaha-compaqt.md) | 12, 13 | Prepared confidence bounds support live refinement and a persistent next-precision state; classification and hardware arithmetic guarantees differ. |
 | [`veit2026kernelcontracts`](papers/2026-veit-kernel-contracts.md) | 13, 14 | Methodological comparator for separating an intended arithmetic change from an implementation failure in numerical experiments. |
 | [`hu2025mant`](papers/2025-hu-m-ant.md) | 04, 06, 12, 15 | Streaming statistics and dedicated quantization hardware; preparation separated. |
 | [`geng2026adana`](papers/2026-geng-adana.md) | 04, 12 | Counter-based online subtype selection and dedicated engine; focused paper review. |
