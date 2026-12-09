@@ -838,3 +838,5 @@ or access date and a distinct documentation-reading status.
 - [`fu2024flashfftconv`](papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.
 
 - [`wang2025chunkfft`](papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.
+
+- [`amd2026fftscaling`](papers/2026-amd-fft-word-length.md): Existing hardware FFT automatic block scaling; range safety differs from adaptive width and neural quality.
