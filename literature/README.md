@@ -850,3 +850,5 @@ or access date and a distinct documentation-reading status.
 - [`chen2025freqmoe`](papers/2025-chen-freqmoe.md): Trained live top-K spectral experts with shared base/low-rank changes; differs from transparent fixed-network control.
 
 - [`wen2026spectralrram`](papers/2026-wen-rram-spectral-convolution.md): Hermitian redundancy halt and prepared variability-aware domain mapping; current-input quality stopping is a different contract.
+
+- [`ding2026coquant`](papers/2026-ding-coquant.md): Calibrated weighted-PCA subspaces optimize an approximate expected-error surrogate.
