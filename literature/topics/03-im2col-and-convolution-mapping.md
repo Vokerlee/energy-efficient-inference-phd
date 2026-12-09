@@ -469,3 +469,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [FlashFFTConv: Efficient Convolutions for Long Sequences with Tensor Cores](../papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.
 
 - [Band-limited Training and Inference for Convolutional Neural Networks](../papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
+
+- [`wen2026spectralrram`](../papers/2026-wen-rram-spectral-convolution.md): Hermitian redundancy halt and prepared variability-aware domain mapping; current-input quality stopping is a different contract.
