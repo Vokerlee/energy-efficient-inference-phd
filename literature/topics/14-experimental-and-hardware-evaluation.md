@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Maximal couplings](../papers/2020-jacob-maximal-couplings.md) — Compare whole-vector probability with scalar matches and charge rejection tails, density work and finite support.
+
 Additional comparator: [FIFO precision control](../papers/2026-papadopoulou-fifo-precision.md) — Check displayed aggregates and evaluation scope.
 
 Additional comparator: [zhang2023qebverif](../papers/2023-zhang-qebverif.md) — Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic.
