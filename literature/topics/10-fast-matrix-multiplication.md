@@ -309,3 +309,5 @@ hardware substitution.
 - Complex-layout comparator: [caday2026twom](../papers/2026-caday-modular-two-m.md) — The 2M Multiplication Algorithm for Complex Matrices; see canonical review for accessed sections and comparison limits.
 
 - Complex-layout comparator: [yi2025halo](../papers/2025-yi-halo-complex-systolic.md) — HALO: Hybrid Systolic Arrays via Logical Partitioning for Acceleration of Complex-Valued Neural Networks; see canonical review for accessed sections and comparison limits.
+
+- [WO2020135093A1](../papers/2020-yi-winograd-overflow-transform-scaling.md): primary Figure 2 checks current transformed-input overflow and jointly rescales input/weight transforms; finite exactness and prepared-weight costs remain distinct.

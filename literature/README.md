@@ -724,3 +724,5 @@ or access date and a distinct documentation-reading status.
 | [`caday2026twom`](papers/2026-caday-modular-two-m.md) | 02, 08, 10 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
 
 | [`yi2025halo`](papers/2025-yi-halo-complex-systolic.md) | 02, 10, 12, 15 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
+
+- [`yi2020winogradoverflow`](papers/2020-yi-winograd-overflow-transform-scaling.md): disclosed current-input overflow checks and reciprocal input/weight transform scaling, with activation quantization before Winograd.

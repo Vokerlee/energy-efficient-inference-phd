@@ -877,3 +877,5 @@ calibration-free control. Retention and hardware scheduling require pricing.
 Additional activity/approximation comparator: [On the impact of smart sensor approximations on the accuracy of machine learning tasks](../papers/2020-jahier-pagliari-sensor-approximation.md) — Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute.
 Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Live exponent-only block scales with calibrated score-to-code thresholds; runtime scaling and offline parameter preparation coexist.
 Additional comparator: [Information Limits and Output Geometry](../papers/2026-anonymous-attention-output-geometry.md) — Secondary-only report of joint value/probability constraints; live code generation and paid observation require separate mechanism comparisons.
+
+- [WO2020135093A1](../papers/2020-yi-winograd-overflow-transform-scaling.md): primary Figure 2 checks current transformed-input overflow and jointly rescales input/weight transforms; finite exactness and prepared-weight costs remain distinct.
