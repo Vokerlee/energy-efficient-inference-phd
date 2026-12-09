@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [zhou2026stepbystep](../papers/2026-zhou-step-by-step-bitwidth-search.md) — Timestep/layer bitwidth search; live-information contract remains unreviewed.
+
 Additional comparator: [nistdlmfinterpolation](../papers/nist-dlmf-lagrange-interpolation.md) — Classical interpolation weights and conditional derivative remainder.
 
 Additional comparator: [andena2026mixedrk](../papers/2026-andena-mixed-precision-runge-kutta-review.md) — Abstract-level survey of precision, roundoff and integration order.
