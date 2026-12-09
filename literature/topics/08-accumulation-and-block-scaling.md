@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [ren2026converttwice](../papers/2026-ren-persistent-ozaki-chains.md) — Persistent residue chains with prepared drop planning; base extension restores range, not lost precision.
+
 Additional comparator: [li2026preservingupdates](../papers/2026-li-preserving-recurrent-updates.md) — Low-rank update bypass and directional rounding; refitting can shift old state values.
 
 Additional comparator: [pan2026leapquant](../papers/2026-pan-leapquant.md) — Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage.

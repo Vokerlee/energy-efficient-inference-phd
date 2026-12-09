@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`ren2026converttwice`](papers/2026-ren-persistent-ozaki-chains.md) | 08, 10, 11 | Persistent residue chains with prepared drop planning; base extension restores range, not lost precision. |
 | [`sakellariou2026rnsisa`](papers/2026-sakellariou-representation-adaptive-isa.md) | 02, 12, 15 | Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit. |
 | [`jain2026act`](papers/2026-jain-act-isa-backends.md) | 12, 15 | ISA-derived backend generation with conditional rewrites and separate cost-model selection. |
 | [`arora2025tensorright`](papers/2025-arora-tensorright.md) | 10, 14 | Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries. |
