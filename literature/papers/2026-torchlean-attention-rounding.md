@@ -1,0 +1,30 @@
+# TorchLean: rounding error in attention
+
+- Citation key: `torchlean2026attentionrounding`.
+- Author: TorchLean contributors; software documentation, not a journal article.
+- Version: documentation accessed 2026-12-09; `OnlineSoftmax.lean` inspected at commit `41562cf021e8419ecc57f18065d2d4485a5444a6`.
+- Sources: [project documentation](https://lean-dojo.github.io/TorchLean/blueprint/Verification-and-Certificates/Rounding-Error-In-Attention/); [pinned source](https://github.com/lean-dojo/TorchLean/blob/41562cf021e8419ecc57f18065d2d4485a5444a6/TorchLean/Verify/RuntimeApprox/OnlineSoftmax.lean).
+- Reviewed: 2026-12-09. Focused documentation and source-declaration reading: `ErrorLaws`, `onlineAverage_error`, `onlineAverage_error_of_le` and configured arithmetic laws. Complete proof dependencies, Lean compilation and native-kernel correspondence were not audited.
+
+## Mechanism and comparison boundary
+
+The documentation distinguishes real-arithmetic schedule equivalence from
+finite-arithmetic error bounds for blocked online softmax. The source states
+explicit arithmetic/exponential laws, input and range conditions, denominator
+allowances and an optional narrower weight-rounding interface. Its generic
+rounding premise preserves weights in the interval from zero to one.
+
+Therefore a conditional bound for a declared online attention schedule is
+existing work. The inspected declarations do not automatically certify signed
+error-feedback weights, arbitrary exp-free code generators, a particular
+Tensor Core reduction, or our target accelerator. Each requires checking the
+premises and correspondence with the actual operation sequence. A runtime
+precision-selection policy and its monitoring/replay costs remain separate
+questions.
+
+The inspected file contains no `sorry`, `admit` or `axiom` token. This limited
+text check is not a dependency, trust or build audit and does not establish
+machine-checked correctness of a deployed kernel. Neither documentation nor
+the focused source reading supplies measured energy or operational certificate
+tightness. Use the contracts as a strong mathematical comparator rather than
+claiming a new contribution merely from adding a rounding bound.

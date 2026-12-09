@@ -545,3 +545,4 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 
 - Exact-fast-product comparator: [xie2026prefixfmm](../papers/2026-xie-prefix-invariant-fmm.md) — Bounded integer intermediates, calls confined to scale groups and prescribed rescaling order certify a reference operator; algebraic rank and fixed-array issue count remain distinct.
 Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Offline attention-output calibration and downstream quality checks differ from per-execution error guarantees; vector-stage timing is a separate measurement.
+Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Conditional normalized-output contracts do not automatically cover signed feedback or arbitrary probability-code generation.
