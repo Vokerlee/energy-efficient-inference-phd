@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [zhang2023qebverif](../papers/2023-zhang-qebverif.md) — Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic.
+
 Additional comparator: [paulsen2020neurodiff](../papers/2020-paulsen-neurodiff.md) — Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification.
 
 Additional comparator: [paulsen2020reludiff](../papers/2020-paulsen-reludiff.md) — Direct difference propagation with outward rounding; compare the actual reference and observation contract.

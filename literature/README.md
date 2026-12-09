@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zhang2023qebverif`](papers/2023-zhang-qebverif.md) | 13, 14 | Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic. |
 | [`paulsen2020neurodiff`](papers/2020-paulsen-neurodiff.md) | 13, 14 | Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification. |
 | [`paulsen2020reludiff`](papers/2020-paulsen-reludiff.md) | 13, 14 | Direct difference propagation with outward rounding; compare the actual reference and observation contract. |
 | [`liu2022modulounit`](papers/2022-liu-modulo-operation-unit.md) | 03, 08, 15 | Existing staged hardware modulo; signed input range and logical stages do not establish another implementation's rate. |
