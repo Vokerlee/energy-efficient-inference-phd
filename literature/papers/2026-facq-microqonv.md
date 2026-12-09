@@ -39,3 +39,19 @@ should be distinguished from recovering independently rounded, receiver-specific
 POT grids later. Compare retained information, group boundaries, changed
 quantizer semantics and metadata, rather than treating layout changes or
 fewer repeated observations as a new contribution by themselves.
+
+## Focused refresh: local scales and a fixed-width matrix interface
+
+Re-read **2026-12-09**, Sections III-B and IV-B, especially Equation 7 and
+the square-block paragraph. For a square of 64 elements, the scale changes
+every eight elements along either dot-product direction. Reusing the stored
+codes therefore still requires applying their local scales to partial products.
+The paper does not establish that an arbitrary matrix instruction accepting one
+scale per K256 product can execute those partials without additional resources.
+
+MicroQonv changes the grouping and quantization pattern; independently chosen
+window scales define a different numerical reference. Preserving that reference
+is a narrower capability, not evidence that it is more accurate or useful than
+MicroQonv's policy. Compare numerical quality together with scale-application
+work, retained source state and actual memory accesses. Do not equate absence
+of a fabricated feeder with absence of an algorithmic contribution.
