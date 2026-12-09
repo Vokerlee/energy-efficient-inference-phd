@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [paulsen2020reludiff](../papers/2020-paulsen-reludiff.md) — Direct difference propagation with outward rounding; compare the actual reference and observation contract.
+
 Additional comparator: [arora2025tensorright](../papers/2025-arora-tensorright.md) — Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries.
 
 Additional comparator: [ling2005dynamicbits](../papers/2005-ling-dynamic-bit-assignment.md) — Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality.

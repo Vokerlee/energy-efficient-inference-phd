@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`paulsen2020reludiff`](papers/2020-paulsen-reludiff.md) | 13, 14 | Direct difference propagation with outward rounding; compare the actual reference and observation contract. |
 | [`liu2022modulounit`](papers/2022-liu-modulo-operation-unit.md) | 03, 08, 15 | Existing staged hardware modulo; signed input range and logical stages do not establish another implementation's rate. |
 | [`ren2026converttwice`](papers/2026-ren-persistent-ozaki-chains.md) | 08, 10, 11 | Persistent residue chains with prepared drop planning; base extension restores range, not lost precision. |
 | [`sakellariou2026rnsisa`](papers/2026-sakellariou-representation-adaptive-isa.md) | 02, 12, 15 | Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit. |
