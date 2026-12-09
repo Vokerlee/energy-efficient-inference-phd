@@ -781,3 +781,11 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   establishes automatic relation-label prediction; inspect its actual predicates
   before inferring coverage of numerical equivalence or adaptive-controller
   preservation. Table 1's permutative predicate checks output size.
+
+- [SMT tensor-core semantics](../papers/2025-valpey-smt-tensor-cores.md),
+  [generalized numerical feature tests](../papers/2025-khattak-gnft.md) and
+  [historical numerical probes](../papers/2021-fasi-tensor-core-numerics.md)
+  distinguish executable model discrimination from structural identification.
+- [Accurate Models, explicit v4 refresh](../papers/2025-khattak-tensor-core-models.md)
+  records the specific early-normalization/final-addend question in §4.1.2,
+  footnote 3; broad arithmetic-model coverage does not answer every such case.

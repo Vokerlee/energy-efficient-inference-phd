@@ -411,3 +411,8 @@ Additional comparator: [chen2025oalama](../papers/2025-chen-oa-lama.md).
 - Complex-layout comparator: [yi2025halo](../papers/2025-yi-halo-complex-systolic.md) — HALO: Hybrid Systolic Arrays via Logical Partitioning for Acceleration of Complex-Valued Neural Networks; see canonical review for accessed sections and comparison limits.
 
 Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-Offs in Configurable MAC Architectures for AI Acceleration](../papers/2026-alnuayri-configurable-mac-energy.md) — Fixed-interface approximate MAC modes selected from energy availability; separate arithmetic safety and clock feasibility.
+
+- Arithmetic-model comparators: [Fasi et al.](../papers/2021-fasi-tensor-core-numerics.md),
+  [Valpey et al.](../papers/2025-valpey-smt-tensor-cores.md) and
+  [GNFT](../papers/2025-khattak-gnft.md). Carry, alignment and normalization
+  definitions must be matched before comparing inferred widths.
