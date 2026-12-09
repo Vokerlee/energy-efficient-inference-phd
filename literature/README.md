@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`korakitis2026fastqjl`](papers/2026-korakitis-fast-qjl.md) | 04, 08, 14 | Fast Gaussian-compatible sketches; dependent rows and dimension restrictions require separate hardware-size checks. |
 | [`benbasat2026turboquanteden`](papers/2026-ben-basat-turboquant-eden-comparison.md) | 04, 13, 14 | Scale and residual-estimator comparisons supply stronger controls; reported accuracy does not establish hardware dominance. |
 | [`zandieh2025turboquant`](papers/2025-zandieh-turboquant.md) | 04, 08, 13 | Explicit QJL residual correction; unbiased inner products differ from MSE and paid fixed-array execution. |
 | [`vargaftik2022eden`](papers/2022-vargaftik-eden.md) | 04, 13, 14 | Established live rescaling and rotated quantization; sender independence and exact-scale assumptions limit transfer. |
