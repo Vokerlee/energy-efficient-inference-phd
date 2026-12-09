@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`arora2025tensorright`](papers/2025-arora-tensorright.md) | 10, 14 | Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries. |
 | [`ling2005dynamicbits`](papers/2005-ling-dynamic-bit-assignment.md) | 12, 14 | Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality. |
 | [`jiang2026scalestatefeedback`](papers/2026-jiang-scale-state-feedback.md) | 06, 13 | State/scale feedback, exposure controls and functional loss; persistent scales use calibration. |
 | [`li2026preservingupdates`](papers/2026-li-preserving-recurrent-updates.md) | 08, 13 | Low-rank update bypass and directional rounding; refitting can shift old state values. |
