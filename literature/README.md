@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`vargaftik2022eden`](papers/2022-vargaftik-eden.md) | 04, 13, 14 | Established live rescaling and rotated quantization; sender independence and exact-scale assumptions limit transfer. |
 | [`zandieh2024qjl`](papers/2024-zandieh-qjl.md) | 04, 08, 13 | Asymmetric Gaussian sign sketches; distinguish iid theory, practical orthogonalization and finite hardware formats. |
 | [`cohen2015multiobjective`](papers/2015-cohen-multiobjective-sampling.md) | 07, 13, 14 | Known coordinated max-envelope sampling and ForEach/ForAll distinctions; sample size is not physical tile cost. |
 | [`li2026certifiedsparse`](papers/2026-li-certified-sparse-attention.md) | 07, 13, 14 | Certified nested sampling already shares GQA scans; retained originals, scan floor and physical packing remain costs. |
