@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`wu2021normalizedstability`](papers/2021-wu-normalized-stability.md) | 12, 13, 14 | Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees. |
 | [`jin2026paynaccelerator`](papers/2026-jin-payn-accelerator.md) | 2, 4, 12, 14 | Calibrated live dispatch, Sobol pairing and paid array/repacking organization. |
 | [`cankaya2026bitexact`](papers/2026-cankaya-bit-exact-inference.md) | 14 | Whole-forward bitwise emulation and explicit recomputation costs. |
 | [`lin2024mixpert`](papers/2024-lin-mixpert.md) | 14 | Integer-core emulation, range fallback and accuracy/performance tuning. |

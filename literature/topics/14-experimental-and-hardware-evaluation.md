@@ -794,3 +794,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Bit-exact inference verification](../papers/2026-cankaya-bit-exact-inference.md): kernel ordering and live state matter.
 
 - [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
+
+- [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.

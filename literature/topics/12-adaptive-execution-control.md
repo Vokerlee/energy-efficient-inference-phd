@@ -632,3 +632,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [SIMD-CP](../papers/2026-kaneko-simd-cp.md) combines live operand-width handling with prepared quantization choices; do not label the complete mechanism offline.
 
 - [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
+
+- [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
