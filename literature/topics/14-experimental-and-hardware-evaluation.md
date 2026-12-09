@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [kadric2016accurate](../papers/2016-kadric-accurate-parallel-accumulation.md) — Correctly rounded exact sum; ordered intermediate rounding is a distinct target.
+
 Additional comparator: [zhang2025fpannetworks](../papers/2025-zhang-accumulation-network-verification.md) — Arithmetic-network verification through a conservative integer abstraction.
 
 Additional comparator: [xie2026mmasimv3](../papers/2026-xie-mma-sim-v3.md) — GPU-accelerated exact simulation exists; instruction arithmetic contracts differ.
