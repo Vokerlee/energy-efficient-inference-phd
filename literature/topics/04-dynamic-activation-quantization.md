@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Quamba](../papers/2024-chiang-quamba.md) — Prepared SSM recipe and scaling ablations; distinguish coefficient assumptions from a live precision policy.
+
 Additional comparator: [FIFO precision control](../papers/2026-papadopoulou-fifo-precision.md) — Congestion-driven modes differ from activation-range selection.
 
 Additional comparator: [kashikar2023exponentsharing](../papers/2023-kashikar-exponent-sharing.md) — Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable.

@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Quamba](papers/2024-chiang-quamba.md): SSM input/output sensitivity and a conditional fixed-coefficient error bound.
+
 - [Mamba-2 / SSD](papers/2024-dao-mamba2-ssd.md): parallel parameter projections, chunked matrix execution and pinned gate/normalization dependencies.
 
 - [Platensor](papers/2026-luo-platensor.md): primary abstract describes tile-level precision exploration and generated kernels; full runtime/refinement details remain unknown.
