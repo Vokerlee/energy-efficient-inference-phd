@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [song2026zenattention](../papers/2026-song-zenattention.md) — Write-once FP4 records, live bias statistics and age-based eight-bit tiers for compute-heavy streaming video attention.
+
 Additional comparator: [li2026vcattention](../papers/2026-li-vc-attention.md) — Online value grouping, block-mean restoration and quantized-mass normalization; permutation legality and preprocessing remain costs.
 
 Additional comparator: [xia2025sdqllm](../papers/2025-xia-sdq-llm.md) — Prepared oversampled weights require live activation expansion; recurrence and physical costs need separate checks.
