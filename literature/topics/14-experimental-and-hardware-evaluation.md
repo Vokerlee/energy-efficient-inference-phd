@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [alsayed2026adaptiverk](../papers/2026-al-sayed-adaptive-runge-kutta.md) — Embedded adaptive RK with prescribed mixed-precision stage patterns.
+
 Additional comparator: [kadric2016accurate](../papers/2016-kadric-accurate-parallel-accumulation.md) — Correctly rounded exact sum; ordered intermediate rounding is a distinct target.
 
 Additional comparator: [zhang2025fpannetworks](../papers/2025-zhang-accumulation-network-verification.md) — Arithmetic-network verification through a conservative integer abstraction.
