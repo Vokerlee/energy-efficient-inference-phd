@@ -753,3 +753,8 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   through masking probes; Section 3.2 explicitly excludes value-dependent and
   randomized accumulation orders. Compare this declared scope before extending
   arithmetic reconstruction to adaptive controllers.
+
+- [Taming Bitwise](../papers/2026-yang-taming-bitwise.md): library dispatch
+  profiles, reconstructed GEMM descriptors and assembly-level equivalence
+  partitioning already support arithmetic-aware tuning. Treat machine-code
+  correspondence, observed corpus agreement and system composition separately.
