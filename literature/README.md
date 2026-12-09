@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`holtz2025alternativebases`](papers/2025-holtz-alternative-bases.md) | 10, 14 | Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison. |
 | [`li2025combinatorialrental`](papers/2025-li-combinatorial-ski-rental.md) | 12, 15 | SOAC purchase paths and prediction-augmented control; inspected assumptions use known additive rentals/submodular purchase costs and an unknown horizon. |
 | [`zhang2020combinatorialrental`](papers/2020-zhang-combinatorial-ski-rental.md) | 12, 15 | Existing combinatorial rent-or-buy; check rental submodularity, upgrading and irreversible-state assumptions before transferring guarantees. |
 | [`pollock2016exactstrong`](papers/2016-pollock-exact-strong-diffusion.md) | 12, 13, 14 | Retrospective random decisions from refining bounds; finite expected work needs more than convergence. |
