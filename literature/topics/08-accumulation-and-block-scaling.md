@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [zandieh2024qjl](../papers/2024-zandieh-qjl.md) — Asymmetric Gaussian sign sketches; distinguish iid theory, practical orthogonalization and finite hardware formats.
+
 Additional comparator: [gao2026vabft](../papers/2026-gao-v-abft.md) — Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates.
 
 Additional comparator: [Pedram et al. partial-sum encoding](../papers/2022-pedram-partial-sum-encoding.md) — Publisher-preview evidence for magnitude-based encoding and mixed-precision IPUs; discarded low bits must be distinguished from lossless integer-field bounds.
