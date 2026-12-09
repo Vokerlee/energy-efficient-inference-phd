@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`machgen2026openvc`](papers/2026-machgen-open-vc-attention.md) | 04, 05, 12, 14, 15 | Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics. |
 | [`huang2026comixkv`](papers/2026-huang-comixkv.md) | 04, 12, 13, 15 | Online range-based sensitivity and byte-budgeted cache widths; observed-window bound is distinct from future-block planning. |
 | [`yu2026mxattention`](papers/2026-yu-mxattention.md) | 04, 08, 13 | Data-free analytical scale optimum and quantized-mass consistency for video attention; the defined objective differs from every tensor's empirical optimum. |
 | [`du2026bitdecoding`](papers/2026-du-bitdecoding-fp4.md) | 04, 05, 15 | Prepared key/threshold parameters combine with live probability and key-scale decisions; dual query products and native FP4 costs remain explicit. |
