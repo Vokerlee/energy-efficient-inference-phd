@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [jain2026act](../papers/2026-jain-act-isa-backends.md) — ISA-derived backend generation with conditional rewrites and separate cost-model selection.
+
 - [Sign Bit Reduction](../papers/2005-saneei-sign-bit-reduction.md): direct
   arithmetic on an alternative signed representation is an existing comparator;
   complete multiplier equations and transfer costs remain to be inspected.
