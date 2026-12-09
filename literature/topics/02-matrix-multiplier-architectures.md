@@ -417,3 +417,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
   [GNFT](../papers/2025-khattak-gnft.md). Carry, alignment and normalization
   definitions must be matched before comparing inferred widths.
 - [Ten-Four](../papers/2026-rout-ten-four.md): shared floating/integer fused datapath.
+
+- [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
