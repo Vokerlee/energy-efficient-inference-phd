@@ -810,3 +810,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.
 
 - [SGLang H3 AdaLN cache](../papers/2026-sglang-h3-adaln-plan-cache.md): Pinned schedule-plan preparation reuses a weight pass while preserving per-plan GEMM shape; bounded cache and invalidation are explicit.
+
+- [Flash Multi-Head Feed-Forward Network](../papers/2025-zhang-flashmhf.md): Architecture-changing narrow-head FFN fusion; one tile constraint is not an impossibility result for all schedules.
