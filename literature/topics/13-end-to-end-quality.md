@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Correlated Quantization](../papers/2022-suresh-correlated-quantization.md) — Unbiased scalar marginals and aggregate variance are different guarantees.
+
 Additional comparator: [CoSR](../papers/2026-cai-cosr.md) — Local fixed-operand covariance optima do not establish nonlinear inference quality.
 
 Additional comparator: [Quamba](../papers/2024-chiang-quamba.md) — Fixed-coefficient recurrence bounds do not automatically include control, readout or normalization errors.
