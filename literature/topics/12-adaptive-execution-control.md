@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [GateRQ](../papers/2026-chen-gaterq.md) — A cheap first-level gate precedes selective refinement; compare proxy assumptions and physical transfer costs.
+
 Additional comparator: [FIFO precision control](../papers/2026-papadopoulou-fifo-precision.md) — Separate isolated-controller synthesis from datapath evidence.
 
 Additional comparator: [sakellariou2026rnsisa](../papers/2026-sakellariou-representation-adaptive-isa.md) — Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit.

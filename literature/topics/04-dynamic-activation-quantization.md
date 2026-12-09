@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [GateRQ](../papers/2026-chen-gaterq.md) — Current gates select code depth after an initial low-bit read; dense projection execution is a different cost contract.
+
 Additional comparator: [Quamba2](../papers/2025-chiang-quamba2.md) — Static scales and evolutionary block assignments differ from current-control precision decisions.
 
 Additional comparator: [Quamba](../papers/2024-chiang-quamba.md) — Prepared SSM recipe and scaling ablations; distinguish coefficient assumptions from a live precision policy.
