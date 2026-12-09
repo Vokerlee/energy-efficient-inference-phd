@@ -370,3 +370,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [SGLang H3 AdaLN cache](../papers/2026-sglang-h3-adaln-plan-cache.md): Pinned schedule-plan preparation reuses a weight pass while preserving per-plan GEMM shape; bounded cache and invalidation are explicit.
 
 - [Ascend AdaLayerNormQuant](../papers/2026-ascend-adalayernorm-quant.md): AdaLN and dynamic quantization are already fused; internal retention is not exposed by the API.
+
+- [vLLM dynamic norm/quant source](../papers/2026-vllm-dynamic-norm-quant-source.md): Fused replay comparator; retaining ready values in registers remains another valid baseline.

@@ -897,3 +897,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
 
 - [Ascend AdaLayerNormQuant](../papers/2026-ascend-adalayernorm-quant.md): Existing live row-range fusion; API phases do not specify data passes.
+
+- [vLLM dynamic norm/quant source](../papers/2026-vllm-dynamic-norm-quant-source.md): Explicit RMS, live-scale and final-conversion loops, with intermediate-cast contracts.
