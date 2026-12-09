@@ -705,7 +705,7 @@ or access date and a distinct documentation-reading status.
 
 | [`rojkov2026gainranging`](papers/2026-rojkov-gain-ranging-mac.md) | 02, 04, 08, 14 | Live exponent normalization and modeled conversion costs. |
 
-| [`hong2025adaptiveadc`](papers/2025-hong-adaptive-adc.md) | 04, 06, 08, 14 | Programmable thresholds; update timing unread. |
+| [`hong2025adaptiveadc`](papers/2025-hong-adaptive-adc.md) | 04, 06, 08, 14 | Software Lloyd–Max preparation, programmed thresholds and paired-ADC boundary refinement; no current-block update loop demonstrated. |
 
 | [`boldo2008roundingodd`](papers/2008-boldo-rounding-to-odd.md) | 04, 08, 12, 13 | Established sticky-bit intermediate rounding; query boundaries and hardware costs require separate checks. |
 
