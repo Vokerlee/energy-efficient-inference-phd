@@ -223,3 +223,5 @@ Additional comparator: [koo2024opal](../papers/2024-koo-opal.md).
 [Precision Gating](../papers/2020-zhang-precision-gating.md) is a direct
 comparator for bit decomposition and live refinement; learned gates differ from
 calibration-free control. Retention and hardware scheduling require pricing.
+
+- [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.

@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`kim2025mixdit`](papers/2025-kim-mixdit.md) | 2, 4, 5, 14 | Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison. |
 | [`mahmoud2018diffy`](papers/2018-mahmoud-diffy.md) | 02, 04, 15 | Producer-side deltas, live width headers and explicit reconstruction/buffering; focused mirrored-text reading. |
 | [`wang2019cavoluche`](papers/2019-wang-cavoluche.md) | 02, 15 | Prepared weight patterns and live intermediate caching; abstract and indexed excerpts only. |
 | [`pedram2022partialsumencoding`](papers/2022-pedram-partial-sum-encoding.md) | 04, 08, 15 | Mixed precision and partial-sum encoding; publisher preview only, complete methods unavailable. |

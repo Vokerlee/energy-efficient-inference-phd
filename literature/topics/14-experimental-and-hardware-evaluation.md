@@ -804,3 +804,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Low-cost SNG sharing](../papers/2020-salehi-low-cost-sng.md): Prepared LFSR permutations minimize average correlation; not full independence or a tail certificate.
 
 - [Pairwise-independent affine generators](../papers/2012-vadhan-pairwise-independence.md): Classical finite-field construction; variance and higher-order guarantees have different assumptions.
+
+- [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
