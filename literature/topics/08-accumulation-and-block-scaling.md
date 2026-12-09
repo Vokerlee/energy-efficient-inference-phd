@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [yu2026mxattention](../papers/2026-yu-mxattention.md) — Data-free analytical scale optimum and quantized-mass consistency for video attention; the defined objective differs from every tensor's empirical optimum.
+
 Additional comparator: [gupta2026scalesearch](../papers/2026-gupta-scale-search.md) — Current-block FP8 scale-code search minimizes reconstruction MSE; candidate costs and complete attention integration remain explicit.
 
 Additional comparator: [chan1983variance](../papers/1983-chan-sample-variance.md) — Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract.
