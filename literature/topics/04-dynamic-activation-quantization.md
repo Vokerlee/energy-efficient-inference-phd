@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [he2026decoattention](../papers/2026-he-deco-attention.md) — Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation.
+
 Additional comparator: [li2026vcattention](../papers/2026-li-vc-attention.md) — Online value grouping, block-mean restoration and quantized-mass normalization; permutation legality and preprocessing remain costs.
 
 Additional comparator: [tariq2016weightednoise](../papers/2016-tariq-weighted-noise-shaping.md) — Prepared receiver-weighted filter design; deterministic and statistical norms differ, with a critical PDF-sign erratum.

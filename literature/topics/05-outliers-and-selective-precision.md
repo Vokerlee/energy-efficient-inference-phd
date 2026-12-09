@@ -1,5 +1,7 @@
 # 05 — Runtime outliers and selective precision
 
+Additional comparator: [he2026decoattention](../papers/2026-he-deco-attention.md) — Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation.
+
 Additional comparator: [zhang2025sageattention2](../papers/2025-zhang-sageattention2.md) — Runtime INT4/FP8 attention, instruction-layout quantization and separate FP32 accumulation.
 
 Additional comparator: [6Bit-Diffusion](../papers/2026-su-sixbit-diffusion.md) — Calibrated previous-block-change predictor, live NVFP4/INT8 routing, outlier refresh and residual caching.
