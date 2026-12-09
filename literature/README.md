@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [FPRev](papers/2025-xie-fprev.md): numerical reconstruction of fixed accumulation trees; value-dependent and randomized orders are explicitly outside its problem definition.
+
 Reading status, source version, and review date are recorded in each paper note.
 Records awaiting full-text review are explicitly marked.
 Official technical documentation is indexed alongside papers, with its version
