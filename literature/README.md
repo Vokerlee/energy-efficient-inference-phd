@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`lin2024mixpert`](papers/2024-lin-mixpert.md) | 14 | Integer-core emulation, range fallback and accuracy/performance tuning. |
 | [`rout2026tenfour`](papers/2026-rout-ten-four.md) | 02, 14 | Shared fused arithmetic; finite validation and rounding-mode boundaries. |
 | [`papadopoulou2026fifoprecision`](papers/2026-papadopoulou-fifo-precision.md) | 04, 12, 14 | Congestion-driven FSM; isolated synthesis and co-simulation have separate scopes. |
 | [`kashikar2023exponentsharing`](papers/2023-kashikar-exponent-sharing.md) | 04, 15 | Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable. |
