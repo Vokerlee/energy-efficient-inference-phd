@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [du2026bitdecoding](../papers/2026-du-bitdecoding-fp4.md) — Prepared key/threshold parameters combine with live probability and key-scale decisions; dual query products and native FP4 costs remain explicit.
+
 Additional comparator: [gupta2026scalesearch](../papers/2026-gupta-scale-search.md) — Current-block FP8 scale-code search minimizes reconstruction MSE; candidate costs and complete attention integration remain explicit.
 
 Additional comparator: [wei2026compressionrisk](../papers/2026-wei-runtime-compression-risk.md) — Anytime cumulative-loss admission for KV writes; local served-TV laws and unresolved network propagation have distinct scopes.
