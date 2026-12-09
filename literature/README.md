@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`kapre2007optimistic`](papers/2007-kapre-optimistic-fp-accumulation.md) | 08, 14 | Exact ordered sum via speculative prefixes and iterative correction. |
 | [`bhatia2000variance`](papers/2000-bhatia-davis-variance.md) | 06, 08, 13, 14 | Known range/mean variance bound; distinguish retained moments, population weights and conservative finite arithmetic. |
 | [`machgen2026openvc`](papers/2026-machgen-open-vc-attention.md) | 04, 05, 12, 14, 15 | Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics. |
 | [`huang2026comixkv`](papers/2026-huang-comixkv.md) | 04, 12, 13, 15 | Online range-based sensitivity and byte-budgeted cache widths; observed-window bound is distinct from future-block planning. |
