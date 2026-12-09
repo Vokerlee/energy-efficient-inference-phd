@@ -495,3 +495,4 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 - Complex-layout comparator: [caday2026twom](../papers/2026-caday-modular-two-m.md) — The 2M Multiplication Algorithm for Complex Matrices; see canonical review for accessed sections and comparison limits.
 
 - Retention/order comparison refreshed2026-12-08: [zhang2025integerfpaccum](../papers/2025-zhang-integer-fp-accumulation.md), Figures30–32, explicitly includes resident accumulation and cache-access reductions. Its deferred final rounding must not be equated to an arbitrary original FP32 addition order.
+Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Explicit online-rescaling and weight-rounding premises; source declarations are distinct from an independently checked native arithmetic implementation.
