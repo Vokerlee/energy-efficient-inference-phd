@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [FIGFLEX](papers/2026-tahmasebi-figflex.md): precision-flexible FP-INT hardware and prepared weight quantization; abstract-only screening with explicit operand-role and transfer limits.
+
 - [Sign Bit Reduction](papers/2005-saneei-sign-bit-reduction.md): alternative signed encoding and a corresponding multiplier; partial primary reading, complete arithmetic inspection pending.
 
 - [Bus-Invert](papers/1995-stan-bus-invert.md): classic redundant polarity coding, bus-width effects and codec/capacitance accounting; random switching is not chip energy.
