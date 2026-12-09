@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`gupta2026scalesearch`](papers/2026-gupta-scale-search.md) | 04, 08, 15 | Current-block FP8 scale-code search minimizes reconstruction MSE; candidate costs and complete attention integration remain explicit. |
 | [`wei2026compressionrisk`](papers/2026-wei-runtime-compression-risk.md) | 04, 12, 13 | Anytime cumulative-loss admission for KV writes; local served-TV laws and unresolved network propagation have distinct scopes. |
 | [`wei2026witprobe`](papers/2026-wei-witprobe-attention-memory.md) | 12, 13, 14 | Typed update/select/read contracts and explicit metric bridges; distinguish available witnesses, certification strength and deployed evidence. |
 | [`chan1983variance`](papers/1983-chan-sample-variance.md) | 06, 08, 14 | Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract. |
