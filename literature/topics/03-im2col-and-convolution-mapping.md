@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+Live-overflow comparator: [shahar2025winogradoverflow](../papers/2025-shahar-dynamic-winograd-overflow.md) — Disclosed current overflow thresholds, shift counters and eight-bit Winograd; compensated scale is distinct from recovered low bits.
+
 Additional comparator: [parger2022deltacnn](../papers/2022-parger-deltacnn.md) — Sparse incremental inference already addresses state, masks and floating-point drift with periodic resets.
 
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Unified-input decomposition and reuse loader.

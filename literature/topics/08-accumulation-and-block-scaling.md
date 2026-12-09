@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Live-overflow comparator: [shahar2025winogradoverflow](../papers/2025-shahar-dynamic-winograd-overflow.md) — Disclosed current overflow thresholds, shift counters and eight-bit Winograd; compensated scale is distinct from recovered low bits.
+
 Additional comparator: [kadric2016accurate](../papers/2016-kadric-accurate-parallel-accumulation.md) — Correctly rounded exact sum; ordered intermediate rounding is a distinct target.
 
 Additional comparator: [zhang2025fpannetworks](../papers/2025-zhang-accumulation-network-verification.md) — Arithmetic-network verification through a conservative integer abstraction.
