@@ -798,3 +798,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
 
 - [Streaming Accuracy](../papers/2022-hsiao-streaming-accuracy.md): Balanced prefix generation and the separate requirement of stream independence.
+
+- [Stochastic versus deterministic cost](../papers/2015-manohar-stochastic-deterministic-cost.md): Matched accuracy/reliability comparison includes representation and communication.
