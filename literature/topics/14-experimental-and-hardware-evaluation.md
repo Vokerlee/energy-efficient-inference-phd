@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [chan1983variance](../papers/1983-chan-sample-variance.md) — Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract.
+
 Additional comparator: [higham2002accuracy](../papers/2002-higham-numerical-accuracy.md) — Rounding-model and arithmetic-contract foundation; reading covers publisher excerpts and the author lecture, not the full book.
 
 Additional comparator: [tariq2016weightednoise](../papers/2016-tariq-weighted-noise-shaping.md) — Prepared receiver-weighted filter design; deterministic and statistical norms differ, with a critical PDF-sign erratum.
