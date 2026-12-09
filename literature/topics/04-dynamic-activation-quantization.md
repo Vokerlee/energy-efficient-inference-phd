@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [fan2026zipserv](../papers/2026-fan-zipserv.md) — Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout.
+
 Additional comparator: [zhang2025dfloat11](../papers/2025-zhang-dfloat11.md) — Prepared Huffman exponent coding with exact BF16 reconstruction; metadata and materialization are explicit costs.
 
 Additional comparator: [yao2026stepquant](../papers/2026-yao-stepquant.md) — Calibrated lifetime-aware bit map with live scale fitting; readout precedes writeback.

@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [fan2026zipserv](../papers/2026-fan-zipserv.md) — Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout.
+
 Additional comparator: [zhang2025dfloat11](../papers/2025-zhang-dfloat11.md) — Prepared Huffman exponent coding with exact BF16 reconstruction; metadata and materialization are explicit costs.
 
 Additional comparator: [Modulo operation unit](../papers/2022-liu-modulo-operation-unit.md) — Existing shift/compare/subtract hardware; recheck widths and rates for wide inverse results.
