@@ -223,6 +223,12 @@ the declared faithful execution; an exact local operation on changed inputs
 does not supply a full faithful score. Statistical sampling and semantic replay
 are separate obligations.
 
+[Anytime prediction-powered inference](../papers/2025-kilian-anytime-prediction-powered.md)
+adds control-variate confidence sequences, but its inspected general PPI
+guarantees are asymptotic. Do not equate them with a finite-budget guarantee
+from the first reference query. The active-inference bounded-mean extension
+above is a separate, already available comparator.
+
 For real execution, state the measured system boundary, interval, warmup,
 synchronization, batching, concurrency, power settings, and repetitions.
 Integrate valid power samples over the stated interval or use appropriate

@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Anytime prediction-powered inference](papers/2025-kilian-anytime-prediction-powered.md): general PPI confidence sequences are asymptotic; first-query finite-budget validity is a distinct claim.
+
 - [Active statistical inference](papers/2024-zrnic-active-statistical-inference.md): adaptive residual sampling, explicit acquisition probabilities and an existing nonasymptotic bounded-mean extension.
 
 - [Output-constrained source coding](papers/2015-saldi-output-constrained-coding.md): asymptotic iid rate/distortion with limited common randomness; distinct from a short current-activation container.
