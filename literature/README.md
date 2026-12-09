@@ -840,3 +840,5 @@ or access date and a distinct documentation-reading status.
 - [`wang2025chunkfft`](papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.
 
 - [`amd2026fftscaling`](papers/2026-amd-fft-word-length.md): Existing hardware FFT automatic block scaling; range safety differs from adaptive width and neural quality.
+
+- [`liu2018frequencypruning`](papers/2018-liu-frequency-dynamic-pruning.md): DCT patch/kernel basis and training-time reversible spectral masks; distinguish inference-time activation decisions.
