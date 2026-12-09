@@ -832,3 +832,5 @@ or access date and a distinct documentation-reading status.
 - [`valpey2025smttensorcores`](papers/2025-valpey-smt-tensor-cores.md): bitvector arithmetic and SMT-generated distinguishing inputs; model assumptions and carry-query limits.
 - [`khattak2025gnft`](papers/2025-khattak-gnft.md): format-parametric feature tests and dependencies; primary-indexed accepted-text excerpts.
 - [`fasi2021tensorcorenumerics`](papers/2021-fasi-tensor-core-numerics.md): historical hardware arithmetic probes, interpreted alongside later refinements.
+
+- [`krupp2026fftcnn`](papers/2026-krupp-fft-cnn-fp8.md): Prepared FFT stage scaling and calibrated layer biases; current-block autonomous selection remains a separate question.
