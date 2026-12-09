@@ -744,3 +744,7 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   3–4.3: random residual checks are established; algebraic `AB` differs from a
   specified finite-arithmetic reduction, and fixed-input guarantees need a
   dependence argument before adaptive correction or estimator reuse.
+- [Murray v7](../papers/2026-murray-floating-point-robustness.md): separate
+  real/finite-reference deviation and the certifier's arithmetic; classifier
+  robustness is a different observation contract from internal code/scale
+  agreement or complete simulator-state equivalence.
