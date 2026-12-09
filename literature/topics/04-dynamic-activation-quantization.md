@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [wei2026compressionrisk](../papers/2026-wei-runtime-compression-risk.md) — Anytime cumulative-loss admission for KV writes; local served-TV laws and unresolved network propagation have distinct scopes.
+
 Additional comparator: [song2026zenattention](../papers/2026-song-zenattention.md) — Write-once FP4 records, live bias statistics and age-based eight-bit tiers for compute-heavy streaming video attention.
 
 Additional comparator: [he2026decoattention](../papers/2026-he-deco-attention.md) — Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation.

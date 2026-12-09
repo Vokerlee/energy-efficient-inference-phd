@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`wei2026compressionrisk`](papers/2026-wei-runtime-compression-risk.md) | 04, 12, 13 | Anytime cumulative-loss admission for KV writes; local served-TV laws and unresolved network propagation have distinct scopes. |
 | [`wei2026witprobe`](papers/2026-wei-witprobe-attention-memory.md) | 12, 13, 14 | Typed update/select/read contracts and explicit metric bridges; distinguish available witnesses, certification strength and deployed evidence. |
 | [`chan1983variance`](papers/1983-chan-sample-variance.md) | 06, 08, 14 | Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract. |
 | [`anonymous2026attentiongeometry`](papers/2026-anonymous-attention-output-geometry.md) | 04, 13, 14 | Secondary-only lead on joint moment and probability-ratio output bounds; primary proofs and deployed monitoring costs remain unverified. |
