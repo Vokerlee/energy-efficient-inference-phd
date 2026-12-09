@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`pan2026leapquant`](papers/2026-pan-leapquant.md) | 08, 11 | Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage. |
 | [`yao2026stepquant`](papers/2026-yao-stepquant.md) | 04, 08 | Calibrated lifetime-aware bit map with live scale fitting; readout precedes writeback. |
 | [`shahar2025winogradoverflow`](papers/2025-shahar-dynamic-winograd-overflow.md) | 03, 04, 08 | Disclosed current overflow thresholds, shift counters and eight-bit Winograd; compensated scale is distinct from recovered low bits. |
 | [`lacelle2026fmmcatalogue`](papers/2026-lacelle-fmm-catalogue.md) | 10, 14 | Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs. |
