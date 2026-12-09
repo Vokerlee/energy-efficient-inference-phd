@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Correlated Quantization](papers/2022-suresh-correlated-quantization.md): shared random permutations reduce mean-estimation error; signed combinations and physical reuse need separate treatment.
+
 - [CoSR](papers/2026-cai-cosr.md): current operator statistics coordinate rounding with fixed scalar marginals; covariance and reuse objectives differ.
 
 - [GateRQ](papers/2026-chen-gaterq.md): current gates select per-lookup residual refinement; its local importance proxy has explicit assumptions.

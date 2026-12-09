@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Correlated Quantization](../papers/2022-suresh-correlated-quantization.md) — Shared dependence is established prior; distinguish mean estimation from signed inference combinations.
+
 Additional comparator: [CoSR](../papers/2026-cai-cosr.md) — Current operator-aware rounding couplings preserve marginals; RNG, statistics and activation-reuse costs remain separate.
 
 Additional comparator: [GateRQ](../papers/2026-chen-gaterq.md) — Current gates select code depth after an initial low-bit read; dense projection execution is a different cost contract.
