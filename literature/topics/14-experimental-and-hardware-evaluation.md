@@ -764,3 +764,8 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   tolerance-aware verification. Section 3.1 excludes inter-operator propagation
   and ignores bound-arithmetic error; distinguish that model from a certificate
   preserving a specified custom arithmetic and all adaptive-controller state.
+
+- [Matrix metamorphic-relation prediction](../papers/2018-rahman-matrix-metamorphic-relations.md):
+  establishes automatic relation-label prediction; inspect its actual predicates
+  before inferring coverage of numerical equivalence or adaptive-controller
+  preservation. Table 1's permutative predicate checks output size.
