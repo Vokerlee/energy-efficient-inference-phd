@@ -726,3 +726,5 @@ or access date and a distinct documentation-reading status.
 | [`yi2025halo`](papers/2025-yi-halo-complex-systolic.md) | 02, 10, 12, 15 | Complex arithmetic/layout comparator; exact source scope and hardware limits recorded. |
 
 - [`yi2020winogradoverflow`](papers/2020-yi-winograd-overflow-transform-scaling.md): disclosed current-input overflow checks and reciprocal input/weight transform scaling, with activation quantization before Winograd.
+
+- [`ntt2024clippingwinograd`](papers/2024-ntt-clipping-aware-winograd.md): live clipping feedback adjusts subsequent quantization and Winograd use; video feedback acts on later frames.
