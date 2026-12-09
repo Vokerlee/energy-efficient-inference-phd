@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zhang2025flashmhf`](papers/2025-zhang-flashmhf.md) | 11, 14 | Architecture-changing narrow-head FFN fusion; one tile constraint is not an impossibility result for all schedules. |
 | [`qararyah2024fuseplanner`](papers/2024-qararyah-fuseplanner.md) | 03, 11, 15 | Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered. |
 | [`wu2019depthwiselocality`](papers/2019-wu-depthwise-locality.md) | 03, 11, 15 | Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations. |
 | [`meng2026normdirection`](papers/2026-meng-norm-direction.md) | 11, 13 | Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis. |

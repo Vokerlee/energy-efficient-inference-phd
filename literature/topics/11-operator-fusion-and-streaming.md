@@ -380,3 +380,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [Data Locality Optimization of Depthwise Separable Convolutions for CNN Inference Accelerators](../papers/2019-wu-depthwise-locality.md): Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations.
 
 - [Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs](../papers/2024-qararyah-fuseplanner.md): Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered.
+
+- [Flash Multi-Head Feed-Forward Network](../papers/2025-zhang-flashmhf.md): Architecture-changing narrow-head FFN fusion; one tile constraint is not an impossibility result for all schedules.
