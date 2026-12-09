@@ -225,3 +225,5 @@ comparator for bit decomposition and live refinement; learned gates differ from
 calibration-free control. Retention and hardware scheduling require pricing.
 
 - [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
+
+- [GLU activation spikes](../papers/2025-yang-glu-activation-spikes.md): calibrated module exclusions and prefix KV preparation; no automatic transfer to spatial gated FFNs.
