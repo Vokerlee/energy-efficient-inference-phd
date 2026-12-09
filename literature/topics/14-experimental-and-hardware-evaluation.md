@@ -806,3 +806,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Pairwise-independent affine generators](../papers/2012-vadhan-pairwise-independence.md): Classical finite-field construction; variance and higher-order guarantees have different assumptions.
 
 - [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
+
+- [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.

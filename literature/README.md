@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`xin2025ditserve`](papers/2025-xin-dit-serve-report.md) | 11, 12, 14 | Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading. |
 | [`kim2025mixdit`](papers/2025-kim-mixdit.md) | 2, 4, 5, 14 | Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison. |
 | [`mahmoud2018diffy`](papers/2018-mahmoud-diffy.md) | 02, 04, 15 | Producer-side deltas, live width headers and explicit reconstruction/buffering; focused mirrored-text reading. |
 | [`wang2019cavoluche`](papers/2019-wang-cavoluche.md) | 02, 15 | Prepared weight patterns and live intermediate caching; abstract and indexed excerpts only. |
