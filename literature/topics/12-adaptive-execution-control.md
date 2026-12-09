@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [anonymous2026retainedstate](../papers/2026-anonymous-retained-state-kv-certificates.md) — Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified.
+
 Additional comparator: [Transitive Array](../papers/2025-guo-transitive-array.md) — Hardware dynamic scoreboards already construct and schedule current sub-tile reuse; distinguish live construction from static prepared references.
 
 Additional comparator: [Temporal-Spatial Joint Cache](../papers/2026-du-temporal-spatial-joint-cache.md) — Abstract-screened runtime choice among computation and temporal/adjacent-block reuse; full-text and hardware details remain unverified.

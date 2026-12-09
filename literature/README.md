@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`anonymous2026retainedstate`](papers/2026-anonymous-retained-state-kv-certificates.md) | 04, 12, 13 | Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified. |
 | [`korakitis2026fastqjl`](papers/2026-korakitis-fast-qjl.md) | 04, 08, 14 | Fast Gaussian-compatible sketches; dependent rows and dimension restrictions require separate hardware-size checks. |
 | [`benbasat2026turboquanteden`](papers/2026-ben-basat-turboquant-eden-comparison.md) | 04, 13, 14 | Scale and residual-estimator comparisons supply stronger controls; reported accuracy does not establish hardware dominance. |
 | [`zandieh2025turboquant`](papers/2025-zandieh-turboquant.md) | 04, 08, 13 | Explicit QJL residual correction; unbiased inner products differ from MSE and paid fixed-array execution. |
