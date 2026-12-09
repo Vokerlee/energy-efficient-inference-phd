@@ -215,6 +215,14 @@ that comparison from a redesign with different area or throughput resources.
 
 ## Measurement and reproducibility
 
+[Active statistical inference](../papers/2024-zrnic-active-statistical-inference.md)
+already combines cheap predictions, adaptively purchased labels and explicit
+residual correction. Appendix C includes nonasymptotic time-uniform bounded-mean
+inference. For a simulator comparison, the purchased label must actually match
+the declared faithful execution; an exact local operation on changed inputs
+does not supply a full faithful score. Statistical sampling and semantic replay
+are separate obligations.
+
 For real execution, state the measured system boundary, interval, warmup,
 synchronization, batching, concurrency, power settings, and repetitions.
 Integrate valid power samples over the stated interval or use appropriate
