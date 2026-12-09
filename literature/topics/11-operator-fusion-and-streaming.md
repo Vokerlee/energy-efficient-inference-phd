@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [Mamba-2 / SSD](../papers/2024-dao-mamba2-ssd.md) — Parallel parameter projections and chunked execution have distinct scheduling and normalization dependencies.
+
 Additional comparator: [ren2026converttwice](../papers/2026-ren-persistent-ozaki-chains.md) — Persistent residue chains with prepared drop planning; base extension restores range, not lost precision.
 
 Additional comparator: [pan2026leapquant](../papers/2026-pan-leapquant.md) — Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage.

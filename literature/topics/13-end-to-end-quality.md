@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Mamba-2 / SSD](../papers/2024-dao-mamba2-ssd.md) — Selective coefficients, skip content and gated RMSNorm all belong to the error path.
+
 Additional comparator: [zhang2023qebverif](../papers/2023-zhang-qebverif.md) — Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic.
 
 Additional comparator: [paulsen2020neurodiff](../papers/2020-paulsen-neurodiff.md) — Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification.
