@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`vadhan2012pseudorandomness`](papers/2012-vadhan-pairwise-independence.md) | 13, 14 | Classical finite-field construction; variance and higher-order guarantees have different assumptions. |
 | [`salehi2020lowcostsng`](papers/2020-salehi-low-cost-sng.md) | 2, 14 | Prepared LFSR permutations minimize average correlation; not full independence or a tail certificate. |
 | [`manohar2015stochasticcost`](papers/2015-manohar-stochastic-deterministic-cost.md) | 1, 2, 14, 15 | Matched accuracy/reliability comparison includes representation and communication. |
 | [`hsiao2022streamingaccuracy`](papers/2022-hsiao-streaming-accuracy.md) | 2, 12, 14 | Balanced prefix generation and the separate requirement of stream independence. |
