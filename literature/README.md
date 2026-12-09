@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Output-constrained source coding](papers/2015-saldi-output-constrained-coding.md): asymptotic iid rate/distortion with limited common randomness; distinct from a short current-activation container.
+
 - [Maximal couplings](papers/2020-jacob-maximal-couplings.md): prescribed marginal laws, optimal vector agreement and explicit sampling-cost limits.
 
 - [Correlated Quantization](papers/2022-suresh-correlated-quantization.md): shared random permutations reduce mean-estimation error; signed combinations and physical reuse need separate treatment.

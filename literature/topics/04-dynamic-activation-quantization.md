@@ -123,6 +123,13 @@ pending full-text records; shared diffusion and energy sources are reused.
 
 ## Distinctions that define the research question
 
+[Output-constrained source coding](../papers/2015-saldi-output-constrained-coding.md)
+already connects prescribed reconstruction distributions, expected distortion
+and limited common randomness. Its asymptotic iid setting does not itself
+specify a finite controller or short matrix-argument container; those differences
+need a concrete mechanism and cost comparison, rather than a novelty claim
+based on a different application.
+
 Runtime quantization has several separate meanings:
 
 1. executing a fixed conversion rule on current activations;
