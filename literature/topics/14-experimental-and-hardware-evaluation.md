@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [korakitis2026fastqjl](../papers/2026-korakitis-fast-qjl.md) — Fast Gaussian-compatible sketches; dependent rows and dimension restrictions require separate hardware-size checks.
+
 Additional comparator: [benbasat2026turboquanteden](../papers/2026-ben-basat-turboquant-eden-comparison.md) — Scale and residual-estimator comparisons supply stronger controls; reported accuracy does not establish hardware dominance.
 
 Additional comparator: [vargaftik2022eden](../papers/2022-vargaftik-eden.md) — Established live rescaling and rotated quantization; sender independence and exact-scale assumptions limit transfer.
