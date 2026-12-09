@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [jiang2026scalestatefeedback](../papers/2026-jiang-scale-state-feedback.md) — State/scale feedback, exposure controls and functional loss; persistent scales use calibration.
+
 Additional comparator: [li2026preservingupdates](../papers/2026-li-preserving-recurrent-updates.md) — Low-rank update bypass and directional rounding; refitting can shift old state values.
 
 Additional comparator: [pollock2016exactstrong](../papers/2016-pollock-exact-strong-diffusion.md) — Retrospective random decisions from refining bounds; finite expected work needs more than convergence.

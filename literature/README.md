@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`jiang2026scalestatefeedback`](papers/2026-jiang-scale-state-feedback.md) | 06, 13 | State/scale feedback, exposure controls and functional loss; persistent scales use calibration. |
 | [`li2026preservingupdates`](papers/2026-li-preserving-recurrent-updates.md) | 08, 13 | Low-rank update bypass and directional rounding; refitting can shift old state values. |
 | [`pan2026leapquant`](papers/2026-pan-leapquant.md) | 08, 11 | Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage. |
 | [`yao2026stepquant`](papers/2026-yao-stepquant.md) | 04, 08 | Calibrated lifetime-aware bit map with live scale fitting; readout precedes writeback. |
