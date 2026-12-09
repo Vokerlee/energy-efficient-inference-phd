@@ -20,3 +20,13 @@ width and exact rounding rules matter. An INT8 continuation carrier is a
 narrower fixed-query contract, not arbitrary source recovery or a replacement
 for their general results. Library/simulation speedups do not imply target-chip
 speed or reduced source-memory traffic.
+
+## Focus refresh — 2026-12-09
+
+Sections5.1 and6.1–6.2 already justify eliminating a rounding when the inferred
+result set fits its target format. A finite-source subtotal lattice and a
+predicate-restricted precision bound use that established principle. Their
+generic correctness is not a new inference-engine contribution. A separate
+question is which candidate arithmetic models remain observationally equivalent
+on a specified input predicate; that requires an explicit model family and
+distinguishing observations, rather than an unrestricted novelty claim.
