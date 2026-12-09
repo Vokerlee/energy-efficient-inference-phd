@@ -1,5 +1,9 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+- [FIGFLEX](../papers/2026-tahmasebi-figflex.md): reported mixed FP-INT
+  precision-flexible hardware; abstract-only comparator, complete mapping and
+  live activation-selection rules remain unreviewed.
+
 Additional comparator: [Li et al.](../papers/2025-li-unified-input-winograd.md) — Reconfigurable Winograd array.
 
 Additional comparator: [Cavoluche](../papers/2019-wang-cavoluche.md) — Publisher-abstract screen of weight-pattern preparation, live activation preprocessing and intermediate-product cache banks; detailed lifetime costs remain unverified.
