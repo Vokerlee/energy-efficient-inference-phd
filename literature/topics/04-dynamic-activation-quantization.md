@@ -901,3 +901,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [vLLM dynamic norm/quant source](../papers/2026-vllm-dynamic-norm-quant-source.md): Explicit RMS, live-scale and final-conversion loops, with intermediate-cast contracts.
 
 - [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.
+
+- [Ecco](../papers/2025-cheng-ecco.md): live activation codec and fixed-block metadata; prepared entropy patterns belong to its separate weight/KV path.
