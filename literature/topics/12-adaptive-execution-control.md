@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [debortoli2025speculativediffusion](../papers/2025-de-bortoli-speculative-diffusion.md) — Exact-law Gaussian reflection with batched target verification; latency accounting differs from compute-bound energy.
+
 Additional comparator: [zhou2026stepbystep](../papers/2026-zhou-step-by-step-bitwidth-search.md) — Timestep/layer bitwidth search; live-information contract remains unreviewed.
 
 Additional comparator: [machgen2026openvc](../papers/2026-machgen-open-vc-attention.md) — Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics.
