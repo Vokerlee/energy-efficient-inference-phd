@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Resource-policy comparator: [zhang2020combinatorialrental](../papers/2020-zhang-combinatorial-ski-rental.md) — Existing combinatorial rent-or-buy; check rental submodularity, upgrading and irreversible-state assumptions before transferring guarantees.
+
 Additional comparator: [pollock2016exactstrong](../papers/2016-pollock-exact-strong-diffusion.md) — Retrospective random decisions from refining bounds; finite expected work needs more than convergence.
 
 Additional comparator: [debortoli2025speculativediffusion](../papers/2025-de-bortoli-speculative-diffusion.md) — Exact-law Gaussian reflection with batched target verification; latency accounting differs from compute-bound energy.
