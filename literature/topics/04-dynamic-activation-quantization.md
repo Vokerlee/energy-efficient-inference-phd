@@ -920,3 +920,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.
 
 - [Ecco](../papers/2025-cheng-ecco.md): live activation codec and fixed-block metadata; prepared entropy patterns belong to its separate weight/KV path.
+
+- [Energy-Efficient Visual Inspection with FFT-Based CNNs and Adaptive Floating-Point Quantization](../papers/2026-krupp-fft-cnn-fp8.md): Prepared FFT stage scaling and calibrated layer biases; current-block autonomous selection remains a separate question.
