@@ -790,3 +790,4 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   records the specific early-normalization/final-addend question in §4.1.2,
   footnote 3; broad arithmetic-model coverage does not answer every such case.
 - [Ten-Four](../papers/2026-rout-ten-four.md): distinguish finite agreement from universal equivalence.
+- [MixPert](../papers/2024-lin-mixpert.md): adaptive integer-core emulation is existing work.
