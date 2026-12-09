@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [ren2026converttwice](../papers/2026-ren-persistent-ozaki-chains.md) — Persistent residue chains with prepared drop planning; base extension restores range, not lost precision.
+
 Additional comparator: [pan2026leapquant](../papers/2026-pan-leapquant.md) — Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage.
 
 Additional comparator: [ViM-Q](../papers/2026-lyu-vim-q.md) — Tiled quantizer/LUT/postprocessing pipeline; finite buffering and rate matching need separate accounting.

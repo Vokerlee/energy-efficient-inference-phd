@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Additional comparator: [ren2026converttwice](../papers/2026-ren-persistent-ozaki-chains.md) — Persistent residue chains with prepared drop planning; base extension restores range, not lost precision.
+
 Additional comparator: [arora2025tensorright](../papers/2025-arora-tensorright.md) — Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries.
 
 Synthesis comparator: [lacelle2026fmmcatalogue](../papers/2026-lacelle-fmm-catalogue.md) — Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs.
