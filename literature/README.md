@@ -728,3 +728,5 @@ or access date and a distinct documentation-reading status.
 - [`yi2020winogradoverflow`](papers/2020-yi-winograd-overflow-transform-scaling.md): disclosed current-input overflow checks and reciprocal input/weight transform scaling, with activation quantization before Winograd.
 
 - [`ntt2024clippingwinograd`](papers/2024-ntt-clipping-aware-winograd.md): live clipping feedback adjusts subsequent quantization and Winograd use; video feedback acts on later frames.
+
+- [`ji2017gaussianfreivalds`](papers/2017-ji-gaussian-freivalds.md): projected algebraic-product verification, with a separate floating-point threshold analysis and finite-reference comparison boundary.
