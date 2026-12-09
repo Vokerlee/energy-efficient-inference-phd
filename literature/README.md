@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`higham2002accuracy`](papers/2002-higham-numerical-accuracy.md) | 08, 13, 14 | Rounding-model and arithmetic-contract foundation; reading covers publisher excerpts and the author lecture, not the full book. |
 | [`tariq2016weightednoise`](papers/2016-tariq-weighted-noise-shaping.md) | 04, 08, 14 | Prepared receiver-weighted filter design; deterministic and statistical norms differ, with a critical PDF-sign erratum. |
 | [`keung2026errorfeedback`](papers/2026-keung-error-feedback-design.md) | 04, 08, 13 | Metric-aware causal feedback and joint rotation; fixed-statistics optimum differs from finite-grid runtime guarantees. |
 | [`xia2025sdqllm`](papers/2025-xia-sdq-llm.md) | 04, 08, 15 | Prepared oversampled weights require live activation expansion; recurrence and physical costs need separate checks. |
