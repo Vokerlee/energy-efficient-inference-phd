@@ -583,3 +583,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   primary v7 distinguishes real sensitivity, finite-execution deviation and
   certifier rounding. Its activation and arithmetic assumptions must accompany
   any transfer to adaptive inference or numerical simulation.
+
+- [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
