@@ -846,3 +846,5 @@ or access date and a distinct documentation-reading status.
 - [`dziedzic2019bandlimited`](papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
 
 - [`ibrahim2026adaptiveoperators`](papers/2026-ibrahim-adaptive-neural-operators.md): Calibrated mode/width decisions with paid reference and static controls; no general adaptive runtime advantage.
+
+- [`chen2025freqmoe`](papers/2025-chen-freqmoe.md): Trained live top-K spectral experts with shared base/low-rank changes; differs from transparent fixed-network control.
