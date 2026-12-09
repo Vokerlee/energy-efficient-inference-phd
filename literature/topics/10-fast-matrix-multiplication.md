@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Synthesis comparator: [lacelle2026fmmcatalogue](../papers/2026-lacelle-fmm-catalogue.md) — Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs.
+
 Synthesis comparator: [holtz2025alternativebases](../papers/2025-holtz-alternative-bases.md) — Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison.
 
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — Prepared floating kernels and cache/register blocking are established controls.
