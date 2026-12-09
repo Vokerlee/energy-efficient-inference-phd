@@ -467,3 +467,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [DWM](../papers/2020-huang-dwm.md): small-kernel and stride decomposition; finite quantized product refinement requires a separate contract.
 
 - [FlashFFTConv: Efficient Convolutions for Long Sequences with Tensor Cores](../papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.
+
+- [Band-limited Training and Inference for Convolutional Neural Networks](../papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
