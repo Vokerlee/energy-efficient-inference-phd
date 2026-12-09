@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [paulsen2020neurodiff](../papers/2020-paulsen-neurodiff.md) — Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification.
+
 Additional comparator: [paulsen2020reludiff](../papers/2020-paulsen-reludiff.md) — Direct difference propagation with outward rounding; compare the actual reference and observation contract.
 
 Additional comparator: [arora2025tensorright](../papers/2025-arora-tensorright.md) — Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries.

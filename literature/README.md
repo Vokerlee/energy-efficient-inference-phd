@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`paulsen2020neurodiff`](papers/2020-paulsen-neurodiff.md) | 13, 14 | Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification. |
 | [`paulsen2020reludiff`](papers/2020-paulsen-reludiff.md) | 13, 14 | Direct difference propagation with outward rounding; compare the actual reference and observation contract. |
 | [`liu2022modulounit`](papers/2022-liu-modulo-operation-unit.md) | 03, 08, 15 | Existing staged hardware modulo; signed input range and logical stages do not establish another implementation's rate. |
 | [`ren2026converttwice`](papers/2026-ren-persistent-ozaki-chains.md) | 08, 10, 11 | Persistent residue chains with prepared drop planning; base extension restores range, not lost precision. |

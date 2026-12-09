@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [paulsen2020neurodiff](../papers/2020-paulsen-neurodiff.md) — Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification.
+
 Additional comparator: [paulsen2020reludiff](../papers/2020-paulsen-reludiff.md) — Direct difference propagation with outward rounding; compare the actual reference and observation contract.
 
 Additional comparator: [jiang2026scalestatefeedback](../papers/2026-jiang-scale-state-feedback.md) — State/scale feedback, exposure controls and functional loss; persistent scales use calibration.
