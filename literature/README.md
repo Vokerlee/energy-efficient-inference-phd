@@ -854,3 +854,5 @@ or access date and a distinct documentation-reading status.
 - [`ding2026coquant`](papers/2026-ding-coquant.md): Calibrated weighted-PCA subspaces optimize an approximate expected-error surrogate.
 
 - [`matos2024ceg4n`](papers/2024-matos-ceg4n.md): Counterexamples refine prepared layer-weight bit assignments under a specified equivalence relation.
+
+- [`wu2026namsi`](papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
