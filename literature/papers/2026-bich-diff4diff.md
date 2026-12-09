@@ -20,3 +20,14 @@ Its local noise model does not guarantee end-to-end gain. GPU overhead does not
 establish systolic-array ports, synchronization, buffer cost or target energy.
 A new online policy must improve a concrete limitation rather than reintroduce
 this fixed mean–difference transform as a novel idea.
+
+## Focused refresh — 2026-12-09
+
+Appendix A.3 explicitly models correlated branch-rounding errors; its
+same-grid Gaussian correction is analytical, not a runtime rounding policy.
+Appendix A.4 separately includes the similarity of downstream branch Jacobians.
+Local guided-projection improvement therefore does not automatically survive
+the remaining nonlinear denoiser. Full-vector code agreement is another
+objective: scalar covariance, activation error, physical reuse and task quality
+must be compared separately. Neither correlation nor mean–delta coding is an
+unresearched principle.
