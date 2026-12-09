@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`tariq2016weightednoise`](papers/2016-tariq-weighted-noise-shaping.md) | 04, 08, 14 | Prepared receiver-weighted filter design; deterministic and statistical norms differ, with a critical PDF-sign erratum. |
 | [`keung2026errorfeedback`](papers/2026-keung-error-feedback-design.md) | 04, 08, 13 | Metric-aware causal feedback and joint rotation; fixed-statistics optimum differs from finite-grid runtime guarantees. |
 | [`xia2025sdqllm`](papers/2025-xia-sdq-llm.md) | 04, 08, 15 | Prepared oversampled weights require live activation expansion; recurrence and physical costs need separate checks. |
 | [`anonymous2026retainedstate`](papers/2026-anonymous-retained-state-kv-certificates.md) | 04, 12, 13 | Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified. |

@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [tariq2016weightednoise](../papers/2016-tariq-weighted-noise-shaping.md) — Prepared receiver-weighted filter design; deterministic and statistical norms differ, with a critical PDF-sign erratum.
+
 Additional comparator: [keung2026errorfeedback](../papers/2026-keung-error-feedback-design.md) — Metric-aware causal feedback and joint rotation; fixed-statistics optimum differs from finite-grid runtime guarantees.
 
 Additional comparator: [xia2025sdqllm](../papers/2025-xia-sdq-llm.md) — Prepared oversampled weights require live activation expansion; recurrence and physical costs need separate checks.
