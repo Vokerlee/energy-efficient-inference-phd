@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [GLU activation spikes](papers/2025-yang-glu-activation-spikes.md): calibrated module exclusions and prefix preparation; existing GLU quantization difficulty is distinct from autonomous hardware control.
+
 - [Ecco](papers/2025-cheng-ecco.md): runtime activation cache quantization and embedded metadata, distinct from its prepared weight/KV entropy patterns.
 
 - [FIGFLEX](papers/2026-tahmasebi-figflex.md): precision-flexible FP-INT hardware and prepared weight quantization; abstract-only screening with explicit operand-role and transfer limits.
