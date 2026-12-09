@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [zandieh2025turboquant](../papers/2025-zandieh-turboquant.md) — Explicit QJL residual correction; unbiased inner products differ from MSE and paid fixed-array execution.
+
 Additional comparator: [zandieh2024qjl](../papers/2024-zandieh-qjl.md) — Asymmetric Gaussian sign sketches; distinguish iid theory, practical orthogonalization and finite hardware formats.
 
 Additional comparator: [gao2026vabft](../papers/2026-gao-v-abft.md) — Adaptive checksum thresholds with calibration and statistical assumptions; distinguish variance bounds from certificates.

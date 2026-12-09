@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zandieh2025turboquant`](papers/2025-zandieh-turboquant.md) | 04, 08, 13 | Explicit QJL residual correction; unbiased inner products differ from MSE and paid fixed-array execution. |
 | [`vargaftik2022eden`](papers/2022-vargaftik-eden.md) | 04, 13, 14 | Established live rescaling and rotated quantization; sender independence and exact-scale assumptions limit transfer. |
 | [`zandieh2024qjl`](papers/2024-zandieh-qjl.md) | 04, 08, 13 | Asymmetric Gaussian sign sketches; distinguish iid theory, practical orthogonalization and finite hardware formats. |
 | [`cohen2015multiobjective`](papers/2015-cohen-multiobjective-sampling.md) | 07, 13, 14 | Known coordinated max-envelope sampling and ForEach/ForAll distinctions; sample size is not physical tile cost. |
