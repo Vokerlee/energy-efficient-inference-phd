@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [anonymous2026retainedstate](../papers/2026-anonymous-retained-state-kv-certificates.md) — Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified.
+
 Additional comparator: [benbasat2026turboquanteden](../papers/2026-ben-basat-turboquant-eden-comparison.md) — Scale and residual-estimator comparisons supply stronger controls; reported accuracy does not establish hardware dominance.
 
 Additional comparator: [zandieh2025turboquant](../papers/2025-zandieh-turboquant.md) — Explicit QJL residual correction; unbiased inner products differ from MSE and paid fixed-array execution.
