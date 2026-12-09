@@ -1,5 +1,7 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+Additional comparator: [sakellariou2026rnsisa](../papers/2026-sakellariou-representation-adaptive-isa.md) — Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit.
+
 - [FIGFLEX](../papers/2026-tahmasebi-figflex.md): reported mixed FP-INT
   precision-flexible hardware; abstract-only comparator, complete mapping and
   live activation-selection rules remain unreviewed.
