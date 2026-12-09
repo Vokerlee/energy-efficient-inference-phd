@@ -366,3 +366,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.
 
 - [vLLM-Omni diffusion batching](../papers/2026-vllm-omni-diffusion-batching.md): Pinned execution/admission documentation; batch compatibility and persistent request state are existing mechanisms.
+
+- [SGLang H3 AdaLN cache](../papers/2026-sglang-h3-adaln-plan-cache.md): Pinned schedule-plan preparation reuses a weight pass while preserving per-plan GEMM shape; bounded cache and invalidation are explicit.
