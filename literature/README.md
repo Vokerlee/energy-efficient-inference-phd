@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Dissecting Tensor Cores](papers/2022-sun-dissecting-tensor-cores.md): sparse/dense performance counterparts and numerical probes; performance correspondence is not bitwise equivalence.
+
 - [Pro-Active Inference](papers/2026-wu-pro-active-inference.md): finite-pool, without-replacement residual correction with online predictions; finite unbiasedness and asymptotic confidence coverage differ.
 
 - [Prediction-powered active testing](papers/2026-ashouritaklimi-prediction-powered-active-testing.md): finite-pool residualized risk estimation; fixed-coefficient unbiasedness and asymptotic confidence coverage differ.

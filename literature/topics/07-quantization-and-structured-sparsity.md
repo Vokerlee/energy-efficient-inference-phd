@@ -1,5 +1,7 @@
 # 07 — Joint activation quantization and structured sparsity
 
+Additional comparator: [Dissecting Tensor Cores](../papers/2022-sun-dissecting-tensor-cores.md) — Sparse/dense performance counterparts and numerical probes; zero removal still needs a finite-arithmetic contract.
+
 Additional comparator: [cohen2015multiobjective](../papers/2015-cohen-multiobjective-sampling.md) — Known coordinated max-envelope sampling and ForEach/ForAll distinctions; sample size is not physical tile cost.
 
 Additional comparator: [li2026certifiedsparse](../papers/2026-li-certified-sparse-attention.md) — Certified nested sampling already shares GQA scans; retained originals, scan floor and physical packing remain costs.
