@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Taming Bitwise](papers/2026-yang-taming-bitwise.md): dispatch-profile reconstruction and assembly-level equivalence classes for GPU kernel tuning; system composition and lower machine-code correspondence remain separate.
+
 - [FPRev](papers/2025-xie-fprev.md): numerical reconstruction of fixed accumulation trees; value-dependent and randomized orders are explicitly outside its problem definition.
 
 Reading status, source version, and review date are recorded in each paper note.
