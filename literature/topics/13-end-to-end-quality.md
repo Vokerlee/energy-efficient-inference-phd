@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [debortoli2025speculativediffusion](../papers/2025-de-bortoli-speculative-diffusion.md) — Exact-law Gaussian reflection with batched target verification; latency accounting differs from compute-bound energy.
+
 Additional comparator: [zhou2026stepbystep](../papers/2026-zhou-step-by-step-bitwidth-search.md) — Timestep/layer bitwidth search; live-information contract remains unreviewed.
 
 Additional comparator: [nistdlmfinterpolation](../papers/nist-dlmf-lagrange-interpolation.md) — Classical interpolation weights and conditional derivative remainder.
