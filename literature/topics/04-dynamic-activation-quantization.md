@@ -899,3 +899,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Ascend AdaLayerNormQuant](../papers/2026-ascend-adalayernorm-quant.md): Existing live row-range fusion; API phases do not specify data passes.
 
 - [vLLM dynamic norm/quant source](../papers/2026-vllm-dynamic-norm-quant-source.md): Explicit RMS, live-scale and final-conversion loops, with intermediate-cast contracts.
+
+- [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.

@@ -587,3 +587,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
 
 - [Pairwise-independent affine generators](../papers/2012-vadhan-pairwise-independence.md): Classical finite-field construction; variance and higher-order guarantees have different assumptions.
+
+- [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.

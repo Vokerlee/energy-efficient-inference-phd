@@ -372,3 +372,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [Ascend AdaLayerNormQuant](../papers/2026-ascend-adalayernorm-quant.md): AdaLN and dynamic quantization are already fused; internal retention is not exposed by the API.
 
 - [vLLM dynamic norm/quant source](../papers/2026-vllm-dynamic-norm-quant-source.md): Fused replay comparator; retaining ready values in registers remains another valid baseline.
+
+- [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.
