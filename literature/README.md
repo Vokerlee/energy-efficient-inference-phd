@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`meng2026normdirection`](papers/2026-meng-norm-direction.md) | 11, 13 | Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis. |
 | [`scherer2024waveformer`](papers/2024-scherer-waveformer.md) | 04, 11, 13 | Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract. |
 | [`borntraeger2026arithmeticpacking`](papers/2026-borntraeger-arithmetic-packing.md) | 02, 03, 15 | Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint. |
 | [`vllm2026dynamicnormquant`](papers/2026-vllm-dynamic-norm-quant-source.md) | 04, 11, 14, 15 | Pinned dynamic RMS/scale/encoding source loops; logical replay is not a physical DRAM count. |
