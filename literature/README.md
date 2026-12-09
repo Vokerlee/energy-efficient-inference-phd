@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`han2026efqsoftmax`](papers/2026-han-efq-softmax.md) | 04, 11, 13 | Direct score-to-E2M1 generation with live block scales, prepared affine thresholds and denominator-consistent normalization. |
 | [`song2026zenattention`](papers/2026-song-zenattention.md) | 04, 13, 15 | Write-once FP4 records, live bias statistics and age-based eight-bit tiers for compute-heavy streaming video attention. |
 | [`he2026decoattention`](papers/2026-he-deco-attention.md) | 04, 05, 09 | Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation. |
 | [`li2026vcattention`](papers/2026-li-vc-attention.md) | 04, 13, 15 | Online value grouping, block-mean restoration and quantized-mass normalization; permutation legality and preprocessing remain costs. |
