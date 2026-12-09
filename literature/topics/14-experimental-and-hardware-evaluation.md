@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [ling2005dynamicbits](../papers/2005-ling-dynamic-bit-assignment.md) — Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality.
+
 Synthesis comparator: [lacelle2026fmmcatalogue](../papers/2026-lacelle-fmm-catalogue.md) — Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs.
 
 Synthesis comparator: [holtz2025alternativebases](../papers/2025-holtz-alternative-bases.md) — Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison.

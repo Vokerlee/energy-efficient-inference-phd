@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [ling2005dynamicbits](../papers/2005-ling-dynamic-bit-assignment.md) — Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality.
+
 Resource-policy comparator: [li2025combinatorialrental](../papers/2025-li-combinatorial-ski-rental.md) — SOAC purchase paths and prediction-augmented control; inspected assumptions use known additive rentals/submodular purchase costs and an unknown horizon.
 
 Resource-policy comparator: [zhang2020combinatorialrental](../papers/2020-zhang-combinatorial-ski-rental.md) — Existing combinatorial rent-or-buy; check rental submodularity, upgrading and irreversible-state assumptions before transferring guarantees.
