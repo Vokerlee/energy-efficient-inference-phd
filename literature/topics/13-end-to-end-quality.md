@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [li2026vcattention](../papers/2026-li-vc-attention.md) — Online value grouping, block-mean restoration and quantized-mass normalization; permutation legality and preprocessing remain costs.
+
 Additional comparator: [higham2002accuracy](../papers/2002-higham-numerical-accuracy.md) — Rounding-model and arithmetic-contract foundation; reading covers publisher excerpts and the author lecture, not the full book.
 
 Additional comparator: [keung2026errorfeedback](../papers/2026-keung-error-feedback-design.md) — Metric-aware causal feedback and joint rotation; fixed-statistics optimum differs from finite-grid runtime guarantees.
