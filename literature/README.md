@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Prediction-powered active testing](papers/2026-ashouritaklimi-prediction-powered-active-testing.md): finite-pool residualized risk estimation; fixed-coefficient unbiasedness and asymptotic confidence coverage differ.
+
 - [Anytime prediction-powered inference](papers/2025-kilian-anytime-prediction-powered.md): general PPI confidence sequences are asymptotic; first-query finite-budget validity is a distinct claim.
 
 - [Active statistical inference](papers/2024-zrnic-active-statistical-inference.md): adaptive residual sampling, explicit acquisition probabilities and an existing nonasymptotic bounded-mean extension.

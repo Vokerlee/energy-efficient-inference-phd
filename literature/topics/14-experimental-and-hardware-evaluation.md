@@ -215,6 +215,11 @@ that comparison from a redesign with different area or throughput resources.
 
 ## Measurement and reproducibility
 
+[Prediction-powered active testing](../papers/2026-ashouritaklimi-prediction-powered-active-testing.md)
+already treats finite-pool residualized risk estimation with adaptive acquisition.
+Its fixed-coefficient unbiasedness does not establish finite-budget coverage;
+neither statistical property establishes a legal simulator reference action.
+
 [Active statistical inference](../papers/2024-zrnic-active-statistical-inference.md)
 already combines cheap predictions, adaptively purchased labels and explicit
 residual correction. Appendix C includes nonasymptotic time-uniform bounded-mean
