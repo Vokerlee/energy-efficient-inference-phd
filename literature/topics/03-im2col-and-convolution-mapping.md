@@ -451,3 +451,5 @@ Separate layout-induced conflict changes from numeric-format effects.
   this baseline when pricing different convolution paths: fully expanded weights
   need not all be fetched from backing memory. Independently quantized weight
   codes, intermediate widths and current activation scales need separate checks.
+
+- [WO2020135093A1](../papers/2020-yi-winograd-overflow-transform-scaling.md): primary Figure 2 checks current transformed-input overflow and jointly rescales input/weight transforms; finite exactness and prepared-weight costs remain distinct.
