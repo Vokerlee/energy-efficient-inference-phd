@@ -569,3 +569,7 @@ Reviewed **2026-12-08**. [Function-space sensitivity](../papers/2026-dhiman-func
 Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Offline attention-output calibration and downstream quality checks differ from per-execution error guarantees; vector-stage timing is a separate measurement.
 Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Conditional normalized-output contracts do not automatically cover signed feedback or arbitrary probability-code generation.
 Additional comparator: [Information Limits and Output Geometry](../papers/2026-anonymous-attention-output-geometry.md) — Reported attainable joint moment envelopes and calibrated local tolerances; primary proof assumptions remain unread.
+- [Floating-point-sound robustness](../papers/2026-murray-floating-point-robustness.md):
+  primary v7 distinguishes real sensitivity, finite-execution deviation and
+  certifier rounding. Its activation and arithmetic assumptions must accompany
+  any transfer to adaptive inference or numerical simulation.

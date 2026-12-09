@@ -730,3 +730,5 @@ or access date and a distinct documentation-reading status.
 - [`ntt2024clippingwinograd`](papers/2024-ntt-clipping-aware-winograd.md): live clipping feedback adjusts subsequent quantization and Winograd use; video feedback acts on later frames.
 
 - [`ji2017gaussianfreivalds`](papers/2017-ji-gaussian-freivalds.md): projected algebraic-product verification, with a separate floating-point threshold analysis and finite-reference comparison boundary.
+
+- [`murray2026fprobustness`](papers/2026-murray-floating-point-robustness.md): compositional finite-execution deviation and overflow certificates; explicit activation, rounding and pre-deployment assumptions.
