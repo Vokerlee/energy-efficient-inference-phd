@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [xie2026mmasimv3](../papers/2026-xie-mma-sim-v3.md) — GPU-accelerated exact simulation exists; instruction arithmetic contracts differ.
+
 Additional comparator: [khodaiemehr2026zivsumcheck](../papers/2026-khodaiemehr-ziv-sumcheck.md) — Once-rounded reference; generic guards leave native-order certification open.
 
 Additional comparator: [kapre2007optimistic](../papers/2007-kapre-optimistic-fp-accumulation.md) — Exact ordered sum via speculative prefixes and iterative correction.
