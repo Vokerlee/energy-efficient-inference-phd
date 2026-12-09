@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [li2026preservingupdates](../papers/2026-li-preserving-recurrent-updates.md) — Low-rank update bypass and directional rounding; refitting can shift old state values.
+
 Additional comparator: [pan2026leapquant](../papers/2026-pan-leapquant.md) — Calibration-free boundary quantization, buffered updates and compensator tokens; charge window storage.
 
 Additional comparator: [yao2026stepquant](../papers/2026-yao-stepquant.md) — Calibrated lifetime-aware bit map with live scale fitting; readout precedes writeback.
