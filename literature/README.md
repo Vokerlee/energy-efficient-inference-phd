@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`fan2026zipserv`](papers/2026-fan-zipserv.md) | 04, 15 | Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout. |
 | [`zhang2025dfloat11`](papers/2025-zhang-dfloat11.md) | 04, 15 | Prepared Huffman exponent coding with exact BF16 reconstruction; metadata and materialization are explicit costs. |
 | [`zhang2023qebverif`](papers/2023-zhang-qebverif.md) | 13, 14 | Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic. |
 | [`paulsen2020neurodiff`](papers/2020-paulsen-neurodiff.md) | 13, 14 | Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification. |
