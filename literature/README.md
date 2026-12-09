@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`song2026zenattention`](papers/2026-song-zenattention.md) | 04, 13, 15 | Write-once FP4 records, live bias statistics and age-based eight-bit tiers for compute-heavy streaming video attention. |
 | [`he2026decoattention`](papers/2026-he-deco-attention.md) | 04, 05, 09 | Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation. |
 | [`li2026vcattention`](papers/2026-li-vc-attention.md) | 04, 13, 15 | Online value grouping, block-mean restoration and quantized-mass normalization; permutation legality and preprocessing remain costs. |
 | [`higham2002accuracy`](papers/2002-higham-numerical-accuracy.md) | 08, 13, 14 | Rounding-model and arithmetic-contract foundation; reading covers publisher excerpts and the author lecture, not the full book. |
