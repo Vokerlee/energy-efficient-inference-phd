@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [sakellariou2026rnsisa](../papers/2026-sakellariou-representation-adaptive-isa.md) — Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit.
+
 Additional comparator: [jain2026act](../papers/2026-jain-act-isa-backends.md) — ISA-derived backend generation with conditional rewrites and separate cost-model selection.
 
 Additional comparator: [ling2005dynamicbits](../papers/2005-ling-dynamic-bit-assignment.md) — Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality.

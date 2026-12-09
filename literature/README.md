@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`sakellariou2026rnsisa`](papers/2026-sakellariou-representation-adaptive-isa.md) | 02, 12, 15 | Prepared layer precision maps to gated residue subsets; ISA and auxiliary-unit costs are explicit. |
 | [`jain2026act`](papers/2026-jain-act-isa-backends.md) | 12, 15 | ISA-derived backend generation with conditional rewrites and separate cost-model selection. |
 | [`arora2025tensorright`](papers/2025-arora-tensorright.md) | 10, 14 | Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries. |
 | [`ling2005dynamicbits`](papers/2005-ling-dynamic-bit-assignment.md) | 12, 14 | Classical propagated-uncertainty bit allocation under a fixed rate; assumptions bound optimality. |
