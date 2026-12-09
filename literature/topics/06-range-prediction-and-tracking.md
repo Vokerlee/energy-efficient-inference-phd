@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+Additional comparator: [nistdlmfinterpolation](../papers/nist-dlmf-lagrange-interpolation.md) — Classical interpolation weights and conditional derivative remainder.
+
 Additional comparator: [bhatia2000variance](../papers/2000-bhatia-davis-variance.md) — Known range/mean variance bound; distinguish retained moments, population weights and conservative finite arithmetic.
 
 Additional comparator: [chan1983variance](../papers/1983-chan-sample-variance.md) — Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract.

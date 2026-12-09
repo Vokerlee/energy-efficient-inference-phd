@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [nistdlmfinterpolation](../papers/nist-dlmf-lagrange-interpolation.md) — Classical interpolation weights and conditional derivative remainder.
+
 Additional comparator: [andena2026mixedrk](../papers/2026-andena-mixed-precision-runge-kutta-review.md) — Abstract-level survey of precision, roundoff and integration order.
 
 Additional comparator: [alsayed2026adaptiverk](../papers/2026-al-sayed-adaptive-runge-kutta.md) — Embedded adaptive RK with prescribed mixed-precision stage patterns.
