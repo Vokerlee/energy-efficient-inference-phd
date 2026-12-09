@@ -758,3 +758,9 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   profiles, reconstructed GEMM descriptors and assembly-level equivalence
   partitioning already support arithmetic-aware tuning. Treat machine-code
   correspondence, observed corpus agreement and system composition separately.
+
+- [TAO](../papers/2026-yao-tao.md), reviewed v4: theoretical operator bounds,
+  calibrated percentile profiles and graph dispute localization already support
+  tolerance-aware verification. Section 3.1 excludes inter-operator propagation
+  and ignores bound-arithmetic error; distinguish that model from a certificate
+  preserving a specified custom arithmetic and all adaptive-controller state.
