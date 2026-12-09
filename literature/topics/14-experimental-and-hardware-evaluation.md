@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [PTX sparse MMA contract](../papers/2026-nvidia-sparse-mma-contract.md) — Validate every fragment and metadata encoding on exact small-integer controls before numerical characterization.
+
 Additional comparator: [Dissecting Tensor Cores](../papers/2022-sun-dissecting-tensor-cores.md) — Inspect sparse/dense instruction shape and numerical scope separately from timing similarity.
 
 Additional comparator: [Maximal couplings](../papers/2020-jacob-maximal-couplings.md) — Compare whole-vector probability with scalar matches and charge rejection tails, density work and finite support.

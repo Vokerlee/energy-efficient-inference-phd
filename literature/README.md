@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [PTX sparse MMA contract](papers/2026-nvidia-sparse-mma-contract.md): exact operand/metadata layouts and instruction-substitution limits; PTX is a virtual interface.
+
 - [Dissecting Tensor Cores](papers/2022-sun-dissecting-tensor-cores.md): sparse/dense performance counterparts and numerical probes; performance correspondence is not bitwise equivalence.
 
 - [Pro-Active Inference](papers/2026-wu-pro-active-inference.md): finite-pool, without-replacement residual correction with online predictions; finite unbiasedness and asymptotic confidence coverage differ.
