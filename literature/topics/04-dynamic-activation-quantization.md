@@ -893,3 +893,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
 
 - [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
+
+- [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.

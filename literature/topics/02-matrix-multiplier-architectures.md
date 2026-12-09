@@ -425,3 +425,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Stochastic versus deterministic cost](../papers/2015-manohar-stochastic-deterministic-cost.md): Matched accuracy/reliability comparison includes representation and communication.
 
 - [Low-cost SNG sharing](../papers/2020-salehi-low-cost-sng.md): Prepared LFSR permutations minimize average correlation; not full independence or a tail certificate.
+
+- [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
