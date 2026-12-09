@@ -419,3 +419,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Ten-Four](../papers/2026-rout-ten-four.md): shared floating/integer fused datapath.
 
 - [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
+
+- [Streaming Accuracy](../papers/2022-hsiao-streaming-accuracy.md): Balanced prefix generation and the separate requirement of stream independence.

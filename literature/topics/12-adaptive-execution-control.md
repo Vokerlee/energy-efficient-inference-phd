@@ -634,3 +634,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [PaYN accelerator](../papers/2026-jin-payn-accelerator.md): Calibrated live dispatch, Sobol pairing and paid array/repacking organization.
 
 - [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
+
+- [Streaming Accuracy](../papers/2022-hsiao-streaming-accuracy.md): Balanced prefix generation and the separate requirement of stream independence.
