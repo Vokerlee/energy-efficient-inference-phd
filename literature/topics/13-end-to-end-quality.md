@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [zandieh2024qjl](../papers/2024-zandieh-qjl.md) — Asymmetric Gaussian sign sketches; distinguish iid theory, practical orthogonalization and finite hardware formats.
+
 Additional comparator: [cohen2015multiobjective](../papers/2015-cohen-multiobjective-sampling.md) — Known coordinated max-envelope sampling and ForEach/ForAll distinctions; sample size is not physical tile cost.
 
 Additional comparator: [li2026certifiedsparse](../papers/2026-li-certified-sparse-attention.md) — Certified nested sampling already shares GQA scans; retained originals, scan floor and physical packing remain costs.
