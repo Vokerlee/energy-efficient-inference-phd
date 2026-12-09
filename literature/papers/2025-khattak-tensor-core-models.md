@@ -19,5 +19,17 @@ assumption that all matrix instructions follow the same arithmetic.
 
 Model implementation, validation results and format-specific coverage have not
 been examined here. No claim about arbitrary FP32 library GEMMs or whole-network
-accuracy follows from this abstract check. The record is pinned to v1 rather
-than silently incorporating later revisions.
+accuracy follows from this abstract check. The original reading above describes v1.
+
+## Explicit version refresh — 2026-12-09
+
+[Version 4](https://arxiv.org/html/2512.07004v4), revised 2026-06-11, was read
+in §§3.1–3.3, 4.1.1–4.1.2 and 4.2.1. The bibliography now pins this version;
+the earlier abstract-only reading remains distinguished above.
+
+Combines generalized probes with mismatch-driven model refinement. Section
+4.1.2, footnote 3 explicitly leaves a test distinguishing early normalization
+before the final addend from full denormalized accumulation. This is a narrow
+observation question, not absence of arithmetic modeling. Product normalization,
+alignment precision and wider intermediate formats remain separate assumptions.
+Model validation is finite evidence; no code or reported benchmark was reproduced.

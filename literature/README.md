@@ -405,7 +405,7 @@ or access date and a distinct documentation-reading status.
 | [`nvidia2026cublaslt`](papers/2026-nvidia-cublaslt-reference.md) | 14 | Configurable library comparator for custom GPU matrix kernels. |
 | [`nvidia2026cudaredistributables`](papers/2026-nvidia-cuda-redistributables.md) | 14 | Versioned component archives and checksums for native CUDA toolchains. |
 | [`xie2025mmasim`](papers/2025-xie-mma-sim.md) | 02 | Bit-accurate GPU matrix-unit modeling; abstract/metadata check, pinned to v1. |
-| [`khattak2025tensorcoremodels`](papers/2025-khattak-tensor-core-models.md) | 02 | Instruction-arithmetic model scope; abstract/metadata check, pinned to v1. |
+| [`khattak2025tensorcoremodels`](papers/2025-khattak-tensor-core-models.md) | 02, 14 | Explicit v4 primary refresh; model refinement and carry-test identifiability limits. |
 | [`jiang2023mistral7b`](papers/2023-jiang-mistral-7b.md) | 14 | Versioned architecture dimensions, GQA/window rules and output-head sizing. |
 | [`dubey2024llama3`](papers/2024-dubey-llama-3.md) | 13, 14 | Architecture scaling references and dynamic FP8 quality-evaluation limits. |
 | [`nag2025llvit`](papers/2025-nag-ll-vit.md) | 01, 02 | Estimated encoder-block energy split on an INT8 systolic FPGA baseline. |
@@ -766,3 +766,7 @@ or access date and a distinct documentation-reading status.
 
 - [`lee2021quantpim`](papers/2021-lee-quant-pim.md): precision-dependent HBM I/O gating; host-selected widths and synthesized/simulated evidence.
 - [`kaneko2026simdcp`](papers/2026-kaneko-simd-cp.md): tagged vector loads and mixed-precision dot packing; focused publisher excerpts, full control sections unread.
+
+- [`valpey2025smttensorcores`](papers/2025-valpey-smt-tensor-cores.md): bitvector arithmetic and SMT-generated distinguishing inputs; model assumptions and carry-query limits.
+- [`khattak2025gnft`](papers/2025-khattak-gnft.md): format-parametric feature tests and dependencies; primary-indexed accepted-text excerpts.
+- [`fasi2021tensorcorenumerics`](papers/2021-fasi-tensor-core-numerics.md): historical hardware arithmetic probes, interpreted alongside later refinements.

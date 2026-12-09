@@ -20,3 +20,10 @@ automated probing/verification with manual model construction and new tests.
 Keep this expanded title and author list separate from the
 [v1 record](2025-xie-mma-sim.md). Reported performance is host simulator
 performance, not target accelerator throughput. No implementation was run.
+
+## Probing scope refresh — 2026-12-09
+
+Primary §III-A already probes arithmetic features and revises models from
+failing inputs. Step 5 still involves human work; automating case reduction is
+an explicitly proposed extension. Generic constructive probing or automating
+that workflow alone is not an unexamined research direction.
