@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`anonymous2026attentiongeometry`](papers/2026-anonymous-attention-output-geometry.md) | 04, 13, 14 | Secondary-only lead on joint moment and probability-ratio output bounds; primary proofs and deployed monitoring costs remain unverified. |
 | [`torchlean2026attentionrounding`](papers/2026-torchlean-attention-rounding.md) | 08, 13, 14 | Formal online-softmax rounding contracts; pinned declarations separate quantizer premises and native-kernel correspondence from a general accuracy claim. |
 | [`han2026efqsoftmax`](papers/2026-han-efq-softmax.md) | 04, 11, 13 | Direct score-to-E2M1 generation with live block scales, prepared affine thresholds and denominator-consistent normalization. |
 | [`song2026zenattention`](papers/2026-song-zenattention.md) | 04, 13, 15 | Write-once FP4 records, live bias statistics and age-based eight-bit tiers for compute-heavy streaming video attention. |
