@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+Additional comparator: [bhatia2000variance](../papers/2000-bhatia-davis-variance.md) — Known range/mean variance bound; distinguish retained moments, population weights and conservative finite arithmetic.
+
 Additional comparator: [chan1983variance](../papers/1983-chan-sample-variance.md) — Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract.
 
 Additional comparator: [anonymous2026attentionsigmadelta](../papers/2026-anonymous-attention-sigma-delta.md) — Disclosure abstract: fixed-scale tile quantization and tile-shaped error feedback; proof unread.

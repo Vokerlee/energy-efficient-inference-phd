@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [bhatia2000variance](../papers/2000-bhatia-davis-variance.md) — Known range/mean variance bound; distinguish retained moments, population weights and conservative finite arithmetic.
+
 Additional comparator: [machgen2026openvc](../papers/2026-machgen-open-vc-attention.md) — Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics.
 
 Additional comparator: [wei2026witprobe](../papers/2026-wei-witprobe-attention-memory.md) — Typed update/select/read contracts and explicit metric bridges; distinguish available witnesses, certification strength and deployed evidence.
