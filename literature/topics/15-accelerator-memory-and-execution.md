@@ -1,5 +1,9 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+- [Sign Bit Reduction](../papers/2005-saneei-sign-bit-reduction.md): direct
+  arithmetic on an alternative signed representation is an existing comparator;
+  complete multiplier equations and transfer costs remain to be inspected.
+
 - [Classic Bus-Invert](../papers/1995-stan-bus-invert.md): polarity selection,
   width-dependent average activity, segmentation and paid codec overhead.
   Its random-data analysis does not measure our on-chip operand path.
