@@ -18,3 +18,17 @@ A comparator for affordable local error observability; certification is not an u
 ## Limits and transfer conditions
 
 The probabilistic theorem does not cover free-running adaptive decoding. Local certificates do not solve multilayer quality composition. The paper reports loose coarse-precision bounds as a limitation. Kernel assumptions, fallback and metadata must be checked; proofs/results were not independently reproduced.
+
+## Focused revisit: observer premises and marginal cost, 2026-12-09
+
+Sections3 and6.1–6.2 distinguish signed error from its magnitude: low dispersion
+of magnitude bounds does not imply cancellation. Controlled blockwise variance
+can collapse to scalar query statistics, so cheap fused monitoring is already
+an implemented mechanism.
+
+The reported marginal cost depends on storage and kernel structure:11.9% on
+the FP16-storage SGLang path versus0.35% with the paper's quantized storage.
+Register pressure, scale loads and dither reconstruction are different costs.
+These are source-reported GPU measurements, not fixed-array energy estimates.
+The controlled branch requires its specific stored-scale and dither semantics;
+its guarantee does not transfer to deterministic FP8 storage automatically.
