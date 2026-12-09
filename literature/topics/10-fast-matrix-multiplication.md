@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Additional comparator: [arora2025tensorright](../papers/2025-arora-tensorright.md) — Symbolic tensor rewrite verification with explicit reduction and finite-precision boundaries.
+
 Synthesis comparator: [lacelle2026fmmcatalogue](../papers/2026-lacelle-fmm-catalogue.md) — Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs.
 
 Synthesis comparator: [holtz2025alternativebases](../papers/2025-holtz-alternative-bases.md) — Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison.
