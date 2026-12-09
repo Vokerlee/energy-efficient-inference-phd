@@ -585,3 +585,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   any transfer to adaptive inference or numerical simulation.
 
 - [Normalized Stability](../papers/2021-wu-normalized-stability.md): Error-budgeted stream convergence and profiled termination; distinguish per-input guarantees.
+
+- [Pairwise-independent affine generators](../papers/2012-vadhan-pairwise-independence.md): Classical finite-field construction; variance and higher-order guarantees have different assumptions.

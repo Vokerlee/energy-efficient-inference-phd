@@ -802,3 +802,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Stochastic versus deterministic cost](../papers/2015-manohar-stochastic-deterministic-cost.md): Matched accuracy/reliability comparison includes representation and communication.
 
 - [Low-cost SNG sharing](../papers/2020-salehi-low-cost-sng.md): Prepared LFSR permutations minimize average correlation; not full independence or a tail certificate.
+
+- [Pairwise-independent affine generators](../papers/2012-vadhan-pairwise-independence.md): Classical finite-field construction; variance and higher-order guarantees have different assumptions.
