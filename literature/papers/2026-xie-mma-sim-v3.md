@@ -27,3 +27,13 @@ Primary §III-A already probes arithmetic features and revises models from
 failing inputs. Step 5 still involves human work; automating case reduction is
 an explicitly proposed extension. Generic constructive probing or automating
 that workflow alone is not an unexamined research direction.
+
+## Dense arithmetic model refresh — 2026-12-10
+
+Primary Algorithm 5/7 and Table II specify Ada Lovelace FP16/FP32 as eight-product
+T-FDPA stages, 24 fractional alignment bits, raw product exponents and FP32
+toward-zero retirement. A larger dense K therefore has multiple rounding
+boundaries. This existing model predicts zero-expanded versus compact reduction
+differences; that phenomenon is not a new floating-point law. Sparse operand
+selection still needs its own validated mapping. No sparse artifact inspection
+or universal sparse/dense equivalence proof was performed here.
