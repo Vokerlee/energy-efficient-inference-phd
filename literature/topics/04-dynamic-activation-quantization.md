@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [xia2025sdqllm](../papers/2025-xia-sdq-llm.md) — Prepared oversampled weights require live activation expansion; recurrence and physical costs need separate checks.
+
 Additional comparator: [anonymous2026retainedstate](../papers/2026-anonymous-retained-state-kv-certificates.md) — Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified.
 
 Additional comparator: [korakitis2026fastqjl](../papers/2026-korakitis-fast-qjl.md) — Fast Gaussian-compatible sketches; dependent rows and dimension restrictions require separate hardware-size checks.
