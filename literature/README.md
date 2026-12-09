@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`zhang2025dfloat11`](papers/2025-zhang-dfloat11.md) | 04, 15 | Prepared Huffman exponent coding with exact BF16 reconstruction; metadata and materialization are explicit costs. |
 | [`zhang2023qebverif`](papers/2023-zhang-qebverif.md) | 13, 14 | Fully quantized differential reachability plus MILP; quantizer modeling differs from arbitrary device arithmetic. |
 | [`paulsen2020neurodiff`](papers/2020-paulsen-neurodiff.md) | 13, 14 | Paired ReLU convex bounds and selective symbolic state; finite hardware semantics need separate justification. |
 | [`paulsen2020reludiff`](papers/2020-paulsen-reludiff.md) | 13, 14 | Direct difference propagation with outward rounding; compare the actual reference and observation contract. |
