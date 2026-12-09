@@ -378,3 +378,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [Norm x Direction: Restoring the Missing Query Norm in Vision Linear Attention](../papers/2026-meng-norm-direction.md): Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis.
 
 - [Data Locality Optimization of Depthwise Separable Convolutions for CNN Inference Accelerators](../papers/2019-wu-depthwise-locality.md): Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations.
+
+- [Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs](../papers/2024-qararyah-fuseplanner.md): Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered.
