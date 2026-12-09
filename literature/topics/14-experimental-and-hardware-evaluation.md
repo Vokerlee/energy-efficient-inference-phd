@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [wei2026witprobe](../papers/2026-wei-witprobe-attention-memory.md) — Typed update/select/read contracts and explicit metric bridges; distinguish available witnesses, certification strength and deployed evidence.
+
 Additional comparator: [chan1983variance](../papers/1983-chan-sample-variance.md) — Established pairwise/shifted variance algorithms; unweighted source results need a separate weighted finite contract.
 
 Additional comparator: [higham2002accuracy](../papers/2002-higham-numerical-accuracy.md) — Rounding-model and arithmetic-contract foundation; reading covers publisher excerpts and the author lecture, not the full book.
