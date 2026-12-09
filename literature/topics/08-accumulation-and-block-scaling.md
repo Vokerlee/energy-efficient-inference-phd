@@ -449,7 +449,7 @@ records reading scope and architecture-specific limitations.
 
 - [rojkov2026gainranging](../papers/2026-rojkov-gain-ranging-mac.md): Live exponent normalization and modeled conversion costs.
 
-- [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Programmable thresholds; update timing unread.
+- [hong2025adaptiveadc](../papers/2025-hong-adaptive-adc.md): Software Lloyd–Max preparation, programmed thresholds and paired-ADC boundary refinement; no current-block update loop demonstrated.
 
 
 ## Unequal operand widths and approximate merging — 2026-12-06
