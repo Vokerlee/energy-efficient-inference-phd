@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [CoSR](../papers/2026-cai-cosr.md) — Local fixed-operand covariance optima do not establish nonlinear inference quality.
+
 Additional comparator: [Quamba](../papers/2024-chiang-quamba.md) — Fixed-coefficient recurrence bounds do not automatically include control, readout or normalization errors.
 
 Additional comparator: [Mamba-2 / SSD](../papers/2024-dao-mamba2-ssd.md) — Selective coefficients, skip content and gated RMSNorm all belong to the error path.
