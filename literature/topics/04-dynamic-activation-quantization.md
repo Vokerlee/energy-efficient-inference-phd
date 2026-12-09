@@ -859,3 +859,4 @@ comparator for bit decomposition and live refinement; learned gates differ from
 calibration-free control. Retention and hardware scheduling require pricing.
 
 Additional activity/approximation comparator: [On the impact of smart sensor approximations on the accuracy of machine learning tasks](../papers/2020-jahier-pagliari-sensor-approximation.md) — Approximate differential encoding and rounding for lower sensor-link activity; separate transmission from internal activation compute.
+Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Live exponent-only block scales with calibrated score-to-code thresholds; runtime scaling and offline parameter preparation coexist.
