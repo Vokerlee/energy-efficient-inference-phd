@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Synthesis comparator: [holtz2025alternativebases](../papers/2025-holtz-alternative-bases.md) — Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison.
+
 Additional comparator: [pollock2016exactstrong](../papers/2016-pollock-exact-strong-diffusion.md) — Retrospective random decisions from refining bounds; finite expected work needs more than convergence.
 
 Additional comparator: [debortoli2025speculativediffusion](../papers/2025-de-bortoli-speculative-diffusion.md) — Exact-law Gaussian reflection with batched target verification; latency accounting differs from compute-bound energy.

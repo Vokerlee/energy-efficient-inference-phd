@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Synthesis comparator: [holtz2025alternativebases](../papers/2025-holtz-alternative-bases.md) — Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison.
+
 Additional comparator: [HAWC](../papers/2022-xie-hawc.md) — Prepared floating kernels and cache/register blocking are established controls.
 
 Additional comparator: [QuaRot](../papers/2024-ashkboos-quarot.md) — Check the transform axis, affine parameters and physical cost of the unfused operations.
