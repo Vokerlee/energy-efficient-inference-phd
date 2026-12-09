@@ -15,3 +15,18 @@ projected checks, not a precision selector. Fixed-weight preprocessing does
 not make online work free. Distinguish fault detection, real quantization
 error estimation, controller-induced selection bias and hardware costs.
 FP32 verification before output narrowing differs from checking stored BF16.
+
+## Focused refresh — 2026-12-09
+
+Primary Sections III.C–III.E describe a cached weight projection, a live
+sketch-noise threshold and conditional entry recomputation. Do not describe the
+whole method as offline calibration. Its residual identity targets algebraic
+`AB`; validation uses a recomputed FP32 dot product with a rounding allowance.
+That is not automatically a bit-exact custom-accumulator reference.
+
+Detecting/localizing faults differs from accepting changed numeric outputs
+because a specified quantizer's codes and metadata are preserved. Predetermined
+margin refinement and simultaneous reuse guarantees are separate comparison
+questions; their absence throughout the paper and novelty are not established
+by this focused reading. Projection reads, cached-weight preparation and dirty
+path work remain paid, including when a sketch is called a cheap probe.

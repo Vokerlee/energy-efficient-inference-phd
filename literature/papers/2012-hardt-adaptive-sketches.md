@@ -24,5 +24,13 @@ evaluation controls.
 ## Limits and transfer conditions
 
 The attack theorem does not show that a particular inference controller fails
-on natural workloads. Fresh independent monitoring restores a fixed-input
-estimation setting only when it cannot influence the choices being assessed.
+on natural workloads. Fresh independent randomness restores the fixed-input
+assumption for an input selected before that draw. Reuse across subsequent
+choices requires a separate simultaneous or dependence argument. For a finite
+family of residuals fixed before sampling, a union bound can cover an adaptively
+selected member; this does not assert robustness to arbitrary adaptive inputs.
+
+Comparison clarification, 2026-12-09: distinguish an arbitrary feedback-selected
+residual support from a predetermined correction-prefix family. The standard
+finite-family argument is not itself a new theorem or a contradiction of this
+paper's worst-case result.
