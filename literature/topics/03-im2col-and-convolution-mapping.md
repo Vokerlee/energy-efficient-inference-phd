@@ -459,3 +459,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
 
 - [Arithmetic Packing on Wide Integer Datapaths in DSP Primitives of Modern FPGA Devices](../papers/2026-borntraeger-arithmetic-packing.md): Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint.
+
+- [Data Locality Optimization of Depthwise Separable Convolutions for CNN Inference Accelerators](../papers/2019-wu-depthwise-locality.md): Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations.

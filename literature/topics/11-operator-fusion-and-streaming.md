@@ -376,3 +376,5 @@ Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Dire
 - [Work In Progress: Linear Transformers for TinyML](../papers/2024-scherer-waveformer.md): Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract.
 
 - [Norm x Direction: Restoring the Missing Query Norm in Vision Linear Attention](../papers/2026-meng-norm-direction.md): Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis.
+
+- [Data Locality Optimization of Depthwise Separable Convolutions for CNN Inference Accelerators](../papers/2019-wu-depthwise-locality.md): Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations.

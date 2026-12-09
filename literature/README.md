@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`wu2019depthwiselocality`](papers/2019-wu-depthwise-locality.md) | 03, 11, 15 | Pointwise/depthwise fusion with partial sums and explicit current/future buffer reservations. |
 | [`meng2026normdirection`](papers/2026-meng-norm-direction.md) | 11, 13 | Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis. |
 | [`scherer2024waveformer`](papers/2024-scherer-waveformer.md) | 04, 11, 13 | Trained integer linear attention protects the denominator stabilizer; unchanged-checkpoint runtime adaptation is a different contract. |
 | [`borntraeger2026arithmeticpacking`](papers/2026-borntraeger-arithmetic-packing.md) | 02, 03, 15 | Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint. |
