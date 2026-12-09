@@ -808,3 +808,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
 
 - [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.
+
+- [SGLang H3 AdaLN cache](../papers/2026-sglang-h3-adaln-plan-cache.md): Pinned schedule-plan preparation reuses a weight pass while preserving per-plan GEMM shape; bounded cache and invalidation are explicit.
