@@ -836,3 +836,5 @@ or access date and a distinct documentation-reading status.
 - [`krupp2026fftcnn`](papers/2026-krupp-fft-cnn-fp8.md): Prepared FFT stage scaling and calibrated layer biases; current-block autonomous selection remains a separate question.
 
 - [`fu2024flashfftconv`](papers/2024-fu-flashfftconv.md): Matrix-factorized FFT with fusion, real symmetry and frequency sparsity; cost includes utilization and I/O.
+
+- [`wang2025chunkfft`](papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.

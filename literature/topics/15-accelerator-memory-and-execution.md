@@ -526,3 +526,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [Fusing Depthwise and Pointwise Convolutions for Efficient Inference on GPUs](../papers/2024-qararyah-fuseplanner.md): Fusion cost model includes communication, overlap and recomputation; precision-dependent fit is already considered.
 
 - [Ecco](../papers/2025-cheng-ecco.md): codec placement in the GPU hierarchy, fixed compressed blocks and embedded activation metadata; physical codec costs are explicit.
+
+- [Enabling Long FFT Convolutions on Memory-Constrained FPGAs via Chunking](../papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.
