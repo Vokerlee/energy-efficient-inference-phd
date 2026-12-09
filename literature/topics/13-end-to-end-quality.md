@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [andena2026mixedrk](../papers/2026-andena-mixed-precision-runge-kutta-review.md) — Abstract-level survey of precision, roundoff and integration order.
+
 Additional comparator: [alsayed2026adaptiverk](../papers/2026-al-sayed-adaptive-runge-kutta.md) — Embedded adaptive RK with prescribed mixed-precision stage patterns.
 
 Additional comparator: [bhatia2000variance](../papers/2000-bhatia-davis-variance.md) — Known range/mean variance bound; distinguish retained moments, population weights and conservative finite arithmetic.

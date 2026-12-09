@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`andena2026mixedrk`](papers/2026-andena-mixed-precision-runge-kutta-review.md) | 13, 14 | Abstract-level survey of precision, roundoff and integration order. |
 | [`alsayed2026adaptiverk`](papers/2026-al-sayed-adaptive-runge-kutta.md) | 13, 14 | Embedded adaptive RK with prescribed mixed-precision stage patterns. |
 | [`kadric2016accurate`](papers/2016-kadric-accurate-parallel-accumulation.md) | 08, 14 | Correctly rounded exact sum; ordered intermediate rounding is a distinct target. |
 | [`zhang2025fpannetworks`](papers/2025-zhang-accumulation-network-verification.md) | 08, 14 | Arithmetic-network verification through a conservative integer abstraction. |
