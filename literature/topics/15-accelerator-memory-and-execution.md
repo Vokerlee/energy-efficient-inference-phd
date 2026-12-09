@@ -514,3 +514,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [SIMD-CP](../papers/2026-kaneko-simd-cp.md): tagged loads couple memory representation to dot-product packing; complete encoder and scheduling sections remain unread.
 
 - [Stochastic versus deterministic cost](../papers/2015-manohar-stochastic-deterministic-cost.md): Matched accuracy/reliability comparison includes representation and communication.
+
+- [vLLM-Omni diffusion batching](../papers/2026-vllm-omni-diffusion-batching.md): Pinned execution/admission documentation; batch compatibility and persistent request state are existing mechanisms.

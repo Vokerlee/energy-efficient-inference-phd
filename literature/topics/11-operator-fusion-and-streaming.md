@@ -364,3 +364,5 @@ and finite-bank service as explicit additional obligations.
 Additional comparator: [EFQ-Softmax](../papers/2026-han-efq-softmax.md) — Direct low-bit probability generation feeds numerator and denominator; historical rescaling still evaluates a row-level exponential.
 
 - [DiT-Serve report](../papers/2025-xin-dit-serve-report.md): Denoising-level continuous batching, remaining-work priority and heterogeneous GPU attention; Chapter 3 reading.
+
+- [vLLM-Omni diffusion batching](../papers/2026-vllm-omni-diffusion-batching.md): Pinned execution/admission documentation; batch compatibility and persistent request state are existing mechanisms.
