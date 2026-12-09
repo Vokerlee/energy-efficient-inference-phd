@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Platensor](papers/2026-luo-platensor.md): primary abstract describes tile-level precision exploration and generated kernels; full runtime/refinement details remain unknown.
+
 - [DWM](papers/2020-huang-dwm.md): large-kernel and stride decomposition into small Winograd operations; distinct from quantized product refinement after execution.
 
 - [GLU activation spikes](papers/2025-yang-glu-activation-spikes.md): calibrated module exclusions and prefix preparation; existing GLU quantization difficulty is distinct from autonomous hardware control.
