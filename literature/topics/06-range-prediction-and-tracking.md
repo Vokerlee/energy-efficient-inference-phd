@@ -204,3 +204,5 @@ Comparison count alone does not determine vector throughput or holding storage.
 - [TM-IQR](../papers/2022-el-kurdi-zero-shot-dynamic-quantization.md): live clipping with sorted token maxima; hardware observation costs remain explicit.
 
 - [Token-Group Quantization](../papers/2026-chung-token-group-quantization.md): prepared routing comparator.
+
+- [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
