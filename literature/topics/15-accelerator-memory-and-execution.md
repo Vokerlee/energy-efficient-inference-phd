@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Resource-policy comparator: [zhang2020combinatorialrental](../papers/2020-zhang-combinatorial-ski-rental.md) — Existing combinatorial rent-or-buy; check rental submodularity, upgrading and irreversible-state assumptions before transferring guarantees.
+
 Additional comparator: [machgen2026openvc](../papers/2026-machgen-open-vc-attention.md) — Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics.
 
 Additional comparator: [huang2026comixkv](../papers/2026-huang-comixkv.md) — Online range-based sensitivity and byte-budgeted cache widths; observed-window bound is distinct from future-block planning.
