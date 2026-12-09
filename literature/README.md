@@ -72,6 +72,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`borntraeger2026arithmeticpacking`](papers/2026-borntraeger-arithmetic-packing.md) | 02, 03, 15 | Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint. |
 | [`vllm2026dynamicnormquant`](papers/2026-vllm-dynamic-norm-quant-source.md) | 04, 11, 14, 15 | Pinned dynamic RMS/scale/encoding source loops; logical replay is not a physical DRAM count. |
 | [`ascend2026adalayernormquant`](papers/2026-ascend-adalayernorm-quant.md) | 04, 11, 15 | Existing AdaLN/live-range fusion; API phases do not specify tensor traversals or buffer retention. |
 | [`sglang2026adalncache`](papers/2026-sglang-h3-adaln-plan-cache.md) | 11, 14, 15 | Pinned schedule-plan preparation reuses a weight pass while preserving per-plan GEMM shape; bounded cache and invalidation are explicit. |
