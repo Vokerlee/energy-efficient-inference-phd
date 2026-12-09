@@ -791,3 +791,4 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
   footnote 3; broad arithmetic-model coverage does not answer every such case.
 - [Ten-Four](../papers/2026-rout-ten-four.md): distinguish finite agreement from universal equivalence.
 - [MixPert](../papers/2024-lin-mixpert.md): adaptive integer-core emulation is existing work.
+- [Bit-exact inference verification](../papers/2026-cankaya-bit-exact-inference.md): kernel ordering and live state matter.
