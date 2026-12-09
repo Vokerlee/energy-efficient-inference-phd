@@ -843,3 +843,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Flash Multi-Head Feed-Forward Network](../papers/2025-zhang-flashmhf.md): Architecture-changing narrow-head FFN fusion; one tile constraint is not an impossibility result for all schedules.
 
 - [Platensor](../papers/2026-luo-platensor.md): primary abstract on tile-level GPU precision exploration; exact refinement and runtime-control mechanisms remain unread.
+
+- [`matos2024ceg4n`](../papers/2024-matos-ceg4n.md): Counterexamples refine prepared layer-weight bit assignments under a specified equivalence relation.
