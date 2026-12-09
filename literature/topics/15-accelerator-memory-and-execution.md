@@ -509,3 +509,6 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
   discloses compact prepared-weight storage and expansion near the compute
   units. Compare backing fetches, local materialization and matrix programming
   as distinct events; compact storage alone does not remove expanded core loads.
+
+- [Quant-PIM](../papers/2021-lee-quant-pim.md): precision-dependent memory I/O gating requires explicit interface support; host-supplied layer widths.
+- [SIMD-CP](../papers/2026-kaneko-simd-cp.md): tagged loads couple memory representation to dot-product packing; complete encoder and scheduling sections remain unread.

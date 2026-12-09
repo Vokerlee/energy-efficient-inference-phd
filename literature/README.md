@@ -763,3 +763,6 @@ or access date and a distinct documentation-reading status.
 - [`ji2017gaussianfreivalds`](papers/2017-ji-gaussian-freivalds.md): projected algebraic-product verification, with a separate floating-point threshold analysis and finite-reference comparison boundary.
 
 - [`murray2026fprobustness`](papers/2026-murray-floating-point-robustness.md): compositional finite-execution deviation and overflow certificates; explicit activation, rounding and pre-deployment assumptions.
+
+- [`lee2021quantpim`](papers/2021-lee-quant-pim.md): precision-dependent HBM I/O gating; host-selected widths and synthesized/simulated evidence.
+- [`kaneko2026simdcp`](papers/2026-kaneko-simd-cp.md): tagged vector loads and mixed-precision dot packing; focused publisher excerpts, full control sections unread.

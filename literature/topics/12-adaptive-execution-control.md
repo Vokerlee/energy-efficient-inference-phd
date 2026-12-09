@@ -627,3 +627,6 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
 
 - [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
+
+- [Quant-PIM](../papers/2021-lee-quant-pim.md) receives precision in host commands; separate this control from an online statistics-based choice.
+- [SIMD-CP](../papers/2026-kaneko-simd-cp.md) combines live operand-width handling with prepared quantization choices; do not label the complete mechanism offline.
