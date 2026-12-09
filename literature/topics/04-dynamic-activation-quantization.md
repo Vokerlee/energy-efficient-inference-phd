@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [zhou2026stepbystep](../papers/2026-zhou-step-by-step-bitwidth-search.md) — Timestep/layer bitwidth search; live-information contract remains unreviewed.
+
 Additional comparator: [machgen2026openvc](../papers/2026-machgen-open-vc-attention.md) — Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics.
 
 Additional comparator: [huang2026comixkv](../papers/2026-huang-comixkv.md) — Online range-based sensitivity and byte-budgeted cache widths; observed-window bound is distinct from future-block planning.
