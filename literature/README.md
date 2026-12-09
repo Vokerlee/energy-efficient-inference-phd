@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`pollock2016exactstrong`](papers/2016-pollock-exact-strong-diffusion.md) | 12, 13, 14 | Retrospective random decisions from refining bounds; finite expected work needs more than convergence. |
 | [`debortoli2025speculativediffusion`](papers/2025-de-bortoli-speculative-diffusion.md) | 12, 13, 14 | Exact-law Gaussian reflection with batched target verification; latency accounting differs from compute-bound energy. |
 | [`zhou2026stepbystep`](papers/2026-zhou-step-by-step-bitwidth-search.md) | 04, 12, 13 | Timestep/layer bitwidth search; live-information contract remains unreviewed. |
 | [`nistdlmfinterpolation`](papers/nist-dlmf-lagrange-interpolation.md) | 06, 13 | Classical interpolation weights and conditional derivative remainder. |
