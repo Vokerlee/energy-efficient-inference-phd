@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [wei2026witprobe](../papers/2026-wei-witprobe-attention-memory.md) — Typed update/select/read contracts and explicit metric bridges; distinguish available witnesses, certification strength and deployed evidence.
+
 Additional comparator: [anonymous2026retainedstate](../papers/2026-anonymous-retained-state-kv-certificates.md) — Secondary-only lead on retained receipts and adaptive value pages; primary guarantees remain unverified.
 
 Additional comparator: [Transitive Array](../papers/2025-guo-transitive-array.md) — Hardware dynamic scoreboards already construct and schedule current sub-tile reuse; distinguish live construction from static prepared references.
