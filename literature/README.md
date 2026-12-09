@@ -58,6 +58,7 @@ or access date and a distinct documentation-reading status.
 
 | Key / review | Topic | Contribution to the review |
 |---|---|---|
+| [`shahar2025winogradoverflow`](papers/2025-shahar-dynamic-winograd-overflow.md) | 03, 04, 08 | Disclosed current overflow thresholds, shift counters and eight-bit Winograd; compensated scale is distinct from recovered low bits. |
 | [`lacelle2026fmmcatalogue`](papers/2026-lacelle-fmm-catalogue.md) | 10, 14 | Verified scheme/derivation/citation layers and scoped dominance pruning; compare source-dependent legality separately from monotone shape costs. |
 | [`holtz2025alternativebases`](papers/2025-holtz-alternative-bases.md) | 10, 14 | Prepared sparse alternative bases and recursion-order optimization; live source-range and finite-array constraints need separate comparison. |
 | [`li2025combinatorialrental`](papers/2025-li-combinatorial-ski-rental.md) | 12, 15 | SOAC purchase paths and prediction-augmented control; inspected assumptions use known additive rentals/submodular purchase costs and an unknown horizon. |
