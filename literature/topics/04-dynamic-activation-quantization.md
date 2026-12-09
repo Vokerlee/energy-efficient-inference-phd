@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [yu2026mxattention](../papers/2026-yu-mxattention.md) — Data-free analytical scale optimum and quantized-mass consistency for video attention; the defined objective differs from every tensor's empirical optimum.
+
 Additional comparator: [du2026bitdecoding](../papers/2026-du-bitdecoding-fp4.md) — Prepared key/threshold parameters combine with live probability and key-scale decisions; dual query products and native FP4 costs remain explicit.
 
 Additional comparator: [gupta2026scalesearch](../papers/2026-gupta-scale-search.md) — Current-block FP8 scale-code search minimizes reconstruction MSE; candidate costs and complete attention integration remain explicit.
