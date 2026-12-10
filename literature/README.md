@@ -870,3 +870,5 @@ or access date and a distinct documentation-reading status.
 - [`elarar2023variance`](papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
 
 - [`elarar2025limitedsr`](papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.
+
+- [`ordentlich2026highrate`](papers/2026-ordentlich-high-rate-matmul.md): Defines quantized matrix multiplication with two rate-limited encoders, a decoder and shared randomness. It reviews worst-case expected distortion and Gaussian-input information-theoretic benchmarks, while distinguishing arbitrary vector encodings from practical scalar/microscaling formats.
