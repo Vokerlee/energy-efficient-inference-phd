@@ -646,3 +646,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Conformally Calibrated Adaptive Computation in Neural Operators](../papers/2026-ibrahim-adaptive-neural-operators.md): Calibrated mode/width decisions with paid reference and static controls; no general adaptive runtime advantage.
 
 - [FreqMoE: Dynamic Frequency Enhancement for Neural PDE Solvers](../papers/2025-chen-freqmoe.md): Trained live top-K spectral experts with shared base/low-rank changes; differs from transparent fixed-network control.
+
+- [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.

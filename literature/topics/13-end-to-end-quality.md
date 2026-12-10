@@ -603,3 +603,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Norm x Direction: Restoring the Missing Query Norm in Vision Linear Attention](../papers/2026-meng-norm-direction.md): Mapped-query norm cancellation and a changed feature map; stabilizers and finite quantized rewrites require separate analysis.
 
 - [2024-foucart-radius-information](../papers/2024-foucart-radius-information.md): Optimal-recovery information limits under explicit linear/model-set assumptions; recovery guarantees do not include controller cost.
+
+- [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.
