@@ -527,6 +527,6 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 - Retention/order comparison refreshed2026-12-08: [zhang2025integerfpaccum](../papers/2025-zhang-integer-fp-accumulation.md), Figures30–32, explicitly includes resident accumulation and cache-access reductions. Its deferred final rounding must not be equated to an arbitrary original FP32 addition order.
 Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Explicit online-rescaling and weight-rounding premises; source declarations are distinct from an independently checked native arithmetic implementation.
 
-- [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
+- [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Variance-based SR bounds; operation-rounding and activation-rounding contracts differ.
 
-- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.
+- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.

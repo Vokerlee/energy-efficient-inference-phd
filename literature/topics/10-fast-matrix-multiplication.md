@@ -316,4 +316,4 @@ hardware substitution.
 
 - [WO2020135093A1](../papers/2020-yi-winograd-overflow-transform-scaling.md): primary Figure 2 checks current transformed-input overflow and jointly rescales input/weight transforms; finite exactness and prepared-weight costs remain distinct.
 
-- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Defines quantized matrix multiplication with two rate-limited encoders, a decoder and shared randomness. It reviews worst-case expected distortion and Gaussian-input information-theoretic benchmarks, while distinguishing arbitrary vector encodings from practical scalar/microscaling formats.
+- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.

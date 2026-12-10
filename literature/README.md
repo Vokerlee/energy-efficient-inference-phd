@@ -863,12 +863,12 @@ or access date and a distinct documentation-reading status.
 
 - [`pace2026cascade`](papers/2026-pace-cascaded-approximation.md): Provisional indexed-primary comparison of paid precision cascades and exhaustive static controls; full text and author metadata pending.
 
-- [`hay2012computations`](papers/2012-hay-selecting-computations.md): Computations are costly information-gathering actions followed by a terminal decision. A metalevel MDP balances expected decision utility and computation cost; a perfect-information bound controls the optimal expected sampling effort under its assumptions.
+- [`hay2012computations`](papers/2012-hay-selecting-computations.md): Paid computation selection and stopping; Bayesian utility differs from sure numerical safety.
 
-- [`shim2017featureacquisition`](papers/2017-shim-active-feature-acquisition.md): A learned acquisition policy sequentially selects missing feature values or stops and classifies. The objective combines prediction loss and feature cost; policy and classifier are trained jointly with a representation of observed values and their mask.
+- [`shim2017featureacquisition`](papers/2017-shim-active-feature-acquisition.md): Learned feature acquisition trades prediction loss against observation cost.
 
-- [`elarar2023variance`](papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
+- [`elarar2023variance`](papers/2023-el-arar-variance-sr.md): Variance-based SR bounds; operation-rounding and activation-rounding contracts differ.
 
-- [`elarar2025limitedsr`](papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.
+- [`elarar2025limitedsr`](papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
 
-- [`ordentlich2026highrate`](papers/2026-ordentlich-high-rate-matmul.md): Defines quantized matrix multiplication with two rate-limited encoders, a decoder and shared randomness. It reviews worst-case expected distortion and Gaussian-input information-theoretic benchmarks, while distinguishing arbitrary vector encodings from practical scalar/microscaling formats.
+- [`ordentlich2026highrate`](papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
