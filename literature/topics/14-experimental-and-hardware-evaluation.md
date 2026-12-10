@@ -845,3 +845,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Platensor](../papers/2026-luo-platensor.md): primary abstract on tile-level GPU precision exploration; exact refinement and runtime-control mechanisms remain unread.
 
 - [`matos2024ceg4n`](../papers/2024-matos-ceg4n.md): Counterexamples refine prepared layer-weight bit assignments under a specified equivalence relation.
+
+- [2024-foucart-radius-information](../papers/2024-foucart-radius-information.md): Optimal-recovery information limits under explicit linear/model-set assumptions; recovery guarantees do not include controller cost.
