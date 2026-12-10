@@ -648,3 +648,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [FreqMoE: Dynamic Frequency Enhancement for Neural PDE Solvers](../papers/2025-chen-freqmoe.md): Trained live top-K spectral experts with shared base/low-rank changes; differs from transparent fixed-network control.
 
 - [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.
+
+- [2026-pace-cascaded-approximation](../papers/2026-pace-cascaded-approximation.md): Indexed-primary precision cascade charges both passes and compares with exhaustive static controls; full methods and metadata pending.

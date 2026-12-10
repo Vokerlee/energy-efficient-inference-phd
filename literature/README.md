@@ -860,3 +860,5 @@ or access date and a distinct documentation-reading status.
 - [`foucart2024radius`](papers/2024-foucart-radius-information.md): Optimal-recovery radius, unobserved-direction limits and conditional semidefinite preparation; no runtime hardware controller.
 
 - [`benkhalifa2025dominance`](papers/2025-ben-khalifa-dominance-quantization.md): Reported static class-preserving precision optimization; primary abstract checked, manuscript proof conditions unread.
+
+- [`pace2026cascade`](papers/2026-pace-cascaded-approximation.md): Provisional indexed-primary comparison of paid precision cascades and exhaustive static controls; full text and author metadata pending.

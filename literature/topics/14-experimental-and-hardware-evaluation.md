@@ -847,3 +847,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [`matos2024ceg4n`](../papers/2024-matos-ceg4n.md): Counterexamples refine prepared layer-weight bit assignments under a specified equivalence relation.
 
 - [2024-foucart-radius-information](../papers/2024-foucart-radius-information.md): Optimal-recovery information limits under explicit linear/model-set assumptions; recovery guarantees do not include controller cost.
+
+- [2026-pace-cascaded-approximation](../papers/2026-pace-cascaded-approximation.md): Indexed-primary precision cascade charges both passes and compares with exhaustive static controls; full methods and metadata pending.
