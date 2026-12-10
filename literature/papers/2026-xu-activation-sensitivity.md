@@ -3,26 +3,28 @@
 - Citation key: `xu2026activationsensitivity`.
 - Author: Bruce Changlong Xu.
 - Source: [arXiv2601.11663v2](https://arxiv.org/abs/2601.11663v2), revised2026-10-20.
-- Reviewed2026-12-07: **abstract only; full derivations and numerical evaluation pending**.
-  Preprint; no code or results reproduced.
+- Refreshed 2026-12-10: **full-text focused reading**, Sections 2.2, 4.1–4.3
+  and 5. Theorem 3.3's Cholesky derivation was inspected but is not adopted
+  as a verified result. Preprint; no code or numerical results reproduced.
 
-## Contribution relevant to our comparison
+## Mechanism and assumptions
 
-The abstract formulates weight quantization through a loss-derived quadratic
-objective with gradient-weighted activation covariance. Under an isotropic
-output-curvature assumption, it relates activation-based channel protection,
-Cholesky error compensation and other prepared PTQ schemes. It also reports
-cross-layer amplification and calibration-sampling analyses.
+Section 2.2 introduces gradient-weighted activation covariance for weight PTQ.
+The reduction uses empirical-Fisher/Gauss–Newton approximation and an isotropy
+assumption; it is not an unconditional identity for actual task loss.
 
-This is relevant to the distinction between local rounding error and downstream
-impact. Sensitivity weighting and a propagation-based motivation already have
-substantial precedent; they cannot alone establish a new runtime controller.
+Section 4 distinguishes a covariance bias in channel ranking, a residual-network
+Lipschitz propagation bound and calibration concentration. The latter requires
+independent samples and an almost-sure bound on weighted channel energy; calling
+the activations heavy-tailed does not remove those conditions. Section 5 reports
+controlled synthetic simulations, not complete pretrained-model validation.
 
-## Evidence boundary
+## Transfer boundary
 
-The abstract's assumptions and controlled simulations do not establish universal
-full-network bounds or a cheap live hardware estimator. Reading the derivations
-is required before reusing a theorem. Gradient/covariance preparation is distinct
-from weight-only static metadata and current activation reductions; account for
-which information a proposed online method actually needs. No accelerator energy
-or calibration-free precision policy is verified here.
+Sensitivity weighting, cross-layer drift and calibration uncertainty are already
+explicit prior work. They motivate checking whether a proposed sensitivity
+measure predicts allocation decisions rather than only local rankings.
+Prepared gradients and covariance are distinct from cheap live activation
+observations. The paper does not establish a calibration-free pre-GEMM hardware
+policy or its energy benefit. Its assumptions and reference semantics must
+accompany any reused bound.
