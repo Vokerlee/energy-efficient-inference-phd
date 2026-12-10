@@ -866,3 +866,5 @@ or access date and a distinct documentation-reading status.
 - [`hay2012computations`](papers/2012-hay-selecting-computations.md): Computations are costly information-gathering actions followed by a terminal decision. A metalevel MDP balances expected decision utility and computation cost; a perfect-information bound controls the optimal expected sampling effort under its assumptions.
 
 - [`shim2017featureacquisition`](papers/2017-shim-active-feature-acquisition.md): A learned acquisition policy sequentially selects missing feature values or stops and classifies. The objective combines prediction loss and feature cost; policy and classifier are trained jointly with a representation of observed values and their mask.
+
+- [`elarar2023variance`](papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
