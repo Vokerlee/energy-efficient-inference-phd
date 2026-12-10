@@ -528,3 +528,5 @@ at16 bits; precision claims must identify the exact stage and rounding order.
 Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Explicit online-rescaling and weight-rounding premises; source declarations are distinct from an independently checked native arithmetic implementation.
 
 - [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
+
+- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.

@@ -607,3 +607,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.
 
 - [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
+
+- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.
