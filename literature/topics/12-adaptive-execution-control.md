@@ -650,3 +650,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.
 
 - [2026-pace-cascaded-approximation](../papers/2026-pace-cascaded-approximation.md): Indexed-primary precision cascade charges both passes and compares with exhaustive static controls; full methods and metadata pending.
+
+- [Selecting Computations: Theory and Applications](../papers/2012-hay-selecting-computations.md): Computations are costly information-gathering actions followed by a terminal decision. A metalevel MDP balances expected decision utility and computation cost; a perfect-information bound controls the optimal expected sampling effort under its assumptions.

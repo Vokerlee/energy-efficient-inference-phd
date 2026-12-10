@@ -862,3 +862,5 @@ or access date and a distinct documentation-reading status.
 - [`benkhalifa2025dominance`](papers/2025-ben-khalifa-dominance-quantization.md): Reported static class-preserving precision optimization; primary abstract checked, manuscript proof conditions unread.
 
 - [`pace2026cascade`](papers/2026-pace-cascaded-approximation.md): Provisional indexed-primary comparison of paid precision cascades and exhaustive static controls; full text and author metadata pending.
+
+- [`hay2012computations`](papers/2012-hay-selecting-computations.md): Computations are costly information-gathering actions followed by a terminal decision. A metalevel MDP balances expected decision utility and computation cost; a perfect-information bound controls the optimal expected sampling effort under its assumptions.
