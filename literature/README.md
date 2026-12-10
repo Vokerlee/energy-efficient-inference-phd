@@ -856,3 +856,5 @@ or access date and a distinct documentation-reading status.
 - [`matos2024ceg4n`](papers/2024-matos-ceg4n.md): Counterexamples refine prepared layer-weight bit assignments under a specified equivalence relation.
 
 - [`wu2026namsi`](papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
+
+- [`foucart2024radius`](papers/2024-foucart-radius-information.md): Optimal-recovery radius, unobserved-direction limits and conditional semidefinite preparation; no runtime hardware controller.
