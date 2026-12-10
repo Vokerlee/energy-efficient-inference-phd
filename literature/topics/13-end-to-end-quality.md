@@ -605,3 +605,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [2024-foucart-radius-information](../papers/2024-foucart-radius-information.md): Optimal-recovery information limits under explicit linear/model-set assumptions; recovery guarantees do not include controller cost.
 
 - [2025-ben-khalifa-dominance-quantization](../papers/2025-ben-khalifa-dominance-quantization.md): Static class-preserving precision allocation is reported in the primary abstract; full theorem assumptions remain unread.
+
+- [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
