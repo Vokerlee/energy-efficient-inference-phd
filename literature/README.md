@@ -858,3 +858,5 @@ or access date and a distinct documentation-reading status.
 - [`wu2026namsi`](papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
 
 - [`foucart2024radius`](papers/2024-foucart-radius-information.md): Optimal-recovery radius, unobserved-direction limits and conditional semidefinite preparation; no runtime hardware controller.
+
+- [`benkhalifa2025dominance`](papers/2025-ben-khalifa-dominance-quantization.md): Reported static class-preserving precision optimization; primary abstract checked, manuscript proof conditions unread.
