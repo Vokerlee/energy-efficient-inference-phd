@@ -850,8 +850,8 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 
 - [2026-pace-cascaded-approximation](../papers/2026-pace-cascaded-approximation.md): Indexed-primary precision cascade charges both passes and compares with exhaustive static controls; full methods and metadata pending.
 
-- [Selecting Computations: Theory and Applications](../papers/2012-hay-selecting-computations.md): Computations are costly information-gathering actions followed by a terminal decision. A metalevel MDP balances expected decision utility and computation cost; a perfect-information bound controls the optimal expected sampling effort under its assumptions.
+- [Selecting Computations: Theory and Applications](../papers/2012-hay-selecting-computations.md): Paid computation selection and stopping; Bayesian utility differs from sure numerical safety.
 
-- [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md): A learned acquisition policy sequentially selects missing feature values or stops and classifies. The objective combines prediction loss and feature cost; policy and classifier are trained jointly with a representation of observed values and their mask.
+- [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md): Learned feature acquisition trades prediction loss against observation cost.
 
-- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Defines quantized matrix multiplication with two rate-limited encoders, a decoder and shared randomness. It reviews worst-case expected distortion and Gaussian-input information-theoretic benchmarks, while distinguishing arbitrary vector encodings from practical scalar/microscaling formats.
+- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.

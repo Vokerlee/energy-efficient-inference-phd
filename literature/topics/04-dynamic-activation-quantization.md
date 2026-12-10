@@ -923,8 +923,8 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 
 - [Energy-Efficient Visual Inspection with FFT-Based CNNs and Adaptive Floating-Point Quantization](../papers/2026-krupp-fft-cnn-fp8.md): Prepared FFT stage scaling and calibrated layer biases; current-block autonomous selection remains a separate question.
 
-- [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Derives variance bounds for stochastic-rounding arithmetic and converts them into probabilistic error bounds using the Bienaymé–Chebyshev inequality. Applications include inner products and Horner evaluation under the declared rounding/error model.
+- [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Variance-based SR bounds; operation-rounding and activation-rounding contracts differ.
 
-- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random-bit implementations introduce conditional bias. The paper separates this bias from centered stochastic effects and derives probability-dependent summation and inner-product bounds that retain the random-bit precision parameter.
+- [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
 
-- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Defines quantized matrix multiplication with two rate-limited encoders, a decoder and shared randomness. It reviews worst-case expected distortion and Gaussian-input information-theoretic benchmarks, while distinguishing arbitrary vector encodings from practical scalar/microscaling formats.
+- [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
