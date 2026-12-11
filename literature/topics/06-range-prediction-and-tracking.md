@@ -1,5 +1,8 @@
 # 06 — Activation-range prediction and tracking
 
+[AMS](../papers/1999-alon-frequency-moments.md) supplies classical signed
+norm counters; probabilistic estimation differs from a sure lower bound.
+
 Additional comparator: [jiang2026scalestatefeedback](../papers/2026-jiang-scale-state-feedback.md) — State/scale feedback, exposure controls and functional loss; persistent scales use calibration.
 
 Additional comparator: [nistdlmfinterpolation](../papers/nist-dlmf-lagrange-interpolation.md) — Classical interpolation weights and conditional derivative remainder.
