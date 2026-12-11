@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Exact local readout changes differ from downstream gradient predictions and network guarantees.
+
 Additional comparator: [HAC](../papers/2026-ichikawa-headwise-attention-correction.md) — Calibrated/learned attention correction differs from pointwise safety.
 
 Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Calibration mean-shift improvement differs from conditional population MSE and from pointwise/network guarantees.
