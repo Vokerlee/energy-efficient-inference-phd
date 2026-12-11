@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Conservative AMM, corrected v5](papers/2026-uhlmann-conservative-amm-v5.md): protected queries and residual-only approximation, with withdrawn exact claims and finite-format boundaries.
+
 - [Output-sketch AMM](papers/2026-uffenheimer-output-sketch-amm.md): output-relative expected error with explicit bias, transform and selection-layout limits.
 
 - [Speculative-precision hardware disclosure](papers/2021-diamantopoulos-speculative-precision-disclosure.md): existing operand-bit selection across width-specific units; disclosure and physical evidence differ.

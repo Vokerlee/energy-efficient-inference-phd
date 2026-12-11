@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Conservative AMM v5](../papers/2026-uhlmann-conservative-amm-v5.md) — Protected query identities and residual risk do not automatically survive finite materialization or nonlinear consumers.
+
 Additional comparator: [Generalized Wielandt inequality](../papers/2012-lin-sinnamon-wielandt.md) — Conditioning can control direction changes; rank and normalization domains constrain the claim.
 
 Additional comparator: [Neural dimensional analysis](../papers/2026-kim-neural-dimensional-analysis.md) — Zero-floor directional stability differs from a finite runtime error contract.
