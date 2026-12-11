@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Sparse score edits can be evaluated through cached readout state without a full response recomputation.
+
 Additional comparator: [Online softmax](../papers/2018-milakov-online-softmax.md) — Compact normalization state and rescaled partial-state merging are established.
 
 Additional comparator: [HAC](../papers/2026-ichikawa-headwise-attention-correction.md) — Diagonal score updates have measured implementation overhead.
