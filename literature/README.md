@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Streaming-norm foundation: [AMS frequency moments](papers/1999-alon-frequency-moments.md), topics 06, 12.
+
 Spatial/stability comparator: [PDE-based CNN quantization](papers/2022-ben-yair-pde-quantization.md), topics 04, 13.
 
 Nonlinearity-aware comparator: [AFIQ](papers/2026-anonymous-afiq.md), topics 04, 13; indexed-primary scope.

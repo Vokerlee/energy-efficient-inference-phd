@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[AMS](../papers/1999-alon-frequency-moments.md) is a classical low-state
+observer comparator; randomness, updates and confidence are part of its cost.
+
 [MatMoE](../papers/2026-wei-matmoe.md) uses existing routing scores to choose
 expert precision online, with prepared thresholds and bitplane execution.
 
