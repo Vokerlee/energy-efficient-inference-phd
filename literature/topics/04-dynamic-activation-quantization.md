@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[MatMoE](../papers/2026-wei-matmoe.md) selects weight precision from live
+routing scores; compare activation decisions and native arithmetic separately.
+
 Additional comparator: [Neural dimensional analysis](../papers/2026-kim-neural-dimensional-analysis.md) — Shared-scale and per-token quantization have different directional-error contracts.
 
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — Shared-randomness adaptive codebooks are prior art; preserve the actual rounding and reconstruction law.
