@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [Speculative-precision disclosure](../papers/2021-diamantopoulos-speculative-precision-disclosure.md) — Operand-based unit selection differs from a normalized-output accuracy certificate.
+
 Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Approximation-mode learning and fine-grained rollback already share a two-level controller.
 
 Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Verification restores the declared reconstructed target, not an unspecified full-precision oracle.

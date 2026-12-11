@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Speculative-precision hardware disclosure](papers/2021-diamantopoulos-speculative-precision-disclosure.md): existing operand-bit selection across width-specific units; disclosure and physical evidence differ.
+
 - [Generalized Wielandt inequality](papers/2012-lin-sinnamon-wielandt.md): classical conditioned angle bounds, with vector-sign and positive-definiteness requirements.
 
 - [Neural dimensional analysis](papers/2026-kim-neural-dimensional-analysis.md): radial/tangential normalization bounds and shared-scale quantization assumptions.
