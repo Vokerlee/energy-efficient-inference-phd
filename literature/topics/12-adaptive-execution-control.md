@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[DIRECT](../papers/2015-chen-direct-information.md) prices tests under a
+decision-regret constraint; distinguish its prior/utility assumptions from
+finite numerical error and total execution cost.
+
 [HEC](../papers/2014-javdani-hyperedge-cutting.md) already handles overlapping
 successful-action regions and paid tests; terminal execution costs and the
 universally safe fallback must be modeled for precision control.
