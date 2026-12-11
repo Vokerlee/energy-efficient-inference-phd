@@ -12,6 +12,13 @@ Calibration activations jointly refine channel smoothing under shared group
 maxima. Damped fixed-point updates target an output-error model; held-out
 calibration prompts select the iterate. Existing inference kernels are retained.
 
+Focused refresh, 2026-12-11: Section 3.2 models rounding errors as independent,
+zero-mean uniform noise and drops the activation/weight error product. These
+are approximations, not conditional properties of deterministic rounding.
+Section 3.3 gives stationarity within a region with fixed unique maximizers;
+Algorithm 1 still takes calibration inputs and selects an iterate on held-out
+prompts. No inference-time convergence or output-risk certificate follows.
+
 Training-free does not mean calibration-free. Here fixed point describes an
 iteration, not integer arithmetic. This is prior work for group interactions,
 not a demonstrated cheap current-tile hardware controller or an end-to-end
