@@ -4,8 +4,8 @@
 - Authors: Daniel Hsu; Sham M. Kakade; Tong Zhang.
 - Publication: Electronic Communications in Probability 17, paper 52, 1–6 (2012).
 - Source: [author-hosted published paper](https://www.cs.columbia.edu/~djhsu/papers/quadratic-ecp.pdf); [DOI](https://doi.org/10.1214/ECP.v17-2079).
-- Reviewed: 2026-12-02. Status: **full-text focused reading**.
-- Reading focus: Sections 1–2, Theorem 2.1 and Remark 2.2; published version supersedes the earlier arXiv manuscript.
+- Reviewed: 2026-12-02; refreshed 2026-12-11. Status: **full-text focused reading**.
+- Reading focus: Sections 1–2, Theorem 2.1, Remarks 2.2–2.3 and proof equations (2.2)–(2.5); published version supersedes the earlier arXiv manuscript.
 
 ## Result and relevance
 
@@ -28,3 +28,11 @@ rounding need separate arguments. Deterministic rounding errors cannot simply
 be treated as independent centered noise. Static-weight metadata and local
 risk bounds would not themselves certify a complete network's final output.
 No controller or numerical result has been reproduced from this source.
+
+## MGF refresh
+
+Remark 2.3 preserves a Gaussian comparison before the convenient closed tail
+formula is applied. This supports a separately derived scalar Chernoff
+calibration for a declared sign-probe law. It does not replace integer sign
+coefficients with Gaussian coefficients or establish an adaptive hardware
+observer. Numerical calibration tables still need matched finite contracts.
