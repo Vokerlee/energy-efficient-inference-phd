@@ -11,7 +11,7 @@ Streaming-norm foundation: [AMS frequency moments](papers/1999-alon-frequency-mo
 
 Spatial/stability comparator: [PDE-based CNN quantization](papers/2022-ben-yair-pde-quantization.md), topics 04, 13.
 
-Nonlinearity-aware comparator: [AFIQ](papers/2026-anonymous-afiq.md), topics 04, 13; indexed-primary scope.
+Nonlinearity-aware comparator: [AFIQ](papers/2026-anonymous-afiq.md), topics 04, 13; indexed manuscript plus pinned source review distinguishes calibrated claims, live artifact masks and a separate GEMM benchmark.
 
 Live routing-to-precision comparator: [MatMoE](papers/2026-wei-matmoe.md), topics 04, 12.
 

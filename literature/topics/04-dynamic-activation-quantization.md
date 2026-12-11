@@ -3,8 +3,9 @@
 [PDE-based quantization](../papers/2022-ben-yair-pde-quantization.md) changes
 smoothing/architecture; compare a frozen-graph observer separately.
 
-[AFIQ](../papers/2026-anonymous-afiq.md) reports calibrated channels selected
-using activation-function attenuation; only indexed primary excerpts reviewed.
+[AFIQ](../papers/2026-anonymous-afiq.md) reports calibrated channel selection;
+its pinned artifact recomputes live cohort masks. Quality evaluation and timed
+mixed GEMMs are separate paths, so compare observation and integration costs.
 
 [MatMoE](../papers/2026-wei-matmoe.md) selects weight precision from live
 routing scores; compare activation decisions and native arithmetic separately.
