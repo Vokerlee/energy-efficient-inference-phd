@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Approximation-mode learning and fine-grained rollback already share a two-level controller.
+
 Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Verification restores the declared reconstructed target, not an unspecified full-precision oracle.
 
 Additional comparator: [GateRQ](../papers/2026-chen-gaterq.md) — A cheap first-level gate precedes selective refinement; compare proxy assumptions and physical transfer costs.
