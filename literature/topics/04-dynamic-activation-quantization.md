@@ -1,5 +1,9 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Berend–Kontorovich](../papers/2013-berend-kontorovich-kearns-saul.md) supplies
+a probability-dependent Bernoulli exponential bound; finite stochastic
+rounding still needs its implemented bias and joint-randomness contract.
+
 [Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md) is
 prior art for feedback-aware range adaptation, distinct from neural quality.
 

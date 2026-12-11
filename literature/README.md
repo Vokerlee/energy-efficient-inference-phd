@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Bernoulli-law exponential bound: [Berend–Kontorovich](papers/2013-berend-kontorovich-kearns-saul.md), topics 04, 13; a two-sided MGF coefficient differs from variance and needs a joint-law contract for vector use.
+
 Precision-dependent confidence: [PACS publisher abstract](papers/2026-gu-precision-miscalibration.md), topics 13, 14; full derivations remain unread, so the reported proxy is not an established error certificate.
 
 Non-monotone risk validation: [Learn then Test](papers/2021-angelopoulos-learn-then-test.md), topics 12, 13, 14; simultaneous candidate validation does not validate an arbitrary mixture of their actions.
