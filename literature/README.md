@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [ECASQ](papers/2026-ben-basat-entropy-constrained-asq.md): permitted alphabets, entropy-aware optimization and the difference between single actions, time-sharing and physical rate.
+
 - [QUIVER](papers/2024-ben-basat-quiver.md): current-vector stochastic level selection, weighted variants and explicit sorting/grid/caller costs.
 
 - [Reproducible ExGEMM](papers/2016-iakymchuk-reproducible-gemm.md): exact residual filtering, early exit, long accumulators and explicit baseline limitations.
