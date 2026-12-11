@@ -23,3 +23,24 @@ agreement, whole K256-vector reuse or inference task quality. Those different
 objectives require an explicit cost/error comparison; the application change
 alone does not establish novelty. RNG, statistics, pairing and storage are
 hardware costs rather than free consequences of scalar unbiasedness.
+
+## Explicit activation-pair specialization
+
+Rechecked 2026-12-11 against Appendix C.1–C.2. For a receiving matrix
+`W` and activation column `x`, set the paper's recorded operand `X = W`
+and rounded candidate `Z = x`. Its forward risk becomes
+`E ||W (x_hat - x)||_2^2`. The paper permits singleton boundary blocks;
+with one candidate column, its row pairs are activation-coordinate pairs.
+The controlling correlation is `W[:, i]^T W[:, j]`.
+
+Consequently, choosing common or complementary thresholds from that sign,
+preserving marginals and minimizing pair output MSE, is already a
+specialization of the stated result. Changing weights to activations alone
+does not supply a new rounding algorithm.
+
+Finite random-bit marginals can be analyzed around their own conditional
+means; bias relative to the original activation remains separately payable.
+The theorem does not automatically supply a tail certificate for dependent
+errors, a whole-network guarantee, or a hardware-cost advantage. Reusing an
+activation across output panels also requires the full receiving objective:
+an optimal sign for one panel can increase another panel's error.
