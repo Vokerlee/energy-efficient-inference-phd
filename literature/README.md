@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Optimal moment inequalities](papers/2005-bertsimas-optimal-moment-inequalities.md): established optimization of event probabilities from specified moments and support; information limits differ from certificate conservatism and hardware cost.
+
 - [PTX sparse MMA contract](papers/2026-nvidia-sparse-mma-contract.md): exact operand/metadata layouts and instruction-substitution limits; PTX is a virtual interface.
 
 - [Dissecting Tensor Cores](papers/2022-sun-dissecting-tensor-cores.md): sparse/dense performance counterparts and numerical probes; performance correspondence is not bitwise equivalence.

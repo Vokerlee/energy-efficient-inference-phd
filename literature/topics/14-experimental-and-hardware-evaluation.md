@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — A tight bound is relative to declared support and moments; sharpness and hardware implementation cost require different evidence.
+
 Additional comparator: [PTX sparse MMA contract](../papers/2026-nvidia-sparse-mma-contract.md) — Validate every fragment and metadata encoding on exact small-integer controls before numerical characterization.
 
 Additional comparator: [Dissecting Tensor Cores](../papers/2022-sun-dissecting-tensor-cores.md) — Inspect sparse/dense instruction shape and numerical scope separately from timing similarity.
