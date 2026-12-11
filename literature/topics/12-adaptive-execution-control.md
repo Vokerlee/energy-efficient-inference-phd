@@ -654,3 +654,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Selecting Computations: Theory and Applications](../papers/2012-hay-selecting-computations.md): Paid computation selection and stopping; Bayesian utility differs from sure numerical safety.
 
 - [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md): Learned feature acquisition trades prediction loss against observation cost.
+
+- [Bertsimas and Sim, 2004](../papers/2004-bertsimas-price-robustness.md): budgeted support and dual thresholds separate known robust optimization from quantization-specific observation and metadata costs.
