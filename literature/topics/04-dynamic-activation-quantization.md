@@ -357,6 +357,10 @@ prepared mappings. [Adana](../papers/2026-geng-adana.md) describes an approximat
 online metric and dedicated engine; its reviewed evidence is abstract/slides.
 An absent public RTL repository does not prove absence of an implementation.
 
+FGMP's PPU cost is amortized after logical reductions and through sharing.
+Its reported overhead cannot be transferred using only a physical array's
+tile dimensions; distinguish logical reduction length, utilization and ports.
+
 ## Speculation can target conversion energy
 
 Supplement reviewed **2026-11-23**. [RAELLA](../papers/2023-andrulis-raella.md)

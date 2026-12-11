@@ -33,3 +33,15 @@ by receiving-weight second moments. Its baseline threshold is a dynamic
 within-layer percentile, unlike the primary policy's calibrated global
 threshold. A coarse group-moment surrogate is not an exact reproduction of
 this channel-weighted baseline.
+
+## Cost placement and sharing
+
+Focused refresh, 2026-12-11: Sections 4.2–4.3 and 5.4.2–5.4.3. The PPU operates
+after accumulation, before activation storage. The authors report 25.7 pJ per
+block under random stimulus; their sub-one-percent energy argument amortizes
+this over long reductions. In the 16-lane prototype, PPU area is 85% of one
+FGMP datapath; sharing across PEs changes that comparison. Their balanced model
+requires U>=L*P/K for U PPUs, P PEs and L vector lanes, with block size 16.
+Here K is the logical reduction length. These are prototype-specific estimates,
+not our array's costs or a universal observer-overhead fraction. Metadata ports,
+buffering, utilization and end-to-end placement still require matched evidence.
