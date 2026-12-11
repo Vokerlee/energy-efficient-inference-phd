@@ -1,5 +1,8 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+[D-Legion](../papers/2026-abdelmaksoud-d-legion.md) combines precision,
+spatial reduction and multicast; distinguish N expansion from K expansion.
+
 [Bit Fusion](../papers/2018-sharma-bit-fusion.md) explicitly couples fusion
 configuration, buffer-access widths, loop order and modeled memory costs.
 

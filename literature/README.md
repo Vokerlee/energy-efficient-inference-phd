@@ -466,6 +466,7 @@ or access date and a distinct documentation-reading status.
 | [`yao2022zeroquant`](papers/2022-yao-zeroquant.md) | 04 | Software runtime quantization and conversion-overhead baseline. |
 | [`rouhani2023mx`](papers/2023-rouhani-microscaling.md) | 04, 08 | Microscaling representation and conversion foundations. |
 | [`abdelmaksoud2026adip`](papers/2026-abdelmaksoud-adip.md) | 04 | Precision-scalable systolic execution; controller distinction. |
+| [`abdelmaksoud2026dlegion`](papers/2026-abdelmaksoud-d-legion.md) | 02, 07, 15 | Combined precision/sparsity/reuse; spatial reduction and comparison-resource controls. |
 | [`fasoli2026microscaling`](papers/2026-fasoli-microscaling-limits.md) | 04 | Scale quantization can defeat finer grouping. |
 | [`song2020drq`](papers/2020-song-drq.md) | 04, 12 | Live regional precision with prepared thresholds; focused full text reviewed. |
 | [`liu2024drift`](papers/2024-liu-drift.md) | 04, 12 | Distribution-based adaptation competitor; full text pending. |
