@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+Intrinsic branch observation: [CATS](../papers/2024-lee-cats.md) evaluates
+the gate before selectively executing the other FFN projections.
+
 Additional comparator: [Speculative-precision disclosure](../papers/2021-diamantopoulos-speculative-precision-disclosure.md) — Operand-based unit selection differs from a normalized-output accuracy certificate.
 
 Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Approximation-mode learning and fine-grained rollback already share a two-level controller.
