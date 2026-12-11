@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Neural dimensional analysis](papers/2026-kim-neural-dimensional-analysis.md): radial/tangential normalization bounds and shared-scale quantization assumptions.
+
 - [Cross-time directional selection](papers/2026-naouali-cross-time-directions.md): matched direction–trajectory replay distinguishes sensitivity populations and metrics.
 
 - [Imai–Iri curve approximation](papers/1986-imai-iri-polygonal-approximation.md): classical feasible-edge graph and shortest-path selection, with explicit metric and OCR-reading limits.

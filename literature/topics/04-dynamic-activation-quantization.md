@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Neural dimensional analysis](../papers/2026-kim-neural-dimensional-analysis.md) — Shared-scale and per-token quantization have different directional-error contracts.
+
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — Shared-randomness adaptive codebooks are prior art; preserve the actual rounding and reconstruction law.
 
 Additional comparator: [ECASQ](../papers/2026-ben-basat-entropy-constrained-asq.md) — Adaptive levels from arbitrary permitted alphabets are existing work; physical online mode constraints require separate comparison.
