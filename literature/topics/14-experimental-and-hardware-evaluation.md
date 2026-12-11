@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Randomized trace confidence](../papers/2011-avron-randomized-trace.md) — Unbiased probe averages and validated upper certificates are different evidence.
+
 Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Preserve the theorem's correction/support/statistics assumptions when comparing safe correction mechanisms.
 
 Additional comparator: [Sum-product error graphs](../papers/2025-castro-sum-product-rounding.md) — Preserve actual reuse and randomness dependencies when constructing a numerical certificate or simulator comparison.
