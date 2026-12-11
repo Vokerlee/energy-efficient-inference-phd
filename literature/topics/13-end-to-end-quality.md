@@ -698,3 +698,6 @@ positive integer arithmetic and area/operation-count evaluation differ from
 a relative dense approximation gate on a fixed tiled matrix array. Prepared
 state, numerical allowances, data movement and early commitment still need
 specific comparisons; the existence of hardware checking is not a new claim.
+Error-free diagnostic foundation, reviewed **2026-12-11**:
+[Ogita–Rump–Oishi](../papers/2005-ogita-accurate-sum-dot-product.md), Sections 2–3.
+
