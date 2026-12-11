@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Output-sketch AMM](papers/2026-uffenheimer-output-sketch-amm.md): output-relative expected error with explicit bias, transform and selection-layout limits.
+
 - [Speculative-precision hardware disclosure](papers/2021-diamantopoulos-speculative-precision-disclosure.md): existing operand-bit selection across width-specific units; disclosure and physical evidence differ.
 
 - [Generalized Wielandt inequality](papers/2012-lin-sinnamon-wielandt.md): classical conditioned angle bounds, with vector-sign and positive-definiteness requirements.
