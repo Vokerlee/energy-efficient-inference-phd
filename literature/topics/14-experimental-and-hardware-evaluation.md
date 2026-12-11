@@ -1,5 +1,9 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[PACE](../papers/2026-pace-cascaded-approximation.md) supplies strong static
+and time-sharing comparisons; model-based energy and confidence-order
+assumptions need separate validation.
+
 [Pine](../papers/2021-izycheva-pine-invariants.md) is a methodological comparator
 for discovering and checking finite-arithmetic invariants; simulations alone
 do not establish its accepted invariant.
