@@ -1,5 +1,9 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Robucci's arithmetic lecture](../papers/undated-robucci-iterative-arithmetic.md)
+documents standard shift/subtract quotient selection; integer boundary
+semantics and final circuit costs require explicit contracts.
+
 Additional mathematical comparator: [Imai–Iri approximation](../papers/1986-imai-iri-polygonal-approximation.md) — Feasible-edge graph selection is classical; a numerical-envelope edge test and finite implementation need their own proof.
 
 Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — Geometric support tables and multiplicative approximation are established; rounded metadata needs separate enclosures.
