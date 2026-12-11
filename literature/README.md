@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Randomized trace confidence](papers/2011-avron-randomized-trace.md): sampling assumptions and confidence differ from unbiasedness of a sensitivity estimate.
+
 - [Exact finite attention responses](papers/2026-huang-finite-attention-responses.md): sparse local score/value updates and reference-assisted precision repair.
 
 - [Online softmax normalization](papers/2018-milakov-online-softmax.md): established streaming state, rescaling and fusion.
