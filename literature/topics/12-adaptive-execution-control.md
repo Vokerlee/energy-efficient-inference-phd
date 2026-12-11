@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Switched systems](../papers/1999-liberzon-switched-systems.md) supplies
+classical common-state and switching-stability controls for stateful modes.
+
 [SnaPEA](../papers/2018-akhlaghi-snapea.md) separates exact monotone-tail
 termination from prepared speculation and explicitly encounters lane idling.
 
