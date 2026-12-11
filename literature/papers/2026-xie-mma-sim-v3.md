@@ -37,3 +37,28 @@ boundaries. This existing model predicts zero-expanded versus compact reduction
 differences; that phenomenon is not a new floating-point law. Sparse operand
 selection still needs its own validated mapping. No sparse artifact inspection
 or universal sparse/dense equivalence proof was performed here.
+
+## Artifact refresh — 2026-12-11
+
+Focused source inspection at commit
+[`b953d7401f7c00a4ad01fedaaeed033734c11fff`](https://github.com/microsoft/MMA-Sim/tree/b953d7401f7c00a4ad01fedaaeed033734c11fff):
+README, T-FDPA helpers and dispatch, TPU FDP arithmetic and TPU interface.
+No package was installed, imported or run; hardware equivalence tests and
+the complete artifact remain unaudited.
+
+- [T-FDPA source](https://github.com/microsoft/MMA-Sim/blob/b953d7401f7c00a4ad01fedaaeed033734c11fff/src/mmasim/mmasim/arithmetic/fdpa.py)
+  explicitly aligns/truncates products and the carried accumulator, then retires
+  each chunk. Its power-of-two helper deliberately uses binary64; a comment
+  notes that selecting a narrower carrier would require a data-dependent check.
+- [TPU arithmetic](https://github.com/microsoft/MMA-Sim/blob/b953d7401f7c00a4ad01fedaaeed033734c11fff/src/mmasim/mmasim/arithmetic/fdp.py)
+  and [interface](https://github.com/microsoft/MMA-Sim/blob/b953d7401f7c00a4ad01fedaaeed033734c11fff/src/mmasim/mmasim/tpu/sim.py)
+  now include BF16 and FP8 models. In the FP8 path, p9 partial/carry rounding is
+  distinct from FP32 storage. Optional C is an external merge after the MXU
+  result, not an initial systolic carry. Do not treat the paper's future TPU
+  extension as absent from the current source.
+
+Neither the inspected paper Section III-D nor these inspected code paths
+establishes a pre-GEMM state/range equivalence selector. This bounded inspection
+does not prove absence across the artifact, its history or other work. Exact
+filtering and conditional arithmetic choices are already prior art; any proposed
+shortcut still needs a specific reference contract and paid-cost comparison.

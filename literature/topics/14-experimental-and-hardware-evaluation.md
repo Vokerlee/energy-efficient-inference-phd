@@ -58,6 +58,11 @@ Additional comparator: [zhang2025fpannetworks](../papers/2025-zhang-accumulation
 
 Additional comparator: [xie2026mmasimv3](../papers/2026-xie-mma-sim-v3.md) — GPU-accelerated exact simulation exists; instruction arithmetic contracts differ.
 
+The December 11 pinned artifact refresh also finds TPU models and explicit
+intermediate truncation. Paper-era future-work statements do not establish
+current implementation gaps, and FP32 output storage does not identify carry
+precision or the placement of an external accumulator merge.
+
 Additional comparator: [khodaiemehr2026zivsumcheck](../papers/2026-khodaiemehr-ziv-sumcheck.md) — Once-rounded reference; generic guards leave native-order certification open.
 
 Additional comparator: [kapre2007optimistic](../papers/2007-kapre-optimistic-fp-accumulation.md) — Exact ordered sum via speculative prefixes and iterative correction.
