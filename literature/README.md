@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Head-wise Attention Correction](papers/2026-ichikawa-headwise-attention-correction.md): token-merging covariance distortion, diagonal correction and placement overhead.
+
 - [Complementary Lattice Correction](papers/2026-nguyen-complementary-lattice-correction.md): calibrated adjacent weight-code changes with a conditional MSE budget; mean-shift descent and pointwise safety are different contracts.
 
 - [Sum-product error graphs](papers/2025-castro-sum-product-rounding.md): established reuse-sensitive martingale construction and nonlinear drift boundary; an excluded graph is not automatically an invalid computation.

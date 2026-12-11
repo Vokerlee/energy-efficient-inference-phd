@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [HAC](../papers/2026-ichikawa-headwise-attention-correction.md) — Calibrated/learned attention correction differs from pointwise safety.
+
 Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Calibration mean-shift improvement differs from conditional population MSE and from pointwise/network guarantees.
 
 Additional comparator: [Sum-product error graphs](../papers/2025-castro-sum-product-rounding.md) — Recursive probabilistic arithmetic analysis and drift decomposition are established; nonlinear reuse requires its own bound.
