@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Probabilistic neural rounding analysis](papers/2026-beuzeville-neural-rounding.md): established arithmetic/activation error models and whole-network bounds; manuscript and later journal reading scopes remain distinct.
+
 - [Optimal moment inequalities](papers/2005-bertsimas-optimal-moment-inequalities.md): established optimization of event probabilities from specified moments and support; information limits differ from certificate conservatism and hardware cost.
 
 - [PTX sparse MMA contract](papers/2026-nvidia-sparse-mma-contract.md): exact operand/metadata layouts and instruction-substitution limits; PTX is a virtual interface.
