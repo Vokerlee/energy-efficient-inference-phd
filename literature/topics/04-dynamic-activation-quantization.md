@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Non-increasing quantization MSE under a verified correction budget is established; current-residual activation decisions need their own construction and cost comparison.
+
 Additional comparator: [Sum-product error graphs](../papers/2025-castro-sum-product-rounding.md) — Shared noisy ancestors in multiplicative paths affect the rounding law; conditional centering and drift need explicit treatment.
 
 Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Conditional arithmetic-noise and activation assumptions precede a probabilistic guarantee; finite-bit controller semantics require separate proof.

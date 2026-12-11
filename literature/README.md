@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Complementary Lattice Correction](papers/2026-nguyen-complementary-lattice-correction.md): calibrated adjacent weight-code changes with a conditional MSE budget; mean-shift descent and pointwise safety are different contracts.
+
 - [Sum-product error graphs](papers/2025-castro-sum-product-rounding.md): established reuse-sensitive martingale construction and nonlinear drift boundary; an excluded graph is not automatically an invalid computation.
 
 - [Probabilistic neural rounding analysis](papers/2026-beuzeville-neural-rounding.md): established arithmetic/activation error models and whole-network bounds; manuscript and later journal reading scopes remain distinct.
