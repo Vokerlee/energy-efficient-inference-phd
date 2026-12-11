@@ -688,3 +688,13 @@ observed projection energy into an upper error-norm bound. It differs from
 using an upper-tail theorem to obtain a lower norm witness. A finite projection
 law, conditional independence, arithmetic allowance and paid acquisition are
 separate requirements; no hardware observer or final-task result is reproduced.
+
+## Hardware randomized verification has established precedents
+
+[Lisbôa–Erigson–Carro (2007)](../papers/2007-lisboa-matrix-checker.md),
+`lisboa2007matrixchecker`, implements complementary binary Freivalds checks
+in a combinational hardware example. Its single-result-error contract,
+positive integer arithmetic and area/operation-count evaluation differ from
+a relative dense approximation gate on a fixed tiled matrix array. Prepared
+state, numerical allowances, data movement and early commitment still need
+specific comparisons; the existence of hardware checking is not a new claim.
