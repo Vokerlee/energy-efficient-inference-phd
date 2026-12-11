@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [SmoothQuant shared-input source](../papers/2024-smoothquant-shared-input-source.md) — QKV, gate/up and parallel attention/FFN call sites already share preparation across receiving operators.
+
 Additional comparator: [Model Optimizer source](../papers/2026-nvidia-shared-input-quantization-source.md) — Shared-input discovery, diffusion QKV grouping and prescale preparation are existing fusion mechanisms.
 
 Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Progressive availability overlaps transfer with speculative computation and paid verification.

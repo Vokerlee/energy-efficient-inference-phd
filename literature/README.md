@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [SmoothQuant shared-input source](papers/2024-smoothquant-shared-input-source.md): common preparation already covers QKV, gate/up and a parallel attention/FFN branch.
+
 - [Model Optimizer shared-input preparation](papers/2026-nvidia-shared-input-quantization-source.md): existing diffusion QKV grouping, common prescales and quantizer metadata preparation.
 
 - [Lynx progressive transfer](papers/2026-han-lynx-progressive-transfer.md): anchor/residual availability and paid verification against reconstructed INT8 KV.
