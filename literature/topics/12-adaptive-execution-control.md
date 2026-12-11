@@ -735,3 +735,10 @@ positive integer arithmetic and area/operation-count evaluation differ from
 a relative dense approximation gate on a fixed tiled matrix array. Prepared
 state, numerical allowances, data movement and early commitment still need
 specific comparisons; the existence of hardware checking is not a new claim.
+## Trace-query counts and execution costs
+
+[Hutch++](../papers/2021-meyer-hutchplusplus.md), Algorithm 1, uses separate
+construction and validation probes and explicitly prices basis/projection
+work. For an implicit error Gram, one query can contain both forward and
+adjoint applications. Their accelerator data paths and preparation costs
+need separate accounting; a rectangular variant requires its own argument.

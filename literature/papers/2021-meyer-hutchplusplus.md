@@ -24,3 +24,18 @@ Frobenius error from projected products. This is established mathematics.
 The basic estimator is not Hutch++ itself. Small probe counts do not imply a
 tight certificate, and changing the error matrix using estimator feedback
 requires separate justification. Include projection and postprocessing costs.
+
+## Explicit query and dependence boundary
+
+Focused refresh, 2026-12-12: [arXiv v5 primary PDF](https://arxiv.org/pdf/2010.09649v5),
+Sections 1.1–1.3, Algorithm 1 and Theorem 1. Proofs and experiments were not
+reproduced. The algorithm builds Q from AS, then queries AQ and the projected
+independent validation matrix. Its additional basis/projection work is explicit.
+
+For A=EE^T, each A query contains both an E and an E^T application. A basis
+built directly from ER instead is a rectangular range-finder variant, not a
+literal implementation of Algorithm 1; its fixed-basis residual argument
+does not automatically inherit Hutch++'s query-complexity guarantee. On an
+accelerator, adjoint input rows, prepared forward columns and basis operations
+can have different issue, programming and representation costs. Counting all
+of them as interchangeable matrix-vector queries can hide those costs.
