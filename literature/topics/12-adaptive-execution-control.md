@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[SnaPEA](../papers/2018-akhlaghi-snapea.md) separates exact monotone-tail
+termination from prepared speculation and explicitly encounters lane idling.
+
 [Feature hashing v5](../papers/2010-weinberger-feature-hashing.md) is a sparse
 observer comparator with paid routing/collisions and a probabilistic contract.
 

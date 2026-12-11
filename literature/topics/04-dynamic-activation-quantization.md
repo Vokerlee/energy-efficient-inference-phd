@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[SnaPEA](../papers/2018-akhlaghi-snapea.md) already uses partial sums for
+early ReLU decisions; remaining-product precision needs its own error contract.
+
 [PDE-based quantization](../papers/2022-ben-yair-pde-quantization.md) changes
 smoothing/architecture; compare a frozen-graph observer separately.
 
