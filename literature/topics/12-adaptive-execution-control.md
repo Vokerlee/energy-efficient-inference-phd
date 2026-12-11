@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) controls
+discarded signal mass through calibrated spatial selection; precision
+selection needs its own loss and execution-dependency contract.
+
 [Robucci's arithmetic lecture](../papers/undated-robucci-iterative-arithmetic.md)
 provides a standard quotient-selection primitive; table capacity and
 per-decision lookup work are separate costs.

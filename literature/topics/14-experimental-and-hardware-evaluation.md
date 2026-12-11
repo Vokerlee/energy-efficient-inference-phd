@@ -1,5 +1,9 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) separates
+calibration of a coarse selection loss from empirical final-output metrics;
+its local-refinement and exchangeability assumptions remain explicit.
+
 [Janson](../papers/2004-janson-partly-dependent-sums.md) is a classical
 dependency-aware concentration comparator; retain actual random-error
 ownership when pooling reused outputs.
