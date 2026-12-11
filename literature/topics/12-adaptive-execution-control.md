@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Robucci's arithmetic lecture](../papers/undated-robucci-iterative-arithmetic.md)
+provides a standard quotient-selection primitive; table capacity and
+per-decision lookup work are separate costs.
+
 [Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md)
 provides a classical feedback/range comparator with explicit analysis assumptions.
 
