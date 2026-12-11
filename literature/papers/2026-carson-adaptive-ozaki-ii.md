@@ -1,6 +1,6 @@
 # Adaptive accuracy-driven parameter selection for the Ozaki-II scheme and its application to block LU factorization
 
-- Citation key: `carson2026adaptiveozaki`.
+- Citation key: `carson2026adaptiveozaki2`.
 - Authors: Erin Carson; Yuxin Ma.
 - Version: arXiv2612.11504v1, 7 December 2026; preprint.
 - Source: [primary text](https://arxiv.org/html/2612.11504v1).
