@@ -880,3 +880,5 @@ or access date and a distinct documentation-reading status.
 - [`diffenderfer2021qdot`](papers/2021-diffenderfer-qdot.md): Runtime exponent-bin precision/perforation with explicit relative-bound assumptions and paid parameter selection.
 
 - [`aguirre2024errorcredits`](papers/2024-aguirre-error-credits.md): Value-dependent probability credits and composition; numerical magnitude contracts remain a separate obligation.
+
+- [`sampson2017closed`](papers/2017-sampson-approximate-research.md): Author viewpoint on control costs, input-distribution assumptions and strong task-quality baselines; not a field-wide impossibility result.
