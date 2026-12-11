@@ -919,3 +919,11 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 Residual diagnostic foundation, reviewed **2026-12-11**:
 [Ogita–Rump–Oishi](../papers/2005-ogita-accurate-sum-dot-product.md), Algorithm 3.1/Theorem 3.4.
 
+
+## Evaluation of jointly approximate computations
+
+[Carson (2026)](../papers/2026-carson-balancing-inexactness.md),
+`carson2026balancinginexactness`, is a numerical-analysis comparator for coupled
+approximation and arithmetic error. Its experiments do not establish another
+accelerator's energy. Compare joint and separate methods at the same declared
+accuracy target, with preprocessing, conversion and observation costs included.
