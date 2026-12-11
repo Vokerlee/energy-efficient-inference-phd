@@ -440,3 +440,13 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [MixDiT](../papers/2025-kim-mixdit.md): Prepared mixed-MX allocation, channel reorder and precision-flexible systolic execution; simulator-based hardware comparison.
 
 - [Arithmetic Packing on Wide Integer Datapaths in DSP Primitives of Modern FPGA Devices](../papers/2026-borntraeger-arithmetic-packing.md): Signed DSP packing, paid spill tracking and convolution input generation; fixed array ports remain a separate constraint.
+
+## Hardware randomized verification has established precedents
+
+[Lisbôa–Erigson–Carro (2007)](../papers/2007-lisboa-matrix-checker.md),
+`lisboa2007matrixchecker`, implements complementary binary Freivalds checks
+in a combinational hardware example. Its single-result-error contract,
+positive integer arithmetic and area/operation-count evaluation differ from
+a relative dense approximation gate on a fixed tiled matrix array. Prepared
+state, numerical allowances, data movement and early commitment still need
+specific comparisons; the existence of hardware checking is not a new claim.
