@@ -656,3 +656,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md): Learned feature acquisition trades prediction loss against observation cost.
 
 - [Bertsimas and Sim, 2004](../papers/2004-bertsimas-price-robustness.md): budgeted support and dual thresholds separate known robust optimization from quantization-specific observation and metadata costs.
+
+- [Draw Once, 2026](../papers/2026-wang-draw-once.md): temporal randomness reuse reduces representation changes; fixed-input marginals do not certify adaptive seed reuse.

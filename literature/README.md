@@ -874,3 +874,5 @@ or access date and a distinct documentation-reading status.
 - [`ordentlich2026highrate`](papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
 
 - [`bertsimas2004robustness`](papers/2004-bertsimas-price-robustness.md): Classical budgeted-support LP and dual; foundation for compressed sum/max moment envelopes, not a runtime quantization controller.
+
+- [`wang2026drawonce`](papers/2026-wang-draw-once.md): Permanent-threshold export coupling; fixed-master optimality and the explicit adaptive-dependence boundary matter for live confidence claims.
