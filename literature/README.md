@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Joint-approximation comparator: [Carson on balancing inexactness](papers/2026-carson-balancing-inexactness.md), topics 10, 13, 14; numerical precision and algorithmic approximation require a shared accuracy objective.
+
 Numerical diagnostic foundation: [Ogita–Rump–Oishi](papers/2005-ogita-accurate-sum-dot-product.md), topics 13, 14.
 
 Hardware verification comparator: [Lisbôa–Erigson–Carro](papers/2007-lisboa-matrix-checker.md), topics 02, 12, 13; complementary binary checks address a single-error contract rather than dense approximation quality.

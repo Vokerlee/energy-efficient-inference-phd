@@ -701,3 +701,11 @@ specific comparisons; the existence of hardware checking is not a new claim.
 Error-free diagnostic foundation, reviewed **2026-12-11**:
 [Ogita–Rump–Oishi](../papers/2005-ogita-accurate-sum-dot-product.md), Sections 2–3.
 
+
+## Coupled sources of numerical inexactness
+
+[Carson (2026)](../papers/2026-carson-balancing-inexactness.md),
+`carson2026balancinginexactness`, illustrates why arithmetic precision should
+be evaluated against the actual approximation objective. Neural propagation,
+cross-error interactions and final-quality contracts still need their own
+analysis; an isolated tensor threshold is not automatically that objective.
