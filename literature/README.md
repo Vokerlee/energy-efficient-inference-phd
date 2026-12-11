@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Nonsubtractive dither theory](papers/2000-wannamaker-nonsubtractive-dither.md): constant moments, digital endpoint conventions and independence are distinct contracts.
+
 - [Randomized trace confidence](papers/2011-avron-randomized-trace.md): sampling assumptions and confidence differ from unbiasedness of a sensitivity estimate.
 
 - [Exact finite attention responses](papers/2026-huang-finite-attention-responses.md): sparse local score/value updates and reference-assisted precision repair.
