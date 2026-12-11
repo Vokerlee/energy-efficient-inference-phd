@@ -609,3 +609,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Variance-based SR bounds; operation-rounding and activation-rounding contracts differ.
 
 - [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
+
+- [aguirre2024errorcredits](../papers/2024-aguirre-error-credits.md): Established probability-budget composition; separate it from numerical error transport and device-specific arithmetic contracts.
