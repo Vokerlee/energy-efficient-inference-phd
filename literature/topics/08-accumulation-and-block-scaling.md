@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — Geometric support tables and multiplicative approximation are established; rounded metadata needs separate enclosures.
+
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — A short label plus shared randomness does not identify a narrow integer operand or its accumulation semantics.
 
 Additional comparator: [ECASQ](../papers/2026-ben-basat-entropy-constrained-asq.md) — Symbol entropy and reconstruction alphabets do not identify the integer operand width or accumulation contract.
