@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Nonsubtractive dither](../papers/2000-wannamaker-nonsubtractive-dither.md) — Constant second moments do not imply independence or an unchanged nonlinear output law.
+
 Additional comparator: [Randomized trace confidence](../papers/2011-avron-randomized-trace.md) — Estimated sensitivity needs confidence and fixed-operator assumptions before adaptive reuse.
 
 Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Exact local readout changes differ from downstream gradient predictions and network guarantees.

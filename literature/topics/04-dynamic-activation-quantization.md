@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Nonsubtractive dither](../papers/2000-wannamaker-nonsubtractive-dither.md) — Constant input-independent moments are established; finite digital semantics need their own contract.
+
 Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Exact sparse repair already exists; reference-free observation and cost require separate treatment.
 
 Additional comparator: [HAC](../papers/2026-ichikawa-headwise-attention-correction.md) — Covariance-driven diagonal correction is established beyond quantization.
