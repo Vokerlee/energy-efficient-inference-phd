@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Active anytime risk control](../papers/2024-xu-active-anytime-risk.md) — Query probabilities and target-population assumptions must accompany selective expensive-reference measurements.
+
 Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Checker error distributions, transitions and recovery costs belong in the evaluated quality/energy contract.
 
 Additional comparator: [Randomized trace confidence](../papers/2011-avron-randomized-trace.md) — Unbiased probe averages and validated upper certificates are different evidence.
