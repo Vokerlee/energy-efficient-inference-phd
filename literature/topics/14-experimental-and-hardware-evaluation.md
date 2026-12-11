@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — A table-approximation guarantee compares declared functions, not missing-observation uncertainty or neural quality.
+
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — Codebook metadata, reconstruction and RNG must be priced at the deployed reuse granularity; manuscript and publisher reading scopes are distinct.
 
 Additional comparator: [ECASQ](../papers/2026-ben-basat-entropy-constrained-asq.md) — Ideal entropy-plus-metadata accounting excludes framing/redundancy; time-sharing differs from a hard single-action hardware budget.
