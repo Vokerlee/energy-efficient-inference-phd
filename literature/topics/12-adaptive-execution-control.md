@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[HEC](../papers/2014-javdani-hyperedge-cutting.md) already handles overlapping
+successful-action regions and paid tests; terminal execution costs and the
+universally safe fallback must be modeled for precision control.
+
 [Pine invariant synthesis](../papers/2021-izycheva-pine-invariants.md) combines
 simulation, diverse counterexamples and finite-arithmetic checking. Synthesizing
 an invariant differs from synthesizing and pricing a live precision observer.
