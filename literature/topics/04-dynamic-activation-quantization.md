@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[PDE-based quantization](../papers/2022-ben-yair-pde-quantization.md) changes
+smoothing/architecture; compare a frozen-graph observer separately.
+
 [AFIQ](../papers/2026-anonymous-afiq.md) reports calibrated channels selected
 using activation-function attenuation; only indexed primary excerpts reviewed.
 

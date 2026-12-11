@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[PDE-based quantization](../papers/2022-ben-yair-pde-quantization.md) separates
+local injection and propagation; monotone-activation assumptions matter.
+
 [AFIQ](../papers/2026-anonymous-afiq.md) motivates quantization through small
 activation derivatives; distinguish a heuristic from an interval error bound.
 
