@@ -1,5 +1,8 @@
 # 02 — Systolic-array architectures and alternative matrix multipliers
 
+[Bit Fusion](../papers/2018-sharma-bit-fusion.md) explicitly couples fusion
+configuration, buffer-access widths, loop order and modeled memory costs.
+
 [SnaPEA](../papers/2018-akhlaghi-snapea.md) uses per-kernel ordering and
 indexed inputs; compare this delivery contract with a shared-LHS systolic array.
 

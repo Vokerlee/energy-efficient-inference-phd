@@ -1,5 +1,9 @@
 # 01 — Energy of compute-bound versus memory-bound inference
 
+[Bit Fusion](../papers/2018-sharma-bit-fusion.md) separates modeled component
+energy and bandwidth sensitivity; its model redesigns and memory split need
+explicit controls before transfer to a fixed pretrained graph or another array.
+
 Additional comparator: [li2020operandshamming](../papers/2020-li-operands-hamming.md) — Prepared channel ordering/clustering and HD-aware training; 8×8 input-stationary post-layout scope.
 
 Reviewed: **2026-11-08**. Scope: targeted literature review, including public
