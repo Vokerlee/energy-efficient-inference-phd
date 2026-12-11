@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Sum-product error graphs](../papers/2025-castro-sum-product-rounding.md) — Recursive probabilistic arithmetic analysis and drift decomposition are established; nonlinear reuse requires its own bound.
+
 Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Deterministic and probabilistic nonlinear-network bounds are established; implementation-specific activation assumptions and version scope matter.
 
 Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — Distinguish moment-constrained probability guarantees from a particular finite rounding law and neural task quality.
