@@ -13,3 +13,15 @@ Accuracy and CRT reconstruction constraints jointly select asymmetric operand bi
 Section 3.4 bounds the scalar-versus-componentwise optimization gap under interior-bit-count and modulus assumptions. This is close prior for quantitatively trading observer cost against conservatism; generic accuracy-driven selection and cheap norm-based integer-MatMul control are established.
 
 The normwise reference scales error by products of operand norms; it is not relative to the possibly cancelled output. CRT reconstruction, exact integer products, scaling and overflow assumptions must hold. Adaptive block-LU stability is not automatically a neural-network quality bound, and several integer GEMMs may be uneconomic against native BF16/FP8. Its existence neither closes hardware-specific variants nor establishes their benefit. No GPU runtime is treated as target-chip timing or energy.
+
+## Completed-work statistics and rounding direction
+
+Focused refresh, 2026-12-11: Section 4.1, Equations 54–58, Algorithm 2 and
+Theorem 1's conditions/reference-rounding argument. Factor-prefix norms update
+from newly computed panels without rereading earlier entries. Thus using
+completed computation to inform later accuracy is already established.
+
+These are LU-factor prefixes, not completed output channels of one candidate
+neural GEMM. The theorem explicitly accounts for rounded norms and reference
+construction. Its arithmetic allowance does not turn an ordinary positive
+FP32 accumulation into a conservative lower-bound witness for another selector.
