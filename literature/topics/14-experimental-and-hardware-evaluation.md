@@ -1,5 +1,9 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Pine](../papers/2021-izycheva-pine-invariants.md) is a methodological comparator
+for discovering and checking finite-arithmetic invariants; simulations alone
+do not establish its accepted invariant.
+
 [PACS publisher abstract](../papers/2026-gu-precision-miscalibration.md)
 motivates checking the observer as well as the approximate computation;
 unread algorithm formulas and reported overheads are not verified premises.
