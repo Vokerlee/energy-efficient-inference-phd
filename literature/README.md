@@ -981,7 +981,7 @@ or access date and a distinct documentation-reading status.
 
 - [`benkhalifa2025dominance`](papers/2025-ben-khalifa-dominance-quantization.md): Reported static class-preserving precision optimization; primary abstract checked, manuscript proof conditions unread.
 
-- [`pace2026cascade`](papers/2026-pace-cascaded-approximation.md): Provisional indexed-primary comparison of paid precision cascades and exhaustive static controls; full text and author metadata pending.
+- [`pace2026cascade`](papers/2026-pace-cascaded-approximation.md): Full-text comparison of paid precision cascades, static/time-sharing controls and hardware-cost assumptions; metadata verified.
 
 - [`hay2012computations`](papers/2012-hay-selecting-computations.md): Paid computation selection and stopping; Bayesian utility differs from sure numerical safety.
 
