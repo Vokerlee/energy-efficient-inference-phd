@@ -855,3 +855,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Why Pay More When You Can Pay Less: A Joint Learning Framework for Active Feature Acquisition and Classification](../papers/2017-shim-active-feature-acquisition.md): Learned feature acquisition trades prediction loss against observation cost.
 
 - [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
+
+- [sampson2017closed](../papers/2017-sampson-approximate-research.md): Methodological viewpoint: strong baselines, total control costs and domain quality; its broad title does not close narrower questions.
