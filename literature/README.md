@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Active anytime risk control](papers/2024-xu-active-anytime-risk.md): selective labels and time-uniform inference; adaptive queries do not remove population assumptions.
+
 - [ApproxQA](papers/2017-wang-approxqa.md): existing online mode tuning and rollback with checker/distribution and transition-cost assumptions.
 
 - [Classical matrix equilibration](papers/1969-van-der-sluis-equilibration.md): induced norms and diagonal analysis scaling precede any grouped receiving-error certificate.
