@@ -4,7 +4,8 @@
 local injection and propagation; monotone-activation assumptions matter.
 
 [AFIQ](../papers/2026-anonymous-afiq.md) motivates quantization through small
-activation derivatives; distinguish a heuristic from an interval error bound.
+activation derivatives; distinguish a heuristic from an interval error bound,
+and its full-product quality path from its separately timed GEMM mix.
 
 Additional comparator: [Conservative AMM v5](../papers/2026-uhlmann-conservative-amm-v5.md) — Protected query identities and residual risk do not automatically survive finite materialization or nonlinear consumers.
 
