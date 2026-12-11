@@ -872,3 +872,5 @@ or access date and a distinct documentation-reading status.
 - [`elarar2025limitedsr`](papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
 
 - [`ordentlich2026highrate`](papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
+
+- [`bertsimas2004robustness`](papers/2004-bertsimas-price-robustness.md): Classical budgeted-support LP and dual; foundation for compressed sum/max moment envelopes, not a runtime quantization controller.
