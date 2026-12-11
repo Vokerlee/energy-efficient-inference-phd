@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — Distinguish moment-constrained probability guarantees from a particular finite rounding law and neural task quality.
+
 Additional comparator: [Maximal couplings](../papers/2020-jacob-maximal-couplings.md) — Agreement probability concerns a declared joint law; it is not a neural-error or task-quality certificate.
 
 Additional comparator: [Correlated Quantization](../papers/2022-suresh-correlated-quantization.md) — Unbiased scalar marginals and aggregate variance are different guarantees.
