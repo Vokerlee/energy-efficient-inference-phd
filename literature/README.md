@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [TR-ABFT](papers/2026-hua-tr-abft.md): encoded checksums and scheduled reuse of regular arrays.
+
 - [Photonic Ozaki/ABFT](papers/2026-hirasawa-photonic-ozaki-abft.md): noise recovery and modeled interface costs.
 
 - [Low-rank certification information](papers/2026-liu-low-rank-certification-information.md): paid validation, independent candidate families and certificate-induced stopping costs.
