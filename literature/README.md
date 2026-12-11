@@ -882,3 +882,5 @@ or access date and a distinct documentation-reading status.
 - [`aguirre2024errorcredits`](papers/2024-aguirre-error-credits.md): Value-dependent probability credits and composition; numerical magnitude contracts remain a separate obligation.
 
 - [`sampson2017closed`](papers/2017-sampson-approximate-research.md): Author viewpoint on control costs, input-distribution assumptions and strong task-quality baselines; not a field-wide impossibility result.
+
+- [`zhang2026certunda`](papers/2026-zhang-certunda.md): Certified post-computation rounding and selective recomputation with explicit hardware assumptions and paid vector overhead.

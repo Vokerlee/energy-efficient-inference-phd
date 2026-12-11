@@ -611,3 +611,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
 
 - [aguirre2024errorcredits](../papers/2024-aguirre-error-credits.md): Established probability-budget composition; separate it from numerical error transport and device-specific arithmetic contracts.
+
+- [zhang2026certunda](../papers/2026-zhang-certunda.md): Direct adaptive-fidelity comparator: correctly rounded results differ from permitted-error pre-GEMM activation decisions.
