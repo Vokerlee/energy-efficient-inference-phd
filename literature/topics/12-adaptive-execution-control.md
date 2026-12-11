@@ -257,6 +257,13 @@ show why guarantees for fixed inputs need not survive adaptive sketch queries.
 [Probabilistic range prediction](../papers/2025-santini-probabilistic-quantization.md)
 is another runtime-observation comparator with distinct calibrated preparation.
 
+Refresh **2026-12-11**: Slalom Section 3.2 already covers batching, prepared
+weight projections and secret-randomness reuse. Those mechanisms alone do not
+establish novelty. SProbe Sections III/VI add concrete state-version and
+executed-path validation obligations. Compare the reference semantics,
+information exposed to the controller, risk scope and actual data path before
+transferring a verification result to early precision selection.
+
 ## Search and limits
 
 Web searches on **2026-11-08** covered hardware-aware policy search,
