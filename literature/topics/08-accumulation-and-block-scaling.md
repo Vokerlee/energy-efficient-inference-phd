@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — A short label plus shared randomness does not identify a narrow integer operand or its accumulation semantics.
+
 Additional comparator: [ECASQ](../papers/2026-ben-basat-entropy-constrained-asq.md) — Symbol entropy and reconstruction alphabets do not identify the integer operand width or accumulation contract.
 
 Additional comparator: [QUIVER](../papers/2024-ben-basat-quiver.md) — An optimized stochastic codebook does not by itself specify uniform integer operands, finite RNG probabilities or device accumulation.

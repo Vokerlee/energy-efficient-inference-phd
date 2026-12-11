@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — Codebook metadata, reconstruction and RNG must be priced at the deployed reuse granularity; manuscript and publisher reading scopes are distinct.
+
 Additional comparator: [ECASQ](../papers/2026-ben-basat-entropy-constrained-asq.md) — Ideal entropy-plus-metadata accounting excludes framing/redundancy; time-sharing differs from a hard single-action hardware budget.
 
 Additional comparator: [QUIVER](../papers/2024-ben-basat-quiver.md) — Compare actual weighted C++ variants and level-count guarantees; include range preparation, decoding and the distinction between source MSE and network quality.

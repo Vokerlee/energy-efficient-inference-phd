@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Simba / AUQ](papers/2025-ben-basat-simba.md): shared-random reconstruction tables, unbiasedness scope and the distinction between stored labels and numerical operands.
+
 - [ECASQ](papers/2026-ben-basat-entropy-constrained-asq.md): permitted alphabets, entropy-aware optimization and the difference between single actions, time-sharing and physical rate.
 
 - [QUIVER](papers/2024-ben-basat-quiver.md): current-vector stochastic level selection, weighted variants and explicit sorting/grid/caller costs.
