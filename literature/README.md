@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Precision-dependent confidence: [PACS publisher abstract](papers/2026-gu-precision-miscalibration.md), topics 13, 14; full derivations remain unread, so the reported proxy is not an established error certificate.
+
 Non-monotone risk validation: [Learn then Test](papers/2021-angelopoulos-learn-then-test.md), topics 12, 13, 14; simultaneous candidate validation does not validate an arbitrary mixture of their actions.
 
 Risk-controlled spatial computation: [Conformal Adaptation](papers/2026-zaman-conformal-adaptation.md), topics 12, 13, 14; missed signal mass, local refinement and exchangeability delimit the guarantee.
