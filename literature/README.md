@@ -468,6 +468,7 @@ or access date and a distinct documentation-reading status.
 | [`abdelmaksoud2026adip`](papers/2026-abdelmaksoud-adip.md) | 04 | Precision-scalable systolic execution; controller distinction. |
 | [`abdelmaksoud2026dlegion`](papers/2026-abdelmaksoud-d-legion.md) | 02, 07, 15 | Combined precision/sparsity/reuse; spatial reduction and comparison-resource controls. |
 | [`robucciiterativearithmetic`](papers/undated-robucci-iterative-arithmetic.md) | 08, 12 | Established shift/subtract quotient selection; explicit boundary and hardware-cost scope. |
+| [`janson2004partlydependent`](papers/2004-janson-partly-dependent-sums.md) | 03, 13, 14 | Classical concentration with shared randomness; dependency and independence scopes. |
 | [`fasoli2026microscaling`](papers/2026-fasoli-microscaling-limits.md) | 04 | Scale quantization can defeat finer grouping. |
 | [`song2020drq`](papers/2020-song-drq.md) | 04, 12 | Live regional precision with prepared thresholds; focused full text reviewed. |
 | [`liu2024drift`](papers/2024-liu-drift.md) | 04, 12 | Distribution-based adaptation competitor; full text pending. |
