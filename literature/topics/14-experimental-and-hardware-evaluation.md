@@ -1,5 +1,9 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) distinguishes
+simultaneous candidate validation, subsequent selection and data-independent
+test ordering; actual candidate rollout and reference costs remain paid.
+
 [Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) separates
 calibration of a coarse selection loss from empirical final-output metrics;
 its local-refinement and exchangeability assumptions remain explicit.

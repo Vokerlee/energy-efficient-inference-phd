@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Non-monotone risk validation: [Learn then Test](papers/2021-angelopoulos-learn-then-test.md), topics 12, 13, 14; simultaneous candidate validation does not validate an arbitrary mixture of their actions.
+
 Risk-controlled spatial computation: [Conformal Adaptation](papers/2026-zaman-conformal-adaptation.md), topics 12, 13, 14; missed signal mass, local refinement and exchangeability delimit the guarantee.
 
 Memory/evaluation refresh: [Bit Fusion](papers/2018-sharma-bit-fusion.md), topics 01, 02; prepared access widths, schedule-dependent traffic and changed-model controls.

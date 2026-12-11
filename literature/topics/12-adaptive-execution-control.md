@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) provides
+simultaneous finite-candidate risk validation without a monotone-risk
+assumption; an adaptive policy is a different candidate from its fixed modes.
+
 [Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) controls
 discarded signal mass through calibrated spatial selection; precision
 selection needs its own loss and execution-dependency contract.
