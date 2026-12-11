@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Diagonal preconditioning](../papers/2025-ghadimi-diagonal-preconditioning.md) separates inexpensive Jacobi scaling from optimal worst-case conditioning; weighted-observer cost and neural contracts require separate checks.
+
 [Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) provides
 simultaneous finite-candidate risk validation without a monotone-risk
 assumption; an adaptive policy is a different candidate from its fixed modes.

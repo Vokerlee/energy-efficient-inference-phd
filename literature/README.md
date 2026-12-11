@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Prepared-metric comparator: [diagonal preconditioning](papers/2025-ghadimi-diagonal-preconditioning.md), topics 12, 13; Jacobi and worst-case conditioning optimize different criteria.
+
 Bernoulli-law exponential bound: [Berend–Kontorovich](papers/2013-berend-kontorovich-kearns-saul.md), topics 04, 13; a two-sided MGF coefficient differs from variance and needs a joint-law contract for vector use.
 
 Precision-dependent confidence: [PACS publisher abstract](papers/2026-gu-precision-miscalibration.md), topics 13, 14; full derivations remain unread, so the reported proxy is not an established error certificate.
