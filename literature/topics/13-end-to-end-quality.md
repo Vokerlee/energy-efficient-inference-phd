@@ -1,5 +1,9 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Berend–Kontorovich](../papers/2013-berend-kontorovich-kearns-saul.md) gives
+a scalar MGF bound, not a whole-network risk guarantee; coordinate and shared
+source laws must satisfy the vector concentration assumptions.
+
 [PACS](../papers/2026-gu-precision-miscalibration.md), read at publisher-abstract
 level only, reports quantization-dependent confidence distortion. A confidence
 observer needs validation under its actual numerical policy.
