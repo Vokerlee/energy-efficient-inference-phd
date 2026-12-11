@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Model Optimizer shared-input preparation](papers/2026-nvidia-shared-input-quantization-source.md): existing diffusion QKV grouping, common prescales and quantizer metadata preparation.
+
 - [Lynx progressive transfer](papers/2026-han-lynx-progressive-transfer.md): anchor/residual availability and paid verification against reconstructed INT8 KV.
 
 - [DualQuant](papers/2026-salmani-dualquant.md): weight-derived activation rescaling without calibration; independent layer scales affect representation reuse.
