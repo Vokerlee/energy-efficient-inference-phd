@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Photonic Ozaki/ABFT](papers/2026-hirasawa-photonic-ozaki-abft.md): noise recovery and modeled interface costs.
+
 - [Low-rank certification information](papers/2026-liu-low-rank-certification-information.md): paid validation, independent candidate families and certificate-induced stopping costs.
 
 - [Quadratic-form sketches](papers/2015-andoni-sketching-quadratic-forms.md): prepared matrix summaries; fixed-query and simultaneous guarantees have different information costs.
