@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Verification restores the declared reconstructed target, not an unspecified full-precision oracle.
+
 Additional comparator: [GateRQ](../papers/2026-chen-gaterq.md) — A cheap first-level gate precedes selective refinement; compare proxy assumptions and physical transfer costs.
 
 Additional comparator: [FIFO precision control](../papers/2026-papadopoulou-fifo-precision.md) — Separate isolated-controller synthesis from datapath evidence.

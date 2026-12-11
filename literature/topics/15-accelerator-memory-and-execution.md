@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Anchor/residual storage and decompression differ from native integer operands.
+
 Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Fused rescaling still consumes arithmetic, metadata and delivery resources.
 
 Additional comparator: [kashikar2023exponentsharing](../papers/2023-kashikar-exponent-sharing.md) — Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable.

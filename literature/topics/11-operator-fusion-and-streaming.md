@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Progressive availability overlaps transfer with speculative computation and paid verification.
+
 Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Independent per-layer rescaling can limit shared activation-code reuse.
 
 Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Sparse score edits can be evaluated through cached readout state without a full response recomputation.
