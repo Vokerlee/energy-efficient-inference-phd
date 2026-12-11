@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Paid observation foundation: [HEC](papers/2014-javdani-hyperedge-cutting.md), topic 12; overlapping successful-action regions require more than pairwise ambiguity checks.
+
 Finite-arithmetic synthesis comparator: [Pine](papers/2021-izycheva-pine-invariants.md), topics 12, 14; distinguish invariant discovery from a useful live precision controller.
 
 Joint-approximation comparator: [Carson on balancing inexactness](papers/2026-carson-balancing-inexactness.md), topics 10, 13, 14; numerical precision and algorithmic approximation require a shared accuracy objective.
