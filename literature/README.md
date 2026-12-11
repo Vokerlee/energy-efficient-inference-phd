@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Integer GEMM error analysis](papers/2026-abdelfattah-integer-gemm-analysis.md): accuracy-driven slice selection and exact accumulation levels with explicit alignment and carry limits.
+
 - [PD-Quant](papers/2023-liu-pd-quant.md): prediction-guided calibration, regularization and local-metric limits.
 
 - [Sign–magnitude geometry](papers/2026-dong-sign-magnitude-geometry.md): normalization geometry with explicit statistical and architectural limits.
