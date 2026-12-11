@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Lower-tail observation foundation: [Zubkov on Laplace bounds](papers/1998-zubkov-laplace-bounds.md), topics 12, 13; moment-based negative-MGF bounds precede hardware error observers.
+
 Conditioning foundation: [Newman on Kantorovich](papers/1960-newman-kantorovich.md), topics 12, 13; inverse quadratic forms constrain candidate metrics.
 
 Prepared-metric comparator: [diagonal preconditioning](papers/2025-ghadimi-diagonal-preconditioning.md), topics 12, 13; Jacobi and worst-case conditioning optimize different criteria.

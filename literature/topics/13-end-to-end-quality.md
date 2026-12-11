@@ -678,3 +678,13 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [aguirre2024errorcredits](../papers/2024-aguirre-error-credits.md): Established probability-budget composition; separate it from numerical error transport and device-specific arithmetic contracts.
 
 - [zhang2026certunda](../papers/2026-zhang-certunda.md): Direct adaptive-fidelity comparator: correctly rounded results differ from permitted-error pre-GEMM activation decisions.
+
+## Lower-tail information for an upper error witness
+
+[Zubkov (1998)](../papers/1998-zubkov-laplace-bounds.md), citation key
+`zubkov1998laplacebounds`, establishes moment-based Laplace-transform bounds
+for nonnegative variables. This is a classical comparison when turning small
+observed projection energy into an upper error-norm bound. It differs from
+using an upper-tail theorem to obtain a lower norm witness. A finite projection
+law, conditional independence, arithmetic allowance and paid acquisition are
+separate requirements; no hardware observer or final-task result is reproduced.

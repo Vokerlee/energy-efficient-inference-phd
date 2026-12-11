@@ -708,3 +708,13 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [diffenderfer2021qdot](../papers/2021-diffenderfer-qdot.md): Direct comparator for operand-dependent pre-computation precision selection; preserve cancellation conditions and selector costs.
 
 - [carson2026adaptiveozaki2](../papers/2026-carson-adaptive-ozaki-ii.md): Direct norm-based pre-GEMM selection prior; its scaled-error contract and multi-product CRT costs differ from activation quantization.
+
+## Lower-tail information for an upper error witness
+
+[Zubkov (1998)](../papers/1998-zubkov-laplace-bounds.md), citation key
+`zubkov1998laplacebounds`, establishes moment-based Laplace-transform bounds
+for nonnegative variables. This is a classical comparison when turning small
+observed projection energy into an upper error-norm bound. It differs from
+using an upper-tail theorem to obtain a lower norm witness. A finite projection
+law, conditional independence, arithmetic allowance and paid acquisition are
+separate requirements; no hardware observer or final-task result is reproduced.
