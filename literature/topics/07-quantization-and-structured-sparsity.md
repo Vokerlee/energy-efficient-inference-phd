@@ -1,5 +1,8 @@
 # 07 — Joint activation quantization and structured sparsity
 
+[SGA-Sparse](../papers/2026-yin-sga-sparse.md) trains native routing with
+weight quantization; equivalent traffic width differs from arithmetic width.
+
 Gate-first comparator: [CATS](../papers/2024-lee-cats.md) uses calibrated
 thresholds and a live gate mask to select subsequent projection weights.
 
