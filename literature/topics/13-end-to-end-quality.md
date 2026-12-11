@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) bounds
+expected missed signal mass, explicitly distinct from refined-output error.
+
 [Janson](../papers/2004-janson-partly-dependent-sums.md) distinguishes
 dependent sums from independent samples; a local noise law does not
 automatically justify a full-output or network confidence claim.
