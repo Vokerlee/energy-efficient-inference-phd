@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[SGA-Sparse](../papers/2026-yin-sga-sparse.md) shows that training can change
+which native branch provides the preferable routing signal.
+
 Intrinsic branch observation: [CATS](../papers/2024-lee-cats.md) evaluates
 the gate before selectively executing the other FFN projections.
 

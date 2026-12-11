@@ -6,6 +6,7 @@ research, centered on systolic hardware and portable numerical experiments.
 ## Topic reviews
 
 Gate-routing comparator: [CATS](papers/2024-lee-cats.md), topics 07, 12.
+Trained routing comparator: [SGA-Sparse](papers/2026-yin-sga-sparse.md), topics 07, 12.
 
 | Topic | Status | Synthesis |
 |---|---|---|
