@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Feature hashing v5](../papers/2010-weinberger-feature-hashing.md) is a sparse
+observer comparator with paid routing/collisions and a probabilistic contract.
+
 [AMS](../papers/1999-alon-frequency-moments.md) is a classical low-state
 observer comparator; randomness, updates and confidence are part of its cost.
 
