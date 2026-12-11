@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Reproducible ExGEMM](../papers/2016-iakymchuk-reproducible-gemm.md) — A correctly rounded real product is a distinct reference; preserve the reported baseline and charge filtering/storage.
+
 Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Accurate real-product reconstruction differs from reproducing a device's ordered rounding; compare both arithmetic and paid work.
 
 Additional comparator: [Low-rank certification information](../papers/2026-liu-low-rank-certification-information.md) — Certifying accuracy has a cost distinct from constructing a sufficiently accurate approximation.

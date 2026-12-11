@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [Reproducible ExGEMM](../papers/2016-iakymchuk-reproducible-gemm.md) — Expansions, residual filtering and long accumulators precede generic adaptive exactness claims.
+
 Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Exact integer slices and exact floating accumulation levels have separate width, alignment and carry conditions.
 
 Additional comparator: [TR-ABFT](../papers/2026-hua-tr-abft.md) — Checksum representation and finite reduction domains.
