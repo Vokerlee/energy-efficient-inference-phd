@@ -1,5 +1,9 @@
 # 13 — End-to-end quality under runtime approximation
 
+[PACS](../papers/2026-gu-precision-miscalibration.md), read at publisher-abstract
+level only, reports quantization-dependent confidence distortion. A confidence
+observer needs validation under its actual numerical policy.
+
 [Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) controls
 population risk at declared calibration confidence, distinct from a pointwise
 numerical guarantee or a guarantee for unseen mixtures of validated modes.
