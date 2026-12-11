@@ -1,5 +1,7 @@
 # 05 — Runtime outliers and selective precision
 
+Additional comparator: [Sign–magnitude geometry](../papers/2026-dong-sign-magnitude-geometry.md) — Delocalization and outlier assumptions constrain transfer.
+
 Additional comparator: [Quamba2](../papers/2025-chiang-quamba2.md) — Prepared grouping and precision search supply concrete SSM selective-precision controls.
 
 Additional comparator: [machgen2026openvc](../papers/2026-machgen-open-vc-attention.md) — Pinned ExpCast implementation, traversal and paid value repair; private captures and source-specific Q/K sensitivity diagnostics.
