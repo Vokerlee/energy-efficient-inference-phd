@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Reproducible ExGEMM](papers/2016-iakymchuk-reproducible-gemm.md): exact residual filtering, early exit, long accumulators and explicit baseline limitations.
+
 - [Integer GEMM error analysis](papers/2026-abdelfattah-integer-gemm-analysis.md): accuracy-driven slice selection and exact accumulation levels with explicit alignment and carry limits.
 
 - [PD-Quant](papers/2023-liu-pd-quant.md): prediction-guided calibration, regularization and local-metric limits.
