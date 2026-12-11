@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Numerical diagnostic foundation: [Ogita–Rump–Oishi](papers/2005-ogita-accurate-sum-dot-product.md), topics 13, 14.
+
 Hardware verification comparator: [Lisbôa–Erigson–Carro](papers/2007-lisboa-matrix-checker.md), topics 02, 12, 13; complementary binary checks address a single-error contract rather than dense approximation quality.
 
 Lower-tail observation foundation: [Zubkov on Laplace bounds](papers/1998-zubkov-laplace-bounds.md), topics 12, 13; moment-based negative-MGF bounds precede hardware error observers.

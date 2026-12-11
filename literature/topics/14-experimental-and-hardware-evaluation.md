@@ -916,3 +916,6 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
 
 - [sampson2017closed](../papers/2017-sampson-approximate-research.md): Methodological viewpoint: strong baselines, total control costs and domain quality; its broad title does not close narrower questions.
+Residual diagnostic foundation, reviewed **2026-12-11**:
+[Ogita–Rump–Oishi](../papers/2005-ogita-accurate-sum-dot-product.md), Algorithm 3.1/Theorem 3.4.
+
