@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Nonlinearity-aware comparator: [AFIQ](papers/2026-anonymous-afiq.md), topics 04, 13; indexed-primary scope.
+
 Live routing-to-precision comparator: [MatMoE](papers/2026-wei-matmoe.md), topics 04, 12.
 
 Gate-routing comparator: [CATS](papers/2024-lee-cats.md), topics 07, 12.

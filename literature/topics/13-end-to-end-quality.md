@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[AFIQ](../papers/2026-anonymous-afiq.md) motivates quantization through small
+activation derivatives; distinguish a heuristic from an interval error bound.
+
 Additional comparator: [Conservative AMM v5](../papers/2026-uhlmann-conservative-amm-v5.md) — Protected query identities and residual risk do not automatically survive finite materialization or nonlinear consumers.
 
 Additional comparator: [Generalized Wielandt inequality](../papers/2012-lin-sinnamon-wielandt.md) — Conditioning can control direction changes; rank and normalization domains constrain the claim.

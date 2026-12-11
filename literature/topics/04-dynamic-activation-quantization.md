@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[AFIQ](../papers/2026-anonymous-afiq.md) reports calibrated channels selected
+using activation-function attenuation; only indexed primary excerpts reviewed.
+
 [MatMoE](../papers/2026-wei-matmoe.md) selects weight precision from live
 routing scores; compare activation decisions and native arithmetic separately.
 
