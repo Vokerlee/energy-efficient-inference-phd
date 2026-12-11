@@ -32,3 +32,15 @@ Register pressure, scale loads and dither reconstruction are different costs.
 These are source-reported GPU measurements, not fixed-array energy estimates.
 The controlled branch requires its specific stored-scale and dither semantics;
 its guarantee does not transfer to deterministic FP8 storage automatically.
+
+## Focused revisit: choosing the error law, 2026-12-12
+
+Sections4.2,6.2.3 and6.3.6 explicitly co-design the quantizer and certificate;
+that general principle is already established. The implemented stochastic-
+rounding alternative is rejected because its larger sub-Gaussian proxy
+destroys coverage. Subtractive-dither reconstruction also has substantial
+reported PRNG cost in that kernel. A proposed integer observation bank needs
+its own finite-coin/endpoint and accumulation argument, with complete RNG and
+preparation costs. Merely invoking unbiasedness or transferring the continuous
+uniform-noise theorem does not establish that argument. This refresh is primary
+reading, not a reproduction or a new numerical comparison.
