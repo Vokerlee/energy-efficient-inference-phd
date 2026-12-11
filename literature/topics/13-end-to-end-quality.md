@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Calibration mean-shift improvement differs from conditional population MSE and from pointwise/network guarantees.
+
 Additional comparator: [Sum-product error graphs](../papers/2025-castro-sum-product-rounding.md) — Recursive probabilistic arithmetic analysis and drift decomposition are established; nonlinear reuse requires its own bound.
 
 Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Deterministic and probabilistic nonlinear-network bounds are established; implementation-specific activation assumptions and version scope matter.
