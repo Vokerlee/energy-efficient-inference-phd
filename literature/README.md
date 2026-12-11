@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [PD-Quant](papers/2023-liu-pd-quant.md): prediction-guided calibration, regularization and local-metric limits.
+
 - [Sign–magnitude geometry](papers/2026-dong-sign-magnitude-geometry.md): normalization geometry with explicit statistical and architectural limits.
 
 - [TR-ABFT](papers/2026-hua-tr-abft.md): encoded checksums and scheduled reuse of regular arrays.

@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [PD-Quant](../papers/2023-liu-pd-quant.md) — Prediction-based objectives require calibration and overfitting controls.
+
 Additional comparator: [Sign–magnitude geometry](../papers/2026-dong-sign-magnitude-geometry.md) — Ideal normalization geometry does not establish depth-wise quality guarantees.
 
 Additional comparator: [Active anytime risk control](../papers/2024-xu-active-anytime-risk.md) — Sampled-risk guarantees, current-operation safety and changing-policy quality are distinct targets.
