@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Distinguish a stipulated numerical-noise law, empirical cancellation and an implemented finite-arithmetic certificate.
+
 Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — A tight bound is relative to declared support and moments; sharpness and hardware implementation cost require different evidence.
 
 Additional comparator: [PTX sparse MMA contract](../papers/2026-nvidia-sparse-mma-contract.md) — Validate every fragment and metadata encoding on exact small-integer controls before numerical characterization.

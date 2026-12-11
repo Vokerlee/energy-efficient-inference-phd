@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Conditional arithmetic-noise and activation assumptions precede a probabilistic guarantee; finite-bit controller semantics require separate proof.
+
 Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — Moment-compatible worst-case risk and polynomial certificates are established; a cheap finite-law activation controller requires separate construction.
 
 Additional comparator: [Correlated Quantization](../papers/2022-suresh-correlated-quantization.md) — Shared dependence is established prior; distinguish mean estimation from signed inference combinations.

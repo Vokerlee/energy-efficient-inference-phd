@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Probabilistic neural rounding analysis](../papers/2026-beuzeville-neural-rounding.md) — Deterministic and probabilistic nonlinear-network bounds are established; implementation-specific activation assumptions and version scope matter.
+
 Additional comparator: [Optimal moment inequalities](../papers/2005-bertsimas-optimal-moment-inequalities.md) — Distinguish moment-constrained probability guarantees from a particular finite rounding law and neural task quality.
 
 Additional comparator: [Maximal couplings](../papers/2020-jacob-maximal-couplings.md) — Agreement probability concerns a declared joint law; it is not a neural-error or task-quality certificate.
