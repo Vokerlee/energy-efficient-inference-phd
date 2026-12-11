@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Low-rank certification information](../papers/2026-liu-low-rank-certification-information.md) — Certifying accuracy has a cost distinct from constructing a sufficiently accurate approximation.
+
 Additional comparator: [Quadratic-form sketches](../papers/2015-andoni-sketching-quadratic-forms.md) — State whether a guarantee covers one fixed query, all queries or a feedback-dependent query sequence.
 
 Additional comparator: [Active anytime risk control](../papers/2024-xu-active-anytime-risk.md) — Query probabilities and target-population assumptions must accompany selective expensive-reference measurements.
