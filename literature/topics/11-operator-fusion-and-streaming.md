@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [Online softmax](../papers/2018-milakov-online-softmax.md) — Compact normalization state and rescaled partial-state merging are established.
+
 Additional comparator: [HAC](../papers/2026-ichikawa-headwise-attention-correction.md) — Diagonal score updates have measured implementation overhead.
 
 Additional comparator: [Mamba-2 / SSD](../papers/2024-dao-mamba2-ssd.md) — Parallel parameter projections and chunked execution have distinct scheduling and normalization dependencies.

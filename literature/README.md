@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Online softmax normalization](papers/2018-milakov-online-softmax.md): established streaming state, rescaling and fusion.
+
 - [Head-wise Attention Correction](papers/2026-ichikawa-headwise-attention-correction.md): token-merging covariance distortion, diagonal correction and placement overhead.
 
 - [Complementary Lattice Correction](papers/2026-nguyen-complementary-lattice-correction.md): calibrated adjacent weight-code changes with a conditional MSE budget; mean-shift descent and pointwise safety are different contracts.
