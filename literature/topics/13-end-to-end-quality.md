@@ -1,5 +1,9 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) controls
+population risk at declared calibration confidence, distinct from a pointwise
+numerical guarantee or a guarantee for unseen mixtures of validated modes.
+
 [Conformal Adaptation](../papers/2026-zaman-conformal-adaptation.md) bounds
 expected missed signal mass, explicitly distinct from refined-output error.
 
