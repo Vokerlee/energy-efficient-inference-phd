@@ -1,5 +1,8 @@
 # 07 — Joint activation quantization and structured sparsity
 
+[D-Legion](../papers/2026-abdelmaksoud-d-legion.md) is a combined
+precision/sparsity comparator; its zero-tile book is prepared offline.
+
 [SGA-Sparse](../papers/2026-yin-sga-sparse.md) trains native routing with
 weight quantization; equivalent traffic width differs from arithmetic width.
 
