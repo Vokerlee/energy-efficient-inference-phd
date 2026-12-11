@@ -1,5 +1,9 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Pine invariant synthesis](../papers/2021-izycheva-pine-invariants.md) combines
+simulation, diverse counterexamples and finite-arithmetic checking. Synthesizing
+an invariant differs from synthesizing and pricing a live precision observer.
+
 [Kantorovich inequality](../papers/1960-newman-kantorovich.md) supplies a necessary conditioning constraint; numerical inverses and finite certificates are distinct.
 
 [Diagonal preconditioning](../papers/2025-ghadimi-diagonal-preconditioning.md) separates inexpensive Jacobi scaling from optimal worst-case conditioning; weighted-observer cost and neural contracts require separate checks.
