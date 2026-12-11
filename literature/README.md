@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Generalized Wielandt inequality](papers/2012-lin-sinnamon-wielandt.md): classical conditioned angle bounds, with vector-sign and positive-definiteness requirements.
+
 - [Neural dimensional analysis](papers/2026-kim-neural-dimensional-analysis.md): radial/tangential normalization bounds and shared-scale quantization assumptions.
 
 - [Cross-time directional selection](papers/2026-naouali-cross-time-directions.md): matched direction–trajectory replay distinguishes sensitivity populations and metrics.

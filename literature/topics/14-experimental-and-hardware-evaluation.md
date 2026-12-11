@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Conditioned angle bounds](../papers/2012-lin-sinnamon-wielandt.md) — Estimated spectra, certified enclosures and actual operator scope are separate evidence.
+
 Additional comparator: [Cross-time directional selection](../papers/2026-naouali-cross-time-directions.md) — Paired direction replay and numerical floors require explicit experimental controls.
 
 Additional mathematical comparator: [Imai–Iri approximation](../papers/1986-imai-iri-polygonal-approximation.md) — Minimum size is relative to the permitted approximation class; distinguish graph construction, selection and hardware evaluation costs.
