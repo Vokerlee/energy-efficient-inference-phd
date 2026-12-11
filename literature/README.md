@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Sparse norm-observer comparator: [corrected feature hashing](papers/2010-weinberger-feature-hashing.md), topics 06, 12.
+
 Streaming-norm foundation: [AMS frequency moments](papers/1999-alon-frequency-moments.md), topics 06, 12.
 
 Spatial/stability comparator: [PDE-based CNN quantization](papers/2022-ben-yair-pde-quantization.md), topics 04, 13.

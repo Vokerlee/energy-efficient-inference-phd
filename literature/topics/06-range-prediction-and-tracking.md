@@ -1,5 +1,8 @@
 # 06 — Activation-range prediction and tracking
 
+[Feature hashing v5](../papers/2010-weinberger-feature-hashing.md) gives
+sparse probabilistic norm estimates; corrected concentration has input restrictions.
+
 [AMS](../papers/1999-alon-frequency-moments.md) supplies classical signed
 norm counters; probabilistic estimation differs from a sure lower bound.
 
