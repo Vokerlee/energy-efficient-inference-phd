@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Kantorovich inequality](../papers/1960-newman-kantorovich.md) supplies a necessary conditioning constraint; numerical inverses and finite certificates are distinct.
+
 [Diagonal preconditioning](../papers/2025-ghadimi-diagonal-preconditioning.md) separates inexpensive Jacobi scaling from optimal worst-case conditioning; weighted-observer cost and neural contracts require separate checks.
 
 [Learn then Test](../papers/2021-angelopoulos-learn-then-test.md) provides

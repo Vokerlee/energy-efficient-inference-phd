@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Kantorovich inequality](../papers/1960-newman-kantorovich.md) supplies a necessary conditioning constraint; numerical inverses and finite certificates are distinct.
+
 [Diagonal preconditioning](../papers/2025-ghadimi-diagonal-preconditioning.md) separates inexpensive Jacobi scaling from optimal worst-case conditioning; weighted-observer cost and neural contracts require separate checks.
 
 [Berend–Kontorovich](../papers/2013-berend-kontorovich-kearns-saul.md) gives
