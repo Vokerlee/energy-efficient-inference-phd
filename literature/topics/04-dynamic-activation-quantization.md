@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Calibration-free prepared rescaling still uses live format-native quantization.
+
 Additional comparator: [Nonsubtractive dither](../papers/2000-wannamaker-nonsubtractive-dither.md) — Constant input-independent moments are established; finite digital semantics need their own contract.
 
 Additional comparator: [Finite attention responses](../papers/2026-huang-finite-attention-responses.md) — Exact sparse repair already exists; reference-free observation and cost require separate treatment.

@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [DualQuant](papers/2026-salmani-dualquant.md): weight-derived activation rescaling without calibration; independent layer scales affect representation reuse.
+
 - [Nonsubtractive dither theory](papers/2000-wannamaker-nonsubtractive-dither.md): constant moments, digital endpoint conventions and independence are distinct contracts.
 
 - [Randomized trace confidence](papers/2011-avron-randomized-trace.md): sampling assumptions and confidence differ from unbiasedness of a sensitivity estimate.
