@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Stateful-composition foundation: [switched systems](papers/1999-liberzon-switched-systems.md), topics 12, 13; mode stability and arbitrary-switching stability are different contracts.
+
 Performed-work decision comparator: [SnaPEA](papers/2018-akhlaghi-snapea.md), topics 02, 04, 12; early ReLU termination with prepared ordering and indexed input gathering.
 
 Sparse norm-observer comparator: [corrected feature hashing](papers/2010-weinberger-feature-hashing.md), topics 06, 12.

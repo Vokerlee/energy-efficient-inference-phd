@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Switched systems](../papers/1999-liberzon-switched-systems.md) separates
+fixed-mode stability from controller composition; neither implies task quality.
+
 [PDE-based quantization](../papers/2022-ben-yair-pde-quantization.md) separates
 local injection and propagation; monotone-activation assumptions matter.
 
