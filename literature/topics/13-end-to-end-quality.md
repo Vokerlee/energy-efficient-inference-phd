@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Matrix equilibration](../papers/1969-van-der-sluis-equilibration.md) — Norm/scaling improvements must be distinguished from useful error certification and final task quality.
+
 Additional comparator: [Nonsubtractive dither](../papers/2000-wannamaker-nonsubtractive-dither.md) — Constant second moments do not imply independence or an unchanged nonlinear output law.
 
 Additional comparator: [Randomized trace confidence](../papers/2011-avron-randomized-trace.md) — Estimated sensitivity needs confidence and fixed-operator assumptions before adaptive reuse.

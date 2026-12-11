@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Matrix equilibration](../papers/1969-van-der-sluis-equilibration.md) — Weighted norm analysis is classical; changing certificate coordinates does not require changing deployed operands.
+
 Additional comparator: [SmoothQuant shared-input source](../papers/2024-smoothquant-shared-input-source.md) — Common smoothing across several consumers is existing prepared behavior, not a new live quantization policy.
 
 Additional comparator: [Model Optimizer source](../papers/2026-nvidia-shared-input-quantization-source.md) — Common prescale and quantizer-metadata preparation already exist; current-group hardware adaptation is a separate question.
