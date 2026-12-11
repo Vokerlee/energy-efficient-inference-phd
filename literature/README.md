@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Quadratic-form sketches](papers/2015-andoni-sketching-quadratic-forms.md): prepared matrix summaries; fixed-query and simultaneous guarantees have different information costs.
+
 - [Active anytime risk control](papers/2024-xu-active-anytime-risk.md): selective labels and time-uniform inference; adaptive queries do not remove population assumptions.
 
 - [ApproxQA](papers/2017-wang-approxqa.md): existing online mode tuning and rollback with checker/distribution and transition-cost assumptions.

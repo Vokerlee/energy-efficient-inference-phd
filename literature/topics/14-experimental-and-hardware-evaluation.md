@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Quadratic-form sketches](../papers/2015-andoni-sketching-quadratic-forms.md) — State whether a guarantee covers one fixed query, all queries or a feedback-dependent query sequence.
+
 Additional comparator: [Active anytime risk control](../papers/2024-xu-active-anytime-risk.md) — Query probabilities and target-population assumptions must accompany selective expensive-reference measurements.
 
 Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Checker error distributions, transitions and recovery costs belong in the evaluated quality/energy contract.

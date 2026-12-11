@@ -1,5 +1,7 @@
 # 09 — Adaptive low-rank activation computation
 
+Additional comparator: [Quadratic-form sketches](../papers/2015-andoni-sketching-quadratic-forms.md) — Prepared PSD summaries and the query/guarantee model are existing foundations for receiving-energy observations.
+
 Additional comparator: [he2026decoattention](../papers/2026-he-deco-attention.md) — Runtime principal-residual correction is appended to the same MMA; sampled Gram matrices, projections and eigensolver are paid preparation.
 
 Reviewed: **2026-11-08**. Four additional focused sources plus shared
