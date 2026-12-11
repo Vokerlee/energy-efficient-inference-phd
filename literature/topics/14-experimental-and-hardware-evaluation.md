@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [ApproxQA](../papers/2017-wang-approxqa.md) — Checker error distributions, transitions and recovery costs belong in the evaluated quality/energy contract.
+
 Additional comparator: [Randomized trace confidence](../papers/2011-avron-randomized-trace.md) — Unbiased probe averages and validated upper certificates are different evidence.
 
 Additional comparator: [Complementary Lattice Correction](../papers/2026-nguyen-complementary-lattice-correction.md) — Preserve the theorem's correction/support/statistics assumptions when comparing safe correction mechanisms.

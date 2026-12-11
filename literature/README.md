@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [ApproxQA](papers/2017-wang-approxqa.md): existing online mode tuning and rollback with checker/distribution and transition-cost assumptions.
+
 - [Classical matrix equilibration](papers/1969-van-der-sluis-equilibration.md): induced norms and diagonal analysis scaling precede any grouped receiving-error certificate.
 
 - [SmoothQuant shared-input source](papers/2024-smoothquant-shared-input-source.md): common preparation already covers QKV, gate/up and a parallel attention/FFN branch.
