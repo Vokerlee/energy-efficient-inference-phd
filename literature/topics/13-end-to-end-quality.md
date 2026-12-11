@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Matched cross-time replay](../papers/2026-naouali-cross-time-directions.md) — Equal perturbation magnitude does not identify a transferable directional sensitivity.
+
 Additional comparator: [PD-Quant](../papers/2023-liu-pd-quant.md) — Prediction-based objectives require calibration and overfitting controls.
 
 Additional comparator: [Sign–magnitude geometry](../papers/2026-dong-sign-magnitude-geometry.md) — Ideal normalization geometry does not establish depth-wise quality guarantees.

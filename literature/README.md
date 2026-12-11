@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Cross-time directional selection](papers/2026-naouali-cross-time-directions.md): matched direction–trajectory replay distinguishes sensitivity populations and metrics.
+
 - [Imai–Iri curve approximation](papers/1986-imai-iri-polygonal-approximation.md): classical feasible-edge graph and shortest-path selection, with explicit metric and OCR-reading limits.
 
 - [Concave tangent approximation](papers/2012-magnanti-concave-piecewise-approximation.md): classical geometric upper tables and the scope of multiplicative/piece-count guarantees.
