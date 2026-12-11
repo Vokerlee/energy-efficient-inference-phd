@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [TR-ABFT](../papers/2026-hua-tr-abft.md) — Checksum representation and finite reduction domains.
+
 Additional comparator: [Photonic Ozaki/ABFT](../papers/2026-hirasawa-photonic-ozaki-abft.md) — Integer checks and finite reconstruction require distinct contracts.
 
 Additional comparator: [Online softmax](../papers/2018-milakov-online-softmax.md) — Running-reference rescaling has an explicit classical recurrence; finite arithmetic still matters.

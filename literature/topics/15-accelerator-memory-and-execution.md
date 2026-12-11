@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [TR-ABFT](../papers/2026-hua-tr-abft.md) — Idle-channel and scheduled check-tile reuse already exist.
+
 Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Anchor/residual storage and decompression differ from native integer operands.
 
 Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Fused rescaling still consumes arithmetic, metadata and delivery resources.
