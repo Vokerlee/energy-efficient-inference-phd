@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Memory/evaluation refresh: [Bit Fusion](papers/2018-sharma-bit-fusion.md), topics 01, 02; prepared access widths, schedule-dependent traffic and changed-model controls.
+
 Adaptive-feedback range foundation: [Aldajani–Sayed](papers/2001-aldajani-adaptive-sigma-delta.md), topics 04, 06, 12; quantizer-input range adaptation and stability are established prior.
 
 Stateful-composition foundation: [switched systems](papers/1999-liberzon-switched-systems.md), topics 12, 13; mode stability and arbitrary-switching stability are different contracts.
