@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Cross-time directional selection](../papers/2026-naouali-cross-time-directions.md) — Paired direction replay and numerical floors require explicit experimental controls.
+
 Additional mathematical comparator: [Imai–Iri approximation](../papers/1986-imai-iri-polygonal-approximation.md) — Minimum size is relative to the permitted approximation class; distinguish graph construction, selection and hardware evaluation costs.
 
 Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — A table-approximation guarantee compares declared functions, not missing-observation uncertainty or neural quality.
