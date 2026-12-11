@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+Additional comparator: [Model Optimizer source](../papers/2026-nvidia-shared-input-quantization-source.md) — Shared-input discovery, diffusion QKV grouping and prescale preparation are existing fusion mechanisms.
+
 Additional comparator: [Lynx transfer](../papers/2026-han-lynx-progressive-transfer.md) — Progressive availability overlaps transfer with speculative computation and paid verification.
 
 Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Independent per-layer rescaling can limit shared activation-code reuse.

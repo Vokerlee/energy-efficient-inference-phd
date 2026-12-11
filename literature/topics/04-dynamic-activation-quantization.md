@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [Model Optimizer source](../papers/2026-nvidia-shared-input-quantization-source.md) — Common prescale and quantizer-metadata preparation already exist; current-group hardware adaptation is a separate question.
+
 Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Calibration-free prepared rescaling still uses live format-native quantization.
 
 Additional comparator: [Nonsubtractive dither](../papers/2000-wannamaker-nonsubtractive-dither.md) — Constant input-independent moments are established; finite digital semantics need their own contract.
