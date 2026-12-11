@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Conditioning foundation: [Newman on Kantorovich](papers/1960-newman-kantorovich.md), topics 12, 13; inverse quadratic forms constrain candidate metrics.
+
 Prepared-metric comparator: [diagonal preconditioning](papers/2025-ghadimi-diagonal-preconditioning.md), topics 12, 13; Jacobi and worst-case conditioning optimize different criteria.
 
 Bernoulli-law exponential bound: [Berend–Kontorovich](papers/2013-berend-kontorovich-kearns-saul.md), topics 04, 13; a two-sided MGF coefficient differs from variance and needs a joint-law contract for vector use.
