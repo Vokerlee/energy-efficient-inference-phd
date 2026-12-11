@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Output-sketch AMM](../papers/2026-uffenheimer-output-sketch-amm.md) — Separate global error, coordinate noise, sampled scalar work and physically issued blocks.
+
 Additional comparator: [Conditioned angle bounds](../papers/2012-lin-sinnamon-wielandt.md) — Estimated spectra, certified enclosures and actual operator scope are separate evidence.
 
 Additional comparator: [Cross-time directional selection](../papers/2026-naouali-cross-time-directions.md) — Paired direction replay and numerical floors require explicit experimental controls.
