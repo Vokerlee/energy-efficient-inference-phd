@@ -1,0 +1,15 @@
+# Adaptive accuracy-driven parameter selection for the Ozaki-II scheme and its application to block LU factorization
+
+- Citation key: `carson2026adaptiveozaki`.
+- Authors: Erin Carson; Yuxin Ma.
+- Version: arXiv2612.11504v1, 7 December 2026; preprint.
+- Source: [primary text](https://arxiv.org/html/2612.11504v1).
+- Reading: focused Sections 2.2, 3.1–3.3 and the statement/conditions of Section 3.4 Lemma 1, 2026-12-11; unreproduced.
+
+## Mechanism and comparison
+
+Accuracy and CRT reconstruction constraints jointly select asymmetric operand bit counts and the number of modular integer GEMMs. Row/column reductions provide a no-auxiliary-GEMM strategy; sharper alternatives explicitly pay for another product. Output conversion receives its own error allowance.
+
+Section 3.4 bounds the scalar-versus-componentwise optimization gap under interior-bit-count and modulus assumptions. This is close prior for quantitatively trading observer cost against conservatism; generic accuracy-driven selection and cheap norm-based integer-MatMul control are established.
+
+The normwise reference scales error by products of operand norms; it is not relative to the possibly cancelled output. CRT reconstruction, exact integer products, scaling and overflow assumptions must hold. Adaptive block-LU stability is not automatically a neural-network quality bound, and several integer GEMMs may be uneconomic against native BF16/FP8. Its existence neither closes hardware-specific variants nor establishes their benefit. No GPU runtime is treated as target-chip timing or energy.
