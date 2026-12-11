@@ -884,3 +884,5 @@ or access date and a distinct documentation-reading status.
 - [`sampson2017closed`](papers/2017-sampson-approximate-research.md): Author viewpoint on control costs, input-distribution assumptions and strong task-quality baselines; not a field-wide impossibility result.
 
 - [`zhang2026certunda`](papers/2026-zhang-certunda.md): Certified post-computation rounding and selective recomputation with explicit hardware assumptions and paid vector overhead.
+
+- [`carson2026adaptiveozaki`](papers/2026-carson-adaptive-ozaki-ii.md): Accuracy-driven integer GEMM/CRT selection includes cheap row-column reduction strategies and bounded scalar-constraint conservatism.

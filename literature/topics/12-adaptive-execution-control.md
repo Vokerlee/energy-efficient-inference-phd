@@ -660,3 +660,5 @@ Additional activity/approximation comparator: [Adaptive Energy—Accuracy Trade-
 - [Draw Once, 2026](../papers/2026-wang-draw-once.md): temporal randomness reuse reduces representation changes; fixed-input marginals do not certify adaptive seed reuse.
 
 - [diffenderfer2021qdot](../papers/2021-diffenderfer-qdot.md): Direct comparator for operand-dependent pre-computation precision selection; preserve cancellation conditions and selector costs.
+
+- [carson2026adaptiveozaki](../papers/2026-carson-adaptive-ozaki-ii.md): Direct norm-based pre-GEMM selection prior; its scaled-error contract and multi-product CRT costs differ from activation quantization.
