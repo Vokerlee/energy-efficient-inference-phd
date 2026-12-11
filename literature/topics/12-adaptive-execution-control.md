@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md)
+provides a classical feedback/range comparator with explicit analysis assumptions.
+
 [Switched systems](../papers/1999-liberzon-switched-systems.md) supplies
 classical common-state and switching-stability controls for stateful modes.
 

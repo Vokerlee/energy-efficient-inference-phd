@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md) is
+prior art for feedback-aware range adaptation, distinct from neural quality.
+
 [SnaPEA](../papers/2018-akhlaghi-snapea.md) already uses partial sums for
 early ReLU decisions; remaining-product precision needs its own error contract.
 
