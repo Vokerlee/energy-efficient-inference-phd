@@ -1,5 +1,9 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Janson](../papers/2004-janson-partly-dependent-sums.md) distinguishes
+dependent sums from independent samples; a local noise law does not
+automatically justify a full-output or network confidence claim.
+
 [Switched systems](../papers/1999-liberzon-switched-systems.md) separates
 fixed-mode stability from controller composition; neither implies task quality.
 
