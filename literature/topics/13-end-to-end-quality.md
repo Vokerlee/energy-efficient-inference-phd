@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Diagonal preconditioning](../papers/2025-ghadimi-diagonal-preconditioning.md) separates inexpensive Jacobi scaling from optimal worst-case conditioning; weighted-observer cost and neural contracts require separate checks.
+
 [Berend–Kontorovich](../papers/2013-berend-kontorovich-kearns-saul.md) gives
 a scalar MGF bound, not a whole-network risk guarantee; coordinate and shared
 source laws must satisfy the vector concentration assumptions.
