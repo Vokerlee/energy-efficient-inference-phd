@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [QUIVER](../papers/2024-ben-basat-quiver.md) — An optimized stochastic codebook does not by itself specify uniform integer operands, finite RNG probabilities or device accumulation.
+
 Additional comparator: [Reproducible ExGEMM](../papers/2016-iakymchuk-reproducible-gemm.md) — Expansions, residual filtering and long accumulators precede generic adaptive exactness claims.
 
 Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Exact integer slices and exact floating accumulation levels have separate width, alignment and carry conditions.

@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [QUIVER](../papers/2024-ben-basat-quiver.md) — Compare actual weighted C++ variants and level-count guarantees; include range preparation, decoding and the distinction between source MSE and network quality.
+
 Additional comparator: [Reproducible ExGEMM](../papers/2016-iakymchuk-reproducible-gemm.md) — A correctly rounded real product is a distinct reference; preserve the reported baseline and charge filtering/storage.
 
 Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Accurate real-product reconstruction differs from reproducing a device's ordered rounding; compare both arithmetic and paid work.

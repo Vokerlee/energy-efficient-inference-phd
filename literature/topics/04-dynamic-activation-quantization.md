@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+Additional comparator: [QUIVER](../papers/2024-ben-basat-quiver.md) — Current-vector level optimization already has exact/approximate and weighted implementations; array-compatible coding and paid selection remain separate.
+
 Additional comparator: [PD-Quant](../papers/2023-liu-pd-quant.md) — Prepared activation-scale search differs from current-input hardware decisions.
 
 Additional comparator: [Matrix equilibration](../papers/1969-van-der-sluis-equilibration.md) — Weighted norm analysis is classical; changing certificate coordinates does not require changing deployed operands.
