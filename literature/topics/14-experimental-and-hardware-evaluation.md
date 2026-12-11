@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Accurate real-product reconstruction differs from reproducing a device's ordered rounding; compare both arithmetic and paid work.
+
 Additional comparator: [Low-rank certification information](../papers/2026-liu-low-rank-certification-information.md) — Certifying accuracy has a cost distinct from constructing a sufficiently accurate approximation.
 
 Additional comparator: [Quadratic-form sketches](../papers/2015-andoni-sketching-quadratic-forms.md) — State whether a guarantee covers one fixed query, all queries or a feedback-dependent query sequence.

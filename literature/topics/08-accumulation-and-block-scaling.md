@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional comparator: [Integer GEMM error analysis](../papers/2026-abdelfattah-integer-gemm-analysis.md) — Exact integer slices and exact floating accumulation levels have separate width, alignment and carry conditions.
+
 Additional comparator: [TR-ABFT](../papers/2026-hua-tr-abft.md) — Checksum representation and finite reduction domains.
 
 Additional comparator: [Photonic Ozaki/ABFT](../papers/2026-hirasawa-photonic-ozaki-abft.md) — Integer checks and finite reconstruction require distinct contracts.
