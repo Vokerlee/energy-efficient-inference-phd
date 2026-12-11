@@ -878,3 +878,5 @@ or access date and a distinct documentation-reading status.
 - [`wang2026drawonce`](papers/2026-wang-draw-once.md): Permanent-threshold export coupling; fixed-master optimality and the explicit adaptive-dependence boundary matter for live confidence claims.
 
 - [`diffenderfer2021qdot`](papers/2021-diffenderfer-qdot.md): Runtime exponent-bin precision/perforation with explicit relative-bound assumptions and paid parameter selection.
+
+- [`aguirre2024errorcredits`](papers/2024-aguirre-error-credits.md): Value-dependent probability credits and composition; numerical magnitude contracts remain a separate obligation.
