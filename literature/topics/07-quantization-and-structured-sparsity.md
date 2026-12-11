@@ -1,5 +1,8 @@
 # 07 — Joint activation quantization and structured sparsity
 
+Gate-first comparator: [CATS](../papers/2024-lee-cats.md) uses calibrated
+thresholds and a live gate mask to select subsequent projection weights.
+
 Additional comparator: [PTX sparse MMA contract](../papers/2026-nvidia-sparse-mma-contract.md) — Legal 2:4 metadata and fragment packing do not establish numerical equivalence with a dense expansion.
 
 Additional comparator: [Dissecting Tensor Cores](../papers/2022-sun-dissecting-tensor-cores.md) — Sparse/dense performance counterparts and numerical probes; zero removal still needs a finite-arithmetic contract.

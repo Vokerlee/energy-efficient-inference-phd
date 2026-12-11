@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Gate-routing comparator: [CATS](papers/2024-lee-cats.md), topics 07, 12.
+
 | Topic | Status | Synthesis |
 |---|---|---|
 | [`poiani2024optimalmf`](papers/2024-poiani-optimal-multifidelity-identification.md) | 14 | Cost-optimal fidelity allocation for best-mean identification, with known fidelity bias bounds and explicit statistical assumptions. |
