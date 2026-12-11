@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Neural dimensional analysis](../papers/2026-kim-neural-dimensional-analysis.md) — Zero-floor directional stability differs from a finite runtime error contract.
+
 Additional comparator: [Matched cross-time replay](../papers/2026-naouali-cross-time-directions.md) — Equal perturbation magnitude does not identify a transferable directional sensitivity.
 
 Additional comparator: [PD-Quant](../papers/2023-liu-pd-quant.md) — Prediction-based objectives require calibration and overfitting controls.
