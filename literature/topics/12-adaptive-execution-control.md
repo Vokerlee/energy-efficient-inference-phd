@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[MatMoE](../papers/2026-wei-matmoe.md) uses existing routing scores to choose
+expert precision online, with prepared thresholds and bitplane execution.
+
 [SGA-Sparse](../papers/2026-yin-sga-sparse.md) shows that training can change
 which native branch provides the preferable routing signal.
 
