@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+Additional comparator: [Sign–magnitude geometry](../papers/2026-dong-sign-magnitude-geometry.md) — Ideal normalization geometry does not establish depth-wise quality guarantees.
+
 Additional comparator: [Active anytime risk control](../papers/2024-xu-active-anytime-risk.md) — Sampled-risk guarantees, current-operation safety and changing-policy quality are distinct targets.
 
 Additional comparator: [Matrix equilibration](../papers/1969-van-der-sluis-equilibration.md) — Norm/scaling improvements must be distinguished from useful error certification and final task quality.

@@ -51,6 +51,8 @@ Links point to original papers; original annotations here are our own writing.
 
 ## Paper index
 
+- [Sign–magnitude geometry](papers/2026-dong-sign-magnitude-geometry.md): normalization geometry with explicit statistical and architectural limits.
+
 - [TR-ABFT](papers/2026-hua-tr-abft.md): encoded checksums and scheduled reuse of regular arrays.
 
 - [Photonic Ozaki/ABFT](papers/2026-hirasawa-photonic-ozaki-abft.md): noise recovery and modeled interface costs.
