@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+Additional mathematical comparator: [Imai–Iri approximation](../papers/1986-imai-iri-polygonal-approximation.md) — Minimum size is relative to the permitted approximation class; distinguish graph construction, selection and hardware evaluation costs.
+
 Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — A table-approximation guarantee compares declared functions, not missing-observation uncertainty or neural quality.
 
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — Codebook metadata, reconstruction and RNG must be priced at the deployed reuse granularity; manuscript and publisher reading scopes are distinct.

@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+Additional mathematical comparator: [Imai–Iri approximation](../papers/1986-imai-iri-polygonal-approximation.md) — Feasible-edge graph selection is classical; a numerical-envelope edge test and finite implementation need their own proof.
+
 Additional mathematical comparator: [Concave tangent approximation](../papers/2012-magnanti-concave-piecewise-approximation.md) — Geometric support tables and multiplicative approximation are established; rounded metadata needs separate enclosures.
 
 Additional comparator: [Simba / AUQ](../papers/2025-ben-basat-simba.md) — A short label plus shared randomness does not identify a narrow integer operand or its accumulation semantics.
