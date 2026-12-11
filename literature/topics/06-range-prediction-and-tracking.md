@@ -1,5 +1,8 @@
 # 06 — Activation-range prediction and tracking
 
+[Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md)
+distinguishes quantizer-input range from the external source range.
+
 [Feature hashing v5](../papers/2010-weinberger-feature-hashing.md) gives
 sparse probabilistic norm estimates; corrected concentration has input restrictions.
 
