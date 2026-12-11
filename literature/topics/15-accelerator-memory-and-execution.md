@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+Additional comparator: [DualQuant](../papers/2026-salmani-dualquant.md) — Fused rescaling still consumes arithmetic, metadata and delivery resources.
+
 Additional comparator: [kashikar2023exponentsharing](../papers/2023-kashikar-exponent-sharing.md) — Older lossless weight exponent-sharing comparator; abstract only, exact encoding and hardware details unavailable.
 
 Additional comparator: [fan2026zipserv](../papers/2026-fan-zipserv.md) — Prepared exponent windows, BF16 escapes and fused Tensor Core register decoding; compare actual activation preparation and layout.
