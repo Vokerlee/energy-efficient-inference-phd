@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+Additional comparator: [Conservative AMM v5](../papers/2026-uhlmann-conservative-amm-v5.md) — Protected exact components are paid; the earlier exact dense theorem was withdrawn.
+
 Additional comparator: [Output-sketch AMM](../papers/2026-uffenheimer-output-sketch-amm.md) — Expected output-relative error differs from a cheap observer or native-tile speedup.
 
 Additional comparator: [ren2026converttwice](../papers/2026-ren-persistent-ozaki-chains.md) — Persistent residue chains with prepared drop planning; base extension restores range, not lost precision.
