@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Decision-specific acquisition: [DIRECT](papers/2015-chen-direct-information.md), topic 12; test cost and terminal decision regret have explicit, separate roles.
+
 Paid observation foundation: [HEC](papers/2014-javdani-hyperedge-cutting.md), topic 12; overlapping successful-action regions require more than pairwise ambiguity checks.
 
 Finite-arithmetic synthesis comparator: [Pine](papers/2021-izycheva-pine-invariants.md), topics 12, 14; distinguish invariant discovery from a useful live precision controller.
