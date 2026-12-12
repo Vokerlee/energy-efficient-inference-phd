@@ -1125,10 +1125,10 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 
 [FADE](papers/2026-wang-fade.md): diagnostic-driven correction strength during calibrated weight preparation; distinguish live activation adaptation.
 
-[I/O Complexity: The Red-Blue Pebble Game](papers/1981-hong-kung-pebble.md): Describes computation and data movement on a DAG using fast/slow-memory
+[I/O Complexity: The Red-Blue Pebble Game](papers/1981-hong-kung-pebble.md): A classical DAG model for computation, retention and I/O lower bounds.
 
-[Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization](papers/2020-jain-checkmate.md): Formalizes tensor rematerialization for general computation DAGs with
+[Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization](papers/2020-jain-checkmate.md): Cost-aware tensor retention and recomputation under a memory budget.
 
-[Successive Refinement of Information](papers/1991-equitz-successive-refinement.md): Studies when progressively supplied descriptions can achieve rate–distortion
+[Successive Refinement of Information](papers/1991-equitz-successive-refinement.md): Conditions for efficient progressive descriptions under a distortion criterion.
 
-[Quantitative Algebraic Reasoning](papers/2016-mardare-quantitative-algebra.md): Develops quantitative equational reasoning with error-indexed equalities,
+[Quantitative Algebraic Reasoning](papers/2016-mardare-quantitative-algebra.md): An established algebraic framework for approximate equality and composition.
