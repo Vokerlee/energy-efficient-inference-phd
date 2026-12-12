@@ -974,3 +974,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`wenisch2006simflex`](../papers/2006-wenisch-simflex.md): Matched-pair design comparisons already reduce sampling variance; arithmetic discrepancy and optional stopping require their own justified treatment.
 
 - [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Compare goal-specific fidelity with established adjoint adaptivity; abstract access does not certify native cost or discontinuous-control bounds.
+
+- [`rannacher2003adaptive`](../papers/2003-rannacher-adaptive-fem.md): Target-specific adaptivity is prior; price dual/reference acquisition and verify the actual execution graph assumptions.
