@@ -1122,3 +1122,5 @@ or access date and a distinct documentation-reading status.
 Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robust-frames.md), topic 13; uniform conditioning differs from invertibility.
 
 [QEP](papers/2025-arai-qep.md): prepared cross-layer weight compensation; distinguish output guarantees, parameter connections and live control.
+
+[FADE](papers/2026-wang-fade.md): diagnostic-driven correction strength during calibrated weight preparation; distinguish live activation adaptation.

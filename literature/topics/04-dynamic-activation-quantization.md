@@ -1016,3 +1016,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
 
 - [`li2026mondeqquantization`](../papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
+
+- [`wang2026fade`](../papers/2026-wang-fade.md): “Dynamic” correction is computed during calibrated weight quantization; inspect the decision phase before comparing runtime methods.
