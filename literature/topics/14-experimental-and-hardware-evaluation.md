@@ -964,3 +964,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`maron2019invariant`](../papers/2019-maron-invariant-equivariant-networks.md): Separate an observer symmetry restriction from certificate looseness; rounded reductions need their own invariance check.
 
 - [`brunton2016koopman`](../papers/2016-brunton-koopman-invariant-subspaces.md): A low-dimensional observable state is not itself a low-cost finite-word observer or a hardware performance claim.
+
+- [`mixon2023threeproofs`](../papers/2023-mixon-benedetto-fickus.md): Keep classical trace/rank/Frobenius arguments separate from finite-source verification and native observer cost claims.
