@@ -1106,3 +1106,5 @@ or access date and a distinct documentation-reading status.
 - [`birken2015inexactfixedpoint`](papers/2015-birken-inexact-fixed-point.md): Inexact inner stopping, convergence assumptions and inspected-version boundary.
 
 - [`dallanese2019inexactkm`](papers/2019-dallanese-inexact-running-km.md): Inexact moving-map analysis; uniform domain bounds and averaged-versus-pointwise residual scope.
+
+- [`winston2020mondeq`](papers/2020-winston-monotone-equilibrium.md): Structured implicit layers and strong splitting-solver baselines; monotonicity differs from raw-map contraction.
