@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Neural Network Precision Tuning Using Stochastic Arithmetic](papers/2022-ferro-stochastic-neural-precision.md): Stochastic precision tuning already uses diagnostic arithmetic and repeated realizations; separate it from observation-only sampling.
+
 [OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd](papers/2026-park-odddot.md): Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.
 
 [Instruction and Logic for Detecting Numeric Accumulation Error](papers/2018-pardo-numeric-accumulation-error.md): Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.

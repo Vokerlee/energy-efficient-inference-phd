@@ -781,3 +781,5 @@ Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgen
 Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
 
 Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accumulation-error.md) — Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
+
+Additional comparator: [ferro2022stochasticprecision](../papers/2022-ferro-stochastic-neural-precision.md) — Stochastic precision tuning already uses diagnostic arithmetic and repeated realizations; separate it from observation-only sampling.

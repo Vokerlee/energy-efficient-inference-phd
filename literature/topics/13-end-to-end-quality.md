@@ -727,3 +727,5 @@ Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Lang
 Additional comparator: [SemanticDialect: Semantic-Aware Mixed-Format Quantization for Video Diffusion Transformers](../papers/2026-jang-semanticdialect.md) — Preserve the reviewed numerical, observation and implementation scope.
 
 Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.md) — Block-aware adaptive refinement and dedicated hardware are already studied.
+
+Additional comparator: [ferro2022stochasticprecision](../papers/2022-ferro-stochastic-neural-precision.md) — Stochastic precision tuning already uses diagnostic arithmetic and repeated realizations; separate it from observation-only sampling.
