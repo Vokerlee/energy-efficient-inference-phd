@@ -1018,3 +1018,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`li2026mondeqquantization`](../papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
 
 - [`wang2026fade`](../papers/2026-wang-fade.md): “Dynamic” correction is computed during calibrated weight quantization; inspect the decision phase before comparing runtime methods.
+
+- [`equitz1991successive`](../papers/1991-equitz-successive-refinement.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
