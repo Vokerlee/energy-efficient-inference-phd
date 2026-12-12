@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[OSAQ: Outlier Self-Absorption for Accurate Low-bit LLM Quantization](papers/2026-li-osaq.md): additive weight-range suppression under a second-order near-null model.
+
 [Towards Accurate Post-training Network Quantization via Bit-Split and Stitching](papers/2020-wang-bit-split-ecaq.md): prepared activation-scale folding and weight reconstruction.
 
 [Rumba](papers/2015-khudia-rumba.md): existing hardware quality monitoring and selective recovery.
