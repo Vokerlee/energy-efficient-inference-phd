@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Task-aware quantization](../papers/2026-levi-task-aware-quantization.md)
+uses task-sensitive rankings and an explicit activation-noise proxy.
+
 [Fan's maximum principle](../papers/1949-fan-eigenvalue-maximum.md) supports
 a rank-budget comparison of sufficient local error bounds, not task quality.
 

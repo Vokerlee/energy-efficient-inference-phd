@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Task-aware quantization](papers/2026-levi-task-aware-quantization.md):
+prepared layer sensitivity and noise-proxy scope; topics 12 and 13.
+
 [Accumulation-aware voltage scaling](papers/2026-maras-accumulation-aware-voltage.md):
 prepared arithmetic/model co-design and accumulator reliability; topic 08.
 
