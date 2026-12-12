@@ -827,3 +827,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`winston2020mondeq`](../papers/2020-winston-monotone-equilibrium.md): Structured implicit layers and strong splitting-solver baselines; monotonicity differs from raw-map contraction.
 
 - [`bai2022hyperdeq`](../papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
+
+- [`scs2026anderson`](../papers/2026-scs-anderson-safeguards.md): Official residual safeguards and paid nonlinear evaluation; live documentation is not a pinned release.
