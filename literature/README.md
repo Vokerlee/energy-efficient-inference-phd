@@ -1096,3 +1096,5 @@ or access date and a distinct documentation-reading status.
 - [`anonymous2026aquapic`](papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; mirror abstract only, primary manuscript inaccessible.
 
 - [`wan2026ramp`](papers/2026-wan-ramp.md): Conditional attenuation-based precision placement; bound optimality differs from realized-error optimality.
+
+- [`zhang2026resround`](papers/2026-zhang-resround.md): Fused current-input sparse correction; overflow and construction costs remain explicit.

@@ -1012,3 +1012,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`song2026kliquant`](../papers/2026-song-kli-quant.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
 
 - [Inner Product Aware Quantization](../papers/2026-white-inner-product-quantization.md): Directional-variance optimization; distinguish prepared codebooks, runtime activation decisions and realized-error contracts.
+
+- [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
