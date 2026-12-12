@@ -539,3 +539,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [Enabling Long FFT Convolutions on Memory-Constrained FPGAs via Chunking](../papers/2025-wang-chunked-fft-fpga.md): Bounded FFT chunks with host overlap-add; chunk-pair work and prepared-filter controls remain necessary.
 
 - [`wu2026namsi`](../papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
+
+- [SiftMax](../papers/2026-zeng-siftmax.md): Selective refinement with separately stored codes; see the reviewed bound and ranking scope.
