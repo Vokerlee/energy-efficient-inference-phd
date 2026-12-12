@@ -1,5 +1,8 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[FPChecker rounding-error documentation](../papers/2026-llnl-fpchecker-rounding-docs.md)
+describes paid FP64 recomputation for instrumented FP32 operations.
+
 [PACE](../papers/2026-pace-cascaded-approximation.md) supplies strong static
 and time-sharing comparisons; model-based energy and confidence-order
 assumptions need separate validation.
