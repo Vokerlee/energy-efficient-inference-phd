@@ -1146,3 +1146,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Controllers with Minimal Observation Power (Application to Timed Systems)](papers/2012-bulychev-minimal-observation.md): Established minimum-cost observation-predicate selection for a controllable safety game.
 
 [Integrating active sensing into reactive synthesis with temporal logic constraints under partial observations](papers/2015-fu-active-sensing-synthesis.md): Established alternation between observation-based control and on-demand belief-refining sensing.
+
+[Sensor Synthesis for POMDPs with Reachability Objectives](papers/2017-chatterjee-sensor-synthesis.md): Existing joint design of observation completions and bounded-memory reachability policies.
