@@ -795,3 +795,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 Representation comparator: [wang2020bitsplit](../papers/2020-wang-bit-split-ecaq.md) — prepared activation-scale folding and weight reconstruction.
 
 Representation comparator: [li2026osaq](../papers/2026-li-osaq.md) — additive weight-range suppression under a second-order near-null model.
+
+Representation comparator: [zhao2025q2n](../papers/2025-zhao-q2n.md) — approximate calibration-null projection and practical channel-scale fitting.
