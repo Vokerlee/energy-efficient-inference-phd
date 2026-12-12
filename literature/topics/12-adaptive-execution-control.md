@@ -851,3 +851,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`asnani2013lookahead`](../papers/2013-asnani-real-time-lookahead.md): Sequential costly observations already admit a controlled-Markov formulation; preserve the information structure and expected-average criterion.
 
 - [`deshpande2014sbfe`](../papers/2014-deshpande-stochastic-function-evaluation.md): Paid predicate evaluation has certificate-based stopping and established conjunction/disjunction orders; physical reward differs from certificate utility.
+
+- [`zong2026costoptimal`](../papers/2026-zong-cost-optimal-decision-diagrams.md): Joint conditional probabilities and cost-optimal decision diagrams are already modeled; predicate and probability acquisition are separate costs.
