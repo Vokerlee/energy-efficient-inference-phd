@@ -1156,3 +1156,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Hypergraph-Based Source Codes for Function Computation Under Maximal Distortion](papers/2022-basu-hypergraph-functional-coding.md): Established joint approximate compatibility, decoder side information and functional successive refinement.
 
 [Making Abstract Interpretations Complete](papers/2000-giacobazzi-complete-abstract-interpretations.md): Established completeness and constructive domain refinement; preserve the distinction from operational cost optimality.
+
+[Source Coding With a Side Information “Vending Machine”](papers/2011-permuter-side-information-vending.md): Established rate–distortion–observation-cost tradeoff with explicit action timing.
