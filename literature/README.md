@@ -1130,3 +1130,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization](papers/2020-jain-checkmate.md): Formalizes tensor rematerialization for general computation DAGs with
 
 [Successive Refinement of Information](papers/1991-equitz-successive-refinement.md): Studies when progressively supplied descriptions can achieve rate–distortion
+
+[Quantitative Algebraic Reasoning](papers/2016-mardare-quantitative-algebra.md): Develops quantitative equational reasoning with error-indexed equalities,
