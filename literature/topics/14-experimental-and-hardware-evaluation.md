@@ -960,3 +960,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`giacobazzi2000complete`](../papers/2000-giacobazzi-complete-abstract-interpretations.md): Complete shells and cores already formalize systematic property-preserving domain changes; bit and service costs need explicit models.
 
 - [`deshpande2014sbfe`](../papers/2014-deshpande-stochastic-function-evaluation.md): Compare fixed-order certificate stopping as well as fixed batches; known threshold/ranking methods provide stronger decision baselines.
+
+- [`maron2019invariant`](../papers/2019-maron-invariant-equivariant-networks.md): Separate an observer symmetry restriction from certificate looseness; rounded reductions need their own invariance check.
