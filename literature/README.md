@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+Feedback-safe reuse foundation: [Ben-Eliezer et al.](papers/2020-ben-eliezer-robust-streaming.md), topic12; bounded computation paths and sketch switching already support limited-feedback robustness.
+
 Decision-specific acquisition: [DIRECT](papers/2015-chen-direct-information.md), topic 12; test cost and terminal decision regret have explicit, separate roles.
 
 Paid observation foundation: [HEC](papers/2014-javdani-hyperedge-cutting.md), topic 12; overlapping successful-action regions require more than pairwise ambiguity checks.
