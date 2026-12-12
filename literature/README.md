@@ -1132,3 +1132,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Successive Refinement of Information](papers/1991-equitz-successive-refinement.md): Conditions for efficient progressive descriptions under a distortion criterion.
 
 [Quantitative Algebraic Reasoning](papers/2016-mardare-quantitative-algebra.md): An established algebraic framework for approximate equality and composition.
+
+[Systematic Data Structure Lower Bounds via the Query-With-Sketch Model](papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
