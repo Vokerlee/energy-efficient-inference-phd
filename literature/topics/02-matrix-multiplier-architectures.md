@@ -450,3 +450,5 @@ positive integer arithmetic and area/operation-count evaluation differ from
 a relative dense approximation gate on a fixed tiled matrix array. Prepared
 state, numerical allowances, data movement and early commitment still need
 specific comparisons; the existence of hardware checking is not a new claim.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/2022-yang-multi-input-sticky-adder.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
