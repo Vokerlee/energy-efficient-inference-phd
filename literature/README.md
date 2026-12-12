@@ -1138,3 +1138,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Counterexample-Guided Abstraction Refinement for Symbolic Model Checking](papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.
 
 [On the power of adaption and randomization](papers/2025-krieg-power-adaption.md): Established bounds for adaptive linear information; distinguish information count from computational acquisition cost.
+
+[Scenario-Aware Dataflow](papers/2011-stuijk-scenario-aware-dataflow.md): Established dynamic execution, buffer analysis and mode-reconfiguration framework.
