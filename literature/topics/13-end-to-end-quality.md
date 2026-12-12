@@ -749,3 +749,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`wang2026arhq`](../papers/2026-wang-arhq.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
 
 - [`song2026kliquant`](../papers/2026-song-kli-quant.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
+
+- [SiftMax](../papers/2026-zeng-siftmax.md): Selective refinement with separately stored codes; see the reviewed bound and ranking scope.

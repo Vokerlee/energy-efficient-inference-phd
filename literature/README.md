@@ -1084,3 +1084,5 @@ or access date and a distinct documentation-reading status.
 - [`wang2026arhq`](papers/2026-wang-arhq.md): Prepared residual-aware low-rank correction; see the canonical review for calibration, runtime and guarantee scope.
 
 - [`song2026kliquant`](papers/2026-song-kli-quant.md): Prepared residual-aware low-rank correction; see the canonical review for calibration, runtime and guarantee scope.
+
+- [`zeng2026siftmax`](papers/2026-zeng-siftmax.md): Split-code selective observation; conditional bounds and heuristic ranking stages remain distinct.
