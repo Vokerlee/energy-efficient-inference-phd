@@ -815,3 +815,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [AquaPIC](../papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; abstract-only screen with primary-access limitation.
 
 - [RAMP](../papers/2026-wan-ramp.md): Contraction and a uniform injection allowance support depth-based placement, rather than a live block decision.
+
+- [Compressing Looped Models](../papers/2026-kolawole-compressing-looped.md): Settling, precision refinement and their reviewed scope.
