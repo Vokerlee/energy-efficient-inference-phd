@@ -743,3 +743,5 @@ Representation comparator: [wang2020bitsplit](../papers/2020-wang-bit-split-ecaq
 Representation comparator: [li2026osaq](../papers/2026-li-osaq.md) — additive weight-range suppression under a second-order near-null model.
 
 Representation comparator: [zhao2025q2n](../papers/2025-zhao-q2n.md) — approximate calibration-null projection and practical channel-scale fitting.
+
+Representation comparator: [studer2014democratic](../papers/2014-studer-democratic-representations.md) — established range minimization within a linear-output equivalence class.

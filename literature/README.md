@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Democratic Representations](papers/2014-studer-democratic-representations.md): established range minimization within a linear-output equivalence class.
+
 [Boost Post-Training Quantization via Null Space Optimization for Large Language Models](papers/2025-zhao-q2n.md): approximate calibration-null projection and practical channel-scale fitting.
 
 [OSAQ: Outlier Self-Absorption for Accurate Low-bit LLM Quantization](papers/2026-li-osaq.md): additive weight-range suppression under a second-order near-null model.
