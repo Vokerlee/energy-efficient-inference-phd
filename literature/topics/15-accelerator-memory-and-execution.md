@@ -559,3 +559,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`charpenay2024sideinformation`](../papers/2024-charpenay-side-information-design.md): Established side-information/function-coding model; separate information rate from causal availability and hardware acquisition cost.
 
 - [`basu2020functionalepsilon`](../papers/2020-basu-functional-epsilon-entropy.md): Consumer-aware approximate compression already has a characteristic-hypergraph model; distinguish asymptotic coding from fixed runtime state.
+
+- [`basu2022hypergraph`](../papers/2022-basu-hypergraph-functional-coding.md): Overlapping maximal hyperedges and successive refinement are established; rates alone do not price physical recovery.

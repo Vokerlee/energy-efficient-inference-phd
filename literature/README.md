@@ -1152,3 +1152,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Side Information Design in Zero-Error Coding for Computing](papers/2024-charpenay-side-information-design.md): Existing tradeoff between encoder context information and function-recovery rate.
 
 [Functional Epsilon Entropy](papers/2020-basu-functional-epsilon-entropy.md): Existing approximate function coding with decoder context and jointly compatible reconstructions.
+
+[Hypergraph-Based Source Codes for Function Computation Under Maximal Distortion](papers/2022-basu-hypergraph-functional-coding.md): Established joint approximate compatibility, decoder side information and functional successive refinement.
