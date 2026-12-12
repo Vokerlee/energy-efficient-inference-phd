@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Task-aware quantization](../papers/2026-levi-task-aware-quantization.md)
+allocates prepared weight precisions using task calibration; compare live policies separately.
+
 [Fan's maximum principle](../papers/1949-fan-eigenvalue-maximum.md) limits the
 receiver energy removed by a fixed number of residual constraints.
 
