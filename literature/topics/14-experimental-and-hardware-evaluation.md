@@ -966,3 +966,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`brunton2016koopman`](../papers/2016-brunton-koopman-invariant-subspaces.md): A low-dimensional observable state is not itself a low-cost finite-word observer or a hardware performance claim.
 
 - [`mixon2023threeproofs`](../papers/2023-mixon-benedetto-fickus.md): Keep classical trace/rank/Frobenius arguments separate from finite-source verification and native observer cost claims.
+
+- [`loukas2019reduction`](../papers/2019-loukas-graph-reduction.md): Compare identical reconstruction or scalar-query contracts; nonlinear moment acquisition and hardware service are separate from a projected-state approximation bound.
