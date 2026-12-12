@@ -877,3 +877,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`habib2010modular`](../papers/2010-habib-modular-decomposition.md): Coarsest partition refinement and twin classes are established; numerical symmetry tests need the actual weighted model and cost assumptions.
 
 Additional comparator: [cicek2017relcost](../papers/2017-cicek-relational-cost.md) — Cost differences, relational cancellation and fallback to unary bounds already have a formal apparatus; numerical-model relations and useful certificate costs need separate justification.
+
+Additional comparator: [chen2014floatselfcomposition](../papers/2014-chen-floating-self-composition.md) — Paired paths, robustness and interval-linear arithmetic abstraction are established; comparative architecture-ranking bias needs an explicit numerical and resource contract.

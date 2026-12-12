@@ -980,3 +980,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`granzow2023linearization`](../papers/2023-granzow-linearization-errors.md): Adjoint verification and exact error representation differ from low-cost reference-free certification of controller decisions.
 
 Additional comparator: [cicek2017relcost](../papers/2017-cicek-relational-cost.md) — Cost differences, relational cancellation and fallback to unary bounds already have a formal apparatus; numerical-model relations and useful certificate costs need separate justification.
+
+Additional comparator: [chen2014floatselfcomposition](../papers/2014-chen-floating-self-composition.md) — Paired paths, robustness and interval-linear arithmetic abstraction are established; comparative architecture-ranking bias needs an explicit numerical and resource contract.
