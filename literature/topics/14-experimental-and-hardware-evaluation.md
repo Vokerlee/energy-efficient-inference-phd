@@ -970,3 +970,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`loukas2019reduction`](../papers/2019-loukas-graph-reduction.md): Compare identical reconstruction or scalar-query contracts; nonlinear moment acquisition and hardware service are separate from a projected-state approximation bound.
 
 - [`wunderlich2003smarts`](../papers/2003-wunderlich-smarts.md): Sampled detailed simulation and warming are established; sampling confidence does not absorb an unknown model bias.
+
+- [`wenisch2006simflex`](../papers/2006-wenisch-simflex.md): Matched-pair design comparisons already reduce sampling variance; arithmetic discrepancy and optional stopping require their own justified treatment.

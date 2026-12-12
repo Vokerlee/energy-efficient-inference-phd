@@ -1176,3 +1176,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Graph Reduction with Spectral and Cut Guarantees](papers/2019-loukas-graph-reduction.md): Established restricted spectral reduction and multilevel distortion control, including a conditional PSD extension beyond Laplacians.
 
 [SMARTS: Accelerating Microarchitecture Simulation via Rigorous Statistical Sampling](papers/2003-wunderlich-smarts.md): Established sampled detailed simulation and state warming; measurement bias needs allowance beyond sampling confidence.
+
+[SimFlex: Statistical Sampling of Computer System Simulation](papers/2006-wenisch-simflex.md): Established paired architectural comparison; shared sampling does not automatically cancel arithmetic model bias.
