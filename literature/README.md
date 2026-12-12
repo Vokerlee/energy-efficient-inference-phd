@@ -1168,3 +1168,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Invariant and Equivariant Graph Networks](papers/2019-maron-invariant-equivariant-networks.md): Established fixed-point and coefficient-basis apparatus for permutation-invariant tensor maps.
 
 [Koopman Invariant Subspaces and Finite Linear Representations of Nonlinear Dynamical Systems for Control](papers/2016-brunton-koopman-invariant-subspaces.md): Established observable-composition and finite invariant-space update apparatus.
+
+[Three proofs of the Benedetto–Fickus theorem](papers/2023-mixon-benedetto-fickus.md): Classical frame-potential and trace/Frobenius foundations; separate normalized frames from arbitrary receiving-error observers.
