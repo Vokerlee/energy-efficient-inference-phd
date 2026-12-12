@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Least-squares binary quantization](../papers/2020-pouransari-least-squares-binary.md)
+already fits scales from observed values; its inference uses stored scalars.
+
 [Berend–Kontorovich](../papers/2013-berend-kontorovich-kearns-saul.md) supplies
 a probability-dependent Bernoulli exponential bound; finite stochastic
 rounding still needs its implemented bias and joint-randomness contract.

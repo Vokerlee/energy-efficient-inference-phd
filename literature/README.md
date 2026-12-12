@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Least-squares binary quantization](papers/2020-pouransari-least-squares-binary.md):
+data-dependent scale fitting and the training/inference distinction; topic 04.
+
 [OneComp](papers/2026-ichikawa-onecomp.md): prepared quantization pipelines and
 joint code/scale optimization; topics 12 and 13.
 
