@@ -566,3 +566,5 @@ Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Lang
 Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-demmel-grading-blas.md) — Preserve the reviewed numerical, observation and implementation scope.
 
 Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.md) — Block-aware adaptive refinement and dedicated hardware are already studied.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/1997-daumas-sticky-accumulation.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
