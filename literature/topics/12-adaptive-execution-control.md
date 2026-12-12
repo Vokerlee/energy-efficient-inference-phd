@@ -841,3 +841,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`yang2012sarasdf`](../papers/2012-yang-sara-sdf-games.md): Resource-aware policy synthesis already formulated as a game; numerical sensing availability and quality need explicit modeling and adjacent-prior checks.
 
 - [`bulychev2012observation`](../papers/2012-bulychev-minimal-observation.md): Established minimum-cost observation-predicate selection for a controllable safety game.
+
+- [`fu2015activesensing`](../papers/2015-fu-active-sensing-synthesis.md): Established alternation between observation-based control and on-demand belief-refining sensing.
