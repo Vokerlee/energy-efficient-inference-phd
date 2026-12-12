@@ -580,3 +580,5 @@ Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-b
 Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accumulation-error.md) — Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
 
 Additional comparator: [park2026odddot](../papers/2026-park-odddot.md) — Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.
+
+Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contract.md) — Existing scale-map-aware contraction semantics; algebraic decomposition does not fix a bitwise arithmetic contract.
