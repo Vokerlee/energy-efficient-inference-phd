@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Finite-automaton synchronization](papers/2022-volkov-automata-synchronization.md): Identical observations need not recover retained controller modes; reset words and state synchronization are established theory, with paid replay/reset obligations in applications.
+
 [Cycle ratios and feasible potentials](papers/2017-bringmann-cycle-ratio.md): Classical parameterized-cycle and potential machinery is a baseline for comparison-bias graphs; zero denominators and concrete path feasibility require separate treatment.
 
 [Differential cost potentials](papers/2022-zikelic-differential-potentials.md): Potential/anti-potential summaries already avoid explicit execution alignment; termination, nondeterministic coupling and synthesis cost remain explicit premises.
