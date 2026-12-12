@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Monadic relational cost refinements](papers/2018-radicek-monadic-cost-refinements.md): One-sided and cross-branch reasoning already extends relational cost expressiveness; useful finite-arithmetic certificates need additional justification.
+
 [Floating-point self-composition](papers/2014-chen-floating-self-composition.md): Paired paths, robustness and interval-linear arithmetic abstraction are established; comparative architecture-ranking bias needs an explicit numerical and resource contract.
 
 [RelCost](papers/2017-cicek-relational-cost.md): Cost differences, relational cancellation and fallback to unary bounds already have a formal apparatus; numerical-model relations and useful certificate costs need separate justification.
