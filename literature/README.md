@@ -1160,3 +1160,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Source Coding With a Side Information “Vending Machine”](papers/2011-permuter-side-information-vending.md): Established rate–distortion–observation-cost tradeoff with explicit action timing.
 
 [Real-Time Coding With Limited Lookahead](papers/2013-asnani-real-time-lookahead.md): Established sequential information acquisition with lookahead, feedback and explicit finite-memory assumptions.
+
+[Approximation Algorithms for Stochastic Boolean Function Evaluation and Stochastic Submodular Set Cover](papers/2014-deshpande-stochastic-function-evaluation.md): Established costed predicate evaluation, certificate acquisition and threshold/ranking methods.

@@ -958,3 +958,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`clarke2003cegar`](../papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.
 
 - [`giacobazzi2000complete`](../papers/2000-giacobazzi-complete-abstract-interpretations.md): Complete shells and cores already formalize systematic property-preserving domain changes; bit and service costs need explicit models.
+
+- [`deshpande2014sbfe`](../papers/2014-deshpande-stochastic-function-evaluation.md): Compare fixed-order certificate stopping as well as fixed batches; known threshold/ranking methods provide stronger decision baselines.
