@@ -568,3 +568,5 @@ Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-de
 Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.md) — Block-aware adaptive refinement and dedicated hardware are already studied.
 
 Additional comparator: [Arithmetic-information disclosure](../papers/1997-daumas-sticky-accumulation.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgensen-error-bound-format.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
