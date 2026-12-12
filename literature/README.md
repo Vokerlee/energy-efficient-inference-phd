@@ -1094,3 +1094,5 @@ or access date and a distinct documentation-reading status.
 - [`jia2026quantexperts`](papers/2026-jia-quant-experts.md): Prepared residual-weighted token routing and low-rank experts; analytical hardware scope matters.
 
 - [`anonymous2026aquapic`](papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; mirror abstract only, primary manuscript inaccessible.
+
+- [`wan2026ramp`](papers/2026-wan-ramp.md): Conditional attenuation-based precision placement; bound optimality differs from realized-error optimality.
