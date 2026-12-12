@@ -574,3 +574,5 @@ Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgen
 Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
 
 Additional comparator: [Arithmetic-information disclosure](../papers/2022-yang-multi-input-sticky-adder.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
+
+Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-bits.md) — Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.

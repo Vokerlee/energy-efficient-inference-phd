@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Recycled Error Bits: Energy-Efficient Architectural Support for Higher Precision Floating Point](papers/2013-nathan-recycled-error-bits.md): Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.
+
 [Arithmetic-information comparator](papers/2022-yang-multi-input-sticky-adder.md): EP3977259A1, published6April2022. Preserve the reviewed technical scope.
 
 [Arithmetic-information comparator](papers/2026-cn121523639-error-budget.md): CN121523639A, published13February2026; English translated technical text. Preserve the reviewed technical scope.
