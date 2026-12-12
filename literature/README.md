@@ -1080,3 +1080,5 @@ or access date and a distinct documentation-reading status.
 - [`ning2019deepreuse`](papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.
 
 - [`cicek2022generalreuse`](papers/2022-cicek-general-reuse.md): Hardware LSH similarity discovery, centroid caches and streaming unfolding already support computation reuse.
+
+- [`wang2026arhq`](papers/2026-wang-arhq.md): Prepared residual-aware low-rank correction; see the canonical review for calibration, runtime and guarantee scope.
