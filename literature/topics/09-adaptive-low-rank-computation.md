@@ -144,3 +144,5 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 [buratti2026trewa](../papers/2026-buratti-trewa.md): Live attention-entropy-guided wavelet token reduction; distinguish batch-dependent policy from local matrix-input coding. Access and transfer limits are in the canonical review.
 
 [S2D: Selective Spectral Decay for Quantization-Friendly Conditioning of Neural Activations](../papers/2026-chavan-spectral-decay.md): Training-time selective spectral conditioning for activation outliers; compare model families and avoid transferring spectral correlations into live guarantees. Reading scope and limits are in the canonical review (2026-12-05).
+
+- [`ning2019deepreuse`](../papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.

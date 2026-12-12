@@ -1076,3 +1076,5 @@ or access date and a distinct documentation-reading status.
 - [`zhang2026certunda`](papers/2026-zhang-certunda.md): Certified post-computation rounding and selective recomputation with explicit hardware assumptions and paid vector overhead.
 
 - [`carson2026adaptiveozaki2`](papers/2026-carson-adaptive-ozaki-ii.md): Accuracy-driven integer GEMM/CRT selection includes cheap row-column reduction strategies and bounded scalar-constraint conservatism.
+
+- [`ning2019deepreuse`](papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.
