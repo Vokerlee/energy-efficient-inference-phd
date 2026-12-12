@@ -845,3 +845,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`fu2015activesensing`](../papers/2015-fu-active-sensing-synthesis.md): Established alternation between observation-based control and on-demand belief-refining sensing.
 
 - [`chatterjee2017sensorsynthesis`](../papers/2017-chatterjee-sensor-synthesis.md): Existing joint design of observation completions and bounded-memory reachability policies.
+
+- [`permuter2011vending`](../papers/2011-permuter-side-information-vending.md): Paid side-information selection and message/action order already have a source-coding model; retain its asymptotic and action-policy assumptions.
