@@ -1150,3 +1150,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Sensor Synthesis for POMDPs with Reachability Objectives](papers/2017-chatterjee-sensor-synthesis.md): Existing joint design of observation completions and bounded-memory reachability policies.
 
 [Side Information Design in Zero-Error Coding for Computing](papers/2024-charpenay-side-information-design.md): Existing tradeoff between encoder context information and function-recovery rate.
+
+[Functional Epsilon Entropy](papers/2020-basu-functional-epsilon-entropy.md): Existing approximate function coding with decoder context and jointly compatible reconstructions.
