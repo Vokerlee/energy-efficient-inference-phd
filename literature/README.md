@@ -1086,3 +1086,5 @@ or access date and a distinct documentation-reading status.
 - [`song2026kliquant`](papers/2026-song-kli-quant.md): Prepared residual-aware low-rank correction; see the canonical review for calibration, runtime and guarantee scope.
 
 - [`zeng2026siftmax`](papers/2026-zeng-siftmax.md): Split-code selective observation; conditional bounds and heuristic ranking stages remain distinct.
+
+- [`white2026innerproduct`](papers/2026-white-inner-product-quantization.md): Directional-variance objectives and codebook algorithms; separate stochastic theory from deterministic evaluation.
