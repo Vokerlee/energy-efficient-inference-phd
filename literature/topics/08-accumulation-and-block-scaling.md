@@ -578,3 +578,5 @@ Additional comparator: [Arithmetic-information disclosure](../papers/2022-yang-m
 Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-bits.md) — Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.
 
 Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accumulation-error.md) — Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
+
+Additional comparator: [park2026odddot](../papers/2026-park-odddot.md) — Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.
