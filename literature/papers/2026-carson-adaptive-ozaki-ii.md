@@ -25,3 +25,14 @@ These are LU-factor prefixes, not completed output channels of one candidate
 neural GEMM. The theorem explicitly accounts for rounded norms and reference
 construction. Its arithmetic allowance does not turn an ordinary positive
 FP32 accumulation into a conservative lower-bound witness for another selector.
+
+## Reference-scale clarification, 2026-12-12
+
+Primary refresh: Section3.1.1, Equations21–29. Both reference choices bound
+the magnitude of the real product: row/column norm products or the entrywise
+nonnegative product `|A||B|`. Cancellation can make `|AB|` much smaller than
+either reference. Thus componentwise accuracy here does not mean relative
+accuracy against each possibly cancelled output entry. A candidate-norm gate
+against emitted receiving results has a different contract, not automatically
+a new estimator. The assumed final correctly rounded CRT conversion also
+does not cover arbitrary ordered FP32 tile merges in another implementation.
