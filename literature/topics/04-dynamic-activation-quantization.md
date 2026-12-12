@@ -992,3 +992,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 - [High-Rate Quantized Matrix Multiplication I](../papers/2026-ordentlich-high-rate-matmul.md): Generic quantized-MatMul rate/distortion; expected asymptotic bounds differ from live certificates.
 
 Additional comparator: [SemanticDialect: Semantic-Aware Mixed-Format Quantization for Video Diffusion Transformers](../papers/2026-jang-semanticdialect.md) — Preserve the reviewed numerical, observation and implementation scope.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.

@@ -777,3 +777,5 @@ Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Lang
 Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.md) — Block-aware adaptive refinement and dedicated hardware are already studied.
 
 Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgensen-error-bound-format.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
