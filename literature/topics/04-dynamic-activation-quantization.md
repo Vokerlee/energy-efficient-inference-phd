@@ -998,3 +998,5 @@ Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn1215
 Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.
 
 Quadratic-bound comparator: [CoS-VQ](../papers/2026-xu-cos-vq.md) uses residual-aware block majorization for prepared weight-code/scale optimization; a live observer needs a separate contract and cost analysis.
+
+Representation comparator: [wang2020bitsplit](../papers/2020-wang-bit-split-ecaq.md) — prepared activation-scale folding and weight reconstruction.

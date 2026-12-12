@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Towards Accurate Post-training Network Quantization via Bit-Split and Stitching](papers/2020-wang-bit-split-ecaq.md): prepared activation-scale folding and weight reconstruction.
+
 [Rumba](papers/2015-khudia-rumba.md): existing hardware quality monitoring and selective recovery.
 
 [CoS-VQ](papers/2026-xu-cos-vq.md): existing residual-aware majorization and coordinated shared-scale weight updates; distinguish live error observation.
