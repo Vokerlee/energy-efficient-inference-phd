@@ -775,3 +775,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`proximalsolvers2026cachedimages`](../papers/2026-proximalsolvers-cached-images.md): Cached affine extrapolation with finite-error acceptance is already implemented; neural/hardware transfer alone is not novelty.
 
 - [`xue2022inexactanderson`](../papers/2022-xue-inexact-anderson.md): Residual-relative evaluation accuracy and history conditioning already govern inexact acceleration; one-step assumptions limit transfer.
+
+- [`fickus2012nerf`](../papers/2012-fickus-erasure-robust-frames.md): Classical uniform subcollection conditioning; distinguish absolute spectral scales and copy/routing constraints.
