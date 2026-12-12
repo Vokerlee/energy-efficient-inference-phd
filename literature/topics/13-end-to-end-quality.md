@@ -757,3 +757,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [SPEAR](../papers/2026-liu-spear.md): Input-adaptive compensation, prepared placement and phase-aware execution; not a free pre-projection skip certificate.
 
 - [RAMP](../papers/2026-wan-ramp.md): Contraction and a uniform injection allowance support depth-based placement, rather than a live block decision.
+
+- [Compressing Looped Models](../papers/2026-kolawole-compressing-looped.md): Settling, precision refinement and their reviewed scope.
