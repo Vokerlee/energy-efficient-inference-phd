@@ -817,3 +817,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [RAMP](../papers/2026-wan-ramp.md): Contraction and a uniform injection allowance support depth-based placement, rather than a live block decision.
 
 - [Compressing Looped Models](../papers/2026-kolawole-compressing-looped.md): Settling, precision refinement and their reviewed scope.
+
+- [Q-DEQ](../papers/2026-yang-q-deq.md): Post-solve fake quantization and extra solver evaluations.

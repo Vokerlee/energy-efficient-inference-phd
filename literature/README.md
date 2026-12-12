@@ -1100,3 +1100,5 @@ or access date and a distinct documentation-reading status.
 - [`zhang2026resround`](papers/2026-zhang-resround.md): Fused current-input sparse correction; overflow and construction costs remain explicit.
 
 - [`kolawole2026tilted`](papers/2026-kolawole-compressing-looped.md): Prepared stop/refine controller; convergence and fidelity are distinct.
+
+- [`yang2026qdeq`](papers/2026-yang-q-deq.md): Discrete solver directions differ from runtime numerical-precision selection.
