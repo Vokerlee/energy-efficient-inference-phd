@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[FPChecker rounding-error documentation](papers/2026-llnl-fpchecker-rounding-docs.md):
+instrumented higher-precision recomputation and its explicit cost; topic 14.
+
 [Sinking Point](papers/2019-zorn-sinking-point.md): execution-internal precision
 metadata with an explicitly unsound uncertainty model; topics 08 and 13.
 
