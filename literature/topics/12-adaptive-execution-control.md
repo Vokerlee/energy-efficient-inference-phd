@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Tartar’s K-functional lemma](../papers/2000-tartar-interpolation-k-functional.md) supplies a classical sorted-prefix baseline; its preparation, arithmetic and live-query costs must be counted separately.
+
 [Papadimitriou–Yannakakis](../papers/2000-papadimitriou-approximate-pareto.md) supplies the existing multiplicative-grid principle; a small summary alone does not establish an inexpensive native controller.
 
 [HComp](../papers/2012-low-holder-compression.md) already combines prepared block norms, live query compression and selective exact refinement; native arithmetic and controller coupling require separate guarantees.
