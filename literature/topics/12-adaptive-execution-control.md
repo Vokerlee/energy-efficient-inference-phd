@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[OneComp](../papers/2026-ichikawa-onecomp.md) plans calibrated precisions;
+compare runtime observation and control separately.
+
 [PACE](../papers/2026-pace-cascaded-approximation.md) explicitly prices the
 completed cheap pass and later escalation; an after-inference confidence
 cascade is distinct from a before-product activation selector.

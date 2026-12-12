@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[OneComp](papers/2026-ichikawa-onecomp.md): prepared quantization pipelines and
+joint code/scale optimization; topics 12 and 13.
+
 Current robust-sketching map: [Woodruff–Zhou2026](papers/2026-woodruff-robust-sketching-survey.md), topic12; switching, bounded output transcripts and difference estimators have distinct assumptions.
 
 Feedback-safe reuse foundation: [Ben-Eliezer et al.](papers/2020-ben-eliezer-robust-streaming.md), topic12; bounded computation paths and sketch switching already support limited-feedback robustness.
