@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Approximate Pareto curves](papers/2000-papadimitriou-approximate-pareto.md): geometric multiplicative summaries are established; existence and efficient construction are separate questions.
+
 [HComp](papers/2012-low-holder-compression.md): hierarchical mixed-norm matrix summaries and selective exact inner-product refinement already trade bound tightness against query cost.
 
 [Democratic Representations](papers/2014-studer-democratic-representations.md): established range minimization within a linear-output equivalence class.
