@@ -763,3 +763,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [Q-DEQ](../papers/2026-yang-q-deq.md): Post-solve fake quantization and extra solver evaluations.
 
 - [`birken2015inexactfixedpoint`](../papers/2015-birken-inexact-fixed-point.md): Inexact inner stopping, convergence assumptions and inspected-version boundary.
+
+- [`dallanese2019inexactkm`](../papers/2019-dallanese-inexact-running-km.md): Inexact moving-map analysis; uniform domain bounds and averaged-versus-pointwise residual scope.
