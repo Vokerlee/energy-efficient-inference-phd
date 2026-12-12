@@ -1114,3 +1114,5 @@ or access date and a distinct documentation-reading status.
 - [`bai2022hyperdeq`](papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
 
 - [`scs2026anderson`](papers/2026-scs-anderson-safeguards.md): Official residual safeguards and paid nonlinear evaluation; live documentation is not a pinned release.
+
+- [`proximalsolvers2026cachedimages`](papers/2026-proximalsolvers-cached-images.md): Cached affine extrapolation with finite-error acceptance is already implemented; neural/hardware transfer alone is not novelty.

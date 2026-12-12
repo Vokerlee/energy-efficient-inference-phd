@@ -771,3 +771,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`li2026mondeqquantization`](../papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
 
 - [`bai2022hyperdeq`](../papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
+
+- [`proximalsolvers2026cachedimages`](../papers/2026-proximalsolvers-cached-images.md): Cached affine extrapolation with finite-error acceptance is already implemented; neural/hardware transfer alone is not novelty.
