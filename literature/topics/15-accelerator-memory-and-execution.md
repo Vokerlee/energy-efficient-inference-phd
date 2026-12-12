@@ -561,3 +561,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`basu2020functionalepsilon`](../papers/2020-basu-functional-epsilon-entropy.md): Consumer-aware approximate compression already has a characteristic-hypergraph model; distinguish asymptotic coding from fixed runtime state.
 
 - [`basu2022hypergraph`](../papers/2022-basu-hypergraph-functional-coding.md): Overlapping maximal hyperedges and successive refinement are established; rates alone do not price physical recovery.
+
+Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan-dynamic-quantization.md) — Early range prediction and moving-average updates already target wide-buffer traffic; completed-current-group exactness is a different obligation.
