@@ -1,5 +1,8 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Fan's maximum principle](../papers/1949-fan-eigenvalue-maximum.md) limits the
+receiver energy removed by a fixed number of residual constraints.
+
 [OneComp](../papers/2026-ichikawa-onecomp.md) plans calibrated precisions;
 compare runtime observation and control separately.
 

@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Fan's maximum principle](../papers/1949-fan-eigenvalue-maximum.md) supports
+a rank-budget comparison of sufficient local error bounds, not task quality.
+
 [OneComp](../papers/2026-ichikawa-onecomp.md) integrates prepared propagation
 correction and block reconstruction; distinguish current-input adaptation.
 
