@@ -44,3 +44,17 @@ The theorem does not automatically supply a tail certificate for dependent
 errors, a whole-network guarantee, or a hardware-cost advantage. Reusing an
 activation across output panels also requires the full receiving objective:
 an optimal sign for one panel can increase another panel's error.
+
+## Larger blocks are also covered
+
+Primary refresh, 2026-12-12: Appendix C.2, Equations 43–45 and the paragraphs
+on arbitrary pairings and larger blocks. Pairings may be fixed before the
+rounding draws. Larger groups retain one uniform draw and optimize binary
+row/column flip labels within the shared-uniform XOR family. Fixing one label
+leaves 2^(k−1) patterns for a k-channel group. This extends the construction;
+it is not an optimum over all possible larger-block joint distributions.
+
+Consequently, a proposed few-random-draw activation implementation must compare
+with this existing larger-block option as well as independent SR and nearest
+rounding. Label selection, operand delivery and finite-bit random generation
+remain separate hardware obligations. No reported training result was rerun.
