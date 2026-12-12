@@ -887,3 +887,5 @@ Additional comparator: [zikelic2022differential](../papers/2022-zikelic-differen
 Additional comparator: [bringmann2017cycleratio](../papers/2017-bringmann-cycle-ratio.md) — Classical parameterized-cycle and potential machinery is a baseline for comparison-bias graphs; zero denominators and concrete path feasibility require separate treatment.
 
 Additional comparator: [volkov2022synchronization](../papers/2022-volkov-automata-synchronization.md) — Identical observations need not recover retained controller modes; reset words and state synchronization are established theory, with paid replay/reset obligations in applications.
+
+Additional comparator: [lim2021rlibm32](../papers/2021-lim-rlibm32-rounding-intervals.md) — Output rounding cells and compositional interval constraints are established; live certificate acquisition, controller state and a finite GEMM reference need separate justification.

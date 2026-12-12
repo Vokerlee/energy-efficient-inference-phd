@@ -1220,3 +1220,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Adaptive Finite Element Methods for Partial Differential Equations](papers/2003-rannacher-adaptive-fem.md): Primary goal-oriented residual identities; distinguish cubic remainders and practical reconstructed estimators.
 
 [Linearization Errors in Discrete Goal-Oriented Error Estimation](papers/2023-granzow-linearization-errors.md): Existing higher-order adjoint correction; distinguish exact representations, reference-data requirements and remaining error.
+
+[High Performance Correctly Rounded Math Libraries for 32-bit Floating Point Representations](papers/2021-lim-rlibm32-rounding-intervals.md): Established rounding-interval synthesis and finite output compensation; distinguish real-function rounding from specified finite GEMM semantics.
