@@ -553,3 +553,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`jain2020checkmate`](../papers/2020-jain-checkmate.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
 
 - [`garg2026querysketch`](../papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
+
+- [`stuijk2011sadf`](../papers/2011-stuijk-scenario-aware-dataflow.md): Existing scenario-dependent execution and resource model; numerical admissibility and paid observation require explicit transfer checks.
