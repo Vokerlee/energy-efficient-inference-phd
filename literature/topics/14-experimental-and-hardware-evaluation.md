@@ -976,3 +976,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Compare goal-specific fidelity with established adjoint adaptivity; abstract access does not certify native cost or discontinuous-control bounds.
 
 - [`rannacher2003adaptive`](../papers/2003-rannacher-adaptive-fem.md): Target-specific adaptivity is prior; price dual/reference acquisition and verify the actual execution graph assumptions.
+
+- [`granzow2023linearization`](../papers/2023-granzow-linearization-errors.md): Adjoint verification and exact error representation differ from low-cost reference-free certification of controller decisions.
