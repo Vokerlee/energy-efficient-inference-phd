@@ -799,3 +799,5 @@ Representation comparator: [li2026osaq](../papers/2026-li-osaq.md) — additive 
 Representation comparator: [zhao2025q2n](../papers/2025-zhao-q2n.md) — approximate calibration-null projection and practical channel-scale fitting.
 
 Representation comparator: [studer2014democratic](../papers/2014-studer-democratic-representations.md) — established range minimization within a linear-output equivalence class.
+
+- [`ning2019deepreuse`](../papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.

@@ -475,3 +475,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [Band-limited Training and Inference for Convolutional Neural Networks](../papers/2019-dziedzic-band-limited-cnn.md): Includes adaptive spectral-energy retention; input energy, output error and hardware energy are different quantities.
 
 - [`wen2026spectralrram`](../papers/2026-wen-rram-spectral-convolution.md): Hermitian redundancy halt and prepared variability-aware domain mapping; current-input quality stopping is a different contract.
+
+- [`ning2019deepreuse`](../papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.
