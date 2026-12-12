@@ -972,3 +972,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`wunderlich2003smarts`](../papers/2003-wunderlich-smarts.md): Sampled detailed simulation and warming are established; sampling confidence does not absorb an unknown model bias.
 
 - [`wenisch2006simflex`](../papers/2006-wenisch-simflex.md): Matched-pair design comparisons already reduce sampling variance; arithmetic discrepancy and optional stopping require their own justified treatment.
+
+- [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Compare goal-specific fidelity with established adjoint adaptivity; abstract access does not certify native cost or discontinuous-control bounds.

@@ -1178,3 +1178,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [SMARTS: Accelerating Microarchitecture Simulation via Rigorous Statistical Sampling](papers/2003-wunderlich-smarts.md): Established sampled detailed simulation and state warming; measurement bias needs allowance beyond sampling confidence.
 
 [SimFlex: Statistical Sampling of Computer System Simulation](papers/2006-wenisch-simflex.md): Established paired architectural comparison; shared sampling does not automatically cancel arithmetic model bias.
+
+[An optimal control approach to a posteriori error estimation in finite element methods](papers/2001-becker-rannacher-dwr.md): Foundational target-directed adjoint-error programme; publisher abstract only, not a full-text audit.
