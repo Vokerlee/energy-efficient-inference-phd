@@ -541,3 +541,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`wu2026namsi`](../papers/2026-wu-namsi.md): Static operator formats and synthesized MAC circuits share an accuracy/cost search loop.
 
 - [SiftMax](../papers/2026-zeng-siftmax.md): Selective refinement with separately stored codes; see the reviewed bound and ranking scope.
+
+- [SPEAR](../papers/2026-liu-spear.md): Input-adaptive compensation, prepared placement and phase-aware execution; not a free pre-projection skip certificate.
