@@ -839,3 +839,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`stuijk2011sadf`](../papers/2011-stuijk-scenario-aware-dataflow.md): Existing scenario-dependent execution and resource model; numerical admissibility and paid observation require explicit transfer checks.
 
 - [`yang2012sarasdf`](../papers/2012-yang-sara-sdf-games.md): Resource-aware policy synthesis already formulated as a game; numerical sensing availability and quality need explicit modeling and adjacent-prior checks.
+
+- [`bulychev2012observation`](../papers/2012-bulychev-minimal-observation.md): Established minimum-cost observation-predicate selection for a controllable safety game.
