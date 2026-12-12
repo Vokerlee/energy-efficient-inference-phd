@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Knowledge compilation](papers/2002-darwiche-knowledge-compilation-map.md): representation size, query support, conditioning and forgetting already form a general apparatus; polynomial queries do not imply inexpensive native service.
+
 [Online Orthogonal Vectors](papers/2026-gajulapalli-online-orthogonal-vectors.md): a one-bit query can retain substantial conditional complexity despite preprocessing; distinguish exact decisions from abstaining certificates and fixed-margin promises.
 
 [Instance-optimal planar kernels](papers/2023-agarwal-instance-optimal-kernels.md): minimum subset cardinality is already studied; projection, width and one-sided numerical query contracts differ.

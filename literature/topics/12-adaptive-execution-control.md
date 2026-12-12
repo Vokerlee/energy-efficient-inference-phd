@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Knowledge compilation](../papers/2002-darwiche-knowledge-compilation-map.md) already organizes prepared representations by succinctness, supported queries and transformations; distinguish representation existence, construction cost and native query service.
+
 [Online Orthogonal Vectors](../papers/2026-gajulapalli-online-orthogonal-vectors.md) supplies conditional preprocessing/query limitations for one-bit decisions; these are not fixed-size hardware or energy bounds, and an abstaining gate has a different completeness contract.
 
 [Instance-optimal planar kernels](../papers/2023-agarwal-instance-optimal-kernels.md) already optimize retained subset cardinality; a numerical observer's information, arithmetic and service contract must be specified separately.
