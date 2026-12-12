@@ -1134,3 +1134,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Quantitative Algebraic Reasoning](papers/2016-mardare-quantitative-algebra.md): An established algebraic framework for approximate equality and composition.
 
 [Systematic Data Structure Lower Bounds via the Query-With-Sketch Model](papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
+
+[Counterexample-Guided Abstraction Refinement for Symbolic Model Checking](papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.

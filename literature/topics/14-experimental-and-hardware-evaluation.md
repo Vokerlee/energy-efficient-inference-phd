@@ -954,3 +954,5 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmanov-error-controlled-mx-cholesky.md) — Error-controlled precision ladder includes underflow; the local representation theorem does not bound the final factorization error.
 
 Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepared hardware predictors and selective recovery.
+
+- [`clarke2003cegar`](../papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.
