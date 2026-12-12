@@ -1,5 +1,8 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Scalable-codebook parameter calculation](../papers/2026-idelbayev-compression-parameters.md)
+explicitly gives fixed-assignment least-squares scale fitting for neural data.
+
 [Least-squares binary quantization](../papers/2020-pouransari-least-squares-binary.md)
 already fits scales from observed values; its inference uses stored scalars.
 
