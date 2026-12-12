@@ -1118,3 +1118,5 @@ or access date and a distinct documentation-reading status.
 - [`proximalsolvers2026cachedimages`](papers/2026-proximalsolvers-cached-images.md): Cached affine extrapolation with finite-error acceptance is already implemented; neural/hardware transfer alone is not novelty.
 
 - [`xue2022inexactanderson`](papers/2022-xue-inexact-anderson.md): Residual-relative evaluation accuracy and history conditioning already govern inexact acceleration; one-step assumptions limit transfer.
+
+Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robust-frames.md), topic 13; uniform conditioning differs from invertibility.
