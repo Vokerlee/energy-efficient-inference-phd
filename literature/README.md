@@ -1102,3 +1102,5 @@ or access date and a distinct documentation-reading status.
 - [`kolawole2026tilted`](papers/2026-kolawole-compressing-looped.md): Prepared stop/refine controller; convergence and fidelity are distinct.
 
 - [`yang2026qdeq`](papers/2026-yang-q-deq.md): Discrete solver directions differ from runtime numerical-precision selection.
+
+- [`birken2015inexactfixedpoint`](papers/2015-birken-inexact-fixed-point.md): Inexact inner stopping, convergence assumptions and inspected-version boundary.
