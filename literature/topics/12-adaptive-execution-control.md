@@ -811,3 +811,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [SPEAR](../papers/2026-liu-spear.md): Input-adaptive compensation, prepared placement and phase-aware execution; not a free pre-projection skip certificate.
 
 - [Quant Experts](../papers/2026-jia-quant-experts.md): Residual-weighted live routing; distinguish expert selection from certified omission and analytical hardware estimates.
+
+- [AquaPIC](../papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; abstract-only screen with primary-access limitation.

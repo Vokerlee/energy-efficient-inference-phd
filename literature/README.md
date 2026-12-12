@@ -1092,3 +1092,5 @@ or access date and a distinct documentation-reading status.
 - [`liu2026spear`](papers/2026-liu-spear.md): Trained input-adaptive compensation and phase-aware fusion; modulation differs from certified branch omission.
 
 - [`jia2026quantexperts`](papers/2026-jia-quant-experts.md): Prepared residual-weighted token routing and low-rank experts; analytical hardware scope matters.
+
+- [`anonymous2026aquapic`](papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; mirror abstract only, primary manuscript inaccessible.
