@@ -1,5 +1,8 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Sinking Point](../papers/2019-zorn-sinking-point.md) distinguishes dynamic
+precision metadata from a sound error bound.
+
 [Task-aware quantization](../papers/2026-levi-task-aware-quantization.md)
 uses task-sensitive rankings and an explicit activation-noise proxy.
 
