@@ -1,5 +1,8 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Sinking Point](../papers/2019-zorn-sinking-point.md) tracks precision during
+arithmetic; its uncertainty ranges are not sound error enclosures.
+
 [Accumulation-aware voltage scaling](../papers/2026-maras-accumulation-aware-voltage.md)
 combines prepared range constraints, masking and layer frequency settings.
 

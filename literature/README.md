@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Sinking Point](papers/2019-zorn-sinking-point.md): execution-internal precision
+metadata with an explicitly unsound uncertainty model; topics 08 and 13.
+
 [Task-aware quantization](papers/2026-levi-task-aware-quantization.md):
 prepared layer sensitivity and noise-proxy scope; topics 12 and 13.
 
