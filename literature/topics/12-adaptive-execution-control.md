@@ -758,3 +758,5 @@ construction and validation probes and explicitly prices basis/projection
 work. For an implicit error Gram, one query can contain both forward and
 adjoint applications. Their accelerator data paths and preparation costs
 need separate accounting; a rectangular variant requires its own argument.
+
+Prepared-observer reuse comparator: [Ben-Eliezer et al.](../papers/2020-ben-eliezer-robust-streaming.md), Section3.3/Lemma3.6. A finite transcript family and smaller fixed-input failure probability can justify feedback-safe reuse; mode changes and native costs need a separate inference-specific argument.
