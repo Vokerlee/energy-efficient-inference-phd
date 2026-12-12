@@ -779,3 +779,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`fickus2012nerf`](../papers/2012-fickus-erasure-robust-frames.md): Classical uniform subcollection conditioning; distinguish absolute spectral scales and copy/routing constraints.
 
 - [`arai2025qep`](../papers/2025-arai-qep.md): Calibration-based compensation and the scope of output-error and regularization interpretations.
+
+- [`wang2026fade`](../papers/2026-wang-fade.md): Automatic calibration diagnostics for QEP strength, rather than a final-output activation-error certificate.
