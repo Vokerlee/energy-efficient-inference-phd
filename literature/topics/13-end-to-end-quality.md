@@ -739,3 +739,5 @@ Quadratic-bound comparator: [CoS-VQ](../papers/2026-xu-cos-vq.md) uses residual-
 Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepared hardware predictors and selective recovery.
 
 Representation comparator: [wang2020bitsplit](../papers/2020-wang-bit-split-ecaq.md) — prepared activation-scale folding and weight reconstruction.
+
+Representation comparator: [li2026osaq](../papers/2026-li-osaq.md) — additive weight-range suppression under a second-order near-null model.
