@@ -1104,3 +1104,5 @@ or access date and a distinct documentation-reading status.
 - [`yang2026qdeq`](papers/2026-yang-q-deq.md): Discrete solver directions differ from runtime numerical-precision selection.
 
 - [`birken2015inexactfixedpoint`](papers/2015-birken-inexact-fixed-point.md): Inexact inner stopping, convergence assumptions and inspected-version boundary.
+
+- [`dallanese2019inexactkm`](papers/2019-dallanese-inexact-running-km.md): Inexact moving-map analysis; uniform domain bounds and averaged-versus-pointwise residual scope.
