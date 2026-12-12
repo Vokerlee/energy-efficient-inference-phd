@@ -1120,3 +1120,5 @@ or access date and a distinct documentation-reading status.
 - [`xue2022inexactanderson`](papers/2022-xue-inexact-anderson.md): Residual-relative evaluation accuracy and history conditioning already govern inexact acceleration; one-step assumptions limit transfer.
 
 Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robust-frames.md), topic 13; uniform conditioning differs from invertibility.
+
+[QEP](papers/2025-arai-qep.md): prepared cross-layer weight compensation; distinguish output guarantees, parameter connections and live control.
