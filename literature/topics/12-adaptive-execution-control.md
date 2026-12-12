@@ -847,3 +847,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`chatterjee2017sensorsynthesis`](../papers/2017-chatterjee-sensor-synthesis.md): Existing joint design of observation completions and bounded-memory reachability policies.
 
 - [`permuter2011vending`](../papers/2011-permuter-side-information-vending.md): Paid side-information selection and message/action order already have a source-coding model; retain its asymptotic and action-policy assumptions.
+
+- [`asnani2013lookahead`](../papers/2013-asnani-real-time-lookahead.md): Sequential costly observations already admit a controlled-Markov formulation; preserve the information structure and expected-average criterion.
