@@ -1110,3 +1110,5 @@ or access date and a distinct documentation-reading status.
 - [`winston2020mondeq`](papers/2020-winston-monotone-equilibrium.md): Structured implicit layers and strong splitting-solver baselines; monotonicity differs from raw-map contraction.
 
 - [`li2026mondeqquantization`](papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
+
+- [`bai2022hyperdeq`](papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.

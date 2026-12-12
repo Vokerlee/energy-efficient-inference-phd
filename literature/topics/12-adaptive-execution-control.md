@@ -825,3 +825,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`dallanese2019inexactkm`](../papers/2019-dallanese-inexact-running-km.md): Inexact moving-map analysis; uniform domain bounds and averaged-versus-pointwise residual scope.
 
 - [`winston2020mondeq`](../papers/2020-winston-monotone-equilibrium.md): Structured implicit layers and strong splitting-solver baselines; monotonicity differs from raw-map contraction.
+
+- [`bai2022hyperdeq`](../papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
