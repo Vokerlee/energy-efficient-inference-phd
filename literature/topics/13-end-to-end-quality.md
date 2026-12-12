@@ -795,3 +795,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Target-directed residual weighting is established; full representation formulas were not inspected in this source.
 
 - [`rannacher2003adaptive`](../papers/2003-rannacher-adaptive-fem.md): An adjoint-weighted identity retains a remainder; a practical estimator is not automatically a certified error bound.
+
+- [`granzow2023linearization`](../papers/2023-granzow-linearization-errors.md): Higher-order terms can matter after first-order cancellation; exact two-level estimates require declared reference information.
