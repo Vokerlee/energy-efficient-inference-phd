@@ -406,3 +406,5 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 - Gating baseline clarification: [langhammer2024gateswitching](../papers/2024-langhammer-sparse-gate-switching.md) discloses held multiplier inputs during zero bypass and delayed pipeline control; count retained operands and accumulation separately.
 
 - [Frequency-Domain Dynamic Pruning for Convolutional Neural Networks](../papers/2018-liu-frequency-dynamic-pruning.md): DCT patch/kernel basis and training-time reversible spectral masks; distinguish inference-time activation decisions.
+
+- [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
