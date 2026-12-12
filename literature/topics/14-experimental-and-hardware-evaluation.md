@@ -944,3 +944,5 @@ Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-de
 Additional comparator: [Arithmetic-information disclosure](../papers/1997-daumas-sticky-accumulation.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
 
 Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-bits.md) — Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.
+
+Additional comparator: [park2026odddot](../papers/2026-park-odddot.md) — Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.

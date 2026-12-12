@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[OddDot: Formally Verified, Correctly Rounded Dot Products under Round-to-Odd](papers/2026-park-odddot.md): Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.
+
 [Instruction and Logic for Detecting Numeric Accumulation Error](papers/2018-pardo-numeric-accumulation-error.md): Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
 
 [Recycled Error Bits: Energy-Efficient Architectural Support for Higher Precision Floating Point](papers/2013-nathan-recycled-error-bits.md): Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.
