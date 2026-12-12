@@ -1126,3 +1126,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [FADE](papers/2026-wang-fade.md): diagnostic-driven correction strength during calibrated weight preparation; distinguish live activation adaptation.
 
 [I/O Complexity: The Red-Blue Pebble Game](papers/1981-hong-kung-pebble.md): Describes computation and data movement on a DAG using fast/slow-memory
+
+[Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization](papers/2020-jain-checkmate.md): Formalizes tensor rematerialization for general computation DAGs with
