@@ -560,3 +560,5 @@ Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-a
 - [Stochastic Rounding Variance and Probabilistic Bounds: A New Approach](../papers/2023-el-arar-variance-sr.md): Variance-based SR bounds; operation-rounding and activation-rounding contracts differ.
 
 - [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
+
+Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Language Models](../papers/2026-budzinskiy-lamp.md) — Preserve the reviewed numerical, observation and implementation scope.

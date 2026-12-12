@@ -721,3 +721,5 @@ Error-free diagnostic foundation, reviewed **2026-12-11**:
 be evaluated against the actual approximation objective. Neural propagation,
 cross-error interactions and final-quality contracts still need their own
 analysis; an isolated tensor threshold is not automatically that objective.
+
+Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Language Models](../papers/2026-budzinskiy-lamp.md) — Preserve the reviewed numerical, observation and implementation scope.
