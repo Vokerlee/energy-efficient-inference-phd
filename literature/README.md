@@ -1128,3 +1128,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [I/O Complexity: The Red-Blue Pebble Game](papers/1981-hong-kung-pebble.md): Describes computation and data movement on a DAG using fast/slow-memory
 
 [Checkmate: Breaking the Memory Wall with Optimal Tensor Rematerialization](papers/2020-jain-checkmate.md): Formalizes tensor rematerialization for general computation DAGs with
+
+[Successive Refinement of Information](papers/1991-equitz-successive-refinement.md): Studies when progressively supplied descriptions can achieve rate–distortion
