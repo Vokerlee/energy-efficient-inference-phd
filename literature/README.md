@@ -1162,3 +1162,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Real-Time Coding With Limited Lookahead](papers/2013-asnani-real-time-lookahead.md): Established sequential information acquisition with lookahead, feedback and explicit finite-memory assumptions.
 
 [Approximation Algorithms for Stochastic Boolean Function Evaluation and Stochastic Submodular Set Cover](papers/2014-deshpande-stochastic-function-evaluation.md): Established costed predicate evaluation, certificate acquisition and threshold/ranking methods.
+
+[Cost-Optimal Decision Diagrams for Stochastic Boolean Function Evaluation](papers/2026-zong-cost-optimal-decision-diagrams.md): A recent joint-distribution model and exact-search baseline for costed formula evaluation.
