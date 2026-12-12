@@ -555,3 +555,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`garg2026querysketch`](../papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
 
 - [`stuijk2011sadf`](../papers/2011-stuijk-scenario-aware-dataflow.md): Existing scenario-dependent execution and resource model; numerical admissibility and paid observation require explicit transfer checks.
+
+- [`charpenay2024sideinformation`](../papers/2024-charpenay-side-information-design.md): Established side-information/function-coding model; separate information rate from causal availability and hardware acquisition cost.
