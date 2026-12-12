@@ -1124,3 +1124,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [QEP](papers/2025-arai-qep.md): prepared cross-layer weight compensation; distinguish output guarantees, parameter connections and live control.
 
 [FADE](papers/2026-wang-fade.md): diagnostic-driven correction strength during calibrated weight preparation; distinguish live activation adaptation.
+
+[I/O Complexity: The Red-Blue Pebble Game](papers/1981-hong-kung-pebble.md): Describes computation and data movement on a DAG using fast/slow-memory
