@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Extent kernels](papers/2004-agarwal-extent-kernels.md): joint-coefficient compression for families of linear queries is established geometry; width approximation and a sound one-sided native bound need separate treatment.
+
 [Majorization common resources](papers/2019-bosyk-majorization-common-resource.md): maximum-prefix curves and their concave majorants are established geometry; probability normalization does not preserve arbitrary receiving-column scales.
 
 [Tartar’s interpolation notes](papers/2000-tartar-interpolation-k-functional.md): the classical rearrangement K-functional is a baseline for prepared prefix bounds from magnitude and mass constraints.
