@@ -1166,3 +1166,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Cost-Optimal Decision Diagrams for Stochastic Boolean Function Evaluation](papers/2026-zong-cost-optimal-decision-diagrams.md): A recent joint-distribution model and exact-search baseline for costed formula evaluation.
 
 [Invariant and Equivariant Graph Networks](papers/2019-maron-invariant-equivariant-networks.md): Established fixed-point and coefficient-basis apparatus for permutation-invariant tensor maps.
+
+[Koopman Invariant Subspaces and Finite Linear Representations of Nonlinear Dynamical Systems for Control](papers/2016-brunton-koopman-invariant-subspaces.md): Established observable-composition and finite invariant-space update apparatus.
