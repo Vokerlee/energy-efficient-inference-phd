@@ -889,3 +889,5 @@ Additional comparator: [bringmann2017cycleratio](../papers/2017-bringmann-cycle-
 Additional comparator: [volkov2022synchronization](../papers/2022-volkov-automata-synchronization.md) — Identical observations need not recover retained controller modes; reset words and state synchronization are established theory, with paid replay/reset obligations in applications.
 
 Additional comparator: [lim2021rlibm32](../papers/2021-lim-rlibm32-rounding-intervals.md) — Output rounding cells and compositional interval constraints are established; live certificate acquisition, controller state and a finite GEMM reference need separate justification.
+
+Additional comparator: [ringenburg2015quality](../papers/2015-ringenburg-quality-monitoring.md) — Explicit side-effect contracts and region rollback are prior; preserve native-state semantics, source histories and paid recovery in numerical-system comparisons.
