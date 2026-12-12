@@ -760,3 +760,5 @@ adjoint applications. Their accelerator data paths and preparation costs
 need separate accounting; a rectangular variant requires its own argument.
 
 Prepared-observer reuse comparator: [Ben-Eliezer et al.](../papers/2020-ben-eliezer-robust-streaming.md), Section3.3/Lemma3.6. A finite transcript family and smaller fixed-input failure probability can justify feedback-safe reuse; mode changes and native costs need a separate inference-specific argument.
+
+Current robustness overview: [Woodruff–Zhou2026](../papers/2026-woodruff-robust-sketching-survey.md), focused Sections3.3–3.4. Do not equate smooth observed activations with a proved flip-number or transcript bound.
