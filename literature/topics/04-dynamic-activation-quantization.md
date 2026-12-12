@@ -994,3 +994,5 @@ Additional comparator: [Information Limits and Output Geometry](../papers/2026-a
 Additional comparator: [SemanticDialect: Semantic-Aware Mixed-Format Quantization for Video Diffusion Transformers](../papers/2026-jang-semanticdialect.md) — Preserve the reviewed numerical, observation and implementation scope.
 
 Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
+
+Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.

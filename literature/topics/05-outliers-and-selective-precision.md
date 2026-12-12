@@ -233,3 +233,5 @@ calibration-free control. Retention and hardware scheduling require pricing.
 - [GLU activation spikes](../papers/2025-yang-glu-activation-spikes.md): calibrated module exclusions and prefix KV preparation; no automatic transfer to spatial gated FFNs.
 
 - [`ding2026coquant`](../papers/2026-ding-coquant.md): Calibrated weighted-PCA subspaces optimize an approximate expected-error surrogate.
+
+Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.
