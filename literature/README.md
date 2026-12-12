@@ -1224,3 +1224,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [High Performance Correctly Rounded Math Libraries for 32-bit Floating Point Representations](papers/2021-lim-rlibm32-rounding-intervals.md): Established rounding-interval synthesis and finite output compensation; distinguish real-function rounding from specified finite GEMM semantics.
 
 [Monitoring and Debugging the Quality of Results in Approximate Programs](papers/2015-ringenburg-quality-monitoring.md): Established explicit output/effect boundaries, region ownership and copy-on-write recovery for approximate computations.
+
+[A Generic Lazy Evaluation Scheme for Exact Geometric Computations](papers/2006-pion-fabri-lazy-exact.md): Established interval-first predicates, retained construction DAGs, cached exact recovery and coarse primitive nodes.
