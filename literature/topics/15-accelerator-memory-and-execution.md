@@ -543,3 +543,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [SiftMax](../papers/2026-zeng-siftmax.md): Selective refinement with separately stored codes; see the reviewed bound and ranking scope.
 
 - [SPEAR](../papers/2026-liu-spear.md): Input-adaptive compensation, prepared placement and phase-aware execution; not a free pre-projection skip certificate.
+
+- [Quant Experts](../papers/2026-jia-quant-experts.md): Residual-weighted live routing; distinguish expert selection from certified omission and analytical hardware estimates.
