@@ -1088,3 +1088,5 @@ or access date and a distinct documentation-reading status.
 - [`zeng2026siftmax`](papers/2026-zeng-siftmax.md): Split-code selective observation; conditional bounds and heuristic ranking stages remain distinct.
 
 - [`white2026innerproduct`](papers/2026-white-inner-product-quantization.md): Directional-variance objectives and codebook algorithms; separate stochastic theory from deterministic evaluation.
+
+- [`liu2026spear`](papers/2026-liu-spear.md): Trained input-adaptive compensation and phase-aware fusion; modulation differs from certified branch omission.
