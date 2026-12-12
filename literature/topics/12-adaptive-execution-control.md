@@ -785,3 +785,5 @@ Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accu
 Additional comparator: [ferro2022stochasticprecision](../papers/2022-ferro-stochastic-neural-precision.md) — Stochastic precision tuning already uses diagnostic arithmetic and repeated realizations; separate it from observation-only sampling.
 
 Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmanov-error-controlled-mx-cholesky.md) — Error-controlled precision ladder includes underflow; the local representation theorem does not bound the final factorization error.
+
+Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.
