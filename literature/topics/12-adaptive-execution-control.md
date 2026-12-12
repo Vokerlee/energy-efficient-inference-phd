@@ -805,3 +805,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`cicek2022generalreuse`](../papers/2022-cicek-general-reuse.md): Hardware LSH similarity discovery, centroid caches and streaming unfolding already support computation reuse.
 
 - [SiftMax](../papers/2026-zeng-siftmax.md): Selective refinement with separately stored codes; see the reviewed bound and ranking scope.
+
+- [Inner Product Aware Quantization](../papers/2026-white-inner-product-quantization.md): Directional-variance optimization; distinguish prepared codebooks, runtime activation decisions and realized-error contracts.
