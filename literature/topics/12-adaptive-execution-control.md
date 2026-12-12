@@ -883,3 +883,5 @@ Additional comparator: [chen2014floatselfcomposition](../papers/2014-chen-floati
 Additional comparator: [radicek2018monadic](../papers/2018-radicek-monadic-cost-refinements.md) — One-sided and cross-branch reasoning already extends relational cost expressiveness; useful finite-arithmetic certificates need additional justification.
 
 Additional comparator: [zikelic2022differential](../papers/2022-zikelic-differential-potentials.md) — Potential/anti-potential summaries already avoid explicit execution alignment; termination, nondeterministic coupling and synthesis cost remain explicit premises.
+
+Additional comparator: [bringmann2017cycleratio](../papers/2017-bringmann-cycle-ratio.md) — Classical parameterized-cycle and potential machinery is a baseline for comparison-bias graphs; zero denominators and concrete path feasibility require separate treatment.
