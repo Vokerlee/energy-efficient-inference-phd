@@ -962,3 +962,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`deshpande2014sbfe`](../papers/2014-deshpande-stochastic-function-evaluation.md): Compare fixed-order certificate stopping as well as fixed batches; known threshold/ranking methods provide stronger decision baselines.
 
 - [`maron2019invariant`](../papers/2019-maron-invariant-equivariant-networks.md): Separate an observer symmetry restriction from certificate looseness; rounded reductions need their own invariance check.
+
+- [`brunton2016koopman`](../papers/2016-brunton-koopman-invariant-subspaces.md): A low-dimensional observable state is not itself a low-cost finite-word observer or a hardware performance claim.

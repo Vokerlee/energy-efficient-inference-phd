@@ -853,3 +853,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`deshpande2014sbfe`](../papers/2014-deshpande-stochastic-function-evaluation.md): Paid predicate evaluation has certificate-based stopping and established conjunction/disjunction orders; physical reward differs from certificate utility.
 
 - [`zong2026costoptimal`](../papers/2026-zong-cost-optimal-decision-diagrams.md): Joint conditional probabilities and cost-optimal decision diagrams are already modeled; predicate and probability acquisition are separate costs.
+
+- [`brunton2016koopman`](../papers/2016-brunton-koopman-invariant-subspaces.md): Finite observable closure already supports exact linear updates; acquisition, numerical representation and execution costs require separate models.
