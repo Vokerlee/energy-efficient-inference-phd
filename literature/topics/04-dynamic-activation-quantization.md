@@ -1014,3 +1014,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [Inner Product Aware Quantization](../papers/2026-white-inner-product-quantization.md): Directional-variance optimization; distinguish prepared codebooks, runtime activation decisions and realized-error contracts.
 
 - [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
+
+- [`li2026mondeqquantization`](../papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
