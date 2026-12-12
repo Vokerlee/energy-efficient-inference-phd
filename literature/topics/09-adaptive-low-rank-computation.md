@@ -154,3 +154,5 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 - [`song2026kliquant`](../papers/2026-song-kli-quant.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
 
 - [SPEAR](../papers/2026-liu-spear.md): Input-adaptive compensation, prepared placement and phase-aware execution; not a free pre-projection skip certificate.
+
+- [Quant Experts](../papers/2026-jia-quant-experts.md): Residual-weighted live routing; distinguish expert selection from certified omission and analytical hardware estimates.
