@@ -737,3 +737,5 @@ Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant
 Quadratic-bound comparator: [CoS-VQ](../papers/2026-xu-cos-vq.md) uses residual-aware block majorization for prepared weight-code/scale optimization; a live observer needs a separate contract and cost analysis.
 
 Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepared hardware predictors and selective recovery.
+
+Representation comparator: [wang2020bitsplit](../papers/2020-wang-bit-split-ecaq.md) — prepared activation-scale folding and weight reconstruction.
