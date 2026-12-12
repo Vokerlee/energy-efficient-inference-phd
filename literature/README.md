@@ -1158,3 +1158,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Making Abstract Interpretations Complete](papers/2000-giacobazzi-complete-abstract-interpretations.md): Established completeness and constructive domain refinement; preserve the distinction from operational cost optimality.
 
 [Source Coding With a Side Information “Vending Machine”](papers/2011-permuter-side-information-vending.md): Established rate–distortion–observation-cost tradeoff with explicit action timing.
+
+[Real-Time Coding With Limited Lookahead](papers/2013-asnani-real-time-lookahead.md): Established sequential information acquisition with lookahead, feedback and explicit finite-memory assumptions.
