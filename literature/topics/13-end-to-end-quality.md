@@ -747,3 +747,5 @@ Representation comparator: [zhao2025q2n](../papers/2025-zhao-q2n.md) — approxi
 Representation comparator: [studer2014democratic](../papers/2014-studer-democratic-representations.md) — established range minimization within a linear-output equivalence class.
 
 - [`wang2026arhq`](../papers/2026-wang-arhq.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
+
+- [`song2026kliquant`](../papers/2026-song-kli-quant.md): Compare prepared residual geometry with live observations and actual output quality; reading limits are in the canonical review.
