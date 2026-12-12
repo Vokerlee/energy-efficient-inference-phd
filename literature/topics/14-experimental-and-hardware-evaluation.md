@@ -940,3 +940,5 @@ accelerator's energy. Compare joint and separate methods at the same declared
 accuracy target, with preprocessing, conversion and observation costs included.
 
 Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-demmel-grading-blas.md) — Preserve the reviewed numerical, observation and implementation scope.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/1997-daumas-sticky-accumulation.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
