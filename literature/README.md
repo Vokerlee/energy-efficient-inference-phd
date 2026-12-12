@@ -1142,3 +1142,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Scenario-Aware Dataflow](papers/2011-stuijk-scenario-aware-dataflow.md): Established dynamic execution, buffer analysis and mode-reconfiguration framework.
 
 [Scenario- and Resource-Aware SDF Games](papers/2012-yang-sara-sdf-games.md): Existing controller synthesis under resource and throughput constraints; preserve scenario-observation assumptions.
+
+[Controllers with Minimal Observation Power (Application to Timed Systems)](papers/2012-bulychev-minimal-observation.md): Established minimum-cost observation-predicate selection for a controllable safety game.
