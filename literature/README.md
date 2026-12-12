@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Scalable-codebook parameter calculation](papers/2026-idelbayev-compression-parameters.md):
+fixed-assignment scale fitting is established technical material; topic 04.
+
 [Least-squares binary quantization](papers/2020-pouransari-least-squares-binary.md):
 data-dependent scale fitting and the training/inference distinction; topic 04.
 
