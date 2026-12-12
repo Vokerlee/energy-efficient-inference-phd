@@ -477,3 +477,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`wen2026spectralrram`](../papers/2026-wen-rram-spectral-convolution.md): Hermitian redundancy halt and prepared variability-aware domain mapping; current-input quality stopping is a different contract.
 
 - [`ning2019deepreuse`](../papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.
+
+- [`cicek2022generalreuse`](../papers/2022-cicek-general-reuse.md): Hardware LSH similarity discovery, centroid caches and streaming unfolding already support computation reuse.
