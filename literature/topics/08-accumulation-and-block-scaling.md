@@ -562,3 +562,5 @@ Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-a
 - [Probabilistic error analysis of limited-precision stochastic rounding](../papers/2025-el-arar-limited-sr.md): Finite random bits introduce bias; probability guarantees retain implementation assumptions.
 
 Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Language Models](../papers/2026-budzinskiy-lamp.md) — Preserve the reviewed numerical, observation and implementation scope.
+
+Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-demmel-grading-blas.md) — Preserve the reviewed numerical, observation and implementation scope.

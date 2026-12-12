@@ -938,3 +938,5 @@ Residual diagnostic foundation, reviewed **2026-12-11**:
 approximation and arithmetic error. Its experiments do not establish another
 accelerator's energy. Compare joint and separate methods at the same declared
 accuracy target, with preprocessing, conversion and observation costs included.
+
+Additional comparator: [How to grade the accuracy of the BLAS](../papers/2026-demmel-grading-blas.md) — Preserve the reviewed numerical, observation and implementation scope.
