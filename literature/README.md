@@ -1136,3 +1136,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Systematic Data Structure Lower Bounds via the Query-With-Sketch Model](papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
 
 [Counterexample-Guided Abstraction Refinement for Symbolic Model Checking](papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.
+
+[On the power of adaption and randomization](papers/2025-krieg-power-adaption.md): Established bounds for adaptive linear information; distinguish information count from computational acquisition cost.
