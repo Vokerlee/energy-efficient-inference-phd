@@ -791,3 +791,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`habib2010modular`](../papers/2010-habib-modular-decomposition.md): A module constrains external adjacency; exact grouped numerical moments additionally require the appropriate internal coefficient symmetry.
 
 - [`loukas2019reduction`](../papers/2019-loukas-graph-reduction.md): Restricted spectral approximation and multilevel error control are established; the PSD extension has an explicit nullspace condition.
+
+- [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Target-directed residual weighting is established; full representation formulas were not inspected in this source.
