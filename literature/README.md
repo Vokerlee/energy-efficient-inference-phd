@@ -1164,3 +1164,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Approximation Algorithms for Stochastic Boolean Function Evaluation and Stochastic Submodular Set Cover](papers/2014-deshpande-stochastic-function-evaluation.md): Established costed predicate evaluation, certificate acquisition and threshold/ranking methods.
 
 [Cost-Optimal Decision Diagrams for Stochastic Boolean Function Evaluation](papers/2026-zong-cost-optimal-decision-diagrams.md): A recent joint-distribution model and exact-search baseline for costed formula evaluation.
+
+[Invariant and Equivariant Graph Networks](papers/2019-maron-invariant-equivariant-networks.md): Established fixed-point and coefficient-basis apparatus for permutation-invariant tensor maps.

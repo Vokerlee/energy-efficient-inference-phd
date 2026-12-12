@@ -783,3 +783,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`wang2026fade`](../papers/2026-wang-fade.md): Automatic calibration diagnostics for QEP strength, rather than a final-output activation-error certificate.
 
 - [`mardare2016quantitative`](../papers/2016-mardare-quantitative-algebra.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
+
+- [`maron2019invariant`](../papers/2019-maron-invariant-equivariant-networks.md): An invariant coefficient basis is established; transferring it to numerical error requires the actual residual domain and arithmetic.
