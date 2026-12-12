@@ -1154,3 +1154,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Functional Epsilon Entropy](papers/2020-basu-functional-epsilon-entropy.md): Existing approximate function coding with decoder context and jointly compatible reconstructions.
 
 [Hypergraph-Based Source Codes for Function Computation Under Maximal Distortion](papers/2022-basu-hypergraph-functional-coding.md): Established joint approximate compatibility, decoder side information and functional successive refinement.
+
+[Making Abstract Interpretations Complete](papers/2000-giacobazzi-complete-abstract-interpretations.md): Established completeness and constructive domain refinement; preserve the distinction from operational cost optimality.
