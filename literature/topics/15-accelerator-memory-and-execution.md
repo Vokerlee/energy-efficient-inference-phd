@@ -551,3 +551,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`hong1981pebble`](../papers/1981-hong-kung-pebble.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
 
 - [`jain2020checkmate`](../papers/2020-jain-checkmate.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
+
+- [`garg2026querysketch`](../papers/2026-garg-query-with-sketch.md): An existing apparatus for retained sketches, adaptive input probes and systematic data-structure lower bounds.
