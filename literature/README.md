@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[LampAttention](papers/2026-budzinskiy-lampattention.md): existing block-level hardware co-design; distinguish its declared numerical assumptions and evaluation.
+
 [How to grade the accuracy of the BLAS](papers/2026-demmel-grading-blas.md): focused comparison of the declared observation, numerical and implementation contract.
 
 [SemanticDialect: Semantic-Aware Mixed-Format Quantization for Video Diffusion Transformers](papers/2026-jang-semanticdialect.md): focused comparison of the declared observation, numerical and implementation contract.
