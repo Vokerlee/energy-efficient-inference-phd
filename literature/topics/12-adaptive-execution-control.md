@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Extent-kernel geometry](../papers/2004-agarwal-extent-kernels.md) already compresses future linear-query families; distinguish an extent/lower approximation from a certified native upper bound and its service cost.
+
 [Majorization-lattice construction](../papers/2019-bosyk-majorization-common-resource.md) supplies an existing concavification mechanism for common prefix majorants; receiving-column scales and native query costs require separate treatment.
 
 [Tartar’s K-functional lemma](../papers/2000-tartar-interpolation-k-functional.md) supplies a classical sorted-prefix baseline; its preparation, arithmetic and live-query costs must be counted separately.
