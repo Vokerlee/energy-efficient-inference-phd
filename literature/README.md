@@ -1112,3 +1112,5 @@ or access date and a distinct documentation-reading status.
 - [`li2026mondeqquantization`](papers/2026-li-mondeq-quantization.md): Both weight perturbations and per-iteration activation/arithmetic errors; adaptive precision is already discussed.
 
 - [`bai2022hyperdeq`](papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
+
+- [`scs2026anderson`](papers/2026-scs-anderson-safeguards.md): Official residual safeguards and paid nonlinear evaluation; live documentation is not a pinned release.
