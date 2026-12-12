@@ -881,3 +881,5 @@ Additional comparator: [cicek2017relcost](../papers/2017-cicek-relational-cost.m
 Additional comparator: [chen2014floatselfcomposition](../papers/2014-chen-floating-self-composition.md) — Paired paths, robustness and interval-linear arithmetic abstraction are established; comparative architecture-ranking bias needs an explicit numerical and resource contract.
 
 Additional comparator: [radicek2018monadic](../papers/2018-radicek-monadic-cost-refinements.md) — One-sided and cross-branch reasoning already extends relational cost expressiveness; useful finite-arithmetic certificates need additional justification.
+
+Additional comparator: [zikelic2022differential](../papers/2022-zikelic-differential-potentials.md) — Potential/anti-potential summaries already avoid explicit execution alignment; termination, nondeterministic coupling and synthesis cost remain explicit premises.
