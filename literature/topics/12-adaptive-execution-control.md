@@ -789,3 +789,5 @@ Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmano
 Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.
 
 Quadratic-bound comparator: [CoS-VQ](../papers/2026-xu-cos-vq.md) uses residual-aware block majorization for prepared weight-code/scale optimization; a live observer needs a separate contract and cost analysis.
+
+Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepared hardware predictors and selective recovery.

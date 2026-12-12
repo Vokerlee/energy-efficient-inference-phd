@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Rumba](papers/2015-khudia-rumba.md): existing hardware quality monitoring and selective recovery.
+
 [CoS-VQ](papers/2026-xu-cos-vq.md): existing residual-aware majorization and coordinated shared-scale weight updates; distinguish live error observation.
 
 [GaugeQuant](papers/2026-bento-gaugequant.md): online basis learning during training, distinct from preserving a fixed quantized operator at inference.
