@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Instruction and Logic for Detecting Numeric Accumulation Error](papers/2018-pardo-numeric-accumulation-error.md): Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
+
 [Recycled Error Bits: Energy-Efficient Architectural Support for Higher Precision Floating Point](papers/2013-nathan-recycled-error-bits.md): Architecturally recycled addition errors already support correction; compare complete state and dataflow costs.
 
 [Arithmetic-information comparator](papers/2022-yang-multi-input-sticky-adder.md): EP3977259A1, published6April2022. Preserve the reviewed technical scope.

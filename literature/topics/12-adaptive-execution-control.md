@@ -779,3 +779,5 @@ Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.m
 Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgensen-error-bound-format.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
 
 Additional comparator: [Arithmetic-information disclosure](../papers/2026-cn121523639-error-budget.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
+
+Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accumulation-error.md) — Programmable lost-mantissa notifications are existing ISA material, distinct from accumulated-error certificates.
