@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[CoS-VQ](papers/2026-xu-cos-vq.md): existing residual-aware majorization and coordinated shared-scale weight updates; distinguish live error observation.
+
 [GaugeQuant](papers/2026-bento-gaugequant.md): online basis learning during training, distinct from preserving a fixed quantized operator at inference.
 
 [Error-Controlled Mixed-Precision Cholesky Factorization with MX Microscaling Formats](papers/2026-abdurakhmanov-error-controlled-mx-cholesky.md): Error-controlled precision ladder includes underflow; the local representation theorem does not bound the final factorization error.
