@@ -773,3 +773,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`bai2022hyperdeq`](../papers/2022-bai-neural-equilibrium-solvers.md): Trained content-dependent history control; reference generation and nonlinear residual evaluation remain paid.
 
 - [`proximalsolvers2026cachedimages`](../papers/2026-proximalsolvers-cached-images.md): Cached affine extrapolation with finite-error acceptance is already implemented; neural/hardware transfer alone is not novelty.
+
+- [`xue2022inexactanderson`](../papers/2022-xue-inexact-anderson.md): Residual-relative evaluation accuracy and history conditioning already govern inexact acceleration; one-step assumptions limit transfer.
