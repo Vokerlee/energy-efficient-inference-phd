@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Hypergraph morphology](papers/2014-sebastian-hypergraph-morphology.md): incidence-based adjunctions and closures are established; valued range propagation and numerical acquisition/service need explicit contracts.
+
 [Knowledge compilation](papers/2002-darwiche-knowledge-compilation-map.md): representation size, query support, conditioning and forgetting already form a general apparatus; polynomial queries do not imply inexpensive native service.
 
 [Online Orthogonal Vectors](papers/2026-gajulapalli-online-orthogonal-vectors.md): a one-bit query can retain substantial conditional complexity despite preprocessing; distinguish exact decisions from abstaining certificates and fixed-margin promises.

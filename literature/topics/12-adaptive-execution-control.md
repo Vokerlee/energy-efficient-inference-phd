@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Hypergraph morphology](../papers/2014-sebastian-hypergraph-morphology.md) supplies an existing incidence/adjunction framework; a numerical range-summary application must separately justify arithmetic, retained information, acquisition and service.
+
 [Knowledge compilation](../papers/2002-darwiche-knowledge-compilation-map.md) already organizes prepared representations by succinctness, supported queries and transformations; distinguish representation existence, construction cost and native query service.
 
 [Online Orthogonal Vectors](../papers/2026-gajulapalli-online-orthogonal-vectors.md) supplies conditional preprocessing/query limitations for one-bit decisions; these are not fixed-size hardware or energy bounds, and an abstaining gate has a different completeness contract.
