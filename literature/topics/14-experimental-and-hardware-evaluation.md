@@ -956,3 +956,5 @@ Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmano
 Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepared hardware predictors and selective recovery.
 
 - [`clarke2003cegar`](../papers/2003-clarke-cegar.md): An established property-preserving abstraction and counterexample-driven refinement framework.
+
+- [`giacobazzi2000complete`](../papers/2000-giacobazzi-complete-abstract-interpretations.md): Complete shells and cores already formalize systematic property-preserving domain changes; bit and service costs need explicit models.
