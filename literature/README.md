@@ -1170,3 +1170,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [Koopman Invariant Subspaces and Finite Linear Representations of Nonlinear Dynamical Systems for Control](papers/2016-brunton-koopman-invariant-subspaces.md): Established observable-composition and finite invariant-space update apparatus.
 
 [Three proofs of the Benedetto–Fickus theorem](papers/2023-mixon-benedetto-fickus.md): Classical frame-potential and trace/Frobenius foundations; separate normalized frames from arbitrary receiving-error observers.
+
+[A survey of the algorithmic aspects of modular decomposition](papers/2010-habib-modular-decomposition.md): Established modules, twin classes and coarsest partition refinement; arbitrary modules need not preserve internal numerical quadratics.

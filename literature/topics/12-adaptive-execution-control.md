@@ -855,3 +855,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`zong2026costoptimal`](../papers/2026-zong-cost-optimal-decision-diagrams.md): Joint conditional probabilities and cost-optimal decision diagrams are already modeled; predicate and probability acquisition are separate costs.
 
 - [`brunton2016koopman`](../papers/2016-brunton-koopman-invariant-subspaces.md): Finite observable closure already supports exact linear updates; acquisition, numerical representation and execution costs require separate models.
+
+- [`habib2010modular`](../papers/2010-habib-modular-decomposition.md): Coarsest partition refinement and twin classes are established; numerical symmetry tests need the actual weighted model and cost assumptions.

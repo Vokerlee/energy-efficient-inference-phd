@@ -787,3 +787,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`maron2019invariant`](../papers/2019-maron-invariant-equivariant-networks.md): An invariant coefficient basis is established; transferring it to numerical error requires the actual residual domain and arithmetic.
 
 - [`mixon2023threeproofs`](../papers/2023-mixon-benedetto-fickus.md): Classical frame-potential lower bounds provide algebraic comparators; normalized-column assumptions do not automatically hold for a receiving matrix.
+
+- [`habib2010modular`](../papers/2010-habib-modular-decomposition.md): A module constrains external adjacency; exact grouped numerical moments additionally require the appropriate internal coefficient symmetry.
