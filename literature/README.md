@@ -5,6 +5,9 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Accumulation-aware voltage scaling](papers/2026-maras-accumulation-aware-voltage.md):
+prepared arithmetic/model co-design and accumulator reliability; topic 08.
+
 [Fan's eigenvalue maximum principle](papers/1949-fan-eigenvalue-maximum.md):
 the rank budget of projection-informed error bounds; topics 12 and 13.
 
