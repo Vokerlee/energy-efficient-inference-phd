@@ -1020,3 +1020,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`wang2026fade`](../papers/2026-wang-fade.md): “Dynamic” correction is computed during calibrated weight quantization; inspect the decision phase before comparing runtime methods.
 
 - [`equitz1991successive`](../papers/1991-equitz-successive-refinement.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
+
+Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hyperblock.md) — The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.

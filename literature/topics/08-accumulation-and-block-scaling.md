@@ -586,3 +586,5 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmanov-error-controlled-mx-cholesky.md) — Error-controlled precision ladder includes underflow; the local representation theorem does not bound the final factorization error.
 
 Additional comparator: [chakraborty2006blocklms](../papers/2006-chakraborty-block-lms.md) — Rescaling retained data during exponent transitions is established; exact original-source rerounding requires a separate contract.
+
+Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hyperblock.md) — The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.

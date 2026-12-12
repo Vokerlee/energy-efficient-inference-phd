@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Hyperblock Floating Point](papers/2023-nascimento-hyperblock.md): The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.
+
 [Block LMS BFP rescaling](papers/2006-chakraborty-block-lms.md): Rescaling retained data during exponent transitions is established; exact original-source rerounding requires a separate contract.
 
 [Hypergraph morphology](papers/2014-sebastian-hypergraph-morphology.md): incidence-based adjunctions and closures are established; valued range propagation and numerical acquisition/service need explicit contracts.
