@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Block LMS BFP rescaling](papers/2006-chakraborty-block-lms.md): Rescaling retained data during exponent transitions is established; exact original-source rerounding requires a separate contract.
+
 [Hypergraph morphology](papers/2014-sebastian-hypergraph-morphology.md): incidence-based adjunctions and closures are established; valued range propagation and numerical acquisition/service need explicit contracts.
 
 [Knowledge compilation](papers/2002-darwiche-knowledge-compilation-map.md): representation size, query support, conditioning and forgetting already form a general apparatus; polynomial queries do not imply inexpensive native service.
