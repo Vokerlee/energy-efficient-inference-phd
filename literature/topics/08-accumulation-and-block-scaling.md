@@ -1,5 +1,8 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Accumulation-aware voltage scaling](../papers/2026-maras-accumulation-aware-voltage.md)
+combines prepared range constraints, masking and layer frequency settings.
+
 [Robucci's arithmetic lecture](../papers/undated-robucci-iterative-arithmetic.md)
 documents standard shift/subtract quotient selection; integer boundary
 semantics and final circuit costs require explicit contracts.
