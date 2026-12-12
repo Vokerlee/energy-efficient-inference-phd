@@ -837,3 +837,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`krieg2025adaption`](../papers/2025-krieg-power-adaption.md): Formal limits of adaptive linear information under explicit geometry and error criteria; computational observation cost is a separate question.
 
 - [`stuijk2011sadf`](../papers/2011-stuijk-scenario-aware-dataflow.md): Existing scenario-dependent execution and resource model; numerical admissibility and paid observation require explicit transfer checks.
+
+- [`yang2012sarasdf`](../papers/2012-yang-sara-sdf-games.md): Resource-aware policy synthesis already formulated as a game; numerical sensing availability and quality need explicit modeling and adjacent-prior checks.
