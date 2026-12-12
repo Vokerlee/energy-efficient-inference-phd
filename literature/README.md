@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[HComp](papers/2012-low-holder-compression.md): hierarchical mixed-norm matrix summaries and selective exact inner-product refinement already trade bound tightness against query cost.
+
 [Democratic Representations](papers/2014-studer-democratic-representations.md): established range minimization within a linear-output equivalence class.
 
 [Boost Post-Training Quantization via Null Space Optimization for Large Language Models](papers/2025-zhao-q2n.md): approximate calibration-null projection and practical channel-scale fitting.
