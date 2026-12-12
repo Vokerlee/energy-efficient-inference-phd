@@ -582,3 +582,5 @@ Additional comparator: [pardo2018numericerror](../papers/2018-pardo-numeric-accu
 Additional comparator: [park2026odddot](../papers/2026-park-odddot.md) — Correct round-to-odd dot products can support narrower rounding; ordinary per-operation sticky sums do not suffice.
 
 Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contract.md) — Existing scale-map-aware contraction semantics; algebraic decomposition does not fix a bitwise arithmetic contract.
+
+Additional comparator: [abdurakhmanov2026mxcholesky](../papers/2026-abdurakhmanov-error-controlled-mx-cholesky.md) — Error-controlled precision ladder includes underflow; the local representation theorem does not bound the final factorization error.
