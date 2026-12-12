@@ -547,3 +547,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [Quant Experts](../papers/2026-jia-quant-experts.md): Residual-weighted live routing; distinguish expert selection from certified omission and analytical hardware estimates.
 
 - [AquaPIC](../papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; abstract-only screen with primary-access limitation.
+
+- [`hong1981pebble`](../papers/1981-hong-kung-pebble.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
