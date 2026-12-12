@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Instance-optimal planar kernels](../papers/2023-agarwal-instance-optimal-kernels.md) already optimize retained subset cardinality; a numerical observer's information, arithmetic and service contract must be specified separately.
+
 [Extent-kernel geometry](../papers/2004-agarwal-extent-kernels.md) already compresses future linear-query families; distinguish an extent/lower approximation from a certified native upper bound and its service cost.
 
 [Majorization-lattice construction](../papers/2019-bosyk-majorization-common-resource.md) supplies an existing concavification mechanism for common prefix majorants; receiving-column scales and native query costs require separate treatment.
