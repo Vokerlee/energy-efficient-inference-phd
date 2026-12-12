@@ -219,3 +219,5 @@ Comparison count alone does not determine vector throughput or holding storage.
 - [WO2024224534A1](../papers/2024-ntt-clipping-aware-winograd.md): primary Figure 8 uses measured clipping to change subsequent scales or disable Winograd, with explicit later-frame feedback and prepared thresholds.
 
 - [Fast Fourier Transform LogiCORE IP Product Guide PG109: Finite Word Length Considerations](../papers/2026-amd-fft-word-length.md): Existing hardware FFT automatic block scaling; range safety differs from adaptive width and neural quality.
+
+Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan-dynamic-quantization.md) — Early range prediction and moving-average updates already target wide-buffer traffic; completed-current-group exactness is a different obligation.

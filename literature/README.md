@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[TI predicted-range quantization](papers/2021-desappan-dynamic-quantization.md): Early range prediction and moving-average updates already target wide-buffer traffic; completed-current-group exactness is a different obligation.
+
 [Hyperblock Floating Point](papers/2023-nascimento-hyperblock.md): The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.
 
 [Block LMS BFP rescaling](papers/2006-chakraborty-block-lms.md): Rescaling retained data during exponent transitions is established; exact original-source rerounding requires a separate contract.
