@@ -27,3 +27,15 @@ the reference execution must be specified. A graph restriction failing does
 not itself invalidate an implementation or prove a useful correction exists.
 The inspected result supplies no inexpensive runtime neural precision policy;
 its scalar relative-error analysis also requires nonzero reference results.
+
+## Predictable drift and observation cost
+
+Primary refresh, 2026-12-12: Section5 and Equation12. Splitting nonlinear
+rounding error into a martingale and predictable drift is already established;
+squaring an error-bearing value contributes drift. Predictability in the
+probabilistic filtration does not make that drift cheap or available to a
+hardware controller before a receiving product. A proposed scalar-statistic
+implementation needs its own computable enclosure and cost. The section's
+framework does not automatically supply such an implementation, nor does a
+local drift correction establish final-network error reduction. Limited-random-
+bit source bias must remain part of the original-input reference contract.
