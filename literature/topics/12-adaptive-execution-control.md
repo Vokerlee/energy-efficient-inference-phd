@@ -775,3 +775,5 @@ Current robustness overview: [Woodruff–Zhou2026](../papers/2026-woodruff-robus
 Additional comparator: [LAMP: Look-Ahead Mixed-Precision Inference of Large Language Models](../papers/2026-budzinskiy-lamp.md) — Preserve the reviewed numerical, observation and implementation scope.
 
 Additional comparator: [LampAttention](../papers/2026-budzinskiy-lampattention.md) — Block-aware adaptive refinement and dedicated hardware are already studied.
+
+Additional comparator: [Arithmetic-information disclosure](../papers/2018-jorgensen-error-bound-format.md) — Distinguish available numerical metadata from a validated policy and complete hardware cost.
