@@ -1140,3 +1140,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [On the power of adaption and randomization](papers/2025-krieg-power-adaption.md): Established bounds for adaptive linear information; distinguish information count from computational acquisition cost.
 
 [Scenario-Aware Dataflow](papers/2011-stuijk-scenario-aware-dataflow.md): Established dynamic execution, buffer analysis and mode-reconfiguration framework.
+
+[Scenario- and Resource-Aware SDF Games](papers/2012-yang-sara-sdf-games.md): Existing controller synthesis under resource and throughput constraints; preserve scenario-observation assumptions.
