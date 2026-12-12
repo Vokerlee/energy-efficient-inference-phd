@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Arithmetic-information comparator](papers/2026-cn121523639-error-budget.md): CN121523639A, published13February2026; English translated technical text. Preserve the reviewed technical scope.
+
 [Arithmetic-information comparator](papers/2018-jorgensen-error-bound-format.md): US20180067722A1, published8March2018. Preserve the reviewed technical scope.
 
 [Arithmetic-information comparator](papers/1997-daumas-sticky-accumulation.md): IEEE Transactions on Computers46(5),623–629,1997; DOI10.1109/12.589241. Preserve the reviewed technical scope.
