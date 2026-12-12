@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Instance-optimal planar kernels](papers/2023-agarwal-instance-optimal-kernels.md): minimum subset cardinality is already studied; projection, width and one-sided numerical query contracts differ.
+
 [Extent kernels](papers/2004-agarwal-extent-kernels.md): joint-coefficient compression for families of linear queries is established geometry; width approximation and a sound one-sided native bound need separate treatment.
 
 [Majorization common resources](papers/2019-bosyk-majorization-common-resource.md): maximum-prefix curves and their concave majorants are established geometry; probability normalization does not preserve arbitrary receiving-column scales.
