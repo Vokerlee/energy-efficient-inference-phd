@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Tartar’s interpolation notes](papers/2000-tartar-interpolation-k-functional.md): the classical rearrangement K-functional is a baseline for prepared prefix bounds from magnitude and mass constraints.
+
 [Approximate Pareto curves](papers/2000-papadimitriou-approximate-pareto.md): geometric multiplicative summaries are established; existence and efficient construction are separate questions.
 
 [HComp](papers/2012-low-holder-compression.md): hierarchical mixed-norm matrix summaries and selective exact inner-product refinement already trade bound tightness against query cost.
