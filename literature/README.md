@@ -1174,3 +1174,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [A survey of the algorithmic aspects of modular decomposition](papers/2010-habib-modular-decomposition.md): Established modules, twin classes and coarsest partition refinement; arbitrary modules need not preserve internal numerical quadratics.
 
 [Graph Reduction with Spectral and Cut Guarantees](papers/2019-loukas-graph-reduction.md): Established restricted spectral reduction and multilevel distortion control, including a conditional PSD extension beyond Laplacians.
+
+[SMARTS: Accelerating Microarchitecture Simulation via Rigorous Statistical Sampling](papers/2003-wunderlich-smarts.md): Established sampled detailed simulation and state warming; measurement bias needs allowance beyond sampling confidence.
