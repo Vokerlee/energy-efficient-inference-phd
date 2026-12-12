@@ -793,3 +793,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`loukas2019reduction`](../papers/2019-loukas-graph-reduction.md): Restricted spectral approximation and multilevel error control are established; the PSD extension has an explicit nullspace condition.
 
 - [`becker2001dwr`](../papers/2001-becker-rannacher-dwr.md): Target-directed residual weighting is established; full representation formulas were not inspected in this source.
+
+- [`rannacher2003adaptive`](../papers/2003-rannacher-adaptive-fem.md): An adjoint-weighted identity retains a remainder; a practical estimator is not automatically a certified error bound.

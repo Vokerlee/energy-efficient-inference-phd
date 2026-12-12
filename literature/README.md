@@ -1180,3 +1180,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [SimFlex: Statistical Sampling of Computer System Simulation](papers/2006-wenisch-simflex.md): Established paired architectural comparison; shared sampling does not automatically cancel arithmetic model bias.
 
 [An optimal control approach to a posteriori error estimation in finite element methods](papers/2001-becker-rannacher-dwr.md): Foundational target-directed adjoint-error programme; publisher abstract only, not a full-text audit.
+
+[Adaptive Finite Element Methods for Partial Differential Equations](papers/2003-rannacher-adaptive-fem.md): Primary goal-oriented residual identities; distinguish cubic remainders and practical reconstructed estimators.
