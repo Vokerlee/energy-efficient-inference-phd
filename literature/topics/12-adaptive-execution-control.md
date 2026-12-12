@@ -801,3 +801,5 @@ Representation comparator: [zhao2025q2n](../papers/2025-zhao-q2n.md) — approxi
 Representation comparator: [studer2014democratic](../papers/2014-studer-democratic-representations.md) — established range minimization within a linear-output equivalence class.
 
 - [`ning2019deepreuse`](../papers/2019-ning-deep-reuse.md): Online centroid-product reuse; source similarity, clustering and cache overhead are explicit controls.
+
+- [`cicek2022generalreuse`](../papers/2022-cicek-general-reuse.md): Hardware LSH similarity discovery, centroid caches and streaming unfolding already support computation reuse.
