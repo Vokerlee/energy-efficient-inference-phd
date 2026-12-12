@@ -968,3 +968,5 @@ Quality-management comparator: [Rumba](../papers/2015-khudia-rumba.md) — prepa
 - [`mixon2023threeproofs`](../papers/2023-mixon-benedetto-fickus.md): Keep classical trace/rank/Frobenius arguments separate from finite-source verification and native observer cost claims.
 
 - [`loukas2019reduction`](../papers/2019-loukas-graph-reduction.md): Compare identical reconstruction or scalar-query contracts; nonlinear moment acquisition and hardware service are separate from a projected-state approximation bound.
+
+- [`wunderlich2003smarts`](../papers/2003-wunderlich-smarts.md): Sampled detailed simulation and warming are established; sampling confidence does not absorb an unknown model bias.
