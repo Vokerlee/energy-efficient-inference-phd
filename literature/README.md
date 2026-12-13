@@ -1228,3 +1228,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 [A Generic Lazy Evaluation Scheme for Exact Geometric Computations](papers/2006-pion-fabri-lazy-exact.md): Established interval-first predicates, retained construction DAGs, cached exact recovery and coarse primitive nodes.
 
 - [`llnl2026zfperrorcontracts`](papers/2026-llnl-zfp-error-contracts.md): Finite representation and transformed-error contracts; topics 08 and 14.
+
+- [`tyree2026safeguards`](papers/2026-tyree-compression-safeguards.md): Composable safeguards and original-reference obligations; topics 13 and 14.

@@ -799,3 +799,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`granzow2023linearization`](../papers/2023-granzow-linearization-errors.md): Higher-order terms can matter after first-order cancellation; exact two-level estimates require declared reference information.
 
 Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-forward-backward-accuracy.md) — Backward propagation of requested output accuracy already guides intermediate precision. The reviewed extracted formulas are not adopted as certified native transfer functions.
+
+- [`tyree2026safeguards`](../papers/2026-tyree-compression-safeguards.md): Existing composable safety checks; reference and acquisition costs remain explicit.
