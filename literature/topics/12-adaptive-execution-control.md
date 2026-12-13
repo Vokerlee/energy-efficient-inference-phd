@@ -919,3 +919,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`mit2015intervals`](../papers/2015-mit-interval-scheduling.md): Established greedy and full-lookahead weighted-interval controls for adaptive packet grouping; paid eligibility acquisition and native resource scores require explicit transfer.
 
 - [`leboudec2001netcal`](../papers/2001-leboudec-network-calculus.md): Existing logical/packetized progress abstraction; different adaptive segmentations require more than a one-packet endpoint bound.
+
+- [`egiazarian2026gridgames`](../papers/2026-egiazarian-grid-games.md): Existing per-group adaptive grids and distributional theory; pointwise regrouping and resource-value guarantees need separate contracts.
