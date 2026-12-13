@@ -905,3 +905,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
 
 - [`grimm2020valueequivalence`](../papers/2020-grimm-value-equivalence.md): Existing task-relative model equivalence through policy/test-function Bellman updates; cheap-path sampling alone is weaker than operator agreement.
+
+- [`grimm2021propervalue`](../papers/2021-grimm-proper-value-equivalence.md): Existing policy-value-preserving models and explicit value-acquisition costs; preserve discounted-setting, closure and state-coverage premises.
