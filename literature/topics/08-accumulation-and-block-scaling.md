@@ -592,3 +592,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estimation-sum-dot.md) — Gradual-underflow product error and summation-order premises are established numerical foundations; a finite-reference matrix observer must preserve those assumptions and charge its own computation.
 
 - [`blelloch1993prefix`](../papers/1993-blelloch-prefix-sums.md): Associative scan and recurrence lifting are established; native rounding, summary closure and operator costs need explicit proofs.
+
+- [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
