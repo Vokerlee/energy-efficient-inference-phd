@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Weighted-transducer determinization](papers/1997-mohri-weighted-transducer-determinization.md): Residual-weight state is prior; exact optimal values, emitted decisions and finite realization are separate obligations.
+
 [Semiring shortest-distance algorithms](papers/2002-mohri-semiring-shortest-distance.md): Established weighted-path evaluation; numerical/source-state construction and quantifier order require separate justification.
 
 [Tritify exact integer inference](papers/2026-karim-tritify-exact-integer-inference.md): Deterministic integer execution and range-based fast paths are prior; reproducibility, measured float fidelity and device-instruction equivalence differ.
