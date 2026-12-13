@@ -1026,3 +1026,6 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`chen2022convolutionbounds`](../papers/2022-chen-convolution-communication-bounds.md): Mixed-width convolution communication bounds and shared-input/separate-accumulator mapping already exist.
 
 - [`agarwal2013mergeable`](../papers/2013-agarwal-mergeable-summaries.md): Summary mergeability needs a declared numerical query and acquisition contract.
+## Signed scale and finite codebook comparator
+
+[`colbert2026signedsymmetric`](../papers/2026-colbert-signed-symmetric.md): Polarity exploits the full signed alphabet's extra endpoint. Narrow symmetric activation codebooks and midpoint-sensitive decoder equivalence require separate contracts.
