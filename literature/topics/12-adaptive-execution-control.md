@@ -893,3 +893,5 @@ Additional comparator: [lim2021rlibm32](../papers/2021-lim-rlibm32-rounding-inte
 Additional comparator: [ringenburg2015quality](../papers/2015-ringenburg-quality-monitoring.md) — Explicit side-effect contracts and region rollback are prior; preserve native-state semantics, source histories and paid recovery in numerical-system comparisons.
 
 Additional comparator: [pion2006lazyexact](../papers/2006-pion-fabri-lazy-exact.md) — Lazy interval/exact DAG evaluation and node-granularity optimization are prior; finite-reference GEMM interfaces and their acquisition/lifetime costs require explicit justification.
+
+Additional comparator: [dijkstra1975guarded](../papers/1975-dijkstra-guarded-commands.md) — Backward predicate obligations already have a general calculus; native GEMM acquisition and retained-source costs require a separate construction.
