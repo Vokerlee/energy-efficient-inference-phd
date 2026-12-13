@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Improving the Numerical Stability of Fast Matrix Multiplication](papers/2016-ballard-fast-matmul-stability.md): Coefficient growth, accumulation depth and input properties are established stability dimensions.
+
 [DBSP](papers/2023-budiu-dbsp.md): Incremental composition already has a general calculus; efficient numerical primitives and native costs remain separate.
 
 [Shift-Accumulate Attention: Multiplier-Free Query–Key Products for Transformer Decoding](papers/2026-ahmed-shift-accumulate-attention.md): Shift arithmetic, native instruction support and projected packed throughput are distinct.
