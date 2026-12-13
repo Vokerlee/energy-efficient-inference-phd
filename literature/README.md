@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Fused-Softmax for efficient quantized attention](papers/2026-wu-fused-softmax.md): Speculative normalization, rollback and matrix-side softmax are existing mechanisms.
+
 [BAPS](papers/2026-ye-baps.md): Existing runtime precision restart, integer-max renormalization and early narrow score transfer; source ranges, HiF8 semantics and interfaces matter.
 
 [Softermax](papers/2021-stevens-softermax.md): Existing integer-max dyadic renormalization and low-precision softmax hardware; internal state widths and final normalization remain explicit.
