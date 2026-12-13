@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Sound mixed-precision rewriting](../papers/2018-darulova-sound-mixed-precision-rewriting.md): Existing sound graph/precision synthesis separates accuracy guarantees from heuristic candidate-cost ordering; online matrix-side observations need their own contract.
+
 [Balanced matrices](../papers/2006-conforti-balanced-matrices.md): Known integrality conditions can simplify fixed binary encoders; they do not establish native arithmetic or service-cost dominance.
 
 [Biclique and fractional ranks](../papers/2025-ghosal-biclique-fractional-ranks.md): Cover, exact partition and fractional rectangle-weight objectives are established and distinct from live source-update cost.
