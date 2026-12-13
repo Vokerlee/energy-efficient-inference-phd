@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Signed symmetric quantization](papers/2026-colbert-signed-symmetric.md): Full signed codebooks, grid polarity and midpoint exclusions distinguish equal reconstruction sets from equal decoded data.
+
 [ZFP bit-level error analysis](papers/2019-diffenderfer-zfp-error-analysis.md): Existing operator-based composition of representation, transform and truncation errors; scalar quantizer bounds do not cover a full codec automatically.
 
 [Block floating-point interval ALU](papers/2011-hattangady-bfp-interval-alu.md): Existing hardware interval arithmetic, shared scale updates and normalization instructions; endpoint service and rounding are paid obligations.
