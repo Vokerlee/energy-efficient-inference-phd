@@ -24,3 +24,12 @@ probability sum from quantized inputs. When transferring this construction,
 check output-panel width, reduction arithmetic and the intended normalizer.
 The inspected GPU implementation does not supply those costs or contracts for
 a different array. Full proofs, source and hardware validation remain unreproduced.
+
+## Focused scale-invariance revisit,13December2026
+
+Section5.1 specifies unbounded-exponent significand rounding. Lemma5.2 makes
+dyadic rescaling exact in the normal range; Section5.2 handles tiny flushed
+probabilities through an absolute allowance and exact fallback. This is an
+existing route to a tile-independent contract, not proof that an arbitrary
+fixed-range low-bit quantizer commutes with every rescaling. General proofs,
+exponential certification and hardware behavior were not newly reproduced.
