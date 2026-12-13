@@ -600,3 +600,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
 
 - [`denton2014affine`](../papers/2014-denton-affine-catalan.md): Order-preserving skew-periodic integer maps have an existing algebraic abstraction; regressiveness is an additional condition, and numerical validity and costs require separate analysis.
+
+- [`dumas2011kronecker`](../papers/2011-dumas-kronecker-packing.md): Exact floating-point packing has established size constraints; source-code acquisition must prove coefficient range, partial-sum exactness and decoding cost separately.
