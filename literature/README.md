@@ -1248,3 +1248,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`teuber2025finitecontrol`](papers/2025-teuber-good-demons-bad-angels.md): Robust action sets versus fixed-implementation guarantees; topics 12, 13 and 14.
 
 - [`qu2021arel`](papers/2021-qu-arel-mutable-arrays.md): Relative costs with mutable arrays; topics 12 and 14.
+
+- [`albert2021abstractcost`](papers/2021-albert-certified-abstract-cost.md): Certified schematic cost contracts; topics 12 and 14.
