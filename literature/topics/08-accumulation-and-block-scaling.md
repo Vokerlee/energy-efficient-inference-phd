@@ -614,3 +614,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`stevens2021softermax`](../papers/2021-stevens-softermax.md): Integer ceiling maxima and shift-based dyadic renormalization already exist; intermediate widths and final division remain part of the numerical contract.
 
 - [`dong2026hifa4`](../papers/2026-dong-hifa4.md): Matched quantized numerator and denominator are established; projected latency is distinguished from measurement.
+
+- [`ni2026nvfp4mla`](../papers/2026-ni-nvfp4-mla.md): Shared two-dimensional blocks and factored score scales avoid existing requantization boundaries.
