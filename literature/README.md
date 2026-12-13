@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Integral Probability Boundaries](papers/2026-kulynych-integral-probability-boundaries.md): Conditional expectation frontiers already sharpen scalar discrepancy bounds.
+
 [NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention](papers/2026-ni-nvfp4-mla.md): Shared two-dimensional blocks and factored score scales avoid existing requantization boundaries.
 
 [HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference](papers/2026-dong-hifa4.md): Matched quantized numerator and denominator are established; projected latency is distinguished from measurement.
