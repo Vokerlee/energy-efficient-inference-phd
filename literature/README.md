@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Tritify exact integer inference](papers/2026-karim-tritify-exact-integer-inference.md): Deterministic integer execution and range-based fast paths are prior; reproducibility, measured float fidelity and device-instruction equivalence differ.
+
 [Diospyros](papers/2021-vanhattum-diospyros.md): Arithmetic/data-movement synthesis has prior hardware-aware machinery; real validation, flexible shuffles and ideal-memory cycle results have explicit limits.
 
 [Sound mixed-precision rewriting](papers/2018-darulova-sound-mixed-precision-rewriting.md): Joint graph/precision optimization with accuracy guarantees and comparison-oriented cost models is established; distinguish online observation and native service contracts.
