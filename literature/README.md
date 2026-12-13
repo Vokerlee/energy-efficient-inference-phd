@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[The Complexity of Minimal Positive Realization](papers/2026-liu-positive-realization-complexity.md): New general positive-order decision hardness has explicit rational-input and unary-bound assumptions; it does not automatically transfer to a structured finite quantizer family.
+
 [Minimal positive realizations: a survey of recent results and open problems](papers/2003-benvenuti-positive-realizations.md): Positive factorization plus transition compatibility is an established realization problem; general state-space novelty cannot be claimed from that equation alone.
 
 [A Practical Strategy of an Efficient and Sparse FWL Implementation of LTI Filters](papers/2009-feng-sparse-finite-word-realization.md): Existing implicit implementation form already joins intermediate variables, finite-word effects, sparsity and scaling; new tensor conclusions require more than renamed notation.
