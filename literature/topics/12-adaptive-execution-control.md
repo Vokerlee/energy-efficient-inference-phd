@@ -913,3 +913,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`rudolf2018wasserstein`](../papers/2018-rudolf-wasserstein-perturbation.md): General contraction and kernel-perturbation theory already exists; numerical controller models must construct and price valid full-state kernels and observables.
 
 - [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Rounded contraction and logarithmic hitting are explicit prior art; a coupled controller potential must add a useful domain capability.
+
+- [`alsmeyer2023nullhomology`](../papers/2023-alsmeyer-null-homology.md): Accumulated-score cancellation without state synchronization has existing coboundary theory; retain stationarity, moment and certificate-cost distinctions.

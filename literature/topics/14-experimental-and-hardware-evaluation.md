@@ -1034,3 +1034,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`grimm2021propervalue`](../papers/2021-grimm-proper-value-equivalence.md): Complete value equality is an established sufficient modeling contract; sampled local checks require separate reference-state and continuation guarantees.
 
 - [`rudolf2018wasserstein`](../papers/2018-rudolf-wasserstein-perturbation.md): Existing quantitative perturbation bounds for approximate Markov models; marginal fidelity and a coupled whole-resource-trace bound have distinct proof obligations.
+
+- [`alsmeyer2023nullhomology`](../papers/2023-alsmeyer-null-homology.md): Tightness of cumulative discrepancies is distinct from a uniform finite-resource bound; state equality is a sufficient modeling contract, not the only one.
