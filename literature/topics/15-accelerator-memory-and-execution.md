@@ -567,3 +567,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`ballard2011minimizing`](../papers/2011-ballard-minimizing-communication.md): Classical projection/segment bounds; distinguish resident tile capacity from complete communication.
 
 - [`papp2025partialpebble`](../papers/2025-papp-partial-computations-pebble.md): Partial reductions already change the I/O model; edge partitions replace unsupported vertex-partition reasoning.
+
+- [`chen2022convolutionbounds`](../papers/2022-chen-convolution-communication-bounds.md): Mixed-width convolution communication bounds and shared-input/separate-accumulator mapping already exist.

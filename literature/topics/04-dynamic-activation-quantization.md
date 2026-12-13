@@ -1022,3 +1022,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`equitz1991successive`](../papers/1991-equitz-successive-refinement.md): Established general apparatus; preserve its model assumptions before claiming a new unification.
 
 Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hyperblock.md) — The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.
+
+- [`chen2022convolutionbounds`](../papers/2022-chen-convolution-communication-bounds.md): Mixed-width convolution communication bounds and shared-input/separate-accumulator mapping already exist.
