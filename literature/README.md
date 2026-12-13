@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Algorithms for Efficient Reproducible Floating Point Summation](papers/2020-ahrens-reproducible-summation.md): Existing tunable binned state, independent conversion error and irreversible collector drops; reproducible is not universally exact.
+
 [When Does Non-Negative Matrix Factorization Give a Correct Decomposition into Parts?](papers/2003-donoho-nmf-geometry.md): Positive factorization already has a cone geometry; stability and source-update cost need separate analysis.
 
 [Improving the Numerical Stability of Fast Matrix Multiplication](papers/2016-ballard-fast-matmul-stability.md): Coefficient growth, accumulation depth and input properties are established stability dimensions.
