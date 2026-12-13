@@ -1262,3 +1262,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`fallin2024quantizerguarantee`](papers/2024-fallin-guaranteed-lossy-quantizers.md): Direct reconstruction checks and lossless escape are an existing runtime baseline.
 
 - [`bagnara2016ulpfiltering`](papers/2016-bagnara-maximum-ulp-filtering.md): Native extremal-witness selection and representation-aware filtering are established.
+
+- [`thapper2016finitecsp`](papers/2016-thapper-finite-valued-csp.md): Finite-domain complexity classification is prior; retain numerical domain and objective restrictions.
