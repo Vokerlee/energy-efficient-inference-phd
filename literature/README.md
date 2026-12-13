@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Softermax](papers/2021-stevens-softermax.md): Existing integer-max dyadic renormalization and low-precision softmax hardware; internal state widths and final normalization remain explicit.
+
 [Generated floating-point filters](papers/2023-bartels-floating-filters.md): Existing precomputed/runtime error decomposition and robust scalar-filter generation; tensor source contracts remain separate obligations.
 
 [PiSO scale optimization](papers/2026-amboage-piso-scales.md): Existing code-transition sweeps and incremental calibrated objectives; distinct from an online source/receiver certificate.
