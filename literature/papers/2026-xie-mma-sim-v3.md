@@ -77,3 +77,19 @@ products, signed truncation, accumulation range and retirement; output dtype
 alone supplies none of these. No alternative carrier implementation, GPU speedup
 or hardware equivalence was tested. This is a focused source refresh, not an
 absence claim about every file or later repository version.
+
+## Native dispatch and zero-rule refresh — 2026-12-14
+
+Focused reading of the same pinned `fdpa.py` and
+[`nv_ptx/sim.py`](https://github.com/microsoft/MMA-Sim/blob/b953d7401f7c00a4ad01fedaaeed033734c11fff/src/mmasim/mmasim/nv_ptx/sim.py),
+especially the MMA parameter tables and dispatch. The FP32-output zero exponent
+sentinel is explicitly configured, rather than mathematically minus infinity.
+The model's final positive-zero addition canonicalizes negative zero.
+
+For Ada Lovelace, the BF16 path uses F=24 and RZ-FP32, while its FP8 special
+case uses F=13 and RZ-E8M13 despite returning an FP32 tensor. Hopper's WGMMA
+also selects a narrow FP8 path. Output storage therefore does not imply a
+24-bit intermediate significand. These are pinned artifact contracts, not
+new hardware measurements or properties of every instruction generation.
+An exactness shortcut needs to prove that alignment, each retirement and zero
+handling are harmless on its admitted domain; dtype alone cannot do so.
