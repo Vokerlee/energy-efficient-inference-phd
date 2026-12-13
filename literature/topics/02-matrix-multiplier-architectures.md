@@ -466,3 +466,5 @@ Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-b
 - [`wu2026snipsnap`](../papers/2026-wu-snipsnap.md): Joint compression-format/dataflow search and an adaptive compression engine; primary abstract-only triage.
 
 - [`feldman2024safmicroarchitecture`](../papers/2024-feldman-saf-microarchitecture.md): Pre-RTL microarchitectural overhead and SAF compilation are existing topics; repository abstract-only triage.
+
+- [`ahmed2026shiftattention`](../papers/2026-ahmed-shift-accumulate-attention.md): Shift arithmetic, native instruction support and projected packed throughput are distinct.
