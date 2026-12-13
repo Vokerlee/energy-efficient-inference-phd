@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Biclique and fractional ranks](papers/2025-ghosal-biclique-fractional-ranks.md): Partition, cover and fractional objectives differ; preserve the objective when transferring a generator optimization.
+
 [Nonnegative versus binary rank](papers/2016-watson-nonnegative-binary-rank.md): Factor-count equivalence does not automatically preserve per-source encoding work or an anchored dictionary.
 
 [Semigroup storage](papers/2000-erickson-semigroup-storage.md): Prepared generators and query support are established models; arbitrary-weight, coefficient and associativity assumptions govern transfer.
