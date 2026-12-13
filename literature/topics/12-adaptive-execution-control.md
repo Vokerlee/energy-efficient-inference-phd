@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Quantitative history determinism](../papers/2021-boker-history-determinism.md): Computing an optimum does not automatically resolve an attaining online command stream; lookahead and metadata access change the model.
+
 [Violator spaces](../papers/2008-gartner-violator-spaces.md): Compact feasibility witnesses have existing foundations; basis acquisition and arbitrary tensor views remain separate obligations.
 
 [Min-plus determinization decidability](../papers/2026-almagor-min-plus-determinization.md): General decidability is established; a small source-aware numerical realization needs an explicit construction.

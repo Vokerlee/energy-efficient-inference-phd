@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Quantitative history determinism](papers/2021-boker-history-determinism.md): Exact value computation and causal choice resolution have established distinct notions; retain buffer and commitment semantics.
+
 [Violator spaces](papers/2008-gartner-violator-spaces.md): Small bases and violation primitives are established; source-view sufficiency and acquisition cost require separate numerical analysis.
 
 [Min-plus determinization decidability](papers/2026-almagor-min-plus-determinization.md): General existence is decidable; small realizations and practical numerical-controller costs remain separate questions.
