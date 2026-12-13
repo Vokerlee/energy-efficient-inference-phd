@@ -18,3 +18,12 @@ It does not establish our carrier width, nonuniform codebook thresholds,
 activation-range policy, physical traffic, energy or complete-network quality.
 Those require separate proofs and measurements. A narrow query-preserving
 carrier does not recover the original activation for arbitrary consumers.
+
+## Focus refresh — 13 December 2026
+
+Theorem3 also requires the intermediate minimum quantum to be sufficiently
+fine: its exponent parameters satisfy `E_extended >= E_target + 2`, alongside
+at least two extra precision bits. The manuscript explicitly handles underflow
+and binade boundaries. This is a sufficient standard-rounding construction,
+not a minimum-bit retained state for a restricted family of future rescalings.
+Only SectionIII/theorem context was refreshed; later algorithms remain unaudited.

@@ -30,3 +30,12 @@ generic correctness is not a new inference-engine contribution. A separate
 question is which candidate arithmetic models remain observationally equivalent
 on a specified input predicate; that requires an explicit model family and
 distinguishing observations, rather than an unrestricted novelty claim.
+
+## Continuation scope refresh — 13 December 2026
+
+Section5.2's `rnd-RTO-RNE` rule retains precision, quantum and bound premises;
+its general carrier supports standard rerounding contracts. The rule does not
+claim minimum retained bits for a smaller prescribed continuation menu.
+Native multiplication before final quantization needs its own format transfer;
+safe rerounding alone does not permit moving that multiplication through a
+previous quantizer. Focused rule/AppendixA argument inspected; no Lean rebuild.
