@@ -160,3 +160,5 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 - [AquaPIC](../papers/2026-anonymous-aquapic.md): Input-wise correction prefetching lead; abstract-only screen with primary-access limitation.
 
 - [vyas2020clusteredattention](../papers/2020-vyas-clustered-attention.md): Query clustering and attention reuse already have approximation bounds and explicit preparation costs.
+
+- [`donoho2003nmf`](../papers/2003-donoho-nmf-geometry.md): Positive factorization already has a cone geometry; stability and source-update cost need separate analysis.
