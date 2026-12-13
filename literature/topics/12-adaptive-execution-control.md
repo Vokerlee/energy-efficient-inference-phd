@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Robust scenario reduction](../papers/2023-goerigk-scenario-reduction.md) is a baseline for reducing uncertainty to a dominating realizable source.
+
 [LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md) distinguishes activation and symmetric weight codebooks; it does not prescribe live binary-scale selection.
 
 [Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md) already distinguishes decision timing and studies static/adjustable equivalence.
