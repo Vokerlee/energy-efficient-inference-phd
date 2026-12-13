@@ -1026,3 +1026,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
 
 - [`denton2014affine`](../papers/2014-denton-affine-catalan.md): Compare a proposed general transition abstraction with existing periodic order-preserving maps before claiming a new scientific apparatus; this source establishes no hardware cost result.
+
+- [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Existing prefix-state/future-query reductions; distinguish deterministic native witnesses from randomized communication bounds and logical state from physical service costs.
