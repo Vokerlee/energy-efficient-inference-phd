@@ -813,3 +813,4 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [ribar2024sparqattention](../papers/2024-ribar-sparq-attention.md): Missing attention mass is already reassigned to a maintained mean; estimated selection differs from a certificate.
 
 - [vyas2020clusteredattention](../papers/2020-vyas-clustered-attention.md): Query clustering and attention reuse already have approximation bounds and explicit preparation costs.
+[Certified Top-k attention](../papers/2025-tzachristas-certified-topk-attention.md): Existing head–tail identity and diameter/variance bounds; mass, tensor error and task accuracy require distinct contracts.
