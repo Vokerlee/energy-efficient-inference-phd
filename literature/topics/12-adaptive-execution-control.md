@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Diospyros](../papers/2021-vanhattum-diospyros.md): Existing hardware-aware rewrite synthesis separates real validation from finite-arithmetic accuracy; extraction costs and backend capabilities are explicit assumptions.
+
 [Sound mixed-precision rewriting](../papers/2018-darulova-sound-mixed-precision-rewriting.md): Existing sound graph/precision synthesis separates accuracy guarantees from heuristic candidate-cost ordering; online matrix-side observations need their own contract.
 
 [Balanced matrices](../papers/2006-conforti-balanced-matrices.md): Known integrality conditions can simplify fixed binary encoders; they do not establish native arithmetic or service-cost dominance.

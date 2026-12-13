@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Diospyros](papers/2021-vanhattum-diospyros.md): Arithmetic/data-movement synthesis has prior hardware-aware machinery; real validation, flexible shuffles and ideal-memory cycle results have explicit limits.
+
 [Sound mixed-precision rewriting](papers/2018-darulova-sound-mixed-precision-rewriting.md): Joint graph/precision optimization with accuracy guarantees and comparison-oriented cost models is established; distinguish online observation and native service contracts.
 
 [Balanced matrices](papers/2006-conforti-balanced-matrices.md): Hereditary polytope integrality is an established sufficient condition for simplifying fixed binary encoders; distinguish generator structure from source structure.

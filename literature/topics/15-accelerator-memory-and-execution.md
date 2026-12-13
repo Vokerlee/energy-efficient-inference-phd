@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Diospyros](../papers/2021-vanhattum-diospyros.md): Vector data-movement synthesis assumes flexible shuffles and evaluates cycles with ideal unit-delay memory; preserve those limits when comparing banked feeders and matrix issue paths.
+
 [D-Legion](../papers/2026-abdelmaksoud-d-legion.md) supplies a combined
 precision/reuse/reduction comparator with explicit local partial-sum storage.
 
