@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+[`harinarayan1996cubes`](../papers/1996-harinarayan-materialized-cubes.md): Existing materialized-view selection is a baseline for retaining reusable observations; the canonical review records abstract-only reading limits.
+
 [Runtime inspector/executor](../papers/1993-leung-runtime-inspector.md): Separating plan metadata from operands is established; numerical source/view validity and acquisition/fusion costs require their own construction.
 
 [Finite-horizon observability](../papers/2026-he-finite-horizon-observability.md): Physical continuation budgets and positive mass retention already have a mathematical apparatus; distinguish retained state from query/update service.

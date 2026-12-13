@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[`harinarayan1996cubes`](../papers/1996-harinarayan-materialized-cubes.md): Budgeted derived-view retention is established; numerical closure, observation lifetime and physical access costs require separate constructions.
+
 [`sadi2024onlinefp8`](../papers/2024-sadi-online-fp8-bias.md): Memory-controller observation and conversion provide a concrete placement comparator; numerical and memory-domain limits are recorded in the canonical review.
 
 [Diospyros](../papers/2021-vanhattum-diospyros.md): Vector data-movement synthesis assumes flexible shuffles and evaluates cycles with ideal unit-delay memory; preserve those limits when comparing banked feeders and matrix issue paths.
