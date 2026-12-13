@@ -899,3 +899,5 @@ Additional comparator: [dijkstra1975guarded](../papers/1975-dijkstra-guarded-com
 Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant-time-verification.md) — Relevant observations can agree while internal values differ; product-program verification and controlled divergent histories are prior. Its branch-observation requirement is stronger than equality of one total score.
 
 Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pappas-approximation-metrics.md) — Approximate observable relations already apply across discrete and continuous transition systems. Tensor/control contracts instantiate this apparatus; useful finite native certificates still require a construction.
+
+- [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
