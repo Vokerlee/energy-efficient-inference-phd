@@ -1032,3 +1032,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`grimm2020valueequivalence`](../papers/2020-grimm-value-equivalence.md): A general model-fidelity abstraction already preserves selected planning computations without reconstructing all dynamics; numerical validation needs a concrete new capability.
 
 - [`grimm2021propervalue`](../papers/2021-grimm-proper-value-equivalence.md): Complete value equality is an established sufficient modeling contract; sampled local checks require separate reference-state and continuation guarantees.
+
+- [`rudolf2018wasserstein`](../papers/2018-rudolf-wasserstein-perturbation.md): Existing quantitative perturbation bounds for approximate Markov models; marginal fidelity and a coupled whole-resource-trace bound have distinct proof obligations.

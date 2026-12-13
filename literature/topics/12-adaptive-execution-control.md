@@ -909,3 +909,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`grimm2021propervalue`](../papers/2021-grimm-proper-value-equivalence.md): Existing policy-value-preserving models and explicit value-acquisition costs; preserve discounted-setting, closure and state-coverage premises.
 
 - [`carli2010quantizedgossip`](../papers/2010-carli-quantized-gossip.md): Quantized averaging dynamics and randomized convergence are established; a resource-aware controller needs its own complete-state and cost argument.
+
+- [`rudolf2018wasserstein`](../papers/2018-rudolf-wasserstein-perturbation.md): General contraction and kernel-perturbation theory already exists; numerical controller models must construct and price valid full-state kernels and observables.
