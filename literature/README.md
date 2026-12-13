@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Semigroup storage](papers/2000-erickson-semigroup-storage.md): Prepared generators and query support are established models; arbitrary-weight, coefficient and associativity assumptions govern transfer.
+
 [High-Rate Quantized Matrix Multiplication II](papers/2026-ordentlich-high-rate-matmul-ii.md): Covariance-aware encoding and lean decoding already have a theoretical treatment; storage rate and native execution cost differ.
 
 [EPOC](papers/2026-moustafa-epoc.md): Existing speculative GEMM, margin verification and repair; replay identity and reconstructed-arithmetic labels have different guarantees.
