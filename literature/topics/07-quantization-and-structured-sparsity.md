@@ -1,5 +1,7 @@
 # 07 — Joint activation quantization and structured sparsity
 
+[SATIN](../papers/2026-lu-satin.md): Existing runtime coupling of precision, sparsity, fetching and ISA; distinguish calibrated first-order propagation from an all-input task certificate.
+
 [D-Legion](../papers/2026-abdelmaksoud-d-legion.md) is a combined
 precision/sparsity comparator; its zero-tile book is prepared offline.
 
