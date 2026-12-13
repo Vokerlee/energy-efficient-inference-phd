@@ -1250,3 +1250,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`qu2021arel`](papers/2021-qu-arel-mutable-arrays.md): Relative costs with mutable arrays; topics 12 and 14.
 
 - [`albert2021abstractcost`](papers/2021-albert-certified-abstract-cost.md): Certified schematic cost contracts; topics 12 and 14.
+
+- [`marandi2018equivalence`](papers/2018-marandi-static-adjustable-equivalence.md): Static/adjustable equivalence has explicit uncertainty premises.

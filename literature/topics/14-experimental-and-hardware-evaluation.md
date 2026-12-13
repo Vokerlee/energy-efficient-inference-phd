@@ -1060,3 +1060,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`qu2021arel`](../papers/2021-qu-arel-mutable-arrays.md): Mutable arrays and unequal executions already have a cost apparatus.
 
 - [`albert2021abstractcost`](../papers/2021-albert-certified-abstract-cost.md): Cost certification does not supply a physical resource model.
+
+- [`marandi2018equivalence`](../papers/2018-marandi-static-adjustable-equivalence.md): Static/adjustable equivalence has explicit uncertainty premises.
