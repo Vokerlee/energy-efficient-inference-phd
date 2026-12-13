@@ -959,3 +959,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [vyas2020clusteredattention](../papers/2020-vyas-clustered-attention.md): Query clustering and attention reuse already have approximation bounds and explicit preparation costs.
 
 - [`ye2026baps`](../papers/2026-ye-baps.md): Runtime range-triggered high-precision score recovery is established; distinguish configured restart thresholds, actual low-precision shifted scores and the required matrix-result interface.
+
+- [`wu2026fusedsoftmax`](../papers/2026-wu-fused-softmax.md): Speculative normalization, rollback and matrix-side softmax are existing mechanisms.
