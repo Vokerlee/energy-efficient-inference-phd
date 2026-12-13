@@ -895,3 +895,5 @@ Additional comparator: [ringenburg2015quality](../papers/2015-ringenburg-quality
 Additional comparator: [pion2006lazyexact](../papers/2006-pion-fabri-lazy-exact.md) — Lazy interval/exact DAG evaluation and node-granularity optimization are prior; finite-reference GEMM interfaces and their acquisition/lifetime costs require explicit justification.
 
 Additional comparator: [dijkstra1975guarded](../papers/1975-dijkstra-guarded-commands.md) — Backward predicate obligations already have a general calculus; native GEMM acquisition and retained-source costs require a separate construction.
+
+Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant-time-verification.md) — Relevant observations can agree while internal values differ; product-program verification and controlled divergent histories are prior. Its branch-observation requirement is stronger than equality of one total score.

@@ -1004,3 +1004,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estimation-sum-dot.md) — Underflow-aware native error bounds are prior. Source-only range admission and post-divergence comparison need a separate explicit construction; computing the reference first is not a cheap runtime guard.
 
 Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-matmul.md) — Row/column maximum bounds are an established alternative to an extra absolute-product GEMM. Grouped source summaries alone are not new; compare complete costs and finite-reference semantics.
+
+Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant-time-verification.md) — A shared-observable relation is an existing verification abstraction. Native numerical coupling, paid acquisition and architecture-comparison costs still need explicit construction.
