@@ -1020,3 +1020,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
 
 - [`benbasat2018approximatequery`](../papers/2018-ben-basat-approximate-query-processing.md): Existing approximate-rank state bounds; a native continuation reduction must preserve query and error conventions.
+
+- [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
