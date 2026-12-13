@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Robust scenario reduction](../papers/2023-goerigk-scenario-reduction.md): Recourse can distinguish an original scenario set from its convex hull.
+
 [Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md): Independent source coordinates do not imply independent overlapping packet constraints.
 
 [FPChecker rounding-error documentation](../papers/2026-llnl-fpchecker-rounding-docs.md)
