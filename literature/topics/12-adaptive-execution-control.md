@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Semiring shortest-distance algorithms](../papers/2002-mohri-semiring-shortest-distance.md): Weighted-path evaluation is established; exact finite-source labels and adaptive planning quantifiers require their own construction.
+
 [Diospyros](../papers/2021-vanhattum-diospyros.md): Existing hardware-aware rewrite synthesis separates real validation from finite-arithmetic accuracy; extraction costs and backend capabilities are explicit assumptions.
 
 [Sound mixed-precision rewriting](../papers/2018-darulova-sound-mixed-precision-rewriting.md): Existing sound graph/precision synthesis separates accuracy guarantees from heuristic candidate-cost ordering; online matrix-side observations need their own contract.
