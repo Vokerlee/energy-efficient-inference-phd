@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Zonotopic quantization verification](papers/2026-debbas-zonotopic-quantization.md): Optimal convex relaxations and shared-input abstractions are existing comparators; resource extrema require separate contracts.
+
 [Robust scenario reduction](papers/2023-goerigk-scenario-reduction.md): Dominance and decision-independent reduction are established; realizing a dominating numerical source needs separate analysis.
 
 [LiteRT INT8 codebooks](papers/2026-google-litert-int8-specification.md): Activation and symmetric weight ranges differ; codebook geometry and live scale selection need separate contracts.

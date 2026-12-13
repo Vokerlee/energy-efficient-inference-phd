@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md): Distinguish an optimal convex relaxation from preservation of a resource decision.
+
 [Robust scenario reduction](../papers/2023-goerigk-scenario-reduction.md): Recourse can distinguish an original scenario set from its convex hull.
 
 [Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md): Independent source coordinates do not imply independent overlapping packet constraints.

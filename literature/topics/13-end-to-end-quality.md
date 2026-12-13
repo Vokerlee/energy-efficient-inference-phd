@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md) supplies a recent correlation-sensitive verification comparator.
+
 [Sinking Point](../papers/2019-zorn-sinking-point.md) distinguishes dynamic
 precision metadata from a sound error bound.
 
