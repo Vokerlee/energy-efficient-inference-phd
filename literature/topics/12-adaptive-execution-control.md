@@ -949,3 +949,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`bagnara2016ulpfiltering`](../papers/2016-bagnara-maximum-ulp-filtering.md): Native extremal-witness selection and representation-aware filtering are established.
 
 - [`thapper2016finitecsp`](../papers/2016-thapper-finite-valued-csp.md): Finite-domain complexity classification is prior; retain numerical domain and objective restrictions.
+
+- [ataei2026conicattention](../papers/2026-ataei-conic-attention-certification.md): Coupled attention certification already has tractability and relaxation-gap theory; distinguish live-observer cost.

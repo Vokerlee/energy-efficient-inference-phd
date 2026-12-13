@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Conic attention certification](papers/2026-ataei-conic-attention-certification.md): Existing directional certification, separability and coupled-relaxation theory; runtime resource queries need separate contracts.
+
 [Microarchitecture Categorization and Pre-RTL Analytical Modeling for Sparse Tensor Accelerators](papers/2024-feldman-saf-microarchitecture.md): Pre-RTL microarchitectural overhead and SAF compilation are existing topics; repository abstract-only triage.
 
 [SnipSnap: A Joint Compression Format and Dataflow Co-Optimization Framework for Efficient Sparse LLM Accelerator Design](papers/2026-wu-snipsnap.md): Joint compression-format/dataflow search and an adaptive compression engine; primary abstract-only triage.

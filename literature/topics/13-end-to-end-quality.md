@@ -805,3 +805,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [`tyree2026safeguards`](../papers/2026-tyree-compression-safeguards.md): Existing composable safety checks; reference and acquisition costs remain explicit.
 
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
+
+- [ataei2026conicattention](../papers/2026-ataei-conic-attention-certification.md): Coupled attention certification already has tractability and relaxation-gap theory; distinguish live-observer cost.
