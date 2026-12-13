@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Clustered attention](papers/2020-vyas-clustered-attention.md): Query reuse and a similarity-based error bound already exist; native decision and paid-observation guarantees are separate.
+
 [SparQ Attention](papers/2024-ribar-sparq-attention.md): Existing missing-mass mean reallocation with a paid scan/gather/mean path; distinct from the SPARQ activation quantizer.
 
 [Append-observational attention geometry](papers/2026-he-append-observational-attention.md): Existing hidden-mass, continuation and merge-stability theory; open-loop and representation-width scope matters.
