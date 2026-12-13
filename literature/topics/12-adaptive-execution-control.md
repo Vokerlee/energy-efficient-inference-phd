@@ -911,3 +911,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`carli2010quantizedgossip`](../papers/2010-carli-quantized-gossip.md): Quantized averaging dynamics and randomized convergence are established; a resource-aware controller needs its own complete-state and cost argument.
 
 - [`rudolf2018wasserstein`](../papers/2018-rudolf-wasserstein-perturbation.md): General contraction and kernel-perturbation theory already exists; numerical controller models must construct and price valid full-state kernels and observables.
+
+- [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Rounded contraction and logarithmic hitting are explicit prior art; a coupled controller potential must add a useful domain capability.
