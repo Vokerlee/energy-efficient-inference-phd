@@ -915,3 +915,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Rounded contraction and logarithmic hitting are explicit prior art; a coupled controller potential must add a useful domain capability.
 
 - [`alsmeyer2023nullhomology`](../papers/2023-alsmeyer-null-homology.md): Accumulated-score cancellation without state synchronization has existing coboundary theory; retain stationarity, moment and certificate-cost distinctions.
+
+- [`mit2015intervals`](../papers/2015-mit-interval-scheduling.md): Established greedy and full-lookahead weighted-interval controls for adaptive packet grouping; paid eligibility acquisition and native resource scores require explicit transfer.
