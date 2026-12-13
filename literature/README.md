@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[BAPS](papers/2026-ye-baps.md): Existing runtime precision restart, integer-max renormalization and early narrow score transfer; source ranges, HiF8 semantics and interfaces matter.
+
 [Softermax](papers/2021-stevens-softermax.md): Existing integer-max dyadic renormalization and low-precision softmax hardware; internal state widths and final normalization remain explicit.
 
 [Generated floating-point filters](papers/2023-bartels-floating-filters.md): Existing precomputed/runtime error decomposition and robust scalar-filter generation; tensor source contracts remain separate obligations.
