@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Violator spaces](../papers/2008-gartner-violator-spaces.md): Compact feasibility witnesses have existing foundations; basis acquisition and arbitrary tensor views remain separate obligations.
+
 [Min-plus determinization decidability](../papers/2026-almagor-min-plus-determinization.md): General decidability is established; a small source-aware numerical realization needs an explicit construction.
 
 [Weighted-transducer determinization](../papers/1997-mohri-weighted-transducer-determinization.md): Residual-weight algorithms are prior; numerical source semantics and bounded native acquisition require separate analysis.
