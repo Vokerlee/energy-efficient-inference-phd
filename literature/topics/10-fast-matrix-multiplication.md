@@ -334,3 +334,4 @@ Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-
 - [`ballard2011minimizing`](../papers/2011-ballard-minimizing-communication.md): Classical projection/segment bounds; distinguish resident tile capacity from complete communication.
 
 - [`chowdhury2020tcumodel`](../papers/2020-chowdhury-tcu-model.md): Existing native-matrix abstract machine and conditional I/O reduction; pinned version does not model finite numerical precision.
+- [`dumas2011kronecker`](../papers/2011-dumas-kronecker-packing.md): Existing compressed matrix arithmetic and separate compression/multiplication/extraction costs; numeric output packing is not automatically a new neural algorithm or a narrow native operand format.
