@@ -563,3 +563,5 @@ Additional switching comparator: [Layer-wise Weight Selection for Power-Efficien
 - [`basu2022hypergraph`](../papers/2022-basu-hypergraph-functional-coding.md): Overlapping maximal hyperedges and successive refinement are established; rates alone do not price physical recovery.
 
 Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan-dynamic-quantization.md) — Early range prediction and moving-average updates already target wide-buffer traffic; completed-current-group exactness is a different obligation.
+
+- [`ballard2011minimizing`](../papers/2011-ballard-minimizing-communication.md): Classical projection/segment bounds; distinguish resident tile capacity from complete communication.
