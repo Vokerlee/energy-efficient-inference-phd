@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md): Round-clamp abstraction optimality does not itself specify adaptive resource-plan preservation.
+
 [Robust scenario reduction](../papers/2023-goerigk-scenario-reduction.md) is a baseline for reducing uncertainty to a dominating realizable source.
 
 [LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md) distinguishes activation and symmetric weight codebooks; it does not prescribe live binary-scale selection.

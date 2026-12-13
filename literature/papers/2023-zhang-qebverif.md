@@ -22,3 +22,12 @@ reference-query scheduling for competing runtime policies. Such differences
 need a useful algorithm and direct comparison, not a missing-case novelty claim.
 The stated soundness/completeness belongs to the modeled verification problem.
 No solver result or implementation was reproduced.
+
+## Source-domain comparison refreshed 2026-12-13
+
+The author-hosted CAV text, Section2.2 definitions/example and Section3.1 overview,
+explicitly uses a discrete integer input region and joint difference verification.
+Discrete-source semantics itself is therefore prior. A finite floating source
+format and an adaptive resource-plan objective need an additional model; they
+are not a replacement for the existing verification apparatus. No new solver
+execution or completeness-proof audit was performed.
