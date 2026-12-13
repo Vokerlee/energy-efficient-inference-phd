@@ -618,3 +618,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`ni2026nvfp4mla`](../papers/2026-ni-nvfp4-mla.md): Shared two-dimensional blocks and factored score scales avoid existing requantization boundaries.
 
 - [`borgnat2002dsi`](../papers/2002-borgnat-discrete-scale-invariance.md): Discrete versus continuous scale invariance is an existing mathematical distinction.
+
+- [`lau2026pcast`](../papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
