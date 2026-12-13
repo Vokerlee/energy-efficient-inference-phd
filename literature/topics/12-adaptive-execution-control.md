@@ -957,3 +957,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [ribar2024sparqattention](../papers/2024-ribar-sparq-attention.md): Missing attention mass is already reassigned to a maintained mean; estimated selection differs from a certificate.
 
 - [vyas2020clusteredattention](../papers/2020-vyas-clustered-attention.md): Query clustering and attention reuse already have approximation bounds and explicit preparation costs.
+
+- [`ye2026baps`](../papers/2026-ye-baps.md): Runtime range-triggered high-precision score recovery is established; distinguish configured restart thresholds, actual low-precision shifted scores and the required matrix-result interface.
