@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Runtime inspector/executor](papers/1993-leung-runtime-inspector.md): Staged runtime analysis and paid inspection are established; activation metadata needs valid source/view and reuse contracts.
+
 [Quantitative history determinism](papers/2021-boker-history-determinism.md): Exact value computation and causal choice resolution have established distinct notions; retain buffer and commitment semantics.
 
 [Violator spaces](papers/2008-gartner-violator-spaces.md): Small bases and violation primitives are established; source-view sufficiency and acquisition cost require separate numerical analysis.
