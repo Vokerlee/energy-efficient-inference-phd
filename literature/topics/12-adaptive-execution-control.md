@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md) distinguishes activation and symmetric weight codebooks; it does not prescribe live binary-scale selection.
+
 [Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md) already distinguishes decision timing and studies static/adjustable equivalence.
 
 [Hypergraph morphology](../papers/2014-sebastian-hypergraph-morphology.md) supplies an existing incidence/adjunction framework; a numerical range-summary application must separately justify arithmetic, retained information, acquisition and service.
