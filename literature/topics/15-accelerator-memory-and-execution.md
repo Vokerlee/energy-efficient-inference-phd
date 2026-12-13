@@ -569,3 +569,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`papp2025partialpebble`](../papers/2025-papp-partial-computations-pebble.md): Partial reductions already change the I/O model; edge partitions replace unsupported vertex-partition reasoning.
 
 - [`chen2022convolutionbounds`](../papers/2022-chen-convolution-communication-bounds.md): Mixed-width convolution communication bounds and shared-input/separate-accumulator mapping already exist.
+
+- [`dinh2023mappers`](../papers/2023-dinh-tensor-mappers-lower-bounds.md): Existing tensor communication/mapping program, with an explicit precision-dependent restriction on partial-sum storage.
