@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Stochastic Discrete Scale Invariance](papers/2002-borgnat-discrete-scale-invariance.md): Discrete versus continuous scale invariance is an existing mathematical distinction.
+
 [Gaussian Differential Privacy](papers/2022-dong-gaussian-differential-privacy.md): Functional descriptors and tight adaptive composition already have an established apparatus.
 
 [Integral Probability Boundaries](papers/2026-kulynych-integral-probability-boundaries.md): Conditional expectation frontiers already sharpen scalar discrepancy bounds.
