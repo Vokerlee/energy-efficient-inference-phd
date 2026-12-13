@@ -226,3 +226,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Explicit fixed-grid contraction and hitting-time theory precedes scalar stochastic smoothers; live-input and resource-score claims need a separate valid construction.
 
 - [`yao2022rapq`](../papers/2022-yao-rapq.md): Distinguish calibrated binary-scale optimization from runtime range control and clipping-free scale assumptions.
+
+- [`agarwal2013mergeable`](../papers/2013-agarwal-mergeable-summaries.md): Summary mergeability needs a declared numerical query and acquisition contract.
