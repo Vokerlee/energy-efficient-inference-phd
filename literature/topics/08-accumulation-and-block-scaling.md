@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Algorithms for Efficient Reproducible Floating Point Summation](../papers/2020-ahrens-reproducible-summation.md): Existing tunable binned state, independent conversion error and irreversible collector drops; reproducible is not universally exact.
+
 [LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md): Signed activation and symmetric weight code ranges differ; scale and offset contracts remain explicit.
 
 [Sinking Point](../papers/2019-zorn-sinking-point.md) tracks precision during
