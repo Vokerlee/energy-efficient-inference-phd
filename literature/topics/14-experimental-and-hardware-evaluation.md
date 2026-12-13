@@ -1073,3 +1073,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [he2026appendobservational](../papers/2026-he-append-observational-attention.md): Future append observations and merge stability already have a state metric; continuous widths differ from native resource costs.
 
 - [zhang2026certunda](../papers/2026-zhang-certunda.md): Focused Section4.2/5.4 revisit separates certificate looseness, quotient enclosure and the actual represented weights seen by an observer column.
+
+- [`bartels2023filters`](../papers/2023-bartels-floating-filters.md): Compiled static/semi-static floating-point filters are an existing apparatus; a native tensor certificate still needs its source, receiver, metadata and fallback contracts.
