@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[DBSP](papers/2023-budiu-dbsp.md): Incremental composition already has a general calculus; efficient numerical primitives and native costs remain separate.
+
 [Shift-Accumulate Attention: Multiplier-Free Query–Key Products for Transformer Decoding](papers/2026-ahmed-shift-accumulate-attention.md): Shift arithmetic, native instruction support and projected packed throughput are distinct.
 
 [P-Cast Precision in FP8 Attention: Sink-Induced Collapse and the Optimality of S=2^8](papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
