@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Numerical reproducibility for the parallel reduction on multi- and many-core architectures](papers/2015-collange-parallel-reproducible-reduction.md): Expansion filtering and carry-save superaccumulation already provide adaptive exact retention; bandwidth-bound results do not imply free compute-bound work.
+
 [Algorithms for Efficient Reproducible Floating Point Summation](papers/2020-ahrens-reproducible-summation.md): Existing tunable binned state, independent conversion error and irreversible collector drops; reproducible is not universally exact.
 
 [When Does Non-Negative Matrix Factorization Give a Correct Decomposition into Parts?](papers/2003-donoho-nmf-geometry.md): Positive factorization already has a cone geometry; stability and source-update cost need separate analysis.
