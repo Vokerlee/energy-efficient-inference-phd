@@ -328,3 +328,5 @@ hardware substitution.
 `carson2026balancinginexactness`, reviews precision choices coupled to sparse
 and low-rank approximation. This is a comparator for joint methods, rather
 than a live neural inference algorithm or evidence of target-array benefit.
+
+Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-matmul.md) — Verified interval matrix multiplication already trades enclosure width against matrix products and discusses inexpensive max-based error estimates; native-code joins need explicit arithmetic and observation contracts.
