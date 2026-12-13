@@ -907,3 +907,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`grimm2020valueequivalence`](../papers/2020-grimm-value-equivalence.md): Existing task-relative model equivalence through policy/test-function Bellman updates; cheap-path sampling alone is weaker than operator agreement.
 
 - [`grimm2021propervalue`](../papers/2021-grimm-proper-value-equivalence.md): Existing policy-value-preserving models and explicit value-acquisition costs; preserve discounted-setting, closure and state-coverage premises.
+
+- [`carli2010quantizedgossip`](../papers/2010-carli-quantized-gossip.md): Quantized averaging dynamics and randomized convergence are established; a resource-aware controller needs its own complete-state and cost argument.
