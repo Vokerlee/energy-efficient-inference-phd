@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Numerical reproducibility for the parallel reduction on multi- and many-core architectures](../papers/2015-collange-parallel-reproducible-reduction.md): Expansion filtering and carry-save superaccumulation already provide adaptive exact retention; bandwidth-bound results do not imply free compute-bound work.
+
 [Algorithms for Efficient Reproducible Floating Point Summation](../papers/2020-ahrens-reproducible-summation.md): Existing tunable binned state, independent conversion error and irreversible collector drops; reproducible is not universally exact.
 
 [LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md): Signed activation and symmetric weight code ranges differ; scale and offset contracts remain explicit.
