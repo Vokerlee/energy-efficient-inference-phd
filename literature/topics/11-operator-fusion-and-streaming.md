@@ -404,3 +404,5 @@ Additional comparator: [SemanticDialect: Semantic-Aware Mixed-Format Quantizatio
 Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contract.md) — Existing scale-map-aware contraction semantics; algebraic decomposition does not fix a bitwise arithmetic contract.
 
 - [`papp2025partialpebble`](../papers/2025-papp-partial-computations-pebble.md): Partial reductions already change the I/O model; edge partitions replace unsupported vertex-partition reasoning.
+
+- [`blelloch1993prefix`](../papers/1993-blelloch-prefix-sums.md): Associative scan and recurrence lifting are established; native rounding, summary closure and operator costs need explicit proofs.
