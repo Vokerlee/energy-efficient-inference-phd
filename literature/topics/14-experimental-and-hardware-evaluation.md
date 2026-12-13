@@ -1069,3 +1069,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`kolmogorov2004graphcuts`](../papers/2004-kolmogorov-graph-representability.md): Signed comparison scores need their own energy structure; pairwise regularity and label-switching methods are established baselines.
 
 - [`barahona1982ising`](../papers/1982-barahona-ising-complexity.md): Dimension/field complexity boundaries are prior. Abstract/opening inspected only; full lattice reductions remain unaudited.
+
+- [he2026appendobservational](../papers/2026-he-append-observational-attention.md): Future append observations and merge stability already have a state metric; continuous widths differ from native resource costs.

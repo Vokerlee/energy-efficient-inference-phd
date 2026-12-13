@@ -807,3 +807,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
 
 - [ataei2026conicattention](../papers/2026-ataei-conic-attention-certification.md): Coupled attention certification already has tractability and relaxation-gap theory; distinguish live-observer cost.
+
+- [he2026appendobservational](../papers/2026-he-append-observational-attention.md): Future append observations and merge stability already have a state metric; continuous widths differ from native resource costs.
