@@ -575,3 +575,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`chowdhury2020tcumodel`](../papers/2020-chowdhury-tcu-model.md): Existing native-matrix abstract machine and conditional I/O reduction; pinned version does not model finite numerical precision.
 
 - [`benbasat2018approximatequery`](../papers/2018-ben-basat-approximate-query-processing.md): Existing approximate-rank state bounds; a native continuation reduction must preserve query and error conventions.
+
+- [zhang2026certunda](../papers/2026-zhang-certunda.md): A denominator column observes the consumed probability representation; output-panel capacity and alternative vector reductions must be checked before transferring the mechanism.

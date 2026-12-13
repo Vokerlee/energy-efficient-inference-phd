@@ -1071,3 +1071,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`barahona1982ising`](../papers/1982-barahona-ising-complexity.md): Dimension/field complexity boundaries are prior. Abstract/opening inspected only; full lattice reductions remain unaudited.
 
 - [he2026appendobservational](../papers/2026-he-append-observational-attention.md): Future append observations and merge stability already have a state metric; continuous widths differ from native resource costs.
+
+- [zhang2026certunda](../papers/2026-zhang-certunda.md): Focused Section4.2/5.4 revisit separates certificate looseness, quotient enclosure and the actual represented weights seen by an observer column.
