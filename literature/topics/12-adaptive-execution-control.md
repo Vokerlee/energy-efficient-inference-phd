@@ -917,3 +917,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`alsmeyer2023nullhomology`](../papers/2023-alsmeyer-null-homology.md): Accumulated-score cancellation without state synchronization has existing coboundary theory; retain stationarity, moment and certificate-cost distinctions.
 
 - [`mit2015intervals`](../papers/2015-mit-interval-scheduling.md): Established greedy and full-lookahead weighted-interval controls for adaptive packet grouping; paid eligibility acquisition and native resource scores require explicit transfer.
+
+- [`leboudec2001netcal`](../papers/2001-leboudec-network-calculus.md): Existing logical/packetized progress abstraction; different adaptive segmentations require more than a one-packet endpoint bound.
