@@ -1044,3 +1044,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`llnl2026zfperrorcontracts`](../papers/2026-llnl-zfp-error-contracts.md): Representation and transform error require distinct contracts.
 
 - [`tyree2026safeguards`](../papers/2026-tyree-compression-safeguards.md): Existing composable safety checks; reference and acquisition costs remain explicit.
+
+- [`agarwal2013mergeable`](../papers/2013-agarwal-mergeable-summaries.md): Summary mergeability needs a declared numerical query and acquisition contract.

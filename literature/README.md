@@ -1230,3 +1230,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`llnl2026zfperrorcontracts`](papers/2026-llnl-zfp-error-contracts.md): Finite representation and transformed-error contracts; topics 08 and 14.
 
 - [`tyree2026safeguards`](papers/2026-tyree-compression-safeguards.md): Composable safeguards and original-reference obligations; topics 13 and 14.
+
+- [`agarwal2013mergeable`](papers/2013-agarwal-mergeable-summaries.md): Existing summary-composition apparatus; topics 04, 06 and 14.
