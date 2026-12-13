@@ -797,3 +797,5 @@ Representation comparator: [studer2014democratic](../papers/2014-studer-democrat
 - [`rannacher2003adaptive`](../papers/2003-rannacher-adaptive-fem.md): An adjoint-weighted identity retains a remainder; a practical estimator is not automatically a certified error bound.
 
 - [`granzow2023linearization`](../papers/2023-granzow-linearization-errors.md): Higher-order terms can matter after first-order cancellation; exact two-level estimates require declared reference information.
+
+Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-forward-backward-accuracy.md) — Backward propagation of requested output accuracy already guides intermediate precision. The reviewed extracted formulas are not adopted as certified native transfer functions.

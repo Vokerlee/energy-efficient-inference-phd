@@ -998,3 +998,5 @@ Additional comparator: [ringenburg2015quality](../papers/2015-ringenburg-quality
 Additional comparator: [pion2006lazyexact](../papers/2006-pion-fabri-lazy-exact.md) — Lazy interval/exact DAG evaluation and node-granularity optimization are prior; finite-reference GEMM interfaces and their acquisition/lifetime costs require explicit justification.
 
 Additional comparator: [dijkstra1975guarded](../papers/1975-dijkstra-guarded-commands.md) — A final comparison predicate can induce earlier verification obligations; weakest preconditions alone do not provide an inexpensive numerical recovery procedure.
+
+Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-forward-backward-accuracy.md) — Forward/backward accuracy analysis is prior; finite controller predicates, causal source recovery and the price of verification remain separate obligations.
