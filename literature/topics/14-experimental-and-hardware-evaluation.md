@@ -1022,3 +1022,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`benbasat2018approximatequery`](../papers/2018-ben-basat-approximate-query-processing.md): Existing approximate-rank state bounds; a native continuation reduction must preserve query and error conventions.
 
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
+
+- [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
