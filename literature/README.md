@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[The Sparse Abstract Machine](papers/2023-hsu-sparse-abstract-machine.md): Existing sparse streaming primitives, format/schedule separation, compilation and simulator binding; abstract-only triage.
+
 [Ising complexity boundaries](papers/1982-barahona-ising-complexity.md): Limited primary reading records why dimension and unary fields must be checked before transferring hardness to im2col comparisons.
 
 [Graph-representable binary energies](papers/2004-kolmogorov-graph-representability.md): Regularity, unary costs and label switching are established tools for analysing signed execution-score comparisons.

@@ -460,3 +460,5 @@ Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-b
 - [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
 
 - [`hattangady2011bfpinterval`](../papers/2011-hattangady-bfp-interval-alu.md): Existing interval ALU, normalization instructions and synchronized scale/rounding; scalar service is not matrix-array throughput.
+
+- [`hsu2023sam`](../papers/2023-hsu-sparse-abstract-machine.md): Existing sparse streaming primitives, format/schedule separation, compilation and simulator binding; abstract-only triage.
