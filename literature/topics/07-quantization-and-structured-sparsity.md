@@ -408,3 +408,5 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 - [Frequency-Domain Dynamic Pruning for Convolutional Neural Networks](../papers/2018-liu-frequency-dynamic-pruning.md): DCT patch/kernel basis and training-time reversible spectral masks; distinguish inference-time activation decisions.
 
 - [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
+
+- [ribar2024sparqattention](../papers/2024-ribar-sparq-attention.md): Missing attention mass is already reassigned to a maintained mean; estimated selection differs from a certificate.

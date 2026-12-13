@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[SparQ Attention](papers/2024-ribar-sparq-attention.md): Existing missing-mass mean reallocation with a paid scan/gather/mean path; distinct from the SPARQ activation quantizer.
+
 [Append-observational attention geometry](papers/2026-he-append-observational-attention.md): Existing hidden-mass, continuation and merge-stability theory; open-loop and representation-width scope matters.
 
 [Conic attention certification](papers/2026-ataei-conic-attention-certification.md): Existing directional certification, separability and coupled-relaxation theory; runtime resource queries need separate contracts.
