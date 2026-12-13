@@ -1054,3 +1054,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`agarwal2013mergeable`](../papers/2013-agarwal-mergeable-summaries.md): Summary mergeability needs a declared numerical query and acquisition contract.
 
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
+
+- [`diffenderfer2019zfperror`](../papers/2019-diffenderfer-zfp-error-analysis.md): Separate source conversion, transform and truncation errors before claiming fixed-accuracy codec guarantees; finite arithmetic and composition already have an explicit apparatus.
