@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Minimal positive realizations: a survey of recent results and open problems](../papers/2003-benvenuti-positive-realizations.md): Positive factorization plus transition compatibility is an established realization problem; general state-space novelty cannot be claimed from that equation alone.
+
 [Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md): Round-clamp abstraction optimality does not itself specify adaptive resource-plan preservation.
 
 [Robust scenario reduction](../papers/2023-goerigk-scenario-reduction.md) is a baseline for reducing uncertainty to a dominating realizable source.
