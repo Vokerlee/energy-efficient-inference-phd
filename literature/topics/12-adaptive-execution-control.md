@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[EPOC](../papers/2026-moustafa-epoc.md): Speculation, decision-margin verification and earliest-mismatch repair already exist for evolving numerical state; retain the finite-arithmetic and repair-cost assumptions.
+
 [SATIN](../papers/2026-lu-satin.md): Existing runtime coupling of precision, sparsity, fetching and ISA; distinguish calibrated first-order propagation from an all-input task certificate.
 
 [The Complexity of Minimal Positive Realization](../papers/2026-liu-positive-realization-complexity.md): New general positive-order decision hardness has explicit rational-input and unary-bound assumptions; it does not automatically transfer to a structured finite quantizer family.
