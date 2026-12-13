@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md) already distinguishes decision timing and studies static/adjustable equivalence.
+
 [Hypergraph morphology](../papers/2014-sebastian-hypergraph-morphology.md) supplies an existing incidence/adjunction framework; a numerical range-summary application must separately justify arithmetic, retained information, acquisition and service.
 
 [Knowledge compilation](../papers/2002-darwiche-knowledge-compilation-map.md) already organizes prepared representations by succinctness, supported queries and transformations; distinguish representation existence, construction cost and native query service.

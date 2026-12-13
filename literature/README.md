@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Adjustable robust optimization](papers/2004-ben-tal-adjustable-robust.md): Decision timing and conditions for static/adjustable equivalence are established; overlapping quantizer tests need their own argument.
+
 [Finite-automaton synchronization](papers/2022-volkov-automata-synchronization.md): Identical observations need not recover retained controller modes; reset words and state synchronization are established theory, with paid replay/reset obligations in applications.
 
 [Cycle ratios and feasible potentials](papers/2017-bringmann-cycle-ratio.md): Classical parameterized-cycle and potential machinery is a baseline for comparison-bias graphs; zero denominators and concrete path feasibility require separate treatment.
