@@ -4,7 +4,8 @@
 - Authors: David K. Zhang; Alex Aiken.
 - Version: CAV2025, LNCS15933, pp.215–237; DOI10.1007/978-3-031-98682-6_12.
 - Source: [primary source](https://theory.stanford.edu/~aiken/publications/papers/cav25.pdf).
-- Reviewed: 2026-12-09. Primary Introduction and Section2 definitions; subsequent abstraction proofs and artifact not audited.
+- Reviewed: 2026-12-09; extended13December2026. Primary Introduction/Section2, plus arXivv1 Section4 Definition4, Section4.1 Proposition1 statement and opening Section5. Full transfer-lemma proofs and artifact not audited.
+- Additional pinned primary: [arXivv1](https://arxiv.org/html/2505.18791v1).
 
 ## Mechanism and comparison boundary
 
@@ -14,9 +15,14 @@ counts, reducing correctness questions to integer-linear satisfiability. An
 unsatisfiable abstraction proves the property; satisfiability need not imply
 a real counterexample. A new double-double adder is also presented.
 
-This supports abstraction-based arithmetic reasoning as an established approach.
-It does not, from these inspected sections alone, establish coverage of every
-exact ordered-accumulation acceleration method. Error bounds for a network and
-computing a particular sequential recurrence are different objectives. Full
-soundness proofs, later algorithms and reported solver performance were not
-reproduced.
+The bit counts specify exact counts, rather than cumulative lower bounds.
+This retains information near rounding boundaries that a numeric interval can
+lose. Bit-structured abstraction is therefore an established comparator when
+interval refinement becomes large. The inspected FPAN model uses sums and
+TwoSum; coverage of multiplication-based controller scores is not established
+by those sections alone.
+
+An unsatisfiable abstract counterexample query proves the specified property;
+a satisfiable query need not identify a concrete execution. Error bounds and
+reproducing a particular recurrence remain different objectives. Full transfer
+proofs, reported solver performance and code were not reproduced.

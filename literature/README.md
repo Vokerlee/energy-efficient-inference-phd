@@ -474,7 +474,7 @@ or access date and a distinct documentation-reading status.
 | [`andena2026mixedrk`](papers/2026-andena-mixed-precision-runge-kutta-review.md) | 13, 14 | Abstract-level survey of precision, roundoff and integration order. |
 | [`alsayed2026adaptiverk`](papers/2026-al-sayed-adaptive-runge-kutta.md) | 13, 14 | Embedded adaptive RK with prescribed mixed-precision stage patterns. |
 | [`kadric2016accurate`](papers/2016-kadric-accurate-parallel-accumulation.md) | 08, 14 | Correctly rounded exact sum; ordered intermediate rounding is a distinct target. |
-| [`zhang2025fpannetworks`](papers/2025-zhang-accumulation-network-verification.md) | 08, 14 | Arithmetic-network verification through a conservative integer abstraction. |
+| [`zhang2025fpannetworks`](papers/2025-zhang-accumulation-network-verification.md) | 08, 14 | Conservative arithmetic-network verification with exact bit-run information; operation scope remains explicit. |
 | [`xie2026mmasimv3`](papers/2026-xie-mma-sim-v3.md) | 08, 14 | GPU-accelerated exact simulation exists; instruction arithmetic contracts differ. |
 | [`khodaiemehr2026zivsumcheck`](papers/2026-khodaiemehr-ziv-sumcheck.md) | 08, 14 | Once-rounded reference; generic guards leave native-order certification open. |
 | [`kapre2007optimistic`](papers/2007-kapre-optimistic-fp-accumulation.md) | 08, 14 | Exact ordered sum via speculative prefixes and iterative correction. |
