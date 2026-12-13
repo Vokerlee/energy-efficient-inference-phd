@@ -1040,3 +1040,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`mit2015intervals`](../papers/2015-mit-interval-scheduling.md): Include a known optimal full-lookahead planner before treating a greedy grouping counterexample as a fundamental resource limitation.
 
 - [`leboudec2001netcal`](../papers/2001-leboudec-network-calculus.md): Separate logical progress, complete-packet counters and timing guarantees under the actual FIFO and packetization premises.
+
+- [`llnl2026zfperrorcontracts`](../papers/2026-llnl-zfp-error-contracts.md): Representation and transform error require distinct contracts.

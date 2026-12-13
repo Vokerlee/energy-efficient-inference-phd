@@ -602,3 +602,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`denton2014affine`](../papers/2014-denton-affine-catalan.md): Order-preserving skew-periodic integer maps have an existing algebraic abstraction; regressiveness is an additional condition, and numerical validity and costs require separate analysis.
 
 - [`dumas2011kronecker`](../papers/2011-dumas-kronecker-packing.md): Exact floating-point packing has established size constraints; source-code acquisition must prove coefficient range, partial-sum exactness and decoding cost separately.
+
+- [`llnl2026zfperrorcontracts`](../papers/2026-llnl-zfp-error-contracts.md): Representation and transform error require distinct contracts.
