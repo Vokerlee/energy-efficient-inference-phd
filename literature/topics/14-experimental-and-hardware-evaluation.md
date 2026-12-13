@@ -1028,3 +1028,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`denton2014affine`](../papers/2014-denton-affine-catalan.md): Compare a proposed general transition abstraction with existing periodic order-preserving maps before claiming a new scientific apparatus; this source establishes no hardware cost result.
 
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Existing prefix-state/future-query reductions; distinguish deterministic native witnesses from randomized communication bounds and logical state from physical service costs.
+
+- [`grimm2020valueequivalence`](../papers/2020-grimm-value-equivalence.md): A general model-fidelity abstraction already preserves selected planning computations without reconstructing all dynamics; numerical validation needs a concrete new capability.

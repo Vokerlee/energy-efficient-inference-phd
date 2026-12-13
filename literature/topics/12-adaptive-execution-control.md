@@ -903,3 +903,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
 
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
+
+- [`grimm2020valueequivalence`](../papers/2020-grimm-value-equivalence.md): Existing task-relative model equivalence through policy/test-function Bellman updates; cheap-path sampling alone is weaker than operator agreement.
