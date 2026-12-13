@@ -19,3 +19,22 @@ A method for testing whether sparsity avoids cycles, traffic, or only switching.
 ## Limits and transfer conditions
 
 Validation on selected patterns does not guarantee accuracy for correlated runtime activation masks. New metadata and control actions need explicit characterization.
+
+## Focused revisit: actual data and mapping-dependent action support
+
+Reviewed13December2026: primary v3 Sections5.3.2–5.4, Table4 and the
+leader/follower example. No implementation or validation was reproduced.
+
+Table4 includes fixed-structured, uniform, coordinate-dependent banded and
+actual-data models. The framework must not be described as supporting only
+independent scalar densities. Section5.3.4 derives the relevant all-zero leader
+tile from reuse in the mapping: a single value and a reused column can give
+different eliminated follower accesses. Section5.3.5 propagates effects through
+traffic; Section5.4 distinguishes actual/gated/skipped action costs, bandwidth
+and the energy backend.
+
+Coarse-grained activity closure and mapping-sensitive sparse work therefore
+have explicit prior support. A proposed robust comparison over numerically
+uncertain sources needs its own contract and priced acquisition; these sections
+do not alone establish such a certificate, nor prove that an extension is
+impossible. Component actions, total cycles and physical energy remain distinct.
