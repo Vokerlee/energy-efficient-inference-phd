@@ -1042,3 +1042,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`leboudec2001netcal`](../papers/2001-leboudec-network-calculus.md): Separate logical progress, complete-packet counters and timing guarantees under the actual FIFO and packetization premises.
 
 - [`llnl2026zfperrorcontracts`](../papers/2026-llnl-zfp-error-contracts.md): Representation and transform error require distinct contracts.
+
+- [`tyree2026safeguards`](../papers/2026-tyree-compression-safeguards.md): Existing composable safety checks; reference and acquisition costs remain explicit.
