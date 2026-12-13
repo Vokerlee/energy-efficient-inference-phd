@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Min-plus determinization decidability](../papers/2026-almagor-min-plus-determinization.md): General decidability is established; a small source-aware numerical realization needs an explicit construction.
+
 [Weighted-transducer determinization](../papers/1997-mohri-weighted-transducer-determinization.md): Residual-weight algorithms are prior; numerical source semantics and bounded native acquisition require separate analysis.
 
 [Semiring shortest-distance algorithms](../papers/2002-mohri-semiring-shortest-distance.md): Weighted-path evaluation is established; exact finite-source labels and adaptive planning quantifiers require their own construction.

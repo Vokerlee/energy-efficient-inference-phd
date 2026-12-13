@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Min-plus determinization decidability](papers/2026-almagor-min-plus-determinization.md): General existence is decidable; small realizations and practical numerical-controller costs remain separate questions.
+
 [Weighted-transducer determinization](papers/1997-mohri-weighted-transducer-determinization.md): Residual-weight state is prior; exact optimal values, emitted decisions and finite realization are separate obligations.
 
 [Semiring shortest-distance algorithms](papers/2002-mohri-semiring-shortest-distance.md): Established weighted-path evaluation; numerical/source-state construction and quantifier order require separate justification.
