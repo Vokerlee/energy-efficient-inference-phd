@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Dual-Delta Testing](papers/2026-xie-dual-delta-testing.md): Matched oracle-relative errors are an existing diagnostic; equivalence, mean ordering and oracle accuracy need distinct contracts.
+
 [Reverse Pinsker bounds](papers/2019-binette-reverse-pinsker.md): Existing endpoint optimization for convex likelihood-ratio payoffs; source-observation and native-service costs remain separate.
 
 [Hilbert probability geometry](papers/2023-cohen-fausti-hilbert-probability.md): Established sharp multiplicative-spread/variation relation; preserve variation normalization and support assumptions.
