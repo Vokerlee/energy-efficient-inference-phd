@@ -222,3 +222,5 @@ Comparison count alone does not determine vector throughput or holding storage.
 
 Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan-dynamic-quantization.md) — Early range prediction and moving-average updates already target wide-buffer traffic; completed-current-group exactness is a different obligation.
 - [`carli2010quantizedgossip`](../papers/2010-carli-quantized-gossip.md): Existing comparisons of probabilistic rounding, deterministic quantization and compensation in state averaging; preserve update location and input/graph assumptions.
+
+- [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Explicit fixed-grid contraction and hitting-time theory precedes scalar stochastic smoothers; live-input and resource-score claims need a separate valid construction.
