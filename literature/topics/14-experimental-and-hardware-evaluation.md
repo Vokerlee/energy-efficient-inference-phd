@@ -1058,3 +1058,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`diffenderfer2019zfperror`](../papers/2019-diffenderfer-zfp-error-analysis.md): Separate source conversion, transform and truncation errors before claiming fixed-accuracy codec guarantees; finite arithmetic and composition already have an explicit apparatus.
 
 - [`qu2021arel`](../papers/2021-qu-arel-mutable-arrays.md): Mutable arrays and unequal executions already have a cost apparatus.
+
+- [`albert2021abstractcost`](../papers/2021-albert-certified-abstract-cost.md): Cost certification does not supply a physical resource model.

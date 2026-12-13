@@ -933,3 +933,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
 
 - [`qu2021arel`](../papers/2021-qu-arel-mutable-arrays.md): Existing stateful relative-cost reasoning; numerical relations need separate contracts.
+
+- [`albert2021abstractcost`](../papers/2021-albert-certified-abstract-cost.md): Cost placeholders already carry read/write and dependency contracts.
