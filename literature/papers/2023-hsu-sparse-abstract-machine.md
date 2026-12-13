@@ -1,15 +1,15 @@
 # The Sparse Abstract Machine
 
 - Citation key: `hsu2023sam`.
-- Authors: Olivia Hsu; Maxwell Strange; Ritvik Sharma; Jaeyeon Won; Kunle Olukotun; Joel Emer; Mark Horowitz; Fredrik Kjolstad.
-- Version/publication: ASPLOS2023, volume3,710–726; DOI10.1145/3582016.3582051; arXiv2208.14610v2,24March2023.
-- Source: [primary record](https://arxiv.org/abs/2208.14610v2).
-- Reviewed:13December2026. **Primary abstract and metadata only.** Full text, formal details, implementation and experiments not audited or reproduced.
+- Authors: Olivia Hsu and colleagues.
+- Publication: ASPLOS2023, volume3,710–726; DOI10.1145/3582016.3582051.
+- Sources: [primary v2](https://arxiv.org/html/2208.14610v2),24March2023.
+- Reviewed:13December2026. **Focused primary reading:** Sections3.2,3.6–3.7, evaluation setup and Section6.4 finite-constraint example. Other primitives/compiler derivations and implementation not audited or reproduced. Supersedes initial abstract-only triage.
 
-## Existing direction
+## Existing abstraction and comparison boundary
 
-SAM supplies a streaming dataflow abstraction for sparse tensor algebra, separates formats from algorithms and supports schedules and hardware optimisations. Its Custard compiler and binding to a streaming simulator make this an existing abstract-machine/compilation comparator, beyond a classification of papers.
+Coordinate, value and reference streams carry stop/done tokens. Reducers may retain explicit zeros or remove empty fibers; coordinate droppers can remove computed zero values and their coordinates. Value-dependent structure therefore already has a representation.
 
-## Research boundary
+The default cycle-approximate evaluation uses infinite queues and simplified memory. The separate finite-hardware example models buffering, bandwidth and fixed-memory tiling; SAM must not be dismissed as unable to express finite storage.
 
-A new apparatus cannot claim that sparse formats, schedules and spatial primitives lack a general representation. The abstract alone does not establish a native numerical-error contract, joint comparison guarantee or the absence of such mechanisms elsewhere in the paper. Primary sections on token semantics, ordering, buffers and simulation are a priority for deeper reading. No compiler, simulator or hardware was executed.
+These sections do not establish the specific native-arithmetic, shared-source comparison certificate sought here. Nor does that prove the wider apparatus cannot express it. Native operation order, uncertainty acquisition and a useful solver/certificate cost require additional construction. No new intermediate representation is justified merely by combining streams, sparsity and memory.
