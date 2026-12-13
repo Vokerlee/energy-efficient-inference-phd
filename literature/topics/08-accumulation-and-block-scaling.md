@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[LiteRT INT8 specification](../papers/2026-google-litert-int8-specification.md): Signed activation and symmetric weight code ranges differ; scale and offset contracts remain explicit.
+
 [Sinking Point](../papers/2019-zorn-sinking-point.md) tracks precision during
 arithmetic; its uncertainty ranges are not sound error enclosures.
 

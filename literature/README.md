@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[LiteRT INT8 codebooks](papers/2026-google-litert-int8-specification.md): Activation and symmetric weight ranges differ; codebook geometry and live scale selection need separate contracts.
+
 [Adjustable robust optimization](papers/2004-ben-tal-adjustable-robust.md): Decision timing and conditions for static/adjustable equivalence are established; overlapping quantizer tests need their own argument.
 
 [Finite-automaton synchronization](papers/2022-volkov-automata-synchronization.md): Identical observations need not recover retained controller modes; reset words and state synchronization are established theory, with paid replay/reset obligations in applications.
