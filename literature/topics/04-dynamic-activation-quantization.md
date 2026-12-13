@@ -1028,6 +1028,8 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`agarwal2013mergeable`](../papers/2013-agarwal-mergeable-summaries.md): Summary mergeability needs a declared numerical query and acquisition contract.
 ## Signed scale and finite codebook comparator
 
+[`sadi2024onlinefp8`](../papers/2024-sadi-online-fp8-bias.md): Separate hardware bias estimation from the semantics of a current-group safety query; the canonical review records timing and implementation scope.
+
 [`colbert2026signedsymmetric`](../papers/2026-colbert-signed-symmetric.md): Polarity exploits the full signed alphabet's extra endpoint. Narrow symmetric activation codebooks and midpoint-sensitive decoder equivalence require separate contracts.
 
 [`li2020scaleinvariantmrq`](../papers/2020-li-scale-invariant-mrq.md): Exact composition-compatible reconstruction and scale dependence are established multiresolution questions. Grid-distance inclusion alone does not establish independent RNE requantization.

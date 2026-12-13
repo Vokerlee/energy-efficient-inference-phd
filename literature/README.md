@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Online FP8 bias estimation](papers/2024-sadi-online-fp8-bias.md): Hardware observation and memory-controller conversion are prior; preserve the distinction between historical estimation and current-group certification.
+
 [Runtime inspector/executor](papers/1993-leung-runtime-inspector.md): Staged runtime analysis and paid inspection are established; activation metadata needs valid source/view and reuse contracts.
 
 [Quantitative history determinism](papers/2021-boker-history-determinism.md): Exact value computation and causal choice resolution have established distinct notions; retain buffer and commitment semantics.
