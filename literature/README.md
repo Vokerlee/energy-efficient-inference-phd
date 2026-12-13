@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Block floating-point interval ALU](papers/2011-hattangady-bfp-interval-alu.md): Existing hardware interval arithmetic, shared scale updates and normalization instructions; endpoint service and rounding are paid obligations.
+
 [Zonotopic quantization verification](papers/2026-debbas-zonotopic-quantization.md): Optimal convex relaxations and shared-input abstractions are existing comparators; resource extrema require separate contracts.
 
 [Robust scenario reduction](papers/2023-goerigk-scenario-reduction.md): Dominance and decision-independent reduction are established; realizing a dominating numerical source needs separate analysis.

@@ -458,3 +458,5 @@ Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-b
 - [`chowdhury2020tcumodel`](../papers/2020-chowdhury-tcu-model.md): Existing native-matrix abstract machine and conditional I/O reduction; pinned version does not model finite numerical precision.
 
 - [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
+
+- [`hattangady2011bfpinterval`](../papers/2011-hattangady-bfp-interval-alu.md): Existing interval ALU, normalization instructions and synchronized scale/rounding; scalar service is not matrix-array throughput.
