@@ -1006,3 +1006,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-matmul.md) — Row/column maximum bounds are an established alternative to an extra absolute-product GEMM. Grouped source summaries alone are not new; compare complete costs and finite-reference semantics.
 
 Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant-time-verification.md) — A shared-observable relation is an existing verification abstraction. Native numerical coupling, paid acquisition and architecture-comparison costs still need explicit construction.
+
+Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pappas-approximation-metrics.md) — Fidelity is relative to observed behavior in an established system-approximation framework. Comparing only present tensors omits mode/history scores when those are the actual scientific claim.

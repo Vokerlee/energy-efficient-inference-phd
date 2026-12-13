@@ -897,3 +897,5 @@ Additional comparator: [pion2006lazyexact](../papers/2006-pion-fabri-lazy-exact.
 Additional comparator: [dijkstra1975guarded](../papers/1975-dijkstra-guarded-commands.md) — Backward predicate obligations already have a general calculus; native GEMM acquisition and retained-source costs require a separate construction.
 
 Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant-time-verification.md) — Relevant observations can agree while internal values differ; product-program verification and controlled divergent histories are prior. Its branch-observation requirement is stronger than equality of one total score.
+
+Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pappas-approximation-metrics.md) — Approximate observable relations already apply across discrete and continuous transition systems. Tensor/control contracts instantiate this apparatus; useful finite native certificates still require a construction.
