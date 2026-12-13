@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[P-Cast Precision in FP8 Attention: Sink-Induced Collapse and the Optimality of S=2^8](papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
+
 [Stochastic Discrete Scale Invariance](papers/2002-borgnat-discrete-scale-invariance.md): Discrete versus continuous scale invariance is an existing mathematical distinction.
 
 [Gaussian Differential Privacy](papers/2022-dong-gaussian-differential-privacy.md): Functional descriptors and tight adaptive composition already have an established apparatus.
