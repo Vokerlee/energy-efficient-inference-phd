@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Reverse Pinsker bounds](papers/2019-binette-reverse-pinsker.md): Existing endpoint optimization for convex likelihood-ratio payoffs; source-observation and native-service costs remain separate.
+
 [Hilbert probability geometry](papers/2023-cohen-fausti-hilbert-probability.md): Established sharp multiplicative-spread/variation relation; preserve variation normalization and support assumptions.
 
 [Finite-horizon observability](papers/2026-he-finite-horizon-observability.md): Existing future-context metric, budgeted composition and retained-bit analysis; keep native arithmetic and physical service separate.
