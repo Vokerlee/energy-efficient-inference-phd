@@ -28,3 +28,13 @@ machine-checked correctness of a deployed kernel. Neither documentation nor
 the focused source reading supplies measured energy or operational certificate
 tightness. Use the contracts as a strong mathematical comparator rather than
 claiming a new contribution merely from adding a rounding bound.
+
+## Focused stored-weight source revisit,13December2026
+
+At the same pinned source, `onlineAverage_stored_error` distinguishes numerator
+weight rounding from normalizer rounding and encloses the output near `beta*z`,
+with `z` in the input-value interval and a bounded mass ratio. The declaration
+`onlineAverage_roundTo_error` sums the stored weights and bounds distance to
+that interval. Finiteness, positive-denominator allowance, range and arithmetic
+premises are explicit. Source declarations and selected proof text were inspected;
+no Lean build, dependency audit or target-kernel correspondence was performed.
