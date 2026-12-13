@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[SnipSnap: A Joint Compression Format and Dataflow Co-Optimization Framework for Efficient Sparse LLM Accelerator Design](papers/2026-wu-snipsnap.md): Joint compression-format/dataflow search and an adaptive compression engine; primary abstract-only triage.
+
 [The Sparse Abstract Machine](papers/2023-hsu-sparse-abstract-machine.md): Existing sparse streaming primitives, format/schedule separation, compilation and simulator binding; abstract-only triage.
 
 [Ising complexity boundaries](papers/1982-barahona-ising-complexity.md): Limited primary reading records why dimension and unary fields must be checked before transferring hardness to im2col comparisons.
