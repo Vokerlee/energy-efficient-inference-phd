@@ -1254,3 +1254,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`marandi2018equivalence`](papers/2018-marandi-static-adjustable-equivalence.md): Static/adjustable equivalence has explicit uncertainty premises.
 
 - [`morse2018wcec`](papers/2018-morse-worst-case-energy-complexity.md): General data-dependent worst-case cost hardness is established.
+
+- [`garey1976simplemaxcut`](papers/1976-garey-simple-max-cut.md): Unweighted Max-Cut hardness is a prior premise, not a finite-test result.
