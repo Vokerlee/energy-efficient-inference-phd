@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference](papers/2026-dong-hifa4.md): Matched quantized numerator and denominator are established; projected latency is distinguished from measurement.
+
 [Fused-Softmax for efficient quantized attention](papers/2026-wu-fused-softmax.md): Speculative normalization, rollback and matrix-side softmax are existing mechanisms.
 
 [BAPS](papers/2026-ye-baps.md): Existing runtime precision restart, integer-max renormalization and early narrow score transfer; source ranges, HiF8 semantics and interfaces matter.
