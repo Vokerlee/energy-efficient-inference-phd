@@ -19,3 +19,14 @@ Requires testing scale encoding rather than assuming finer groups always improve
 ## Limits and transfer conditions
 
 The phenomenon depends on specific formats and distributions. It is not a universal failure of fine-grained quantization or measured energy evidence.
+
+## Primary refresh: pointwise versus distributional claims
+
+On 13 December 2026, Sections 2.1 and 3.1 were reread in the primary v1 PDF.
+The scale formula leaves the scale quantizer and normalization constant explicit.
+The text describes smaller-block improvement as typical rather than strict.
+Its scale-range anomaly must not be conflated with a universal pointwise
+restriction theorem. Our sufficient argument for range-covering, unclipped,
+nested binary grids has stronger premises; it does not apply to arbitrary
+floating scale encodings or calibrated clipping rules. No additional source
+proof or numerical experiment was reproduced during this refresh.
