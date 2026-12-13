@@ -1260,3 +1260,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`bagnara2022floatconstraints`](papers/2022-bagnara-floating-constraint-propagation.md): Solution-preserving filtering differs from dominance for one worst-score query.
 
 - [`fallin2024quantizerguarantee`](papers/2024-fallin-guaranteed-lossy-quantizers.md): Direct reconstruction checks and lossless escape are an existing runtime baseline.
+
+- [`bagnara2016ulpfiltering`](papers/2016-bagnara-maximum-ulp-filtering.md): Native extremal-witness selection and representation-aware filtering are established.
