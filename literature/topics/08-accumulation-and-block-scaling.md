@@ -606,3 +606,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`dumas2011kronecker`](../papers/2011-dumas-kronecker-packing.md): Exact floating-point packing has established size constraints; source-code acquisition must prove coefficient range, partial-sum exactness and decoding cost separately.
 
 - [`llnl2026zfperrorcontracts`](../papers/2026-llnl-zfp-error-contracts.md): Representation and transform error require distinct contracts.
+
+- [`hattangady2011bfpinterval`](../papers/2011-hattangady-bfp-interval-alu.md): Existing common-exponent interval arithmetic and conditional overflow scaling; distinguish enclosure correctness from exact encoding-error queries.
