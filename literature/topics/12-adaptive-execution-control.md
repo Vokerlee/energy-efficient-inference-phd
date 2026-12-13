@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Nonnegative versus binary rank](../papers/2016-watson-nonnegative-binary-rank.md): Low total rank and few added features are different hypotheses; preserving update sparsity needs its own argument.
+
 [Semigroup storage](../papers/2000-erickson-semigroup-storage.md): Generator-count query cost is established; distinguish integral partitions from idempotent covers and native arithmetic schedules.
 
 [EPOC](../papers/2026-moustafa-epoc.md): Speculation, decision-margin verification and earliest-mismatch repair already exist for evolving numerical state; retain the finite-arithmetic and repair-cost assumptions.

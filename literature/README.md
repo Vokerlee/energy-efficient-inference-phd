@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Nonnegative versus binary rank](papers/2016-watson-nonnegative-binary-rank.md): Factor-count equivalence does not automatically preserve per-source encoding work or an anchored dictionary.
+
 [Semigroup storage](papers/2000-erickson-semigroup-storage.md): Prepared generators and query support are established models; arbitrary-weight, coefficient and associativity assumptions govern transfer.
 
 [High-Rate Quantized Matrix Multiplication II](papers/2026-ordentlich-high-rate-matmul-ii.md): Covariance-aware encoding and lean decoding already have a theoretical treatment; storage rate and native execution cost differ.
