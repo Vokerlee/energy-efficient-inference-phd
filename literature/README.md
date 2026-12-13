@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Graph-representable binary energies](papers/2004-kolmogorov-graph-representability.md): Regularity, unary costs and label switching are established tools for analysing signed execution-score comparisons.
+
 [Scale-invariant multiresolution quantization](papers/2020-li-scale-invariant-mrq.md): Exact coarse-after-fine reconstruction is established theory and is stronger than monotone distance to nested grids.
 
 [Signed symmetric quantization](papers/2026-colbert-signed-symmetric.md): Full signed codebooks, grid polarity and midpoint exclusions distinguish equal reconstruction sets from equal decoded data.
