@@ -571,3 +571,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`chen2022convolutionbounds`](../papers/2022-chen-convolution-communication-bounds.md): Mixed-width convolution communication bounds and shared-input/separate-accumulator mapping already exist.
 
 - [`dinh2023mappers`](../papers/2023-dinh-tensor-mappers-lower-bounds.md): Existing tensor communication/mapping program, with an explicit precision-dependent restriction on partial-sum storage.
+
+- [`chowdhury2020tcumodel`](../papers/2020-chowdhury-tcu-model.md): Existing native-matrix abstract machine and conditional I/O reduction; pinned version does not model finite numerical precision.

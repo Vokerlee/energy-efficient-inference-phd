@@ -332,3 +332,5 @@ than a live neural inference algorithm or evidence of target-array benefit.
 Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-matmul.md) — Verified interval matrix multiplication already trades enclosure width against matrix products and discusses inexpensive max-based error estimates; native-code joins need explicit arithmetic and observation contracts.
 
 - [`ballard2011minimizing`](../papers/2011-ballard-minimizing-communication.md): Classical projection/segment bounds; distinguish resident tile capacity from complete communication.
+
+- [`chowdhury2020tcumodel`](../papers/2020-chowdhury-tcu-model.md): Existing native-matrix abstract machine and conditional I/O reduction; pinned version does not model finite numerical precision.
