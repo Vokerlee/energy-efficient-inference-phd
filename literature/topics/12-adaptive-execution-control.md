@@ -961,3 +961,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`ye2026baps`](../papers/2026-ye-baps.md): Runtime range-triggered high-precision score recovery is established; distinguish configured restart thresholds, actual low-precision shifted scores and the required matrix-result interface.
 
 - [`wu2026fusedsoftmax`](../papers/2026-wu-fused-softmax.md): Speculative normalization, rollback and matrix-side softmax are existing mechanisms.
+
+- [`kulynych2026ipb`](../papers/2026-kulynych-integral-probability-boundaries.md): Conditional expectation frontiers already sharpen scalar discrepancy bounds.
