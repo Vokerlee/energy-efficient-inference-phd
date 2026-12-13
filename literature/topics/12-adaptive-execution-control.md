@@ -931,3 +931,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`egiazarian2026gridgames`](../papers/2026-egiazarian-grid-games.md): Existing per-group adaptive grids and distributional theory; pointwise regrouping and resource-value guarantees need separate contracts.
 
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
+
+- [`qu2021arel`](../papers/2021-qu-arel-mutable-arrays.md): Existing stateful relative-cost reasoning; numerical relations need separate contracts.

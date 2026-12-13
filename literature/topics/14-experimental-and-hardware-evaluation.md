@@ -1056,3 +1056,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`teuber2025finitecontrol`](../papers/2025-teuber-good-demons-bad-angels.md): Separate robust action availability, actual controller safety and implementation costs.
 
 - [`diffenderfer2019zfperror`](../papers/2019-diffenderfer-zfp-error-analysis.md): Separate source conversion, transform and truncation errors before claiming fixed-accuracy codec guarantees; finite arithmetic and composition already have an explicit apparatus.
+
+- [`qu2021arel`](../papers/2021-qu-arel-mutable-arrays.md): Mutable arrays and unequal executions already have a cost apparatus.
