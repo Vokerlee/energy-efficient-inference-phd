@@ -1062,3 +1062,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`albert2021abstractcost`](../papers/2021-albert-certified-abstract-cost.md): Cost certification does not supply a physical resource model.
 
 - [`marandi2018equivalence`](../papers/2018-marandi-static-adjustable-equivalence.md): Static/adjustable equivalence has explicit uncertainty premises.
+
+- [`morse2018wcec`](../papers/2018-morse-worst-case-energy-complexity.md): General data-dependent worst-case cost hardness is established.
