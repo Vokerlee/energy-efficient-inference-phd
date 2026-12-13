@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+[Finite-horizon observability](../papers/2026-he-finite-horizon-observability.md): Physical continuation budgets and positive mass retention already have a mathematical apparatus; distinguish retained state from query/update service.
+
 Additional comparator: [SmoothQuant shared-input source](../papers/2024-smoothquant-shared-input-source.md) — QKV, gate/up and parallel attention/FFN call sites already share preparation across receiving operators.
 
 Additional comparator: [Model Optimizer source](../papers/2026-nvidia-shared-input-quantization-source.md) — Shared-input discovery, diffusion QKV grouping and prescale preparation are existing fusion mechanisms.

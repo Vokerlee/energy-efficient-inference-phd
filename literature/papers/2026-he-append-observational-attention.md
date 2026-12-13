@@ -20,3 +20,5 @@ bounds are not finite-bit KV-storage or accelerator-energy lower bounds.
 Adding normalization mass, state merging or future-observation preservation is
 therefore insufficient novelty by itself. Adaptive controller decisions,
 native arithmetic correspondence and paid observations need separate analysis.
+
+The [finite-horizon companion](2026-he-finite-horizon-observability.md) adds physical continuation budgets, retained-bit bounds and predictable adaptive-stream conditions; these should also be checked before claiming a new future-observation apparatus.

@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Finite-horizon observability](papers/2026-he-finite-horizon-observability.md): Existing future-context metric, budgeted composition and retained-bit analysis; keep native arithmetic and physical service separate.
+
 [Certified Top-k attention](papers/2025-tzachristas-certified-topk-attention.md): Existing mass and value-geometry certificates; distinguish per-key score bounds from aggregate cell mass and account for index acquisition.
 
 [SATIN](papers/2026-lu-satin.md): Existing runtime coupling of precision, sparsity, fetching and ISA; distinguish calibrated first-order propagation from an all-input task certificate.
