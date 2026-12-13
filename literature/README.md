@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[PiSO scale optimization](papers/2026-amboage-piso-scales.md): Existing code-transition sweeps and incremental calibrated objectives; distinct from an online source/receiver certificate.
+
 [Clustered attention](papers/2020-vyas-clustered-attention.md): Query reuse and a similarity-based error bound already exist; native decision and paid-observation guarantees are separate.
 
 [SparQ Attention](papers/2024-ribar-sparq-attention.md): Existing missing-mass mean reallocation with a paid scan/gather/mean path; distinct from the SPARQ activation quantizer.
