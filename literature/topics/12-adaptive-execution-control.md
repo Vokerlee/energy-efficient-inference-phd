@@ -901,3 +901,5 @@ Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant
 Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pappas-approximation-metrics.md) — Approximate observable relations already apply across discrete and continuous transition systems. Tensor/control contracts instantiate this apparatus; useful finite native certificates still require a construction.
 
 - [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
+
+- [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
