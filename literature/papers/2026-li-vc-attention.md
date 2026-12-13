@@ -22,3 +22,13 @@ This establishes strong online, training-free video-attention mechanisms.
 Reported GPU gains are not target-chip energy. Its value-error attribution
 depends on the tested format and baselines; it does not prove values dominate
 every quantized attention implementation or certify arbitrary feedback control.
+
+## Focused stored-mass revisit,13December2026
+
+Section3.2 Equation6 uses the sum of quantized weights for both mean restoration
+and denominator updates, with the same online rescaling. AppendixC PropositionC.1
+conditions its diameter/variation bound on consistent normalization and positive
+relative weight bounds. The constant-value test in that appendix diagnoses
+row-scale mismatch. Thus mean restoration, denominator matching and their
+output geometry are explicit prior; native accumulation error and paid live
+certificate acquisition remain separate obligations.
