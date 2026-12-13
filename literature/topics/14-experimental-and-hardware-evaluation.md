@@ -1010,3 +1010,5 @@ Additional comparator: [almeida2016constanttime](../papers/2016-almeida-constant
 Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pappas-approximation-metrics.md) — Fidelity is relative to observed behavior in an established system-approximation framework. Comparing only present tensors omits mode/history scores when those are the actual scientific claim.
 
 - [`ballard2011minimizing`](../papers/2011-ballard-minimizing-communication.md): Classical projection/segment bounds; distinguish resident tile capacity from complete communication.
+
+- [`papp2025partialpebble`](../papers/2025-papp-partial-computations-pebble.md): Partial reductions already change the I/O model; edge partitions replace unsupported vertex-partition reasoning.
