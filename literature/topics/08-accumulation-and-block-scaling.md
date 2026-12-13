@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[A Practical Strategy of an Efficient and Sparse FWL Implementation of LTI Filters](../papers/2009-feng-sparse-finite-word-realization.md): Existing implicit implementation form already joins intermediate variables, finite-word effects, sparsity and scaling; new tensor conclusions require more than renamed notation.
+
 [Numerical reproducibility for the parallel reduction on multi- and many-core architectures](../papers/2015-collange-parallel-reproducible-reduction.md): Expansion filtering and carry-save superaccumulation already provide adaptive exact retention; bandwidth-bound results do not imply free compute-bound work.
 
 [Algorithms for Efficient Reproducible Floating Point Summation](../papers/2020-ahrens-reproducible-summation.md): Existing tunable binned state, independent conversion error and irreversible collector drops; reproducible is not universally exact.
