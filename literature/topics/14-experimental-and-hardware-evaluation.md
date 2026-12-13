@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[High-rate MatMul II](../papers/2026-ordentlich-high-rate-matmul-ii.md): Expected distortion and compressed-weight bandwidth concern a specified dequantize-then-compute setting; retain encoder/decoder information and execution assumptions.
+
 [Dual-Delta Testing](../papers/2026-xie-dual-delta-testing.md): Separate paired numerical diagnostics from proved equivalence and preservation of adaptive policy comparisons.
 
 [Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md): Distinguish an optimal convex relaxation from preservation of a resource decision.
