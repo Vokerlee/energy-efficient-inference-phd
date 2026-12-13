@@ -610,3 +610,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`hattangady2011bfpinterval`](../papers/2011-hattangady-bfp-interval-alu.md): Existing common-exponent interval arithmetic and conditional overflow scaling; distinguish enclosure correctness from exact encoding-error queries.
 
 - [`diffenderfer2019zfperror`](../papers/2019-diffenderfer-zfp-error-analysis.md): Existing bit-level shared-exponent conversion and compositional codec bounds; rounding and transform premises remain explicit.
+
+- [`stevens2021softermax`](../papers/2021-stevens-softermax.md): Integer ceiling maxima and shift-based dyadic renormalization already exist; intermediate widths and final division remain part of the numerical contract.
