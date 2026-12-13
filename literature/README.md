@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Scale-invariant multiresolution quantization](papers/2020-li-scale-invariant-mrq.md): Exact coarse-after-fine reconstruction is established theory and is stronger than monotone distance to nested grids.
+
 [Signed symmetric quantization](papers/2026-colbert-signed-symmetric.md): Full signed codebooks, grid polarity and midpoint exclusions distinguish equal reconstruction sets from equal decoded data.
 
 [ZFP bit-level error analysis](papers/2019-diffenderfer-zfp-error-analysis.md): Existing operator-based composition of representation, transform and truncation errors; scalar quantizer bounds do not cover a full codec automatically.
