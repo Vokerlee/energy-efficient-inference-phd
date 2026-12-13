@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Adjustable robust optimization](../papers/2004-ben-tal-adjustable-robust.md): Independent source coordinates do not imply independent overlapping packet constraints.
+
 [FPChecker rounding-error documentation](../papers/2026-llnl-fpchecker-rounding-docs.md)
 describes paid FP64 recomputation for instrumented FP32 operations.
 
