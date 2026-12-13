@@ -62,3 +62,18 @@ establishes a pre-GEMM state/range equivalence selector. This bounded inspection
 does not prove absence across the artifact, its history or other work. Exact
 filtering and conditional arithmetic choices are already prior art; any proposed
 shortcut still needs a specific reference contract and paid-cost comparison.
+
+## Carrier and observation refresh — 2026-12-13
+
+Revisited the same pinned `fdpa.py`, especially `truncated_fused_sum`, `t_fdpa`
+and the chunk loop. Terms and carried accumulator are aligned to the maximum
+raw exponent, truncated toward zero on a common grid, summed through a binary64
+carrier and then retired. The chunk's returned value becomes the next carry;
+flattening several chunks changes that arithmetic contract.
+
+The inspected entry points return complete values, without a separate cheap
+reference-bit query. Narrowing a carrier would need a proof covering aligned
+products, signed truncation, accumulation range and retirement; output dtype
+alone supplies none of these. No alternative carrier implementation, GPU speedup
+or hardware equivalence was tested. This is a focused source refresh, not an
+absence claim about every file or later repository version.
