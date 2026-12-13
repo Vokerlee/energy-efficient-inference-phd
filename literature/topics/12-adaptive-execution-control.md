@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Balanced matrices](../papers/2006-conforti-balanced-matrices.md): Known integrality conditions can simplify fixed binary encoders; they do not establish native arithmetic or service-cost dominance.
+
 [Biclique and fractional ranks](../papers/2025-ghosal-biclique-fractional-ranks.md): Cover, exact partition and fractional rectangle-weight objectives are established and distinct from live source-update cost.
 
 [Nonnegative versus binary rank](../papers/2016-watson-nonnegative-binary-rank.md): Low total rank and few added features are different hypotheses; preserving update sparsity needs its own argument.
