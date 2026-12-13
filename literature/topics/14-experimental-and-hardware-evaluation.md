@@ -1067,3 +1067,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`garey1976simplemaxcut`](../papers/1976-garey-simple-max-cut.md): Unweighted Max-Cut hardness is a prior premise, not a finite-test result.
 - [`kolmogorov2004graphcuts`](../papers/2004-kolmogorov-graph-representability.md): Signed comparison scores need their own energy structure; pairwise regularity and label-switching methods are established baselines.
+
+- [`barahona1982ising`](../papers/1982-barahona-ising-complexity.md): Dimension/field complexity boundaries are prior. Abstract/opening inspected only; full lattice reductions remain unaudited.

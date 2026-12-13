@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Ising complexity boundaries](papers/1982-barahona-ising-complexity.md): Limited primary reading records why dimension and unary fields must be checked before transferring hardness to im2col comparisons.
+
 [Graph-representable binary energies](papers/2004-kolmogorov-graph-representability.md): Regularity, unary costs and label switching are established tools for analysing signed execution-score comparisons.
 
 [Scale-invariant multiresolution quantization](papers/2020-li-scale-invariant-mrq.md): Exact coarse-after-fine reconstruction is established theory and is stronger than monotone distance to nested grids.
