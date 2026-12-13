@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[High-Rate Quantized Matrix Multiplication II](papers/2026-ordentlich-high-rate-matmul-ii.md): Covariance-aware encoding and lean decoding already have a theoretical treatment; storage rate and native execution cost differ.
+
 [EPOC](papers/2026-moustafa-epoc.md): Existing speculative GEMM, margin verification and repair; replay identity and reconstructed-arithmetic labels have different guarantees.
 
 [Dual-Delta Testing](papers/2026-xie-dual-delta-testing.md): Matched oracle-relative errors are an existing diagnostic; equivalence, mean ordering and oracle accuracy need distinct contracts.
