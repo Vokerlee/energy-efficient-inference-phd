@@ -224,3 +224,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`carli2010quantizedgossip`](../papers/2010-carli-quantized-gossip.md): Existing comparisons of probabilistic rounding, deterministic quantization and compensation in state averaging; preserve update location and input/graph assumptions.
 
 - [`kim2026fixedgriddescent`](../papers/2026-kim-fixed-grid-stochastic-descent.md): Explicit fixed-grid contraction and hitting-time theory precedes scalar stochastic smoothers; live-input and resource-score claims need a separate valid construction.
+
+- [`yao2022rapq`](../papers/2022-yao-rapq.md): Distinguish calibrated binary-scale optimization from runtime range control and clipping-free scale assumptions.
