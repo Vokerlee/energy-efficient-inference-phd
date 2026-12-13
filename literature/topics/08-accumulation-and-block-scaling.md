@@ -590,3 +590,5 @@ Additional comparator: [chakraborty2006blocklms](../papers/2006-chakraborty-bloc
 Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hyperblock.md) — The primary author abstract proposes grouping exponents to reuse quantized tensors; full-text rounding and update contracts remain unchecked.
 
 Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estimation-sum-dot.md) — Gradual-underflow product error and summation-order premises are established numerical foundations; a finite-reference matrix observer must preserve those assumptions and charge its own computation.
+
+- [`blelloch1993prefix`](../papers/1993-blelloch-prefix-sums.md): Associative scan and recurrence lifting are established; native rounding, summary closure and operator costs need explicit proofs.
