@@ -596,3 +596,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`mikaitis2026stagnation`](../papers/2026-mikaitis-stagnation-detection.md): Existing dynamic absorption/stagnation diagnostics; distinguish one-trajectory counters from context-independent continuation summaries.
 
 - [`benbasat2018approximatequery`](../papers/2018-ben-basat-approximate-query-processing.md): Existing approximate-rank state bounds; a native continuation reduction must preserve query and error conventions.
+
+- [`papadantonakis2009saturated`](../papers/2009-papadantonakis-saturated-accumulation.md): Existing compact saturated-accumulator transition and parallel composition; non-associativity alone is not a storage or sequential-work obstruction.
