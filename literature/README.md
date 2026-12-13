@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Shift-Accumulate Attention: Multiplier-Free Query–Key Products for Transformer Decoding](papers/2026-ahmed-shift-accumulate-attention.md): Shift arithmetic, native instruction support and projected packed throughput are distinct.
+
 [P-Cast Precision in FP8 Attention: Sink-Induced Collapse and the Optimality of S=2^8](papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
 
 [Stochastic Discrete Scale Invariance](papers/2002-borgnat-discrete-scale-invariance.md): Discrete versus continuous scale invariance is an existing mathematical distinction.
