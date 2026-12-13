@@ -1038,3 +1038,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`alsmeyer2023nullhomology`](../papers/2023-alsmeyer-null-homology.md): Tightness of cumulative discrepancies is distinct from a uniform finite-resource bound; state equality is a sufficient modeling contract, not the only one.
 
 - [`mit2015intervals`](../papers/2015-mit-interval-scheduling.md): Include a known optimal full-lookahead planner before treating a greedy grouping counterexample as a fundamental resource limitation.
+
+- [`leboudec2001netcal`](../papers/2001-leboudec-network-calculus.md): Separate logical progress, complete-packet counters and timing guarantees under the actual FIFO and packetization premises.
