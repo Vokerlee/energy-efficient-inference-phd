@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Gaussian Differential Privacy](papers/2022-dong-gaussian-differential-privacy.md): Functional descriptors and tight adaptive composition already have an established apparatus.
+
 [Integral Probability Boundaries](papers/2026-kulynych-integral-probability-boundaries.md): Conditional expectation frontiers already sharpen scalar discrepancy bounds.
 
 [NVFP4-MLA: Unified FP4 KV-Cache Storage and Attention Computation for Multi-Head Latent Attention](papers/2026-ni-nvfp4-mla.md): Shared two-dimensional blocks and factored score scales avoid existing requantization boundaries.

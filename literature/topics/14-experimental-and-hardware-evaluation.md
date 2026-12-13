@@ -1075,3 +1075,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [zhang2026certunda](../papers/2026-zhang-certunda.md): Focused Section4.2/5.4 revisit separates certificate looseness, quotient enclosure and the actual represented weights seen by an observer column.
 
 - [`bartels2023filters`](../papers/2023-bartels-floating-filters.md): Compiled static/semi-static floating-point filters are an existing apparatus; a native tensor certificate still needs its source, receiver, metadata and fallback contracts.
+
+- [`dong2022gdp`](../papers/2022-dong-gaussian-differential-privacy.md): Functional descriptors and tight adaptive composition already have an established apparatus.
