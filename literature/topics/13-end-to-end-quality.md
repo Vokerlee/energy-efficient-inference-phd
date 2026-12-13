@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Hilbert probability geometry](../papers/2023-cohen-fausti-hilbert-probability.md): Sharp normalized ratio-to-variation bounds are prior; support changes, signed receivers and native rounding require separate contracts.
+
 [Zonotopic quantization analysis](../papers/2026-debbas-zonotopic-quantization.md) supplies a recent correlation-sensitive verification comparator.
 
 [Sinking Point](../papers/2019-zorn-sinking-point.md) distinguishes dynamic
