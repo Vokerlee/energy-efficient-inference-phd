@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[boyd2004convexcones](papers/2004-boyd-convex-dual-cones.md): Conic duality already expresses universal linear tests; an error-cone name alone adds no novelty.
+
 [hubner2013levelset](papers/2013-hubner-level-set-rounding.md): Existing geometric rounding framework; indexed primary excerpts only, without a complete theorem audit.
 
 [Quantized verification complexity](papers/2026-alsmann-quantised-verification-complexity.md): Separate arithmetic, specification language and the role of precision; “dynamic” in the decision instance is distinct from an online controller.

@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[boyd2004convexcones](../papers/2004-boyd-convex-dual-cones.md): Conic duality already expresses universal linear tests; an error-cone name alone adds no novelty.
+
 [hubner2013levelset](../papers/2013-hubner-level-set-rounding.md): Existing geometric rounding framework; indexed primary excerpts only, without a complete theorem audit.
 
 [Quantized verification complexity](../papers/2026-alsmann-quantised-verification-complexity.md): Universal verification and current-input admission have different quantifiers; fixed versus supplied arithmetic must be explicit. Focused problem-definition reading only.
