@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Metric-driven mixed precision](../papers/2024-rasquinha-metric-mixed-precision.md): Format guidance, dynamic scales and tensor statistics are prior; exact runtime source predicates and their physical acquisition require separate evidence.
+
 [Scalable-codebook parameter calculation](../papers/2026-idelbayev-compression-parameters.md)
 explicitly gives fixed-assignment least-squares scale fitting for neural data.
 

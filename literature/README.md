@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Metric-driven mixed precision](papers/2024-rasquinha-metric-mixed-precision.md): Statistics-guided format choice is established; distinguish source, operand-product and actual-output error references.
+
 [Narrow-range arithmetic](papers/2025-mary-mikaitis-narrow-range.md): Scaling and underflow-aware product analysis are established; exact live admission and compact observation require separate results.
 
 [Semiring constraints](papers/1997-bistarelli-semiring-constraints.md): A general feasibility/optimization framework is established; abstract-only triage does not verify its algebraic premises for adaptive tensor comparisons.
