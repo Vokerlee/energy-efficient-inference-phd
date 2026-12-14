@@ -1534,3 +1534,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`fan2016outputobservability`](papers/2016-fan-output-observability.md): Existing output-prediction observability and finite-input observers; retain internal-rounding and reference-output acquisition premises.
 
 - [`alur2013costregister`](papers/2013-alur-cost-register-automata.md): Finite control with infinite-domain cost registers is prior; register count is not bit complexity or a finite ranking recognizer.
+
+- [`boichut2009positivity`](papers/2009-boichut-integer-weighted-positivity.md): Positivity-directed abstraction and pruning are prior; distinguish max-over-runs semantics from a deterministic paired signed sum.
