@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[`khanna2001uncertainty`](../papers/2001-khanna-functions-uncertainty.md): Adaptive observation costs, bounded answers and compositions are established; numerical observer construction and execution service require separate analysis.
+
 [`ashlagi2019windowed`](../papers/2019-ashlagi-windowed-matching.md): Known deadline/lookahead matching provides a control baseline; retain actual source order and distinguish saved-value guarantees from total-cost guarantees.
 
 [Runtime inspector/executor](../papers/1993-leung-runtime-inspector.md): A runtime planning phase is existing prior; small metadata and unchanged shapes do not alone justify cheap current-activation decisions.
