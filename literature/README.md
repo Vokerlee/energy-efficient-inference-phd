@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Semantic validation cost](papers/2011-szabo-validation-cost.md): Existing comparison of validation abstractions and reference-comparison costs; finite-arithmetic soundness and physical resource claims remain separate.
+
 [Symbolic contraction complexity](papers/2017-catsigeras-piecewise-contraction-complexity.md): Existing itinerary-complexity theory; autonomous separated maps differ from rounded weighted cost profiles.
 
 [Finite-word recursive filters](papers/1989-werter-recursive-filter-stability.md): Persistent states and forced-response behavior are classical; transfer requires the actual quantizer and rounding convention.
