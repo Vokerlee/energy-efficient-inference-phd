@@ -642,3 +642,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`hwang2025floatingexpressivity`](../papers/2025-hwang-floating-point-expressivity.md): Sequential rounding already amplifies and distinguishes inputs; operation and query restrictions govern transfer.
 
 - [`park2026executionexpressivity`](../papers/2026-park-floating-point-execution-expressivity.md): Reduction order is explicit in the existing representability apparatus; a fixed-model error guarantee is a different claim.
+
+- [`hwang2025floatinterval`](../papers/2025-hwang-floating-point-interval-completeness.md): Floating-point affine primitives already have interval-completeness theory; distinguish existence from restricted native cost.
