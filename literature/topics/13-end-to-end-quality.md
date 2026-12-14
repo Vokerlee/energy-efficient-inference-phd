@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Precision Contract whitepaper](../papers/2026-sorenson-precision-contract-whitepaper.md): A proposed contract-relative encoding objective; distinguish elementary tolerance monotonicity from heuristic precision ordering.
+
 [Ellipsoid Bounds for Convex Quadratic Integer Programming](../papers/2015-buchheim-ellipsoid-rounding.md): Existing rounding/optimization geometry; publisher-abstract scope only.
 
 [When is rounding allowed in integer nonlinear optimization?](../papers/2014-hubner-rounding-property.md): Existing rounding/optimization geometry; publisher-abstract scope only.
