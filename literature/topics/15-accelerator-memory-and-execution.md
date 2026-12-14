@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[FlatPack](../papers/2022-eldstal-ahrens-flatpack.md): Metadata residency, split blocks and compressed-size changes can increase traffic; no SRAM access unit or energy is transferred from its main-memory system.
+
 [Block128 dispatch RFC](../papers/2026-wang-block128-dispatch-rfc.md): Late destination scales, explicit wire/GEMM layouts and fused receiver conversion are prior; contributor-reported validation is not a reproduced release result.
 
 [`torreshuitzil2013extrema`](../papers/2013-torres-huitzil-extrema-hardware.md): Regular window-statistic pipelines are prior; memory timing and retained intermediates must be priced for a feeder application.
