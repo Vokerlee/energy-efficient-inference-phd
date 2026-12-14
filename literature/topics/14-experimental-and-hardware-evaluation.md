@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Bipartite maximum matching](../papers/1973-hopcroft-karp-matching.md): Treat structural certificate preparation separately from source-statistic acquisition and modeled device work.
+
 [Local histogram algebra](../papers/2022-sporring-local-histogram-algebra.md): Test numerical cost claims against one consistent underlying source, rather than a Cartesian product of overlapping marginal statistics.
 
 [Hysteresis operators](../papers/2022-brokate-hysteresis-operators.md): Classical relay memory explains why equality of terminal smoothed statistics is weaker than preservation of adaptive execution; retain rounding, event clocks and cost observations.
