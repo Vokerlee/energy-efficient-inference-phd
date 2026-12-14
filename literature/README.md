@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Floating-point expressivity](papers/2025-hwang-floating-point-expressivity.md): Sequential rounded additions already distinguish and amplify finite inputs; retained-state and restricted-service claims require a separate comparison.
+
 [Interval trailing-zero selection](papers/2011-stackoverflow-interval-trailing-zero.md): Primary public discussion of the coarsest dyadic representative; non-peer-reviewed computational prior, not a BF16 accuracy or hardware theorem.
 
 [Toggle-aware compression](papers/2016-pekhimenko-toggle-aware-compression.md): Fewer bits can increase bus switching; dynamic transfer selection and consolidated metadata are established mechanisms.

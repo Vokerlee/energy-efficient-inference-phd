@@ -1027,3 +1027,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`calbert2026interfaces`](../papers/2026-calbert-control-interfaces.md): Memory and available interface variables already have a formal treatment.
 
 - [`boldo2008roundingodd`](../papers/2008-boldo-rounding-to-odd.md): Conditional preservation across a later addition is already established.
+
+- [`hwang2025floatingexpressivity`](../papers/2025-hwang-floating-point-expressivity.md): Distinguishability through sequential rounded additions is established, not a new generic observation apparatus.
