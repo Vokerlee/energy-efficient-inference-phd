@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[CUDA BF16 boundaries](papers/2026-nvidia-bf16-constants.md): Official finite, infinity and subnormal encodings; operand representation does not establish native arithmetic semantics.
+
 [TRAPP bounded-answer caching](papers/2000-olston-precision-performance-replication.md): Mixing retained bounds and refreshed values under a requested precision is prior; freshness guarantees differ from numerical conversion error.
 
 [Parallel uncertainty queries](papers/2023-erlebach-parallel-uncertainty.md): Adaptive query rounds and reuse across overlapping sets are established; witness size alone does not determine round efficiency.
