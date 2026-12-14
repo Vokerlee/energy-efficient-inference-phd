@@ -1029,3 +1029,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`boldo2008roundingodd`](../papers/2008-boldo-rounding-to-odd.md): Conditional preservation across a later addition is already established.
 
 - [`hwang2025floatingexpressivity`](../papers/2025-hwang-floating-point-expressivity.md): Distinguishability through sequential rounded additions is established, not a new generic observation apparatus.
+
+- [`park2026executionexpressivity`](../papers/2026-park-floating-point-execution-expressivity.md): Existing execution-aware distinguishability does not itself solve retained-state acquisition or native cost.
