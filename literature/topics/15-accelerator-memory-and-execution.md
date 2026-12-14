@@ -591,3 +591,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`benbasat2018approximatequery`](../papers/2018-ben-basat-approximate-query-processing.md): Existing approximate-rank state bounds; a native continuation reduction must preserve query and error conventions.
 
 - [zhang2026certunda](../papers/2026-zhang-certunda.md): A denominator column observes the consumed probability representation; output-panel capacity and alternative vector reductions must be checked before transferring the mechanism.
+
+- [`aws2026neuroncore2vector`](../papers/2026-aws-neuroncore-v2-vector.md): NeuronCore v2 has an explicit vector alternative and shared-memory serialization constraints.
