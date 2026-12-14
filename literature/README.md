@@ -1414,3 +1414,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`mathlib2026minmax`](papers/2026-mathlib-monotone-minmax.md): Monotone min/max preservation is existing order algebra; topics 11 and 12.
 
 - [`ranzato2004strong`](papers/2004-ranzato-strong-preservation.md): Property-relative preservation and complete refinements are established; topics 12 and 14.
+
+- [`zhang2024quadapter`](papers/2024-zhang-quadapter.md): Certified property-preserving quantization synthesis; topics 12 and 13.
