@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Online windowed matching](papers/2019-ashlagi-windowed-matching.md): Deadline-limited decisions, batching and lookahead are established; source-order and total-cost contracts govern transfer.
+
 [Pipelined extrema hardware](papers/2013-torres-huitzil-extrema-hardware.md): Window-statistic reuse already has hardware implementations; buffer timing and memory semantics govern transfer.
 
 [Streaming extrema](papers/2006-lemire-running-extrema.md): Reusable window statistics are established; total comparisons and per-input service deadlines differ.

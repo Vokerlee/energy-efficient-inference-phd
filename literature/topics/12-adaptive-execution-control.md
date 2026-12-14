@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[`ashlagi2019windowed`](../papers/2019-ashlagi-windowed-matching.md): Known deadline/lookahead matching provides a control baseline; retain actual source order and distinguish saved-value guarantees from total-cost guarantees.
+
 [Runtime inspector/executor](../papers/1993-leung-runtime-inspector.md): A runtime planning phase is existing prior; small metadata and unchanged shapes do not alone justify cheap current-activation decisions.
 
 [Quantitative history determinism](../papers/2021-boker-history-determinism.md): Computing an optimum does not automatically resolve an attaining online command stream; lookahead and metadata access change the model.
