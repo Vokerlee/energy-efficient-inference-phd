@@ -1077,3 +1077,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 
 - [`alur2013costregister`](../papers/2013-alur-cost-register-automata.md): Finite control with infinite-domain cost registers is prior; register count is not bit complexity or a finite ranking recognizer.
+
+- [`boichut2009positivity`](../papers/2009-boichut-integer-weighted-positivity.md): Positivity-directed abstraction and pruning are prior; distinguish max-over-runs semantics from a deterministic paired signed sum.
