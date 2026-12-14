@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Binary local histograms](../papers/2022-sporring-binary-local-histograms.md): Shared source values constrain count sequences across windows; independently admissible counts need not form a realizable stream.
+
 [Window reconstruction](../papers/2017-alpers-window-reconstruction.md): Count-consistency complexity is established in discrete tomography; retain the exact measurement and overlap assumptions.
 
 [Overlapping sequence constraints](../papers/2008-maher-sequence-flow.md): Existing interval-count and sliding-sum formulations distinguish feasible source statistics from independent per-window bounds.
