@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Precision Contract whitepaper](papers/2026-sorenson-precision-contract-whitepaper.md): Author-proposed behavioral rate framing; limited formal-definition reading, without independently verified publication timing, compiler or experiments.
+
 [Ellipsoid Bounds for Convex Quadratic Integer Programming](papers/2015-buchheim-ellipsoid-rounding.md): Existing rounding/optimization geometry; publisher-abstract scope only.
 
 [When is rounding allowed in integer nonlinear optimization?](papers/2014-hubner-rounding-property.md): Existing rounding/optimization geometry; publisher-abstract scope only.
