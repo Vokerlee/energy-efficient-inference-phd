@@ -1129,3 +1129,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`buchheim2025binaryextended`](../papers/2025-buchheim-binary-control-extended-formulations.md): Projecting switching behavior to resource bounds has existing optimization tools; preserve source and discretization contracts.
 
 - [`bendotti2018minupdown`](../papers/2018-bendotti-min-up-down-polytope.md): Distinguish single-controller envelopes from coupled architectural feasibility.
+
+- [`szabo2011validationcost`](../papers/2011-szabo-validation-cost.md): Validation abstraction, reference-comparison cost and component topology already interact; host validation times do not establish native arithmetic fidelity or hardware energy.
