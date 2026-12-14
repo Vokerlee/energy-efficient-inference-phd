@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+[`torreshuitzil2013extrema`](../papers/2013-torres-huitzil-extrema-hardware.md): Include pipelined HGW hardware as an observation baseline; preserve its storage and memory-interface assumptions.
+
 [`lemire2006extrema`](../papers/2006-lemire-running-extrema.md): Compare window observers against incremental extrema; distinguish complete-stream work from a per-input hardware deadline.
 
 [`sadi2024onlinefp8`](../papers/2024-sadi-online-fp8-bias.md): A concrete comparator for the observation interface; see the canonical review for its estimation horizon and acquisition mechanism.
