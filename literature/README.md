@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[TRAPP bounded-answer caching](papers/2000-olston-precision-performance-replication.md): Mixing retained bounds and refreshed values under a requested precision is prior; freshness guarantees differ from numerical conversion error.
+
 [Parallel uncertainty queries](papers/2023-erlebach-parallel-uncertainty.md): Adaptive query rounds and reuse across overlapping sets are established; witness size alone does not determine round efficiency.
 
 [Cheapest sets under uncertainty](papers/2016-erlebach-cheapest-set-uncertainty.md): Choosing an optimum by paid revelation is established; abstract-level triage preserves the distinction between query count and execution cost.
