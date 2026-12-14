@@ -1103,3 +1103,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`petreczky2013switchedrealization`](../papers/2013-petreczky-discrete-switched-realization.md): Output equivalence under known switching does not supply reference observations or a physical cost certificate.
 
 - [`pnueli2002counterabstraction`](../papers/2002-pnueli-counter-abstraction.md): An abstraction valid for one property need not preserve exact resource scores; the inspected scope is the primary abstract only.
+
+- [`banerjee2026precisionscheduling`](../papers/2026-banerjee-precision-switching-control.md): Separate synthesized controller schedules, numerical-model fidelity and target-array resource prices.

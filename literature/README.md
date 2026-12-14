@@ -1434,3 +1434,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`reissig2017feedback`](papers/2017-reissig-feedback-refinement.md): Symbolic observations and controller realizability; topics 12 and 14.
 
 - [`calbert2026interfaces`](papers/2026-calbert-control-interfaces.md): Simulation relations characterize realizable interfaces; topics 12 and 14.
+
+- [`banerjee2026precisionscheduling`](papers/2026-banerjee-precision-switching-control.md): Existing precision/state/quality/cost scheduling; distinguish prepared schedules and online reference observation.
