@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[NestQuant lattice matrix products](papers/2025-savkin-nestquant-lattices.md): Existing runtime activation encoding with calibrated scale menus; distinguish it from integer-nesting NestQuant and from universal source-dependent ordering.
+
 [GPTQ and Babai geometry](papers/2026-chen-gptq-babai-geometry.md): Existing reconstruction/CVP equivalence with explicit rank, domain and clipping premises; activation use alone is insufficient novelty.
 
 [Structured closest-lattice decoding](papers/2014-mckilliam-voronoi-first-kind.md): Existing obtuse-superbasis/Voronoi machinery; finite-source quality ordering and native preparation require separate translation.
