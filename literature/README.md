@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Fidelity regret](papers/2026-flynn-fidelity-regret.md): Decision-oriented simulator assessment is prior; reference semantics and rescoring costs matter.
+
 [Operational validation](papers/2016-sargent-operational-validation.md): Fidelity relative to an intended question is established; statistical validation assumptions differ from deterministic numerical certificates.
 
 [Metric-driven mixed precision](papers/2024-rasquinha-metric-mixed-precision.md): Statistics-guided format choice is established; distinguish source, operand-product and actual-output error references.
