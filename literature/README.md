@@ -1446,3 +1446,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`reissig2011nonlinearabstractions`](papers/2011-reissig-nonlinear-abstractions.md): Finite-memory conservative behavior abstractions are prior; smooth invertibility does not cover rounding maps automatically.
 
 - [`buchheim2025binaryextended`](papers/2025-buchheim-binary-control-extended-formulations.md): Existing convex-hull dwell formulations; native source and arithmetic must justify the projected mode language.
+
+- [`bendotti2018minupdown`](papers/2018-bendotti-min-up-down-polytope.md): Existing operating/startup and dwell models; multiple controllers require explicit shared constraints.

@@ -1051,3 +1051,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`reissig2011nonlinearabstractions`](../papers/2011-reissig-nonlinear-abstractions.md): Finite-memory language refinement is established; retain smoothness and attainability assumptions.
 
 - [`buchheim2025binaryextended`](../papers/2025-buchheim-binary-control-extended-formulations.md): Dwell-constrained optimization is prior; derive the native admissible histories separately.
+
+- [`bendotti2018minupdown`](../papers/2018-bendotti-min-up-down-polytope.md): Minimum up/down and startup modeling is prior; shared constraints differ from independent mode languages.
