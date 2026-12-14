@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Bucket elimination](../papers/1999-dechter-bucket-elimination.md): Existing cost-network analysis is a baseline for source-aware native-work certificates; preparing a model does not identify runtime operands or pay for observations.
+
 [`olston2000trapp`](../papers/2000-olston-precision-performance-replication.md): Mixing retained bounds and refreshed values under a requested precision is prior; freshness guarantees differ from numerical conversion error.
 
 [`erlebach2023parallel`](../papers/2023-erlebach-parallel-uncertainty.md): Adaptive query rounds and reuse across overlapping sets are established; witness size alone does not determine round efficiency.
