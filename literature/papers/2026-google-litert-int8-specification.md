@@ -17,3 +17,13 @@ The inspected specification does not prescribe live power-of-two scale selection
 or a common adverse source for overlapping quantizer tests. Codebook, offset,
 scale rule and source format require separate contracts before applying such
 an analysis. This is a specification comparator, not experimental evidence.
+
+## Operator-interface refresh, 2026-12-14
+
+The operator table requires matched scale/zero-point for MAX_POOL_2D,
+MAXIMUM, MINIMUM and several rearrangement operations. Such quantized
+operator interfaces are established practice, not a new low-precision
+execution principle. This contract does not by itself prove preservation
+of prequantization indices, derivative masks or a different source-error
+observer. Pooling, rearrangement and numerical source-query semantics must
+be checked at their actual interfaces; no reference kernel was reproduced.
