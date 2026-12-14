@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Congruences and quotient operations](papers/1981-burris-universal-algebra.md): Convex chain partitions and compatible min/max observers are classical; numerical observation, emission and resource contracts remain separate obligations.
+
 [Floating-point interval completeness](papers/2025-hwang-floating-point-interval-completeness.md): Native addition/multiplication already have a strong expressivity theory; existence differs from restricted information and service costs.
 
 [Execution-dependent expressivity](papers/2026-park-floating-point-execution-expressivity.md): An existing distinguishability framework includes reduction orders and bounded activation errors; universal representation differs from fixed-network accuracy or native service.
