@@ -820,3 +820,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 [Certified Top-k attention](../papers/2025-tzachristas-certified-topk-attention.md): Existing head–tail identity and diameter/variance bounds; mass, tensor error and task accuracy require distinct contracts.
 
 - [`giacobbe2020quantizedrobustness`](../papers/2020-giacobbe-quantized-network-robustness.md): Properties need not transfer from real-valued or higher-precision models.
+
+- [`zhang2024quadapter`](../papers/2024-zhang-quadapter.md): Quantization can be synthesized to preserve a specified property.

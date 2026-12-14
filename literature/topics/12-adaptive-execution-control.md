@@ -1017,3 +1017,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`mathlib2026minmax`](../papers/2026-mathlib-monotone-minmax.md): Prove the specific encoder and observed interface rather than rename classical order algebra.
 
 - [`ranzato2004strong`](../papers/2004-ranzato-strong-preservation.md): Existing preservation/refinement foundation; runtime costs remain separate.
+
+- [`zhang2024quadapter`](../papers/2024-zhang-quadapter.md): Existing preimage-guided synthesis; distinguish online observation and acquisition costs.
