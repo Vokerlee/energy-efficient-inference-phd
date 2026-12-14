@@ -353,3 +353,5 @@ Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-
 - [`anastasia2012computationchannel`](../papers/2012-anastasia-computation-channel.md): Adaptive statistics, quantization and floating arithmetic packing already have a throughput/distortion apparatus.
 
 - [`won2022ulppack`](../papers/2022-won-ulppack.md): Integer guard fields, wider results and amortized extraction are mandatory arithmetic-packing controls.
+
+- [`kawase2016composition`](../papers/2016-kawase-composition-ordering.md): Affine composition ordering is an existing comparator for mixed-radix magnitude minimization; cached layouts and finite native formats add separate constraints.

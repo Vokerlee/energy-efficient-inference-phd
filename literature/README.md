@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Affine composition ordering](papers/2016-kawase-composition-ordering.md): Existing interchange and fixed-point ordering methods are a comparator for mixed-radix magnitude minimization; native feasibility and service costs remain separate.
+
 [Decode late, multiply once](papers/2026-tapson-decode-late.md): Code-indexed activation sums are an existing arithmetic alternative; grouping costs and floating order remain explicit.
 
 [ULPPACK arithmetic packing](papers/2022-won-ulppack.md): Guard widths and local accumulation trade useful products against extraction and wider output registers.
