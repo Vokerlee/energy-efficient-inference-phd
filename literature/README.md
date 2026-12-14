@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Analytical precision and classification mismatch](papers/2017-sakr-analytical-precision.md): Independent-noise and linearization premises differ from deterministic finite-input precision ordering; derivative acquisition is explicit preparation.
+
 [Cumulative coherence and sparse receiver profiles](papers/2004-tropp-cumulative-coherence.md): Existing support-sensitive correlation sums and Gram conditioning; a deterministic rounding comparison still needs its own numerical contract.
 
 [Semantic validation cost](papers/2011-szabo-validation-cost.md): Existing comparison of validation abstractions and reference-comparison costs; finite-arithmetic soundness and physical resource claims remain separate.
