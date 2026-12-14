@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Bipartite matching and covers](papers/1931-konig-graphs-matrices.md): Classical duality can certify a source-count guarantee; positivity, exact work amount and executable action identification are different queries.
+
 [Local histogram algebra](papers/2022-sporring-local-histogram-algebra.md): A general overlap-partitioning apparatus already exists; numerical execution and affordable claim-specific observation need additional results.
 
 [Binary local histogram reconstruction](papers/2022-sporring-binary-local-histograms.md): Overlapping count ambiguity and periodic source signals are established; distinguish reconstruction from feasibility and numerical execution claims.
