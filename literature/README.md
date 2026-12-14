@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Priced bounded-precision queries](papers/2001-khanna-functions-uncertainty.md): Adaptive observation costs, bounded answers and compositions are established; numerical observer construction and execution service require separate analysis.
+
 [Online windowed matching](papers/2019-ashlagi-windowed-matching.md): Deadline-limited decisions, batching and lookahead are established; source-order and total-cost contracts govern transfer.
 
 [Pipelined extrema hardware](papers/2013-torres-huitzil-extrema-hardware.md): Window-statistic reuse already has hardware implementations; buffer timing and memory semantics govern transfer.
