@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Narrow-range product analysis](../papers/2025-mary-mikaitis-narrow-range.md): Separate scaling, input rounding, underflow and accumulation assumptions before transferring an error bound or proposing a live observer.
+
 [Interval trailing-zero selection](../papers/2011-stackoverflow-interval-trailing-zero.md): Coarsest dyadic representative selection is established; finite-source numerical identities and hardware costs require separate proof.
 
 [CUDA BF16 boundaries](../papers/2026-nvidia-bf16-constants.md): Maximum finite and infinity are distinct encodings; subnormal representation and matrix execution behavior require separate checks.

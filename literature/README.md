@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Narrow-range arithmetic](papers/2025-mary-mikaitis-narrow-range.md): Scaling and underflow-aware product analysis are established; exact live admission and compact observation require separate results.
+
 [Semiring constraints](papers/1997-bistarelli-semiring-constraints.md): A general feasibility/optimization framework is established; abstract-only triage does not verify its algebraic premises for adaptive tensor comparisons.
 
 [Bucket elimination](papers/1999-dechter-bucket-elimination.md): Local source/cost factors and conditioning already have a general solver apparatus; factor representation, domain sizes and physical observation costs remain explicit.
