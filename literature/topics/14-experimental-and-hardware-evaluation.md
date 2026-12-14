@@ -1087,3 +1087,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Pin arithmetic disclosures before comparing simulator results.
 
 - [`golovin2010ec2`](../papers/2010-golovin-equivalence-class-determination.md): Physical batching and hypothesis-family coverage remain application obligations.
+
+- [`wan2026decisiondesign`](../papers/2026-wan-decision-focused-experimental-design.md): Match the actual decision and physical acquisition cost.

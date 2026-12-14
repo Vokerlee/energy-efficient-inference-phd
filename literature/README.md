@@ -1406,3 +1406,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`vinayakumar2026scaleplacement`](papers/2026-vinayakumar-scale-placement.md): Guarded scale placement is prior; topics 08 and 12.
 
 - [`golovin2010ec2`](papers/2010-golovin-equivalence-class-determination.md): Existing claim-class test acquisition; topics 12 and 14.
+
+- [`wan2026decisiondesign`](papers/2026-wan-decision-focused-experimental-design.md): Decision-focused sequential design is prior art; topics 12 and 14.

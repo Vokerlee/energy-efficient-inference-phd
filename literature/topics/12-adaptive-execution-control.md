@@ -1011,3 +1011,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`vinayakumar2026scaleplacement`](../papers/2026-vinayakumar-scale-placement.md): Existing static/runtime legality guards for scale placement.
 
 - [`golovin2010ec2`](../papers/2010-golovin-equivalence-class-determination.md): Class identification and costed tests already have an apparatus.
+
+- [`wan2026decisiondesign`](../papers/2026-wan-decision-focused-experimental-design.md): Directional acquisition differs from a native guard certificate.
