@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Toggle-aware compression](papers/2016-pekhimenko-toggle-aware-compression.md): Fewer bits can increase bus switching; dynamic transfer selection and consolidated metadata are established mechanisms.
+
 [FlatPack](papers/2022-eldstal-ahrens-flatpack.md): Compressed capacity and transaction traffic differ; metadata, split accesses and repacking are established physical costs.
 
 [Block128 dispatch RFC](papers/2026-wang-block128-dispatch-rfc.md): Destination-dependent scale ownership and fused receiver requantization are existing service comparators; proposal status and numerical contract matter.

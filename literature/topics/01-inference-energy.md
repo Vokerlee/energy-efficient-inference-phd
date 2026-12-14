@@ -1,5 +1,7 @@
 # 01 — Energy of compute-bound versus memory-bound inference
 
+[Toggle-aware compression](../papers/2016-pekhimenko-toggle-aware-compression.md): Bandwidth reduction and switching energy can move in opposite directions; dynamic compression selection is already prior.
+
 [Bit Fusion](../papers/2018-sharma-bit-fusion.md) separates modeled component
 energy and bandwidth sensitivity; its model redesigns and memory split need
 explicit controls before transfer to a fixed pretrained graph or another array.
