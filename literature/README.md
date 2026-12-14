@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Operational validation](papers/2016-sargent-operational-validation.md): Fidelity relative to an intended question is established; statistical validation assumptions differ from deterministic numerical certificates.
+
 [Metric-driven mixed precision](papers/2024-rasquinha-metric-mixed-precision.md): Statistics-guided format choice is established; distinguish source, operand-product and actual-output error references.
 
 [Narrow-range arithmetic](papers/2025-mary-mikaitis-narrow-range.md): Scaling and underflow-aware product analysis are established; exact live admission and compact observation require separate results.
