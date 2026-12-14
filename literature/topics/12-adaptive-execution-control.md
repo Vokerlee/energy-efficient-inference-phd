@@ -1061,3 +1061,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`brokate2022hysteresis`](../papers/2022-brokate-hysteresis-operators.md): Classical relay memory and projection recurrences supply a baseline for retained precision modes; preserve native arithmetic and observation cadence separately.
 
 - [`friedman1993chasing`](../papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
+
+- [`borodin1992tasks`](../papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.

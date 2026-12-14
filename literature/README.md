@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[borodin1992tasks](papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.
+
 [friedman1993chasing](papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
 
 [GEMM preparation boundaries](papers/2026-nvidia-gemm-quantization-boundaries.md): Official pre-quantized versus quantization-inclusive comparisons; raw native throughput does not include representation production and retention.
