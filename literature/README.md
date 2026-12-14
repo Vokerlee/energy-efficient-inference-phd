@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Switched-system realization](papers/2013-petreczky-discrete-switched-realization.md): Output-relevant state reduction is established; numerical-controller categories, finite bits and reference acquisition need separate contracts.
+
 [Congruences and quotient operations](papers/1981-burris-universal-algebra.md): Convex chain partitions and compatible min/max observers are classical; numerical observation, emission and resource contracts remain separate obligations.
 
 [Floating-point interval completeness](papers/2025-hwang-floating-point-interval-completeness.md): Native addition/multiplication already have a strong expressivity theory; existence differs from restricted information and service costs.
