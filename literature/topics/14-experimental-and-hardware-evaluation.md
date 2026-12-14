@@ -1085,3 +1085,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`chen2010cpack`](../papers/2010-chen-cpack.md): Include lossless source controls, decompression and effective placement costs.
 
 - [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Pin arithmetic disclosures before comparing simulator results.
+
+- [`golovin2010ec2`](../papers/2010-golovin-equivalence-class-determination.md): Physical batching and hypothesis-family coverage remain application obligations.
