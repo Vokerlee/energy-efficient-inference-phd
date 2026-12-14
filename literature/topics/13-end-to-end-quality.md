@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[ahmadi2019dsos](../papers/2019-ahmadi-dsos-diagonal-cones.md): Existing diagonal-cone generators and duality; distinguish a rounding-specific realizability theorem from inventing new conic machinery.
+
 [boyd2004convexcones](../papers/2004-boyd-convex-dual-cones.md): Conic duality already expresses universal linear tests; an error-cone name alone adds no novelty.
 
 [hubner2013levelset](../papers/2013-hubner-level-set-rounding.md): Existing geometric rounding framework; indexed primary excerpts only, without a complete theorem audit.
