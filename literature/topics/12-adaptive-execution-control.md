@@ -1009,3 +1009,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`lim2022rlibmall`](../papers/2022-lim-rlibm-all.md): Restricted future numerical observations already admit sufficient intermediates.
 
 - [`vinayakumar2026scaleplacement`](../papers/2026-vinayakumar-scale-placement.md): Existing static/runtime legality guards for scale placement.
+
+- [`golovin2010ec2`](../papers/2010-golovin-equivalence-class-determination.md): Class identification and costed tests already have an apparatus.

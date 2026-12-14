@@ -1404,3 +1404,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`riscv2026imescales`](papers/2026-riscv-integrated-matrix-scale-semantics.md): Draft scale/rounding contract; topics 08 and 14.
 
 - [`vinayakumar2026scaleplacement`](papers/2026-vinayakumar-scale-placement.md): Guarded scale placement is prior; topics 08 and 12.
+
+- [`golovin2010ec2`](papers/2010-golovin-equivalence-class-determination.md): Existing claim-class test acquisition; topics 12 and 14.
