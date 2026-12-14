@@ -1538,3 +1538,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`boichut2009positivity`](papers/2009-boichut-integer-weighted-positivity.md): Positivity-directed abstraction and pruning are prior; distinguish max-over-runs semantics from a deterministic paired signed sum.
 
 - [`almagor2026complexitybound`](papers/2026-almagor-determinization-complexity-bound.md): Constructive primitive-recursive determinisation bound follows earlier decidability; recoverable run gaps differ from one signed ranking counter.
+
+- [`kuzmin2022fp8exponent`](papers/2022-kuzmin-fp8-exponent.md): Existing floating-grid, scale and expected-MSE analysis; distinguish exact empirical source summaries and paid acquisition.
