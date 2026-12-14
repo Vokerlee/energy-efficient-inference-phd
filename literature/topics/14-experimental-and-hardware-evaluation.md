@@ -1107,3 +1107,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`banerjee2026precisionscheduling`](../papers/2026-banerjee-precision-switching-control.md): Separate synthesized controller schedules, numerical-model fidelity and target-array resource prices.
 
 - [`wakaiki2015modemismatch`](../papers/2015-wakaiki-quantized-mode-mismatch.md): Sampled-mode mismatch bounds do not transfer to unrelated model trajectories without a valid information relation.
+
+- [`rabin1959automata`](../papers/1959-rabin-scott-automata.md): Minimal states are not a host/runtime cost result; validate native source and rounding premises.

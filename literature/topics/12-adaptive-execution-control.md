@@ -1043,3 +1043,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`banerjee2026precisionscheduling`](../papers/2026-banerjee-precision-switching-control.md): Known controller precision scheduling already couples state, roundoff and cost; online branch acquisition remains a separate obligation.
 
 - [`wakaiki2015modemismatch`](../papers/2015-wakaiki-quantized-mode-mismatch.md): Switching-rate restrictions differ from synchronization of retained numerical-controller modes.
+
+- [`rabin1959automata`](../papers/1959-rabin-scott-automata.md): Distinguish exact same-input controller observation from the set of possible output words.
