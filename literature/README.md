@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Apple AMX overlap implementation](papers/2025-zhou-amx-performance.md): Masked outer products and output-register semantics govern transfer to other matrix interfaces.
+
 [Restricted biclique covers](papers/2018-epasto-restricted-biclique.md): Membership limits differ from native side capacities and representation costs.
 
 [Generalized covering designs](papers/2011-bailey-generalized-covering.md): Existing overlapping-block constructions; verify the covered tuple family before transferring bounds.
