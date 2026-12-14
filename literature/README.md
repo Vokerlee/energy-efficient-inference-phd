@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Block128 dispatch RFC](papers/2026-wang-block128-dispatch-rfc.md): Destination-dependent scale ownership and fused receiver requantization are existing service comparators; proposal status and numerical contract matter.
+
 [CUDA BF16 boundaries](papers/2026-nvidia-bf16-constants.md): Official finite, infinity and subnormal encodings; operand representation does not establish native arithmetic semantics.
 
 [TRAPP bounded-answer caching](papers/2000-olston-precision-performance-replication.md): Mixing retained bounds and refreshed values under a requested precision is prior; freshness guarantees differ from numerical conversion error.
