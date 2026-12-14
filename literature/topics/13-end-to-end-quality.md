@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[When is rounding allowed in integer nonlinear optimization?](../papers/2014-hubner-rounding-property.md): Existing rounding/optimization geometry; publisher-abstract scope only.
+
 [NestQuant lattice matrix products](../papers/2025-savkin-nestquant-lattices.md): Existing activation/weight quantization; QA-LDLQ uses explicit noise assumptions and calibrated preparation.
 
 [Reverse Pinsker bounds](../papers/2019-binette-reverse-pinsker.md): Convex endpoint bounds already provide a general route to joint ratio/mass error corollaries; information acquisition is not free.
