@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Parallel uncertainty queries](papers/2023-erlebach-parallel-uncertainty.md): Adaptive query rounds and reuse across overlapping sets are established; witness size alone does not determine round efficiency.
+
 [Cheapest sets under uncertainty](papers/2016-erlebach-cheapest-set-uncertainty.md): Choosing an optimum by paid revelation is established; abstract-level triage preserves the distinction between query count and execution cost.
 
 [Priced bounded-precision queries](papers/2001-khanna-functions-uncertainty.md): Adaptive observation costs, bounded answers and compositions are established; numerical observer construction and execution service require separate analysis.
