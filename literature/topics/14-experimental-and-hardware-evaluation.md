@@ -1111,3 +1111,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`rabin1959automata`](../papers/1959-rabin-scott-automata.md): Minimal states are not a host/runtime cost result; validate native source and rounding premises.
 
 - [`saarikivi2017symbolicminimization`](../papers/2017-saarikivi-symbolic-transducer-minimization.md): Compare symbolic refinement and invariant-aware reduction before claiming a new numerical-state abstraction.
+
+- [`reissig2011nonlinearabstractions`](../papers/2011-reissig-nonlinear-abstractions.md): Separate conservative history languages, exact native observers and priced resource claims.
