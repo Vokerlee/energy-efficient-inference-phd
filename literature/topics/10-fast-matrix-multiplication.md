@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Generalized covering designs](../papers/2011-bailey-generalized-covering.md): Cover availability and executable zero-padded partial products have separate obligations.
+
 [Multilinear block terms](../papers/2024-domanov-multilinear-block-terms.md): A sum of bounded-mode bilinear primitives already has a tensor-decomposition model.
 
 [Tucker and mode ranks](../papers/2009-kolda-tensor-decompositions.md): Existing algebraic foundations; physical adapters and finite arithmetic remain paid.
