@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Hysteresis operators](papers/2022-brokate-hysteresis-operators.md): Relay memory and projection recurrences are established; distinguish terminal numerical state, retained mode and accumulated execution cost.
+
 [Counter abstraction](papers/2002-pnueli-counter-abstraction.md): Aggregate-state abstraction is established; its stated saturated liveness contract differs from exact numerical resource scores. Primary abstract only.
 
 [Switched-system realization](papers/2013-petreczky-discrete-switched-realization.md): Output-relevant state reduction is established; numerical-controller categories, finite bits and reference acquisition need separate contracts.
