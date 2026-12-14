@@ -347,3 +347,5 @@ Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-
 - [`ballard2016stability`](../papers/2016-ballard-fast-matmul-stability.md): Coefficient growth, accumulation depth and input properties are established stability dimensions.
 
 - [`taoLectureSumsets`](../papers/undated-tao-sumset-lectures.md): Classical sumset growth constrains exact finite-alphabet mixing, distinct from real tensor rank.
+
+- [`burgisser2003bounded`](../papers/2003-burgisser-bounded-coefficients.md): Existing bounded-coefficient circuits price algebraic preparation but do not enforce finite-word closure.
