@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Restricted biclique covers](papers/2018-epasto-restricted-biclique.md): Membership limits differ from native side capacities and representation costs.
+
 [Generalized covering designs](papers/2011-bailey-generalized-covering.md): Existing overlapping-block constructions; verify the covered tuple family before transferring bounds.
 
 [Multilinear block terms](papers/2024-domanov-multilinear-block-terms.md): Existing two-mode factorization apparatus; distinguish the inspected draft from the published version.

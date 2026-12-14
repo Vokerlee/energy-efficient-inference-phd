@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Restricted biclique covers](../papers/2018-epasto-restricted-biclique.md): Verify which resource is restricted before importing complexity results.
+
 [Generalized covering designs](../papers/2011-bailey-generalized-covering.md): Cover availability and executable zero-padded partial products have separate obligations.
 
 [Multilinear block terms](../papers/2024-domanov-multilinear-block-terms.md): A sum of bounded-mode bilinear primitives already has a tensor-decomposition model.
