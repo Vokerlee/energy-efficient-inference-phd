@@ -1037,3 +1037,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Congruence and quotient theory already describe operation-compatible observers; valid action emission is an additional specification.
 
 - [`petreczky2013switchedrealization`](../papers/2013-petreczky-discrete-switched-realization.md): Known switched-state observability precedes mode-history reductions; available branch categories and finite retained bits require separate proofs.
+
+- [`pnueli2002counterabstraction`](../papers/2002-pnueli-counter-abstraction.md): Aggregate counters are prior; preserve the distinction between saturated liveness abstraction and exact cost observations. Abstract only.
