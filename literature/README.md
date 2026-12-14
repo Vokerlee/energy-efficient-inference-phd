@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Ellipsoid Bounds for Convex Quadratic Integer Programming](papers/2015-buchheim-ellipsoid-rounding.md): Existing rounding/optimization geometry; publisher-abstract scope only.
+
 [When is rounding allowed in integer nonlinear optimization?](papers/2014-hubner-rounding-property.md): Existing rounding/optimization geometry; publisher-abstract scope only.
 
 [NestQuant lattice matrix products](papers/2025-savkin-nestquant-lattices.md): Existing runtime activation encoding with calibrated scale menus; distinguish it from integer-nesting NestQuant and from universal source-dependent ordering.
