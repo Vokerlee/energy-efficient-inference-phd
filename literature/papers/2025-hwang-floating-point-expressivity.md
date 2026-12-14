@@ -19,3 +19,6 @@ representation task must remain explicit. Its results do not directly price a
 restricted continuation grammar, retained source bits, a specified FP8 error
 query or accelerator service. Those narrower claims need their own derivation;
 they do not establish priority merely by changing the output query.
+
+The [2026 extension](2026-park-floating-point-execution-expressivity.md)
+also considers reduction order and inexact activation implementations.
