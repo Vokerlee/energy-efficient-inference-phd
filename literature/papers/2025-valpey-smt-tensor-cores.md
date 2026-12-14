@@ -15,3 +15,12 @@ The nine-term carry query times out; this is a solver result, not a proof of
 impossibility or an open broad field. A constructive test must state its exact
 model assumptions and observational alternatives. See also the later
 [model refinement discussion](2025-khattak-tensor-core-models.md).
+
+## Algorithm-comparison refresh, 2026-12-14
+
+Section 6 uses a discriminating SMT query to show that the extra-work
+Ootomo–Yokota method is not more accurate on every input than the Markidis
+method. The authors explicitly preserve the distinction between this
+counterexample and the earlier empirical average advantage. An ordering of
+algorithmic effort is therefore not a universal pointwise accuracy ordering.
+No solver or hardware result was reproduced here.
