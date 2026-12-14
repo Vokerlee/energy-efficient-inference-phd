@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Fidelity regret](../papers/2026-flynn-fidelity-regret.md): Distinguish model approximation from changing the objective being ranked.
+
 [Operational validation](../papers/2016-sargent-operational-validation.md): Define the question, applicability domain and acceptable discrepancy before validating a simulator; implementation verification answers a separate question.
 
 [Cardinality-constrained multicuts](../papers/2009-bentz-cardinality-multicut.md): A shared cardinality keyword is insufficient; verify what is counted and how the numerical source maps to that graph problem.
