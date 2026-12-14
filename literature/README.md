@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Pipelined extrema hardware](papers/2013-torres-huitzil-extrema-hardware.md): Window-statistic reuse already has hardware implementations; buffer timing and memory semantics govern transfer.
+
 [Streaming extrema](papers/2006-lemire-running-extrema.md): Reusable window statistics are established; total comparisons and per-input service deadlines differ.
 
 [Materialized aggregate views](papers/1996-harinarayan-materialized-cubes.md): Budgeted retention of derived query results is established; abstract-level triage, with numerical derivations and timing left as separate obligations.

@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[`torreshuitzil2013extrema`](../papers/2013-torres-huitzil-extrema-hardware.md): Regular window-statistic pipelines are prior; memory timing and retained intermediates must be priced for a feeder application.
+
 [`harinarayan1996cubes`](../papers/1996-harinarayan-materialized-cubes.md): Budgeted derived-view retention is established; numerical closure, observation lifetime and physical access costs require separate constructions.
 
 [`sadi2024onlinefp8`](../papers/2024-sadi-online-fp8-bias.md): Memory-controller observation and conversion provide a concrete placement comparator; numerical and memory-domain limits are recorded in the canonical review.
