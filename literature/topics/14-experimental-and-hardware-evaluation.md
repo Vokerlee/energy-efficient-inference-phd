@@ -859,7 +859,7 @@ Additional activity/approximation comparator: [On the impact of smart sensor app
   cost guarantees. Its known bias envelopes and observation assumptions must
   be checked before transfer to adaptive numerical simulation or optimization
   rankings. A new application alone does not establish a new allocation method.
-Additional comparator: [TorchLean attention rounding](../papers/2026-torchlean-attention-rounding.md) — Declared arithmetic laws, range assumptions and kernel correspondence require separate evidence; focused source inspection is not a compiled proof audit.
+Additional comparator: [TorchLean rounding contracts](../papers/2026-torchlean-attention-rounding.md) — Arithmetic bridges, static observer guards and native correspondence are distinct obligations; focused source reading is not a compiled proof audit.
 Additional comparator: [Information Limits and Output Geometry](../papers/2026-anonymous-attention-output-geometry.md) — Secondary-only theoretical comparator; distinguish reported quality/gate decisions, outward summary construction and unmeasured serving costs.
 - [Gaussian Freivalds](../papers/2017-ji-gaussian-freivalds.md), primary Sections
   3–4.3: random residual checks are established; algebraic `AB` differs from a
