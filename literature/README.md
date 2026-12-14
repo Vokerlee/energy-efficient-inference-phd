@@ -1396,3 +1396,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`bagnara2016ulpfiltering`](papers/2016-bagnara-maximum-ulp-filtering.md): Native extremal-witness selection and representation-aware filtering are established.
 
 - [`thapper2016finitecsp`](papers/2016-thapper-finite-valued-csp.md): Finite-domain complexity classification is prior; retain numerical domain and objective restrictions.
+
+- [`lim2022rlibmall`](papers/2022-lim-rlibm-all.md): Query-preserving rounding intermediates are established; topics 08 and 12.

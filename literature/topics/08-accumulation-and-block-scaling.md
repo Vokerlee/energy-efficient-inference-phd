@@ -632,3 +632,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`borgnat2002dsi`](../papers/2002-borgnat-discrete-scale-invariance.md): Discrete versus continuous scale invariance is an existing mathematical distinction.
 
 - [`lau2026pcast`](../papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
+
+- [`lim2022rlibmall`](../papers/2022-lim-rlibm-all.md): Match the intermediate exponent and rounding premises explicitly.
