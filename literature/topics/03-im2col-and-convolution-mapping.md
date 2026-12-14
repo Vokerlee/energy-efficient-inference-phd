@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Window reconstruction](../papers/2017-alpers-window-reconstruction.md): Count-consistency complexity is established in discrete tomography; retain the exact measurement and overlap assumptions.
+
 [Overlapping sequence constraints](../papers/2008-maher-sequence-flow.md): Existing interval-count and sliding-sum formulations distinguish feasible source statistics from independent per-window bounds.
 
 [Janson](../papers/2004-janson-partly-dependent-sums.md) supplies classical
