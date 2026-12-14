@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Tensor decomposition foundations](papers/2009-kolda-tensor-decompositions.md): Distinguish multilinear ranks, scalar rank and executable instruction costs.
+
 [Conservative covariance quantization](papers/2021-funk-conservative-covariance.md): Preserve downstream uncertainty contracts; distinguish sufficient PSD bounds from activation-precision ordering.
 
 [Contraction-gauge preconditioning](papers/2026-sao-contraction-gauge.md): An existing joint representation, error and operand-reuse apparatus.
