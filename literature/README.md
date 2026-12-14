@@ -1410,3 +1410,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`wan2026decisiondesign`](papers/2026-wan-decision-focused-experimental-design.md): Decision-focused sequential design is prior art; topics 12 and 14.
 
 - [`giacobbe2020quantizedrobustness`](papers/2020-giacobbe-quantized-network-robustness.md): Nonmonotonic robustness across precisions is established; topics 13 and 14.
+
+- [`mathlib2026minmax`](papers/2026-mathlib-monotone-minmax.md): Monotone min/max preservation is existing order algebra; topics 11 and 12.
