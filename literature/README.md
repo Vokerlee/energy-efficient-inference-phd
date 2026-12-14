@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Counter abstraction](papers/2002-pnueli-counter-abstraction.md): Aggregate-state abstraction is established; its stated saturated liveness contract differs from exact numerical resource scores. Primary abstract only.
+
 [Switched-system realization](papers/2013-petreczky-discrete-switched-realization.md): Output-relevant state reduction is established; numerical-controller categories, finite bits and reference acquisition need separate contracts.
 
 [Congruences and quotient operations](papers/1981-burris-universal-algebra.md): Convex chain partitions and compatible min/max observers are classical; numerical observation, emission and resource contracts remain separate obligations.
