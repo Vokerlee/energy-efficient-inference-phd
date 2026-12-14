@@ -497,3 +497,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`qin2018diagonalwise`](../papers/2018-qin-diagonalwise-refactorization.md): Existing diagonal embedding and channel grouping; retain direct vector and preparation controls.
 
 - [`gopalakrishnan2020hfnet`](../papers/2020-gopalakrishnan-hfnet.md): Toeplitz/block layouts and halo footprint optimization are existing crossbar mapping analyses.
+
+- [`ferrari2023sconv`](../papers/2023-ferrari-sconv.md): On-demand expansion, shift-based packing and pointwise bypass strengthen the convolution baseline.
