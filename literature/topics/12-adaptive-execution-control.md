@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[`erlebach2016cheapest`](../papers/2016-erlebach-cheapest-set-uncertainty.md): Choosing an optimum by paid revelation is established; abstract-level triage preserves the distinction between query count and execution cost.
+
 [`khanna2001uncertainty`](../papers/2001-khanna-functions-uncertainty.md): Adaptive observation costs, bounded answers and compositions are established; numerical observer construction and execution service require separate analysis.
 
 [`ashlagi2019windowed`](../papers/2019-ashlagi-windowed-matching.md): Known deadline/lookahead matching provides a control baseline; retain actual source order and distinguish saved-value guarantees from total-cost guarantees.
