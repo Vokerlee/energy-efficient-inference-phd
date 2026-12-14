@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Cardinality-constrained multicuts](../papers/2009-bentz-cardinality-multicut.md): A shared cardinality keyword is insufficient; verify what is counted and how the numerical source maps to that graph problem.
+
 [Bipartite maximum matching](../papers/1973-hopcroft-karp-matching.md): Treat structural certificate preparation separately from source-statistic acquisition and modeled device work.
 
 [Local histogram algebra](../papers/2022-sporring-local-histogram-algebra.md): Test numerical cost claims against one consistent underlying source, rather than a Cartesian product of overlapping marginal statistics.
