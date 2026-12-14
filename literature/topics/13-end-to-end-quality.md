@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[NestQuant lattice matrix products](../papers/2025-savkin-nestquant-lattices.md): Existing activation/weight quantization; QA-LDLQ uses explicit noise assumptions and calibrated preparation.
+
 [Reverse Pinsker bounds](../papers/2019-binette-reverse-pinsker.md): Convex endpoint bounds already provide a general route to joint ratio/mass error corollaries; information acquisition is not free.
 
 [Hilbert probability geometry](../papers/2023-cohen-fausti-hilbert-probability.md): Sharp normalized ratio-to-variation bounds are prior; support changes, signed receivers and native rounding require separate contracts.
