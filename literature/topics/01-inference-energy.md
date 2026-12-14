@@ -67,6 +67,10 @@ sparsity and utilization. A transformation that changes arithmetic counts
 must also preserve a fixed useful-task denominator when comparing methods;
 its newly executed GOPS are not by themselves a task-level gain.
 
+[NVIDIA's GEMM benchmark definitions](../papers/2026-nvidia-gemm-quantization-boundaries.md)
+separate already-quantized operands from per-step quantization. Match this
+preparation boundary before transferring a raw-kernel speedup to a pipeline.
+
 Let F be useful arithmetic operations, D_l bytes crossing memory boundary l,
 B_l its sustainable bandwidth, and C the sustainable arithmetic ceiling for
 the chosen shape and mode. A simplified lower bound is:

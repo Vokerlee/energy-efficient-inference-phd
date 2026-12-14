@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[GEMM preparation boundaries](papers/2026-nvidia-gemm-quantization-boundaries.md): Official pre-quantized versus quantization-inclusive comparisons; raw native throughput does not include representation production and retention.
+
 [Accelerator throughput and energy rooflines](papers/2025-verhelst-accelerator-rooflines.md): Existing joint treatment of memory levels, quantization, sparsity and utilization; distinguish useful work from issued arithmetic and physical traffic.
 
 [Affine composition ordering](papers/2016-kawase-composition-ordering.md): Existing interchange and fixed-point ordering methods are a comparator for mixed-radix magnitude minimization; native feasibility and service costs remain separate.
