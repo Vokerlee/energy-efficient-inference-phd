@@ -1065,3 +1065,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`borodin1992tasks`](../papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.
 
 - [`bansal2018nested`](../papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.
+- [`ocp2023ofp8spec`](../papers/2023-ocp-ofp8-specification.md): Interchange, rounding and saturation contracts constrain representation equivalence; native accumulation and FTZ remain separate.
+
