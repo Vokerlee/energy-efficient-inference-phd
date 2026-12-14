@@ -1089,3 +1089,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`golovin2010ec2`](../papers/2010-golovin-equivalence-class-determination.md): Physical batching and hypothesis-family coverage remain application obligations.
 
 - [`wan2026decisiondesign`](../papers/2026-wan-decision-focused-experimental-design.md): Match the actual decision and physical acquisition cost.
+
+- [`giacobbe2020quantizedrobustness`](../papers/2020-giacobbe-quantized-network-robustness.md): Finite arithmetic semantics matter; distinguish fixed-point exact sums from rounded FP32 reductions.
