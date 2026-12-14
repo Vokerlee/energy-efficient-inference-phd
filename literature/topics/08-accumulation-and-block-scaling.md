@@ -644,3 +644,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`park2026executionexpressivity`](../papers/2026-park-floating-point-execution-expressivity.md): Reduction order is explicit in the existing representability apparatus; a fixed-model error guarantee is a different claim.
 
 - [`hwang2025floatinterval`](../papers/2025-hwang-floating-point-interval-completeness.md): Floating-point affine primitives already have interval-completeness theory; distinguish existence from restricted native cost.
+
+- [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Compatible ordered quotients for min/max have a classical algebraic foundation; a numerical representation still needs its own contract.

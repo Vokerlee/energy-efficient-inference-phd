@@ -1033,3 +1033,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`park2026executionexpressivity`](../papers/2026-park-floating-point-execution-expressivity.md): Existing execution-aware distinguishability does not itself solve retained-state acquisition or native cost.
 
 - [`hwang2025floatinterval`](../papers/2025-hwang-floating-point-interval-completeness.md): Generic native expressivity and provable robustness are established; a resource-constrained controller requires additional results.
+
+- [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Congruence and quotient theory already describe operation-compatible observers; valid action emission is an additional specification.
