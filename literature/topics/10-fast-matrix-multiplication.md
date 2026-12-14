@@ -345,3 +345,5 @@ Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-
 - [`dumas2011kronecker`](../papers/2011-dumas-kronecker-packing.md): Existing compressed matrix arithmetic and separate compression/multiplication/extraction costs; numeric output packing is not automatically a new neural algorithm or a narrow native operand format.
 
 - [`ballard2016stability`](../papers/2016-ballard-fast-matmul-stability.md): Coefficient growth, accumulation depth and input properties are established stability dimensions.
+
+- [`taoLectureSumsets`](../papers/undated-tao-sumset-lectures.md): Classical sumset growth constrains exact finite-alphabet mixing, distinct from real tensor rank.
