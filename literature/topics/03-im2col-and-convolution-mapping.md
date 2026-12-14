@@ -499,3 +499,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`gopalakrishnan2020hfnet`](../papers/2020-gopalakrishnan-hfnet.md): Toeplitz/block layouts and halo footprint optimization are existing crossbar mapping analyses.
 
 - [`ferrari2023sconv`](../papers/2023-ferrari-sconv.md): On-demand expansion, shift-based packing and pointwise bypass strengthen the convolution baseline.
+
+- [`anam2012throughputconv`](../papers/2012-anam-throughput-convolution.md): A statistics-driven quantization/packing layer before an unchanged convolution core is explicit prior.
