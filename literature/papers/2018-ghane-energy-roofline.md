@@ -19,3 +19,16 @@ Supports analyzing energy per useful operation alongside a performance roofline,
 ## Limits and transfer conditions
 
 The model uses simplified energy terms and older GPUs. Its treatment of constant system energy needs care when runtime changes; our model uses background power integrated over duration.
+
+## Duration and event-boundary refresh — 14 December 2026
+
+Revisited Section II, Equations 1–10 in version 1; no GPU reproduction. The
+paper introduces arithmetic/memory energy terms and a constant system-energy
+assumption before its kernel model.
+
+For comparisons with different durations, separately justify cancellation of
+background energy or account for integrated background power. Transport events
+at different memory levels need their own prices; a sum of bytes is a stated
+hypothetical control rather than a calibrated energy estimate. Equal operation
+counts with different precision do not establish equal arithmetic energy, and
+smaller issue counts alone do not quantify end-to-end benefit.
