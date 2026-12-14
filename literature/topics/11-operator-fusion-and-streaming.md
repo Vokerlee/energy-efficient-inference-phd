@@ -420,3 +420,5 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Streaming state as a one-way message is an established acquisition-memory lower-bound method; a small completed observation does not guarantee small forward working state.
 
 - [`budiu2023dbsp`](../papers/2023-budiu-dbsp.md): General incremental composition and custom primitive optimization are prior; numerical efficiency needs a specific proof.
+
+- [`mathlib2026minmax`](../papers/2026-mathlib-monotone-minmax.md): Value commutation does not establish preservation of indices or side observations.
