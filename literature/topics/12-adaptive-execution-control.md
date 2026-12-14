@@ -1063,3 +1063,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`friedman1993chasing`](../papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
 
 - [`borodin1992tasks`](../papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.
+
+- [`bansal2018nested`](../papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.

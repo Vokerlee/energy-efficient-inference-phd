@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[bansal2018nested](papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.
+
 [borodin1992tasks](papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.
 
 [friedman1993chasing](papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
