@@ -1105,3 +1105,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`pnueli2002counterabstraction`](../papers/2002-pnueli-counter-abstraction.md): An abstraction valid for one property need not preserve exact resource scores; the inspected scope is the primary abstract only.
 
 - [`banerjee2026precisionscheduling`](../papers/2026-banerjee-precision-switching-control.md): Separate synthesized controller schedules, numerical-model fidelity and target-array resource prices.
+
+- [`wakaiki2015modemismatch`](../papers/2015-wakaiki-quantized-mode-mismatch.md): Sampled-mode mismatch bounds do not transfer to unrelated model trajectories without a valid information relation.
