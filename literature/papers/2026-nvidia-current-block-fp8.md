@@ -40,3 +40,18 @@ needs scale reconciliation or independently scaled partial sums; finer source
 groups do not automatically inherit a single-scale K256 instruction's cost.
 Conversely, using K256 groups in a prototype is not a faithful implementation
 of the documented128-value blockwise or32-value MXFP8 recipes.
+
+## Focused revisit: source passes and scale semantics, 14 December 2026
+
+Re-read the official current-scaling page's scaling and performance sections
+(version 2.21.0); recipes and kernels were not executed. The documented
+tensor-level path obtains current amax before casting and describes two reads.
+A producer-fused or buffered small-group implementation needs its own schedule;
+this statement is not a universal two-pass lower bound.
+
+The current per-tensor scale is FP32 and obtained from the range ratio. It
+must not be identified with the power-of-two scale contract of blockwise or
+MX paths. An intrinsic binary-significand error invariant under binary
+rescaling need not bound error under an arbitrary FP32 scale. Comparing an
+observer against this recipe requires matching scale and rounding semantics,
+source availability, payload production and local-buffer ownership.
