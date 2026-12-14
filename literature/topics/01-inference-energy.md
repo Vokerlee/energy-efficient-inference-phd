@@ -61,6 +61,12 @@ The following equations are this review's analytical framework, informed by
 [action-based accelerator modeling](../papers/2019-wu-accelergy.md).
 They are not a fitted model of our chip.
 
+[Verhelst, Benini and Verma](../papers/2025-verhelst-accelerator-rooflines.md)
+already connect memory-level throughput/energy ceilings, quantization,
+sparsity and utilization. A transformation that changes arithmetic counts
+must also preserve a fixed useful-task denominator when comparing methods;
+its newly executed GOPS are not by themselves a task-level gain.
+
 Let F be useful arithmetic operations, D_l bytes crossing memory boundary l,
 B_l its sustainable bandwidth, and C the sustainable arithmetic ceiling for
 the chosen shape and mode. A simplified lower bound is:
