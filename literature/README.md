@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[ULPPACK arithmetic packing](papers/2022-won-ulppack.md): Guard widths and local accumulation trade useful products against extraction and wider output registers.
+
 [Adaptive convolution packing](papers/2012-anam-throughput-convolution.md): An external quantization/packing layer already adapts from block statistics while retaining the convolution core.
 
 [GEMM computation channel](papers/2012-anastasia-computation-channel.md): Adaptive quantization, numerical packing and throughput/distortion control already form a general framework.
