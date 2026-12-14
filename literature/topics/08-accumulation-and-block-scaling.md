@@ -638,3 +638,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Internal exponent scaling differs from rounded scale products.
 
 - [`vinayakumar2026scaleplacement`](../papers/2026-vinayakumar-scale-placement.md): Scale-placement equivalence depends on arithmetic and reduction structure.
+
+- [`hwang2025floatingexpressivity`](../papers/2025-hwang-floating-point-expressivity.md): Sequential rounding already amplifies and distinguishes inputs; operation and query restrictions govern transfer.
