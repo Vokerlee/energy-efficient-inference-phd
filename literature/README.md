@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Structured closest-lattice decoding](papers/2014-mckilliam-voronoi-first-kind.md): Existing obtuse-superbasis/Voronoi machinery; finite-source quality ordering and native preparation require separate translation.
+
 [Analytical precision and classification mismatch](papers/2017-sakr-analytical-precision.md): Independent-noise and linearization premises differ from deterministic finite-input precision ordering; derivative acquisition is explicit preparation.
 
 [Cumulative coherence and sparse receiver profiles](papers/2004-tropp-cumulative-coherence.md): Existing support-sensitive correlation sums and Gram conditioning; a deterministic rounding comparison still needs its own numerical contract.
