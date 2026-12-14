@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[GPTQ and Babai geometry](papers/2026-chen-gptq-babai-geometry.md): Existing reconstruction/CVP equivalence with explicit rank, domain and clipping premises; activation use alone is insufficient novelty.
+
 [Structured closest-lattice decoding](papers/2014-mckilliam-voronoi-first-kind.md): Existing obtuse-superbasis/Voronoi machinery; finite-source quality ordering and native preparation require separate translation.
 
 [Analytical precision and classification mismatch](papers/2017-sakr-analytical-precision.md): Independent-noise and linearization premises differ from deterministic finite-input precision ordering; derivative acquisition is explicit preparation.
