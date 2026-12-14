@@ -1438,3 +1438,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`banerjee2026precisionscheduling`](papers/2026-banerjee-precision-switching-control.md): Existing precision/state/quality/cost scheduling; distinguish prepared schedules and online reference observation.
 
 - [`wakaiki2015modemismatch`](papers/2015-wakaiki-quantized-mode-mismatch.md): Existing mismatch-duration/dwell-time analysis; retain the sampled-mode information premise.
+
+- [`rabin1959automata`](papers/1959-rabin-scott-automata.md): Classical minimum-state/future-suffix foundation; native arithmetic and input contracts need separate derivation.
