@@ -1069,3 +1069,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`boldo2011flocq`](../papers/2011-boldo-flocq.md): Existing unified arithmetic-format and rounding apparatus; native state equivalence and physical service require additional contracts.
 
+- [`werter1989filters`](../papers/1989-werter-recursive-filter-stability.md): Classical recursive-filter quantization dynamics; a real contraction does not certify native history forgetting or a cheap cost observer.
+
