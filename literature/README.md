@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Streaming extrema](papers/2006-lemire-running-extrema.md): Reusable window statistics are established; total comparisons and per-input service deadlines differ.
+
 [Materialized aggregate views](papers/1996-harinarayan-materialized-cubes.md): Budgeted retention of derived query results is established; abstract-level triage, with numerical derivations and timing left as separate obligations.
 
 [Online FP8 bias estimation](papers/2024-sadi-online-fp8-bias.md): Hardware observation and memory-controller conversion are prior; preserve the distinction between historical estimation and current-group certification.

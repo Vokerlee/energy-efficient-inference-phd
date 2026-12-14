@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+[`lemire2006extrema`](../papers/2006-lemire-running-extrema.md): Compare window observers against incremental extrema; distinguish complete-stream work from a per-input hardware deadline.
+
 [`sadi2024onlinefp8`](../papers/2024-sadi-online-fp8-bias.md): A concrete comparator for the observation interface; see the canonical review for its estimation horizon and acquisition mechanism.
 
 [Adaptive sigma-delta](../papers/2001-aldajani-adaptive-sigma-delta.md)
