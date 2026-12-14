@@ -1540,3 +1540,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`almagor2026complexitybound`](papers/2026-almagor-determinization-complexity-bound.md): Constructive primitive-recursive determinisation bound follows earlier decidability; recoverable run gaps differ from one signed ranking counter.
 
 - [`kuzmin2022fp8exponent`](papers/2022-kuzmin-fp8-exponent.md): Existing floating-grid, scale and expected-MSE analysis; distinguish exact empirical source summaries and paid acquisition.
+
+- [`dincic2025simplifiedfp`](papers/2025-dincic-simplified-floating-evaluation.md): Gaussian SQNR approximation is existing compact error evaluation; abstract-only reading leaves detailed construction and exact empirical transfer unresolved.

@@ -1043,3 +1043,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`amboage2026piso`](../papers/2026-amboage-piso-scales.md): Code-transition sweeps and incremental calibrated objectives are established; offline weight-scale optimization differs from a paid online source/receiver certificate.
 
 - [`kuzmin2022fp8exponent`](../papers/2022-kuzmin-fp8-exponent.md): FP8 grid/scale and expected-error analysis are prior; exact live merge and source-acquisition costs require their own evidence.
+
+- [`dincic2025simplifiedfp`](../papers/2025-dincic-simplified-floating-evaluation.md): Gaussian SQNR approximation is existing compact error evaluation; abstract-only reading leaves detailed construction and exact empirical transfer unresolved.
