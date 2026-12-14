@@ -24,3 +24,11 @@ Thus speculate–verify–repair, margin certificates and exact-trajectory recov
 are established comparators. A different adaptive numerical application still
 needs its own finite-arithmetic, state and paid verification contracts. Reported
 clustering performance is not evidence of neural-accelerator speed or energy.
+
+## Reconstruction assumptions
+
+Focused refresh, 14 December 2026: Sections 4.2–4.7 and A.5/A.11. Fixed-label
+sufficient statistics enable reconstruction; only a verified prefix is trusted
+after a mismatch. Replay and closed-form reconstruction have different finite
+arithmetic contracts. This does not give a free compact summary of a rounded
+EMA or of policy-dependent neural inputs. No code or experiment was reproduced.
