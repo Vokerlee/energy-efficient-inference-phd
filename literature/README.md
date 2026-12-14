@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Generalized covering designs](papers/2011-bailey-generalized-covering.md): Existing overlapping-block constructions; verify the covered tuple family before transferring bounds.
+
 [Multilinear block terms](papers/2024-domanov-multilinear-block-terms.md): Existing two-mode factorization apparatus; distinguish the inspected draft from the published version.
 
 [Tensor decomposition foundations](papers/2009-kolda-tensor-decompositions.md): Distinguish multilinear ranks, scalar rank and executable instruction costs.
