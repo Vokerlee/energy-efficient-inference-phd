@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[GEMM computation channel](papers/2012-anastasia-computation-channel.md): Adaptive quantization, numerical packing and throughput/distortion control already form a general framework.
+
 [NeuronCore v2 vector service](papers/2026-aws-neuroncore-v2-vector.md): FP32 vector arithmetic, partition layout and shared-memory access constrain engine composition.
 
 [Bounded coefficient circuits](papers/2003-burgisser-bounded-coefficients.md): Algebraic complexity already prices restricted constants; finite intermediate alphabets require separate premises.
