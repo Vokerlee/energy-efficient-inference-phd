@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Conservative covariance quantization](../papers/2021-funk-conservative-covariance.md): Diagonal dominance is established; its quantified object and guarantee matter.
+
 [Contraction-gauge preconditioning](../papers/2026-sao-contraction-gauge.md): Preserve stochastic, deterministic and native-execution distinctions when transferring the unified model.
 
 [Metric-driven mixed precision](../papers/2024-rasquinha-metric-mixed-precision.md): Format guidance, dynamic scales and tensor statistics are prior; exact runtime source predicates and their physical acquisition require separate evidence.
