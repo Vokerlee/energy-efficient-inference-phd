@@ -1115,3 +1115,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`reissig2011nonlinearabstractions`](../papers/2011-reissig-nonlinear-abstractions.md): Separate conservative history languages, exact native observers and priced resource claims.
 
 - [`buchheim2025binaryextended`](../papers/2025-buchheim-binary-control-extended-formulations.md): Projecting switching behavior to resource bounds has existing optimization tools; preserve source and discretization contracts.
+
+- [`bendotti2018minupdown`](../papers/2018-bendotti-min-up-down-polytope.md): Distinguish single-controller envelopes from coupled architectural feasibility.
