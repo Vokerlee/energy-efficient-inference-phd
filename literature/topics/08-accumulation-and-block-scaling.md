@@ -634,3 +634,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`lau2026pcast`](../papers/2026-lau-pcast-precision.md): Iteration order, scale criteria and underflow guarantees depend on explicit assumptions.
 
 - [`lim2022rlibmall`](../papers/2022-lim-rlibm-all.md): Match the intermediate exponent and rounding premises explicitly.
+
+- [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Internal exponent scaling differs from rounded scale products.

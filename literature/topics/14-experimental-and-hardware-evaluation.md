@@ -1083,3 +1083,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`dong2022gdp`](../papers/2022-dong-gaussian-differential-privacy.md): Functional descriptors and tight adaptive composition already have an established apparatus.
 
 - [`chen2010cpack`](../papers/2010-chen-cpack.md): Include lossless source controls, decompression and effective placement costs.
+
+- [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Pin arithmetic disclosures before comparing simulator results.
