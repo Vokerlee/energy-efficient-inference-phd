@@ -1398,3 +1398,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`thapper2016finitecsp`](papers/2016-thapper-finite-valued-csp.md): Finite-domain complexity classification is prior; retain numerical domain and objective restrictions.
 
 - [`lim2022rlibmall`](papers/2022-lim-rlibm-all.md): Query-preserving rounding intermediates are established; topics 08 and 12.
+
+- [`chen2010cpack`](papers/2010-chen-cpack.md): Lossless dictionary hardware and effective capacity are established; topics 02 and 14.
