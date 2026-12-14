@@ -1091,3 +1091,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`wan2026decisiondesign`](../papers/2026-wan-decision-focused-experimental-design.md): Match the actual decision and physical acquisition cost.
 
 - [`giacobbe2020quantizedrobustness`](../papers/2020-giacobbe-quantized-network-robustness.md): Finite arithmetic semantics matter; distinguish fixed-point exact sums from rounded FP32 reductions.
+
+- [`ranzato2004strong`](../papers/2004-ranzato-strong-preservation.md): Distinguish property preservation from physical service optimality.
