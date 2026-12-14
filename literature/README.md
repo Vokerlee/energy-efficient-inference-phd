@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[OFP8 interchange and conversion](papers/2023-ocp-ofp8-specification.md): Versioned finite formats, saturation and rounding do not specify native accumulation or operand FTZ.
+
 [bansal2018nested](papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.
 
 [borodin1992tasks](papers/1992-borodin-metrical-task-systems.md): Existing joint execution/transition model for unknown future requests; numerical guards and physical state costs remain explicit.
