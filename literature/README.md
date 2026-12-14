@@ -1532,3 +1532,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`bendotti2018minupdown`](papers/2018-bendotti-min-up-down-polytope.md): Existing operating/startup and dwell models; multiple controllers require explicit shared constraints.
 
 - [`fan2016outputobservability`](papers/2016-fan-output-observability.md): Existing output-prediction observability and finite-input observers; retain internal-rounding and reference-output acquisition premises.
+
+- [`alur2013costregister`](papers/2013-alur-cost-register-automata.md): Finite control with infinite-domain cost registers is prior; register count is not bit complexity or a finite ranking recognizer.

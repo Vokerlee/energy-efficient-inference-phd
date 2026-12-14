@@ -1075,3 +1075,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`fan2016outputobservability`](../papers/2016-fan-output-observability.md): State reduction for output prediction is established; distinguish real internal dynamics, native rounding and available reference outputs.
 
+
+- [`alur2013costregister`](../papers/2013-alur-cost-register-automata.md): Finite control with infinite-domain cost registers is prior; register count is not bit complexity or a finite ranking recognizer.
