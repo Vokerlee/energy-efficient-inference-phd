@@ -1,5 +1,7 @@
 # 08 — Accumulation precision and block-scale arithmetic
 
+[Interval trailing-zero selection](../papers/2011-stackoverflow-interval-trailing-zero.md): Coarsest dyadic representative selection is established; finite-source numerical identities and hardware costs require separate proof.
+
 [CUDA BF16 boundaries](../papers/2026-nvidia-bf16-constants.md): Maximum finite and infinity are distinct encodings; subnormal representation and matrix execution behavior require separate checks.
 
 [Tritify](../papers/2026-karim-tritify-exact-integer-inference.md): Specified integer paths and range-based i64/i128 selection are existing controls; preserving their own bits differs from emulating a truncated floating instruction.
