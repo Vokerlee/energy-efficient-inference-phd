@@ -1035,3 +1035,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`hwang2025floatinterval`](../papers/2025-hwang-floating-point-interval-completeness.md): Generic native expressivity and provable robustness are established; a resource-constrained controller requires additional results.
 
 - [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Congruence and quotient theory already describe operation-compatible observers; valid action emission is an additional specification.
+
+- [`petreczky2013switchedrealization`](../papers/2013-petreczky-discrete-switched-realization.md): Known switched-state observability precedes mode-history reductions; available branch categories and finite retained bits require separate proofs.
