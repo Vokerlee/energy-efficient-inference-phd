@@ -1067,3 +1067,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`bansal2018nested`](../papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.
 - [`ocp2023ofp8spec`](../papers/2023-ocp-ofp8-specification.md): Interchange, rounding and saturation contracts constrain representation equivalence; native accumulation and FTZ remain separate.
 
+- [`boldo2011flocq`](../papers/2011-boldo-flocq.md): Existing unified arithmetic-format and rounding apparatus; native state equivalence and physical service require additional contracts.
+

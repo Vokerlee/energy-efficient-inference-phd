@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Flocq numerical contracts](papers/2011-boldo-flocq.md): An existing unified format/rounding apparatus; native reduction, scale equivalence and control costs need explicit premises.
+
 [OFP8 interchange and conversion](papers/2023-ocp-ofp8-specification.md): Versioned finite formats, saturation and rounding do not specify native accumulation or operand FTZ.
 
 [bansal2018nested](papers/2018-bansal-nested-convex-chasing.md): Existing nested-intersection and movement framework; do not identify exponent distance with hardware reload or rescaling costs.
