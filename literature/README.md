@@ -1402,3 +1402,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`chen2010cpack`](papers/2010-chen-cpack.md): Lossless dictionary hardware and effective capacity are established; topics 02 and 14.
 
 - [`riscv2026imescales`](papers/2026-riscv-integrated-matrix-scale-semantics.md): Draft scale/rounding contract; topics 08 and 14.
+
+- [`vinayakumar2026scaleplacement`](papers/2026-vinayakumar-scale-placement.md): Guarded scale placement is prior; topics 08 and 12.

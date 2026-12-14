@@ -1007,3 +1007,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`kulynych2026ipb`](../papers/2026-kulynych-integral-probability-boundaries.md): Conditional expectation frontiers already sharpen scalar discrepancy bounds.
 
 - [`lim2022rlibmall`](../papers/2022-lim-rlibm-all.md): Restricted future numerical observations already admit sufficient intermediates.
+
+- [`vinayakumar2026scaleplacement`](../papers/2026-vinayakumar-scale-placement.md): Existing static/runtime legality guards for scale placement.
