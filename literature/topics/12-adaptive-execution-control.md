@@ -1071,3 +1071,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`werter1989filters`](../papers/1989-werter-recursive-filter-stability.md): Classical recursive-filter quantization dynamics; a real contraction does not certify native history forgetting or a cheap cost observer.
 
+- [`catsigeras2017complexity`](../papers/2017-catsigeras-piecewise-contraction-complexity.md): Check the complexity object, fixed-map and separation premises before transferring symbolic-contraction results to native controllers.
+

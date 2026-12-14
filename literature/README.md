@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Symbolic contraction complexity](papers/2017-catsigeras-piecewise-contraction-complexity.md): Existing itinerary-complexity theory; autonomous separated maps differ from rounded weighted cost profiles.
+
 [Finite-word recursive filters](papers/1989-werter-recursive-filter-stability.md): Persistent states and forced-response behavior are classical; transfer requires the actual quantizer and rounding convention.
 
 [Flocq numerical contracts](papers/2011-boldo-flocq.md): An existing unified format/rounding apparatus; native reduction, scale equivalence and control costs need explicit premises.
