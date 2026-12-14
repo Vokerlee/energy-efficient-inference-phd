@@ -495,3 +495,5 @@ Separate layout-induced conflict changes from numeric-format effects.
 - [`dinh2023mappers`](../papers/2023-dinh-tensor-mappers-lower-bounds.md): Existing tensor communication/mapping program, with an explicit precision-dependent restriction on partial-sum storage.
 
 - [`qin2018diagonalwise`](../papers/2018-qin-diagonalwise-refactorization.md): Existing diagonal embedding and channel grouping; retain direct vector and preparation controls.
+
+- [`gopalakrishnan2020hfnet`](../papers/2020-gopalakrishnan-hfnet.md): Toeplitz/block layouts and halo footprint optimization are existing crossbar mapping analyses.
