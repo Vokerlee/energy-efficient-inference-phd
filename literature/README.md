@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Decode late, multiply once](papers/2026-tapson-decode-late.md): Code-indexed activation sums are an existing arithmetic alternative; grouping costs and floating order remain explicit.
+
 [ULPPACK arithmetic packing](papers/2022-won-ulppack.md): Guard widths and local accumulation trade useful products against extraction and wider output registers.
 
 [Adaptive convolution packing](papers/2012-anam-throughput-convolution.md): An external quantization/packing layer already adapts from block statistics while retaining the convolution core.

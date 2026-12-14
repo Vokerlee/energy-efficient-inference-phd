@@ -412,3 +412,5 @@ Additional comparator: [ISTS](../papers/2026-wang-ists.md).
 - [ResRound](../papers/2026-zhang-resround.md): Live selection and complete overflow correction; training-specific implementation.
 
 - [ribar2024sparqattention](../papers/2024-ribar-sparq-attention.md): Missing attention mass is already reassigned to a maintained mean; estimated selection differs from a certificate.
+
+- [`tapson2026decodelate`](../papers/2026-tapson-decode-late.md): Code-bin activation accumulation delays decoding; count storage, grouping and actual floating reduction order.
