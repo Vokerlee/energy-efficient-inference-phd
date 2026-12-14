@@ -25,3 +25,19 @@ BF16 magnitude words. Compare their actual conversion rules and later queries.
 These inspected passages do not establish preservation of every later integer
 quantizer; that scope boundary alone establishes no new algorithm's novelty.
 No format conversion, training result or hardware implementation was reproduced.
+
+## Focused revisit: shared bias and exact accumulation, 14 December 2026
+
+The conference endpoint again returned a browser challenge. Re-read the
+[author thesis](https://phwl.org/assets/images/2021/10/sfox21.pdf), Chapter 5,
+Sections 5.2.2–5.2.3, equations 5.2–5.6 and Table 5.1. Later implementation,
+synthesis and training results were not reproduced or newly audited.
+
+Shared exponent bias and shifted integer accumulation are established
+co-design mechanisms. The text explicitly relates accumulator and shifter
+widths to format range. A small exact accumulator under a declared exponent
+span is therefore a specialization of existing arithmetic, not a new general
+accumulation method. Source normalization, finite summand count, overflow,
+rounding at export and the work of maintaining that span remain explicit
+application obligations; dot-product units do not directly price a source
+error observer's reduction or memory schedule.
