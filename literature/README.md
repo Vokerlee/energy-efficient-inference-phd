@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[HFNet crossbar mapping](papers/2020-gopalakrishnan-hfnet.md): Toeplitz input sharing and rectangular footprint optimization already have explicit formulations.
+
 [Diagonal depthwise refactorization](papers/2018-qin-diagonalwise-refactorization.md): Exact operator rearrangement and channel grouping are existing strong matrix baselines.
 
 [Apple AMX overlap implementation](papers/2025-zhou-amx-performance.md): Masked outer products and output-register semantics govern transfer to other matrix interfaces.
