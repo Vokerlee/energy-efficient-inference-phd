@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Contraction-gauge preconditioning](papers/2026-sao-contraction-gauge.md): An existing joint representation, error and operand-reuse apparatus.
+
 [Fidelity regret](papers/2026-flynn-fidelity-regret.md): Decision-oriented simulator assessment is prior; reference semantics and rescoring costs matter.
 
 [Operational validation](papers/2016-sargent-operational-validation.md): Fidelity relative to an intended question is established; statistical validation assumptions differ from deterministic numerical certificates.
