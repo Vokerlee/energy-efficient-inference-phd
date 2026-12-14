@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Semiring constraints](papers/1997-bistarelli-semiring-constraints.md): A general feasibility/optimization framework is established; abstract-only triage does not verify its algebraic premises for adaptive tensor comparisons.
+
 [Bucket elimination](papers/1999-dechter-bucket-elimination.md): Local source/cost factors and conditioning already have a general solver apparatus; factor representation, domain sizes and physical observation costs remain explicit.
 
 [Cardinality-constrained multicuts](papers/2009-bentz-cardinality-multicut.md): Distinguish an edge-count constraint from a fixed count of labeled source vertices before transferring complexity results.
