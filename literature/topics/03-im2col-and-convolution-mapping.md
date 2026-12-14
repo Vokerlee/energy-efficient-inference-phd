@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Local histogram algebra](../papers/2022-sporring-local-histogram-algebra.md): Existing overlap partitioning is a strong baseline for source-view statistics; hardware deadlines and native numerical claims remain separate.
+
 [Binary local histograms](../papers/2022-sporring-binary-local-histograms.md): Shared source values constrain count sequences across windows; independently admissible counts need not form a realizable stream.
 
 [Window reconstruction](../papers/2017-alpers-window-reconstruction.md): Count-consistency complexity is established in discrete tomography; retain the exact measurement and overlap assumptions.

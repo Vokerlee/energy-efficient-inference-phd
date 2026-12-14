@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Local histogram algebra](../papers/2022-sporring-local-histogram-algebra.md): Test numerical cost claims against one consistent underlying source, rather than a Cartesian product of overlapping marginal statistics.
+
 [Hysteresis operators](../papers/2022-brokate-hysteresis-operators.md): Classical relay memory explains why equality of terminal smoothed statistics is weaker than preservation of adaptive execution; retain rounding, event clocks and cost observations.
 
 [High-rate MatMul II](../papers/2026-ordentlich-high-rate-matmul-ii.md): Expected distortion and compressed-weight bandwidth concern a specified dequantize-then-compute setting; retain encoder/decoder information and execution assumptions.
