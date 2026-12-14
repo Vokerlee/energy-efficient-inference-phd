@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[friedman1993chasing](papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
+
 [GEMM preparation boundaries](papers/2026-nvidia-gemm-quantization-boundaries.md): Official pre-quantized versus quantization-inclusive comparisons; raw native throughput does not include representation production and retention.
 
 [Accelerator throughput and energy rooflines](papers/2025-verhelst-accelerator-rooflines.md): Existing joint treatment of memory levels, quantization, sparsity and utilization; distinguish useful work from issued arithmetic and physical traffic.

@@ -1059,3 +1059,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`bendotti2018minupdown`](../papers/2018-bendotti-min-up-down-polytope.md): Minimum up/down and startup modeling is prior; shared constraints differ from independent mode languages.
 
 - [`brokate2022hysteresis`](../papers/2022-brokate-hysteresis-operators.md): Classical relay memory and projection recurrences supply a baseline for retained precision modes; preserve native arithmetic and observation cadence separately.
+
+- [`friedman1993chasing`](../papers/1993-friedman-convex-body-chasing.md): Existing online feasible-set movement apparatus; the cost metric must match actual preparation transitions.
