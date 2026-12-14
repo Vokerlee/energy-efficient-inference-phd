@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Diagonal depthwise refactorization](papers/2018-qin-diagonalwise-refactorization.md): Exact operator rearrangement and channel grouping are existing strong matrix baselines.
+
 [Apple AMX overlap implementation](papers/2025-zhou-amx-performance.md): Masked outer products and output-register semantics govern transfer to other matrix interfaces.
 
 [Restricted biclique covers](papers/2018-epasto-restricted-biclique.md): Membership limits differ from native side capacities and representation costs.
