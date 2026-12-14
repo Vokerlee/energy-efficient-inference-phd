@@ -349,3 +349,5 @@ Additional comparator: [rump2012fastinterval](../papers/2012-rump-fast-interval-
 - [`taoLectureSumsets`](../papers/undated-tao-sumset-lectures.md): Classical sumset growth constrains exact finite-alphabet mixing, distinct from real tensor rank.
 
 - [`burgisser2003bounded`](../papers/2003-burgisser-bounded-coefficients.md): Existing bounded-coefficient circuits price algebraic preparation but do not enforce finite-word closure.
+
+- [`anastasia2012computationchannel`](../papers/2012-anastasia-computation-channel.md): Adaptive statistics, quantization and floating arithmetic packing already have a throughput/distortion apparatus.
