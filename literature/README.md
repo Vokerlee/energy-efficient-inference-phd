@@ -1408,3 +1408,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`golovin2010ec2`](papers/2010-golovin-equivalence-class-determination.md): Existing claim-class test acquisition; topics 12 and 14.
 
 - [`wan2026decisiondesign`](papers/2026-wan-decision-focused-experimental-design.md): Decision-focused sequential design is prior art; topics 12 and 14.
+
+- [`giacobbe2020quantizedrobustness`](papers/2020-giacobbe-quantized-network-robustness.md): Nonmonotonic robustness across precisions is established; topics 13 and 14.
