@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Multilinear block terms](../papers/2024-domanov-multilinear-block-terms.md): A sum of bounded-mode bilinear primitives already has a tensor-decomposition model.
+
 [Tucker and mode ranks](../papers/2009-kolda-tensor-decompositions.md): Existing algebraic foundations; physical adapters and finite arithmetic remain paid.
 
 Additional comparator: [Conservative AMM v5](../papers/2026-uhlmann-conservative-amm-v5.md) — Protected exact components are paid; the earlier exact dense theorem was withdrawn.
