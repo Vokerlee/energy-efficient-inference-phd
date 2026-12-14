@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Window-constrained binary reconstruction](papers/2017-alpers-window-reconstruction.md): Existing complexity results depend on row/column measurements and window patterns; do not transfer their hardness directly to convolution statistics.
+
 [Overlapping sequence constraints](papers/2008-maher-sequence-flow.md): Existing LP/flow formulations provide a baseline for source-consistent interval statistics; numerical control and multidimensional views add separate obligations.
 
 [Hysteresis operators](papers/2022-brokate-hysteresis-operators.md): Relay memory and projection recurrences are established; distinguish terminal numerical state, retained mode and accumulated execution cost.
