@@ -1015,3 +1015,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`wan2026decisiondesign`](../papers/2026-wan-decision-focused-experimental-design.md): Directional acquisition differs from a native guard certificate.
 
 - [`mathlib2026minmax`](../papers/2026-mathlib-monotone-minmax.md): Prove the specific encoder and observed interface rather than rename classical order algebra.
+
+- [`ranzato2004strong`](../papers/2004-ranzato-strong-preservation.md): Existing preservation/refinement foundation; runtime costs remain separate.
