@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Quantized verification complexity](papers/2026-alsmann-quantised-verification-complexity.md): Separate arithmetic, specification language and the role of precision; “dynamic” in the decision instance is distinct from an online controller.
+
 [Precision Contract whitepaper](papers/2026-sorenson-precision-contract-whitepaper.md): Author-proposed behavioral rate framing; limited formal-definition reading, without independently verified publication timing, compiler or experiments.
 
 [Ellipsoid Bounds for Convex Quadratic Integer Programming](papers/2015-buchheim-ellipsoid-rounding.md): Existing rounding/optimization geometry; publisher-abstract scope only.

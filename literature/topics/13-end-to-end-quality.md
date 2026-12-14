@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Quantized verification complexity](../papers/2026-alsmann-quantised-verification-complexity.md): Universal verification and current-input admission have different quantifiers; fixed versus supplied arithmetic must be explicit. Focused problem-definition reading only.
+
 [Precision Contract whitepaper](../papers/2026-sorenson-precision-contract-whitepaper.md): A proposed contract-relative encoding objective; distinguish elementary tolerance monotonicity from heuristic precision ordering.
 
 [Ellipsoid Bounds for Convex Quadratic Integer Programming](../papers/2015-buchheim-ellipsoid-rounding.md): Existing rounding/optimization geometry; publisher-abstract scope only.
