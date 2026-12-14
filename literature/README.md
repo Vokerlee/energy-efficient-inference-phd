@@ -1442,3 +1442,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`rabin1959automata`](papers/1959-rabin-scott-automata.md): Classical minimum-state/future-suffix foundation; native arithmetic and input contracts need separate derivation.
 
 - [`saarikivi2017symbolicminimization`](papers/2017-saarikivi-symbolic-transducer-minimization.md): Symbolic minimization and register-invariant reductions are prior; distinguish control locations from retained numerical information.
+
+- [`reissig2011nonlinearabstractions`](papers/2011-reissig-nonlinear-abstractions.md): Finite-memory conservative behavior abstractions are prior; smooth invertibility does not cover rounding maps automatically.
