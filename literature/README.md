@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[FlatPack](papers/2022-eldstal-ahrens-flatpack.md): Compressed capacity and transaction traffic differ; metadata, split accesses and repacking are established physical costs.
+
 [Block128 dispatch RFC](papers/2026-wang-block128-dispatch-rfc.md): Destination-dependent scale ownership and fused receiver requantization are existing service comparators; proposal status and numerical contract matter.
 
 [CUDA BF16 boundaries](papers/2026-nvidia-bf16-constants.md): Official finite, infinity and subnormal encodings; operand representation does not establish native arithmetic semantics.
