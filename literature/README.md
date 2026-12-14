@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Floating-point interval completeness](papers/2025-hwang-floating-point-interval-completeness.md): Native addition/multiplication already have a strong expressivity theory; existence differs from restricted information and service costs.
+
 [Execution-dependent expressivity](papers/2026-park-floating-point-execution-expressivity.md): An existing distinguishability framework includes reduction orders and bounded activation errors; universal representation differs from fixed-network accuracy or native service.
 
 [Floating-point expressivity](papers/2025-hwang-floating-point-expressivity.md): Sequential rounded additions already distinguish and amplify finite inputs; retained-state and restricted-service claims require a separate comparison.
