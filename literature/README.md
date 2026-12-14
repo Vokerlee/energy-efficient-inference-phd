@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Cumulative coherence and sparse receiver profiles](papers/2004-tropp-cumulative-coherence.md): Existing support-sensitive correlation sums and Gram conditioning; a deterministic rounding comparison still needs its own numerical contract.
+
 [Semantic validation cost](papers/2011-szabo-validation-cost.md): Existing comparison of validation abstractions and reference-comparison costs; finite-arithmetic soundness and physical resource claims remain separate.
 
 [Symbolic contraction complexity](papers/2017-catsigeras-piecewise-contraction-complexity.md): Existing itinerary-complexity theory; autonomous separated maps differ from rounded weighted cost profiles.
