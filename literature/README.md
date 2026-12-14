@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[SConv input packing](papers/2023-ferrari-sconv.md): On-demand input expansion and shift reuse are strong controls against materialized im2col.
+
 [HFNet crossbar mapping](papers/2020-gopalakrishnan-hfnet.md): Toeplitz input sharing and rectangular footprint optimization already have explicit formulations.
 
 [Diagonal depthwise refactorization](papers/2018-qin-diagonalwise-refactorization.md): Exact operator rearrangement and channel grouping are existing strong matrix baselines.
