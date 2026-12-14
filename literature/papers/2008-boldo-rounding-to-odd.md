@@ -27,3 +27,18 @@ at least two extra precision bits. The manuscript explicitly handles underflow
 and binade boundaries. This is a sufficient standard-rounding construction,
 not a minimum-bit retained state for a restricted family of future rescalings.
 Only SectionIII/theorem context was refreshed; later algorithms remain unaudited.
+
+## Direct late-addition prior — 14 December 2026
+
+Section IV-B Lemma 1, `AddOddEven`, also preserves a rounded sum when its
+small real addend is rounded to odd. Its stated conditions include a bound
+relating five times the odd-rounded addend to the larger operand, and a
+normal-range condition for that operand. The local proof outline relates
+this result to Theorem 3 and a virtual extended format.
+
+This is a direct prior for a retained intermediate used before a later
+addition. Fixed absolute grids, bounded future gains and common quantization
+actions need explicit comparison with these premises. Generic late-addition
+preservation is not a new contribution. Reading was limited to this lemma
+and its local proof outline; the complete FMA algorithm and Coq proof were
+not reproduced.

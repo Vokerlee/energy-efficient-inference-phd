@@ -1025,3 +1025,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`reissig2017feedback`](../papers/2017-reissig-feedback-refinement.md): Existing static-quantizer controller-refinement foundation.
 
 - [`calbert2026interfaces`](../papers/2026-calbert-control-interfaces.md): Memory and available interface variables already have a formal treatment.
+
+- [`boldo2008roundingodd`](../papers/2008-boldo-rounding-to-odd.md): Conditional preservation across a later addition is already established.
