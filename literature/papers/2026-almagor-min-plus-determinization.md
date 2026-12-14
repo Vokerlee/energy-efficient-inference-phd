@@ -11,3 +11,5 @@
 Decidability of integer min-plus automaton determinization is established. The inspected preprint supplies no complexity bound for its general procedure; this does not assert that later complexity results are absent.
 
 A restricted numerical controller must still justify a small constructive realization, source feasibility and physical cost. General decidability alone gives no practical state bound or useful hardware implementation, and not every weighted automaton admits a deterministic equivalent.
+
+The [LICS 2026 complexity follow-up](2026-almagor-determinization-complexity-bound.md) gives a constructive primitive-recursive upper bound. The original source-reading scope above remains unchanged.
