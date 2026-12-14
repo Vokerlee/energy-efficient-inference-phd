@@ -4,7 +4,7 @@
 - Authors: Piyush Sao; Narasinga Miniskar; Pedro Valero-Lara; Keita Teranishi; Sudip Seal.
 - Version: arXiv2609.31641v1, 2026.
 - Source: [primary text](https://arxiv.org/html/2609.31641v1).
-- Reading: Sections 3, 5, 6.1 and 8, Algorithms 1–2 and conditional Appendix A.2; refreshed 2026-12-12. Proofs and experiments not independently reproduced.
+- Reading: Sections 3, 5, 6.1 and 8, Algorithms 1–2 and conditional Appendix A.2; refreshed 2026-12-12. Sections 2.1–2.2 definitions refreshed 2026-12-15. Proofs and experiments not independently reproduced.
 
 ## Mechanism and comparison boundary
 
@@ -26,3 +26,10 @@ The direct implementation pays rank/SVD and optimization work. Accuracy
 guarantees do not establish kernel throughput. Multiple activation copies
 relax the reuse constraint but add generation, residency and routing costs;
 that relaxation alone is not a new rounding algorithm or demonstrated benefit.
+
+The adjacent-level construction fixes grids before choosing endpoints; its
+stochastic control is an expectation under specified independent choices.
+It should not be identified with deterministic comparison of two nested
+precisions for every source on a finite grid. A source alphabet and tie rule
+must be retained when deriving such a comparison. This distinguishes the
+questions without asserting that precision-order characterization is novel.
