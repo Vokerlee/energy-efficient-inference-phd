@@ -822,3 +822,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [`giacobbe2020quantizedrobustness`](../papers/2020-giacobbe-quantized-network-robustness.md): Properties need not transfer from real-valued or higher-precision models.
 
 - [`zhang2024quadapter`](../papers/2024-zhang-quadapter.md): Quantization can be synthesized to preserve a specified property.
+
+- [`tropp2004greedisgood`](../papers/2004-tropp-cumulative-coherence.md): Sparse-support Gram conditioning is established; distinguish it from a sharp comparison between two deterministic precision choices.
