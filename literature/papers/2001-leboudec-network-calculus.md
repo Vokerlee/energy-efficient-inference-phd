@@ -21,3 +21,17 @@ accounting. A residual bound for one declared packetization does not directly
 bound two adaptive segmentations with different future starts, eligibility or
 prices. State the actual transfer problem and charge buffering, alignment and
 conversion. Feeder-byte counts alone do not measure accelerator cycles or energy.
+
+## Observer-service revisit, 14 December 2026
+
+Additionally inspected Definition 1.3.2, Proposition 1.3.6 and the backlog/delay
+statements in Theorems 1.4.1–1.4.2 of the same dated online version. Their proof
+dependencies and full applicability conditions were not independently audited;
+the extracted proof text has inconsistent signs, so it is not used as a proof
+transcription.
+
+Arrival/service envelopes already separate total work, burstiness, retained
+backlog and delay. A low average observer cost is insufficient for a per-input
+deadline. Construct a valid workload/service model, including dependencies and
+memory ports, before applying these bounds; counting remaining operations does
+not directly give buffered tensor bytes or guarantee parallel execution.
