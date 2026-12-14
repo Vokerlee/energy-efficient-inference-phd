@@ -1440,3 +1440,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`wakaiki2015modemismatch`](papers/2015-wakaiki-quantized-mode-mismatch.md): Existing mismatch-duration/dwell-time analysis; retain the sampled-mode information premise.
 
 - [`rabin1959automata`](papers/1959-rabin-scott-automata.md): Classical minimum-state/future-suffix foundation; native arithmetic and input contracts need separate derivation.
+
+- [`saarikivi2017symbolicminimization`](papers/2017-saarikivi-symbolic-transducer-minimization.md): Symbolic minimization and register-invariant reductions are prior; distinguish control locations from retained numerical information.

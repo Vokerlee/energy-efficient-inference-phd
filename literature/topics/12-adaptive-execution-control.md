@@ -1045,3 +1045,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`wakaiki2015modemismatch`](../papers/2015-wakaiki-quantized-mode-mismatch.md): Switching-rate restrictions differ from synchronization of retained numerical-controller modes.
 
 - [`rabin1959automata`](../papers/1959-rabin-scott-automata.md): Distinguish exact same-input controller observation from the set of possible output words.
+
+- [`saarikivi2017symbolicminimization`](../papers/2017-saarikivi-symbolic-transducer-minimization.md): Symbolic reduction is established; minimality for deterministic finite transducers does not automatically minimize register-carried information.
