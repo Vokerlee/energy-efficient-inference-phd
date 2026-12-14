@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Finite-word recursive filters](papers/1989-werter-recursive-filter-stability.md): Persistent states and forced-response behavior are classical; transfer requires the actual quantizer and rounding convention.
+
 [Flocq numerical contracts](papers/2011-boldo-flocq.md): An existing unified format/rounding apparatus; native reduction, scale equivalence and control costs need explicit premises.
 
 [OFP8 interchange and conversion](papers/2023-ocp-ofp8-specification.md): Versioned finite formats, saturation and rounding do not specify native accumulation or operand FTZ.
