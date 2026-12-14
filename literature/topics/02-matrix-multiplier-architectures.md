@@ -468,3 +468,5 @@ Additional comparator: [nathan2013rebits](../papers/2013-nathan-recycled-error-b
 - [`feldman2024safmicroarchitecture`](../papers/2024-feldman-saf-microarchitecture.md): Pre-RTL microarchitectural overhead and SAF compilation are existing topics; repository abstract-only triage.
 
 - [`ahmed2026shiftattention`](../papers/2026-ahmed-shift-accumulate-attention.md): Shift arithmetic, native instruction support and projected packed throughput are distinct.
+
+- [`chen2010cpack`](../papers/2010-chen-cpack.md): Lossless dictionary hardware is a strong operand-storage comparator.
