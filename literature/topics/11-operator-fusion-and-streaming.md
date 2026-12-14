@@ -1,5 +1,7 @@
 # 11 — Operator fusion and streaming inference
 
+[`lemire2006extrema`](../papers/2006-lemire-running-extrema.md): Monotone queues provide an established streaming control; candidate retention and update bursts remain explicit resources.
+
 [`harinarayan1996cubes`](../papers/1996-harinarayan-materialized-cubes.md): Existing materialized-view selection is a baseline for retaining reusable observations; the canonical review records abstract-only reading limits.
 
 [Runtime inspector/executor](../papers/1993-leung-runtime-inspector.md): Separating plan metadata from operands is established; numerical source/view validity and acquisition/fusion costs require their own construction.
