@@ -1095,3 +1095,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`ranzato2004strong`](../papers/2004-ranzato-strong-preservation.md): Distinguish property preservation from physical service optimality.
 
 - [`feizi2009multifunctional`](../papers/2009-feizi-multifunctional-compression.md): Asymptotic coding does not price physical information access.
+
+- [`reissig2017feedback`](../papers/2017-reissig-feedback-refinement.md): Distinguish abstract feasibility from realizable control.

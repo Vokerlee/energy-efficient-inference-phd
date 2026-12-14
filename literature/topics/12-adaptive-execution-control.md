@@ -1021,3 +1021,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`zhang2024quadapter`](../papers/2024-zhang-quadapter.md): Existing preimage-guided synthesis; distinguish online observation and acquisition costs.
 
 - [`feizi2009multifunctional`](../papers/2009-feizi-multifunctional-compression.md): Bind side-information availability to each resolver.
+
+- [`reissig2017feedback`](../papers/2017-reissig-feedback-refinement.md): Existing static-quantizer controller-refinement foundation.
