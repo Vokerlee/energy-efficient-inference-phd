@@ -1073,3 +1073,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`catsigeras2017complexity`](../papers/2017-catsigeras-piecewise-contraction-complexity.md): Check the complexity object, fixed-map and separation premises before transferring symbolic-contraction results to native controllers.
 
+- [`fan2016outputobservability`](../papers/2016-fan-output-observability.md): State reduction for output prediction is established; distinguish real internal dynamics, native rounding and available reference outputs.
+

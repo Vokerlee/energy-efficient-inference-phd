@@ -1530,3 +1530,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`buchheim2025binaryextended`](papers/2025-buchheim-binary-control-extended-formulations.md): Existing convex-hull dwell formulations; native source and arithmetic must justify the projected mode language.
 
 - [`bendotti2018minupdown`](papers/2018-bendotti-min-up-down-polytope.md): Existing operating/startup and dwell models; multiple controllers require explicit shared constraints.
+
+- [`fan2016outputobservability`](papers/2016-fan-output-observability.md): Existing output-prediction observability and finite-input observers; retain internal-rounding and reference-output acquisition premises.
