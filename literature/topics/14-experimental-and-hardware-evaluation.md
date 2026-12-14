@@ -1097,3 +1097,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`feizi2009multifunctional`](../papers/2009-feizi-multifunctional-compression.md): Asymptotic coding does not price physical information access.
 
 - [`reissig2017feedback`](../papers/2017-reissig-feedback-refinement.md): Distinguish abstract feasibility from realizable control.
+
+- [`calbert2026interfaces`](../papers/2026-calbert-control-interfaces.md): Controller-interface complexity is an established comparison axis.
