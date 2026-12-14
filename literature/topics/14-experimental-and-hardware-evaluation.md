@@ -1113,3 +1113,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`saarikivi2017symbolicminimization`](../papers/2017-saarikivi-symbolic-transducer-minimization.md): Compare symbolic refinement and invariant-aware reduction before claiming a new numerical-state abstraction.
 
 - [`reissig2011nonlinearabstractions`](../papers/2011-reissig-nonlinear-abstractions.md): Separate conservative history languages, exact native observers and priced resource claims.
+
+- [`buchheim2025binaryextended`](../papers/2025-buchheim-binary-control-extended-formulations.md): Projecting switching behavior to resource bounds has existing optimization tools; preserve source and discretization contracts.
