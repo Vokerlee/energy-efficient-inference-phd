@@ -1019,3 +1019,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`ranzato2004strong`](../papers/2004-ranzato-strong-preservation.md): Existing preservation/refinement foundation; runtime costs remain separate.
 
 - [`zhang2024quadapter`](../papers/2024-zhang-quadapter.md): Existing preimage-guided synthesis; distinguish online observation and acquisition costs.
+
+- [`feizi2009multifunctional`](../papers/2009-feizi-multifunctional-compression.md): Bind side-information availability to each resolver.

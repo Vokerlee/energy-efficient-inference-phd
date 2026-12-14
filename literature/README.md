@@ -1416,3 +1416,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`ranzato2004strong`](papers/2004-ranzato-strong-preservation.md): Property-relative preservation and complete refinements are established; topics 12 and 14.
 
 - [`zhang2024quadapter`](papers/2024-zhang-quadapter.md): Certified property-preserving quantization synthesis; topics 12 and 13.
+
+- [`feizi2009multifunctional`](papers/2009-feizi-multifunctional-compression.md): Shared encoding for multiple functions; topics 12 and 14.
