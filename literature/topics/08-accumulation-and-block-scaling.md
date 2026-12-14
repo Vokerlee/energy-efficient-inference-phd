@@ -636,3 +636,5 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`lim2022rlibmall`](../papers/2022-lim-rlibm-all.md): Match the intermediate exponent and rounding premises explicitly.
 
 - [`riscv2026imescales`](../papers/2026-riscv-integrated-matrix-scale-semantics.md): Internal exponent scaling differs from rounded scale products.
+
+- [`vinayakumar2026scaleplacement`](../papers/2026-vinayakumar-scale-placement.md): Scale-placement equivalence depends on arithmetic and reduction structure.
