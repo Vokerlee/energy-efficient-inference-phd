@@ -1,3 +1,5 @@
+[Property Directed Equivalence via Abstract Simulation](papers/2016-fedyukovich-property-directed-equivalence.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
+
 [MLMC techniques for discontinuous functions](papers/2023-giles-discontinuous-mlmc.md): Discontinuous MLMC observables: established smoothing, conditional-expectation and adaptive-sampling baselines; preserve the target and probability law.
 
 [Exploiting Inexact Computations in Multilevel Monte Carlo and Other Sampling Methods](papers/2026-martinek-inexact-multilevel-sampling.md): Inexact multilevel sampling: existing adaptive computational-accuracy selection; distinguish known convergence rates from an unknown native-controller contract.
