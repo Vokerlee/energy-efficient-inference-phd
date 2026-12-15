@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Optimal scaled-codebook quantization](papers/2021-idelbayev-scaled-codebook.md): Existing exact scale/assignment search for sorted data; charge sorting and distinguish a live hardware implementation.
+
 [Grid Games](papers/2026-egiazarian-grid-games.md): Existing adaptive-grid theory; the large-block theorem relies on deterministic loss-profile convergence under bounded i.i.d. coordinates.
 
 [Universal quantization](papers/1998-gray-neuhoff-quantization.md): Classical multiple-codebook and composite-source apparatus; distinguish source structure, selector overhead and native execution cost.
