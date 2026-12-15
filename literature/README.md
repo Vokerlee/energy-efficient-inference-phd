@@ -1698,3 +1698,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`randriambololona2014codepowers`](papers/2014-randriambololona-code-powers.md): Established componentwise-code structure; topic 04.
 
 - [`grossman2020instancecertificates`](papers/2020-grossman-instance-certificates.md): Certificate availability and discovery cost differ; topics 12 and 14.
+
+- [`haghighi2026sencache`](papers/2026-haghighi-sencache.md): Sensitivity-based reuse is calibrated; its live score is not a uniform current-input certificate.

@@ -1095,3 +1095,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`kirschner2023linearpartialmonitoring`](../papers/2023-kirschner-linear-partial-monitoring.md): Linear observation maps and reward contrasts are prior; retain fixed-parameter and noise assumptions.
 
 - [`grossman2020instancecertificates`](../papers/2020-grossman-instance-certificates.md): Per-input optimality and hint validation are existing query-complexity questions.
+
+- [`haghighi2026sencache`](../papers/2026-haghighi-sencache.md): Sensitivity-based reuse is calibrated; its live score is not a uniform current-input certificate.
