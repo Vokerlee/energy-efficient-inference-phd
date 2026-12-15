@@ -26,3 +26,14 @@ The CUDA reconstruction includes a tensor-wide factor in float arithmetic.
 Input BF16 therefore does not alone fix the precision of the reconstructed
 values. No build, execution or generated-code audit was performed; this
 snapshot predates the inspected paper revision.
+
+A follow-up source reading examined `utils.h` lines 342–422 and 470–520,
+and `fp4_quant_kernel.h` lines 35–80, 165–228 and 400–445 at the same commit.
+The nearest branch uses `cvt.rn.satfinite.e2m1x2.f32`; another branch uses
+`cvt.rs.satfinite.e2m1x4.f32`. They need separate rounding analyses. The
+normalization path forms an inverse block scale, while the decoded-value
+expression combines the code, block header and global tensor maximum with
+float operations. Optional two-dimensional error reductions also change the
+selection cohort. Neither a one-dimensional block size nor ideal single-scale
+arithmetic can be assumed for every path. This remains a source-only reading,
+without checking compiler output or reproducing measured performance.
