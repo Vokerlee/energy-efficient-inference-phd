@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Quack packed rounding](papers/2026-quack-packed-stochastic-rounding.md): Pinned implementation distinguishes shared storage from identical stochastic decisions.
+
 [PTX stochastic conversion](papers/2025-nvidia-ptx-stochastic-conversion.md): Supplied randomness and packed-lane semantics belong to the arithmetic contract.
 
 [Strong multiply-add-shift](papers/2015-thorup-high-speed-hashing.md): Established finite arithmetic alternative to field hashing.
