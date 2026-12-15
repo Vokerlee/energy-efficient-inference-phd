@@ -1044,7 +1044,7 @@ or access date and a distinct documentation-reading status.
 | [`song2026roshift`](papers/2026-song-roshift.md) | 07, 09, 12 | Receiving-weight geometry and shared-projection Gram objectives already appear in activation-sparsity research. |
 | [`zimmer2025sparseswaps`](papers/2025-zimmer-sparseswaps.md) | 07, 13 | A clear comparator against claiming that Gram-based mask optimization or pairwise interactions are new mathematical ideas. |
 | [`wang2025was`](papers/2025-wang-was.md) | 07, 12, 13 | Weight-aware live masks, prepared allocation and kernel-level costs. |
-| [`oconnor2016sigmadelta`](papers/2016-oconnor-sigma-delta.md) | 06, 07, 12 | Stateful quantized temporal updates and numerical equivalence scope. |
+| [`oconnor2016sigmadelta`](papers/2016-oconnor-sigma-delta.md) | 06, 07, 12 | Stateful temporal updates; cumulative-rounding equivalence needs explicit midpoint semantics. |
 | [`kung2018adaptivetiling`](papers/2018-kung-adaptive-tiling.md) | 02, 07, 15 | Prepared sparse-weight tiling and fixed-array call reduction. |
 | [`nvidia2026delayedscaling`](papers/2026-nvidia-delayed-scaling.md) | 06, 11 | Documented historical scaling, clipping and two-pass comparison boundary. |
 | [`goubault2013unstabletests`](papers/2013-goubault-fluctuat-unstable-tests.md) | 13, 14 | Numerical decision stability and existing analysis of divergent execution paths. |
