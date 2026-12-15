@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Non-uniform task-based quantizers](papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
+
 [Bussgang decomposition and its boundaries](papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
 
 [Hardware-limited task-based quantization](papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.

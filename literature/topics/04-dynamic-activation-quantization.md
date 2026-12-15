@@ -1079,3 +1079,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`shlezinger2019hardwaretask`](../papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.
 
 - [`demir2021bussgang`](../papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
+
+- [`bernardo2023nonuniformtask`](../papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
