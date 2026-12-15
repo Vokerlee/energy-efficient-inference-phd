@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Deterministic product-verification complexity](papers/2026-chen-deterministic-product-verification.md): Recent exact-real preprint claim; its model and conditional exponent do not directly transfer to native approximate inference.
+
 [KEAP activation checkpointing](papers/2026-ahmed-keap-activation-checkpointing.md): Recent selective recomputation from first-forward information; retain exact-anchor, sampling and native-arithmetic qualifications.
 
 [Randomized automatic differentiation](papers/2021-oktay-randomized-automatic-differentiation.md): Existing derivative-graph sampling; mean, variance, reference-state and native arithmetic contracts remain distinct.
