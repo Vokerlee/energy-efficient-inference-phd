@@ -7,7 +7,7 @@
 - **Focused documentation reading:** §1.1 and §9.7.3.13; no implementation reproduced.
 - Additional focused reading, 15 December 2026: §§5.2.3, 6.5.2,
   [9.7.3.5 (`mul`)](https://docs.nvidia.com/cuda/parallel-thread-execution/#floating-point-instructions-mul)
-  and [9.7.9.1 (`cvt`)](https://docs.nvidia.com/cuda/parallel-thread-execution/#data-movement-and-conversion-instructions-cvt).
+  and [9.7.10.24 (`cvt`)](https://docs.nvidia.com/cuda/parallel-thread-execution/#data-movement-and-conversion-instructions-cvt).
 
 ## Mechanism and comparison boundary
 
