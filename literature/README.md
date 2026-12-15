@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Toeplitz convolution bounds](papers/2021-araujo-toeplitz-lipschitz.md): Existing structured norm bound; grid sampling needs its stated correction.
+
 Current reviews connect published evidence to energy-efficient inference
 research, centered on systolic hardware and portable numerical experiments.
 
