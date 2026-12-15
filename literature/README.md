@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[PTX stochastic conversion](papers/2025-nvidia-ptx-stochastic-conversion.md): Supplied randomness and packed-lane semantics belong to the arithmetic contract.
+
 [Strong multiply-add-shift](papers/2015-thorup-high-speed-hashing.md): Established finite arithmetic alternative to field hashing.
 
 [Orthogonal arrays](papers/2002-rains-orthogonal-arrays.md): Classical finite-randomness constructions and state-count bounds.

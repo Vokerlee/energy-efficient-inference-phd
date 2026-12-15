@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): Distinguish documented random-bit allocation from a verified joint device law.
+
 [Strong multiply-add-shift](../papers/2015-thorup-high-speed-hashing.md): Word-processor hashing cost does not establish accelerator RNG cost.
 
 [Orthogonal arrays](../papers/2002-rains-orthogonal-arrays.md): Seed-state optimality alone establishes no native cost advantage.
