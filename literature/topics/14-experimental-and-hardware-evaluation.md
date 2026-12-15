@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Lancaster copulas](../papers/2026-koudou-lancaster-copulas.md): Matching margins and selected moments does not replace checking the dependence needed by a specified numerical observable.
+
 [One-sided QMC bounds](../papers/2024-gnewuch-nonnegative-discrepancy.md): A violated ideal premise matters through its effect on the specified observable and admissible slack.
 
 [Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Binary-rank guarantees do not establish device-law correspondence.
