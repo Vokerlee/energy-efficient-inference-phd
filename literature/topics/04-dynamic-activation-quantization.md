@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Pairwise dither](../papers/2026-lin-pairwise-dither.md): Separate continuous random laws from finite threshold generation.
+
 [Hierarchical lattice LUTs](../papers/2025-kaplan-hierarchical-lattice-lut.md): Boundary ownership, overload-driven scaling and lookup access costs are established considerations.
 
 [Matryoshka quantization](../papers/2025-nair-matryoshka-quantization.md): Weight-oriented nested-code prior; its slicing semantics differ from independent current-source activation quantization.
