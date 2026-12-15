@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Shared/reversed random bits require input-dependent joint-law analysis.
+
 [PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): A stochastic instruction still needs a caller-side random-law contract.
 
 [Strong multiply-add-shift](../papers/2015-thorup-high-speed-hashing.md): Guard-bit and high-bit rules are prior; preserve their seed and input premises.

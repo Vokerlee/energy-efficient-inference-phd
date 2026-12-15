@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Source-reported device correspondence is distinct from an independently checked native execution.
+
 [PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): Distinguish documented random-bit allocation from a verified joint device law.
 
 [Strong multiply-add-shift](../papers/2015-thorup-high-speed-hashing.md): Word-processor hashing cost does not establish accelerator RNG cost.
