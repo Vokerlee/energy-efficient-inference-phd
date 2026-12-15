@@ -8,7 +8,9 @@
 - Focused reading, 15 December 2026: Definition 3.3, Lemma 3.5 and nearby
   diagonal-cone/dual discussion. Later hierarchies, proofs and experiments
   not audited or reproduced. The manuscript attributes Lemma 3.5 to
-  Barker and Carlson (1975); their original paper is not yet audited.
+  Barker and Carlson (1975). Their original Theorem 2 now has a separate
+  [focused review](1975-barker-carlson-diagonal-cones.md); this does not
+  upgrade the scope of the rest of the present manuscript review.
 
 ## Existing apparatus and comparison boundary
 
