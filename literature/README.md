@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Strong multiply-add-shift](papers/2015-thorup-high-speed-hashing.md): Established finite arithmetic alternative to field hashing.
+
 [Orthogonal arrays](papers/2002-rains-orthogonal-arrays.md): Classical finite-randomness constructions and state-count bounds.
 
 [Pairwise dither](papers/2026-lin-pairwise-dither.md): Existing receiving-error analysis; finite-word distribution and execution costs require separate premises.
