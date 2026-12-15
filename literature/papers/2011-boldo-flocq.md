@@ -19,3 +19,20 @@ Normal-range agreement with unbounded precision-fixed rounding has explicit
 premises. It supports conditional scale-equivalence reasoning, but does not
 prove a new accelerator's reduction order, cost or controller correctness.
 Current documentation statements were inspected, not independently rechecked.
+
+## Refreshed boundary and composition comparison
+
+On 15 December 2026, the current [theorem guide](https://flocq.gitlabpages.inria.fr/theos.html)
+was reread at `round_generic`, the nearest-tie parameterization and
+`round_N_odd`. Generic rounding already fixes representable inputs. The guide
+also gives a sufficient double-rounding theorem using an odd-rounded
+intermediate at least two radix digits wider, with explicit format premises.
+No proof assistant or library implementation was run.
+
+Thus neither separating formats from tie rules nor choosing an intermediate
+to preserve later rounding is a new abstraction. The present compatible-menu
+question additionally asks for nearest source distortion and specified
+receiving-error relations; those premises need their own proof. This
+distinction establishes a comparison boundary, not the novelty of a proposed
+construction. An optimizer allowed to alter an already representable value
+has a different action domain from ordinary format rounding.
