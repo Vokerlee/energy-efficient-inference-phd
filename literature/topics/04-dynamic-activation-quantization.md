@@ -1049,3 +1049,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`dincic2025simplifiedfp`](../papers/2025-dincic-simplified-floating-evaluation.md): Gaussian SQNR approximation is existing compact error evaluation; abstract-only reading leaves detailed construction and exact empirical transfer unresolved.
 
 - [`shen2024efficientfp8`](../papers/2024-shen-efficient-post-training-fp8.md): Static and dynamic FP8 scaling are existing baselines; selected-model gains coexist with a lower aggregate dynamic E4M3 pass rate.
+
+- [`granlund1994invariantdivision`](../papers/1994-granlund-invariant-integer-division.md): Reciprocal multiplication for runtime-invariant divisors is prior; exact live-range casts still need bounded widths, correction and tie handling.

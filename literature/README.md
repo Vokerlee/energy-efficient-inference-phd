@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Invariant integer division](papers/1994-granlund-invariant-integer-division.md): Classical multiply/shift division, runtime setup and explicit remainder requirements.
+
 [Exact superaccumulation](papers/2015-neal-exact-superaccumulators.md): Exact retained sums, rounded-product boundaries and the cost of carries and finalization.
 
 [Matryoshka quantization](papers/2025-nair-matryoshka-quantization.md): Existing trained nested codes; preserve the distinction between slicing and fresh source quantization.
