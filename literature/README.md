@@ -18,6 +18,8 @@
 
 [Graph-based null spaces](papers/2004-chen-toledo-null-spaces.md): Existing matrix-rank apparatus for receiving metrics; distinguish rounding premises, physical output panels and paid descriptor acquisition.
 
+[Convolution spectra](papers/2019-sedghi-convolution-singular-values.md): Existing Fourier reduction for a periodic operator; preserve boundary and stride assumptions.
+
 # Literature reviews
 
 Current reviews connect published evidence to energy-efficient inference
