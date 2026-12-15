@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Lancaster copulas](../papers/2026-koudou-lancaster-copulas.md): Dependence expansions are prior; finite-format error moments require their own attainable source-law argument.
+
 [One-sided QMC bounds](../papers/2024-gnewuch-nonnegative-discrepancy.md): Quantify a coupling defect before paying to enforce independence.
 
 [Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Prefix coverage is prior; the finite converter must justify which prefixes control rounding.

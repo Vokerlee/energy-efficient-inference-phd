@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Lancaster copulas](papers/2026-koudou-lancaster-copulas.md): Existing fixed-margin dependence expansions; distinguish continuous copula assumptions from a separately proved finite native construction.
+
 [Binary testing and two-point bounds](papers/2016-polyanskiy-wu-hypothesis-testing.md): Established statistical comparison tools; preserve the observation experiment, sample law and error criterion.
 
 [Non-uniform task-based quantizers](papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
