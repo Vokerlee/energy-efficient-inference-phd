@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Generalized cores](papers/2002-batagelj-generalized-cores.md), [minimal cores](papers/2015-wood-minimal-k-core.md), [minimum query cores](papers/2019-li-minimum-k-core-search.md): Existing monotone peeling and small-group search; preserve objective and threshold quantifiers when translating numerical actions.
+
 [micciancio2013voronoi](papers/2013-micciancio-voulgaris-voronoi.md): Established closest-vector, coset and Voronoi apparatus; preserve membership and preprocessing assumptions when comparing quantizers.
 
 [barker1975diagonalcones](papers/1975-barker-carlson-diagonal-cones.md): Original diagonal-cone dual inequalities and signed-star generators; finite-rounding realizability requires an additional numerical argument.
