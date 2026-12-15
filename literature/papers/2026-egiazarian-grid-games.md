@@ -26,3 +26,13 @@ These results do not directly give a pointwise guarantee under restricting a
 block, a common-absolute-error acceptance rule, or a cumulative physical grouping
 certificate. Changing the objective or grouping requires an explicit transfer;
 the theorem's distributional assumptions cannot be omitted.
+
+## Proof refresh: what becomes homogeneous
+
+On 15 December 2026, the no-asymptotic-advantage proof in Appendix B.2 was
+read, including its compact-grid uniform-convergence and random-normalization
+steps. It obtains a deterministic limiting loss profile under bounded i.i.d.
+coordinates. A shared block context can change that premise even when the
+one-coordinate marginal is unchanged. Correlation by itself does not imply
+an advantage, and this reading supplies no measured tensor-source model.
+Other appendix results, kernel code and experiments remain unaudited.

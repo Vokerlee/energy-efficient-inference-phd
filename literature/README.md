@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Grid Games](papers/2026-egiazarian-grid-games.md): Existing adaptive-grid theory; the large-block theorem relies on deterministic loss-profile convergence under bounded i.i.d. coordinates.
+
 [Universal quantization](papers/1998-gray-neuhoff-quantization.md): Classical multiple-codebook and composite-source apparatus; distinguish source structure, selector overhead and native execution cost.
 
 [Finer with the right scaling](papers/2026-schaefer-finer-right-scaling.md): Existing scale-selection analysis and activation-cost concern; distinguish it from a matched kernel measurement.
