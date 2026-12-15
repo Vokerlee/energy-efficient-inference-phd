@@ -1157,3 +1157,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 [Binary quadratic linearization](../papers/2021-hu-binary-quadratic-linearization.md): Equivalent costs and positivity certificates are established; a numerical constraint defect must not be silently treated as exact feasibility.
 
 - [`shlezinger2019hardwaretask`](../papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.
+
+- [`demir2021bussgang`](../papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.

@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Bussgang decomposition and its boundaries](papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
+
 [Hardware-limited task-based quantization](papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.
 
 [One-sided QMC bounds](papers/2024-gnewuch-nonnegative-discrepancy.md): Existing association/discrepancy apparatus; retain integrand and endpoint assumptions before numerical transfer.
