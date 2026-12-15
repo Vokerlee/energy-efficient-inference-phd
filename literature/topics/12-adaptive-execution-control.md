@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Compensation-aware residuals](../papers/2026-li-compensation-aware-residuals.md): Intra-layer compensation history already enters the objective; distinguish reference-preserving validation from calibrated weight optimization.
+
 [Quasiseparable generators](../papers/2018-pernet-quasiseparable-generators.md): Existing structured representation for causal linear maps; numerical feedback state needs a separate finite-arithmetic contract.
 
 [GPTQ-2D](../papers/2026-chen-gptq-two-sided.md): Exact-arithmetic feedback reuse and scheduling are prior; online activation service requires separately priced state and preparation.

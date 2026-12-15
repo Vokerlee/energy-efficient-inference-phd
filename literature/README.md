@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Compensation-aware residuals](papers/2026-li-compensation-aware-residuals.md): Existing distinction between original and compensated references; retain actual optimization and state semantics.
+
 [Quasiseparable generators](papers/2018-pernet-quasiseparable-generators.md): Existing cut-rank and sequential-state apparatus; distinguish algebraic dimension from native bit and service costs.
 
 [GPTQ-2D](papers/2026-chen-gptq-two-sided.md): Existing buffered realization of two-sided rounding; retain setup, dependency depth and exact-arithmetic premises.
