@@ -1155,3 +1155,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`flint2026eigenvalueenclosures`](../papers/2026-flint-eigenvalue-enclosures.md): Numerical spectral proposals require independent enclosures; documented practice is distinct from an audited implementation or a native cost result.
 [Boolean-slice analysis](../papers/2016-filmus-boolean-slice.md): Preserve the residual support and probability law when interpreting matrix-based sensitivity or statistical quality estimates.
 [Binary quadratic linearization](../papers/2021-hu-binary-quadratic-linearization.md): Equivalent costs and positivity certificates are established; a numerical constraint defect must not be silently treated as exact feasibility.
+
+- [`shlezinger2019hardwaretask`](../papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.
