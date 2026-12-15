@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Zero-padding spectral bounds](../papers/2024-delattre-zero-padding-spectral-norm.md): Existing structured preparation; finite-matrix and filter-envelope sequences need separate convergence checks.
+
 [Gram iteration](../papers/2023-delattre-gram-iteration.md): Established preparation-time spectral bounds; source-specific runtime observation is a separate task.
 
 [Toeplitz convolution bounds](../papers/2021-araujo-toeplitz-lipschitz.md): A uniform convolution norm bound is a comparator for local receiving-error certificates; preserve padding and grid correction.
