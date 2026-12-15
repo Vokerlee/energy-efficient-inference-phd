@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Gemmini instruction energy](papers/2025-wang-instruction-energy.md): Existing argument-aware calibration; distinguish modeled energy from silicon measurements.
+
 [Transductive experimental design](papers/2019-fiez-transductive-design.md): Existing decision-directed measurement allocation; preserve feature and noise assumptions.
 
 [Generalized cores](papers/2002-batagelj-generalized-cores.md), [minimal cores](papers/2015-wood-minimal-k-core.md), [minimum query cores](papers/2019-li-minimum-k-core-search.md): Existing monotone peeling and small-group search; preserve objective and threshold quantifiers when translating numerical actions.
