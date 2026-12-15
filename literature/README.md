@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Common random numbers](papers/1992-glasserman-common-random-numbers.md): Classical comparison-directed variance reduction; preserve the observable, marginal laws and synchronization.
+
 [Positive association](papers/1967-esary-positive-association.md): Classical monotone covariance apparatus; numerical comparison requires the actual observable and joint law.
 
 [Reduction-tree second moments](papers/2026-sao-reduction-tree-second-moments.md): Existing tree/operand-statistics model for sums and GEMM; distinguish exact stochastic assumptions from calibrated nearest-rounding predictions.
