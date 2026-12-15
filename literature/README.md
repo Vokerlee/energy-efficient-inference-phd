@@ -1,3 +1,5 @@
+[MLMC techniques for discontinuous functions](papers/2023-giles-discontinuous-mlmc.md): Discontinuous MLMC observables: established smoothing, conditional-expectation and adaptive-sampling baselines; preserve the target and probability law.
+
 [Exploiting Inexact Computations in Multilevel Monte Carlo and Other Sampling Methods](papers/2026-martinek-inexact-multilevel-sampling.md): Inexact multilevel sampling: existing adaptive computational-accuracy selection; distinguish known convergence rates from an unknown native-controller contract.
 
 [Rounding Error Using Low Precision Approximate Random Variables](papers/2024-giles-low-precision-random-variables.md): Coupled low-precision errors: existing two- and four-way analysis; retain the stochastic model, coupling and regularity assumptions.
