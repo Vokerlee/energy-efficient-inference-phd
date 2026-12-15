@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Reduction-tree second moments](papers/2026-sao-reduction-tree-second-moments.md): Existing tree/operand-statistics model for sums and GEMM; distinguish exact stochastic assumptions from calibrated nearest-rounding predictions.
+
 [Deterministic product-verification complexity](papers/2026-chen-deterministic-product-verification.md): Recent exact-real preprint claim; its model and conditional exponent do not directly transfer to native approximate inference.
 
 [KEAP activation checkpointing](papers/2026-ahmed-keap-activation-checkpointing.md): Recent selective recomputation from first-forward information; retain exact-anchor, sampling and native-arithmetic qualifications.
