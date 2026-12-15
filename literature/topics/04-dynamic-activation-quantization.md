@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[One-sided QMC bounds](../papers/2024-gnewuch-nonnegative-discrepancy.md): Quantify a coupling defect before paying to enforce independence.
+
 [Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Prefix coverage is prior; the finite converter must justify which prefixes control rounding.
 
 [Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Shared/reversed random bits require input-dependent joint-law analysis.

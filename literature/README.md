@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[One-sided QMC bounds](papers/2024-gnewuch-nonnegative-discrepancy.md): Existing association/discrepancy apparatus; retain integrand and endpoint assumptions before numerical transfer.
+
 [Hammersley nets](papers/2006-kritzer-hammersley-nets.md): Classical binary-rank apparatus for paired random-prefix coverage.
 
 [Quack packed rounding](papers/2026-quack-packed-stochastic-rounding.md): Pinned implementation distinguishes shared storage from identical stochastic decisions.
