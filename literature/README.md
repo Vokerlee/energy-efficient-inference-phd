@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[ConQuR](papers/2026-thrash-conqur.md): Existing rotation calibration and max/norm SQNR analysis; distinguish calibration, source error and runtime control.
+
 [Comparison of experiments](papers/1953-blackwell-comparison-experiments.md): Historical decision-relative information ordering; abstract/metadata scope, original proof unavailable.
 
 [Permissive state minimization](papers/1996-villa-permissive-state-minimization.md): Existing contained-behavior and closed-cover synthesis; distinguish logical state count from physical observer cost.
