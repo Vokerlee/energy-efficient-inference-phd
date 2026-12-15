@@ -1,3 +1,5 @@
+[Graph-based null spaces](papers/2004-chen-toledo-null-spaces.md): Existing matrix-rank apparatus for receiving metrics; distinguish rounding premises, physical output panels and paid descriptor acquisition.
+
 # Literature reviews
 
 Current reviews connect published evidence to energy-efficient inference
