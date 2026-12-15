@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Strong multiply-add-shift](../papers/2015-thorup-high-speed-hashing.md): Word-processor hashing cost does not establish accelerator RNG cost.
+
 [Orthogonal arrays](../papers/2002-rains-orthogonal-arrays.md): Seed-state optimality alone establishes no native cost advantage.
 
 [Pairwise dither](../papers/2026-lin-pairwise-dither.md): Representation length excludes shared randomness; price its implementation separately.
