@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[AdaRound](papers/2020-nagel-adaround.md): Existing joint rounding/QUBO formulation; distinguish offline reconstruction from a runtime hardware procedure.
+
 [QArray rounding thresholds](papers/2024-vanstraaten-qarray-rounding.md): Adjacent boundary-aware search; correction text remains unaudited.
 
 [Directed midpoint convexity](papers/2021-tamura-directed-midpoint.md): Existing quadratic structure and local optimality; retain the neighborhood-oracle cost.
