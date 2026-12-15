@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Reversible residual networks](papers/2017-gomez-reversible-residual-network.md): Existing output-based activation reconstruction; distinguish exact-arithmetic inversion, float32 error and paid recomputation.
+
 [Reversible learning](papers/2015-maclaurin-reversible-learning.md): Established finite-precision information buffers; native matrix recovery needs its own arithmetic and lifetime argument.
 
 [Detecting matrices](papers/1964-lindstrom-detecting-matrices.md): Classical finite-alphabet injectivity under linear measurements; rank alone does not determine retained information, and native arithmetic needs a separate proof.
