@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Meaningful aggregation](papers/2009-marichal-meaningful-aggregation.md): Existing scale-invariance and lattice-polynomial apparatus; retain the exact transformation family before transferring a numerical closure claim.
+
 [Optimal scaled-codebook quantization](papers/2021-idelbayev-scaled-codebook.md): Existing exact scale/assignment search for sorted data; charge sorting and distinguish a live hardware implementation.
 
 [Grid Games](papers/2026-egiazarian-grid-games.md): Existing adaptive-grid theory; the large-block theorem relies on deterministic loss-profile convergence under bounded i.i.d. coordinates.
