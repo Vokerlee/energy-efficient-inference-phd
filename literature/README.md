@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Numerical configuration sensitivity](papers/2025-yuan-numerical-nondeterminism.md): Prior evaluation concern from LLMs; introductory reading only, without transfer to accelerator arithmetic or compute-bound energy.
+
 [Common random numbers](papers/1992-glasserman-common-random-numbers.md): Classical comparison-directed variance reduction; preserve the observable, marginal laws and synchronization.
 
 [Positive association](papers/1967-esary-positive-association.md): Classical monotone covariance apparatus; numerical comparison requires the actual observable and joint law.
