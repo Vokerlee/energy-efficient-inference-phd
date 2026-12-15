@@ -1696,3 +1696,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`shen2024efficientfp8`](papers/2024-shen-efficient-post-training-fp8.md): Static and dynamic FP8 scaling are existing baselines; selected-model gains coexist with a lower aggregate dynamic E4M3 pass rate.
 
 - [`randriambololona2014codepowers`](papers/2014-randriambololona-code-powers.md): Established componentwise-code structure; topic 04.
+
+- [`grossman2020instancecertificates`](papers/2020-grossman-instance-certificates.md): Certificate availability and discovery cost differ; topics 12 and 14.

@@ -1093,3 +1093,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`bartok2014partialmonitoring`](../papers/2014-bartok-partial-monitoring.md): Existing signal spans and observable loss contrasts; not a tensor-service cost model.
 
 - [`kirschner2023linearpartialmonitoring`](../papers/2023-kirschner-linear-partial-monitoring.md): Linear observation maps and reward contrasts are prior; retain fixed-parameter and noise assumptions.
+
+- [`grossman2020instancecertificates`](../papers/2020-grossman-instance-certificates.md): Per-input optimality and hint validation are existing query-complexity questions.
