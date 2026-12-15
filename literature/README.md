@@ -1,3 +1,5 @@
+[Exploiting Inexact Computations in Multilevel Monte Carlo and Other Sampling Methods](papers/2026-martinek-inexact-multilevel-sampling.md): Inexact multilevel sampling: existing adaptive computational-accuracy selection; distinguish known convergence rates from an unknown native-controller contract.
+
 [Rounding Error Using Low Precision Approximate Random Variables](papers/2024-giles-low-precision-random-variables.md): Coupled low-precision errors: existing two- and four-way analysis; retain the stochastic model, coupling and regularity assumptions.
 
 [Adaptive Multilevel Monte Carlo for Probabilities](papers/2022-hajiali-adaptive-mlmc-probabilities.md): Adaptive threshold probabilities: existing refinement and coupling machinery; preserve the boundary-probability and approximation premises.
