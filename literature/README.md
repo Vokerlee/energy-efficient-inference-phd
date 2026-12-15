@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Universal quantization](papers/1998-gray-neuhoff-quantization.md): Classical multiple-codebook and composite-source apparatus; distinguish source structure, selector overhead and native execution cost.
+
 [Finer with the right scaling](papers/2026-schaefer-finer-right-scaling.md): Existing scale-selection analysis and activation-cost concern; distinguish it from a matched kernel measurement.
 
 [Four Over Six](papers/2026-cook-four-over-six.md): Existing online block-scale selection and CUDA implementation; preserve tensor-scale and comparison objectives.
