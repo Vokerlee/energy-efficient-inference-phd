@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[One-sided QMC bounds](../papers/2024-gnewuch-nonnegative-discrepancy.md): A violated ideal premise matters through its effect on the specified observable and admissible slack.
+
 [Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Binary-rank guarantees do not establish device-law correspondence.
 
 [Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Source-reported device correspondence is distinct from an independently checked native execution.
