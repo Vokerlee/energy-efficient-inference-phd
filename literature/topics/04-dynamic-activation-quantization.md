@@ -1081,3 +1081,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`demir2021bussgang`](../papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
 
 - [`bernardo2023nonuniformtask`](../papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
+
+- [`polyanskiy2016testing`](../papers/2016-polyanskiy-wu-hypothesis-testing.md): Source-side and code-only monitors have different observation experiments; samples, query cost and device cycles remain separate.

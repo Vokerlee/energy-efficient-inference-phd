@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Binary testing and two-point bounds](papers/2016-polyanskiy-wu-hypothesis-testing.md): Established statistical comparison tools; preserve the observation experiment, sample law and error criterion.
+
 [Non-uniform task-based quantizers](papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
 
 [Bussgang decomposition and its boundaries](papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
