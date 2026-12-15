@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Integer discrete flows](papers/2019-hoogeboom-integer-discrete-flows.md): Existing integer bijective coupling; finite native matrix inversion needs separate range and arithmetic guarantees.
+
 [Reversible residual networks](papers/2017-gomez-reversible-residual-network.md): Existing output-based activation reconstruction; distinguish exact-arithmetic inversion, float32 error and paid recomputation.
 
 [Reversible learning](papers/2015-maclaurin-reversible-learning.md): Established finite-precision information buffers; native matrix recovery needs its own arithmetic and lifetime argument.
