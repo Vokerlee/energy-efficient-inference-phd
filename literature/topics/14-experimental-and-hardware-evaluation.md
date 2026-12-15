@@ -1131,3 +1131,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`bendotti2018minupdown`](../papers/2018-bendotti-min-up-down-polytope.md): Distinguish single-controller envelopes from coupled architectural feasibility.
 
 - [`szabo2011validationcost`](../papers/2011-szabo-validation-cost.md): Validation abstraction, reference-comparison cost and component topology already interact; host validation times do not establish native arithmetic fidelity or hardware energy.
+
+- [`grossman2020instancecertificates`](../papers/2020-grossman-instance-certificates.md): Do not benchmark discovery against a free certificate or equate bit queries with native memory service.
