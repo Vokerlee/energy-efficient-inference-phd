@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[GPTQ-2D](papers/2026-chen-gptq-two-sided.md): Existing buffered realization of two-sided rounding; retain setup, dependency depth and exact-arithmetic premises.
+
 [Precision-preserving compression](papers/2021-kouznetsov-precision-compression.md): Established mantissa trimming and rounding; distinguish reconstruction accuracy from future-query invariance.
 
 [Meaningful aggregation](papers/2009-marichal-meaningful-aggregation.md): Existing scale-invariance and lattice-polynomial apparatus; retain the exact transformation family before transferring a numerical closure claim.
