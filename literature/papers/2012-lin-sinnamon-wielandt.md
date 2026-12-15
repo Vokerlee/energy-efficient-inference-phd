@@ -19,3 +19,16 @@ domains, rectangular receivers, regularized normalization and finite arithmetic
 need explicit contracts. Computing a numerical singular value does not alone
 certify a conservative lower bound. No neural controller, experiment or target
 energy saving was reproduced.
+
+## Squared-loss sign preservation
+
+Refreshed 15 December 2026: Theorem 3.1, its equality statement and equation
+(3.2). This source was already reviewed on 11 December; it is not newly
+introduced. For real error vectors u and v, the squared-norm difference
+after a linear map is the inner product of the transformed sum v+u and
+difference v-u. The signed vector-angle bound therefore supplies the matrix
+part of a condition-number threshold preserving that difference's sign.
+Exact finite-quantizer attainability still needs its own argument. Neither
+the threshold's matrix component nor a half-angle reformulation is a new
+matrix inequality. Rounded native arithmetic does not satisfy this exact
+linear-map premise automatically.
