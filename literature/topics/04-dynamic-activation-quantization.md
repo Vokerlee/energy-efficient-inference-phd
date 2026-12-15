@@ -1055,3 +1055,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`granlund1994invariantdivision`](../papers/1994-granlund-invariant-integer-division.md): Reciprocal multiplication for runtime-invariant divisors is prior; exact live-range casts still need bounded widths, correction and tie handling.
 
 - [`randriambololona2014codepowers`](../papers/2014-randriambololona-code-powers.md): Product-closure and disjoint-support structure are prior; numerical source and action premises remain essential.
+
+- [`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Producer-side statistics for next-iteration ranges are prior; retain the observation lag and initialization premise.

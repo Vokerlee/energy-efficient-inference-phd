@@ -1133,3 +1133,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`szabo2011validationcost`](../papers/2011-szabo-validation-cost.md): Validation abstraction, reference-comparison cost and component topology already interact; host validation times do not establish native arithmetic fidelity or hardware energy.
 
 - [`grossman2020instancecertificates`](../papers/2020-grossman-instance-certificates.md): Do not benchmark discovery against a free certificate or equate bit queries with native memory service.
+
+- [`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Whole-output spill/reread traffic belongs to a stated schedule; buffered and producer-fused controls need separate accounting.
