@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Toeplitz convolution bounds](../papers/2021-araujo-toeplitz-lipschitz.md): A uniform convolution norm bound is a comparator for local receiving-error certificates; preserve padding and grid correction.
+
 [batagelj2002generalizedcores](../papers/2002-batagelj-generalized-cores.md), [wood2015minimalcore](../papers/2015-wood-minimal-k-core.md), [li2019minimumcore](../papers/2019-li-minimum-k-core-search.md): Known largest-core peeling differs from minimum-group optimization; numerical realizability and fixed-versus-variable thresholds need explicit proofs.
 
 [micciancio2013voronoi](../papers/2013-micciancio-voulgaris-voronoi.md): Closest-vector/coset geometry is prior; a fine reconstruction outside the coarse lattice is not an ordinary nearest-point membership query.
