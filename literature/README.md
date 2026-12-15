@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Orthogonal arrays](papers/2002-rains-orthogonal-arrays.md): Classical finite-randomness constructions and state-count bounds.
+
 [Pairwise dither](papers/2026-lin-pairwise-dither.md): Existing receiving-error analysis; finite-word distribution and execution costs require separate premises.
 
 [Layer normalization](papers/2016-ba-layer-normalization.md): Established producer definition and affine parameters; native arithmetic and residual constraints require separate contracts.

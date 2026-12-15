@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Orthogonal arrays](../papers/2002-rains-orthogonal-arrays.md): Finite pairwise-uniform threshold contracts have established combinatorial machinery.
+
 [Pairwise dither](../papers/2026-lin-pairwise-dither.md): Separate continuous random laws from finite threshold generation.
 
 [Hierarchical lattice LUTs](../papers/2025-kaplan-hierarchical-lattice-lut.md): Boundary ownership, overload-driven scaling and lookup access costs are established considerations.
