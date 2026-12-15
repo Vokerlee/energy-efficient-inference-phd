@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[NiLang numerical reversibility](papers/2021-liu-nilang-numerical-reversibility.md): Existing reverse-execution and memory/control rules; preserve explicit floating-point qualifications.
+
 [Dynamic tensor rematerialization](papers/2021-kirisame-dynamic-tensor-rematerialization.md): Existing online retention/replay with dependency and cost metadata; preserve the pure-operator and storage contracts.
 
 [Integer discrete flows](papers/2019-hoogeboom-integer-discrete-flows.md): Existing integer bijective coupling; finite native matrix inversion needs separate range and arithmetic guarantees.
