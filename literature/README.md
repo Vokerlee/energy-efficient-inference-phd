@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Randomized automatic differentiation](papers/2021-oktay-randomized-automatic-differentiation.md): Existing derivative-graph sampling; mean, variance, reference-state and native arithmetic contracts remain distinct.
+
 [NiLang numerical reversibility](papers/2021-liu-nilang-numerical-reversibility.md): Existing reverse-execution and memory/control rules; preserve explicit floating-point qualifications.
 
 [Dynamic tensor rematerialization](papers/2021-kirisame-dynamic-tensor-rematerialization.md): Existing online retention/replay with dependency and cost metadata; preserve the pure-operator and storage contracts.
