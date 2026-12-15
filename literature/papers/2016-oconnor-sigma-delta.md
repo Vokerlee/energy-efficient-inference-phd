@@ -7,7 +7,10 @@
 - Reviewed: 2026-11-22. Status: **full-text focused reading**.
 - Reading focus: Sections 3.1–3.4, 4 and Appendix A.
 - Refreshed 2026-12-15: Section 3.2, Algorithms 1–2, equation (4),
-  Appendix A/equations (13)–(22). Author code and experiments not reaudited.
+  Appendix A/equations (13)–(22). Experiments not reproduced.
+- Source-only inspection: author commit `473038a48b3e26903a5c649908fa8f4162fe0e5f`,
+  [quantization helper](https://github.com/petered/sigma-delta/blob/473038a48b3e26903a5c649908fa8f4162fe0e5f/sigma_delta/helpers/quantization.py)
+  and its sparse temporal forward caller; remaining artifact not audited.
 
 ## What it establishes
 
@@ -25,8 +28,12 @@ cumulative-code implementations. These mechanisms are established.
 Appendix A's proof uses a strict half-step distance condition. Transferring
 the identity to an explicitly specified nearest-even implementation requires
 separate treatment of exact midpoints. The inspected text does not establish
-unconditional equivalence for every finite-source tie convention; this is
-not a finding about the unread implementation.
+unconditional equivalence for every finite-source tie convention.
+
+The inspected helper directly rounds cumulative sums and differences the
+result. It already implements that shortcut, rather than replaying sequential
+residual updates. Those are different reference contracts at finite boundaries;
+this inspection does not reproduce historical package, dtype or runtime behavior.
 
 State, nonlinear updates and sparse execution still cost work. Prepared scale
 optimization differs from autonomous runtime policy. Operation counts do not
