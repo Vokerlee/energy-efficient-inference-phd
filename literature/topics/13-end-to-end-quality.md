@@ -860,3 +860,5 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [`chen2026gptqbabai`](../papers/2026-chen-gptq-babai-geometry.md): Reconstruction geometry and algorithmic equivalence already exist; finite-source comparisons need their own quantifiers and matched code domains.
 
 - [`haghighi2026sencache`](../papers/2026-haghighi-sencache.md): Retain the first-order remainder and sensitivity-estimation premises before transferring quality guarantees.
+
+- [`li2026spectralcache`](../papers/2026-li-spectralcache.md): A full-map Lipschitz bound needs a justified residual-map bridge for additive cache reuse.
