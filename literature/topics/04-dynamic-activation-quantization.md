@@ -1077,3 +1077,5 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 [Layer normalization](../papers/2016-ba-layer-normalization.md): Separate ideal producer moments, finite stored outputs and the residual constraints preserved by the subsequent encoder.
 
 - [`shlezinger2019hardwaretask`](../papers/2019-shlezinger-hardware-task-quantization.md): Existing task-sensitive representation design; retain the statistical, dither and implementation-cost assumptions.
+
+- [`demir2021bussgang`](../papers/2021-demir-bussgang-decomposition.md): Exact linear projection is established; diagonal gain and independent distortion require separate premises.
