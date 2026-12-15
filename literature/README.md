@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Binary quadratic linearization](papers/2021-hu-binary-quadratic-linearization.md): Existing constraint-dependent cost reduction and bound construction; native invariant defects and observation costs require explicit treatment.
+
 [Boolean-slice analysis](papers/2016-filmus-boolean-slice.md): Existing function-space machinery for fixed-weight finite inputs; distinguish restricted error structure from ambient matrix rank.
 
 [SliceGPT](papers/2024-ashkboos-slicegpt.md): Established graph invariance, centering rewrites and paid residual transforms; separate ideal equivalence from native quantized execution.
