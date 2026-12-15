@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Exact superaccumulation](papers/2015-neal-exact-superaccumulators.md): Exact retained sums, rounded-product boundaries and the cost of carries and finalization.
+
 [Matryoshka quantization](papers/2025-nair-matryoshka-quantization.md): Existing trained nested codes; preserve the distinction between slicing and fresh source quantization.
 
 [Zero-padding spectral bounds](papers/2024-delattre-zero-padding-spectral-norm.md): Distinguish finite-matrix convergence, filter envelopes and physical-domain assumptions.
