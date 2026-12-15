@@ -2,7 +2,7 @@
 
 - Citation key: `fasoli2026microscaling`.
 - Authors: Fasoli, Andrea; Kar, Monodeep; Liu, Chi-Chun; Venkataramani, Swagath; Srinivasan, Viji; Chang, Leland; Wang, Naigang.
-- Publication: arXiv preprint, 2026.
+- Publication: ICLR 2026; the initial review used the preprint.
 - Source: [paper](https://arxiv.org/abs/2601.19026v1); [full text reviewed](https://arxiv.org/pdf/2601.19026v1).
 - Reviewed: 2026-11-08. Status: **full-text focused reading**.
 - Reading focus: Small-block anomaly, scale dynamic range, and analytical explanation.
@@ -30,3 +30,12 @@ restriction theorem. Our sufficient argument for range-covering, unclipped,
 nested binary grids has stronger premises; it does not apply to arbitrary
 floating scale encodings or calibrated clipping rules. No additional source
 proof or numerical experiment was reproduced during this refresh.
+
+## Conference-version refresh, 15 December 2026
+
+[Conference primary PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/97ca7168c2c333df5ea61ece3b3276e1-Paper-Conference.pdf).
+Focused Sections 3.1, equations (3)–(4), and Appendix F.3–F.4; no numerical
+reproduction. The analysis conditions distributional MSE on the block maximum
+and accounts for error introduced by quantized scales, including zero scales.
+It is a different claim from a deterministic all-source relative-error
+envelope. The earlier v1 reading remains a version-specific record.
