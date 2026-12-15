@@ -1,3 +1,5 @@
+[Adaptive Multilevel Monte Carlo for Probabilities](papers/2022-hajiali-adaptive-mlmc-probabilities.md): Adaptive threshold probabilities: existing refinement and coupling machinery; preserve the boundary-probability and approximation premises.
+
 [Ordinal optimization](papers/1992-ho-ordinal-optimization.md): Classical comparison-oriented simulation and goal softening; subset alignment and common-bias observations do not certify an arbitrary exact paired claim.
 
 [Linear discrepancy](papers/2020-li-nikolov-linear-discrepancy.md): Existing distinction between uniform rounding guarantees and pointwise optima; retain the exact quantifiers and bounded-coefficient premises.
