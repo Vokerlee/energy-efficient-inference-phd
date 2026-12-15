@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Orthogonal arrays](../papers/2002-rains-orthogonal-arrays.md): Seed-state optimality alone establishes no native cost advantage.
+
 [Pairwise dither](../papers/2026-lin-pairwise-dither.md): Representation length excludes shared randomness; price its implementation separately.
 
 [Fidelity regret](../papers/2026-flynn-fidelity-regret.md): Distinguish model approximation from changing the objective being ranked.
