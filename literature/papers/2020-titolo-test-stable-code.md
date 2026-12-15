@@ -13,3 +13,17 @@ Combines PRECiSA, Frama-C and PVS to generate C with stability contracts from re
 ## Limits and comparison
 
 General guarded execution, control-flow stability and verification are already researched. The prospective neural-inference contribution must demonstrate useful decision/state validation and trustworthy optimization comparisons on declared arithmetic contracts; repackaging an existing guard in an inference engine is insufficient.
+
+## Native-model fidelity comparison
+
+Refreshed 15 December 2026: primary abstract and Introduction. The generated
+program warns and terminates when the transformation cannot establish
+control-flow stability. A warning-free execution follows the real-valued
+specification's computational path; this is not a claim that every numeric
+result equals its real-valued value exactly. Later proof details were not
+re-audited in this refresh.
+
+This is existing guarded-execution apparatus. A current-tensor exactness
+guard or a native-reference admission certificate must state its different
+predicate, observable state and acquisition cost. Merely putting a guard
+before an inference kernel does not create a new general methodology.
