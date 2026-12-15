@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Positive association](papers/1967-esary-positive-association.md): Classical monotone covariance apparatus; numerical comparison requires the actual observable and joint law.
+
 [Reduction-tree second moments](papers/2026-sao-reduction-tree-second-moments.md): Existing tree/operand-statistics model for sums and GEMM; distinguish exact stochastic assumptions from calibrated nearest-rounding predictions.
 
 [Deterministic product-verification complexity](papers/2026-chen-deterministic-product-verification.md): Recent exact-real preprint claim; its model and conditional exponent do not directly transfer to native approximate inference.
