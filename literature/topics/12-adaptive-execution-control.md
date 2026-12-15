@@ -1097,3 +1097,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`grossman2020instancecertificates`](../papers/2020-grossman-instance-certificates.md): Per-input optimality and hint validation are existing query-complexity questions.
 
 - [`haghighi2026sencache`](../papers/2026-haghighi-sencache.md): Sensitivity-based reuse is calibrated; its live score is not a uniform current-input certificate.
+
+- [`li2026spectralcache`](../papers/2026-li-spectralcache.md): Timestep thresholds, consecutive-reuse limits and split checks already exist; state the actual certified quantity.
