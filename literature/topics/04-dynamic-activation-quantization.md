@@ -1057,3 +1057,4 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`randriambololona2014codepowers`](../papers/2014-randriambololona-code-powers.md): Product-closure and disjoint-support structure are prior; numerical source and action premises remain essential.
 
 - [`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Producer-side statistics for next-iteration ranges are prior; retain the observation lag and initialization premise.
+[SliceGPT](../papers/2024-ashkboos-slicegpt.md): Prepared graph rewrites are an existing control; current-input precision decisions and finite-arithmetic validity require separate analysis.

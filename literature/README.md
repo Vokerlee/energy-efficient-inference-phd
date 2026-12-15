@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[SliceGPT](papers/2024-ashkboos-slicegpt.md): Established graph invariance, centering rewrites and paid residual transforms; separate ideal equivalence from native quantized execution.
+
 [Hierarchical lattice LUTs](papers/2025-kaplan-hierarchical-lattice-lut.md): Existing refinement, boundary handling and table-size/access tradeoffs.
 
 [Linear partial monitoring](papers/2023-kirschner-linear-partial-monitoring.md): Existing reward/observation separation and attainable-direction observability.

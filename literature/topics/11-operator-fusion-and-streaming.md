@@ -422,3 +422,4 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`budiu2023dbsp`](../papers/2023-budiu-dbsp.md): General incremental composition and custom primitive optimization are prior; numerical efficiency needs a specific proof.
 
 - [`mathlib2026minmax`](../papers/2026-mathlib-monotone-minmax.md): Value commutation does not establish preservation of indices or side observations.
+[SliceGPT](../papers/2024-ashkboos-slicegpt.md): Centering and affine folding are established; a change of basis across residual branches can introduce an actual additional operation.
