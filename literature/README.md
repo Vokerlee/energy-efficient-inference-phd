@@ -1,3 +1,5 @@
+[Runtime Abstract Interpretation for Numerical Accuracy and Robustness](papers/2021-vedrine-runtime-abstract-interpretation.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
+
 [Property Directed Equivalence via Abstract Simulation](papers/2016-fedyukovich-property-directed-equivalence.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
 
 [MLMC techniques for discontinuous functions](papers/2023-giles-discontinuous-mlmc.md): Discontinuous MLMC observables: established smoothing, conditional-expectation and adaptive-sampling baselines; preserve the target and probability law.
