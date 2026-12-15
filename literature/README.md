@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Hierarchical lattice LUTs](papers/2025-kaplan-hierarchical-lattice-lut.md): Existing refinement, boundary handling and table-size/access tradeoffs.
+
 [Linear partial monitoring](papers/2023-kirschner-linear-partial-monitoring.md): Existing reward/observation separation and attainable-direction observability.
 
 [Partial monitoring](papers/2014-bartok-partial-monitoring.md): Existing loss-contrast observability; preserve the repeated-game objective.

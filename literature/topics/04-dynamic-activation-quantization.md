@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Hierarchical lattice LUTs](../papers/2025-kaplan-hierarchical-lattice-lut.md): Boundary ownership, overload-driven scaling and lookup access costs are established considerations.
+
 [Matryoshka quantization](../papers/2025-nair-matryoshka-quantization.md): Weight-oriented nested-code prior; its slicing semantics differ from independent current-source activation quantization.
 
 [Conservative covariance quantization](../papers/2021-funk-conservative-covariance.md): Diagonal dominance is established; its quantified object and guarantee matter.
