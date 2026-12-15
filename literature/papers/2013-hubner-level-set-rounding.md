@@ -2,10 +2,14 @@
 
 - Citation key: `hubner2013levelset`.
 - Ruth Hübner. Doctoral dissertation, University of Göttingen, 2013.
-- Primary source: [German National Library copy](https://d-nb.info/1044871393/34).
+- Primary source: [institutional record](https://hdl.handle.net/11858/00-1735-0000-0001-BC5B-2), located through [DNB catalogue metadata](https://d-nb.info/1044871393/about/lds).
 - Reviewed 15 December 2026: indexed primary title/overview and excerpts
   around printed pages 18, 110, 114 and 153. Direct full-PDF retrieval
   failed; these are excerpt-level observations, not a full theorem audit.
+
+Access rechecked 15 December 2026: the former DNB `/34` PDF returns HTTP404.
+Catalogue metadata identifies the institutional handle above; its landing page
+requests browser verification. No full proof was obtained through either route.
 
 ## Existing apparatus and boundary
 
