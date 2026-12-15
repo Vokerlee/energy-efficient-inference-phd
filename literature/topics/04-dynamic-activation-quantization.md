@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Matryoshka quantization](../papers/2025-nair-matryoshka-quantization.md): Weight-oriented nested-code prior; its slicing semantics differ from independent current-source activation quantization.
+
 [Conservative covariance quantization](../papers/2021-funk-conservative-covariance.md): Diagonal dominance is established; its quantified object and guarantee matter.
 
 [Contraction-gauge preconditioning](../papers/2026-sao-contraction-gauge.md): Preserve stochastic, deterministic and native-execution distinctions when transferring the unified model.
