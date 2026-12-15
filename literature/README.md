@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Stable network reduction](papers/2023-zhong-stable-network-reduction.md): Certified stable nonlinear behavior can already be eliminated; preserve numerical and resource premises when transferring the idea.
+
 [Compensation-aware residuals](papers/2026-li-compensation-aware-residuals.md): Existing distinction between original and compensated references; retain actual optimization and state semantics.
 
 [Quasiseparable generators](papers/2018-pernet-quasiseparable-generators.md): Existing cut-rank and sequential-state apparatus; distinguish algebraic dimension from native bit and service costs.

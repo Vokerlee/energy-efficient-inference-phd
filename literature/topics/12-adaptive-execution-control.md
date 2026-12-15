@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Stable network reduction](../papers/2023-zhong-stable-network-reduction.md): Existing stability-driven elimination is a baseline for certified code masks; real equivalence does not imply native bit or cost preservation.
+
 [Compensation-aware residuals](../papers/2026-li-compensation-aware-residuals.md): Intra-layer compensation history already enters the objective; distinguish reference-preserving validation from calibrated weight optimization.
 
 [Quasiseparable generators](../papers/2018-pernet-quasiseparable-generators.md): Existing structured representation for causal linear maps; numerical feedback state needs a separate finite-arithmetic contract.
