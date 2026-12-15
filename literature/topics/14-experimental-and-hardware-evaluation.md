@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Pairwise dither](../papers/2026-lin-pairwise-dither.md): Representation length excludes shared randomness; price its implementation separately.
+
 [Fidelity regret](../papers/2026-flynn-fidelity-regret.md): Distinguish model approximation from changing the objective being ranked.
 
 [Operational validation](../papers/2016-sargent-operational-validation.md): Define the question, applicability domain and acceptable discrepancy before validating a simulator; implementation verification answers a separate question.
