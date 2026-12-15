@@ -1091,3 +1091,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`almagor2026complexitybound`](../papers/2026-almagor-determinization-complexity-bound.md): Constructive primitive-recursive determinisation bound follows earlier decidability; recoverable run gaps differ from one signed ranking counter.
 
 - [`bartok2014partialmonitoring`](../papers/2014-bartok-partial-monitoring.md): Existing signal spans and observable loss contrasts; not a tensor-service cost model.
+
+- [`kirschner2023linearpartialmonitoring`](../papers/2023-kirschner-linear-partial-monitoring.md): Linear observation maps and reward contrasts are prior; retain fixed-parameter and noise assumptions.

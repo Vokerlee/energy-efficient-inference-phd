@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Linear partial monitoring](papers/2023-kirschner-linear-partial-monitoring.md): Existing reward/observation separation and attainable-direction observability.
+
 [Partial monitoring](papers/2014-bartok-partial-monitoring.md): Existing loss-contrast observability; preserve the repeated-game objective.
 
 [Invariant integer division](papers/1994-granlund-invariant-integer-division.md): Classical multiply/shift division, runtime setup and explicit remainder requirements.
