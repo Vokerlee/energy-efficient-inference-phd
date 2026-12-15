@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Prefix coverage is prior; the finite converter must justify which prefixes control rounding.
+
 [Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Shared/reversed random bits require input-dependent joint-law analysis.
 
 [PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): A stochastic instruction still needs a caller-side random-law contract.

@@ -1,5 +1,7 @@
 # 14 — Portable experiments and credible hardware evaluation
 
+[Hammersley nets](../papers/2006-kritzer-hammersley-nets.md): Binary-rank guarantees do not establish device-law correspondence.
+
 [Quack packed rounding](../papers/2026-quack-packed-stochastic-rounding.md): Source-reported device correspondence is distinct from an independently checked native execution.
 
 [PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): Distinguish documented random-bit allocation from a verified joint device law.

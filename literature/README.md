@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Hammersley nets](papers/2006-kritzer-hammersley-nets.md): Classical binary-rank apparatus for paired random-prefix coverage.
+
 [Quack packed rounding](papers/2026-quack-packed-stochastic-rounding.md): Pinned implementation distinguishes shared storage from identical stochastic decisions.
 
 [PTX stochastic conversion](papers/2025-nvidia-ptx-stochastic-conversion.md): Supplied randomness and packed-lane semantics belong to the arithmetic contract.
