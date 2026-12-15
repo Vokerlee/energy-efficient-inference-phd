@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Detecting matrices](papers/1964-lindstrom-detecting-matrices.md): Classical finite-alphabet injectivity under linear measurements; rank alone does not determine retained information, and native arithmetic needs a separate proof.
+
 [Classical modulo sigma-delta analysis](papers/1987-gray-oversampled-sigma-delta.md): Existing exact nonlinear state representations for a constant-input modulator; preserve input and rounding premises before transferring the apparatus.
 
 [Stochastic sigma-delta neural arithmetic](papers/2023-temenos-stochastic-sigma-delta.md): Existing finite-state/Markov modeling and neural composition; indexed-primary reading only, without audited transitions or hardware reproduction.
