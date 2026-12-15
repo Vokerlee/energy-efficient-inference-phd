@@ -1060,3 +1060,4 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 [SliceGPT](../papers/2024-ashkboos-slicegpt.md): Prepared graph rewrites are an existing control; current-input precision decisions and finite-arithmetic validity require separate analysis.
 [Boolean-slice analysis](../papers/2016-filmus-boolean-slice.md): Finite residual constraints can change the relevant quality function; a uniform comparison law does not establish neural admission rates.
 [Binary quadratic linearization](../papers/2021-hu-binary-quadratic-linearization.md): Constraint-dependent receiving-error simplification has prior mathematical machinery; actual quantizer support and live acquisition remain explicit premises.
+[Layer normalization](../papers/2016-ba-layer-normalization.md): Separate ideal producer moments, finite stored outputs and the residual constraints preserved by the subsequent encoder.
