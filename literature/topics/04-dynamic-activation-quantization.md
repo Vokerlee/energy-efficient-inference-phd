@@ -1058,3 +1058,4 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 
 - [`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Producer-side statistics for next-iteration ranges are prior; retain the observation lag and initialization premise.
 [SliceGPT](../papers/2024-ashkboos-slicegpt.md): Prepared graph rewrites are an existing control; current-input precision decisions and finite-arithmetic validity require separate analysis.
+[Boolean-slice analysis](../papers/2016-filmus-boolean-slice.md): Finite residual constraints can change the relevant quality function; a uniform comparison law does not establish neural admission rates.
