@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Empirical interpolation](papers/2004-barrault-empirical-interpolation.md): Existing offline–online construction and estimator qualifications; compare observers with a reference using the same source assumptions.
+
 [Quantized source geometry](papers/2017-jacques-dithered-embeddings.md): Existing entropy-based embedding guarantees; distinguish random dithering from deterministic activation residuals.
 
 [AdaRound](papers/2020-nagel-adaround.md): Existing joint rounding/QUBO formulation; distinguish offline reconstruction from a runtime hardware procedure.
