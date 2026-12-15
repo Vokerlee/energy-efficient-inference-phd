@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[GPTQ-2D](../papers/2026-chen-gptq-two-sided.md): Exact-arithmetic feedback reuse and scheduling are prior; online activation service requires separately priced state and preparation.
+
 [Semiring constraints](../papers/1997-bistarelli-semiring-constraints.md): Constraint combination and optimization already share an apparatus; full algebraic transfer remains unchecked at this abstract-only reading stage.
 
 [Bucket elimination](../papers/1999-dechter-bucket-elimination.md): Existing cost-network analysis is a baseline for source-aware native-work certificates; preparing a model does not identify runtime operands or pay for observations.
