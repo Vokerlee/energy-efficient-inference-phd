@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[micciancio2013voronoi](../papers/2013-micciancio-voulgaris-voronoi.md): Closest-vector/coset geometry is prior; a fine reconstruction outside the coarse lattice is not an ordinary nearest-point membership query.
+
 [barker1975diagonalcones](../papers/1975-barker-carlson-diagonal-cones.md): Original diagonal-cone dual inequalities and signed-star generators; finite-rounding realizability requires an additional numerical argument.
 
 [ahmadi2019dsos](../papers/2019-ahmadi-dsos-diagonal-cones.md): Existing diagonal-cone generators and duality; distinguish a rounding-specific realizability theorem from inventing new conic machinery.

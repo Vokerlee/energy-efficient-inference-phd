@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[micciancio2013voronoi](papers/2013-micciancio-voulgaris-voronoi.md): Established closest-vector, coset and Voronoi apparatus; preserve membership and preprocessing assumptions when comparing quantizers.
+
 [barker1975diagonalcones](papers/1975-barker-carlson-diagonal-cones.md): Original diagonal-cone dual inequalities and signed-star generators; finite-rounding realizability requires an additional numerical argument.
 
 [ahmadi2019dsos](papers/2019-ahmadi-dsos-diagonal-cones.md): Existing diagonal-cone generators and duality; distinguish a rounding-specific realizability theorem from inventing new conic machinery.
