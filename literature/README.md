@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Directed midpoint convexity](papers/2021-tamura-directed-midpoint.md): Existing quadratic structure and local optimality; retain the neighborhood-oracle cost.
+
 [Gemmini instruction energy](papers/2025-wang-instruction-energy.md): Existing argument-aware calibration; distinguish modeled energy from silicon measurements.
 
 [Transductive experimental design](papers/2019-fiez-transductive-design.md): Existing decision-directed measurement allocation; preserve feature and noise assumptions.
