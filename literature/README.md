@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Permissive state minimization](papers/1996-villa-permissive-state-minimization.md): Existing contained-behavior and closed-cover synthesis; distinguish logical state count from physical observer cost.
+
 [Dynamic signal dominance](papers/2026-whitmeyer-dynamic-signal-dominance.md): Existing comparison with auxiliary information; retain signal, action and resource-model premises.
 
 [Computational sufficiency](papers/2018-vu-computational-sufficiency.md): Existing procedure-relative reductions; distinguish set-valued selection, complete capabilities and acquisition cost.
