@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[`zheng2026trustworthyexecution`](../papers/2026-zheng-efficient-trustworthy-embodied.md): Joint precision, computation and verification decisions already have a cross-layer survey formulation.
+
 [Stable network reduction](../papers/2023-zhong-stable-network-reduction.md): Existing stability-driven elimination is a baseline for certified code masks; real equivalence does not imply native bit or cost preservation.
 
 [Compensation-aware residuals](../papers/2026-li-compensation-aware-residuals.md): Intra-layer compensation history already enters the objective; distinguish reference-preserving validation from calibrated weight optimization.
