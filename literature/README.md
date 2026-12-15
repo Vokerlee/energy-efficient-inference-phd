@@ -1268,7 +1268,7 @@ or access date and a distinct documentation-reading status.
 
 | [`amd2026twolevel`](papers/2026-amd-quark-two-level.md) | 04, 08, 14, 15 | Documented live block/pair exponent selection and explicit metadata; software emulation is not native integer-array support. |
 
-| [`nvidia2026ptxreciprocal`](papers/2026-nvidia-ptx-reciprocal.md) | 04, 08, 12, 14 | Explicit reciprocal rounding/FTZ contracts; virtual ISA operations do not establish native latency or energy. |
+| [`nvidia2026ptxreciprocal`](papers/2026-nvidia-ptx-reciprocal.md) | 04, 08, 12, 14 | Reciprocal/multiply rounding, packed E2M1 conversion and FTZ contracts; virtual ISA semantics do not establish native latency or energy. |
 
 | [`ma2026approxtorch2`](papers/2026-ma-approxtorch2.md) | 13, 14 | CUDA arithmetic emulation; simulation speed and validity boundaries. |
 
