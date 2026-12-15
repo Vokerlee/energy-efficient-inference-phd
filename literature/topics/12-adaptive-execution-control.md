@@ -1089,3 +1089,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`boichut2009positivity`](../papers/2009-boichut-integer-weighted-positivity.md): Positivity-directed abstraction and pruning are prior; distinguish max-over-runs semantics from a deterministic paired signed sum.
 
 - [`almagor2026complexitybound`](../papers/2026-almagor-determinization-complexity-bound.md): Constructive primitive-recursive determinisation bound follows earlier decidability; recoverable run gaps differ from one signed ranking counter.
+
+- [`bartok2014partialmonitoring`](../papers/2014-bartok-partial-monitoring.md): Existing signal spans and observable loss contrasts; not a tensor-service cost model.

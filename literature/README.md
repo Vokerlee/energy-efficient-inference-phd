@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Partial monitoring](papers/2014-bartok-partial-monitoring.md): Existing loss-contrast observability; preserve the repeated-game objective.
+
 [Invariant integer division](papers/1994-granlund-invariant-integer-division.md): Classical multiply/shift division, runtime setup and explicit remainder requirements.
 
 [Exact superaccumulation](papers/2015-neal-exact-superaccumulators.md): Exact retained sums, rounded-product boundaries and the cost of carries and finalization.
