@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Finer with the right scaling](papers/2026-schaefer-finer-right-scaling.md): Existing scale-selection analysis and activation-cost concern; distinguish it from a matched kernel measurement.
+
 [Four Over Six](papers/2026-cook-four-over-six.md): Existing online block-scale selection and CUDA implementation; preserve tensor-scale and comparison objectives.
 
 [ConQuR](papers/2026-thrash-conqur.md): Existing rotation calibration and max/norm SQNR analysis; distinguish calibration, source error and runtime control.
