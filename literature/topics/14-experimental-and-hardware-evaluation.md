@@ -1137,3 +1137,5 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Whole-output spill/reread traffic belongs to a stated schedule; buffered and producer-fused controls need separate accounting.
 
 - [`zheng2026trustworthyexecution`](../papers/2026-zheng-efficient-trustworthy-embodied.md): Charge assurance, contention and recovery under matched requirements; local speedups need not survive complete execution.
+
+- [`flint2026eigenvalueenclosures`](../papers/2026-flint-eigenvalue-enclosures.md): Numerical spectral proposals require independent enclosures; documented practice is distinct from an audited implementation or a native cost result.

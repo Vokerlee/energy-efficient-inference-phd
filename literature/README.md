@@ -1708,3 +1708,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`fournarakis2021hindsight`](papers/2021-fournarakis-in-hindsight.md): Accumulator-side range statistics update the next iteration; compare causal lag, buffering and current-input guarantees.
 
 - [`zheng2026trustworthyexecution`](papers/2026-zheng-efficient-trustworthy-embodied.md): Existing joint precision/computation/verification viewpoint and matched recovery-inclusive evaluation; unreviewed survey.
+
+- [`flint2026eigenvalueenclosures`](papers/2026-flint-eigenvalue-enclosures.md): Documented approximate-and-certify spectral workflow; retain the site's LLM-content warning and independent proof obligations.
