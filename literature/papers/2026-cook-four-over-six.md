@@ -15,3 +15,14 @@ kernel. Tensor-scale handling is also changed to keep both choices available.
 This is a strong online implementation baseline. Its timing does not measure
 another accelerator's energy; budget admission and selecting the MSE winner
 are different objectives.
+
+## Pinned implementation reading
+
+Read-only inspection on 15 December 2026 used
+[repository commit dadfad6901](https://github.com/mit-han-lab/fouroversix/tree/dadfad6901d473a734fe71e0b082e70ee993e23a).
+Focused CUDA `utils.h` error/conversion passages and the Triton
+`compute_error_and_select_kernel`: both maintain separate candidate errors.
+The CUDA reconstruction includes a tensor-wide factor in float arithmetic.
+Input BF16 therefore does not alone fix the precision of the reconstructed
+values. No build, execution or generated-code audit was performed; this
+snapshot predates the inspected paper revision.
