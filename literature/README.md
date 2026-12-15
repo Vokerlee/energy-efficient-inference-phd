@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Biased stochastic rounding](papers/2020-xia-improved-stochastic-rounding.md) and [De-biasing Diffusion](papers/2025-anonymous-debiasing-diffusion.md): Existing scalar-law optimization and a diffusion application lead; preserve the different reading and verification scopes.
+
 [Lancaster copulas](papers/2026-koudou-lancaster-copulas.md): Existing fixed-margin dependence expansions; distinguish continuous copula assumptions from a separately proved finite native construction.
 
 [Binary testing and two-point bounds](papers/2016-polyanskiy-wu-hypothesis-testing.md): Established statistical comparison tools; preserve the observation experiment, sample law and error criterion.

@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Biased rounding](../papers/2020-xia-improved-stochastic-rounding.md): A scalar probability tradeoff is prior; a receiving-error certificate and finite native costs need separate justification. [De-biasing Diffusion](../papers/2025-anonymous-debiasing-diffusion.md) is a directly relevant abstract-only prior lead.
+
 [Lancaster copulas](../papers/2026-koudou-lancaster-copulas.md): Dependence expansions are prior; finite-format error moments require their own attainable source-law argument.
 
 [One-sided QMC bounds](../papers/2024-gnewuch-nonnegative-discrepancy.md): Quantify a coupling defect before paying to enforce independence.
