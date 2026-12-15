@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Layer normalization](papers/2016-ba-layer-normalization.md): Established producer definition and affine parameters; native arithmetic and residual constraints require separate contracts.
+
 [Binary quadratic linearization](papers/2021-hu-binary-quadratic-linearization.md): Existing constraint-dependent cost reduction and bound construction; native invariant defects and observation costs require explicit treatment.
 
 [Boolean-slice analysis](papers/2016-filmus-boolean-slice.md): Existing function-space machinery for fixed-weight finite inputs; distinguish restricted error structure from ambient matrix rank.
