@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Matryoshka quantization](papers/2025-nair-matryoshka-quantization.md): Existing trained nested codes; preserve the distinction between slicing and fresh source quantization.
+
 [Zero-padding spectral bounds](papers/2024-delattre-zero-padding-spectral-norm.md): Distinguish finite-matrix convergence, filter envelopes and physical-domain assumptions.
 
 [Gram iteration](papers/2023-delattre-gram-iteration.md): Prepared spectral upper bounds; preserve circular boundaries, multiplicity and rescaling.
