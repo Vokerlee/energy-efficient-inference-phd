@@ -22,6 +22,8 @@
 
 # Literature reviews
 
+[Gram iteration](papers/2023-delattre-gram-iteration.md): Prepared spectral upper bounds; preserve circular boundaries, multiplicity and rescaling.
+
 [Toeplitz convolution bounds](papers/2021-araujo-toeplitz-lipschitz.md): Existing structured norm bound; grid sampling needs its stated correction.
 
 Current reviews connect published evidence to energy-efficient inference
