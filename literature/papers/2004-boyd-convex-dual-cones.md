@@ -6,7 +6,8 @@
   [author PDF](https://stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf).
 - Reviewed 15 December 2026: bibliographic front matter and indexed primary
   Section 2.6.1, equation (2.19), plus the matrix inner-product discussion
-  in the author's Stanford lecture transcript. No full book audit.
+  in the Stanford course transcript (instructor Jacob Mattingley). No full
+  book audit. [Course transcript](https://see.stanford.edu/materials/lsocoee364a/transcripts/ConvexOptimizationI-Lecture02.html).
 
 ## Existing apparatus and boundary
 
