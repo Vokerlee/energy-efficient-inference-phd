@@ -1702,3 +1702,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`haghighi2026sencache`](papers/2026-haghighi-sencache.md): Sensitivity-based reuse is calibrated; its live score is not a uniform current-input certificate.
 
 - [`li2026spectralcache`](papers/2026-li-spectralcache.md): Timestep thresholds, consecutive-reuse limits and split checks already exist; state the actual certified quantity.
+
+- [`basch1997mobile`](papers/1997-basch-mobile-certificates.md): Certificate reuse under partial motion bounds and assumption changes is established; numerical drift and service remain paid.
