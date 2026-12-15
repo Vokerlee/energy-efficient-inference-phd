@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Quasiseparable generators](../papers/2018-pernet-quasiseparable-generators.md): Existing structured representation for causal linear maps; numerical feedback state needs a separate finite-arithmetic contract.
+
 [GPTQ-2D](../papers/2026-chen-gptq-two-sided.md): Exact-arithmetic feedback reuse and scheduling are prior; online activation service requires separately priced state and preparation.
 
 [Semiring constraints](../papers/1997-bistarelli-semiring-constraints.md): Constraint combination and optimization already share an apparatus; full algebraic transfer remains unchecked at this abstract-only reading stage.

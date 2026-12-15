@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Quasiseparable generators](papers/2018-pernet-quasiseparable-generators.md): Existing cut-rank and sequential-state apparatus; distinguish algebraic dimension from native bit and service costs.
+
 [GPTQ-2D](papers/2026-chen-gptq-two-sided.md): Existing buffered realization of two-sided rounding; retain setup, dependency depth and exact-arithmetic premises.
 
 [Precision-preserving compression](papers/2021-kouznetsov-precision-compression.md): Established mantissa trimming and rounding; distinguish reconstruction accuracy from future-query invariance.
