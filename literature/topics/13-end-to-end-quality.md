@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[barker1975diagonalcones](../papers/1975-barker-carlson-diagonal-cones.md): Original diagonal-cone dual inequalities and signed-star generators; finite-rounding realizability requires an additional numerical argument.
+
 [ahmadi2019dsos](../papers/2019-ahmadi-dsos-diagonal-cones.md): Existing diagonal-cone generators and duality; distinguish a rounding-specific realizability theorem from inventing new conic machinery.
 
 [boyd2004convexcones](../papers/2004-boyd-convex-dual-cones.md): Conic duality already expresses universal linear tests; an error-cone name alone adds no novelty.
