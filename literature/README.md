@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Comparison of experiments](papers/1953-blackwell-comparison-experiments.md): Historical decision-relative information ordering; abstract/metadata scope, original proof unavailable.
+
 [Permissive state minimization](papers/1996-villa-permissive-state-minimization.md): Existing contained-behavior and closed-cover synthesis; distinguish logical state count from physical observer cost.
 
 [Dynamic signal dominance](papers/2026-whitmeyer-dynamic-signal-dominance.md): Existing comparison with auxiliary information; retain signal, action and resource-model premises.
