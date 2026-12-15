@@ -1706,3 +1706,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`basch1997mobile`](papers/1997-basch-mobile-certificates.md): Certificate reuse under partial motion bounds and assumption changes is established; numerical drift and service remain paid.
 
 - [`fournarakis2021hindsight`](papers/2021-fournarakis-in-hindsight.md): Accumulator-side range statistics update the next iteration; compare causal lag, buffering and current-input guarantees.
+
+- [`zheng2026trustworthyexecution`](papers/2026-zheng-efficient-trustworthy-embodied.md): Existing joint precision/computation/verification viewpoint and matched recovery-inclusive evaluation; unreviewed survey.
