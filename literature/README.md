@@ -5,6 +5,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 ## Topic reviews
 
+[Quantized source geometry](papers/2017-jacques-dithered-embeddings.md): Existing entropy-based embedding guarantees; distinguish random dithering from deterministic activation residuals.
+
 [AdaRound](papers/2020-nagel-adaround.md): Existing joint rounding/QUBO formulation; distinguish offline reconstruction from a runtime hardware procedure.
 
 [QArray rounding thresholds](papers/2024-vanstraaten-qarray-rounding.md): Adjacent boundary-aware search; correction text remains unaudited.
