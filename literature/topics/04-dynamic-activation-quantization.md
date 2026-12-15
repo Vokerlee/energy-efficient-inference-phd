@@ -1,5 +1,7 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[PTX stochastic conversion](../papers/2025-nvidia-ptx-stochastic-conversion.md): A stochastic instruction still needs a caller-side random-law contract.
+
 [Strong multiply-add-shift](../papers/2015-thorup-high-speed-hashing.md): Guard-bit and high-bit rules are prior; preserve their seed and input premises.
 
 [Orthogonal arrays](../papers/2002-rains-orthogonal-arrays.md): Finite pairwise-uniform threshold contracts have established combinatorial machinery.
