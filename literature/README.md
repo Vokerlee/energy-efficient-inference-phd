@@ -1704,3 +1704,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`li2026spectralcache`](papers/2026-li-spectralcache.md): Timestep thresholds, consecutive-reuse limits and split checks already exist; state the actual certified quantity.
 
 - [`basch1997mobile`](papers/1997-basch-mobile-certificates.md): Certificate reuse under partial motion bounds and assumption changes is established; numerical drift and service remain paid.
+
+- [`fournarakis2021hindsight`](papers/2021-fournarakis-in-hindsight.md): Accumulator-side range statistics update the next iteration; compare causal lag, buffering and current-input guarantees.

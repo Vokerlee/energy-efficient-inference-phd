@@ -1,5 +1,7 @@
 # 06 — Activation-range prediction and tracking
 
+[`fournarakis2021hindsight`](../papers/2021-fournarakis-in-hindsight.md): Past ranges enable immediate current quantization; accumulator statistics update the next iteration. Separate this lagged predictor from a current-input certificate.
+
 [`torreshuitzil2013extrema`](../papers/2013-torres-huitzil-extrema-hardware.md): Include pipelined HGW hardware as an observation baseline; preserve its storage and memory-interface assumptions.
 
 [`lemire2006extrema`](../papers/2006-lemire-running-extrema.md): Compare window observers against incremental extrema; distinguish complete-stream work from a per-input hardware deadline.
