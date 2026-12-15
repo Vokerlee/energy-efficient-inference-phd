@@ -1,3 +1,5 @@
+[Linear discrepancy](papers/2020-li-nikolov-linear-discrepancy.md): Existing distinction between uniform rounding guarantees and pointwise optima; retain the exact quantifiers and bounded-coefficient premises.
+
 [Graph-based null spaces](papers/2004-chen-toledo-null-spaces.md): Existing matrix-rank apparatus for receiving metrics; distinguish rounding premises, physical output panels and paid descriptor acquisition.
 
 # Literature reviews
