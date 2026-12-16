@@ -1,5 +1,7 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+[Peak memory scheduling](../papers/2023-jin-peak-memory-scheduling.md): Weighted allocation and last-release events already model the lifetime of shared outputs. The memory consequences of a lowering depend on its allocation units and reader graph.
+
 [Apple AMX overlap implementation](../papers/2025-zhou-amx-performance.md): Existing in-place overlap relies on masks and retained output-register values.
 
 [FlatPack](../papers/2022-eldstal-ahrens-flatpack.md): Metadata residency, split blocks and compressed-size changes can increase traffic; no SRAM access unit or energy is transferred from its main-memory system.
