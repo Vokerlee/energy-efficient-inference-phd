@@ -1,3 +1,5 @@
+[Douglas factorization](papers/1966-douglas-operator-factorization.md) supplies the classical positive-semidefinite range and contraction identity for joint-output uncertainty.
+
 [Orthogonal Procrustes](papers/1966-schonemann-orthogonal-procrustes.md) supplies the alignment extremum for norm- and Gram-invariant source observations.
 
 [Goal-Oriented and Modular Stability Analysis](papers/2011-bientinesi-modular-stability-analysis.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
