@@ -1,3 +1,5 @@
+[Orthogonal Procrustes](papers/1966-schonemann-orthogonal-procrustes.md) supplies the alignment extremum for norm- and Gram-invariant source observations.
+
 [Goal-Oriented and Modular Stability Analysis](papers/2011-bientinesi-modular-stability-analysis.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
 
 [Runtime Abstract Interpretation for Numerical Accuracy and Robustness](papers/2021-vedrine-runtime-abstract-interpretation.md): Existing methodology; retain the paper-specific semantic premises and explicit reading limits.
