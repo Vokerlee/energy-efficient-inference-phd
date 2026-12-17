@@ -1087,3 +1087,16 @@ Additional comparator: [nascimento2023hyperblock](../papers/2023-nascimento-hype
 - [`bernardo2023nonuniformtask`](../papers/2023-bernardo-nonuniform-task-quantizers.md): Existing Bussgang-based design; verify nonlinear cross-moment closure before transferring decorrelation claims.
 
 - [`polyanskiy2016testing`](../papers/2016-polyanskiy-wu-hypothesis-testing.md): Source-side and code-only monitors have different observation experiments; samples, query cost and device cycles remain separate.
+
+## Ordered rounding and a fixed receiving map
+
+[Finite-frame sigma–delta](../papers/2006-benedetto-sigma-delta-frames.md)
+gives the difference-of-columns and boundary-state formulation for first-order
+feedback on a fixed receiving frame. The comparison depends on the order of the
+receiving vectors. [Frame Quantization of Neural Networks](../papers/2025-czaja-frame-neural-quantization.md)
+applies this idea to prepared weight and bias expansions. Together with
+[Dither NN](../papers/2019-ando-dither-nn.md), these sources cover important
+precedents on both the mathematical and neural implementation sides.
+A live activation experiment using existing nonuniform hardware codebooks
+must establish its feasible rounding choices and price both local feedback
+state and any operand reordering.
