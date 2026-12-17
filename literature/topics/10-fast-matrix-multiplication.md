@@ -44,6 +44,11 @@ algorithm discovery. Neither makes multiplication count an energy estimate.
 The arithmetic domain is essential: a valid identity over a finite field is
 not automatically a valid identity over the reals. Verify each candidate's
 coefficients and domain before treating it as neural matrix multiplication.
+[Winograd's analysis of polynomial products](../papers/1977-winograd-field-constants.md)
+gives a case in which the choice of constants changes the minimum product
+count. His [monograph](../papers/1980-winograd-arithmetic-complexity.md)
+covers the polynomial and FIR-filter constructions used to define these
+arithmetic baselines.
 
 ## Fixed-size systolic interpretation
 

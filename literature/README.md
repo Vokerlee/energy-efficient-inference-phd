@@ -1055,6 +1055,8 @@ or access date and a distinct documentation-reading status.
 | [`demmel2007stable`](papers/2007-demmel-fast-linear-algebra.md) | 10 | Stability assumptions for fast numerical algorithms. |
 | [`huang2016strassen`](papers/2016-huang-strassen-reloaded.md) | 10 | Practical Strassen fusion and workspace costs. |
 | [`lavin2016fastconv`](papers/2016-lavin-fast-convolution.md) | 10 | Small-filter convolution with transform overhead. |
+| [`winograd1977fieldconstants`](papers/1977-winograd-field-constants.md) | 10 | Dependence of bilinear multiplication counts on the permitted field of constants. |
+| [`winograd1980arithmetic`](papers/1980-winograd-arithmetic-complexity.md) | 10 | Arithmetic complexity foundations for FIR filters and convolution. |
 | [`barabasz2019winograd`](papers/2019-barabasz-winograd-error.md) | 10 | Numerical cost of larger/faster convolution transforms. |
 | [`fawzi2022alphatensor`](papers/2022-fawzi-alphatensor.md) | 10 | Algorithm search with domain and hardware constraints. |
 | [`alwani2016fused`](papers/2016-alwani-fused-layer-cnn.md) | 11 | Hardware inter-layer fusion and local intermediate storage. |
