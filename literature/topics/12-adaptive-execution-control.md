@@ -1105,3 +1105,6 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [`li2026spectralcache`](../papers/2026-li-spectralcache.md): Timestep thresholds, consecutive-reuse limits and split checks already exist; state the actual certified quantity.
 
 - [`basch1997mobile`](../papers/1997-basch-mobile-certificates.md): Certificate reuse under partial motion bounds and assumption changes is established; numerical drift and service remain paid.
+
+- [`wozniakowski1992verification`](../papers/1992-wozniakowski-verification.md): Verification and reconstruction can require different information.
+- [`novak1992relaxed`](../papers/1992-novak-relaxed-verification.md): Relaxed worst-case verification allows an indifference region and distinguishes adaptive observations.

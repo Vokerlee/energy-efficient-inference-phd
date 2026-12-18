@@ -1752,3 +1752,6 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [`zheng2026trustworthyexecution`](papers/2026-zheng-efficient-trustworthy-embodied.md): Existing joint precision/computation/verification viewpoint and matched recovery-inclusive evaluation; unreviewed survey.
 
 - [`flint2026eigenvalueenclosures`](papers/2026-flint-eigenvalue-enclosures.md): Documented approximate-and-certify spectral workflow; retain the site's LLM-content warning and independent proof obligations.
+
+- [`wozniakowski1992verification`](papers/1992-wozniakowski-verification.md): Verification and reconstruction can require different information.
+- [`novak1992relaxed`](papers/1992-novak-relaxed-verification.md): Relaxed worst-case verification allows an indifference region and distinguishes adaptive observations.
