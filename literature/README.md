@@ -261,6 +261,8 @@ research, centered on systolic hardware and portable numerical experiments.
 
 [Cardinality-constrained multicuts](papers/2009-bentz-cardinality-multicut.md): Distinguish an edge-count constraint from a fixed count of labeled source vertices before transferring complexity results.
 
+[Weighted matroid greedy](papers/1971-edmonds-matroid-greedy.md): Matching-constrained additive observation gains admit an exact offline control when compatibility and weights are known.
+
 [Bipartite maximum matching](papers/1973-hopcroft-karp-matching.md): Existing phased matching provides an analysis baseline; native graph construction and runtime observation costs remain explicit.
 
 [Bipartite matching and covers](papers/1931-konig-graphs-matrices.md): Classical duality can certify a source-count guarantee; positivity, exact work amount and executable action identification are different queries.
