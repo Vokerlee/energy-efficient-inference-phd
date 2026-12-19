@@ -174,6 +174,17 @@ both weight panels fit in argument memory, and every layout reaches
 the one-pass backing inventory. The same lifetime saving can therefore
 have different consequences at whole-layer scope.
 
+The [FP32 feedback price comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/5c1254a2b892b291246846c05f57cacab8569405/reports/statistics/2026-12-20-residual-k-span-feedback/README.md)
+accounts for stored partials, reprogrammed weights and DMA reservations.
+With 342 near-core vectors, SANA favors complete K at equal transfer
+prices and shorter K windows when backing transfers are sufficiently
+expensive. A 128-vector case with rolling LHS staging still separates
+the tested families at the priced-transfer bounds. The ConvNeXt
+geometry highlights a different regime. Backing traffic is unchanged,
+but a small near-core context can make fewer RHS programs worth more
+feedback under serialized service. A physical plan must account for
+shared bank ports and overlap before attributing any finish-time gain.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
