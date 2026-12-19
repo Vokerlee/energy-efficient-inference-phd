@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Legal representation conversions and retained norm information}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Status.}
+The proposed construction is unimplemented. This is an elementary restricted
+construction and comparison control. Invariant observable spaces and linear
+updates of nonlinear observables are established Koopman apparatus
+\cite{Brunton2016}; interval propagation uses standard norm inequalities.
+No new general semantics, minimal hardware state, practical energy benefit
+or neural accuracy result is claimed.
+
+\section{Two representation states with a legal conversion graph}\label{basis0}
+
+Let $n\geq2$, and let $T\in\mathbb R^{n\times n}$ be invertible. State
+$A$ stores a vector $x\in\mathbb R^n$. State $B$ stores $y=Tx$.
+The only exact conversion edges are $A\to B$ through $T$ and $B\to A$
+through $T^{-1}$. There is no $A\to A$ or $B\to B$ edge applying $T$.
+These are two representations of the same mathematical object, rather than
+arbitrary repeated applications of a numerical layer.
+
+Suppose the requested quantities are the Euclidean norms in both
+representations. Define representation-specific observable vectors
+\[
+ z_A(x)=(\|x\|_2,\ \|Tx\|_2),\qquad
+ z_B(y)=(\|y\|_2,\ \|T^{-1}y\|_2).
+\]
+The same equations hold for squared norms if every norm is squared.
+\begin{proposition}[A two-observable typed update]
+Every legal exact conversion swaps the two components:
+\[
+ z_B(Tx)=(z_{A,2}(x),z_{A,1}(x)),\quad
+ z_A(T^{-1}y)=(z_{B,2}(y),z_{B,1}(y)).
+\]
+Consequently two retained real numbers suffice to propagate these quantities
+through every legal path, once their initial values are available.
+\end{proposition}
+\begin{proof}
+Substitute $T^{-1}Tx=x$ and $TT^{-1}y=y$ into the definitions. Every path
+alternates edges, so induction gives the statement for arbitrary legal length.
+\end{proof}
+
+The coefficients/functions used to interpret the two numbers differ between
+states. No universal two-observable result for arbitrary computation graphs
+or arbitrary future queries follows. Nor is two asserted minimal among
+all possible encodings or nonlinear decoders.
+
+\section{An untyped closure can answer a stronger, irrelevant question}
+
+Suppose instead that one coefficient space $V\subseteq\operatorname{Sym}(n)$
+must contain $I_n$ and be closed under $C\mapsto T^\top C T$ irrespective
+of representation state. Then it must contain
+$(T^k)^\top T^k$ for every $k\geq0$. This admits repeated applications
+of $T$ on the same representation, which are absent from the legal graph.
+
+For $n\geq3$, choose the real diagonal transform
+$T=\operatorname{diag}(1,2,\ldots,n)$. Its squared diagonal entries are
+distinct. The $n$ matrices
+\[
+ I_n,\ T^\top T,\ (T^2)^\top T^2,\ldots,
+ (T^{n-1})^\top T^{n-1}
+\]
+are linearly independent: a linear relation gives a polynomial of degree
+at most $n-1$ vanishing at all $n$ distinct values $1^2,\ldots,n^2$, hence
+the polynomial is zero. Thus this untyped linear coefficient model needs
+dimension at least $n$, while the typed construction propagates the two
+declared norms. This is a distinction between the requested legal languages,
+not an information lower bound for all nonlinear observers.
+
+Correct composition analysis must therefore retain which representation an
+operator consumes and produces. Type/state information can prevent demanding
+unnecessary observable closure. The example alone is not a new compiler
+or proof that any particular hardware implementation is cheaper.
+
+\section{Finite conversion error gives a constant-size interval update}\label{basis1}
+
+Let actual conversions satisfy, at each current invocation,
+\[
+ \widehat y=Tx+d,\quad\|d\|_2\leq\eta_F,\qquad
+ \widehat x=T^{-1}y+f,\quad\|f\|_2\leq\eta_R.
+\]
+Here $\eta_F,\eta_R\geq0$ are supplied valid bounds; they may depend on the
+current input and invocation. Obtaining them, and verifying their numerical
+domain, are separate obligations. They are not observed for free. Let known
+constants $U>0$, $V>0$ satisfy
+$\|T\|_{\rm op}\leq U$ and $\|T^{-1}\|_{\rm op}\leq V$.
+
+For an interval $I=[\ell,r]\subseteq[0,\infty)$ and $a\geq0$, define
+\[
+ \mathcal D_a(I)=[\max(0,\ell-a),r+a].
+\]
+Suppose intervals $(I_1,I_2)$ enclose the two norm components for the CURRENT
+vector in its current state. Then sound successor enclosures are
+\begin{align*}
+ A\to B:&\quad
+       (\mathcal D_{\eta_F}(I_2),\ \mathcal D_{V\eta_F}(I_1)),\\
+ B\to A:&\quad
+       (\mathcal D_{\eta_R}(I_2),\ \mathcal D_{U\eta_R}(I_1)).
+\end{align*}
+\begin{proof}
+For the forward edge, $|\|\widehat y\|-\|Tx\||\leq\eta_F$ and
+\[
+ \big|\|T^{-1}\widehat y\|_2-\|x\|_2\big|
+    \leq\|T^{-1}d\|_2\leq V\eta_F.
+\]
+The reverse edge uses
+$|\|\widehat x\|-\|T^{-1}y\||\leq\eta_R$ and
+$|\|T\widehat x\|-\|y\||\leq U\eta_R$.
+Interval dilation proves both claims; induction applies even when the bounds
+vary along the actual path.
+\end{proof}
+
+Starting from exact initial components, one forward/reverse cycle gives
+half-widths at most $V\eta_F+\eta_R$ and $\eta_F+U\eta_R$ around the
+respective original norms. Repetition can make these bounds uninformative.
+Constant metadata size does not mean constant accuracy.
+
+\section{Initial acquisition, refresh and actual cost}
+
+If only the current physical norm has an enclosure $I_1=[\ell,r]$,
+state $A$ can initialise the other component conservatively as
+$I_2=[\ell/V,Ur]$. State $B$ can use $I_2=[\ell/U,Vr]$.
+These follow from invertibility and the operator bounds; they need no extra
+application of $T$, but may be too wide for a useful decision.
+
+A paid direct norm observation $J$ of the current physical vector can refresh
+the first component by intersection with $J$, followed by intersection of the
+second component with the corresponding static-operator enclosure. These
+intersections preserve soundness. A guaranteed accurate direct observation
+should not be replaced by an unchecked floating norm. Deciding when refresh
+is worth its cost is a separate control problem, already related to paid
+information acquisition; no optimal refresh rule is proved here.
+
+For a dense $T$, obtaining both initial exact components may itself require
+applying $T$. For diagonal $T$, the squared observables are two weighted
+source reductions with linear work. When an actual conversion is already
+being performed, its emitted-vector norm may be observed in that pass, with
+the reduction and buffering costs paid. No additional full matrix product
+is assumed available as a cheap observer.
+
+The mathematical state can be a source tensor or a declared error vector;
+this construction does not make an unobserved error vector available. Four
+real interval endpoints are not automatically four fixed-width machine words.
+An implementation needs outward finite arithmetic and must price endpoint
+updates, operator descriptors, acquisition, refresh and readiness.
+
+Lossy quantization may be included in $d$ or $f$ only when a valid norm bound
+is supplied. If a legal cycle performs an intended nonidentity computation,
+the pure representation-swap identities do not apply. If the transformations
+are not inverses, two displayed norms need not close. The example therefore
+does not collapse arbitrary network propagation or adaptive simulation into
+a two-number state.
+
+In particular, $\|Tx\|_2$ is generally a position-sensitive observable:
+the companion operator-symmetry note characterizes when a source multiset
+could determine it. Carrying its value after acquisition does not avoid
+that acquisition. Nor do the two displayed norms determine an arbitrary
+downstream quantity $\|Gx\|_2$ for another receiver $G$. The declared query
+family is part of the construction.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two representation states with a legal conversion graph} (p.~\pageref{basis0}) and
+\emph{Finite conversion error gives a constant-size interval update} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Brunton2016} S. L. Brunton, B. W. Brunton, J. L. Proctor, J. N. Kutz.
+\emph{Koopman Invariant Subspaces and Finite Linear Representations of
+Nonlinear Dynamical Systems for Control}. PLOS ONE11(2):e0150171,2016.
+DOI:10.1371/journal.pone.0150171. Focused arXiv:1510.03007v2 Sections2--3
+composition and invariant-observable formulation; no reproduction.
+\url{https://arxiv.org/html/1510.03007v2}.
+\end{thebibliography}
+\end{document}

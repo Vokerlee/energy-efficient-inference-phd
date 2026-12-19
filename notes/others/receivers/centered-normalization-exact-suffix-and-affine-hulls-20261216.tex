@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Moment coupling, affine hulls and an exact-suffix reserve for centered normalization}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Receiver and finite source menus}\label{basis0}
+Let the source $x$ and the decoded approximation $q$ have $n$ coordinates
+on a common lattice. The centered receiver subtracts the mean and divides
+by $\sqrt{\operatorname{var}+\epsilon}$, with $\epsilon>0$ in squared lattice
+units. For $z\in\{x,q\}$ define $S_z=\sum_i z_i$, $Q_z=\sum_i z_i^2$ and
+$D_z=nQ_z-S_z^2+n^2\epsilon$. The normalized coordinate is
+$(nz_i-S_z)/\sqrt{D_z}$. The error contract is an absolute $1/k$ in every
+normalized coordinate. This note treats real pre-affine normalization.
+Native reduction rounding changes the comparison and needs a separate
+contract.
+
+\begin{proposition}
+For each block and each candidate code, retain the vertices of the convex
+hull of the pairs $(x_i,q_i)$ in that block. For every fixed set of global
+moments, evaluating the output contract at those vertices decides it exactly
+for the whole block.
+\end{proposition}
+\begin{proof}
+After fixing $S_x,S_q,D_x,D_q$, the signed discrepancy is an affine function
+of $(x_i,q_i)$. A linear functional attains its maximum and minimum over a
+finite planar convex hull at vertices. Both signs of the discrepancy thus
+require only the vertices. The same proof applies to a whole pair of
+parallel affine branches at any receiving cut with fixed shared parameters.
+\end{proof}
+
+The vertices depend on the pairing of source and decoded lanes, rather than
+only on their two univariate histograms. They do not determine the global
+moments by themselves. A precision assignment still determines two shared
+sums and a common normalization before any hull query. Computing the hull
+requires both vectors and has a cost. In this experiment the hull supports
+the exact offline comparator, independent of the runtime observer.
+
+\section{Exact scale range over a shared exact suffix}
+Fix a visible prefix of $m>0$ coordinates. Let $r=n-m>0$ be the unseen
+count. Its exact continuation has mean $z$ and centered sum of squares
+$W\ge0$. The prefix moments are $S_x,Q_x,S_q,Q_q$. The final centered
+denominators can be written as
+\[
+ \begin{split}
+ A(z,W)&=mr z^2-2rS_xz+nQ_x-S_x^2+n^2\epsilon+nW,\\
+ B(z,W)&=mr z^2-2rS_qz+nQ_q-S_q^2+n^2\epsilon+nW.
+ \end{split}
+\]
+For any proposed interval $[l,u]$ with $0\le l\le1\le u$, the assertion
+$l\le\sqrt{A/B}\le u$ for every exact suffix is equivalent to the two
+quadratics $A(z,0)-l^2B(z,0)$ and $u^2B(z,0)-A(z,0)$ being nonnegative
+on the real line. Indeed their coefficients on $W$ are nonnegative,
+and every real $z$ at $W=0$ comes from a constant suffix. On a discrete
+lattice this real check remains sufficient. For a quadratic written as
+$az^2+bz+c$, use $a,c\ge0$ and $b^2\le4ac$, which includes the constant
+case. When $r=0$ just test the constant denominators.
+
+The mean of a future suffix may change the denominator ratio even when
+its raw energy matches a control. Near-zero suffix means and zero suffix
+energy generally do not witness the worst case. The characterization above
+uses the two retained prefix moments and the fixed final width. It does not
+need to scan or reconstruct any future matrix panels.
+
+\section{A sufficient output guard and exact fallback}\label{basis1}
+Let $d_i=q_i-x_i$ on the prefix and zero on the exact suffix, and write
+$\Delta S=S_q-S_x$. The local term in the normalized output difference is
+$(nd_i-\Delta S)/\sqrt B$. Its numerator is bounded using the smallest and
+largest observed residual and zero. Independently of the unseen suffix,
+\[
+ B\ \ge\ n\left(Q_q-\frac{S_q^2}{m}\right)+n^2\epsilon,
+\]
+by minimizing $B(z,0)$. A centered normalized source coordinate has magnitude
+at most $\sqrt{n-1}$, by the zero-sum identity and Cauchy--Schwarz on the other
+coordinates. Split the allowed error $1/k$ between the local term and
+$\sqrt{n-1}|\sqrt{A/B}-1|$. Use the exact scale-range criterion for the latter.
+The implementation tests shares $1/4,1/2,3/4$ for the local term. This is a
+sufficient coordinate certificate. The scale inequality is exact for its
+contract, while the combined local and scale bound can be conservative.
+
+Once an admitted code is certified for every exact suffix, retaining the
+next panel exactly restricts that family and preserves the earlier proof.
+The stream state consists of the two prefix moments on each path, residual
+extrema, and the number of seen coordinates. It does not retain prior raw
+values for the guard. Candidate encoding and summary updates still have a
+cost. They can choose a representation of a matrix result already produced.
+This analysis does not attribute any saving to that completed matrix operation.
+
+\section{A moment-preserving mode}
+An integer code with step $s$ for a panel of $m$ values can restore the
+original sum exactly by adding the common decoded offset
+\[
+ b=\frac{\sum_i x_i-s\sum_i c_i}{m},\qquad q_i=sc_i+b.
+\]
+For power-of-two $m$ this division is a shift on a suitably refined integer
+lattice. The comparator charges an explicit offset header. Preserving panel
+sums removes the mean-error term from any concatenation of those panels
+with exact panels. It does not generally preserve the squared norm or the
+remaining error direction. Preserving both moments would fix the shared
+normalization on every exact suffix. Even then the local paired residuals
+must satisfy the output contract.
+
+\section{Moving a delayed normalization parameter past the next matrix}
+For a common LayerNorm scale $s$ and delayed mean $\mu$, a following
+linear operation with weights $W$ and fixed normalization parameters
+$\gamma,\beta$ has exact real output
+\[
+   s W\operatorname{diag}(\gamma)x
+   -s\mu W\gamma+W\beta+b.
+\]
+The unscaled matrix numerator can begin before both statistics arrive.
+The two fixed projections and the delayed scalar combination in the output
+space account for the original affine operations. To test a hardware gain,
+compare the lifetime of those partial products with the original activation
+payload and include the actual rounding and quantization boundaries. Folding
+centering into the weights changes their finite-format encoding when those
+weights are quantized again.
+
+A groupwise extension gives a stronger criterion for deciding what can be
+released before the scales arrive. Let $P_g$ select disjoint input groups
+and let the delayed parameters $s_g$ be freely selectable in a set spanning
+all group coefficients. For all real input vectors $x$, a scale-independent
+linear summary $Mx$ supports every readout $\sum_g s_g W P_gx$ exactly
+if and only if $\ker M\subseteq\bigcap_g\ker(WP_g)$. Necessity follows
+because two operands agreeing on the summary must agree for every allowed
+scale choice. Sufficiency follows by taking the span of the group readout
+rows as the summary's row space. Since the group column supports are
+disjoint, the minimum linear summary dimension is
+$\sum_g\operatorname{rank}(WP_g)$. A common single scale gives
+$\operatorname{rank}(W)$ instead. The theorem is for linear summaries,
+continuous inputs and an independent external scale contract. It does not
+establish the same lower bound for deterministic data-dependent scales,
+finite-alphabet encoders, or approximate receivers.
+
+This gives a way to connect quantization granularity and the location of
+delayed nonlinear statistics to the actual live state at a producer--consumer
+cut. The next discriminating measurement is a full learned receiver's
+attainable row-space dimension and bytes under two alternative placements.
+Then check finite centered/quantized arithmetic and the arrival order under
+the same bandwidth. This is an analytical extension. The present
+activation experiment measures neither that placement nor its savings.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Receiver and finite source menus} (p.~\pageref{basis0}) and
+\emph{A sufficient output guard and exact fallback} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

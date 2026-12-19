@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Irrevocable activation retention with a shared normalization statistic}
+\author{}
+\date{17 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{A completion invariant}\label{basis0}
+Suppose a source arrives in spatial chunks and will undergo global
+response normalization. Its resulting activations may feed a fixed
+linear projection. The error budget here is at the normalization output. A chosen
+chunk may be represented in reduced precision and its original values
+released. Let the reference map use wide activations and their
+original statistics. Let a candidate use the committed representations
+and specify whether it preserves or recomputes the normalization.
+Maintain the invariant that the chosen prefix together with an
+arbitrary wide suffix meets the stated whole-map error budget.
+A new chunk can be committed only if it preserves that invariant.
+If the test fails, committing the current chunk wide preserves the
+previous guarantee, since it restricts the previously allowed
+completions. This rule does not require the future chunk decisions
+to have been made when a prefix is released.
+
+\section{Preserving the original statistic}
+Let \(C\) be the number of channels, \(g_i\) the wide source norm
+on channel \(i\), and \(\nu=\epsilon+C^{-1}\sum_j g_j\) with
+\(\epsilon>0\). Write
+\(n_i=g_i/\nu\) and \(a_i=1+\gamma_i n_i\) for the corresponding
+GRN gain. Let \(R_i=\sum_p(q_{pi}-x_{pi})^2\) be the squared
+encoding error in that channel. If all as yet unavailable values
+stay wide, \(R_i\) depends only on committed values. With the
+original statistic preserved, the error energy is
+\(\sum_i R_i(1+\gamma_i n_i)^2\).
+
+The possible \(n\) lie in the shared simplex
+\(n_i\ge0,\ \sum_i n_i\le C\). A convex function on this simplex
+has a maximum at a vertex. Thus the coupled sufficient upper bound
+is
+\[
+ \sum_i R_i
+ + \max\bigl(0,\max_i R_i[(1+C\gamma_i)^2-1]\bigr).
+\]
+The bound charges a single maximally amplified coordinate rather
+than assuming all gains can attain their independent maxima.
+For unknown suffix energy and no justified bound on concentration,
+vertices are reachable in the limit by putting increasing energy
+on a single channel. A proof based on the prefix cannot simply
+exclude these completions. The relative-error denominator adds
+information that the numerator bound alone does not capture.
+
+Let \(S_i^P=\sum_{p\in P}x_{pi}^2\) and
+\(U_i^P=\sum_{p\in P}x_{pi}\) for the loaded prefix \(P\).
+If \(a_i\) is known only to belong to an interval \(I_i\), the
+prefix itself supplies a safe lower bound on the full reference:
+\[
+   \sum_i \min_{a\in I_i}
+       \bigl(a^2 S_i^P+2a\beta_i U_i^P+|P|\beta_i^2\bigr).
+\]
+The minimum of each quadratic is obtained by clamping its vertex
+to the interval, or using the linear endpoint when its leading
+coefficient is zero. Only source sums are used. This is a lower
+bound on the energy at all positions, including unobserved ones.
+
+\section{Couple the error budget to the same unknown gain}
+The two bounds in the preceding section may use different
+assignments of the unknown gain. With an error tolerance
+\(\eta\), instead subtract the prefix reference budget
+from the error for each assignment. A sufficient condition is
+\[
+  \max_{n_i\ge0,\ \sum_i n_i\le C}
+  \sum_i\left[
+   (R_i/\eta^2-S_i^P)(1+\gamma_i n_i)^2
+   -2\beta_i U_i^P(1+\gamma_i n_i)-|P|\beta_i^2
+  \right]\le0 .
+\]
+The suffix remains wide, so it increases the full reference
+energy without adding an encoding residual. Let \(P_i(t)\) be
+the quadratic in the \(i\)-th summand. For any \(\lambda\ge0\),
+its shared-simplex maximum is at most
+\[
+    C\lambda+\sum_i \max_{0\le t\le C}\{P_i(t)-\lambda t\}.
+\]
+Each scalar maximum is an endpoint or a clipped concave
+vertex. Using multiple nonnegative multipliers and taking
+their minimum gives a safe bound. No claim of exact
+optimization is needed. The bound preserves the
+common gain between numerator and prefix reference and
+charges a single normalization simplex. It uses no suffix
+statistics. Candidate generation, reduction and small
+arithmetic timing must still fit before the raw chunk
+is discarded. This argument uses a common original GRN gain:
+it does not certify recomputed gains by substitution.
+
+\section{Recomputing the candidate statistic}\label{basis1}
+Let \(T_i=\sum_{p\in P}(q_{pi}^2-x_{pi}^2)\).
+With wide completion, \(T_i\) stays fixed, and the magnitude of the
+channel-norm shift \(T_i/(g_i+g'_i)\) is bounded by the value obtained
+with the two prefix energies in the denominator. The norm-shift sign
+is the sign of \(T_i\). Let \(B_\mu\) bound the absolute mean shift
+from the signed intervals. Using
+\(g'_i/(g_i+g'_i)\le1\), or \(1/2\) if \(T_i\le0\), bounds the
+local term of the GRN gain change without assuming a cap on future
+source values. The shared term obeys
+\[
+ \left\|\frac{\gamma\odot g'\odot n}{\nu'}
+                 \overline\Delta\right\|_2
+ \le C^2\|\gamma\|_\infty B_\mu ,
+\]
+because \(n_i\le C\) and the nonnegative \(g'_i/\nu'\)
+sum to at most \(C\). This is safe but can be loose. Both the
+information constraint and the particular sufficient envelope must
+be identified when using a negative result.
+
+\section{If an upstream full-source summary is available}
+Let \(S_i\) and \(U_i\) be the original full-map energy and sum, and
+let \(R_i,T_i\) remain the known effects of committed formats.
+The wide-completion candidate has energy \(S_i+T_i\), so its gain
+\(a_i'\) can be enclosed before any future format is chosen.
+Writing \(d_i=a'_i-a_i\) gives the whole-map identity
+\[
+ \|Y'-Y\|_F^2
+   =\sum_i \bigl(a_i^2 R_i+d_i^2(S_i+T_i)
+                   +a_i d_i(T_i+R_i)\bigr).
+\]
+Indeed, \(Y'-Y=a_i(q-x)+d_i q\) in each channel, and
+\(2\sum_p(q_{pi}-x_{pi})q_{pi}=T_i+R_i\).
+The identity preserves the signed interaction between encoding
+error and recomputed gain. Gain intervals provide an upper bound
+without a full receiver or additional matrix multiplication.
+The original \(S_i,U_i\) give the full-reference quadratic anchor.
+An upstream census is a different information interface from a
+first stream: its generation, movement, stored state and fallback
+must be included before asserting an implementation benefit.
+
+\section{Controls for capacity and allocation}
+Fix the original gains and use only equal-size INT8 candidates.
+Let \(c_j\ge0\) be the certified squared-error cost of quantizing
+chunk \(j\), and let \(B\) be the common allowable squared error.
+The certified cost of a selected set is the sum of its \(c_j\),
+since the residuals occupy disjoint rows under the fixed gain.
+If each compact chunk saves \(s>0\) bytes, the largest feasible
+number of commits under this additive certificate is the largest
+\(k\) for which the \(k\) cheapest costs sum to at most \(B\).
+Indeed, replacing a selected cost by a smaller unselected cost
+cannot increase error or the final retained bytes. This oracle
+requires all candidate costs. Its chosen membership is audited in
+the original chronological order for transient memory, which can
+depend on that order even for identical final retained sizes.
+
+For a causal alternative given \(B\), select up to \(m\) chunks
+that each cost at most \(B/m\). If the target count \(m\) is
+reached, their total cost is at most \(B\). Let \(W\) be the
+payload when every chunk stays in its original format, \(D\) a
+fixed staging reserve, and \(M\) the physical record budget.
+For \(W+D>M\), a sufficient target is
+\[
+       m=\left\lceil\frac{W+D-M}{s}\right\rceil.
+\]
+An actual schedule may need fewer admits than this conservative
+count. It is still possible to encounter too few admissible
+chunks. This comparison isolates budgeting from uncertainty in
+the reference norm and full-map gain. Recomputing the gain removes
+the additive independent-cost structure and invalidates the sort
+as an optimality argument for that setting.
+
+A lossless retained BF16 representation is another width control.
+It preserves the original real values on fallback while charging
+its exponent headers, escape bytes, chunk index and encode staging.
+The capacity contribution of a numerically lossy action is the
+difference relative to this representation if the codec is available.
+Pricing the decode and memory service is a separate task.
+
+\section{Eliminating the unknown spatial suffix}
+Fix a prefix and let \(L>0\) be the number of unread rows. Admit
+arbitrary real-valued unread rows and require each of them to stay
+wide. Write \(S_i^P,U_i^P\) for the original prefix energy and sum
+in channel \(i\). At a specified full original energy \(S_i\ge S_i^P\),
+the unread vector has squared norm \(S_i-S_i^P\). Its original gain
+\(a_i\) is fixed by the vector of full energies. The minimum possible
+reference energy over all unread values with those energies is
+\[
+D(S)=\sum_i\left[
+  a_i^2 S_i^P+2a_i\beta_i U_i^P+|P|\beta_i^2
+  +\left(|a_i|\sqrt{S_i-S_i^P}-\sqrt L\,|\beta_i|\right)^2
+  \right].
+\]
+The unread term follows by minimizing the inner product of that
+channel's unread vector with its constant affine offset. A constant
+unread vector with the opposite sign attains the bound. The minimizers
+can be chosen independently across channels. The error numerator from
+the signed identity depends on \(S\), \(T\), and \(R\), with no dependence
+on the arrangement of the unread values. The exact all-suffix test
+in this real relaxation is therefore
+\[
+  \sup_{S_i\ge S_i^P}\{N(S)-\eta^2D(S)\}\le0,
+\]
+where \(N\) is the numerator of the corresponding frozen or recomputed
+variant and \(\eta\) is the relative norm tolerance. The supremum
+test is stated in terms of squared energies, including the case of
+a zero reference. It certifies the relative ratio for references with
+positive norm. This eliminates the dependence on unknown individual
+rows. It retains dependence on unknown channel energies and need not
+produce a cheap online test by itself. A bound for the real relaxation
+also certifies its discrete BF16 subset.
+
+For clarity, the closure of feasible original normalized gains can be
+computed exactly. Let \(p_i=\sqrt{S_i^P}\), \(D_0=\epsilon+C^{-1}\sum_i p_i\),
+and \(n^P=p/D_0\). For arbitrary unread rows, write the full channel
+norms as \(p+h\) with \(h_i\ge0\), and let \(D_h=D_0+C^{-1}\sum_i h_i\).
+Then the feasible normalized vector satisfies
+\[
+n=\frac{D_0}{D_h}n^P+\sum_i\frac{h_i}{C D_h}\, C e_i.
+\]
+The weights sum to one. Any convex weights with a positive coefficient
+on \(n^P\) can be realized by solving for \(h\) and placing the required
+energy in the unread rows. Thus the closure is the simplex with vertices
+\(n^P,C e_1,\ldots,C e_C\). For a frozen gain the convex error numerator
+therefore has an exact supremum over this closure, obtained by evaluating
+the prefix vertex and the \(C\) coordinate vertices. It replaces the zero
+vertex of the earlier outer bound by the true prefix vertex. In the
+limiting face \(\sum_i n_i=C\), a
+channel with a large unread energy can still have a small reference
+output if its gain tends to zero. Along any sequence of unbounded
+source norm with bounded output norm, take a converging subsequence of
+\(n\) and call its limit \(n^*\). For every positive coordinate the
+output must have \(1+\gamma_i n_i^*=0\), since otherwise its contribution
+grows without bound. Hence such an escape requires a nonempty subset of
+negative \(\gamma_i\) with \(\sum_i -1/\gamma_i=C\) over that subset.
+Conversely, for such a subset, set \(n_i^*=-1/\gamma_i\) on it and zero
+elsewhere, then send the full channel norms along \(p+t n^*\). The
+gain on the growing channels decays as \(1/t\), so the output norm
+stays bounded. This characterizes the possibility of bounded reference
+along unbounded suffixes in real arithmetic. It does not characterize
+the proximity of that behavior over the finite format's range.
+
+\section{One full-map energy interval}
+Suppose the producer supplies a single energy bound $E_+\ge\sum_i S_i$
+for the original uncommitted map. Put $R_+=E_+-\sum_i S_i^P$ and
+$p_i=\sqrt{S_i^P}$. Every channel norm satisfies
+$p_i\le g_i\le \sqrt{p_i^2+R_+}=:u_i$. To obtain an upper bound
+$\nu_+$ on the normalization denominator, maximize $\sum_i g_i$
+subject to these prefix lower bounds and total energy at most $E_+$.
+The solution is $g_i=\max(p_i,t)$ with $t$ chosen to spend the available
+energy. For two unfixed unequal squared norms, moving energy from the
+larger to the smaller increases the sum of their roots. This argument
+also holds when one variable reaches its lower bound. Sorting the prefix
+energies and removing the active lower bounds therefore computes the
+sum by at most one radical on the unfixed coordinates. Monotonicity then
+gives
+\[
+ \frac{p_i}{\nu_+}\le n_i\le
+ \frac{C u_i}{u_i+\sum_{j\ne i}p_j+C\epsilon},\qquad
+ \sum_i n_i\le C(1-\epsilon/\nu_+).
+\]
+Apply the coupled quadratic upper bound over this box and total mass.
+Subtracting the component lower endpoints maps it to a simplex with
+coordinate-specific upper bounds. The fixed-gain admission invariant
+remains valid when the disclosed energy is rounded up.
+
+A lower bound $E_-$ on the same total brackets the remaining source
+norm. Let $[r_-,r_+]$ be the resulting interval for that norm, and
+let $[m,M]$ bound the minimum and maximum possible absolute gains
+over channels. The scaled tail norm belongs to $[m r_-,M r_+]$.
+Writing $b=\sqrt L\,\|\beta\|_2$, a guaranteed additional tail anchor is
+\[
+    \max(0,mr_--b,b-Mr_+)^2.
+\]
+It can vanish even when the box itself is useful. This lower bound
+uses magnitude information and a reverse triangle inequality. The
+conditional channelwise anchor in the preceding section retains
+additional information.
+
+One summary implementation can feed these interval formulas without
+squaring every full significand. For a finite input value $x$ on a
+common binary scale, truncate its unsigned significand to $b_s$ leading
+bits to obtain a lower magnitude $y$. Then
+$y\le |x|\le (1+2^{1-b_s})y$, treating zeros separately. With
+$B=\sum y^2$, the original energy lies in
+$[B,(1+2^{1-b_s})^2B]$. Each term in $B$ can be accumulated using the
+exponent and a small square lookup table. This specifies a sufficient
+interval; placement and the cost of the producer reductions matter.
+In particular, compression or early publication can benefit from this
+summary only if it is available before the raw chunk is discarded.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A completion invariant} (p.~\pageref{basis0}) and
+\emph{Recomputing the candidate statistic} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-grn-signed-statistic-update}{2026-12-17 grn signed statistic update}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{grn}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-17-grn-signed-statistic-update}{Signed statistic updates through learned GRN and FC2}, archived arithmetic and certificate checks, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Source-normalized error and the composition of numerical observations}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and scientific question}
+All new thresholds, proofs, counterexamples and proposed implementation
+details below are analytical, unimplemented, unexecuted. Earlier floating/action-observer and
+native-pair gates do not execute this different source-normalized contract.
+All older data, failures and scoped results remain valid.
+
+Scaling and range/precision error analysis already exist\cite{mary,fp8}.
+Statistics-guided format choice is also prior\cite{metric}; its particular
+scaling, subnormal handling and product-error reference differ from this query.
+General query-dependent abstraction and compilation also exist
+\cite{dechter,darwiche}. This piece asks a specific question: when does changing
+the error contract eliminate a numerical observation, and when does it destroy
+a previously valid acquisition/merge rule? A small metadata field or a general
+equivalence relation is not by itself a PhD contribution. Priority and practical
+superiority of the restricted consequences remain unestablished.
+
+\section{Source, codebook and the exact queried predicate}\label{basis0}
+Let $D$ be a nonempty finite multiset of finite BF16 values, interpreted as
+real numbers. NaN, infinity, signed-zero inspection and native flush-to-zero
+behavior are excluded. Write $M(D)=\max_{x\in D}|x|$. A fixed positive rational
+$\rho$ is supplied BEFORE seeing the source; the allowed source encoding error
+is $\rho M(D)$. This is a global source-normalized maximum error, not a
+coordinatewise relative error, squared error, receiving-product error or
+network-quality guarantee. The all-zero source is declared exactly admissible.
+
+For integer precision$p\geq1$, let$\mathcal P_p$ be zero and all finite real
+binary values with at most$p$ significant bits and unrestricted exponent.
+Let a floating format have parameters$(p,g,B)$, where$2^g$ is its minimum
+positive value and$B$ its maximum finite magnitude at scale one. Its scaled
+real codebook is
+\[
+ V_a=\{v\in\mathcal P_p\cap2^{a+g}\mathbb Z:|v|\leq B2^a\},
+       \; a\in\mathbb Z.                                      \tag{1}
+\]
+For the listed conventional binary formats, this is the finite numerical
+codebook. Use nearest reconstruction with gradual subnormal values and NO
+CLIPPING: require $M(D)\leq B2^a$. Ties do not change the error magnitude.
+This ideal decoded-value contract does not validate finite decoder arithmetic;
+native casts, scale storage, intermediate overflow and result arithmetic need
+separate implementation conditions.
+
+Define the intrinsic precision loss and dyadic-grid loss
+\[
+ R_p(D)=\max_{x\in D}\dist(x,\mathcal P_p),\;
+ f_D(k)=\max_{x\in D}\dist(x,2^k\mathbb Z).                    \tag{2}
+\]
+The companion covered-codebook proof\cite{floating} gives the exact identity
+\[
+ E(D,a):=\max_{x\in D}\dist(x,V_a)
+       =\max\{R_p(D),f_D(a+g)\},\; M(D)\leq B2^a.         \tag{3}
+\]
+Both components are distances to nested dyadic sets on their respective
+binades; this identity is not an additive allocation of independent errors.
+It does not extend to an arbitrary learned codebook or a sum of squared errors.
+
+Let$c=\lceil\log_2(M(D)/B)\rceil$ be the least covering scale exponent for
+$M(D)>0$. Since$f_D$ is nondecreasing, $c$ minimizes (3) over every covering
+scale. Therefore the question whether ANY covering action is admissible is
+exactly
+\[
+               R_p(D)\leq\rho M(D),\;
+               f_D(c+g)\leq\rho M(D).                         \tag{4}
+\]
+This is an existence query, not the complete set of safe larger scales.
+
+\section{A general sufficient cutoff and a sharper BF16 cutoff}
+Put$h=2^{g-1}$. A nearest dyadic grid point is at most half a step away, so
+$f_D(c+g)\leq h2^c$. Coverage gives $M(D)>(B/2)2^c$. Thus
+\[
+             \rho\geq 2^g/B
+       \;\Longrightarrow\; f_D(c+g)\leq\rho M(D).       \tag{5}
+\]
+This elementary half-step estimate is a sufficient control, not a new general
+underflow theorem. BF16 discreteness and the precision test can improve it.
+
+Let$\mu$ be the smallest number of at most eight significant binary bits in
+$(B/2,B]$ such that$\dist(\mu,\mathcal P_p)<h$. It exists for the listed
+formats because$B$ is an exact$p$-bit value. Define $\tau=h/\mu$.
+
+\begin{proposition}[analytical, source-alphabet-dependent cutoff]
+For every finite BF16 source and every$\rho\geq\tau$,
+\[
+        [\exists a:\ M(D)\leq B2^a,\ E(D,a)\leq\rho M(D)]
+              \;\Longleftrightarrow\;
+                         R_p(D)\leq\rho M(D).                \tag{6}
+\]
+\end{proposition}
+\begin{proof}
+Necessity follows from(3). For sufficiency, set$z=M(D)2^{-c}$, which lies
+in$(B/2,B]$ and has at most eight significant bits. This remains true for
+a subnormal BF16 maximum; normalization does not create significant bits.
+If$z\geq\mu$, then$\rho M(D)\geq\tau\mu2^c=h2^c$, which covers the grid
+loss. If$z<\mu$, definition of$\mu$ gives
+$\dist(z,\mathcal P_p)\geq h$. Homogeneity then gives
+$R_p(D)\geq h2^c$, so the assumed precision test again covers the grid
+loss. Apply(3) at$c$.
+\end{proof}
+
+For the five codebooks below, all quantities in the table are exact rationals.
+E4/E5 encodings follow\cite{fp8}; the low-format parameters also appear in
+Table2.1 of\cite{mary}. FP4/FP6 are hypothetical extensions of the current
+target, not existing ISA modes.
+\[
+\begin{array}{c|c|c|c|c|c|c}
+\text{format}&p&g&B&h&\mu&\tau\\\hline
+\text{E4M3FN}&4&-9&448&2^{-10}&240&1/245760\\
+\text{E5M2}&3&-16&57344&2^{-17}&32768&2^{-32}\\
+\text{E2M3}&4&-3&15/2&1/16&241/64&4/241\\
+\text{E3M2}&3&-4&28&1/32&16&1/512\\
+\text{E2M1}&2&-1&6&1/4&193/64&16/193
+\end{array}                                                       \tag{7}
+\]
+For E4, the BF16 points strictly between224 and240 have intrinsic loss at
+least one, exceeding$h$;240 is exact. For E5 the BF16 spacing above28672
+is128, while$h=2^{-17}$; the next exact three-bit value is32768. For E3M2,
+points above14 have spacing at least$1/16>h$, until the next exact value16.
+In contrast, the first BF16 points above$15/4$ and3 are$241/64$ and$193/64$,
+respectively, both with intrinsic loss$1/64<h$. These observations establish
+each listed$\mu$ without a numerical enumeration.
+
+The cutoffs are sharp as UNIFORM cutoffs over all larger$\rho$: take
+$D=\{\mu,h\}$ at$c=0$. Then$M=\mu$, $f_D(g)=h$ and$R_p(D)<h$.
+Every$\rho$ sufficiently close to$\tau$ from below passes the precision test
+and fails the grid test. Hence no smaller cutoff can guarantee(6) for ALL
+larger tolerances. For E4/E5/$\text{E3M2}$, $R_p(D)=0$, so the same witness
+works at every$0<\rho<\tau$. No analogous stronger assertion is needed for
+the other two formats. All witness values are actual finite BF16 numbers.
+
+\paragraph{Strong control: a regime with no residual observation at all.}
+This is classical relative-rounding analysis\cite{higham}, not a proposed
+new numerical error theorem.
+Nearest unbounded-$p$ reconstruction satisfies
+$\dist(x,\mathcal P_p)\leq\kappa_p|x|$, where
+$\kappa_p=1/(2^p+1)$. Indeed, between adjacent positive$p$-bit values
+$a<b$, relative distance is maximal at their midpoint and equals
+$(b-a)/(a+b)$. That ratio is largest in the first interval of a binade,
+giving$\kappa_p$. Negative values follow by symmetry. For$p=2,3,4$ the
+midpoint$1+2^{-p}$ is BF16-representable, so the bound is sharp on our source.
+
+For all formats in(7), $2^g/B<\kappa_p$. Combining(3),(5) gives the SHARP
+uniform sufficient tolerance $\rho\geq\kappa_p$: every finite BF16 source
+admits its least-cover action. A singleton midpoint attains that worst ratio.
+Thus there are three useful sufficient regimes: above$\kappa_p$, no residual
+observation is needed for admission; between$\tau$ and$\kappa_p$, range and
+precision residual suffice; below$\tau$, that precision-only simplification
+is not uniformly valid. This does not classify every individual source below
+a cutoff. Range still has to be acquired to generate the chosen scale.
+
+\section{A useful negative prediction about a format menu}
+For$\rho\geq1/245760$, E4M3FN and E5M2 both satisfy(6), with$R_4(D)\leq R_3(D)$.
+Therefore
+\[
+ \text{E5 has an admissible covering scale}
+       \ \Longrightarrow\ \text{E4 has one},\;
+ \exists\text{ admissible FP8 action}\ \Longleftrightarrow\ R_4\leq\rho M.
+                                                               \tag{8}
+\]
+Thus a controller whose ONLY question is this existence predicate need not
+collect precision3 or a grid-failure profile. Two formats do not expand its
+admissible source family in this tolerance regime. Asking separate E5
+admissibility still requires$R_3$; asking energy-optimal actions requires an
+actual action cost model. Nothing here orders E4/E5 squared error or receiving
+error, and E5 can still preserve small values important to a downstream layer.
+An objective normalized by the largest source element can hide such importance.
+
+For a strong receiving control, take$D=(1,129/128)$ and$\rho=1/64$. Its
+least-cover E4 reconstruction is$q=(1,1)$, with maximum error$1/128$
+below$\rho M=129/8192$. A fixed BF16 receiving column
+$w=(129/128,-1)^T$ has$Dw=0$ but$qw=1/128$. This is an activation-only
+mathematical receiver comparison, not a claim that the RHS is exactly FP8 or
+that native product arithmetic was executed. It rules out transferring this
+source predicate into a relative receiving-output guarantee. The standard
+absolute bound$|(q-D)w|\leq\|q-D\|_\infty\|w\|_1$ still holds; a useful
+relative output or task guarantee needs conditioning/margin information and
+the corresponding acquisition. These are familiar error-propagation facts,
+consistent with the existing article rather than a new bound theorem.
+
+The cutoff sizes differ strongly across formats: for a tolerance such as
+$\rho=1/64$, the E4/E5 and E3M2 grid tests are removable, whereas E2M3 and
+E2M1 do not receive that uniform guarantee. Those latter cases may still
+pass; a missing guarantee is not a claim that every source fails.
+
+\section{Exact merge survives; absorbing refusal does not}\label{basis1}
+For the E4/E5 existence query in(8), retain the quantitative observation
+\[
+                       O(D)=(M(D),R_4(D)).                    \tag{9}
+\]
+Whole-multiset union takes componentwise maximum. This gives an exact
+streaming merge for(8). For all individual format predicates retain each
+needed$R_p$, with the same merge rule. These are sufficient records, not a
+minimum hardware-bit proof.
+
+Unlike fixed-absolute-tolerance admission, the accepted-action sets do NOT
+merge by intersection when the tolerance is recomputed from the union maximum.
+An explicit stronger failure persists even if that current action set is
+stored together with the exact maximum. Let$\rho=1/64$ and
+\[
+ D=\{3/2,33/32\},\; E=\{3/2,17/16\},\; H=\{3\}.   \tag{10}
+\]
+Both initial sources have$M=3/2$. Their losses$R_3=R_4$ are$1/32$ and$1/16$,
+respectively, both greater than the common tolerance$3/128$. Therefore both
+have the same EMPTY full E4/E5 covering-action set. After union with$H$, both
+maxima are3 and the allowed error is$3/64$. Then$D\uplus H$ admits E4/E5,
+whereas$E\uplus H$ admits neither. Equation(6) justifies these verdicts;
+no free reference products or approximate native states enter the argument.
+The original unnormalized error and differing losses are not discarded.
+
+Hence current relative-action sets plus$M$ cannot implement an exact union
+update on this source family. In particular, permanently stopping residual
+observation after an initial REFUSE is unsound. A later larger maximum can
+make a previously failed precision admissible. The old fixed-$\varepsilon$
+early-refusal/acquisition algorithm cannot be reused under the changed query.
+An externally justified future bound$M_{\max}$ permits a sufficient permanent
+refusal test$R_4(\text{prefix})>\rho M_{\max}$; that bound is a paid premise.
+
+\paragraph{Constructive repair: forget passed residuals, not failed ones.}
+The full residual maximum is sufficient but can retain distinctions irrelevant
+to this fixed-$\rho$, append-only precision query. For a state$(m,r)$ define
+\[
+ \gamma(m,r)=(m,\bar r),\;
+ \bar r=\begin{cases}0,&r\leq\rho m,\\r,&r>\rho m.\end{cases}       \tag{10b}
+\]
+A zero$\bar r$ means that the old loss PASSED, not that it was actually zero.
+For two such records the exact query-preserving join is
+\[
+ (m,\bar r)\star(n,\bar s)
+       =\gamma(\max(m,n),\max(\bar r,\bar s)).              \tag{10c}
+\]
+To prove this, any forgotten residual is at most its former budget, and hence
+at most$\rho\max(m,n)$. It cannot affect the joined predicate or any later
+append predicate. Every remaining larger residual is retained exactly.
+Consequently$\gamma$ respects the original componentwise-max merge, and
+$\star$ is associative, commutative and idempotent on reachable records.
+This is an elementary quotient construction, not a new semilattice theorem
+or a minimum-bit claim. The same proof works for a nonnegative nondecreasing budget
+function$b(m)$ in place of$\rho m$; its monotonicity is an explicit premise.
+
+An incoming value can skip its exact precision residual whenever
+\[
+               \kappa_p|x|\leq\rho m_{\rm known},           \tag{10d}
+\]
+where$m_{\rm known}$ is an already acquired lower bound on the final group
+maximum. Its actual loss is then permanently covered by every future budget.
+For E4 at$\rho=1/64$, the simpler sufficient test$|x|\leq m_{\rm known}/4$
+is valid because$1/68<1/64$. Use exact/outward comparisons, not a rounded
+threshold that can accidentally accept an uncovered value. A newly acquired
+larger maximum may also clear a stored failing residual through(10b).
+
+This supplies a correct alternative to absorbing refusal. It changes required
+observations without rereading past values. It applies only to the fixed query:
+a later tighter$\rho$, arbitrary deletions, subset views or reconstruction of
+the actual old$R_p$ require more retained information or paid replay. Fewer
+residual evaluations do not prove energy gain: a threshold comparator/enable
+may cost as much as the few BF16 bit operations it replaces. The full fixed-
+width residual maximum remains a mandatory strong implementation control.
+
+Admission also ceases to be hereditary under source restriction: the source
+$\{3,33/32\}$ passes at$\rho=1/64$, but its subset$\{33/32\}$ fails.
+Thus the old absolute-budget regrouping rule cannot be transferred blindly.
+
+\section{Native pairing exposes budget ownership}
+Suppose cells$i,j$ retain observations$(M_i,R_i)$ and$(M_j,R_j)$, where$R$
+is precision4 loss. If the source-normalized budget belongs to the JOINED
+256-value request, then(8) yields the exact FP8 existence guard
+\[
+       \max(R_i,R_j)\leq\rho\max(M_i,M_j),
+                       \; \rho\geq1/245760.             \tag{10a}
+\]
+It is not the AND of the two decisions$R_i\leq\rho M_i$ and
+$R_j\leq\rho M_j$. For$\rho=1/64$, fill each128-value cell with zeros
+except its first coordinate. A cell containing$33/32$ fails its own budget;
+one containing either$3/2$ or3 passes. These give the SAME local Boolean
+flags$(0,1)$. Their joined pairs respectively fail and pass(10a).
+
+Consequently the old both-safe quadratic work law cannot use such local
+relative-budget flags without changing its premises. Under this different
+admission contract, request factors depend on quantitative range/residual
+relations. No claim is made that the resulting inexact source encodings keep
+matrix outputs bit-identical; that was the old exact construction's premise.
+
+An apparent advantage from enlarging a quantization group may partly come
+from a larger NORMALIZING maximum and thus a weaker absolute accuracy demand.
+A fair comparison must fix the intended budget owner: tensor, source cell,
+receiving layer or request. With a fixed global tolerance$\rho M_{\rm tensor}$,
+the old absolute-tolerance rules become available AFTER acquiring that common
+maximum. Getting it before irrevocable encoding may require retained source,
+an extra pass, provisional codes or certified upstream metadata. Those costs
+cannot be removed merely by writing a shared scalar in the model.
+
+\section{A positive transform rule and its limited hardware use}
+Exact multiplication of every source by$2^t$, for integer$t$, scales both
+$M$ and$R_p$ by$2^t$. It shifts each covering action exponent by$t$ and
+preserves the source-normalized predicate. This contrasts with the old
+fixed-absolute-tolerance transform counterexample: changing the error
+contract changes which transformations commute with observation.
+The operation must remain exact and within the declared source/decoder domain;
+arbitrary sums, Winograd transforms or native rounded rescaling do not follow.
+
+For a normal BF16 magnitude$x=m2^d$, $128\leq m\leq255$, the residual to
+precision$p\leq8$ is
+\[
+ r_p(x)=2^d\min\{v,2^{8-p}-v\},\;
+                      v=m\bmod2^{8-p}.                       \tag{11}
+\]
+Subnormal significands use their actual leading-bit position and the fixed
+BF16 quantum$2^{-133}$. Losses are exactly BF16-representable. Integer
+bitfield evaluation avoids materializing a rounded unbounded-exponent value
+that might overflow a BF16 container near its upper limit. Range/residual
+maxima can therefore be acquired by fixed-width source logic rather than a
+second matrix multiplication. This is a proposed implementation route, not
+implemented or timed hardware.
+
+Two BF16 words are a straightforward four-byte observation payload for(9),
+before source/version/tolerance/validity and transport fields. These readings,
+comparisons, reduction trees, current-group retention and scale/code generation
+remain paid. The example array assumes BF16 K128, FP8 K256,256 LHS bytes
+per issue and128 FP32 outputs. A source encoding certificate alone cannot
+establish finite-GEMM output accuracy, final task quality, less traffic on
+every link, fewer target cycles, energy gain or faster simulation.
+
+A possible acquisition schedule scans range and residual together, decides
+the format at group completion, then generates low codes only on admission.
+It must be compared with the equally fused range-then-quantize-and-verify
+control, which already computes actual codes and may have cheaper positive
+cases. Code generation needs available original values; source buffering,
+second reads, speculative writes and fallback are explicit. No two-pass
+observer or extra coefficient traffic may be described as free hardware work.
+
+\section{Use in a broader apparatus and stopping condition}
+The general lesson is operational: error-budget provenance belongs in an
+observation contract. A relative budget can make exact dyadic transforms
+covariant and remove grid observations, yet invalidate absorbing refusal and
+intersection-based union. A useful compiler must derive those facts, rather
+than attach one universal safe flag to every optimization.
+
+This is supporting theory, not a replacement of B/C/D research by FP8 tuning.
+Before a new execution campaign, compare the consequences with the closest
+format/underflow and abstract-synthesis priors, then identify a use where the
+reduced observation and its full costs matter. Do not select this weak source
+metric merely because it makes admission easy. Receiver-sensitive error and
+selective-reference simulation remain distinct application contracts.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Source, codebook and the exact queried predicate} (p.~\pageref{basis0}) and
+\emph{Exact merge survives; absorbing refusal does not} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-24-selective-reference.md}{selective reference}.
+
+\begin{thebibliography}{9}
+\bibitem{floating} companion note: Floating codebooks and shared error
+observers,14December2026. Covered-codebook identity and fixed-absolute-budget
+scope; general proofs analytical, bounded earlier gates have their own scope.
+\bibitem{mary} T. Mary, M. Mikaitis. Error Analysis of Matrix Multiplication
+with Narrow Range Floating-Point Arithmetic. SISC47(4),B785--B800,2025.
+\url{https://perso.lip6.fr/Theo.Mary/doc/NarrowRange.pdf}.
+Focused Model1/Table2.1, scaling equations, Theorem3.1 statement and discussion;
+full derivations, multiword proofs and experiments not independently audited.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning,2022.
+\url{https://arxiv.org/html/2209.05433v2}. Existing focused format/scale review.
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition,SIAM,2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Existing publisher-excerpt/author-lecture review, not a full-book reading.
+\bibitem{metric} M. Rasquinha, G. Tabak. A Metric Driven Approach to Mixed
+Precision Training. ArXiv2408.02897v1,2024; PDF carries ASSYST/ISCA2023 header
+and reverse author order. \url{https://arxiv.org/pdf/2408.02897v1}.
+Focused SectionsIII--IV/conclusion in the OpenReview reference copy; arXiv
+metadata/opening checked. Numerical evidence and implementation not reproduced.
+\bibitem{dechter} R. Dechter. Bucket elimination: A unifying framework for
+reasoning,1999. \url{https://ics.uci.edu/~dechter/publications/r76A.pdf}.
+Existing focused review; no new solver or generic factor theory claimed.
+\bibitem{darwiche} A. Darwiche, P. Marquis. A Knowledge Compilation Map,2002.
+\url{https://www.cril.univ-artois.fr/~marquis/darwiche-marquis-jair02.pdf}.
+Existing focused query/representation review; full hierarchy not audited.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Exact error-span admission across FP8 binades}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Design question}\label{basis0}
+The common-step attention result gave an optimal circular phase cut
+and exact causal admission below half a step. Native FP8 columns
+frequently have several possible spacings even when their scale is
+shared. Here we ask which information a fixed-budget admission decision
+needs across those spacings and which part of the one-pass result
+survives. The mathematical contract is key-only error span, which the
+companion note relates to softmax under exact decoded products. This
+note does not transfer that guarantee to measured accelerator arithmetic.
+
+\section{Three exhaustive ways to satisfy a fixed span budget}
+Fix one coordinate across the visible keys and a budget $B\geq0$ before
+acquisition. For current key $j$ the legal adjacent errors are
+$-l_j$ and $u_j$, with $l_j,u_j\geq0$ and adjacent gap
+$\Delta_j=l_j+u_j$. If the source is exactly representable, its
+only error is zero and we set $l_j=u_j=0$. No code outside the
+two stated options is supported and there is no clipping.
+
+One can choose all lower or all upper errors and check their scalar
+spans directly. Any qualifying mixed selection of at least one
+strictly negative and one strictly positive error must fit in an
+interval $[-a,B-a]$, $a\in[0,B]$. A selection containing zero and
+only one sign is covered by one of the same kinds of tests, because
+its interval can be extended to contain zero. Thus feasibility means
+that at least one of the following holds:
+\[
+ \max_j l_j-\min_j l_j\leq B,\qquad
+ \max_j u_j-\min_j u_j\leq B,\qquad
+ \exists a\in[0,B]\quad
+       \forall j:\ a\geq l_j\;\text{or}\; a\leq B-u_j .
+\]
+For the mixed test, the lower endpoint is usable iff $a\geq l_j$,
+and the upper iff $a\leq B-u_j$. This gives the forbidden open
+interval $(B-u_j,l_j)$, understood as empty if the left endpoint
+is at or above the right endpoint. The strict boundary is needed:
+an endpoint exactly at a budget limit still fits.
+
+\section{Only one spacing needs information about holes}\label{basis1}
+\begin{proposition}[Critical spacing for power-of-two gaps]
+Suppose all nonzero gaps $\Delta_j$ are powers of two in source units
+or powers of two times a common fixed factor. For a fixed $B>0$ the
+mixed test can be evaluated from two accumulated bounds on $a$, one
+impossibility flag and the distinct phases of one gap. That critical
+gap is the unique possible gap in $(B,2B]$. Same-side tests additionally
+need their four extrema.
+\end{proposition}
+\begin{proof}
+If $\Delta_j\leq B$ then $l_j\leq B-u_j$: the forbidden interval is
+empty. If $\Delta_j>2B$, both endpoints cannot fit a zero-containing
+interval simultaneously. If $l_j>B$ then $a\geq l_j$ is impossible
+and the key requires $a\leq B-u_j$. If $u_j>B$ then only the lower
+endpoint can work and the key requires $a\geq l_j$. If both exceed
+$B$, mixed admission fails. These coarse keys therefore only impose
+upper and lower bounds on $a$. The only remaining gaps belong to
+$(B,2B]$, which contains at most one element of a power-of-two sequence.
+For that gap, with fixed $B$, the forbidden interval is completely
+determined by the phase $p_j=l_j/\Delta_j$, since
+$u_j=(1-p_j)\Delta_j$. The remaining decision is whether the bounded
+closed interval for $a$ contains a point outside the union of the
+critical forbidden intervals.
+\end{proof}
+
+When the initial admissible $a$ set is nonempty, it can be tested using
+the interval endpoints and the endpoints of the forbidden intervals
+that lie within it. Any surviving connected component has a boundary
+point from this list, because it is a subset of a compact interval
+with finitely many open intervals removed. Merging only strict
+overlaps is essential. Two open intervals touching at one boundary
+leave that boundary feasible. At $\Delta_j=2B$ with
+$l_j=u_j=B$, the forbidden interval is $(0,B)$, and both endpoints
+survive until another key removes them. For $B=0$ the mixed case
+requires every key to have a zero error option; the two same-side
+zero-span tests cover any common nonzero error.
+
+For regular E4M3FN normal-target intervals with exact power-of-two
+scaling of BF16 normal source values, the step ratio is 16. The loaded
+source spacing is one sixteenth of the containing code gap, including
+below a normal binade transition when the upper endpoint is the first
+code of the next binade. The 16 possible fractional positions therefore
+give at most a 16-bit phase mask at the critical gap. This is one mask
+\emph{per admitted coordinate and budget}, not one per active scale
+or binade. Do not silently include E4M3FN subnormal intervals, normalization
+underflow or clipping. Their phase alphabets can differ. The proposition
+still applies to dyadic gaps with an exactly decoded source and legal
+endpoints, but the memory cost of tracking critical phases must then be
+computed separately or the corresponding inputs refused.
+
+The state combines with minima, maxima, logical OR and intersection
+of the accumulated bounds. It can therefore be produced per packet
+and joined across key panels if they share the same source-unit $B$
+and their gaps satisfy the power-of-two premise together. Readiness
+of the source scale still matters. With already known power-of-two
+group scales it is permissible that spacings differ across groups,
+because only source-unit exponents and the current phase enter the
+state. Changing $B$ changes the critical gap. A state built for one
+budget does not answer arbitrary later budgets. Likewise, a mask
+for one visible key set does not automatically summarize a different
+attention mask.
+
+The state decides existence and can emit a common window. To materialize
+codes, use all lower or all upper in the corresponding successful branch.
+For a mixed window choose lower iff $a\geq l_j$, otherwise upper is
+certified. The consumer must still see $l_j$ or equivalent cell
+information. A phase mask is not a reconstruction payload. Budget
+failure discovered after committing an FP8 cache requires a genuine
+fallback or source availability.
+
+\section{Native examples and architecture consequences}
+Use decoded E4M3FN scale $1/32$ fixed at the word interface and exact
+BF16 sources. The following two sequences both have an absolute
+maximum selecting that scale under the containing power-of-two rule.
+The common first key is $4.25$, with errors $-1/4,+1/4$ at gap $1/2$.
+One continuation is $8.25$, with errors $-1/4,+3/4$ at gap one.
+The other is $8.75$, with errors $-3/4,+1/4$ at gap one.
+With budget $B=1/8$, the first sequence admits the two equal negative
+errors and the second admits the two equal positive errors. In both
+cases the optimum span is zero. Whatever adjacent code an irrevocable
+encoder chooses at $4.25$, one continuation forces its span to be at
+least $1/2$. This remains true even though the budget is less than
+half of every present spacing and the scale was given before commitment.
+Thus common-step exact causal admission does not survive a varying
+step merely by scaling the budget by the minimum gap. For a randomized
+first choice, one of these two fixed continuations yields failure
+probability at least one half. This is a distinction between causal
+materialization and online observation. The compact observer above
+can decide both sequences accurately once the continuation is known.
+
+At $B=1/2$, the three native sources $8$, $8.5$, and $8.75$
+give a different regime. The first is fixed at zero. The second has
+critical gap one and errors $\pm1/2$. It leaves only $a=0$ or $a=B$.
+The third has errors $-3/4,+1/4$ on the same critical gap and removes
+$a=B$. The $a=0$ outcome remains admissible. A summary that replaces
+the first residual constraint by its convex hull would drop the
+interior hole and could admit an invalid proposed mixed window. All
+numeric examples in this note are derived analytical checks.
+
+For general graph regions, this separates two hardware resources.
+An observer for one budget can fit one critical phase mask plus
+extrema, without retaining a histogram for every binade. Irreversible
+code generation still needs either an upstream certificate, a source
+buffer, a late rematerialization interface, or a conservative policy.
+The decision to pay for any of these resources should depend on the
+reachable source class and the deadline of the receiving multiply,
+not solely on the width of the FP8 body. Relevant baseline paths
+include nearest rounding, source retention at BF16 and selection of
+one common offset before encoding. A live evaluation still needs
+exact phases from actual key arrays and charged range/scale readiness.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Design question} (p.~\pageref{basis0}) and
+\emph{Only one spacing needs information about holes} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

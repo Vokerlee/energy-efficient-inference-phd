@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Deadline policies and a sufficient numerical state for streamed RMS admission}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Let the receiver be RMS normalization with a recomputed
+denominator. For a fixed reciprocal accuracy tolerance $k$,
+use the augmented-vector tangent certificate from the earlier
+study. Write $R$ for a lower bound on squared reference
+length including the common regularization, and $E$ for a
+bound on squared residual norm. The certificate is
+\[
+  (4k^2-1)R - 4k^4 E\ge0 .
+\]
+When observed tiles contribute disjoint receiver coordinates,
+$R$ and $E$ accumulate additively. A wide unobserved tile
+can contribute zero to both updates. Set
+$Z=(4k^2-1)R-4k^4E$. If acquisition and the action supply
+increments $(r,e)$ at a boundary, its update is exactly
+\[
+ Z'=Z+(4k^2-1)r-4k^4e .
+\]
+
+\begin{proposition}
+For a fixed $k$ and this tangent certificate, two prefixes
+with equal $Z$ have the same quantitative guard under any
+common continuation of additive energy and error terms.
+A larger $Z$ weakly dominates a smaller $Z$ for that
+numerical guard.
+\end{proposition}
+Apply the same additive updates to both prefixes. Their
+difference remains constant at every later boundary.
+This statement concerns feasible actions under this
+specific enclosure. If the policy reads $E$ separately
+to break ties, chooses a new $k$, optimizes the actual
+RMS error, or also exploits an inner product term, the
+scalar $Z$ need not be sufficient for that policy. It
+also does not replace the storage or transport of the
+tensors themselves.
+
+\paragraph{Dominance of a joint offline frontier.}\label{basis0}
+A timing boundary includes bank, preparation, matrix,
+return and receiver clocks, the next legal conversion
+launch, conversion-credit and input-release clocks,
+and ordered capacity readiness queries. Under the fixed
+action graph and release rule, every stage clock and
+new-boundary readiness query is monotone in this physical
+state. Use the same positions and possible next raw
+observations for both compared prefixes, with a common
+absolute deadline. If one prefix is no later in each
+physical coordinate and carries no smaller $Z$, then any
+same action and observation sequence feasible from the
+later prefix is feasible from the earlier one. This
+includes the pre-observation guard: a paid wide fallback
+from the later prefix can be mimicked from the earlier
+one within the same deadline. Signed error structure and
+nonlinear maps beyond the given tangent contract may
+require a higher-dimensional numerical interface.
+
+\paragraph{Two different time reserves.}\label{basis1}
+Let the current optimum wide continuation finish at
+$V(s)$. Tightening the deadline after every action to that
+new wide finish makes the reserved time nonincreasing.
+Holding the original wide deadline permits paid observations
+later even if they no longer fit a tightened reserve.
+A capped reserve $D'=\min(D,V(s')+\sigma)$ interpolates:
+$\sigma=0$ gives strict tightening, and omitting the new
+cap gives a fixed deadline. All of these policy guards
+preserve their own wide fallback. A larger deadline for a
+given state enlarges feasible continuations but may change
+which observation and action a greedy selector takes. It
+therefore does not promise a better realized finish. The
+offline oracle can always ignore additional reference
+information, provided costs and future observations are
+otherwise identical; an irreversible greedy policy need
+not have that monotonicity.
+
+The constructed experiment separates these effects from
+the availability of exact final reference energy. It
+uses the same physical time model and normalized receiver
+across policies. The oracle knows future per-tile
+certificates and is a bound on this finite scheduling
+problem. It is not a deployable predictive policy or a
+timing/energy measurement.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Dominance of a joint offline frontier} (p.~\pageref{basis0}) and
+\emph{Two different time reserves} (p.~\pageref{basis1}).
+
+\end{document}

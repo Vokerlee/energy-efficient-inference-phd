@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Causal approximation, price perturbations and the execution-cost baseline}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the scientific distinction}
+All new derivations and families below are analytical, unexecuted.
+Neither the
+old6cb2722fe gate nor the new8164784e5 conditional-observer gate executes
+these approximation statements. Online weighted matching, delayed commitment,
+lookahead and objective perturbation already have established apparatus
+\cite{window,hd}. The following elementary domain consequences are supporting
+mathematics, not a new general online-planning theory or a PhD topic by themselves.
+
+Exact causal realizability can change under an arbitrarily small perturbation
+of prices while a useful near-optimal controller remains available. Also a
+guarantee expressed as saved work is different from a guarantee expressed as
+total execution cost. A sufficient apparatus must preserve the objective and
+the actual information/commitment interface when transferring results.
+
+\section{A fixed-source adjacent-packet model}\label{basis0}
+There are$n\ge1$ ordered logical source units. A fallback executes one unit
+at price$w>0$. A valid compressed packet executes two adjacent units at price
+$c_e\in[w,w+\eta]$, where$0\le\eta<w$. The subscript$e=(i,i+1)$ denotes an
+eligible adjacent edge. Every valid single-unit compressed option is dominated
+by the fallback and may be removed. Plans are in-order partitions into units
+and valid pairs, equivalent to matchings of a path. Prices are additive and
+path-independent. Eligibility is a FIXED source-dependent edge field; chosen
+actions do not change later source values or the edge field.
+
+Each pair is processed with its cheapest legal mode. Let$m(P)$ be the number
+of pairs in plan$P$ and$\delta_e=c_e-w\in[0,\eta]$. Its cost is
+\[
+               C(P)=(n-m(P))w+\sum_{e\in P}\delta_e.       \tag{1}
+\]
+The greedy controller$G$ takes the earliest eligible pair at the current
+uncovered unit, or emits its fallback if there is no such pair. It needs one
+future unit's eligibility information. Source acquisition, tentative coding,
+buffering, mode setup and physical timing are not supplied free by this rule.
+
+The standard exchange argument makes$G$ maximum-cardinality on a path: if the
+first edge is eligible, some maximum matching contains it, since replacing
+an edge incident to its second vertex by this first edge loses no pair.
+If the edge is absent, the first vertex cannot be paired. Induct on the
+remaining path. Write$m_G$ for this maximum cardinality and
+$C^*=\min_P C(P)$ for the optimum under the ACTUAL prices.
+
+\begin{proposition}[analytical bounded-price control]
+For every source/eligibility field and all prices just specified,
+\[
+ 0\le C(G)-C^*\le m_G\eta,\qquad
+ \frac{C(G)}{C^*}\le
+ 1+\frac{m_G\eta}{(n-m_G)w}\le1+\frac{\eta}{w}.           \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+Removing all$\delta_e$ gives the common equal-price problem with optimum
+$C_0=(n-m_G)w$. Since actual prices are no smaller,$C^*\ge C_0$.
+Greedy uses$m_G$ edges, each adding at most$\eta$, so
+$C(G)\le C_0+m_G\eta$. Subtract/divide by the lower bound and use
+$m_G\le n/2$. This proves(2). The proof is ordinary objective perturbation
+combined with path matching, not an optimal competitive-ratio theorem over
+all causal policies.
+\end{proof}
+
+Thus equal prices$\eta=0$ admit exact greedy execution. Arbitrarily small
+positive$\eta$ does not by itself require a large buffer for a fixed relative
+cost tolerance, even when exact optimum has the earlier unbounded-lookahead
+obstruction~\cite{causal}. This is a distinction between exact POLICY
+realizability and bounded-error VALUE/implementation guarantees.
+
+\section{The bound for this greedy rule is attained by actual BF16 labels}
+Let one logical unit contain128 equal BF16 values. Fix the source encoding
+tolerance$\varepsilon=2^{-26}$ and set
+\[
+             A=(2^{-25})^{128},\qquad B=(1)^{128}.         \tag{3}
+\]
+Use covered nearest E4M3FN/E5M2 at shared power-of-two scale per packet.
+These are exact real representation semantics, not native casts or GEMM
+arithmetic. An$AA$ or$BB$ pair is exact in E4 and receives price$w$.
+An$AB$ or$BA$ pair cannot use E4: covering1 needs exponent at least$-8$,
+whose minimum E4 quantum is$2^{-17}$, so the small entry becomes zero with
+error$2^{-25}>\varepsilon$. E5 is exact at scale$-15$, giving declared price
+$w+\eta$. The general format definitions are established~\cite{fp8}.
+
+For integer$m\ge1$, take the first$2m$ symbols of the infinite periodic word
+\[
+                         (ABBA)^{\infty}.                 \tag{4}
+\]
+Equivalently symbol$i$ is$A$ if$i\bmod4\in\{0,1\}$ and$B$ otherwise,
+with indices beginning at1. Odd-position edges are all expensive mixed pairs;
+even-position edges are all cheap equal pairs. Greedy takes the unique perfect
+matching of this path and costs$m(w+\eta)$. A plan with$m$ pairs must use
+that matching; any plan with fewer pairs costs at least$(m+1)w$.
+Taking all$m-1$ even-position edges and two fallback endpoints attains that
+second bound. Hence
+\[
+ C^*=\min\{m(w+\eta),(m+1)w\},\qquad C(G)=m(w+\eta).     \tag{5}
+\]
+For fixed$\eta>0$, the ratio tends to$1+\eta/w$ as$m$ grows.
+This establishes tightness of(2) for THIS greedy rule, not a matching lower
+bound for all bounded-lookahead policies. Both grouping phases and their
+source/RHS preparation must be legal; a native fixed-start alignment mask
+can change the family. The prices in(3)--(5) are declared analysis parameters,
+not evidence that E5 physically costs more than E4 on a physical array.
+
+To restate the exactness contrast independently, the earlier family
+$X^+=(A,B^{2r-1})$, $X^-=(A,B^{2r-2},T)$, $r\ge2$, with
+$T=(9/8,(2^{-25})^{127})$, shares a known-length$2r$ prefix of length$2r-1$.
+The last$BT$ pair is invalid. Under the same prices every optimum takes the
+first mixed pair on$X^+$, but omits it on$X^-$. Thus no fixed sequential
+lookahead attains every exact optimum for$0<\eta<w$, although(2) still holds.
+The detailed elementary proof and information-interface qualifications are
+in~\cite{causal}; no new asymptotic native-chip lower bound is claimed.
+
+\section{A constructive choice of a controller under an approximation budget}\label{basis1}
+Suppose a separate implementation can retain a chunk of$Q\ge2$ units,
+disallow crossing pairs and solve each chunk optimally. The previously proved
+restriction/repair control gives
+\[
+                 \frac{C_Q-C^*}{C^*}\le\frac{2}{Q}.       \tag{6}
+\]
+Here fallback and every packet cost at least$w$, pair span is at most2 and
+same-price restriction is permitted~\cite{repair,causal}. Equation(6) is the
+old bound, not a newly invented batching algorithm.
+
+Given an allowed EXCESS COST fraction$\rho>0$, a compiler/controller designer
+can select a proved plan from known parameters: use$G$ if$\eta/w\le\rho$;
+otherwise a feasible chunk implementation with$Q\ge2/\rho$ supplies the old
+bound. If both are available, choosing the smaller guaranteed bound in advance
+gives excess at most$\min\{\eta/w,2/Q\}$. This decision does not inspect a
+secret future or choose whichever algorithm happened to win after execution.
+No assertion is made that this menu is optimal or that the required$Q$ fits.
+
+One raw128-BF16 unit is256bytes, so direct raw retention costs$256Q$ bytes
+plus RHS, headers, plans and staging. If original operands remain available,
+metadata-first lookahead and rereading may replace private raw retention;
+if one-pass source access is mandatory they may not. These are different
+information services. A bound on observation delay is not by itself a raw
+memory lower bound. Shared operand storage includes BOTH operands.
+
+For the same valid fixed-width matrix primitive, BF16K128 and FP8K256 each
+use a256byte LHS vector and emit128 FP32 results. An issue/return-count model
+with equal FP8-format prices is the$\eta=0$ case IF the same legal grouping,
+RHS and partial-sum service are supplied. Therefore numerical format diversity
+alone does not justify weighted global planning on that component. Scale
+conversion, physical format support, memory, setup and stateful switching can
+change the objective; their actual costs and legality must be specified.
+These qualifications are essential before transferring(2) to energy or cycles.
+
+\section{Saved value and total cost have different approximation ratios}
+For any common fallback baseline$B_0>0$, let the optimal saving be
+$S^*=B_0-C^*$ and a policy's saving$S=B_0-C$. Suppose an existing result
+guarantees$S\ge\alpha S^*$ with$0\le\alpha\le1$ and the same feasible
+actions/source. If$B_0\le R C^*$ for a declared$R\ge1$, then
+\[
+ C\le\alpha C^*+(1-\alpha)B_0
+       \le[\alpha+(1-\alpha)R]C^*.                       \tag{7}
+\]
+This is elementary affine normalization, not a new competitive-analysis
+theorem. In the pair model$B_0=nw$ and$C^*\ge nw/2$, so$R=2$ and the
+resulting total-cost ratio is at most$2-\alpha$. Even a policy doing no
+pairing has this baseline2 bound. A hardness/no-constant guarantee for a
+different saved-value objective cannot be called unbounded total execution
+cost in this fallback model.
+
+More generally maximum packet span$L$, per-unit fallback$w$, and positive
+minimum packet price$c_{\min}$ give$R\le wL/c_{\min}$ from
+$C^*\ge c_{\min}\lceil n/L\rceil$. This recovers the standard fallback
+bound used in the earlier repair analysis. Extra observation/preparation
+charges that differ by policy must be added explicitly; they do not disappear
+under(7). Random-order assumptions or arbitrary-graph edge arrivals in an
+online-matching paper~\cite{window} are also different from fixed tensor order.
+
+\section{Role in the broader constructive apparatus}
+The combined prediction is conditional and useful: numerical eligibility,
+price spread, objective normalization and available information determine
+whether a tiny exact controller, a near-optimal controller or delayed global
+planning is required. The exactness obstruction alone is insufficient to
+argue for a complex hardware controller; unpriced lower-bit modes are not an
+energy result. The formulas provide a restricted synthesis rule and a tight
+BF16 witness for one control, while all general mathematical ingredients are
+explicit priors. They do not establish the level4 contribution on their own.
+No new numerical grid or neural experiment is warranted merely to count
+more versions of(4). The next significant test must specify a real coupled
+cost/information service, rather than invent a mode-price asymmetry to create
+a planning problem.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A fixed-source adjacent-packet model} (p.~\pageref{basis0}) and
+\emph{A constructive choice of a controller under an approximation budget} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{window} I. Ashlagi et al. Edge Weighted Online Windowed Matching,
+ACM EC2019. \url{https://doi.org/10.1145/3328526.3329573}.
+Focused Introduction, Section2 and Section5.2 statements; main proofs and
+finite LP argument not audited. The paper's reward/deadline model is prior,
+not a ready-made total-cost guarantee for ordered tensor packets.
+\bibitem{hd} U. Boker and K. Lehtinen. History Determinism vs. Good for
+Gameness in Quantitative Automata,2021.
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2021.38}.
+Existing limited-scope review; no new general regret theorem borrowed.
+\bibitem{causal} companion note. Causal Numerical Packet Planning:
+Exactness, Hints and Bounded Regret,14December2026. analytical, unexecuted.
+\bibitem{repair} companion note. Grouping Phase, Local Repair and
+Resource-Score Stability,13December2026. Earlier bounded-chunk/repair control
+and objective-sensitive value perturbations reused, not reinvented.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning,2022.
+\url{https://arxiv.org/pdf/2209.05433v2}. Earlier focused format-definition
+reading; this source does not establish the declared packet prices.
+\end{thebibliography}
+\end{document}
