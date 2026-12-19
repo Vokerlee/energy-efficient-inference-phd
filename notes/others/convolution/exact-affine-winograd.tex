@@ -1,0 +1,180 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Exact affine recoding of integer Winograd products:\\sufficient bounds for FP32 arithmetic}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Reusable derivation with explicit arithmetic assumptions.
+Affine MAC correction, including its Winograd hardware application, is established
+prior art~\cite{Lin2019}; the filtering identity is also established~\cite{Lavin2016}.
+No claim of a new identity, new hardware implementation or energy saving is made.
+
+\section{A finite physical reduction group}\label{basis0}
+Consider one reduction group with $1\leq K\leq256$ input coordinates and
+$1\leq N\leq128$ output coordinates. Four integer row vectors
+$x_i\in\Z^K$, $i\in\{0,1,2,3\}$, represent successive source positions after
+\emph{exact} alignment to one power-of-two scale $2^{e_x}$.
+Three matrices $W_t\in\Z^{K\times N}$, $t\in\{0,1,2\}$, represent successive
+kernel taps. Column $n$ has a common scale $2^{e_{w,n}}$ across the three taps.
+The two desired integer output rows are
+\begin{equation}
+ y_o=\sum_{t=0}^{2}x_{o+t}W_t,\qquad o\in\{0,1\}.
+ \label{eq:direct}
+\end{equation}
+Their physical values are $2^{e_x+e_{w,n}}y_{o,n}$. No approximation to original
+BF16 values is removed by this notation: the reference is the \emph{already
+quantized} computation. Changing its quantizer or recovering arbitrary BF16
+values is outside the statement.
+
+Integer $F(2,3)$ filtering uses the source rows and weight matrices
+\begin{align}
+ U_0&=x_0-x_2,& U_1&=x_1+x_2,& U_2&=x_2-x_1,& U_3&=x_1-x_3,\\
+ V_0&=W_0,& V_1&=W_0+W_1+W_2,&
+ V_2&=W_0-W_1+W_2,& V_3&=W_2.
+\end{align}
+If $P_j=U_jV_j$ for $j\in\{0,1,2,3\}$, then
+\begin{equation}
+ 2y_0=2P_0+P_1+P_2,\qquad 2y_1=P_1-P_2-2P_3.
+ \label{eq:inverse}
+\end{equation}
+These are row identities; each entry follows by expanding the three kernel
+coefficients. The factor two avoids fractional transformed weights.
+
+\section{Affine recoding without a second reduction product}
+For each plane choose an integer source offset $z_j\in\Z$ shared across its
+$K$ coordinates, and an integer weight-offset row $h_j\in\Z^N$ shared across
+its $K$ rows. Define
+\begin{equation}
+ C_j=U_j-z_j\mathbf1_K^T,\qquad
+ D_j=V_j-\mathbf1_Kh_j,\qquad
+ r_j=U_j\mathbf1_K,\qquad s_j=\mathbf1_K^TD_j.
+\end{equation}
+Here $\mathbf1_K$ is the $K$-entry column of ones, $r_j$ is a scalar current
+input sum, and $s_j$ is a prepared $N$-entry weight-sum row.
+Expansion gives the exact product
+\begin{equation}
+ P_j=C_jD_j+z_js_j+r_jh_j.
+ \label{eq:affine}
+\end{equation}
+Thus one ordinary matrix product uses the centered operands, followed by at
+most two scalar-times-vector corrections. There is no additional sum over $K$
+in those corrections. Their coefficient movement, vector operations and input
+reductions remain costs. Equation~\eqref{eq:affine} is established affine
+quantization algebra~\cite{Lin2019}, not a proposed novelty.
+
+A row $u$ can be shifted into $[-127,127]$ exactly when
+$\max_k u_k-\min_k u_k\leq254$. One valid offset is
+$z=\lfloor(\min_k u_k+\max_k u_k)/2\rfloor$; choose $z=0$ when the row already
+fits. Apply the same rule to every weight column. An unsuccessful guard uses
+another valid filtering path or direct evaluation; it must not clip silently.
+
+\section{An arithmetic contract and a conservative online guard}\label{basis1}
+Assume FP32 arithmetic with 24 significant binary digits, correctly rounded
+addition and multiplication, and exact representation of all integers of
+magnitude at most $L=2^{24}$. Assume the matrix backend preserves each centered
+INT8 product and accumulates it in FP32 or a sufficient integer accumulator.
+All intermediate operands are finite. A BF16 operand can represent the centered
+integers exactly, but the accumulator contract still requires verification.
+
+For one output coordinate $n$, define nonnegative integer bounds
+\begin{align}
+ a_{j,n}&=\max_k\abs{C_{j,k}}\sum_k\abs{D_{j,kn}},&
+ b_{j,n}&=\abs{z_j}\abs{s_{j,n}},\\
+ c_{j,n}&=\abs{r_j}\abs{h_{j,n}},&
+ p_{j,n}&=\max_k\abs{U_{j,k}}\sum_k\abs{V_{j,kn}},\\
+ d_{o,n}&=\sum_{t=0}^{2}\max_k\abs{x_{o+t,k}}\sum_k\abs{W_{t,kn}}.
+\end{align}
+Prepared column sums and column absolute sums depend only on weights; current
+row maxima, offsets and sums require bounded input reductions. A maximum over
+$n$ may replace individual column bounds, making the check more conservative.
+No receiving matrix product is needed to evaluate these bounds.
+
+\begin{proposition}
+Suppose $\abs{C_{j,k}},\abs{D_{j,kn}}\leq127$ and, for every $j$, $n$ and $o$,
+\begin{align}
+ a_{j,n}+b_{j,n}&\leq L,& c_{j,n}&\leq L,&p_{j,n}&\leq L,&d_{o,n}&\leq L,\\
+ 2p_{0,n}+p_{1,n}+p_{2,n}&\leq L,&
+ p_{1,n}+p_{2,n}+2p_{3,n}&\leq L.
+ \label{eq:guards}
+\end{align}
+Evaluate~\eqref{eq:affine} in the order $(C_jD_j+z_js_j)+r_jh_j$, then
+\eqref{eq:inverse} in the displayed order. Before scale restoration these FP32
+results equal the exact integer results, as do the direct three-tap prefix sums.
+\end{proposition}
+\begin{proof}
+Every centered product is an exactly representable integer. Every partial dot
+sum is bounded by $a_{j,n}$, so accumulation is exact in any reduction order.
+The first correction and its addition are bounded by $b_{j,n}$ and
+$a_{j,n}+b_{j,n}$. The second correction is bounded by $c_{j,n}$; the result of
+adding it is the exact integer $P_{j,n}$ bounded by $p_{j,n}$. Nonzero correction
+coefficients also bound their integer scalar operands by $L$; a zero coefficient
+produces zero. The last two inequalities bound all inverse-transform prefix
+sums. Finally, $d_{o,n}$ bounds every direct dot and its ordered tap prefixes.
+Every step therefore rounds an exactly representable integer to itself.
+\end{proof}
+Restoring powers of two preserves equality when no overflow, underflow or
+inexact subnormal scaling occurs. For example, source and weight exponents in
+$[-50,50]$ and the stated integer bounds remain finite and normal. Different
+source-tap exponents are permitted only when their initial integer alignment
+is exact and the direct FP32 scaled partial sums meet the same bounds.
+Across physical reduction groups, identical partial results preserve the final
+result when accumulation order, bias and output conversion stay identical.
+
+\section{A less conservative structural case}
+Suppose the aligned original source entries satisfy $\abs{x_{i,k}}\leq127$
+and original W7 entries satisfy $\abs{W_{t,kn}}\leq63$. If both affine centered
+operands fit INT8, their integer computation admits a tighter argument even
+when the loose tests~\eqref{eq:guards} fail. The offset rule gives
+$\abs{z_j}\leq254$ and $\abs{h_{j,n}}\leq189$. In particular,
+\begin{align}
+ \abs{(C_jD_j)_{n}}+\abs{z_js_{j,n}}
+ &\leq K(127^2+254\cdot127)\leq12\,387\,072,\\
+ \abs{r_jh_{j,n}}&\leq K\cdot254\cdot189\leq12\,289\,536.
+\end{align}
+Each actual $P_{j,n}$ also lies below $2^{24}$. The potentially largest first
+inverse prefix expands as
+\begin{equation}
+ 2P_0+P_1=(2x_0+x_1-x_2)W_0+(x_1+x_2)(W_1+W_2),
+\end{equation}
+whose entries have magnitude at most
+$8K\cdot127\cdot63\leq16\,386\,048<2^{24}$.
+Also $P_1-P_2=2x_1(W_0+W_2)+2x_2W_1$ is bounded by
+$6K\cdot127\cdot63\leq12\,289\,536$. The completed numerators in
+\eqref{eq:inverse} have that same latter bound. Consequently their FP32
+arithmetic is exact under the stated contract. These bounds use correlations
+between transformed terms; adding unrelated worst-case plane bounds would be
+unnecessarily restrictive.
+
+\section{Limits and implementation obligations}
+The statement preserves a selected quantized reference, not the original
+network's quality. Correctly rounded FP32 and the stated dot-product contract
+must be checked for the actual backend; device arithmetic can differ.
+Range legality and integer exactness establish neither a profitable schedule
+nor an energy reduction. A runtime selector must also price source reductions,
+extra transformed weight planes, prepared sums, buffer ports, vector correction
+throughput and result traffic. It should retain the cheapest admissible direct
+or fast baseline, including reuse of equal input codes.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A finite physical reduction group} (p.~\pageref{basis0}) and
+\emph{An arithmetic contract and a conservative online guard} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{2}
+\bibitem{Lavin2016} A. Lavin and S. Gray.
+Fast Algorithms for Convolutional Neural Networks. CVPR, 2016.
+\url{https://arxiv.org/abs/1509.09308}.
+\bibitem{Lin2019} C.-H. Lin, P.-K. Tsung, C.-M. Chen, M.-H. Cheng and S. Hung.
+Asymmetric quantization of multiple-and-accumulate operations in deep learning
+processing. US20190243610A1, 2019. Technical disclosure, especially equations4--6.
+\url{https://patents.google.com/patent/US20190243610A1/en}.
+\end{thebibliography}
+\end{document}

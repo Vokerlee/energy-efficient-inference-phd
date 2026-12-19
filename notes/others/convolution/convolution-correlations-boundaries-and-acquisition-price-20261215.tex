@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Convolution error correlations: spatial reuse, crop information and acquisition price}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, existing structure and the question}
+All derivations below are analytical, unexecuted. No earlier hosted
+run verifies this piece. This is supporting analysis, not a new convolution theorem,
+neural prevalence result, energy saving or finished scientific apparatus.
+Periodic convolution spectra\cite{sedghi} and Toeplitz norm bounds\cite{araujo}
+already provide structural comparators. Finite-sum expansion, correlation and
+polarization below use ordinary linear algebra, not a new general principle.
+
+The preceding partial-Gram experiment priced independent row-coefficient
+gathers. The different question here is whether spatial sharing can supply
+an exact receiving-loss observation without repeating im2col copies. Neither
+the previous experiment nor this algebra establishes that acquisition is cheap.
+The earlier partitioned-moments note treats the diagonal copy-multiplicity
+metric before convolution weights; the present metric includes those weights.
+
+\section{One underlying source and a declared complete convolution}\label{basis0}
+Let $H,W,C,N,r$ be positive integers, with $H,W\ge r$. There are $C$ input
+channels and $N$ output channels. Define the source domain and kernel taps by
+\[
+ \Omega=\{0,\ldots,H-1\}\times\{0,\ldots,W-1\},\qquad
+ T=\{0,\ldots,r-1\}^2,\qquad M=HW.
+\]
+A source $x:\Z^2\to\R^C$ is zero outside $\Omega$. Two decoded alternatives
+$q_0,q_1$ have the SAME domain and zero extension. Put
+\[
+ e_0=q_0-x,\quad e_1=q_1-x,\quad d=e_1-e_0,\quad u=e_1+e_0.
+ \tag{1}
+\]
+These are defined residual fields, not independent rounding noise. For
+kernel coefficients $k_{oc}(a)\in\R$, $1\le o\le N$, $1\le c\le C$, $a\in T$,
+the bias-free linear operation is
+\[
+ (L_k v)_o(p)=\sum_{c=1}^C\sum_{a\in T}k_{oc}(a)v_c(p+a),\qquad p\in\Z^2.
+ \tag{2}
+\]
+It uses unit stride, no dilation and no nonlinear layer. Equal fixed biases
+cancel from output differences. A common source value reused by im2col refers
+to the SAME $q_j$ and residual. Window-specific quantization with incompatible
+scales or source versions cannot silently be substituted into (1).
+
+All possible nonzero outputs lie in
+$F=\{-r+1,\ldots,H-1\}\times\{-r+1,\ldots,W-1\}$.
+For a selected output domain $Q\subseteq F$, define the signed loss contrast
+\[
+ D_Q=\sum_{p\in Q}\sum_{o=1}^N
+       \big((L_ke_1)_o(p)^2-(L_ke_0)_o(p)^2\big).
+ \tag{3}
+\]
+Positive $D_Q$ means greater squared numerical error for alternative one.
+It is not physical energy. The identity $D_Q=\langle L_kd,L_ku\rangle_Q$
+is exact real arithmetic. It does not assert a native floating-point result
+or propagate a local error through a nonlinear suffix.
+
+\section{An exact local-correlation representation}
+Let $\Delta=T-T=\{-r+1,\ldots,r-1\}^2$, and write $J=|\Delta|=(2r-1)^2$.
+For $c,c'\in\{1,\ldots,C\}$ and $\delta\in\Delta$, prepare
+\[
+ A_{cc'}(\delta)=
+ \sum_{o=1}^N\sum_{\substack{a,b\in T\\b-a=\delta}}
+                  k_{oc}(a)k_{oc'}(b).
+ \tag{4}
+\]
+Define the live cross-correlation, summing over the finite nonzero support, by
+\[
+ R_{cc'}(\delta)=\sum_{z\in\Z^2}d_c(z)u_{c'}(z+\delta).
+ \tag{5}
+\]
+\begin{proposition}[Full-output identity; analytical]
+\[
+                  D_F=\sum_{\delta\in\Delta}\sum_{c,c'=1}^C
+                              A_{cc'}(\delta)R_{cc'}(\delta).
+ \tag{6}
+\]
+\end{proposition}
+\begin{proof}
+Expand $\sum_{p,o}(L_kd)_o(p)(L_ku)_o(p)$ using (2). For each tap pair,
+substitute $z=p+a$ and $\delta=b-a$. Every field is finitely supported,
+so this is a finite rearrangement. Collecting equal displacements gives (6).
+\end{proof}
+This avoids materializing independent residuals for duplicated windows, but
+does not avoid the source products in (5). A direct weight preparation uses
+$O(NC^2r^4)$ products and additions; structure may reduce it. Changing weights
+requires matched descriptors. No constant-time preparation is claimed.
+
+Since $A_{cc'}(\delta)=A_{c'c}(-\delta)$, choose one displacement from every
+nonzero pair $\{\delta,-\delta\}$; call this set $\Delta_+$. For instance take
+$\delta_1>0$, or $\delta_1=0$ and $\delta_2>0$. A nonredundant observation is
+\begin{align*}
+ T_c&=\sum_z d_c(z)u_c(z),\\
+ T_{cc'}^0&=\sum_z[d_c(z)u_{c'}(z)+d_{c'}(z)u_c(z)],&&c<c',\\
+ T_{cc'}^\delta&=\sum_z[d_c(z)u_{c'}(z+\delta)+u_c(z)d_{c'}(z+\delta)],
+          &&\delta\in\Delta_+,\quad 1\le c,c'\le C.
+\end{align*}
+Equation (6) uses each corresponding $A$ once with these observations. Their
+number, denoted $B$, is
+\[
+ B=C+\frac{C(C-1)}2+\frac{J-1}2C^2=\frac{JC^2+C}{2}.
+ \tag{7}
+\]
+This is a count of retained scalar features, not a bit or hardware-state bound.
+For one known scalar query, contributions may instead be folded into fewer
+accumulators at the cost of different coefficient traffic and arithmetic.
+
+\begin{proposition}[A restricted feature-dimension baseline; analytical]
+Over all real sources and all real kernels with taps $T$, the linear span of
+the full-output squared-loss forms $v\mapsto\|L_kv\|_F^2$ has dimension $B$.
+Consequently, a fixed list of $b$ scalar functions followed ONLY by
+kernel-dependent linear decoding needs $b\ge B$ to express every such form.
+\end{proposition}
+\begin{proof}
+For $d=u=v$, the listed features are homogeneous quadratics. Apart from
+fixed factors of two, their monomial supports are disjoint: each is indexed
+by its channel pair and displacement up to reversal. Each has a nonzero
+monomial because $H,W\ge r$. Thus the $B$ forms are linearly independent.
+Equation (6) bounds the dimension above by $B$. A single-channel-output
+kernel with one nonzero tap supplies a diagonal source-energy form.
+Polarizing two single-tap kernels at any taps $a,b\in T$ supplies their
+cross-correlation form. Every $\delta\in\Delta$ has $b-a=\delta$, so these
+polarized forms span all the listed features. Finally, $b$ retained
+functions with linear decoding span at most a $b$-dimensional function space.
+\end{proof}
+This is NOT a lower bound for arbitrary nonlinear finite encodings, one fixed
+kernel, restricted residual families, approximate answers or a threshold
+decision with slack. It is not a new invariant-theory theorem.
+
+\section{The output crop needs additional information}\label{basis1}
+For any $Q\subseteq F$, the exact correction is
+\[
+               D_Q=D_F-\langle L_kd,L_ku\rangle_{F\setminus Q}.
+ \tag{8}
+\]
+It can be obtained by evaluating both fields at excluded outputs, or bounded
+using a separately valid bound on that signed term. Dropping it is unsound
+in general. A small boundary AREA gives no relative-error guarantee for a
+source that may concentrate its discrepancy there.
+
+For a finite one-dimensional witness take $H\ge3$, taps $(1,1)$, one active
+input/output channel and valid outputs $Q=\{0,\ldots,H-2\}$. Compare errors
+$e=-\alpha\mathbf1_{\{0\}}$ and $e'=-\alpha\mathbf1_{\{1\}}$, where
+$\alpha=1/4$. All full autocorrelations agree: their zero-lag value is
+$\alpha^2$, and every nonzero-lag value is zero. Both full-output squared
+losses equal $2\alpha^2$, while the cropped losses are respectively
+$\alpha^2$ and $2\alpha^2$. These are exact dyadic values.
+
+One realizable quantization source is the corresponding positive impulse,
+an identity fine alternative and nearest-even step-one quantization as the
+other alternative. Every active value is BF16 representable and rounds to
+zero without a tie. A fixed scale is sufficient for this witness; a dynamic
+range claim is not needed. It shows that the entire full-correlation vector
+can miss a factor-two cropped-loss distinction. It does not claim prevalence
+or impossibility for a position-sensitive observer.
+
+The full contrast in (8) is signed. Unlike a single nonnegative squared norm,
+its excluded part can have either sign; positivity arguments for removing
+outputs do not transfer to loss differences. This follows directly by taking
+either $e_0=0$ or $e_1=0$ with nonzero excluded outputs. The two alternatives
+need not be a nested-codebook pair in this general algebraic statement.
+
+\section{Acquisition and strongest controls}
+For the displayed direct correlation implementation, counting only products
+of live field values and skipping known outside-domain zeros gives
+\[
+ P_{\rm corr}=C^2\sum_{\delta\in\Delta}
+          (H-|\delta_1|)(W-|\delta_2|)
+ =C^2[(2r-1)H-r(r-1)][(2r-1)W-r(r-1)].
+ \tag{9}
+\]
+At zero displacement its diagonal and paired off-diagonal observations use
+$MC^2$ products; every nonzero displacement pair uses two products per
+overlapping spatial/channel pair. This proves the literal count, not a
+lower bound over all algorithms. Decoding adds up to $B$ coefficient
+products, plus sums, representation error and any crop correction.
+
+For comparison, two direct FULL convolutions using the same zero skipping
+use $2NCr^2M$ field--weight products, followed by up to
+$N(H+r-1)(W+r-1)$ products for their output inner product. Shared structure,
+FFT/Winograd, source supports and prepared exact controls can lower these
+counts. The observer may exploit the SAME structure. Counts are not cycles,
+native issue rates or joules.
+
+For an actual crop $Q$, the direct SAME-query control instead uses
+$2NC E_Q$ convolution products and up to $N|Q|$ output products, where
+$E_Q=\sum_{p\in Q}|\{a\in T:p+a\in\Omega\}|$ counts valid spatial tap
+uses. Here $E_F=r^2M$. An exact version of (8) must additionally price
+the excluded-output evaluation, or a separately proved cheaper correction.
+It cannot compare a full-domain observer against an artificially padded
+reference when the requested layer computes only $Q$.
+
+For large $H,W$, the leading correlation-to-convolution-product ratio is
+\[
+                         \frac{JC}{2Nr^2}.             \tag{10}
+\]
+At $r=3$ this is $25C/(18N)$: removing output-channel dependence does not
+make an ordinary $C\approx N$ observer cheap. For grouped kernels, cross-group
+correlations are unnecessary; equal group sizes replace $C^2$ by $C^2/g$ and
+$NC$ by $NC/g$, where $g$ divides $C,N$. The same leading ratio remains.
+Depthwise multiplier-one therefore does not automatically rescue it.
+The $r=1$ case is a channel covariance contraction; for a single known
+query its prepared Gram quadratic is already an exact strong comparator.
+
+Dense channel correlations are themselves matrix-like work, not an acceptable
+free collection of ``statistics''. Even an operation-count advantage for
+$N\gg C$ needs an explicit permitted execution path. It must not be hidden
+as scalar bookkeeping in a hardware controller.
+
+With raster source order, paired displacement features can use previous-row
+state plus a horizontal delay. A straightforward layout keeps $r-1$ complete
+rows and the current row prefix of BOTH fields: at most $2CrW$ live field
+words, plus up to $B$ result accumulators, before widths and banking. This
+is a sufficient generous layout, not minimum state or sustained-rate proof.
+Each new site still requires its cross-channel products and updates. Sharing
+source reads with quantization does not make those operations free.
+
+The whole-map verdict arrives only after its last needed observation. Acting
+on the SAME map requires retaining/replaying a usable source or tentative
+representations, or a separately sound early/speculative policy. If current
+scales are not known until group completion, (1) is not automatically ready
+at first ingress. No unconditional one-pass policy follows from (6).
+
+Finally, all formulas concern decoded-real linear outputs. An actual native
+loss comparison needs sound arithmetic-discrepancy bounds for both alternatives;
+selected output panels, nonlinear suffixes and full-network decisions have
+their own obligations. The physical K128/K256 and N128 panel interface is not
+replaced by the logical $Cr^2$ in these algebraic counts.
+
+\section{Research disposition}
+Retain the correlation representation as an exact structural baseline and the
+crop witness as an information limit for the declared observation. Do not
+build a dense covariance observer or launch a neural sweep merely to verify
+the identity. A worthwhile client must have affordable sparse/structured
+coupling, paid source availability, a useful SAME-query certificate and a
+benefit surviving exact structured evaluation and existing norm bounds.
+Multiple late receivers may amortize acquisition, but their actual number,
+source version, descriptor lifetime and selection deadline must be specified.
+This remains a supporting case in the broader scientific programme.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One underlying source and a declared complete convolution} (p.~\pageref{basis0}) and
+\emph{The output crop needs additional information} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{sedghi} H. Sedghi, V. Gupta, P. M. Long.
+The Singular Values of Convolutional Layers. ICLR2019.
+\url{https://arxiv.org/html/1805.10408v2}.
+Selected boundary premises and Section2.2 through Theorem6/Lemma7;
+remaining proofs, code and experiments not audited.
+\bibitem{araujo} A. Araujo, B. Negrevergne, Y. Chevaleyre, J. Atif.
+On Lipschitz Regularization of Convolutional Layers using Toeplitz Matrix Theory.
+AAAI35(8),6661--6669,2021. DOI10.1609/aaai.v35i8.16824.
+Selected published primer, Theorems3--5, equations14--16 and Algorithm1;
+supplemental proofs and experiments not audited. These references provide
+structural comparators, not attribution of (1)--(10) as new published results.
+\end{thebibliography}
+\end{document}

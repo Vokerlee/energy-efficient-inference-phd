@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Spatially coherent errors through a nonlinearity and a signed filter}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Unimplemented, untested
+for publication. Elementary finite-increment and Cauchy--Schwarz derivations,
+not an established new theorem or validated neural/hardware optimization.
+Spatial smoothing for quantization and stability-based error propagation
+already have prior art~\cite{pde}. Receiver-weighted noise shaping is also
+established~\cite{weighted}. The earlier source-feedback experiments
+remain prior work of this project, including their limited full-model benefit.
+This note changes the OBSERVATION of an existing realized error; it does not
+introduce another noise-shaping quantizer or queue another prototype.
+
+\section{Fixed comparison and a mixed-increment lemma}\label{basis0}
+Let $\phi:\R\to\R$ be twice continuously differentiable, with supplied
+global constants $L\geq0$ and $M\geq0$ satisfying
+$|\phi'(z)|\leq L$ and $|\phi''(z)|\leq M$ for every real $z$.
+Define the finite error response
+\[
+ \Psi(z,u)=\phi(z+u)-\phi(z).
+\]
+It is a finite difference, not a first-order Taylor approximation.
+
+\begin{lemma}
+For all real $z,z_0,u,u_0$,
+\begin{equation}
+ |\Psi(z,u)-\Psi(z_0,u_0)|
+ \leq L|u-u_0|+M|u_0||z-z_0|.
+ \label{eq:mixed}
+\end{equation}
+\end{lemma}
+\begin{proof}
+First change $u$ at fixed $z$. The difference is
+$\phi(z+u)-\phi(z+u_0)$ and is bounded by $L|u-u_0|$.
+Then use
+\[
+ \Psi(z,u_0)-\Psi(z_0,u_0)
+ =\int_0^{u_0}[\phi'(z+t)-\phi'(z_0+t)]\,dt.
+\]
+The derivative is $M$-Lipschitz by the mean-value theorem, yielding the
+second term even for negative $u_0$. Apply the triangle inequality.
+\end{proof}
+This is a classical calculus consequence. Local derivative bands can replace
+global ones only on a proved domain containing ALL mixed interpolation
+segments in this proof, not merely the observed endpoint values.
+ReLU is not twice differentiable and has no such global curvature constant.
+Within one proved affine activation region its mixed response has $M=0$;
+establishing that region without a full product is an additional observation
+or prepared-domain obligation, not a free premise.
+
+\section{A window bound retaining common-error cancellation}
+Fix a finite nonempty window $\mathcal T$ of $m$ source positions.
+At each position $t$, let $x_t,q_t\in\R^K$ be the original and modified
+source vectors, and $e_t=q_t-x_t$ their realized discrepancy. Define
+\begin{align}
+ \bar x&=m^{-1}\sum_t x_t,&\bar e&=m^{-1}\sum_t e_t,\\
+ \mu&=\|\bar e\|_2,&
+ R_e^2&=\sum_t\|e_t-\bar e\|_2^2,&
+ R_x^2&=\sum_t\|x_t-\bar x\|_2^2.
+\end{align}
+The quantities $\mu,R_e,R_x$ are nonnegative norms. Unlike a sum of
+individual error energies, $\mu$ retains spatial alignment of vector errors.
+
+Let $H\geq1$ be the number of receiving channels. For $j\in\{1,\ldots,H\}$,
+let $v_j\in\R^K$ be its stored pointwise row,
+$b_j$ its fixed pointwise bias, $d_{j,t}$ its signed depthwise coefficients,
+and $\beta_j$ its fixed depthwise bias. Define reference and candidate
+\[
+ u_j=\sum_t d_{j,t}\phi(v_j^\top x_t+b_j)+\beta_j,
+ \qquad \widetilde u_j=\sum_t d_{j,t}\phi(v_j^\top q_t+b_j)+\beta_j.
+\]
+Let $r_j=\|v_j\|_2$, $s_j=\sum_t d_{j,t}$, and
+$D_j=(\sum_t d_{j,t}^2)^{1/2}$. These are prepared weight quantities,
+not activation calibration. Set $\delta u_j=\widetilde u_j-u_j$.
+
+\begin{proposition}
+For every realized source modification,
+\begin{equation}
+ |\delta u_j|\leq B_j:={}
+ Lr_j(|s_j|\mu+D_jR_e)+Mr_j^2D_j\mu R_x.
+ \label{eq:window}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Apply the lemma with $z_t=v_j^\top x_t+b_j$, $u_t=v_j^\top e_t$,
+$z_0=v_j^\top\bar x+b_j$, and $u_0=v_j^\top\bar e$.
+Write $\sum_t d_{j,t}\Psi(z_t,u_t)$ as
+$s_j\Psi(z_0,u_0)+\sum_t d_{j,t}[\Psi(z_t,u_t)-\Psi(z_0,u_0)]$.
+The first term is at most $|s_j|Lr_j\mu$. The remaining terms are bounded by
+\[
+ Lr_j\sum_t|d_{j,t}|\|e_t-\bar e\|
+ +Mr_j^2\mu\sum_t|d_{j,t}|\|x_t-\bar x\|.
+\]
+Cauchy--Schwarz over the window gives the two remaining terms in
+\eqref{eq:window}. Matching depthwise biases cancel.
+\end{proof}
+Thus a zero-sum filter cancels a common error exactly when the original
+source window is also constant. In the general case, both error variation
+and nonlinear response variation matter. Do not remove the last term just
+because a filter has zero DC response.
+
+An independent classical control is
+\[
+ |\delta u_j|\leq Lr_jD_j\sqrt{m\mu^2+R_e^2}.
+\]
+Here $m\mu^2+R_e^2=\sum_t\|e_t\|^2$. Use the smaller of proved bounds;
+the new decomposition does not uniformly improve this control.
+No error distribution, independence or stochastic rounding is assumed.
+
+\section{Gate-weighted summaries and a finite-mode controller}
+Let the SAME already computed gate $a_j\in\R$ multiply both versions,
+so $h_j=a_ju_j$, $\widetilde h_j=a_j\widetilde u_j$. For an output panel
+$J_p$, $\|\widetilde h_p-h_p\|^2\leq\sum_{j\in J_p}a_j^2B_j^2$.
+Prepare the nonnegative coefficients
+\[
+ \alpha_j=Lr_j|s_j|,\qquad
+ \eta_j=Lr_jD_j,\qquad
+ \kappa_j=Mr_j^2D_j.
+\]
+Three gate statistics suffice for a possibly looser panel bound:
+\begin{align}
+ A_p&=\sum_{j\in J_p}a_j^2\alpha_j^2,&
+ E_p&=\sum_{j\in J_p}a_j^2\eta_j^2,&
+ C_p&=\sum_{j\in J_p}a_j^2\kappa_j^2,\\
+ \|\widetilde h_p-h_p\|_2
+ &\leq\mu\sqrt{A_p}+R_e\sqrt{E_p}+\mu R_x\sqrt{C_p}.
+ \label{eq:gate}
+\end{align}
+This is the triangle inequality for the three nonnegative component vectors.
+Six cross-product statistics can retain the exact quadratic expansion of
+$\sum_j a_j^2B_j^2$; they cost more. Group maxima of squared coefficients
+and group sums $\sum_j a_j^2$ give cheaper upper envelopes. Refining exact
+group maxima is monotone, as in the earlier gate-energy note.
+
+The previous finite-catalog selector can use these bounds for each mode and
+admit only after checking the whole declared budget. It is not a new globally
+optimal discrete allocator. Scores may be computed before the value GEMM
+once the gate and consistent source-window statistics are ready. Lower-width
+weights, bias changes, native rounding defects and changed gate branches
+need their additional terms. An absolute local contract does not automatically
+become a relative or full-network contract after the down-projection.
+
+\section{Explicit SiLU constants and two exact analytical witnesses}
+For ideal SiLU $\phi(z)=z\sigma(z)$, where $\sigma(z)=(1+e^{-z})^{-1}$,
+\begin{align}
+ \phi'(z)&=\sigma+z\sigma(1-\sigma),\\
+ \phi''(z)&=\sigma(1-\sigma)[2+z(1-2\sigma)].
+\end{align}
+Since
+\[
+ |z|\sigma(1-\sigma)=\frac{|z|}{2+2\cosh z}
+ \leq\frac{|z|}{4+z^2}\leq\frac14,
+\]
+$|\phi'|\leq5/4$ and $|\phi''|\leq1/2+1/4=3/4$ are valid global
+constants. These are our elementary conservative bounds from the activation
+definition~\cite{silu}, not optimal constants or a finite CUDA/ISA certificate.
+
+\paragraph{Resolving the previous energy-only ambiguity.}
+Take a two-tap filter $(1,-1)$, pointwise row $v=(1,0,\ldots,0)$ and
+unit gate, with zero biases. Embed both source vectors in $K=128$ lanes.
+One ignored lane is exactly7 at both positions, all remaining lanes except
+the first are zero. Signed four-bit range $[-7,7]$ therefore chooses the
+finest range-covering power-of-two step1. Set $0<r<1/2$, for example $r=1/4$.
+The first-coordinate windows $(r,r)$ and $(r,-r)$ both round to zero.
+Their individual error energies are identical. In the constant window,
+$R_x=R_e=0$ and $s_j=0$, so \eqref{eq:window} proves zero error.
+In the other window, the reference difference is
+$\phi(r)-\phi(-r)=r$ and the candidate difference is zero. A budget $r/2$
+distinguishes the cases. The new mean-vector statistic supplies information
+that the old energy-only interface omitted. This is an analytical construction,
+not a model occurrence or a reason to use an expensive observer when this
+particular structured receiver has an even cheaper exact control.
+
+\paragraph{Constant error alone is insufficient through a nonlinearity.}\label{basis1}
+Keep the ignored7 lane and step1, but use first coordinates
+$(-1/2,3/2)$. Round-to-nearest-even produces $(0,2)$, hence common error
+$e_t=(1/2,0,\ldots,0)$ at both positions. Now $\mu=1/2$, $R_e=0$,
+$R_x=\sqrt2$, $r_j=1$, $D_j=\sqrt2$, $s_j=0$.
+The bound \eqref{eq:window} is $3/4$, while the energy control is $5/4$.
+At budget1 the former admits and the latter does not. This is an analytical
+distinction, not a numerical experiment or meaningful task tolerance.
+
+The actual error is nonzero: $\phi''(z)>0$ on $[-1/2,2]$, since
+$2+z(1-2\sigma)>2-|z|\geq0$, with strict positivity also at2.
+Thus the length-$1/2$ increment on $[3/2,2]$ exceeds the one on $[-1/2,0]$.
+The signed-filter difference of these increments cannot vanish. Dropping
+the curvature term would incorrectly certify zero error.
+
+\section{Compressed observations and an exact scalar admission envelope}
+Let $r_Q$ be an integer with $0\leq r_Q\leq K$, and let
+$Q\in\R^{r_Q\times K}$ have orthonormal rows, so
+$\|Qz\|^2\leq\|z\|^2$ for every $z$. The observer can supply
+\[
+ \ell_e=\|Q\bar e\|^2\leq\mu^2,\qquad
+ \ell_x=\|Q\bar x\|^2\leq\|\bar x\|^2.
+\]
+For known total source energy $T_x=\sum_t\|x_t\|^2$, put
+$R_x^+=\sqrt{T_x-m\ell_x}\geq R_x$. Total error energy
+$T_e=\sum_t\|e_t\|^2$ gives the COUPLED identity
+$R_e^2=T_e-m\mu^2$. Separate upper bounds on $\mu$ and $R_e$ can lose
+that coupling. Sound finite upper energies and lower projection energies
+give conservative versions; negative inconsistent radicands are a failed
+certificate, not a reason to clip and claim safety.
+
+For the panel coefficients in \eqref{eq:gate}, define nonnegative
+\[
+ a=\sqrt{A_p}+R_x^+\sqrt{C_p},\qquad b=\sqrt{E_p}.
+\]
+This temporary scalar $a$ is not the vector of gate values $(a_j)$.
+If the observations imply $\mu\in[l,u]\subseteq[0,\sqrt{T_e/m}]$,
+the panel error is at most
+\begin{equation}
+ U=\max_{v\in[l,u]}\{av+b\sqrt{T_e-mv^2}\}.
+ \label{eq:scalarsup}
+\end{equation}
+Typically $l=\sqrt{\ell_e}$ and $u=\sqrt{T_e/m}$. Norm-only information
+can further reduce $u$ to $m^{-1}\sum_t\|e_t\|$ without observing signs;
+this is an additional strong control. Do not ignore information already paid.
+
+For $T_e>0$ and $a^2+mb^2>0$, set
+\[
+ v_* =\frac{a\sqrt{T_e}}{\sqrt m\sqrt{a^2+mb^2}},\qquad
+ v_c=\min\{u,\max\{l,v_*\}\}.
+\]
+Then $U=av_c+b\sqrt{T_e-mv_c^2}$. Differentiation for $b>0$ and
+the monotone linear case $b=0$ prove the claim. If $T_e=0$ or $a=b=0$,
+the value is zero. This is the exact maximum of THIS scalar relaxation,
+not an optimal bound using every available source/weight/code constraint.
+Without restricting the interval, Cauchy--Schwarz gives
+$U=\sqrt{T_e}\sqrt{a^2/m+b^2}$.
+
+\subsection{How much observed coherence can change the decision?}
+Take $T_e>0,b>0,u=\sqrt{T_e/m}$ and compare with the earlier
+energy-only panel control $U_0=b\sqrt{T_e}$. Define
+\[
+ c=\frac{a}{b\sqrt m},\qquad \beta=\frac{m\ell_e}{T_e}\in[0,1].
+\]
+The unconstrained maximum occurs at squared coherence fraction
+$c^2/(1+c^2)$. Above it, $U/U_0=c\sqrt\beta+\sqrt{1-\beta}$.
+Consequently strict improvement over $U_0$ occurs precisely when
+\begin{equation}
+ c<1,\qquad \beta>\frac{4c^2}{(1+c^2)^2}.
+ \label{eq:improvement}
+\end{equation}
+To see this, on the decreasing branch solve
+$c\sqrt\beta+\sqrt{1-\beta}<1$, retaining the nonnegative sign before
+squaring. For $c\geq1$ even the endpoint $v=\sqrt{T_e/m}$ is no better;
+in fact the scalar expression is at least $U_0$ throughout the full interval.
+Thus this PARTICULAR envelope cannot improve that energy control with fixed
+$R_x^+,a,b,T_e$. A better source-variation bound changes $c$ and can reopen
+it. Do not reject every coherence observer from this gate.
+
+For a desired factor $0<\tau<1$, $U\leq\tau U_0$ is possible only if
+$c\leq\tau$. Under the same interval convention the exact threshold is
+\[
+ \beta\geq\left[
+ \frac{c\tau+\sqrt{1+c^2-\tau^2}}{1+c^2}\right]^2.
+\]
+Even in the favorable $c=0$ case, halving this bound requires
+$\beta\geq3/4$: at least75\% of TOTAL window residual energy must be
+certified as its projected common component. This is a sufficient-bound
+comparison, not a necessary energy fraction for true task accuracy. Other
+valid stripe/operator controls remain mandatory. At analytical value $c=3/5$,
+strict improvement needs $\beta>225/289$; the exact common-error example in
+the preceding section has $\beta=1$ before projection loss.
+
+\subsection{A deterministic grouped implementation and its blind direction}
+For disjoint channel groups $I_g$ of sizes $n_g$, choose normalized indicator
+rows of $Q$. Define the per-position group sums
+$s_g(t)=\sum_{i\in I_g}e_{t,i}$. Then
+\[
+ \ell_e=\sum_g\frac{[\sum_t s_g(t)]^2}{m^2 n_g}.
+\]
+The analogous source sums supply $\ell_x$. One addition per coordinate
+builds the groups; only $r_Q$ group fields enter the spatial line/window state.
+No generic $r_Q\times K$ dense product is needed. Normalization, sum widths
+and conservative square/division directions still cost arithmetic.
+Signed disjoint-support unit rows are another pointwise-valid option, but
+choosing/programming those directions is paid. Generic projection and
+nullspace arguments are established optimal-recovery tools~\cite{recovery}.
+
+A cheap grouping can lose useful coherence. In a declared thought model,
+condition on $T_e,\mu$ and assume the direction of $\bar e$ is isotropic and
+independent of a fixed rank-$r_Q$ projector. Then
+\[
+ \mathbb E\beta=\frac {r_Q}K\frac{m\mu^2}{T_e}\leq\frac {r_Q}K.
+\]
+For ONE prespecified candidate, Markov gives
+$\Pr(\beta\geq3/4)\leq4r_Q/(3K)$. Groups of64 channels have $r_Q/K=1/64$,
+so this optimistic thought-model ceiling is $1/48$. This is NOT a measured
+neural distribution, a bound after selecting among many candidates, or a
+universal limit for prepared/nonisotropic/adaptive directions. It is a
+discriminating assumption to check before investing in the grouped observer.
+
+An exact finite RNE witness also makes the blind direction explicit. Let a
+group contain lanes1 and2. At both window positions, put7 in an ignored
+lane and0 in all other lanes except1,2. Compare source windows
+$[(r,-r),(r,-r)]$ and $[(r,-r),(-r,r)]$, with $0<r<1/2$.
+Their containing signed-A4 PoT step is1 and both active lane codes are0.
+All per-position group sums, source/error norms and codes coincide, even the
+per-position signed multisets. For receiver $v=(1,-1,0,\ldots)$, ideal SiLU,
+DW taps$(1,-1)$ and unit gate, actual errors are0 and$2r$ respectively.
+A budget$r$ distinguishes them. The specified grouped interface cannot.
+Other signed queries or this sparse receiver's cheap exact control can;
+this is not an impossibility theorem for all low-cost observers.
+
+\subsection{Sparse random sketches are a different guarantee}
+AMS sign counters~\cite{ams} and corrected signed feature hashing~\cite{hash}
+are established alternatives. Let $r_h\geq1$ be the integer number of buckets.
+With uniform independent assignment $h:\{1,\ldots,K\}\to\{1,\ldots,r_h\}$
+and independent signs $\sigma_i$, form
+$z_\ell=\sum_{i:h(i)=\ell}\sigma_i w_i$ for a fixed vector $w\in\R^K$.
+For the required sign/hash moment assumptions,
+\[
+ Y=\sum_{\ell=1}^{r_h} z_\ell^2,\quad \mathbb EY=\|w\|^2,\quad
+ \operatorname{Var}Y=\frac2{r_h}\left(\|w\|^4-\sum_iw_i^4\right).
+\]
+This is the classical norm specialization of the hash variance law, not our
+new algorithm. Unlike normalized disjoint projection rows, $Y$ can exceed
+the true energy. Replacing $\ell_e$ by $Y$ silently breaks deterministic
+safety. A valid confidence statement for overestimation can instead supply
+a probabilistic lower energy, such as $Y/(1+\epsilon)$ on the corresponding
+event. A finite implementation needs a LOWER enclosure of the real $Y$
+for this use, plus conservative normalization. The corrected paper's
+exponential theorem has an input-coordinate restriction; it is not inherited
+from unbiasedness alone. Repetition and elementary moment inequalities are
+other paid, possibly conservative constructions, not sample lower bounds.
+
+If all mode/source/window vectors form a finite family fixed BEFORE fresh
+hash randomness, simultaneous confidence follows by a union bound, even
+when a mode is then chosen using those observations. Independence BETWEEN
+window estimates is unnecessary for that union. If future network states
+depend on earlier sketch-guided choices, reusing that seed needs additional
+analysis or fresh conditional randomness. Sharing it with a quantizer that
+changes the observed vectors likewise needs a joint-law proof.
+Do not silently require a universal deterministic contract to consider this
+probabilistic branch, or claim that all adaptive use is invalid.
+If the controller also chooses how many sketch repetitions to inspect, the
+confidence family must cover every tested stage, or use a proved sequential
+confidence rule. A fixed-stage guarantee alone does not justify stopping
+when a favorable estimate first appears. Observation refinement is itself
+a paid action, alongside the numerical-mode choice.
+
+Sparse hashing uses one bucket update per coordinate PER repetition, rather
+than a dense collection of dot products. A128-lane source can direct many
+updates to one bank simultaneously; routing, collision reduction, hash/sign
+generation and counter ports can dominate. Hardwired channel groups have
+a different service model. No sparse-sketch hardware or pass was built here.
+This is not the output-entry AMM algorithm: its norm-observer guarantee must
+not be rejected using the earlier output-approximation sampling cost law.
+
+\section{Costs, causality and reference arithmetic}
+Observing $\|\bar e\|$ needs a VECTOR window mean or equivalent cross-position
+information. A scalar window sum of individual squared norms is insufficient.
+One possible implementation accumulates vector box sums and squared norms,
+using $R_e^2=\sum_t\|e_t\|^2-m\|\bar e\|^2$ and the analogous source formula.
+Finite cancellation, overflow and sliding subtraction require directed
+enclosures or exact arithmetic; silently clipping a negative variance is
+not a proof. Conservative interval constructions may lose the advantage.
+
+For illustration, width32 and channel slice128 with three rows of FP32
+values need49152bytes per vector field. Original source plus three candidate
+error fields need196608bytes before sums, staging and other storage. Slicing
+K is allowed, but full-K scalar statistics then need accumulation before the
+decision. Seven final scalar FP32 fields over32x32 positions occupy28672bytes;
+these payload counts do not prove sufficient formats, a full algorithm or
+bank/service feasibility. Exact three-profile metadata at H2880 costs34560bytes
+at an illustrative four bytes per coefficient; N128 costs1536bytes.
+Group coefficients reduce delivery, while possibly destroying useful bounds.
+
+For comparison, full-K1152 vector fields at width32, three rows and four
+four-byte fields would occupy1769472bytes. The earlier strong Kslice128
+alternative peaks at196608bytes and processes nine slices; do not compare
+only against the unnecessarily full-K allocation. Eighteen groups of64
+channels need27648bytes for the same nominal grouped line fields. This is
+payload residence only: source layout/passes, complete-K readiness, sum maps,
+formats and service may differ. At128 source lanes/cycle, groups of64 emit
+two group sums per field. Four fields would require32bytes/cycle on a
+PROPOSED statistics link, not an already free part of the256B LHS port.
+
+Source passes, all-mode conversions, vector additions/squares, profiling,
+gate reductions, sideband ports and 256-byte/cycle LHS service remain paid.
+No additional $H\times K$ observer product is needed by these formulas, but
+that alone does not establish lower energy. Both arguments share storage. Each return has 128 FP32 scalars.
+BF16 K128/FP8 K256 are native geometries; INT4 here is a proposed mode.
+
+A source position's pointwise value is shared by several depthwise outputs.
+One must choose a consistent panel/stripe-plus-halo source view, or pay for
+duplicated pointwise work. Future gates cannot choose a mode retrospectively
+for already completed values. The previous split-schedule and multirow
+cohort constraints therefore still apply. A posteriori diagnostics have
+different permitted information from a pre-GEMM controller.
+
+All proofs concern specified real operators on stored parameters. Native
+products, activations, filter additions and the reference gate need their
+explicit defect/enclosure contracts. Same-gate local comparison is not a
+reset of the entire network. CPU/CUDA timing is not target-chip energy.
+
+\section{Prior boundaries and a discriminating research gate}
+The PDE quantization paper~\cite{pde} modifies smoothing/architecture and
+uses monotone activation secants in its stability argument. SiLU is not
+globally monotone: at $z=-2$, with $p=\sigma(-2)<1/2$,
+$\phi'(-2)=p(2p-1)<0$. Even scalar $F(z)=z-h\phi(z)$ has
+$F'(-2)>1$ for every $h>0$. Its symmetry and an upper Lipschitz bound
+therefore do not automatically imply nonexpansion. ReLU inactive directions
+can likewise give derivative1, rather than strict contraction. These are
+premise checks, not a claim that the cited conditional theory is invalid.
+
+Weighted noise shaping~\cite{weighted}, DitherNN~\cite{dither} and earlier
+spatial and decoder analyses already cover generic source feedback.
+The specific open candidate is a PAID coherence-sensitive observer for a
+frozen nonlinear pointwise/depthwise/gated operator, and whether it enables
+useful precision decisions beyond energy-only and strong fixed controls.
+
+An important strong control is exact source-window repetition. For a constant
+source window, every identical pointwise/activation evaluation is constant;
+a zero-sum depthwise filter therefore returns only its bias, independently
+of that common value. An implementation may exploit that structure directly.
+Consequently zero-error admission in the first analytical witness is not exclusive
+value of this observer. Measure incremental coverage beyond repetition,
+zero-input and zero-sum-filter shortcuts; near-coherence with a justified
+curvature term is the distinct possible regime. Such shortcuts also need
+their finite-reference and physical scheduling contracts.
+
+Before another numerical campaign, check prepared filter sums/norms and
+optimistic observer-cost gates, then availability of sufficient old spatial
+source data. Existing sampled post-gated contraction rows do not supply them.
+No new captures/models/prototypes are queued ahead of the five pending
+support-source validations and the one prespecified old-array screen.
+This note has no executed tests, measured admission, neural quality, target
+costs or novelty conclusion. The unchanged host-space guard still applies.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed comparison and a mixed-increment lemma} (p.~\pageref{basis0}) and
+\emph{Constant error alone is insufficient through a nonlinearity} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-23-spatial-feedback.md}{spatial feedback}.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-23-decoder-feedback.md}{decoder feedback}.
+
+\begin{thebibliography}{9}
+\bibitem{pde} I. Ben-Yair, G. Ben Shalom, M. Eliasof, E. Treister.
+Quantized Convolutional Neural Networks Through the Lens of Partial
+Differential Equations. arXiv:2109.00095v2,2022. Focused Sections4.1,5,5.2.
+\url{https://arxiv.org/html/2109.00095v2}.
+\bibitem{silu} S. Elfwing, E. Uchibe, K. Doya. Sigmoid-Weighted Linear
+Units for Neural Network Function Approximation in Reinforcement Learning.
+arXiv:1702.03118v3,2017,Section2.2.
+\url{https://arxiv.org/html/1702.03118v3}.
+\bibitem{weighted} M. R. Tariq, S. Ohno. Unified LMI-based design of
+Delta-Sigma modulators. EURASIP J. Advances in Signal Processing2016,29.
+\url{https://doi.org/10.1186/s13634-016-0326-2}.
+Read with the2017 sign-correction erratum; deterministic and noise-law
+interpretations have different assumptions. This source does not prove
+the mixed-increment/window bound derived explicitly above.
+\bibitem{recovery} S. Foucart, C. Liao. Radius of information for two
+intersected centered hyperellipsoids and implications in optimal recovery
+from inaccurate data. Journal of Complexity83,101841,2024.
+\url{https://doi.org/10.1016/j.jco.2024.101841}.
+\bibitem{ams} N. Alon, Y. Matias, M. Szegedy. The Space Complexity of
+Approximating the Frequency Moments. JCSS58(1),137--147,1999.
+Focused author-manuscript Section2.2 sign-counter argument; extracted numeric
+glyphs damaged, no visual/full-proof audit claimed.
+\url{https://theory.stanford.edu/~matias/papers/ams_jcss.pdf}.
+\bibitem{hash} K. Weinberger et al. Feature Hashing for Large Scale Multitask
+Learning. arXiv:0902.2206v5,2010. Lemma2,Theorem3 and AppendixD; corrected
+version, complete AppendixB proof not audited.
+\url{https://arxiv.org/html/0902.2206v5}.
+\bibitem{dither} K. Ando et al. Dither NN: Hardware/Algorithm Co-Design
+for Accurate Quantized Neural Networks. IEICE Transactions on Information
+and Systems,2019. Existing focused reading: Sections3--6 and Appendix.
+\url{https://doi.org/10.1587/transinf.2019PAP0009}.
+\end{thebibliography}
+\end{document}

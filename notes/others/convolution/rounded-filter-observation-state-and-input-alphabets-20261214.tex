@@ -1,0 +1,680 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Observation state of rounded filters: arithmetic and input alphabets}
+\author{}
+\date{14 December 2026}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the declared scientific question}
+General derivations are analytical.  The restricted implementation has now passed
+one hosted gate; its finite scope is stated below. Minimal automata from future
+distinguishability are classical\cite{rabin}; language preservation and
+input-preserving controller refinement are different existing contracts
+\cite{interfaces}. No new general automata or control theory is claimed.
+
+\paragraph{Executed finite scope,14December2026.}
+Source\texttt{c96e8dd6\allowbreak{}15d069c8\allowbreak{}16bb7390\allowbreak{}0f7abf1c\allowbreak{}f1ea7400},
+run49269744844/\allowbreak{}job151584633571 passed eight contracts and a separate
+integer-dyadic auditor on its FIRST attempt. Seven complete native domains
+cover20680proper states/41360transitions, with coarsest-partition bijections
+and zero-start reachability. BF16/h3 has11proper-initial/9zero-start classes.
+FP32 supplies27representatives/351distinguishing pairs/5856native updates,
+NOT an exhaustive upper-domain check. Two expanded-alphabet witnesses,
+seven canonical source edges, all64binary six-input words and seven rejected
+faults are retained. The complete five-member capsule has154041compressed/
+1154193raw bytes; full log270494bytes. This does not execute the general
+proof, real continuum or the AFTER-GATE synthesis section below. No target
+speed, energy, network-quality or opaque-source acquisition gain is measured.
+
+The restricted question is whether an actual rounded numerical controller
+can be replaced by a smaller state machine preserving every future precision
+decision on the SAME observations. This differs from merely reproducing the
+set of possible decision words. The previous temporal-certificate note gives
+sound cooldown bounds but not such a universal exact replacement.
+
+\paragraph{Later separate interval gate,14December2026.}\label{basis0}
+Source\texttt{76cc1b01\allowbreak{}6e35ad4a\allowbreak{}1c7d3020\allowbreak{}d9005fe9\allowbreak{}03dcb04f},
+run49277327412/\allowbreak{}job151610784309, attempt1, completed successfully with six
+unit contracts and an independent integer auditor. Its SCIENTIFIC status is
+INCONCLUSIVE for expanded FP32: the preregistered2048cell cap was reached.
+It is not a successful full expanded-FP32 minimum result.
+
+Four contracts completed. For expanded $Y=\{0,1/4,1\}$, exact proper/zero
+minima are17/14 atcustomp3bias6,37/31 atcustomp4bias7, and295/243 atBF16p8bias127.
+Their complete native graphs have32/72/16512states and96/216/49536transitions.
+Interval coverage, endpoints, independently minimized quotients/fullgraphs,
+zero reachability and actual boundary words agree. The new quarter extinction
+family/acquisition paths were checked atp3,p4,p8 ONLY; FP32didnotreachthatstage.
+The binary FP32 interval certificate now supplies whole-domain27/25minima
+under declared native monotonicity, with108endpoint updates and actual boundary
+words. This supersedes the earlier selected-FP32-only upper-check limitation
+for the BINARY contract, not for expanded inputs.
+
+Expanded FP32 retains2048partial candidate cells/pending boundaries. The auditor
+does NOT verify these partial cuts as a lower bound, a minimum or an upper;
+its true minimum remains unknown. No cap increase, scalar-domain enumeration
+or retry occurred. Seven malformed claims were rejected, including a stable
+but excessive partition and false acceptance of binary cells for expanded
+inputs. Complete five-member evidence has150510compressed/1066724rawbytes;
+full log266271bytes. No local research numerical execution occurred.
+
+These observations support the warning that arithmetic and available sources
+change exact decision-state requirements. The earlier linear lower bound is
+loose in the checked cases. Three finite points do NOT establish an asymptotic
+growth law. All unexecuted general proofs, real six-state continuum argument,
+weaker monotonicity/horizon/resource lemmas and priority questions remain as
+marked. Device energy, host simulator benefit, free acquisition and trained
+network utility are still unproved. The controller remains a supporting B/C
+example, not the whole dissertation or a dominant-energy optimization.
+
+\section{One native filter and its observation}
+Let $p\ge h\ge2$ be integers. Use a binary format of significand precision
+$p$, nearest-even rounding $\operatorname{RN}_p$, and gradual underflow.
+Assume $1$ is finite and $2^{-(p+1)}$ is normal. State $s$ lies in its native
+alphabet in $[0,1]$. Define the SPECIFIC unfused update
+\[
+ F_p(s,y)=\operatorname{RN}_p\left(
+          \operatorname{RN}_p(s/2)+\operatorname{RN}_p(y/2)\right).
+                                                               \tag{1}
+\]
+The two thresholds are $l=2^{-h}$ and $u=1/2$. For retained mode $q$ the
+updated mode is zero at $s'\le l$, one at $s'\ge u$, and otherwise the old
+mode. Here $s'=F_p(s,y)$. An ADMISSIBLE post-guard initial state satisfies
+\[
+ q=0\Longrightarrow s<u,\qquad q=1\Longrightarrow s>l.       \tag{2}
+\]
+Thus states inside the deadband may carry either mode. Initially unprocessed
+or inconsistent states are outside (2). The query observes the CURRENT mode
+and every future mode after an arbitrary finite permitted input word.
+It does not observe the numerical filter value or exception flags.
+
+First the exact input alphabet is $Y=\{0,1\}$. A binary outlier/activity
+flag is one possible application, conditional on actually acquiring that flag;
+an arbitrary activation maximum is not binary. Later alphabet changes will
+be tested explicitly. No rounding of a continuous statistic to a flag is free.
+
+\section{An exact native counter and a parametric minimum-state law}
+Define the integer magnitude class
+\[
+ c(s)=\min\{j\in\{0,\ldots,p\}:s\le2^{j-p}\}.               \tag{3}
+\]
+In particular all $s\le2^{-p}$, including zero, have class zero. This uses
+native exponent/significand information; no real logarithm is required.
+Every other class is a half-open dyadic interval.
+
+\begin{proposition}[Exact restricted native observer; analytical]
+On admissible states (2) and input alphabet $\{0,1\}$, retaining $(c,q)$
+suffices for the current and ALL future mode observations. Its update is
+\[
+ \begin{array}{c|c|c}
+ y&c'&q'\\\hline
+ 0&\max(0,c-1)&0\text{ if }c'\le p-h;\ q\text{ otherwise}\\
+ 1&p-1\text{ if }c=0;\ p\text{ otherwise}&1.
+ \end{array}                                                \tag{4}
+\]
+There are exactly $p+h$ nonempty admissible abstract states, and no exact
+observer for this current/future query contract has fewer states. From the
+known initial state $(s,q)=(0,0)$ only $p+1$ abstract states are reachable;
+that reachable observer is also minimum.
+\end{proposition}
+\begin{proof}
+Above $2^{-p}$, halving remains exact in the normal range relevant to (3),
+so input zero decrements the class. Below that boundary rounding/underflow
+cannot increase a nonnegative value beyond the boundary; class zero stays
+zero. The midpoint between $1/2$ and its next larger native number is
+$1/2+2^{-(p+1)}$. Therefore
+\[
+ F_p(s,1)=1/2\quad\Longleftrightarrow\quad s\le2^{-p}.        \tag{5}
+\]
+At equality nearest-even selects $1/2$. Above equality halving is exact and
+the sum is above that midpoint. All other results lie in $(1/2,1]$, giving
+the two classes in the second row of (4).
+
+At input zero, $s'\le l$ is exactly $c'\le p-h$. If a zero input gives
+$s'\ge u$, then the preceding state was $s=1$ and admissibility already
+forces $q=1$. Thus retaining the old mode in that remaining row is correct.
+At input one the upper threshold is always met. Induction proves (4).
+
+Mode zero permits classes $0,\ldots,p-1$; mode one permits classes
+$p-h+1,\ldots,p$. All have native representatives, so there are $p+h$.
+States with different current modes are distinguished immediately. For
+classes $a<b$ with the same mode, use the common future word
+\[
+                         0^a\,1\,0^{h-1}.                 \tag{6}
+\]
+The classes before the one are zero and positive. That one creates classes
+$p-1$ and $p$; after $h-1$ zeros their modes are respectively zero and one.
+Consequently every distinct pair is observable. This is the classical
+distinguishing-suffix argument, not a new minimization principle.
+
+Starting at zero, $q=1$ iff $c>p-h$ is invariant under (4). Class zero is
+initial; class $p-1$ follows input one; class $p$ follows two ones; zeros
+reach every remaining class. Thus all $p+1$ reachable classes occur and (6)
+also proves their minimality.
+\end{proof}
+
+For binary32 $p=24,h=3$, this gives25 reachable or27 arbitrary admissible
+initial states, both fitting five LOGICAL bits. For BF16 $p=8,h=3$ it gives
+9 or11 states, fitting four bits. The general laws remain analytical; seven finite
+contracts agree with them. The later interval gate described above also
+supplies the complete BINARY FP32 upper/minimum certificate; expanded FP32
+remains inconclusive.
+A byte counter/mode layout, a packed state code and a transition table have
+different storage/access costs. The information bound does not supply free
+encoding, cheap initialization of unknown reference state or a faster kernel.
+
+\section{The same real-valued filter has a different exact observer}
+Replace (1) by exact $F(s,y)=(s+y)/2$ on $[0,1]$, preserving the SAME
+binary inputs, thresholds and admissibility. Its minimum observer has $h+2$
+states, for known zero start AND the entire admissible initial set.
+
+Two low states suffice: $Z$ means $s=0,q=0$; $L$ means $s>0,q=0$.
+For high mode define $H_j$, $1\le j\le h$, where $j$ is the least number
+of following zeros required to reach $s\le2^{-h}$. This is equivalent to
+$2^{j-1-h}<s\le2^{j-h}$. All such states are nonempty.
+On zero, $Z,L$ stay fixed, $H_1\to L$ and $H_j\to H_{j-1}$ for $j>1$.
+On one, $Z\to H_{h-1}$, whereas EVERY other state goes to $H_h$.
+The latter follows because positive exact state never becomes zero under
+finitely many halvings, and $(1+s)/2>1/2$ when $s>0$.
+
+These transitions prove sufficiency. Different $H_j$ are distinguished by
+zeros until one becomes low. $Z$ versus $L$ are distinguished by
+$1\,0^{h-1}$. High versus low is already visible. All states are reachable
+from zero: one reaches $H_{h-1}$, two ones reach $H_h$, zeros reach the
+remaining high states and then $L$. Hence $h+2$ is minimum.
+
+With $h=3$, the real observer has5 states independently of $p$, versus
+$p+1$ native reachable states. Native absorption in (5) makes a positive
+old history become observationally zero after a precision-dependent wait.
+Exact real arithmetic remembers positivity forever. Neither a real
+contraction coefficient nor a current numerical-error radius describes
+this difference in exact future decision-state complexity.
+
+\section{One additional ordinary source value breaks that counter}
+This is an analytical negative control for (4), not a universal lower bound for
+the larger alphabet. Set $h=3,p\ge3$ and $d=2^{-(p+1)}$, the native spacing
+at $1/4$. The admissible high states
+\[
+                     a=1/4+d,\qquad b=1/4+2d
+\]
+have the SAME class $p-1$ and mode one. They are reachable from zero on
+binary prefixes of the SAME length $p+1$:
+\[
+              1\,0^{p-2}\,1\,0,\qquad
+              0\,1\,0^{p-3}\,1\,0.                        \tag{7}
+\]
+The small states before the penultimate one are $2^{1-p}$ and $2^{2-p}$,
+so the resulting peaks are $1/2+2^{-p}$ and $1/2+2^{1-p}$, exactly.
+The last halving gives the displayed $a,b$.
+
+Now allow one source $1/4$, itself exactly BF16-representable. Then
+\[
+ F_p(a,1/4)=1/4,\qquad F_p(b,1/4)=1/4+d.                   \tag{8}
+\]
+The first is a nearest-even tie; the second exact. One further zero gives
+$1/8$ versus $1/8+d/2$, so the modes become zero versus one. Thus (4)
+cannot be used for alphabet $\{0,1,1/4\}$. There is no cancellation,
+overflow, large constant or unsupported integer multiplier in this witness.
+It does not prove that the expanded alphabet needs a full native word.
+
+\section{Possible output words versus preserving a particular input}\label{basis1}
+For $h=3,p\ge3$, permit all BF16 sources in $[0,1]$ in a binary32 filter
+(or a compatible native format containing the following constants).
+From zero, its set of mode words is EXACTLY those with no completed high
+run of length one. A terminal unfinished high run of length one is permitted.
+Necessity follows because after an upward transition $s\ge1/2$, the next
+state is at least $1/4>1/8$. For sufficiency use just the source values
+$\{0,1/8,1/4,7/8,1\}$ and the following canonical realizations:
+\[
+ \begin{array}{c|c|c|c}
+ \text{current canonical state}&\text{next requested mode}&y&\text{next state}\\\hline
+ (0,0)&0&0&(0,0)\\
+ (0,0)&1&1&(1/2,1)\\
+ (1/8,0)&0&1/8&(1/8,0)\\
+ (1/8,0)&1&7/8&(1/2,1)\\
+ (1/2,1)&1&0&(1/4,1)\\
+ (1/4,1)&1&1/4&(1/4,1)\\
+ (1/4,1)&0&0&(1/8,0).
+ \end{array}                                                \tag{9}
+\]
+Every operation is exact. This is a causal source generator with four
+canonical states for every permitted word. The mode-word graph has three
+live states (low, newly high, ready high); a complete recognizer also has
+a rejecting sink. It is not an exact observer on the ORIGINAL input word:
+the generator CHOOSES a different source. Distinguishability of real states
+on the same given future source remains relevant, as (8) demonstrates.
+
+The input range alone does not determine that output language. With binary
+sources and $p\ge4$, word $110110$ cannot occur from zero. Its first low
+forces source prefix $100$, giving state $1/8$. The next high forces source
+one, giving $9/16$. Two following zeros minimize state but give $9/64>1/8$,
+so the last mode cannot be zero. Yet the rich alphabet realizes the word
+with $100\,(7/8)00$. A minimum-high-dwell graph admits both cases and is
+therefore only an outer language for the binary source. The exception at
+small precision is why the $p\ge4$ premise is explicit.
+
+\section{Cost consequences and practical limits}
+An exact same-input mode observer preserves every declared finite additive
+score $\sum_t g_t(q_t)$ with known time-dependent weights, including native
+BF16/FP8 row-issue counts. When the shape makes both issue counts equal,
+that particular score may need no mode information. A fixed comparison
+can also permit more merging than this ALL-future-mode contract.
+
+The exact output-language characterization instead supplies extrema over
+freely chosen source words. It cannot replace a fixed network's legitimate
+activation trajectory or couple two policies' different sources. An observer
+does not acquire an unseen reference flag for free. Direct native EMA/mode,
+ordinary fixed-point counters and simpler debounce policies are strong paid
+controls; a different debounce policy must not be called an exact replacement.
+The controller may be a small fraction of total device energy. This piece
+is supporting mathematics for B/C, not a controller-only PhD or energy win.
+
+The general right-congruence framework is PRIOR. Potential domain knowledge
+is the precision/alphabet dependence, the constructive exact counter, the
+minimum-state proof and the distinction between source-preserving prediction
+and existential source realization. Priority for these restricted results is
+unestablished. Two separate bounded native gates now supply the finite scope
+stated at the beginning. They do not establish that the general apparatus is
+new or that a compressed controller has useful whole-system energy benefit.
+
+\section{AFTER-GATE analytical: interval certificates beyond the binary alphabet}
+This section was derived AFTER run49269744844. Its construction was later
+implemented and checked in the separate interval gate described above:
+three expanded finite formats and binary FP32 completed; expanded FP32
+remains inconclusive. The general theorems remain analytical. It specializes
+existing partition/refinement reasoning\cite{ranzato}, not a new general
+symbolic-automata minimization algorithm. It asks for a certificate that can
+cover a large native domain without enumerating every native scalar word.
+
+Let $\mathcal S$ be a finite ordered native scalar alphabet in $[0,1]$.
+Let $Y$ be a disclosed finite alphabet, with EVERY word in $Y^*$ admitted.
+For each $y\in Y$, a deterministic, mode-INDEPENDENT map
+$F_y:\mathcal S\to\mathcal S$ is nondecreasing. These hypotheses hold
+for the declared nonnegative half-weight graph under its arithmetic/range
+contract, but not automatically for mode-dependent numerical feedback.
+With native thresholds $l<u$, retain the proper mode domains
+$D_0=\{s:s<u\}$ and $D_1=\{s:s>l\}$. Write
+\[
+ E_y(q,s)=(H(q,F_y(s)),F_y(s)).                              \tag{10}
+\]
+The unknown initial set is the complete union of these two domains. Current
+mode and every future mode on the SAME input word form the output contract.
+
+\begin{proposition}[Convex mode-lane equivalence; analytical]
+The exact future-observation equivalence classes are native intervals within
+each fixed mode domain $D_q$. Different modes cannot merge.
+\end{proposition}
+\begin{proof}
+For $s_1\le s_2\le s_3$ and the same initial $q$, apply any common future
+word. The scalar states remain ordered because every $F_y$ is nondecreasing
+and does not depend on mode. Mode updates remain ordered as well: hysteresis
+is nondecreasing in both old mode and observed scalar. If the two outer
+initial states are observationally equivalent, their output bits agree at
+every step of every word. The intermediate bit lies between them and must
+agree. This proves convexity. Current readout distinguishes different modes.
+\end{proof}
+
+A proposed exact observer can therefore supply a partition into $K$ disjoint
+native-word intervals covering both $D_q$, with each cell retaining its mode.
+For EVERY cell and $y$, check that the transitions of its two endpoints land
+in the SAME claimed target cell. Scalar and mode monotonicity imply that
+every interior source also lands there. This is a finite stable-partition
+certificate for the whole native domain, not a sampled-interior argument.
+It requires the declared monotonicity theorem and native range contract.
+
+For minimality, also supply a concrete common-input distinguishing word for
+the two neighboring native values at each within-mode cell boundary. Stability
+proves that each cell is contained in an observation class. If any two cells
+could merge, convexity would merge a neighboring boundary, contradicted by
+its word. Different modes already have different readouts. Thus these checks
+certify exact minimality. With $W$ the total length of supplied words, the
+checks use $2|Y|K+2W$ native scalar-transition evaluations, plus coverage,
+lookup and storage work. This is not a bit-complexity or target-energy bound.
+Initial reference-state acquisition and source-alphabet certification remain
+separate paid obligations.
+
+A classical worklist gives a non-enumerative construction. Start with one
+cell per mode. Order states lexicographically by mode and then scalar word.
+For fixed starting mode, (10) is nondecreasing in this order. A target-cell
+boundary therefore has at most one nontrivial preimage cut in each source
+mode domain for each $y$. Find its first native word by binary search. Insert
+new cuts and process their preimages until no new cut appears. The initial
+boundary is the current-mode distinction; each added cut separates source
+neighbors whose destinations were already observationally distinct. It is
+therefore necessary, rather than an arbitrary numeric grid refinement.
+When all cuts have been processed, endpoint stability holds and the resulting
+partition is the minimum exact observer.
+
+Each final boundary need be processed once per source mode and input, because
+its pullback predicate depends on the fixed transition, not on later cells.
+If $n=|\mathcal S|$, this uses $O(|Y|K\log n)$ native-transition queries
+and $O(K)$ boundary state, in addition to ordered-set, certificate and word
+extraction costs. This is output-sensitive only: $K$ can still be as large
+as the native domain. No generic small-observer guarantee is asserted.
+Restricting the resulting exact deterministic quotient to cells reachable
+from a known initial state gives its exact accessible observer without a
+native-state breadth-first search. Distinguishing words remain valid there.
+
+The implemented verifier checks full-FP32 endpoint and boundary-word
+certificates without scalar enumeration. Only the BINARY FP32 certificate
+completed; its expanded-alphabet construction stopped at the fixed cell cap.
+The latter has no certified full-domain upper or minimum. The initial binary
+gate and this later interval gate have different scopes, as stated above.
+Unknown or source-dependent future alphabets, mode-dependent $F_y$, partial
+initial relations and actual post-quantization neural trajectories need their
+own construction. A timed or symbolic verifier given the SAME relations is
+a strong comparator; renaming its worklist is not a new scientific apparatus.
+
+One further analytical consequence of the earlier laws is nonuniform arithmetic
+ordering: zero-start native $p+1$ can be smaller than real $h+2$ at $p=h$,
+equal at $p=h+1$, and larger beyond that. The custom p3/h3 finite check has
+four native classes; the real five-class statement remains analytical.
+More numerical precision does not automatically mean a simpler exact
+decision-state model. This concerns this specified contract, not general
+filter accuracy, controller quality or the value of high precision.
+
+\subsection{After-gate analytical: a legitimate closed-loop replacement condition}
+Exact observation on EVERY binary input word is stronger than an open-loop
+trace test. It can justify replacement inside a feedback-driven computation,
+under a strict interface. This is ordinary state-refinement substitution, not
+a new compositionality theorem or an executed neural-network experiment.
+
+Let $z_t$ contain every OTHER machine state: tensors, memory, ISA/control
+state and the relevant random/timing state. External input $x_t$ is common.
+At a logical tick let the unchanged computation be
+\[
+       (v_t,y_t)=P(z_t,q_t,x_t),\qquad y_t\in\{0,1\},
+       \qquad z_{t+1}=R(v_t,q_{t+1},x_t).                    \tag{11}
+\]
+The middle operation is the controller update from $(s_t,q_t)$ to
+$(s_{t+1},q_{t+1})$, or its integer replacement from $(c_t,r_t)$ using (4).
+$P$ and $R$ observe the mode ONLY, not the numerical smoother value or
+its exception flags. Sampling/dispatch cadence is the same logical contract;
+its physical implementation and throughput still need justification.
+
+Start with equal $z_0$, $r_0=q_0$ and $c_0=c(s_0)$ on a proper initial
+controller state. Inductively equal machine states and modes give the SAME
+$(v_t,y_t)$ through $P$. The exact observer theorem then gives equal new
+modes and the renewed class relation. Applying $R$ preserves equal machine
+state. Thus all tensor results and matrix-mode actions of this unchanged
+context agree, even though its binary flags depend on earlier precision
+decisions and neural outputs. No later activation is artificially cloned:
+their equality follows from the invariant.
+
+This does not make an unavailable reference flag free. If a simulator also
+changes GEMM arithmetic, $P$ may produce different tensors or flags and the
+equality premise is lost; another valid relation is required. Likewise a
+continuous range statistic, exposed smoother value, extra controller-derived
+scale, changed sampling time or different RNG consumption invalidates the
+stated interface. A binary event detector itself must still be paid for.
+
+The lemma establishes conditional numerical/architectural-action equivalence,
+not equal total energy or timing: controller arithmetic/state costs differ,
+and matching cadence may constrain a real implementation. This permits an
+exact controller replacement as a component of a richer closed-loop AI
+system without pretending that independent-request experiments alone cover
+arbitrary precision-dependent feedback. The successful finite gate did not
+execute $P,R$ or check these broader context premises.
+
+\subsection{After-gate analytical: a family lower bound from one extra input}
+The earlier two-state collision can be strengthened analytically. The general
+law is analytical and outside the initial binary-source gate. The later interval
+gate checked its explicit acquisition/extinction paths atp3,p4,p8 ONLY;
+its FP32 expanded construction stopped before that stage. Let
+$p\ge h\ge3$, $d=2^{-(p+1)}$ and
+\[
+       s_m=1/4+md,\qquad 0\le m\le2^{p-1},\qquad q=1.
+\]
+For source $y=1/4$, every exact pre-rounding result stays in the uniform
+native binade at $1/4$. Its base significand is even. Therefore
+\[
+             F_p(s_m,1/4)=s_{f(m)},\qquad
+             f(m)=\operatorname{RN}_{\rm even}(m/2).        \tag{12}
+\]
+No input statistics or values leave $[0,1]$, and no cancellation is used.
+
+Use the unbounded INTEGER recurrence only to compute a threshold; actual
+native states remain restricted to the displayed finite range. Let $B_k$
+be the largest nonnegative integer for which $f^k(m)=0$. Then
+\[
+ B_0=0,\qquad B_{k+1}=2B_k+\mathbf1\{B_k\text{ is even}\},
+ \qquad B_k=\left\lfloor2^{k+1}/3\right\rfloor.            \tag{13}
+\]
+For the recurrence, the midpoint between integer outputs $B$ and $B+1$
+belongs to the lower output iff $B$ is even. The closed form follows by
+induction: even-indexed $B_k$ are even and odd-indexed ones are odd.
+Restricting to native sources simply clips the threshold at $2^{p-1}$.
+
+After $k$ sources $1/4$, append $h-2$ sources zero. The final mode is zero
+EXACTLY when $m\le B_k$: the final scalar is $2^{-h}+f^k(m)d2^{-(h-2)}$.
+It meets the inclusive lower threshold iff the residual integer vanishes.
+All preceding zero steps remain above that threshold. Actual halvings of
+these normal native states are exact under the stated range premises.
+
+For $k=1,\ldots,p$, choose $m_k=B_{k-1}+1$. These lie in
+$1,\ldots,2^{p-1}$ because $B_{p-1}<2^{p-1}\le B_p$.
+Their extinction times are exactly $1,\ldots,p$. The corresponding $p$
+states are distinguishable by words $(1/4)^k0^{h-2}$, although ALL belong
+to the SAME old binary class $(c,q)=(p-1,1)$.
+
+They are also binary-reachable from zero. Write
+$s_m=(2^{p-1}+m)/2^{p+1}$ as a binary fractional word of length $p+1$
+and feed its bits in REVERSE order. Before the final input there are at
+most $p$ significant bits. For $s_m<1/2$ that final input is zero, so it
+adds no significant bit; the endpoint $1/2$ is exact as well. Hence every
+prefix operation is native-exact and reaches the desired scalar. The binary
+reachable invariant already proved above gives its high mode.
+
+Any observer for the expanded alphabet $\{0,1,1/4\}$ must refine the old
+binary observation equivalence. Splitting just this one old class proves
+the following lower bounds on exact current/all-future mode states:
+\[
+ K_{\rm proper}\ge(p+h)-1+p=2p+h-1,\qquad
+ K_{\rm zero}\ge(p+1)-1+p=2p.                              \tag{14}
+\]
+For FP32 and $h=3$, these give at least50proper-initial or48zero-start
+states, requiring at least SIX logical bits, compared with the old exact
+five-bit binary-source observer. Six bits are NOT proved sufficient.
+The later interval gate gives expanded minima and explicit path checks only
+for the three smaller formats stated above. No expanded FP32 minimum or
+sufficient six-bit implementation is claimed. The general law and priority
+remain analytical research obligations, rather than consequences of three
+finite checks or a known symbolic-model framework.
+
+\subsection{Later analytical audit: the real comparison has exactly six states}
+This is a NEW analytical comparison for $h=3$ and the SAME expanded alphabet
+$Y=\{0,1/4,1\}$, not an executed extension of the binary gate. Use exact
+real arithmetic, $F(s,y)=(s+y)/2$, thresholds $1/8,1/2$, and the same proper
+initial domains and current/all-future mode observation. Define six cells:
+\[
+\begin{array}{c|c|c}
+\text{cell}&q&\text{scalar interval}\\\hline
+Z&0&\{0\}\\
+L&0&(0,1/2)\\
+A&1&(1/8,1/4]\\
+B&1&(1/4,1/2]\\
+C&1&(1/2,3/4]\\
+D&1&(3/4,1]
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+\text{cell}&y=0&y=1/4&y=1\\\hline
+Z&Z&L&B\\
+L&L&L&C\\
+A&L&A&C\\
+B&A&B&C\\
+C&B&B&D\\
+D&B&C&D
+\end{array}                                                     \tag{15}
+\]
+Every entry follows by applying the affine map to the entire interval, then
+the inclusive guards. Thus this table is a whole-continuum upper certificate,
+including interval endpoints, rather than a list of representatives.
+
+For minimality, current readout separates low and high cells. Word $100$
+separates $Z,L$. Input zero separates $A$ from every other high cell.
+Word $00$ separates $B$ from $C,D$. Word $(1/4)00$ separates $C,D$.
+Here word symbols are applied left to right and the differing mode is observed
+at the final position. All cells are accessible from $(0,0)$: $Z$ is initial,
+$1/4$ reaches $L$, $1$ reaches $B$, $10$ reaches $A$, $11$ reaches $C$,
+and $111$ reaches $D$. Both real minima are therefore exactly SIX.
+
+Together with (14), the native zero-start minimum is at least $2p$, while
+the real minimum stays six for this fixed input alphabet and fixed thresholds.
+This is an unbounded family-level gap in STATE COUNT as $p$ grows, not an
+unbounded energy ratio. The logical-bit lower bound grows only as
+$\lceil\log_2(2p)\rceil$. No expanded native upper or sufficient six-bit
+FP32 implementation has been established. Real-to-native substitution can
+change the required decision memory, even for this nonnegative contraction.
+
+\paragraph{Why the finite real upper is not mysterious.}
+More generally suppose every input and both thresholds are multiples of
+$\Delta=2^{-b}$ for a fixed integer $b\ge1$, with inputs in $[0,1]$.
+Split $[0,1]$ into the $J+1$ grid singletons and $J$ intervening open
+intervals, where $J=2^b$, retaining mode and proper-domain restrictions.
+A grid boundary $k\Delta$ has affine preimage $2k\Delta-y$, again on
+the grid if it lies in $[0,1]$. Consequently an open source cell cannot
+straddle a target grid boundary; singleton sources have a single image.
+Guards also have grid boundaries. This supplies a stable real partition
+with at most $2(2J+1)$ cells before removing empty or equivalent cells.
+It is a finite UPPER bound, not a minimum formula or a native rounding proof.
+The sharper six-cell table above is specific to the stated alphabet/guards.
+These are elementary preimage/refinement specializations of known apparatus
+\cite{ranzato,symbolic}; conservative finite-memory languages in smooth
+systems\cite{nonlinear} have a different contract from this exact table.
+
+\subsection{Later analytical audit: weaker monotonicity suffices}
+Mode independence in the previous sufficient theorem is stronger than needed
+for lane convexity, endpoint certification and the worklist construction.
+For each fixed source mode $q$, it suffices that $E_y(q,s)$ be nondecreasing
+in the lexicographic target order $(q',s')$. For example, each mode may use
+its own nondecreasing $F_{q,y}$ followed by the same hysteresis rule. This
+does NOT require global lexicographic monotonicity across the two source lanes.
+
+To prove convexity under the weaker premise, fix two equivalent outer states
+and an intermediate scalar in their common initial mode. Their outer modes
+agree after EVERY prefix. Inductively the three states therefore remain in
+one common mode lane; lane monotonicity orders their next states. The middle
+mode must agree with the outer modes, and its scalar remains between theirs.
+Apply this induction separately to every common input word. Unlike a global
+trajectory-order argument, it never assumes ordered trajectories after the
+outer modes have diverged. The earlier theorem remains a correct sufficient
+statement; this paragraph extends, rather than retrospectively executes it.
+
+Pullbacks of each target boundary are still monotone predicates within a
+fixed source lane. The output-sensitive worklist bound is unchanged. For
+explicit distinguishing words, do NOT blindly reuse the word of an arbitrary
+straddled target boundary: lexicographic order across different target modes
+is not scalar order. A safe certificate independently minimizes the stable
+finite quotient and extracts an actual word for each adjacent source pair
+from its refinement history. Directly replay every supplied word. Stability
+alone certifies equivalence, not minimality of an over-refined partition.
+
+\paragraph{Input legality must remain an explicit premise.}
+If future languages depend on state, comparing outputs only on their
+intersection need not define an equivalence relation. For a finite example,
+take scalar alphabet $\{0,1/4,1/2,1\}$, initial states $0,1/4,1/2$
+with current mode zero, thresholds $0,1$, and an input $a$ whose monotone
+scalar map is $s\mapsto\min(1,2s)$.
+The two outer states admit only words in $\{a\}^*$; the middle admits
+only $\{b\}^*$, with $b$ the identity. Outer and middle states agree on
+their only common word, the empty word. Yet the outer pair is separated by
+$a$, whose resulting modes are zero and one. Pairwise intersection agreement
+is therefore not transitive. This is a separate counterexample, not the EMA.
+
+If legality is instead observable via rejection, even convexity can fail:
+use identity maps and constant zero modes, permit only $a$ at the two outer
+scalars and only $b$ at the middle. Outer states are equivalent, but the
+middle is not. Both examples explain the need for a common fixed language
+or a correctly modeled language state. They do not invalidate full-$Y^*$
+certificates or the earlier legitimate closed-loop substitution invariant.
+
+\subsection{Later analytical audit: horizon and resource-observation boundaries}
+The unbounded native/real state-count contrast quantifies EVERY future word.
+It must not be presented as a lower bound for every short experiment.
+In (14), the $p$ within-class witnesses have lengths at most $p+h-2$;
+the other binary-class distinguishing words also need to fit the horizon
+before their counts can be added. In particular the $p$-class split alone
+is verified by a horizon of $p+h-2$; a shorter horizon can merge its classes.
+
+For the ORIGINAL mode-independent monotone scalar maps, each fixed input
+prefix produces a nondecreasing observed bit as a function of its initial
+scalar in a fixed mode lane. It adds at most one cut. With $m=|Y|$ and
+maximum future length $T$, the exact finite-horizon partition has at most
+\[
+             2\left(1+\sum_{j=1}^{T}m^j\right)             \tag{16}
+\]
+cells across the two lanes, independent of $p$. This loose upper bound
+counts all prefixes; their cuts may coincide. It does not claim that a
+single stationary machine with no remaining-horizon state realizes every
+time-dependent minimum. The weaker lane-only condition above does not by
+itself justify this one-cut-per-output-prefix proof.
+
+Finally, all-future mode preservation is a strong contract. Suppose a known
+event schedule has resource increments $a_t+b_tq_t$, with disclosed
+$b_t\ne0$, and EVERY prefix score
+$W_t=\sum_{i=0}^t(a_i+b_iq_i)$ is observed, including the current event.
+Set $W_{-1}=0$. Then
+\[
+             q_t=(W_t-W_{t-1}-a_t)/b_t.                   \tag{17}
+\]
+Thus exact prefix-score preservation is equivalent to exact mode-word
+preservation for this schedule. This is an elementary observation theorem,
+not an energy model. A single terminal score, ranking sign, zero-stake event
+or coupled difference of two trajectories does NOT meet this premise;
+cancellation can make their observation contracts strictly weaker.
+The mode-state lower bound cannot be silently transferred to those claims.
+The scheduler/source acquisition, target-device score and host simulator
+cost remain separate paid quantities. These boundary results support the
+broader B/C investigation; they do not make a tiny controller the PhD topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Later separate interval gate,14December2026} (p.~\pageref{basis0}) and
+\emph{Possible output words versus preserving a particular input} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-binary-filter-observer.md}{2026-12-14 binary filter observer} (run 49269744844).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-filter-interval-observer.md}{2026-12-14 filter interval observer} (run 49277327412).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{rabin} M. O. Rabin, D. Scott. Finite Automata and Their Decision
+Problems. IBM JRD3(2),114--125,1959. DOI10.1147/rd.32.0114.
+\url{https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf}.
+Focused ChapterI Section1/Definition1, Section2 Definition4/Theorems1--2
+and Corollary2.1, including local proof discussion; later decision problems,
+two-way/multi-tape results not audited or reproduced. Original Nerode1958
+primary was inaccessible; no claim to have read it.
+\bibitem{interfaces} J. Calbert, A. Girard, R. M. Jungers.
+Characterizing Simulation Relations through Control Architectures in
+Abstraction-Based Control. arXiv2410.06083v2,2026.
+\url{https://arxiv.org/html/2410.06083v2}.
+Existing focused Sections3.1--3.3/4.1; full proofs not audited/reproduced.
+\bibitem{ranzato} F. Ranzato, F. Tapparo. Strong Preservation as
+Completeness in Abstract Interpretation. ESOP2004.
+\url{https://www.math.unipd.it/~ranzato/papers/esop04.pdf}.
+Existing focused Introduction, Sections2,3,5; full proofs and applications
+not independently audited. The worklist above
+is a domain specialization, not a claim to have invented refinement theory.
+\bibitem{symbolic} O. Saarikivi, M. Veanes. Minimization of Symbolic
+Transducers. CAV2017. DOI10.1007/978-3-319-63390-9\_10.
+\url{https://www.microsoft.com/en-us/research/wp-content/uploads/2017/05/cav17paper.pdf}.
+Focused Introduction, Sections4--6, Theorems2--5/local proof discussion and
+Section7 opening. Generic symbolic reduction and register invariants are
+PRIOR; full earlier normalization, experiments and implementation not audited.
+\bibitem{nonlinear} G. Rei\ss ig. Computing abstractions of nonlinear
+systems. IEEE TAC56(11),2583--2598,2011. DOI10.1109/TAC.2011.2118950.
+\url{https://arxiv.org/pdf/0910.2187v3}.
+Focused Introduction, SectionII, SectionIII H1/H2, PropositionIII.5,
+TheoremIII.7/Figure3 and supporting local discussion. Smooth invertibility
+does not automatically hold for rounding. Full convexity proofs, numerical
+example and implementation not independently audited or reproduced.
+\end{thebibliography}
+\end{document}

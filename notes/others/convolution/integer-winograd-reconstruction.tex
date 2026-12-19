@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{needspace}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Exact INT8-Digit Winograd Reconstruction with INT32 Intermediates}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.}
+This elementary range derivation specifies one integer operation graph.
+It does not establish a new filtering identity, hardware energy savings,
+floating-point bit identity, or neural-network accuracy.
+
+\section{One reduction group and its integer contract}\label{basis0}
+Consider one output channel and one group of $K$ live input channels,
+where $1\leq K\leq256$. For channel $c\in\{1,\ldots,K\}$, let
+$d_c\in\mathbb Z^{4\times4}$ be an input tile and
+$g_c\in\mathbb Z^{3\times3}$ its kernel. All entries satisfy
+$|(d_c)_{ij}|,|(g_c)_{ij}|\leq Q$, where $Q=127$.
+They are already quantized integer codes. A source scale shared over the tile
+and a weight scale shared over its nine taps are applied after this integer
+group; their selection and cross-group floating accumulation are outside the
+claim. Padding outside the $K$ live channels remains zero and is not recentered.
+
+The desired $2\times2$ valid convolution has entries
+\begin{equation}
+ y_{ij}=\sum_{c=1}^{K}\sum_{u=0}^{2}\sum_{v=0}^{2}
+ (d_c)_{i+u,j+v}(g_c)_{uv},\qquad i,j\in\{0,1\}.
+\end{equation}
+Use the standard $F(2,3)$ transform~\cite{lavin}, scaled to integer weights:
+\[
+ B=\begin{bmatrix}1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1\end{bmatrix},
+ \quad H=\begin{bmatrix}2&0&0\\1&1&1\\1&-1&1\\0&0&2\end{bmatrix},
+ \quad A=\begin{bmatrix}1&1&1&0\\0&1&-1&-1\end{bmatrix}.
+\]
+Here $H=2G$, where $G$ is the usual rational weight transform. Let
+$\alpha=(2,1,1,2)$. For coordinates $p,q\in\{0,1,2,3\}$ choose either
+$\beta_{pq}=1$ (uniform integer basis) or
+$\beta_{pq}=\alpha_p\alpha_q$ (endpoint-factored basis). Define
+\begin{equation}
+ x_{pq,c}=(Bd_cB^{\mathsf T})_{pq},\qquad
+ w_{pq,c}=(Hg_cH^{\mathsf T})_{pq}/\beta_{pq}.
+\end{equation}
+The division is exact: each endpoint row of $H$ has a common factor two.
+Define the product matrix $P$ and output matrix $Y$ by
+\begin{equation}\label{eq:inverse}
+ P_{pq}=\beta_{pq}\sum_c x_{pq,c}w_{pq,c},\qquad
+ Y=APA^{\mathsf T}/4=(y_{ij})_{i,j=0}^{1}.
+\end{equation}
+The factor four follows from using $H=2G$ on both axes.
+
+\Needspace{10\baselineskip}
+\section{Affine recoding and exact digits}
+Fix a coordinate $(p,q)$ and suppress these subscripts. Each row of $B$ has
+absolute sum two, while each row of $H$ has absolute sum at most three.
+Consequently $|x_c|\leq4Q=508$ and $|w_c|\leq9Q=1143$.
+For a finite integer vector $v$, optionally choose the midpoint
+$o=\lfloor(\min_c v_c+\max_c v_c)/2\rfloor$ when some entry lies outside
+$[-127,127]$; otherwise use $o=0$. Using no offset is also allowed.
+If $|v_c|\leq R$ for integer $R\geq127$, then
+$|o|\leq R$ and $|v_c-o|\leq R$. This follows from
+$\max_c|v_c-o|=\lceil(\max_c v_c-\min_c v_c)/2\rceil$ in the shifted case.
+
+Let $a,b$ be the selected input and weight offsets, and set
+$\widetilde x_c=x_c-a$, $\widetilde w_c=w_c-b$.
+The established affine-correction identity~\cite{lin} gives
+\begin{equation}\label{eq:affine}
+ \sum_c x_cw_c=
+ \sum_c\widetilde x_c\widetilde w_c
+ +a\sum_c w_c+b\sum_c\widetilde x_c.
+\end{equation}
+The first sum of weights is prepared; the source sum is a reduction. The last
+two terms are scalar products of scalars, reused over output columns where
+applicable; no extra matrix product is needed to evaluate these corrections.
+
+For an integer $v$, define digits $\ell(v),h(v)$ by
+\begin{equation}
+ (\ell(v),h(v))=
+ \begin{cases}
+ (v,0),&|v|\leq127,\\
+ (v-128t,t),\quad t=\lfloor(v+64)/128\rfloor,&|v|>127.
+ \end{cases}
+\end{equation}
+Thus $v=\ell(v)+128h(v)$ exactly. In the shifted branch
+$\ell(v)\in[-64,63]$. In particular $|\ell(v)|\leq127$ always,
+$|h(\widetilde x_c)|\leq4$ and $|h(\widetilde w_c)|\leq9$.
+Write these digits as $\ell^x_c,h^x_c,\ell^w_c,h^w_c$. Compute
+\begin{align}\label{eq:digits}
+ S={}&\sum_c\ell^x_c\ell^w_c
+ +128\sum_c\ell^x_ch^w_c
+ +128\sum_ch^x_c\ell^w_c
+ +16384\sum_ch^x_ch^w_c.
+\end{align}
+Each nonzero digit pair is a separate INT8 dot product and must be charged.
+An identically zero operand digit can be omitted exactly.
+
+\section{Stagewise INT32 sufficiency}\label{basis1}
+\begin{proposition}
+For the preceding domain, the following schedule admits signed INT32
+intermediates: evaluate the four dots in~\eqref{eq:digits}; combine their
+weighted values; add both corrections in~\eqref{eq:affine}; multiply by
+$\beta_{pq}$; only then apply the two-axis inverse in~\eqref{eq:inverse}.
+\end{proposition}
+\begin{proof}
+An absolute-sum bound for all four weighted digit products is
+\begin{align}
+ D&=K\bigl(127^2+128(127\cdot9+4\cdot127)+16384\cdot4\cdot9\bigr)
+ \leq209\,223\,936.
+\end{align}
+Every partial sum of those four terms is bounded by the same $D$.
+Each correction in~\eqref{eq:affine} has magnitude at most
+$E=508\cdot1143\cdot K\leq148\,644\,864$. Because $\beta_{pq}\leq4$,
+all intermediates through the completed per-plane reconstruction are bounded by
+\begin{equation}
+ 4(D+2E)\leq2\,026\,054\,656<2^{31}-1.
+\end{equation}
+This bound must not be used to inverse-transform the individual large
+correction terms separately: reconstruct each plane first.
+
+After reconstruction, $P$ is exactly the original integer-transform product,
+so its inverse can be bounded without recoding terms. Let
+$r=(2,3,3,2)$ collect the absolute row sums of $H$.
+For either row $i$ of $A$,
+$\sum_{p=0}^{3}|A_{ip}|\,2r_p=16$.
+The triangle inequality therefore bounds the absolute sum of all contributions
+to any entry of the inverse numerator by
+\begin{equation}
+ Q^2K\left(\sum_p|A_{ip}|\,2r_p\right)
+       \left(\sum_q|A_{jq}|\,2r_q\right)
+ =256Q^2K\leq1\,057\,030\,144<2^{31}-1.
+\end{equation}
+The vertical intermediate sums are bounded by the corresponding sub-sums.
+Equation~\eqref{eq:inverse} ensures the final numerator is divisible by four.
+All stages thus remain in signed INT32.
+\end{proof}
+
+\section{What this contract permits and excludes}
+Under ordinary correctly rounded binary32 multiplication/accumulation,
+an individual INT8 dot is integer-exact because
+$\sum_c|u_cv_c|\leq127^2K\leq4\,129\,024<2^{24}$.
+Its binary32 output can therefore be converted losslessly to INT32.
+This does not justify performing the subsequent reconstruction in binary32:
+the bounds above exceed its exact consecutive-integer range.
+Power-of-two factors require defined signed arithmetic; language-level
+overflow or an invalid signed shift does not implement this proof.
+
+Different declared hardware arithmetic, approximate analog products, scaling
+and rounding across reduction groups, and final task quality need separate
+validation. Fewer digit products also do not establish energy savings: weight banks,
+digit construction, scalar corrections, inverse work, buffer ports and mode
+setup remain part of a complete comparison. The identity and elementary
+range bound are reusable specification tools, not a novelty assertion.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One reduction group and its integer contract} (p.~\pageref{basis0}) and
+\emph{Stagewise INT32 sufficiency} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{lavin} A.~Lavin and S.~Gray.
+\emph{Fast Algorithms for Convolutional Neural Networks}. CVPR, 2016.
+Author preprint: \url{https://arxiv.org/abs/1509.09308v2}.
+\bibitem{lin} C.-H.~Lin et al.
+\emph{Asymmetric quantization of multiple-and-accumulate operations in deep
+learning processing}. US10977001B2, 2021; Winograd equations~4--6.
+\url{https://patents.google.com/patent/US10977001B2/en}.
+\end{thebibliography}
+\end{document}

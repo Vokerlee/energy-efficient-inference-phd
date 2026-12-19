@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Where to code a Winograd return before a normalized vector consumer}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Matched arithmetic and transport cuts}\label{basis0}
+For spatial Winograd \(F(2,3)\), let \(M\) contain sixteen
+completed matrix planes for a two-by-two output tile and
+one N128 channel panel. The fixed inverse uses a horizontal
+two-output transform on each row, then the vertical transform
+on both resulting columns. Its explicit row transform has
+coefficients \((1,1,1,0)\) and \((0,1,-1,-1)\). Finite
+binary32 parentheses remain horizontal-first at every cut.
+The bias is added after spatial reconstruction. One can
+transfer sixteen completed planes, eight horizontal
+intermediates, or four spatial outputs. Implicit im2col
+produces the same four kinds of spatial vectors via its
+own packed matrix contractions. These alternatives share
+the same spatial and downstream tolerance reference.
+
+For a 16-message plane cut, an eight-bit payload with
+a two-byte scale occupies \(16(128+2)=2080\) bytes per
+tile and panel. Even before inverse work this exceeds
+the four full-precision spatial vectors at 2048 bytes.
+A half-inverse cut uses \(8(192+2)=1552\) bytes under
+a twelve-bit packed carrier. Device-specific transport
+alignment, framing and decoder costs can change these
+numbers. Our packed service model charges the stated
+scale and rounds each message's time to a whole tick,
+rather than adding undisclosed spatial padding.
+
+\section{A certificate that composes across channel panels}\label{basis1}
+Fix one spatial output position and partition its channels
+into disjoint panels \(j\). Let \(y_j\) be the uncoded finite
+convolution output and \(e_j\) the extra error caused by the
+return carrier. If each panel satisfies
+\[
+ \|e_j\|_2 \le \delta \|y_j\|_2 ,
+\]
+then their concatenations satisfy \(\|e\|_2\le\delta\|y\|_2\).
+A panel may use a lower output-norm proof and an independent
+upper error radius. It need not wait for the other panels'
+numerical decisions. RMSNorm still needs the eventual
+whole output to execute.
+
+For \(n\) channels and regularizer \(\varepsilon>0\), represent
+RMSNorm, up to its factor \(\sqrt n\), by unit normalization
+of \(x=(y,\sqrt{n\varepsilon})\) and drop the last coordinate.
+For nonzero \(x,z\),
+\[
+ \left\|\frac{x}{\|x\|}-\frac{z}{\|z\|}\right\|^2
+ =\frac{\|x-z\|^2-(\|x\|-\|z\|)^2}{\|x\|\|z\|}.
+\]
+Putting \(z=x+(e,0)\), the output error relative to
+the unperturbed RMSNorm output is at most
+\(\delta/\sqrt{1-\delta}\) when \(\|y\|>0\).
+If \(y=0\) the panel rule forces \(e=0\).
+For a target extra relative tolerance \(1/k\), the
+simple choice \(\delta=1/(k+1)\) suffices.
+This contract bounds additional carrier error relative
+to the corresponding uncoded finite convolution.
+The finite convolution itself has error relative to
+the common high-precision reference. In the numerical
+comparison we evaluate both obligations separately.
+
+After a cut exposing vectors \(X_i\), the ideal remaining
+map for one position is a signed sum of the supported
+vectors, and of the bias if it has not yet been added.
+The reverse triangle inequality gives a lower bound
+using only the largest individual norm and the other
+norms. Summing each vector on disjoint groups of
+sixteen channels gives the component along normalized
+group indicators. The norm in that subspace supplies
+another lower bound after applying the signed support
+to the sums. Each alternative deducts an allowance
+for the finite inverse. An upper error radius uses
+the sum of the affected carrier residual norms, plus
+rounding allowances for the two finite evaluations.
+Five rounded additions is the maximum leaf depth
+through both transforms and the bias addition. A
+factor \(2^{-20}\) times the sum of supported norms
+encloses its binary32 normal rounding term. A
+separate subnormal allowance is added on the integer
+binary32 lattice. Direct and after-spatial carriers
+do not need a downstream inverse rounding allowance.
+
+\section{A gate changes the live cut}
+Early streaming and a guard that needs a complete cut
+do not have the same storage contract. At a
+weight-major batch of \(B\) tiles, if a decision
+requires all sixteen plane records of one tile before
+any of that tile's planes can be transferred, then
+just before the first tile gets its sixteenth plane
+there are at least \(15B\) completed plane records.
+This follows from the common plane-major order.
+At \(B=8\) these occupy at least 61440 bytes of
+N128 FP32 state. The counted storage cannot be removed
+without changing the observation protocol, relocating
+state, or changing the issue order. A half-inverse
+barrier holds its eight carrier vectors in addition
+to its first-axis streaming work. A corresponding local
+spatial gate waits for four vectors. We model those
+records explicitly, letting the bank-capacity threshold
+change the legal RHS reuse batch.
+
+The mathematical receiver certificate ensures that
+a chosen representation meets a local perturbation
+budget for the stated graph. Its existence does not
+imply that the information can be obtained early
+enough or cheaply enough. The service comparison
+prices a complete-cut barrier with declared observer
+work, finite per-side records, wire messages and
+receiver operations. It is not a timing calibration
+of an accelerator implementation. The same analysis
+can compare different inverse DAGs or participants
+that see different subsets of a result before making
+their precision decisions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Matched arithmetic and transport cuts} (p.~\pageref{basis0}) and
+\emph{A certificate that composes across channel panels} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ltx-return-cut/README.md}{2026-12-18 ltx return cut}.
+\end{itemize}
+
+\end{document}
