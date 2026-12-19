@@ -43,6 +43,8 @@ change saves cycles, frees memory or reduces energy use.
 | What does earlier work establish? | [Foundations and topic reviews](literature/README.md) · [Paper index](literature/README.md#paper-index) |
 | Where is the analysis of numerical error in simulation? | [Matrix multiplication manuscript](publications/gemm-simulator-accuracy/README.md) · [All publications](publications/README.md) |
 
+[How to add or revise a result](CONTRIBUTING.md) · [Find notes by experiment](research/evidence.md)
+
 ## Reproducing a repository snapshot
 
 The submodule at `code/tensor-inference-experiments` records one revision of

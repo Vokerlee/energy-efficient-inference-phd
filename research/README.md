@@ -1,5 +1,7 @@
 # What must survive until a decision?
 
+[How to maintain this map](../CONTRIBUTING.md)
+
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
 A normalization can change which part of that discrepancy matters. Could a
