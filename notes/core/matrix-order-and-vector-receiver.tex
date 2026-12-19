@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\title{The same matrix spectrum, different streaming memory, and the role of the receiving vector operation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A permutation of the reduction axis can preserve a matrix product
+and all singular values while changing how many partial sums must
+survive. For a family of matrices we derive matching upper and lower
+bounds for two orders and two downstream norms. An orthogonality
+condition transfers the Euclidean result to a normalized residual.
+\end{abstract}
+
+\section{One matrix, two schedules, two output tests}
+Let $d\ge2$ be fixed and let $T\ge8$ be a multiple of four.
+For a row of $Td$ independently variable scalar inputs in $[-1,1]$,
+compute $s=xW\in\R^d$. The rows of $W$ are $T$ copies of each
+coordinate vector $e_i$. The two legal orders of the shared reduction
+axis are
+\[
+ \begin{array}{ll}
+ \text{interleaved} & e_1,\ldots,e_d,\ e_1,\ldots,e_d,\ \ldots,\\
+ \text{grouped} & e_1,\ldots,e_1,\ e_2,\ldots,e_2,\ \ldots .
+ \end{array}
+\]
+Apply the same permutation to the entries of $x$ and rows of $W$.
+Both yield exactly the same vector for every paired input and
+$W^\top W=T I_d$ in either order. The order and position are public.
+Inputs are supplied in that order, one scalar per step. There is no
+free transpose of a live tensor.
+
+Fix $A=1/4$ and $0<\gamma\le1/32$.
+The only required output is one decision. Accept at $\|s\|\le A$,
+reject at $\|s\|>A+\gamma$, and allow either response in between.
+The receiving norm is fixed before any data arrive. A deterministic
+processor has unlimited computation per update but no reread or hidden
+data-dependent storage. Let $M$ be the smallest possible peak number
+of persistent states. The corresponding fixed width is
+$\lceil\log_2 M\rceil$. No coordinate or threshold is requested later.
+
+\begin{theorem}
+With constants that may depend on $d$ but are independent of $T,\gamma$,
+\[
+\begin{array}{c|cc}
+ & \text{interleaved} & \text{grouped}\\ \hline
+ \|s\|_\infty & \Theta_d((T^2/\gamma)^d) & \Theta_d(T^2/\gamma)\\
+ \|s\|_2 & \Theta_d((T^2/\gamma)^d) & \Theta_d(T^2/\gamma^2)
+\end{array}
+\]
+\end{theorem}
+
+\section{Upper bounds}
+Round each incoming scalar to a multiple of
+$h=\gamma/(8dT)$ and add the integer grid indices exactly.
+Every partial coordinate uses $O_d(T^2/\gamma)$ states and its final
+error is at most $\gamma/(16d)$. Interleaved execution can store
+all $d$ indices and compare the norm of the decoded vector with
+$A+\gamma/2$. The norm error is below $\gamma/2$ by the triangle
+inequality.
+
+Grouped execution needs only one live coordinate sum. For the maximum
+norm keep a flag recording whether any completed absolute estimate has
+exceeded $A+\gamma/2$. For the Euclidean norm keep a nonnegative estimate
+$u$ of the norm over completed coordinates. For each completed estimate
+$v$, replace $u$ by $\sqrt{u^2+v^2}$ rounded to the nearest multiple
+of $\gamma/(8d)$. The Euclidean norm is 1-Lipschitz in its vector input,
+so each step contributes at most $\gamma/(8d)$ to the total error.
+If an updated estimate exceeds $A+\gamma/2$ reject permanently, since
+the true partial norm then exceeds $A$ and cannot decrease.
+Otherwise there are $O_d(1/\gamma)$ stored norm levels. These algorithms
+meet both forced decisions.
+
+\section{Lower bound for interleaving}
+Wang~\cite{wang} studies deterministic approximate counting from
+a stream of symbols. Here the inputs are signed real numbers and the
+output is a single binary decision. We bound the uncertainty that can
+accumulate within one state by constructing common continuations.
+
+At boundaries of complete groups of $d$ consecutive inputs, the machine
+induces a width-no-larger machine on $T$ vector blocks in $[-1,1]^d$.
+Choose $R=T/4$. During blocks $R$ through $2R$, every vector
+$z\in[0,R]^d$ can be sent by a legal suffix to $\sigma A e_i$ for
+any sign and coordinate. Indeed no required shift exceeds $R+A$ in
+absolute value and at least $2R$ blocks remain. If the same state
+also admits $z'$ with $|z_i'-z_i|>\gamma$, choose $\sigma$ along
+that difference. The first output must pass and the second must fail
+for both norms. Hence a state containing $z$ has coordinate uncertainty
+at most $\gamma$ relative to $z$.
+
+Use the $J=R^d$ cubes $I_j=j+[0,1/4]^d$ for multi-indices
+$j\in\{0,\ldots,R-1\}^d$. Let $m_{tj}$ count states attainable
+in $I_j+[0,\gamma]^d$ at step $t$. Distinct enlarged cubes cannot
+share a state, so $\sum_j m_{tj}\le M$.
+
+At time $R$ start with one reachable vector $j$. Within each cube
+separately maintain a finite family $S$ in one state. Its vector of
+coordinate minima $a$ lies in $I_j$ and its coordinate widths are
+at most $\gamma$. The minima need not be jointly attained.
+At the next step all translations by $a'-a$ with $a'\in I_j$
+are legal. Use a regular grid of $\lfloor m_{tj}^{1/d}\rfloor+1$
+points per axis for $a'$. Two translated families share the same
+successor state. The union has its vector of minima still in $I_j$.
+Its sum of coordinate widths increases by at least
+$1/(4m_{tj}^{1/d})$, since each width increases by the corresponding
+absolute translation difference. The suffix argument still limits
+the total to $d\gamma$. Summing over time gives
+$\sum_{t=R+1}^{2R}m_{tj}^{-1/d}\le4d\gamma$.
+Summing over cubes and applying convexity of $x^{-1/d}$ at each
+time gives
+\[
+ 4d\gamma J\ \ge\ \sum_{t=R+1}^{2R}\sum_j m_{tj}^{-1/d}
+ \ \ge\ RJ(M/J)^{-1/d}.
+\]
+Thus $M^{1/d}\ge R J^{1/d}/(4d\gamma)$.
+This proof permits joint encoding, arbitrary transitions and states
+whose possible inputs form disconnected sets.
+
+\section{Lower bound for grouping}
+Fixing all coordinates except one to zero gives the one-dimensional
+lower bound $\Omega(T^2/\gamma)$ for either norm. For the Euclidean
+norm the previously completed coordinates can also set the size of
+the acceptable interval for the current coordinate.
+
+Finish the first coordinate at a value $r$ with
+$L(r)=\sqrt{A^2-r^2}\in[A/2,A]$. Set all coordinates after the second
+to zero. Select $\Omega(1/\gamma)$ values of $L(r)$ with spacing
+$4\gamma$. The second coordinate has forced acceptance interval
+$[-L(r),L(r)]$ and must reject outside the interval of radius
+$U(r)=\sqrt{(A+\gamma)^2-r^2}$. Since
+\[
+ U(r)-L(r)=\frac{2A\gamma+\gamma^2}{U(r)+L(r)}
+ \le (2+\gamma/A)\gamma<3\gamma,
+\]
+the distinction is uniform.
+
+During the middle $R$ cuts of the second coordinate, write $z\in[0,R]$
+for its running sum. All suffix shifts in
+$[-z-L(r),-z+L(r)]$ are attainable and force acceptance.
+Two histories with different selected radii cannot share a state,
+even if their running sums differ. The longer forced interval cannot
+fit inside the shorter allowed interval at any translation.
+For equal radii, sums differing by more than $3\gamma$ cannot share
+a state, since shifting the first to its boundary in the direction
+of the difference forces rejection of the second.
+Repeat the preceding interval argument in dimension one with width
+limit $3\gamma$ for each selected radius. The enlarged intervals
+$[j,j+1/4+3\gamma]$ remain separated by more than $3\gamma$.
+There are now $J'=\Omega(R/\gamma)$ disjoint collections of labels,
+one per interval and radius at each time. For each collection the
+sum over the $R$ cuts of reciprocal label counts is at most
+$12\gamma$. Convexity yields $M\ge R J'/(12\gamma)$.
+This proves the last missing lower bound.
+
+\section{When the matrix has dense rows}
+Consider an arbitrary fixed output subspace of dimension $d$ with
+Euclidean norm. Suppose the $T$ independently available blocks of
+matrix contributions lie in its ball of fixed radius $C$ and each
+attainable set contains its unit ball. A sufficiently small coordinate
+cube then replaces the cube in the lower proof. More explicitly, combine
+$k=\lceil\sqrt d\rceil$ consecutive blocks to realize any vector
+in $[-1,1]^d$ by repeating the vector divided by $k$. Fix unused blocks
+to zero and round the number of groups down to a multiple of four.
+For $T\ge8k$ the interleaved lower bound applies up to factors depending
+on $d$. Rounding coordinates supplies the matching upper bound with a
+constant also depending on $C$. If each block is a linear map of an
+independent unit ball, singular values bounded below by one on the
+output subspace suffice by taking a minimum-norm preimage.
+This is a repeated reachability condition. The spectrum of the entire
+matrix cannot imply it, as the two permutations demonstrate.
+
+\section{A nonlinear receiver}
+Suppose the full branch produces $e+s$ and the narrow branch produces
+$e$, where $e$ is fixed, $\|e\|_2=h>0$, and $e\perp s$.
+Use Euclidean distance relative to the full output after unit-gain
+RMS normalization $g(v)=v/\sqrt{\|v\|_2^2/D+\epsilon}$ in dimension
+$D\ge d+1$ with $\epsilon\ge0$. At $r=\|s\|_2$ the squared error is
+\[
+ E(r)^2=\frac{r^2+h^2\left(\sqrt{1+r^2/(h^2+D\epsilon)}-1\right)^2}
+ {h^2+r^2}.
+\]
+This follows by multiplying the numerator and denominator of the
+relative error by the full branch's normalization denominator.
+The first term $r^2/(h^2+r^2)$ is strictly increasing for $r>0$.
+The second is nondecreasing since, with $c=h^2+D\epsilon$,
+$(\sqrt{1+u/c}-1)/\sqrt{h^2+u}$ has derivative with the sign of
+$h^2-c+\sqrt{c(c+u)}>0$ for $u\ge0$.
+Thus the same theorem holds exactly when the forced error thresholds
+are $E(A)$ and $E(A+\gamma)$. On a fixed positive-radius interval
+the threshold gap is proportional to $\gamma$ for fixed $h,D,\epsilon$.
+By contrast, if $s$ is parallel to $e$, $e+s$ is a positive multiple
+of $e$ and $\epsilon=0$, the normalized outputs agree for every input.
+One always-accept state suffices in that restricted family.
+
+\section{Interpretation and limits}
+The matrix example concerns independent scalar contributions and exact
+real receiver arithmetic. Fixed precision eventually saturates the
+continuous estimates. No reordering is free when it changes the
+implemented summation order or requires a new copy. The statement says
+nothing about actual network quality outside the specified output test.
+The transfer to RMS normalization assumes an orthogonal correction,
+and the grouped upper bound uses a monotone norm over completed
+coordinates. A general nonlinear join needs another argument.
+The result is a mathematical prediction for two access orders, with
+no assertion of historical priority.
+\begin{thebibliography}{9}
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Preprint, 2024.
+\end{thebibliography}
+\end{document}
