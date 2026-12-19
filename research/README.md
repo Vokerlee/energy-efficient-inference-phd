@@ -1,0 +1,38 @@
+# What must survive until a decision?
+
+An accelerator receives an activation, uses it in a matrix product and
+releases its storage. A later residual addition can cancel a discrepancy.
+A normalization can change which part of that discrepancy matters. Could a
+summary made before release tell us whether the cheaper execution is safe?
+
+[Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
+
+```mermaid
+flowchart TD
+    G["Output decision on a graph"] -->|restrict available operations| W["Work to observe the input"]
+    G -->|specialize to a norm test| M["Memory at a matrix cut"]
+    M -->|vary order and receiver| O["Peak states for a matrix family"]
+    M -->|fix an update rule| R["Rounding of retained coordinates"]
+    W -.-> C["Compare feasible schedules"]
+    O -.-> C
+    R -.-> C
+    C --> A["Check output, lifetime, capacity and time"]
+```
+
+Solid arrows show how the question changes. The example families have
+their own proofs. Dotted arrows identify quantities a schedule must
+account for. No timing result follows from a state bound alone.
+
+| If you want to understand… | Follow this path |
+|---|---|
+| Why equal low-bit codes can lead to different decisions | [Common futures](foundations.md#common-futures) → [lost distinctions](limitations.md) → [overlapping convolution windows](applications.md#convolution) |
+| Why a one-bit answer may be expensive | [Observation work](results.md#observation) → [early eligibility](applications.md#matrix-decisions) |
+| Why the same matrix product can need different storage | [Threshold geometry](results.md#matrix-memory) → [order and receiver](results.md#order) → [panel order](applications.md#panel-order) |
+| Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
+| What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
+
+The [notes](../notes/README.md) contain derivations and sources. The
+[experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/comparisons.md)
+connects related tests. The [manuscript](../publications/gemm-simulator-accuracy/README.md)
+studies numerical differences in simulation. Agreement on that workload
+alone cannot certify a new precision choice.

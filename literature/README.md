@@ -1,6 +1,6 @@
 # Literature reviews
 
-[Research question](../README.md) · [Theory](../notes/README.md#core) ·
+[Research map](../research/README.md) · [Theory](../notes/README.md#core) ·
 [Topic reviews](#topic-reviews) · [Paper index](#paper-index)
 
 Start with the claim you want to check. The links open reading records with

@@ -1,0 +1,38 @@
+# Where a conclusion changes
+
+[Research map](README.md) · [Derivations](results.md) · [Applications](applications.md)
+
+## Mathematical counterexamples
+
+| Tempting inference | Test that breaks it | Consequence |
+|---|---|---|
+| A locally minimal summary suffices at every step. | In the [two-cut example](../notes/core/decision-memory-across-cuts.tex), restricting the second state forces extra bits upstream. | Exhibit one update sequence that realizes the claimed widths together. |
+| A continuous-domain lower bound applies to encoded data. | For the [maximum test](../notes/core/observation-work-and-bits.tex) restricted to zero and one, a threshold on the sum detects any one using a single field. | Check that the input set contains the patch used in the proof. |
+| Cross rank alone sets the leading bit cost. | In the [rectangle example](../notes/core/matrix-threshold-memory-profile.tex), fix the prefix rectangle and future segment. Moving the radius from 1/2 to 3/2 changes the coefficient from two to one. | Check which sides of the threshold can be reached. |
+| A matrix spectrum determines the best storage or update precision. | [Permuting inputs](../notes/core/matrix-order-and-vector-receiver.tex) changes peak state counts. Even matching cross spectra can leave [different rounding limits](../notes/core/retained-directions-and-roundoff.tex). | Declare both the order and the actual representation. |
+| Equal codes identify the original error. | A [code cell](../notes/supporting/finite-code-cells-and-receiver-ambiguity-20261218.pdf) can contain originals requiring different answers after a common continuation. | Find an observable distinction before release, retain more information or use a safe fallback. |
+
+## Experimental limits
+
+- **Eligibility and cost.** In the [matrix comparison](applications.md#matrix-decisions)
+  a zero-cost perfect answer sometimes fails to improve the schedule. That
+  rules out a benefit from better observation alone within that action set
+  and resource model. Changing the available actions requires a fresh control.
+- **The best fixed alternative.** A constant first panel matches an adaptive
+  choice on the [SANA capture](applications.md#panel-order). A different
+  distribution could distinguish them. This capture cannot.
+- **Transfer.** Optimizing a policy after seeing held inputs answers a
+  feasibility question. [Freezing it before replay](applications.md#shared-activations)
+  tests whether the decision rule transfers.
+- **Physical interpretation.** Bytes, transaction counts, modeled ticks,
+  software timings, measured device latency and energy are separate outcomes.
+  Use [comparison rules](../notes/supporting/fair-optimization-comparisons.pdf)
+  to identify the missing control before making a broader claim.
+
+## Reading a negative result
+
+Record the admissible alternatives, information available by the deadline,
+quality criterion, resource limits and evidence population. A failed
+implementation excludes that implementation in the recorded conditions.
+An exhaustive optimum can exclude an entire specified menu. A mathematical
+impossibility requires a proof over the stated class.

@@ -1,0 +1,72 @@
+# From a claim to the experiments
+
+[Research map](README.md) · [Quantitative comparisons](../code/README.md) ·
+[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/catalogue/README.md)
+
+Each section links a principle to a comparison. The examples test its
+practical relevance. The [mathematical results](results.md) stand on
+their derivations. Follow the first report for the original conditions
+and the last for what changed.
+
+## Matrix decisions
+
+[Safe coverage](../notes/supporting/safe-admission-coverage.pdf) asks how
+often the cheaper action can be certified. [Decision timing](../notes/supporting/late-choice-and-layout-information.pdf)
+separates that choice from the earlier storage decision.
+
+- [Projection tests](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-weight-aligned-pilot-cut/README.md) supply a way to select observation coordinates.
+- [ConvNeXt FC2](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-19-convnext-late-admission/README.md) uses that selection with E4M3 and an imposed RMS receiver. Among 47 disjoint rows from the same capture at tolerance 1/128, 45 pass the exact test and the four-coordinate bound certifies zero.
+- [Changing the issue gap](../code/README.md#1-would-a-better-precision-decision-save-time) separates two failures. At one tick the schedule leaves no saving even for perfect knowledge. At eight ticks the tested bound misses a modeled opportunity. Neither demonstrates a hardware speedup.
+
+## Representation and access
+
+[Future quantization](../notes/supporting/quantization-query-compatible-storage.pdf)
+requires a stored representation to support a later request. The
+[Wan packet experiment](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-19-wan-reversible-packets/README.md)
+keeps access to original BF16 data. The [Wan and LTX follow-up](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-19-fused-retained-narrow-access/README.md)
+improves the packed control by eliminating a full temporary. Both return
+the same narrow symbols. This isolates reading prepared packets. ConvNeXt
+above adds the separate question of whether to use the narrow operation.
+
+## Convolution
+
+[Convolution mapping](../notes/supporting/winograd-im2col-hardware-comparison.pdf)
+and [buffer lifetimes](../notes/supporting/dual-budget-and-spill.pdf)
+give two distinct checks.
+
+| Question | Sequence | Interpretation |
+|---|---|---|
+| Can the input wait? | [LTX decision timing](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-before-gemm-observers/README.md) | A later choice can cross a capacity limit. Across held operators each tested score family also admits an invalid Winograd region. |
+| What was lost when the input was encoded? | [Overlapping windows](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-rounding-support/README.md) → [access deadlines](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-address-deadline/README.md) | The Wan sequence studies ambiguity and access to original addresses. [Paired observations](../notes/supporting/paired-code-observations.pdf) explains why both representations must refer to the same decision. |
+
+## Panel order
+
+[Finite gate intervals](../notes/others/foundations/finite-gated-receiver-intervals.pdf)
+and [early reference information](../notes/others/foundations/reorder-and-early-reference-credit.pdf)
+motivate the [SANA order comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-sana-finite-order/README.md).
+The [single-panel control](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-sana-single-panel-and-centered-receiver/README.md)
+matches gate-first selection with fixed panel 3. This is a practical
+control for order selection. The repeated basis matrix in the
+[order theorem](results.md#order) has different hypotheses.
+
+## Shared activations
+
+[Two uses of an activation](../notes/supporting/shared-activation-forward-backward.pdf)
+connects a forward matrix product to a later gradient request.
+The [constructed loss](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-late-gradient/README.md)
+defines that request. The [release comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-hint-release/README.md)
+prices when a one-bit hint arrives. In the [transfer test](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-hint-transfer/README.md),
+each frozen policy satisfies every query on only one of eight held cohorts
+per loss. All cohorts share a capture. A native training trace would be a
+different test.
+
+## Numerical agreement and performance
+
+[Error propagation](../notes/supporting/systematic-and-random-error-propagation.pdf)
+and the [simulator manuscript](../publications/gemm-simulator-accuracy/README.md)
+supply context for comparing implementations. The separate
+[selective-reference experiment](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/2026-11-24-selective-reference.md)
+reproduces audited outputs but slows software execution. The
+[controller replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/2026-11-24-controller-replay.md)
+holds recorded choices fixed to isolate arithmetic changes.
+These reports do not reproduce the manuscript's measurements.

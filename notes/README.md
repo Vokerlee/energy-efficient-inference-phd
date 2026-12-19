@@ -1,5 +1,7 @@
 # Research notes
 
+[Research map](../research/README.md) · [Claims and limits](../research/limitations.md) · [Related experiments](../research/applications.md)
+
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
