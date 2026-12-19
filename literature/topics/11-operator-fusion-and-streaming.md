@@ -424,3 +424,5 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`mathlib2026minmax`](../papers/2026-mathlib-monotone-minmax.md): Value commutation does not establish preservation of indices or side observations.
 [SliceGPT](../papers/2024-ashkboos-slicegpt.md): Centering and affine folding are established; a change of basis across residual branches can introduce an actual additional operation.
 [Layer normalization](../papers/2016-ba-layer-normalization.md): Gain, bias and native operation semantics matter when transferring ideal normalized-domain assumptions to finite errors.
+
+- [Wang](../papers/2024-wang-approximate-counting.md) tracks the growth of count uncertainty across successive stream updates.
