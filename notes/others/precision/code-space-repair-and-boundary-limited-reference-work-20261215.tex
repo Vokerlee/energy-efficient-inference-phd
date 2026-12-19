@@ -1,0 +1,245 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Code-space repair and boundary-limited reference work}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and existing apparatus}
+This follows the causal-feedback/state companion. Every new derivation is
+analytical, not an experiment or established priority. GPTQ/Babai equivalence, structured feedback and numerical filtering
+are prior~\cite{babai,gptq2d}. Intra-layer compensation history is explicitly
+prior too~\cite{rescomp}. The candidate concerns exact recovery of a specified
+rounding trajectory, not optimization of ResComp's calibration objective.
+Negative search results do not establish that the specific sparse-query
+algorithm below is new. Direct triangular decoding and screened dot products
+are mandatory adjacent comparisons.
+
+\section{An unconditional discrepancy identity}\label{basis0}
+Fix $K\ge2$, source $x\in\mathbb R^K$, strictly lower triangular matrices
+$T,\widetilde T\in\mathbb R^{K\times K}$ and a common deterministic scalar
+quantizer $Q$. Reference values satisfy $v=x+Te$, $z=Q(v)$, $e=z-v$;
+trial values satisfy the corresponding tilded equations with $\widetilde T$.
+Quantization is componentwise in increasing coordinate order. Put
+\[
+ A=(I+T)^{-1},\quad M=A(T-\widetilde T),\quad
+ R=AT=I-A,\quad c=z-\widetilde z,\quad d=v-\widetilde v.
+\]
+Both $M$ and $R$ are strictly lower triangular. Since
+$e-\widetilde e=c-d$, subtraction gives the UNCONDITIONAL identity
+\[
+                         d=M\widetilde e+Rc.
+\]
+Earlier code equality is unnecessary; the accumulated code correction $c$
+accounts for divergence. This is ordinary triangular algebra. It does not
+remove the cost of evaluating $M\widetilde e$.
+
+\section{A complete lazy row-query/column-update algorithm}
+Prepare valid nonnegative bounds $\beta_i\ge\sum_{j<i}|M_{ij}|$. Run the
+cheap trial and retain enough data to reconstruct $\widetilde v_i$ and
+$\widetilde e_i$. Maintain a correction vector $s$, initially zero.
+At coordinate $i$ let $E_i=\max_{j<i}|\widetilde e_j|$ (empty maximum zero)
+and $B_i=\beta_iE_i$. Then:
+\begin{enumerate}
+\item Let $a_i=\widetilde v_i+s_i$. If
+$Q(a_i-B_i)=Q(a_i+B_i)$, emit that common code.
+\item Otherwise evaluate the exact ROW query
+$b_i=\sum_{j<i}M_{ij}\widetilde e_j$ and emit $Q(a_i+b_i)$.
+\item Set $c_i=z_i-\widetilde z_i$. If it is nonzero, update every future
+entry by $s_j\leftarrow s_j+R_{ji}c_i$, $j>i$.
+\end{enumerate}
+\begin{proposition}[analytical]
+If $Q$ is nondecreasing and all stated operations and bounds are exact,
+the algorithm emits the complete reference code vector.
+\end{proposition}
+\begin{proof}
+Inductively $s_i=\sum_{j<i}R_{ij}c_j$ for the actual preceding reference
+codes. The identity puts $v_i$ in $[a_i-B_i,a_i+B_i]$. Equal endpoint
+codes give the answer by monotonicity, including the actual tie convention.
+Otherwise the exact row query reconstructs $v_i$. The column update preserves
+the invariant. No reference residual state is borrowed from the trial.
+\end{proof}
+The certified common code need not equal the original trial code. Such a
+change must also generate a column update. A false alarm with unchanged
+code needs the row query but no update. Candidate errors from the entire
+independent trial remain valid after reference divergence.
+
+If $U$ is the set of exact row queries and $C=\{i:c_i\ne0\}$, the priced
+linear terms are
+\[
+ W_{\rm query}=\sum_{i\in U}\operatorname{nnz}(M_{i,1:i-1}),\qquad
+ W_{\rm repair}=\sum_{j\in C}\operatorname{nnz}(R_{j+1:K,j}).
+\]
+There are also $O(K)$ bounds, comparisons, trial work and state accesses.
+Preparation/inversion, coefficient storage and row/column service are paid.
+This is not a cheap algorithm if most rows/columns are needed.
+
+\section{A general boundary-neighborhood support law}
+For $\widetilde T=0$, $M=R$. Use nearest-even rounding to the common
+unbounded grid $\Delta\mathbb Z$, $\Delta>0$, and arbitrary real source
+coordinates. Assume $r=\|R\|_\infty<1/3$, and put
+$r_i=\sum_{j<i}|R_{ij}|$. Let
+\[
+ H_\rho(x)=\{i:\operatorname{dist}(x_i,
+                   \Delta(\mathbb Z+1/2))\le3r_i\Delta/2\}.
+\]
+An induction shows every correction has magnitude zero or $\Delta$:
+$|s_i|\le r_i\Delta$ and $B_i\le r_i\Delta/2$, so every tested value
+is within $3r_i\Delta/2<\Delta/2$ of the raw source. No more than one
+neighboring code can be crossed. Outside $H_\rho$, the full tested interval
+stays in the original code cell. Thus $U,C\subseteq H_\rho$.
+This gives the same row/column work bound with $H_\rho$ for arbitrary
+source distributions; a finite-BF16 tie set is a special case, not a
+necessary model of neural data.
+
+It also generates a stronger specialized control: process only the mask
+coordinates with exact base-row queries and code-correction updates; copy
+trial codes outside the mask. This preserves the reference without running
+per-coordinate interval tests there. It may query more mask rows than the
+general algorithm, but can save filter arithmetic. A fair prototype must
+include this direct support-aware implementation. The mask and weighted
+degrees can also give an upper operation ledger before choosing between
+repair and direct execution. Physical service and price assumptions still
+have to justify the comparison; this is not an energy oracle.
+
+\section{An explicit finite-source class with a boundary-work bound}\label{basis1}
+Specialize to $\widetilde T=0$, so $M=R$. Let integers $b>p\ge1$ define
+source quantum $\delta=2^{1-b}$ and quantizer step $\Delta=2^{1-p}$.
+Each source lies in
+$X_b=\{1+j\delta:0\le j<2^{b-1}\}$. Use unbounded nearest-even rounding
+to $\Delta\mathbb Z$, including endpoint two. Define
+\[
+ r=\|R\|_\infty,\qquad \frac32r\Delta<\delta,
+ \qquad \beta_i=\sum_{j<i}|R_{ij}|.
+\]
+Let $H(x)$ denote coordinates whose raw source is an exact quantizer midpoint.
+\begin{proposition}[analytical]
+For every source in this product domain, $U\subseteq H(x)$ and
+$C\subseteq H(x)$. Every nonzero code correction has magnitude $\Delta$.
+\end{proposition}
+\begin{proof}
+Trial residuals have magnitude at most $\Delta/2$. Suppose earlier
+corrections have magnitude zero or $\Delta$. Then $|s_i|\le r\Delta$
+and $B_i\le r\Delta/2$. The full tested interval lies strictly inside
+$(x_i-\delta,x_i+\delta)$. If the source is not a midpoint, its distance
+to every decision boundary is at least $\delta$, so the interval has the
+trial code. At a midpoint it can reach only the two neighboring codes,
+because $\delta\le\Delta/2$. This proves both induction claims.
+\end{proof}
+Writing $d_i^{\rm row},d_i^{\rm col}$ for the two off-diagonal degrees of
+$R$, the deterministic work bound is
+\[
+ W_{\rm query}+W_{\rm repair}
+       \le\sum_{i\in H(x)}(d_i^{\rm row}+d_i^{\rm col}).
+\]
+If each coordinate has midpoint probability $\tau_i$, arbitrary dependencies
+between coordinates are allowed and
+\[
+ \mathbb E[W_{\rm query}+W_{\rm repair}]
+       \le\sum_i\tau_i(d_i^{\rm row}+d_i^{\rm col}).
+\]
+Under uniform finite-binade marginals, $\tau_i=\tau=2^{p-b}$, giving
+$2\tau\operatorname{nnz}(R)$. Independence is NOT required for this bound.
+The earlier whole-group strict-margin gate can reject exponentially often
+under independent sources; selective exact queries need not replay an entire
+group. This is a declared operation-count result, not a population or energy
+claim. Actual neural midpoint probabilities remain unknown.
+
+\section{A bounded-depth family with controlled representation width}
+Partition coordinates into three nonempty groups of sizes $n_1,n_2,n_3$.
+Let $s\ge1$ be an integer and choose integer sign/zero matrices
+$P\in\{-1,0,1\}^{n_2\times n_1}$ and
+$S\in\{-1,0,1\}^{n_3\times n_2}$. Set
+\[
+ T=\begin{pmatrix}0&0&0\\2^{-s}P&0&0\\0&2^{-s}S&0\end{pmatrix},
+ \qquad R=T-T^2.
+\]
+Here $T^3=0$, so no long inverse expansion is hidden. Preparation computes
+$SP$; its coefficients have magnitude at most $n_2$.
+With $m=\max(n_1,n_2,n_3)$, a sufficient norm bound is
+\[
+                r\le m2^{-s}+m^22^{-2s}.
+\]
+Take common arithmetic unit $\eta=\delta2^{-2s}$. Reference and trial
+values, exact row products/sums and sparse correction updates are integer
+multiples of $\eta$. Under the strict boundary condition above, reference
+partial sums have magnitude less than three; query and update partial sums
+are bounded by their absolute row sums. Signed width $b+2s+2$ therefore
+suffices for these value arithmetic paths. A 64-bit implementation requires
+$b+2s+2\le64$ and exact aligned coefficient construction. Preparation counters
+and coordinate/address types need their own bounds.
+
+For BF16 $b=8$, $p=4$, $K\le256$, three groups of size at most86 and
+$s=12$, the displayed norm bound is below $1/24$; the strict boundary
+condition holds and the stated signed-width bound is34 bits. This is a
+fixed-point reference, NOT a proof of bit identity with a FP32 reduction.
+Every coefficient of $W=I-R=(I+T)^{-1}$ has at most seven significant bits
+in this family and lies in the BF16 normal range. Moreover
+$W^TW$ has inverse LDL factor $I+T$ with diagonal $I$. Thus this can be
+a legitimate receiver-metric nearest-plane reference, not an arbitrary
+feedback matrix unrelated to a matrix consumer. These elementary identities
+do not establish useful occurrence or quality benefit for a trained layer.
+
+In equal-size groups with dense triangular sign matrices $P,S$,
+$\operatorname{nnz}(R)\le(3/2)\operatorname{nnz}(T)$.
+Uniform BF16/p4 marginals then bound expected query/update terms by
+$(3/16)\operatorname{nnz}(T)$. This excludes the trial, scalar filters,
+preparation and memory service. Exact structured evaluation or a stronger
+screened triangular decoder may be better and must be compared.
+It also uses an EQUAL-COST term proxy: reference coefficients are signed
+powers of two, whereas some exact row queries multiply by the small integer
+coefficients of $SP$. They must not be assigned the same hardware price
+without justification. For fixed per-term query/update prices, the same
+argument instead weights the row/column degrees by those prices. Native
+transactions, overlap and preparation need a separate service model.
+
+\section{Recovery control and practical obligations}
+For the preceding companion's three-coordinate example, $R_{21}=1/4$,
+$R_{32}=1$, $R_{31}=-1/4$. The trial source is
+$(1/4,3/16,11/16)$ with codes $(0,0,1)$. The first two interval tests pass.
+At the third, the exact base row query is $-1/8$, giving corrected value
+$9/16$ and code one, without using the false trial residual as reference
+state. No column update is needed. The strong direct sparse reference has
+the same two nonzero products here; this is a correctness control, not a
+work-improvement example. All of these statements remain analytical.
+
+A second analytical control requires updates from certified CHANGED codes.
+Let $R_{21}=-1$, $R_{32}=1$, $R_{43}=1$, with every other strict entry
+zero, and $T=(I-R)^{-1}-I$. For source $(3/8,3/8,0,0)$ and unit-step
+nearest-even rounding, the trial codes are all zero. The reference codes
+are $(0,1,1,1)$. Coordinate two needs an exact row query. Coordinate three's
+interval $[5/8,11/8]$ has common code one, which differs from its trial
+code. Propagating that certified correction makes coordinate four's interval
+the same; omitting it falsely emits zero. This control is outside the
+small-norm boundary theorem but inside the general algorithm's contract.
+
+The source and trial must be retained or recoverable. A zero-feedback trial
+can reconstruct its residual from the source and trial code, avoiding a
+gratuitous full second tensor. A correction vector, bounds and static
+coefficients remain. Dual row/column access may require a transpose or slow
+access, so a scalar term count is not a native issue or transaction count.
+For this unit-triangular receiver class $R=I-W$ may reuse receiver coefficients;
+this does not make their delivery or preparation free. A general receiver
+does not supply this shortcut. Whole-network quality, physical energy and
+end-to-end inference improvement are not established.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An unconditional discrepancy identity} (p.~\pageref{basis0}) and
+\emph{An explicit finite-source class with a boundary-work bound} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{babai} J. Chen et al. The Geometry of LLM Quantization:
+GPTQ as Babai's Nearest Plane Algorithm. arXiv2507.18553v4,2026.
+\url{https://arxiv.org/html/2507.18553v4}. Existing focused review, not new proof audit.
+\bibitem{gptq2d} J. Chen, T. Hoefler, D. Alistarh. GPTQ-2D.
+arXiv2607.27042v2,2026. \url{https://arxiv.org/html/2607.27042v2}.
+\bibitem{rescomp} S. Li et al. Rethinking Residual Errors in
+Compensation-based LLM Quantization. arXiv2604.07955v1,2026.
+\url{https://arxiv.org/html/2604.07955v1}. Focused Section4.1/equations9--14
+and Section4.2/equations15--17; later derivations and proofs not audited.
+\end{thebibliography}
+\end{document}

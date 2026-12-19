@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{One extra positive state: an optimum beyond prescribed prefix shapes}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and explicit limitation}\label{basis0}
+The existing dyadic-response note proves a frontier WITHIN a family
+of added prefix banks. This piece removes the prescribed shape of ONE added
+bank, while retaining the canonical $R$ states and a specified positive cone.
+All statements are analytical, unexecuted. Priority and practical
+benefit are unestablished. Positive realization and sparse factorization are
+existing apparatus\cite{positive}; this is a restricted combinatorial result,
+not a new general realization theory or all-hardware optimum.
+
+Let integers $p\ge2$, $R\ge p+2$ and $H=R-p\ge2$ be fixed. In the previous
+note's invertible positive response basis $U$, source responses have binary
+coordinate vectors
+\[
+ x(a,k,c)=\sum_{i=0}^{p-1}a_i e_{k+i+1}+c\sum_{j=0}^k e_j,
+ \quad c\in\{0,1\},\quad 0\le k<H.
+\]
+Here $e_j$ are the coordinate unit vectors, $a_i\in\{0,1\}$, all mantissas
+are permitted at $k=0$, and $a_{p-1}=1$ is required at $k>0$.
+Denote this finite set by $\mathcal X$. The response is $Ux$; do not identify
+these coordinates with the original input tensor elements. They arise from
+the already established dyadic quantizer representation. The set contains
+$\mathbf1_R$ and every prefix $\sum_{i=0}^j e_i$.
+
+Retain all canonical states and add ONE generator $Uh$, where
+$h\in\mathbb R_+^R$ is arbitrary and fixed. An encoder may use ANY real
+nonnegative coefficients satisfying
+\[
+ x=z+\lambda h,\quad z\in\mathbb R_+^R,\quad\lambda\ge0,
+ \qquad c_h(x)=\min\{\operatorname{nnz}(z)+\mathbf1_{\lambda>0}\}.
+\]
+A nonzero coefficient counts one weighted value-vector update. Allowing real
+coefficients is a relaxation; scalar multiplication, encoding, native precision,
+metadata traffic and attenuation updates are not claimed free. We optimize
+$\max_{x\in\mathcal X}c_h(x)$, not all those costs simultaneously.
+Generators with negative $U$ coordinates, replacement of the canonical basis
+or several additional states are OUTSIDE the theorem, even if their physical
+response entries might be nonnegative.
+
+\section{An arbitrary single column is dominated by a subset indicator}
+\begin{lemma}
+For any nonzero $h\ge0$, let $h_* =\max_i h_i$ and
+$T=\{i:h_i=h_*\}$. Replacing $h$ by the binary indicator $\mathbf1_T$
+never increases the minimum source-update count for any binary source $x$.
+\end{lemma}
+\begin{proof}
+Using $\lambda>0$ is possible only when $\operatorname{supp}(h)$ is contained
+in $\operatorname{supp}(x)$, since source zeros cannot be cancelled by positive
+coefficients. Nonnegative residuals require $\lambda\le1/h_*$.
+For $\lambda<1/h_*$ no positive source coordinate is eliminated, so the
+extra generator adds work and is dominated by the base-only representation.
+At $\lambda=1/h_*$ exactly the coordinates in $T$ are eliminated. Its saving
+is $|T|-1$. The indicator generator is feasible for every source that permitted
+this use of $h$, eliminates the same $T$, and can be feasible for more sources.
+Thus its pointwise minimum count cannot be larger.
+\end{proof}
+For a nonempty subset $T$ this yields the exact count
+\[
+ c_T(x)=|\operatorname{supp}(x)|-
+ (|T|-1)\mathbf1_{T\subseteq\operatorname{supp}(x)}.
+\]
+Using no extra state is the zero-column case and has worst count $R$.
+This dominance argument concerns ONE column; with two columns, combinations
+can eliminate coordinates in ways the individual-column argument does not cover.
+No automatic multi-column extension is asserted.
+
+\section{The lower bound for every allowed added generator}\label{basis1}
+Let $j=\max T$. The all-one source has count $R-|T|+1\ge R-j$.
+If $j=0$, the extra state saves nothing and the worst count is $R$.
+If $1\le j\le H$, choose $k=j-1$, $c=1$ and mantissa bits allone except
+$a_0=0$. This is a permitted source because $p\ge2$. Its support is
+\[
+ \{0,\ldots,j-1\}\ \cup\ \{j+1,\ldots,j+p-1\}.
+\]
+It misses $j$, cannot use $T$ and has $j+p-1$ nonzeros. Therefore
+\[
+ \max_x c_T(x)\ge\max\{p+j-1,R-j\},\qquad1\le j\le H.
+\]
+For $H\le j<R-1$, the top-window source with every coordinate except $j$
+present is permitted: use $k=H-1,c=1$ and turn off the corresponding
+non-leading mantissa bit. For $j=R-1$, the prefix of length $R-1$ is a
+permitted source. Each gives count $R-1$ and forbids $T$.
+
+Minimizing these lower bounds gives
+\[
+ \max_{x\in\mathcal X}c_h(x)\ge p+\lfloor H/2\rfloor
+\]
+for every arbitrary nonnegative $h$. In the middle range this follows because
+$\max(p+j-1,R-j)$ is at least
+$\lceil(R+p-1)/2\rceil=p+\lfloor H/2\rfloor$.
+The $j=0$ and $j\ge H$ bounds are no smaller, since $H\ge2$.
+
+\section{A prefix attains the unrestricted-one-column bound}
+Choose $j_* =\lfloor(H+1)/2\rfloor$ and $T=\{0,\ldots,j_*\}$.
+A source containing $T$ costs at most $R-j_*$.
+A source not containing $T$ with $c=0$ has at most $p$ nonzeros.
+For $c=1$ it must have $k\le j_*-1$. If $j_*\le k+p$, at least one
+mantissa bit is missing, giving at most $k+p\le j_*+p-1$ nonzeros.
+If $j_*>k+p$, its complete support ends below $j_*$ and has at most
+$k+p+1\le j_*\le j_*+p-1$ nonzeros. Thus
+\[
+ \max_x c_T(x)\le\max\{p+j_*-1,R-j_*\}
+                =p+\lfloor H/2\rfloor.
+\]
+\begin{proposition}
+Keeping the $R$ canonical positive states, the optimum over ONE arbitrary
+additional generator with nonnegative $U$ coordinates, even allowing arbitrary
+nonnegative real encoder coefficients, is exactly
+\[
+ \min_{h\ge0}\max_{x\in\mathcal X}c_h(x)=p+\lfloor(R-p)/2\rfloor.
+\]
+A binary prefix indicator attains it.
+\end{proposition}
+For $p=4,R=18$, the value is11. The earlier19-state/11-update construction
+is therefore optimal in this larger ONE-added-column class, not merely among
+prescribed prefixes. It is not a global19-state optimum under arbitrary basis
+changes or outside the specified cone.
+
+\section{Transition compatibility, actual cost and the next open part}
+In the prior construction attenuation shifts canonical coordinates, say by
+$J$, with $S U=U J$. Any allowed added column has
+$S U h=U J h$, a nonnegative combination of retained canonical generators.
+It therefore admits a positive attenuation implementation in this anchored
+class. The number of those transitions/additions can vary substantially.
+The theorem optimizes source-update count ONLY, not a simultaneous optimal
+state/update/attenuation schedule. The prefix's already-derived attenuation
+cost remains its own separate, scoped result.
+
+A weighted update is not automatically one chip cycle or a native matrix
+instruction. Dense array preparation for19 features can lose to18 direct
+responses; this theorem does not overturn that earlier service negative.
+Native fixed-word stability and exact versus tolerance-qualified quality also
+remain independent obligations. A more permissive final quantizer or factored
+scale can remove the need for the entire exact response family. Those are
+mandatory strong controls before claiming a practical application.
+
+The next substantive question is whether several unrestricted positive columns
+or different stable cones improve the known prefix frontier under the SAME
+numerical and physical contract. Positive-system, semigroup and range-sum
+results need primary inspection before asserting novelty. Search snippets are
+not lower-bound proofs. No new toy enumeration is needed to verify the elementary
+one-column proof; a future numerical test needs a genuinely unresolved native
+or application claim. This restricted extension is supporting scientific
+progress, not a selected whole dissertation topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and explicit limitation} (p.~\pageref{basis0}) and
+\emph{The lower bound for every allowed added generator} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{positive} L. Benvenuti, L. Farina.
+Minimal positive realizations: a survey of recent results and open problems.
+Kybernetika39(2),217--228,2003. Existing focused definition/Section3/
+Theorem2-statement reading; full proof survey not audited.
+\url{https://dml.cz/bitstream/handle/10338.dmlcz/135523/Kybernetika_39-2003-2_11.pdf}.
+\end{thebibliography}
+\end{document}

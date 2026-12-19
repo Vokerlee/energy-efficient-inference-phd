@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Finite comparison gain and the state that a numerical recovery must repair}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status: a classical graph baseline, not a new graph algorithm}
+All derivations here are analytical and unexecuted. Parameterized cycle ratios,
+feasible potentials and differential-cost summaries are established
+\cite{cycle,potentials}; richer one-sided relational reasoning also exists
+\cite{monadic}. The following explicit specialization identifies the
+obligation for a numerical-system application. The cycle criterion and
+telescoping argument must not be presented as an invented scientific apparatus.
+
+The companion note on persistent control memory gives a concrete
+normal BF16/binary32 example: present statistics can agree while hysteretic
+modes and later charges differ. It is not a measured neural system.
+
+\section{The declared graph and its numerical meaning}\label{basis0}
+Let$G=(V,E)$ be a finite directed graph and$S\subseteq V$ a nonempty
+set of allowed initial vertices. Discard vertices unreachable from$S$.
+A vertex contains the state needed for the declared comparison: for example,
+two policies under reference and candidate arithmetic, with their actual
+mode/statistic/source-version relations. The accumulated score counter is
+not part of$V$; it is an external mathematical sum of edge charges.
+
+Each edge$e$ has a signed comparison-bias increment$b(e)\in\mathbb R$
+and a nonnegative numerical discrepancy charge$a(e)\ge0$. If one edge
+represents one common logical region, a possible definition is
+\[
+ b(e)=(c_A^H(e)-c_B^H(e))-(c_A^L(e)-c_B^L(e)).
+\]
+Here$c_p^m(e)$ is the declared score of policy$p\in\{A,B\}$ and model
+$m\in\{H,L\}$ in that region. Such regions, state copies, stuttering,
+operand versions and scores require valid semantics. Waiting is not free
+physical time merely because a logical alignment uses a stuttering edge.
+The charge$a$ may quantify a specified observation discrepancy; obtaining
+or bounding it is separate paid work. No cheap oracle for$b$ is assumed.
+
+For a finite path$\pi$, define
+\[
+ B(\pi)=\sum_{e\in\pi}b(e),\qquad
+ A(\pi)=\sum_{e\in\pi}a(e).
+\]
+Empty paths have both sumszero. We seek a finite gain$\gamma\ge0$ and
+offset$\beta\ge0$ such that every allowed finite path satisfies
+\[
+ |B(\pi)|\le\gamma A(\pi)+\beta.\tag{1}
+\]
+This compares an additive score bias with the declared discrepancy charge.
+It is not a tensor norm bound, an expected-value identity or measured energy.
+The target is every finite prefix, not a terminal infinite-path cost.
+
+\section{Exact finite-graph criterion}
+For a directed cycle$C$ write$B_C=B(C)$ and$A_C=A(C)$.
+
+\begin{proposition}[Standard cycle/potential specialization]
+For a fixed$\gamma\ge0$, a finite$\beta$ satisfying(1) exists if and only if
+\[
+ |B_C|\le\gamma A_C\quad\text{for every reachable directed cycle }C.\tag{2}
+\]
+It suffices to check simple cycles. In particular a reachable cycle with
+$A_C=0$ and$B_C\ne0$ rules out every finite gain.
+\end{proposition}
+\begin{proof}
+For necessity, reach the cycle along a fixed finite prefix and repeat it$k$
+times. If either$B_C-\gamma A_C>0$ or$-B_C-\gamma A_C>0$, increasing$k$
+contradicts any fixed offset. For sufficiency, remove closed walks from a
+finite path until a simple path remains. Each removed closed walk decomposes
+into simple cycles and has nonpositive total weight under both edge weights
+$w_+(e)=b(e)-\gamma a(e)$ and$w_-(e)=-b(e)-\gamma a(e)$ by(2).
+The remaining path has at most$|V|-1$ edges. Thus both weighted sums are
+bounded above by the maximum over finitely many simple paths from$S$.
+Taking the larger bound andzero supplies$\beta$. A coarse valid choice is
+$(|V|-1)\max_{e\in E}|b(e)|$, using$a\ge0$; if$E$ is empty usezero.
+\end{proof}
+
+If all zero-charge cycles havezero bias, the least possible gain is
+\[
+ \gamma_*=
+ \max\left(0,\max_{\substack{C\text{ simple cycle}\\A_C>0}}
+                 \frac{|B_C|}{A_C}\right),\tag{3}
+\]
+where an empty inner maximum contributes no constraint. If a zero-charge
+cycle has nonzero bias set$\gamma_*=+\infty$. These are classical cycle-ratio
+consequences\cite{cycle}; zero denominators are handled explicitly rather
+than inserted into a ratio algorithm with different premises.
+
+\section{A constructive certificate without enumerating all paths}
+For$\sigma\in\{+1,-1\}$ set$w_\sigma(e)=\sigma b(e)-\gamma a(e)$.
+When(2) holds there are finite functions$\Phi_\sigma:V\to\mathbb R$ with
+\[
+ \Phi_\sigma(v)\ge w_\sigma(v,u)+\Phi_\sigma(u)
+ \quad\text{on every edge }(v,u).\tag{4}
+\]
+One construction takes$\Phi_\sigma(v)$ to be the maximum weight of any
+finite path starting at$v$, including the empty path. No positive cycle
+exists, so this maximum is finite. It satisfies(4) and is nonnegative.
+Equivalently, append a zero-cost terminal edge from every vertex and solve
+the corresponding shortest-path problem with weights$-w_\sigma$.
+This is standard feasible-potential machinery, not a new solver.
+
+Telescoping(4) gives
+\[
+ \sigma B(\pi)-\gamma A(\pi)
+ \le\Phi_\sigma(v_0)-\Phi_\sigma(v_T)
+ \le\Phi_\sigma(v_0).
+\]
+Thus$\beta=\max_{v\in S,\sigma}\Phi_\sigma(v)$ is a certificate.
+For a newly supplied state, potential lookup is cheap only after the state
+relation is known and the table/function is prepared and serviced. The
+construction of a graph from numerical tensors may be the expensive part.
+
+Nontermination is not assumed away here: each scored path is finite, and
+the potentials are bounded because$V$ is finite and(2) holds. This is a
+different objective from the terminating-run semantics of\cite{potentials}.
+It does not contradict that paper's termination requirement for its stated
+anti-potential theorem. A fixed finite DAG has no cycles and therefore a
+finite offset, which may still be too large to decide the intended ranking.
+
+\section{Why control disagreement alone is not the criterion}\label{basis1}
+For a hysteretic reference/candidate mode pair$(1,0)$ held by identical
+deadband observations, the graph can contain a self-loop with$a=0$ and
+$b=c_1-c_0>0$. It is a concrete witness to failure of finite gain when its
+input stream and state relation can repeat. The companion note constructs
+such a repeatable suffix with identical numerical filter states.
+
+Conversely, suppose both compared policies have the same model-induced
+charge correction on every repetition of an uncertain mode state. The
+four-execution bias increment is thenzero even if their individual model
+cost corrections are nonzero. A self-loop with$a=0,b=0$ does not violate(2).
+More generally signed cycle charges can cancel. Treating every unresolved
+guard or every unequal mode as a necessarily unbounded comparison bias
+would be incorrect. This is consistent with existing relational cost
+reasoning, not a claim that it cannot express the cancellation.
+
+\section{Exact graphs and conservative abstractions are different}
+The necessity argument assumes every graph path admitted in the statement
+can occur in the defined model class, including repetitions of a cycle.
+If edges come from independent per-step interval bounds, a graph may include
+incompatible choices from different source histories. Then(2) still supplies
+a sufficient certificate if every concrete path is covered, but a violating
+abstract cycle is only an unresolved proof obligation. It is not an actual
+network instability or lower bound without a realizable repeating witness.
+
+Finite native arithmetic, source versions, EMA state, retained modes,
+data-dependent coefficients and any feedback affecting observations must
+appear in a valid state/transition relation or in sound abstractions.
+Reusing a cheap-path radius after divergence is not such a relation.
+One-sided rules and functional refinements already provide expressive
+baselines\cite{monadic}; this note does not solve their numerical acquisition.
+
+\section{Recovery must remove an actual obligation}
+A proposed recovery action may reduce current tensor error while leaving
+the graph vertex's relevant mode uncertainty unchanged. Recomputing a
+present statistic in the hysteresis example does exactly that: the zero-
+charge nonzero-bias loop is still possible. A retained reference mode,
+valid replay from a checkpoint, or a genuine synchronizing transition can
+change this relation. The required storage, arithmetic, input availability
+and any change to controller behaviour are charged separately.
+
+Replacing one outgoing edge by a repair does not automatically solve the
+global problem. A policy may avoid that edge, the repair may not actually
+identify the state, or another violating cycle may remain reachable. A
+selection of paid observations/repairs must be analyzed in the resulting
+controlled graph with the correct quantification over source inputs.
+Feedback-set selection, games and observation planning have existing theory;
+no new optimal repair algorithm is claimed here.
+
+For an actual cheap comparison$D_L$ and a sound bound$|R|\le\gamma A+\beta$,
+the sign of$D_H=D_L+R$ is fixed if$|D_L|>\gamma A+\beta$. This is an
+ordinary robust interval consequence. Tightening$A$, reducing a relevant
+state ambiguity, or changing the comparison model may each have a price.
+An always-abstaining certificate is sound but not a useful performance result.
+
+\section{What could still be substantive research}
+The mathematical tools above already exist. A useful contribution would
+need a new tractable construction or quantitative limitation for numerical
+AI controllers, proving which state relation and source observations suffice,
+how a finite/native graph is represented without the full tensor state,
+which recoveries are causally available, and what they cost. It must exceed
+renaming potentials or combining known algorithms. No new experiment,
+hardware design, calibrated energy estimate or validated neural prevalence
+is supplied by this note.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The declared graph and its numerical meaning} (p.~\pageref{basis0}) and
+\emph{Why control disagreement alone is not the criterion} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{cycle} K. Bringmann, T. D. Hansen, S. Krinninger. Improved Algorithms
+for Computing the Cycle of Minimum Cost-to-Time Ratio in Directed Graphs.
+ICALP2017,124:1--124:16. Sections2.2--2.3 definitions/structural lemmas
+inspected; later algorithms and complexity proofs not audited.
+\url{https://doi.org/10.4230/LIPIcs.ICALP.2017.124}.
+\bibitem{potentials} \DJ or\dj e \v{Z}ikeli\'{c} et al. Differential Cost
+Analysis with Simultaneous Potentials and Anti-potentials.
+arXiv:2204.00870v2,2022. Section3, definitions/Theorems4.1--4.2 and
+AppendixB proof of Theorem4.2 inspected; synthesis/evaluation not audited.
+\url{https://arxiv.org/html/2204.00870v2}.
+\bibitem{monadic} I. Radi\v{c}ek et al. Monadic refinements for relational
+cost analysis. PACMPL2(POPL),36,2018. Selected Section5 judgments/rules
+and Theorem5.1 statement inspected; full metatheory not audited.
+\url{https://doi.org/10.1145/3158124}.
+\end{thebibliography}
+\end{document}

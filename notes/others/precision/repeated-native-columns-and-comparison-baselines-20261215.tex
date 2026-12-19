@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Repeated native columns as a mandatory simulation baseline}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and scope}
+This is a source-derived baseline for the existing seven-stage relational
+rejoin fixture, not a new compiler method or measured speedup. Sharing
+identical expressions is classical. Existing synthesis work also considers
+arithmetic and movement costs, while distinguishing real rewrites from strict
+floating-point behavior\cite{diospyros}. No external paper was newly reviewed
+for this note; that prior retains its canonical reading limits.
+
+\section{A bit-preserving column quotient}\label{basis0}
+Let $x\in\mathrm{BF16}^{1\times K}$ and
+$W\in\mathrm{BF16}^{K\times N}$ be finite inputs. Suppose columns $j,j'$
+have identical weight words, bias words, input versions and ordered native
+operation graphs, including initial zeros, products, merges and rounding.
+Each corresponding operation then receives identical words, by induction
+through the graph, and produces identical words under deterministic semantics.
+One representative evaluation can supply both output values.
+
+This is a sufficient syntactic identity, not a complete semantic-equivalence
+test. Source purity, exceptions, observed side effects and any physical output
+writes must be part of the contract. The fixture rejects nonfinite execution
+and canonicalizes numeric zeros at its BF16 boundary. No claim is made for
+arbitrary devices, flags or NaN payloads. Graph sharing must not reassociate
+$\sum_k\operatorname{RN}(x_k w)$ into
+$\operatorname{RN}(w\sum_k x_k)$; those are different native computations.
+
+If the full reduction has $d$ distinct admitted column graphs, $d$ dot
+products suffice for its values. Expansion still costs $N$ writes when a dense
+physical result is required. A software simulator may keep multiplicities
+only if every downstream consumer can use them with the same semantics.
+Discovering classes in arbitrary weights requires paid preparation and
+version invalidation; the fixture instead declares its classes explicitly.
+
+\section{Application to the actual fixture source}\label{basis1}
+In \texttt{scripts/relational\_rejoin\_arithmetic.py},
+\texttt{weights} fills every column with \texttt{other\_weight} and replaces
+column zero by \texttt{first\_weight}. Bias is common to all columns. The
+recipe sequence is $(0,1,2,2,3,4,5)$, with $K=N=128$ and one source row.
+All stages except recipe3 have one column class; recipe3 has two. Thus one
+legitimate trajectory needs EIGHT representative dots across seven stages,
+instead of $7\cdot128=896$ column dots. Its own previous decoded tensor and
+controller state are preserved; trajectories are not teacher-forced together.
+
+The ordered reference starts each dot at positive zero, performs128rounded
+product additions and one outer zero merge. Three one-class stages have a
+nonzero bias. Literal representative work therefore has1024products and
+1035additions. The four-chain candidate has128chain additions, four chain
+merges and one outer merge per dot, hence1024products and1067additions.
+These are analytical scalar-operation counts, not executed or optimized timings.
+
+The previous output has one value class except after recipe3, where its first
+coordinate and remaining127coordinates may differ. The exact ordered input
+sequence is still reconstructed logically in every reduction. The subsequent
+BF16 conversion and elementwise encoding act identically within each class.
+The row maximum is the maximum of at most two representative magnitudes;
+duplicate values cannot change a finite maximum. Thus the fixture's shared
+scale/header and decoded classes can be propagated without a dense array,
+provided logical coordinates and multiplicities remain available. No further
+reduction reassociation or removal of rounded repeated additions is assumed.
+
+\section{What the comparison now has to price}
+The frozen active certificate records5376live summary products, seven candidate
+calls and9240prepared descriptor payload bytes from98304weight entries.
+Replacing only its candidate calls by the column quotient gives6400products;
+four directly simulated quotient trajectories together need4096products.
+Two expensive reference trajectories alone need2048products. These are counts
+under the literal described algorithms, not lower bounds. The bound routine
+can ALSO exploit repeated operands and shared expressions. It would be unfair
+to optimize only the reference or only the candidate.
+
+For the resource-only comparison, fixed-high policy $B$ has an input-independent
+seven-instruction score. If its valid completion and fixed schedule are
+separately established, only the adaptive reference mode count is unknown:
+\[
+ D_H=\kappa+7o-k_H w.
+\]
+Here $\kappa>0$ is setup score, $o\ge0$ observer score per step,
+$w>0$ the difference between high/low logical prices, and $k_H$ the number
+of low choices on the adaptive reference trajectory. This could remove the
+need to evaluate $B$'s tensor outputs for THAT claim. It does not remove a
+required domain-validity proof or evaluate $B$'s neural quality for free.
+
+Scalar counts alone cannot decide wall time: the ordered chain is deeper,
+the candidate has parallel chains, and interval checks have their own SIMD,
+memory and dependency costs. No host-cost win or loss is established here.
+Output materialization and validation observables must match across controls.
+Nor does software expression sharing remove the specified target array's
+physical issue, return or memory service.
+
+\section{Research decision}
+Keep the seven-stage instance as a correctness and post-divergence example.
+Any performance interpretation requires optimized exact column sharing,
+optimized bound sharing and the SAME output/claim contract. Its literal
+structure supplies no evidence that a trained dense model has the required
+classes. Another numerical gate on this fixture alone would not demonstrate
+a new scientific method. The useful open problem remains a priced structural
+certificate for a nontrivial native controller class, compared with a strong
+exact reference, existing relational analysis and multilevel estimators.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A bit-preserving column quotient} (p.~\pageref{basis0}) and
+\emph{Application to the actual fixture source} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{diospyros} A. VanHattum, R. Nigam, V. T. Lee, J. Bornholt,
+A. Sampson. Vectorization for Digital Signal Processors via Equality Saturation.
+ASPLOS2021,874--886. \url{https://doi.org/10.1145/3445814.3446707}.
+Previously reviewed selected sections only; rewrite proofs and experiments
+not independently reproduced. This reference supports the existing synthesis
+baseline, not a claim that arbitrary floating rewrites are bit-preserving.
+\end{thebibliography}
+\end{document}

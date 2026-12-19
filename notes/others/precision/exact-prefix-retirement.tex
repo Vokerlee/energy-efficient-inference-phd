@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fl}{\operatorname{fl}_{32}}
+\newcommand{\Z}{\mathbb{Z}}
+\title{Exact Prefix Retirement Under Ordered Floating-Point Accumulation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Local standalone draft;
+The statements specialize elementary representability and deterministic
+rounding. They are not a claim of a new accumulation theorem or hardware-energy
+measurement.
+
+\section{Reference sequence and the return boundary}\label{basis0}
+Consider one output vector with $N\geq1$ scalar lanes and $G\geq1$ consecutive
+reduction groups. Let $d_g\in\Z^N$ be the integer dot-product vector for group
+$g\in\{1,\ldots,G\}$. A single integer exponent $e_g\in\Z$ applies to its lanes.
+The corresponding partial vector and reference prefix are
+\[
+ x_g=d_g\,2^{e_g},\qquad
+ s_0=+0,\qquad s_g=\fl(s_{g-1}+x_g).
+\]
+Here $\fl$ acts componentwise and denotes IEEE binary32 round-to-nearest,
+ties-to-even. Each $x_g$ is exactly representable. Assume the complete reference
+chain is finite and has no negative-zero result. The latter follows in the
+normal integer/POT domain below when the chain starts at positive zero.
+A bias or output conversion applied after $s_G$ is unchanged.
+
+An ordinary interface can return every $x_g$. A proposed upstream retainer may
+instead return one certified prefix followed by ordinary partials. It must
+preserve the reference sequence, not merely its exact-real sum. Internal
+retention, exponent caches and narrow/wide accumulators are established
+architectural controls~\cite{zhang,mgs}.
+
+\section{A sufficient integer update condition}
+Suppose the previous prefix is represented as $s_{g-1}=q\,2^{\ell}$, where
+$q\in\Z^N$ is stored and $\ell\in\Z$ is shared by the vector. Define
+\[
+ \ell'=\min(\ell,e_g),\quad
+ a=\ell-\ell',\quad b=e_g-\ell',\quad
+ q'=2^a q+2^b d_g.
+\]
+The nonnegative integers $a$ and $b$ are alignment distances. A bounded shifter
+may reject either distance above a declared integer $L\geq0$. Before committing
+the update, require that both aligned operands fit signed32 bits and that
+every lane satisfies
+\[
+ -2^{23}\leq q'_i\leq 2^{23}-1,\qquad i\in\{1,\ldots,N\}.
+\]
+The exact integer sum then fits signed32 bits as well. A wider software oracle
+may check these bounds; that does not make wider hardware arithmetic free.
+
+For example, the sufficient normal exponent domain
+$-126\leq \ell,e_g\leq104$, signed24-bit stored $q$, and incoming
+$|d_{g,i}|<2^{22}$ make the represented nonzero operands and accepted results
+finite normal binary32 values. Every signed24-bit integer is exactly
+representable in binary32~\cite{higham}. Multiplication by these powers of two
+is exact in this domain. Therefore an accepted $q'$ represents the exact-real
+sum of the two reference operands, and
+\[
+ \fl(s_{g-1}+x_g)=q'2^{\ell'}.
+\]
+The first contribution is checked directly from $s_0=+0$; no sentinel exponent
+needs a physical alignment operation. For other exponent or arithmetic
+domains a separate condition or the original floating path is required.
+
+\section{A prefix can be retired once}\label{basis1}
+\begin{proposition}
+If the update condition holds for groups $1,\ldots,p$, a retainer can replace
+their interface packets by the single vector $s_p$. Returning $s_p$ followed
+by $x_{p+1},\ldots,x_G$ preserves every subsequent reference prefix, provided
+the consumer starts at positive zero, keeps the indicated order, and uses
+the same binary32 operations.
+\end{proposition}
+\begin{proof}
+Induction on the accepted groups establishes that the retained vector equals
+the reference $s_p$ in every lane. Adding this finite vector to positive zero
+reproduces its bits under the stated zero convention. The remaining recurrence
+receives the same previous value and the same next operand at every step;
+deterministic rounding therefore gives the same bits at every subsequent step.
+\end{proof}
+
+At the first rejected group $g=p+1$, emit the preceding prefix and the ordinary
+current partial. Then use ordinary returns for the remainder. The failed
+integer candidate must not overwrite the retained preceding prefix. If the
+guard never rejects, only $s_G$ is returned. A failure at the first group needs
+no zero-prefix packet.
+
+\section{Why repeated independent chunks need another argument}
+Exactness of each chunk from zero does not preserve its addition to a preceding
+rounded prefix. In binary32, with $S=2^{24}$,
+\[
+ \fl(\fl(S+1)+1)=S,
+ \qquad \fl(S+\fl(1+1))=S+2.
+\]
+Thus a retainer cannot restart independent chunks after a flush and assume the
+same sequential result. It can stop after its first rejected prefix, as above,
+or retain enough reference state to establish a new valid invariant. This is
+the usual nonassociativity of floating-point addition~\cite{higham}.
+
+\section{What the certificate does not establish}
+The certificate preserves the specified encoded operator. If $d_g$ was
+obtained from quantized activations or weights, it does not establish equality
+to the unquantized network or a task-quality bound. It also does not reduce
+the number of incoming products.
+
+A plain upstream FP32 accumulator already returns only one final vector.
+FP32 computation with exact compact-state coding is another necessary control.
+Any incremental advantage of the integer retainer must pay shifts, guards,
+state packing, normalization, metadata, queues and required ports. A rejected
+update may produce a two-packet burst; finite buffering or backpressure is
+required. Less interface traffic does not imply less internal state traffic,
+fewer analog conversions, or lower whole-system energy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Reference sequence and the return boundary} (p.~\pageref{basis0}) and
+\emph{A prefix can be retired once} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{higham}
+N.~J.~Higham. \emph{Accuracy and Stability of Numerical Algorithms},
+2nd ed. SIAM, 2002. \url{https://doi.org/10.1137/1.9780898718027}.
+\bibitem{mgs}
+V.~Natesh, H.~T.~Kung, D.~Kong. MGS: Markov Greedy Sums for Low-Power
+DNN Accumulation. IPDPS, 2026.
+\url{https://www.eecs.harvard.edu/htk/static/files/2026-ipdps-natesh-kung-kong.pdf}.
+\bibitem{zhang}
+C.~Zhang, L.~Borges, M.~Diamond, O.~Franza.
+Transforming floating-point addition into integer addition for artificial
+intelligence applications. US20250284460A1, 2025.
+\url{https://patents.google.com/patent/US20250284460A1/en}.
+\end{thebibliography}
+\end{document}

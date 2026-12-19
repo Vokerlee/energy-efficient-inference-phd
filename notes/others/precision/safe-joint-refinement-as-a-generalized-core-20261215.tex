@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Safe joint precision refinement: an existing graph core and a restricted hardness construction}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the exact point of this piece}
+NEW analytical derivation AFTER the first heterogeneous-refinement gate49437014838
+at sourceca5edc437a09c089fddbd92957db3435ff4d593e. That gate passed the finite
+heterogeneous/subset corpus, not the reduction, peeling procedure, partition
+extension, three-input example or complexity construction below. No numerical
+execution or compilation validates this piece.  Scientific priority is unresolved.
+
+The companion heterogeneous-source-grids-and-coordinate-refinement-order
+note contains the general manual source-grid proof used here. Its subset
+criterion is a premise of this piece, not an already mechanized theorem.
+Generalized cores and their peeling algorithm are PRIOR\cite{bz}.
+Minimum-core optimization and clique connections are also PRIOR\cite{wood,li}.
+The candidate content is an explicit numerical translation and a restrictive
+receiver realization, not a new graph algorithm or graph-theoretic hardness.
+
+\section{One offered refinement per coordinate}\label{basis0}
+Let $V\in\mathbb R^{N\times K}$ be fixed, $G=V^TV$, and let $d_i$ be the
+source unit on coordinate $i$. Sources range independently over the fixed
+positive binary binades and finite alphabets specified in the companion note.
+All products and losses are exact decoded values. Fix a baseline precision
+$q_i\ge3$ and an offered finer precision $p_i$ with $q_i<p_i\le b_i-1$ on
+upgradable coordinates $i\in U\subseteq\{1,\ldots,K\}$.
+Other coordinates remain at baseline; their own fine identity reconstruction
+is not assumed. Write the respective spacings as $\Delta_i^0$ and
+$\Delta_i^1$, with $\Delta_i^1=\Delta_i^0$ outside $U$.
+Set
+\[
+ g_i=\Delta_i^0-\Delta_i^1\ge0,\qquad
+ a_i=\sum_{j\ne i}\Delta_j^0|G_{ij}|-2d_iG_{ii},\qquad
+ w_{ij}=g_j|G_{ij}|\ge0\quad(i\ne j),\quad w_{ii}=0.
+                                                        \tag{1}
+\]
+A chosen set $S\subseteq U$ upgrades exactly those coordinates. Call it
+\emph{safe} if its receiving squared error never exceeds baseline error
+on the entire declared Cartesian source domain. This is a relative order
+claim, not an absolute error budget, task-quality guarantee or speedup.
+
+\begin{proposition}[analytical, conditional on the companion subset criterion]
+The chosen set $S$ is safe if and only if
+\[
+                  \sum_{j\in S}w_{ij}\ge a_i\quad(i\in S).
+                                                        \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+The fine endpoint has step $\Delta_j^0-g_j\mathbf1[j\in S]$.
+Substitute it into the companion condition
+$2d_iG_{ii}\ge\sum_{j\ne i}\Delta_j|G_{ij}|$ for $i\in S$ and rearrange.
+No source or Gram acquisition is supplied free by this substitution.
+\end{proof}
+
+Equation (2) is exactly an existing monotone vertex property at level zero:
+$f(i,S)=\sum_{j\in S}w_{ij}-a_i$. The weights can be asymmetric even when
+$G$ is symmetric. Subtracting a vertex-dependent constant preserves
+monotonicity. Theorem2.1 of\cite{bz} is therefore a direct prior for the
+peeling principle. Their later implementation discussion additionally
+assumes a common empty-set property value; do not copy that operation bound
+without checking it for $f(i,\emptyset)=-a_i$.
+
+\section{Maximum safe set is tractable; safe paths need not exist}
+Safe sets are closed under union: if $i$ belongs to one safe set, enlarging
+that set can only increase the left side of (2). The empty set is safe.
+Consequently their union is the unique inclusion-largest safe set $C$.
+
+Start $T=U$. While some $i\in T$ has $\sum_{j\in T}w_{ij}<a_i$, delete it.
+No safe set can lose its first vertex in this process: just before such a
+deletion it would be contained in $T$, and monotonicity would forbid the
+failed inequality. The final set satisfies (2) and contains every safe set,
+so it is exactly $C$, independently of deletion order. This is the standard
+generalized-core argument, included to make the numerical reduction explicit.
+
+After preparing all dense weights, a queue with maintained sums uses
+$O(K^2)$ scalar preparation/updates and $O(K^2)$ cached weights: each deleted
+coordinate changes each remaining row once. Dense Gram preparation itself
+can cost $O(NK^2)$ products and must be charged separately. This does not
+make dense current-input preparation cheaper than a receiving GEMM.
+
+Union closure does not imply intersection closure or an accessible path of
+safe singleton upgrades. With five-bit sources, baseline precision3 and
+offered precision4 on all coordinates, let
+\[
+ V=\begin{bmatrix}1&1&0\\0&1&1\\0&1&0\end{bmatrix},
+ \qquad G=\begin{bmatrix}1&1&0\\1&3&1\\0&1&1\end{bmatrix}.
+                                                        \tag{3}
+\]
+This receiver is full rank and uses integer BF16-representable coefficients.
+After dividing (2) by $2d$ with $d=1/16$, all three thresholds are one,
+and the nonzero weights are exactly the edges $1$--$2$--$3$ of weightone.
+Both $\{1,2\}$ and $\{2,3\}$ are safe, but their intersection $\{2\}$ is
+not. No singleton is safe. Thus union closure alone cannot justify a
+sequence of guaranteed non-worsening coordinate refinements.
+Equation (3) and its source-uniform conclusions remain analytical/unexecuted.
+
+\section{Fixed disjoint execution groups}\label{basis1}
+Suppose the hardware/compiler exposes a fixed partition $B_1,\ldots,B_L$
+of the upgradable coordinates: an action upgrades every coordinate of one
+group. For selected groups $T\subseteq\{1,\ldots,L\}$ put
+$S(T)=\bigcup_{g\in T}B_g$. Its safe-set test is
+\[
+ F(g,T)=\min_{i\in B_g}
+     \left(\sum_{j\in S(T)}w_{ij}-a_i\right)\ge0\quad(g\in T).
+                                                        \tag{4}
+\]
+This is again monotone in $T$, so deleting a group with $F(g,T)<0$ gives
+the unique inclusion-largest safe union of groups. A queue can update the
+underlying coordinate row sums as groups are removed; each coordinate pair
+is still processed at most once. Group-internal support must be retained
+while that group is active. Arbitrary overlapping actions must not be
+replaced by disjoint groups or have their repeated gains double-counted.
+
+This supplies a candidate restricted synthesis capability from the numerical
+law: detect all upgrades belonging to some safe jointly executable union.
+It does NOT minimize the selected group size, cost, quantization loss or
+target energy, and it cannot implement unsupported bit widths or scales.
+
+\section{A restrictive realization of the difficult minimum-size question}
+Consider instead the decision problem: does a nonempty safe set with at most
+$r$ coordinates exist? The following analytical construction makes the connection
+to the existing minimum-core problem explicit, while avoiding a free
+arbitrary positive-semidefinite metric as an input oracle.
+
+Given a simple graph $H$ and a variable integer $k\ge1$, first peel vertices
+of degree below $k$. Any clique of size $k+1$ survives, and any subgraph of
+minimum degree at least $k$ is contained in the remainder. If empty, the
+clique answer is no and one can output the fixed full-rank no-instance
+$V=\left[\begin{smallmatrix}1&1\\0&1/2\end{smallmatrix}\right]$,
+$r=1$, with the same precisions below. Both singleton upgrades fail its
+companion exact criterion, so it admits no nonempty action of size at mostone.
+Otherwise let the remaining vertex degrees be $D_i\ge k$.
+
+Construct a receiver $V$ with one column per remaining vertex as follows:
+one row $e_i^T+e_j^T$ for every edge $ij$; $D_i-k$ private rows $e_i^T$
+for every vertex $i$; and one row $\tfrac12e_i^T$ for every vertex.
+Here $e_i$ denotes the coordinate unit vector. Every entry is in
+$\{0,1/2,1\}$, hence exactly BF16-representable. The private half rows
+ensure full column rank. The number of rows is polynomial in graph size,
+and direct multiplication gives
+\[
+ G_{ij}=\mathbf1[ij\in E(H)]\ (i\ne j),\qquad
+ G_{ii}=2D_i-k+\tfrac14.                                \tag{5}
+\]
+Use the SAME fixed five-bit source alphabet in $[1,2)$ on every input,
+baseline nearest-even precision3 and offered precision4. Thus
+$d=1/16$, $\Delta^0=4d$, $\Delta^1=2d$; these do not encode $k$.
+Substituting (5) into (2) gives
+\[
+                 \deg_{H[S]}(i)\ge k-\tfrac14\quad(i\in S),
+ \quad\text{equivalently}\quad \deg_{H[S]}(i)\ge k.      \tag{6}
+\]
+The equivalence uses integer degrees, not an approximate comparison.
+With $r=k+1$, a nonempty set satisfying (6) must have exactly $k+1$
+vertices and be a clique. Conversely such a clique supplies a safe set.
+Thus CLIQUE reduces to the minimum-cardinality safe-refinement decision
+under this very restricted full-rank finite-coefficient receiver class.
+Conditional on the companion exact criterion, membership in NP follows
+by checking a proposed $S$ through a rational Gram and polynomially many
+row inequalities. This is a candidate NP-completeness statement for
+VARIABLE $k,r,N,K$, not a lower bound for a fixed128-input device.
+
+Wood--Hicks\cite{wood}, Theorem1, already uses the clique/$k+1$ connection
+for core containment. Its restriction does not alone prove fixed-$k$
+hardness: a fixed-size clique can be enumerated polynomially. Our argument
+explicitly lets $k$ vary. Li et al.\cite{li} study minimum cores containing
+query vertices; that anchored problem is not identical to the nonempty
+unanchored question here. No new graph hardness is claimed. The possible
+addition is the explicit realization (5)--(6) by a narrowly constrained
+numerical receiver and fixed quantizer/source formats.
+
+The maximum and minimum-size questions therefore must not be conflated.
+The largest safe set is available by standard peeling, but its existence
+does not yield a cheap smallest joint action, even though no current-input
+receiving loss oracle is requested. This is an objective-dependent
+complexity boundary, not a claim that every dynamic controller is hard.
+
+\section{Practical premises and what remains to test}
+Static Gram preparation, domain guarantees, cached gain tables, versioning,
+native exactness and execution-group limitations all remain paid. The action
+being ordered is a precision UPGRADE, not an automatically energy-saving
+optimization. No absolute task budget or benefit per bit follows from safety.
+The fixed positive Cartesian binade promise can be too restrictive for real
+activations; none of these examples establishes network prevalence.
+
+No new protocol/source/run tests this follow-through. A future useful
+discriminator should test the numerical-to-core translation, grouping and
+receiver realization against direct finite source losses for small graphs,
+including deletion-order independence and the distinction between largest
+and smallest groups. It should not benchmark the known peeling algorithm
+as a new invention or launch another uniform precision/model sweep.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One offered refinement per coordinate} (p.~\pageref{basis0}) and
+\emph{Fixed disjoint execution groups} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-heterogeneous-refinement.md}{2026-12-15 heterogeneous refinement} (run 49437014838).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{bz} V. Batagelj and M. Zaver\v{s}nik. Generalized Cores.
+arXiv:cs/0202039v1,2002. \url{https://arxiv.org/pdf/cs/0202039}.
+Focused Section2 definitions, Theorem2.1 proof and Section3.1 assumptions.
+The2011 journal version and implementation were not audited.
+\bibitem{wood} C. I. Wood and I. V. Hicks. The Minimal k-Core Problem for
+Modeling k-Assemblies. J. Mathematical Neuroscience5,Article14,2015.
+\url{https://doi.org/10.1186/s13408-015-0027-4}.
+Focused Section2.2 definitions and Theorem1 proof; enumeration algorithms,
+counting-complexity claims and experiments not audited.
+\bibitem{li} C. Li et al. Efficient Progressive Minimum k-Core Search.
+PVLDB13(3),361--374,2019. \url{https://www.vldb.org/pvldb/vol13/p362-li.pdf}.
+Focused abstract/Introduction and query-vertex problem scope; optimization
+proofs and experiments not audited. This is adjacent prior, not an
+attribution of the numerical construction to that source.
+\end{thebibliography}
+\end{document}

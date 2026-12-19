@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Stored rate, numerical width and adaptive execution granularity}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope and established work.}
+Current-input level optimization, shared-random reconstruction and
+entropy-aware alphabets already exist~\cite{quiver,simba,ecasq}. In particular,
+ECASQ allows arbitrary permissible reconstruction sets; restricting levels to
+representable numbers alone is not a new problem formulation. This note
+separates three costs that cannot generally share one ``bits per value''
+label: stored indices, decoded numerical operands and actual execution modes.
+The algebra and counting are elementary, not claims of a new general coding
+theorem, measured hardware saving or a selected PhD contribution.
+
+\section{Labels do not specify numeric operands}\label{basis0}
+An encoder stores $c_i\in\{0,\ldots,s-1\}$ for source coordinate $i$.
+A decoder reconstructs $v_i=D(h_i,c_i)$, where $h_i$ is any shared state
+or random value. Its numerical reconstruction alphabet is
+$\mathcal V=\{D(h,c):h,c\text{ admissible}\}$.
+Fixed index width is $b_{\mathrm{label}}=\lceil\log_2s\rceil$ bits;
+entropy-coded average rate is a different quantity. Neither identifies the
+precision of $v_i$, even if the decoder table is small and $h_i$ need not
+be transmitted per entry.
+
+For a fixed receiver $W\in\mathbb R^{N\times K}$ and decoded column vector
+$v\in\mathbb R^K$, native integer multiplication can use the special form
+\[
+ v=a\mathbf1+\delta z,\qquad z\in\mathbb Z^K,\quad\delta>0,
+ \qquad Wv=\delta Wz+aW\mathbf1.
+\]
+Here $a$ and $\delta$ are shared by all $K$ entries under this interface.
+The prepared $W\mathbf1$ still costs storage and the live correction costs
+an output-vector operation. Per-entry random offsets/scales do not generally
+have this common form. A LUT multiplication engine or another instruction
+interface can implement more general maps, but its costs and semantics differ.
+The width result below is not a lower bound against all such engines.
+
+\section{Minimum width of an exact common affine integer embedding}
+Let $\mathcal V=\{v_0,\ldots,v_{s-1}\}$ contain at least two distinct finite
+dyadic numbers. Pick a dyadic $\varepsilon=2^m>0$ making
+$n_j=(v_j-v_0)/\varepsilon$ integers, with integer exponent $m$.
+Let $g$ be the positive greatest common divisor of the nonzero $n_j$ and set
+\[
+ \delta_* =\varepsilon g,\qquad
+ D_* =\frac{\max_jv_j-\min_jv_j}{\delta_*}\in\mathbb N.
+\]
+These quantities do not depend on choosing a finer common $\varepsilon$.
+
+\begin{proposition}
+Allowing an arbitrary real common offset $a$, the smallest contiguous integer
+range representing all levels exactly has span $D_*$. With all $2^b$ codes
+of an unsigned or two's-complement $b$-bit integer available, the minimum
+width is
+\[
+ b_{\min}=\left\lceil\log_2(D_*+1)\right\rceil.
+\]
+\end{proposition}
+\begin{proof}
+Suppose $v_j=a+\delta z_j$ with integer $z_j$ and positive $\delta$.
+Every $(v_j-v_0)/\delta$ is integer. By the integer Bezout identity, a
+linear combination of these differences equals $\varepsilon g=\delta_*$;
+thus $\delta_*/\delta$ is a positive integer. Hence $\delta\le\delta_*$
+and the integer span is at least $D_*$. Conversely choose
+$a=\min_jv_j$, $\delta=\delta_*$ and
+$z_j=(v_j-a)/\delta_*$, attaining the span. Translate these integer
+codes if needed to fit a two's-complement range; the translation changes $a$.
+A width $b$ fits precisely when $D_*\le2^b-1$.
+\end{proof}
+
+A symmetric range excluding the most-negative code has smaller capacity;
+zero-preserving offsets, restricted scales and legal ISA fields add further
+constraints. If only power-of-two scales are allowed, the largest permitted
+spacing is the largest power of two dividing all level differences, which
+can be smaller than $\delta_*$. A constant alphabet is handled separately
+without the nonzero-gcd construction. Nonfinite levels are excluded.
+
+\paragraph{A BF16 analytical witness.}
+Take three exactly BF16-representable levels
+\[
+ \mathcal V=\{-1,\ 0,\ 1+2^{-7}\}.
+\]
+Relative differences from $-1$ are $0,128/128,257/128$.
+Since $\gcd(128,257)=1$, $\delta_*=1/128$, $D_*=257$ and $b_{\min}=9$.
+Two stored index bits therefore cannot be interpreted as two-bit numeric
+operands with one common affine output reconstruction. This is a feasibility
+witness, not a measured frequency in QUIVER, Simba or trained networks.
+Rounding these levels again to fit INT8 changes the codec and its error law.
+Decoding them to BF16 preserves their values but does not reduce a BF16
+multiplier's arithmetic width. INT9 is not an existing mode of our array.
+
+Exact real embedding also does not prove bit-identical floating accumulation:
+factoring scales and offsets can change intermediate rounding. The reference
+arithmetic, integer overflow, retirement and output correction must be checked
+separately, as in the state-local arithmetic-equivalence note and the existing
+simulator-accuracy article. No additional reference GEMM is proposed online.
+
+\section{Codebook ownership determines metadata amortization}\label{basis1}
+For a table with $s$ labels and $\ell$ shared-state alternatives, let $f$ be
+the stored bits per table value and $G$ the number of entries encoded with
+one table version. If that table is amortized across $R$ equal groups,
+an ideal first-order per-group count is
+\[
+ B_{\mathrm{group}}=G b_{\mathrm{label}}+\frac{fs\ell}{R}
+ \quad\text{bits}.
+\]
+This excludes framing, seed setup, alignment, entropy descriptors and
+decoder traffic. Against raw BF16 and for $b_{\mathrm{label}}<16$, ideal
+storage saving requires
+\[
+ G>\frac{fs\ell}{R(16-b_{\mathrm{label}})}.
+\]
+This is the manuscript's label/table accounting applied at an explicitly
+chosen ownership scale~\cite{simba}, not an unreported flaw in that work.
+
+For the analytical configuration $s=16$, $\ell=16$, $f=16$ and $R=1$, the table
+alone is 512 bytes. At $G=128$, four-bit labels plus table occupy 576 bytes
+versus 256 raw BF16 bytes; at $G=256$ they occupy 640 versus 512 bytes.
+Larger reuse or fewer shared-state alternatives can reverse this comparison:
+with $\ell=2$ and $G=128$ the ideal total is 128 bytes.
+No model-specific ownership, actual packet saving or energy result is claimed.
+
+ECASQ's evaluated ideal total rate counts entropy plus $32|Q|/d$ bits per
+entry~\cite{ecasq}. For a hypothetical fresh $|Q|=64$ codebook per 128 entries,
+that metadata alone costs 16 bits per entry, before a positive payload.
+The paper instead evaluates much larger samples. Do not silently import
+its amortization into a codebook reset at every physical $K$ group, nor
+assume that every physical group must reset the codebook.
+
+If fragments with sizes $L_i$ bytes are transferred separately in transactions
+of $T$ bytes, that specific interface pays
+$\sum_iT\lceil L_i/T\rceil$, plus declared headers. Packing fragments into
+one stream changes this count and needs its own framing/buffer contract.
+Entropy is not the maximum packet size or a decoded-vector service rate.
+
+\section{Entrywise time-sharing is not automatically mode time-sharing}
+Suppose a hardware interface executes one common mode for a cohort of $L$
+eligible entries, selecting the wide mode whenever any entry requests it.
+If requests are independent with probability $p$, its expected cost is
+\[
+ C_{\mathrm{low}}+(C_{\mathrm{high}}-C_{\mathrm{low}})
+       \bigl(1-(1-p)^L\bigr).
+\]
+Here $C_{\mathrm{low}}$ and $C_{\mathrm{high}}$ are complete cohort costs;
+they do not follow from operand bits alone. Pricing this interface as
+$C_{\mathrm{low}}+(C_{\mathrm{high}}-C_{\mathrm{low}})p$ is generally wrong.
+With $p=1/L$, the wide probability is at least $1-e^{-1}$, not $1/L$.
+Compaction, correction passes or whole-cohort randomized modes are different
+interfaces and must be priced separately; the formula is not a prohibition
+of mixed-precision hardware. Structural padding affects the eligible $L$,
+which must come from the actual im2col/packing map, not kernel size alone.
+
+ECASQ's convexified entropy result~\cite{ecasq} refers to its specified
+time-sharing and rate model. Native matrix execution need not implement
+that same convex combination. Likewise, broadcasting one shared random value
+to reduce decoder/RNG work can preserve marginal unbiasedness while changing
+cross-lane covariance; the outcome-dependent-fallback and sensitivity-profile
+notes give the relevant receiving-error distinctions.
+
+\section{Use in research and limits}
+Before a codec's storage advantage is treated as arithmetic or energy headroom,
+identify the stored labels, the reconstructed numeric alphabet, an actual
+native embedding or alternate decoder, table/version ownership, physical
+cohort mode and reference arithmetic. This is a sequence of feasibility
+checks, not a new optimization algorithm or sufficient proof of profitability.
+
+Consider a model with a 256-byte LHS link per cycle, BF16 K128/N128
+and FP8 K256/N128, with 128 FP32 outputs. Integer modes or lookup paths are
+explicit proposals. A photonic backend requiring integers still needs the
+decoded numeric width, not merely the compressed index rate. CPU/CUDA codec
+time does not become target-hardware latency or energy.
+
+No new prototype, numeric audit, neural capture or source campaign is queued
+by this note. Its examples are exact analytical calculations, not executed tests.
+Uniform integer formats, fixed/shared codebooks and strong raw/JIT controls
+remain necessary comparisons at matched quality and fully paid cost.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Labels do not specify numeric operands} (p.~\pageref{basis0}) and
+\emph{Codebook ownership determines metadata amortization} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{quiver} R. Ben Basat, Y. Ben-Itzhak, M. Mitzenmacher, S. Vargaftik.
+Optimal and Approximate Adaptive Stochastic Quantization.
+NeurIPS37, 94265--94291, 2024.
+\url{https://proceedings.nips.cc/paper_files/paper/2024/hash/ab6a2c6ee757afe43882121281f6065c-Abstract-Conference.html}.
+\bibitem{simba} R. Ben Basat, Y. Ben-Itzhak, M. Mitzenmacher, S. Vargaftik.
+Better than Optimal: Improving Adaptive Stochastic Quantization Using
+Shared Randomness. Author-hosted manuscript, Sections2--4.
+\url{https://www.bbasat.com/wp-content/uploads/2025/08/Simba.pdf}.
+Publisher-version full text not inspected; associated DOI10.1145/3771564.
+\bibitem{ecasq} R. Ben Basat, Y. Ben-Itzhak, M. Mitzenmacher, S. Vargaftik.
+Entropy-Constrained Adaptive Stochastic Quantization.
+arXiv:2608.18147v1, 2026; Sections3--5,7 and AppendicesD,E.1,F.1.
+\url{https://arxiv.org/abs/2608.18147v1}.
+\end{thebibliography}
+\end{document}

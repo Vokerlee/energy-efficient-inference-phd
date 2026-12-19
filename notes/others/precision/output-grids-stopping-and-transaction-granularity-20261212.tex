@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Output grids, early stopping and transaction granularity}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Status.}
+ The elementary calculations below
+are analytical comparison controls, not new sequential-testing theory,
+an implemented controller or measured neural/hardware gains. Functional
+compression, sequential paid observations, Boolean certificate acquisition
+and cost-optimal decision diagrams are established apparatus
+\cite{Basu2022,Asnani2011,Deshpande2014,Zong2026}. A useful numerical-system
+contribution must go beyond renaming these objects.
+
+\section{Restricting the output changes the observation problem}\label{basis0}
+
+Let $Y\subset\mathbb R$ be a nonempty compact set of possible scalar reference
+outputs after the observations made so far. Define its attained endpoints
+$\ell=\min Y$, $v=\max Y$, midpoint $m=(\ell+v)/2$ and radius
+$R=(v-\ell)/2\geq0$. The reference outputs between the endpoints need not
+all be attainable. Let $\tau\geq0$ be a fixed absolute error allowance.
+Let $H\subset\mathbb R$ be a nonempty closed set of admissible decoder outputs.
+Write $\operatorname{dist}(m,H)=\min_{z\in H}|m-z|$.
+
+\begin{lemma}[Exact restricted-output radius]
+The best guaranteed absolute error is
+\[
+ \min_{z\in H}\max_{y\in Y}|z-y|
+       =R+\operatorname{dist}(m,H).
+\]
+Consequently one admissible output works for all remaining targets exactly
+when $R+\operatorname{dist}(m,H)\leq\tau$.
+\end{lemma}
+\begin{proof}
+For every real $z$, the extreme targets give
+\[
+ \max_{y\in Y}|z-y|=\max(|z-\ell|,|z-v|)=R+|z-m|.
+\]
+Minimise over $H$. A nearest point exists because $H$ is nonempty and closed
+in the finite-dimensional real line.
+\end{proof}
+
+If $H=\mathbb R$, the radius is $R$, independently of the translated centre.
+For a fixed grid $H=h\mathbb Z$, with spacing $h>0$, feasibility also depends
+on the position of $m$ modulo $h$. Thus observed values may change whether
+one can stop even when the remaining uncertainty has a fixed shape and the
+allowance is purely absolute. A finite floating-point output set may also
+serve as $H$; it need not have constant spacing.
+
+This is a property of the permitted decoder output. It does not by itself
+analyse intermediate floating-point rounding in an arbitrary consumer.
+The companion note
+\texttt{value-\allowbreak{}dependent-\allowbreak{}refinement-\allowbreak{}and-\allowbreak{}output-\allowbreak{}contracts-\allowbreak{}20261212.tex}
+assumes a free real decoder for its absolute-error no-gain result; the
+restricted-output lemma explains one precise way to leave those assumptions.
+
+\section{A finite arithmetic family with an exact reduction}
+
+Fix $n=2^k$ for an integer $0\leq k\leq22$. Let the input be
+$b=(b_1,\ldots,b_n)\in\{0,1\}^n$, with every vector admissible. Define
+\[
+ S(b)=\sum_{i=1}^{n}b_i,\qquad
+ F_n(b)=\frac{S(b)+1/2}{2n},\qquad
+ q_n(b)=\operatorname{RNE}_{\mathbb Z}(F_n(b)),
+\]
+where $\operatorname{RNE}_{\mathbb Z}$ rounds to the nearest integer, with
+ties to even. All targets lie between $1/(4n)$ and $1/2+1/(4n)$ and none
+equals $1/2$. Therefore
+\[
+ q_n(b)=1\quad\Longleftrightarrow\quad S(b)=n
+                    \quad\Longleftrightarrow\quad\bigwedge_{i=1}^{n}(b_i=1).
+\]
+The same function is forced by the acceptance condition
+$|z-F_n(b)|\leq1/2$ with $z\in\mathbb Z$: every possible target has a unique
+acceptable integer. The integer range can be restricted to an INT8 codebook
+without changing the argument; saturation is inactive.
+This is a chosen reconstruction/quantized-view interface. It does not change
+the declared accelerator interface, which returns 128 FP32 scalars from its
+matrix unit independently of input precision.
+
+\paragraph{Why the displayed reference also has an exact binary32 execution.}
+Start a binary32 sum at zero, add the exactly represented bits in any order,
+add $1/2$, and divide by the exactly represented power of two $2n$.
+Every integer partial sum is at most $2^{22}$ and exactly representable.
+Every resulting half-integer through $2^{22}+1/2$ is also representable with
+24 significant binary digits. The final division changes only the binary
+exponent and yields a normal representable value. Hence every intermediate
+operation in this specified sequence is exact. This proof assumes ordinary
+binary32 operations and does not claim that a different device sequence has
+the same semantics. No numerical execution is reported here.
+
+\section{Separate a read batch, early stopping and adaptive ordering}\label{basis1}
+
+Assume revealing one $b_i$ has unit cost. For expected costs only, assume the
+bits are independent and uniform. Correctness is still required for every
+input, not merely with high probability. Compare these policy classes:
+\begin{enumerate}
+ \item A fixed batch chooses its entire set of reads before observing values.
+ \item A fixed order chooses a permutation in advance, but may stop once
+       the required output is determined.
+ \item An adaptive order may choose the next index using the earlier values,
+       and may also stop when the output is determined.
+\end{enumerate}
+A minimum certificate chosen after seeing the whole hidden input is only
+a clairvoyant lower bound; it is not an executable policy.
+
+For $q_n$, a zero bit immediately certifies zero. If all observed bits are
+one and at least one bit remains, both output values are still possible.
+Thus any valid fixed batch must read all $n$ bits. Any fixed order that stops
+at the first zero, or after $n$ ones, has expected cost
+\[
+ \mathbb E T=\sum_{j=0}^{n-1}2^{-j}=2(1-2^{-n}).
+\]
+Adaptive ordering cannot improve this value: conditional on every continuing
+transcript, the tested bits are all one and the untested bits remain uniform
+and independent. Positive read costs make continuation after a zero useless.
+The worst-case cost is $n$ in both sequential classes.
+
+This is the classical conjunction problem, not a new inference algorithm.
+The ratio $n/[2(1-2^{-n})]$ compares a full batch against certificate stopping;
+the ratio between the best fixed-order stopping and adaptive-order policies
+is one. Calling the former an adaptive-order gain would misidentify the cause.
+Without the integer-output restriction, the fixed real output
+$z=1/4+1/(4n)$ has error at most $1/4$, so no observation is required for
+the same absolute allowance $1/2$.
+
+\section{The physical unit can remove the scalar advantage}
+
+Now suppose the only allowed reads reveal disjoint groups of $g$ bits each,
+where $g\geq1$ divides $n$. There are $G=n/g$ groups. Each group transaction
+has unit cost, reveals all its bits and is issued only when requested.
+Stopping is checked after each completed transaction; no unrevealed group is
+prefetched. A group permits continuation exactly when all its bits are one,
+which occurs with probability $2^{-g}$. Hence
+\[
+ \mathbb E T_g=\sum_{j=0}^{G-1}2^{-gj}
+      =\frac{1-2^{-n}}{1-2^{-g}},\qquad
+ T_{g,\mathrm{batch}}=G.
+\]
+If each stored scalar occupies $w>0$ bytes and a transaction transfers all
+$g$ scalars, the corresponding expected transferred bytes are
+$wg\mathbb E T_g$. The input values are Boolean, but their storage is not
+assumed bit-packed. All group predicates and stopping/control work require
+separate payment.
+
+For $g=n$, both policies issue exactly one transaction: there is no acquisition
+saving despite the scalar-query comparison. Conditionally, if a BF16 source
+with $n=128$ is accessible only as one full 256-byte vector, this is precisely
+the $g=n$ case. This is an interface example, not a claim that the actual
+memory subsystem forbids finer accesses. Bank permissions, prefetch and
+residency must be specified. If all groups have already arrived, early
+stopping cannot undo their traffic. No target cycles or energy follow from
+these logical read counts.
+
+\section{Certificate utility is not the eventual hardware reward}
+
+Let $a\in\{0,1,*\}^n$ be a consistent partial assignment; $*$ means unread.
+Let $o(a)$ and $z(a)$ count its observed ones and zeros, respectively. Define
+\[
+ u(a)=\min\{n,\ o(a)+n z(a)\}.
+\]
+The value is $n$ exactly when the conjunction is determined: one zero has
+been observed or all $n$ ones have been observed. It starts at zero and is
+monotone. On a partial assignment without a zero, revealing a one adds one
+and revealing a zero adds $n-o(a)$. These increments cannot increase when
+the assignment is extended. After a zero they are zero. Thus $u$ is a
+monotone submodular certificate utility in the partial-assignment sense.
+
+By contrast, the reward for completing an eligible physical pair is zero
+after obtaining just one half and one after obtaining both. That reward has
+increasing marginal returns. This does not refute the existence of a
+submodular certificate utility for determining whether the pair is eligible.
+Acquisition policy, numerical correctness and hardware reward are distinct
+objects. A generic approximation guarantee for a certificate problem does
+not automatically optimise net execution energy or account for all grouped
+memory and conversion costs.
+
+A numerical eligibility predicate is not automatically an available Boolean
+test. For example, a half-vector's predicate may require a scale determined
+by both halves. Its test then cannot be used before that scale is available.
+Statistics already collected by a producer cannot be credited again as
+avoided acquisition. Such prerequisites must be fixed before applying a
+sequential-testing cost model.
+
+\paragraph{Research implication.}
+Useful comparisons should retain the permitted output set, the stopping rule,
+whether ordering can change, and the legal transaction unit. The present
+family supplies exact controls for those distinctions. It does not establish
+their prevalence in neural activations, a practical energy gain or a missing
+general scientific apparatus. No new toy enumeration or model campaign is
+needed just to recover the displayed conjunction identities.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Restricting the output changes the observation problem} (p.~\pageref{basis0}) and
+\emph{Separate a read batch, early stopping and adaptive ordering} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Basu2022} S. Basu, D. Seo, L. R. Varshney.
+\emph{Hypergraph-Based Source Codes for Function Computation Under Maximal
+Distortion}. IEEE JSAIT 3(4),824--838,2022. arXiv:2204.02586v2.
+DOI:10.1109/JSAIT.2022.3232222. Focused formulation/decoder/refinement statements.
+\bibitem{Asnani2011} H. Asnani, T. Weissman.
+\emph{On Real Time Coding with Limited Lookahead}. arXiv:1105.5755v1,2011;
+IEEE TIT 59(6),3582--3606,2013,DOI:10.1109/TIT.2013.2245396.
+Focused sequential paid-observation model and finite-memory assumptions.
+\bibitem{Deshpande2014} A. Deshpande, L. Hellerstein, D. Kletenik.
+\emph{Approximation Algorithms for Stochastic Boolean Function Evaluation
+and Stochastic Submodular Set Cover}. SODA2014,1453--1466.
+DOI:10.1137/1.9781611973402.107;arXiv:1303.0726v2.
+Focused tests/certificates/conjunction orders and assignment-feasible utility.
+\bibitem{Zong2026} X. Zong, T. Lehtonen, J. Rintanen.
+\emph{Cost-Optimal Decision Diagrams for Stochastic Boolean Function Evaluation}.
+arXiv:2606.24672v1,2026. Focused problem/algorithm; no implementation audit.
+\end{thebibliography}
+\end{document}

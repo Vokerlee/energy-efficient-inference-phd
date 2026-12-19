@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{On-path validation, continuation values and numerical model substitution}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and established abstraction}\label{basis0}
+This is analytical, not an experiment or established novelty. Value equivalence already
+defines model agreement relative to selected Bellman updates~\cite{ve}. Proper
+value equivalence explicitly preserves policy value functions without requiring
+complete dynamics, and discusses the cost of obtaining those functions~\cite{pve}.
+Thus neither ``model only what a decision needs'' nor a Bellman equation alone
+is a new scientific apparatus. We examine what a numerical validation protocol
+actually has to observe before using such an agreement.
+
+\section{Finite deterministic model and complete state}
+Fix a policy $\pi$ and a horizon $T\ge1$. At stage $t=0,\ldots,T-1$, model
+$m\in\{H,C\}$ uses a transition $F^m_t:S_t\to S_{t+1}$ and a scalar cost
+$g^m_t:S_t\to\mathbb R$. Here $H$ is the specified reference arithmetic and
+$C$ a cheaper model. Policy decisions are already included in these functions;
+the SAME policy program may choose different actions at different model states.
+State includes tensors, controller history, retained representations, residency
+and every variable affecting future work. A tensor alone need not be Markov.
+The common-state formulation needs an explicit common embedding if the two
+implementations store different formats. No such embedding is assumed free.
+
+Define the continuation costs backward:
+\[
+ V^m_T(s)=0,\qquad
+ V^m_t(s)=g^m_t(s)+V^m_{t+1}(F^m_t(s)).
+\]
+These are undiscounted finite sums, derived directly here. The cited RL model
+uses discounted MDPs; its limiting propositions are not imported as a proof for
+$\gamma=1$. Let $x^m_0=s_0$ and $x^m_{t+1}=F^m_t(x^m_t)$. Define
+$J_m=V^m_0(s_0)$. A resource counter becomes energy or time only through its
+separately justified physical model.
+
+\section{Two exact discrepancy identities with different acquisition costs}\label{basis1}
+Define the local discrepancy tested against the CHEAP continuation by
+\[
+ \delta^C_t(s)=g^H_t(s)-g^C_t(s)
+       +V^C_{t+1}(F^H_t(s))-V^C_{t+1}(F^C_t(s)).
+\]
+Similarly define $\delta^H_t$ by replacing both superscripts on $V$ by $H$,
+leaving the transition/cost differences in the same order.
+\begin{proposition}
+For the complete finite model above,
+\[
+ J_H-J_C=\sum_{t=0}^{T-1}\delta^C_t(x^H_t)
+         =\sum_{t=0}^{T-1}\delta^H_t(x^C_t).
+\]
+\end{proposition}
+\begin{proof}
+Write $D_t=V^H_t-V^C_t$. Adding and subtracting
+$V^C_{t+1}(F^H_t(s))$ gives
+$D_t(s)=\delta^C_t(s)+D_{t+1}(F^H_t(s))$.
+Iterating along $H$ and using $D_T=0$ proves the first equality.
+Adding and subtracting $V^H_{t+1}(F^C_t(s))$ instead gives
+$D_t(s)=\delta^H_t(s)+D_{t+1}(F^C_t(s))$, proving the second.
+\end{proof}
+This is ordinary telescoping/Bellman-residual algebra, not a new simulation lemma.
+The first identity requires legitimate reference states even though its
+continuations are cheap. The second uses cheap states but requires reference
+continuation values at two successors. Neither supplies a free local-audit
+estimator merely by exchanging one superscript. Rollouts, correct hidden state,
+prepared continuation functions and reference queries are paid operations.
+
+If bounds $|\delta^C_t(s)|\le b_t$ hold on ALL reference-reachable states, then
+$|J_H-J_C|\le\sum_t b_t$. Bounds only at $x^C_t$ do not establish this premise.
+A valid overapproximation of reference-reachable states may suffice without
+materializing the reference trajectory, but constructing that cover and its
+discrepancy bounds is the actual task. Empirical local errors alone do not
+provide it. Exact common-state transition and cost equality on every visited
+cheap state WOULD force equal trajectories by induction; we do not claim
+that stronger exact test can fail.
+
+\section{A normal-range numerical counterexample to the wrong on-path test}
+Take $T=3$, $\eta=2^{-9}$, $a=1+\eta$ and $b=1$. Stage0 has zero cost and
+returns $a$ in $H$ but $b$ in $C$. An exact FP32 sum of BF16 products
+$1\cdot1+2^{-9}\cdot1$ produces $a$, while encoding this result as BF16 gives
+$b$. Zero padding embeds those two products in a longer reduction if needed.
+No unsupported INT mode or measured matrix kernel is implied.
+
+At stage1, with zero cost, set $F^H_1(x)=x$ and
+$F^C_1(x)=\operatorname{RN}_{\rm BF16}(x)$. Thus both transitions agree at $b$,
+but reference $a$ remains $a$ and cheap $a$ becomes $b$. At stage2, both models
+have the SAME cost $g_2(x)=\mathbf1\{x\ge1+\eta/2\}$ and then terminate.
+All relevant numbers are finite normal values; no overflow or underflow is used.
+
+The cheap trajectory visits $b,b$ after stage0. Its continuation satisfies
+$V^C_1(a)=V^C_1(b)=0$, while $V^C_2(a)=1$ and $V^C_2(b)=0$.
+Consequently $\delta^C_0(s_0)=0$, $\delta^C_1(b)=0$, and
+$\delta^C_2(b)=0$: every cheap-on-path discrepancy of that form is zero.
+Nevertheless $J_H=1$ and $J_C=0$. The CORRECT first identity samples
+$\delta^C_1(a)=1$ on the reference path; the correct second identity has a
+nonzero reference-continuation discrepancy already at stage0.
+
+This does not refute value equivalence. The global agreement required by that
+apparatus fails at the off-cheap-path state $a$. It refutes using the wrong
+trajectory in a local residual sum. A one-step reference query at $b$ cannot
+reveal the later difference at $a$; a fork, state cover or suitable continuation
+certificate is needed. This is a small explicit control, not a new numerical
+instability phenomenon or a reason to run another toy campaign.
+
+\section{Comparison claims and the prospective domain question}
+For policies $A,B$, define $D_m=J^A_m-J^B_m$. Preserving both policy costs
+preserves $D_m$, which preserves their ordering. The converses fail: common
+bias can preserve differences, and a strictly increasing transformation can
+preserve order without preserving differences. These are elementary existing
+decision/cost distinctions, not a newly invented equivalence principle.
+An initial-case ordering is also weaker than equivalence for all states and
+policies; the exact validation target must be stated.
+
+The earlier conditional error-transport notes and article remain useful for
+constructing state/continuation error envelopes. Linearized tensor error alone
+does not validate a discontinuous controller cost. Existing prediction-powered
+and active-testing methods also do not make a local matched-input evaluation
+into a reference-trajectory label; their acquisition semantics must be valid.
+
+The next substantive question is whether a restricted adaptive matrix controller
+admits cheap computable continuation tests and reference-state covers with
+certified cost-difference bounds, compared with existing relational verification,
+goal-oriented estimators and value-equivalent modeling. A mere finite-state
+Bellman recurrence, a reused confidence sequence or this counterexample is
+supporting theory only. No claim is made that the cited RL apparatus cannot
+express the problem or ignores the cost of value functions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and established abstraction} (p.~\pageref{basis0}) and
+\emph{Two exact discrepancy identities with different acquisition costs} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{ve} C. Grimm, A. Barreto, S. Singh, D. Silver.
+The Value Equivalence Principle for Model-Based Reinforcement Learning.
+NeurIPS2020. Published primarySection2, Section3/Definitions1--2, Section3.1
+and Section3.2/Proposition1 statement inspected; fullproofs/experiments not audited.
+\url{https://papers.nips.cc/paper/2020/file/3bb585ea00014b0e3ebe4c6dd165a358-Paper.pdf}.
+\bibitem{pve} C. Grimm, A. Barreto, G. Farquhar, D. Silver, S. Singh.
+Proper Value Equivalence. NeurIPS2021. Published primarySection2, Section3/
+Definition1/Propositions1--5 statements and Section4loss/costdiscussion inspected;
+appendixproofs, laterMuZeroanalysis/approximationbounds and experiments not audited.
+\url{https://proceedings.neurips.cc/paper_files/paper/2021/file/400e5e6a7ce0c754f281525fae75a873-Paper.pdf}.
+\end{thebibliography}
+\end{document}
