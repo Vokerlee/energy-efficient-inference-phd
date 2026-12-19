@@ -10,7 +10,7 @@ claim and links in the same change.
 | A central conclusion or open question changes | [Research map](research/README.md) and [overview](README.md) | State the change and its scope. Update the [derivation summary](research/results.md), [limits](research/limitations.md) or [applications](research/applications.md) where relevant. |
 | A proof or reusable argument | [Notes](notes/README.md) | Use **core** for the main chain of claims, **supporting** for reusable arguments that alter a bound or design choice, **others** for a specialized case under one topic. Link both TeX and compiled PDF in the corresponding index. Update topic counts and link every core result from the derivation summary. |
 | A source | [Literature](literature/README.md) | Keep one canonical card per source. Record version, primary link, reading scope, result and limits. Explain its role in a topic review. Use [related methods](literature/related.md) for a cross-cutting foundation. Reuse the card wherever relevant. |
-| A measurement, simulation or replay | [Experiments repository](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/README.md#adding-a-report) | Publish the inputs, controls, scripts and report there. Link its immutable revision here where it informs a claim. Update the [application guide](research/applications.md) when a comparison changes the interpretation. |
+| A measurement, simulation or replay | [Experiments repository](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/README.md#adding-a-report) | Publish the inputs, controls, scripts and report there. Link its immutable revision here where it informs a claim. Update the [application guide](research/applications.md) when a comparison changes the interpretation. |
 | A manuscript | [Publications](publications/README.md) | Follow the publication's own build and source conventions. Keep supporting derivations and reproducible experiments discoverable independently. |
 
 ## Explain the connection
@@ -47,6 +47,10 @@ also verify the pinned objects used by the notes and applications.
 ```sh
 python3 research/evidence.py --check --verify-with code/tensor-inference-experiments
 ```
+
+When a cited report belongs to a new date, refresh the `CATALOGUE`
+revision in `research/evidence.py` to a commit that includes its day page.
+Keep the original citations pinned to their evidence revisions.
 
 The navigation check covers note placement and pairs, indexes, selected
 local links and catalogue freshness. Review the reasoning and the scope

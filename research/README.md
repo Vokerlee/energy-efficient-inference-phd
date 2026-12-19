@@ -34,7 +34,7 @@ account for. No timing result follows from a state bound alone.
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
 The [notes](../notes/README.md) contain derivations and sources. The
-[experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/comparisons.md)
+[experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/comparisons.md)
 connects related tests. The [manuscript](../publications/gemm-simulator-accuracy/README.md)
 studies numerical differences in simulation. Agreement on that workload
 alone cannot certify a new precision choice.
