@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Prepared output geometry in a conditioned matrix receiver}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Replacing an isotropic operator bound}\label{basis0}
+At a linear receiver, let $V$ have orthonormal source columns
+whose products $B=WV$ are observed. Decompose the reference source
+as $x=Vb+r$, where $V^\mathsf{T}r=0$ and $d=\|r\|>0$.
+Previously a scalar bound $\Lambda^2I$ restricted $WW^\mathsf{T}$.
+Let the design instead prepare a matrix $G$ on the output space.
+It can be an upper bound for $WW^\mathsf{T}$, or the exact output
+Gram matrix if that structure is worth retaining.
+
+\begin{proposition}[Output-shaped conditional image]
+Under $WW^\mathsf{T}\preceq G$, the set of compatible outputs is
+\[
+ \{Wx\}=Bb+d\{H^{1/2}u:\ \|u\|\leq1\},
+ \qquad H=G-BB^\mathsf{T}\succeq0.
+\]
+If the exact equality $WW^\mathsf{T}=G$ is imposed, write $m$ for
+the dimension of the source space orthogonal to $V$ and $k$ for
+the rank of $H$. Consistency requires $k\leq m$. The same full
+ellipsoid is attainable when $k<m$ or $H=0$. If $k=m>0$,
+the compatible images are restricted to its relative boundary.
+\end{proposition}
+\begin{proof}
+In an orthonormal source basis extending $V$ with $r/d$, the
+receiver matrix takes the block form $[B,v,C]$. Therefore
+$vv^\mathsf{T}\preceq H$, an ellipsoid constraint. For the upper
+bound, take $C=0$ to realize every such $v$. For equality,
+$H-vv^\mathsf{T}$ must be factorizable as $CC^\mathsf{T}$ with
+$m-1$ columns. In the range of $H$, write $v=H^{1/2}u$ with
+$u$ in that range and $\|u\|\leq1$. Then
+$\operatorname{rank}(H-vv^\mathsf{T})$ is $k$ if $\|u\|<1$,
+and $k-1$ on the relative boundary. The rank criterion supplies
+the requisite factorization in each listed case. If $H=0$,
+the only residual image is zero. Appending the reference center
+and multiplying the residual by $d$ gives the stated sets.
+\end{proof}
+
+This proposition concerns the remaining uncertainty under explicitly
+retained static and dynamic observations. A databank of individual
+weights or knowledge of the actual receiver would shrink the set.
+For captured N96 with source panels of width 128 or 256, one
+known product leaves at least 127 unexplored source directions.
+The exact output-Gram version would therefore produce a full
+ellipsoid even if its output rank were 96. This property need
+not hold for smaller source panels or wider output groups.
+The upper-bound version avoids this distinction and remains safe.
+
+For independent panel operators, the reference uncertainty is again
+a Minkowski sum, now with directional support terms
+$d_j\sqrt{v^\mathsf{T}(G_j-B_jB_j^\mathsf{T})v}$. Retaining a
+dense prepared Gram may cost more than the weight payload, and
+computing its directional quadratic form requires another dense
+operation. The exact information model exposes that cost, rather
+than assuming the static bank can be read for free.
+
+\section{A diagonal output majorant and a cheap directional bound}
+A nonnegative diagonal $D$ with entries equal to the absolute row
+sums of $WW^\mathsf{T}$ provides $D\succeq WW^\mathsf{T}$ by
+diagonal dominance of $D-WW^\mathsf{T}$. This is an output summary,
+distinct from a diagonal majorant of $W^\mathsf{T}W$ used for
+source moments. It costs one prepared value per output lane and
+can be computed offline from the same weights, with appropriate
+rounding. The axial support in the observed unit direction $p$
+then uses $p^\mathsf{T}Dp-\|B^\mathsf{T}p\|^2$.
+
+For an acute target angle with tangent $\tau$, let $v=w-\tau p$
+with $\|w\|=1$ and $w\perp p$. Write $d_1$ and $d_2$ for the
+largest and second-largest diagonal entries and $i$ for an index
+attaining $d_1$. Since $w_i^2\leq1-p_i^2$,
+\[
+ v^\mathsf{T}Dv\leq
+ d_2+(d_1-d_2)(1-p_i^2)+2\tau\|(I-pp^\mathsf{T})Dp\|
+ +\tau^2p^\mathsf{T}Dp.
+\]
+This can be formed from a diagonal-vector product and reductions
+once the emitted direction is known. Each already observed product
+can still reduce it: if $b$ is a column of $B$, then
+$|v^\mathsf{T}b|\geq(\tau|p^\mathsf{T}b|-\|(I-pp^\mathsf{T})b\|)_+$.
+Subtract the squared guaranteed overlaps to bound the support.
+One can always take the smaller valid support upper bound from
+this method and the scalar spectral method. State residency,
+downward roundings used in subtraction and output-vector service
+require a separate hardware ledger and verification.
+
+\paragraph{Strict dyadic witness.}\label{basis1}
+Take $W=\operatorname{diag}(1,1/4)$, $q=(1,0)$ and
+$x=(1,1/2)$, with $\epsilon=1/2$. Observing $(1,0)=Wq$ and
+only $\|W\|\leq1$ leaves reference vectors with transverse
+magnitude up to $1/2$ at axial coordinate one. That gives the
+worst squared cosine $4/5$. Preparing the output Gram
+$G=\operatorname{diag}(1,1/16)$ limits transverse magnitude
+to $1/8$ with the same observation. The worst squared cosine
+is then $64/65$. Cosine tolerance $15/16$ is thus certified by
+the output-shaped information and not by the scalar norm
+information. This is an exact construction in the declared
+information classes, not an incidence estimate in neural models.
+
+\section{Implication for the mixed execution graph}
+Separating K panels buys access to the directions of already
+computed outputs, at a possible cost in result traffic and lifetime.
+Preparing output geometry buys a different observation about
+which error directions the same weights can realize. One can ask
+which combination suffices at the receiving vector operator's
+actual tolerance and whether its metadata fits the shared memory
+schedule. This example motivates evaluating output-side static
+summaries on the same captured panel paths before acquiring new
+model data or implementing a second receiving product. The output
+Gram proposition and diagonal bound are analytical in this draft.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Replacing an isotropic operator bound} (p.~\pageref{basis0}) and
+\emph{Strict dyadic witness} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

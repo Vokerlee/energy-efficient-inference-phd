@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Moving a precision observation upstream: retention, replay, and output dependencies}
+\author{}
+\date{17 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\section{Time of observation and location of materialization}\label{basis0}
+Let prepared operand \(i\) use \(w_i\) bytes in the wide representation.
+If it is materialized at time \(b_i\) but the original wide schedule
+only materializes it at time \(p_i\ge b_i\), its early retention
+adds \(w_i\) live bytes at every time in \([b_i,p_i)\), with all later
+events held fixed. Advancing preparation may also retire raw words.
+If \(\mathcal W(t)\) is the set of raw words retired by time \(t\)
+only in the earlier schedule, and \(s_j\) is the size of raw word
+\(j\), the change in simultaneous residency is
+\[
+  \sum_i w_i\mathbf 1\{b_i\le t<p_i\}
+  -\sum_{j\in\mathcal W(t)}s_j.
+\]
+This identity conditions on the same consumers and later release
+times. It explains why advancing a gather without increasing raw
+storage can still require a substantially larger shared buffer.
+If a speculative compact representation of \(c_i\) bytes is kept
+alongside the wide operand from \(q_i\) until decision time \(G\),
+add its lifetime contribution on \([q_i,G)\). After \(G\) only
+the winning representation needs to remain live.
+
+Another placement extracts the required statistics during a preview
+gather and discards the complete preview operand. It materializes
+the operand again when its matrix consumer is ready. This replaces
+a long prepared lifetime with short scratch lifetimes and an
+additional set of cache transfers. The full live interval of each
+raw word ends at its last use in either gather. Treating the replay
+as an extra raw read without retaining raw words through that
+use would give an optimistic capacity number.
+
+\section{Exact observation service with a protected packet path}\label{basis1}
+Suppose observer work is FIFO, all transfers are integral beats,
+and there is a known residual port calendar after reserving the
+wide path's beats. For fixed release times in FIFO order, serving
+the next eligible beat at every available slot gives the earliest
+completion of every prefix. To see this, compare cumulative completed
+beats through time. Idling with a ready beat cannot increase any later
+prefix count. Moving an eligible beat earlier preserves its release
+and the order of the remaining beats. Observer compute and descriptor
+service can then use these completion times as input releases.
+A first-output observation that already arrives after all later
+eligible operand publications cannot rescue the given plan through
+a faster summary port.
+
+\section{Earlier result observables}
+For a spatial output coordinate, an early result tap must wait for
+every matrix result in its structural support and carry the needed
+subresults through the same finite receiving operations. It can stop
+requiring unrelated coordinates. In Winograd the support follows
+the nonzero coefficients of the two inverse axes. In im2col it
+follows the corresponding dot-product reduction for one spatial
+site. Forwarding those operands to a duplicate early receiver
+adds output traffic unless a realizable tap of the existing
+partial-result state can provide the same value. A nonnegative
+readout can use one completed contribution to lower-bound its
+reference scale. A signed readout needs additional separation
+information. The site that can arrive earliest need not supply a
+sufficient numerical certificate.
+
+\section{Traffic accounting}
+With two staged representations, suppose \(d\) eligible operands
+receive speculative compact writes of \(c\) bytes each and choosing
+compact saves \(c\) feeder-read bytes per operand. For the accepted
+branch the reduction in feeder traffic is exactly matched by the
+extra staging writes. Any rejected speculation still pays its
+writes. Let \(e_w\) and \(e_r\) be the energies per byte of these
+specific interfaces, \(E_s\) the cost of the summaries and other
+extra transport, and \(E_i\) the array issue energy avoided per
+accepted operand. If the branch is accepted with frequency \(f\)
+and all \(d\) writes are speculative, a simple additive cost
+comparison is
+\[
+ \Delta E = dc e_w + E_s - f d(c e_r+E_i).
+\]
+The expression assumes a fixed batch composition and neglects static
+and time-dependent power. It separates interface-specific byte cost,
+saved array work, and the fact that observing or encoding may occur
+even on runs that use the wide fallback. There is no inference of
+physical energy from a smaller packed array input alone.
+
+In the paired im2col replay the 19-packet suffix has the same numerical
+certificate and spatial completion with two placements. Staging both
+representations early takes 24,320 bytes of peak raw/prepared capacity.
+Previewing and re-gathering uses a conservative 11,072-byte peak including
+scratch. It needs two 64-byte reads per cache bank at peak and 36,864
+extra cache-read bytes. The feeder emits 4,864 fewer bytes. In the
+staged alternative exactly 4,864 extra staging-write bytes are required.
+An earlier Winograd site reaches the decision earlier but the chosen
+interval observer still fails to certify the tested readouts. These
+are availability and cost witnesses for fixed traces, without a
+physical energy characterization or a learned full-network result.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Time of observation and location of materialization} (p.~\pageref{basis0}) and
+\emph{Exact observation service with a protected packet path} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-observer-staging-cost/README.md}{Related record on observer staging cost}.
+The paired replay accounts for retained inputs and extra acquisition traffic.
+
+\end{document}

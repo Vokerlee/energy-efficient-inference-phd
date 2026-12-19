@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{The uncertainty saved by shared weight coefficients at a vector join}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Let $w_j\in[l_j,h_j]$ be fixed but uncertain coefficients.
+At one spatial output coordinate, put all candidate branch
+errors into the same coefficient basis. For a hardware lowering
+whose prepared arithmetic can be pulled back exactly into this
+basis, let $d_{ij}$ be the activation residual coefficient in
+branch $i$. If both the reference and the changed preactivation
+are nonnegative throughout the admitted coefficient box, the
+post-ReLU error of branch $i$ is $\sum_j w_j d_{ij}$.
+A certified inactive branch contributes zero. Other branches
+must have separate sound enclosures, or be analyzed by a
+joint nonlinear method.
+
+For a signed receiving join with coefficients $c_i$, write
+$a_{ij}=c_i d_{ij}$ for each certified active branch. Let
+$P_j=\sum_i\max(a_{ij},0)$ and
+$N_j=\sum_i\max(-a_{ij},0)$.
+Let $B_{\mathrm{sep}}$ be the interval formed by treating each
+weighted branch contribution as a separate copy of the box for
+$w$. Let $B_{\mathrm{joint}}$ instead use one shared copy.
+
+\begin{proposition}
+Both intervals have the same midpoint. The lower endpoint
+increases and the upper endpoint decreases by
+\[
+  \operatorname{rad}(B_{\mathrm{sep}})
+   -\operatorname{rad}(B_{\mathrm{joint}})
+   = \sum_j(h_j-l_j)\min(P_j,N_j) .
+\]
+Here $\operatorname{rad}$ is the half-width. Equality of the
+intervals holds if and only if every coefficient of positive
+width has zero opposing overlap.
+\end{proposition}
+
+The midpoint is $\tfrac12\sum_j(l_j+h_j)\sum_i a_{ij}$
+in both cases. The separate radius sums
+$\tfrac12(h_j-l_j)(P_j+N_j)$ at every coordinate.
+The joint radius uses
+$\tfrac12(h_j-l_j)|P_j-N_j|$. Subtract them.
+For a pair of branches the gain uses the lesser magnitude on
+coordinates where the two signed errors oppose each other.
+The formulas double if an integer archive stores twice-dot units.
+
+\paragraph{Two implications for design.}\label{basis0}
+Independent signed and absolute sums determine the separate radius
+and common midpoint, but generally cannot determine the overlap.
+For two lanes with $w_j\in[0,1]$, take two joined residual rows
+$(1,0)$ and $(-1,0)$ or $(1,0)$ and $(0,-1)$.
+The summaries of each branch agree between cases. The joint radii
+are zero and one. A cheap observer needs aligned information or a
+different proved lower bound on overlap. Quantizing the same source
+twice can either create this alignment or erase it. No statistical
+independence is necessary for the identity.
+
+With nonnegative uncertainty widths, pooling more certified active
+branches can only tighten the interval relative to a partition into
+pairs. Any proposed pair reduction should therefore be compared both
+with independent boxes and with the information required by a wider
+join. Evicting a residual before its partner becomes available and
+applying incompatible native formats can change feasible partitions.
+The identity describes the benefit of shared *information*. It does
+not supply a bound on storage, decoding, transform arithmetic, or
+critical-path delay.
+
+\paragraph{A sufficient streamed statistic under group extrema.}
+Assume the coefficient interval is the same $[l_g,h_g]$ on
+a group $g$. If the joining branches already supply individual
+signed sums and absolute masses per group, the only missing
+quantity for the exact shared interval is
+\[
+  M_g=\sum_{j\in g}\left|\sum_i a_{ij}\right|.
+\]
+For a pair, stream the two residuals in common coefficient order
+and add before taking an absolute value. No extra dense product
+is needed. The weight support then uses the known group
+coefficient extrema and $M_g$. This count does not account
+for obtaining the residuals in the first place. Native packed
+im2col duplicates some source positions, and Winograd residuals
+may require the inverse basis transformation. If either operand
+is unavailable at its paired lane, the architecture must pay
+for retention, recomputation, or restricted pairing.
+A cheap rail of group sums is only a candidate when these
+prerequisites and sufficient error precision are already met.
+
+\paragraph{The sign information needed for a stable branch.}\label{basis1}
+Let the scalar reference preactivation be $x$ and the candidate
+preactivation error belong to $[a,b]$. For every possible error
+in this interval, both preactivations are nonnegative if and only
+if $x\ge\max(0,-a)$. They are both nonpositive if and only if
+$x\le\min(0,-b)$. These are exact stable-mask tests under the
+independent boxed error. With a certified reference interval,
+compare its lower or upper endpoint to the appropriate threshold.
+Thus stability can be certified by threshold bits. Reproducing a
+tight difference bound for an unresolved branch may require
+more magnitude information. For error bounds $[-m,p]$ and a
+reference upper endpoint $u$, the most negative and positive
+changes are
+$-\min(m,u_+)$ and $(p-(-u)_+)_+$.
+The sign bits and clipped magnitude determine these endpoints.
+A candidate monitor can therefore ask only for a guaranteed
+endpoint accurate enough to resolve the admission threshold.
+Retrieving an exact reference tile solely for those comparisons
+can be wasteful. Cost depends on how these thresholds are made
+available before conversion and whether they can share the
+existing source reads or matrix prefixes.
+
+\paragraph{Separating causes of missing admissions.}
+Use the same supplied receiver normalization while varying the
+availability of stable branch masks. A reference-only exact
+preactivation hint is an offline control. It does not reveal the
+candidate's approximate answer, but supplies information that can
+have an acquisition cost. If the hint improves independent boxes,
+that isolates one numerical bottleneck. If coupling the coefficients
+at the same hint improves the common certificate, that isolates
+another. A tighter interval that changes neither admission nor the
+minimum producer time does not establish a hardware gain.
+
+The support identity follows ordinary interval arithmetic and the
+triangle inequality. The methodological contribution under study is
+to give the same witness a numerical semantics across lowerings,
+an observation cost, and a place in a mixed matrix--vector graph.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two implications for design} (p.~\pageref{basis0}) and
+\emph{The sign information needed for a stable branch} (p.~\pageref{basis1}).
+
+\end{document}

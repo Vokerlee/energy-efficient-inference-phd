@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Packet-conditional prefix centres and constant operand replacement}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{A conditional alphabet for the same wider INT8 values}\label{basis0}
+Let \(q\) range over the symmetric INT8 integers \([-127,127]\).
+Use \(b\) prefix bits and \(8-b\) suffix bits. Denote the
+stride by \(s=2^{8-b}\) and put \(M=2^{b-1}\).
+The centered quotient
+\[
+ h(q)=\left\lfloor\frac{q+s/2}{s}\right\rfloor
+\]
+can take \(2M+1\) values from \(-M\) to \(M\).
+The usual signed \(b\)-bit alphabet has \(2M\) states,
+including \(-M\) but excluding \(M\). A packet whose
+observed quotients contain at most one extreme can use
+the same endpoint code for that extreme. A packet with
+both extremes can instead alias an unused interior code
+to \(M\), if any interior quotient is absent. Otherwise
+the codec switches to the sign-magnitude field assignment.
+This construction has three descriptor states for the
+default endpoint, the other endpoint, and the fallback.
+The interior alias variant additionally needs the slot
+index when it is used. Occupancy can be accumulated from
+the finished integer codes, with \(2^b\) possible interior
+slots and two endpoint flags. Descriptor format, buffering
+and output readiness need to be accounted for at issue.
+
+The representative of an interior quotient is \(s h\).
+The two extremes use \(-127\) or \(127\) so the expanded
+source fits INT8, including for the positive extreme.
+The suffix transports the signed residual from this
+representative, shifted by \(s/2\) for the transmitted
+unsigned code. At an interior quotient, this residual
+belongs to \([-s/2,s/2-1]\) by construction. At the positive
+extreme moving the centre from 128 to 127 adds one to
+the residual, whose maximum there was \(-1\); at the
+negative extreme the reverse shift starts from a residual
+of at least one. Both remain representable. Zero has
+quotient zero and representative zero in the centered
+mode and in the sign-magnitude fallback.
+
+For the centered modes, the resulting worst prefix error
+is at most \(s/2\) within each eligible packet, with exact
+wide reconstruction. This does not contradict the
+unconditional lower bound of \(s-1\) for a fixed alphabet
+with exact zero. The decoder uses packet-specific side
+information, which selects a different alphabet on the
+observed code set. Encodings that depend on the packet
+cannot be assumed to have the same decoding cost or
+instruction behavior as the unconditional fields.
+
+Consider the stricter task of allowing every \(2^b\)-element
+subset of the \(2^b+1\) specified centered representatives,
+with exact decoding from the prefix and a descriptor. Each
+descriptor has at most \(2^b\) distinct prefix representatives.
+It can cover only one of those maximal subsets. At least
+\(2^b+1\) descriptor states are therefore necessary to cover
+all such subsets. The unused-slot assignment realizes these
+sets with the default alphabet or a single alias. A fixed
+descriptor needs at least \(b+1\) bits in this universal
+model. Its average cost can be lower under an explicit
+prefix-free layout. One simple grammar gives the default
+one bit, the fallback two bits, and an alias two bits plus
+its \(b\)-bit slot. Average metadata depends on the
+packet-alphabet distribution. The universal claim concerns
+the specified centers and exact decoder states.
+
+A group can signal which endpoint is more frequent with one
+flag followed by one bit for the preferred endpoint, two bits
+for the other, three bits for a fallback, and three bits plus
+the slot index for an interior alias. This prefix grammar
+depends on all descriptors in the group. It saves transport
+bits when one endpoint dominates, and either delays decision
+until the group is available or requires saved state and a
+previously chosen flag. The bit audit uses 32 packets per
+group and charges the group flag. It gives no scheduling
+credit for this choice.
+
+\section{A constant source packet is an affine action}\label{basis1}
+Fix a prepared integer weight fragment \(W\in\mathbb Z^{N\times K}\)
+and let \(S=W\mathbf 1\). If its decoded activation is
+\(c\mathbf1\), the integer array result is exactly \(c S\).
+This can be formed with a vector broadcast multiplication
+after a scalar uniformity check on the source. It saves an
+array issue if the sum and vector service are available.
+If \(S=0\) the constant result can be omitted. For symmetric
+INT8 and \(K=256\) a weight row sum has magnitude at most
+32,512 and fits signed 16 bits. A sum table for N128 uses
+256 B before framing. It has weight-epoch identity and
+the same ordering and scale conditions as the original
+partial product. The vector action consumes time and
+data movement even when the array issue is omitted.
+
+In the midrise mode the head operand can be written
+\(s h+(s/2)\mathbf1\). A zero \(h\) leaves the \((s/2)S\)
+contribution, not a zero vector in general. Exact full
+reconstruction can bypass both digit products when the
+producer knows the wider source is zero throughout the
+packet. If the prefix must be externally visible and
+unchanged, its offset contribution still has to be
+supplied. An explicit all-zero packet tag could change
+the visible prefix contract and restore exact zero.
+
+\section{Comparison with the corresponding direct gate}
+For exact reconstruction write a wider packet as \(q=u+v\)
+where \(u,v\) are the chosen digit operands. If \(q\ne0\),
+at least one of the digit operands is nonzero.
+Similarly, if \(q\) is nonconstant at least one digit
+operand is nonconstant. With a deterministic decoder within
+each packet, a constant \(q\) also gives two constant digit
+operands. Therefore full continuation cannot reduce the
+number of nonzero products relative to a direct zero gate,
+or nonconstant products relative to a direct constant gate,
+under the same dense issue geometry. Direct gating must
+be a control when interpreting any apparent sparsity
+benefit of a digit split. An early precision commit can
+skip an entire suffix, so it has a different comparison.
+Finite streamed schedules also price descriptors, sum
+reads and receiver work before concluding performance.
+
+At the source interface a variable wide packet can also be
+compressed without reducing any matrix work. If one digit
+is constant, only the other digit requires a full vector
+payload. Conversely, for a full-width constant-aware split,
+each packet has exactly the same total variable payload as
+the wide gate when both digits vary. If no observed nonconstant
+packets have exactly one constant digit, any difference
+between the two source streams comes from their descriptors
+and constant-value fields. Compare the direct and split
+transports under equivalent tag, scale and framing conventions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A conditional alphabet for the same wider INT8 values} (p.~\pageref{basis0}) and
+\emph{A constant source packet is an affine action} (p.~\pageref{basis1}).
+
+\end{document}

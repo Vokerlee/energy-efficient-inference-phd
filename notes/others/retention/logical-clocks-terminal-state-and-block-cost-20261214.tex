@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Logical clocks, terminal state and the cost of numerical blocks}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+All constructions and proofs below are analytical, without numerical validation.
+The earlier count/word gate does not verify this piece. Ordered affine scans
+are established~\cite{blelloch}; streaming mergeability is established
+\cite{mergeable}. Relay memory and scalar interval-projection recurrences
+are established hysteresis machinery~\cite{brokate}. Reward-sensitive
+composition is standard weighted-transducer machinery~\cite{mohri}.
+No new general scan, hysteresis theory, state abstraction or energy model is
+claimed. The concrete families below ask which of those existing contracts
+actually preserves a numerical adaptive execution when its grouping changes.
+
+\section{The logical clock is part of the algorithm}\label{basis0}
+A logical observation is a fixed group of128 source coordinates, independent
+of its eventual representation. Let $y_i\in[0,1]$ be the statistic of logical
+group$i$; for example, the fraction of coordinates passing a specified
+outlier test. The test, valid-coordinate denominator and source version must
+be fixed. Nothing here declares this grouping to be universally preferable.
+
+In this example interface a BF16 LHS issue covers128 coordinates and an
+FP8 issue256, both with256 payload bytes. Thus one FP8 issue can cover two
+logical groups. Its two logical observer updates and an update once per
+native issue are DIFFERENT programs unless an equivalence is proved. This
+does not identify a bug in the existing engine or assert a current ISA policy.
+RHS service, result accumulation and FP8 numerical eligibility are separate.
+
+For real arithmetic and $0<\rho<1$, consider
+\[
+ s_i=\rho s_{i-1}+(1-\rho)y_i.
+\]
+For a block $w=(y_1,\ldots,y_n)$ its terminal scalar map is
+\[
+ s_n=A_ws_0+B_w,\quad A_w=\rho^n,\qquad
+ B_w=(1-\rho)\sum_{j=1}^n\rho^{n-j}y_j.                 \tag{1}
+\]
+An ordinary count and length generally cannot recover $B_w$: the words
+$(1,0)$ and$(0,1)$ have the same count but different terminal values.
+Correcting only the decay coefficient while keeping the unweighted mean
+$\bar y=(y_1+y_2)/2$ leaves discrepancy
+\[
+ s_2-\{\rho^2s_0+(1-\rho^2)\bar y\}
+       ={(1-\rho)^2\over2}(y_2-y_1).                  \tag{2}
+\]
+For a constant source the correction is exact; it is not exact for arbitrary
+ordered sources. This elementary filtering fact is a baseline, not novelty.
+
+With concatenation $uv$ meaning first$u$, then$v$, the exact real summary
+has the established associative product
+\[
+ (A_v,B_v)\circ(A_u,B_u)=(A_vA_u,A_vB_u+B_v).           \tag{3}
+\]
+Composition of ACTUAL rounded state maps is also associative as function
+composition, but those maps need not remain affine or have a cheap compact
+representation. Reassociating rounded scalar arithmetic does not follow
+from(3). Every native rounding point and intermediate format remains typed.
+
+\section{An exact scalar summary can lose the final mode}
+Use the real half update $s_i=(s_{i-1}+y_i)/2$, thresholds
+$l=1/8$, $u=1/2$, and a retained mode $q_i\in\{0,1\}$:
+\[
+ q_i=\begin{cases}0,&s_i\le l,\\1,&s_i\ge u,\\q_{i-1},&l<s_i<u.
+ \end{cases}                                         \tag{4}
+\]
+All observations in this section are update outputs, not retroactive choices
+for already issued work. Starting at$(s_0,q_0)=(0,0)$, compare
+\[
+ w=(1,0,1/4),\qquad v=(0,0,1/2).
+\]
+Both entire real scalar maps equal $s\mapsto s/8+1/4$.
+The actual scalar paths from zero are$(1/2,1/4,1/4)$ and$(0,0,1/4)$;
+their mode words are111 and000. Final scalar equality therefore does not
+preserve the retained mode. These particular zero-start paths are also
+exact under unfused native half updates at sufficiently wide exponent range
+and at least four significand bits; no rounding perturbation is needed.
+Full native maps over arbitrary initial floating values are NOT asserted equal.
+
+\section{Compact real terminal-state summaries do exist}
+For a fixed source word, write each scalar prefix map as
+$s_i=A_is+B_i$, where$s$ is the initial scalar and$A_i>0$.
+Let a cut$c=(a,\sigma)$ encode the upper ray
+$H_c(s)=\mathbf1\{s\ge a\}$ if$\sigma$ is inclusive, or
+$\mathbf1\{s>a\}$ if it is strict. Cuts are ordered by activation position:
+at a common$a$ the inclusive cut precedes the strict one. Add infinite cuts
+for constant-one and constant-zero functions. A relay update sends the cut
+of its incoming mode function to
+\[
+ c\longmapsto\min\{h_i,\max\{\ell_i,c\}\},\quad
+ \ell_i=((l-B_i)/A_i,\mathrm{strict}),\quad
+ h_i=((u-B_i)/A_i,\mathrm{inclusive}).                 \tag{5}
+\]
+Indeed the low reset forbids activation at and below its pulled-back lower
+threshold, while the high reset requires activation at its upper threshold.
+The middle region preserves the earlier predicate. Endpoint ownership in(5)
+is essential. This is a scalar clipping recurrence of the established type
+in~\cite{brokate}, not a claim that the whole filtered controller is a
+rate-independent play operator.
+
+Starting from the constant modes$q_0=0$ and$q_0=1$, maintain their two cuts
+$c_0$ and$c_1$. Monotonicity gives$c_1\le c_0$. Thus the real terminal
+state map is specified by$(A_w,B_w,c_0,c_1)$, independently of word length
+in PARAMETER COUNT. Substituting affine maps and composing relay predicates
+closes this class under concatenation. Exact rational bit length, evaluating
+the pulled-back thresholds, preparing the summary and composing its endpoints
+are not constant for free. Underflow, native rounding or mode-dependent scalar
+updates require another representation and proof.
+
+\section{Even the whole terminal state map can lose accumulated cost}
+Let $J_w(s,q)=\sum_i q_i$ be a declared logical mode-occupation score.
+It counts mode-one observations; it is neither native issue count nor energy.
+The words
+\[
+ a=(1,0,0,0),\qquad b=(0,0,0,1/8)
+\]
+have the SAME whole terminal real map
+\[
+ (s,q)\longmapsto((s+1)/16,0),\qquad 0\le s\le1,
+                                                               \tag{6}
+\]
+for either incoming mode. For$a$, the fourth scalar is at most$l$;
+for$b$, already the third is at most$l$ and the fourth stays so.
+From$(0,0)$ the two mode words are1100 and0000, giving$J_a=2$ and$J_b=0$.
+These zero-start native paths are exact too. Equation(6), by itself, is a
+REAL-map assertion. No equal-state claim implies equal historical score.
+
+The correct standard additive summary is a state transformer$T_w$ and a
+state-dependent score$J_w$. Its concatenation is
+\[
+ T_{uv}=T_v\circ T_u,\qquad J_{uv}(z)=J_u(z)+J_v(T_u(z)),          \tag{7}
+\]
+where$z=(s,q)$. This is established weighted composition. It identifies
+what a replacement must preserve, without making$J_w$ compact or cheap.
+
+\section{A family with fixed terminal map and many score breakpoints}\label{basis1}
+The following family sharpens(6) beyond one collision. Fix$m\ge1$,
+an initial scalar$s\in[0,1/8]$, and$q_0=0$. Choose thresholds
+$\theta_1,\ldots,\theta_m\in(0,1/8)$. Before probe$i$ let the scalar be
+$A_{i-1}s+B_{i-1}$, with$A_0=1,B_0=0$. Feed four observations
+\[
+ (y_i,0,0,0),\quad
+ y_i=1-B_{i-1}-A_{i-1}\theta_i.                       \tag{8}
+\]
+These sources are predetermined from the chosen thresholds, not computed
+from the unknown actual$s$. Induction gives
+\[
+ A_i=16^{-i},\quad B_i=1/16-16^{-i}\theta_i,
+ \qquad q_{4i}=0.                                    \tag{9}
+\]
+Before each probe the scalar lies in$[0,1/8]$ over the whole initial domain,
+so$y_i\in[7/8,1]$ is legal. The four intermediate scalars are
+\[
+ {1\over2}+{A_{i-1}\over2}(s-\theta_i),\quad
+ {1\over4}+{A_{i-1}\over4}(s-\theta_i),\quad
+ {1\over8}+{A_{i-1}\over8}(s-\theta_i),\quad
+ {1\over16}+{A_{i-1}\over16}(s-\theta_i).
+\]
+At the second stage the mode retains the first decision; at the third it
+survives only for$s>\theta_i$; the fourth always resets it. Therefore
+\[
+ J(s)=\sum_{i=1}^m\{2\mathbf1_{s\ge\theta_i}
+                         +\mathbf1_{s>\theta_i}\}.    \tag{10}
+\]
+For fixed$m$ and fixed$\theta_m$, the entire terminal map is the SAME
+$(s,q)\mapsto(16^{-m}s+1/16-16^{-m}\theta_m,0)$ for all choices of the
+other thresholds on the initial domain, yet their score profiles differ.
+For distinct thresholds a literal exact step-profile representation needs
+$m$ distinct breakpoint locations. This is not a lower bound against all
+compressed encodings of specially structured threshold families.
+
+\begin{proposition}[Late initial-state query; analytical]
+Let$G$ be a publicly fixed set of$M$ distinct candidate thresholds in
+$(0,1/8)$, excluding a fixed$\theta_m$. Choose the other$m-1$ thresholds
+as an unordered subset of$G$, in a fixed canonical order, where
+$1\le m-1\le M$. Prepare one deterministic finite-bit source summary BEFORE
+a late query specifies$s$. If its decoder must return the exact$J(s)$
+for every$s\in G$, with no source reread or other source-dependent side
+information, the worst summary length is at least
+$\lceil\log_2\binom{M}{m-1}\rceil$ bits for fixed-length encodings.
+\end{proposition}
+\begin{proof}
+Subtract the publicly known contribution of$\theta_m$. At a candidate$g$,
+the remaining score is$3a+2b$, where$a$ is the number of selected thresholds
+strictly below$g$ and$b\in\{0,1\}$ indicates selection of$g$. Its residue
+modulo3 identifies$b$. Thus two different subsets give different query
+profiles, despite the identical terminal state map. A summary usable for
+all queries must distinguish all$\binom{M}{m-1}$ profiles. Ordinary counting
+proves the fixed-length bound; variable-length and expected-length claims
+would require an explicit coding convention or source distribution.
+\end{proof}
+
+If the grid consists of multiples of$2^{-d}$ and all admissible initial
+queries are on the same grid, the construction also embeds exactly in
+nearest-even binary arithmetic with sufficiently wide normal exponent range
+and, conservatively,$p\ge d+4m+2$ significand bits. Every displayed source,
+half-product and sum then fits the format without rounding. This is a
+SUFFICIENT analytical bound, not a sharp precision lower bound or an executed
+BF16/FP32 family. The construction does not say that complexity grows without
+bound in a fixed finite native format.
+
+This embedding presupposes that the source-statistic alphabet actually
+contains the constructed dyadics. It is not automatically an outlier count
+over128 or256 lanes, or a statistic obtained from a fixed BF16 source format.
+Those encoders have separate finite images, as the earlier count note shows.
+The general unbounded family is a parameterized format/alphabet result.
+
+The proposition is classical source-profile counting applied to this family,
+not a new information-theoretic theorem. A source encoding itself can meet
+the information requirement. If$s$ is known during preparation, one actual
+trajectory and its cost suffice: the all-query bound does not apply. If the
+decoder may reread the source, retain arbitrary external state or only needs
+one fixed coarse ranking, its obligation is also different. The application
+is delayed boundary-state refinement in simulation, not an assertion that
+a real controller normally lacks its own initial state.
+
+\section{Unary interval bounds are easy; comparison can remain difficult}
+For mode-independent nondecreasing scalar updates, the mode after each
+prefix is nondecreasing in its initial scalar at fixed initial mode. This
+follows inductively from the monotonicity of the relay in BOTH arguments.
+Consequently, a fixed nonnegative weighted occupation score is nondecreasing.
+For one policy and a known initial interval$[a,b]$, its exact score extrema
+are attained at$a,b$: two reference trajectories suffice. One need not retain
+the whole step profile just to certify that unary interval. This is a strong
+baseline and limits the preceding all-query storage interpretation.
+
+The difference of TWO monotone policy scores need not be monotone. For a
+concrete real/exact-native dyadic case let$m=2$, common final probe threshold
+$\theta_2=1/32$, and first thresholds$1/32$ for stream$A$, $3/32$ for$B$.
+The two predetermined source words from(8) are
+\[
+ A=(31/32,0,0,0,15/16,0,0,0),\quad
+ B=(29/32,0,0,0,241/256,0,0,0).
+\]
+Both terminal maps equal$(s,q)\mapsto(s/256+511/8192,0)$ on$[0,1/8]$.
+Every displayed source is BF16-representable. For the three queries below,
+unfused FP32 controller arithmetic is exact under the stated range premises;
+this does not assert exact BF16 controller execution or a128-lane count image.
+An absmax observer of128 identical BF16 source values can realize each source
+statistic, if that observation service is the explicitly selected contract.
+Declare costs$C_A=J_A$ and$C_B=J_B+1$, with the extraone a fixed nonnegative
+analysis charge, not an inferred device setup cycle. Then
+\[
+ C_A-C_B=-1\quad\text{at }s=0,1/8,\qquad
+ C_A-C_B=2\quad\text{at }s=1/16.                       \tag{11}
+\]
+The middle scores are$C_A=6,C_B=4$; endpoint differences therefore cannot
+certify the ranking over this interval. Unary interval subtraction remains
+SOUND and simply inconclusive. The two streams are declared source inputs
+to the same observer; no same-network intervention, shared later activations
+or hardware-energy comparison is asserted by this constructed case.
+
+\begin{proposition}[Late ranking queries despite identical terminal maps; analytical]
+Choose publicly fixed disjoint ordered intervals
+$(a_j,b_j)\subset(0,1/8)$, $1\le j\le M$, with test points
+$s_j\in(a_j,b_j)$, and fix$1\le k\le M$. For any unknown$k$-subset
+$S\subseteq\{1,\ldots,M\}$ construct stream$A$ using probe thresholds
+$a_j$ for$j\in S$, stream$B$ using$b_j$, in increasing$j$ order. Append
+the same last threshold$\theta_*$ to both. Let$C_A=J_A,C_B=J_B+1$.
+All instances have the same length and the SAME terminal state map for both
+streams, independent of$S$. At a late query$s_j$, however,
+\[
+ \operatorname{sign}(C_A(s_j)-C_B(s_j))=
+ \begin{cases}+1,&j\in S,\\-1,&j\notin S.\end{cases}   \tag{12}
+\]
+A deterministic fixed-length summary that preserves all these ranking
+queries without source reread or other source-dependent side information
+needs at least$\lceil\log_2\binom{M}{k}\rceil$ bits.
+\end{proposition}
+\begin{proof}
+Write$\psi(s,t)=2\mathbf1_{s\ge t}+\mathbf1_{s>t}$.
+The shared last probe cancels. For a selected interval, its contribution
+$\psi(s,a_j)-\psi(s,b_j)$ iszero strictly outside its closure andthree in
+its interior. At query$s_j$ all other selected intervals contributezero,
+so the difference is$3\mathbf1_{j\in S}-1$. The terminal map depends only
+on$m=k+1$ and$\theta_*$ by(9). Different subsets give different sign-answer
+vectors, so ordinary counting proves the stated fixed-length bound.
+\end{proof}
+
+Dyadic interval endpoints and test points admit the sufficient native
+embedding above with$m=k+1$. The construction establishes a restricted
+obstruction to terminal-state-only block replacement even for RANKING, not
+just exact scalar cost. It remains a classical distinguishability argument
+with an explicit numerical realization; general novelty is not established.
+The unknown subset must enter the source pair, not free instance-specific
+program text or decoder metadata. Knowing the query before preparation,
+allowing source replay, accepting abstention or restricting the actual
+policy class changes the bound. These qualifications are central to useful
+simulation protocols, not optional technical exceptions.
+Every admitted initial query$s\le1/8$ with modezero is also reachable from
+reset by one observation$2s$. A sufficiently rich native source alphabet
+represents that observation under the dyadic embedding. The lower bound
+does not rely on an inconsistent hysteresis mode or an invented hidden reset.
+
+\section{Action timing and consequences for the broader investigation}
+An exact summary obtained after receiving both logical groups of a256-value
+FP8 packet cannot retroactively change the format of that packet. It can
+update the next boundary state. If the specified logical controller demands
+a format change inside the packet, identical replay requires a legal split,
+earlier acquisition/lookahead, or proof that the skipped decision does not
+affect the selected claim. Preparatory source traffic and buffering are paid.
+The earlier grouping/planning notes already handle those service obligations.
+
+The examples separate three questions: scalar state, terminal control state,
+and accumulated execution score. This supports B/C and the article-related
+model-fidelity question. It does not by itself establish a level4 apparatus,
+system energy win or unique dissertation direction. No further count grid
+or numerical job is justified merely by these elementary witnesses. Next
+useful question: for an actual delayed-boundary simulation claim, can a
+restricted score profile be prepared and queried more cheaply than paid
+reference execution or a strong full-state summary? A common source clock,
+native arithmetic graph and causal issue boundaries are compulsory premises.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The logical clock is part of the algorithm} (p.~\pageref{basis0}) and
+\emph{A family with fixed terminal map and many score breakpoints} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{blelloch} G. E. Blelloch. Prefix Sums and Their Applications.
+Synthesis of Parallel Algorithms,1993,35--60.
+\url{https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf}.
+Focused Sections1.1--1.2/1.4.1; first-order pair operator and its cost.
+\bibitem{mergeable} P. K. Agarwal et al. Mergeable Summaries.
+ACM TODS38(4),Article26,2013. DOI10.1145/2500128.
+Existing literature card reviewed abstract/Introduction/Section1.1 only;
+the current web fetch failed, not a renewed full proof audit.
+\bibitem{brokate} M. Brokate. Hysteresis Operators. CTU Prague course notes,
+Winter2021/22.
+\url{https://mediatum.ub.tum.de/doc/1701112/fyj2z4shi75stj647pz0ujxj9.pdf}.
+Read title and Chapter1 printedpp1--3, plus Chapter4 printedpp43--46,
+including discrete projection(4.18)--(4.29); intervening chapters not audited.
+\bibitem{mohri} M. Mohri. Semiring Frameworks and Algorithms for
+Shortest-Distance Problems. Journal of Automata, Languages and Combinatorics
+7(3),321--350,2002. Existing literature card is authoritative for reading scope;
+full algorithms and proof dependencies are not newly audited here.
+\end{thebibliography}
+\end{document}

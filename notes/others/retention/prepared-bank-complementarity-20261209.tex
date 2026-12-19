@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ind}{\mathbf{1}}
+\title{Shared arithmetic kernels and complementary preparation costs}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+Known algebraic realizations can share prepared operands without having
+independent preparation benefits. This note distinguishes those two properties.
+Its examples are exact identities and constructed finite cost profiles, not
+measurements of neural-network energy or claims of algorithmic priority.
+Fast convolution is established prior work~\cite{lavin}; combinatorial online
+resource acquisition is also an existing subject~\cite{zhang,li}.
+
+\paragraph{A common bank universe.}\label{basis0}
+Let $a,b,c,d\in\mathbb R^{1\times K}$ be source row vectors,
+$U,V,W\in\mathbb R^{K\times N}$ be kernel matrices, and $K,N$ be positive
+integers. Two adjacent three-tap outputs are
+\[
+ y_0=aU+bV+cW,\qquad y_1=bU+cV+dW.
+\]
+For $s\in\{-1,1\}$ a five-product realization is
+\[
+ T_0=(a-sb)U,\quad T_1=(c-sb)V,\quad T_2=b(U+sV),\quad
+ T_3=cW,\quad T_4=dW,
+\]
+with $y_0=T_0+sT_2+T_3$ and $y_1=T_2+T_1+T_4$.
+Its mirror reverses $(a,b,c,d)$, exchanges $U,W$ and exchanges the outputs.
+Both signs and both orientations use the bank universe
+\[
+ \mathcal B_0=\{U,V,W,U-V,W-V,U+V,W+V\}.
+\]
+A center-sharing realization instead uses
+\[
+ P=(b+sc)V,\quad P_a=aU,\quad P_c=c(W-sV),\quad
+ P_b=b(U-sV),\quad P_d=dW,
+\]
+and returns $y_0=P_a+P+P_c$, $y_1=P_b+sP+P_d$.
+Its banks are a subset of $\mathcal B_0$. Up to sign, its source forms are
+also contained in the original union
+\[
+ \{a,b,c,d,a-b,a+b,b-c,b+c,c-d,c+d\}.
+\]
+These inclusions follow by listing the expressions. They imply that a
+previously prepared complete union needs no new coefficient family or source
+expression. They do not imply free bank programming, residency, gathering,
+output accumulation or scale handling. Nor is preparing the complete union
+necessarily the cheapest baseline.
+
+\paragraph{Finite arithmetic is a separate premise.}
+The displayed equations hold over the reals. For a common integer source
+grid, source codes bounded by $127$, kernel codes bounded by $63$, and
+$K\le256$, admitted narrow transformed sources and pairwise kernel codes
+permit an exact binary32 execution: a conservative absolute prefix bound is
+$8\cdot127\cdot63\cdot256<2^{24}$. Scaling and cross-$K$ retirement must
+preserve the declared reference contract. Arbitrary floating-point inputs,
+custom matrix-core arithmetic or differently scaled source rows require
+separate guards and proofs. Illegal mixed rows must not be stored as signed
+bytes; a wider transform scratch and admission masks are required.
+
+\paragraph{Selecting a bank set.}\label{basis1}
+The direct banks $U,V,W$ are assumed available within an execution epoch.
+Let the optional-bank set be
+\[
+ B=\{b_0,b_1,b_2,b_3\}
+   =\{U-V,W-V,U+V,W+V\}.
+\]
+The symbols $b_i$ label complete prepared matrices, not source values.
+For row $r$, let $\mathcal A_r$ be the currently legal realizations. A
+realization $j\in\mathcal A_r$ requires optional banks $B_{rj}\subseteq B$
+and issues $c_{rj}\ge0$ source vectors. Include the direct realization, whose
+required optional set is empty. With $S\subseteq B$ prepared, define
+\[
+ C(S)=\sum_r\min_{j\in\mathcal A_r:\,B_{rj}\subseteq S}c_{rj},\qquad
+ F(S)=C(S)+\sum_{b_i\in S}\lambda_i .
+\]
+Here $C$ measures issued vectors, and $\lambda_i\ge0$ measures cold bank
+preparation in the same explicitly chosen cost units. This objective excludes
+other operations; converting it to energy requires their costs and physical
+interfaces. Existing resident banks and evictions change the preparation term.
+
+\paragraph{A finite complementarity witness.}
+For a constructed cohort of 64 rows, exact enumeration of all sixteen optional
+sets gives
+\[
+ C_{\rm old}(S)=384-32\ind_{S\ne\varnothing},\qquad
+ C_{\rm new}(S)=384-32\ind_{S\ne\varnothing}
+                   -32\ind_{\{b_2,b_3\}\subseteq S}.
+\]
+The first 32 rows have neighboring middle sources with large negative outer
+sources; the remaining rows admit each old realization. These are constructed
+current-source profiles, not a population claim. On the first half, either
+$b_2$ or $b_3$ alone leaves 192 vectors; both together reduce this to 160.
+Thus independently evaluating banks at an empty state can miss a joint benefit.
+
+For equal cold preparation cost $\lambda\ge0$ per bank, the exact minima are
+\[
+ \min_S F_{\rm old}(S)=\min(384,352+\lambda),\qquad
+ \min_S F_{\rm new}(S)=\min(384,352+\lambda,320+2\lambda).
+\]
+The improvement is $32-\lambda$ for $0\le\lambda<32$ and zero otherwise.
+An unchanged complete union therefore does not imply an unchanged optimal
+cold setup bill. Conversely, cold setup costs must not be charged again to
+banks that are actually resident.
+
+\paragraph{The cost function must be checked in the correct convention.}
+A function $h$ is submodular if
+$h(A)+h(D)\ge h(A\cup D)+h(A\cap D)$ for all sets $A,D$; supermodularity
+reverses this inequality. Define the normalized missing-bank service cost
+$g(R)=C_{\rm new}(B\setminus R)-C_{\rm new}(B)$ for $R\subseteq B$.
+For the same witness,
+\[
+ g(R)=32\ind_{R=B}+32\ind_{R\cap\{b_2,b_3\}\ne\varnothing}.
+\]
+Taking $A=\{b_0,b_2,b_3\}$ and $D=\{b_1,b_2,b_3\}$ yields
+$g(A)+g(D)=64<96=g(A\cup D)+g(A\cap D)$.
+Taking $A=\{b_2\}$ and $D=\{b_3\}$ yields $64>32$ instead.
+Hence this service function is neither submodular nor supermodular.
+
+The upgrading model in~\cite{zhang} requires submodular rental costs;
+the inspected formulation in~\cite{li} uses known additive rentals and
+submodular purchase costs. Their guarantees cannot be imported from the shared
+``combinatorial'' label alone. Failure of these premises neither establishes
+novelty nor transfers general hardness to four optional banks. A useful next
+method must exploit the actual dependency structure, charge its observations
+and compare against optimal current-set selection and existing online controls.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A common bank universe} (p.~\pageref{basis0}) and
+\emph{Selecting a bank set} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{3}
+\bibitem{lavin} A.~Lavin and S.~Gray.
+Fast Algorithms for Convolutional Neural Networks. CVPR, 2016.
+\bibitem{zhang} H.~Zhang and V.~Conitzer.
+Combinatorial Ski Rental and Online Bipartite Matching. EC, 2020, pp.~879--910.
+\href{https://doi.org/10.1145/3391403.3399470}{doi:10.1145/3391403.3399470}.
+\bibitem{li} Z.~Li et al.
+Combinatorial Ski Rental Problem: Robust and Learning-Augmented Algorithms.
+NeurIPS, 2025.
+\href{https://doi.org/10.52202/085713-4014}{doi:10.52202/085713-4014}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Late refinement: retained information, rereads and consumer equivalence}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Research status.} This note supplies an elementary counting
+baseline for a possible broader execution model. It is not a new coding or
+communication-complexity theorem, an implemented controller, measured energy
+saving or established PhD novelty. Successive refinement~\cite{equitz},
+I/O games~\cite{hong} and rematerialization~\cite{checkmate} are established
+foundations. The scientific question is whether a restricted execution model
+can yield additional useful structure, bounds and synthesis; merely combining
+these vocabularies is insufficient.
+
+\section{Fixed finite model and information available at the deadline}\label{basis0}
+Let $n,b,\ell$ be integers with $n\ge1$ and $0\le\ell<b$. Put $d=b-\ell$.
+A source prefix contains words $x=(x_1,\ldots,x_n)$, each in a finite alphabet
+of size $2^b$. A fixed coarse encoder $Q$ maps a word to one of $2^\ell$
+labels, with EVERY fibre of size $2^d$. Thus this baseline uses balanced
+finite fibres, not arbitrary floating-point grids or a statistical data model.
+
+At the deadline, the coarse labels $q=(Q(x_1),\ldots,Q(x_n))$ are retained
+and available to a decoder. Their $n\ell$ bits have already been paid.
+Additional retained state $s(x)$ has at most $S\ge0$ bits. This includes
+residuals, summaries and any tentatively written data that can later reveal
+fine information; there is no uncharged output scratch store. Prepared
+metadata independent of the current fine residuals supplies no extra source
+information. The state encoder and decoder may otherwise be arbitrarily
+powerful, so the bound is information-theoretic, not a cheap-code construction.
+
+After this deadline, an external request asks either for the coarse result
+or for all fine words exactly. The fine request is possible for EVERY prefix
+and conveys no information about its fine residuals. Its arrival cannot be
+used as a hidden source-dependent side channel. Upon a fine request, the
+decoder may reread at most $R\in\{0,\ldots,n\}$ source coordinates. Each
+reread returns a full $b$-bit word. Query indices may adapt to retained state
+and previous query answers. No other access or producer recomputation is
+allowed in this first model. All fine words must then be reconstructed exactly.
+
+\section{A tight baseline at the refinement deadline}
+\begin{proposition}
+Every deterministic scheme satisfying this model obeys
+\[
+ S+Rd\ge nd.
+\]
+For any fixed integer $R$, the minimum additional state $S=d(n-R)$ is
+attainable if arbitrary selected-coordinate rereads are permitted.
+\end{proposition}
+\begin{proof}
+Fix any coarse prefix $q$. There are exactly $2^{nd}$ compatible fine prefixes.
+There are at most $2^S$ retained-state values. For any one such state, an
+adaptive query tree has at most $R$ query levels and at most $2^d$ answers
+per query: its coordinate's coarse label is already known. Hence the number
+of complete state/answer transcripts is at most $2^{S+Rd}$. Query indices
+are functions of the known history, so they convey no additional unknown
+source information. Two distinct fine prefixes cannot yield the same complete
+transcript, because the exact reconstructed vector would then be identical.
+Counting proves the inequality. For attainability, store the $d$-bit within-
+fibre indices of $n-R$ coordinates and reread the remaining $R$ words.
+\end{proof}
+The same counting applies to a zero-error randomized scheme after fixing
+any allowed random seed for which correctness and the query cap hold.
+It is not a bounded-error probability theorem. Approximate reconstruction,
+nonuniform fibres, stochastic source models and recomputation are extensions,
+not consequences obtained by silently changing this exact model.
+
+\paragraph{Three different costs.}
+The maximum additional retained fine information is $nd$ bits. One reread
+transfers $b$ bits but reveals at most $d$ NEW bits given the coarse label.
+If $R=0$, coarse labels plus the necessary additional state total at least
+$n\ell+nd=nb$ bits. Early coarse computation may still save multiplier work;
+keeping universal exact refinement available cannot claim the same worst-case
+resident-capacity reduction without paying another recovery route.
+
+A physical transaction may reveal several words, cost padding, contend for
+banks or require producer recomputation. It is a different action from one
+coordinate reread. The information bound is not a transaction count or a chip
+latency/energy bound. A generalized action tree must use each action's actual
+maximum information and separately price its physical service.
+
+\section{The demanded consumer can need less than the source}\label{basis1}
+Let $\mathcal X_q$ be the set of fine prefixes with one fixed coarse label
+vector $q$. Let $\mathcal F$ be a FIXED finite family of deterministic future
+consumers, with finite output sets. Define
+\[
+ x\sim_{\mathcal F}x'\quad\Longleftrightarrow\quad
+ F(x)=F(x')\text{ for EVERY }F\in\mathcal F.
+\]
+Let $K_q$ be the number of equivalence classes in $\mathcal X_q$.
+A later consumer request is independent of the unknown fine residuals, but
+may choose any $F\in\mathcal F$. With no rereads, one retained-state value
+cannot merge prefixes in different classes. Therefore
+\[
+ S\ge\lceil\log_2 K_q\rceil.
+\]
+The timing of the consumer request is essential when recovery queries are
+allowed. If a COMMON transcript of at most $R$ queries must be obtained BEFORE
+the consumer is selected, and each query has at most $B\ge2$ distinguishable
+answers, the same counting gives
+\[
+ S+R\log_2 B\ge\log_2 K_q.
+\]
+It also applies if the total $R$-query budget must serve ALL consumers jointly.
+It is not generally necessary when only ONE consumer is requested first and
+then its recovery queries can depend on that request. In that case the weaker
+per-consumer necessary condition is
+\[
+ S+R\log_2 B\ge\max_{F\in\mathcal F}\log_2|F(\mathcal X_q)|.
+\]
+Neither necessary information bound is generally sufficient for an efficient
+legal query scheme. Computation, layouts and query access restrictions matter.
+
+\paragraph{A request-timing counterexample.}
+Take $n>1$ unknown binary fine coordinates, no retained fine state, a constant
+coarse label and consumers $F_i(x)=x_i$, one per coordinate. Their joint
+equivalence classes number $K_q=2^n$. If $i$ is selected before recovery,
+one query of coordinate $i$ answers ANY requested consumer: $S=0,R=1,B=2$.
+Applying the joint-class inequality would incorrectly require $1\ge n$.
+If the one query must finish before $i$ is revealed, it cannot in general
+answer every possible request; a complete common transcript needs $n$ bits.
+The request carries no source-value information, but changes WHICH information
+must be acquired. This is a classical data-structure/decision-tree distinction,
+not an original lower-bound theorem. It prevents conflating future optional
+consumers with one joint output and makes request timing part of the model.
+
+Identity reconstruction has $K_q=2^{nd}$ and recovers the first result.
+If every consumer ignores one source coordinate, its residual need not be
+retained just to serve those consumers. A linear map's real rank alone does
+not determine its number of distinguishable outputs on a finite code domain;
+finite accumulation/rounding can further merge outputs. Input recovery,
+consumer-output recovery and final task decisions are distinct requirements.
+
+\section{Research implication and limit}
+This baseline links several existing observations: late precision choices
+cannot restore erased bits; global range statistics can arrive after an early
+encoding decision; a reusable source may serve several future formats; source
+code inventory, backing reads and native arithmetic width are different costs.
+These observations do not make a new general theory by being listed together.
+
+A substantive next result would characterize a restricted joint choice of
+representation, observation time, retained state and legal recovery actions
+under actual tensor dependencies. It must either yield a new sharp frontier,
+a useful reduction, or construct admissible schedules/policies beyond existing
+rematerialization and computation-selection formulations. It must also check
+related cell-probe, systematic-data-structure, coding and causal decision
+models before claiming a missing general abstraction. A subsequent focused
+reading of the query-with-sketch model~\cite{garg} confirms that sketches,
+adaptive probes and answer uncertainty already form a general apparatus.
+Functional compression~\cite{doshi} is also established. These sources narrow
+the possible contribution rather than prove its novelty. Their models do not
+make an admissible information encoding cheap to acquire or decode on a device.
+
+The independent external request in this note is a substantive assumption.
+If the request is computed from the source, it can itself reveal source
+information. One must condition on its admissible source pairs and charge
+its acquisition and retained metadata. A known neural consumer with a late
+precision choice is not automatically an unknown future function. The
+information-counting inequalities above must not silently change contracts.
+
+No network distribution is assumed uniform by this worst-case counting proof.
+No claim is made that every hardware fallback needs identity recovery, that
+all codebooks are successively refinable, or that retaining every original
+bit is always necessary for an approximate task contract. Main scientific
+work remains open; this note is a baseline to test a concept, not its novelty.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed finite model and information available at the deadline} (p.~\pageref{basis0}) and
+\emph{The demanded consumer can need less than the source} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{5}
+\bibitem{equitz} W. H. R. Equitz,T. M. Cover.
+Successive Refinement of Information. IEEE TIT37(2),269--275,1991.
+Original paper, Introduction and Theorem2 statement; later addenda not examined.
+\url{https://isl.stanford.edu/~cover/papers/paper94.pdf}.
+\bibitem{hong} J.-W. Hong,H. T. Kung. I/O Complexity: The Red-Blue Pebble
+Game. STOC1981,326--333. Focused Introduction and Section2.
+\url{https://www.eecs.harvard.edu/~htk/publication/1981-stoc-hong-kung.pdf}.
+\bibitem{checkmate} P. Jain et al. Checkmate: Breaking the Memory Wall with
+Optimal Tensor Rematerialization. MLSys2020. Sections4.1--4.4.
+\url{https://proceedings.mlsys.org/paper_files/paper/2020/file/0b816ae8f06f8dd3543dc3d9ef196cab-Paper.pdf}.
+\bibitem{garg} S. Garg, S. He, Y. Li, P. A. Papakonstantinou, X. Yang.
+Systematic Data Structure Lower Bounds via the Query-With-Sketch Model.
+CCC2026, LIPIcs383,41:1--41:44. Focused Introduction, Section2.1 definitions
+and Lemma8 statement; application proofs not audited.
+\url{https://doi.org/10.4230/LIPIcs.CCC.2026.41}.
+\bibitem{doshi} V. Doshi, D. Shah, M. Medard, M. Effros.
+Functional Compression Through Graph Coloring. IEEE TIT56(8),3901--3917,2010.
+Existing canonical review: focused SectionsI--III, Definition2 and Theorem7;
+Introduction refreshed, proofs not reproduced.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\end{thebibliography}
+\end{document}

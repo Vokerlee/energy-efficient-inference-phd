@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Capacity witnesses for mixing causal precision policies}
+\author{}
+\date{16 December 2026}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Fixed ownership events and shared capacity}\label{basis0}
+
+Consider a fixed order of producer and receiver events. Let
+$b_e$ be the nonselectable occupancy at event $e$, for example
+producer scratch and the outgoing result cohort. A group
+$g$ of rows can choose any causal receiver policy $p$ in a
+finite set $P_g$. Its profile $a_{g,p,e}$ records the live
+bytes from that group at each event. At the group's own
+conversion event it records the transition peak; other
+events record residency before or after its transition as
+appropriate. The policies can have different encodings and
+intermediate state, with the same numerical guarantee at the
+receiver boundary.
+
+The peak for an assignment $p=(p_1,\ldots,p_G)$ is
+\[
+ H(p)=\max_e\left[b_e+\sum_g a_{g,p_g,e}\right].
+\]
+This expression applies when the choice does not change the
+ownership event order. It allows service times between events
+to change. Work, link arbitration and prefetch can depend on
+the assignment and are evaluated by the schedule separately.
+Adding independently compiled profiles is valid here because
+the model states which group retains each record and which
+transition occupies the shared scratch.
+
+\section{Why independent event minima can be infeasible}
+
+A profile is dominated for the capacity objective if another
+option in its group uses no more bytes at any event. Drop
+such profiles when solving the peak problem. A dominated
+profile can still matter to a service-time objective.
+
+For partial assignment $S$ a valid lower bound is
+\[
+ \underline H(S)=\max_e\left[
+ b_e+\sum_{g\in S}a_{g,p_g,e}
+ +\sum_{g\notin S}\min_{p\in P_g}a_{g,p,e}\right].
+\]
+The minimizers inside the sum may depend on $e$. For one
+group with options $(6,0)$ and $(0,6)$ at two events and no
+base occupancy, the lower bound is zero, while every
+complete schedule peaks at six. Thus satisfying the bound
+does not supply a capacity witness.
+
+A complete assignment gives an upper bound. Branching on
+one group at a time and pruning only when the partial lower
+bound meets the incumbent yields an exact peak when the
+unvisited frontier is empty. Under a finite node budget,
+the smallest retained frontier bound and the complete
+witness give an interval. This separates failure to find
+a witness from a proof that the requested capacity is
+infeasible. A stronger possible bound replaces any subset
+of per-event minima by a joint minimum over those events,
+while keeping the assignment of each group consistent.
+
+\section{Service bounds that include the compulsory work}\label{basis1}
+
+In the panel-epoch model let $\ell_e$, $m_e$ and $v_e$
+denote link, matrix and vector service at epoch $e$. Each
+epoch takes at least $\max(\ell_e,m_e,v_e)$. A panel phase
+that prepares a new weight context also needs link work
+$w$ and vector preparation $g$ on the same resources.
+Its duration is bounded below by
+\[
+ \max\left\{
+ \sum_e\max(\ell_e,m_e,v_e),\quad
+ w+\sum_e\ell_e,\quad g+\sum_e v_e
+ \right\}.
+\]
+This lower bound assumes all allowable overlap, so it remains
+valid if real weight preparation has a stricter causal gate.
+When no second weight context can be resident, the serial
+$w+g$ cost is instead added to the producer-epoch duration.
+The initial weight context has its own serial charge.
+
+In the chosen fixed ordering, a wave of receiver work belongs
+to one cohort. For an undecided cohort one can independently
+minimize its contribution to the epoch-duration sum and to the
+vector-work sum. This is a relaxation, since the two minima
+may choose different policies. Taking these lower bounds in
+each phase and summing gives a service lower bound for all
+completions of a partial assignment. The capacity lower bound
+can prune a different subtree. A complete interleaved schedule,
+including the specified prefetch rule, supplies the upper
+bound. The time certificate therefore remains meaningful
+when the schedule minimizing capacity is slower than a
+different feasible schedule.
+
+\section{Reservation with a causal fallback}
+
+Suppose the controller has a feasible complete fallback
+assignment under a capacity $K$, using certified upper
+profiles rather than future realized payloads. Its residual
+credit at event $e$ is
+\[
+ c_e=K-b_e-\sum_g a_{g,p_g,e}.
+\]
+An allowed replacement of one selected profile by another
+can be made whenever $a_{g,p',e}-a_{g,p,e}\leq c_e$ for
+every affected event. Subtract the profile difference from
+the full credit vector. By induction the preserved
+assignments for all other groups form a feasible
+continuation after every accepted change. A one-number
+free-memory observation can be sufficient only when a
+separate bound covers the later events.
+
+This reservation is causal when the future upper profiles
+are available as contracts at decision time. Profiles
+computed by replaying the complete captured row give an
+offline comparison, since the rounded format choices may
+depend on later panels. A physical implementation can use
+a conservative envelope, a bounded spill fallback, or a
+producer contract that delivers the required metadata in
+time. It must include the resulting bytes and service in
+the profiles before using the credit test.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed ownership events and shared capacity} (p.~\pageref{basis0}) and
+\emph{Service bounds that include the compulsory work} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-ltx-cohort-capacity/README.md}{2026-12-16 ltx cohort capacity}.
+\end{itemize}
+
+\end{document}

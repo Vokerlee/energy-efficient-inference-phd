@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Quality contracts and representation capacity at tensor fan-out}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Question and scope}
+An activation producer may emit one low-precision vector for several consumers,
+or it may retain enough state to produce different vectors when they are needed.
+Which quality requirements actually force different representations?
+The earlier copy-budget study used a sum of panel errors and found that two
+copies from its tested A4 bank did not reach ordinary A8 on the archived
+operators. Keep that negative result. Here the requirement is a separate
+budget for each consumer. The result below gives exact capacity laws for
+worst-case, per-consumer failure probability and expected squared error.
+The Hadamard shared-copy obstruction and product-aware rounding are
+prior~\cite{sao}. The new derivation in this programme concerns the different
+capacity laws under the three contracts, their attaining routing policies and
+the distinction between served vectors and resident payloads. Scientific
+priority has not been established. These are analytical results.
+
+\section{A class of receiving operators}\label{basis0}
+Fix $K=2^d$ with $d\geq1$. Index source coordinates by
+$t\in\{-1,1\}^d$. For every subset $A\subseteq\{1,\ldots,d\}$ define
+$v_A(t)=\prod_{i\in A}t_i$, including $v_\varnothing(t)=1$.
+The vectors form an orthogonal basis with squared norm $K$ because the
+product for distinct subsets has zero sum. There are $m\leq d$ consumers.
+Consumer $j$ applies the matrix $W_j$ containing all basis rows except
+$v_{\{j\}}^T$. We allow the output to span more than one physical panel.
+The $\pm1$ coefficients are representable at both operand precisions.
+
+Each source $x_t$ is a midpoint, with two permitted adjacent reconstructions
+$x_t\pm\delta$ for a common $\delta>0$. At conversion a representation chooses
+one sign vector $z\in\{-1,1\}^K$ and emits $x+\delta z$. One native example
+uses E4M3FN scale $1/32$ and BF16 $x_t\in\{8.5,9.5,10.5,11.5,12.5,13.5\}$.
+The decoded endpoints are the two neighboring integers. The source maximum
+exceeds $7$ and is at most $14$, so the containing power-of-two scale under
+the range $448$ is $1/32$ for every such row. Define
+\[
+ r_j(z)=K^{-1}v_{\{j\}}^T z,\qquad
+ L_j(z)=\|W_j(\delta z)\|_2^2
+       =K^2\delta^2(1-r_j(z)^2).
+\]
+This formula uses exact decoded products. It holds for every permitted
+source row, not just for a single all-equal input. An application specifies
+the budget $K^2\delta^2(1-\beta_j)$, where $0\leq\beta_j\leq1$ is the
+minimum fraction of total squared error that must lie in consumer $j$'s
+null direction. Equivalently, the budget requires $r_j(z)^2\geq\beta_j$.
+
+\section{Expected error and individual outcomes have different capacities}
+\begin{proposition}[Expected squared error]
+A representation can meet the expected squared-error budgets of a group
+$J\subseteq\{1,\ldots,m\}$ iff $\sum_{j\in J}\beta_j\leq1$.
+\end{proposition}
+\begin{proof}
+Bessel's inequality gives $\sum_{j\in J}r_j(z)^2\leq1$ for every outcome.
+For sufficiency, choose $z= v_{\{j\}}$ with probability at least $\beta_j$,
+distributing any leftover mass among group members. Then $r_j(z)^2$ is the
+indicator that $j$ was selected. An independent global sign leaves every
+squared error unchanged and makes the converter unbiased at each scalar.
+At finite random word width $s$, this construction works whenever integer
+choice counts $n_j\geq 2^s\beta_j$ sum to $2^s$. The principal result allows
+arbitrary probabilities. The integer feasibility check is sufficient for
+this construction and does not exclude other finite laws.
+\end{proof}
+
+\begin{proposition}[A guarantee for every outcome]
+For $k=|J|\geq1$ consumers with common $\beta$, one representation meets
+all budgets in every outcome iff $\beta\leq a_k^2$, where
+\[
+ a_k=\frac{\mathbb E|\epsilon_1+\cdots+\epsilon_k|}{k}
+     =\frac{\binom{k-1}{\lfloor(k-1)/2\rfloor}}{2^{k-1}} .
+\]
+Here the $\epsilon_j$ are independent uniform signs.
+\end{proposition}
+\begin{proof}
+Choose $s_j$ to be the sign of $r_j(z)$ with either sign at zero. Then
+\[
+ k\min_{j\in J}|r_j(z)|
+ \leq \sum_{j\in J}|r_j(z)|
+ = K^{-1}\sum_t z_t\sum_{j\in J}s_jt_j
+ \leq K^{-1}\sum_t\left|\sum_{j\in J}s_jt_j\right|
+ = k a_k .
+\]
+The last equality uses full coverage of the sign patterns at the source
+coordinates. The construction $z_t=\operatorname{sign}(\sum_{j\in J}t_j)$,
+with $\operatorname{sign}(0)=1$, gives equal projections by permutation
+symmetry and attains the last inequality. A global random sign can make this
+construction unbiased while preserving its guarantee on every outcome.
+To evaluate $a_k$, condition on the sum of the other $k-1$ signs and
+average $\epsilon_j z$ over $\epsilon_j$. For odd $k$ this contributes
+one exactly when the other sum is zero. For even $k$ and the stated tie rule,
+it contributes one exactly when the other sum is $-1$. The corresponding
+binomial probabilities give the displayed formula.
+\end{proof}
+
+\section{Exact failure probability and copy count}
+For common $\beta$, let $q$ be the largest size of a subset of the $m$
+consumers that a single realization can satisfy. For $\beta\in[0,1]$,
+$q=\max\{k\leq m:a_k^2\geq\beta\}$ by the preceding proposition.
+At most $q$ consumers succeed in any outcome, so the sum of their
+individual success probabilities is at most $q$. A uniformly selected
+cyclic interval of $q$ consumers, encoded with the corresponding majority
+sign pattern, attains $q/m$ success probability for every consumer.
+Indeed every selected consumer succeeds and $q$ is a hard capacity bound.
+Therefore the smallest possible worst per-consumer failure probability is
+exactly $1-q/m$. Uniform selection is exact with a fixed-width word when
+$m$ is a power of two. This is a per-consumer failure guarantee. The event
+that \emph{all} budgets hold has probability zero for any single code law
+if $q<m$.
+
+For $C$ stored alternative vectors and fixed whole-vector routing, the
+hard minimum copy count is $\lceil m/q\rceil$. At the same $\beta>0$ the
+expected-error minimum is $\lceil m/\min(m,\lfloor1/\beta\rfloor)\rceil$.
+These follow by partitioning consumers into groups of their corresponding
+capacities. For an equal failure allowance $\alpha<1$, the maximal group
+size is $\min(m,\lfloor q/(1-\alpha)\rfloor)$ under arbitrary randomness.
+Here $q$ can be computed once for the full receiver family because each
+subgroup of size $k$ has the same success capacity $\min(k,q)$.
+The same fixed grouping gives the exact copy count for that allowance.
+For unequal expected budgets with fixed routing the criterion becomes
+ordinary bin packing with item sizes $\beta_j$ and unit capacity.
+No new bin-packing algorithm is required for these statements.
+
+For example $m=8$ and $\beta=1/4$ give $q=3$. The hard policy needs
+three copies and the expected policy needs two, while one copy can support
+per-consumer failure allowance $5/8$. The expected policy on groups of four
+uses two selection bits and one optional global sign bit per group. These
+predictions follow directly from the formulas. They have not been tested
+by the earlier rounding-policy run.
+
+\section{A receiver choice made after conversion changes the guarantee}\label{basis1}
+Consider one encoding that must serve one consumer to be selected by a
+later controller. If the consumer is fixed before the random draw and
+unknown to the encoder, the optimal worst-consumer expected normalized
+loss is $1-1/m$ by the expected-error result. If the selecting controller
+knows $x$, sees the realized code and can identify the loss ordering,
+the optimum is
+\[
+ \min_{\mathcal L(z)}\mathbb E\max_j(1-r_j(z)^2)=1-a_m^2 .
+\]
+For the lower bound apply the hard-capacity inequality to each outcome.
+The deterministic majority construction attains the bound. The same
+calculation applies if the controller sees only the selected template
+in the attaining expected-error policy: for $m>1$ it can route to an
+omitted direction and produce normalized loss $1$ every time under that
+policy. If no such selection is permitted and the consumer is known at
+conversion time, an aligned sign vector achieves zero. Thus when a
+runtime dispatch decision moves across this conversion boundary, the
+expected certificate must account for the observations of the dispatcher.
+The general distinction between a fixed and adaptive query is established.
+The three exact values here follow from the common native sign-code class.
+
+\section{General receiving geometry and limits of transfer}
+The expected-capacity proof extends to mutually orthogonal directions
+that have legal aligned sign vectors, even when the directions are not
+coordinate characters. The hard formula uses the stronger assumption of
+uniform joint sign patterns. Orthogonality alone does not give it.
+For unequal hard budgets, the condition
+\[
+ \sum_{j\in J}\lambda_j\sqrt{\beta_j}
+ \leq K^{-1}\sum_t\left|\sum_{j\in J}\lambda_j t_j\right|
+ \quad\text{for all }\lambda_j\geq0
+\]
+is necessary by the same sign argument. It describes the convexified
+projection constraint with the relaxed variables $-1\leq z_t\leq1$.
+To see sufficiency for that relaxation, the centrally sign-symmetric
+compact convex projection set intersects the target positive orthant iff
+no separating nonnegative normal exists. Discrete feasibility must still
+be established separately. For instance, for two directions and equal
+expected budgets $\beta_1=\beta_2=1/2$, a mixture is feasible but no
+single sign vector can meet the two hard budgets. Convexification of
+projections is also distinct from convexification of squared losses.
+
+The separation is stable under uniformly bounded metric changes. Define
+normalized losses $\ell_j=L_j/(K^2\delta^2)$. If alternative consumers
+on the same legal code family satisfy
+$\sup_z|\widetilde\ell_j(z)-\ell_j(z)|\leq\varepsilon$, shifted requirements
+$\beta+\varepsilon$ suffice and $\beta-\varepsilon$ are necessary for the
+same nominal budget. This applies to worst-case, expectation and exceedance
+events through their pointwise inclusions. For linear receivers a certified
+operator-norm bound on the change of their Gram matrices provides such an
+$\varepsilon$ by the quadratic-form bound since $\|\delta z\|^2=K\delta^2$.
+A class-wise architectural prediction therefore requires actual receiving
+geometry and sufficient tolerance margin. Learned-network prevalence and
+final task accuracy need separate evidence. If branches reconverge by a sum
+or difference, compose the signed linear branch maps first and derive the
+earlier formula for the resulting operator when applicable. Independent
+branch budgets cannot capture cancellation between their output errors.
+
+The output maps in the exact example delete different coordinates of the
+same Walsh transform. A compiler can share that transform. More generally
+let $b=x-\delta\mathbf1$ be the vector of lower endpoints. For a known
+template $z$ the consumer output is
+\[
+ W_j b + \delta W_j(\mathbf1+z).
+\]
+When the matrix, template and scale are prepared, the second term is a
+prepared correction that can be added to the output, with its own storage
+and arithmetic costs. The exact reference similarly uses
+$W_j b+\delta W_j\mathbf1$. Any performance comparison for the example must
+include these rewrites. The capacity laws concern the interface that serves
+one complete adjacent-code vector directly to each group. They cannot price
+an architecture that moves a known correction across the operator or shares
+its basis computation. This is a reason to use the class as a discrimination
+test for a compiler or architecture model, rather than as an application
+benchmark demonstrating a benefit from extra encodings.
+
+\section{What changes in the architecture}
+The result bounds simultaneously reusable \emph{served vectors} under the
+declared routing and rounding class. Three pre-materialized $K$-byte FP8
+vectors already occupy more payload bytes than one $2K$-byte BF16 source.
+The exact BF16 path gives zero activation conversion error here when compared
+against the same decoded real computation. Compare its wider operand traffic
+and issue count separately. Streaming one FP8 option at a time is another
+alternative when consumer order permits it.
+
+This midpoint family admits an even stronger storage control. Retain the
+lower-endpoint FP8 byte once. At the consumer, select the lower or next
+positive E4 magnitude code from the group pattern and optional sign bit.
+The code relation is exact on the declared cells and eliminates the need
+to store three complete FP8 copies. Price the template descriptor, its
+distribution, the endpoint selection, operand delivery and any retained
+seeds. The original source is recovered as the decoded lower endpoint
+plus $\delta$ on this domain. Outside the midpoint family neither this cheap
+recovery nor the capacity formula can be assumed. The architectural result
+is a trade between guarantee, simultaneous code availability and consumer
+rematerialization. It is not a storage-bit lower bound across arbitrary
+encoders or a measured time or energy comparison.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A class of receiving operators} (p.~\pageref{basis0}) and
+\emph{A receiver choice made after conversion changes the guarantee} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-rounding-copy-oracle.md}{Related record on rounding copy oracle}.
+The earlier two-copy result concerns aggregate squared error on twelve operators. It does not bound arbitrary per-consumer encoders.
+
+\begin{thebibliography}{9}
+\bibitem{sao} P. Sao, N. Miniskar, P. Valero-Lara, K. Teranishi and S. Seal.
+Product-Aware Deterministic Rounding for Quantized Matrix Multiplication.
+arXiv:2609.31641v1, 2026. \url{https://arxiv.org/html/2609.31641v1}.
+See the existing focused reading of the Hadamard shared-argument
+counterexample and reuse discussion. The earlier note on activation copy
+budgets records that scope and the separate measured-bank result.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Periodic observation service with finite source and result credits}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Consider ordered cohorts passing through four separate serial stages:
+ingress, observation, matrix service and return. Their service times
+for cohort $i$ are $I_i,O_i,M_i,R_i$, respectively. Start a cohort's
+ingress only after an input credit becomes free. Release it when the
+cohort finishes its matrix service. Reserve a result credit at matrix
+launch and release it after the cohort finishes return. There are
+$B$ source and $C$ result credits. All cohorts have the same credit
+sizes and traverse each stage in order. The wide mode's observation
+service is zero, using an ordered bypass. Early tail preparation within
+each cohort is a separate scheduling option outside this model.
+
+\section{Certificates for a periodic sequence}\label{basis0}
+
+Let the sequence of service times repeat after $p$ cohorts. A vertex
+denotes a stage start in one of the $p$ phases. An edge $(u,v)$ of
+weight $w$ and period delay $d$ imposes
+$s_v(j+d)\geq s_u(j)+w$ for period index $j$. Within-cohort precedence
+edges have zero delay and weight equal to the service of the source
+stage. Server order edges advance to the next cohort. The source
+credit edge advances by $B$ cohorts from matrix to ingress; the
+result credit edge advances by $C$ from return to matrix. Edge delay
+counts how many phase boundaries wrap the $p$-cohort period.
+
+For a repeating schedule $s_v(j)=jP+h_v$, the feasibility conditions
+are $h_v-h_u\geq w-Pd$. If a directed cycle accumulates service $W$
+and delay $D>0$, summing the inequalities gives $P\geq W/D$.
+Conversely, if $P$ is the maximum cycle ratio then the transformed
+weights $w-Pd$ have no positive cycle. Longest-path potentials from
+a common source satisfy every transformed inequality. A sufficiently
+large common startup shift makes all starts nonnegative without
+changing the rate. A cycle witness and a feasible potential thus
+certify the exact repeating makespan increment. Unfolding the cycle
+also bounds the steady rate of nonperiodic starts under the same
+service and ordering constraints. This is a timed-event-graph
+argument. The experimental question is which dependency cycle binds
+after a feasible numerical observation policy changes the work.
+
+\section{Uniform isolation versus steady service}\label{basis1}
+
+For identical cohorts, the simple cycles consist of individual
+stage busy loops, a source credit loop and a result credit loop. The
+optimal time per cohort in sustained service is therefore
+\[
+ P=\max\left\{I,O,M,R,\frac{I+O+M}{B},\frac{M+R}{C}\right\}.
+\]
+The first drained cohort takes $I+O+M+R$. Thus a longer isolated
+path can improve sustained rate, and additional credits buy overlap
+only until another term dominates. In particular with
+$P_0=\max\{I,O,M,R\}$, the resource-only period is attainable if and
+only if $B\geq\lceil(I+O+M)/P_0\rceil$ and
+$C\geq\lceil(M+R)/P_0\rceil$. These conditions use a result
+reservation before matrix launch, not one after matrix completion.
+
+Heterogeneous phases can have critical cycles that use both credit
+types. To see the limitation of combining averages, take $B=C=1$.
+For that capacity the earliest successive matrix starts differ by
+$M_i+\max(I_{i+1}+O_{i+1},R_i)$, since the next matrix needs both the
+next ingress and observation and the return of the previous result.
+With two phases, set $M_i=1$, $R_i=5$ and successive $I_i+O_i$ to
+$10,1$. The exact period is $17$. The per-period source credit sum
+is $13$ and the result credit sum is $12$. Average work from each
+credit loop does not identify the dominating alternating constraint.
+
+\section{Read service and the scope of the replay}
+
+The matched GRN/FC2 replay groups three archived cohorts from each
+block into a repeated input sequence. The numerical policy on each
+cohort is fixed by the previously verified error contract. A sequence
+may omit observation on a declared phase, preserving the wide path
+there. The observer service counts the frozen setup and directional
+observations. The matrix stage receives credit for the issued panels
+actually saved. The model conservatively reserves a whole group of
+FP32 results before the matrix begins and returns it after matrix
+service completes. It also retains the whole raw cohort until then.
+
+A rated producer and a rated observer read path are explicit. One
+control gives them separate service; another gives them a fixed share
+of a common bandwidth. Redistribution of unused shares, burst
+arbitration, overlap within a matrix cohort and physical coefficient
+residency require additional event constraints. The period certificate
+applies to the declared abstract service, while the drained finite
+schedule shows how startup and flush can select a different policy.
+
+\section{Result lifetime granularity can remove a critical cycle}
+
+Keep the cohort input credit and its observation barrier. Suppose the
+matrix now reserves one output slot at the launch of each row, and
+the result server returns that row as soon as its final issue completes.
+Let $f_j$ be the row's matrix completion time and let $L$ be the result
+service duration for one row. Assume each row occupies the matrix for
+at least $L$ and row order is shared by the matrix and result stage.
+For every $j>1$, $f_j-f_{j-1}\geq L$. The return queue is then empty
+at every row completion, so the $j$th row releases its credit at
+$f_j+L$. At any next matrix launch, at most the immediately previous
+row is still returning. Thus two result slots suffice and no result
+credit can delay matrix service in this model.
+
+The cohort last-result time equals its matrix finish plus $L$ even
+when individual rows take different durations. For these service
+rates its periodic computation reduces to the ingress, observation
+and matrix graph with the existing raw-credit loop. An isolated result
+node of duration $L$ can mark the last return without a credit edge.
+Reserving all output slots at cohort launch can create a result-credit
+cycle under the same byte budget. The difference is the release
+interface and timing, not traffic volume, admitted precision or raw
+input lifetime.
+
+For the archived K384 projection the modeled narrowed and wide rows
+take two and three issues respectively, while a return takes one or
+two issue times. The condition holds for every row in the replay.
+It does not carry over automatically to Winograd when an inverse stage
+needs several transformed results before it can return a spatial row.
+The early-release dependency must be defined on the actual output
+coordinates of each lowering. Its consumed transformed planes can
+need a different local lifetime and memory allocation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Certificates for a periodic sequence} (p.~\pageref{basis0}) and
+\emph{Uniform isolation versus steady service} (p.~\pageref{basis1}).
+
+\end{document}

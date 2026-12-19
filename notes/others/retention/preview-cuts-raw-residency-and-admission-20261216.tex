@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{The source service cost of a common observation cut}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Suppose a hardware selector requires an observation from
+each of $H$ raw tiles before its first mode-dependent stage
+can start. Each observation scans a complete tile on a
+serial source resource. Each full read takes $r$ service
+slots. A tile has $B$ bytes, understood as a fixed owned
+record. At most $K$ complete tiles can remain available in
+raw storage across the decision cut. Later stages need the
+same tiles in order. Disallow regenerating or reconstructing
+raw values from summaries, sharing overlapped acquisition,
+or acquiring any observation out of band in this model.
+
+\begin{proposition}
+Under these assumptions the source work is at least $Hr$ slots
+before the cut and at least $(H-K)_+r$ additional slots after
+the cut. If an observation may be computed by reading the
+tile into a staging slot and then releasing it, for $1\le K<H$
+this read count is attainable with fixed-order downstream
+consumption for $2\le K<H$.
+\end{proposition}
+
+At most $K$ tiles survive the cut, so every other tile
+must be read again. For a schedule attaining the read
+count, retain the first $K-1$ tiles and the final one.
+Use the remaining slot as scratch during the scan. When
+$K=1$, this strategy would retain only the last tile and
+would block the first ordered consumer. In that case
+the stated attainability requires that the scan can bypass
+the raw slot once the first tile is retained, or that a
+second scratch slot is provisioned. Without bypass or an
+extra slot, an ordered single-slot design with $H>1$ must
+discard the last preview tile and reread all $H$.
+For $2\le K<H$, at least one early tile is retained and can
+run first; its release makes room for the first reread.
+The cost bound counts source work, not the sum of serial
+phases in total latency. Rereads after the cut may overlap
+matrix and vector computations.
+
+\paragraph{A lower envelope for the policy with a mandatory cut.}\label{basis0}
+Fix an order of producer and receiver actions and a priced
+fine observation subset. If the drained source bank must
+complete its preview at time $t_p=Hr$, and every subsequent
+stage depends on the cut, the earliest path-ready times
+are $t_p$ for the no-probe tiles and $t_p+c_i$ for the
+tiles with additional charged acquisition. A fictitious
+post-cut system with all raw tiles resident attains these
+availability times. With queue ordering and execution costs
+held fixed, max-plus service is monotone in the readiness
+times. Thus the all-resident horizon lower-bounds the time
+from every layout that must reread the same records.
+The tight lower envelope over admissible action sequences is
+a way to disprove an improvement without simulating
+all candidate storage layouts.
+
+Comparisons conflate two questions if the control receiving
+allocation and the preview placement change together. Use a
+common raw-view reference to isolate bank readiness and
+ownership. Compare against an action that can run without
+the preview, for example an all-wide reference under the
+same declared arithmetic. A coarse policy that knows the
+entire preview for free has information unavailable to that
+baseline. A guard for paid observation must be recomputed
+after adding the preview and changed input releases:
+feasibility and timing can survive while the guard itself
+loses its earlier no-regression property.
+
+\paragraph{When the cut can move.}\label{basis1}
+A preceding vector producer can deliver a compact statistic
+alongside its output. This can change the observed prefix
+without rereading the raw values, but its service and
+lifetime must be allocated where it is produced. Charging
+zero for metadata conditionally available at this boundary
+is useful as an information control. Another alternative
+decides on successive subsets with an incrementally carried
+quality contract and raw state. Its guarantee must quantify
+over future information unavailable at each cut. The
+preview bound is a property of the stipulated global gate,
+not of every causal observation strategy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A lower envelope for the policy with a mandatory cut} (p.~\pageref{basis0}) and
+\emph{When the cut can move} (p.~\pageref{basis1}).
+
+\end{document}

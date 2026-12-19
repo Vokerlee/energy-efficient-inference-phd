@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Uncertain guard languages and native matrix-cost certificates}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the precise change of question}
+All derivations are analytical, UNIMPLEMENTED, unexecuted.
+No numerical gate, trained network, simulator timing or device energy
+measurement validates this piece. Earlier four-execution, persistent-memory,
+reset-signature and finite-comparison-gain notes remain unchanged.
+
+The preceding reset-signature construction assumes disclosed reference
+hold/reset categories. For a cost BOUND those categories need not always
+be identified: a sound language of POSSIBLE joint categories may suffice.
+Weighted paths and finite-state abstraction already provide this general
+apparatus\cite{mohri,liberzon}. The question here is whether a small language
+can be derived from actual native numerical dynamics, with explicit costs.
+This is not a new general dynamic-programming or verification theory.
+
+\section{A strong elementary baseline with unknown reference categories}\label{basis0}
+Let $T\ge1$ be an integer horizon and $p\in\{A,B\}$ index two policies.
+Their retained mode bits are $q^p_t\in\{0,1\}$. For fixed native thresholds
+$\theta_p^-<\theta_p^+$ define the actual hysteresis rule
+\[
+ H_p(q,s)=\begin{cases}
+ 0,&s\le\theta_p^-,\\1,&s\ge\theta_p^+,\\q,&\theta_p^-<s<\theta_p^+.
+ \end{cases}
+\]
+At step $t$ both controllers observe the SAME unknown reference scalar
+$s_t$ and update BEFORE dispatch: $q_t^p=H_p(q_{t-1}^p,s_t)$.
+The common source must be legitimate: for example independent requests
+with an immutable common producer. It is not inferred from equal initial
+neural inputs after precision-dependent feedback diverges. Policy-specific
+signals instead need a valid JOINT relation, not artificial equality.
+
+Let $\mathcal S$ be a finite ordered native scalar alphabet with numeric
+zeros identified and no NaNs. A paid analysis supplies nonempty intervals
+$I_t\subseteq\mathcal S$ containing every actual reference observation.
+Suppose first that the admitted observation language is exactly the product
+$I_1\times\cdots\times I_T$. This is an INDEPENDENT POSSIBILITY assumption,
+not probabilistic independence. Define states $v=(q^A,q^B)\in\{0,1\}^2$.
+At step $t$ add edge $v\to v'$ exactly when some $s\in I_t$ realizes both
+updates. Four predicate cuts in the native word order partition $I_t$
+into at most five nonempty cells; evaluating one representative of each
+cell constructs every edge. Lower-threshold equality belongs to its low
+cell and upper-threshold equality to its high cell. The two policy
+categories cannot be selected independently when they use the same $s$.
+
+Let $c_{p,t}(q)\ge0$ be a known declared per-step score and $\kappa_p\ge0$
+a known setup score. A native row/panel-work instance is
+\[
+ c_{p,t}(q)=M_{p,t}\lceil N_{p,t}/128\rceil
+ \left[(1-q)\lceil K_{p,t}/256\rceil+q\lceil K_{p,t}/128\rceil\right],
+\]
+for otherwise legal FP8/BF16 mapping with positive integer dimensions.
+Numerical admissibility of both formats is a separate premise. These are
+work counts, not cycles, host work or energy. Other overheads may be added
+only with explicit prices. Put $g_t(v')=c_{A,t}(q'^A)-c_{B,t}(q'^B)$.
+
+Initialize $L_0(v_0)=U_0(v_0)=\kappa_A-\kappa_B$ at the known initial
+mode pair $v_0$; other states are unreachable. For each reachable edge use
+\[
+ L_t(v')=\min_{v\to v'}[L_{t-1}(v)+g_t(v')],\qquad
+ U_t(v')=\max_{v\to v'}[U_{t-1}(v)+g_t(v')].                 \tag{1}
+\]
+Empty predecessor sets remain unreachable. The final minimum/maximum over
+reachable states are the exact extrema of $D=C_A-C_B$ over the declared
+product language. The proof is ordinary path induction; conversely choose
+a witness observation for each edge, which is permitted because the
+language is a product. If the true language is a SUBSET, the same result
+is only a sound enclosure, not necessarily attainable extrema.
+
+The work is $O(T)$ scalar comparisons and score operations with four mode
+states and constant many edges per stage. Two four-entry score arrays and
+reachability flags suffice for extrema without witness reconstruction.
+Integer widths grow with the total charged score; machine overflow is not
+made free. Obtaining the $I_t$, source/version relations and cost coefficients
+has cost $G$; a claim of zero reference calls is conditional on those being
+supplied soundly. The host cost is $G+O(T)$ scalar work, not the modeled
+matrix score. Existing relational/path verifiers are mandatory comparators.
+
+Thus knowing the exact reference categories is not logically necessary for
+a useful bound. Conversely, an unspecified enclosure-generation oracle is
+not a demonstrated cheap simulator. This baseline does not provide final
+neural-quality guarantees or a resource advantage over those known methods.
+
+\section{Sharp instantaneous intervals can still miss a causal relation}
+Here is an exact analytical native counter, using only two filter updates.
+Let $y_1,y_2$ range independently over BF16 values in $[0,1]$. Start
+$s_0=0,q_0=0$ and use unfused binary32 nearest-even gradual arithmetic
+\[
+ s_t=F(s_{t-1},y_t),\qquad
+ F(s,y)=\operatorname{RN32}\bigl(\operatorname{RN32}(s/2)
+                              +\operatorname{RN32}(y/2)\bigr).
+\]
+Set the lower threshold to $1/8$ and upper to $1/2$. The exact marginal
+statistic extrema are $s_1\in[0,1/2]$ and $s_2\in[0,3/4]$; the four
+endpoints are attained. But these two statistic intervals are NOT an
+independent observation language.
+
+Indeed $q_1=1$ implies $y_1=1$, hence $s_1=1/2$ and $s_2\ge1/4>1/8$.
+The second mode must therefore remain one. The native mode word $10$
+is impossible. Words $00,01,11$ are all attained: choose respectively
+$(y_1,y_2)=(0,0),(0,1),(1,0)$. Every displayed calculation is exact and
+monotonicity covers the remaining native inputs; no floating enumeration
+was executed. Independent use of the sharp marginal statistic intervals
+admits the spurious word $10$ by choosing the second observation zero.
+
+This matters to a genuine native-work comparison, not just trace labels.
+At each of the two stages take dense signed-one GEMMs with $M=2,N=128,K=256$.
+FP8 takes two row/panel issues and BF16 four. Every subtotal is an integer
+of magnitude at most256, so standard FP32 accumulation returns identical
+results in both formats. Let $A$ use mode $q_1$ at stage one and fixed FP8
+at stage two. Let $B$ use fixed FP8 at stage one, mode $q_2$ at stage two,
+and one additional fixed BF16 $M=1,N=K=128$ job. Both maintain the SAME
+external filter at both stages. The extra job is a declared comparison
+program, not a recommended optimization or a supposedly free setup.
+No matrix result is fed back into the external $y_t$ stream. Thus
+\[
+ C_A=4+2q_1,\qquad C_B=5+2q_2,\qquad D=-1+2q_1-2q_2.       \tag{2}
+\]
+The actual source gives extrema $-3,-1$: $A$ is strictly smaller for every
+admitted input. Independent statistic intervals give extrema $-3,+1$ and
+cannot certify that claim. Assume all argument pairs fit shared memory and all
+128-FP32 return vectors fit result memory; no M128 rule, RHS bandwidth,
+free partial accumulation or physical timing is assumed.
+
+This family deliberately exposes a missing relation. Its explicit scalar
+sources can simply be read and updated, a strong cheap exact control.
+It therefore proves NO opaque-GEMM acquisition advantage, network prevalence,
+new general relational theorem or whole PhD. Its useful conclusion is that
+even SHARP per-step bounds can lose information decisive for a signed
+comparison. Bounds on entire reference histories are a separate obligation.
+
+\section{A native dwell certificate can remove that false history}\label{basis1}
+Let $V>0$ be a finite native bound and assume $s_t,y_t\in[0,V]$ with the
+same monotone native filter $F$, and thresholds
+$0<\theta^-<\theta^+<V$. Its domain, underflow and overflow contract must
+make $F$ monotone and keep the interval invariant. Define ACTUAL native
+extremal iterates
+\[
+ a_0=\theta^+,\quad a_{k+1}=F(a_k,0),\qquad
+ b_0=\theta^-,\quad b_{k+1}=F(b_k,V).                        \tag{3}
+\]
+After a genuine upward mode transition at step $t$, monotonicity gives
+$s_{t+k}\ge a_k$ for every admitted future input. After a downward
+transition it gives $s_{t+k}\le b_k$. Induction uses respectively
+$y\ge0$ and $y\le V$, not a guessed real derivative.
+
+Consequently no downward transition is possible at offsets $k$ with
+$a_k>\theta^-$, and no upward transition at offsets with $b_k<\theta^+$.
+One may retain a finite cooldown counter until the first non-forbidden
+offset, capped at the horizon. An initially held mode is NOT a fresh
+transition: its timer needs a valid initialization from known state/history.
+The admitted graph is intersected with these forbidden-word constraints
+before applying (1). Such an intersection preserves soundness and can
+improve bounds without changing any $I_t$ or acquiring new numeric data.
+Its state/transition work is multiplied by the number of timer states.
+It is not generally an exact reachable-language characterization.
+
+For the preceding counter, $a_0=1/2,a_1=1/4,a_2=1/8$, all exact.
+Thus the step immediately after an upward transition cannot be downward.
+A one-step high cooldown eliminates $10$, restores the exact extrema in
+(2), and never stores the full FP32 filter value. No extra GEMM is needed
+for this analytic certificate. It still does not beat reading the explicitly
+available scalar sources in this constructed example.
+An ordinary relational arithmetic analysis also suffices: for the relevant
+normal states $s_2\ge s_1/2$, so $q_1=1$ implies $s_2\ge1/4$. The timer
+does not improve that strong comparator. It is one finite-state encoding
+of a retained temporal relation, not evidence that such a relation was
+previously inexpressible.
+
+A cooldown is not an exact filter-state replacement for every continuation.
+Starting from zero, the source prefixes $(1,0,1/4)$ and $(1,1/4,3/8)$ give
+statistics $(1/2,1/4,1/4)$ and $(1/2,3/8,3/8)$ respectively. Both modes
+stay one after the first step, and at step three both high cooldowns have
+expired. With the SAME next source zero, the first statistic becomes $1/8$
+and the mode resets low, while the second becomes $3/16$ and stays high.
+All operations are exact native dyadic arithmetic. Thus the same mode and
+expired timer can require different future work. This limits the particular
+summary, not all compact observers or sound overapproximations.
+
+Real logarithmic dwell formulas do not automatically hold for a rounded
+filter; use (3) or prove exactness of the needed operations. The companion
+forgetting note has native fixed-point counterexamples. Minimum time
+between switches is a different property from synchronizing two models:
+two opposite hysteretic modes can both stay fixed forever under the same
+interior statistic. They satisfy every finite minimum dwell constraint,
+yet their signed resource discrepancy may grow linearly.
+
+\section{Primary control prior and the remaining scientific target}
+Mismatch-duration and dwell-time analysis already exist\cite{wakaiki}.
+That paper's plant mode is communicated at each sample and its controller
+uses the sampled mode. Its conversion of dwell time into mismatch bounds
+depends on that information pattern. It must not be copied to two numerical
+controllers with independently retained modes and no such resynchronization.
+The original review scopes and generic weighted-path apparatus remain prior.
+
+The possible scientific application is to derive a small, native-valid
+language of admissible numerical-control histories and use it to predict
+which comparisons survive approximation. This is stronger than treating
+each local error interval independently, but existing abstract interpretation,
+timed/state-machine methods and relational verification can already express
+it. A new contribution requires a useful structural synthesis/complexity
+result and a paid host-cost advantage, not merely this language or (1).
+
+Before a new numerical campaign, test whether multiple such temporal
+constraints can remain compact and informative for a nontrivial controller
+class, including actual source versions after policy divergence. Compare
+with keeping the exact scalar filter/mode, native batching, direct guard
+filters and ordinary state abstraction. Avoid expanding the same two-step
+counter into a large parameter grid. All device, simulator and quality
+ledgers remain separate.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A strong elementary baseline with unknown reference categories} (p.~\pageref{basis0}) and
+\emph{A native dwell certificate can remove that false history} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{mohri} M. Mohri. Semiring Frameworks and Algorithms for
+Shortest-Distance Problems. JALC7(3),321--350,2002.
+\url{https://cs.nyu.edu/~mohri/pub/jalc.pdf}.
+Existing focused Introduction, Definition1, Section4/Corollary2,4.1 and
+opening5.1; cyclic proofs and implementation not audited.
+\bibitem{liberzon} D. Liberzon, A. S. Morse. Basic Problems in Stability
+and Design of Switched Systems. IEEE CSM19(5),59--70,1999.
+\url{https://www.eng.yale.edu/controls/1999/basic.pdf}.
+Existing focused ProblemsA--C, common-Lyapunov and slow-switching discussion;
+continuous-time results do not prove this native filter's dwell bounds.
+\bibitem{wakaiki} M. Wakaiki, Y. Yamamoto. Stability analysis of
+sampled-data switched systems with quantization. arXiv1509.00540v1,2015.
+\url{https://arxiv.org/pdf/1509.00540v1}.
+Focused Introduction, SectionII information pattern, SectionIII-B Definition3.7
+and Theorem3.8 statement, SectionIV Proposition4.1 statement; full proofs,
+randomized construction and experiments not audited or reproduced.
+\end{thebibliography}
+\end{document}

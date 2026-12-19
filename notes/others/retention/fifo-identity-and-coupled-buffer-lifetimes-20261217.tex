@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{When ordered lifetimes admit exact buffer flow}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed births can be turned into fixed deaths}\label{basis0}
+Fix a time $H$ one tick beyond the last legal consumption slot. Object $i$
+is born at boundary $b_i$ and a selected reader slot $s_i$ completes at
+$s_i+1$. Its lifetime is $[b_i,s_i+1)$, with $s_i\ge b_i$. Reflect the
+boundaries by $t\mapsto H+1-t$. The reverse object is delivered at boundary
+$H-s_i$ by reverse slot $H-1-s_i$ and its death is fixed at $H+1-b_i$.
+Reflect the service-slot calendars and each reader's legal interval in the
+same way. Reflection preserves the length and peak of the interval
+occupancy, with the half-open convention applied to the reflected boundary
+events. Unequal service supplies per bank and time can be carried through
+this reflection. The previous cumulative-delivery flow can thus compute an
+exact minimum-capacity fixed-birth solution. Fixed external resident
+reservations are reflected with both endpoints.
+
+\section{When birth and death can both move}
+Each word has two slot windows. All words share the same ingress calendar
+and the same egress calendar. Calendars are distinct capacities and act at
+integer boundaries. Reading occurs before new births at a common boundary,
+so a word must have a strictly earlier birth than its retirement. Require
+the interval endpoints of all birth windows and all retirement windows to
+be nondecreasing in the same word order.
+
+\begin{proposition}
+An anonymous integral inventory flow with these window constraints and
+separate ingress and egress service is feasible exactly when a labeled
+schedule is feasible at the same store capacity.
+\end{proposition}
+\begin{proof}
+Build a two-node time event with departure opportunities from the incoming
+inventory and arrivals on the outgoing side. Cap the carry to the next
+event by store capacity, reduced by any known reserve. Ingress choices are
+fed by one mandatory birth per label. Egress choices deliver one mandatory
+retirement per label. This network can mix identities inside inventory,
+so any labeled schedule is a feasible flow but the reverse needs proof.
+
+For slots assigned inside a family of agreeable windows, invert a pair of
+identities out of time order. If the earlier identity has the later slot,
+both slots can be swapped, because its release is no later and its deadline
+is no later than those of the opposite identity. Iterating sorts the
+births in label order and independently sorts the retirements in that same
+order. The inventory never retires a word born at or after the current event.
+Therefore the $i$th retirement in time is strictly later than the $i$th
+birth. Pairing these sorted lists yields a valid labeled schedule and
+preserves every service count and the entire occupancy waveform.
+\end{proof}
+
+The shared-order condition is substantive. Let word $A$ be born at 0 or 1
+and die at 1; let word $B$ be born at 0 and die at 2. Both are feasible alone.
+One birth per tick makes it impossible to serve both labeled words, since
+$A$ must also be born at zero. Anonymous inventory can publish $B$ at zero,
+publish $A$ at one, and service the exits in the opposite order. It falsely
+satisfies both endpoint constraints. A shared ingress/egress bus and a
+per-word storage unit size can also invalidate the stated network.
+
+\section{An exact raw-cache reserve for a FIFO preparation stage}\label{basis1}
+Freeze the upstream raw read calendar. Each word $w$ is available in
+cache at a known read-completion boundary $r_w$. Its last relevant input
+consumer is the preparation job with largest FIFO index $\ell(w)$ among
+its users. Preparation has fixed latency $L$ from start to publication.
+Let $q(t)$ count published jobs by $t$, and let $M(j)$ count raw words
+whose last use belongs to the first $j$ jobs. As births are FIFO, at time
+$t$ precisely the first $q(t+L)$ jobs have started. The raw residency is
+\[
+        R_{\rm raw}(t)-M(q(t+L)),\qquad
+        R_{\rm raw}(t)=\#\{w:r_w\le t\}.
+\]
+To stay within a raw-cache cap $C_R$, require at least
+$R_{\rm raw}(t)-C_R$ last uses by time $t$ when that demand is positive.
+Sort the last-user indices. The demand then imposes a latest publication
+boundary $t+L$ on the job at the corresponding index. Propagate this
+deadline to all earlier jobs. It suffices to do so at arrival boundaries,
+where raw occupancy can increase. Each lower bound on production by a
+cut becomes a deadline for one FIFO prefix, so the resulting windows
+remain agreeable whenever their intersection is feasible. A consecutive
+careful tie convention allows a copied word to begin being used at its
+availability boundary and to be released as its final preparation starts.
+
+The flow now minimizes the prepared-buffer capacity under a separate
+raw-cache limit. The result is exact for these stage calendars and retained
+copies. It does not choose the upstream raw reads, reorder preparation, or
+cover the Winograd arithmetic transformation error.
+
+\section{Joint raw and prepared capacity with a finite pipeline}
+When the two stores share one budget, adding two separately minimized
+peaks loses the alignment of their time profiles. For FIFO preparation with
+one launch per tick, fixed latency $L$, and fixed legal ingress/egress
+calendars, use the state $(a,d,m)$ at each boundary. Here $a$ counts prior
+preparation starts, $d$ counts retirements and $m$ is an $L$-bit word
+recording upcoming publications. Enumerate whether the next FIFO
+preparation may start and whether the oldest published word may retire.
+Let $a'$ and $d'$ be the new counts and $q'$ the published count after
+this boundary. Its occupied bytes for raw word size $u$ and prepared
+word size $v$ are
+\[
+        u(R_{\rm raw}(t)-M(a'))+v(q'-d').
+\]
+The count of earlier publications follows from $a-\operatorname{popcount}(m)$,
+and the low bit supplies the publications at the current boundary. A
+retirement requires an older published word. At a fixed time, states with
+the same counts and pipeline mask have the same possible continuations
+and the same future byte costs for each continuation. Retaining the least
+past peak therefore gives the exact optimum. For fixed $L$ this is a
+finite polynomial-size state space in number of jobs and ticks. Arbitrary
+pipeline length, dependencies on data-dependent preparation times, and
+simultaneous multi-launch input require different state representations.
+This occupancy counts raw copies and published packets. Any dedicated
+in-flight preparation registers are outside these two stores.
+
+This makes the structural distinction testable: ordered identities and
+separate store caps admit the simple integral flow, while a shared byte
+budget can be handled without relaxing raw reuse by adding the finite
+pipeline state. The surrounding bank read calendar, descriptors and
+format semantics remain explicit interfaces to this subproblem.
+
+The same shared-store state handles a predetermined sequence of
+heterogeneous payload sizes. Let $P(j)$ be the sum of the first $j$ packet
+sizes. Replace $v(q'-d')$ by $P(q')-P(d')$. The prefix array is known for
+the fixed format pattern. It adds no state. If the format choice is itself
+bundled with the schedule, the current payload of earlier admitted packets
+may depend on the exact placement history. Then the two counts alone cannot
+in general determine the published byte inventory. This distinguishes
+replaying an already certified set of narrow packets from an online joint
+quantization/scheduling decision.
+
+For a fixed delayed precision gate, compare three schedules at the same
+feeder deadline. First permit wide packets at their ordinary releases.
+Second retain wide packets under the delayed releases of the chosen compact
+pattern. Third change the known packet sizes at those same delayed releases.
+The second and third schedules factor the effect of stored bytes from the
+effect of delaying the producer. The known metadata reserve must still be
+counted. No per-packet arithmetic, output tolerance, or chip performance
+claim follows from the storage comparison alone.
+
+\section{An information limit when format choices are still free}
+For a known ordered size pattern, the total prepared bytes after retirements
+are a difference of two prefix sums. With free per-packet choices, the
+counts and current total bytes do not determine the next release. For
+example the queues $(256,512)$ and $(512,256)$ have the same counts and
+768 resident bytes. After the first FIFO departure their occupancies are
+512 and 256, respectively. Their acceptance of a later byte request can
+differ even under identical future service opportunities.
+
+More generally, with $p$ outstanding packets and $m$ of the compact size,
+there are $\binom{p}{m}$ possible orderings with the same byte total. The
+sequence of resident byte counts obtained by repeated exact retirements
+uniquely identifies those orderings, by subtracting consecutive counts.
+A summary that must determine every such future release without consulting
+the actual representation needs at least
+$\lceil\log_2\binom{p}{m}\rceil$ bits across this family. This is a
+statement about exact abstract accounting with FIFO order and two distinct
+sizes. A physical reader may access the packet header instead of retaining a
+separate copy. A conservative controller can also trade capacity for less
+summary state. A fixed format pattern is the special case where the
+prefix size sequence is already known to the scheduler.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed births can be turned into fixed deaths} (p.~\pageref{basis0}) and
+\emph{An exact raw-cache reserve for a FIFO preparation stage} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

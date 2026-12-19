@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{Exact accumulator storage: arithmetic, allocation and traffic boundaries}
+\author{}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+
+\noindent This note separates a lossless representation from the arithmetic
+that produces it. It derives conditional traffic and capacity tests; it does
+not claim a new compression principle or measured hardware savings.
+
+\section{Exact admission on a proposed binary grid}\label{basis0}
+Let $x$ be one IEEE binary32 value and let $\ell\in\mathbb Z$ be a proposed
+binary grid exponent. For a finite nonzero value, write
+\begin{equation}
+ x=(-1)^s I2^e,
+ \qquad
+ (I,e)=
+ \begin{cases}
+ (2^{23}+M,E-150),&1\le E\le254,\\
+ (M,-149),&E=0.
+ \end{cases}
+\end{equation}
+Here $s\in\{0,1\}$ is the sign bit, $E$ the biased exponent field, and
+$M\in\{0,\ldots,2^{23}-1\}$ the fraction field. The second case describes
+subnormal values; $M=0$ denotes signed zero. These are binary32 representation
+identities, not assumptions about a neural-network distribution~\cite{goldberg}.
+
+A signed 24-bit representation $q$ on this grid preserves $x$ exactly when
+\begin{equation}
+ q=(-1)^s I2^{e-\ell}\in\mathbb Z,
+ \qquad -2^{23}\le q\le2^{23}-1.
+\end{equation}
+A right shift must therefore discard only zero bits. A left shift must satisfy
+the signed range bound. Positive zero can use $q=0$ on every grid; negative
+zero requires a separate sign or raw fallback. Nonfinite bit patterns also
+require an explicitly preserving representation. Admission is checked from
+bit fields, shifts and masks; no matrix product is needed. A rejected grid
+is not an arithmetic error if the original bits are stored instead.
+
+\section{Representation must preserve the chosen recurrence}
+Let $u_g$ be the FP32 partial contribution to one scalar output element at
+reduction step $g$, and let
+$\operatorname{fl}_{32}$ denote one addition in the chosen binary32 reference.
+With $a_0=0$, that reference is
+\begin{equation}
+ a_g=\operatorname{fl}_{32}(a_{g-1}+u_g),\qquad g=1,\ldots,G.
+\end{equation}
+The integer $G\ge1$ is the number of ordered reduction steps. A lossless store
+encodes the already computed $a_g$ and decodes that same value before the
+next addition. It does not replace the recurrence by an exact integer sum.
+For instance, in round-to-nearest-even binary32, the sequence
+$1,2^{24},-2^{24},2$ produces $2$, whereas an exact integer sum produces $3$.
+Representation equivalence and arithmetic equivalence are different claims.
+
+\section{Fixed-address slab and traffic break-even}\label{basis1}
+Suppose one slab contains four vectors, each with $L$ lanes. Each bank word
+has 32 bits per lane, so a full-width access transfers $B=4L$ bytes. Four
+signed-24 vectors occupy three such words; raw binary32 occupies four.
+A fixed-address layout reserves four words regardless of mode, eliminating
+neighbor relocation but providing no data-capacity reduction. Let $c$ be its
+reserved control bytes per slab; total capacity for $R$ resident slabs is
+\begin{equation}
+ C_{\rm fixed}=R(4B+c).
+\end{equation}
+Here $R\ge1$ counts distinct simultaneously reserved slab addresses.
+Separately, $S\ge1$ counts slab updates whose later feedback read is required; the
+terminal output store is excluded equally from both alternatives. Let $p$
+be the fraction of these states admitted to compact mode, and let $b$ be the
+\emph{charged control transfer} per slab read or write. For symmetric reads
+and writes, without additional movement or allocation,
+\begin{align}
+ T_{\rm raw}&=8SB,\\
+ T_{\rm compact}&=2S\bigl((4-p)B+b\bigr),\\
+ \frac{T_{\rm raw}-T_{\rm compact}}{T_{\rm raw}}
+ &=\frac{p-b/B}{4}.
+\end{align}
+The symbols $T$ count transferred bytes, not energy or execution time.
+Compression reduces this traffic precisely when $p>b/B$. For $L=128$,
+$B=512$ bytes: a 16-byte control access requires $p>1/32$, a 64-byte access
+requires $p>1/8$, and a separate 512-byte control access per slab cannot yield
+a positive saving even if every slab compresses. Cache/coalescing can change
+$b$; its capacity, conflicts, misses and dirty writebacks must be counted.
+A sufficiently small control working set may remain resident across reduction
+steps. Charging a full control transaction per record is then too pessimistic.
+
+\section{Capacity and stronger alternatives}
+A possible distinct layout reserves three data words per resident slab and a pool of
+$H$ fourth-word exception slots, with allocator/control storage $A$ bytes:
+\begin{equation}
+ C_{\rm pooled}=3RB+HB+A.
+\end{equation}
+The integer $H\ge0$ is a provisioned simultaneous-exception capacity, not an
+average exception count. Raw slabs place three original FP32 words in their
+base and the fourth in an exception slot. This can reduce capacity only when
+$(R-H)B>A$. Correctness additionally requires a defined overflow path whenever
+live exceptions exceed $H$. Its spills, pointers, allocator operations and
+read dependencies cannot be omitted. This is a proposal, not an implementation
+or a novelty assertion.
+
+Local partial-sum retention is an implemented baseline~\cite{keller}; compact
+cache layouts~\cite{bdi} and transparent lossless tensor coding~\cite{lhc}
+also precede this proposal. If near-core registers already retain every accumulator until completion,
+feedback SRAM traffic can be zero. A compressed SRAM-feedback scheme cannot
+beat that count. Its benefit requires a demonstrated capacity, port or dataflow
+constraint. Likewise, compressing after a fixed-width output interface does
+not reduce traffic on that interface. Hardware cost, full-network quantization
+quality, and the original source arithmetic remain separate obligations.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exact admission on a proposed binary grid} (p.~\pageref{basis0}) and
+\emph{Fixed-address slab and traffic break-even} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{4}
+\bibitem{goldberg} D. Goldberg. What Every Computer Scientist Should Know About
+Floating-Point Arithmetic. ACM Computing Surveys, 1991.
+\bibitem{keller} B. Keller et al. A 17--95.6 TOPS/W Deep Learning Inference
+Accelerator with Per-Vector Scaled 4-bit Quantization for Transformers in 5nm.
+VLSI Technology and Circuits, 2022.
+\bibitem{bdi} G. Pekhimenko et al. Base-Delta-Immediate Compression: Practical
+Data Compression for On-Chip Caches. PACT, 2012.
+\bibitem{lhc} S. Subramanian and P. M. Marolia. Lossless Hardware Compression
+for Deep Neural Networks. Published technical disclosure US20250293703A1, 2025.
+\end{thebibliography}
+\end{document}

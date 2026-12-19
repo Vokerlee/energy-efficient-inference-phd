@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Certified code cores and the distinct support of their forcing}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, motivation and existing reduction principle}
+This was derived AFTER hosted run49478827011. That run does NOT implement
+the restricted method below. It checks the predecessor's full-row/full-column
+repair, its mask control and its integer reference. These new implications
+are analytical, not measured improvements or established priority.
+
+Eliminating certified stable nonlinear behavior is established. REDNet
+eliminates stable ReLU neurons and composes affine connections while preserving
+the real input-output function on the stated region~\cite{rednet}.
+Thus neither phase fixing nor affine substitution is a new general apparatus.
+The purpose here is to identify exactly which coefficient blocks and source
+data the numerical-feedback instance still needs, then price their access.
+
+\section{Complete feedback and two different supports}\label{basis0}
+Fix $K\ge2$, source $x\in\mathbb R^K$, strictly lower triangular feedback
+matrices $T,\widetilde T\in\mathbb R^{K\times K}$ and a common deterministic
+scalar quantizer $Q$. Reference and trial computations satisfy
+\[
+ v=x+Te,\quad z=Q(v),\quad e=z-v,\qquad
+ \widetilde v=x+\widetilde T\widetilde e,\quad
+ \widetilde z=Q(\widetilde v),\quad
+ \widetilde e=\widetilde z-\widetilde v.
+\]
+Coordinates are processed in increasing order and arithmetic is exact in
+this first statement. Put
+\[
+ A=(I+T)^{-1},\quad M=A(T-\widetilde T),\quad
+ R=I-A,\quad c=z-\widetilde z.
+\]
+The predecessor establishes $v-\widetilde v=M\widetilde e+Rc$.
+Let $H\subseteq\{1,\ldots,K\}$ be a CERTIFIED superset of every potentially
+changed code coordinate for the current source, so $c_i=0$ outside $H$.
+Let $S=\{j:\widetilde e_j\ne0\}$ be the support of the available trial
+residual. These are different objects: code uncertainty versus forcing data.
+Let $P_H$ and $P_S$ denote coordinate selection in their original order.
+
+\begin{proposition}[analytical; exact specialization of stable-variable elimination]
+The complete reference output can be recovered by solving only the causal
+nonlinear system on $H$:
+\[
+ c_H=Q\bigl(\widetilde v_H+M_{H,S}\widetilde e_S+R_{H,H}c_H\bigr)
+                                      -\widetilde z_H,
+ \qquad c_{H^c}=0.
+\]
+Here $c_H=P_Hc$, $\widetilde v_H=P_H\widetilde v$,
+$\widetilde z_H=P_H\widetilde z$, $\widetilde e_S=P_S\widetilde e$,
+and subscript pairs select the stated matrix rows and columns.
+\end{proposition}
+\begin{proof}
+Substitute $\widetilde e_{S^c}=0$ and $c_{H^c}=0$ in the complete identity.
+The principal submatrix $R_{H,H}$ is strictly lower triangular in inherited
+coordinate order. It therefore determines one solution by causal induction.
+The full reference restricted to $H$ satisfies it; hence that unique solution
+is the full reference solution. Copy trial codes outside $H$.
+\end{proof}
+No equality of hidden local residuals outside $H$ is required. In particular,
+restricting the ORIGINAL recurrence to $T_{H,H}$ is not justified by this
+proposition. Eliminating residual state is the step that produces $M,R$,
+and those prepared operators can have more nonzeros or wider coefficients.
+
+\section{A finite BF16 control: forcing outside the code core matters}
+Use unit scaling, source quantum $\delta=1/128$, quantizer step
+$\Delta=1/8$ and nearest-even rounding. Let
+\[
+ T=R=\begin{pmatrix}0&0\\-1/64&0\end{pmatrix},\qquad
+ x=(129/128,17/16)^T,\qquad \widetilde T=0.
+\]
+The independent trial has codes $(1,1)$ as decoded values and errors
+$\widetilde e=(-1/128,-1/16)^T$. The first code is unchanged and the
+only susceptible code is the second: $H=\{2\}$, but $S=\{1,2\}$.
+The reference second pre-round value is
+\[
+             17/16+1/8192,
+\]
+so its decoded code is $9/8$, rather than the tie-even code one.
+Dropping the nonzero forcing in column one, merely because code one cannot
+change, returns the wrong result. All stated inputs and coefficients are
+BF16 representable. This analytical example was not executed by the predecessor.
+
+\section{Work and state after both restrictions}\label{basis1}
+A direct forcing evaluation and sparse correction propagation can visit at
+most
+\[
+ \operatorname{nnz}(M_{H,S})+
+ \sum_{j\in C}\operatorname{nnz}(R_{H\cap\{j+1,\ldots,K\},j}),
+ \qquad C=\{j:c_j\ne0\}\subseteq H.
+\]
+Only $|H|$ correction coordinates need be materialized. An indexed
+implementation also needs the $H,S$ lists, source/trial information and
+prepared row/column lookup support. Dense streams, random gathers, storing
+a transpose, sparse index overhead and value reconstructions have different
+prices; the displayed count is not a native transaction or cycle bound.
+Sharing, low-rank formulas or prepared answers can improve it further, so
+it is not a universal optimum or lower bound.
+
+For a zero-feedback trial, $M=R$. In the predecessor's few-midpoint source
+family all other inputs lie exactly on the quantizer grid, giving $S=H$.
+The relevant operator is then $R_{H,H}$; generic full-row queries waste visits
+to zero trial errors. Balanced sources need not have this property. Their
+unchanged non-midpoint codes may still have nonzero trial errors, as the
+two-coordinate control demonstrates. Source sparsity and changed-code
+sparsity must not be conflated.
+
+\section{How to obtain a legitimate core}
+An observed changed set AFTER full reference execution is not a cheap
+pre-execution certificate. A prediction without a valid error enclosure is
+also insufficient. One constructive predecessor condition is
+$\widetilde T=0$, a common grid step $\Delta>0$,
+$r=\|R\|_\infty<1/3$, and
+\[
+ H=\{i:\operatorname{dist}(x_i,\Delta(\mathbb Z+1/2))
+                              \le3\Delta\textstyle\sum_{j<i}|R_{ij}|/2\}.
+\]
+Its induction bounds every code correction by $\Delta$ and proves that no
+code outside $H$ changes. Finite-source quantum conditions can reduce this
+to an exact midpoint mask. Constructing the mask still costs a source scan,
+rounding-cell information, prepared row sums and valid operator/version data.
+
+For general trial feedback, another verified mask may be used, but the
+proposition does not supply it for free. Stronger interval bounds or partial
+reference states can shrink $H$ only at a separately justified cost. The
+normal form is useful precisely when its forcing and coefficient accesses
+are cheaper than the state/reference work eliminated.
+
+\section{Next scientific test and scope}
+The predecessor's interval filter matched the simpler mask's linear-work
+ledger in33of36large cases. This motivates testing the jointly restricted
+core BEFORE tuning the general filter. Such a follow-up needs a new source
+and bounded protocol; it is not a reinterpretation of an already passing
+gate as evidence for unexecuted code. No such protocol is frozen by this note.
+
+The central question remains a useful rule for producing less expensive
+SAME-reference computation, with source acquisition, exact arithmetic and
+native service all exposed. Stable-variable elimination and sparse restriction
+already exist. New value would require the concrete numerical/cost consequence
+and its practical regime, rather than a new name for that general principle.
+No network-quality, energy, fixed-point-width transfer or new PhD topic is
+established by this analytical reduction.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Complete feedback and two different supports} (p.~\pageref{basis0}) and
+\emph{Work and state after both restrictions} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-code-space-repair.md}{2026-12-15 code space repair} (run 49478827011).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{rednet} Y. Zhong, R. Wang, S.-C. Khoo.
+Expediting Neural Network Verification via Network Reduction.
+arXiv2308.03330v2,2023. \url{https://arxiv.org/html/2308.03330v2}.
+Focused SectionIV-A/Definition1 and SectionIV-B/equations4--8/Lemma1proof;
+later graph simplification and experiments not audited.
+\end{thebibliography}
+\end{document}
