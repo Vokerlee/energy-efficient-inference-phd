@@ -420,3 +420,33 @@ can then have different exponents as the margin shrinks.
 A controller facing one fixed nonlinear test may lack the separating
 queries. The [conditional dimensions](#conditional-order) address that
 case at fixed margin and a fixed number of phases.
+
+## One residual test
+
+[What can share the running counter?](../notes/supporting/memory-of-future-responses.pdf) · [Proof](../notes/supporting/memory-of-future-responses.tex)
+
+A fixed number of scalar means arrive in separate groups of $N$ ternary
+symbols each. Compare $H$, affine in each mean separately and bounded in
+magnitude by $1/2$, with one last ternary mean $z$. The only score is
+$H-z$. For a given past, tabulate $H$ at the vertices of the remaining
+inputs as $b+t d$, where $t$ is the current mean. Assume the norm of
+the slope vector $d$ is uniformly bounded below by a positive constant.
+
+A component of $b$ parallel to $d$ can become an initial offset of the
+counter for $t$. Keep the slope and the perpendicular component of $b$.
+For each phase count the largest number of such pairs more than $\gamma$
+apart in Euclidean distance. Let $W$ be the maximum count over phases.
+For $1/N\le\gamma\le\gamma_0$ with sufficiently small fixed $\gamma_0$,
+the optimal peak cost is $\log_2 N+\log_2 W+O(1)$ bits. A common suffix
+of either sign exposes differing slopes, and the final residual turns
+a response difference into opposite decisions. Counting across cuts
+forces the extra factor $N$ in the number of states.
+
+For $H=\sum_{i=1}^{k}(2+x_i)(2+y_i)/(18k)$, let $w$ be the largest
+number of pairs with only one input completed. Then $W=\Theta(\gamma^{-w})$.
+Reading partners consecutively gives $w=1$. Reading all first factors
+before any partners gives $w=k$. For a scaled additive sum all orders
+have $W=1$. At fixed margin all these cases agree with the
+[conditional dimension bound](#conditional-order). This proof needs
+neither independent queries on past coordinates nor a cost model for
+transition logic. Its constants can grow with the number of groups.

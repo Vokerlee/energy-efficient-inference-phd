@@ -38,6 +38,9 @@ change saves cycles, frees memory or reduces energy use.
   conditional dimensions also give a rule for choosing their order.
   A [shrinking tolerance](research/results.md#resolution-between-visits) can
   erase the growing memory advantage of longer visits.
+  For [one residual test after a sum of products](research/results.md#one-residual-test),
+  the number of unfinished pairs determines how much extra information
+  must survive as the tolerance shrinks.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.

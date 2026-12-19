@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Th}{\Theta}
+\setlength{\emergencystretch}{2em}
+\title{What can share the running counter?\\
+\large A memory law for one decision after interacting reductions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph combines several scalar reductions and compares their output
+with a final residual. During an active reduction, part of the past
+can become an initial value of its counter. We characterize the
+remaining storage by the number of distinguishable slopes and transverse
+offsets of the output as a function of future inputs. The bound holds
+for arbitrary deterministic summaries, down to a margin of one input
+grid step. For a sum of products it gives a schedule law in terms of
+the largest number of unfinished pairs. All schedules in this example
+have the same leading bit cost at fixed margin.
+\end{abstract}
+
+\section{One output test}
+
+Fix a number $p\ge1$ of scalar inputs to a function
+$H:[-1,1]^p\to[-1/2,1/2]$ that is affine in each input separately.
+For each input $j$, the controller reads $N$ symbols from
+$\{-1,0,1\}$ and uses their mean $x_j$. The input groups arrive
+one at a time in a fixed order $\pi$. The last group, always after
+these $p$ groups, supplies another such mean $z$. All symbol sequences
+are legal and independent in the sense of a full product of choices.
+There is just one score
+\[
+                        F=H(x_1,\ldots,x_p)-z.
+\]
+Accept at $F\le-\gamma$, reject at $F\ge\gamma$, allow either answer
+in between. The time index is public. Count the minimum peak number
+$S$ of persistent states of a deterministic one-pass controller,
+including states inside each group. Transition work and static
+descriptions are unrestricted. Throughout,
+\[
+                         1/N\le\gamma\le\gamma_0
+\]
+for a sufficiently small fixed $\gamma_0>0$.
+
+The conditional dimensions in \cite{order} allow fixed positive
+margins. In \cite{visits} a family of late queries exposes displacements
+of a whole vector. Here the remaining groups and the final scalar
+residual are the only possible tests. In particular no query can
+request an arbitrary past coordinate.
+
+\section{Which part of the past matters?}
+
+Let $A$ be the set of groups completed before the current group $j$,
+and let $u\in[-1,1]^A$ be their means. Write $t$ for the current
+mean and $y$ for the later inputs other than $z$. At the vertices
+$v$ of the cube of $y$, form vectors $b(u),d(u)$ by
+\[
+                         H(u,t,v)=b_v(u)+t\,d_v(u).
+\]
+Use one entry if there are no later inputs. The table determines
+the response everywhere by repeated linear interpolation. Thus a
+uniform bound on the entrywise error holds on the whole cube.
+Assume, at every phase of the order under consideration, that
+$\|d(u)\|_2\ge\lambda>0$ for all $u$. This requires a nonzero response
+for at least one later continuation at each prefix. It does not require
+all entries to be nonzero.
+
+Suppressing $u$, define
+\[
+ \alpha=\frac{\langle b,d\rangle}{\|d\|_2^2},\qquad
+ e=b-\alpha d,\qquad
+ \Phi_{A,j}(u)=(d,e).
+\]
+The output table is $e+(\alpha+t)d$. Changing $\alpha$ shifts the
+origin of the active counter. Changing $d$ alters the effect of future
+increments. The component $e$ cannot be absorbed by a scalar shift.
+Both $\alpha$ and $\Phi$ are bounded and Lipschitz on the prefix
+cube by the slope bound and the polynomial formulas.
+
+For a bounded set $K$ let $P_\delta(K)$ be the largest size of a
+subset with pairwise Euclidean distances strictly larger than $\delta$.
+Define
+\[
+ K_{A,j}=\Phi_{A,j}([-1,1]^A),\qquad
+ W(\pi,\gamma)=\max_{j}P_\gamma(K_{A_j(\pi),j}),
+\]
+where $A_j(\pi)$ is the set before $j$.
+These are sets of future response parameters, independent of $N$.
+
+\begin{theorem}\label{th:main}
+For every order satisfying the slope condition,
+\[
+                   S=\Th\big(N W(\pi,\gamma)\big).
+\]
+The constants may depend on $H,p,\lambda$ but are uniform in $N$
+and the stated range of $\gamma$. The corresponding peak bit cost
+is $\log_2 N+\log_2 W(\pi,\gamma)+O(1)$.
+\end{theorem}
+
+Two elementary facts will be used. For fixed $c>0$, replacing the
+packing radius $\gamma$ by $c\gamma$ changes the size by at most
+a constant factor. A maximal separated set covers by balls of its
+separation radius, and each ball contains only constantly many points
+at a fixed fraction of that separation by comparison of volumes in
+fixed dimension. Also, each continuous prefix can be rounded to
+attainable means within $1/N$ per coordinate. Its image moves at most
+$C/N\le C\gamma$ for a fixed $C$. Starting from separation
+$(c+2C)\gamma$ therefore supplies attainable prefixes with separation
+$c\gamma$ and a constant fraction of the original packing size.
+
+\section{Construction}
+
+At the start of a phase, suppose the controller can reconstruct the
+table of $H$ at all remaining vertices, including $t=\pm1$, to entrywise
+error $E$ for the true prefix. Initially $E=0$. Choose a feasible
+continuous prefix whose exact table is closest in maximum norm to
+this approximation. Its table differs from the true table by at most
+$2E$. It exists by compactness. This is a transition from the old
+label, with no past data fetched again.
+
+Use the chosen prefix to compute $(d,e,\alpha)$. For a small constant
+$\eta>0$ choose a representative $(d',e')$ within $\eta\gamma$
+from a maximal $\eta\gamma$-separated set in $K_{A,j}$. Initialize
+an integer counter at the nearest integer to $L N\alpha$, where $L$
+is a fixed positive integer. On each new symbol $a$ add $La$.
+Decoding the current counter $k$ gives the table
+\[
+                          e'+\frac{k}{LN}d'.
+\]
+Here $k/(LN)$ differs from $\alpha$ plus the current partial sum
+divided by $N$ by at most $1/(2LN)$. At phase end the new error is
+at most
+\[
+                       2E+C_1(\eta+1/L)\gamma
+\]
+for a constant $C_1$ uniform over phases. This follows by interpolation
+in $t$, bounded $\alpha,d'$ and $1/N\le\gamma$. The counter uses
+$O(N)$ states. The integer $L$ allows a finer initial offset without
+changing that order.
+
+There are only $p$ phases. Choose $\eta$ small and $L$ large so the
+final error before $z$ is at most $\gamma/4$. Encode the resulting
+scalar by rounding in units $1/(LN)$ and subtract $La$ for each
+symbol of $z$, with $L\ge 2$. The total error is at most $\gamma/2$.
+The sign gives a legal decision. Each phase needs only the current
+representative and counter, since the next initial label is a fixed
+function of the previous final label. The packing comparison proves
+the upper bound. This construction allows arbitrarily costly static
+tables.
+
+\section{Necessity for any encoding}
+
+Fix one phase. Consider a cut at which at least half the active
+symbols remain. In two histories sharing a state, write $s,s'$ for
+the active partial sums divided by $N$, and $(b,d),(b',d')$ for
+their exact response data. Append all remaining active symbols with
+either common sign. Their contribution is $\pm a$ with $a\ge1/2$.
+Choose any common later vertex. The resulting two values of $H$
+must differ by at most $2\gamma+1/N\le3\gamma$. Otherwise rounding
+their midpoint to a legal $z$ forces opposite answers. Hence
+\[
+ \|(b+s d)-(b'+s'd')\pm a(d-d')\|_\infty\le3\gamma
+\]
+for both signs. Addition and subtraction bound both the difference
+of the shifted intercepts and the difference of the slopes by
+$O(\gamma)$. Orthogonal projection of $b+s d$ onto $d^\perp$
+gives $e$. This projection depends Lipschitz continuously on the
+shifted intercept and slope on the bounded domain with slope norm
+at least $\lambda$, by its explicit formula. Thus the two $\Phi$
+values are within $C_2\gamma$.
+
+Take attainable prefixes with images separated by more than
+$C_2\gamma$, as above. Their sets of occupied states are disjoint
+at every such cut. Within one prefix, $b,d$ agree, so histories in
+one state have active integer sums of width at most
+$D=C_3\gamma N$ by the same inequality and the slope bound.
+A width constraint at a single cut would not by itself give $N$
+states.
+
+\paragraph{Counting across cuts.}
+Here is the scalar moving-minimum argument of \cite{moving}.
+Fix one history for the completed groups of each selected prefix.
+Put $R=\lfloor N/8\rfloor$. Use $R$ initial active symbols to
+reach each integer $x\in[0,R]$. Then take $R$ rounds of two symbols
+each, allowing a common increment of $0,1$ or $2$ per round.
+All these boundaries occur in the first half of the phase.
+For each $x$ follow a path starting in a state containing $x$.
+If its minimum restricted sum at round $i$ is $l$, let the lag
+be $x+i-l$. Use increment 2 at positive lag and 1 at zero lag.
+Apply the same increment to all restricted histories of that state.
+When the successor minimum lies $f\ge0$ below the translated minimum,
+the successor width increases by at least $f$. Lag stays nonnegative
+and changes by $f$ minus one at positive lag, or by $f$ at zero lag.
+The initial lag is at most the initial width. Thus the number of
+positive-lag rounds along the path is at most $D$.
+
+At least $R-D$ starts per $x$ have minimum $x+i$. At any fixed
+start different such $x$ require distinct states. Choose $\gamma_0$
+so $D\le R/2$ for large $N$. Across the $R$ starts this gives
+at least $(R+1)R/2$ state incidences per prefix. Add over the
+disjoint prefix families and average over the same starts. This
+proves the lower bound for this phase, hence for their maximum.
+Small lengths in the stated range can be absorbed in the constants.
+
+\section{A schedule prediction for sums of products}
+
+Consider $k\ge1$ fixed pairs, each endpoint a separate group, and
+\[
+ H=\frac1{18k}\sum_{i=1}^{k}(2+x_i)(2+y_i).
+\]
+The shifts keep slopes away from zero and $H$ in the required range.
+A pair is open when exactly one endpoint has arrived. Write $w(\pi)$
+for the maximum number of open pairs at a group boundary.
+
+\begin{corollary}
+For every order the optimum is
+\[
+ S=\Th\big(N\gamma^{-w(\pi)}\big).
+\]
+\end{corollary}
+\begin{proof}
+Ignore the fixed scale. With $a$ pairs open before a closing step,
+the slope is the constant table $2+x$ for the partner mean $x$.
+Projection removes every constant term, including the sum of finished
+products. The remaining $a-1$ open means appear as coefficients of
+distinct future variables. All other terms are fixed. These coefficients
+can be read by differencing vertices and the partner by reading the
+slope. The map from the $a$ open means to $(d,e)$ is affine with
+a bounded linear inverse on differences. Its packing size is
+$\Th(\gamma^{-a})$ by a grid in the $a$-cube and the reverse covering
+bound.
+
+At an opening step the slope is fixed as a function of the future
+partner. The past enters through $a$ open means and a single bounded
+sum of finished products. The image of this bounded box under the
+affine map to $(d,e)$ has packing at most $O(\gamma^{-(a+1)})$.
+There are $a+1$ open pairs after this step. A closing step starts
+at the maximum $w(\pi)$, so the two bounds match.
+\end{proof}
+
+Reading partners consecutively gives $w=1$. Reading all first endpoints
+before any partners gives $w=k$. For $\gamma=N^{-\beta}$ with
+$0<\beta\le1$, these costs differ by $(k-1)\beta\log_2 N+O(1)$ bits.
+At fixed small margin both cost $\log_2 N+O_\gamma(1)$ bits, consistent
+with \cite{order}. In an additive control $H=\sum_j x_j/(2p)$ the
+slope is fixed and all past contributions shift only the counter
+origin. Every order costs $\Th(N)$ even as the margin decreases.
+Thus the number of input groups alone cannot predict the cost.
+
+\paragraph{Scope.}
+The final residual matters. Without it the positive sum of products
+in this example would have constant sign. The packing proof needs
+legal common continuations, the slope bound and a margin no smaller
+than the residual grid spacing. Vanishing slopes, repeated uses of
+correlated inputs, sub-grid margins and an increasing number of groups
+require separate arguments. The vertex table can grow exponentially
+in $p$. No finite hardware gain, efficient synthesis algorithm or
+publication priority follows from this state count.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{order}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/7fb9b258ced67f463c009238d841cf6ac5e17e92/notes/core/conditional-dimensions-and-input-order.tex}{Which reduction should be completed first?}
+Conditional ranks at a fixed margin.
+\bibitem{visits}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/7fb9b258ced67f463c009238d841cf6ac5e17e92/notes/supporting/resolution-and-return-frequency.tex}{When does tighter accuracy erase the memory benefit of grouping?}
+Uniform bounds with separating queries.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/7fb9b258ced67f463c009238d841cf6ac5e17e92/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Moving minima for count translations.
+\end{thebibliography}
+\endgroup
+\end{document}
