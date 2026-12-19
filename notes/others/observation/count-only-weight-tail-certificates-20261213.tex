@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Count-only weight-tail certificates and a bounded-word runtime guard}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, purpose and prior}
+This piece contains analytical derivations and a proposed observer, not new executed
+code, device measurements or established scientific priority. The earlier finite carrier and positive
+response gates are unchanged; they do not implement this histogram, schedule
+or native mean certificate.
+
+Functional compression, retention/recomputation and positive realization
+already provide relevant general apparatus\cite{carrier,positive,checkmate}.
+Normalized ratio/variation bounds and convex endpoint extremizers are existing
+mathematics\cite{vc,binette}. The aim is to distinguish meaningful execution
+choices and price a possible source observer. A new diagram of existing
+concepts, or an ordinary histogram, is not a new scientific apparatus.
+
+\section{Source and reference family}\label{basis0}
+Let$M,T,N$ be positive integers. A fixed source has coefficient rows
+$w_{ai}\in[0,1]$, $a=1,\ldots,M$, $i=1,\ldots,T$, and value rows
+$v_i\in\R^N$. Let$Q$ be the cap-at-one scaled E4M3 quantizer: precision4,
+minimum quantum$q=2^{-17}$, gradual subnormals, nearest-even rounding.
+The nonzero subnormals are$jq$ for$j=1,\ldots,7$; normal values are
+$jq2^k$ for$j=8,\ldots,15$, $k=0,\ldots,13$, followed by endpoint1.
+After preparation, one query$r\in\{0,\ldots,17\}$ requests
+\[
+ P_a(r)=\sum_iQ(2^{-r}w_{ai})v_i,\qquad
+ D_a(r)=\sum_iQ(2^{-r}w_{ai}),\qquad
+ \mu_a(r)=P_a(r)/D_a(r),
+\]
+when$D_a(r)>0$. Zero mass requires an explicit fallback. The query family,
+required mean tolerance and native arithmetic graph must be declared.
+
+\section{A proposed 16-bin source-only observer}
+Consider one coefficient row, suppress$a$, and start with BF16 coefficients
+$w_i\in[0,1]$. Ignore exact zeros. Define16 bins indexed by
+$e\in\{-15,-14,\ldots,-1,0\}$: the low bin contains$0<w<2^{-14}$;
+for$-14\le e\le-1$, bin$e$ contains$2^e\le w<2^{e+1}$; bin0 is$\{1\}$.
+Let$n_e$ be the exact number of sources in bin$e$. Valid BF16 endpoints are
+\[
+ \ell_{-15}=0,\quad u_{-15}=2^{-14}-2^{-22},\qquad
+ \ell_e=2^e,\quad u_e=2^{e+1}-2^{e-7}\ (-14\le e\le-1),\qquad
+ \ell_0=u_0=1.
+\]
+The low lower endpoint is deliberately conservative; it is not the least
+positive BF16 number. Let$T_+=\sum_en_e$ and require$T_+<2^{32}$ with checked
+counter updates. The 16 counts occupy64 bytes per coefficient row before
+versions or other state. No value-vector sum is stored per bin.
+
+For a requested$r\in\{0,\ldots,14\}$, let$\lambda=2^{-r}$ and define good
+bins$G_r=\{e:e\ge r-14\}$ and bad bins$B_r=\{e:e<r-14\}$. Thus the good
+source values satisfy$\lambda w_i\ge2^{-14}$, the normal threshold of$Q$.
+Define four scalar endpoint sums
+\[
+ A_r=\sum_{e\in B_r}n_eu_e,\quad
+ B_r^{\rm low}=\sum_{e\in G_r}n_e\ell_e,\qquad
+ C_r=\sum_{e\in B_r}n_eQ(\lambda u_e),\quad
+ D_r^{\rm low}=\sum_{e\in G_r}n_eQ(\lambda\ell_e).
+\]
+If no good coefficient exists, this observer refuses; it does not assert
+that the true quantized mass is zero. In particular it refuses$r\ge15$.
+
+\begin{proposition}[Source-mass bounds from counts]
+If$B_r^{\rm low}>0$, let$\alpha_r$ be the fraction of the original total
+coefficient mass in the bad bins, and$\beta_r$ the fraction of the quantized
+mass there. Then
+\[
+ \alpha_r\le\bar\alpha_r=\frac{A_r}{A_r+B_r^{\rm low}},\qquad
+ \beta_r\le\bar\beta_r=\frac{C_r}{C_r+D_r^{\rm low}}.
+\]
+Each marginal upper bound is sharp for the declared fixed bin counts: setting
+bad source values to$u_e$ and good source values to$\ell_e$ attains both.
+\end{proposition}
+\begin{proof}
+The bad original mass is at most$A_r$ and the good mass at least$B_r^{\rm low}$.
+The fraction increases with the former and decreases with the latter.
+The same argument uses monotonicity of$Q$ for quantized masses. Both endpoints
+are admitted BF16 source values and their bins are independent. The ignored
+zero entries contribute to neither mass. These marginal extrema do not prove
+that all other error bounds below attain their maxima at the same source.
+\end{proof}
+
+The original-mass sums used here lie on$2^{-22}\mathbb Z$; all good lower
+endpoints are at least$2^{-14}$. Their integer coefficients total less than
+$2^{54}$ at the declared count bound. Quantized sums lie on$q\mathbb Z$ with
+integer totals below$2^{49}$. Thus the four endpoint sums can be formed exactly
+with checked unsigned64-bit arithmetic. A low-bin lower endpoint$2^{-133}$
+is neither used nor silently packed into a64-bit integer.
+Coefficient multiplication uses fixed endpoint constants: powers of two,
+differences of powers, or four-bit mantissas and shifts. Ratios and the final
+guard still require outward division or a proved equivalent integer test.
+This is a functional arithmetic proposal, not existing ISA support or a claim
+about the number of cycles of64-bit operations.
+
+On good sources, RNE normal rounding gives
+\[
+ 16/17\le Q(\lambda w_i)/(\lambda w_i)\le18/17,
+ \qquad \kappa=9/8.
+\]
+To check the relative constant, inside any normal binade a midpoint lies at
+least8.5 grid steps from zero, and its maximum error is half a step. Midpoints
+across a binade boundary have smaller relative error. The source domain avoids
+upper saturation, and the good region excludes subnormal inputs. This is a
+analytical bound for this book, not a certificate for other hardware arithmetic.
+
+Let$\tau_r=\max(\bar\alpha_r,\bar\beta_r)$ and
+$t_0=(\sqrt\kappa-1)/(\sqrt\kappa+1)$. The known conditional mixture bound
+\cite{vc}, sharpened for equal tail-mass allowances, gives
+\[
+ \operatorname{TV}(P,Q_\lambda)\le\tau_r+(1-\tau_r)t_0,
+ \qquad P_i=w_i/\sum_jw_j,\quad
+ Q_{\lambda,i}=Q(\lambda w_i)/\sum_jQ(\lambda w_j).
+\]
+The companion joint-envelope note gives a stronger bound using both
+$\bar\alpha_r,\bar\beta_r$ directly; its envelope is nondecreasing in each
+mass. Neither claim makes the complete count-based certificate optimal:
+coefficient-ratio extrema can conflict with the mass endpoint extremizer.
+An exact post-quantizer-code histogram or source-mass intervals can be stronger
+but cost more. For TV tolerance$1/16$, the companion two-face inner guard
+$128\bar\alpha+96\bar\beta\le7$ and
+$96\bar\alpha+128\bar\beta\le7$ avoids division and square roots after
+cross-multiplying the four endpoint sums. Three64-by64 products and bounded
+128-bit shift/add tests suffice under the stated count bound. This is not
+existing native support or a proof that its latency is negligible. The16-bin observer is deliberately a restricted information
+service, not a sufficient statistic for all final numerical outputs.
+
+If paid value statistics give$L_j\le(v_i)_j\le U_j$ for$j=1,\ldots,N$, then
+for the exact base mean$\mu_0=\sum_iw_iv_i/\sum_iw_i$ and fresh quantized mean,
+\[
+ |(\mu(r)-\mu_0)_j|\le[\tau_r+(1-\tau_r)t_0](U_j-L_j).
+\]
+A cached native base mean needs its own error$\eta_{0j}$; add it before a
+rounded-output or downstream decision test. That certificate is NOT implemented
+here or inherited automatically from the old positive-state graph. A constant
+value detector, proportional-coefficient control, direct query and exact cache
+remain mandatory controls. Replacing a single fresh product by a newly computed
+base product plus observation is not automatically cheaper.
+
+\section{A conditional native bridge without a reference GEMM}\label{basis1}
+The probability bound can select a quantized product without computing a base
+product first. Define the numerical reference as a specified BF16-weight mean
+of the original$w_i,v_i$, with native FP32 products, a declared addition tree
+and one final FP32 division. Let$\widehat\mu_R$ be that reference output and
+$\widehat\mu_Q$ the candidate output using$Q(\lambda w_i)$ and the same$V$.
+An absolute coordinate budget$\varepsilon_j\ge0$ is supplied explicitly; this
+is not automatically a task-accuracy guarantee.
+
+Here is one sufficient analytical bridge for a restricted arithmetic backend.
+Assume FP32 nearest-even gradual arithmetic, no FMA contraction, finite inputs,
+no overflow, and addition-tree depth at most$g$. Let$u=2^{-24}$,
+$\delta=2^{-149}$ and$\gamma_g=gu/(1-gu)$, with$gu<1$ and$\gamma_g<1$.
+Let$M_j=\max(|L_j|,|U_j|)$ bound absolute values in column$j$.
+Both BF16-by-BF16 and this four-significand-bit-book-by-BF16 product have fewer
+than24 significant bits before exponent effects. They are exact in normal
+FP32 range; in subnormal cases a conservative absolute product allowance is
+$\delta$. FP32 additions that produce subnormal results are exact on their
+common$2^{-149}$ lattice. Thus a depth-$g$ tree with positive coefficients of
+mass$W$ has numerator error at most
+\[
+ \gamma_g W M_j+(1+\gamma_g)T\delta.
+\]
+To derive this, propagate each product's absolute error along its at most$g$
+addition edges, and use$(1+u)^g-1\le\gamma_g$ for the exact-product terms.
+The reference's positive BF16 coefficient sum has relative error at most
+$\gamma_g$. Since its real mass is at least$B_r^{\rm low}>0$, a sufficient
+reference-mean bound is
+\[
+ H_{Rj}=\frac{2\gamma_g}{1-\gamma_g}M_j+
+       \frac{(1+\gamma_g)T\delta}{(1-\gamma_g)B_r^{\rm low}},
+ \qquad \eta_{Rj}=(1+u)H_{Rj}+uM_j+\delta.
+\]
+Here$H_{Rj}$ bounds the error before final division rounding. The reference
+mass in this section is the original unattenuated BF16 mass; a different
+reference trace requires another bound. Merely invoking real scale invariance
+does not identify those traces.
+
+For the candidate, accumulate its actual quantized coefficient mass exactly
+as an integer multiple of$q$, while codes are emitted. This requires a paid
+input reduction; it is not supplied by the16-bin endpoint table. Convert that
+integer mass once to FP32 with nearest rounding and divide the numerator by
+it. The conversion has relative error at most$u$ because the mass is normal
+and positive. With$D_r^{\rm low}>0$, a sufficient bound is
+\[
+ H_{Qj}=\frac{\gamma_g+u}{1-u}M_j+
+       \frac{(1+\gamma_g)T\delta}{(1-u)D_r^{\rm low}},
+ \qquad \eta_{Qj}=(1+u)H_{Qj}+uM_j+\delta.
+\]
+This separates coefficient representation from accumulation and division.
+The true means have absolute value at most$M_j$. The pre-division error$H$
+therefore gives final error at most$(1+u)H+uM_j+\delta$.
+The single integer-mass conversion and a reference coefficient tree are
+explicitly different denominator algorithms; each receives its own allowance.
+
+If the integer polygon test proves$\operatorname{TV}\le1/16$, the check
+\[
+ \eta_{Rj}+\eta_{Qj}+(U_j-L_j)/16\le\varepsilon_j
+ \quad\hbox{for every }j
+\]
+is sufficient for$|\widehat\mu_{Qj}-\widehat\mu_{Rj}|\le\varepsilon_j$.
+It uses count-derived scalar mass lower bounds and value ranges, not a
+reference or absolute-value observer GEMM. If it fails, execute the exact
+specified reference; its error relative to itself is zero. Cached-base reuse
+is a separate choice that would use its own base certificate instead.
+
+All bounds must be evaluated outward, or compiled into another proved-safe
+predicate. The positive representable allowance$\delta$ was chosen instead
+of half the smallest subnormal, which FP32 cannot store as a positive number.
+Nonfinite inputs, counter overflow, missing ranges, incompatible epochs,
+unknown accumulation depth or insufficient exponent range cause refusal.
+For example, bounding all partial sums by$T M_j$ with a rounding margin is
+one sufficient pre-overflow check. A target with different additions,
+FTZ, FMA or matrix reduction arithmetic needs a separate backend contract.
+Neither an ideal-real formula nor the earlier frozen native gate implements
+this new bridge. There is no new executed or machine-checked proof here.
+
+The functional candidate now has four steps: gather valid source counts and
+value ranges; test source masses with the integer inner guard; add the
+backend's native arithmetic allowances; choose the quantized product or
+exact-reference fallback under the requested coordinate budgets. Sources,
+metadata and budgets must belong to the same epoch. Native conversion of
+inputs produced in another format is another error/service obligation.
+This defines a restricted candidate, not an already demonstrated fast engine.
+
+\section{A quality summary is not a resource summary}
+The global exponent counts do not determine the number of skipped matrix
+packets. As a simple analytical example, take256 sources containing128 copies of
+$1/2$ and128 zeros. One arrangement puts all nonzero sources in the first
+128-wide packet; another puts64 in each packet. They have identical global
+counts, yet one or two packets are nonzero. Constant BF16 value rows make
+current output quality identical, without removing that resource difference.
+This is a simple transfer of the earlier footprint counterexamples, not a
+new sparse-matrix lower bound or measurement on a network.
+
+Existing packet-maximum observations are stronger for this question. A BF16
+maximum per128-wide packet costs two metadata bytes before placement/epoch
+charges. For this$Q$, a coefficient quantizes to zero exactly when its input
+is at most$q/2$, including the tie. Once$r$ is known, a whole packet is zero
+exactly when its original maximum is at most$2^r q/2$. This gives a resource
+predicate without a probability histogram; it was already a strong control
+in the earlier prepared-probability analysis. Two neighboring maxima can be
+merged for a256-wide packet if that format mapping is genuinely supported.
+The byte carrier is still not a native FP8 multiplier operand, and unchanged
+BF16 values do not imply a mixed native FP8-by-BF16 mode.
+
+Whether a zero packet removes an array issue, only gates multipliers or saves
+an operand read depends on ISA, accumulation, scheduling and memory service.
+Metadata must arrive before the operation it cancels. Skipping zeros can also
+change a native summation graph or signed zero; exact-bit equality cannot be
+assumed. A bounded-error variant needs a valid new tree-depth/error contract.
+Counts can bound quality while packet observations bound work, but combining
+them is insufficient novelty by itself; observation collection and a strict
+same-quality cost advantage must still be established.
+
+\section{Transfer to an ordinary signed activation row needs a new contract}
+The probability argument has an algebraic extension beyond attention, but the
+specific BF16 count table does not transfer for free. Let$x_i\in\R$ be a
+signed activation row and let$m=\min_i x_i$, $a_i=x_i-m\ge0$,
+$W=\sum_i a_i$. Let$V$ have rows$v_i$, and let$Q_s$ be a nonnegative quantizer
+with an explicitly defined scale/domain contract. Set$D=\sum_iQ_s(a_i)$.
+For$W,D>0$, define
+\[
+ \mu=\sum_i a_iv_i/W,\quad
+ \widetilde\mu=\sum_iQ_s(a_i)v_i/D,\qquad
+ y=\sum_i x_iv_i=m\sum_i v_i+W\mu.
+\]
+A mass-corrected candidate is
+\[
+ \widetilde y=m\sum_i v_i+\frac W D\sum_iQ_s(a_i)v_i,
+ \qquad \|\widetilde y-y\|\le
+ W\operatorname{TV}(P,Q)\operatorname{diam}\{v_i\},
+\]
+where$P_i=a_i/W$, $Q_i=Q_s(a_i)/D$. This follows by subtraction and the same
+convex-mixture bound. There is one quantized matrix product and a row gain /
+vector offset, not a second dense GEMM. The RHS column sums, row minimum,
+original residual mass and encoded mass must all be acquired and retained
+legitimately. For$W=0$, the row is constant; for$D=0<W$, a fallback is needed.
+
+This is ordinary affine/mean-restoration algebra, not a priority claim for a
+new quantizer. It changes the quantization rule relative to uncorrected RNE
+and must be compared with established affine/bias-correction alternatives.
+The subtraction$x_i-m$, optional scale division and input conversion can
+produce a different source format. They do not inherit the earlier BF16
+endpoints or precision bounds. Native epilogue rounding, source-format error,
+normalization and the reference graph need new allowances. Weight column
+sums are data-dependent metadata, not a free offline oracle. Their preparation
+can be amortized when the same RHS is reused; this is different from manual
+per-network accuracy calibration. No useful convolution acceptance, native
+INT/photonic mode, extra bandwidth or energy improvement follows by algebra.
+
+\section{Stream closure and the physical throughput obligation}
+For exact dyadic attenuation of this source family, the count bins shift down
+by the exponent change and merge into the absorbing low bin. Appending new
+admitted BF16 coefficients increments their bins. Sources below BF16's minimum
+remain logically in the low bin if the reference uses exact attenuation;
+rounding them to zero is a different base-mean reference. Quantized$Q$ responses
+are already zero far below that boundary. The normal-region and low upper
+endpoints remain valid for these attenuated eight-significand-bit dyadics.
+This count-state closure does not provide a native update proof for the base
+weighted mean, its range or its error metadata. Changes of value source and
+source epoch must also be propagated.
+
+The proposed input update is exponent classification plus one count per source.
+At the native256-byte BF16 LHS issue,128 coefficient lanes can arrive at once.
+A full-rate observer therefore needs128 classifications and their coalesced
+bin increments per issue, not one scalar increment per cycle. A possible
+functional macro produces16 bin popcounts and then16 counter additions per
+input vector. Its masks, popcount trees, counter banks, data movement, frequency
+and overlap must be priced; it is proposed hardware/ISA, not current support.
+A scalar implementation can be about128 times slower than the matrix issue
+stream before considering other work. Fewer arithmetic operations is not
+proof of a fast feeder.
+
+Query processing needs up to16-bin endpoint reductions plus ratio/error tests
+per row. Value extrema may be shared across coefficient rows only if the
+underlying$V$ and version are shared; otherwise gathering them is another scan.
+No extra observer GEMM or pairwise value-distance product is required by these
+formulas. There is still no demonstrated hardware advantage, neural acceptance
+rate or energy benefit. A new experiment is justified only by a surviving
+native-certificate or service prediction, not by this derivation's existence.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Source and reference family} (p.~\pageref{basis0}) and
+\emph{A conditional native bridge without a reference GEMM} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-future-rescale.md}{2026-12-13 future rescale} (run 49130348871).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{carrier} companion note: Future rescaling and minimal retained state,
+13December2026. Finite source gate9bc4f888a/run49130348871; later general proofs
+analytical. This piece does not replay or extend its numerical coverage.
+\bibitem{positive} L. Benvenuti,L. Farina. Minimal positive realizations:
+a survey of recent results and open problems. Kybernetika39(2),217--228,2003.
+\url{https://dml.cz/bitstream/handle/10338.dmlcz/135523/Kybernetika_39-2003-2_11.pdf}.
+Focused realization and compatibility definitions; full proof audit not repeated.
+\bibitem{checkmate} P. Jain et al. Checkmate: Breaking the Memory Wall with
+Optimal Tensor Rematerialization. MLSys2020.
+\url{https://proceedings.mlsys.org/paper_files/paper/2020/file/0b816ae8f06f8dd3543dc3d9ef196cab-Paper.pdf}.
+Existing retention/rematerialization comparator from the earlier review;
+no full proof or implementation audit in this piece.
+\bibitem{vc} X. Li et al. VC-Attention: Value Smoothing and Softmax Casting
+for Low-bit Attention. arXiv2609.15810v2.
+\url{https://arxiv.org/html/2609.15810v2}. AppendixC relative ratios and
+conditional tail bounds; no benchmark reproduction.
+\bibitem{binette} O. Binette. A Note on Reverse Pinsker Inequalities.
+IEEE Transactions on Information Theory,2019. doi10.1109/TIT.2019.2896192.
+\url{https://arxiv.org/html/1805.05135v2}. Lemma4,Corollaries2/5 endpoint method.
+\end{thebibliography}
+\end{document}

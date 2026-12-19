@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Two extra positive states: binary normal forms and a query duality}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and scope}
+All derivations are analytical, unexecuted. This extends the preceding ONE-column piece,
+not its numerical evidence. Binary/nonnegative factorization and semigroup
+storage are established\cite{watson,erickson,ghosal}. Priority for the particular
+sparse anchored normal form below is unestablished. It is not a new general
+factorization theory or an optimum over arbitrary native implementations.
+
+Fix $R\ge1$ and retain the canonical $R$ states in the earlier positive
+response-coordinate basis $U$. Add two arbitrary fixed vectors
+$h_1,h_2\in\mathbb R_+^R$. For a binary source $x\in\{0,1\}^R$, define
+\[
+ c_H(x)=\min_{z,\lambda_1,\lambda_2\ge0}
+ \left\{\operatorname{nnz}(z)+\mathbf1_{\lambda_1>0}
+ +\mathbf1_{\lambda_2>0}:x=z+\lambda_1h_1+\lambda_2h_2\right\}.
+\]
+Real nonnegative coefficients are allowed as a relaxation. The cost counts
+nonzero vector contributions; it is not scalar multiplication cost, memory
+traffic, rounding error, attenuation work or hardware cycles. Negative $U$
+coordinates and replacement of the canonical basis are outside this model.
+
+\section{A pointwise binary normal form for two columns}\label{basis0}
+\begin{lemma}
+For every $h_1,h_2\ge0$ there is a dictionary of at mosttwo binary additional
+columns whose minimum cost is no larger for EVERY binary source $x$.
+The resulting columns can be chosen either disjoint, or as the overlapping
+maximal-coordinate sets of the original normalized columns. In the latter
+case a minimum-cost encoder never needs both columns simultaneously.
+\end{lemma}
+\begin{proof}
+A zero column is useless; if only one is nonzero use the previous one-column
+maximal-coordinate lemma. Otherwise normalize each $h_i$ to have maximumone,
+absorbing its positive scale into $\lambda_i$. Put
+$A_i=\operatorname{supp}(h_i)$ and $T_i=\{j:h_i(j)=1\}$.
+Every use of column$i$ requires $A_i\subseteq\operatorname{supp}(x)$.
+A useful single-column use has coefficientone and eliminates exactly $T_i$;
+a smaller coefficient eliminates no source coordinate.
+
+If $T_1\cap T_2\ne\varnothing$, feasibility of a two-column use requires
+$\lambda_1+\lambda_2\le1$. With both coefficients positive, a strict inequality
+eliminates no coordinate. At equality the eliminated coordinates lie exactly
+in $T_1\cap T_2$. Using columnone alone at coefficientone is feasible on
+that same source and eliminates the superset $T_1$ with one fewer extra
+update. Thus two-column uses are dominated. Replace the columns by binary
+indicators of $T_1,T_2$; each single-column representation becomes no worse.
+
+If $T_1\cap T_2=\varnothing$, partition $A_1\cup A_2$ into disjoint sets
+$B_1,B_2$ so that $T_i\subseteq B_i\subseteq A_i$. Such a partition exists:
+assign exclusive support to its owner, shared maximal coordinates to their
+respective owners, and remaining shared coordinates arbitrarily. Replace
+$h_i$ by $\mathbf1_{B_i}$. A single-column use is feasible on every source
+that allowed the old column and eliminates at least as many coordinates.
+A two-column use of the old dictionary requires the source to contain the
+whole union. The new two disjoint columns with unit coefficients then
+eliminate the ENTIRE union in two updates, at least as many coordinates as
+any old feasible pair. Base-only representations are unchanged.
+The same replacements therefore dominate all binary sources pointwise.
+\end{proof}
+
+For overlapping binary columns, any simultaneous positive use is dominated
+by a single column by the first part of the proof. For disjoint binary
+columns the exact count is
+\[
+ c_H(x)=|\operatorname{supp}(x)|-
+ \sum_{i=1}^{2}(|B_i|-1)\mathbf1_{B_i\subseteq\operatorname{supp}(x)}.
+\]
+Singleton columns savezero and may be ignored. This is a TWO-column statement;
+it does not justify replacing each column independently in a larger real
+dictionary. No corresponding multi-column theorem is asserted.
+
+\section{Exact optimum for the $p=4,R=18$ response family}
+Use the prior dyadic-response binary family with $p=4,R=18,H=14$:
+\[
+ x(a,k,c)=\sum_{i=0}^{3}a_i e_{k+i+1}+c\sum_{i=0}^{k}e_i,
+ \quad0\le k<14,\ c\in\{0,1\}.
+\]
+All four-bit mantissas are allowed at $k=0$; for $k>0$ the leading bit$a_3$
+isone. The all-one source and every prefix are included. In particular,
+for $1\le j\le14$ the family contains
+\[
+ v_j=\mathbf1_{\{0,\ldots,j+3\}\setminus\{j\}},\qquad |v_j|_0=j+3.
+\]
+For $j=15,16$ it also contains $\mathbf1_{18}-e_j$, and for$j=17$ it
+contains the prefix of length17. Each of these last three sources has17ones.
+
+\begin{proposition}
+Keeping the canonical18 states, TWO arbitrary additional nonnegative
+$U$-coordinate columns have optimum worst source-update count EIGHT,
+even allowing arbitrary real nonnegative encoding coefficients.
+\end{proposition}
+\begin{proof}
+The normal-form lemma reduces the lower bound to two binary columns.
+Zero/useless columns cannot beat the previous one-column optimum11.
+Suppose for contradiction that every source costs at mostseven.
+
+First consider overlapping columns. At mostone can be useful on a source.
+A nonempty set $T$ of size$t$ and maximum$m$ can bring $v_j$ down toseven
+only if
+\[
+ m\le j+3,\quad j\notin T,\quad j\le t+3.
+\]
+There are at mostfour such$j$ in $\{5,\ldots,14\}$. If$m\le t+3$, they
+are among $\{0,\ldots,t+3\}\setminus T$, a set of sizefour. If$m>t+3$,
+the interval $[m-3,t+3]$ has at mostthree integers. There are ten sources
+$v_5,\ldots,v_{14}$ needing help, so two columns cover at mosteight of them.
+This contradicts a worst count ofseven.
+
+Now consider disjoint nonempty columns $T_1,T_2$ with sizes$t_1,t_2$ and
+maxima$j_1<j_2$ after relabeling. The all-one source forces
+$t_1+t_2\ge13$. If$j_2\le14$, the source$v_{j_i}$ forbids column$i$ and
+the other column saves at most$t_{3-i}-1$. Hence
+\[
+ j_1+4-t_2\le7,\qquad j_2+4-t_1\le7.
+\]
+Since$j_1\ge t_1-1$ and$j_2\ge t_1+t_2-1$, these imply
+$t_2\le4$, $t_1\le t_2+4\le8$, contradicting$t_1+t_2\ge13$.
+If$j_1=0$ the all-one bound and second inequality already contradict each
+other, so the use of$v_{j_1}$ above does not require an undefined source.
+
+If$j_2>14$, the17-one source missing$j_2$ forces$t_1\ge11$.
+If$j_1>14$ as well, the other17-one source forces$t_2\ge11$, impossible
+for disjoint subsets of18 coordinates. Otherwise$1\le j_1\le14$ and
+$v_{j_1}$ forces$j_1\le t_2+3$. Together with
+$t_2\le18-t_1\le7$ and$j_1\ge t_1-1\ge10$, this gives
+$j_1=10,t_1=11,t_2=7$. Thus$T_1=\{0,\ldots,10\}$ and
+$T_2=\{11,\ldots,17\}$. Neither column is usable on$v_{10}$, which
+has13ones. This final contradiction proves the lower boundeight.
+
+For attainment take extra prefix indicators on$\{0,\ldots,5\}$ and
+$\{0,\ldots,10\}$. The already proved prefix-bank formula gives
+$\max(4+5-1,18-10)=8$: the low endpoint gaps are5,5,4.
+All attaining coefficients are binary. Thus the bound holds also in the
+original unit-copy subclass, not only in the real-coefficient relaxation.
+\end{proof}
+
+This widens the old20-state/8-update construction from prescribed prefixes to
+ALL two added nonnegative-$U$-coordinate columns anchored to the canonical
+18. It is not a global20-state optimum under arbitrary basis/cone changes.
+The prefix's9attenuation additions belong to its own implementation; this
+proof does not minimize attenuation jointly or establish a native energy gain.
+
+\section{An existing semigroup model, under a precise algebraic duality}
+Let binary columns $x$ be query masks on formal independent real variables
+$z_1,\ldots,z_R$. For a binary dictionary $D=[I_R\ H]$, store the linear
+forms $g_s(z)=D_{:s}^{T}z$. A decomposition $x=Df(x)$ gives
+\[
+ x^Tz=f(x)^TD^Tz=\sum_s f_s(x)g_s(z).
+\]
+In the binary normal forms above, a query uses disjoint selected dictionary
+supports with coefficientszero/one. Its number of used generators is exactly
+the source-update count of the transposed factorization. This is ordinary
+linear-circuit transposition into the established integral semigroup storage
+model\cite{erickson}, not a newly invented numerical data-structure apparatus.
+
+Several distinctions matter. Semigroup definitions demand correctness for ALL
+assignments of weights, not just counts or an observed constant value column.
+An idempotent cover can overlap, whereas a faithful integral sum needs a
+partition. Binary rank minimizes total factor count, not the maximum number
+of generators used by a column with a mandatory identity dictionary. A
+fractional biclique objective is a sum of rectangle weights, not this sparse
+per-source support count\cite{ghosal}. Watson's low-rank equality is likewise
+not an automatic anchored-sparsity theorem\cite{watson}; the full source matrix
+has rank18, not ranktwo.
+
+Arbitrary real-weight generators before the normal-form reduction are NOT
+literal nonnegative-integer semigroup generators. The two-column reduction
+justifies the binary specialization here; it cannot be assumed for three
+or more columns. Moreover, native FP32 addition is not associative, so a real
+algebraic transposition does not preserve a prescribed finite accumulation
+schedule, numerical error or physical interface cost. Existing stable positive
+sum bounds and backend obligations must be applied separately.
+
+\section{A three-column boundary: unit encoders cannot be assumed}
+The two-column normal form also admits binary unit encoders without increasing
+pointwise cost. That STRONGER conclusion fails with three columns, even when
+the dictionary columns are already binary. This does not disprove a possible
+binary-COLUMN normal form that still permits fractional source coefficients.
+The following is a generic binary source family, NOT asserted to be contained
+in the preceding $p=4,R=18$ quantizer family.
+
+Partition nine coordinates into three disjoint groups $A,B,C$ of sizethree.
+Retain $I_9$ and add binary columns
+\[
+ h_1=\mathbf1_{A\cup B},\quad h_2=\mathbf1_{A\cup C},\quad
+ h_3=\mathbf1_{B\cup C}.
+\]
+Take source patterns $x_1=h_1,x_2=h_2,x_3=h_3,x_*=\mathbf1_9$.
+The three pair patterns each costone and
+$x_*=(h_1+h_2+h_3)/2$ costs three weighted updates. These are exact sparse
+algebraic statements. If native value scaling byhalf is later used, exactness
+or its error allowance must be established separately.
+
+A unit-copy dictionary permits only additions of the original value vector.
+For definiteness allow nonnegative integer repetitions and charge EACH copy,
+including base copies; this is a stronger competitor than zero/one coefficients
+only. Any pointwise-dominating dictionary with at mostthree extra columns must
+serve each pair pattern in one update. None is a canonical unit vector, so
+those three extra columns must be exactly $h_1,h_2,h_3$ (up to permutation).
+Any two overlap on a whole nonempty group and cannot both be added with unit
+coefficients to a binary source. The all-one source therefore needs one pair
+column plus three base copies, costingfour. This contradicts domination of
+its three-update weighted encoding. Thus no such unit-copy dictionary exists.
+
+\paragraph{A strict expected-update separation, not only pointwise failure.}\label{basis1}
+Assign probabilities $3/10$ to each pair pattern and $1/10$ to $x_*$.
+The displayed weighted dictionary has expected count $6/5$.
+Every unit-copy dictionary with at mostthree arbitrary nonnegative extra
+columns has expected count at least $13/10$. If all pair patterns costone,
+the preceding forced dictionary gives exactly $13/10$. Otherwise some pair
+costs at leasttwo, every other nonzero pattern costs at leastone, so
+\[
+ \mathbb E[c_{\rm unit}]\ge(3/10)(2+1+1)+(1/10)1=13/10.
+\]
+The three pair columns attain this bound with unit encoding, establishing
+its optimum. The weighted count $6/5$ is a feasible upper bound; it is not
+claimed optimal among every weighted dictionary.
+
+If a full-rank source family is desired, include all nine unit sources at
+any common positive total probability and use the stated probabilities
+conditionally on the four other patterns. Both classes serve unit sources
+in the minimumone update via $I_9$, so the strict expected gap persists.
+On the four-pattern submatrix alone, both nonnegative and binary rank equal
+three: group indicators $\mathbf1_A,\mathbf1_B,\mathbf1_C$ give a binary
+factorization. That factorization costs two updates on pair patterns rather
+thanone. Equality of ranks does not preserve this workload's cost profile.
+
+\paragraph{Why this counterexample does not transfer to the current four-bit book.}
+In the dyadic-coordinate family, $x_0=0$ forces $c=0$, so such a source has
+at most$p$ ones. Among three disjoint groups of size$r$, at least one pair
+union excludes coordinatezero: take the pair not containing its group, or
+any pair if zero lies outside all groups. That pair has $2r$ ones. Therefore
+embedding all three pair sources in this family necessarily requires
+$2r\le p$, independently of their coordinate placement. Our strict example
+uses$r=3$ and cannot be embedded in the current$p=4$ family. This rules out
+using the example as evidence of weighted-update benefit THERE. It does not
+prove that every other fractional construction fails for that family.
+
+These probabilities are a DECLARED constructed distribution, not observed
+neural statistics or calibration evidence. Logical update counts do not equal
+native performance. Relative to the optimum unit expected count, the candidate
+saves one vector update on a full-pattern arrival but needs a half-scaled value
+vector. If an update costs $c_u$ and that shared scale costs $c_s$, its ideal
+comparison is $1.2c_u+0.1c_s$ versus $1.3c_u$, before other differences.
+Only $c_s<c_u$, with all encoding/traffic/rounding costs accounted, would make
+this particular comparison profitable. Scaling once and reusing it for three
+updates is allowed; an extra GEMM is not required by the algebra. No such
+native service or gain was measured.
+
+This boundary makes the semigroup transfer conditional. Integer-copy,
+fractional weighted-update and fractional-rectangle objectives are distinct.
+Existing fractional partition theory already recognizes that distinction
+\cite{ghosal}; the present support-profile example is an analytical application, not
+a new discovery that fractions can help. With three or more extra states,
+restricting encoders to semigroup additions can exclude relevant solutions.
+
+\section{Research value, costs and next falsifiable question}
+The normal form removes a continuous coefficient search for one concrete
+small-overcompleteness class; the exact8bound rules out an improvement from
+arbitrary two-column shapes THERE. This is a scoped possible synthesis result,
+with priority not established, not a practical decoder benchmark. The existing
+minimum-stateR theorem, tolerance/factoredscale alternatives, occupied-class
+dictionary and direct-response cache are mandatory stronger controls.
+
+Any added column has a legal positive attenuation through redistribution into
+the retained canonical states, but this may cost many additions, reads and
+writes. Native word error, epochs, source availability, coefficient decoding
+and actual array/vector service remain paid. Dense20-feature preparation can
+still lose to18direct responses; the new optimum does not overturn that fact.
+No code, numerical enumeration or new model measurement was run here.
+
+The next questions are whether the binary normal form fails with more columns,
+and which additional transition/native constraints change the admissible
+optimization domain. Existing nonnegative/binary-rank separations warn against
+assuming a universal equivalence. First seek an analytical counterexample or
+reduction under a precise cost. A new search or numeric gate is warranted only
+for a genuinely unresolved claim, not to rerun the preceding proofs or to call
+known semigroup theory new.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A pointwise binary normal form for two columns} (p.~\pageref{basis0}) and
+\emph{A strict expected-update separation, not only pointwise failure} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{watson} T. Watson. Nonnegative Rank vs. Binary Rank.
+Chicago Journal of Theoretical Computer Science2016,Article2,1--13.
+DOI10.4086/cjtcs.2016.002. Focused Introduction, theorem statements and
+opening rank-two proof inspected; full rank-three case analysis and separation
+proofs not audited.\url{https://cjtcs.cs.uchicago.edu/articles/2016/2/cj16-02.pdf}.
+\bibitem{erickson} J. Erickson. Space-Time Tradeoffs for Emptiness Queries.
+SIAM Journal on Computing29(6),1968--1996,2000.
+DOI10.1137/S0097539798337212. Focused Section2.1 semigroup definitions and
+support/partition distinction; geometric lower-bound proofs not audited.
+\url{https://jeffe.cs.illinois.edu/pubs/pdf/tradeoff.pdf}.
+\bibitem{ghosal} A. Ghosal, A. Karrenbauer.
+Engineering Insights into Biclique Partitions and Fractional Binary Ranks
+of Matrices. SEA2025,Article18. DOI10.4230/LIPIcs.SEA.2025.18.
+Focused Introduction/Section2 definitions and LP formulations; algorithms,
+later proofs and reported computations not reproduced.
+\url{https://drops.dagstuhl.de/storage/00lipics/lipics-vol338-sea2025/html/LIPIcs.SEA.2025.18/LIPIcs.SEA.2025.18.html}.
+\end{thebibliography}
+\end{document}

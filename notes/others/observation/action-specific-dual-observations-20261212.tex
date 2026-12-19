@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Action-specific dual observations for a fixed numerical correction}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+These are classical projection, interval and information arguments, assembled
+to specify a research interface. No new general theorem, native implementation,
+energy gain or final-network guarantee is claimed. Prepared low-rank and
+residual-aware correction have established comparators
+\cite{arhq,kli,rescom}. Preparation and live observation must be priced separately.
+
+\section{Fixed state and the decision to be observed}\label{basis0}
+Let $W\in\mathbb R^{n\times k}$ be the fixed complete receiving matrix,
+$x\in\mathbb R^k$ the source and $q\in\mathbb R^k$ its reconstructed quantized
+value. Set $e=q-x$. The mathematical reference is $y=Wx$. The already necessary
+candidate product is $\widehat y=Wq+\xi$, where $\xi\in\mathbb R^n$ is its
+backend error relative to this exact-real operator. Thus the current output
+error is $h=\widehat y-y=We+\xi$.
+
+Choose a fixed nonzero output direction $b\in\mathbb R^n$, with
+$t=b^Tb>0$, and prepare its dual vector $g=W^Tb\in\mathbb R^k$.
+The direction should denote the \emph{actual stored, decoded} vector.
+If an intended vector is rounded, prepare the dual of the rounded vector,
+rather than silently using two different directions. One possible choice is
+a stored approximation to $W\boldsymbol1$, where $\boldsymbol1\in\mathbb R^k$
+is the all-ones vector. No special choice is needed for the following identity.
+
+For a real scalar coefficient $c$, the ideal correction is
+$\widehat y_c=\widehat y-cb$. Its squared-error change is exactly
+\begin{align}
+ \|h-cb\|_2^2-\|h\|_2^2 &= c^2t-2cz, &
+ z=b^Th&=e^Tg+b^T\xi. \label{eq:gap}
+\end{align}
+With $\xi=0$ and exact dual metadata, the optimal coefficient is
+$c=z/t=(e^Tg)/t$. It needs one weighted source reduction and one scalar-vector
+update after the necessary product. It does not need another full receiving
+GEMM. The reduction, metadata reads, preparation, buffering and update remain
+paid. A dense low-rank branch or its algebraic rewrite is not novel by itself.
+
+An ordinary cached value $b=Wv$, for a past source $v\in\mathbb R^k$, does
+not also supply $g=W^Tb$. Preparing an arbitrary newly chosen live dual can
+cost a full adjoint product. Fixed prepared directions and arbitrary live cache
+directions therefore have different information and timing contracts.
+
+\section{An interval can suffice for this action without certifying the norm}
+Suppose that an observer supplies a sound interval $z\in[L,U]$, with $L\leq U$,
+and a sound positive upper bound $t_+\geq t$. Put
+\[
+ a=\begin{cases}L,&L>0,\\U,&U<0,\\0,&L\leq0\leq U,\end{cases}
+ \qquad c=a/t_+.
+\]
+For every compatible output error, $cz\geq ca=c^2t_+$, including the negative
+coefficient case. Equation~\eqref{eq:gap} gives
+\[
+ \|h\|_2^2-\|h-cb\|_2^2
+ \geq 2\min(cL,cU)-c^2t_+\geq c^2t_+\geq0.
+\]
+For a rounded or restricted coefficient, the directly checkable sufficient
+condition is $c^2t_+\leq2\min(cL,cU)$. Choosing zero is an identity action.
+This is the familiar one-dimensional robust correction principle, also used
+in the existing structured-attention correction note. It is not a
+new robust-control theorem.
+
+Let $\widetilde g$ be stored approximate dual metadata. Assume the error vector
+$e$ is available exactly, a supplied bound $\eta_{\rm dot}$ encloses the scalar
+reduction error, and $\|\xi\|_2\leq\eta_{\rm base}$. For
+$\widehat z=\operatorname{fl}(e^T\widetilde g)$, a sufficient interval radius is
+\[
+ R=\sum_{i=1}^k|e_i|\,|g_i-\widetilde g_i|
+       +\eta_{\rm dot}+\|b\|_2\eta_{\rm base},
+ \qquad [L,U]=[\widehat z-R,\widehat z+R].
+\]
+For a partition into source groups $I_j$, the first sum can be upper-bounded
+by $\sum_j \rho_j\sum_{i\in I_j}|e_i|$, where
+$\rho_j\geq\max_{i\in I_j}|g_i-\widetilde g_i|$ is prepared metadata.
+If only an approximate source error is available, a separate source-error
+allowance is necessary. A numerical dot, a statistical estimate or a stored
+maximum is not automatically an outward bound.
+
+\section{Finite output arithmetic can require extra information}\label{basis1}
+A finite epilogue actually produces $y_c$, with displacement
+$d=y_c-\widehat y$. Write $d=-cb+r$ and suppose a sound bound
+$\|r\|_2\leq\eta_{\rm epi}$ is available. If also $\|h\|_2\leq B$, then
+\[
+ \|h+d\|_2^2-\|h\|_2^2
+ \leq -2\min(cL,cU)+2B\eta_{\rm epi}+\|d\|_2^2.
+\]
+Hence $\|d\|_2^2+2B\eta_{\rm epi}\leq2\min(cL,cU)$ suffices for nonincrease.
+Bounds and all tests need outward arithmetic; computing displacement or its
+bound has a vector cost. A loose $B$ enters multiplied by the epilogue defect,
+which differs from using $B$ alone as a tight error-budget certificate. This
+may or may not be useful and has not been measured here.
+
+On an unrestricted real output-error set, without $B$ or equivalent
+information, one scalar $z$ need not control a noncollinear displacement: any component of $r$ orthogonal to $b$ permits an
+unbounded compatible orthogonal component of $h$. Its sign and magnitude can
+make $h^Tr$ arbitrarily harmful while leaving $b^Th$ fixed. The ideal rank-one
+argument therefore cannot silently certify a componentwise-rounded epilogue.
+These are all-real-state arguments, not impossibility results for a bounded
+finite source alphabet or every probabilistic/empirical policy.
+
+\section{A groupwise bound for an integer-tile backend and finite epilogue}
+This is an unimplemented specialization of the preceding sufficient condition,
+using classical rounding bounds and H\"older's inequality, not a new general
+theorem. The normal floating-point model and $\gamma_J$ notation follow
+standard rounding analysis~\cite{higham}. The source-only experiment validates only its earlier ideal-epilogue
+case. No finite-backend result follows from that experiment.
+
+Partition the reduction indices into $J$ groups $I_1,\ldots,I_J$ of at most
+256 columns. Assume each tile vector $W_{:,I_j}q_{I_j}$ is computed exactly,
+is exactly representable in FP32, and these vectors are merged in order with
+normal-or-zero FP32 additions. Signed INT8 products accumulated in INT32 with
+power-of-two reconstruction can meet the tile premise, provided the code,
+range and conversion bounds are checked. This is a declared backend, not a
+claim about an unspecified chip. Write $u=2^{-24}$ and
+$\gamma_J=Ju/(1-Ju)$, with $Ju<1$. The backend defect $\xi$ then obeys the
+componentwise classical bound
+\[
+ |\xi_i|\leq\gamma_J\sum_{j=1}^J
+       \sum_{k\in I_j}|W_{ik}|\,|q_k|,
+ \qquad 1\leq i\leq n.
+\]
+Prepare group constants
+\[
+ \beta_j\geq\max_{k\in I_j}\sum_{i=1}^n|W_{ik}|,
+ \qquad
+ \alpha_j\geq\max_{k\in I_j}\sum_{i=1}^n|b_iW_{ik}|.
+\]
+They depend only on $W$ and the actual stored direction $b$. With live group
+sums $E_j=\|e_{I_j}\|_1$ and $Q_j=\|q_{I_j}\|_1$, define upper bounds
+\[
+ \eta_1=\gamma_J\sum_j\beta_j Q_j,\qquad
+ \eta_b=\gamma_J\sum_j\alpha_j Q_j,\qquad
+ H_1=\sum_j\beta_j E_j+\eta_1.
+\]
+Summing the componentwise inequality gives $\|\xi\|_1\leq\eta_1$ and
+$|b^T\xi|\leq\eta_b$. The triangle inequality gives
+$\|h\|_1=\|We+\xi\|_1\leq H_1$. Thus the source dual interval can be enlarged
+by $\eta_b$ without a new runtime receiving or adjoint product. Preparing the
+constants, acquiring both sets of live group sums and computing every bound
+are still paid. All displayed quantities need outward finite evaluation.
+
+Now use a specified \emph{two-round} output update,
+$p_i=\operatorname{fl}(cb_i)$ and
+$(y_c)_i=\operatorname{fl}(\widehat y_i-p_i)$. A fused multiply-add has a
+different arithmetic contract. Suppose these operations are normal-or-zero
+and no nonzero product underflows to zero. Set
+$B_1\geq\|b\|_1$, $B_\infty\geq\|b\|_\infty$ and
+$Z_\infty\geq\|\widehat y\|_\infty$. The two relative-rounding models imply
+\[
+ \|r\|_\infty\leq
+ \eta_\infty=uZ_\infty+(2u+u^2)|c|B_\infty,
+ \qquad r=y_c-(\widehat y-cb).
+\]
+Indeed, for each coordinate the defect is
+$r_i=\delta_{2,i}\widehat y_i-
+ (\delta_{1,i}+\delta_{2,i}+\delta_{1,i}\delta_{2,i})cb_i$,
+where $|\delta_{1,i}|,|\delta_{2,i}|\leq u$.
+No reference output occurs in $Z_\infty$; this is a statistic of the already
+required candidate product. It requires a paid output reduction and can delay
+retirement of multiple hardware output panels.
+
+For $z\in[L,U]$ and $t_+\geq b^Tb$, a sufficient scalar test is
+\[
+ c^2t_+ + 2\eta_\infty(H_1+|c|B_1)+n\eta_\infty^2
+ \leq 2\min(cL,cU). \label{eq:lone-epi}
+\]
+To prove it, expand the error change and apply H\"older's inequality:
+\begin{align*}
+ \|h-cb+r\|_2^2-\|h\|_2^2
+ &=c^2t-2cz+2h^Tr-2c b^Tr+\|r\|_2^2\\
+ &\leq c^2t_+-2\min(cL,cU)
+       +2\eta_\infty(H_1+|c|B_1)+n\eta_\infty^2.
+\end{align*}
+This avoids a new live output squared-norm reduction, but replaces it with
+other explicitly stated metadata and statistics. It does not establish that
+the sufficient bound is tight or the design economical. If the test or its
+range assumptions fail, an identity action can return the original candidate
+unchanged. A zero coefficient should bypass the epilogue to preserve that
+identity, including bit patterns. The reference remains exact $Wx$ with the
+same $W$; closeness to a different finite HIGH kernel or to a network's final
+output is a separate statement.
+
+\section{Information sufficiency and the boundary of the claim}
+For exact linear source observations $He$, with fixed
+$H\in\mathbb R^{s\times k}$, the functional $g^Te$ is determined for every
+real $e$ exactly when $g$ lies in the row span of $H$. Sufficiency follows by
+forming the corresponding linear combination. Otherwise there exists
+$u\in\ker H$ with $g^Tu\ne0$; vectors $e+\alpha u$ have identical observations
+and different functional values. For unbounded fibers, a uniformly safe
+nonzero fixed-direction correction then cannot be selected from those
+observations alone. Quantizer cells, bounded errors and nonlinear observations
+change this premise and need their own analysis.
+
+The target here is improvement relative to an already computed candidate,
+not an absolute error budget, a precision selector before GEMM or network
+accuracy. Another linear consumer can change which directions are harmless;
+nonlinear suffixes and graph forks require separate contracts. A fixed
+downstream quadratic metric can be incorporated by replacing $t,z,g$ with
+$b^TGb$, $b^TGh$ and $W^TGb$, for a declared fixed positive semidefinite
+$G\in\mathbb R^{n\times n}$. A calibrated average sensitivity metric is not
+a universal nonlinear-network certificate.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed state and the decision to be observed} (p.~\pageref{basis0}) and
+\emph{Finite output arithmetic can require extra information} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition. SIAM,2002. Standard floating-point and inner-product bounds;
+existing review covers publisher excerpts and the author's ASNA02 lecture,
+not a full-book reading.
+\url{https://doi.org/10.1137/1.9780898718027}.
+\bibitem{arhq} Y. Wang, Z. Sun, H. Cho, L. Wang, K. Sakaguchi.
+Activation Residual Hessian Quantization for Low-Bit Large Language Model
+Inference. Findings of IJCNLP-AACL2026,2613--2627. Focused Section3/Algorithm1.
+\url{https://aclanthology.org/2026.findings-aacl.134/}.
+\bibitem{kli} M. Song et al. KLI-Quant: Task-Sensitive W4A4 Quantization for
+Diffusion Models via Decoupled Activation and Weight Error Control.
+arXiv2611.40827v1,2026. Focused Sections3--4.3/AppendixA.1--A.3.
+\url{https://arxiv.org/html/2611.40827v1}.
+\bibitem{rescom} N. Yang, B. Cui, Z. Liu, Y. Wang.
+ResCom: Activation Residual Compensation for Large Language Model Quantization.
+arXiv2610.35955v1,2026,Sections3.1--3.4.
+\url{https://arxiv.org/html/2610.35955v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Optimistic endpoint bounds for deciding whether to refine an observation}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+A coarse source group supplies the nonnegative and negative
+masses $P=\sum_j(x_j)_+$ and $N=\sum_j(-x_j)_+$.
+Each fine subgroup $s$ uses an interval $[a_s,b_s]$
+for fixed coefficients. The split into fine moment pairs
+$(P_s,N_s)$ is unknown before the fine observation. It is
+known that $\sum_s P_s=P$ and $\sum_s N_s=N$.
+In twice-dot units the fine interval is
+\[
+  [L_f,U_f]
+   =2\left[\sum_s(a_s P_s-b_s N_s),\;
+             \sum_s(b_s P_s-a_s N_s)\right] .
+\]
+The expression assumes no rounding during support evaluation.
+It follows directly by extremizing the fixed linear functional
+over coefficient boxes for each source subgroup.
+
+\begin{proposition}
+Define $A=\max_s a_s$ and $B=\min_s b_s$. With only the
+coarse moments, the future endpoints obey
+\[
+ L_f\le\widehat L=2(AP-BN),\qquad
+ U_f\ge\widehat U=2(BP-AN).
+\]
+The first bound is an upper bound on the lower endpoint and
+the second is a lower bound on the upper endpoint. They
+remain valid after summing contributions of independent
+source groups. Intersecting the future interval with a known
+coarse interval $[L_c,U_c]$ updates the directed pair to
+$[\max(L_c,\widehat L),\min(U_c,\widehat U)]$.
+\end{proposition}
+
+For each positive mass, use $a_s\le A$ in the lower
+support and $b_s\ge B$ in the upper support. Inequalities
+reverse for the terms involving the negative mass, yielding
+the displayed bounds. The extremal values can belong to
+different subgroups. The resulting directed pair can even
+be inverted. This is an optimistic independent relaxation
+of the endpoint possibilities, not an enclosure of $x$.
+If per-fine-group mass capacities are already known, a tighter
+optimistic lower-endpoint cap can maximize each signed linear
+mass sum subject to those capacities. With independent positive
+and negative capacity constraints, this is a sorted allocation
+problem. Shared lane capacities impose extra constraints and
+cannot weaken the relaxed bound.
+
+\paragraph{Preserving the direction of the relaxation.}\label{basis0}
+For a branch error interval $[a,b]$ and a reference interval
+$[L_f,U_f]$, the lower ReLU difference endpoint is the minimum
+of $r(x+a)-r(x)$ over the reference interval. For $a\ge0$
+it occurs at $L_f$ and increases with $L_f$; for $a<0$
+it occurs at $U_f$ and decreases with $U_f$.
+Thus evaluating with the directed pair gives a number no smaller
+than the true lower error endpoint. By the same reasoning, the
+optimistic upper error endpoint is no larger than the true upper
+endpoint. Signed linear sums preserve these directions by
+reversing endpoints at negative coefficients. At a last
+ReLU with a fixed reference box, the lower and upper error
+endpoints are separately nondecreasing in their respective
+input error endpoints. These scalar formulas still apply
+to the directed pair if its endpoints cross. The resulting
+maximum of the two necessary constraints for absolute error
+cannot rule out a genuinely admissible refined action.
+An inverted pair does not establish a sound admissibility
+certificate and must never be used to authorize execution.
+
+\paragraph{Selection under a service contract.}\label{basis1}
+Let $T_0$ be the best known coarse-admitted schedule.
+For each subset of tiles to observe and each action sequence,
+run the service model with exactly those observation charges.
+If no sequence passing the optimistic error test can beat
+$T_0$, the observation is provably unnecessary for strict
+improvement in the declared finite service problem.
+When some sequence passes optimistically, one can pay to
+observe its chosen subset, then run the fastest sequence
+admitted by the actual acquired boxes. This policy may be
+slower than $T_0$ because the observation charge is already
+sunk even if the promising sequence turns out to be inadmissible.
+A proof of safe non-regression needs the best permissible
+fallback, its paid timing, and possibly a stronger downside
+guard. Skipping and guaranteeing non-regression are different
+properties.
+
+A sufficient baseline-preserving guard requires a coarse-admitted
+sequence $a_0$ with charged time $T_m(a_0)\le T_0$ for the
+observation mask $m$. That sequence remains admitted under
+all possible refinements. Under an unchanged fixed timed
+dependency graph, every $T_m(a)$ is at least $T_\varnothing(a)$.
+Thus only baseline-optimal coarse sequences can satisfy this
+specific guard. This yields a simple two-sided test: improve
+only when the optimistic test has a paid candidate that beats
+the baseline, and the same mask has a known paid fallback
+at the baseline. This certificate can be stronger than a
+scalar bound on observation latency, because some late stages
+have slack and others share a critical resource. It can also
+be conservative. A policy with different feasible backup
+actions in every reachable result cell might guarantee the
+baseline although no single backup works in all cells.
+
+For a fixed action sequence, observing a superset tightens
+the receiving certificate. When the added observation delays
+only path readiness and no resource assignment changes, its
+timing cannot improve: each downstream precedence clock
+is a maximum of completion clocks and release constraints
+in the fixed graph. Thus only inclusion-minimal admissible
+subsets need timing as candidates for strict improvement.
+The proof does not cover observation that replaces mandatory
+work or changes ordering. This experiment assumes a shared
+coarse preview of four tiles and charges fine acquisition
+after each selected tile's raw readiness. Making those
+coarse observations available in a streaming accelerator
+has its own capacity and service costs.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Preserving the direction of the relaxation} (p.~\pageref{basis0}) and
+\emph{Selection under a service contract} (p.~\pageref{basis1}).
+
+\end{document}

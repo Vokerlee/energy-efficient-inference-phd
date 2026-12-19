@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Shared-action counts and native pair certificates}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the question}
+Every new proof and numerical construction here is analytical, unimplemented,
+unexecuted.
+Run49300794017 independently checked the DIFFERENT fixed-scale-one,
+one-action native family. It does not execute this multiple-action result.
+All older evidence and negative results remain unchanged.
+
+General constraint/cost factorization already has an apparatus
+\cite{dechter,bistarelli}. The question here is narrower: which source counts
+suffice for a particular guaranteed native-work claim when each paired vector
+must use ONE common action? The elementary arguments below do not establish
+new graph theory, priority, typical-network frequency or a whole PhD apparatus.
+
+\section{A fixed pairing and its uncertainty class}\label{basis0}
+There are $n=2r$ source cells, where $r\geq1$ is an integer. Each cell has
+128 BF16 values. There are exactly $r$ required disjoint pairs, with no
+source reuse, isolates, unequal weights or tails. Pair locations are fixed;
+the uncertainty class allows any assignment of the declared cell types to
+those locations. Thus optimizing over source assignments is equivalent to
+pairing a multiset of types. This does NOT describe a general overlapping
+convolution graph.
+
+Let $\mathcal A$ be a fixed finite menu of lower-precision actions. Cell$i$
+has the set $S_i\subseteq\mathcal A$ of actions that satisfy its declared
+local admissibility condition. A pair admits the lower program exactly when
+\[
+                         S_i\cap S_j\ne\varnothing.       \tag{1}
+\]
+The selected action is common to both cells. Separate nonempty sets are
+insufficient. Assume each admitted pair saves one ideal native issue versus
+two BF16 K128 issues by using one FP8 K256 issue, with $N=128$ FP32 outputs.
+The saved-issue count for a pairing $P$ is therefore
+\[
+                 F(P)=\sum_{\{i,j\}\in P}
+                       \mathbf1\{S_i\cap S_j\ne\varnothing\}. \tag{2}
+\]
+This program contract requires a separate numerical justification. A
+concrete family is supplied below; (1) is not inferred from arbitrary
+task-level error budgets. Costs of classification, scale application,
+pair identification and source reads are excluded from (2), not free.
+
+\section{Two actions: exact minimum from marginal counts}
+Take $\mathcal A=\{a,b\}$. Write $z,u,v,t$ for the numbers of cells with
+sets $\varnothing,\{a\},\{b\},\{a,b\}$, respectively. All four numbers are
+nonnegative integers and $z+u+v+t=2r$. The marginal action counts are
+$m_a=u+t$ and $m_b=v+t$.
+
+\begin{proposition}
+Over every assignment of these types to the fixed pair locations,
+\[
+             \min_P F(P)=\max\{0,m_a-r,m_b-r\}.          \tag{3}
+\]
+Consequently, a strictly positive guarantee depends only on the two
+marginal counts, even when the overlap count $t$ is unknown.
+\end{proposition}
+\begin{proof}
+For action$a$, at most$r$ cells can occupy pairs with at most one$a$-eligible
+cell. More precisely, if$x$ pairs contain two such cells, then
+$m_a\leq2x+(r-x)=r+x$. Thus $F(P)\geq x\geq m_a-r$;
+the same argument applies to$b$, giving the lower bound in(3).
+
+For attainment assume$u\geq v$, exchanging action names otherwise. First
+make$v$ zero-saving pairs between singleton types$\{a\}$ and$\{b\}$.
+Remaining nonempty types are$u-v$ copies of$\{a\}$ and$t$ copies of
+$\{a,b\}$, all mutually compatible. Their total is$d=u-v+t$.
+Pair$\min(d,z)$ of them with empty types. If$d>z$, the remaining$d-z$
+nonempty cells give exactly$(d-z)/2$ saving pairs; otherwise only empty
+cells remain. Parity is valid because$d+z=2r-2v$ is even. Finally
+$(d-z)/2=m_a-r$, proving attainment.
+\end{proof}
+
+For a fixed realized placement, actual saving can exceed(3). For example,
+two$\{a\}$ and two$\{b\}$ cells permit either two saving same-type pairs
+or two zero-saving mixed pairs. The theorem concerns the minimum over the
+declared source fibre, not selection of a concrete safe pair without reading
+its types. Different joint histograms can also share the same guarantee.
+
+\section{Three actions: equal marginals can give unequal minima}
+Take$r=2$ and$\mathcal A=\{a,b,c\}$. Consider the two type multisets
+\[
+\begin{split}
+ X&=(\{a\},\{b\},\{c\},\{a,b,c\}),\\
+ Y&=(\{a,b\},\{a,b\},\{c\},\{c\}).
+\end{split}                                                    \tag{4}
+\]
+Both have$n=4$, the same three marginal counts$(2,2,2)$ and FOUR nonempty
+sets. Thus an extra count of cells having any eligible action cannot
+distinguish them. In$X$, the
+universal type must pair with a singleton, giving one saving pair; the other
+two singleton types are disjoint. Hence every pairing has$F=1$. In$Y$,
+pair each$\{a,b\}$ type with a$\{c\}$ type, giving$\min F=0$.
+Thus marginal counts do not determine the minimum for a three-action menu.
+All nonempty sets in(4) are intervals in the ordered menu$a<b<c$; this
+counterexample does not rely on an impossible nonconsecutive scale set.
+
+An earlier, weaker control$Y_0=(\{a,b,c\},\{a,b,c\},\varnothing,\varnothing)$
+also shares the marginals and has minimum zero, but a nonempty-set count
+separates it from$X$. It is retained as a control, rather than used as the
+stronger example in(4). The strengthened$Y$ does not establish that every
+cheap additional statistic fails; for instance its singleton count differs.
+
+This is an indistinguishability result for THESE counts and THIS claim.
+It neither proves that a full joint histogram is necessary nor prohibits
+a cheaper claim-specific additional statistic or a conservative gate.
+
+\paragraph{Strong control: arbitrary menus with only marginal constraints.}\label{basis1}
+For any finite menu, suppose the uncertainty class imposes ONLY the
+marginal counts$m_a$, and every membership type is freely realizable. Then
+\[
+       \min F=\max\{0,\max_{a\in\mathcal A}m_a-r\}.       \tag{4a}
+\]
+The lower bound is the same pigeonhole argument. For attainment put the
+largest eligible set in the first position of each pair, adding second
+positions only when its count exceeds$r$. Choose every other action's
+eligible set as a subset of that largest set, with its prescribed size.
+Only the added second positions can yield a saving pair. Thus(4a) is sharp
+under these FREE-type premises for any menu size. Arbitrary such type sets
+need not be realizable by a particular FP8 scale menu.
+
+Therefore three marginals are not useless or unsound. They give a valid
+robust guarantee and cannot recover the stronger$X$-specific guarantee in(4)
+without further source restrictions. The two-action result is stronger:
+even fixing ANY joint type histogram cannot improve(3). For three actions,
+the actual joint source relation can improve it. This distinction prevents
+turning the counterexample into a false universal need for joint metadata.
+
+\section{Concrete scaled E4M3 source realization}
+Use the finite E4M3 encoding with smallest positive value$2^{-9}$ and
+maximum448\cite{fp8}. An action with positive scale$s$ accepts a cell exactly
+when every value can be written$s q$ for a finite E4M3 value$q$; conversion
+uses nearest-even and rejects any inexact value. Let
+\[
+       s_a=2^{-1},\quad s_b=1,\quad s_c=2.              \tag{5}
+\]
+For$s$ in this menu define a BF16 source cell
+\[
+       U_s=(s2^{-9},448s,0,\ldots,0).                  \tag{6}
+\]
+It is exact at scale$s$. At a smaller menu scale its maximum exceeds448;
+at a larger one its positive minimum lies below$2^{-9}$. Thus its eligible
+set is exactly the corresponding singleton. The cell
+$V=(1,0,\ldots,0)$ is exact at all three scales. The cell
+$Z=(2^{-10},896,0,\ldots,0)$ is exact at none: at scales$1/2,1$ its maximum
+overflows, while at scale2 its minimum is below the positive range.
+The cell$W=(2^{-9},0,\ldots,0)$ is exact at scales$1/2,1$ and inexact at
+scale2, so its eligible set is$\{a,b\}$. Therefore
+$U_{1/2},U_1,U_2,V$ realize$X$, and$W,W,U_2,U_2$ realize$Y$ in(4).
+The earlier$Y_0$ is realized by$V,V,Z,Z$.
+
+For each paired K256 input use an all-one K256/N128 RHS. The low program
+converts LHS to E4M3 codes at a COMMON scale$s$, accumulates against exact
+FP8 ones in FP32, and explicitly multiplies the returned FP32 scalars by$s$.
+The reference executes the two BF16 K128 partials and an FP32 merge.
+Restrict both to normal finite nearest-even FP32 arithmetic as in the
+previous construction. Every admitted original partial sum is a nonnegative
+multiple of$2^{-10}$ and the full pair sum is less than1793; its integer
+numerator is below$2^{21}$. The normalized codes in an admitted action are
+also exactly summed in FP32, and final power-of-two scaling is exact.
+Hence both programs produce the same128 FP32 words on every admitted pair.
+Unadmitted pairs use the unchanged BF16 program. These are analytical arithmetic
+arguments, not execution evidence or general FP8 operator conformance.
+
+Scale restoration is an explicit additional vector operation, not a feature
+silently assumed to exist at the array interface. Its service cost, metadata,
+source conversion and other common-action costs must be included before
+claiming a timing or energy benefit. No extra matrix multiplication is used.
+The extreme two-value sources demonstrate realizability, not typical learned
+activation distributions. For the two-action theorem one may restrict the
+menu to two neighboring scales and use the same singleton/universal/empty
+construction; the proof itself is about the eligibility contract.
+
+\section{Scientific use and stopping rule}
+The finite action menu is a typed source relation; the native-work query
+determines which statistics suffice. For two common actions,(3) avoids
+retaining overlap counts for this worst-case guarantee. A three-action
+expansion can invalidate that sufficiency even with the same marginal
+statistics and consecutive power-of-two scales. More actions can enlarge
+the attainable action set while increasing the information needed for an
+equally complete claim; these are different costs.
+
+This is a candidate lemma for broader observation/comparison analysis, not
+an implemented quantizer, measured optimization or established new theory.
+Do not launch another enumeration merely to confirm this small example.
+First determine whether such a claim is useful under paid observation and
+compare its reduction with existing constraint/robust-analysis machinery.
+Weighted requests, source aliases, arbitrary scales and approximate network
+quality need new arguments; do not extend(3) to them by terminology.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A fixed pairing and its uncertainty class} (p.~\pageref{basis0}) and
+\emph{Strong control: arbitrary menus with only marginal constraints} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-native-cohort-work.md}{2026-12-14 native cohort work} (run 49300794017).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{dechter} R. Dechter. Bucket elimination: A unifying framework for
+reasoning. Artificial Intelligence113,41--85,1999.
+\url{https://ics.uci.edu/~dechter/publications/r76A.pdf}.
+Focused Introduction, Section2.1, Section8, Figure25 and Theorem11 statement;
+other variants and complete proof dependencies not audited.
+\bibitem{bistarelli} S. Bistarelli, U. Montanari, F. Rossi.
+Semiring-based constraint satisfaction and optimization. JACM44(2),201--236,1997.
+\url{https://doi.org/10.1145/256303.256306}.
+Author bibliography and indexed institutional abstract ONLY; full algebraic
+definitions and proofs inaccessible/uninspected. No theorem above is
+attributed to that uninspected full text.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning,2022.
+\url{https://arxiv.org/html/2209.05433v2}.
+Existing focused review; Table1 and Sections2--3 revisited for finite range
+and scale semantics. Numerical rounding and the native arithmetic used here
+are explicitly additional model assumptions.
+\end{thebibliography}
+\end{document}

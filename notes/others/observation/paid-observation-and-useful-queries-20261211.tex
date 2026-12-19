@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Paid observations, useful row queries, and a monotone certification slack}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+The statements below are elementary accounting and norm identities, not claims
+of new theorems. They separate the correctness of a numerical decision from the
+cost of acquiring the information used by that decision. Actual accelerator
+arithmetic, finite bound evaluation, final neural-network quality, and novelty
+relative to existing algorithms require separate validation. The intended
+example is activation precision selection for a matrix multiplication.
+
+\paragraph{Restriction of a fixed gate.}\label{basis0}
+Fix an input, a potential low-precision candidate, a reference, a tolerance, and
+a random observation bank $R$. Let $A(R)$ be the acceptance event of a complete
+quality gate, and $B(R)$ an event that decides whether to finish acquiring its
+observations. Let $F$ denote the statement that the fixed low candidate violates
+the fixed quality tolerance. Serving low only on $A\cap B$ gives
+\[
+ \Pr_R(F\cap A\cap B)\leq \Pr_R(F\cap A).
+\]
+No independence of $A$ and $B$ is required. This is a marginal bound; it does not
+bound $\Pr_R(F\mid B)$. It does not justify changing the candidate or bank from
+the same observations. A potential candidate can be materialized lazily if its
+mathematical definition is fixed independently of the bank.
+
+\paragraph{Sunk observation cost.}
+Let a group contain $m$ input rows and the complete matrix call contain
+$M_{\mathrm{scope}}$ preparation-owning rows. Let $K$ be the reduction width and
+$N$ the output width. A high mode reduces128 coordinates per issued vector;
+a proposed low mode reduces256, both with128 output scalars. Define
+\[
+ P=\lceil N/128\rceil,\quad h=2/P,\quad
+ \lambda=\frac{\lceil K/256\rceil}{\lceil K/128\rceil},\quad
+ r=p/m,\quad t=s/M_{\mathrm{scope}},
+\]
+where $p$ is the number of pilot rows and $s$ the fixed number of prepared
+observation directions. Here $h$ prices two full high-mode observation streams,
+$\lambda$ the low main product, and $t$ the complete bank preparation, all in
+units of the high main product's LHS issue demand. For an acquisition event $B$
+and complete-gate event $A$, reused pilot work gives
+\begin{equation}
+ C=1+t+h\{r+(1-r)\mathbf1_B\}-(1-\lambda)\mathbf1_{A\cap B}.
+\end{equation}
+Consequently issue-only profit requires
+\[
+ (1-\lambda)\Pr(A\cap B)>t+h\{r+(1-r)\Pr(B)\}.
+\]
+PE programming, SRAM transfers, vector work, pipeline setup and state are
+additional costs. Completing pilot rows through all $K$ before continuing
+remaining rows can require another coefficient programming pass even if the
+coefficients remain in SRAM. Bank preparation/reuse is an existing systems
+consideration; it is not itself a novelty claim~\cite{slalom}.
+
+\paragraph{An alternative query axis.}
+Fix matrices $X,Q\in\mathbb R^{M\times K}$ and
+$W\in\mathbb R^{N\times K}$, where $X$ is the source and $Q$ its fixed
+quantized reconstruction. Let $Y_H,Z_L\in\mathbb R^{M\times N}$ denote the
+actual high-reference and low-candidate outputs of explicitly specified kernels.
+For row $i\in\{1,\ldots,M\}$ define
+\[
+ e_i=\|(Z_L)_i-(Y_H)_i\|_2^2,\qquad
+ y_i=\|(Y_H)_i\|_2^2.
+\]
+Assume known simultaneous upper bounds $u_i\geq e_i$, established without
+computing every receiving output for free. Let $S$ be the set of queried rows;
+each query computes both kernel outputs and caches both for later reuse.
+Define
+\[
+ U(S)=\sum_{i\in S}e_i+\sum_{i\notin S}u_i,\qquad
+ L(S)=\sum_{i\in S}y_i.
+\]
+\begin{proposition}
+For a relative Frobenius tolerance $\varepsilon>0$, if
+$L(S)>0$ and $U(S)\leq\varepsilon^2L(S)$, then
+\[
+ \frac{\|Z_L-Y_H\|_F}{\|Y_H\|_F}\leq\varepsilon.
+\]
+The implication remains valid under adaptive query selection and stopping when
+all $u_i\geq e_i$ hold simultaneously and the arithmetic implementing the test
+is conservative.
+\end{proposition}
+\begin{proof}
+The squared numerator is $\sum_i e_i\leq U(S)$ and the squared denominator is
+$\sum_i y_i\geq L(S)>0$. These inequalities hold for every set $S$, so choosing
+that set adaptively does not change the pathwise implication.
+\end{proof}
+Randomly obtained bounds would need their own simultaneous-event contract;
+the proposition does not supply one. Computing $U,L$ in ordinary floating point
+without outward control is also insufficient for a native certificate.
+
+\paragraph{Monotone information gain.}
+Let $U_0=\sum_i u_i$ and define the certification slack
+$H(S)=\varepsilon^2L(S)-U(S)$. The exact identity
+\begin{equation}
+ H(S)=-U_0+\sum_{i\in S}
+ \underbrace{\bigl(u_i-e_i+\varepsilon^2y_i\bigr)}_{g_i\geq0}
+\end{equation}
+shows that every queried row contributes a nonnegative amount $g_i$ on the
+common valid-bound event. Thus the certificate's slack is monotone as rows are
+queried. The true $g_i$ is revealed only by the paid query; it is not an available
+free query-ranking oracle. A bound that is too loose can require querying nearly
+all rows, which destroys the resource opportunity despite correctness.
+
+\paragraph{Obtaining a row bound is part of the algorithm.}
+Put $D=Q-X$. For a certified $\sigma\geq\|W\|_2$ and kernel-error radii
+$\rho_{L,i}\geq\|(Z_L)_i-Q_iW^T\|_2$,
+$\rho_{H,i}\geq\|(Y_H)_i-X_iW^T\|_2$, a sufficient bound is
+\[
+ u_i=\bigl(\sigma\|D_i\|_2+\rho_{L,i}+\rho_{H,i}\bigr)^2.
+\]
+This follows from the operator-norm inequality and the triangle inequality.
+Classical floating-point bounds require an explicit operation/arithmetic
+contract~\cite{higham}; highest nominal precision is not automatically exact.
+A numerical spectral estimate is an oracle control until its upper-bound
+status is established. Cheap weight-only metadata, source statistics, their
+storage and their acquisition cost remain required research questions.
+
+\paragraph{Reuse changes the issue accounting.}\label{basis1}
+Assume each row has the same high/low issue ratio $\lambda$ and $k=|S|$ distinct
+rows have been queried. If the certificate accepts all low outputs, retain the
+queried low rows and compute only unqueried low rows. If it rejects, retain the
+queried high rows and compute only unqueried high rows. Normalized main-product
+issue counts, before programming/gather/control costs, are
+\[
+ C_{\mathrm{accept}}=\lambda+\frac{k}{M},\qquad
+ C_{\mathrm{reject}}=1+\lambda\frac{k}{M}.
+\]
+The query counterpart is paid in both cases. Without additional benefits,
+$k/M<1-\lambda$ is necessary for acceptance to beat the high issue baseline.
+Repeated statistical draws can reuse deterministic cached outputs, but distinct
+row count and draw count then differ. Additional weight passes may erase this
+window. Row-local outputs must also be invariant to query batching under the
+specified kernel; an automatically selected software kernel does not establish
+that invariant.
+
+\paragraph{Relation to the older selective-reference prototype.}
+The selective-reference prototype first computes the complete fast candidate,
+uses a BF16 rounding-cell guard, and repairs unresolved scalar outputs to match
+an explicit finite reference. The proposed query direction instead asks whether
+partial paired computations can certify a global approximation tolerance before
+completing either tensor. These contracts and costs differ; that difference
+alone does not establish novelty or practical improvement. The old negative
+results and relevant literature must remain part of the comparison.
+
+\paragraph{A cardinality oracle, not a cheap selector.}
+For a fixed tolerance and valid caps, let $g_i=u_i-e_i+\varepsilon^2y_i$.
+For every integer $k$, the sum of the $k$ largest $g_i$ is at least the gain
+sum of any other size-$k$ query set. Use descending true gain, and among equal gains prefer rows with positive
+reference energy. This order minimizes the number of equal-cost queries needed
+by this particular certificate. The tie rule matters for the positive-denominator
+condition: with zero selected reference energy the slack can equal zero without
+constituting a certificate. This follows by exchanging any selected
+smaller gain with an unselected larger gain. Actual gains are revealed only by
+queries; the oracle is a diagnostic separating bound conservatism from poor
+selection. It is not a proposed free runtime ranking. For example, take two rows with
+$e=(0,0)$, $u=(\varepsilon^2,0)$ and $y=(0,1)$. Their gains are equal. Querying
+the first row has zero denominator and cannot accept; querying the second row
+accepts with the same one-query budget. The implemented diagnostic therefore
+uses the positive-reference tie rule, with an explicit regression witness.
+
+\paragraph{The query partition is a hardware decision.}
+The same energy decomposition applies to any disjoint partition of the output
+entries, not only rows. For block $j$, let $e_j$, $y_j$ and $u_j$ be the squared
+error energy, reference energy and simultaneous upper error bound for that
+block. Their additivity yields the same $U,L,H$ identities. Nonuniform block
+costs require a different selection problem; sorting raw gains is then not a
+general cost-optimal rule.
+
+Consider the explicit specialization $N=128P$, with a weight-stationary array,
+one K-tile PE context, and a complete BF16 weight view of size
+$B_W=2KN$ bytes. Suppose $h$ whole N128 output blocks are queried in both modes,
+and set $f=h/P$. For a fixed paired batch followed by completion, issue-only
+prices are $\lambda+f$ on acceptance and $1+\lambda f$ on rejection. These
+expressions pay both versions of queried blocks and reuse the served one.
+
+Under the declared three-phase row-query schedule, both query passes visit
+all weights before completion revisits them: extra programming relative to
+one reference pass is $2B_W$ for a homogeneous completion and up to $3B_W$
+for two completion formats. Under a column-query schedule, the queried weights
+and the remaining weights are disjoint. The analogous extra payload is $fB_W$
+for homogeneous completion and up to $B_W$ for mixed remaining formats. A
+verified full-call group allocation divides these payloads by the number of
+groups. Unknown groups give scenarios, not measured population frequencies.
+
+These are counts for specified loop/format specializations, not universal
+optimal lower bounds. PE retention, last-tile partial reuse, a different
+dataflow, format compatibility or reordered accumulation can change them and
+need their own arithmetic/buffer contract. RHS bandwidth has not been supplied.
+A smaller byte count does not fix a loose error bound or establish an energy
+saving. A global operator bound cannot be divided uniformly across output
+blocks without an additional argument.
+
+\paragraph{Executed boundary for this direction.}
+The retained FP64 row-query screen used eight groups and32 fixed candidates.
+For its RNE5\% controls, even a numerical spectral bound with free best-gain
+query ordering did not certify within the issue-profitable query count.
+Exact-output-error oracles retained opportunities. This is a finite diagnostic
+limitation of the cap/query contract, not a theorem about every network,
+statistical guarantee or matrix partition. It motivates changing the information
+or contract rather than merely changing the row order.
+
+\paragraph{Certify the uncomputed operator.}
+For an output-column partition, let $S$ contain queried output indices and
+$U$ the uncomputed indices. Write $W_U$ for the rows of $W$ indexed by $U$,
+and assume an upper bound $\Gamma_U\geq\|W_U\|_2^2$. In the ideal product
+model with $D=Q-X$, a sufficient bound on the same full error is
+\[
+ C_S=\|(DW^T)_S\|_F^2+\Gamma_U\|D\|_F^2.
+\]
+Together with $L_S=\|(XW^T)_S\|_F^2$, the condition
+$L_S>0$ and $C_S\leq\varepsilon^2L_S$ is sufficient. The operator changes
+because queried output coordinates no longer need a worst-case cap. Dividing
+a global cap uniformly among output blocks is not justified by this formula.
+
+Every previous prefix bound $C_T$ still bounds the same potential full error.
+Thus $\min_{T\preceq S}C_T$ is valid and nonincreasing even if a particular
+$C_S$ increases. This deterministic common-validity argument introduces no new
+randomized confidence guarantee. Native served kernels need additional
+remaining error radii; for example replace the remaining squared radius by
+$(\sqrt{\Gamma_U}\|D\|_F+\rho_{L,U}+\rho_{H,U})^2$ under specified kernel
+contracts, and conservatively measure the queried error and norm.
+
+With $G=WW^T$, the classical Gershgorin bound
+\[
+ \Gamma_U=\max_{i\in U}\sum_{j\in U}|G_{ij}|
+\]
+(with value zero for empty $U$) supplies weight-only metadata. It cannot
+increase as $U$ shrinks. For a fixed panel order its prefix profile has only
+$P+1$ scalar entries. Computing $G$, encoding its bounds, storing the profile,
+and weight changes have costs; no dense Gram product is proposed for every
+live activation. A dynamic right operand has a different applicability boundary.
+This is a research mechanism to test, not an asserted new bound or a validated
+energy saving.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Restriction of a fixed gate} (p.~\pageref{basis0}) and
+\emph{Reuse changes the issue accounting} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-24-selective-reference.md}{selective reference}.
+
+\begin{thebibliography}{2}
+\bibitem{higham} N.~J. Higham. \emph{Accuracy and Stability of Numerical
+Algorithms}. Second edition. SIAM,2002. \url{https://doi.org/10.1137/1.9780898718027}.
+\bibitem{slalom} F.~Tram\`er and D.~Boneh. Slalom: Fast, Verifiable and Private
+Execution of Neural Networks in Trusted Hardware. ICLR,2019.
+\url{https://arxiv.org/abs/1806.03287}.
+\end{thebibliography}
+\end{document}

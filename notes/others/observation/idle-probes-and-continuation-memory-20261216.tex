@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,hyperref}
+\title{What an idle observation interval guarantees about later service}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{A guarded probe and a common baseline}\label{basis0}
+
+Consider a serial producer that may speculatively form one
+panel, inspect its width and either commit or discard it.
+The waiting policy issues the oldest ready write whose
+worst-width commit preserves FIFO completion. At time \(t\)
+assume no ready write satisfies that check. Before the
+next known arrival or receiver release at \(\theta>t\),
+the waiting policy issues nothing. Assume no other facts
+change before \(\theta\).
+
+A speculative attempt has a known maximum duration
+\(d\), including produce, inspect, and commit or discard.
+If it finishes by \(\theta\) and fails, baseline execution
+can resume at \(\theta\) with the same retained bytes and
+pending work. This holds when the probe leaves no
+persistent allocation, power or arbitration state, and
+its scratch does not delay a receiver. It is an exact
+rejoining condition for failure in the declared service
+model.
+
+On success the producer completes a panel before the
+waiting policy would have issued it. But the new stored
+bytes may reduce the completion credit for another
+row even though the baseline producer remains idle.
+The example below makes this effect explicit.
+
+\section*{Counterexample on three FIFO rows}\label{basis1}
+
+Let memory capacity be eight bytes. Each of three FIFO
+rows \(A,B,C\) needs one panel before it can consume and
+then release. There are no initially occupied bytes.
+Maximum widths are \(5,3,4\), actual widths are \(5,3,2\),
+and next-panel release times are \(2,1,0\), respectively.
+Each write and each vector consumption takes one time
+unit on its own serial resource. A speculative write
+includes its inspection cost in this one-unit ideal
+fixture. Its scratch and payload together fit in the
+buffer at time zero.
+
+At time zero a blind write of \(C\) is unsafe because its
+four-byte bound and \(A\)'s five-byte completion need
+conflict. A two-byte commit of \(C\) is safe: the cuts
+for \(A,B,C\) require seven, five and two bytes. It finishes
+exactly at the next arrival, time one. The new resident
+two bytes mean \(B\)'s three-byte commit would require ten
+bytes at \(A\)'s cut, so \(B\) must wait. The producer
+writes \(A\) at time two and the vector stage consumes it
+at time three, releasing it at time four. \(B\) then
+finishes production at time five. \(B\) and \(C\) complete
+vector service at times six and seven.
+
+Without the probe, the producer writes \(B\) at time
+one under the original eight-byte completion bound.
+It writes \(A\) at time two and \(C\) at time four after
+\(A\) releases. The three vector completions are at
+times four, five and six. Both executions are capacity
+safe. Only the probe completion changes when \(B\) can
+be admitted. A local idle-time check therefore cannot
+certify end-to-end non-regression for a successful probe.
+
+\section*{Sufficient continuation certificate}
+
+One can preserve a previously feasible baseline schedule
+by reserving all its future actions and committing the
+candidate panel \(j\) in an originally unused interval.
+The early copy is retained in addition to the baseline
+bytes until the baseline production time of \(j\).
+Thereafter the resident bytes agree, with that production
+suppressed. If row consumer times are kept at their
+baseline values, the two states remain comparable even
+when a consumer could have run earlier. A sufficient
+capacity test is that every baseline occupancy peak
+before the baseline write of \(j\) has at least \(w_j\)
+extra bytes of room during the retained interval.
+During probing and copying, add the scratch and any
+overlap with the copied panel at the appropriate peaks.
+Under these conditions, shared resource service and all
+consumer timings from the baseline can be preserved.
+
+To preserve the baseline's worst-case FIFO admissions as well,
+let \(i\) be the row containing this panel. At each baseline
+admission before the panel's original commitment, evaluate
+\(L_k^{+}(t)\), the byte demand of cut \(k\) just after
+the baseline's proposed worst-width write. An individual
+early commit of \(w\) bytes raises the projected demand at
+\(k<i\) by \(w\). At \(k=i\) removing the original width
+bound offsets \(w\), and cuts after \(i\) have no change.
+Consequently the fixed reference continuation remains safe at
+all those decisions if
+\[
+  w\le\min_{t,k<i}\bigl(C-L_k^{+}(t)\bigr).
+\]
+Here \(C\) is the buffer capacity, and times \(t\) range over
+the baseline admissions during the extra residency interval.
+Use the same comparison at any intervening admission state
+that adds buffer commitments. This bound is a certificate
+against a specified continuation. A controller checking only
+its current FIFO cuts cannot infer the displayed minimum.
+
+The certificate is conditional on access to a feasible
+continuation with enough headroom. It separates the
+value of observing a size from the information required
+to exploit the result without a service regression.
+For causal use, one can seek a lower bound on
+continuation headroom instead of knowing future sizes.
+The underlying mechanism applies to both packed
+implicit im2col and Winograd if they introduce
+competing panel lifetimes. It depends on the specified
+buffer cut, ownership and service contract.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A guarded probe and a common baseline} (p.~\pageref{basis0}) and
+\emph{Counterexample on three FIFO rows} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-receiver-size-threshold/README.md}{2026-12-16 receiver size threshold} (run 49739446393).
+\end{itemize}
+
+\begin{thebibliography}{1}
+\bibitem{threshold} Early panel storage thresholds,
+hosted verification.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49739446393}.
+\end{thebibliography}
+\end{document}

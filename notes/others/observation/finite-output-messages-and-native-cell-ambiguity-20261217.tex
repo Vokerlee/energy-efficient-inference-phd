@@ -1,0 +1,120 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Native quantizer cells and the finite decision interface}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{Separate the values used in the computation from the control word}\label{basis0}
+The receiving operation may retain a complete wide output panel
+while its precision controller reads a much smaller summary.
+Two inputs can have different wide output values and the same
+encoded control word. To claim ambiguity for such an interface,
+specify both the state exposed to the decision and the arithmetic
+used for each possible continuation. In the example the controller
+receives the decoded narrow operand \(q\), protected norm summary,
+source residual energy summary and a vector of rounded spectral
+projections. The data path retains the full wide panel for
+the completed output. Compare the deployed narrow continuation
+at the same checked receiver tolerance.
+
+Let \(r\) be the number of source projections, \(b\) a
+metadata resolution parameter, and let \(E=\|q-x\|^2\).
+A positive statistic \(v\) is encoded by
+\[
+  \operatorname{tag}_b(v)
+  = \left(e_v,\ \left\lfloor 2^{b-e_v}v\right\rfloor\right),
+  \qquad 2^{e_v-1}\le v<2^{e_v}.
+\]
+The two positive statistics are \(E\) and the squared
+protected norm \(A^2\), including the RMS normalization
+augmentation. Projected residual coordinates \(z_j\) use the
+common dyadic step \(\Delta=2^{\lceil e_E/2\rceil-b}\).
+Store the integer \(\lfloor z_j/\Delta\rfloor\) and reconstruct
+the midpoint of that interval when applying the correction.
+Fixing the exponent and adding bits gives nested partitions
+of each statistic. The output correction itself changes when
+its decoder changes. No monotonicity of the resulting error
+labels follows solely from nesting of the observations.
+
+A pair of legal native BF16 inputs that agree on all exposed
+fields but have opposite tolerance decisions disproves
+unconditional acceptance of their shared message by this
+controller. This is an existence result for the specified
+precision, mode, graph cut and finite observer. It need not
+generalize to an observer that reads wide output lanes or stores
+finer probes. In a discrete domain even a single exact linear
+measurement with suitably selected coefficients can be
+injective, so a real-valued rank obstruction cannot by itself
+establish a native ambiguity claim. It is the defined finite
+representation that makes a collision physically meaningful.
+
+\section{A conservative score from the same metadata}\label{basis1}
+Let the fixed receiving map have singular values
+\(\sigma_1\ge\cdots\) and write \(\lambda_i=\sigma_i^2\).
+Using exact leading right singular vectors, let \(z\) be the
+measured component before coding and \(\widetilde z\) the
+decoded midpoint. The correction \(W B\widetilde z\) leaves
+orthogonal measured and unmeasured receiving components.
+In particular its squared error is bounded by
+\[
+ \lambda_{r+1}E
+ +\sum_{j=1}^r
+   \left(\lambda_j(z_j-\widetilde z_j)^2-\lambda_{r+1}z_j^2\right).
+\]
+Using the upper endpoint \(E^+\) of the energy tag, replace
+each quadratic by its maximum at the two endpoints of the
+recorded bin. This is valid because the leading singular
+values give \(\lambda_j-\lambda_{r+1}\ge0\). The sum of
+independent endpoint maxima is a conservative outer bound,
+since joint compatibility of those endpoints with the
+total energy is not used. Combine this energy with the
+lower endpoint of the protected norm tag using the exact
+protected-subspace chord law. This constructs a conservative
+algebraic score without using the true reference at runtime.
+Its numerical evaluation here uses ideal decoded coefficients
+and a binary64 diagnostic. Native rounding of the accumulation,
+orthogonality deviations of stored bases and the encoding
+of the positive bounds need separately directed error allowances.
+
+\section{Native reachability check}
+Start with a captured BF16 operand and an archived
+real-valued counterexample. Interpolate between them along a
+fixed fraction grid and round the raw values to native BF16
+using nearest-even on the original common dyadic lattice.
+At each lane with invalid narrow codes or extrema, restore
+the original value. For temporal Winograd restore all four
+raw frames at that lane if any transformed plane fails its
+cell. This maintains the linear coupling among transformed
+planes. Freeze the raw and transformed extrema and
+independently reapply both the BF16 representation check and
+narrow format re-encoding. A decoded numerical zero in the
+floating codebook also retains its original sign.
+Both modes use the same wide-panel ordering and compute the
+same temporal-contrast receiver.
+
+This construction does not generally preserve exact projections
+or the exact wide vector. Test those equalities separately
+and report the actual common metadata resolution. A witness
+in the declared finite interface needs only its fixed
+quantizer fields and the identical encoded messages, together
+with verified private data-plane arithmetic for both inputs.
+A physical comparison additionally needs actual accumulation
+rounding, bank timing, scale and projection observation costs,
+and any result interface between Winograd planes and the
+normalized spatial receiver.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Separate the values used in the computation from the control word} (p.~\pageref{basis0}) and
+\emph{A conservative score from the same metadata} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-protected-native-cell/README.md}{2026-12-17 protected native cell}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Consumer contracts and the paid acquisition of native continuation summaries}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and notation}\label{basis0}
+This note is analytical, not a new experiment or a practical speedup claim. It audits
+the cost and scope of the completed continuation-summary construction. Let
+$t=(t_1,\ldots,t_K)$ be one fixed ordered product tape, $s$ an incoming
+accumulator and $J(s,t)$ the specified finite rounded-addition recurrence.
+Every addition and its rounding mode are fixed, finite and monotone; NaNs,
+observable flags and exceptional control effects are excluded. The initial
+context must be a legitimate caller value. The same label does not make two
+policies' different products into a shared tape.
+
+Functional coding, recurrence scans and lifting by auxiliary information are
+established~\cite{coding,scan,lifting}. Merely exporting more fields is not a
+new scientific apparatus. We ask which fields the consumer actually requires,
+when they are known and how their acquisition is paid.
+
+\section{Four different observation contracts}
+For a known exact$s$, one ordinary ordered replay already supplies one answer.
+For a known interval$[s_-,s_+]$ whose only required observation is the exact
+output interval, monotonicity makes two endpoint replays sufficient. Neither
+requires a stored function for every intermediate context. An all-context
+information lower bound cannot be applied to these weaker tasks.
+
+A different task selects one exact$s$ only after the ordered tape is discarded.
+A retained summary must then support every permitted later choice. It need not
+serve all choices simultaneously. This is the contract of the earlier storage
+bound; further source access changes it.
+
+A fourth task asks only a threshold predicate $J(s,t)\ge\theta$. If$\theta$
+is known \emph{before} summary preparation, a monotone function needs only one
+cut in the ordered context set. If arbitrary$\theta$ is also selected later,
+the collection of all such predicates identifies the entire output function.
+One returned bit per query therefore does not imply a one-bit retained summary.
+A controller threshold depending on unavailable future state is not an early
+known constant just because the controller code is known.
+
+\section{A smaller exact representation inside one binade}
+Use the earlier normalized integer grid with strict bounds$a\le n\le b$.
+Each rounded fixed-grid addition is monotone in$n$, so every prefix map is
+monotone. The inverse image of$[a,b]$ under a prefix is an integer interval;
+the intersection over all prefixes and the initial constraint is therefore
+one interval$[L,U]$, possibly empty. Two parity intervals are sufficient but
+are not needed to describe admissibility independently.
+
+Every fixed-grid nearest-even addition also commutes with translation by2.
+Thus its composed output map$F$ has $F(n+2)=F(n)+2$. Monotonicity gives
+$F(0)\le F(1)\le F(2)=F(0)+2$. With integer$d=F(0)$ and
+$\eta=F(1)-1-F(0)$, we obtain$\eta\in\{-1,0,1\}$ and
+\[
+ F(n)=n+d+\eta(n\bmod2).
+\]
+For $\eta=1$ the first part is $2\lceil n/2\rceil+d$; for$\eta=-1$ it is
+$2\lfloor n/2\rfloor+d$; for$\eta=0$ it is a translation. Restricting this
+map to$[L,U]$ yields an exact continuation descriptor with three integer fields
+and one trit, or four ordinary integer fields. Empty domains are explicit.
+Here the auxiliary$F$ is the total hypothetical fixed-grid map; its$n=0$
+values define parameters, not admissible native floating-point contexts.
+Native equality is claimed only on the certified strict-binade interval.
+
+This characterization is an analytical consequence of order and periodicity, not a
+newly executed compressed implementation. It does not improve the completed
+prototype's measured performance or establish minimum descriptor bits. The
+current source still stores six fields; no public code or evidence is relabeled.
+
+\section{Known-threshold storage and a concrete separation}\label{basis1}
+Let the permitted context set have$H$ ordered elements. For a fixed early
+threshold$\theta$, the predicate is an upper set, encoded by one first-true
+index in$\{0,\ldots,H\}$. This gives an upper bound
+$\lceil\log_2(H+1)\rceil$ bits. Acquiring the cut may require expensive
+reference work; its small encoding does not make it a cheap observer.
+For an early known menu of$m$ increasing thresholds, the cuts are nondecreasing.
+There are at most$\binom{H+m}{m}$ cut sequences. Combinatorial encoding is an
+information upper bound; an implementation may instead store$m$ indices and
+pay for their lookup and preparation. An arbitrary late threshold is outside
+that fixed menu. This is standard monotone/function-directed representation.
+
+Recall the two-binade tape family, indexed by$z\in\{0,1\}^n$, with
+$U_0=2^p$, spacing$u>0$ and contexts$s_i=(U_0-8i)u$. Its earlier analytical identity,
+verified on the fixed complete small families, is
+\[
+ J(s_i,t(z))=u[U_0+4(n-i)+4\sum_{j=i+1}^n z_j].
+\]
+Set the early threshold$\theta=u(U_0+4n)$. Its predicate is
+$\sum_{j=i+1}^n z_j\ge i$. The true contexts are exactly indices$0\le i\le k$
+for some$k\in\{0,\ldots,\lfloor n/2\rfloor\}$. Every$k$ is realizable by a
+word with exactly$k$ trailing ones. Consequently the optimal retained logical
+state for this \emph{one fixed predicate family}, with no tape reread, is
+\[
+ \left\lceil\log_2(\lfloor n/2\rfloor+1)\right\rceil\ \text{bits}.
+\]
+Distinct$k$ values require different summaries and storing$k$ attains the bound.
+The earlier full-result contract instead requires$n$ bits. For$n=21$ this is
+4 versus21 logical bits; the alternative early BF16 data cut coalesces the
+previous native outputs and can make that particular observed distinction vanish.
+These are analytical consequences, not newly executed threshold/packing results.
+
+This family itself has a strong cheap control: its all-one receiver and promised
+six-term block patterns allow extraction of the order bits or$k$ by a source
+scan. It is not a dense-GEMM acquisition lower bound. If that structural promise
+must be verified, its verification reads are also charged. The example supports
+a contract distinction, not superiority over that specialized control.
+
+\section{A strong backward control for an early threshold}
+This is an analytical, unexecuted specialization of predicate pullback, not a new
+weakest-precondition calculus. On the integer base lattice let a leaf be
+$T(n)=d\operatorname{RN}_{\rm even}((n+t)/d)$, where $d\ge1$ is an integer
+grid step and $t$ is an exactly specified rational offset. Suppose the required
+output predicate is $T(n)\ge c$ for an integer cut $c$. Set
+$q=\lceil c/d\rceil$ and $b=(q-\tfrac12)d-t$. The first accepted input is
+\[
+ c_{\rm in}=\begin{cases}
+ \lceil b\rceil,&q\text{ even},\\
+ \lfloor b\rfloor+1,&q\text{ odd}.
+ \end{cases}
+\]
+The midpoint between output grid points $(q-1)d$ and $qd$ belongs to the
+upper point precisely when $q$ is even. This proves the formula, including
+negative cuts and exact ties. For a clipped leaf, $c\le l$ makes the predicate
+universally true, $c>u$ makes it false, and $l<c\le u$ uses the same inverse.
+Universal predicates propagate unchanged.
+
+For a complete known tape and an early terminal cut, applying this rule in
+reverse leaf order computes one initial cut using $O(K)$ leaf accesses and
+constant many arithmetic fields. Its widths and exact-rational operations
+are still paid. A late initial context then needs only one comparison.
+This gives a stronger constructive control than building an entire periodic
+table merely to answer one fixed predicate. It needs reverse access: a forward
+hardware stream must retain, reread or regenerate the leaves, or use another
+algorithm. Forming a dot-product leaf may require its two operands; neither
+reverse access nor products can be assumed free. This formula is not a native
+all-binade floating-point inverse implementation, and no such code was tested.
+It also does not preserve exceptions or validate discarded native domains.
+Multiple required observations, unknown downstream offsets and unavailable
+future thresholds change the task. These premises must be stated before
+comparing state or preparation costs.
+
+\section{Acquisition and interface ledgers}
+Let$P$ be the number of receiving outputs, $K$ their tape length and$q$ the
+number of genuinely required late queries. A summary method must charge product
+formation, leaf normalization, composition, retained state, query lookup and
+fallback on rejected contexts. Computing$PK$ products solely for a certificate
+is not free. A custom kernel may share existing product computation, but its
+additional instructions/registers and outputs must then be modeled explicitly.
+
+With$w$-bit integer fields, four exported fields per output use$4wP$ bits,
+compared with$wP$ for one ordinary$w$-bit result. Three fields plus a trit use
+$3wP+\lceil P\log_2 3\rceil$ logical bits before practical encoding. With
+$w=32,P=128$, either a four-field representation or a conservative two-bit
+flag layout requires four fixed512-byte transfers when serialized through the
+ordinary128-FP32 result-vector port. Fewer meaningful bits do not guarantee
+fewer fixed transactions. Integer field widths require their own range guards.
+Retaining descriptors in another local store changes this boundary and must
+charge that store and its ports. No such output mode exists in the declared
+current device; it would be a modification. In GPU simulator software these
+are software memory costs, not modeled-device cycles or energy.
+
+For shared tapes, a symbolic total includes
+\[
+ C_{\rm prep}+C_{\rm state}+qC_{\rm lookup}
+                  +q_{\rm reject}C_{\rm fallback},
+\]
+where all symbols are consistently priced costs. Compare with the strongest
+legal control under the same observations and input availability, including
+batched replay and shared product formation. An inequality in these unspecified
+prices is not a measured advantage. Do not select an arbitrary large$q$ solely
+to manufacture amortization.
+
+There is also a legitimate one-query use distinct from cache reuse: a suffix
+summary may be prepared \emph{before} its incoming prefix accumulator is ready.
+It can then reduce dependency depth. This requires an actual dependence/overlap
+schedule, a known grid or paid bank of grids, and fallback analysis. Existing
+scan/lifting and optimistic accumulation are strong controls. One must not
+exclude this possibility simply because$q=1$, or claim it without such a schedule.
+
+\section{A periodic arithmetic extension and its limits}
+This section is analytical and unexecuted. Let $P\ge1$ be an integer and let
+$\phi:\mathbb Z\to\mathbb Z$ be nondecreasing with
+$\phi(n+P)=\phi(n)+P$. Define $d_r=\phi(r)-r$ for $0\le r<P$.
+Then $\phi(n)=n+d_{n\bmod P}$. For a second such map $\psi$, with offsets
+$e_r$, the composition has offsets
+\[
+ d^{\psi\circ\phi}_r=d_r+e_{(r+d_r)\bmod P}.
+\]
+This follows by applying the two defining offset formulas in order, and costs
+$O(P)$ ordinary table operations for the direct representation, not one operation
+independent of $P$. The map's increments
+$a_r=\phi(r+1)-\phi(r)$, including $\phi(P)=\phi(0)+P$, are nonnegative
+integers summing to $P$. Conversely, any such increments and integer $\phi(0)$
+define one map. Therefore there are exactly $\binom{2P-1}{P-1}$ shapes up to
+an integer output translation. This is elementary weak-composition counting,
+not an optimal hardware codec or a new algebraic object. At $P=2$ there are
+three shapes, recovering the trit above. Direct offsets need $P$ integer fields;
+combinatorial shape encoding needs its own paid encoder and decoder.
+
+For integer limits $l\le u$, write
+$\operatorname{clip}(x,l,u)=\min(u,\max(l,x))$. If
+$F=\operatorname{clip}(\phi,l_F,u_F)$ and
+$G=\operatorname{clip}(\psi,l_G,u_G)$, then
+\[
+ G\circ F=\operatorname{clip}(\psi\circ\phi,l',u'),\qquad
+ l'=\operatorname{clip}(\psi(l_F),l_G,u_G),\quad
+ u'=\operatorname{clip}(\psi(u_F),l_G,u_G).
+\]
+Indeed a nondecreasing map commutes with clipping after mapping both endpoints;
+clipping a clipped value again maps those two endpoints through the outer clip.
+The periodic core and two caps are closed under composition. A native validity
+domain or observable exceptions must still be carried separately. At $P=1$
+this specializes to clipped translations, the established saturated-accumulation
+construction~\cite{saturated}; it is not our new saturation algorithm.
+
+A concrete sufficient premise for a common $P$ is a sequence of prescribed
+nearest-even rounding grids of integer steps $d_i\ge1$, all on one integer base
+lattice. Each leaf $n\mapsto d_i\operatorname{RN}_{\rm even}((n+t_i)/d_i)$
+commutes with translation by $2d_i$, including ties. Thus
+$P=2\operatorname{lcm}_i d_i$ works for every leaf and their composition.
+For dyadic steps it is $2\max_i d_i$. This is an upper bound, not a minimal
+period: unreachable ties or special terms can permit smaller representations.
+In general $P$ may be exponential in the bit length of the scale parameter.
+The direct table therefore need not be cheap or preferable to storing the tape.
+A state-dependent grid selector must itself respect translation equivariance;
+native floating-point binade selection generally does not. This extension does
+not remove the earlier two-binade lower bound or claim that arbitrary dynamic
+quantization has small summaries.
+
+Order-preserving skew-periodic integer maps are already studied in algebraic
+combinatorics~\cite{denton}. That source additionally imposes regressiveness;
+our maps need not. Since their periodic displacements are bounded, subtracting
+a sufficiently large multiple of $P$ makes them regressive, but does not make
+their full composition identical to the source's restricted presentation.
+We import no Catalan quotient, pattern-avoidance theorem or new monoid claim.
+The useful question is which arithmetic and observation contracts permit an
+affordable representation, not whether composition is associative.
+
+\section{Research decision}
+The current summaries establish useful semantic/state distinctions. No ordinary
+opaque GEMM boundary has yet supplied a demonstrated profitable acquisition path.
+Do not start a GPU/NN timing campaign on the basis of a guessed query count.
+The next meaningful question is whether an early consumer contract or a real
+prefix/suffix dependence permits a useful paid construction, compared with two
+endpoint replays, known-state methods and structured exact controls. Otherwise
+preserve these results as supporting theory and broaden the search. Generic
+lifting already supplies a unifying language; a new field tuple is not enough.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and notation} (p.~\pageref{basis0}) and
+\emph{Known-threshold storage and a concrete separation} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{coding} V. Doshi et al. Functional Compression Through Graph Coloring.
+IEEE Trans. Inf. Theory56(8),2010. Earlier focused primary review retained.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\bibitem{scan} G. Blelloch. Prefix Sums and Their Applications.1993.
+PrimarySections1.1--1.2/1.4.1 inspected; existing recurrence/scan apparatus.
+\url{https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf}.
+\bibitem{lifting} A. Farzan, V. Nicolet. Modular Synthesis of Divide-and-Conquer
+Parallelism for Nested Loops. PLDI2019, extended author version. Introduction,
+Section3 definitions, Section4.1/4.2 definitions and Section5.1/Proposition5.2
+inspected, plus Section6 complexity discussion, Lemma6.6 statement and
+Theorem6.7 statement/proof text. In particular its adversarial preceding-context
+argument already supplies a generic continuation-state lower-bound technique.
+Preceding encoding lemmas, complete synthesis/metatheory and experiments were
+not independently audited or reproduced.
+\url{https://www.cs.toronto.edu/~victorn/papers/pldi19-extended.pdf}.
+\bibitem{saturated} K. Papadantonakis, N. Kapre, S. Chan, A. DeHon.
+Pipelining Saturated Accumulation. IEEE Trans. Computers58(2),208--219,2009.
+Author manuscript introduction and SectionIII-A--C closure/composition inspected;
+later width bounds, circuit proofs and FPGA results not independently audited.
+\url{https://doi.org/10.1109/TC.2008.110}.
+\bibitem{denton} T. Denton. Affine Permutations and an Affine Catalan Monoid.
+Fields Institute Communications71,339--354,2014.
+\url{https://doi.org/10.1007/978-1-4939-0938-4_15}.
+Author manuscript, titled Affine Permutations and an Affine Coxeter Monoid,
+Section1.4 introduction and Section1.4.1/Definition2 inspected. Other algebraic
+results and equivalence of complete manuscript/published text not audited.
+\url{https://www.mat.univie.ac.at/~slc/s/s69denton.tex/semigroupConference.pdf}.
+\end{thebibliography}
+\end{document}

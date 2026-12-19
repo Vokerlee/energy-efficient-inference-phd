@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Observed-result guarantees at a receiving checkpoint}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\section{Joint relative error over a reference box}\label{basis0}
+Let \(y\in\mathbb R^n\) be the finite output after a declared
+receiving operation. Let \(r\in\mathbb R^n\) be its unobserved
+reference. An operand observer supplies a signed enclosure for
+\(y-r\) before the array. After \(y\) becomes available, each
+error interval \([e_i^-,e_i^+]\) is equivalent to the reference
+interval \([y_i-e_i^+,y_i-e_i^-]\).
+A pointwise monotone operation such as ReLU maps a reference
+interval to the interval between its transformed endpoints.
+For a difference of two independently bounded transformed
+coordinates, subtract the upper endpoint of the left operand
+from the lower endpoint of the right operand, and subtract the
+lower left endpoint from the upper right endpoint for the upper
+bound. Reference correlations can make the resulting product
+box conservative even when each individual interval is sharp.
+
+Write \(k\geq1\) for the reciprocal relative tolerance and
+\[
+ q_k(y,r)=k^2(y-r)^2-r^2 .
+\]
+The output is eligible whenever
+\(\sum_i q_k(y_i,r_i)\leq0\). Over the product box of possible
+references \([a_i,b_i]\), the largest possible left side is
+\[
+ D_k(y)=\sum_i \max\{q_k(y_i,a_i),q_k(y_i,b_i)\}.
+\]
+In each \(r_i\) the quadratic is convex since its coefficient
+is \(k^2-1\). Its maximum over a closed interval is at one
+endpoint. Different coordinates can attain their worst
+endpoints independently in the assumed product box. Thus this
+is the exact maximum for that abstraction, including zero
+reference vectors, and a sound bound when the true feasible
+references form a subset of the product box.
+
+Maximizing the error numerator and minimizing the reference
+energy separately gives a valid but potentially larger debt.
+For instance with \(y=5\), \(r\in[4,7]\), \(k=3\), the joint
+debt is \(\max(9-16,36-49)=-7\). The independent-extrema
+bound is \(36-16=20\). This difference is only useful for
+admission if the operand intervals are sharp enough to cross
+the threshold.
+
+\paragraph{One product per coordinate.}
+The difference between evaluating the two endpoints is
+\[
+ q_k(y,b)-q_k(y,a)
+  =(b-a)\bigl((k^2-1)(a+b)-2k^2y\bigr).
+\]
+Since \(b-a\) is nonnegative, the sign of the second factor
+selects a maximizer without two square evaluations.
+At the selected endpoint \(r_*\), the risk is
+\((k(y-r_*)-r_*)(k(y-r_*)+r_*)\).
+For a power-of-two tolerance reciprocal the constant
+multiplications can be shifts and adds. This statement
+does not specify the accumulator bit width; an implementation
+must align group exponents and round any discarded score bits
+toward larger debt before comparing with zero.
+
+\section{Excluding a speculative issue before seeing the output}\label{basis1}
+Let \(e=y-r\) be known to lie in \([l,u]\) independent of any
+post-output information. Its eventual observed-box score is
+\[
+  g(y)=\max_{e\in\{l,u\}}\bigl(k^2e^2-(y-e)^2\bigr)
+      =-y^2+\max_{e\in\{l,u\}}\bigl(2ye+(k^2-1)e^2\bigr).
+\]
+If an input observer also obtains a prospective output interval
+\([p,q]\), the minimum of \(g\) on this interval is attained
+at \(p,q\), or at
+\(y_*=-\tfrac12(k^2-1)(l+u)\) if it lies in the interval.
+The maximum changes active affine term only at that crossing.
+On each resulting segment the score is concave and its minimum
+is at the segment endpoints. On an integer lattice, test both
+integer neighbors of the crossing that fall in the interval.
+The sum of these minima lower bounds the score independently
+of observed values. When the bound exceeds already available
+credit, this particular certificate cannot pass. It licenses
+bypassing the speculative attempt and going to the available
+wide path. It makes no claim that the finite output would
+violate the true error tolerance. If the certificate will use
+extra narrowing only available after the array, one must bound
+that altered certificate or withhold the early exclusion.
+
+The tested prospective output interval uses signed support of
+the quantized source groups against the prepared weight groups,
+plus an allowance for accumulation rounding. The signed error
+interval also includes source and weight encoding errors. The
+group length used for statistics may be smaller than the
+matrix quantization group; splitting the observer preserves
+the same execution, tightens the interval, and requires more
+descriptor updates.
+
+\section{Physical recourse and subgroup retry}
+Let \(D\) denote cumulative signed checkpoint debt of already
+released groups. Before releasing a new group with observed
+upper debt \(d\), require \(D+d\leq0\) and reserve buffer
+residency and time for any allowed fallback. If candidate debt
+fails and recoverable raw data were retained, one policy is to
+retry the entire group. A selective policy instead replaces
+one block with the highest current upper debt and re-evaluates
+the group. This ordering uses only scores of executed blocks
+and declared costs, never a future wide score. The replacement
+might not improve the certificate; the algorithm releases
+only after the updated sum passes. A final rejection is an
+abstention and has a cost. A scalar debt is sufficient only
+when receiving losses add across blocks, so a contrast
+spanning a checkpoint requires keeping its jointly relevant
+outputs or a compatible bound at the boundary.
+
+Compact error messages can enclose an exact signed error
+interval by flooring its lower endpoint and ceiling its upper
+endpoint on a power-of-two grid. A shared exponent can save
+storage with a larger prospective debt. The proof is invariant
+under these outward enclosures. A common fixed weight bank for
+all paths is needed if the intended claim isolates dynamic
+activation rounding. A mixed weight-and-activation trial must
+account independently for the weight preparation error.
+
+\section{Information needed to tighten the bound}
+Let \(A\) map a raw operand error \(u\) to a receiving error on
+a fixed linear branch (or to its linearized response). Suppose a
+runtime observer supplies \(p\) exact independent linear summaries
+\(Pu\), and the admissible unresolved error in \(\ker P\) is a
+ball of radius \(R\). On the zero-summary slice the worst possible
+receiving norm is
+\[
+  R\|A|_{\ker P}\|_2.
+\]
+Among all rank-\(p\) linear summaries, a subspace of top right
+singular directions attains \(R\sigma_{p+1}(A)\). The min--max
+characterization gives the same value as a lower bound for any
+other \(p\) summaries on that slice. Thus for an independently
+certified receiving-energy floor \(L\), the spherical-abstraction
+gate cannot uniformly certify \(k^2 R^2 \sigma_{p+1}(A)^2>L\).
+Rectangular rounding cells, nonlinear activation stability,
+or known correlations can restrict the uncertainty further;
+the lower bound concerns this conditional spherical model.
+This gives a way to ask for a minimum observer dimension and
+to price direction acquisition before designing a controller.
+The operator \(A\) depends on where rounding occurs. For
+mathematically equivalent im2col and Winograd routes, an error
+introduced in transformed coordinates passes through a different
+receiving operator than the error introduced on raw inputs.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Joint relative error over a reference box} (p.~\pageref{basis0}) and
+\emph{Excluding a speculative issue before seeing the output} (p.~\pageref{basis1}).
+
+\end{document}

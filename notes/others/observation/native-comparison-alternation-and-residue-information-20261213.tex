@@ -1,0 +1,348 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Native comparison alternation and residue information at a matrix cut}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Question and established apparatus}\label{basis0}
+The preceding native-coupling note shows that a common pre-rounding correction
+need not remain common. Here the observation is an actual controller's issued
+work, not equality of corrections. All derivations below are analytical, not executed
+experiments, a neural prevalence result or a measured speed/energy benefit.
+
+Unstable floating-point tests\cite{unstable}, bit-structured accumulation
+abstractions\cite{fpan} and exact finite-word reasoning already exist.
+Earlier notes also give periodic continuation maps and exponential
+interval counts from negative-feedback bit extraction. This piece is a
+DIFFERENT attaining construction: one common scalar, monotone native matrix
+outputs and a quadratic observation, without a growing negative-feedback loop.
+Neither periodicity nor retaining congruence information is claimed new.
+
+\section{Precisely declared arithmetic and policies}
+Let $p\ge12$ be binary significand precision, let $\operatorname{RN}_p$ be
+nearest-even rounding, and assume enough exponent range that every stated
+nonzero is normal and every operation finite. Set
+\[
+ \Delta=2^{1-p},\quad \epsilon=\Delta/2=2^{-p},\quad
+ J=2^{\lfloor(p-4)/2\rfloor},\quad
+ \theta_j=(j+1/2)\Delta,\quad 0\le j<J.
+\]
+All source values are representable at precision $p$. Define already formed
+partial-output vectors
+\[
+ s_A=(1,1+\Delta),\qquad s_B=(1+\Delta,1+2\Delta),\qquad z=(0,2).
+\]
+For $q\in\{A,B\}$ and common scalar $\theta$, merge componentwise by
+\[
+ y_{q,k}(\theta)=\operatorname{RN}_p(s_{q,k}+\theta),\quad k\in\{1,2\}.
+\]
+Each coordinate is nondecreasing in $\theta$, and $y_A\le y_B$
+coordinatewise. Compute the proxy by the following actual arithmetic graph:
+\[
+ d_{q,k}=\operatorname{RN}_p(y_{q,k}-z_k),\quad
+ v_{q,k}=\operatorname{RN}_p(d_{q,k}d_{q,k}),\quad
+ L_q=\operatorname{RN}_p(v_{q,1}+v_{q,2}).
+\]
+There is no reassociation or contracted multiply-add in this specified graph.
+With representable threshold $\tau=2-2\Delta$, let
+\[
+ u_q=\mathbf1\{L_q>\tau\},\qquad C_q=1+u_q,\qquad D=C_A-C_B.
+\]
+$u_q=0$ selects a one-issue continuation and $u_q=1$ a two-issue continuation.
+These are declared issued-work units, not joules or elapsed cycles. The proxy
+is not asserted to be a valid accuracy estimator for a trained network.
+
+\section{Exact alternating native costs}
+\begin{proposition}
+On the stated sources,
+\[
+ (L_A,L_B)=\begin{cases}(2-4\Delta,2),&j\text{ even},\\
+ (2,2-4\Delta),&j\text{ odd},\end{cases}\qquad
+ D(\theta_j)=\begin{cases}-1,&j\text{ even},\\+1,&j\text{ odd}.\end{cases}
+\]
+Thus a representation by connected source intervals on which the strict winner
+is fixed needs at least $J=\Theta(2^{p/2})$ cells for this family.
+\end{proposition}
+\begin{proof}
+Nearest-even rounding at the common half-grid point gives
+\[
+ \begin{array}{c|cc}
+ &y_A&y_B\\\hline
+ j\text{ even}&(1+j\Delta,1+(j+2)\Delta)&
+ (1+(j+2)\Delta,1+(j+2)\Delta)\\
+ j\text{ odd}&(1+(j+1)\Delta,1+(j+1)\Delta)&
+ (1+(j+1)\Delta,1+(j+3)\Delta).
+ \end{array}
+\]
+Subtraction from $z$ is exact. Each squared coordinate is of the form
+$(1\pm k\Delta)^2=1\pm2k\Delta+k^2\Delta^2$ with $0\le k\le J+2$.
+Since $J\ge16$, $J^2\Delta\le1/8$ and
+\[
+ (J+2)^2\Delta\le(9/8)^2/8=81/512<1/4,
+\]
+the quadratic remainder is strictly less than $\Delta/4$. Also
+$(J+2)\Delta<1/2$. The base $1+2k\Delta$ lies in the binade of spacing
+$\Delta$, while $1-2k\Delta$ lies above $1/2$ with spacing $\Delta/2$.
+Thus its square rounds exactly to $1\pm2k\Delta$ in both cases; $k=0$
+is exact as well. Adding the two rounded squares yields the displayed
+representable losses. Comparing to $\tau$ yields the costs.
+
+Two consecutive ordered sources have opposite strict winners, so no connected
+constant-winner interval contains both. This gives the restricted interval
+count. It is not a lower bound for arbitrary programs or encodings: on this
+source domain, parity of $j$ already evaluates $D$ in constant logical work.
+\end{proof}
+
+\paragraph{The real model has a different property.}
+If the merge and loss were exact real operations on $s_A,s_B,z$, the loss
+contrast would be
+\[
+ \|s_A+\theta\mathbf1-z\|_2^2-
+ \|s_B+\theta\mathbf1-z\|_2^2=-4\Delta(\Delta+\theta)<0.
+\]
+Both real individual losses exceed $\tau$ for $\theta>0$, so both real
+costs are two. Neither a real-loss preference nor coordinate monotonicity
+supplies the native precision-controller cost ordering. This does not
+contradict the previous monotone-controller theorem: its actual guard
+predicates must be monotone, which fails here after the quadratic observation.
+The constant-depth example supplies an obstruction based on format precision,
+not on a growing number of feedback steps.
+
+\section{A restricted constructive compiler, beyond the single witness}
+Keep the same precision, target $(0,2)$ and native arithmetic graph, but
+allow each policy $q$ to have any fixed partials
+$s_q=(1+a_q\Delta,1+b_q\Delta)$ with integer offsets $a_q,b_q$.
+Let the source be $\theta=n\epsilon$, with integer $n\ge0$, and put
+$r=\lfloor n/2\rfloor$, $\eta=n\bmod2$, $\pi(t)=t\bmod2$.
+Suppose an integer $T\ge1$ bounds every merged offset by requiring
+\[
+ 0\le a_q+r,\ b_q+r,\qquad
+ \max(a_q+r,b_q+r)+1\le T,\qquad
+ T\Delta<1/2,\quad T^2\Delta<1/4.
+\]
+All partial words and the source are actual native values; their acquisition
+and shared-state premise are not supplied by these inequalities. In the
+same fixed binade, nearest-even gives offsets
+\[
+ t_{q,1}=a_q+r+\eta\pi(a_q+r),\qquad
+ t_{q,2}=b_q+r+\eta\pi(b_q+r).
+\]
+The preceding square argument and exact final sum now yield the CLOSED FORM
+\[
+ L_q(n)=2+2\Delta\left[a_q-b_q+
+ \eta\{\pi(a_q+r)-\pi(b_q+r)\}\right]. \tag{*}
+\]
+The terms $r$ cancel between the two rounded squared coordinates, not by
+assuming that the matrix's native error is linear. The final sum is exact:
+it is a small integer multiple of $2\Delta$ aroundtwo, a representable word.
+This derives a transfer rule through the specified nonlinear observation,
+including its rounding, under the displayed domain conditions.
+
+If $a_q,b_q$ have the same parity, $L_q$ is constant over this domain.
+Otherwise it depends only on $n\bmod4$. Any known threshold and immediate
+finite-mode cost function of $L_q$ can therefore be compiled by evaluating
+four residue cases per policy. For two policies the cost-comparison table
+has at mostfour source classes, possibly fewer after equal outcomes merge.
+This is a constant-size LOGICAL construction within this template, not an
+unbounded solver or a claim that arbitrary quadratic controllers have four
+states. Source-domain validation, comparisons/table access and any extraction
+of $n\bmod4$ from the reference still have costs.
+
+Equation(*) is a specialised analytical rule to compare against existing periodic
+and bit-abstract reasoning, with no established priority. It gives a positive
+construction as well as an interval-representation obstruction. It does not
+carry the residue through arbitrary later DAG operations, changing exponents,
+unknown policy-specific partials or input feedback. The original witness is
+$a_A=0,b_A=1,a_B=1,b_B=2$.
+
+\section{A BF16-input, FP32-output instance with legal matrix blocks}\label{basis1}
+Take $p=24$, retain $j=0,\ldots,127$, and let $K$ process two consecutive
+blocks of128 products, $N=128$. The first block uses fixed BF16 weights in
+its first two columns
+\[
+ W_{1,:}=(1,1),\quad W_{2,:}=(0,\Delta),\quad
+ W_{3,:}=(\Delta,\Delta),
+\]
+with all other entries zero. Policy rows are
+$x_A=(1,1,0,0,\ldots)$ and $x_B=(1,1,1,0,\ldots)$.
+Every partial sum in this block is exact binary32, so its outputs are $s_A,s_B$.
+The second block has one nonzero source entry $\theta_j$ and corresponding
+weights $(1,1)$, yielding $(\theta_j,\theta_j)$ exactly. Merge the two block
+outputs by the specified binary32 addition. Other126 output coordinates
+and their target coordinates are zero.
+
+All matrix operands here are BF16: $\theta_j=(2j+1)2^{-24}$ has odd integer
+numerator at most255, requiring at most8 significant bits. There are128
+alternating legal source values, not an extrapolation of BF16 to the full
+$J=1024$ binary32 source family. The construction imposes no128-row rule.
+It is an analytical-specified legal contraction, not evidence that a trained matrix
+has this structure or that arbitrary reduction trees give these results.
+
+For the later continuation alone, fix reduction length256 and output width128.
+Under the stated architecture BF16 takes two K128 issues and FP8 one K256
+issue per row/panel. This instantiates the cost labels $2$ and $1$ if conversion
+and scheduling contracts permit that action. Their conversion/preparation and
+quality differences are not free. This does not assert native INT support,
+FP8-by-BF16 multiplication, particular array latency or physical energy.
+
+\paragraph{Source precision limits this particular alternation.}
+For a source format with $b$ significand bits and sufficient normal exponent
+range, the odd coefficient $2j+1$ needs exactly its binary bit length; it
+has no removable power of two. Hence $\theta_j$ is a source value precisely
+when $2j+1<2^b$. On this declared tie family, the number of admitted
+alternating points is exactly
+\[
+ \min\{J,2^{b-1}\}.
+\]
+This is not a bound for arbitrary controllers or other source domains.
+In particular, fixed BF16 source precision does NOT inherit an unbounded
+exponential-in-$p$ interval count from the full precision-$p$ family.
+The producer cut's actual output format is part of the phenomenon, not a
+metadata detail that can be dropped when transferring the theorem.
+
+\paragraph{A complete BF16 binade, not only selected tie points.}
+For $p=24$, consider ALL128 positive BF16 words in
+$[2^{-17},2^{-16})$. They are exactly $\theta=n\epsilon$,
+$n=128,\ldots,255$. The preceding square bound still applies. At even $n$,
+all merges align with the binary32 grid and both rounded losses equal $\tau$.
+At odd $n$ use the proposition. Hence the exact cost difference on the
+whole binade is
+\[
+ D(n\epsilon)=\begin{cases}
+ 0,&n\equiv0\text{ or }2\pmod4,\\
+ -1,&n\equiv1\pmod4,\\
+ +1,&n\equiv3\pmod4.
+ \end{cases}
+\]
+There are64 ties in COST,32 strict preferences each way, and64 half-ULP
+merge inputs. These are exact finite counts, not measured activation
+frequencies. Uniform sampling of these WORDS would give probabilities
+$1/2,1/4,1/4$ for the three cost outcomes; no trained-network distribution
+or uniform-real sampling assumption is asserted.
+
+Every consecutive source word changes the three-valued cost label, so an
+exact connected constant-label interval representation on this full binade
+needs exactly128 cells. The low two bits of the BF16 fraction determine
+$n\bmod4$ and suffice for the same query. There are three nonempty outcome
+classes, requiring2 bits in a fixed-length logical label, versus7 fraction
+bits for the exact source word within its already-known binade. A physical
+register/export can be wider. These are standard functional-coding facts,
+not a new codec, universal minimum observer cost or new abstract domain.
+
+This also explains why ties cannot simply be dismissed as measure-zero:
+when source spacing is half the receiving grid spacing, half of these source
+WORDS hit a midpoint exactly. The source exponent and receiving magnitude
+are both part of this statement. Other exponent alignments and source-word
+probabilities require another count, and continuous off-tie fragility remains.
+
+\section{Four legitimate executions with an attained cost-order reversal}
+The common source can itself come from a BF16 matrix producer. Its five
+nonzero products, padded to128, are
+\[
+ (1,\epsilon,\epsilon,-1,\epsilon),\qquad\epsilon=2^{-24},
+\]
+with BF16 source entries equal to those products and weights one, replicated
+to128 output columns; take its first scalar output. Let $L$
+use left-associated binary32 accumulation: the first two $+\epsilon$ additions
+tie to one, so its result is $\epsilon$. Let $H$ cancel $1+(-1)$ first and
+sum the three small terms, giving $3\epsilon$ exactly. All products are exact.
+Any intermediate BF16 conversion of these two results is also exact.
+
+Run policies $A,B$ separately under each model, retaining each model's own
+producer value: $\theta^L=\theta_0=\epsilon$ and
+$\theta^H=\theta_1=3\epsilon$. The consumer/score arithmetic is the same in
+both models. Then
+\[
+ (C_A^L,C_B^L)=(1,2),\qquad(C_A^H,C_B^H)=(2,1).
+\]
+The cheap cost difference is $-1$ and the reference cost difference $+1$.
+There is no forced later input equality, reference reset or teacher forcing.
+To place both executions inside the full binade above, add the same exact
+BF16 constant $128\epsilon=2^{-17}$ to the producer before its exact BF16
+cast. The sources become $129\epsilon$ and $131\epsilon$, with the same
+opposite cost order by their residues. This scalar addition is exact and
+adds no matrix issue; no source-domain change between the models is hidden.
+
+There are three earlier BF16 matrix issues per policy under this declared
+embedding: one producer and two consumer blocks. Adding them gives total
+issued-matrix counts $(4,5)$ under $L$ and $(5,4)$ under $H$. Other scalar
+work, conversion, memory and scheduling are outside this chosen score, so it
+is not total execution cost. Equal past matrix work cancels.
+The producer difference is $2^{-23}$; each policy's two-output Euclidean
+correction has magnitude $2\Delta=2^{-22}$. This is an attained native
+comparison failure with declared action counts, not measured hardware energy,
+policy quality or a robust neural-population reversal.
+
+\section{Tie fragility, stronger controls and information acquisition}
+The alternating strict winners use exact half-ULP merges. They are NOT an
+open-set robustness result. Immediately to either side of such a tie, while
+remaining inside the same integer-grid neighborhood and the square bound
+above, both native losses equal $\tau$ and both policies choose the cheap
+continuation. Nearest-away ties likewise give both policies that same choice
+in this family. Actual finite source formats can land on ties; their network
+frequency is unknown. This limitation must accompany any reused example.
+
+For $\theta=(2j+1)\epsilon$, knowing $n=\theta/\epsilon$ is an odd integer,
+$n\bmod4=1$ means $A$ is cheaper and $n\bmod4=3$ means $B$ is cheaper.
+Thus the comparison needs only one residue bit GIVEN domain validity.
+Without the odd-lattice premise, a tie/domain flag is also needed; a universal
+one-bit descriptor is not proved. Existing periodic-word and bit-count domains
+are stronger comparators than a union of intervals\cite{fpan}.
+
+Extracting this bit from an ALREADY AVAILABLE reference $\theta$ is cheap.
+Obtaining it from an unknown reference producer is the unsolved paid acquisition
+problem. The cheap source in the four-run example has the opposite bit; it
+cannot certify the reference bit. A narrow numeric interval spanning both
+values does not fix the reference cost ordering. Exact replay/caching, a
+valid source invariant or a targeted verified reference query are necessary
+alternatives, not new free observations supplied by this construction.
+
+\paragraph{Reject a bit-only export as a standalone acceleration claim.}
+In a restricted service model, let $Z$ be all already acquired cheap information.
+Suppose an admitted fiber of $Z$ contains sources with different comparison
+labels, and the ONLY remaining reference-dependent primitive returns the full
+reference word (or its full fixed matrix panel). Every correct exact algorithm
+must invoke that primitive at leastonce: with no call it has identical available
+information on those different-label sources. One full call followed by the
+label rule attains that reference-invocation count. This is elementary
+query reasoning, not a new general lower bound.
+
+Thus a two-bit query interface alone buys no reference invocation saving in
+this model. Scalar extraction still costs work, and the stipulated native
+matrix interface returns128 FP32 scalars regardless of how many output bits
+the caller wants. No reduced512-byte return is justified without changing that
+service contract. A new source-level invariant, cheaper partial primitive,
+shared already-paid computation or a different query contract is necessary.
+This analytically rejects the opaque-full-output bit-export route; no benchmark
+or new simulator implementation is justified by the compact label alone.
+
+This family therefore motivates a representation-sensitive, paid refinement
+question. It does not prove a new bit-analysis framework or justify another
+model/fixture campaign. The earlier lattice/periodic notes and stronger
+relational verification remain useful; a useful method must acquire the
+required information more cheaply than the reference work it avoids. Priority
+for this particular constructed family has not been established; the known
+bit-abstraction and periodicity apparatus must remain in the comparison.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Question and established apparatus} (p.~\pageref{basis0}) and
+\emph{A BF16-input, FP32-output instance with legal matrix blocks} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{unstable} E. Goubault, S. Putot.
+Robustness Analysis of Finite Precision Implementations.2013.
+Existing focused primary reading retained; no new domain claimed.
+\url{https://arxiv.org/abs/1309.3910v1}.
+\bibitem{fpan} D. K. Zhang, A. Aiken.
+Automatic Verification of Floating-Point Accumulation Networks. CAV2025.
+Focused Introduction/Section2 and, in arXivv1, Section4 Definition4,
+Section4.1 Proposition1 statement and opening Section5 inspected.
+Full transfer-lemma proofs, implementation and experiments not audited.
+\url{https://arxiv.org/html/2505.18791v1}.
+\end{thebibliography}
+\end{document}

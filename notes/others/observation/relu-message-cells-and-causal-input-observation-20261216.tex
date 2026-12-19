@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Reference messages for ReLU admission and their acquisition}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Let $x\in\mathbb{Z}$ be a reference preactivation on a common
+lattice. A matrix-producer action $i$ has a valid preactivation
+error interval $D_i=[a_i,b_i]$. The receiver at this coordinate
+computes $r(x)=\max(x,0)$. A later choice may ask whether both
+$ x $ and $x+D_i$ are nonnegative or nonpositive. Its tests are
+\[
+ x\ge \max(0,-a_i),\qquad x\le\min(0,-b_i).
+\]
+They are exact tests for the specified interval. Other information
+about correlations between reference and error can further refine
+which inputs need such tests.
+
+\begin{proposition}
+For a finite action family, there is a minimal ordered interval
+partition for answering every listed stable-region query knowing
+only a message about $x$. Its edges on the lattice are
+\[
+ \bigl\{ \max(0,-a_i),\; 1+\min(0,-b_i)\bigr\}_i .
+\]
+Restrict the partition to the admissible reference domain and
+remove empty cells and duplicate edges. If $C$ cells remain,
+then $\lceil\log_2 C\rceil$ bits are necessary and sufficient
+for an exact fixed-length message.
+\end{proposition}
+
+Each test changes only on its edge. Two different attainable
+cells have a retained edge between them and hence disagree on
+at least one Boolean output. This proves necessity even for
+nonmonotone encoders. Numbering the cells proves sufficiency.
+The partition depends on the action family, so it remains
+valid when the choice is made after the message arrives.
+If the selector only needs to certify one cheap action, a
+coarser partition can suffice. A variable-length coding rule
+also changes the cost objective.
+
+\paragraph{Messages for bounding an unresolved crossing.}\label{basis0}
+For a fixed $x$, an exact interval for a ReLU difference over
+$D_i$ is $[r(x+a_i)-r(x),r(x+b_i)-r(x)]$.
+When $x\le -\max(0,\max_i b_i)$, this difference is zero for
+every action. When $x\ge\max(0,-\min_i a_i)$, it is precisely
+$D_i$ for every action. In either tail, an exact scalar
+preactivation conveys no further information about this
+particular family of local error intervals. Intermediate cells
+can preserve the sign and quantize distance from zero.
+Decoded cells intersect the physically certified reference
+interval before computing the joint differences. Finer nested
+partitions yield nested admissible action sets under equal
+timing, while additional traffic or acquisition can change
+the winning policy.
+
+\paragraph{Certifying a message with an interval.}\label{basis1}
+The reference message can itself be issued from partial observations.
+For the stable-region partition, an enclosing interval gives the
+same exact message for all possible references if and only if all
+its attainable values fall in one cell. Crossing a retained edge
+admits two reference states with a different required answer.
+If the preactivation bounds move monotonically inward as more
+source information arrives, the first successful message can be
+latched and later acquisition can stop for this query. It may stop
+earlier for the selector if one common feasible action works in
+every remaining cell. The earliest of these two stopping rules
+depends on the set of feasible actions and the resource state.
+
+Finer nested coefficient groups are monotone in this test if each
+coefficient was bounded by its group extrema and group reductions
+and arithmetic remain exact. The refined per-lane coefficient box
+is a subset of the coarse box, so its support cannot increase.
+The count of group summaries for an entire $4\times4$ input patch
+with $C$ channels is $16C/G$ for group size $G$, before considering
+alignment and data layout. Their source reductions can be shared
+across the four overlapping windows of a tile. The argument does
+not remove the cost of each filter-dependent projection. At $G=1$
+the coefficient support reconstructs the original weighted sum
+and is not a cheap substitute for a matrix product.
+
+\paragraph{Physical acquisition is a distinct constraint.}
+A compact message observed from the exact reference is an
+information control. It does not establish an inexpensive
+path to acquiring it. A common raw activation view can instead
+compute signed sums and absolute masses per group, using
+static coefficient bounds to locate $x$ within a safe interval.
+Smaller groups can tighten the range at a larger reduction
+and metadata cost. Use the same exact receiver normalization
+when comparing these alternatives if the purpose is to
+isolate the first branch observation. Independently test
+the further approximation of that normalization.
+
+The priced experiment inserts a declared delay once the common
+raw patch is ready and before its lowering-dependent stages.
+This is one service model for acquisition. A pipelined monitor
+with an overlapping read, a weight-dependent prefix, or
+retaining exact branch state has a different dependency graph.
+The measured number of observation bits should not be used
+as a latency or energy estimate. The arithmetic result belongs
+to a mixed matrix--vector graph with both spatial lowerings and
+can also be applied to an exact-lattice GEMM followed by ReLU.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Messages for bounding an unresolved crossing} (p.~\pageref{basis0}) and
+\emph{Certifying a message with an interval} (p.~\pageref{basis1}).
+
+\end{document}

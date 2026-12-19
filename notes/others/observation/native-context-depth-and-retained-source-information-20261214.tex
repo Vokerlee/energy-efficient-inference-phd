@@ -1,0 +1,390 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Native context depth and retained source information}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+EVERY new construction, bound and proof here is analytical, UNIMPLEMENTED,
+unexecuted.  The successful receiver-context gate with
+source811f0f68/run49246237101 checks a DIFFERENT, one-gain/one-bias interface;
+it does not execute this bounded-depth construction. No experiment or native
+device energy result is asserted here.
+
+Context equivalence, functional source coding, complete abstractions and
+controller refinement are established\cite{coding,complete,refinement}.
+The injectivity counting argument below is ordinary distinguishability. The
+new object to audit is a specific native-arithmetic separating construction
+and its explicit operation bound under a nonincreasing gain ceiling. Scientific
+priority and significance of this restricted result remain unestablished.
+
+A subsequent PRIMARY check found an even closer arithmetic prior:
+Hwang et al.\cite{expressivity} already use sequential rounded additions as
+distinguishers, with a direct difference-amplification lemma in Appendix C.4.
+Park et al.\cite{execution} extend execution-aware distinguishability to
+reduction orders and activation errors. These mechanisms and the generic
+framework are PRIOR. The restricted resource counts and observation contract
+below must be evaluated against them; neither has established priority here.
+Hwang et al.'s CAV2025 interval-completeness theory\cite{iua} is stronger still:
+native addition/multiplication programmes already have an expressive framework
+that differs substantially from real affine execution. Restricted quantitative
+contracts are the comparison target, not a claim that the generic gap is new.
+
+\section{A fixed source and weak output query}\label{basis0}
+Let $\mathcal X$ be all finite BF16 real values in[-1,1], identifying signed
+zeros and admitting gradual subnormals. Nonnegative raw magnitudes run from
+0 through\texttt{0x3f80}; thus$|\mathcal X|=32513$.
+The receiving format has precision$P\in\{8,24\}$ with the usual binary
+exponent range[-126,127], RNE/ties-even and gradual underflow. Write
+$\operatorname{RN}_P$ for that rounding, with no overflow/NaN/flag/zero-sign
+observation. Source BF16 values are exact in either receiving format.
+
+Fix$T=2^{-4}$ as the output absolute-error allowance and
+$\delta=2^{-4-P}$. Let $Q$ be E4M3FN decoded at the FIXED scale exponent7.
+It containszero; its smallest positive value is1/4, and its maximum is57344.
+The only queried Boolean after a context C is
+\[
+       A(C(x))=\mathbf1\{\operatorname{dist}(C(x),Q)\le T\}.       \tag{1}
+\]
+This is weaker than requesting the actual tensor or all FP8 scale answers.
+No additional matrix multiplication is available or used. The contexts below
+use native constant additions, at most one NORMAL POT multiplication of
+magnitude<=1, and sign reversal. The multiplier can occur late. This explicitly
+enlarges the one-gain-THEN-one-bias grammar; order as well as depth matters.
+
+An encoding is prepared BEFORE the context is known and must answer(1)
+COMPLETELY for every admitted future context. All source-dependent retained
+state counts; no source reread/replay/unpriced side information is allowed.
+Knowing one future programme at preparation, sound refusal/fallback or a
+bounded-risk objective changes the task.
+
+\section{A native rounded amplification gadget using three additions}
+Consider two current states $0$ and $d$, with $d$ a positive native value, and suppose
+$d<\delta$. Put$e=\lfloor\log_2d\rfloor$, $u=2^e$, and choose the SAME
+normal native constants in both worlds:
+\[
+ L=2^{e+P-1},\qquad B=2^{e+2P-1},\qquad
+ F_d(s)=\operatorname{RN}_P\!\left(
+       \operatorname{RN}_P(\operatorname{RN}_P(s+L)+B)-B\right).
+                                                                    \tag{2}
+\]
+The subscript d denotes constants selected for the PAIR, not runtime access
+to the actual source. The context is fixed and identical in both worlds.
+
+\begin{proposition}[Three-addition native separation increase; analytical]
+For all d reached by the following construction,
+\[
+       F_d(0)=0,\qquad F_d(d)=2^{e+P}=2L.                         \tag{3}
+\]
+\end{proposition}
+\begin{proof}
+The ULP at L is u. Since$d/u\in[1,2)$, the first nonzero branch rounds
+to$L+ru$ for$r\in\{1,2\}$, while the zero branch is exactly L. This first
+addition need not itself be exact. The ULP at B is2L: B+L is exactly a
+midpoint and rounds to the even word B. The other branch lies strictly above
+that midpoint and below the next one B+3L, so it rounds to B+2L. Subtracting
+the SAME native B then gives exact0 and2L, which are representable.
+
+For the relevant$e\ge-133$ and$e<-4-P$, L's smallest possible exponent is
+P-134, at least-126; B's is2P-134, also normal. The greatest possible B
+exponent is P-6, at most18. All intermediate values and2L fit the native
+range. No subnormal constant or overflow is hidden in the gadget.
+\end{proof}
+The amplification factor belongs to $(128,256]$ for $P=8$, and to
+$(2^{23},2^{24}]$ for $P=24$. This is native rounding nonlinearity, not
+an allowed large multiplicative gain. The corresponding exact-real three
+additions have net gainone and would not amplify a difference.
+
+\section{A bounded future programme separates every source pair}
+Take any $x_1<x_2$ in $\mathcal X$. First add the common native bias $-x_1$.
+The two results are0 and$d=\operatorname{RN}_P(x_2-x_1)>0$.
+The exact difference is a positive multiple of $2^{-133}$ and at most $2$, so it
+cannot round to zero or overflow. Its leading exponent is at least $-133$.
+
+While $d<\delta$, compose the three-addition gadget (2). After its first use,
+d is a power of two and each use increases its leading exponent by P.
+At most
+\[
+ J_P=\left\lceil\frac{129-P}{P}\right\rceil
+     =\begin{cases}16,&P=8,\\5,&P=24\end{cases}                  \tag{4}
+\]
+gadgets suffice to reach $d\ge\delta$. The constants for the full programme are
+computed from the pair when exhibiting a separating context; they do not
+depend on which member is the actual source during execution.
+
+Let$f=\lfloor\log_2d\rfloor$ at this point, and choose the NORMAL POT
+$g=2^{-4-P-f}\le1$. Initially $d\le2$; if amplified, the last result is at
+most $2^{-5}$. Hence the smallest possible $g$ exponent is $-5-P$ (namely $-13$ or $-29$),
+well within normal range. Multiplication is exact: it sends d to a native
+$v\in[\delta,2\delta)$ andzero tozero. Apply sign reversal, then add
+\[
+                         b=T+2\delta,                            \tag{5}
+\]
+the native successor of T. The final zero-world result is b, whereas the
+other result is
+$\operatorname{RN}_P(b-v)=T$: the exact sum lies in$(T,T+\delta]$, and
+the upper endpoint is a ties-even case. Thus(1) rejects the first world and
+accepts the second, because b is more thanTfromzero and every other code,
+while T is exactlyTfromzero.
+
+The context uses at most$2+3J_P$ native additions:50forBF16 or17forFP32,
+plus ONE normal nonincreasing POT multiply and ONE sign reversal. These are
+upper bounds, not minimum distinguishing depths. The construction is an
+adversarial information probe, not a recommended runtime optimisation or a
+claim that such a long vector programme is cheap. No free reference reset
+or hardware operation beyond the declared primitives is used.
+
+\section{The resulting restricted information boundary}
+\begin{proposition}[Complete future-query retention floor; analytical]
+Any state that answers(1) for ALL the above future programmes must distinguish
+every source in$\mathcal X$. An unrestricted fixed-width encoding therefore
+needs at least15source-dependent bits per scalar. For N independent sources
+and caller-selected coordinate queries, the joint fixed-width bound is
+$\lceil N\log_2(32513)\rceil$, not automatically15N.
+\end{proposition}
+\begin{proof}
+If two distinct sources had the same state, the SAME separating context just
+constructed would require two different Boolean answers from the same state
+and query. Thus the encoding is injective; cardinality gives the bound.
+\end{proof}
+The one-step companion supplies a restricted RTO construction with11/13bits
+for this bounded alphabet, subject to its own premises, and a successful
+finite check. That does not contradict the floor: the future grammar is
+different. The present generic injectivity conclusion is PRIOR reasoning;
+the native separating programme/operation bound is the specific analytical claim.
+
+One can optionally append the known constant57344 to the final scalar and
+query E4 existence across ALL scales: finer scales clip the anchor, and the
+two small outputs have opposite decisions at every permitted coarser scale.
+That requires an explicitly admitted constant/gather interface; it is not an
+assumed native feature or the primitive needed for the fixed-book theorem.
+
+\section{A sharp Boolean query is itself an important alternative explanation}\label{basis1}
+The information floor above must NOT be attributed solely to native rounding.
+In exact-real execution of the enlarged grammar, an even simpler programme
+separates every pair: add $-x_1$, multiply by the normal POT $2^{-6}$,
+then add $T$. Its outputs are $T$ and $T+2^{-6}(x_2-x_1)$, the latter
+belonging to $(T,3/32]$. Zero is the nearest element of $Q$ throughout this
+range. Thus the exact-real version of the SHARP query (1) also separates
+every pair, with only two additions. A full-retention floor for that query
+is not, by itself, a native-only phenomenon or evidence of useful instability.
+
+\section{A positive-margin comparison that avoids that explanation}
+This strengthening is also analytical, unexecuted and outside the successful gate.
+Set a FIXED nonzero decision margin $\rho=2^{-5}=T/2$. Replace (1) by the
+following allowed answers to a distance $D=\operatorname{dist}(C(x),Q)$:
+\[
+ D\le T\ \Longrightarrow\ \mathrm{YES},\qquad
+ D\ge T+\rho\ \Longrightarrow\ \mathrm{NO}.                       \tag{6}
+\]
+Either answer is allowed in the intervening open band. This is a declared
+two-sided decision specification. It is not automatically a sound runtime
+quantization command: a YES in the band need not satisfy the original
+absolute-error budget. A separate action/refusal contract is needed for use.
+
+For native execution, start with the same common addition of $-x_1$.
+Apply (2) while $d<\rho$, rather than while $d<\delta$. At most
+\[
+ J'_P=\lceil128/P\rceil=
+ \begin{cases}16,&P=8,\\6,&P=24\end{cases}                         \tag{7}
+\]
+gadgets suffice. Now $e\le-6$ during every gadget, so its largest possible
+$B$ exponent is $2P-7\le41$; the smallest constants have the same normal
+bounds as before. After amplification $d\le2^{P-6}$; without amplification
+$d\le2$. Put $f=\lfloor\log_2d\rfloor$ and $g=2^{-5-f}\le1$.
+Its minimum exponent is at least $\min(-6,1-P)$, hence it is normal.
+The native product is exact and belongs to $[\rho,2\rho)$. Negate it and
+add the native constant $b=T+\rho=3/32$.
+
+The zero world ends at $b$, at distance $T+\rho$ from $Q$. The other exact
+pre-rounding sum belongs to $(T-\rho,T]$; native rounding remains in the
+closed native interval $[T-\rho,T]$, at distance at most $T$ from $Q$.
+Thus opposite HARD answers are required, not two answers separated by an
+arbitrarily small crossing of one threshold. This uses at most $50$ native
+additions for $P=8$ or $20$ for $P=24$, one nonincreasing normal POT multiply
+and one sign reversal. Every source pair is separated under (6), so the
+same $15$-bit fixed-scalar lower bound follows.
+
+In contrast, execute EVERY admitted programme in exact-real arithmetic.
+It is affine with slope of magnitude at most $1$, irrespective of the native
+bias constants. The following universal $128$-state encoder answers (6):
+partition $[-1,1]$ into $128$ bins of width $1/64$ and retain the midpoint
+$r_j=(2j-127)/128$, $j=0,\ldots,127$. End bins include the outer endpoints;
+ties can choose either adjacent bin. Then $|x-r_j|\le1/128=\rho/4$.
+All these representatives are also BF16 representable. Since distance to a
+fixed set is $1$-Lipschitz,
+\[
+ |\operatorname{dist}(C(x),Q)-\operatorname{dist}(C(r_j),Q)|
+ \le |x-r_j|\le\rho/4.                                          \tag{8}
+\]
+Answer YES exactly when the representative distance is at most
+$T+\rho/2$. The strict gap from each hard region proves both implications
+in (6), for ALL exact-real programmes in the same grammar. This is a
+constructive $7$-bit scalar upper bound versus the native $15$-bit floor.
+The decision margin, source alphabet and query are identical; only execution
+semantics differ. It is NOT a generic eight-bit hardware saving, a minimum
+real-state theorem or an energy/latency result. Decoder work and long future
+programmes are unpriced. Generic distinguishability, error margins and the
+native amplification mechanism have direct prior; the scoped comparison is
+an analytical candidate whose scientific value remains to be established.
+
+\section{A range promise can restore compact native decision state}
+The preceding lower bound does not imply a $15$-bit floor for every bounded
+depth and range. Here is a positive control using the SAME specification (6).
+For each admitted programme let $C_N$ denote its native execution and $C_R$
+its exact-real affine counterpart. Suppose a PAID/justified uniform error
+certificate gives
+\[
+       |C_N(z)-C_R(z)|\le E\quad\hbox{for all admitted }z,
+       \qquad E<\rho/8.                                       \tag{9}
+\]
+The net real slope still has magnitude at most $1$. For the same midpoint
+encoder, two triangle inequalities give
+\[
+ |\operatorname{dist}(C_N(x),Q)-\operatorname{dist}(C_N(r_j),Q)|
+ \le 2E+|x-r_j|<\rho/2.                                      \tag{10}
+\]
+The same threshold $T+\rho/2$ therefore answers both hard regions correctly
+using $7$ retained bits, NOW for the native programmes satisfying (9).
+The decoder executes the representative programme; no free decoding or
+reference accuracy guarantee for unrelated outputs is implied.
+
+A concrete sufficient class for $P=24$ has at most $22$ scalar
+operations, the same affine primitives and gain ceiling, with EVERY exact
+operation result before rounding on the native trajectory bounded in magnitude
+by $2$ for all source and representative inputs. A conservative per-operation
+absolute rounding bound is $2^{-23}$; propagated affine gains do not exceed
+$1$. Thus ordinary forward-error accumulation yields
+$E\le22\,2^{-23}<2^{-8}=\rho/8$.
+This elementary bound is standard numerical analysis\cite{higham}, not a new error theorem.
+The allowance counts up to $20$ additions plus the multiplication and sign
+reversal, even though exact sign reversal introduces no rounding error.
+The range promise must actually be proved or checked; it cannot be inferred
+from the final output range. The separating construction for unrestricted
+$P=24$ contexts necessarily leaves this class. Hence a complete explanation
+needs range and semantic promises as well as a depth parameter.
+
+Neither this $7$-bit upper bound nor the $15$-bit lower bound prices data
+acquisition, the native decoder, source reuse or storage headers. Specification
+(6) is a margin decision, not an unrestricted safe-action resolver. These
+are controlled mathematical comparisons, not a proposed packed format or
+an implemented hardware optimisation.
+
+\section{A conservative command contract, distinct from the margin decision}
+There is a standard way to obtain an actually safe command with incomplete
+acceptance, using a justified bound
+\[
+                  |C_N(x)-C_N(r)|\le\eta<T.                    \tag{11}
+\]
+For each fixed finite book $Q$, let $q_r$ be an ACTUAL nearest element to
+$C_N(r)$ (with a declared deterministic tie choice). Accept only if
+\[
+              \operatorname{dist}(C_N(r),Q)+\eta\le T,          \tag{12}
+\]
+and then emit $q_r$; otherwise refuse that book. Triangle inequality gives
+$|C_N(x)-q_r|\le T$. If
+$\operatorname{dist}(C_N(x),Q)\le T-2\eta$, the guard is guaranteed to
+accept. This is ordinary conservative numerical certification, not a new
+quantization algorithm. Refusal has to be realized by a priced fallback;
+the compressed state alone need not recover the original value.
+
+For a zero-preserving $7$-bit illustration in the preceding bounded-range
+FP32 class, replace $1/128$ in the $128$ midpoint representatives by $0$.
+There are still $128$ native BF16 representatives; the largest gap is now
+$3/128$, so nearest encoding has error at most $3/256$ on $[-1,1]$.
+With $E\le22\,2^{-23}$, take
+\[
+ \eta=3/256+44\,2^{-23}<1/64=\rho/2.                           \tag{13}
+\]
+Then the same admissible class supplies (11) and hence (12). In particular,
+every source whose true distance is at most $T-\rho$ is accepted. This
+variant retains zero exactly but is deliberately conservative; it does not
+preserve every acceptable scale/action. At $T=1/16$ the tolerance itself is
+large relative to the source range. No full-network accuracy or useful
+physical gain should be inferred from this illustrative choice.
+
+For a block, use coordinate bounds $\eta_i$ and accept a shared book only if
+every $\operatorname{dist}(C_{N,i}(r_i),Q)+\eta_i\le T$; emit the actual
+nearest code for each representative output. A simple uniform scalar grid
+on $[-A,A]$ with $2^b$ midpoint bins gives source error $A/2^b$ when those
+representatives are admitted. The standard propagated bound is then
+$\eta=A/2^b+2E$. It describes a precision/acceptance tradeoff, not a native
+packing guarantee or proof that this is the best retained representation.
+Existing exact prefix/palette sources and already computed producer statistics
+remain mandatory baselines. Context execution, output-code generation, guards,
+source range/epoch validity and fallback all require actual resources.
+
+\section{Research implication and falsification obligations}
+A nonincreasing real gain bound alone does not ensure reusable compressed
+state under native finite arithmetic. Allowed operation order, depth, native
+rounding and the final observation matter. One-step action equivalence is
+not automatically a compositional state relation. General complete-domain
+and controller-refinement theories already express this distinction; adding
+these words is not a new apparatus.
+
+Before a new gate, critically check the positive-difference floor, all normal
+and subnormal cases, tie parity, last-step rounding, exact scaling and the
+operation bound. Compare to existing distinguishability/context and floating-
+point instability literature. A finite experiment would not prove all pairs.
+No new protocol/source/job is frozen for this construction, and the earlier
+1344-context run must not be retroactively claimed to cover it.
+
+The positive-margin control (6)--(8) is the relevant next analytical target,
+not another implementation of the known amplification mechanism. It must be
+compared to the direct prior and tested against more realistic range/constant
+and continuation restrictions before it can support an architectural claim.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A fixed source and weak output query} (p.~\pageref{basis0}) and
+\emph{A sharp Boolean query is itself an important alternative explanation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-receiver-contexts.md}{2026-12-14 receiver contexts} (run 49246237101).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{coding} S. Basu, D. Seo, L. R. Varshney. Hypergraph-Based Source
+Codes for Function Computation Under Maximal Distortion. IEEE JSAIT3(4),2022.
+\url{https://doi.org/10.1109/JSAIT.2022.3232222}. Existing focused central review;
+generic functional coding is prior, not the native context construction here.
+\bibitem{complete} F. Ranzato, F. Tapparo. Strong Preservation as Completeness
+in Abstract Interpretation. ESOP2004.
+\url{https://www.math.unipd.it/~ranzato/papers/esop04.pdf}. Existing focused review;
+full general proofs not independently audited.
+\bibitem{refinement} G. Reissig, A. Weber, M. Rungger. Feedback Refinement
+Relations for the Synthesis of Symbolic Controllers. IEEE TAC62(4),2017.
+\url{https://arxiv.org/pdf/1503.03715v3}. Existing focused review, not reproduced.
+\bibitem{odd} S. Boldo, G. Melquiond. Emulation of FMA and Correctly Rounded
+Sums: Proved Algorithms Using Rounding to Odd. IEEE TC57(4),2008.
+\url{https://guillaume.melquiond.fr/doc/08-tc.pdf}. Direct arithmetic prior,
+SectionIII/Theorem3 and IV-B/Lemma1; full Coq proof not reproduced.
+\bibitem{companion} \texttt{receiver-\allowbreak{}rounding-\allowbreak{}resolution-\allowbreak{}and-\allowbreak{}common-\allowbreak{}actions-\allowbreak{}20261214.tex}.
+One-step analytical laws, finite gate and subsequent unexecuted two-bias obstruction.
+\bibitem{expressivity} G. Hwang, Y. Park, W. Lee, S. Park.
+Floating-Point Neural Networks Can Represent Almost All Floating-Point Functions.
+ICML2025, PMLR267,26412--26432.
+\url{https://proceedings.mlr.press/v267/hwang25b.html}.
+Focused definitions, Section4.3 and AppendixC.4 local proof, not full proof audit.
+\bibitem{execution} Y. Park, G. Hwang, W. Lee, S. Park.
+Expressive Power of Floating-Point Neural Networks with Arbitrary Reduction
+Orders and Inexact Activation Implementations. arXiv2605.28704v1,2026.
+\url{https://arxiv.org/html/2605.28704v1}.
+Focused execution definitions and main statement scopes; full proofs not audited.
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition. SIAM,2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Existing central bibliography; standard forward-error foundation. Only publisher
+chapter excerpts refreshed here, not a new full-book or proof audit.
+\bibitem{iua} G. Hwang, W. Lee, Y. Park, S. Park, F. Saad.
+Floating-Point Neural Networks are Provably Robust Universal Approximators.
+CAV2025, LNCS15932,301--326.
+\url{https://doi.org/10.1007/978-3-031-98679-6_14}.
+Focused Sections2.3/3/4 statements and sketches, not full proof/software audit.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Shared arithmetic structure and the observable being compared}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and prior}\label{basis0}
+This is a grouped companion to the existing native-reference, coupling,
+choice-sufficiency and exact-join notes. It does not replace their frozen
+results. Statements are analytical, not executed or formally mechanized. No measured neural prevalence, target speed or energy gain
+exists. Oddness of rounding, positive association and common random numbers
+are established principles \cite{esary,glasserman}. The purpose is to keep
+their concrete matrix transfer conditions and counterexamples together, not
+claim a new general theory.
+
+A recent tree-dependent second-moment model explicitly separates its exact
+stochastic-rounding recurrence from its calibrated round-to-nearest
+approximation \cite{sao}. Observations of numerical configuration sensitivity
+in LLM evaluation \cite{yuan} motivate careful references, not a change of
+our compute-bound inference scope or a probability law for arbitrary hardware.
+
+\section{A shared deterministic implementation is a joint constraint}
+Let $T$ be a declared binary addition tree with fixed leaf positions. Let
+$F_T(x)$ reduce the finite vector $x\in\mathbb R^K$ by standard FP32
+nearest-even additions. Products, if any, are separately specified.
+Exclude overflow, underflow, exceptional values and nonstandard arithmetic;
+canonicalize zero when comparing numerical values. Then
+\[
+                         F_T(-x)=-F_T(x).             \tag{1}
+\]
+Indeed nearest-even rounding is odd as a numerical map. Induction over
+the SAME tree gives (1). This does not imply equality of signed-zero words,
+exception flags or every other execution effect.
+
+Suppose the chosen family $\mathcal T$ describes alternative implementations
+and each comparison uses the same $T\in\mathcal T$ on $x$ and $-x$.
+The joint attainable outputs obey
+\[
+ \mathcal J=\{(F_T(x),F_T(-x)):T\in\mathcal T\}
+                \subseteq\{(y,-y):y\in\mathbb R\}.    \tag{2}
+\]
+Replacing this by the Cartesian product of the two marginal output sets
+can introduce impossible pairs. If a concrete tree is known, use it; (2)
+does not authorize inventing uncertainty about a fully specified kernel.
+
+For a finite native example, take BF16-exact leaves
+\[
+                 x=(2^{24},1,-2^{24}).                \tag{3}
+\]
+The left-associated FP32 sum is0, while the right-associated sum is1.
+For $-x$ the corresponding values are0 and$-1$. With these two trees the
+joint set is $\{(0,0),(1,-1)\}$, so the exact observable
+$F_T(x)^2-F_T(-x)^2$ is always0. The independent Cartesian replacement
+also admits observables$-1$ and1. No random distribution over trees is
+assumed. This is a separating example for two uncertainty descriptions,
+not an adversarial result about a particular accelerator or a new inequality.
+
+Pad (3) with zeros to a128-entry BF16 contraction. A matrix with two source
+rows $x,-x$ and a128-output all-ones weight panel gives the same relation
+coordinatewise when each paired output uses the same tree. The squared-norm
+contrast remains exactly0; an independent-tree relaxation admits$\pm128$.
+M is2 in this example, not constrained to128. The example is not a trained
+network distribution, a fast recovery algorithm or an energy measurement.
+
+More generally, row/column sign transformations of a matrix product preserve
+the corresponding output sign relation under matched products, reductions,
+format rules and zero conventions. This is standard native equivariance.
+Different precision modes or kernel shapes may change those rules, so common
+topology cannot be assumed merely because the same library is called.
+
+\section{A shared stochastic simulation has a different contract}
+Fix two programs $A,B$ and all their current operands, modes and format rules.
+Let $U=(U_1,\ldots,U_d)$ have independent coordinates. Each coordinate may be
+uniform on a finite ordinal alphabet; exact continuous uniforms are unnecessary.
+Let $Y_A=f(U)$ and $Y_B=g(U)$ be square-integrable scalar decoded outputs.
+Suppose that, for each coordinate, both functions are monotone in the SAME
+direction. Directions may differ between coordinates.
+
+\begin{proposition}[Classical association/CRN consequence; analytical]
+Under these conditions $\operatorname{Cov}(Y_A,Y_B)\ge0$, and
+\[
+ \operatorname{Var}(Y_A-Y_B)
+ \le \operatorname{Var}(Y_A)+\operatorname{Var}(Y_B).   \tag{4}
+\]
+The right side is the difference variance under independent simulations with
+the same two marginal laws.
+\end{proposition}
+\begin{proof}
+Reverse coordinates with a decreasing common orientation. For one coordinate,
+an independent copy $U'$ gives covariance
+$\tfrac12\mathbb E[(f(U)-f(U'))(g(U)-g(U'))]\ge0$.
+For a product law, induction uses total covariance: conditional covariance
+in the last coordinate is nonnegative, and the conditional means remain
+coordinatewise monotone. The variance identity proves (4). These are the
+classical association and common-random-number arguments, not new results.
+\end{proof}
+
+For a scalar sum, an upward-quantile stochastic rounding map is nondecreasing
+in its numerical input and nonincreasing in its fresh uniform coordinate.
+Composing additions with such maps therefore supplies the monotonicity
+condition, even for signed fixed summands. This permits comparison of two
+sum programs with correct individual rounding laws. It does not assert that
+reusing a hardware RNG seed implements that quantile coupling: sign handling,
+draw indexing, generator dependencies and mode-dependent draw counts matter.
+
+For a matrix product the argument applies entrywise when each paired output
+has a common coordinate orientation. Summing the resulting covariance bounds
+can reduce the expected squared norm of the cross-program output difference
+relative to independent draws. This is conditional on the fixed operands and
+programs. A complete adaptive neural trajectory need not retain the required
+monotonicity or marginal laws. No reference pass or extra GEMM is supplied
+for free by this probability argument.
+
+\section{A beneficial output coupling can hurt another observable}\label{basis1}
+Let $B$ be a fair bit. Consider stochastic rounding to adjacent integers of
+fixed operands$1/2$ and$-1/2$, using the common upward-quantile convention:
+\[
+                         Y_A=B,\qquad Y_B=B-1.        \tag{5}
+\]
+The difference$Y_A-Y_B$ is constant1, whereas independent marginal draws
+give difference variance$1/2$. For the squared-output contrast, however,
+\[
+           Y_A^2-Y_B^2=2B-1,
+\]
+which has variance1, compared with$1/2$ under independent draws. The two
+individual laws and expectations are unchanged. Thus reduced output-difference
+variance does not imply reduced variance of an arbitrary performance or
+accuracy comparison. This is a finite analytical illustration of the established
+observable-dependent covariance criterion, not a proposed native INT mode.
+
+Deterministic nearest-even arithmetic has no such fresh rounding draws.
+Adding independent zero-mean noise to model it changes the reference unless
+a valid distributional approximation is established. Likewise, a calibrated
+MSE model supplies neither pathwise code equality nor a controller guarantee.
+The recent second-moment paper makes these distinctions explicitly.
+
+\section{A source-level common-graph control in the actual engine}
+The immutable engine revision inspected is
+\texttt{8fbecbeac946\allowbreak{}c262f0303931\allowbreak{}fe53df7490d1\allowbreak{}ae18}. In
+\texttt{src/ordered\_gemm.cu}, the indexed kernel and full shared-memory
+tiled kernel are already present. They are NOT implemented or changed here.
+The following is a conditional source-level argument, not compiled-code
+equivalence, a new runtime test or a GPU timing result.
+
+Let $K$ be the logical contraction length, $P\ge1$ the parameter
+\texttt{primitive\_k}, and $a\in\{1,4\}$ the number of accumulator chains.
+For a chunk starting at $b\in\{0,P,2P,\ldots\}$, let
+$e=\min(K,b+P)$. On a valid output coordinate, chain $\ell$ consumes
+\[
+                  k=b+\ell+ta<e,\qquad t=0,1,\ldots,
+                  \quad0\le\ell<a.                   \tag{6}
+\]
+The indexed loop gives this sequence directly. The tiled loop stages blocks
+of32 contraction entries. Since $a$ divides32, splitting (6) at those staging
+boundaries changes neither the per-chain order nor its operands. Its tail
+predicate avoids inserting an extra FMA on padded entries. Both kernels
+initialize the chains to zero, use explicit nearest-even FMA, combine four
+chains by the same two-level expression when $a=4$, and add chunk totals
+in the same order with an explicit nearest-even addition.
+
+Under identical valid immutable operands/descriptors, deterministic primitive
+semantics, valid computed indices and disjoint output storage, induction on
+(6) gives the same arithmetic trace and output words for each computed
+coordinate. For indexed selection the claim covers selected coordinates,
+not an entire output buffer containing uncomputed entries. Aliasing, races,
+invalid indices and unrelated effects are excluded. Both programs' storage,
+synchronization and execution costs can still differ.
+
+This gives an actual existing strong full-reference control: shared-memory
+staging need not require accepting a different arithmetic graph. The fact is
+ordinary trace preservation, not a new verification algorithm or a new
+optimization. Build flags, generated instructions and actual device behavior
+were not audited. The separately inspected \texttt{src/gemm.cu} instantiates
+a CUTLASS tensor-operation kernel; its internal reduction is not established
+by that wrapper alone. Also \texttt{src/observation.cu} explicitly uses upward
+rounding for enclosure arithmetic, so a nearest-rounding or unbiased-noise
+model cannot be indiscriminately assigned to every engine operation.
+
+\section{Research implication and remaining obligation}
+Shared implementation parameters, symbolic correlated errors and lawful
+stochastic couplings are different contracts. They may all improve a
+comparison relative to an unjustified independent relaxation, but their
+existence alone is not a new scientific apparatus. Existing affine/relational
+analysis, common random numbers and our old coupling notes are strong controls.
+
+The useful next question is whether a cheaply available structural certificate
+can preserve a concrete comparison or adaptive-control claim while avoiding
+reference work on a common matrix family. Source signs in (3) are a positive
+control, not evidence that arbitrary network operands satisfy that relation.
+Native operations, all live state/effects, acquisition, memory/issue service
+and any sampling costs must be priced. Do not start a dedicated toy gate for
+these identities or make this sign/sum example the dissertation topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and prior} (p.~\pageref{basis0}) and
+\emph{A beneficial output coupling can hurt another observable} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{esary} J.D. Esary, F. Proschan, D.W. Walkup.
+Association of Random Variables, with Applications. Ann. Math. Statist.
+38(5):1466--1474,1967. Definition1.1, Section2 properties and Theorem2.1.
+\url{https://www.stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf}.
+\bibitem{glasserman} P. Glasserman, D.D. Yao. Some Guidelines and Guarantees
+for Common Random Numbers. Management Science38(6):884--908,1992.
+Introduction covariance/synchronization discussion only; later theorems unaudited.
+\url{https://business.columbia.edu/sites/default/files-efs/pubfiles/4261/glasserman_yao_guidelines.pdf}.
+\bibitem{sao} P. Sao et al. A Second-Moment Theory for Floating-Point Reduction
+Trees. arXiv:2607.18758v1,2026. Focused conditional recurrence, GEMM and
+limitations; implementation and experiments unaudited.
+\url{https://arxiv.org/html/2607.18758}.
+\bibitem{yuan} J. Yuan et al. Understanding and Mitigating Numerical Sources
+of Nondeterminism in LLM Inference. NeurIPS2025. Abstract/introduction only;
+experimental conclusions not independently validated.
+\url{https://papers.nips.cc/paper_files/paper/2025/hash/f80094a824ba5912d4a2de169c404a40-Abstract-Conference.html}.
+\end{thebibliography}
+\end{document}

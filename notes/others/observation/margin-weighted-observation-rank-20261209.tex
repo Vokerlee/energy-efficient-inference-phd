@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{The rank cost of separable margin-weighted residual observations}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Question and observation model.}\label{basis0}
+Suppose a residual matrix $E\in\mathbb R^{M\times N}$ is available only through
+products $Ev$. For example, $E=AB-C$ can be applied as $A(Bv)-Cv$ without
+forming $AB$. Such projected checks are established~\cite{slalom,ji}; the
+following statements are elementary linear-algebraic consequences, not claims
+of newly discovered matrix theory.
+
+Let $d_{ij}>0$ be the distance from a candidate output $C_{ij}$ to its nearest
+quantizer-cell boundary, and set $W_{ij}=1/d_{ij}$. The entrywise condition
+$\max_{ij}|E_{ij}|/d_{ij}<1$ suffices for unchanged codes at a fixed quantizer
+scale. A stronger, potentially conservative test is $\|W\odot E\|_F<1$,
+where $\odot$ denotes entrywise multiplication and $\|\cdot\|_F$ is the
+Frobenius norm. Any separate reference-arithmetic error must already be
+included in $E$ or allowed for in the margins. Unknown scale changes require
+another check; this note studies only the stated weighted observation.
+
+Consider implementations restricted to $r$ diagonally scaled operator queries:
+\[
+ (W\odot E)g=\sum_{\ell=1}^r
+       \operatorname{diag}(a_\ell)E\operatorname{diag}(b_\ell)g,
+ \qquad a_\ell\in\mathbb R^M,\ b_\ell\in\mathbb R^N.
+\]
+The identity is required for every $E$ and every $g\in\mathbb R^N$.
+Preprocessing, batching and other query models are outside this restriction.
+
+\begin{proposition}[Exact weight rank]
+The displayed identity holds if and only if
+$W=\sum_{\ell=1}^r a_\ell b_\ell^{\mathsf T}$.
+Thus its minimum unrestricted real query count is $\operatorname{rank}(W)$.
+Requiring nonnegative factors can only increase this minimum.
+\end{proposition}
+\begin{proof}
+Inspect the coefficient of an arbitrary $E_{ij}g_j$: it is $W_{ij}$ on the
+left and $\sum_\ell a_{\ell i}b_{\ell j}$ on the right. Equality of all
+coefficients proves the equivalence. A sum of $r$ outer products has rank at
+most $r$, and a rank factorization attains the converse.
+\end{proof}
+
+\paragraph{Conservative low-rank majorants can be expensive in selectivity.}\label{basis1}
+A nonnegative majorant $\widetilde W\ge W$ permits the sufficient test
+$\|\widetilde W\odot E\|_F<1$. This can avoid exact high-rank weighting but
+may reject inputs accepted by the original weighted test.
+
+Take a square matrix of size $n\ge2$, a real $T>1$, and
+\[
+ W_{ii}=T,\quad W_{ij}=1\ (i\ne j),\qquad
+ E_{ii}=0,\quad E_{ij}=h>0\ (i\ne j).
+\]
+Here $W=(T-1)I+\mathbf1\mathbf1^{\mathsf T}$ has rank $n$, while
+$\|W\odot E\|_F=h\sqrt{n(n-1)}$.
+
+\begin{proposition}[Off-diagonal cost of a rank-$r$ majorant]
+For $1\le r\le n$, every nonnegative rank-at-most-$r$ majorant satisfies
+\[
+ \|\widetilde W\odot E\|_F
+ \ \ge\ hT\sqrt{n\left(\frac nr-1\right)}.
+\]
+\end{proposition}
+\begin{proof}
+Scale row $i$ of $\widetilde W$ by $T/\widetilde W_{ii}\le1$, obtaining
+$V$ with diagonal $T$ and rank at most $r$. This reduces each off-diagonal
+magnitude. For any rank-at-most-$r$ matrix,
+$|\operatorname{tr}V|\le\|V\|_*\le\sqrt r\,\|V\|_F$, where
+$\|V\|_*$ is the sum of singular values. Hence
+$\|V\|_F^2\ge n^2T^2/r$. Subtracting the diagonal contribution $nT^2$
+gives the claimed lower bound on the off-diagonal squared sum. The scaled
+matrix need not remain a majorant: it is used only to establish this bound.
+\end{proof}
+
+For $n=128$, $T=64$ and $h=1/512$, the original weighted Frobenius norm is
+about $0.2490<1$. The lower bound exceeds one for every $r\le85$.
+Thus this \emph{particular majorant/Frobenius test} requires rank at least
+86 even to have a chance of acceptance. This is not a lower bound for all
+verification, all sketches or all matrix algorithms.
+
+\paragraph{The margins arise from an ordinary quantizer.}
+Use nearest-integer quantization with step two. Let $C_{ii}=3-1/64$ and
+$C_{ij}=2$ off the diagonal, and set $Y=C+E$. Each candidate entry lies in
+the code-one cell between one and three; its margins are exactly $1/64$ on
+the diagonal and one elsewhere. Every entry of both $C$ and $Y$ has code
+one, so the example does not depend on zero output codes. It is a constructed
+geometric example, not evidence about the frequency of such matrices in a
+neural network or about a particular fast backend.
+
+Knowing or exactly checking the diagonal entries would remove those critical
+constraints. The remaining minimum margin is one, and an unweighted residual
+norm below one suffices. That changes the observation problem and bypasses
+the stated majorant restriction. It motivates sparse reference exceptions or
+another certificate geometry, but proves no practical speedup. Ordinary
+format-specific rounding bounds may also certify this example more cheaply
+when the candidate's generation mechanism supplies them.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Question and observation model} (p.~\pageref{basis0}) and
+\emph{Conservative low-rank majorants can be expensive in selectivity} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{2}
+\bibitem{slalom} F.~Tram\`er and D.~Boneh. Slalom: Fast, Verifiable and Private
+Execution of Neural Networks in Trusted Hardware. ICLR, 2019.
+\bibitem{ji} H.~Ji, M.~Mascagni and Y.~Li. Gaussian Variant of Freivalds'
+Algorithm for Efficient and Reliable Matrix Product Verification.
+arXiv:1705.10449v1, 2017.
+\end{thebibliography}
+\end{document}
