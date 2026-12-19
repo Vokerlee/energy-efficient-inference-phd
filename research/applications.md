@@ -265,6 +265,18 @@ layout and storage choice at unchanged arithmetic for a hypothetical
 ordered consumer. At the 81-tick comparison price, adding the receiver
 does not change the best layout at either tested DMA rate.
 
+The [shared-matrix receiver check](https://github.com/Vokerlee/tensor-inference-experiments/blob/8e48c05c7d458bf9ec1731da7e974f2d3a70ffff/reports/statistics/2026-12-20-sana-native-receiver/README.md)
+uses the captured next SANA block through preparation of its
+linear-attention operands. For the backing plan at 32 B/tick, the
+realized K-window route takes 3,151,880 ticks. Complete K's fixed
+DMA inventory alone takes 3,221,504 ticks even with unrestricted
+overlap. Matching the witness requires removing at least 2,227,968
+bytes from that inventory. One pass over normalized activations
+accounts for 2,359,296 bytes, which identifies the scale a fused
+layout would have to address. The bound assumes the chosen backing
+and projection tiling. It leaves the score contraction and any
+reduced-traffic alternatives open.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
