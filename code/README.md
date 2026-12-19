@@ -37,6 +37,9 @@ A real dependency that enforces the larger gap remains to be demonstrated.
 **Theory.** [Convolution lowering](../notes/supporting/convolution-lowering-feed-retirement-and-receiver-20261216.pdf)
 relates input delivery to output retirement. [Panel retention](../notes/supporting/dual-budget-and-spill.pdf)
 asks whether all overlapping representations fit at once.
+The [in-place inverse](../research/applications.md#in-place-inverse)
+asks when the last read by a vector stage permits reuse of two result
+slots. Its 28 KiB prediction assumes unchanged port service.
 
 **Evidence.** The [LTX comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ltx-decision-source-cut/README.md)
 delays the choice between implicit im2col and Winograd until the raw

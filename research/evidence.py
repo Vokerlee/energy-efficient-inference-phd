@@ -110,7 +110,8 @@ def render(repo):
         if group != previous:
             if previous:
                 lines.append("")
-            label = {"models": "Model cards", "docs": "Protocols", "reports": "Reports and data"}
+            label = {"models": "Model cards", "docs": "Protocols", "reports": "Reports and data",
+                     "scripts": "Experiment code"}
             lines.extend([f"## {label.get(group, group)}", "",
                           "| Record | Notes that cite it | Related comparison |", "|---|---|---|"])
             previous = group

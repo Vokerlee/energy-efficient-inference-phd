@@ -93,6 +93,27 @@ give two distinct checks.
 | Can the input wait? | [LTX decision timing](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-before-gemm-observers/README.md) | A later choice can cross a capacity limit. Across held operators each tested score family also admits an invalid Winograd region. |
 | What was lost when the input was encoded? | [Overlapping windows](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-rounding-support/README.md) → [access deadlines](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-address-deadline/README.md) | The Wan sequence studies ambiguity and access to original addresses. [Paired observations](../notes/supporting/paired-code-observations.pdf) explains why both representations must refer to the same decision. |
 
+### In-place inverse
+
+The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
+reserves separate slots for the working pair and the completed pair.
+[Pooling](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-receiver-credit-ownership/README.md)
+changes ownership at fixed capacity. A different question is whether
+the completed pair can stay at the working addresses.
+
+For call 1 with eight tiles and dedicated normalization the [release bound](results.md#last-read)
+gives at most 26 ticks until the last vertical read and at least 96
+until reuse. The eight-tile reservation falls from 36 to 28 KiB.
+With unchanged service this lets the 36 KiB calendar fit in 32 KiB.
+It predicts at most 29,356 ticks through normalization at pitch one,
+one tick per matrix issue and four per returned vector. The archived
+32 KiB stream takes 41,720 ticks and direct im2col takes 40,112.
+
+This prediction still needs a bank and port check against the best static
+assignment and independently sized handoff queue. Count receiver staging
+separately on both routes. If both can already hold eight tiles, this
+batch-size argument provides no reason to expect faster execution.
+
 ## Panel order
 
 [Finite gate intervals](../notes/others/foundations/finite-gated-receiver-intervals.pdf)

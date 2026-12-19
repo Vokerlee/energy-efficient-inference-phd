@@ -83,6 +83,10 @@ a separate serialized input read costs 2,304 model ticks against only
   and the effect of a different layout. On the same ConvNeXt inputs, even
   perfect knowledge saves no modeled ticks at one issue rate and many at another.
   The tested low-cost observation missed the useful cases.
+- **From a graph to a buffer.** In a [streamed convolution](research/applications.md#in-place-inverse),
+  matrix issue order leaves time for a vector consumer to finish before
+  reuse. The predicted reservation drops from 36 to 28 KiB for eight
+  tiles if both stages can access the same slots on schedule.
 - **Open question.** Can a controller obtain enough information during the
   existing input pass to beat the best eligible fixed mode and software
   control after paying for observation, storage and fallback? The timing
