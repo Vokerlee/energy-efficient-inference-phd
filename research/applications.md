@@ -115,6 +115,17 @@ calendar and still finishes later than the matched direct plan.
 Thus observation sufficiency for reproducing a numerical result and
 sufficiency for an acceptable decision need separate checks.
 
+The [action-set replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f18f0a308361f867ab0cc9e4f58d448a98c93050/reports/statistics/2026-12-20-wan-endpoint-actions/README.md)
+checks 12 captured regions at fixed RMSNorm and temporal contrast limits.
+Equal early codes, including variants with matching per-tap signed and
+absolute residual sums, can hide a change in the cheapest admissible
+matrix issue count. With the raw frame retained, every tested region has
+a common plan at the best modeled calendar cost. Releasing the frame
+leaves two regions without a common endpoint-only action for each
+contract. The calendar uses an inherited direct INT8 cost. A hardware
+selector needs a physically attainable advantage under its actual
+retention and fallback policy.
+
 ### In-place inverse
 
 The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
