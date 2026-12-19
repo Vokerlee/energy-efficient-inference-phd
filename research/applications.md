@@ -261,6 +261,19 @@ storage is released and whether both alternatives remain possible.
 The following gradient comparison changes the request and input domain.
 It illustrates the timing question without validating the asymptotic law.
 
+The [Wan preparation-deadline comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/8a0d8cebf40998273389113f942961532d697277/reports/statistics/2026-12-20-wan-history-preparation/README.md)
+tests the time between two readers as well as the settled packet size.
+At 13 KiB and 32 B/tick, exponent-packed history preserves either late
+request in all 12 windows with 246–510 ticks of causal preparation.
+If the raw operand's final contributions can issue early, a one-panel
+control can instead retain two request-specific FP32 states in the same
+arena after 152 ticks. This requires known K order, weight readiness
+and available matrix service. Additional output panels and readers
+change the result-side state and can invalidate last-read release.
+Overlapping late reads and decode also removes an apparent need for
+early command knowledge in the 128 B/tick control. The configured
+arrival and release times set the scope of these comparisons.
+
 [Two uses of an activation](../notes/supporting/shared-activation-forward-backward.pdf)
 connects a forward matrix product to a later gradient request.
 The [constructed loss](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-late-gradient/README.md)
