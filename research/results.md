@@ -111,11 +111,17 @@ to permit a common answer. Following their uncertainty over many cuts
 shows that a late selector can force essentially the sum of the two bit
 budgets even though only one answer is needed.
 
-If the selector arrives after a known $k$ inputs, $k^3\le T^2 g^2$
-suffices to retain the early peak order. The prefix uses coarser grids
-because it has fewer updates. Waiting any fixed positive fraction of the
-stream still incurs the late order for sufficiently small margins. The
-crossover between these regimes remains open.
+For a known disclosure time after $k$ scalars, the
+[partial deadline bound](../notes/supporting/partial-panel-deadlines.pdf)
+identifies two ways to keep the early order of memory.
+The joint state fits when $k^3\le T^2g^2$. Alternatively, when $k$ is below
+a small constant times $Tg^2$, the weak interactions accumulated since the
+first scalar can be omitted within the margin. Keep the first contribution
+and the sum of squares. For $k\ge4$ above a sufficiently large multiple of
+$Tg^2$ the peak has order $T^2/g^2+k^3/g^4$. At comparable delays the
+exact transition remains open when these terms differ in order.
+See the [derivation](../notes/supporting/partial-panel-deadlines.tex)
+for the first three cuts and the assumptions inherited from the matrix pair.
 
 The result also transfers to an orthogonal residual followed by RMS
 normalization with the transformed thresholds in the proof. A rotation

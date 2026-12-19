@@ -43,7 +43,7 @@ Open one group when a specific assumption or design choice changes.
 - [When can a precision choice be delayed?](supporting/README.md#precision-and-storage)
 - [Does a theoretical difference affect the hardware decision?](supporting/README.md#hardware-comparisons)
 
-The [supporting index](supporting/README.md) lists four notes per question
+The [supporting index](supporting/README.md) groups derivations by question
 and explains when each is useful.
 
 ## Others

@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{How much of a matrix stream can precede a panel choice?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller waits for one public bit selecting a quadratic test.
+For the adjacent and persistent panels of the streamed decision
+example, two scales govern the cost of waiting. The prefix can be
+cheap because its joint state fits under the later single-panel peak,
+or because it has too little interaction with the future to require
+a fully updated summary. We derive matching orders outside a constant
+factor interval of delays and handle the first few cuts separately.
+\end{abstract}
+
+\section{Problem}
+
+Read $T$ real scalars $x_t$ once in order, $\sum_t x_t^2\le1$.
+Immediately after $k$ inputs, a public bit chooses which of two matrix
+products on this same input to test. Both requests are possible for
+every history. Accept at norm at most $1/2$, reject above $1/2+\gamma$,
+and allow either response between. The time $k$ is fixed in advance.
+Let $M(k)$ be the minimum peak number of persistent states of an
+arbitrary deterministic controller, counting the cut just before
+the bit arrives. No reread is permitted. Only the decision is required.
+The squared threshold gap is $\gamma+\gamma^2$.
+
+Use the panels of \cite{pair}, with $\eps=1/16$, $c=1-1/T$. At cut
+$t$ the adjacent and persistent squared norms of the prefixes are
+respectively
+\[
+ U_t=\sum_{i\le t}x_i^2+2\eps\sum_{i<t}x_ix_{i+1},\qquad
+ E_t=\sum_{i\le t}x_i^2+2\sum_{i<j\le t} a_i b_j x_i x_j .
+\]
+Here $a_1=c^{T-2}$, $b_T=\eps$, $a_T=b_1=0$ and for $1<i<T$,
+\[
+ a_i=\sqrt{1-c^2}\,c^{T-1-i},\qquad
+ b_i=\eps\sqrt{1-c^2}\,c^{i-T}.
+\]
+Both Gram matrices have spectrum in $[1/2,3/2]$. Put
+$S_t=\sum_{i\le t}a_i x_i$. The persistent energy update adds
+$x_t^2+2b_t x_t S_{t-1}$. The coefficient vectors have norms at
+most one. Away from the first and last positions each coefficient
+is $O(T^{-1/2})$.
+
+\section{Delay bounds}
+
+\begin{theorem}
+Write $B=T^2/\gamma^2$. For sufficiently large $T$ and sufficiently
+small positive $\gamma$, there are absolute constants $c_0,C_0>0$
+such that for $4\le k\le T$,
+\[
+ \begin{array}{ll}
+ M(k)=\Theta(B) & k\le c_0T\gamma^2,\\[2pt]
+ M(k)=\Theta(B+k^3/\gamma^4) & k\ge C_0T\gamma^2 .
+ \end{array}
+\]
+For every $k$, $\Omega(B)\le M(k)\le O(B+k^3/\gamma^4)$.
+For $0\le k\le2$ the order is $B$, and
+$M(3)=\Theta(B+\gamma^{-3})$.
+\end{theorem}
+
+The all-delay bounds are the early lower bound and the prefix encoder
+in Section 6.4 of \cite{pair}. They give the early order whenever
+$k\le(T\gamma)^{2/3}$. Thus for $k\ge4$ the two sufficient mechanisms
+for waiting combine at the scale
+\[
+ D=\max\{(T\gamma)^{2/3},T\gamma^2\}.
+\]
+Below a sufficiently small constant times $D$ the early order holds.
+Above a sufficiently large constant times $D$ the joint prefix term
+dominates. If $\gamma=T^{-1/3}$ the first scale is $T^{4/9}$ and
+the second is $T^{1/3}$. If $\gamma=T^{-1/8}$ the two scales are
+$T^{7/12}$ and $T^{3/4}$. The latter example permits a longer wait
+than comparing the two full state budgets alone would predict.
+
+\subsection{Ignoring weak interactions before disclosure}
+
+Suppose $k<T$ and put $\alpha=\sqrt{k/T}$. Uniformly on the input ball,
+\[
+ |S_k-a_1 x_1|\le C\alpha,\qquad
+ \left|E_k-\sum_{i\le k}x_i^2\right|
+ \le 2\sum_{j=2}^k|b_jx_j S_{j-1}|\le C\alpha.
+\]
+Use Cauchy--Schwarz on the interior coefficients and $|S_j|\le1$.
+All later contributions involving the discarded part of $S_k$ change
+the energy by at most $2\|b\|_2 C\alpha$. The large first coefficient
+must still be retained through its product with $x_1$.
+
+Before disclosure keep the ordinary adjacent controller from
+\cite{pair}, using prefix length $k$, with $O(k/\gamma^2)$ states.
+For the persistent panel round $a_1x_1$ at step $\delta$ and accumulate
+the sum of squares at step $\delta/k$, where $\delta$ is a small
+constant times $\gamma$. This takes $O(k/\gamma^2)$ additional
+state choices, giving $O(k^2/\gamma^4)$ joint states.
+The persistent initialization errors are $O(\alpha+\delta)$.
+After disclosure use only the selected update, with full-length
+grids. For the persistent update, errors in the incoming $S$ register
+are multiplied in total by at most $2\sum_j|b_j x_j|\le2$.
+The later rounding contributes $O(\delta)$ by the finite-register
+bounds of \cite{pair}. The adjacent controller uses the last prefix
+scale directly in the first suffix update. For $k\le c_0T\gamma^2$
+choose $c_0$ and $\delta/\gamma$ sufficiently small to separate
+the two thresholds. The prefix count is then $O(B)$.
+This proof only requires arbitrary arithmetic on the current scalar.
+
+\subsection{What can be distinguished at a common cut?}
+
+Use restricted histories of norm at most $1/10$ with at least two
+remaining positions. For persistent energy, append zeros and a final
+scalar $z$. The result is $E+z^2+2\eps z S$. For either sign one can
+place the history of smaller energy at $1/4$ with $0.4\le|z|\le0.6$.
+Choose the sign so the change in $S$ reinforces the energy difference.
+Thus any two histories in one state before disclosure differ by
+$O(\gamma)$ in both $S$ and $E$. For the adjacent panel the same
+argument uses an immediate scalar $z$ followed by zeros and gives
+$O(\gamma)$ differences in $U$ and the most recent scalar.
+Both tests use a single common selector value for any given pair.
+They are legal even if the request arrives during the appended suffix.
+
+For bounded $k\ge4$, examine the first four inputs. At $(0,1/32,0,0)$
+the Jacobian of $(S,E,U,x_4)$ converges, as $T$ increases, to the
+matrix with rows
+\[
+ (e^{-1},0,0,0),\quad (0,1/16,0,0),\quad
+ (\eps/16,1/16,\eps/16,0),\quad(0,0,0,1).
+\]
+Its determinant is nonzero. The inverse function theorem with the
+coefficients as parameters gives a fixed open box in the image.
+Packing at spacing larger than the state widths gives
+$\Omega(\gamma^{-4})$ states. For $k=3$ use the same point truncated
+to three coordinates and $(S,E,x_3)$, giving $\Omega(\gamma^{-3})$.
+For $k\le3$ simply store the prefix scalars rounded to a sufficiently
+small constant times $\gamma$. This gives $O(\gamma^{-k})$ choices.
+The bounded Gram norms make the change of final energy $O(\gamma)$
+with arbitrarily small constant. Initialize the selected summaries
+from these scalars and use the suffix controller above. This proves
+the short-prefix statements and covers any fixed bounded range of
+$k\ge4$ with constants depending on that range.
+
+\section{Longer prefixes and the cost of a weak direction}
+
+Assume $k$ exceeds a sufficiently large absolute constant. We give
+the rescaling of the common-input lower bound in \cite{pair}, including
+the part that can cease to give information. Use
+$R=\lfloor k/4096\rfloor$ blocks of thirteen inputs after five initial
+scalars. They all finish before disclosure. At their boundaries the
+last input is zero and the summaries are $P=(S,E,U)$.
+A fixed three-dimensional box of initial values is reachable with
+squared input norm below $1/250$. Use the four-input box above and
+append zero, varying the first three summaries at fixed $x_4$.
+Every later block uses at most $10/k$ squared input norm, so all
+histories used have norm below $1/10$.
+
+\subsection{Rescaled local controls}
+
+A control after a zero consists of $(w_1,w_2,w_3,w_4,0)/\sqrt{k}$
+with $\|w\|_2\le2$. Let $A,B'$ be the local four entries of $a,b$
+multiplied by $\sqrt T$. Let $H,H_0$ be the persistent and adjacent
+four-column Gram blocks. With $\alpha=\sqrt{k/T}$ the change at
+$S=s$ satisfies
+\[
+ \left(\frac{k}{\alpha}\Delta S,k\Delta E,k\Delta U\right)
+ =\left(A^\top w,\ w^\top H w+2\alpha s(B')^\top w,\
+                  w^\top H_0w\right).
+\]
+For $|s|\le1/5$ the image contains a fixed neighborhood of
+$b_*=(0,1,1)$ uniformly even as $\alpha$ tends to zero.
+Indeed along a convergent subsequence of positions divided by $T$,
+$A$ tends to a positive constant times the all-ones vector,
+$B'$ to a bounded multiple of it and $H$ to the identity.
+At $w_*=(1,0,-1,0)/\sqrt2$ every limit map gives $b_*$.
+The three derivative rows span the independent vectors
+$\mathbf{1}, w_*,H_0w_*$. Apply the inverse function theorem to an
+invertible minor with the coefficients as parameters. Compactness
+of the limiting parameter set yields the uniform neighborhood.
+
+A block is a control, then $(v,\sigma\eta,0)/\sqrt{k}$, then another
+control. Choose fixed small $\eta>0$, $|v|\le\eta$ and
+$\sigma\in\{-1,1\}$. In the displayed rescaled coordinates each middle
+perturbation is $O(\eta)$. Consequently a center $m$ can be sent at
+the cut after $v/\sqrt k$ to $m+b_*/k+u$ and at block end to
+$m+2b_*/k+u$ for any $\|u\|_1\le h=\rho\alpha/k$ with fixed small
+$\rho>0$. To do this, undo the $v$ update at the intermediate target,
+first in $S$ and then in both energies. The first control is independent
+of the sign. Use the second control to compensate the sign and reach
+the final target. No extra factor of $\alpha$ multiplies the reachable
+range of $v$.
+
+For fixed controls the shear of the persistent energy in $S$ has
+coefficient $O(\alpha/k)$. At the intermediate cut use
+$J_\pm=U_*\pm2\eps\eta v/k$, where $U_*$ includes $v^2/k$.
+After the sign the new adjacent energy is $J_\sigma+\eta^2/k$.
+Each intermediate range of $J_\pm$ has width $O(\gamma)$ in any
+one state by using the corresponding sign and zero, then a final
+scalar to reach the threshold. Persistent coordinates also have
+width $O(\gamma)$. Thus the endpoint error in replacing either
+part of a block by a translation of the selected coordinates is
+$O(\alpha\gamma/k)$, uniformly over the histories of a state.
+
+\subsection{A bound uniform in the disclosure time}
+
+We detail the width argument to identify the scale lost by treating
+the entire prefix as a shorter instance. For each boundary state take
+its coordinate box, with center $m$ and width sum $W$. For nested
+boxes the increase in $W$ is at least twice the one-norm displacement
+of centers, coordinate by coordinate. For an anchor $p$ in the
+initial box define
+\[
+ F_j(p)=\max_{\rm states}
+ \left(W-\|m-p-2jb_*/k\|_1\right).
+\]
+Then $F_0\ge0$ and $F_R\le C\gamma$.
+Take a maximizing state. If the center misses the current target by
+more than $h$, move it toward the target by $h$ in addition to drift.
+Containment yields gain at least $h-O(\alpha\gamma/k)$.
+
+Otherwise aim exactly at the target after drift. For
+$q=p+(2j+1)b_*/k$ and $l=2\eps\eta v/k$, the intermediate target
+midpoints are $(q_S,q_E,q_U+l,q_U-l)$. Denote the absolute differences
+from the actual state midpoints by $D_S,D_E,D_+,D_-$. For each of these
+four intervals its width exceeds the corresponding starting width by
+at least twice the midpoint displacement up to $O(\alpha\gamma/k)$.
+Select the sign with larger $D_\sigma$. The remaining common inputs
+carry the three selected widths into a single successor, with the
+same order of shear error. They also carry the original starting box
+to the final target up to that error. By containment, at most half the
+total width gain is spent on the final center penalty, up to the shear
+error. The potential gain is therefore at least
+\[
+ D_S+D_E+\max(D_+,D_-)-O(\alpha\gamma/k).
+\]
+The three distances sum to the one-norm distance in four coordinates
+after taking the half-sum and half-difference of the last two midpoints.
+
+For uniform independent $p,v$ the target $(q,l)$ has volume
+$\Theta(1/k)$ in four dimensions. Cubes of radius
+$c_1(kM(k))^{-1/4}$ around the at most $M(k)$ intermediate centers
+cover at most half that volume for small enough $c_1$.
+Averaging and adding over $R$ blocks therefore gives
+\[
+ C_2\gamma\ \ge\
+ c_2 k\min\{\rho\alpha/k,(kM(k))^{-1/4}\}.
+\]
+The accumulated shear error is $O(\alpha\gamma)$ and is included on
+the left. If $k\ge C_0T\gamma^2$ with $C_0$ sufficiently large, then
+$\alpha\ge\sqrt{C_0}\gamma$ excludes the first alternative.
+The other implies $M(k)=\Omega(k^3/\gamma^4)$, as claimed.
+
+\section{Scope}
+
+The proof separates the motion of the weakest direction in one step
+from the volume of the distinctions that can be tested at the next
+cut. The former limits when repeated state merging forces a loss of
+accuracy. The latter sets the memory exponent once that argument is
+active. The exact transition when $k$ is comparable to $T\gamma^2$
+is unresolved where the early and joint orders differ. The result
+uses continuous inputs, a fixed external deadline and the specified
+quadratic panels. It gives no cycle prediction or register width at
+a concrete matrix size.
+
+\begin{thebibliography}{9}
+\bibitem{pair}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/1c3324de54991fd92bb4c1d6d69f54e8462665bf/notes/core/optimal-memory-and-interaction-duration.tex}{How long a partial product matters}.
+Sections 2 and 6 give the baseline controllers, shared-input
+construction and fixed-fraction delay bound. Here the control
+coordinates are rescaled separately for a prefix of length $k$.
+\end{thebibliography}
+\end{document}
