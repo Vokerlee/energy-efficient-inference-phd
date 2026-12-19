@@ -36,6 +36,8 @@ change saves cycles, frees memory or reduces energy use.
   the number of visits can change the leading cost at fixed input volume.
   For a fixed number of [complete reductions](research/results.md#conditional-order),
   conditional dimensions also give a rule for choosing their order.
+  A [shrinking tolerance](research/results.md#resolution-between-visits) can
+  erase the growing memory advantage of longer visits.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.
