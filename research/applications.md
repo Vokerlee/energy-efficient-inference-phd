@@ -253,6 +253,18 @@ distinguishes a consumer that depends on one early row from a consumer
 that awaits all rows. Both conclusions depend on the modeled ports and
 a single near-core context.
 
+The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
+checks all original row-completion streams beyond that cut. At
+32 B/tick, complete K wins from 1,615 consumer ticks per row in the
+independent unlimited-staging model. With charged shared staging,
+a 1,696-tick consumer still favors K windows at 64 slots and favors
+complete K at 96. Complete K with 96 slots reserves 537 KiB of total
+result memory and finishes in 2,321,914 ticks. The two-slot windowed
+plan reserves 1,733.5 KiB and takes 2,731,785 ticks. This is a joint
+layout and storage choice at unchanged arithmetic for a hypothetical
+ordered consumer. At the 81-tick comparison price, adding the receiver
+does not change the best layout at either tested DMA rate.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
