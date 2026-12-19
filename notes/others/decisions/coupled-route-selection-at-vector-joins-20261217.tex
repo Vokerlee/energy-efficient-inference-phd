@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Selecting finite matrix implementations at vector joins}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Numerical contract and hardware objective.}\label{basis0}
+Let node \(i\) denote one group of scalar outputs that a matrix
+implementation can jointly select. Its decoded finite result in
+route \(a\in\{0,1\}\) is \(y_i^a\), and its common reference is
+\(y_i^*\). A fixed coordinate-wise operation \(f_i\) may be applied
+before decoding the graph output. Define
+\(r_i^a=f_i(y_i^a)-f_i(y_i^*)\) and
+\(\delta_i=r_i^1-r_i^0=f_i(y_i^1)-f_i(y_i^0)\).
+For a receiver edge \(e=(i,j)\), let \(P_{ie}\) and \(P_{je}\)
+select coordinates of the same dimension that are compared by
+subtraction. The edge error for labels \(a,b\) is
+\[
+Q_e(a,b)=\left\|P_{ie}r_i^a-P_{je}r_j^b\right\|_2^2.
+\]
+Let \(R>0\) denote the squared norm of the concatenated
+reference output at the declared cut. It includes local exported
+values and the edge differences. For a route assignment \(z\), the
+normalized loss is
+\[
+L(z)=R^{-1}\left(\sum_i\|r_i^{z_i}\|_2^2+
+\sum_{e=(i,j)}Q_e(z_i,z_j)\right).
+\]
+Let \(w_i(a)\) be the declared hardware service cost of selecting
+route \(a\) at node \(i\), and \(s_e\ge0\) be a declared pairwise
+price for incident unequal routes. The scalarized score is
+\[
+S_\lambda(z)=
+\sum_i w_i(z_i)+\sum_{e=(i,j)}s_e[z_i\ne z_j]+\lambda L(z),
+\qquad \lambda\ge0 .
+\]
+An actual shared operand cache or pipeline may introduce dependencies
+outside this pairwise model. Each node must have a physically
+independent route choice. In particular, splitting an N128 panel
+into diagnostic channel subsets does not itself justify independent
+execution choices for them.
+
+\paragraph{Extension to affine receivers and its limit.}
+For a receiving output with error
+\(\sum_i L_i r_i^{z_i}\), write
+\(r_i^{z_i}=r_i^0+z_i\delta_i\). Its squared norm
+is a binary quadratic with pair coefficient
+\(2\langle L_i\delta_i,L_j\delta_j\rangle\).
+Summing over distinct outputs adds the coefficients. The map
+\(L_i\) must combine all paths from the same route node into
+the receiving output before taking a norm. This allows
+reconvergent affine vector graphs and accommodates exact
+linear inverses of transformed convolutions. A nonlinear
+operator applied independently before the join, or a verified
+common affine branch of the receiver for all assignments,
+also fits the formula. Nonlinear operations after the join can
+create higher-order interactions. For binary values
+\(z_1,z_2,z_3\), the squared error of
+\(\operatorname{ReLU}(z_1+z_2+z_3-2)\) with reference zero
+equals \(z_1z_2z_3\). Its third mixed finite difference is
+one. Every unary-plus-pairwise model in these same three
+variables has third mixed difference zero. Additional
+variables, a verified local approximation, or a different
+solver are therefore required for that receiver.
+
+\paragraph{Representation via a cut.}\label{basis1}
+For a pair cost \(V_e(a,b)\), its mixed finite difference is
+\(d_e=V_e(0,0)+V_e(1,1)-V_e(1,0)-V_e(0,1)\).
+The pair part of the score has
+\[
+d_e(\lambda)=-2s_e-\frac{2\lambda}{R}
+  \langle P_{ie}\delta_i, P_{je}\delta_j\rangle .
+\]
+This identity follows by expanding the four squares. The same
+calculation applies to the addition of separately mapped terms,
+with the opposite sign before their inner product. The common
+reference cancels from the mixed difference. It remains required
+for the unary terms and deployment tolerance.
+\emph{The route difference, including preceding vector maps,
+determines the signed coupling.} It can change under ReLU even
+when the underlying matrix operation is held fixed.
+
+For \(d_e<0\), the edge needs equal reversal parity at both ends.
+For \(d_e>0\), it needs opposite parity. A zero interaction
+imposes no condition. A common relabeling making every pair
+submodular exists exactly when every cycle in the nonzero
+interaction graph has an even number of positive interactions.
+For necessity, add parity requirements around a cycle. For
+sufficiency, propagate parities along a spanning forest and use
+the cycle condition on every remaining edge. Fixed parallel
+interactions sum before checking the condition. After relabeling,
+write each pair as a constant and two unary terms plus a
+nonnegative oriented one-way disagreement charge, and minimize
+by an \(s\)-\(t\) cut~\cite{kolmogorov}. If parity conflicts,
+enumerate labels at one conflict endpoint and reduce the incident
+pair costs to unary terms. This covers all assignments and
+eventually reaches cut instances. The number of branches can
+grow exponentially.
+
+For fixed endpoints and costs, the sign graph changes only at
+the nonnegative zeros of \(d_e(\lambda)\). Zero edges are removed
+at each equality boundary. Thus the price axis admits an exact
+partition into cut-admissible and conflicting open intervals,
+with boundary points separately evaluated. Cut-admissibility
+need not be monotone. With one four-edge cycle, let the four
+couplings be \(-4+4\lambda,-4+2\lambda,-4,-4\).
+There is a parity conflict for \(1<\lambda<2\), and none on
+either exterior interval. The same cycle is admissible at
+\(\lambda=1,2\).
+
+\begin{proposition}
+Suppose every edge has an independent set of possible signs,
+possibly including zero. Form the graph of all edges for which a
+nonzero sign is possible. Every simultaneous sign assignment admits
+a cut relabeling if and only if the edges with just one permitted
+nonzero sign satisfy the cycle parity condition and every edge
+permitting both signs is a bridge of the graph of possible edges.
+\end{proposition}
+
+\begin{proof}
+A fixed-sign cycle with odd positive parity is an allowed
+conflict, by choosing all its nonzero signs. If a cycle contains a
+two-sign edge, select any nonzero signs on its other edges.
+One of the two allowed signs for the remaining edge yields odd
+positive parity. Conversely, when every two-sign edge is a bridge,
+every possible nonzero cycle lies entirely in the fixed-sign
+graph and has the required parity.
+\end{proof}
+
+A bridge can still require its sign to be resolved to apply one
+specific relabeling. Existence for each completion leaves open
+whether the same relabeling works before observation. The proof
+requires independent sign uncertainty, or gives a sufficient
+check when actual signs are correlated. An inexpensive input to
+this test may be a bound on the endpoint energies of the two
+route differences. With
+\(A_e=\|P_{ie}\delta_i\|_2^2\) and
+\(B_e=\|P_{je}\delta_j\|_2^2\), Cauchy--Schwarz gives
+\[
+-2s_e-2\lambda\sqrt{A_eB_e}/R
+\le d_e(\lambda)
+\le -2s_e+2\lambda\sqrt{A_eB_e}/R .
+\]
+This use of an energy bound concerns the structure of the
+optimization problem. It gives no general approximation guarantee
+for the individual route scores. A deployment needs a causal
+source of such bounds; reconstructing both complete finite
+outputs merely exposes an offline comparison.
+
+\paragraph{Why an exact scalarized solver can miss a budget optimum.}
+With two scalar outputs of reference \((100,100)\), use errors
+\((3,4)\) in the cheap route and \((0,0)\) in the expensive one.
+Give the routes costs one and two per node, zero switching price,
+and retain the two local outputs and their difference.
+The relevant work/error pairs in unnormalized squared units
+are \((2,26),(3,18),(4,0)\). The middle point is the cheapest
+point under a squared error bound of 19. It is never a weighted-sum
+minimizer because it lies strictly above the segment joining
+the endpoints. Hence a hard-budget optimum can require different
+search even when a weighted sum is solved exactly.
+
+\paragraph{An upstream witness to test.}
+For two routes sharing one decoded weight matrix \(W\), suppose
+their only difference is an input residual \(e_i\) at node \(i\),
+and that the downstream affine map is fixed. Write
+\(F_i\) for the corresponding linear map from input residual to
+the selected edge output. The interaction then depends on
+\(e_i^\mathsf{T} F_i^\mathsf{T}F_j e_j\). With a precompiled
+approximation \(G_0\) to \(F_i^\mathsf{T}F_j\) and a certified
+operator norm bound \(\rho\) on the remainder, the interval
+\[
+e_i^\mathsf{T}G_0e_j
+ \ \pm\ \rho\|e_i\|_2\|e_j\|_2
+\]
+is an enclosure of the needed bilinear form. Diagonal, block
+diagonal or low-rank \(G_0\) gives a family of candidate evaluators.
+One can also add conservative rounding terms in output space.
+The necessary distinction is availability: both input residuals
+may be constructed from rounded candidate operands before the
+matrix products in this restricted case. Native route switching
+between im2col and Winograd may change transformations, weight
+codes and rounding sites, and the same residual description
+requires a separate proof. No assertion about usefulness or
+service cost follows from this inequality alone.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Numerical contract and hardware objective} (p.~\pageref{basis0}) and
+\emph{Representation via a cut} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{kolmogorov}
+V. Kolmogorov and R. Zabih.
+\emph{What Energy Functions Can Be Minimized via Graph Cuts?}
+IEEE TPAMI, 26(2), 147--159, 2004.
+\href{https://doi.org/10.1109/TPAMI.2004.1262177}{DOI}.
+\end{thebibliography}
+\end{document}

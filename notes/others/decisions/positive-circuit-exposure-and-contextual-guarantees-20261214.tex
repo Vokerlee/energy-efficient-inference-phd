@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RN}{\operatorname{RN}}
+\title{Positive linear circuits: compositional error bounds and their limits}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing scientific apparatus}
+This is a new analytical derivation, unexecuted. No existing numerical gate
+tests these statements. The recurrence below is a restricted componentwise
+roundoff analysis, not a new verification theory. Classical error propagation
+is established~\cite{higham,ballard}; sound joint graph/precision optimization
+exists in Anton/Daisy~\cite{daisy}. Hardware-aware arithmetic/data-movement
+synthesis exists in Diospyros~\cite{diospyros}. A general optimizer combining
+those words would not itself be a new dissertation contribution.
+
+The purpose is narrower: extend the earlier FIXED-decoder sufficient error
+bound to a relation between different positive linear circuits, state exactly
+what composes, and test whether the relation preserves native observed words.
+It supplies a control and a counterexample for further research, not a chosen
+PhD topic or a proof of accelerator benefit.
+
+\section{Declared circuit and arithmetic model}\label{basis0}
+Let $x=(x_1,\ldots,x_n)\in\R^n$ be the exact real interpretations of $n\ge1$
+stored input words, with known componentwise bounds $|x_i|\le M_i$ and
+$M_i\ge0$. Signed inputs are permitted. A finite directed acyclic circuit has
+input nodes $1,\ldots,n$ and internal nodes $v$ in a topological ordering.
+For each internal node, its parent set is $\mathcal P_v$ and its fixed
+coefficients are $a_{vw}\ge0$, $w\in\mathcal P_v$. Its REAL map is
+\[
+ y_v=\sum_{w\in\mathcal P_v}a_{vw}y_w,\qquad y_i=x_i.
+                                                               \tag{1}
+\]
+The $a_{vw}$ are the ACTUAL coefficients of this graph, interpreted exactly;
+coefficient quantization relative to another desired map is a separate defect.
+The graph may share intermediate results. Equal input aliases must refer to
+the same input variable, rather than being silently replaced by independent
+variables.
+
+The implemented primitive at node $v$ must have a proved contract
+\[
+ \widehat y_v=
+ \left(\sum_w a_{vw}\widehat y_w\right)(1+\delta_v)+\epsilon_v,
+ \quad |\delta_v|\le u_v,\quad |\epsilon_v|\le\eta_v,
+ \quad u_v,\eta_v\ge0.                                        \tag{2}
+\]
+No independence between errors is assumed. Contracts hold on admitted operand
+domains, with overflow, FTZ, invalid values and hidden fusion either excluded
+by proof or included explicitly in the primitive model. Separate products and
+additions are separate nodes. A native multi-operation GEMM instruction cannot
+be assigned one final-rounding contract merely by naming it a matrix product.
+An FMA or custom truncated accumulator needs its own actual contract.
+
+For binary32 RNE with gradual underflow and no overflow, a general multiplication
+can use $u_v=2^{-24}$ and conservative representable $\eta_v=2^{-149}$.
+Addition of two binary32 words may use the same $u_v$ and $\eta_v=0$, since
+a subnormal exact sum lies on the binary32 subnormal lattice and is exact.
+Only a certified exact operation may set both parameters to zero. A power-of-two
+coefficient alone is insufficient if scaling can underflow or overflow.
+
+\section{A compositional componentwise majorant}
+Associate with node $v$ row vectors $P_v,A_v\in\R_+^{1\times n}$ and a scalar
+$B_v\ge0$. At an input, $P_i=A_i=e_i^T$ and $B_i=0$, where $e_i$ is the
+coordinate vector. For an internal node define
+\begin{align}
+ P_v&=\sum_w a_{vw}P_w,\nonumber\\
+ A_v&=(1+u_v)\sum_w a_{vw}A_w,\nonumber\\
+ B_v&=(1+u_v)\sum_w a_{vw}B_w+\eta_v.                         \tag{3}
+\end{align}
+Thus $P_vx$ is the exact real result; $A_v\ge P_v$ componentwise. The tuple
+records a real coefficient row, a rounding majorant and an absolute defect.
+It is a restricted abstract semantics within existing analysis machinery.
+Construction of full coefficient rows is NOT assumed cheap at runtime.
+
+\begin{proposition}[General analytical composition bound]
+If the primitive contracts and their domains hold throughout the execution,
+\[
+ |\widehat y_v-P_vx|\le (A_v-P_v)|x|+B_v
+                         \le (A_v-P_v)M+B_v.                 \tag{4}
+\]
+Here $|x|$ and $M$ are column vectors and the products in (4) are scalar sums.
+\end{proposition}
+\begin{proof}
+Input errors are zero. Suppose the claim holds at all parents. Put
+$s=\sum_w a_{vw}\widehat y_w$ and $s_0=P_vx$. By (2),
+\[
+ |\widehat y_v-s_0|
+ \le(1+u_v)\sum_w a_{vw}|\widehat y_w-P_wx|
+      +u_v|P_vx|+\eta_v.
+\]
+Use the inductive bounds and $|P_vx|\le P_v|x|$ by positivity. The coefficient
+row is $(1+u_v)\sum_w a_{vw}(A_w-P_w)+u_vP_v=A_v-P_v$;
+the remaining scalar is $B_v$. This proves (4) by topological induction.
+Shared ancestors need no independence assumption. The proof over-approximates
+correlations between their rounding errors and need not be sharp.
+\end{proof}
+
+The row $A_v$ can also be expanded over directed paths from each input:
+each path contributes the product of its $a$ coefficients and its factors
+$1+u_w$. For uniform $u$, this is a nonnegative polynomial in $1+u$ whose
+coefficients describe weighted path lengths. The scalar $B_v$ propagates each
+absolute defect through later positive edges and rounding factors. This path
+expansion is an ordinary consequence of (3), not a new path-counting theorem.
+Replacing all path lengths by one maximum recovers a coarser gamma/depth bound.
+
+\section{Where the relaxed bound is sharp}
+\paragraph{Tightness belongs to the chosen abstraction.}\label{basis1}
+In the RELAXED model where every $\delta_v\in[-u_v,u_v]$ and
+$\epsilon_v\in[-\eta_v,\eta_v]$ is freely admissible at every node and the
+input set is the whole box $[-M,M]$, the upper bound (4) is attained:
+choose $x=M$, every $\delta_v=u_v$ and every $\epsilon_v=\eta_v$.
+Induction gives $\widehat y_v=A_vM+B_v$ and $y_v=P_vM$.
+No probabilistic independence is involved; this is a Cartesian admissible
+error model. If additional domain restrictions exist, the all-positive
+trajectory must itself satisfy them before this attainment claim is used.
+
+Consequently one cannot improve the universal bound inside that relaxed model
+merely by a different search procedure. Actual native rounding errors are
+functions of operands and need not admit the all-positive assignment.
+Source formats, exact-operation conditions and joint rounding relations can
+therefore improve a native bound without contradicting tightness of the
+relaxation. This connects the earlier finite-source/common-witness limitations
+to the current circuit relation; it is not a new general completeness theorem.
+
+\section{What graph replacement preserves under a common context}
+Consider two circuits with the SAME input variables, source versions and
+output interface. Stack output rows into matrices $P,A$ and stack the $B_v$
+into a column $B$. Suppose a replacement satisfies
+\[
+ P'=P,\qquad A'\le A,\qquad B'\le B                         \tag{5}
+\]
+componentwise. Then it has a no-larger bound (4) for every nonnegative input
+box $M$ admitted by both arithmetic contracts.
+
+\begin{proposition}[A sufficient positive-context relation]
+If an output interface satisfying (5) is plugged into the SAME subsequent
+positive linear circuit with the SAME primitive contracts, all subsequent
+output coefficient rows remain equal and their majorants/absolute defects
+remain componentwise no larger after replacement.
+\end{proposition}
+\begin{proof}
+All unchanged external inputs have equal tuples. Equation (3) is monotone in
+parent $A,B$ because its coefficients are nonnegative. It is linear in parent
+$P$. Induction through the common context preserves (5). Multiple consumers
+or repeated input aliases do not invalidate this algebraic induction.
+\end{proof}
+
+The relation permits different encoders, decoders and internal graphs. It is
+a sufficient relation for these CONSERVATIVE bounds, not a complete test for
+actual rounding equivalence or an unknown nonlinear context. Context domains
+must remain valid for both executions. A context whose modes depend on computed
+values need not remain the same context after replacement; its alternative
+paths and costs require separate analysis, as in the earlier DAG/relational
+notes. Signed coefficient maps need an appropriate general error analysis,
+not silent application of this positive-coefficient formula.
+
+For a FIXED pair of equal $P$ matrices, dominance of affine bounds for all
+FORMAL nonnegative $M$ is equivalent to componentwise dominance of $A$ and $B$:
+$M=0$ tests $B$ and arbitrarily large individual coordinates test $A-P$.
+This algebraic equivalence is NOT a native necessity theorem when overflow,
+input formats or fixed domains restrict which $M$ are admissible. For one
+fixed bounded box, rowwise scalar comparison in (4) can suffice even when
+the componentwise rows are incomparable.
+
+\section{Why operation count and longest path are insufficient summaries}
+For three inputs with exact leaves and uniform addition allowance $u>0$,
+compare $(x_1+x_2)+x_3$ and $x_1+(x_2+x_3)$. Both use two additions and have
+longest depth two, with real row $(1,1,1)$. Their majorants are
+\[
+ A_1=((1+u)^2,(1+u)^2,1+u),\qquad
+ A_2=(1+u,(1+u)^2,(1+u)^2).                                  \tag{6}
+\]
+Neither dominates componentwise. Their bounds differ by
+$u(1+u)(M_1-M_3)$. Thus which bound is smaller depends on WHERE the input
+magnitudes occur, not only total operations or longest depth. This is a
+classical summation-order phenomenon~\cite{higham}, not a claimed new result.
+
+\section{Identical majorants do not preserve native output words}
+There is a stronger limitation than incomparable rows. Consider the two
+balanced four-leaf trees
+\[
+ T_1=\RN(\RN(x_1+x_2)+\RN(x_3+x_4)),\quad
+ T_2=\RN(\RN(x_1+x_3)+\RN(x_2+x_4)).                         \tag{7}
+\]
+Under a common binary32 addition contract they have the SAME tuple
+\[
+ P=(1,1,1,1),\quad A=((1+u)^2,(1+u)^2,(1+u)^2,(1+u)^2),
+ \quad B=0,\qquad u=2^{-24}.                                 \tag{8}
+\]
+Choose BF16 source values $(x_1,x_2,x_3,x_4)=(1,u,-1,u)$.
+All are normal BF16 words, exactly embedded in binary32. In $T_1$,
+$\RN(1+u)=1$ by the even tie and $-1+u$ is exactly representable, so
+$T_1=u$. In $T_2$, $1-1=0$ and $u+u=2u$ are exact, so $T_2=2u$.
+The REAL target is $2u$. All nonzero intermediate values are normal and finite.
+This is an analytical word derivation, not executed device conformance.
+
+Multiplying the four leaves by BF16 ones embeds the arithmetic in two legal
+reduction-tree choices for a padded $K=128,N=128$ dot-product panel. This does
+not identify the target chip's actual tree, impose $M=128$, estimate cycles or
+establish a useful neural-network error rate. The construction is deliberately
+at a rounding boundary. Equal $(P,A,B)$ summaries preserve their declared bound
+but do not preserve the actual output word, even before a downstream guard.
+Thus this summary cannot be advertised as complete observational semantics.
+More precise source relations can sometimes prove an individual tree exact;
+the tuple is not a lower bound on what another analyzer can establish.
+
+\section{Runtime and physical-cost obligations}
+The tuple construction is an ANALYSIS, not a runtime observer algorithm. For
+a large matrix graph, forming $P,A$ or evaluating $(A-P)M$ densely can itself
+require matrix-scale work and violate our no-extra-GEMM requirement. A useful
+specialization must compile the needed rows into small justified tables,
+prepared constants or cheap scalar reductions, and price acquiring $M$,
+range/epoch guards, counters and outward evaluation. No such useful hardware
+specialization is established here. Old unfused-scan and dense-state costs
+remain strong negative controls.
+
+The numerical relation also contains NO cost theorem. Fewer graph nodes need
+not imply fewer array issues, bytes or bank accesses. Sharing, packing,
+retention, spilling, domain conversion and contention can invalidate additive
+local-cost substitution. Diospyros explicitly assumes a suitable shuffle
+backend and a restricted extraction model~\cite{diospyros}; Daisy explicitly
+separates sound accuracy from heuristic cost ordering~\cite{daisy}. Replacing
+those models by a native matrix/feeder service model is an additional scientific
+obligation, not proof the old methods cannot express one.
+
+For adaptive graph switches, the stored state and its conversion error/cost
+must also be related. Equality of real input-output maps alone supplies no
+cheap conversion, missing source values, reference bits or safe post-divergence
+continuation. Earlier opacity and restoration counterexamples remain in force.
+
+\section{Research decision}
+A nontrivial restricted preservation relation is now explicit across changed
+positive graphs, while its native-word and runtime-cost limits are explicit
+as well. The generic mathematical ingredients are established prior. Therefore
+the next meaningful contribution must concern a useful, priced restricted
+synthesis/observation class or a new informative limit, rather than claiming
+that (3) itself creates a new universal scientific apparatus. No new proof grid,
+model download or numerical campaign is justified by these elementary cases.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared circuit and arithmetic model} (p.~\pageref{basis0}) and
+\emph{Tightness belongs to the chosen abstraction} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+2nd edition, SIAM, 2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Established background; no new textbook passage audited.
+\bibitem{ballard} G. Ballard et al. Improving the Numerical Stability of Fast
+Matrix Multiplication. SIMAX 37(4), 1382--1418, 2016.
+\url{https://arxiv.org/pdf/1507.00687v2}. Earlier focused review scope retained;
+full proof, scaling methods and experiments not reproduced.
+\bibitem{daisy} E. Darulova, E. Horn, S. Sharma. Sound Mixed-Precision
+Optimization with Rewriting. ICCPS 2018, 208--219.
+\url{https://doi.org/10.1109/ICCPS.2018.00028}.
+\url{https://malyzajko.github.io/papers/iccps2018.pdf}.
+Focused Introduction/II and V-C, with IV-B/V-B excerpts; earlier preprint
+\url{https://arxiv.org/pdf/1707.02118v1} calls the tool Anton. Some final PDF
+follow-up opens failed; targeted cached primary sections supplied the reading.
+Full proofs, implementation and experiments not reproduced.
+\bibitem{diospyros} A. VanHattum, R. Nigam, V. T. Lee, J. Bornholt,
+A. Sampson. Vectorization for Digital Signal Processors via Equality Saturation.
+ASPLOS 2021, 874--886. \url{https://doi.org/10.1145/3445814.3446707}.
+\url{https://www.cs.cornell.edu/~asampson/media/papers/diospyros-asplos2021.pdf}.
+Focused Introduction, 3.1, floating-point paragraph/3.4, 5.2 and 6;
+implementation, validation proofs and experiments not reproduced.
+\end{thebibliography}
+\end{document}

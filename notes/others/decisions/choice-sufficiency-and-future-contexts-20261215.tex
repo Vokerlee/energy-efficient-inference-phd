@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\A}{\mathcal A}
+\title{Choice sufficiency, nonunique reductions and future numerical contexts}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, prior and the actual change of question}
+All statements here are analytical, unexecuted. No novelty, minimum physical memory, neural
+prevalence, native speedup or measured energy benefit is established.
+The numerical triple below is REUSED from the existing companion note
+\nolinkurl{common-action-capabilities-and-source-provenance-20261214.tex}; it
+is not a newly discovered conflict, experiment or improved codec.
+
+Vu's computational sufficiency already treats set-valued procedures and
+distinguishes them from preserving a single-valued function~\cite{vu}.
+The existing Basu reviews cover compatible hyperedges~\cite{basu}.
+Dynamic information comparisons robust to auxiliary signals also have prior
+apparatus~\cite{dynamic}. Minimum contained behaviors of incompletely specified
+machines also have a closed-cover apparatus~\cite{villa}. None becomes new
+by replacing inputs with tensors.
+The new local consequence examined here is which earlier numerical summary
+contract is actually required: preserve every safe-action query, select one
+safe action now, or support selection after a future context.
+
+\section{Choice versus a complete capability function}\label{basis0}
+Let $X$ be a nonempty finite source domain and $U$ a declared set of numerical
+actions. An action can specify a format and a scale. For every $x\in X$ let
+the nonempty set $\A(x)\subseteq U$ contain the allowed actions.
+The task is to output ANY member of $\A(x)$, not the whole set.
+A deterministic reduction $R:X\to Z$ is choice-sufficient if a decoder
+$d:Z\to U$ satisfies $d(R(x))\in\A(x)$ for every $x$.
+Both $R$ and $d$ are arbitrary functions for the information statements;
+their acquisition and execution costs are not supplied.
+
+\begin{proposition}[Standard finite sufficient-fibre criterion]
+$R$ is choice-sufficient if and only if every nonempty fibre $F=R^{-1}(z)$
+satisfies $\bigcap_{x\in F}\A(x)\ne\varnothing$.
+\end{proposition}
+\begin{proof}
+The common decoder answer must belong to every allowed-action set in its
+fibre. Conversely select one action from each nonempty finite-domain fibre
+intersection. There are finitely many such intersections.
+\end{proof}
+Preserving the complete set $\A(x)$ forces equality within a fibre, a
+stronger requirement. That stronger single-valued task has its ordinary
+canonical quotient. Compatible choice fibres can overlap and need not form
+the classes of one coarsest sufficient quotient.
+
+\section{A minimal inconsistent family has two different storage contracts}
+Fix an integer $h\ge3$ and $h$ source states $x_1,\ldots,x_h$ such that
+\[
+ \bigcap_{i=1}^{h}\A(x_i)=\varnothing,
+ \; \bigcap_{i\in J}\A(x_i)\ne\varnothing
+       \quad\text{for all nonempty proper }J\subset\{1,\ldots,h\}.
+                                                               \tag{1}
+\]
+Initially restrict the source domain to these states.
+
+\begin{proposition}[Immediate selection has no least sufficient reduction]
+Two retained labels suffice for immediate choice, and one label does not.
+Nevertheless no choice-sufficient reduction is a function of EVERY other
+choice-sufficient reduction on this domain.
+\end{proposition}
+\begin{proof}
+Every partition into two nonempty proper classes has nonempty fibre
+intersections by (1). The constant reduction is insufficient by (1).
+Consider sufficient partitions $\{x_1\}\mid\{x_2,\ldots,x_h\}$ and
+$\{x_2\}\mid\{x_1,x_3,\ldots,x_h\}$. Since $h\ge3$, any common coarsening
+identifies every source state: $x_1$ is identified with $x_3$ by the second
+partition, and $x_3$ with all states except $x_1$ by the first. Such a
+coarsening is constant and insufficient. Therefore there is no least
+informative sufficient reduction. There can still be several incomparable
+minimal reductions and an optimal number of labels.
+\end{proof}
+
+Now suppose a future context $C$ is revealed only after retaining $R(x_i)$.
+Contexts are finite collections of the same source states, and allowed
+actions compose by intersection:
+\[
+                    \A(x_i;C)=\A(x_i)\cap
+                                      \bigcap_{x\in C}\A(x).   \tag{2}
+\]
+The decoder receives $R(x_i)$ and the actual context $C$, but has no other
+access to $x_i$, its source-dependent code, or an earlier output transcript.
+For feasible instances it must select a member; infeasible instances may be
+required to return a distinguished refusal symbol. The proof uses only
+feasible instances, so a permission to refuse arbitrary cases would weaken
+the task and invalidate the conclusion.
+
+\begin{proposition}[Context-safe selection needs all $h$ distinctions]
+If the allowed future contexts include
+$C_{ij}=\{x_k:k\ne i,j\}$ for every distinct pair $i,j$, any exact reduction
+for (2) requires at least $h$ distinct retained labels. Storing the source
+index attains this logical bound, with unrestricted decoder computation.
+\end{proposition}
+\begin{proof}
+Suppose $R(x_i)=R(x_j)$. Use the SAME context $C_{ij}$ for both worlds.
+Each resulting action set intersects only $h-1$ original sets and is nonempty
+by (1). Their common intersection is the empty intersection of all $h$ sets.
+The same decoder input therefore cannot supply a valid action in both worlds.
+Every pair must have different labels. Storing $i$ and inspecting the supplied
+context allows the decoder to reconstruct the required intersection.
+\end{proof}
+
+The information counts are one logical bit for immediate choice versus
+$\lceil\log_2 h\rceil$ bits after the context contract is imposed. These
+are NOT acquisition-work bounds or aligned SRAM allocation. The latter
+contract also does not specify a cheap or uniquely minimal implementation.
+This is the classical continuation-distinguishability mechanism, specialized
+to set-valued numerical decisions; not a new coding or automata theorem.
+
+\section{Instantiation from an already retained BF16/FP8 witness}\label{basis1}
+Use the existing analytical source-encoding contract: positive absolute tolerance
+$\varepsilon=2^{-26}$, nearest decoded E4M3FN or E5M2 at an arbitrary integer
+power-of-two scale, with no exceptions to the specified maximum error.
+Nearest saturation is permitted; coverage-only interpretation gives the
+same particular witness. The three BF16-exact source states are the singleton
+multisets with values
+\[
+             A=9\,2^{-11},\; B=1,\; C=2^{-18}.    \tag{3}
+\]
+Here $A,B,C$ name source values, not physical memories or receiving matrices.
+The earlier note derives E4-safe scale intervals
+\[
+ I_A=[-16,-2]\cap\mathbb Z,\quad
+ I_B=[-8,9]\cap\mathbb Z,\quad
+ I_C=[-26,-9]\cap\mathbb Z.                             \tag{4}
+\]
+$A$ excludes every E5 scale because its three-significand-bit distance is
+$2^{-11}>\varepsilon$. Pairs $A,B$ and $A,C$ are exactly encodable using
+E4 scales $-8$ and $-16$, respectively. Pair $B,C$ is exactly encodable with
+E5 scale $-15$. There is no common E4 scale for $B,C$, and $A$ excludes E5,
+so all three share no action. These facts establish (1) with $h=3$ under
+the old source contract, without repeating a numerical gate.
+
+For immediate selection one reduction merges $A,B$, selecting E4 scale $-8$;
+the other class contains $C$, selecting E4 scale $-16$. Another reduction
+merges $A,C$ at E4 scale $-16$ and leaves $B$ at E4 scale $-8$.
+There is no sufficient common coarsening of these two reductions.
+
+If the original observer merged $A,B$, supplying the common future context
+$\{C\}$ creates the feasible worlds $\{A,C\}$ and $\{B,C\}$, whose safe
+actions have no overlap. The other state pairs have analogous contexts.
+Thus all three states must be distinguishable for the future-union task.
+The old full-capability observer remains sufficient; its canonical minimality
+for ALL membership queries is not contradicted by a weaker immediate selector.
+
+The older canonical-action note ALSO already derives a finite witness-scale
+core for policy selection, using a tolerance-dependent first-grid-failure
+floor. That result is not newly established by the current sufficiency
+reading; low-scale pruning must not be rediscovered as a new construction.
+
+This is a source-encoding result, not a receiving-GEMM or task-accuracy bound.
+The context in (2) must share the same scale as the prefix for the intersection
+law used here. If only format is shared while each row keeps its own scale,
+all three singletons can use E4; this witness then disappears. A BF16 fallback
+that is always allowed also makes unconstrained safe choice trivial. Exclude
+it only through an explicitly declared task/cost cap, or study the original
+FP8-only question. Do not silently drop a legal baseline.
+
+Physical operands, source rereads, indexed access and future encoding are
+separate services. If the original tensor is readable in general memory,
+the decoder can reread it instead of retaining these labels. Keeping a
+selection label does not retain the operand values or their quantization.
+No additional matrix multiplication is needed for the logical distinction,
+but no efficient general acquisition algorithm has been established here.
+
+\section{Meaning for the research apparatus}
+The desired output relation and allowed continuations must be fixed before
+asking for a minimal observer. A generic assertion that a coarsest statistic
+always exists is false for choice-only tasks. A statistic sufficient at its
+current decision point need not be reusable under a later numerical context.
+This gives a concrete test for proposed reusable hardware metadata, and a
+boundary on the old canonical-quotient language. It is supporting knowledge,
+not an established level-4 contribution or a newly missing general apparatus.
+
+Vu already gives the set-valued sufficiency premise. Basu already permits
+overlapping compatible hyperedges. The dynamic-signal paper already studies
+robust comparison in the presence of auxiliary information. Its exogenous
+signals and free-information-disposal/value semantics do not directly price
+source reads, native decoder arithmetic, memory reclamation or action-dependent
+production of future signals. Conversely, these differences alone do not
+establish novelty: an existing controlled-observation model may cover them.
+The next substantive target is a useful paid synthesis result under an
+actual producer/consumer continuation contract, rather than relabeling these
+established apparatuses or measuring the three-state example.
+
+\section{An existing sequential synthesis model covers the logical task}
+Fix a finite source alphabet, a finite allowed action menu, a positive integer
+maximum source length $K$, and the terminal valid-output relation. A finite sequential
+specification can retain the complete source prefix, read another source
+symbol, or receive an end/query symbol. At the end it permits precisely the
+valid actions, or refusal when none exists. There is one deterministic source
+successor per input; output-dependent terminal successors may be supplied.
+This embeds the task into a finite pseudo-nondeterministic specification.
+It is a semantic embedding, not a cheap construction: explicitly enumerating
+prefix states is exponential in $K$, and obtaining the valid-output relation
+can itself require expensive numerical work.
+
+The established closed-cover model seeks a deterministic behavior CONTAINED
+in a permissive specification, rather than a smallest automaton preserving
+every allowed behavior~\cite{villa}. It therefore already accommodates the
+choice-versus-complete-capability distinction. The inspected definition of
+closure requires one common output and a compatible successor set; ordinary
+single-valued language minimization is a different task. In particular,
+logical-state minimization of this finite observer is not a missing general
+apparatus to claim as a dissertation contribution.
+
+This expressibility check does not supply an economical tensor observer.
+State count does not price word widths, update arithmetic, source reads,
+deadline service or physical memory reclamation. A useful next result must
+provide a tractable, justified numerical/acquisition structure and compare
+with this same-permissiveness synthesis baseline, rather than asserting
+that choice, causality or compatible state sets were absent from prior work.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Choice versus a complete capability function} (p.~\pageref{basis0}) and
+\emph{Instantiation from an already retained BF16/FP8 witness} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{vu} V. Q. Vu. Group Invariance and Computational Sufficiency.
+arXiv:1807.05985v2, 2018. \url{https://arxiv.org/pdf/1807.05985v2}.
+Focused Section 3, Definitions 1--2, Lemmas 1--2 and partition discussion;
+main symmetry constructions not audited. This is general prior.
+\bibitem{basu} S. Basu, D. Seo and L. R. Varshney. Hypergraph-Based Source
+Codes for Function Computation Under Maximal Distortion. IEEE JSAIT 3(4),
+824--838, 2022. \url{https://arxiv.org/pdf/2204.02586v2}.
+Existing focused review reused; no stronger finite-arithmetic scope inferred.
+\bibitem{dynamic} M. Whitmeyer and C. Williams. Strong Dominance for Dynamic
+Signals. arXiv:2407.16648v2, revised 2026.
+\url{https://arxiv.org/pdf/2407.16648v2}.
+Focused model, Definitions 2.1/2.3/2.4, Theorem 2.5 statement and proof;
+remaining results and applications not audited. General prior, not a source
+for the BF16 witness or paid hardware synthesis.
+\bibitem{villa} T. Villa, T. Kam, R. K. Brayton and
+A. L. Sangiovanni-Vincentelli. State Minimization of FSM's with Implicit
+Techniques. UCB/ERL M96/17, 1996.
+\url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1996/Archive/ERL-96-17.pdf}.
+Focused introduction and Section 2 definitions/closed-cover theorem statements;
+BDD algorithms, cited proofs and experiments not audited or reproduced.
+\end{thebibliography}
+\end{document}

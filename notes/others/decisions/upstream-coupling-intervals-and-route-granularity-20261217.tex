@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{What source moments reveal about interactions between matrix routes}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Signed coupling from a common linear representation.}\label{basis0}
+Let \(z_i\) be a prepared source vector at a graph node, and
+let \(M\) map it to the difference between two candidate
+implementations of the same output. Such a map exists, in
+decoded exact arithmetic, if the routes have prepared
+operands \(Q_0(x),Q_1(x)\) and fixed weight matrices \(W_0,W_1\).
+One can set
+\[
+  z=(Q_1(x),Q_0(x)),\qquad M=[W_1,-W_0].
+\]
+The two routes need not use the same basis in their prepared
+operands. Both representations must produce the same receiving
+coordinates. For an affine contrast of two nodes with a shared
+map \(M\), the numerical interaction comes from
+\(z_i^{\mathsf T}Gz_j\), where \(G=M^{\mathsf T}M\).
+The sign of this bilinear form controls the mixed finite
+difference of the squared vector error. A nonzero switching
+price shifts the threshold. In particular, squared-error and
+route-change prices can together certify a submodular
+interaction even if the pure numerical sign is unknown.
+
+\begin{proposition}
+Let \(G\) be a real symmetric operator with smallest and
+largest eigenvalues \(\ell,u\). Given vectors \(x,y\) with
+fixed Euclidean moments \(a=\|x\|^2\), \(b=\|y\|^2\),
+\(c=x^{\mathsf T}y\), the range of \(x^{\mathsf T}Gy\)
+over compatible orientations has exact endpoints
+\[
+   \frac{\ell+u}{2}c
+     \ \pm\ \frac{u-\ell}{2}\sqrt{ab}.
+\]
+\end{proposition}
+
+\begin{proof}
+The operator \(xy^{\mathsf T}/2+yx^{\mathsf T}/2\) has at
+most two nonzero eigenvalues, \((c+\sqrt{ab})/2\) and
+\((c-\sqrt{ab})/2\). The former is nonnegative, the latter
+nonpositive. Applying the spectral bounds of \(G\) to their
+unit directions gives the stated endpoints of the trace of
+their product. An orthogonal change of orientation of \((x,y)\)
+preserves all three moments and can align these two directions
+with the maximum and minimum eigenspaces of \(G\), in either
+order. A rank-one moment matrix uses only the one nonzero
+eigenvalue; if one vector vanishes, both endpoints are zero.
+\end{proof}
+
+For a nonzero rectangular map of deficient column rank,
+\(G=M^{\mathsf T}M\) has \(\ell=0<u\). If the two source vectors
+are noncollinear, then \(|c|<\sqrt{ab}\), so both signs are
+possible from the same three moments. This remains true even
+with the exact spectral norm. The assertion is about vector
+orientations consistent with the moments. A declared finite
+quantizer or an input prior may rule out some of those
+orientations, and is additional information beyond the moments.
+
+For a concrete control take \(G=\operatorname{diag}(9,0)\).
+The pair \((4,3),(4,-3)\) has moments \((25,25,7)\) and gives
+\(144\). The pair \((3,4),(-3,4)\) has the same moments and
+gives \(-81\). They attain the positive and negative endpoints.
+
+\paragraph{Indistinguishability within attainable dynamic quantization.}
+For each row, use the minimal covering power-of-two step for
+symmetric signed INT8 and INT4. Use original rows
+\[
+a=(-4,-3,112),\qquad b=(-4,3,112).
+\]
+The shared anchor \(112\) forces step one for INT8 and step
+sixteen for INT4. It is exact in both formats. The other
+coordinates are exact in INT8 and round to zero in INT4.
+Thus the alternative-output difference before weighting is
+\((4,3,0)\) and \((4,-3,0)\), respectively. Simultaneously
+swapping the first two coordinates of both original rows
+gives the second orientation in the preceding control. This
+swap preserves the complete joint histogram of paired original
+values and the format headers. It also preserves the joint
+histogram of their quantization residuals. The same receiving
+row \((3,0,0)\) gives signed interactions \(144\) and \(-81\).
+Padding the vectors with zeros extends the construction to
+any larger physical packet. A histogram distinguished by
+bank or packet still misses the example if the swapped
+coordinates belong to the same reporting group.
+
+More generally, with diagonal \(G\) and only the paired source
+histogram available, let \(g_k=G_{kk}\) and \(d_k=x_k y_k\).
+The extrema of \(\sum_k g_k d_{\pi(k)}\) under a simultaneous
+permutation are the two assignments that respectively align
+and reverse the sorted lists. An exchange of inverted
+partners changes the sum by the product of the two differences.
+This proves the extremal assignment claim and applies
+separately within any fixed observable group. For general
+\(G=D+R\) with diagonal \(D\), adding a radius
+\(\|R\|_2\sqrt{ab}\) around that interval supplies a sufficient
+enclosure for a group-structured observer. The example
+establishes an attainable limit for permutation-invariant
+observations; it does not exclude descriptors that bind input
+coordinates to weight directions.
+
+\paragraph{Equivalent operand frames.}
+For equally shaped routes,
+\[
+ W_1Q_1-W_0Q_0=W_1(Q_1-Q_0)+(W_1-W_0)Q_0 .
+\]
+This factoring removes large shared parts from the input to
+the enclosure. Multiplying the second block of the static map
+and the first block of the source vector by the same
+positive power of two multiplies the output by that power.
+The interval divides by the square of that factor. Although
+the represented output is unchanged in the decoded model,
+the Euclidean moments and the spectral envelope change.
+A static power can be chosen from weight norms without using
+the learned activation results in the selection. If route
+preparation includes different nonlinear maps, these maps
+must already be reflected in the two prepared operands.
+
+For a convolution evaluated either by implicit im2col or
+Winograd, let \(A_D\) and \(A_W\) denote exact decoded
+implementations of the same linear readout after their own
+preparation. Suppose the unrounded prepared vectors \(v_D,v_W\)
+satisfy \(A_Dv_D=A_Wv_W\). With quantization residuals
+\(r_D,r_W\), the output difference is
+\(A_Wr_W-A_Dr_D\). These residuals can be prepared before
+the matrix products. Their unrounded equivalence must be
+checked at the desired readout. An output that applies
+rounding after partial accumulation or the inverse needs
+an additional error enclosure, as does a downstream
+nonlinearity.
+
+\paragraph{Measuring selected output directions.}\label{basis1}
+Let \(P\) be a set of selected rows of \(M\). Evaluate
+\(M_Px,M_Py\) as charged scalar products, and write
+\[
+ x^{\mathsf T}Gy=\langle M_Px,M_Py\rangle+
+                x^{\mathsf T}M_{\bar P}^{\mathsf T}M_{\bar P}y.
+\]
+A static row-Gram absolute-sum bound for the unmeasured
+\(M_{\bar P}M_{\bar P}^{\mathsf T}\) provides a spectral
+upper bound on the residual. Its zero lower bound is
+valid. The corresponding orientation interval combines
+with the exact projected dot. The square-root factor admits
+the conservative expression
+\((2^{-k}a+2^k b)/2\) for any integer \(k\); a few
+exponent choices require shifts and additions.
+If the exact remaining output energies were known, their
+product also gives an interval by Cauchy--Schwarz. This is a
+retrospective control. For unconstrained vectors of given
+norms it has sharp endpoints, attained by parallel and
+antiparallel residuals. In a linked matrix graph, the exact
+input data may constrain the attainable residual orientations.
+
+\paragraph{Choosing adaptation scope before observing signs.}
+If nodes in a group are required to use one common label,
+internal edge terms become unary costs. For distinct groups
+\(U,V\), the induced mixed difference is the sum of those of
+the original edges between the groups. An interval for
+that sum follows by summing endpoints. The choice space
+is restricted, so an offline optimum gives the attainable
+cost of this restriction. For any partition whose resulting
+simple quotient graph is a forest, every realization of the
+couplings admits a relabeling to submodular pair costs:
+propagate parities independently from a root of each tree.
+This assertion guarantees solver structure in advance.
+It does not resolve the actual edge signs or select a
+route assignment. Measuring each original edge only to
+decide whether the graph admits a cut is unnecessary for
+such a partition. Resolving the costs, or implementing a
+valid fused pair representation whose costs are cheaper to
+bound, is a separate step.
+
+On a three-axis cube, merging each constant-Hamming-distance
+slice gives four variables and a path. Merging one axis
+pairwise gives four variables and a cycle. These choices
+restrict the same number of independent labels but have
+different information requirements. They also allow
+different assignments, so the accuracy and work penalties
+must be tested rather than inferred from group count.
+
+\paragraph{Connected scheduling groups constrain the quotient.}
+Suppose the original graph is connected, with \(n\) vertices,
+\(m\) edges, and edge connectivity \(\kappa\), the minimum size
+of a cut separating its vertices. Partition it into \(g\)
+groups with a tree as the simple quotient. Each of its
+\(g-1\) edges separates a distinct cut of the original graph.
+The original edges crossing such a cut have precisely that
+pair of quotient endpoints, so the cuts are edge-disjoint
+and use at least \(\kappa(g-1)\) edges. If the total count of
+connected components inside the groups is \(g+q\), they use
+at least \(n-g-q\) internal edges. Hence the number \(q\)
+of extra disconnected pieces obeys
+\[
+  q\ge(\kappa-1)(g-1)-(m-n+1).
+\]
+For connected groups (\(q=0\)), this directly bounds how many
+independent route choices can keep the topology acyclic.
+For the three-dimensional cube, \(\kappa=3\) and \(m-n+1=5\).
+To check the connectivity, consider the smaller side of a
+cut. For one through four vertices the maximum internal
+edge counts are \(0,1,2,4\), since the cube is bipartite.
+Degree three then gives a minimum cut of three.
+At most three connected groups can have a tree quotient.
+The upper count is attainable by isolating two opposite
+corners and placing the remaining six vertices, a connected
+cycle, into the third group. The four distance slabs used
+in the numerical diagnostic therefore cannot certify the
+same result under a connected-group execution contract.
+The distinction is relevant to architectures that keep a
+complete batch in a contiguous staging or scheduling region.
+
+\paragraph{Hardware cost boundary.}
+For \(B\) nodes, \(E\) receiver edges, prepared source width
+\(D\), and \(p\) measured lanes, reusing per-node squared
+moments and projections gives \((B+E)D\) products for
+the source moments, \(BpD\) for the pilot projections, and
+\(Ep\) for the measured cross terms. These work counts
+omit addition, encoding, staging, weight reads and
+synchronization. Dividing by a separately declared product
+service rate gives a necessary time budget, not an
+attainable device schedule. The signs in the resulting
+interval are only one part of a complete numerical
+admission and certified resource schedule.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Signed coupling from a common linear representation} (p.~\pageref{basis0}) and
+\emph{Measuring selected output directions} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-upstream-route-coupling/README.md}{2026-12-17 upstream route coupling}.
+\end{itemize}
+
+\end{document}

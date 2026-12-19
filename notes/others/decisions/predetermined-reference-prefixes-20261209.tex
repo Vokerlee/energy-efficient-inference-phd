@@ -1,0 +1,184 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Predetermined refinement families for finite-reference observable checks}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Problem and limits.}\label{basis0}
+A fast numerical result need not reproduce a reference simulator's internal
+floating-point values. It may nevertheless reproduce a specified discrete
+observable, such as quantizer codes and their scale. Random product checks
+are established~\cite{slalom,ji}; ordinary same-rounding-cell tests are also
+established~\cite{ziv}. This note gives a conditional construction combining
+those principles with a finite family of reference refinements. It claims
+neither a new general probability theorem nor an efficient implementation.
+
+Let $A\in\mathbb R^{M\times K}$ and $B\in\mathbb R^{K\times N}$ be fixed
+finite inputs. Write $Y=AB$ for their algebraic product, $H=\mathcal H(A,B)$
+for the \emph{specified finite-arithmetic} reference, and $C$ for a candidate
+computed before the random probes are drawn. A known nonnegative matrix
+$\Gamma$ must satisfy $|H_{ij}-Y_{ij}|\le\Gamma_{ij}$ for every entry.
+Deriving this bound for the actual arithmetic is a separate obligation;
+real and finite-execution errors must not be conflated~\cite{murray}.
+
+For each row $i$, fix nested sets $S_{i,0},\ldots,S_{i,P_i}$ of output
+coordinates before sampling. The intended example is the prefixes of an
+ordering based on $C$'s quantizer margins and $\Gamma$. Define a correction
+row $t_{i,p}$ by $t_{i,p,j}=H_{ij}-C_{ij}$ on $S_{i,p}$ and zero elsewhere,
+and the algebraic residual $e_{i,p}=Y_{i,*}-C_{i,*}-t_{i,p}$.
+These are a predetermined finite family, even when the algorithm decides
+adaptively how many exact entries to evaluate.
+
+\begin{lemma}[Finite-sign upper certificate]
+For fixed $e\in\mathbb R^N$ and independent uniform sign vectors
+$g_1,\ldots,g_s\in\{-1,1\}^N$,
+\[
+ \Pr\!\left\{\max_{\ell\le s}|e g_\ell|<\|e\|_\infty\right\}\le2^{-s}.
+\]
+\end{lemma}
+\begin{proof}
+The zero vector cannot violate the assertion. Otherwise choose a coordinate
+with $|e_j|=\|e\|_\infty$. Conditional on the other signs, the two possible
+projections are $b+e_j$ and $b-e_j$. At least one has magnitude at least
+$|e_j|$. A single independent probe therefore misses with probability at
+most $1/2$; independence gives the stated bound.
+\end{proof}
+
+For each prefix, the projections can be evaluated without forming $Y$:
+\[
+ z_{i,p,\ell}=A_{i,*}(Bg_\ell)-C_{i,*}g_\ell
+       -\sum_{j\in S_{i,p}}(H_{ij}-C_{ij})g_{\ell j}.
+\]
+The initial operand projections are shared across prefixes; each newly
+computed reference entry makes a sparse update. If implemented arithmetic
+gives $|\widehat z_{i,p,\ell}-z_{i,p,\ell}|\le\eta_{i,p,\ell}$, use
+$U_{i,p}=\max_\ell(|\widehat z_{i,p,\ell}|+\eta_{i,p,\ell})$.
+The allowance $\eta$ must itself be sound. A bounded integer-grid
+implementation can instead make the projections and updates exact.
+
+\begin{proposition}[Simultaneous adaptive stopping]
+Let $F=\sum_i(P_i+1)$ and $s\ge\lceil\log_2(F/\delta)\rceil$, where
+$0<\delta<1$. With probability at least $1-\delta$, every row and every
+prefix simultaneously satisfies $\|e_{i,p}\|_\infty\le U_{i,p}$.
+Consequently this conclusion remains valid at any stopping prefix chosen
+using the observed projections.
+\end{proposition}
+\begin{proof}
+Apply the lemma to each fixed residual and take a union bound over the $F$
+possibilities. The resulting simultaneous event already covers every
+possible stopping choice; no independence between residuals is needed.
+\end{proof}
+
+This elementary finite-family argument does not provide robustness to
+arbitrary feedback-selected inputs~\cite{hardt}. A new matrix call whose
+inputs depend on earlier decisions needs fresh independent probes, or a
+separate valid joint argument. Probabilities $\delta_t$ for successive calls
+can be budgeted so that $\sum_t\delta_t\le\delta_{\rm total}$.
+
+\paragraph{Quantizer codes and scale must both be checked.}
+On a coordinate outside the exact prefix,
+\[
+ |H_{ij}-C_{ij}|\le U_{i,p}+\Gamma_{ij}.
+\]
+Coordinates inside the prefix are known exactly. Let $\mathcal I_{i,p}$ be
+the Cartesian enclosure with those exact coordinates and the above
+intervals elsewhere. Let $D$ be a scale/controller function and $Q_\theta$
+a scalar quantizer with metadata $\theta=D(C_{i,*})$. If $D$ is constant
+with value $\theta$ throughout $\mathcal I_{i,p}$ and each unchecked interval
+lies inside the same $Q_\theta$ cell as $C_{ij}$, the combined exact/candidate
+codes and metadata equal those of $H$. Strict interior tests avoid ambiguous
+tie conventions. If the test fails, continue the fixed prefix; complete
+reference execution remains a terminating fallback.
+
+For signed $b$-bit integer codes, put $q_{\max}=2^{b-1}-1$. The nonzero
+power-of-two scale exponent $e$ is selected when
+$q_{\max}2^{e-1}<\max_j|H_{ij}|\le q_{\max}2^e$.
+Certified lower/upper bounds on this maximum can establish the same $e$.
+The all-zero convention must be handled separately. Equality of integer codes
+alone does not suffice when their scales differ.
+
+\paragraph{When a discrete boundary resets the simulation error.}\label{basis1}
+Suppose a deterministic region starts from reference-identical live state.
+If the validated code/metadata tuple comprises \emph{all} state crossing its
+boundary, the successor state is again reference-identical. This follows
+directly from equality of that complete tuple. A raw-activation fanout, cached
+value or controller history omitted from the tuple invalidates the argument.
+For example, $2$ and $2+1/512$ quantize to the same code at step two, but a
+parallel computation $512(x-2)$ distinguishes them. This is a state-cut
+condition, not a general claim that matching one tensor repairs a DAG.
+
+\paragraph{Two failure witnesses.}
+First, take the four exact products $2^{30},32,-2^{30},32$.
+Their algebraic sum is $64$, whereas sequential binary32 summation gives $32$.
+A candidate equal to $64$ has zero algebraic residual but can disagree with
+the finite reference's quantizer. Adding an independent output anchor $127$
+fixes an INT4 power-of-two step at $32$, giving codes $2$ and $1$; without
+the anchor, the code words can coincide while the selected exponents differ.
+Thus dropping $\Gamma$ is unsound even when the product checker is exact.
+
+Second, for $N=128$ and $s=14$, observe the sign pattern across probes for
+each coordinate. If two patterns are opposite, an adaptive exception set
+can leave only those two entries of the all-ones residual. Every projection
+is then zero while its infinity norm is one. The exact antipodal-occupancy
+probability is about $0.3911$, exceeding the incorrectly borrowed prefix
+bound $129/2^{14}\approx0.00787$. The support was chosen \emph{after} seeing
+the signs and is not one of a predetermined prefix family. This finite
+witness illustrates an established adaptivity issue, not a new general attack.
+
+\paragraph{Implementation and cost boundary.}
+The prototype uses checked dyadic inputs and exact INT64 projections, a
+sequential FP32 multiply/add reference, and outward-rounded
+$\gamma_{2K}\|A_{i,*}\|_2\|B_{*,j}\|_2$ reference bounds. There are no
+subnormal or overflowing intermediates in the declared input domain.
+The source-bound comparator additionally assumes its candidate obeys a
+matching error bound; that assumption is not valid for arbitrary candidates.
+
+Exact finite enumeration checks 625 four-dimensional residuals and every
+sign vector, with inclusion--exclusion for one/two/four/eight probes. Constructed
+cancellation cases exercise both code and scale mismatches; all fall back
+correctly. Twelve initial synthetic pilot records match reference codes and
+metadata. They are not neural-network occurrence or quality measurements.
+
+In the INT8 pilot, projection checks save only 40, 116 and 496 reference
+entries. Their additional INT64 projection MAC counts exceed the saved
+reference scalar MAC counts by factors $153.6$, $112.6$ and $83.6$.
+Those ratios are conditional linear-cost crossovers, not general timing
+lower bounds. Full Python/NumPy checks were slower than uniform reference
+execution in the observed host runs. The current implementation is therefore
+not an established acceleration. Fault-localization work such as
+FP-Sketch~\cite{fpsketch} already provides projected checks and conditional
+recomputation; practical novelty and benefit require a more specific comparison.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Problem and limits} (p.~\pageref{basis0}) and
+\emph{When a discrete boundary resets the simulation error} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{7}
+\bibitem{slalom} F.~Tram\`er and D.~Boneh. Slalom: Fast, Verifiable and Private
+Execution of Neural Networks in Trusted Hardware. ICLR, 2019.
+\bibitem{ji} H.~Ji, M.~Mascagni and Y.~Li. Gaussian Variant of Freivalds'
+Algorithm for Efficient and Reliable Matrix Product Verification.
+arXiv:1705.10449v1, 2017.
+\bibitem{ziv} F.~de Dinechin, C.~Lauter, J.-M.~Muller and S.~Torres.
+On Ziv's rounding test. ACM TOMS 39(4), 2013. Author index and indexed abstract
+reviewed; the primary proof was not inspected.
+\bibitem{hardt} M.~Hardt and D.~P.~Woodruff. How Robust are Linear Sketches to
+Adaptive Inputs? arXiv:1211.1056v1, 2012; STOC, 2013.
+\bibitem{murray} T.~Murray. Lipschitz-Based Robustness Certification Under
+Floating-Point Execution. arXiv:2603.13334v7, 2026. Sections 3 and 5--7.
+\bibitem{fpsketch} P.~Napolean, V.~Srivastava and N.~Periathambi. Sketching the
+Error, Not the Product: Post Hoc Fault Recovery for Half Precision GPU Matrix
+Multiplication. arXiv:2609.19758v1, 2026. Sections III.C--E and VI.E.
+\bibitem{higham} N.~J.~Higham. Accuracy and Stability of Numerical Algorithms.
+Second edition, SIAM, 2002.
+\end{thebibliography}
+\end{document}

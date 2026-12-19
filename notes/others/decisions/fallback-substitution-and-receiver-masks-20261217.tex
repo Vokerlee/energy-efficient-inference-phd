@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Reusable exact fallbacks for receiver-dependent precision}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Model.}\label{basis0}
+For each operand, an action specifies its occupied bytes and
+service intervals between fixed uses. Resource use is additive
+across operands, and each resource has a capacity at every
+time. Before a report at time \(g\), actions in different
+report outcomes must have the same committed history, including
+the whole interval of a noninterruptible operation already
+begun. Let \(F_i\) be the action for operand \(i\) in a complete
+feasible all-exact fallback. Let \(P_i\) denote a permitted
+narrow action with the same history through the report.
+The encoded prefix is part of an exact code with a suffix.
+On an admitting report it can be used without the suffix
+and without an exact reconstruction.
+
+\paragraph{Substitution.}
+Let \(r_{i,F_i}\) and \(r_{i,P_i}\) be vectors of occupancy and
+occupied service slots. A fallback exposes an eligible
+set of substitutions
+\[
+E(F)=\{i: P_i\text{ and }F_i\text{ have common history and }
+                    r_{i,P_i}\le r_{i,F_i}\}.
+\]
+The comparison is coordinatewise. For each
+\(S\subseteq E(F)\) the controller can use \(P_i\) for
+\(i\in S\) and \(F_i\) for the other operands. Each
+coordinate of the total resource vector only decreases.
+The execution before the report remains identical and the
+all-exact outcome retains its original schedule.
+
+\begin{proposition}
+Under the finite menus of raw retention, exact encoding
+with later decoding, refilling raw data, and retaining the
+narrow prefix after admission, the substitution test is
+complete for feasibility of requested narrow actions whose
+encodes begin before the report, provided that the prefix
+fits both the full encoded representation and the raw size.
+\end{proposition}
+
+\begin{proof}
+Suppose a joint policy uses a narrow action with such a
+pre-report encode. The exact branch must include that same
+encode. Of the declared exact actions only the encode-and-decode
+route has it. Any exact decode starting before the report
+would have to appear in the narrow branch, which has no
+such decode. Thus the exact branch decodes only on or after
+the report. Up to the report both encode the same operand
+and use the same scratch. After the report the narrow route
+holds at most the bytes of either the full code or the raw
+result and removes the exact decode and its scratch. Each
+selected narrow action is therefore dominated by its
+counterpart in the single feasible exact branch. Sufficiency
+follows by simultaneous substitution in that branch.
+\end{proof}
+
+The proof concerns existence of a policy. A differently
+scheduled accepting branch can spend fewer resources than
+the plain substitutions. Encodes newly scheduled after the
+report can also enable feasible policies without matching
+an exact encode before the decision. In that case the
+componentwise rule remains sufficient.
+
+\paragraph{Numerical masks.}
+Let \(\mathcal Q_b\) be the sets of narrow selections that
+meet a shared receiver error tolerance in report cell \(b\).
+A valid response must lie both in \(\mathcal Q_b\) and
+among the subsets of \(E(F)\). For a minimum narrow-count
+objective over report outcomes, the value from one common
+exact route \(F\) is
+\[
+   \min_b\ \max_{S\subseteq E(F)\, :\, S\in\mathcal Q_b}|S|.
+\]
+Under the preceding proposition applied to every selected
+operand and cell, optimizing over \(F\) is exactly the
+robust finite feasibility problem. The order of these
+decisions matters. In particular, a report-dependent choice
+of \(F\) is a relaxation if it changes a lease before the report.
+
+For one pair of outputs with additive errors \(e_L,e_R\),
+a linear receiving output uses the signed sum
+\(e_L+\theta e_R\). Its squared error is a Gram quadratic.
+A mask acts by replacing the absent error components by
+zero. A positive semidefinite upper bound on the Gram
+matrix remains valid under that operation. Nevertheless
+the safe family \(\mathcal Q_b\) need not be hereditary,
+since suppressing one of two selected errors can remove
+destructive interference. Certifying a larger mask and
+then independently dropping selected operands can be invalid.
+
+\paragraph{Counting reservations across reports.}\label{basis1}
+For a target \(k\), consider only safe masks with at least
+\(k\) selections in each report cell. Define
+\[
+W(k)=\min_{S_b\in\mathcal Q_b,\, |S_b|\ge k}
+     \left|\bigcup_b S_b\right|.
+\]
+If some cell has no such mask, the target is impossible.
+Any exact fallback guaranteeing \(k\) must expose at least
+\(W(k)\) substitutable operands. This is a lower bound on
+reservation width. When feasibility is known to depend only
+on the cardinality of the reserved set, it is also sufficient.
+With operand-dependent release or traffic, the actual feasible
+sets can impose a tighter restriction. In the union search,
+any partial union containing another can be deleted since
+taking unions with the same future masks preserves containment.
+For the counterexample below \(W(2)=4\), whereas the shared
+encoder exposes only two operands.
+
+\paragraph{Factoring exact conditional schedules.}
+Before applying resource monotonicity, group each operand's
+possible actions by their committed pre-report history.
+Select one common history per operand. With that choice fixed,
+each outcome solves its remaining resource constraints
+independently. For an objective equal to the sum of outcome
+costs, add their individual optima and minimize over common
+histories. This gives the same solution as enumerating
+cross-outcome action products. The reduction can be substantial
+when many post-report schedules share a history.
+
+\paragraph{Counterexample.}
+Consider four operands with raw size 512 B and exact coded
+size 256 B, all with first use at time 0 and second use at 4.
+The report arrives at time 2. Two encoder lanes at time 0,
+one one-tick decoder, and sufficient backing-free storage
+can expose any pair of operands, and can expose at most two
+operands at once. The receiver combines the first two
+errors with coefficients \((1,\theta)\) in one scalar
+output and the second two with the same coefficients in
+another. The two error pairs are \((4,4)\) and \((4,-4)\).
+With squared reference norm 32 at \(\theta=\pm1\) and
+relative tolerance \(1/8\), the admissible nonempty pair is
+the first pair at \(-1\) and the second at \(+1\).
+Either pair's individual errors exceed the budget alone.
+The independent maximum is two in each cell. A single
+fallback of width two cannot expose both pairs. Its robust
+guarantee over the two cells is zero. The example uses
+only exact finite operations, positive reference norm,
+and a shared physical encoder constraint.
+
+\paragraph{Scope.}
+The resource proof uses monotone substitution in a fixed
+deadline contract. The numerical criterion uses a declared
+graph cut and source errors. A retrospective Gram matrix
+gives an oracle. A usable controller needs a causal bound
+on it and a separately costed, timely report. The theorem
+does not identify the model accuracy or physical energy
+of a replay.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Model} (p.~\pageref{basis0}) and
+\emph{Counting reservations across reports} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-fallback-substitution/README.md}{2026-12-17 fallback substitution}.
+\end{itemize}
+
+\end{document}

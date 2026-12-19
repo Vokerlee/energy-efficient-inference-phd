@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Receiving error credit for approximate omission}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\begin{document}
+\maketitle
+
+\section{Omission as an alternative output representation}\label{basis0}
+Let \(z_i\in\mathbb R^N\) be the reference output of a matrix-based
+operation at site \(i\). A route \(m\) supplies a finite output
+\(\widehat z_i^{(m)}\). An omission supplies the zero vector.
+Use \(b_i\in\{0,1\}\) to indicate whether this site is computed.
+For a coordinatewise downstream map \(f\) with \(f(0)=0\), the
+error energy for site \(i\) is
+\[
+  e_i(m,b_i)=
+  \| f(b_i\widehat z_i^{(m)})-f(z_i)\|_2^2 .
+\]
+This choice covers ReLU and an identity output cut. It requires the
+receiving contract to include every relevant downstream use. If a
+sibling observes the original intermediate, omitting it also changes
+that sibling's input and so requires a separate guarantee.
+
+For a pairwise receiving difference on edge \((i,j)\), define
+\(v_i=f(z_i)\), \(\widehat v_i=f(\widehat z_i^{(m)})\), and
+\[
+ e_{ij}(m,b_i,b_j)=
+  \|(b_j\widehat v_j-b_i\widehat v_i)-(v_j-v_i)\|_2^2.
+\]
+There are four edge costs for each route. In general they cannot
+be recovered from a scalar sitewise error norm. The sign of the
+cross term changes with the two paired deviations. For example,
+if \(v_i=v_j=\widehat v_i=\widehat v_j\ne0\), keeping or omitting
+both gives zero error, while omitting exactly one produces positive
+error. Consequently a quality-feasible set of omission masks need
+not be downward closed or upward closed. Exhaustive evaluation of
+all 16 masks on a four-site hardware tile is a useful exact control.
+
+\section{Shared relative error budget}
+Partition the comparison receiver into disjoint output blocks \(g\).
+Let \(R_g=\|y_g\|_2^2\) be the reference energy of block \(g\).
+If \(a_g\) is an implementation choice of route and omission mask,
+write \(E_g(a_g)\) for its measured squared error and \(C_g(a_g)\)
+for its number of array commands. For relative tolerance \(\tau\),
+\[
+ \min_{a_1,\ldots,a_G}\sum_g C_g(a_g)
+ \quad\text{subject to}\quad
+ \sum_g E_g(a_g)\leq\tau^2\sum_g R_g.
+\]
+In this model, independent tile tolerances are sufficient to meet
+the regional target. They disallow spending unused credit from a
+large denominator on a weaker output block. For additive cost
+and error, a region frontier is obtained by convolving the tile
+frontiers and discarding each dominated partial label. A label
+with no less cost and no smaller error can never improve an
+extension when the available choices on later tiles are independent
+of past routes. Shared cache state or a graph edge crossing the
+tile boundary violates this independence and must be included in
+the state before pruning on just cost and error.
+
+In the audit, each squared error and reference energy is first
+computed from the archived binary64 outputs. The resulting finite
+binary64 values have exact dyadic representations. Align them on
+one integer lattice per region and compare the squared target by
+an integer multiplication. This separates the rounding intrinsic
+to the archived evaluation from exact comparisons in the combinatorial
+model. An error sum of \(1+2^{-54}\), for example, violates a budget
+of one but can appear equal to one after floating-point addition.
+
+\section{Local accounting under causal availability}
+Suppose an observer provides \(L_g\le R_g\), a nonnegative reference
+energy lower bound, and \(U_g(a_g)\ge E_g(a_g)\), a certified error
+upper bound. Then the balance
+\[
+   Q_t=\tau^2\sum_{g\leq t} L_g-\sum_{g\leq t} U_g(a_g)
+\]
+is an admissible credit. Maintaining \(Q_t\geq0\) implies
+the relative guarantee for the accumulated output. A lower
+energy bound can be derived from an available receiver vector
+\(\widehat y_g\) and a certified error radius:
+\[
+  L_g =
+  \bigl(\max\{0,\|\widehat y_g\|_2-\sqrt{U_g}\}\bigr)^2 .
+\]
+This bound cannot fund an earlier irreversible omission if the
+vector is only produced later. A fallback certified to satisfy
+\(U_g\leq\tau^2 L_g\) can be taken from any nonnegative credit state.
+Without this property or other information about future blocks,
+choosing the cheapest prefix-admissible action can leave no legal
+next action. For example, spending two units in a prefix with
+credit two strands a next block whose minimum error is two when
+the credit grows by only one. Saving the first two units restores
+a viable completion.
+
+Using exact measured current \(R_g\) and \(E_g\) before selecting
+a route gives an optimistic local-information experiment. The
+prefix-feasible optimum is an offline comparison of admissible
+sequences. A greedy prefix replay sees only each current option
+table and past credit. Neither uses a realizable cheap error
+observer in the archived replay.
+
+\section{Commit boundaries as a numerical architecture parameter}\label{basis1}
+Let \(\mathcal C\) be the set of prefix indices at which a receiver
+commits. A finite schedule is admissible if for every \(t\in\mathcal C\)
+its accumulated error is within the stated bound. When later outputs
+are kept private until grouped commit, joining two adjacent
+checkpoints removes the earlier constraint. It may release a
+tighter accuracy requirement at a low-reference-energy tile
+without relaxing the declared final regional tolerance. If
+\(\mathcal C'\subseteq\mathcal C\) and both contain the final index,
+every solution for \(\mathcal C\) is feasible for \(\mathcal C'\).
+The feasible set thus grows monotonically under checkpoint coarsening.
+This statement concerns permission to release the result. A modeled
+checked sum does not by itself provide a native recovery mechanism.
+
+For the raster sequence of eight spatial \(2\times2\) output tiles
+from a \(2\times4\times4\) three-dimensional region, let \(B\)
+be the count of adjacent tiles per commit. If exact retry requires
+retention of all input words in the selected commit group, the
+sufficient raw working sets contain \(48,72,108,144\) spatial-temporal
+positions at \(B=1,2,4,8\), respectively. These counts are unions of
+the corresponding width-three source windows, not the sum of their
+sizes. With \(C=1024\) BF16 channels they cost \(98\,304\),
+\(147\,456\), \(221\,184\), and \(294\,912\) bytes.
+One dense staging area for all \(B\) result tiles at N128 costs
+\(2048B\) bytes for FP32, before bookkeeping and copies.
+If the raw group exceeds local storage, the schedule must change. A realizable implementation can retain
+overlap in another arena, replay source traffic, reserve a wider
+stream before commit, or prove that retry is unnecessary. The
+relative accuracy benefit must be compared with the cost and
+availability of the chosen mechanism.
+
+\paragraph{Reserving a certified suffix.}
+If a designated fallback for future block \(k\) has a certified
+lower bound \(d_k=\tau^2 L_k-U_k\) on its credit increment, it
+need not be independently nonnegative. At checkpoint \(i\) define
+\[
+  \rho_i =
+  \max\left(0,\,
+      \max_{j\ge i}
+        \left(-\sum_{k=i}^j d_k\right)\right),
+  \qquad
+  \rho_i=\max(0,\rho_{i+1}-d_i).
+\]
+Here the index set uses the chosen commit groups and the empty
+suffix has reserve zero. If the credit before the fallback suffix
+is at least \(\rho_i\), every later cumulative checkpoint is
+admissible under the designated fallback. Conversely, if only
+the independent increments \(d_k\) are guaranteed, a smaller
+reserve allows at least one prefix to violate the budget when
+all increments equal their lower bounds. A candidate current mode
+can be admitted if it leaves enough credit for this suffix
+as well as enough time and memory to execute it. The recursion
+requires bounds available before admission. Supplying true future
+errors from archived outputs yields a reference oracle, not
+a deployable observer.
+
+\section{Pair-aware observation before a full dot product}
+For two input windows \(x_i,x_j\) with common weights \(W\) and
+bias \(b\), a 1-Lipschitz receiving map \(f\) obeys
+\[
+ \|f(x_jW+b)-f(x_iW+b)\|_2
+ \leq \|(x_j-x_i)W\|_2
+ \leq \sum_h \|x_{jh}-x_{ih}\|_2 \|W_h\|_{2\to2},
+\]
+where \(h\) ranges over any partition of the contraction dimension.
+The moment estimator on the right can use input differences and
+static weight-norm bounds, without evaluating another dense dot
+product at each output lane. The bound is for jointly emitting
+zero for both endpoints at their difference receiver. A single
+omitted endpoint has a different error contract. A relative local
+budget smaller than one disallows dropping a nonzero reference
+contrast outright; the comparison becomes relevant with regional
+credit or a budget measured against another downstream cut.
+A useful practical question is how much a lightweight source
+observer tightens this signed pair bound before the latest safe
+operand issue, and whether that gain survives hardware costs.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Omission as an alternative output representation} (p.~\pageref{basis0}) and
+\emph{Commit boundaries as a numerical architecture parameter} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-ltx-receiver-omission/README.md}{2026-12-17 ltx receiver omission}.
+\end{itemize}
+
+\end{document}

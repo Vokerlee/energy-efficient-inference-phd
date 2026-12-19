@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Compiled continuation time with ordered storage-credit queries}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Timing at a mixed matrix--vector boundary.}\label{basis0}
+Let the physical boundary of a fixed-order service system carry
+input-bank, preparation, matrix, link and receiver clocks, recent
+input release clocks and an ordered list of output records.
+A fixed wide continuation incurs no new precision conversion,
+but its matrix may still be gated by the latest pending
+commit from the earlier narrow actions. The continuation shifts
+clocks by nonnegative constants and takes maxima at resource
+and dependency waits. A directly compiled expression can use
+the output storage history as follows.
+
+Let $H$ be the old ordered vector of output releases
+$(t_j,b_j)$, with nondecreasing $t_j$ and positive record sizes
+$b_j$. Capacity is $C$. Define $Q_H(d)$ to be the earliest
+release timestamp at which a new allocation of size $d$ can
+fit under that release policy. Set $Q_H(d)=0$ if the initial
+available amount suffices. For a suffix of predetermined actions,
+let $P$ list the releases introduced by that suffix up to a
+given allocation decision. To admit demand $d$, scan $P$
+backwards. If a tail of $P$ together with $d$ exceeds $C$,
+the required timestamp belongs to the new releases and is a
+known intermediate expression. If all of $P$ fits, the remaining
+test against old storage is precisely
+\[
+ Q_H\left(d+\sum_{j\in P} b_j\right).
+\]
+Which case applies depends on byte sizes and the suffix allocation
+order. It does not depend on the old clocks. Thus the transition
+can compile a demand-specific query against the old state even
+when old paths produced different numbers or sizes of output
+records. It assumes the same ordered-storage accounting as the
+service model. For more general credit policies this lookup
+may depend on identities, bank alignment or a different cut.
+
+\begin{proposition}
+For fixed wide actions, ordered intermediate allocations,
+constant stage durations and deterministic resource order,
+the completion clock can be written as
+\[
+ T(s)=\max_{k\in K}\bigl(B_k(s)+a_k\bigr),
+\]
+where $B_k$ is one boundary clock or storage-credit query
+and $a_k$ is a fixed offset. The set of queries is finite for a
+finite continuation.
+\end{proposition}
+At the cut each clock is a one-term expression. Taking a stage
+maximum unions terms, keeping the maximum offset per coordinate.
+Adding a duration translates every offset. Input waits use
+the appropriate prior release clock or a newly produced clock.
+Output waits use the recursion above. Induction over the fixed
+resource order proves the result. In the example the future
+wide suffix issues no rounding conversions. A changing issuer
+decision or future observation time changes the graph and needs
+its own representation.
+
+\paragraph{Pruning before the numerical decision.}\label{basis1}
+Two possible wide suffixes can be compared without knowing the
+boundary values. If every term $B_i+a$ in expression $F$ has
+a term $B_j+b$ in expression $G$ for which $B_i(s)\le B_j(s)$
+on every reachable boundary and $a\le b$, then $F(s)\le G(s)$
+for every such boundary. Equality of coordinate identity is
+sufficient, but some hardware coordinates are ordered.
+Storage queries are monotone in requested bytes, and later
+input-release positions have no earlier release time. This
+condition can prune terms inside an expression and remove
+dominated expressions from the lower envelope for the best
+wide completion. It is sufficient, not complete. Work spent
+evaluating the remaining functions and reading old credit
+history still needs a hardware cost model.
+
+The result is a fixed-topology max-plus dataflow calculation,
+with an explicit state interface for result-memory credits.
+It gives exact fallback horizons for the earlier streaming
+receiver policy under the same service model. It does not
+prove that compiling the envelope is cheap at every depth,
+that a single suffix beats every alternative, or that fewer
+evaluated terms directly predict hardware latency or energy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Timing at a mixed matrix--vector boundary} (p.~\pageref{basis0}) and
+\emph{Pruning before the numerical decision} (p.~\pageref{basis1}).
+
+\end{document}

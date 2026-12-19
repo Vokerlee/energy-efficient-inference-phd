@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Starting a Winograd return before the precision decision}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Separate transport from irreversible precision commitment}\label{basis0}
+A two-by-two Winograd \(F(2,3)\) tile has eight N128 vectors
+after its first inverse axis. A complete-cut guard can decide
+whether all eight may be returned in BF16. Holding their full
+FP32 values until that decision changes the result reservation
+and may halve the batch over which prepared weights are reused.
+Instead send the rounded BF16 prefix of each ready vector and
+retain an exact refinement. The receiver stores the prefixes
+but does not feed them into irreversible arithmetic until its
+decision message. The prefix traffic is common to the narrow
+and wide actions. The values retained at the source are the
+remaining bits and small norm records rather than another
+full copy of all result planes.
+
+This analysis preserves the explicit finite inverse expression.
+Recovering the full carrier is sufficient for preserving its
+output bits at the receiver. A wide fallback here is a fallback
+to the uncoded result of the same matrix contractions, not a new
+wide matrix computation. The sender's precision observation is
+about incremental carrier error at the named receiver.
+
+\section{A reversible prefix for rounded BF16}
+Treat a finite binary32 value as an unsigned word \(w=2^{16}h+\ell\)
+with \(0\le\ell<2^{16}\). The BF16 round-to-nearest-even prefix
+has bit pattern \(b=h+c\), where
+\[
+ c=\mathbf 1_{\ell>2^{15}\ \mathrm{or}\
+                  (\ell=2^{15}\ \mathrm{and}\ h\text{ odd})}.
+\]
+Assume that the rounded prefix remains finite. Send \(b\);
+retain \(\ell\). Away from a tie, \(c=\mathbf1_{\ell>2^{15}}\)
+is known from the refinement. In the tie case \(b\) is even
+under either possible value of \(c\), so a single additional
+tie bit is sufficient and necessary to disambiguate that pair.
+The inverse reconstructs \(h=b-c\) and thus exactly \(w\).
+Signed zeros and the round-induced change of a finite exponent
+are preserved by the same word rule. The fallback format must
+explicitly handle values for which the BF16 prefix overflows;
+none of the archived tiles in this replay has that case.
+
+For an interior finite BF16 pattern \(b\), the two candidate
+high words are \(b\) and \(b-1\). If \(b\) is even, their
+allowed low fields have 32769 and 32768 values respectively.
+If \(b\) is odd, they have 32768 and 32767 values. The respective
+preimage counts are therefore 65537 and 65535. No fixed
+16-bit refinement can identify all binary32 precursors of
+an even prefix. This is a property of the rounding map rather
+than of the physical packer. It explains the need for the tie
+information in this representation and does not rule out
+better joint packing across many coordinates.
+
+The tie bits can follow the packed low words in their decoded
+tie order. The receiver infers where they apply by inspecting
+the reconstructed \(\ell\). A vector header describes common
+trailing zeros and residual bit width. There are at most
+256 bytes of lower bits, 16 bytes of tie flags and two bytes
+of header per N128 vector. This is a hard capacity bound,
+regardless of the measured compressibility of the low words.
+Actual retained summaries occupy four outward dyadic words
+per vector: two norm endpoints, an upper norm of the rounded
+prefix, and an upper norm of its error.
+
+\section{Use the residual only on sensitive vectors}\label{basis1}
+After the last first-axis vector, let \(e_i^+\) denote the
+upper norm of the rounding error of base vector \(i\).
+If vector \(i\) is refined, its error falls to zero exactly.
+For each spatial position the remaining inverse combines
+three of the four vectors in the corresponding horizontal
+column. A triangle upper bound from the unrefined errors
+and finite accumulation allowances can be checked against
+a lower norm bound of the uncoded spatial output.
+The allowance bounds either representation. This preserves
+the validity of the test when a message is upgraded.
+
+The two horizontal columns have disjoint support at this cut.
+For each column there are sixteen possible refinement masks.
+Each mask is legal exactly when it passes both position tests
+in the declared certificate. The minimum-byte legal mask for
+the whole tile is the union of the two independently minimum
+masks; the cost is additive and no test reads both columns.
+This minimum is relative to the bounds and available suffixes,
+not to the true unknown receiver loss. A complete raw fallback
+is always feasible. Header, mask and extra message costs still
+belong in the timing and byte ledger.
+
+\section{Causal storage and rate conditions}
+Let \(F\) be the highest common-prefix reservation, \(T\) the
+packed refinement reservation, and \(G\) any guard state.
+A staged sender can release its raw vector after obtaining the
+two representations and summaries. Its observer record is
+\(T+G\) plus the ongoing horizontal stage state, rather than a
+complete FP32 cut. The receiver must retain \(F\) until the
+precision decision; it cannot speculate the irreversible
+inverse if exactly matching the wide fallback is required.
+The replay bounds receiver state by holding eight BF16 bases
+and releasing each input pair as it is expanded and consumed.
+The inverse retains at most four FP32 output accumulators
+and a current decoded pair. A reserved message latch is
+outside the per-tile record and remains charged. At no point
+does a wide fallback require all eight decoded FP32 vectors
+to coexist at the receiver.
+
+Splitting the transport turns one raw fallback into multiple
+messages, so it can increase transmitted bytes even while
+reducing producer retention. For any capacity crossover,
+include sender summary work, the time from the last required
+observation to the commit, the susceptibility to link
+serialization, and receiver storage independently. Fixed
+width returns retain their prior, cheaper control path and
+do not establish the same per-panel accuracy guarantee.
+The service model tests whether earlier transport recovers a
+weight-reuse batch, not whether an unmeasured hardware codec
+saves energy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Separate transport from irreversible precision commitment} (p.~\pageref{basis0}) and
+\emph{Use the residual only on sensitive vectors} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ltx-refinement/README.md}{2026-12-18 ltx refinement}.
+\end{itemize}
+
+\end{document}

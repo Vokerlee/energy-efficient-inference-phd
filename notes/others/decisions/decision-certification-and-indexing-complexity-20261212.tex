@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{One-bit numerical admission and prepared matrix indexing}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and status}
+The earlier observation-contract experiment certifies a BF16 absolute
+maximum on many more saved panels than a full-output contract, but obtains
+its bounds from expensive per-output arrays. Small output size therefore
+does not establish cheap acquisition. This draft gives an analytical reduction
+for a worst-case class, not a new experiment, unconditional lower bound,
+hardware-cycle claim, established novelty or chosen dissertation topic.
+The existing OnlineOV/indexing apparatus\cite{OnlineOV} is the prior,
+not an apparatus invented here.
+
+\section{An explicit current-range quantization instance}\label{basis0}
+Let $N,d\ge1$ be integers. A static collection contains Boolean vectors
+$a_1,\ldots,a_N\in\{0,1\}^{d}$. A later query is a Boolean vector
+$b\in\{0,1\}^{d}$. OnlineOV asks whether some $a_i^Tb=0$.
+The inner products here are integer sums, not Boolean-semiring sums.
+Let $G=\lceil d/31\rceil$ and $K=32G$. Embed the $d$ query bits into31
+payload positions of each32-entry group, padding unused payload positions
+with zero. Put an anchor $\alpha$ in the remaining position of each group.
+The resulting input row is $x(b)\in\mathbb R^{1\times K}$.
+
+Use the symmetric current-range power-of-two quantizer with code limit
+$L=7$ and $\alpha=8$ for INT4, or $L=127$ and $\alpha=128$ for INT8.
+Each group chooses the least power-of-two step $\Delta$ with
+$L\Delta\ge\max_k|x_k|$. In both cases $\Delta=2$. Reconstruct
+\[
+ q_k=\Delta\operatorname{RN}_{\rm even}(x_k/\Delta).
+\]
+There is no clipping of these entries. Each payload1 is a nearest-even tie
+and reconstructs as0; each anchor reconstructs exactly. Thus $e=x-q$ has
+the original Boolean payload and zero anchor entries. All inputs,
+reconstructions, errors and weights defined next are exactly BF16.
+
+Define the static matrix $W\in\{0,1\}^{K\times N}$ by
+$W_{k i}=1-a_i[k']$ at the payload position corresponding to coordinate
+$k'\in\{1,\ldots,d\}$, and zero at anchors and padding. No part of $W$
+depends on the later query. Let $y=xW$, $\widehat y=qW$ and
+$r=\sum_{k'=1}^{d}b_{k'}$. Then
+\[
+ \widehat y=0,\qquad
+ y_i=(eW)_i=r-a_i^Tb,\qquad 0\le y_i\le r.
+\]
+For $r\ge1$, define complete admission by the absolute-error predicate
+\[
+ \mathcal A(W,b)=1
+ \quad\Longleftrightarrow\quad
+ \|y-\widehat y\|_\infty<r
+ \quad\Longleftrightarrow\quad
+ \|y-\widehat y\|_\infty\le r-\tfrac12.
+\]
+The last equivalence uses integer outputs. Its negation is exactly the
+OnlineOV answer. The zero query is detected in $O(d)$ time and has a known
+affirmative OnlineOV answer; no negative numerical tolerance is used.
+The threshold is query-dependent, computed from the query itself, rather
+than an offline per-network calibration. This construction is a deliberately
+specified absolute-infinity-error admission problem, not an assertion that
+this tolerance is appropriate for a real network or task metric.
+
+\section{What the conditional lower bound actually transfers}
+Theorem4.3 of\cite{OnlineOV} supplies the conditional indexing limitation;
+its non-uniform SETH assumption and RAM/advice model must remain explicit.
+Take constants $c,\beta>0$ and $\delta,\gamma\in(0,1)$, with
+$\delta<1-\gamma$. Here $c$ controls prepared-space exponent, $N^\beta$
+is the batch query count, $d=N^\delta$, and $N^{1-\gamma}$ is the proposed
+amortized query time. The cited theorem supplies a constant stored-vector
+sparsity $w$ for which its promised OnlineOV class cannot simultaneously
+have $N^c$ prepared bits and that query time, even with unbounded
+preprocessing, assuming non-uniform SETH.
+Only the prepared state and the supplied query are available during a query;
+an original matrix, its addresses or matrix-specific code cannot carry
+unaccounted extra information. Access to retained original weights counts
+toward prepared storage and query service.
+
+A complete admission algorithm for every matrix/input of the displayed
+constructed class, under the same space and total-query contract, would
+solve that OnlineOV class. Transforming each query, computing$r$ and
+handling$b=0$ costs $O(d)$, which does not exceed the proposed query time
+in the stated regime. A constant-factor increase from$d$ to$K$ and constant
+word encoding do not remove this contradiction. Allowing extra polynomial
+metadata merely changes$c$, which the cited quantifiers already permit.
+The original stored vectors can be $w$-sparse, but their complement columns
+in$W$ are dense: do not claim a sparse-weight accelerator lower bound.
+
+This rules out a particular uniform strongly sublinear-in-$N$ complete
+query guarantee under a conjecture. It does NOT prove that full $NK$
+products are required, forbid logarithmic or constant-factor improvements,
+measure average neural inputs, or imply any number of physical cycles or
+joules. It does not lower-bound an always-abstaining sound gate: completeness
+or the cost of the fallback decision is indispensable. Randomized,
+distributional and fixed relative-margin contracts require their own prior
+and reduction. Nor is the elementary complement/max-inner-product reduction
+asserted to be new.
+
+\section{Finite arithmetic and its asymptotic boundary}\label{basis1}
+For $d\le2^{24}$ the displayed products and every partial sum of each output
+are nonnegative integers at most$d$, hence exactly representable in correctly
+rounded binary32. Tiling$K$ into128-entry BF16 primitives and merging their
+FP32 partials preserves that fact under this specified arithmetic model.
+There is no restriction forcing128 input rows; the example has one row.
+Result columns may be panelled by128. Output conversion to BF16 is not part
+of this contract. The strict comparison with the exactly represented integer
+$r$ implements admission; $r-1/2$ need not itself be binary32 at large$r$.
+
+This finite illustration is NOT an asymptotic lower bound for fixed FP32,
+fixed128-array hardware or any one chip. The conditional asymptotic result
+concerns growing problem dimensions and the cited computational model.
+Beyond the exact-integer FP32 range a growing-precision or integer model is
+needed. No hardware timing, empirical prevalence or executed numerical
+verification is supplied here. Custom arithmetic requires its own check.
+
+\section{A nonlinear consumer removes the vanishing-relative-margin caveat}
+The preceding linear infinity-norm construction has a shrinking relative
+gap. That qualification must remain for that construction. A different
+query, using ordinary activation and reduction operations, gives a fixed
+relative-error decision with a constant gap. This is an elementary numerical
+realization of the already hard DNF/indexing query, not a claim that the
+underlying logical reduction is new. Corollary4.4 of\cite{OnlineOV} already
+includes monotone fixed-width DNF evaluation under the same conjecture.
+
+Retain the same anchored quantizer and Boolean payload. Replace the receiving
+weights by $W^-_{k i}=-a_i[k']$ at payload positions and zero elsewhere.
+For any legal input row $z$, let $p_i(z)$ denote the result of individually
+rounded binary32 products, followed by ordered binary32 additions from zero
+over its$K$ coordinates. Define the scalar program output
+\[
+ f(z)=\operatorname{RN}_{32}\!\left(1+
+ \max_{1\le i\le N}\operatorname{ReLU}
+       (\operatorname{RN}_{32}(1/2+p_i(z)))\right),
+ \qquad \operatorname{ReLU}(v)=\max(0,v).
+\]
+Here $z=x$ is the reference and $z=q$ the reconstructed quantized input.
+There is a GEMM row, an added bias, a pointwise activation, a maximum and
+a scalar addition. These are a constructed execution graph, not measurements
+of a named neural network or its task quality.
+
+For the reference, each product is0 or$-1$. The ordered binary32 accumulator
+is exactly
+\[
+ p_i(x)=-\min\{a_i^Tb,\;2^{24}\}.
+\]
+Before magnitude$2^{24}$ all consecutive integer values are exact. At
+$-2^{24}$, another addition of$-1$ is a tie that rounds back to the same
+even-significand value. Zero products do not change it. This proves the
+formula, including for dimensions above the exact-integer range; no overflow
+or subnormal intermediate occurs in this declared ordered model. Thus
+$p_i(x)=0$ exactly when$a_i^Tb=0$, and otherwise$p_i(x)\le-1$. After adding
+$1/2$ and applying ReLU the value is respectively$1/2$ or0. For the
+candidate every product is zero, so$f(q)=3/2$. Consequently
+\[
+ f(x)=\begin{cases}
+ 3/2,&\exists i:a_i^Tb=0,\\
+ 1,&\text{otherwise},
+ \end{cases}
+ \qquad
+ |f(q)-f(x)|\le\tfrac14|f(x)|
+ \quad\Longleftrightarrow\quad
+ \exists i:a_i^Tb=0.
+\]
+The reference scalar is always positive. The constant relative tolerance
+$1/4$ accepts an actual error0 with budget$3/8$, or rejects an actual
+error$1/2$ with budget$1/4$. Thus neither zero normalization nor a vanishing
+decision margin causes this difficulty. Any fixed relative tolerance less
+than$1/2$ gives the same answer; the displayed dyadic choice avoids irrelevant
+threshold rounding. The zero Boolean query works here without a special
+negative-tolerance case.
+
+The indexing transfer therefore applies to this complete final-scalar
+admission problem too. It is an asymptotic RAM/query limitation for growing
+arrays of fixed BF16/FP32 values and growing address words; it is still not
+a cycle or energy lower bound on fixed hardware. The source-defined ordered
+model is explicit: a physical128-primitive/merge implementation, custom
+arithmetic or other evaluation order needs its own semantic check. The
+stored$a_i$ can be constant-sparse, so$W^-$ is sparse; a direct sparse
+algorithm is already $O(Nw+d)$. The inherited lower bound excludes the
+specified strongly sublinear-in-$N$ complete guarantee, not a speedup over
+all dense$NK$ multiplications. Nothing establishes hardness on typical
+compute-bound networks, nor rules out profitable sound abstention/fallback.
+
+This changes the boundary question: a fixed relative gap alone is
+insufficient for arbitrary nonlinear numerical consumers. The semantic
+query class and the priced receiver/source structure matter. Known search
+and DNF theories already express this distinction. A dissertation contribution
+must add a useful characterization or synthesis result beyond this classical
+embedding and its illustrative arithmetic realization.
+
+Even explicit biases are not an essential separator. Give the first
+retained anchor coefficient $1/(2\alpha)$ in every negative-weight column,
+remove the explicit$1/2$ bias, and replace the final constant1 by that
+anchor times$1/\alpha$. Other anchor coefficients remain zero. Both
+coefficients are exactly BF16 powers of two. At a legal query the first
+term is still$1/2$ and the final term still1, for reference and candidate.
+In ordered summation a negative unit before the anchor leaves a value at
+most$-1/2$ after it; a negative unit after the anchor changes$1/2$ to$-1/2$
+or decreases an already negative value. Further negative additions never
+restore a positive sign. Thus the same two scalar outputs and admission
+decision hold. The ideal real-valued graph is now bias-free and positively
+homogeneous (a linear map, ReLU, maximum and a linear anchor term).
+Floating-point homogeneity for arbitrary inputs is not asserted. This
+constructed query class shows why ideal homogeneity alone also cannot be
+declared a sufficient tractability condition. The constant anchor and its
+preservation are explicit parts of the input contract, not free hidden data.
+
+\section{Constructive exceptions and a useful boundary question}
+The worst-case class cannot be used to dismiss restricted observers.
+For example, suppose the query support has size at most a fixed integer
+$s$. Precompute answers for every support of size at most$s$, using at most
+$\sum_{j=0}^s\binom dj$ Boolean entries plus addressing. A dense query still
+costs$O(d)$ to read and identify its support; a supplied sparse list has
+another input contract. This is ordinary lookup, not a proposed new method.
+It illustrates why the query's sparsity differs from the stored vectors'
+sparsity in the cited hard class.
+
+As another standard exception, if a receiving matrix is known exactly as
+$W=uv^T$, where $u\in\mathbb R^K$ and $v\in\mathbb R^N$ are fixed, then
+\[
+ \|eW\|_\infty=|eu|\,\|v\|_\infty.
+\]
+One $O(K)$ weighted reduction and a prepared maximum replace$N$ products
+in exact arithmetic. Obtaining the factorization, numerical residuals and
+native error bounds are separate obligations. An approximate low-rank fit
+does not inherit this equality without a residual allowance.
+
+For the earlier \emph{linear} decision threshold$r-1/2$, the absolute integer margin is at least
+$1/2$, but its scale relative to$r$ can vanish as$d$ grows. Thus this proof
+does not settle a fixed relative-margin promise for that linear query.
+The nonlinear construction has its distinct constant-gap result. The useful research question
+is which declared structural, margin, arithmetic and information-availability
+conditions admit cheap complete or selectively complete certification, and
+what acquisition/retention/fallback work remains necessary. The general
+question already meets indexing, approximate search and verification theory;
+a new scientific result must exceed a restatement of those prior apparatuses.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An explicit current-range quantization instance} (p.~\pageref{basis0}) and
+\emph{Finite arithmetic and its asymptotic boundary} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-observation-contract.md}{Related record on observation contract}.
+The observation contract provides the earlier comparison problem.
+
+\begin{thebibliography}{9}
+\bibitem{OnlineOV} K. Gajulapalli, A. Golovnev, S. King, S. Saraogi.
+Online Orthogonal Vectors Revisited. arXiv:2605.04798v1,6May2026.
+Introduction/result statements, Sections2.1--2.3 definitions and Section4.1
+Lemma4.2/Theorem4.3 reduction and Corollary4.4 statement inspected. Detailed upper-bound algorithms and
+other applications not audited; no independent implementation of the SAT
+reduction. \url{https://arxiv.org/pdf/2605.04798v1}.
+\end{thebibliography}
+\end{document}

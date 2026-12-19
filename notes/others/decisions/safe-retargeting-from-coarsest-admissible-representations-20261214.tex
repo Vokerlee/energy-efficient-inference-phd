@@ -1,0 +1,487 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Safe retargeting from a coarsest admissible representation}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the proposed change of contract}
+The construction and general proofs are analytical. A later finite
+independent hosted gate passed on frozen source df9c645bc; its precise scope is
+recorded below and is not a machine proof of the general statements. Scientific priority is
+NOT established. Nested representations,
+rounding preparation and function-directed compression have existing apparatus
+\cite{carrier,li,saiki}. The bound below uses the ordinary nonexpansiveness of
+clipping to an interval containing the source; that fact is not new theory.
+Existing dynamic multi-precision/requantization work must be checked before
+claiming novelty for its numerical specialization\cite{dqt}.
+
+The preceding exact-code construction needs9independent fixed bits for every
+future full-E4 RNE query, and ordinary initial FP8 words plus even an exact
+source-capability header can lose future codes\cite{carrier}. That does NOT
+prove that preserving an absolute source-error bound requires the same state.
+The candidate here keeps a NATIVE8-bit format code, not an ordinal carrier,
+plus group metadata. It deliberately changes the output rounding contract:
+a later code must satisfy the original error budget, but need not equal fresh
+RNE quantization of the original source at that later action.
+
+\section{Numerical model and previously derived action sets}
+Let$D$ be a nonempty finite group of finite real source values, with
+$M=\max_{x\in D}|x|$. A fixed tolerance$\varepsilon>0$ is supplied BEFORE
+observation. Source identity, ordering, views and version are fixed. Let
+$\mathcal P_p$ be zero and the signed unbounded-exponent binary numbers with
+at most$p$significant bits. For each format$j$, assume its finite numerical
+book at integer scale exponent$a$ is exactly
+\[
+ \mathcal S_{j,a}=\mathcal P_{p_j}\cap2^{a+g_j}\mathbb Z
+                    \cap[-B_j2^a,B_j2^a],                   \tag{1}
+\]
+with endpoints included. Both target bounds must be code values. Here$p_j$
+is significant precision,$g_j$the minimum unscaled-quantum exponent, and$B_j>0$
+the positive maximum. Signed zero handling is outside this real-error contract.
+There are no NaNs, stochastic rounding, exceptions or FTZ assumptions.
+
+For E4M3FN, $(p_j,g_j,B_j)=(4,-9,448)$; for E5M2 it is$(3,-16,57344)$
+\cite{fp8}. Define$Q_{j,a}(x)$ to be a nearest member of$\mathcal S_{j,a}$
+in original-source numerical units, using a fixed nearest-even tie rule.
+Only COVERED source actions are admitted: $M\le B_j2^a$.
+
+The existing observation construction\cite{observer} gives
+\[
+ E_j(a):=\max_{x\in D}|x-Q_{j,a}(x)|
+       =\max\{R_{p_j}(D),f_D(a+g_j)\},                     \tag{2}
+\]
+for covered actions, where$R_p$ is maximum distance to$\mathcal P_p$ and
+$f_D(k)$maximum distance to$2^k\mathbb Z$. The shared grid distance is
+nondecreasing in integer$k$. If$M>\varepsilon$, let$b$ be its first failing
+exponent, so$f_D(k)\le\varepsilon$ iff$k<b$. Let$c_j$ be the least exponent
+covering$M$. The admitted action interval is therefore
+\[
+ A_j=\{a\in\mathbb Z:c_j\le a\le b-1-g_j\}
+                \quad\hbox{if }R_{p_j}\le\varepsilon,      \tag{3}
+\]
+otherwise empty. Assume at least one$A_j$ is nonempty. These are the FULL
+covered POT-scale intervals, not a menu with holes or arbitrary native bounds.
+Equation(2) and the original observer remain separate supporting results;
+no new correctness claim for their implementation is made here.
+
+\section{Encoder and retargeting rule}\label{basis0}
+Choose$j_*$ with MINIMUM$p_j$ among formats having nonempty$A_j$. Set
+\[
+       a_*=b-1-g_{j_*},\qquad q_*=2^{b-1},\qquad
+       y_x=Q_{j_*,a_*}(x)\quad(x\in D).                    \tag{4}
+\]
+Thus the initial encoder uses the coarsest admissible grid in that format.
+Retain its ordinary format code per value, together with the common$j_*,a_*$
+and original capability header, tolerance/source/version bindings and layout.
+By(2)--(3),$|y_x-x|\le\varepsilon$. Acquisition of$b$, precision and the
+covering conditions is not free; the source must remain available until(4)
+is encoded, or a separately proved temporary carrier/replay route is required.
+
+For a later admitted original-source action$(j,a)$, put$H=B_j2^a$ and emit
+\[
+       z_x=\operatorname{clip}(y_x,-H,H).                  \tag{5}
+\]
+Encoding$z_x$ in the target format is exact under(1), as shown below. This
+is not repeated RNE of the original source, and it is not arbitrary division:
+frames differ by integer powers of two. A native implementation still needs
+an exact conversion/exponent adjustment and endpoint saturation circuit.
+The proof permits symbolic code/exponent arithmetic; it does not justify
+materializing every physical$y_x$ in BF16 or FP32. Such an intermediate can
+overflow or underflow at extreme frames and needs a separate finite contract.
+
+\begin{proposition}[analytical error-preserving native-code retargeting]
+For every admitted$(j,a)$, every$x\in D$ has$z_x\in\mathcal S_{j,a}$ and
+\[
+                         |z_x-x|\le\varepsilon.           \tag{6}
+\]
+The retargeting itself adds no source-error allowance to the initial budget.
+\end{proposition}
+\begin{proof}
+By the choice of$j_*$, $p_{j_*}\le p_j$, hence
+$\mathcal P_{p_{j_*}}\subseteq\mathcal P_{p_j}$. Also(3) implies
+$a+g_j\le b-1$, so$q_*\mathbb Z\subseteq2^{a+g_j}\mathbb Z$.
+Therefore$y_x$ is on the target's unbounded precision/grid intersection.
+If$|y_x|\le H$, it is already a target code value. Otherwise(5) is an
+included target endpoint and is also a code value. Since coveredness gives
+$x\in[-H,H]$, projection onto that interval cannot increase distance to$x$:
+$|z_x-x|\le|y_x-x|\le\varepsilon$. This proves both assertions.
+\end{proof}
+
+For the E4/E5 menu, if E5 is admitted, it is the storage format with
+$a_*=b+15$; if only E4 is admitted, use$a_*=b+8$. At a future E4 scale$a$
+the stored E5 values have no more precision and no finer grid than the target,
+even though E5 has a different exponent range. Conversion is exact in range
+and otherwise clips. This is a SPECIFIED mathematical construction, not a
+claim that an arbitrary device FP8 cast implements the required conversion.
+
+The minimum-precision choice matters. For$D=\{37/4,1\}$ and
+$\varepsilon=3/4$, both formats pass the precision condition, while the
+first failing grid has exponent$b=1$ because quantum2fails on the entry1.
+If one instead stores the coarsest safe E4 representation (scale9, quantum1),
+the first value becomes9. Converting that value to the admitted E5 scale16
+(also quantum1) rounds its midpoint9to8, giving source error$5/4>\varepsilon$.
+The prescribed E5 storage instead rounds the original$37/4$ to10, with error
+$3/4$, and10is exactly representable in every finer admitted E4 target whose
+range contains it; otherwise clipping has the proved protection. These are
+analytical values, not an executed cast test.
+
+If$M\le\varepsilon$, storing zeros already meets the bound at every covered
+future action, with an explicit zero-carrier case instead of an infinite
+scale exponent. If every$A_j$ is empty, the algorithm refuses: it has not
+created a valid initial FP8 representation. Encoding that refusal as an
+arbitrary byte would be unsound.
+
+The same set-inclusion rule also admits symmetric integer books: for a
+$b$-bit integer encoding with$b\ge2$, take$p_j=b-1$, $g_j=0$ and
+$B_j=2^{b-1}-1$ in(1). Every integer within that range has at most$b-1$
+significant binary bits. The stored width is then the chosen format's width,
+not automatically8bits. This is a mathematical specialization, not native
+INT4/INT8 support on the modeled device. It keeps the mechanism independent
+of a particular floating encoding; integer/photonic execution would still
+require its own physical interface and error/cost contracts.
+
+\section{Composition over source groups and future views}
+Suppose disjoint or source-identified groups$D_i$ have been encoded separately
+using(4) at the SAME error budget. Retain their ORIGINAL action sets$A_i$,
+frames and immutable source-to-code association. A shared future action is
+allowed only if it belongs to$\bigcap_i A_i$ AND its physical service is legal.
+Then the proposition applies to every source value under that common action,
+even if different children used different storage formats or frames. Intersecting
+capability headers is the existing numerical union algebra, not a new operation.
+Copy-only gathers can reuse the value's carrier; partial-view headers may be
+conservative and decline otherwise feasible actions. Exact slicing/deletion
+metadata is a separate problem.
+
+Retarget from the IMMUTABLE original stored$y_x$. A temporary clipped output
+must not silently replace it: clipping may change its grid, invalidating a
+later target's exact representability. Likewise recomputing a more permissive
+header from$y_x$ does not certify new actions for the vanished original$x$.
+The proof does not cover nonlinear transforms, tighter future tolerances or
+changed source versions. A new source tensor requires a new numerical contract.
+
+If no shared action remains, full BF16 original-source fallback/replay is NOT
+provided by this byte. Decoding the approximate$y_x$ and calling it the original
+source changes the reference. An approximate fallback, if allowed, needs a
+separate finite-format conversion and propagation proof; this note supplies
+none. Failed unions, extra copies and rereads are part of end-to-end cost.
+
+\section{A strict separation with the SAME nonempty safety header}
+This is a new analytical finite-source result, not an executed state count. Put
+$q=2^{-9}$ and$\varepsilon=3q/4$. Form128-value BF16 source blocks with fixed
+entries$448,9/8,2q$, one variable entry$x$, and zero padding. Restrict$x$
+so both covered E4 scales0and1satisfy the budget. The maximum is448; quantum
+$2q$passes and quantum$4q$fails on the fixed$2q$ entry. The$9/8$ entry has
+three-bit precision error$1/8>\varepsilon$. Thus every such block has the
+SAME exact capability header: E4ONLY, scales0and1. Source maximum, first
+failing grid and required precision are constant. The header is supplied
+without any other$x$-dependent side information.
+
+Let$v_j$ be the nonnegative E4 numerical value with raw code$j$, $j=0,\ldots,126$.
+For every$j$except the eight odd indices$1,3,\ldots,15$, choose$x=v_j$.
+For each of those eight indices choose TWO values
+\[
+                         x_j^\pm=(j\pm1/4)q.               \tag{7}
+\]
+All are BF16 values. Both future actions are safe: for odd indices scale0
+has error$q/4$ and scale1has error$3q/4$; the remaining chosen values are
+exact under both scales. For indices at least16, dividing the E4 value by2
+stays a normal E4 value with the same significant precision. The positive
+future pairs$(Q_{4,0}(x),Q_{4,1}(x))$ have
+\[
+                           127-8+16=135                    \tag{8}
+\]
+distinct signatures. Distinct initial codes separate different$j$; the two
+values for an odd$j$ have the SAME initial code but different scale1codes.
+Including negative sources gives269distinct signatures if zeros are identified,
+or270if raw signed-zero words are preserved. Either exceeds256. Therefore an
+INDEPENDENT fixed-width scalar carrier preserving fresh source-based RNE at
+both admitted actions needs at least9bits even conditioned on that same header.
+The full signed-E4 construction\cite{carrier} supplies a9-bit upper bound.
+
+Under the ERROR-ONLY output contract, this section instead needs at most8bits:
+store the scale1E4 byte and retarget it using(5). This does not reproduce every
+fresh scale0RNE code, but preserves the SAME$\varepsilon$ for both actions.
+Eight bits are also necessary for independently encoded scalars in this family:
+take$x$ from all signed scale1E4 values of magnitude at most448. The corresponding
+nonnegative normalized values are raw E4 codes0through118 (maximum224), giving
+$2\cdot119-1=237$ distinct real source values. Their minimum separation is$2q$,
+larger than$2\varepsilon=3q/2$, so no common reconstructed output can satisfy
+the bound for two of them. Since$237>128$, at least8fixed bits are required.
+Hence this explicit same-header, same-action family has exact scalar minima
+9bits for fresh RNE and8bits for the bounded-error relation.
+
+These are INDEPENDENT scalar-width results. Arbitrary joint block coding can
+amortize information and fixed anchors; no9bits-per-value block-memory lower
+bound is asserted. The error-only family still allows numerically different
+outputs, so it establishes neither equal task accuracy nor native cost savings.
+The general distinction between exact functions and allowed-distortion
+relations is classical; the additional content is this explicit finite
+format construction and matching native-byte rule under stated source guards.
+
+\section{What the construction does and does not buy}\label{basis1}
+It trades fresh source-based RNE codes for a persistent absolute-error bound.
+The initial byte can itself feed the native format at its retained frame;
+other actions require only per-value exact exponent/format adjustment and
+clipping, not an extra matrix multiplication. Formats/headers/FP32 return
+scaling, bandwidth, bank layout, output buffering, controller cycles and energy
+remain paid. Immutable staging plus a materialized converted output can use
+more than one byte per value; a streamed conversion has different service.
+
+A live fixed error budget and original capability metadata are essential.
+This is neither offline per-network calibration nor a task-quality guarantee.
+An original local$\varepsilon$ must be connected to receiving computation and
+final network quality, with native arithmetic included. Different rounding
+choices can change actual error direction despite the same bound. The article
+and prior propagation notes are supporting tools, not automatic certification.
+
+The mathematical mechanism is classical nested-set inclusion plus projection.
+Potential contribution is an explicit constructive bridge from a numerical
+capability observer to reusable native-code storage and bounded-error action
+retargeting, with exact-code lower bounds explaining why a stronger contract
+costs more. It is not yet a new general apparatus or an established practical
+advantage. Strong comparisons include direct candidate encoding, frozen
+inherited scales, static format, raw BF16 retention, trial-code/rollback and
+existing nested multi-precision representations. The complete resident example
+already fits its BF16 arguments; storage reduction there proves no avoided spill.
+
+\section{Limits requiring the next proof or counterexample}
+A restricted scale menu may omit$a_*$: choosing its largest AVAILABLE exponent
+can produce a finer grid than another admitted target, defeating this proof.
+Then test the actual inclusion conditions, store a supported common coarse
+representation, retain residual information or decline retargeting. The
+unrestricted mathematical construction is not an implemented ISA assumption.
+For example,$D=\{1,5/8\}$ with$\varepsilon=1/2$ again has$b=1$.
+If the E5 scale16is unavailable and the encoder substitutes scale15
+(quantum$1/2$), the small source becomes$1/2$. Recasting that value to the
+otherwise admitted E4 scale9 (quantum1) ties tozero and incurs error$5/8$.
+Thus merely choosing the largest AVAILABLE storage scale does not preserve
+the theorem when the shared coarsest grid is missing. This is a separate
+analytical menu-hole counterexample and must be retained as a negative control.
+
+The minimum supported precision alone is also insufficient if codebooks are
+not nested in precision, grids are not dyadically ordered, or the target source
+is not covered. Relative errors with moving denominators, receiver-weighted
+bounds, arbitrary learned codebooks and source-dependent scale transformations
+need their own statements. No new implementation or scalar sweep is justified
+before the closest prior and a useful priced view/regrouping case are audited.
+
+\section{Executed finite scope, 14 December 2026}
+Frozen source\texttt{df9c645b\allowbreak{}c2112252\allowbreak{}c4a8d7c6\allowbreak{}274bcf40\allowbreak{}0404a749}, run49196964261,
+job151345143602 passed on the first attempt. Eight interface contracts and an
+independent raw-codebook auditor checked526records and2781admitted transformations.
+The finite same-header family has269numerical fresh-RNE signatures (zero signs
+identified), and the separated-error family has237values. The script retains
+all source BF16 words, headers, native bytes, frames, outputs, errors, controls
+and independent answers. Five prescribed corruptions were rejected. In366
+emitted values the candidate differs from fresh source-based RNE while staying
+within the SAME original tolerance. That difference is permitted, not a bug.
+
+The complete5-member ZIP is55271bytes/raw2968306bytes, SHA256
+\texttt{1e97a0ef\allowbreak{}9713f5cc\allowbreak{}fa080cd3\allowbreak{}d2a0ba2d\allowbreak{}3dbc8795\allowbreak{}d11948b4\allowbreak{}8016f22d\allowbreak{}95e99b34}.
+EXP\nolinkurl{reports/statistics/2026-12-14-safe-retargeting} retains it, the full
+log and manifest with8source bindings. No local numeric execution, models or
+packages were used. Verification CPUtime/RSS is not chip performance or energy.
+
+This gate checks the IMPLEMENTED unrestricted covered E4/E5 retargeting contract
+on its declared finite records, not all source/tolerance domains, arbitrary
+menus/transforms, integer extensions, native casts/GEMM, task quality, hardware
+costs or arbitrary joint-block minima. The full506-class exact-code construction
+is NOT executed by this gate. The source-cell extension below is also analytical only.
+
+\section{Unexecuted extension candidate: guarded copy views from inverse cells}
+The current retargeter conservatively intersects complete ORIGINAL parent
+headers. A small copied view can then be refused because of unrelated source
+values elsewhere in those parents. A possible next construction should use
+the retained value's numerical information without pretending to recover its
+original source.
+
+For an ordinary RNE-encoded value$y_i$, its stored word, frame and format
+identify an inverse rounding cell. Intersect that cell with the original
+$\varepsilon$-ball, finite BF16 domain and original parent's range bound.
+This yields a nonempty candidate source set$X_i$; extrema$l_i,u_i$ of a sound
+enclosure give$X_i\subseteq[l_i,u_i]$. The encoder's zero/RAY special case is
+NOT ordinary RNE at its arbitrary frame: use its stated range/error relation
+instead. Ignoring global parent correlations can be conservative but must not
+exclude the true source. Source/version and copy association remain required.
+
+For a proposed target book$\mathcal S_{j,a}$ and output allowance$\tau>0$,
+a sufficient and interval-sharp per-value condition is
+\[
+        \mathcal S_{j,a}\cap[u_i-\tau,l_i+\tau]\ne\varnothing. \tag{9}
+\]
+Any point$z_i$ in that intersection satisfies$|z_i-x_i|\le\tau$ for every
+$x_i\in[l_i,u_i]$, since the maximum distance on an interval is attained at
+an endpoint. This is standard interval/robust reconstruction algebra, not a
+new universal theorem. For exact finite-source extrema the same statement is
+sharp for that marginal set; relaxed independent cells may lose correlations.
+
+A block-local maximum-error contract can test(9) for each copied coordinate.
+The target source need not be fully covered if its permitted clipping remains
+within$\tau$; that would be an extension of the implemented covered-only API.
+Finite codebook predecessor/successor bounds may permit a bitfield/table guard
+rather than an additional matrix multiplication. Its actual throughput,
+metadata, endpoint precision and decoder cost still need construction and pricing.
+No current run tests this guard, its admissible set or a memory/quality benefit.
+
+The mandatory cheap control is exact representability of the RETAINED$y_i$
+in the target book. Emitting that same value preserves its original error
+without an inverse-cell computation or a new source read. For example, the
+parent$(9/8,1)$ at$\varepsilon=2^{-26}$ is E4-only and stores both values
+exactly at its coarsest grid. A copied view containing only its stored1can
+emit that value in E5 even though the full parent's precision header refuses
+E5. This is a conservative-parent issue already solved by the exact-value
+control, not evidence that an elaborate cell guard is necessary. View indices,
+frames and source association still have to be supplied and priced.
+
+For$M>\varepsilon$, the first-failure definition also forces
+$f_D(b)>\varepsilon$ while every grid distance is at most$2^{b-1}=q_*$.
+Hence$q_*>\varepsilon$. If the retained$y_i$ itself remains a possible original
+value in the relaxed source cell and its distance to EVERY target value is
+at least$q_*$, condition(9)must refuse. No source-free guard can restore
+missing residual information in that situation. This is an elementary
+indistinguishability control, not a new lower-bound theory. Range/source
+constraints may exclude$y_i$ and change the conclusion. Do not launch an
+inverse-cell implementation without showing a useful case beyond these controls.
+
+If only$[y_i-\varepsilon,y_i+\varepsilon]$ is known and$\tau=\varepsilon$,
+(9)forces$z_i=y_i$: no arbitrary budget is magically restored. Inverse cells
+or parent bounds can make the interval narrower and leave useful room, but
+whether that occurs often enough on relevant views is an OPEN question. A
+smaller future allowance may be certifiable for some narrow cells; it is not
+unconditional refinement of lost information. Compare existing interval/BFP,
+error-bounded compression and function-directed coding priors before claiming
+novelty. This is the next specific synthesis question, not another demand for
+more full-source scalar counts.
+
+\section{Source-free approximate BF16 fallback}
+This extension assumes ORIGINAL finite BF16 sources, including gradual
+subnormals. It does not assert exact recovery of those sources. Define
+$u=2^{-133}$ and $F=255\,2^{120}$. The finite BF16 numerical set is
+\[
+ \mathcal B=\mathcal P_8\cap u\mathbb Z\cap[-F,F].             \tag{10}
+\]
+Its finite endpoints differ from infinity; the official encoding constants
+include maximum finite\texttt{0x7f7f}, infinity\texttt{0x7f80}, and minimum
+subnormal\texttt{0x0001}\cite{bf16constants}. This format statement does not
+establish any particular matrix unit's handling of subnormals.
+
+\begin{proposition}[analytical approximate source-format fallback]
+Let$D\subseteq\mathcal B$ and let the original immutable E4/E5 carrier be
+constructed by(4), or by its specified zero/RAY branch. Then
+\[
+ \widehat y_x=\operatorname{clip}(y_x,-F,F)\in\mathcal B,
+ \qquad |\widehat y_x-x|\le\varepsilon\quad(x\in D).           \tag{11}
+\]
+Expansion uses only retained bytes, frame and original bindings, without
+rereading$x$. Initial FP8 refusal is excluded: it needs separately retained
+original BF16 data or a different proved representation.
+\end{proposition}
+\begin{proof}
+If$M\le\varepsilon$, the carrier and expansion are zero and the claim follows.
+Otherwise every$x\in D$ is a multiple of$u$, so$f_D(k)=0$ for every$k\le-133$.
+Consequently the first failing exponent satisfies$b\ge-132$, and
+$q_*=2^{b-1}$ is an integer multiple of$u$. The stored physical value satisfies
+$y_x\in\mathcal P_{p_{j_*}}\cap q_*\mathbb Z$, with$p_{j_*}\le4<8$.
+Thus$y_x\in\mathcal P_8\cap u\mathbb Z$; if it is in range, (10) gives exact
+BF16 membership. Otherwise its projection is an included finite endpoint.
+Since$x\in[-F,F]$, interval projection gives
+$|\widehat y_x-x|\le|y_x-x|\le\varepsilon$. No rounding through FP32 is used.
+\end{proof}
+
+The argument is ordinary representable-set inclusion and projection, not a
+new projection theorem. More generally, a retained reconstruction in the
+source format's unbounded precision/lattice intersection can return to that
+finite source format by endpoint projection under the same source-relative
+bound. The current useful specialization is that the coarsest-safe FP8 rule
+already enforces the necessary BF16 lattice without retaining source values.
+The original BF16 bits and fresh source-RNE semantics remain stronger contracts.
+
+The immutable ORIGINAL carrier is essential. For original$x=3u$ and
+$\varepsilon=u$, the carrier may be$4u$, while a later admissible E4 endpoint
+clip gives$3.5u$. The latter is not in$u\mathbb Z$ and cannot be expanded
+exactly as BF16 by this rule. Near the upper boundary a carrier may be$2^{128}$:
+clip symbolically to$F$ before conversion, rather than overflowing FP32.
+
+This also differs from saturation of an interval endpoint that must enclose
+unknown values. Hattangady et al. exclude saturation because it can underestimate
+such bounds\cite{bfpinterval}. Here the projected quantity is a point estimate,
+and the ORIGINAL source is already known to belong to the projection interval.
+Dropping that premise invalidates the nonincreasing source-error argument.
+
+For three dense128-value groups, alternate$(1,9/8)$, $(1,2^{-25})$ and
+$(-1,-9/8)$ respectively at$\varepsilon=2^{-26}$. The first and third require
+E4; the middle requires E5. Adjacent groups have no common admitted FP8 action,
+but all retained carriers expand to BF16, exactly matching the sources in
+THIS constructed family. Cached value payload is384bytes versus768raw source
+bytes; emitted BF16 LHS payload remains768bytes. Initial acquisition/encoding,
+metadata/frame/packing, a decoder producing128BF16 values per native issue,
+cache ports, temporary outputs and native arithmetic remain paid. No spill,
+end-to-end time, energy or task-quality advantage follows from the byte count.
+
+\section{Executed finite scope of the BF16 extension}
+Frozen source\texttt{7dc883c6\allowbreak{}8279517d\allowbreak{}1cfa172c\allowbreak{}80f967f9\allowbreak{}1b88efb7},
+run49200804886/\allowbreak{}job151357672023 passed on the first attempt. Six interface
+contracts and an independent older-bitfield oracle checked535group records:
+531retained groups from the immutable previous seed, its one raw-BF16 initial
+refusal, and three new dense groups. All534expanded groups satisfy the SAME
+original source error. There are44numerically changed source values and one
+clipped out-of-range carrier. Four prescribed output/error/missing-group/
+dense-source evidence corruptions were rejected. Native arithmetic/task quality
+were not checked, and the general proposition remains analytical, not machine proved.
+
+The complete6-member ZIP is18856bytes/raw1475631bytes, SHA256
+\texttt{04b06f96\allowbreak{}02864da3\allowbreak{}e593bc74\allowbreak{}34cb9dc5\allowbreak{}9bf48144\allowbreak{}83396493\allowbreak{}495c2b4e\allowbreak{}fbed9c94}.
+EXP\nolinkurl{reports/statistics/2026-12-14-bf16-cache-expansion} retains all
+new outputs/errors, new dense sources/state, independent answers, complete log
+and11source bindings. Old source words are referenced through the immutable
+55271byte seed rather than duplicated. There was no local numerical execution.
+CPU wall1.19/1.20/1.12seconds and peakRSS17640/25192/50152KiB are verification
+resources only. This closes an operand fallback contract, not the priced
+service/receiver-quality obligations of the broader scientific concept.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Encoder and retargeting rule} (p.~\pageref{basis0}) and
+\emph{What the construction does and does not buy} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-safe-retargeting/README.md}{2026-12-14 safe retargeting} (run 49196964261).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-bf16-cache-expansion/README.md}{2026-12-14 bf16 cache expansion} (run 49200804886).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{observer} analytical companion:
+\nolinkurl{canonical-action-observers-and-monotone-acquisition-20261214.tex},
+with its explicitly scoped conditional-observer finite verification.
+\bibitem{carrier} companion note:
+\nolinkurl{future-rescaling-and-minimal-retained-state-20261213.tex}.
+Full signed-E4 extension and safe-query counterexample added14December are analytical,
+not the older positive clipped-book gate.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning.
+arXiv2209.05433v2. Standard format parameters; existing focused review.
+\bibitem{li} C. T. Li. Asymptotically Scale-invariant Multi-resolution
+Quantization. arXiv2006.01949v1. Existing review; no new proof audit here.
+\bibitem{saiki} B. Saiki et al. When Double Rounding is Correct.
+arXiv2610.09005v2. Existing focused rounding-preparation review; no Lean rebuild.
+\bibitem{dqt} Existing review:
+\nolinkurl{literature/papers/2026-shalby-dqt.md}. Nested integer representations and
+precision adaptation are direct controls; primary-method comparison still needed
+for this new bounded-error retargeting proposal.
+\bibitem{bf16constants} NVIDIA. CUDA Math API Reference Manual13.5,
+Section5.1.1, Bfloat16 Arithmetic Constants. Primary constants read14December2026;
+no native execution. Existing public technical-source review:
+\nolinkurl{literature/papers/2026-nvidia-bf16-constants.md}.
+\bibitem{bfpinterval} S. Hattangady, W. Edmonson, W. Alexander.
+Block Floating Point Interval ALU for Digital Signal Processing.
+Reliable Computing15,69--80,2011. Section3.2 saturation exclusion reread;
+existing Sections3--4.4 focused review is retained.
+\end{thebibliography}
+\end{document}

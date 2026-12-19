@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Discrete control state and the direction of proof transfer}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\section{Status and existing apparatus}
+Property-directed proof migration\cite{pde} and runtime numerical
+split--merge analysis\cite{rai} already exist. These simple transfer controls
+are not a new verification framework, deployed extension or measured speedup.
+Only selected primary sections were read; full proofs and code were not audited.
+
+\section{The direction required by a simulation-fidelity claim}\label{basis0}
+Let $H$ denote a reference program and $L$ an inexpensive program. Let
+$\mathcal T(P)$ be the set of admitted traces of program $P$ under its declared
+initial states, arithmetic and input uncertainty. Write $Q\preceq P$ when a
+sound simulation maps every trace of $Q$ to a matching trace of $P$ and
+preserves the specified safety observation. This is a declared semantic
+relation, not similarity of measured tensor errors.
+
+If an abstraction $A_L$ covers $H$, so $H\preceq A_L$, and $A_L$ has a valid
+proof of safety, that proof transfers to $H$. Proving instead that
+$L\preceq A_H$ and observing that $L$ is safe does not establish safety of
+$A_H$ or $H$. In the simplest inclusion example, a small trace set contains
+only score $+1$, while a covering set contains both scores $+1$ and $-1$.
+The small set satisfies positivity and the covering set does not.
+This elementary example is not an implemented native matrix pair.
+
+One concrete cheap execution is also not a universal proof of $A_L$.
+For a fixed initial input, the admitted set may still contain unknown
+reference states or numerical behaviors. These must be covered by the actual
+relation. Conversely, when every native transition is completely specified,
+the reference execution is deterministic; invented uncertainty is an analysis
+choice, not physical stochastic rounding.
+
+\section{A discrete mode can keep an analysis section open}
+The inspected FLDBox implementation requires unchanged non-floating state
+across a merge\cite{rai}. Suppose a branch assigns a persistent bit $q=0$
+or $q=1$, and that bit is subsequently used. A common tensor value at a
+later program point does not satisfy this implementation criterion while
+$q$ still differs. A differing accumulated integer mode count is another
+such observable. Removing either variable is sound only if all specified
+future observations are insensitive to it, or if an adequate abstract domain
+retains its effects. This is a representation/domain issue, not a proof that
+runtime abstraction cannot handle an adaptive controller.
+
+\section{A bounded exact lifting defeats a false impossibility argument}\label{basis1}
+Consider a declared integer count
+\[
+ n_0=0,\qquad n_{t+1}=n_t+b_t,\quad
+ b_t\in\{0,1\},\qquad 0\le t<T\le2^{24}.
+\]
+The $b_t$ values may depend on the complete prior numerical history. Every
+integer from zero through $2^{24}$ is exactly representable in binary32.
+Thus replacing this SPECIFIC count by binary32 storage and one nearest-even
+addition of the exact $b_t$ preserves it, by induction: the next exact sum
+is an admitted representable integer. Assignments of a mode to zero or one
+are also exact, and a test $q\ge1/2$ distinguishes them exactly.
+
+This does not validate arbitrary integer arithmetic, counters beyond the
+bound, indexing casts, native integer overflow, randomized branch behavior
+or the full FLDBox transformation. An abstract interval may introduce
+spurious fractional modes and lose precision. A finite-set/relational domain
+is a competing standard solution. No compiler modification was implemented.
+
+Crucially this is a VERIFICATION representation of the counter. Its host
+floating operations must not be substituted for the modeled device's
+instruction/energy ledger. A weighted final score still requires its proper
+exact or outward arithmetic. For two mode counts $n_A,n_B$, storing intervals
+separately may lose their relation: $n_A=n_B$ gives exact difference zero,
+while both intervals $[0,T]$ give only $[-T,T]$. That familiar relational
+information is not new theory.
+
+\section{Scientific consequence}
+The general concept of preserving a claim rather than every value already
+has expressive verification apparatus. Its historical tool restrictions do
+not establish our novelty. A useful numerical contribution must provide
+sound native primitive summaries, observation-directed relations or a priced
+synthesis result that improves a strong existing baseline. A mere product
+program, counter encoding, split--merge implementation or new terminology
+does not suffice. No new numerical job follows from these elementary controls.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The direction required by a simulation-fidelity claim} (p.~\pageref{basis0}) and
+\emph{A bounded exact lifting defeats a false impossibility argument} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{pde} G. Fedyukovich, A. Gurfinkel, N. Sharygina.
+Property Directed Equivalence via Abstract Simulation. CAV2016,433--453.
+\url{https://doi.org/10.1007/978-3-319-41540-6_24}.
+Selected author-uploaded definitions and Theorem1 statement inspected.
+\bibitem{rai} F. V\'{e}drine, M. Jacquemin, N. Kosmatov, J. Signoles.
+Runtime Abstract Interpretation for Numerical Accuracy and Robustness.
+VMCAI2021,243--266. \url{https://doi.org/10.1007/978-3-030-67067-2_12}.
+Selected authors-final sections through split--merge placement criteria read.
+\end{thebibliography}
+\end{document}
