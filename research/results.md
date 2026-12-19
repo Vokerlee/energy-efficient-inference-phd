@@ -122,3 +122,31 @@ normalization with the transformed thresholds in the proof. A rotation
 that makes the tests identical removes the late-choice penalty. The bounds
 concern persistent bits. They leave the cost of field packing, coefficient
 access and achievable throughput open.
+
+## Public hints
+
+[Receiver and hint timing](../notes/core/receiver-and-hint-timing.pdf) · [Proof](../notes/core/receiver-and-hint-timing.tex)
+
+For a separate class of graphs, independent input blocks contribute to a
+common sum scaled by $1/T$. A sequence of public messages narrows the possible
+panels. At a node with deadline $k$, stack the linear projections that its
+remaining downstream operations can distinguish. Let $r$ be their joint rank.
+With input grid step $1/N$ and decision margin $g$, that node contributes
+a state count of order
+
+$$
+\left(1+\min\{kN,k^2/(Tg)\}\right)^r
+$$
+
+when $k$ exceeds a sufficiently large constant times $Tg$. Take the maximum
+over the nodes, including the final receivers. Deadlines below a sufficiently
+small multiple of $Tg$ can be skipped. The constants leave an intermediate
+range unresolved. On continuous inputs omit the $kN$ term.
+
+This result assumes a fixed disclosure tree, independent future requests,
+Lipschitz losses and reachable common continuations exposing projection gaps.
+Finite inputs also require rational row spaces. Centering can remove a
+direction, and restricting the residual can remove the distinguishing
+continuations. The [finite example](applications.md#panel-hints) resolves a
+rank tie by counting exact answers. The quadratic-energy families in the
+[preceding result](#optimal-memory) require their own analysis.

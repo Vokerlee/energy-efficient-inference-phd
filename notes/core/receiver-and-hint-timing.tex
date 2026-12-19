@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{Which side information should arrive before a matrix reduction ends?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller accumulates a shared input before it knows which output
+a downstream graph will use. We bound the minimum number of persistent
+states in terms of the directions the remaining receivers can distinguish,
+the input alphabet and the time each choice is revealed. The result
+permits arbitrary deterministic joint encoders. It applies when a local
+family of legal continuations can distinguish the relevant projections.
+In a finite four-panel example, changing only the receiver changes which
+of seven binary hints minimizes peak state. Restricted continuations
+and arithmetic dependencies give counterexamples to a rank-only rule.
+\end{abstract}
+
+\section{Decision after a graph branch}
+
+A narrow path, a skipped update or another proposed action has a loss
+at a specified output of a tensor graph. A controller must accept when
+the loss is at most $\tau$, reject when it exceeds $\tau+\gamma$, and
+may give either answer in between. Here $\gamma>0$ is a decision margin.
+The task is a form of relaxed verification \cite{novak}. The controller
+only owes a decision. A separately required output tensor would have
+its own storage cost.
+
+Read $T$ input blocks $x_t\in[-1,1]^n$ once, in order, and put
+\[
+ z_t=T^{-1}\sum_{s=1}^t x_s .
+\]
+Either the whole cube or its grid of step $1/N$ is allowed independently
+at each step, with positive integer $N$. Put $N=\infty$ for the cube.
+For panel $i$ the loss is
+\[
+ L_i(z_T,q)=f_i(B_i z_T,q).
+\]
+Here $B_i$ is fixed, and $q$ is a context arriving after the stream.
+The function $f_i$ may include residuals, nonlinearities, normalization,
+other matrix products and reductions. Only its final decision matters.
+For example, the same fixed panel multiplies each of several inputs
+whose outputs are summed. More generally the blocks can be contributions
+already expressed in shared coordinates, provided their stated domain
+is actually attainable. A general sequence of GEMM tiles need not
+satisfy this independence premise.
+
+The panel identifier is disclosed through a fixed finite tree. At node
+$v$ the remaining menu is $I_v$. The children partition it. A public
+message selects the child immediately after input $k_v$. Leaves end
+at $k_v=T$, followed by the context and decision. The root is active
+from the start and deadlines increase weakly along each path. Empty
+intervals are permitted. Every request in the current menu and every
+allowed suffix and context for that request must remain possible.
+Public messages remain visible. If an implementation stores them,
+charge their storage separately. An identifier already determined by
+the observed input does not satisfy this independent-choice premise.
+
+We count the least peak number $M$ of deterministic states, conditional
+on the public node and time. The cut just before a disclosure counts.
+Every input-dependent bit carried to the next step counts, with
+unrestricted work within each update and no reread. The fixed field
+width is $\lceil\log_2 M\rceil$. Throughout, dimensions, the matrices
+and the tree size are fixed. Constants may depend on them and the
+receiver conditions below. They are independent of $T,N,\gamma$ and
+the deadlines.
+
+\section{Which directions survive the receiver?}
+
+Use two conditions on the full downstream computation.
+\begin{enumerate}
+\item All $f_i$ are uniformly Lipschitz in the first argument on a
+neighborhood of the reachable set, in the maximum norm, uniformly over
+legal contexts. The thresholds can be panel-specific.
+\item On a fixed cube $\|z\|_\infty,\|z'\|_\infty\le\rho$ about zero,
+if no common context forces opposite answers for panel $i$, then
+\[
+ \|B_i(z-z')\|_\infty\le C\gamma .
+\]
+This is a test of what the receiver can expose. One need only establish
+it on the smaller cube used for the lower bound.
+\end{enumerate}
+For finite $N$ assume the row spaces of the $B_i$ have fixed rational
+bases. For node $v$ let $r_v$ be the rank of the vertically stacked
+matrices for $i\in I_v$. This uses the shared input only once.
+For two row spaces of dimensions $r_1,r_2$ with intersection dimension
+$s$ the joint rank is $r_1+r_2-s$.
+
+\paragraph{Example checks.}
+For a maximum after ReLU with a positive threshold, legal residuals
+that independently position one coordinate at the threshold and
+suppress the others can reveal any coordinate gap larger than $\gamma$.
+If necessary interchange the two histories. For normalization after
+subtracting the channel mean, let
+$P=I-\mathbf{1}\mathbf{1}^{\top}/d$ on $d$ channels. For raw panel $W$
+one may take $B=PW$. With unit gain, zero bias and stabilizer $\lambda>0$,
+the mean squared normalized output for centered input $u$ equals
+$\|u\|_2^2/(\|u\|_2^2+d\lambda)$. If centered residuals can position one
+input anywhere on the sphere of a fixed interior threshold, place it
+along the difference to the other input, pointing toward that second
+input. The second radius increases by the difference norm. The positive
+radial derivative near the threshold gives condition 2 on a small cube.
+Both examples use actual reachability of the required residuals.
+Their raw weight rank alone would not justify condition 2.
+
+\section{Memory law for a tree of public disclosures}
+
+For $k\ge0$ define
+\[
+ H(k)=1+\min\{kN,k^2/(T\gamma)\},\qquad H(0)=1.
+\]
+Use the second term for a continuous input. For $\alpha>0$ write
+\[
+ P_\alpha=\max\big(\{1\}\cup
+ \{H(k_v)^{r_v}: k_v\ge\alpha T\gamma\}\big).
+\]
+
+\begin{theorem}\label{th:main}
+For sufficiently small positive $\gamma$ there are constants
+$0<c<C_0$ such that
+\[
+ \Omega(P_{C_0})\ \le\ M\ \le\ O(P_c).
+\]
+In particular when all nonzero deadlines lie outside the uncertain
+range $[cT\gamma,C_0T\gamma]$, both bounds give the same order.
+For a fixed positive fraction of the stream with a common deadline,
+the per-direction scale is $\Theta(T\min\{N,1/\gamma\})$.
+\end{theorem}
+
+A useful case has exactly one disclosure at $k$, followed by a known
+panel. Put $r=\rank [B_i]_{\rm stacked}$ and $s=\max_i\rank B_i$.
+For $k\ge C_0 T\gamma$,
+\begin{equation}\label{eq:one}
+ M=\Theta\big(\max\{H(k)^r,H(T)^s\}\big).
+\end{equation}
+For $k<cT\gamma$ only the second term is needed up to constants.
+When $r>s>0$ and $N=\infty$, the two terms in \eqref{eq:one}
+balance at scale
+$\sqrt{T\gamma\,(T/\gamma)^{s/r}}$ provided this scale is in the
+stated regime. If $N\gamma\le 1$ and the prefix is also in the grid
+regime $k\ge NT\gamma$, the corresponding scale is $(TN)^{s/r}/N$.
+These are state-count comparisons. Rounding bits to actual registers
+may change a hardware deadline.
+
+\subsection{One encoder across all nodes}
+
+For each menu keep a basis of its row space applied to the partial sum.
+Child summaries are fixed linear maps of the parent summary. Use integer
+basis rows for finite $N$, after clearing fixed denominators. In the
+continuous case any fixed real basis suffices. Matrix coefficients and
+the public schedule cost no state in this model.
+
+Ignore an initial sequence of nodes ending before $cT\gamma$. All
+ignored inputs together change $z_T$ by at most $c\gamma$ in maximum
+norm. They are a prefix, so this bound is paid only once.
+For a remaining node ending at $k$, rounding its coordinates after
+each addition to step $\gamma/(Dk)$ costs at most $\gamma/(2D)$
+per coordinate over that node. Round once on entry as well.
+There are $O(1+k^2/(T\gamma))$ levels since coordinates have magnitude
+$O(k/T+\gamma)$ and $k\ge cT\gamma$.
+The fixed basis changes and output maps amplify errors by bounded
+factors along any path. Choosing $c$ small and $D$ large makes the
+final loss error less than $\gamma/2$. Compare with $\tau+\gamma/2$.
+
+For a finite grid one can instead store coordinates on a lattice of
+step $1/(JTN)$, with $J$ a sufficiently large fixed integer. New
+increments are exact on it. If $\gamma TN\ge1$, the entry rounding
+cost is at most $\gamma/(2J)$ even after switching from a rounded basis.
+This gives $O(1+kN)$ levels. Choose the smaller bound per node.
+If $\gamma TN<1$, use exact integer-basis sums throughout. Entry maps
+are exact on reachable summaries since the child basis also has integer
+rows. Taking $c<1$ means no positive deadline was ignored in this case.
+Here $kN\le k^2/(T\gamma)$ for every positive integer $k$.
+These constructions account for the complete state, with finite node
+count and arbitrary deterministic transitions.
+
+\subsection{Why repeated updates need that many states}
+
+Fix a menu of positive rank $r$ ending at $k$. Follow the fixed public
+path to it. Until just before that disclosure all its panels remain
+possible, including at the ancestor nodes. Restrict inputs to $r$
+pivot coordinates of the stacked map. On these coordinates a fixed
+left inverse exists. Use unscaled integer sums $a$ of input grid indices.
+By zero-filling the remaining stream and using condition 2, the width
+in each coordinate of histories sharing a state is at most
+$G=C_1 TN\gamma$ whenever their scaled sums lie in the small cube.
+Indeed a separating context could choose its panel along that same
+public path. This argument never changes the future between histories.
+
+We first prove the bound for any integer $N$. Choose a small constant
+$\beta>0$ with $2\beta<\min(1,\rho)$ and set $R=\lfloor\beta k\rfloor$.
+For $k$ larger than a fixed constant, $R$ is proportional to $k$.
+Use the first $2R$ inputs on the pivot coordinates only. All histories
+considered at these cuts have scaled coordinates bounded by $2R/T$.
+At time $R$ every integer anchor $p\in[-RN,RN]^r$ is reachable.
+
+For a state box $B$ of integer sums let $a(B)$ be the vector of its
+coordinate minima and $W(B)$ the sum of its widths. Minima can come
+from different histories. At each time $t$ set
+\[
+ F_t(p)=\max_B\{W(B)-\tfrac12\|a(B)-p\|_1\}.
+\]
+Initially $F_R(p)\ge0$ because some box contains $p$. At every step
+$F_t(p)\le rG$. For the maximizing box translate the minima towards
+$p$ by clipping each integer difference to $[-N,N]$. This one input
+works on the whole state. The successor contains the translated box
+in its coordinate ranges. If its minima move down by total distance
+$d$ relative to the translation, its width sum gains at least $d$.
+The distance penalty increases by at most $d/2$ from this displacement.
+Writing $D_{t+1}$ for the set of successor minima over all states gives
+\[
+ F_{t+1}(p)-F_t(p)\ge
+ \tfrac12\min\{N,\dist_1(p,D_{t+1})\}.
+\]
+Indeed either the translation reduces the distance by at least $N$,
+or the translated minimum equals the target exactly.
+
+Put $K=2RN+1$. If $M^{1/r}\ge K/4$ the required grid lower bound
+already holds. Otherwise cubes in maximum norm of radius
+$K/(5M^{1/r})$ around the at most $M$ minima cover at most
+$(0.65K)^r$ integer anchors: each axis has at most
+$2K/(5M^{1/r})+1$ points. Average the potential inequality over
+the anchors and sum over the next $R$ steps. For a constant $c_1>0$,
+\[
+ r C_1 TN\gamma\ge c_1 k\min\{N,kN/M^{1/r}\}.
+\]
+For $k\ge C_0T\gamma$ with sufficiently large $C_0$ the first
+alternative is impossible. The other gives
+$M^{1/r}=\Omega(k^2/(T\gamma))$. Combining with the large-$M$ case
+gives the claimed minimum of scales.
+
+For bounded positive $k$, examine the first input just before any
+disclosure at its end. On a small cube a grid packing gives
+$\Omega((1+\min\{N,1/(T\gamma)\})^r)$ states by condition 2 and
+the same left inverse. When the cube contains only a bounded number
+of grid points the trivial lower bound one suffices. This covers all
+bounded $k$ up to constants. A continuous machine must handle every
+finite subgrid, so letting $N$ increase gives its lower bound without
+an arithmetic premise on the basis. Maximizing over the nodes proves
+Theorem~\ref{th:main}.
+
+\section{Using the result to choose a hint}
+
+For a fixed deadline and a finite menu, enumerate its permissible
+partitions. At a public node the relevant rows are the union of the
+remaining receivers' row spaces. Away from the uncertain deadline
+range, minimizing the largest term in Theorem~\ref{th:main} minimizes
+the order of peak states. With a fixed set of panels the constants
+can be chosen uniformly over all partitions. At equal ranks, finite
+alphabets and actual reachable combinations can decide the winner.
+The following example makes that tie consequential.
+
+\subsection{A finite prediction with a nonlinear receiver}
+
+Each input contains two common components in $\{-1,0,1\}$ and two
+contrasts in $\{0,1\}$, independently. Let $m_0,m_1,d_0,d_1$ denote
+their integer sums. The same matrix produces four two-channel panels
+\[
+ y_{ij}=T^{-1}(m_i+d_j,m_i-d_j),\qquad i,j\in\{0,1\}.
+\]
+The decision tests replacement of the receiver output by zero. The
+first public bit identifies a group of panels. The full panel is
+disclosed after $k$ inputs. The following exact argument allows the
+asymmetric alphabet directly, without invoking the cube hypothesis.
+Use margin $1/(8T)$.
+
+For ReLU add a residual $(q,-2T)/T$ or its swap for integral
+$-T\le q\le3T$ and test the maximum at 1. Each raw channel can be
+isolated and any integer channel sum can be put exactly on the threshold.
+With a zero suffix, distinct pairs $(m_i,d_j)$ therefore require distinct
+states. Equal pairs update identically. For a menu using $a$ different
+common indices and $b$ different contrast indices, the exact number
+after $t$ inputs is
+\[
+ (2t+1)^a(t+1)^b .
+\]
+All combinations are reachable on the shared stream. Thus signaling
+$i$ beats signaling $j$ at a positive prefix when the final known-panel
+budget does not mask the difference. Their stacked ranks alone tie.
+
+For two-channel LayerNorm with unit gain, zero bias, population variance
+and stabilizer one, use the residual $(q,-q)/T$ with integral
+$0\le q\le T$. Mean squared output is
+$(d_j+q)^2/(T^2+(d_j+q)^2)$. At threshold $1/2$ the response is
+determined by $d_j+q\le T$. The smallest larger integer gives a score
+above $1/2+1/(8T)$. Choosing $q$ to put the smaller contrast on the
+boundary distinguishes each pair of contrast sums. Exactly $(t+1)^b$
+states suffice and are required. The common components have vanished.
+
+With $T=8$, $k=6$ and a hint known initially, maximizing over both
+the prefix and the later single-panel cuts gives the following counts.
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Receiver & No hint & Reveal $i$ & Reveal $j$ & Full panel early\\
+\hline
+ReLU & 8281 & 637 & 1183 & 153\\
+LayerNorm & 49 & 49 & 9 & 9\\
+\hline
+\end{tabular}
+\end{center}
+For a hint arriving after $h\le k$ inputs include the unhinted count
+at $h$ in the maximum. Both winning hints retain their best count
+through $h=2$. At $h=3$ the ReLU count becomes 784, which still fits
+in ten bits. The LayerNorm count becomes 16, which still fits in four.
+
+The independent enumeration \cite{audit} constructs backward
+continuation classes for every binary partition and checks a smaller
+instance against raw histories. It reproduces both rows. It also
+restricts the ReLU residual to zero. The unhinted count then falls
+from 8281 to 781. The effective context has changed even though the
+weights and downstream nonlinearity are unchanged. This test checks
+the finite example only. It does not validate the asymptotic constants.
+
+\section{Limits and provenance}
+
+\paragraph{Why arithmetic matters.}
+For a scalar projection $(1,\sqrt2)$ on the grid, a final free threshold
+can distinguish all $(2TN+1)^2$ possible pairs of integer input sums
+at sufficiently small positive margins. Indeed for nonzero differences
+$(a,b)$ of such pairs, $|a^2-2b^2|\ge1$ and
+$|a-\sqrt2 b|\le2TN(1+\sqrt2)$. Dividing by $TN$ gives a separation
+of order at least $(TN)^{-2}$ in the projected value. One can implement
+the free threshold by an additive residual before ReLU at a positive
+threshold. This rank-one real map violates the rational-basis assumption.
+The example concerns exact real coefficients. For a fixed finite weight
+format the constants of an integer representation can still be large.
+
+\paragraph{What the proof uses.}
+The decision contract, transition requirement and uncertainty method
+build on \cite{graph,vector,duration,wang}. Here the number of active
+directions comes from all remaining receivers on a common stream.
+Following the minima of state boxes over integer anchors gives a bound
+even when the allowed ambiguity exceeds one input increment. The
+argument uses additive reachable updates, a fixed number of public
+disclosures and a common distinguishing context. Mere graph connectivity
+does not ensure these conditions. Correlated inputs, unknown release
+times, costly observations and the physical implementation of state
+transitions need separate analysis. No timing or priority claim follows.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{novak} E. Novak and H. Wo\'zniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification for continuous problems}, 1992.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+\bibitem{graph} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/1c3324de54991fd92bb4c1d6d69f54e8462665bf/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+\bibitem{vector} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/1c3324de54991fd92bb4c1d6d69f54e8462665bf/notes/supporting/vector-accumulation-decision.tex}{How much joint state does a single test of an accumulated vector require?}
+\bibitem{duration} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/1c3324de54991fd92bb4c1d6d69f54e8462665bf/notes/core/optimal-memory-and-interaction-duration.tex}{How long a partial product matters}.
+\bibitem{audit} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/statistics/2026-12-19-panel-hint-receiver/README.md}{Which bit should arrive before the panel choice?}
+Finite continuation counts and raw-history check, revision 83f0682e.
+\end{thebibliography}
+\endgroup
+\end{document}

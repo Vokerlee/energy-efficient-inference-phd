@@ -1,7 +1,7 @@
 # From a claim to the experiments
 
 [Research map](README.md) · [Find notes by report](evidence.md) · [Quantitative comparisons](../code/README.md) ·
-[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/catalogue/README.md)
+[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/catalogue/README.md)
 
 Each section links a principle to a comparison. The examples test its
 practical relevance. The [mathematical results](results.md) stand on
@@ -67,6 +67,33 @@ prices when a one-bit hint arrives. In the [transfer test](https://github.com/Vo
 each frozen policy satisfies every query on only one of eight held cohorts
 per loss. All cohorts share a capture. A native training trace would be a
 different test.
+
+## Panel hints
+
+[Receiver and timing](results.md#public-hints) asks which projections
+remain distinguishable under every still possible request. The
+[finite experiment](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/statistics/2026-12-19-panel-hint-receiver/README.md)
+keeps one matrix and compares all seven binary partitions of four panels.
+Each panel produces a common component plus and minus a contrast.
+A public bit can identify either component before the panel is fully known.
+
+| Receiver | No hint | Identify common component | Identify contrast |
+|---|---:|---:|---:|
+| ReLU with late residual | 8,281 | 637 | 1,183 |
+| Two-channel LayerNorm | 49 | 49 | 9 |
+
+The entries count the minimum peak states for the specified discrete inputs,
+with the hint visible from the start and full disclosure after six of eight
+blocks. Each row has its own accuracy criterion. In the first row the larger
+alphabet favors identifying the common component. In the second row, centering
+removes it. Fixing the ReLU residual at zero reduces the unhinted count to 781.
+Releasing the best hint after three blocks increases both state counts while
+leaving both fixed field widths unchanged.
+
+The independent backward enumeration checks the finite example. A direct
+history audit covers two blocks. Public control delivery and transition
+work are outside these state counts. The constructed inputs give no estimate
+of the distribution of requests in a trained network.
 
 ## Numerical agreement and performance
 
