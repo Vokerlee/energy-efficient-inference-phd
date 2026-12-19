@@ -5,7 +5,7 @@
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the shortest route through the memory results, read steps 1, 12 and 13
+For the shortest route through the memory results, read steps 1, 12, 13 and 14
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
 for the schedule and output test. If accuracy varies, distinguish
 [late queries on a sum](supporting/resolution-and-return-frequency.pdf)
@@ -20,7 +20,7 @@ Consider an activation that is about to leave a buffer. The accelerator
 could keep a short summary, use a lower precision for a matrix product,
 or preserve more data until it knows how the result will be used. A later
 sum can cancel an error, and a normalization can change its effect.
-The thirteen notes below follow that decision from the graph to the bits
+The fourteen notes below follow that decision from the graph to the bits
 in a streaming accumulator.
 
 | Read in order | What the argument establishes |
@@ -38,6 +38,7 @@ in a streaming accumulator.
 | 11. [A nonlinear receiver after a reduction](core/monotone-receivers-and-streaming-memory.pdf) · [TeX](core/monotone-receivers-and-streaming-memory.tex) | Use the shape of the conflicting endpoint pairs to bound memory and construct updates. For a ReLU test, one bit at every isolated cut can coexist with a logarithmic streaming cost. |
 | 12. [Shared inputs and decision directions](core/shared-inputs-and-decision-directions.pdf) · [TeX](core/shared-inputs-and-decision-directions.tex) | For repeated finite vector inputs, derive the leading bit cost from sign-changing chords. Compare the actual decision with a certificate using a menu of linear intervals. |
 | 13. [Conditional dimensions and input order](core/conditional-dimensions-and-input-order.pdf) · [TeX](core/conditional-dimensions-and-input-order.tex) | When groups arrive one at a time, prove which directions survive after earlier groups are known. Use this dimension to order freely permutable phases. |
+| 14. [Quadratic decisions and vanishing slopes](core/quadratic-decisions-and-vanishing-slopes.pdf) · [TeX](core/quadratic-decisions-and-vanishing-slopes.tex) | Use the variation of the remaining response to choose an input order at increasing accuracy. A slope near zero can change the optimal state count. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -54,6 +55,7 @@ which linear combinations a restricted certificate must preserve.
 Step 13 conditions those directions on earlier reductions. Compare
 [cyclic schedules](supporting/memory-under-cyclic-reductions.pdf) when the
 number of visits grows with the input length.
+Step 14 permits a changing margin for quadratic scores and includes squares.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

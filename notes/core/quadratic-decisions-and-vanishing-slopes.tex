@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{How much memory does a quadratic decision require?\\
+\large Input order, counter offsets and vanishing slopes}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic score combines scalar reductions before one comparison.
+We derive a rule for the optimal peak bit count at a given input order.
+It uses affine ranks and tests for variation of a quadratic function
+on a fiber. A current counter can absorb a translation of the past.
+When its slope approaches zero, the range of offsets it can absorb
+shrinks. We give a criterion for the resulting extra logarithmic factor
+in state count. Equal ranks across every layout cut can coexist with
+different leading bit costs. The number of groups is fixed throughout.
+\end{abstract}
+
+\section{Decision and result}
+
+A fixed real polynomial $H$ of total degree at most two on $[-1,1]^p$
+takes values in $[-1/2,1/2]$. It may include squares, linear terms and
+arbitrary pair interactions. Each scalar input is the mean of $N$
+symbols in $\{-1,0,1\}$. A controller consumes one complete group at
+a time in order $\pi$, then a final group of the same kind giving $z$.
+All combinations of symbols are legal. For $F=H-z$ accept at
+$F\le-\gamma$, reject at $F\ge\gamma$ and allow either answer between.
+Assume $1/N\le\gamma\le\gamma_0$ with $\gamma_0$ sufficiently small.
+The controller is deterministic, with public time and unrestricted
+transition work. Count its least peak number $S$ of persistent states,
+including every update within each phase.
+
+Write $u,t,y$ for the past means, the active mean and the future means
+excluding $z$. In each phase expand
+\begin{equation}\label{eq:H}
+ H=C(y)+ct^2+t\big(d(u)+v^\top y\big)+\ell(u)^\top y+b(u).
+\end{equation}
+Here $c,v$ are fixed, $d,\ell$ are affine and $b$ is quadratic or
+lower degree. Collect terms in the same way for every prefix, e.g.,
+place terms involving only future variables in $C$. An empty vector
+is allowed. Ranks of affine maps refer to their linear parts.
+Use the following rules to attach a pair of integers $(s,j)$ to a phase.
+
+\paragraph{I. A square or a future interaction.}
+If $c\ne0$, set $\alpha=d/(2c)$. Otherwise if $v\ne0$, set
+$\alpha=\langle\ell,v\rangle/\|v\|_2^2$. Form
+\[
+ q=(d-2c\alpha,\ \ell-\alpha v),\qquad
+ E=b-\alpha d+c\alpha^2 .
+\]
+Set $s=\rk q+1$ if two pasts with the same $q$ have different $E$,
+and $s=\rk q$ otherwise. Set $j=0$.
+
+\paragraph{II. A scalar slope.}
+If $c=0$ and $v=0$, a phase with $d$ identically zero may be skipped.
+Otherwise put $s=\rk(d,\ell)$. Set $j=1$ exactly when all of the
+following hold.
+\begin{enumerate}
+\item $d$ is nonconstant and the slice $Z=\{u\in[-1,1]^{\dim u}: d(u)=0\}$
+is nonempty.
+\item The affine dimension of $\ell(Z)$ is $s-1$.
+\item Two points of $Z$ have the same $\ell$ and different $b$.
+\end{enumerate}
+In every other case put $j=0$. In particular a nonzero constant
+slope has $j=0$.
+
+\begin{theorem}\label{th:main}
+Include $(0,0)$ for the last comparison with $z$. Let $(s_*,j_*)$
+be the lexicographic maximum of the phase pairs. With $Q=1/\gamma$
+the optimal state count and the fixed bit count satisfy
+\[
+ S=\Theta\!\left(N Q^{s_*}(1+\log_2 Q)^{j_*}\right),\qquad
+ \lceil\log_2 S\rceil
+ =\log_2 N+s_*\log_2 Q+j_*\log_2(1+\log_2 Q)+O(1).
+\]
+Constants can depend on the fixed polynomial and number of groups.
+They are uniform in the indicated lengths and margins.
+\end{theorem}
+
+For example, consider $(a+xy)/4$. When $a,x$ precede $y$, the
+last product has slope $x/4$ and intercept $a/4$. On the zero slice
+every value of $a$ is possible. The phase pair is $(1,1)$.
+Reading $x,y,a$ instead gives peak pair $(1,0)$ because the intercept
+while reading $y$ no longer contains $a$. This difference is invisible
+at fixed margin in the leading coefficient of $\log_2 N$.
+
+\section{The common argument across phases}
+
+Following \cite{graph}, two histories sharing a state must allow the
+same answer for every common continuation. Consider a cut within the
+first half of an active group. Let $a$ be its integer partial sum
+divided by $N$. With $h$ the common remaining contribution, the
+response is \eqref{eq:H} evaluated at $t=a+h$. Its three varying
+coefficients are
+\[
+         D=d+2ca,\qquad L=\ell+a v,\qquad B=b+ad+ca^2 .
+\]
+Within one state they all agree to $O(\gamma)$, uniformly in the cut.
+Indeed, for each common continuation the two values before $z$ differ
+by at most $2\gamma+1/N\le3\gamma$. Otherwise rounding their midpoint
+to a legal $z$ forces opposite answers. Subtract the responses at
+$h=0$ and $h=\lfloor N/2\rfloor/N$ with $y=0$, then at $h=0$ with
+$y=0$ and each unit vector. These legal probes recover the differences
+of the three coefficients with bounded amplification.
+
+\paragraph{Why a factor of $N$ remains.}
+Suppose a set of attainable pasts gives disjoint state sets at every
+such cut. Within any one past the integer active sums in a state have
+width at most $C_0\gamma N$ in case I, by the change in $D$ or $L$.
+In case II this width is at most $C_0\gamma N/|d|$ by $B$.
+Use only pasts with $|d|\ge K\gamma$ in case II, for a sufficiently
+large fixed $K$. With $\gamma_0$ small, both widths are at most
+$R/4$, $R=\lfloor N/8\rfloor$, for large $N$.
+
+For each past separately, use $R$ initial active symbols to reach
+every integer anchor in $[0,R]$. Take $R$ rounds of two symbols
+with any common increment in $\{0,1,2\}$. They end within the first
+half. The moving-minimum argument of \cite{moving,wang} gives
+$\Omega(N^2)$ occupied state and time pairs per past. To see it,
+start each anchor $x$ in a state containing it. At round $i$, the
+lag is $x+i$ minus that state's minimum count among restricted paths
+for this past. Use increment two at positive lag, one otherwise.
+The lag remains nonnegative. Every decrease of the next minimum below
+the translated minimum increases width by at least the same amount.
+Since initial lag is at most initial width, at most $R/4$ positive
+lag rounds occur per anchor. At zero lag different anchors require
+different minima at that time. Sum over pasts and average over rounds.
+This proves an $\Omega(N)$ multiplier for the number of disjoint pasts.
+The final $z$ group alone gives the same multiplier for one fixed past
+by the midpoint test in its first quarter, since $|H|\le1/2$.
+For this last argument take $R=\lfloor N/16\rfloor$ so a suffix
+can place the midpoint at $H$ to within $1/(2N)$.
+
+\paragraph{Connecting the upper bounds.}
+An encoder need only approximate the response function of the remaining
+variables, uniformly on their cube. At a phase boundary, choose a
+feasible past whose response is closest to the decoded function in
+supremum norm. Compactness gives a minimizer. If the decoded error is
+$E_0$, the chosen past has error at most $2E_0$ from the true function.
+Represent it within $C_1\eps$ throughout the next phase, as detailed
+below, for $\eps=\eta\gamma$ with $\eta>0$ a sufficiently small fixed
+constant. Restricting to the observed mean preserves this bound.
+After a fixed number of phases, iteration of $E_0\mapsto 2E_0+C_1\eps$
+gives error below $\gamma/4$. All these choices can be transitions
+of a finite controller. They need no saved copy of the preceding label.
+
+For a bounded offset $\alpha$, initialize an integer counter at
+$\operatorname{round}(LN\alpha)$ and add $L$ times each symbol, for
+a fixed integer $L\ge 1/\eta$. Dividing by $LN$ recovers $\alpha+t$
+within $\eps$ at phase end, using $O(N)$ states. The same construction
+with subtraction implements the final comparison. Its initial value
+is the decoded $H$. This is where the grid condition $1/N\le\gamma$
+enters the construction.
+
+\section{Proof for a square or a future interaction}
+
+Substitute $t'=t+\alpha$ into \eqref{eq:H}. The fixed coefficients
+$c,v$ persist and the other coefficients become $(q,E)$. Replacing
+$(d,\ell,b)$ by $(D,L,B)$ at an intermediate cut changes $\alpha$
+to $\alpha+a$, leaving $(q,E)$ unchanged. The formulas have bounded
+derivatives on the bounded coefficient range. Thus two histories
+sharing a state have $(q,E)$ within $O(\gamma)$ of one another.
+Conversely an $\eps$-net of $(q,E)$ and the offset counter give
+uniform error $O(\eps)$ by direct substitution.
+
+Write $r=\rk q$. The image of $(q,E)$ has packing and covering numbers
+of order $\eps^{-s}$ at scale $\eps$. Indeed, if $E$ is constant
+on each fiber of $q$ in the cube, its derivatives along $\ker q$
+vanish in the interior, hence identically as polynomials. Here and
+below a kernel refers to the linear part. Using an affine right
+inverse on the image shows that $E$ is a polynomial in $q$, Lipschitz
+on this compact domain. The $r$-dimensional image of $q$ contains
+a relative ball. If $E$ varies on a fiber, the derivative in some
+kernel direction is nonzero at an interior point by interpolation
+and a small perturbation. Varying the $r$ image coordinates nearby
+and that direction gives a box of dimension $r+1$ in the image
+in affine coordinates, by continuity and the intermediate value
+theorem. The matching upper bound follows by enclosing the image
+in a bounded box of that dimension.
+
+For the lower bound choose separation a sufficiently large constant
+times $\gamma$. Rounding each past mean to an attainable multiple of
+$1/N$ changes these Lipschitz features by at most $O(\gamma)$,
+so the selected pasts are disjoint at all early cuts. The common
+argument proves both bounds in case I.
+
+\section{Proof for a scalar slope}
+
+The identifiable coefficients now are $(d,\ell,b+ad)$.
+In particular, at every early cut a shared state requires
+\begin{equation}\label{eq:bands}
+ |\Delta d|+\|\Delta\ell\|\le C_2\gamma,\qquad
+ |\Delta b|\le |d|+|d'|+C_2\gamma ,
+\end{equation}
+where $d'$ is the other slope.
+An open patch of the $s$-dimensional affine image of $(d,\ell)$
+has $|d|$ bounded below, since $d$ is not identically zero.
+A grid there gives $\Omega(Q^s)$ disjoint pasts after rounding.
+This proves the base lower bound, including $s=0$.
+
+\paragraph{Label construction.}
+In each cell of diameter $\eps$ for $(d,\ell)$ retain a representative
+$(d',\ell')$. For $|d|$ of order $\sigma\ge 2\eps$, subdivide $b$
+into bins of length $\sigma$, with centers $b_0$. Initialize the
+counter at offset $(b-b_0)/d'$, which is bounded for a cell within
+that band. Decode $b_0+d'(t+\alpha)$ using that counter and $\ell'$.
+The error is $O(\eps)$. When $|d|\le 2\eps$ retain $b$ to accuracy
+$\eps$ and omit its active increment. For slopes separated from zero
+this already costs $O(N\eps^{-s})$ states. This includes every
+nonzero constant slope.
+
+\paragraph{Near a zero.}
+Now $d$ is nonconstant and $Z$ is nonempty. Split slopes into
+dyadic bands $\sigma\le |d|\le 2\sigma$ down to scale $\eps$,
+treating the last small band by the preceding omission rule.
+In the $s$-dimensional affine image of $(d,\ell)$ each band needs
+at most $O(\sigma\eps^{-s})$ cells, using $d$ as one coordinate.
+Each cell requires at most $O(1/\sigma)$ intercept bins. This gives
+the upper bound with a logarithmic factor. The following two tests
+remove that factor when appropriate.
+
+Every past in such a band is within $O(\sigma)$ of $Z$. If $d$
+has both signs on the cube, interpolate with a fixed point of the
+opposite strict sign. If zero is extremal, $Z$ is a face. Moving
+the coordinates with nonzero coefficients to their extremal values
+costs at most a constant times $|d|$ by summing their weighted gaps.
+
+If $\dim\operatorname{aff}\ell(Z)<s-1$, the band lies within
+$O(\sigma)$ of a set of codimension at least two in the affine image.
+Covering a bounded box in adapted coordinates costs
+$O(\sigma^2\eps^{-s})$ cells. Even after multiplying by $O(1/\sigma)$
+bins, summation over dyadic bands gives $O(\eps^{-s})$ labels.
+If $b$ is constant on every $\ell$ fiber in $Z$, it is a Lipschitz
+polynomial of $\ell$ there by the case I argument in the affine hull
+of $Z$. Points of one cell are close to points of $Z$ whose $\ell$
+values differ by $O(\sigma)$. Hence the range of $b$ in that cell
+is $O(\sigma)$, using only constantly many bins. Again summation
+gives $O(\eps^{-s})$. The same bounds apply to the small band with
+$\sigma$ of order $\eps$.
+
+\paragraph{Necessity of the logarithm.}
+Suppose both tests fail to remove the factor. On $Z$ the map
+$(\ell,b)$ has an image containing a box with $s-1$ independent
+$\ell$ coordinates and one independent $b$ coordinate, by the
+fiber argument in case I. Use a smaller box in that patch.
+For all small slopes of one feasible sign, the same coordinate
+widths up to constants remain available. Indeed, contract $Z$
+towards a fixed point of strictly nonzero slope by a common fraction
+to reach the requested slope. The $\ell$ coordinates undergo an
+affine contraction. The two endpoints of a fixed interior interval
+in $b$ on each fiber change by uniformly little, and interpolation
+in the fiber supplies all intermediate values.
+
+Take disjoint bands $[\sigma,2\sigma]$ in absolute slope with scale
+ratio four, from a small constant down to $K'\gamma$ for sufficiently
+large $K'$. In each band take slope and independent $\ell$ spacings
+of $C_3\gamma$ and $b$ spacing $C_4\sigma$ at fixed $(d,\ell)$.
+Choose the constants large enough for \eqref{eq:bands} and rounding
+to the attainable grid. There are at least a constant times
+\[
+             \frac{\sigma}{\gamma}\,
+             \gamma^{-(s-1)}\,\frac1{\sigma}=\gamma^{-s}
+\]
+disjoint pasts per band. The slope gaps separate the bands as well.
+After rounding, all have $|d|\ge K\gamma$. Summing before applying
+the common argument gives the additional factor $1+\log Q$.
+This completes the proof of Theorem~\ref{th:main}.
+
+\section{How far can a rank estimate be off?}
+
+Let $R$ be the maximum real rank of the matrix of coefficients of
+products across any prefix cut, including the empty and complete cuts.
+At the start of a phase its cut rank is $r=\rk(d,\ell)$.
+In case I the affine part of the rule projects away at most one
+direction and $E$ contributes at most one. Case II retains $r$.
+An ignored variable leaves the cut rank unchanged. Thus
+\[
+                   \max(0,R-1)\le s_*\le R+1 .
+\]
+When $R>0$ the lower bound uses the last cut of rank $R$, since
+the next phase cannot be skipped. All three possibilities can occur
+even without squares.
+
+\paragraph{Sharp examples.}
+For $H=(x+t)(a+y)/8$ in order $x,a,t,y$, the middle cut has rank two.
+During $t$, $\alpha=x$, $d=a/8$ and $E=0$. During $a$ its future
+interaction is with $t$ and its slope includes $x$, so its phase
+exponent is one. During $y$ the slope is $(x+t)/8$ with intercept
+$(x+t)a/8$ which vanishes on the zero slice.
+Consequently $s_*=1$. At the other extreme $H=(a+xt+ty)/6$ in
+order $x,a,t,y$ has $R=1$ and $s_*=2$. At $t$ the slope contains
+$x$ and the independent offset $a$ survives the projection.
+Simple $xy/2$ has $R=s_*=1$.
+\paragraph{Identical cut profiles in the same graph.}
+Keep $(a+xt+ty)/6$ and compare the orders $x,a,t,y$ and $x,t,a,y$.
+Both have ranks $1,1,1$ at the three interior cuts. In the first,
+$t$ costs $(2,0)$ as just shown. In the second, $t$ has only $x$
+in the past and $a$ later contributes a constant slope while $t$
+is needed for $y$. Both phases have exponent one. At $y$ the zero
+slice $t=0$ allows the independent intercept $a/6$ in either order,
+so the peak pairs are $(2,0)$ and $(1,1)$, respectively.
+The ratio of optimal state counts grows as $Q/(1+\log Q)$.
+
+
+The distinction also matters for prior work. Ramya and Shastri
+\cite{rank} relate coefficient-matrix rank to cut rank plus two
+for an exact algebraic representation of an edge polynomial with
+squares. That representation counts arithmetic width. Theorem~\ref{th:main}
+counts persistent finite states for a single approximate decision.
+The examples show why directly interpreting cut rank as the exponent
+of required precision can fail.
+
+\paragraph{Choosing an order.}
+Each phase pair depends only on the completed set $A$ and next group
+$i$. For a fixed number of groups compute the best peak pair on a set
+$B$ by minimizing, over $i\in B$, the lexicographic maximum of the
+best pair on $B\setminus\{i\}$ and the phase pair for adding $i$
+there. Start with $(0,0)$ on the empty set and use $(0,0)$ for
+skipped phases. Every order has such a last step, and earlier costs
+cannot affect later phase pairs except through the set. This proves
+optimality for the asymptotic pair in the shrinking-margin regime.
+The search can take $p2^{p-1}$ phase evaluations. At fixed margin
+all orders already tie in the leading coefficient of $\log N$.
+
+\paragraph{Limits.}
+The constants and cost of recoding need not be small. The result
+does not price input reordering or the execution of the graph.
+The independent final comparator makes a difference in the response
+observable. Removing or correlating it can change the decision.
+The proof extends the nonvanishing affine case of \cite{responses}
+by treating squares and a zero slope. No publication priority or
+measured hardware speedup is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{graph}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/d94cc182118a7ce747e8658629efc6eb9f370843/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Compatibility under common continuations.
+\bibitem{responses}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/d94cc182118a7ce747e8658629efc6eb9f370843/notes/supporting/memory-of-future-responses.tex}{What can share the running counter?}
+Counter offsets and bounded slopes.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/d94cc182118a7ce747e8658629efc6eb9f370843/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Counting the movement of minima across cuts.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Interval uncertainty in deterministic streaming.
+\bibitem{rank} C. Ramya and P. Shastri.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2025.49}{On the Hardness of Order Finding and Equivalence Testing for ROABPs}.
+Section 5, Claim 26, algebraic width for a quadratic family.
+\end{thebibliography}
+\endgroup
+\end{document}

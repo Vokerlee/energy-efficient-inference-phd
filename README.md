@@ -21,7 +21,7 @@ change saves cycles, frees memory or reduces energy use.
 [Choose a memory bound](research/results.md#choosing-a-memory-bound) for a
 specific input schedule, decision and tolerance.
 
-- **Theory.** The [thirteen core notes](notes/README.md#core) follow one decision
+- **Theory.** The [fourteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
@@ -44,6 +44,9 @@ specific input schedule, decision and tolerance.
   For [one residual test after a sum of products](research/results.md#one-residual-test),
   the number of unfinished pairs determines how much extra information
   must survive as the tolerance shrinks.
+  For [general quadratic interactions](research/results.md#quadratic-decisions),
+  two orders can have the same rank at every cut and different leading
+  memory costs. An extra scalar may survive even when no new edge crosses a cut.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.
