@@ -665,3 +665,21 @@ squared error test on a pair of quantized branches.
 The last row is linear in input length when measured in bits. The
 middle row may involve computing a reference product. These are three
 different execution requirements. They confer no measured speedup.
+
+## Last read
+
+[When can a vector consumer read the matrix pipeline's working storage in place?](../notes/supporting/reuse-between-matrix-and-vector-stages.pdf) · [Proof](../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
+
+The [fallback question](#commitment-and-fallback) determines which information
+has to remain available. Once its representation is fixed, every reader of
+a particular address gives a deadline for safe reuse. Include fallback reads
+and transfers. A later operation on a different buffer can still interfere
+by sharing a service unit.
+
+For $B$ tiles, $k$ matrix issues per plane per tile and a dedicated
+in-order consumer taking $q$ ticks per pair, the working pair can serve as
+the completed pair when $Bk\ge 1+q+(B-1)(q-1)$. This uses a one-tick
+closing update, initially idle service and the unbuffered weight-major
+order in the proof. Consecutive arrivals attain the bound. Read conflicts
+between different addresses require a separate check. See the
+[convolution application](applications.md#in-place-inverse).

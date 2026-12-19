@@ -34,6 +34,7 @@ alone cannot establish a timing gain.
 | Why equal low-bit codes can lead to different decisions | [Common futures](foundations.md#common-futures) → [lost distinctions](limitations.md) → [overlapping convolution windows](applications.md#convolution) |
 | Why a one-bit answer may be expensive | [Observation work](results.md#observation) → [early eligibility](applications.md#matrix-decisions) |
 | Why the same matrix product can need different storage | [Threshold geometry](results.md#matrix-memory) → [order and receiver](results.md#order) → [panel order](applications.md#panel-order) |
+| When intermediate values can share a physical address | [Last read and next write](results.md#last-read) → [eight-tile convolution](applications.md#in-place-inverse) |
 | How much a late choice can cost | [Fixed update](results.md#roundoff) → [optimal joint encoding](results.md#optimal-memory) → [shared activation comparison](applications.md#shared-activations) |
 | Which hint to send before the choice | [Receiver and timing](results.md#public-hints) → [four-panel comparison](applications.md#panel-hints) |
 | When the activation determines its own route | [Difference graph](results.md#activation-dependent-routing) → [cost of producing the hint](applications.md#activation-routing) |

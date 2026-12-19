@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{When can a vector consumer read the matrix pipeline's working storage in place?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can allocate the same two vectors to a running reduction and
+to its completed result if all consumers finish reading the old value
+before the reduction restarts. On a weight-major schedule, increasing
+the reduction depth can make this safe even at the maximum matrix issue
+rate. We derive a test, apply it to a streamed convolution and identify
+the assumptions needed to transport a timing prediction.
+
+\section{A graph gives the readers, a schedule gives the deadline}
+
+Fix the rounded operations and a legal execution of a finite dataflow
+graph. Consider an intermediate value $v$ held at a fixed address.
+Let $U(v)$ be the set of consumers that still need this address, including
+any pending transfer or fallback. For each $u\in U(v)$ let $e_{vu}$ be
+the first tick boundary at which $u$ has finished reading $v$.
+Let $b_v$ be the start of the first operation that reclaims the address.
+Reservations are half open. A consumer that latched its operands can
+finish computing later, provided its latch is charged separately.
+For a nonempty reader set define the available time margin by
+\begin{equation}
+    s_v=b_v-\max_{u\in U(v)}e_{vu}.
+\end{equation}
+Empty reader sets allow immediate reuse. With a fixed address, an
+indivisible reservation, no other copy and no recomputation, reuse
+on this calendar is legal exactly when $s_v\ge 0$. Indeed all old
+reads then see the original value. A negative margin leaves an
+outstanding read after ownership changes. This test assumes sufficient
+ports for accesses to different addresses. It concerns a prescribed
+execution. A different representation might store less information.
+
+For example, the last read by an inverse transform may release a pair
+of vectors. A branch that reads the same pair later extends the lifetime.
+A normalization that reads only the resulting spatial sums has no such
+edge. It can still delay the inverse if both share a vector unit.
+These two effects require different checks.
+
+\section{A bound without a trace}
+
+A group of $B\ge 1$ tiles shares each block of weights in turn.
+One completed plane per tile needs $k\ge 1$ matrix issues per tile.
+For each plane, issue one fragment across all tiles in order before
+the next fragment. At most one issue starts per tick. The last fragment
+of a plane delivers the tiles in this same order. For tile $i$, numbered
+from zero, let $c_i$ denote acceptance of the last plane of a row by the
+first vector stage. At $c_i+1$ its completed pair becomes ready.
+The following row opens on the next plane at tick $b_i$ for the same
+tile. Assume direct, in-order delivery without a queue that can bunch
+previously completed planes. Thus
+\begin{equation}
+    c_{i+1}\ge c_i+1,\qquad b_i\ge c_i+Bk .
+\end{equation}
+The second inequality counts the remaining tiles in the closing sweep,
+the $k-1$ full sweeps and the prefix through tile $i$ in the next sweep.
+It also holds with the same fixed pipeline latency on every issue.
+
+\begin{proposition}
+An initially idle second stage takes the pairs in order, occupying
+$q\ge 1$ ticks per pair through its last read. It has no competing
+work. One pair per tile suffices for every allowed arrival sequence if
+\begin{equation}
+    Bk\ \ge\ 1+q+(B-1)(q-1).
+    \label{eq:test}
+\end{equation}
+For clocks permitting consecutive issues and reservations held through
+the entire service, this is sharp for preserving the schedule.
+\end{proposition}
+\begin{proof}
+Put $e_{-1}=0$ and take $c_0\ge 0$. The release time of pair $i$ is
+\begin{align}
+    e_i&=\max\{c_i+1,e_{i-1}\}+q
+        =\max_{0\le j\le i}\{c_j+1+(i-j+1)q\},\\
+    e_i-c_i&\le 1+q+i(q-1).
+\end{align}
+The bound follows from $c_i-c_j\ge i-j$. Compare it to $b_i-c_i$.
+At consecutive arrivals $c_i=c_0+i$ and earliest reopening
+$b_i=c_i+Bk$, equality holds in the bound for the last tile. A failed
+test then leaves a live reservation. For repeated rows the idle-start
+condition follows by induction when all preceding releases occur by
+the respective openings and the next closing sweep follows all openings.
+\end{proof}
+
+For $B=8$, $q=4$, $k=1$ the last tile closes at tick 7, reopens at
+15 and releases at 33 when $c_0=0$. Reusing blindly is unsafe.
+A failed worst-case test allows a schedule-specific check of $s_v$.
+A compiler can retain separate pairs or delay opening until release.
+With shared service, include the actual busy intervals in the release
+recurrence. With a second reader, take the later release. The simple
+test alone covers neither extension.
+
+\section{Application to a matrix and vector pipeline}
+
+The pinned LTX experiment [1] uses a spatial Winograd $F(2,3)$
+inverse on sixteen planes of a temporal convolution. Each plane is
+a sum of matrix products over three temporal positions and the input
+channels. The model issues K256 by N128 integer blocks. Each completed
+plane supplies a vector of 128 FP32 values. In horizontal order,
+four consecutive plane vectors $x_0,\ldots,x_3$ for a tile produce
+\begin{equation}
+    h_0=(x_0\oplus x_1)\oplus x_2,\qquad
+    h_1=(x_1\ominus x_2)\ominus x_3 ,
+\end{equation}
+where $\oplus$ and $\ominus$ round each componentwise addition and
+subtraction to FP32 [2]. The same two working slots already contain
+$h_0,h_1$ after the last update. The vertical stage reads them to
+update four spatial accumulators. The transposed traversal exchanges
+the roles of the axes. Each traversal retains its own rounding order.
+
+\paragraph{Static allocation.}
+Give each tile two working slots visible to both stages. At row close
+freeze the pair in place. At the next opening reuse its addresses
+if the release test passes. Keep four spatial slots and the current
+matrix partial sum separate. Hold all seven slots through final spatial
+return. For the last row the return follows the final vertical read.
+Use the same batch barrier as the eight-credit baseline.
+No runtime slot search is required for a certified schedule.
+
+For call 1, the issue generator [3] uses 1,024 input channels, hence
+$k=3\cdot 1024/256=12$. With $B=8$, the next opening is at least
+96 ticks away for each tile. Under dedicated normalization the inverse
+uses $q=2,2,4,2$ ticks in successive rows [4]. The worst bound on
+release is $1+4+7\cdot 3=26$ ticks after closing. The resulting
+70 ticks are a lower bound on reuse slack for nonfinal rows. They
+are not a latency improvement. The fixed slot reservations are
+\begin{align}
+    R_{\rm separate}&=8(4+1+2+2)\cdot512=36\,864\ \text{bytes},\\
+    R_{\rm in\ place}&=8(4+1+2)\cdot512=28\,672\ \text{bytes}.
+\end{align}
+This leaves 4 KiB in a 32 KiB result partition. Receiver staging
+(128 KiB here) and the operand store remain separate as in [1].
+The partition is a parameter of the replay. A physical design must
+justify its size from concurrent users or bank allocation.
+
+\paragraph{Conditional prediction.}
+At pitch one, one tick per issue, four ticks per returned vector and
+dedicated normalization, [1] reports 29,356 ticks through normalization
+and 1,536 weight loads at 36 KiB. Eight panels each scan 192 distinct
+blocks with only 51 cache slots. Each repeated full scan in the same
+order misses throughout under least-recently-used replacement. In the
+archived schedule menu the single scan per panel therefore uses all
+eight tiles. The original 32 KiB stream takes 41,720 ticks and 3,072
+loads. Implicit im2col takes 40,112 ticks there.
+
+The 36 KiB eight-tile calendar is feasible at 32 KiB under the
+in-place allocation if read access to a frozen pair preserves the
+service calendar. Keep all issue, acceptance, return and retirement
+events unchanged. The bound proves every overwrite legal, and the
+same arithmetic gives identical outputs for that traversal.
+Thus 29,356 ticks is a feasible upper bound in this model under the
+stated access assumption. This is a deduction from an existing calendar,
+not an independent replay or device measurement.
+
+\paragraph{What could remove the advantage?}
+A bank serving both stages may serialize an update on one tile with a
+read on another. Model those accesses, routing and any latches before
+claiming a timing benefit. Compare against static address assignment,
+a separately sized shared queue and the best direct convolution at the
+same capacity and receiver tolerance. The previous pooling comparison
+[5] kept the number of handoff pairs fixed. If a static schedule already
+matches the proposed allocation, extra control hardware has no demonstrated
+benefit. With ample result capacity both original schedules can already
+batch eight tiles. There is no general speedup claim.
+
+\section*{References and scope}
+The derivation uses the following records at one revision. The prior
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/cd6fc98416210781a03376198c19a87ead0e4130/notes/core/precision-commitment-and-fallback-memory.tex}{decision and fallback analysis}
+asks which information must survive a choice. Here the representation
+is fixed and the question is when the last use of that information ends.
+The slot count gives a construction, not a minimum over encodings.
+\begin{enumerate}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md}{Streamed inverse schedule, capacity sweep and call 1 comparison.}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/scripts/inverse_state_schedule.py}{Signed expression trees and FP32 evaluation.}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/scripts/ltx_banked_lowering_schedule.py}{Packet groups, matrix issue order and weight cache.}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/scripts/audit_ltx_streamed_inverse_service.py}{Inverse service, backpressure and batch retirement.}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-receiver-credit-ownership/README.md}{Named and pooled reservations at equal slot count.}
+\end{enumerate}
+\end{document}
