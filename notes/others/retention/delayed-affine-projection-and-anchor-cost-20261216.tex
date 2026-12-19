@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\title{Moving a delayed normalization past a matrix readout}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Early projection at a graph cut}\label{basis0}
+Let the original activation row be $x$ and let $W$ denote the learned
+linear map immediately following an imposed common affine normalization.
+Write $s$ for the scalar inverse standard deviation and $\mu$ for the
+mean on this row. Fixed learned componentwise gains can be absorbed in
+$W$ for the exact identity, with their bias moved to the output. For a
+partition of the input coordinates into packets $J_p$, define
+$R_p=W_{:,J_p}\mathbf 1$. For any anchors $a_p$ selected independently
+of the as-yet unavailable $s,\mu$, the exact readout obeys
+\[
+ W\bigl(s(x-\mu\mathbf 1)\bigr)
+ =s\left(\sum_p W_{:,J_p}(x_{J_p}-a_p\mathbf 1)
+             +\sum_p(a_p-\mu)R_p\right).
+\]
+All projected numerators can be accumulated while $x$ arrives. The late
+epilogue applies the coefficients and adds any moved output bias.
+An implementation can also move one common centering projection into the
+weights before multiplication. That changes their quantizer inputs and
+needs its own coefficient-error budget.
+
+\section{Which part of early encoding helps?}\label{basis1}
+For a real packet whose extrema are $l_p$ and $u_p$, the smallest symmetric
+radius of $x_{J_p}-a_p\mathbf 1$ is $(u_p-l_p)/2$, attained at the midpoint
+$a_p=(l_p+u_p)/2$. The lower bound follows because the packet endpoints
+are distance $u_p-l_p$ apart. The midpoint attains equality. A dyadic
+format can choose the nearest supported midpoint, with the extra enclosing
+radius equal to the anchor error. This bounds the scale needed for a
+covering symmetric quantizer. It does not impose an order on the signed
+error after a learned receiver, whose coefficients may reinforce or
+cancel residuals.
+
+Let the early encoded residual packet have local error $e_p$, let the
+unnormalized projection have accumulation error $e_A$, and let the packet
+row-sum descriptor be $R_p+\delta R_p$. With exact original moments, the
+result differs from the real reference by
+\[
+     s\sum_p W_{:,J_p}e_p + s e_A
+      + s\sum_p (a_p-\mu)\delta R_p + e_{\mathrm{epilogue}}.
+\]
+The last term groups the finite scalar correction and output rounding.
+The baseline that rounds the normalized activations has a different
+error term at a different cut. A constant raw offset can coarsen a
+symmetric integer code before normalization, while a translation-equivariant
+packet anchor cancels that offset in exact arithmetic. Both comparisons
+are validated within a specified finite-arithmetic model. Prematurely
+rounding the anchor, sharing a nonlinear exponent across incompatible
+packets, or spending descriptor precision changes the formula's operational
+preconditions.
+
+\section{State and release at the late scale}
+If a following matrix has a smaller output than input and its partials
+are already resident, a pre-scale projection can replace an activation
+buffer by a smaller accumulator state. In an expanding matrix the same
+move can increase the retained bytes. The cut also depends on independently
+delayed group parameters. When group scales arrive together, each still
+needs its own sufficient partial state. When scales arrive as groups close,
+the group partial may be released into the running output earlier.
+
+For externally selectable independent scales with full linear span, a
+scale-independent linear state that supports all readouts must contain
+the combined row spaces of all projected group maps. With disjoint group
+supports the minimum logical dimension is the sum of their ranks. This
+is a statement about continuous inputs, exact readouts and linear state.
+It can guide a lower bound before building an accumulator layout. Finite
+state widths, known data-dependent scales, nonlinear encoders and physical
+N128 returns impose different questions. Modular elimination at a prime
+provides a rank lower bound for each dyadic learned matrix. A matching
+shape or centering upper bound certifies the real rank.
+
+The modeled calendar deliberately distinguishes the availability of the
+arithmetic choice from capacity. Raw panels arrive at a fixed cadence.
+Early output tiles retain partials until the affine epilogue. Waiting tiles
+retain activations until normalization. Mixed policies can assign the first
+few output tiles to early work. Matrix and vector lanes are distinct finite
+resources and raw N128 returns occupy their own service port. Early
+packet anchors require additional operations and descriptors. The BF16
+calendar does not attribute its service time to those numerical variants.
+Occupancy yields a feasibility check for the scheduled witness, not a proof
+that all alternative schedules with the same memory footprint are impossible.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Early projection at a graph cut} (p.~\pageref{basis0}) and
+\emph{Which part of early encoding helps?} (p.~\pageref{basis1}).
+
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Comparing squared discrepancies against a shared uncertain reference}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Question and scope.}
+Can a numerical simulator decide which of two implementations agrees better
+with a specified reference without evaluating the entire reference output?
+Differential neural verification already preserves relations between two
+executions~\cite{reludiff,neurodiff}, including explicit activation rounding
+and clamping in fully quantized networks~\cite{qeb}.
+The elementary identities below specify a comparison contract and obstacles;
+they do not establish a new verification principle or a practical speedup.
+
+\paragraph{One common reference.}\label{basis0}
+Let $n\ge1$ be the output dimension and let $p,q\in\mathbb R^n$ be the two already computed output vectors for one
+fixed input. Let $h\in\mathbb R^n$ be the output of the declared reference
+implementation on that input. All entries are finite; NaNs and infinities
+are excluded. Define the squared discrepancy
+$L(p,h)=\sum_{i=1}^n(p_i-h_i)^2$, interpreted in exact real arithmetic on
+the finite stored values. Its ordering need not equal a perceptual metric,
+whole-model task quality or controller-state fidelity. A relative squared
+discrepancy with the same nonzero denominator $\|h\|_2^2$ has the same ordering.
+
+Put $d=p-q$ and $c=\|p\|_2^2-\|q\|_2^2$. Expanding both squares gives
+\begin{equation}
+ \Delta(h):=L(p,h)-L(q,h)=c-2d^\top h.
+ \label{eq:contrast}
+\end{equation}
+Thus only the directional reference quantity $d^\top h$ is needed for this
+one comparison. This is an algebraic sufficient statistic, not evidence that
+the quantity can be computed inexpensively or reassociated through a finite
+matrix implementation.
+
+\paragraph{Exact interval from a supplied reference enclosure.}
+Suppose a valid enclosure $|h_i-t_i|\le b_i$ is available, where
+$t\in\mathbb R^n$ is a computed center and $b_i\ge0$ are known bounds.
+Let $\mathcal B=\{z:|z_i-t_i|\le b_i\}$, let
+$m=\Delta(t)$ and let $r=2\sum_i b_i|d_i|$.
+\begin{proposition}
+The exact range of $\Delta$ over the whole box $\mathcal B$ is $[m-r,m+r]$.
+In particular, $m+r<0$ certifies that $p$ has smaller discrepancy, while
+$m-r>0$ certifies that $q$ has smaller discrepancy.
+\end{proposition}
+\begin{proof}
+Write $z=t+e$. Equation~\eqref{eq:contrast} gives
+$\Delta(z)=m-2\sum_i d_i e_i$. Each independent coordinate can take
+$e_i=\pm b_i$. Choosing its sign to match or oppose $d_i$ attains both
+endpoints; the linear image of a convex box is the full interval.
+\end{proof}
+If the feasible reference states form a smaller correlated set, this interval
+is still valid but need not be tight. The proof does not supply $b$ cheaply.
+Bounds on a real product must include the gap to the actual finite reference,
+including its reduction order and nonstandard arithmetic. Computing a second
+absolute matrix product for $b$ is not a free observer.
+
+For comparison, the exact separate loss interval is $[\ell_p,u_p]$, where
+\[
+ \ell_p=\sum_i \operatorname{dist}(p_i,[t_i-b_i,t_i+b_i])^2,\qquad
+ u_p=\sum_i\max\{(p_i-t_i+b_i)^2,(p_i-t_i-b_i)^2\}.
+\]
+Here $\operatorname{dist}$ is the shortest distance from a scalar to an
+interval. Subtracting separate intervals gives
+$[\ell_p-u_q,u_p-\ell_q]$. It contains the shared-reference interval, but
+can be strictly wider because it allows different references for the two
+loss extrema. If $p=q$, the shared contrast is identically zero even when
+the separate loss intervals have nonzero width.
+
+\paragraph{Selective reference queries and their information limit.}
+Suppose exact reference coordinates have been queried on a set
+$S\subseteq\{1,\ldots,n\}$. Replace $t_i$ by $h_i$ and $b_i$ by zero
+for $i\in S$. The same proposition gives the exact remaining box range.
+If this range contains both positive and negative values, there are two
+references consistent with all observations and with opposite rankings.
+No deterministic algorithm using only these observations and the supplied box
+can decide the strict ranking correctly for both. This is a restricted oracle
+argument, not a lower bound against additional arithmetic or model structure.
+
+For fixed equal-cost queries, removing the largest values of $b_i|d_i|$
+minimizes the remaining interval width. This does not guarantee the minimum
+number of queries needed to decide the actual sign: observed values also move
+the center. If reference kernels return blocks $T$, the removable width is
+$2\sum_{i\in T}b_i|d_i|$. Charge the entire requested block, input preparation,
+transfers, launch cost, bound computation and retained state. Scalar selectivity
+does not imply savings at a matrix kernel's granularity. Directed rounding or
+an exact accumulator is required when the comparison itself is implemented
+with finite arithmetic~\cite{higham}.
+
+\paragraph{Finite arithmetic can invalidate a projected shortcut.}\label{basis1}
+Consider
+\[
+ A=\begin{pmatrix}2^{24}&1&-2^{24}\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&1\\1&-1\\1&1\end{pmatrix}.
+\]
+Define the target $H(A,B)$ by separate binary32 products followed by
+increasing-index binary32 additions from positive zero, with nearest-even
+rounding. All stated products are exact. Then
+\[
+ H(A,B)=(0,-1),\qquad AB=(1,-1).
+\]
+For $p=(0,0)$ and $q=(-1/2,-1/2)$, one has $d=(1/2,1/2)$ and $c=-1/2$.
+The target projection is $H(A,B)d=-1/2$, so the true contrast is $+1/2$:
+$q$ is better. But $Bd=(1,0,1)^\top$, and reassociating the query through
+the same sequential arithmetic gives $H(A,H(B,d))=0$. Substituting it into
+Equation~\eqref{eq:contrast} gives $-1/2$ and chooses $p$. A scalar reference
+query is therefore insufficient unless its implementation respects the
+specified reference semantics. The example is constructed, not a measured
+neural failure rate.
+
+\paragraph{A valid but known exact-integer special case.}
+Let $M,K,N\ge1$ be integer matrix dimensions, and let
+$A\in\mathbb Z^{M\times K}$ and $B\in\mathbb Z^{K\times N}$.
+Suppose products are exact and every accumulation prefix is an exactly
+representable integer in the target format. A sufficient condition for
+ordinary binary32 additions is
+$\sum_k|A_{ik}B_{kj}|\le2^{24}$ for every output entry, with no overflow,
+extra truncation or saturation. Then $H(A,B)=AB$ as numerical values.
+
+If the query matrix has a supplied exact factorization
+$D=UV^\top$, with integer factor count $s\ge1$, $U\in\mathbb Z^{M\times s}$ and
+$V\in\mathbb Z^{N\times s}$, ordinary integer associativity gives
+\[
+ \langle H(A,B),D\rangle_F
+ =\sum_{j=1}^s U_{:,j}^\top A(BV_{:,j}).
+\]
+The Frobenius inner product sums entrywise products. The contracted expression
+uses $s(KN+MK+M)$ scalar multiply-accumulates instead of $MKN$ for the full
+product, excluding final contrasts. It needs sufficiently wide exact arithmetic;
+$BV$ need not fit the original byte format. Finding the factorization,
+conversions and memory traffic are additional costs. This is known associative
+projection algebra, not a new low-rank method. A general candidate difference
+may have full rank, and generic finite accumulation does not satisfy the premise.
+
+\paragraph{Executed checks and research decision.}
+An exact rational checker covers 1250 two-dimensional box/candidate cases.
+It independently enumerates the relevant loss extrema and checks every shared
+interval against all box corners. Shared bounds decide404 strict comparisons;
+the exact separate-loss bounds decide126. The50 identical-candidate cases
+have exact shared ties. The checker also reproduces the binary32 reversal and
+24 integer contraction cases. These are finite mathematical tests, not neural
+prevalence, simulator timing or novelty evidence.
+
+The immediate useful boundary is precise: ranking can require less reference
+information than full output validation, but an inexpensive query of a finite
+device remains to be constructed. Generic relational intervals, adaptive
+refinement and associative projections are already established foundations.
+A new contribution needs a distinct paid reference-query or refinement
+mechanism and an end-to-end benefit against strong relational controls.
+
+\paragraph{Why random reference blocks need a structural premise.}
+Partition an output into $J\ge2$ independently queryable blocks. Consider
+the following restricted oracle family: all correction blocks are zero except
+one unknown block, and its correction to the loss contrast is either $+a$ or
+$-a$, where $a>0$ is fixed. The known contrast center is zero and every block
+has the same valid magnitude bound $a$. The task must always declare the
+correct strict winner; abstention is a different contract.
+
+Give the exceptional block a uniform random position and its sign an independent
+uniform choice. A strategy making at most $s\le J$ distinct block queries
+hits it with probability at most $s/J$. Before a hit, all answers are zero,
+so adapting the next query cannot reveal the sign or location. Conditional on
+a miss, any declared sign is wrong with probability $1/2$. Consequently,
+\[
+ \Pr(\text{wrong winner})\ge\frac{1-s/J}{2}.
+\]
+A strategy guaranteeing error at most $\delta<1/2$ for every member of this
+family therefore needs $s\ge J(1-2\delta)$ in the worst case. For
+$\delta=0.01$, this is at least98\% of the blocks. This elementary oracle
+argument is not a neural-distribution lower bound or a new general sampling
+theorem. It does not apply when the strategy may abstain freely, when a known
+nonzero separation excludes this family, or when extra arithmetic structure
+identifies where the correction can reside. It prevents claiming a uniformly
+cheap winner certificate from unbiasedness alone. Generic random refinement
+is parked until a consequential structural or distributional premise is supplied.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One common reference} (p.~\pageref{basis0}) and
+\emph{Finite arithmetic can invalidate a projected shortcut} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{4}
+\bibitem{reludiff} B.~Paulsen, J.~Wang and C.~Wang.
+ReluDiff: Differential Verification of Deep Neural Networks. ICSE, 2020.
+\href{https://doi.org/10.1145/3377811.3380337}{doi:10.1145/3377811.3380337}.
+Primary Sections3.2--4 and the implementation paragraph inspected.
+\bibitem{neurodiff} B.~Paulsen, J.~Wang, J.~Wang and C.~Wang.
+NeuroDiff: Scalable Differential Verification of Neural Networks using
+Fine-Grained Approximation. ASE, 2020.
+\href{https://doi.org/10.1145/3324884.3416560}{doi:10.1145/3324884.3416560}.
+Primary Sections2.2--2.3,3.1 and selected4.3 bounds inspected.
+\bibitem{qeb} Y.~Zhang, F.~Song and J.~Sun.
+QEBVerif: Quantization Error Bound Verification of Neural Networks.
+\href{https://arxiv.org/abs/2212.02781v2}{arXiv:2212.02781v2}, 2023.
+Primary Sections2--3, Algorithms1--3 and selected4--5 passages inspected.
+\bibitem{higham} N.~J.~Higham.
+Accuracy and Stability of Numerical Algorithms. 2nd edition. SIAM, 2002.
+General numerical-analysis background; no new primary passage audited here.
+\end{thebibliography}
+\end{document}

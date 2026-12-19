@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{Receiver support and banked service for two convolution lowerings}
+\date{}
+\author{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Raw source support at a common receiver}\label{basis0}
+Let \(S\subseteq\{0,1\}^2\) be the output sites of a \(2\times2\)
+tile that a consumer requires individually. For input channel \(c\)
+and a site \((y,x)\), the direct route reads the \(3\times3\) rectangle
+\(\{(y+i,x+j,c):0\leq i,j<3\}\). For Winograd \(F(2,3)\), let
+\(A\in\mathbb R^{2\times4}\) be the output transform and
+\(B\in\mathbb R^{4\times4}\) the input transform, with
+\[
+  A=\begin{pmatrix}1&1&1&0\\0&1&-1&-1\end{pmatrix},
+  \qquad
+  B=\begin{pmatrix}
+  1&0&-1&0\\
+  0&1&1&0\\
+  0&-1&1&0\\
+  0&1&0&-1
+  \end{pmatrix}.
+\]
+Their standard form is described by Lavin and Gray~\cite{lavin}.
+Write \(D_y=\{a:A_{ya}\ne 0\}\) for the transformed coefficient
+indices contributing to site coordinate \(y\). Let \(I_a\) be the
+column support of row \(a\) of \(B\). Direct inspection gives
+\[
+ \bigcup_{a\in D_y} I_a=\{y,y+1,y+2\},\qquad y\in\{0,1\}.
+\]
+Taking Cartesian products for the two axes and taking the union
+over \(S\) proves equality of the unique raw input footprint of
+both routes for every requested subset. The proof concerns the
+standard dense expressions. Input-dependent zeros, alternative
+linear projections at the receiver, or a schedule that rereads
+instead of retaining words lead to separate counts. Equality of
+footprints places no constraint on the order of when each word
+must become usable.
+
+\section{Exact priority of the first-use prefix}
+Fix a sequence of matrix operands \(O_0,\ldots,O_{m-1}\).
+For each source word \(u\), let \(d(u)\) be the smallest operand
+index that requires \(u\), and let \(b(u)\) be the bank that stores it.
+Each bank has its own read calendar after writes have taken their
+reserved slots. Let \(r(u)\) and \(e(u)\) be the release timestamp
+and overwrite timestamp of \(u\). Each read at time \(t\) is usable
+at \(t+1\). With enough private retention, one read per word suffices.
+
+At each valid bank slot, choose an available unread word of smallest
+\(d(u)\). Fix any prefix ending at index \(i\). Among words with
+\(d(u)\le i\), this policy uses every bank slot at which at least one
+released word in the prefix remains unread. At a given slot, a
+competitor can gain a larger completion count on that prefix only
+if the priority policy leaves a slot unused while a word of the
+prefix is available. If no such word is available, all released
+words of the prefix have already been read, the maximum possible
+count. Thus by induction the policy maximizes the cumulative prefix
+count after every legal slot on each bank. Dividing by bank and
+taking the maximum finishing timestamp rendezvous across banks
+proves optimal completion of each prefix simultaneously.
+
+The argument obtains a lower bound by ignoring overwrites and then
+checks \(t<e(u)\) for every scheduled read. When the check succeeds,
+the lower bound is attained with the real windows. When it fails,
+different priorities may still succeed; that outcome does not prove
+infeasibility. The claim also assumes independent read paths. A
+shared aggregate gather port creates another constraint.
+
+The ordered preparation engine can only start operand \(i\) after
+all words of that operand and the preceding ordered preparation
+are complete. Its earliest recursion therefore depends on the bank
+prefix optimum, and an independent earliest issue and return
+recursion is monotone in that preparation. The same applies to a
+fixed inverse order with common-duration downstream tasks. Under
+these assumptions, the model's unconstrained-retention finishing
+timestamp is attained by its earliest plan.
+
+\section{Moving preparation work within a receiver deadline}\label{basis1}
+Use \(p_i\) for the start of preparing operand \(i\), \(a_i\) for
+its preparation duration, and \(q_i\) for array issue. A legal
+schedule has
+\[
+  p_{i+1}\geq p_i+a_i,\qquad
+  q_i\geq p_i+a_i,\qquad q_{i+1}\geq q_i+g
+\]
+for issue gap \(g\). If the last array command contributing to
+site \(s\) is \(i(s)\), the inverse starts after \(q_{i(s)}+\ell\)
+for array return latency \(\ell\). Each inverse completion enables
+the corresponding downstream task. The serial inverse and
+downstream stages each retain their task order. Working backward
+from a deadline \(D\) on the last downstream completion assigns
+the maximal timeline satisfying these precedence constraints. The
+first-use deadlines of source words are the resulting preparation
+starts. Matching reads to the latest bank slots with those
+deadlines gives another valid retained-word lifetime trace.
+Moving first and last uses can increase or decrease peak retention.
+Comparing two such witnesses gives capacity/latency points; the
+search does not establish a globally optimal finite-capacity
+schedule. The time of the first finished site is computed from
+the same witness when the final deadline is held fixed.
+
+\section{Precision at the common receiver}
+Each finite route packs the same activation bit width for its
+issued representation: direct quantizes its raw operands and
+Winograd quantizes transformed ones. Its weight operands use INT8.
+The related calibration-based quantized Winograd method of Chen
+et al.~\cite{chen} changes transform parameters; here the transforms
+are fixed. Let \(z_{s,j}\) denote a reference convolution result
+at site \(s\) and channel \(j\), \(\widetilde z_{s,j}\) its finite
+approximation, and \(v_{s,j}\) an unchanged residual value.
+The receiver is
+\[
+ f(z)_{s,j}=\max\{0,z_{s,j}+v_{s,j}\}.
+\]
+For relative precision target \(\tau\), eligibility is measured by
+the squared condition
+\[
+ \sum_{s\in S,j}\bigl(f(\widetilde z)_{s,j}-f(z)_{s,j}\bigr)^2
+ \leq \tau^2\sum_{s\in S,j}f(z)_{s,j}^2 .
+\]
+This measured mask can screen physical schedules at the same
+graph cut. It is an offline measurement, not a cheap causal
+certificate. Turning the mask into a live decision requires a
+charged observation policy and a physically available fallback.
+
+\section{From numerical certificates to physical support}
+Suppose cheap observations yield sound upper bounds \(U_{s,j}\) on
+reference preactivation \(z_{s,j}+v_{s,j}\). If \(U_{s,j}\leq0\),
+the reference ReLU coordinate is zero. When the bound holds for
+all requested output lanes of a site, an implementation may emit a
+known zero vector and remove that site from the materialization
+set \(S\). Approximate preactivation need not be computed for that
+site. This establishes a sufficient condition for exact removal at
+the receiving interface. If the convolution output has a sibling
+consumer before the ReLU, that consumer still constrains the valid
+removal.
+
+The induced physical sparsity depends on spatial support. Removing
+two of four sites leaves twelve Winograd planes if the active pair
+is adjacent and fourteen if it is diagonal. The direct issue
+counts for these pairs agree at the same channel count and
+packing width. Thus the active fraction alone is insufficient to
+choose a route even under identical arithmetic accuracy. The
+subsets and their deadlines determine which physical dependencies
+can be removed. The next causal experiment should charge the
+bound's measurement, require a retained fallback and learn whether
+intervals become informative before the relevant bank traffic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Raw source support at a common receiver} (p.~\pageref{basis0}) and
+\emph{Moving preparation work within a receiver deadline} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{2}
+\bibitem{lavin}
+A. Lavin and S. Gray. Fast Algorithms for Convolutional Neural
+Networks. CVPR, 2016.
+\url{https://arxiv.org/abs/1509.09308v2}.
+\bibitem{chen}
+T. Chen, W. Xu, W. Chen, P. Wang, and J. Cheng.
+Towards Efficient and Accurate Winograd Convolution via Full
+Quantization. NeurIPS, 2023.
+\url{https://papers.nips.cc/paper_files/paper/2023/hash/400a2e6a82520b690810b97fd67fcc4e-Abstract-Conference.html}.
+\end{thebibliography}
+\end{document}

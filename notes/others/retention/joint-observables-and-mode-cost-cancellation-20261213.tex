@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Joint controller observables with unequal tensors: sufficient relations and limits}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and prior apparatus}\label{basis0}
+The completed directed-rejoin instance verifies unequal native tensors followed
+by a data join. The present question is different: can a comparison relation
+remain exact although the policies' own tensors never coincide? All statements
+newly derived here are analytical, not an executed extension or novelty claim.
+Observable system relations are established~\cite{metrics}; selective product
+programs already compare observable traces with unequal private values and
+annotated divergent histories~\cite{ct}. Relational cost reasoning also already
+supports unequal data~\cite{cost}. We do not introduce a new bisimulation,
+noninterference, paired-sampling or four-execution logic.
+
+\section{Four legitimate histories and the shared observation obligation}
+Let$p\in\{A,B\}$ denote two policies and$m\in\{H,C\}$ two declared numerical
+models. Time$t=1,\ldots,T$ counts finite aligned regions; a common alignment
+must be justified, with all within-region operations charged. Write$x_{p,t}^m$
+for the actual tensor entering that region, $A_{p,t}^m$ for its declared
+observer statistic, $s_{p,t}^m$ for stored controller state and$q_{p,t}^m$ for
+its mode. Every history evolves on its own tensors and source versions.
+The tensor equality$x_{A,t}^m=x_{B,t}^m$ is NOT assumed.
+
+Suppose both policies use the SAME deterministic finite update$F_t$ and
+initial controller state. If a valid relation establishes
+\[
+ A_{A,t}^m=A_{B,t}^m\quad\text{for every }t,m,
+\]
+then induction gives identical controller states and modes within each model:
+\[
+ s_{A,t}^m=s_{B,t}^m,\qquad q_{A,t}^m=q_{B,t}^m=:q_t^m.
+\]
+This is ordinary relational-invariant induction, not new mathematics.
+It does not imply$q_t^H=q_t^C$. Equality of marginal intervals for two
+statistics is also not their equality: shared ancestry or another proved
+relation is necessary. A model label does not justify identical arithmetic
+errors on different tensors.
+
+\section{A parameterized native sufficient class, not an optimization}\label{basis1}
+For each$p,t,m$, consider one$K\times N$ BF16 receiver with$K,N\ge2$,
+using a declared unfused FP32 graph. Its first output column is exactly
+$e_1$, the first coordinate vector; the first bias iszero. The input's
+first entry is a shared positive BF16 scalar$a_t^m$, possibly unknown but
+identical across policies within that model. Products on the protected
+column are$a_t^m$ andzeros, so every intermediate partial sum iszero or
+$a_t^m$. Its native result is bit-identical$a_t^m$ in any of the declared
+sum orders. Signed-zero inspection and exceptional values are excluded.
+
+Assume a paid source certificate proves that the absolute value of every
+other native output is at most$a_t^m$. For example, a known lower bound
+$0<a_-\le a_t^m$ and a free-column source-magnitude bound$B_{p,t}^m\le a_-$
+suffice. These descriptors must EXCLUDE the protected output column; taking
+a maximum over the entire panel would already include its coefficientone
+and need not establish free-column dominance. Weight versions, bias,
+underflow and no-overflow admission all remain explicit. For an unknown
+reference, no reference GEMM is used merely to verify this premise.
+
+After monotone nearest-even BF16 conversion, no other magnitude exceeds
+the protected BF16 value. Thus the converted absolute maximum is exactly
+$a_t^m$ for both policies, despite arbitrary unequal free tensors.
+The free matrices may be dense and signed, subject to the dominance domain;
+this is not limited to identical constant columns.
+
+If a common mode selects a common monotone symmetric quantizer/header from
+that maximum, the encoded anchor remains equal across the two policies and
+dominates the magnitudes of their other reconstructions. An exact native
+copy of that coordinate at the next region preserves the shared anchor.
+Initial anchor equality, versioned copy structure and repeated paid dominance
+certificates therefore support the invariant at arbitrary finite depth.
+No approximation of an unknown tensor has been substituted as the other
+policy's true input.
+
+This describes a sufficient conditional class, not a cheap characterization
+of every useful neural operator. A protected copy column and dominance margin
+have not been established in the trained networks under investigation. Adding
+an artificial anchor to a real observer changes its semantics unless it is
+already part of the declared reference contract. The class therefore does
+not currently justify another numerical anchor experiment.
+
+\section{Equal modes do not by themselves cancel comparison bias}
+Let$q_t^m\in\{0,1\}$ be the coupled modes above. Suppose the explicitly
+modeled score of policy$p$ has the form
+\[
+ C_p^m=g_p+\sum_{t=1}^T\bigl(c_{p,t}+w_{p,t}q_t^m\bigr).
+\]
+Here$g_p,c_{p,t}$ and$w_{p,t}$ are declared prices independent of model$m$;
+all totals are nonnegative. They describe the target score, not simulator
+execution time. Hidden value-dependent traffic, switching, sparse actions
+or asynchronous schedules need additional observables/cost terms.
+Set$D_m=C_A^m-C_B^m$ and$R=D_H-D_C$. Direct subtraction gives
+\[
+ R=\sum_{t=1}^T(w_{A,t}-w_{B,t})(q_t^H-q_t^C).
+\]
+Consequently$w_{A,t}=w_{B,t}$ for all$t$ implies$R=0$ even if every native
+mode differs across models. A sound uncertain-step set$U$ instead gives
+\[
+ |R|\le\sum_{t\in U}|w_{A,t}-w_{B,t}|.
+\]
+A proved relation may sharpen this further. If fixed costs themselves change
+across numerical models, their comparison correction must also be included.
+These are standard relational cost identities, not an acquisition algorithm.
+
+\paragraph{A hardware-relevant counterexample to excessive cancellation.}
+For one aligned region let$A$ encode128values and$B$ encode256values. Count
+only their declared code payload: low/high widths4/8bits. Then
+$w_A=512$bits and$w_B=1024$bits. If the coupled reference mode ishigh and
+the coupled candidate mode islow, $R=-512$bits, rather thanzero. Equal
+statistics and equal modes WITHIN each model do not cancel the comparison
+bias when their mode price gaps differ. This is an analytical score counterexample,
+not an executed array or physical energy estimate. Common observer/setup
+terms cancel only if their actual multiplicities and prices also match.
+
+\section{Research decision}
+The observable relation is a useful sufficient contract and the unequal-price
+counterexample prevents an invalid shortcut. But the generic induction,
+product construction and cancellation already have an established apparatus.
+The protected-anchor class has no demonstrated natural prevalence or better
+acquisition frontier. Do not turn another implementation of this witness
+into an apparent new dissertation contribution. Preserve the result as
+supporting theory; pause extension of this particular toy family and revisit
+the independent information/memory/interface questions. The broader
+comparison-fidelity direction and all existing numerical evidence remain useful.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and prior apparatus} (p.~\pageref{basis0}) and
+\emph{A parameterized native sufficient class, not an optimization} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{metrics} A. Girard, G. J. Pappas. Approximation Metrics for Discrete
+and Continuous Systems. IEEE TAC52(5),2007,782--798. Introduction/SectionsII--III
+andIV-Bprose inspected; extracted equations omit symbols, full proofs not
+reproduced. \url{https://doi.org/10.1109/TAC.2007.895849}.
+\bibitem{ct} J. B. Almeida etal. Verifying Constant-Time Implementations.
+USENIX Security2016,53--70. PrimarySection3/Definition1,Section4/Figures7--9/
+Theorems1--2/formalisation scope inspected. Their leakage models include
+branch observations: trace equality is stronger than one equal total score.
+Output-sensitive extension distinguished from Coq-proved output-insensitive
+reduction; artifact/performance not reproduced.
+\url{https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida}.
+\bibitem{cost} E. \c{C}i\c{c}ek etal. Relational Cost Analysis. POPL2017.
+Earlier focused rule-prose reading; complete metatheory not audited.
+\url{https://www.cs.cmu.edu/~janh/papers/CicekBGGH17.pdf}.
+\end{thebibliography}
+\end{document}

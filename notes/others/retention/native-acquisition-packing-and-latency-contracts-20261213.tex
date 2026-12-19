@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Native acquisition packing, interface traffic and the cost of early answers}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and boundaries}\label{basis0}
+This is a derivation, not a new experiment, implementation, established novelty
+or hardware speedup. It closes the planned acquisition gate on the already
+studied block-pattern family. Earlier six/four-field continuation constructions
+are sufficient representations, not minimum physical encodings. Our prefix-state
+lower bounds constrain retained information, not a mandatory number of FP32
+output vectors. Bounded exact packing in floating-point arithmetic and separate
+compression/multiplication/extraction costs are established~\cite{dumas}.
+
+Let $p$ be accumulator significand precision and let $n+1\le p$. Set $K=6n+2$.
+Let $u$ be a positive power of two, $U=2^p$, and let $N$ be a positive output
+width. Each column $j$ of a BF16 source $T\in\mathbb R^{K\times N}$ encodes
+an independently chosen word $z^{(j)}\in\{0,1\}^n$ using blocks
+$A=u(1,2,2,1,1,1)$ and $B=u(2,1,2,1,1,1)$. The final two terms are the
+known constants $-Uu$ and $-(4r-2)u$. Here $0\le r\le2n$ is a fixed public
+integer. Normal exponent headroom and the stated exact accumulation arithmetic
+are premises. A data-dependent future $r$ needs additional retained information
+and is outside this fixed-$r$ construction.
+
+The reference operation is an ordered dot product with an all-one LHS and a
+later incoming FP32 context $s_{i_j}=(U-8i_j)u$, where $0\le i_j\le n$ may
+differ across columns. It is not necessarily a currently exposed accumulator
+port. We ask how a preparatory operation can acquire enough information before
+these contexts arrive. This is a restricted promised input family, not a typical
+neural tensor or an arbitrary dense matrix observer.
+
+\section{One exact native collector for independently encoded columns}
+Define the preparatory LHS $h\in\mathbb R^{1\times K}$ by
+\[
+ h_{6(\ell-1)+1}=2^{n-\ell}/u\quad(1\le\ell\le n),
+ \qquad h_k=0\text{ at every other position}.
+\]
+The first entry of block $\ell$ is $u(1+z^{(j)}_\ell)$. Therefore the real
+product $P=hT$ is
+\[
+ P_j=(2^n-1)+Z_j,\qquad
+ Z_j=\sum_{\ell=1}^n 2^{n-\ell}z^{(j)}_\ell.
+\]
+The collector sees the original source through one different native matrix
+query; it is not reconstructing information from the original uninformative
+zero-initialized dot-product output. No ordinary final result is silently
+declared to contain this code.
+
+\begin{proposition}
+Assume all specified $h_k,T_{kj}$ are representable native inputs and their
+products are exact powers of two or zero. If accumulation preserves exact
+FP32-representable additions in the relevant range, any binary reduction tree
+for $hT$ returns exactly the displayed $P_j$.
+\end{proposition}
+\begin{proof}
+Every nonzero product is $2^{n-\ell}(1+z^{(j)}_\ell)$, a nonnegative integer.
+Every partial tree sum is a nonnegative integer no larger than
+$2^{n+1}-2<2^{n+1}\le2^p$. It is exactly representable with $p$ significand
+bits. Induction over the tree proves that no rounding error occurs. The product
+expression follows by distributing the selected block entries. The promise
+that products and additions are exact is stronger than an FP32 output dtype.
+\end{proof}
+
+Subtracting the public baseline $2^n-1$ gives the exact $n$-bit word. To answer
+a context $i_j$, compute $q_j$, the number of set bits in its lowest $n-i_j$
+positions. The earlier native identity then supplies
+\[
+ c_{i_j}=n-i_j+q_j,\qquad y_j=u[4(c_{i_j}-r)+2].
+\]
+This uses no additional matrix multiplication at query time, but bit extraction,
+rank counting, domain checks, finite scalar arithmetic and state traffic cost
+work. A vector popcount instruction is not assumed. A software scan of at most
+$n$ bits is a legal, explicitly paid control. For the sign-only contract one
+may instead decode and retain the final cut before the context arrives.
+
+\section{The fixed BF16/FP32 case and a corrected traffic comparison}\label{basis1}
+Take $p=24,n=21,u=2^{-23},K=128,N=128$. Nonzero collector coefficients are
+the powers $2^{23},\ldots,2^{43}$, all finite normal BF16 numbers. Every source
+term, including fixed tail constants for $r\le42$, is BF16. The largest $P_j$
+is $2^{22}-2$, so the complete integer code is exactly FP32. Every original
+column can have its OWN word: this lift has128 independent encodings, unlike
+the older all-one receiver with128 identical columns. No finite enumeration
+of all such matrices or hardware kernel was performed here.
+
+Resident storage for this one preparatory panel is256 bytes for $h$,32768 bytes
+for $T$, and512 bytes for $P$. The arguments share33024 bytes before staging. These are storage sizes only, excluding staging, bank constraints
+and double buffers. RHS bandwidth, internal pipeline, setup and accumulator
+semantics are still unspecified. No $M=128$ minimum or native INT mode is added.
+
+Each of128 independent order words has21 logical bits. Their total2688 bits
+fits one ordinary128-FP32/512-byte return vector using the numeric encoding
+above. Four fixed32-bit fields for EACH independent output would instead take
+four such return vectors. Thus that four-vector ledger is valid for its declared
+field layout, not a lower bound against all legal encodings on this family.
+For identical columns, shared metadata could already fit several fields into
+one vector; independent and duplicate-output cases must not be mixed.
+
+This does not contradict the $n$-bit all-context storage bound. A32-bit FP32
+word can carry the restricted21-bit source code. For a growing family with
+$p=O(\log n)$, the condition $n+1\le p$ fails. A larger table or multiple words
+would then be necessary. Nor does a stored low-bit code become a narrow numeric
+operand for a later ordinary GEMM: it is decoded by the promised rank routine.
+
+\section{Strong controls and paid acquisition}
+The specially chosen collector costs ONE full preparatory native matrix call,
+its source/constant staging and one return vector. It is an additional operation
+relative to waiting and evaluating the requested reference. Zero LHS entries
+do not make array cycles or energy vanish without a declared gating mode.
+No reuse count is invented to amortize this work.
+
+There is a stronger non-matrix control on the same promised data: read the
+first term of each block, extract $z_\ell=t_{6(\ell-1)+1}/u-1$, and pack the
+word with scalar/vector shifts. This needs $nN$ inspected entries rather than
+all products; nonpromised input requires paid block verification or fallback.
+The matrix collector is therefore a realizability/control result, not a claimed
+best acquisition algorithm. It must not be relabeled as an efficient opaque
+dense GEMM observer. Immutable prepared weights, source-dependent caches and
+the time at which the whole source is available need explicit lifetimes.
+
+\section{Latency can improve while total work increases}
+For a restricted isolated scheduling model, let source operands be ready at
+time0 and the real incoming context at time$\tau\ge0$. Let a preparatory plan
+take time$T_P\ge0$ on otherwise available resources, its query time be$T_Q\ge0$,
+and the strongest legal post-arrival reference take$T_R\ge0$. Then
+\[
+ T_{\rm prep}=\max(\tau,T_P)+T_Q,\qquad
+ T_{\rm wait}=\tau+T_R.
+\]
+Preparation finishes earlier precisely when
+$\max(0,T_P-\tau)+T_Q<T_R$. This is an elementary scheduling condition, not
+a new latency theory or a measured advantage. Source availability after time0,
+contending work, bank service and overlapping ports require a full schedule.
+Preprocessing consumes resources even when its latency is hidden. Costs or
+energy obey a different ledger, including preparation, retention, query and
+fallback. A smaller completion time proves neither less work nor less energy.
+
+Waiting for the actual context and directly decoding the promised word is also
+a legal reference; one must not compare only with an unnecessarily dense replay.
+The scalar/structured alternative can eliminate the supposed saving. No timing
+parameters for the device are known here, so no numerical break-even is asserted.
+
+\section{Research decision}
+A legal primitive can acquire retained source information with ordinary numeric
+outputs on this restricted family. Hence ``extra descriptor fields must always
+expand the output interface'' is too strong. Conversely, neither this packing
+nor the simple overlap inequality gives a distinct practical adaptive method.
+The example's low-entropy source and strong scalar control prevent a universal
+benefit claim. The planned acquisition gate now has concrete feasibility,
+counter-controls and costs; another word-family numerical campaign is not needed.
+Preserve this as supporting mathematics and broaden the next deep step to the
+comparison-fidelity question instead of growing the same encoding catalogue.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and boundaries} (p.~\pageref{basis0}) and
+\emph{The fixed BF16/FP32 case and a corrected traffic comparison} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{dumas} J.-G. Dumas, L. Fousse, B. Salvy.
+Simultaneous Modular Reduction and Kronecker Substitution for Small Finite Fields.
+Journal of Symbolic Computation46(7),823--840,2011.
+\url{https://doi.org/10.1016/j.jsc.2010.08.015}.
+Primary arXiv0809.0063v1: Section2.1, Section2.3/Theorem2 statement,
+Section7.1 and opening7.2 inspected; full modular proofs/implementations and
+experiments not reproduced. Numerical packing is prior, not our new theorem.
+\url{https://arxiv.org/pdf/0809.0063v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Joint route and issue-order search over shared source and result storage}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Choice variables.}\label{basis0}
+An issue unit \(i\) belongs to one fixed group \(g(i)\). The
+group's binary label \(z_{g(i)}\) selects an implementation.
+Potential receiver interactions give a table of pair costs
+\(Q_{ab}(z_a,z_b)\), plus unary costs for each group. The
+cumulative numerical cost in the replay is the squared error
+at a fixed receiver cut. The partition is fixed while solving
+the labels and the legal issue order. Order constraints are
+given by a predecessor relation. Source arrivals are fixed
+before comparing any issue order, so reordering by itself
+does not move the producer's arrivals.
+
+\paragraph{Exact shared-source capacity window.}
+Represent each raw record \(w\) by its arrival \(r_w\), positive
+size \(b_w\), and nonempty set \(U_w\) of issue units that use
+the record. Its lifetime ends at the start of its last user.
+Let \(S\) be the set already launched, and \(B_\mathrm{in}\)
+the shared source capacity. For a time \(t\) before the next
+launch, its live source volume is
+\[
+  A(S,t)=\sum_{w:\, r_w\le t,\ U_w\not\subseteq S}b_w.
+\]
+Let \(L(S)=\inf\{t:A(S,t)>B_\mathrm{in}\}\), with infinity
+when the set is empty. The next launch must occur by \(L(S)\).
+A launch at the same tick as a release transfers the memory
+ownership in a half-open lifetime. Applying this bound for
+every prefix of a proposed launch order is necessary and
+sufficient for the shared source capacity under the declared
+fixed arrivals and release-at-launch semantics.
+
+For necessity, if the next launch occurs later than \(L(S)\),
+there is an interval after the triggering arrival in which the
+capacity is exceeded. For sufficiency, any over-capacity
+interval arises before the next launch, and its preceding
+prefix therefore misses its deadline. If one launch does not
+free sufficient space on a simultaneous arrival, the next
+prefix inherits the same deadline, which positive issue time
+cannot satisfy. Every issue's nominal ready time includes
+the arrivals of its participating records. A shared record
+cannot be reclaimed before its own arrival.
+
+The rule extends the disjoint-source result by using the
+set of remaining users. Two prefixes with identical counts
+of consumed tiles can retain different raw volume: releasing
+one user of a raw record shared by two tiles does not free
+that record, while releasing a sole user of another record
+does. For a convolution this is the distinction between
+shared raw windows and private prepared tile snapshots.
+The numerical replay models the two boundaries separately.
+
+\paragraph{Result release profiles.}
+Each issued unit reserves \(d_i(z_{g(i)})>0\) result bytes at
+launch. A serial vector and return stage releases those
+bytes when its result completes. For a prefix, let
+\[
+  V(t)=\sum_{\text{issued }i:\, c_i>t}d_i(z_{g(i)})
+\]
+be the live result volume after time \(t\), where \(c_i\)
+are completion times in issue order. At a candidate launch
+time \(s\), the next unit can be reserved if
+\(V(s)+d_i(z_{g(i)})\le B_\mathrm{out}\).
+The earliest valid time is the first such release breakpoint
+at or after matrix setup and input readiness. Matrix and
+receiver finish times are monotone. Old events at or before
+matrix completion can be discarded. The last outstanding
+return time, or the matrix clock when no return is outstanding,
+also determines the receiver's current service clock.
+
+When result sizes differ between routes, credit count and last
+completion alone do not characterize the state. For example,
+the profiles with 2 bytes released at 3 and 3 at 10, or 4 bytes
+released at 5 and 1 at 10, have the same total byte count and
+last release. They favor opposite prefixes for future demands
+requiring 2 and 4 free bytes. The time-dependent release curve
+is the interface used by the search.
+
+\paragraph{Dominance for a fixed decision boundary.}\label{basis1}
+For a prefix \(S\), remember group labels that are needed either
+by an unissued member or by a receiver edge to an unassigned
+group. Numerical unary costs are added when their label is
+chosen and pair costs when the second label is chosen. A
+forgotten label is never needed again. The discrete state also
+contains the last matrix route and the resident RHS layouts.
+RHS transitions follow a specified replacement rule. An
+oversized whole layout streams through the modeled path and
+does not become a retained layout.
+
+\begin{proposition}
+Consider two prefixes with equal issued set, remembered labels,
+last route and RHS residency. Let \(m_A\le m_B\) be their
+matrix clocks. Suppose \(V_A(t)\le V_B(t)\) for every \(t\ge m_B\),
+and that the accumulated error and any additive resource costs of
+\(A\) are no larger. Then any continuation feasible after \(B\)
+has a feasible earlier-or-equal continuation from \(A\), with no
+larger accumulated error or additive resource costs.
+\end{proposition}
+
+\begin{proof}
+Both prefixes have the same next legal vertices, source deadline
+and label choices. Their setup and RHS service are the same for
+the same next choice. At the launch used by \(B\), the earlier
+clock and no-larger result volume make the launch available to
+\(A\) as well. The earliest launch from \(A\) is therefore no later,
+and meets the same source deadline. The matrix completion is no
+later. Since all retained result sizes are positive, the live
+volume order at and after \(m_B\) implies that \(A\)'s last receiver
+completion is no later than \(B\)'s, or has already passed.
+The new receiver completion is likewise no later. At future
+times after \(B\)'s new matrix completion, the same reserved byte
+count is added at \(A\) for no longer than at \(B\). Thus the
+result volume relation is preserved. The discrete state and
+future cost increments remain equal, so induction gives the
+claim.
+\end{proof}
+
+Keeping nondominated states under this relation preserves the
+exact optimal finish under a hard error budget for the given
+finite model. Independent additive accounting uses matrix
+issues, selected RHS reload bytes, inverse vector work and
+switch count. It permits repricing without assuming those
+coordinates have equal energy. The finite replay does not
+calibrate their physical price coefficients.
+
+\paragraph{Separating a physical catalog from error observations.}
+For small fixed cohorts, a second algorithm keeps the complete
+assignment of labels already chosen. It can compile feasible
+time and resource frontiers per assignment without any numerical
+cost table. The eventual receiver error is constant within an
+assignment. Therefore a physically dominated schedule in that
+assignment cannot recover an advantage when a new numerical
+cost table is attached. A different assignment cannot be
+eliminated by physical dominance alone: its numerical error
+can be lower. The catalog is only reusable when arrival times,
+capacities, topology and the service profile are the same.
+Compiled and incremental search trade off storage for
+responsiveness; either may grow exponentially in its associated
+boundary size. This separation is a numerical observation
+interface without per-network calibration of the physical
+scheduler, rather than a guarantee that the numerical costs
+are cheap to discover.
+
+\paragraph{Declared limits.}
+The numerical experiments score archived finite candidate
+outputs, including diagnostic vector receivers. Exact
+minimization of those scores is an offline oracle. Causal
+interval costs could replace their known values if a usable
+certificate were available. Timing assumes serial setup and
+matrix issue, ordered single-lane result service, whole-layout
+weight caching, and fixed arrival traces. A separate raw
+record staging profile permits overlapping spatial windows.
+A memory failure is conditional on that trace and its
+capacity; bank backpressure could change the trace. Native
+energy and end-to-end model quality require independent
+measurement.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Choice variables} (p.~\pageref{basis0}) and
+\emph{Dominance for a fixed decision boundary} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-route-order-replay/README.md}{2026-12-17 route order replay}.
+\end{itemize}
+
+\end{document}

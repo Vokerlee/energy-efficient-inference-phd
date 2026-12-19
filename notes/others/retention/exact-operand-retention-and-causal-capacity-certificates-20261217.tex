@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Capacity certificates for exact fallback and causal precision selection}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Finite service model.}\label{basis0}
+Let \(A_i\) be the complete finite set of actions admitted by the
+model for operand \(i\) between a fixed use and a fixed later
+deadline. An action includes the chosen representation, release
+and service slots, and the lifetime of each copy. Raw retention,
+exact encoded storage with reconstruction, and dropping then
+refetching from valid backing are example actions. Exact encoded
+storage restores the initial bit pattern by the deadline.
+An accepting numerical guard can permit direct use of a
+low-precision prefix instead. Before the guard report the model
+preserves the exact source or its lossless representation.
+The model records separate workspaces when they exist. Encoding
+holds raw data as well as output scratch until the encoded
+representation is committed. Reconstruction holds compact data
+and raw scratch until the exact copy becomes available.
+An advertised backing copy must remain valid through the refill.
+
+For action \(a\in A_i\), let \(q_{i,a,j}\) be its use of resource
+constraint \(j\) and \(c_{i,a}\) its cost. Index \(j\) includes
+the clock cut and resource identity. The capacity \(B_j\) can
+be a byte budget, count of pipeline lanes, or number of bank
+operations at that cut. The exact finite problem chooses one
+action per operand and respects
+\(\sum_i q_{i,a_i,j}\le B_j\) for all \(j\).
+The cost coefficients label the simulated service preferences.
+Energy coefficients require a hardware calibration.
+
+\begin{proposition}
+For any nonnegative vector \(\lambda\), the quantity
+\[
+D(\lambda)=
+  \sum_i\min_{a\in A_i}
+     \left(c_{i,a}+\sum_j\lambda_j q_{i,a,j}\right)
+       -\sum_j\lambda_j B_j
+\]
+lower bounds every feasible total cost. If \(D(\lambda)\)
+exceeds \(\sum_i\max_{a\in A_i}c_{i,a}\), the instance
+has no feasible solution within the specified menus.
+\end{proposition}
+
+\begin{proof}
+Substituting any feasible actions for the minima can only
+increase the first term. Their summed overloads are
+nonpositive and \(\lambda_j\ge0\). Thus the bound cannot
+exceed their actual cost. No selection can exceed the sum of
+the per-operand maxima. This contradiction proves the second claim.
+\end{proof}
+
+\paragraph{Decoder conflict with sufficient work capacity.}
+Consider two 512-byte values with use windows \([0,5)\)
+and \([1,5)\), each compressible to exactly 256 bytes.
+A third immutable 512-byte value is present on \([2,4)\).
+Give the shared store 1,024 bytes and use a separate
+reconstruction workspace with room for two raw values.
+An encoder takes one tick and a decoder two. Both of the
+reconstructions must finish at time 4 or 5 because both
+values must still occupy their compact representation at
+cut 3. Thus both decoder jobs cross slot 3. One lane is
+insufficient despite four decoder ticks fitting within a
+five-tick interval. With two decoder lanes the case is
+feasible.
+
+Take the scaled cost unit to be 64, and let an encode/decode
+choice cost three units. Put integral prices 4 on each live
+byte and 512 on each decoder lane at time 3. The two optional
+operands each have minimum priced cost
+\(3\cdot64+4\cdot256+512=1728\). The immutable operand
+adds \(4\cdot512=2048\). Subtracting prices for capacity
+\(1024\) and one decoder lane gives a bound of \(896\),
+equal to 14 unscaled cost units. The most expensive selection
+of actions costs six units. This certifies the conflict
+without a full search of the combined schedule.
+
+\paragraph{Capacity augmentation.}\label{basis1}
+When an experiment changes capacities to \(B+\Delta B\) leaving its
+action menus fixed, the same price vector gives the bound
+\(D(\lambda)-\lambda^\top\Delta B\).
+If a target cost is at most \(U\), a necessary change is
+\[
+\lambda^\top\Delta B\ge D(\lambda)-U.
+\]
+This inequality turns an infeasibility witness into a restriction
+on resource changes that could repair the schedule. In the
+decoder witness, one additional decoder lane at the critical
+tick suffices. Start the two decodes at ticks 2 and 3. They
+overlap only at tick 3 and use the declared separate workspace. Alternatively,
+1,280 bytes of retention allow one compressed and one raw
+operand alongside the fixed raw operand. Under the declared
+single decoder and fixed deadlines, any smaller capacity still
+forces both optional operands to be compact at the critical
+cut. Thus the exact memory-only augmentation is 256 bytes.
+The augmentation statement needs the unchanged action menus,
+including the reconstruction and use deadlines.
+
+\paragraph{Reports and the shared prefix of an execution.}
+Let a common report be observed at time \(g\). Two candidate
+schedules that see different reports must execute identical
+actions before \(g\). If an action begins before \(g\) and
+is noninterruptible, its entire reserved interval must
+agree across the outcomes. For this finite contract one can
+enumerate, per operand, pairs of actions with identical
+pre-report history. Each pair carries two resource vectors
+and the sum of its branch costs. Enforcing the capacity
+constraints separately in the two outcome vectors gives
+an exact two-outcome search in the fixed menu.
+Enumerating branches independently gives a relaxation.
+The summed cost prices both branches for optimization and
+does not assign a probability to the report.
+
+For a concrete conflict, let two operand windows be
+\([0,5)\) and \([1,6)\) and the immutable third window
+\([3,4)\). Each raw operand occupies 512 bytes. Their
+respective compact sizes are 384 and 256 bytes. Use two-tick
+encode and decode stages, one encoder lane and a retained
+capacity of 1,290 bytes with separate workspace. No
+refill is allowed. At time 3 an accepting report permits
+discarding the first operand's suffix, leaving a 264-byte
+prefix. A rejected report keeps both operands exact.
+On rejection the second operand must be encoded at time 1,
+because the 384-byte exact representation of the first gives
+\(384+512+512=1408\) bytes at the critical cut. On acceptance,
+delivering the required prefix forces encoding the first
+operand at time 0, and the three values then use
+\(264+512+512=1288\) bytes at that cut. Both plans satisfy
+their branch constraints independently. Their encoder
+histories conflict before the report. An exact fallback
+policy can still choose the all-exact plan and forgo the
+hypothetical narrow use.
+
+\paragraph{Scope.}
+The capacity certificate applies to any enumerated operand
+actions with fixed use deadlines and additive capacity
+accounting. The two-outcome test uses a particular finite
+menu, fixed latency, and noninterruptible resource leases.
+Other encoders, backing store schedules, interruptible
+operations and a different time of decision change the menu.
+The framework exposes which resource blocks a planned format
+choice and gives a lower bound before a physical energy model
+is available.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Finite service model} (p.~\pageref{basis0}) and
+\emph{Capacity augmentation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

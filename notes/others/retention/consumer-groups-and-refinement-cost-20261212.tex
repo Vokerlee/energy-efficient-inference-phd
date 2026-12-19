@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Consumer-aware refinement with indivisible output groups}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+\paragraph{Status and scope.}
+The following is a narrow
+algebraic specialization of existing consumer-aware precision selection, not
+a claimed new general optimization principle or a selected dissertation topic.
+Blocked hardware recomputation is already studied by LampAttention
+\cite{lampattention}. No finite neural error or physical energy guarantee follows.
+
+\section{Fixed consumer and legal actions}\label{basis0}
+Let $n,G,b\in\mathbb N$, with $b\ge2$, and partition $\{1,\ldots,n\}$ into
+nonempty disjoint groups $B_1,\ldots,B_G$ of at least $b$ components each.
+Every group has the same stipulated refinement cost. Let
+$p=(p_1,\ldots,p_n)^\top\in\mathbb R^n$ satisfy $p_i\ge0$ and
+$\sum_i p_i=1$. Define the fixed matrix
+\[
+ K=I_n-\mathbf1_n p^\top,
+\]
+where $I_n$ is the identity and $\mathbf1_n$ is the all-one column vector.
+For $S\subseteq\{1,\ldots,G\}$, groups in $S$ are refined and
+$U=\{1,\ldots,G\}\setminus S$ are left unrefined. Let $D_U$ be diagonal,
+with entry one at components in $\bigcup_{g\in U}B_g$ and zero elsewhere.
+The frozen residual objective is the induced infinity norm
+\[
+ R(U)=\|KD_U\|_{\infty,\infty}
+     =\max_i\sum_{j\in\bigcup_{g\in U}B_g}|\delta_{ij}-p_j|,
+\]
+where $\delta_{ij}$ is one for $i=j$ and zero otherwise.
+The optimization is to minimize $|S|$ subject to $R(U)\le\tau$, for a
+specified $\tau\ge0$. This norm is dimensionless; $\tau$ is not a network
+accuracy tolerance without a separate error-propagation relation.
+
+In ideal RMS normalization with zero floor and unit gain, nonzero input
+coordinates yield $p_i=y_i^2/\sum_j y_j^2$ in a componentwise relative
+Jacobian construction \cite{lamp}. The matrix also appears in an earlier
+unweighted softmax analysis, but the current LAMP v3 softmax objective is
+different. Do not interpret this draft as improving its current selector.
+Zeros in an algebraic $p$ are allowed here; they do not justify division by
+zero in a relative neural-error definition. Positive normalization floors,
+learned gains and changed post-refinement Jacobians require separate analysis.
+
+\section{Sufficient group statistics}
+Define $A_g=\sum_{i\in B_g}p_i$, $m_g=\min_{i\in B_g}p_i$, and for nonempty
+$U$ define $P_U=\sum_{g\in U}A_g$ and $m_U=\min_{g\in U}m_g$.
+\begin{proposition}
+If $U\ne\varnothing$, then $R(U)=1+P_U-2m_U$. Also $R(\varnothing)=0$.
+\end{proposition}
+\begin{proof}
+For a row outside the unrefined components, the absolute row sum is $P_U$.
+For a row $i$ inside, it is $1-p_i+P_U-p_i=1+P_U-2p_i$.
+There are at least two unrefined components, so $m_U\le1/2$.
+The largest latter row sum is therefore at least $P_U$, proving the claim.
+\end{proof}
+Only group sums and minima are needed for this exact frozen objective.
+Acquiring and delivering these statistics still costs reductions, state and
+traffic. No assertion is made that an actual device exposes them for free.
+
+\section{An exact equal-cost selection algorithm}
+For each anchor group $a$, suppose that it attains the smallest component
+among the unrefined groups. Include $a$ in $U$, allow only other groups with
+$m_g\ge m_a$, and require
+\[
+ \sum_{g\in U}A_g\le\tau-1+2m_a.
+\]
+If even $A_a$ exceeds the right side, discard that anchor. Otherwise add
+eligible groups in increasing order of $A_g$ while the allowance permits.
+Return the candidate with largest $|U|$, or refine all groups if no anchor
+is feasible. Ties may use a fixed group-index order.
+\begin{proposition}
+This algorithm minimizes the number of refined equal-cost groups.
+\end{proposition}
+\begin{proof}
+Every nonempty feasible $U$ contains a group attaining its minimum and thus
+appears under at least one anchor. For a fixed anchor, all remaining
+benefits are one additional unrefined group. For every cardinality, the
+smallest masses give the smallest sum, so taking their sorted prefix
+maximizes attainable cardinality under the allowance. Scanning anchors
+therefore covers an optimum. The empty set is separately feasible.
+\end{proof}
+A straightforward implementation costs $O(G^2\log G)$ after $O(n)$ group
+reductions. This uses classical exchange/ordering reasoning. Unequal group
+costs or multiple independent query constraints are different problems;
+LampAttention explicitly identifies a multidimensional knapsack in its setting.
+
+\section{A strong simple control and its objective gap}\label{basis1}
+Fix a number $r<G$ of refined groups. Let $U_*$ minimize $R$ among all
+sets leaving $G-r$ groups unrefined. Let $U_M$ be the set left after refining
+the $r$ groups of largest mass, so $P_{U_M}\le P_{U_*}$.
+\begin{proposition}
+For every nonempty $U$,
+\[
+ 1+(1-2/b)P_U\le R(U)\le1+P_U.
+\]
+Consequently,
+\[
+ 0\le R(U_M)-R(U_*)\le 2/b.
+\]
+If $b>2$, then also
+\[
+ R(U_M)-1\le\frac{b}{b-2}\bigl(R(U_*)-1\bigr).
+\]
+\end{proposition}
+\begin{proof}
+There are at least $b$ unrefined components; their minimum is no greater
+than $P_U/b$. This gives the first two-sided inequality. Since $U_*$ is
+optimal, the difference is nonnegative, and
+\[
+ R(U_M)\le1+P_{U_M}\le1+P_{U_*}
+              =R(U_*)+2m_{U_*}\le R(U_*)+2/b.
+\]
+For $b>2$, the lower bound on $R(U_*)$ gives
+$(1-2/b)P_{U_*}\le R(U_*)-1$; combine it with
+$R(U_M)-1\le P_{U_M}\le P_{U_*}$.
+\end{proof}
+For groups of width at least128, the additive objective gap is at most
+$1/64$, and the multiplicative factor on the excess above one is $64/63$.
+These are frozen-norm bounds at fixed group count, not bounds on the number
+of groups at a fixed threshold or on neural error. A small objective gap
+can still change an entire group decision at a boundary.
+
+\section{A boundary witness and a completed finite gate}
+Three groups of128 unnormalized weights are
+$(383,1,\ldots,1)$, $(4,\ldots,4)$ and $(3,\ldots,3)$, with total1406.
+Normalize each weight by1406. At $\tau=2297/1406$, refining the first group
+leaves objective $2296/1406$, whereas refining the largest-mass second group
+leaves $2298/1406$. The exact selector uses one refinement; a largest-mass
+prefix requires two. This constructed narrow boundary is not prevalence data.
+
+Hosted run48933781511, source
+\texttt{4edba7cc\allowbreak{}39687c8b\allowbreak{}56f76dcd\allowbreak{}75fbc957\allowbreak{}a78639f6}, passed four tests and
+independent literal-matrix replay of988 constructed cases,9952 group masks
+and5929 threshold readouts. All eighteen standard width128 readouts matched
+the mass control; the extra boundary witness distinguished them. Full public
+report: \nolinkurl{2026-12-12-consumer-group-refinement.md}. No native neural
+computation, final-quality check or hardware energy measurement was performed.
+The additional fixed-cardinality gap proof above is analytical; no extra
+numerical validation is claimed for it.
+
+\section{Cost and interpretation}
+Let $C_L$ be the complete low-pass cost, $C_O$ the additional observation and
+selection cost, and $C_H$ the cost of one equal-size high refinement. Returning
+$r$ refinements costs $C_L+C_O+rC_H$ in this illustrative additive model.
+It beats an all-high computation of cost $GC_H$ only if
+\[
+ C_L+C_O<(G-r)C_H.
+\]
+Static mixed or uniform-low controls may be stronger. Full-K source replay,
+RHS programming, buffering, consumer rerun and mode transitions remain paid.
+Native BF16/FP8 operand geometry does not establish support or a throughput
+ratio for low-precision accumulation. The actual interface still returns128
+FP32 values. Mathematical grouping is not a measured physical schedule.
+
+The current practical verdict is to park the expensive exact selector pending
+a specific useful regime. The broader research programme remains open; this
+supporting result does not select or close the dissertation topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed consumer and legal actions} (p.~\pageref{basis0}) and
+\emph{A strong simple control and its objective gap} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-consumer-group-refinement.md}{2026-12-12 consumer group refinement} (run 48933781511).
+\end{itemize}
+
+\begin{thebibliography}{2}
+\bibitem{lamp} S. Budzinskiy et al. LAMP: Look-Ahead Mixed-Precision Inference
+of Large Language Models. arXiv2601.21623v3,2026. Sections3.2--3.3;
+v1 was the frozen comparison used by the executed gate.
+\url{https://arxiv.org/html/2601.21623v3}.
+\bibitem{lampattention} S. Budzinskiy et al. LampAttention: Look-Ahead
+Mixed-Precision FlashAttention for Dedicated Accelerators.
+arXiv2609.39361v1,2026. Sections2.2--3.3.
+\url{https://arxiv.org/html/2609.39361v1}.
+\end{thebibliography}
+\end{document}

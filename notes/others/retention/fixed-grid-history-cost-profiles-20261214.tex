@@ -1,0 +1,285 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Bounded cost profiles without forgetting the initial controller state}
+\author{}
+\date{14 December 2026}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the different question}
+All derivations and examples here are analytical, unexecuted.
+No prior gate
+verifies this construction. Quantized filter deadbands are classical
+\cite{werter}; associative recurrence summaries and their costs are prior
+\cite{scan}; speculative reconstruction/repair is prior\cite{epoc}.
+The earlier controller-potential, monotone-comparison, native-filter-observer
+and comparison-state notes are internal predecessors, not new discoveries.
+
+Here one known observation word is processed for ALL admitted initial scalar
+states. This is not a universal minimum observer for every possible future
+word. The aim is an exact, small description of accumulated cost even when
+the initial numerical state is unknown and does not fully disappear.
+The quantitative specialization below is a candidate contribution component;
+its priority and practical advantage are not established.
+Symbolic-complexity theory for autonomous separated piecewise contractions
+also exists\cite{symbolic}; its itinerary subword count is a different object
+from this nonautonomous initial-state cost profile.
+
+\section{Declared reference controller and acquisition}\label{basis0}
+Let $Q\ge1$ be an integer and $S=\{L,L+1,\ldots,U\}\subseteq\{0,\ldots,Q\}$
+be a nonempty interval of possible initial states. Write $W=U-L$ and
+\[
+ d=\left\lceil\log_2\max(1,W-1)\right\rceil.            \tag{1}
+\]
+The logarithm only defines an integer bit-length bound; no runtime real
+logarithm is required. The initial unknown scalar is $\theta\in S$.
+For policy $p\in\{A,B\}$, let $X^p_0(\theta)=\theta$ and let its initial
+mode $q^p_0\in\{0,1\}$ be fixed and known. This is an explicitly initialized
+controller, not an assertion that every initial pair is already post-guard
+admissible. Matching initialization costs are part of the reference contract.
+
+At time $t\ge1$, the fixed-grid update and hysteresis are
+\[
+ X^p_t=F_{Y^p_t}(X^p_{t-1}),\qquad
+ F_y(x)=\operatorname{RN}_{\mathbb Z}((x+y)/2),                         \tag{2}
+\]
+\[
+ q^p_t=\begin{cases}
+ 0,&X^p_t\le\ell^p_t,\\
+ 1,&X^p_t\ge h^p_t,\\
+ q^p_{t-1},&\ell^p_t<X^p_t<h^p_t,
+ \end{cases}\qquad \ell^p_t<h^p_t.                      \tag{3}
+\]
+Here $\operatorname{RN}_{\mathbb Z}$ is nearest-integer rounding, ties to even. Every
+$Y^p_t$ is an integer in $[0,Q]$. The observations, thresholds and score
+coefficients are disclosed as they arrive, and are independent of
+$\theta$ within the admitted family. The two policy streams may differ.
+They must be actual justified streams, not a cheap trajectory copied into
+an unequal reference execution. A fresh unresolved reference observation
+breaks this one-word premise and needs a new joint analysis.
+
+With known nonnegative integer prices $b^p_t,w^p_t,c^p_t$, define
+\[
+ J^p_T(\theta)=\sum_{t=1}^T\left[b^p_t+w^p_tq^p_t(\theta)
+       +c^p_t\mathbf1\{q^p_t(\theta)\ne q^p_{t-1}(\theta)\}\right],
+ \qquad D_T(\theta)=J^A_T(\theta)-J^B_T(\theta).          \tag{4}
+\]
+These are target-score units, not host simulation work. They can count
+declared instructions; physical energy requires validated prices. Exact
+cost counters need enough bits to retain the growing sums. No old uncertain
+accumulated cost has been reset: (4) starts a new matched segment. An earlier
+cost profile must be carried separately and can add its own breakpoints.
+
+\section{A native diameter bound and nested partitions}
+\begin{lemma}
+For fixed integer $y$, $F_y$ is nondecreasing. Neighboring integer inputs
+have outputs differing by at most one. For integers $a\le b$,
+\[
+ F_y(b)-F_y(a)\le\lfloor(b-a)/2\rfloor+1.                \tag{5}
+\]
+Consequently, after $d$ updates all possible $X^p_d(\theta)$ occupy at most
+three consecutive integer values, for EVERY disclosed observation prefix.
+\end{lemma}
+\begin{proof}
+Nearest-even rounding on half-integers is monotone. Advancing its integer
+input by one advances the unrounded half value by $1/2$, so the rounded
+output advances by zero or one. If $b-a$ is odd, the two unrounded values
+are an integer and a half-integer; their rounded difference is at most
+$\lfloor(b-a)/2\rfloor+1$. If $b-a$ is even, their separation is an integer
+and tie directions can add at most one. This proves (5).
+
+Let $r_t$ be the diameter of the image of $S$ after $t$ updates. It is an
+integer. If $r_0\le1$, the neighbor property preserves that bound. Otherwise
+\[
+ r_t\le2+\left\lfloor\frac{W-2}{2^t}\right\rfloor,        \tag{6}
+\]
+by induction using $\lfloor r/2\rfloor+1=2+\lfloor(r-2)/2\rfloor$.
+If an intermediate diameter falls below two it cannot increase again.
+The choice (1) makes the last floor zero; the case $W\le2$ already has
+three or fewer initial values. Monotonicity and the neighbor property make
+the image contiguous, proving the claim.
+\end{proof}
+
+For each fixed prefix, partition $S$ by equality of $X^p_t(\theta)$.
+These ordered partitions only coarsen: once two values have the same state,
+the SAME next observation maps them to the same next state. Thus every
+future scalar partition boundary is one of the at most two boundaries at
+time $d$. This is a fixed-word statement. Allowing a different observation
+word for each initial state invalidates its reasoning.
+
+Full forgetting does not follow. With common $y=1$, the three integer
+states $0,1,2$ are all fixed under (2). Hysteresis can preserve additional
+mode information after numerical states coalesce. Small image rank, exact
+state coalescence and equal accumulated score are different statements.
+
+\section{An exact horizon-independent profile-size bound}
+Since $X^p_t(\theta)$ is nondecreasing, (3) and a fixed initial mode make
+$q^p_t(\theta)$ nondecreasing as well. Represent its high set by one cut
+$\kappa^p_t$, allowing empty/full sets via sentinel cuts $U+1,L$.
+Let $\alpha_t$ be the first initial state whose updated scalar exceeds
+$\ell^p_t$, and $\beta_t$ the first whose scalar reaches $h^p_t$. Direct use
+of (3) gives
+\[
+                \kappa^p_t=\min\{\beta_t,\max\{\alpha_t,\kappa^p_{t-1}\}\}.
+                                                                    \tag{7}
+\]
+Both $\alpha_t,\beta_t$ are scalar-partition boundaries or sentinel cuts. Thus a
+new mode cut is either its old cut or a current scalar boundary.
+
+\begin{proposition}[Bounded exact cost profiles; analytical]
+For every horizon $T$, $J^p_T$ is constant on at most $d+3$ nonempty
+consecutive intervals of $S$. The two-policy difference $D_T$ needs at most
+$2d+5$ such intervals. Prices and thresholds may vary with time; no
+forgetting or stochastic rounding is required.
+\end{proposition}
+\begin{proof}
+If $T\le d$, the first $T$ mode cuts give at most $T+1$ intervals. If
+$T>d$, there are at most $d$ early mode cuts. By (7), every later interior
+mode cut belongs to that early set or to the at most two boundaries of the
+scalar partition at $d$. A switch indicator has boundaries only at the two
+successive mode cuts. Therefore every term in (4), and its entire sum, is
+constant on the partition made by at most $d+2$ interior cuts. Union of the
+two policies' boundary sets proves the comparative bound. For a common
+filter and identical mode logic, only one boundary set is required even if
+the policies' prices differ.
+\end{proof}
+
+The bound describes an exact function of the admitted initial state, not a
+minimum observer for arbitrary continuations. A single fixed winner query
+can require less information. An exact native source could also make the
+initial uncertainty disappear more cheaply; it is a mandatory comparator.
+
+\section{A causal compiler and constant tail work}\label{basis1}
+During the first $d$ observations, retain their disclosed values and compute
+each mode cut by binary search over initial states. A query at time $t$
+replays that prefix in actual integer arithmetic, with cost $O(t)$.
+All early cuts cost $O(d^2\log|S|)$ scalar updates. If a query is required
+earlier, its current cost profile is already available; no future data enters.
+
+At time $d$, find the at most two scalar image boundaries by binary search.
+Refine by the early mode cuts. There are at most $d+3$ cells. One prefix
+replay at a representative of each cell gives its exact prefix cost and
+terminal pair $(X^p_d,q^p_d)$. At most FOUR distinct terminal pairs occur:
+the scalar has at most three ordered levels and the monotone mode contributes
+at most one additional cut. This improves the trivial six-pair bound.
+
+Process every later disclosed observation once for each of those at most
+four initial terminal pairs. Retain one running tail cost per pair. Its
+current state may coincide with another pair's state, but no merge is
+required, so distinct already accumulated costs are preserved. Each initial
+cell's score equals its stored prefix cost plus the tail cost of its pair.
+The preparation plus full stream costs
+\[
+                     O(T+d^2\log|S|)                    \tag{8}
+\]
+scalar controller updates; persistent profile storage is $O(d)$ cells plus
+four tail states and costs, beyond source acquisition and counter widths.
+This is not a bit-complexity or runtime bound for a complete simulator.
+
+For two policies, intersect their static cells once. For each of at most
+$4\cdot4=16$ initial terminal-pair combinations, retain the smallest and
+largest initial score difference among its nonempty cells. Add the current
+tail-cost difference for that pair. Minimum and maximum over these records
+are the EXACT extrema of $D_T$ over $S$ at every later time. Every cell
+contains an actual initial state, so these extrema are attained, rather than
+independent marginal combinations. Attainability is for the declared initial
+class $S$; if $S$ is only an outer enclosure of a neural source, the extrema
+remain sound but need not be attained by that source. At most eight controller-state updates
+and sixteen pair-range evaluations are needed per new step after startup.
+
+Four terminal pairs are attainable in this model. Start with $S=\{0,\ldots,7\}$,
+known mode zero, constant $Y=1$, lower threshold zero and upper threshold3.
+After three updates the initial groups $\{0\}$, $\{1\}$, $\{2,3,4\}$ and
+$\{5,6,7\}$ occupy respectively $(0,0),(1,0),(2,0),(2,1)$.
+All are retained indefinitely. This is a fresh initialization before the
+first guard, not a claim that the initial pairs were post-guard admissible.
+
+\section{Why this is not a general floating-point or feedback result}
+Fixed-grid rounding is essential. For binary32 initial words
+\[
+ \theta_j=1/2+j2^{-24},\quad 0\le j<2^{23},
+ \qquad Y_t=0,\quad 1\le t\le64,
+\]
+native halving is exact and preserves ALL $2^{23}$ distinguishable numerical
+states: the grid spacing shrinks with the binade. Let
+$\tau_t=1/2+t2^{-24}$, set $h_t=2^{-t}\tau_t$, and choose $\ell_t$ as the
+immediately preceding binary32 word. There is no native word in the deadband,
+so $q_t(\theta_j)=\mathbf1\{j\ge t\}$. All nonzero states and thresholds
+are normal. Give policy A price increment2 at even steps, policy B increment2
+at odd steps, with one extra fixed unit in A. Then
+\[
+ D_{64}(\theta_j)=1-2\bigl(\min(j,64)\bmod2\bigr).        \tag{9}
+\]
+Its strict-winner profile has65 connected cells, unlike the at-most35 cells
+of a common 32-bit uniform-grid controller. This refutes transfer of the
+fixed-grid interval bound to binary32, not every possible compact encoding:
+the parity formula (9) is itself a cheap descriptor. Earlier native residue
+and alternation notes already explain this important limitation.
+
+The price increment2 can name actual issued matrix work: an M2/N128/K256
+job needs two FP8 issues or four BF16 issues, with no M128 constraint.
+One M1/N128/K128 BF16 job supplies the extra unit. Common fixed work may be
+added to both policies. This is a declared counter-program, not a useful
+optimization, observed model frequency, cycle or energy claim.
+
+Feedback is a separate boundary even on the integer lattice. If the actual
+observation is $Y_t=X_{t-1}$, (2) is the identity and no rank reduction occurs.
+One cannot import the cheap execution's known observation word after the
+reference data or mode has changed it. Multiple new unresolved observations,
+unknown initial modes, or an earlier uncertain score relation require their
+own joint state; this theorem does not reset them.
+
+\section{Scientific and practical decision}
+This construction supplies a concrete quantitative candidate: exact weighted
+comparison profiles can stay small WITHOUT full state forgetting or equal
+mode traces, under an explicitly acquired fixed-grid input word. It avoids
+a larger copy of the old stochastic rounding or scalar threshold tests.
+Whether this restricted specialization is new or useful is still open.
+
+Compare it with direct exact initial-state acquisition, ordinary relational
+filters, finite-state enumeration, lazy reconstruction, source-specific
+algebra and the old monotone-cut compiler. If acquiring $\theta$ costs $G$,
+the direct route costs $G+O(T)$; the new route also pays input enclosures,
+up to eight tail histories, startup, metadata and source retention. There is
+no guaranteed speedup and no query lower bound. EPOC-style reconstruction
+and scan are strong baselines, not inventions of this note.
+
+A future gate must verify the complete profile and operation counts against
+independent initial-state enumeration, long-tail stability, switching prices,
+the four-pair attaining case, nonuniform-float and feedback negatives. It must
+retain both successful and abstaining comparisons, with host versus target
+ledgers separate. Neural accuracy or applicability to a particular ISA remains
+outside that finite gate. The full PhD programme remains broader than this
+controller example.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared reference controller and acquisition} (p.~\pageref{basis0}) and
+\emph{A causal compiler and constant tail work} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{werter} M. J. Werter. Suppression of parasitic oscillations due to
+overflow and quantization in recursive digital filters. TU Eindhoven,1989.
+\href{https://doi.org/10.6100/IR297034}{DOI}. Focused Section3.2, not a full
+thesis or a fresh implementation; its rounding conventions are not assumed
+to supply nearest-even endpoint behavior automatically.
+\bibitem{scan} G. E. Blelloch. Prefix Sums and Their Applications.1993.
+Existing focused review: Sections1.1--1.2,1.4.1; representation and operator
+costs remain part of the scan premise.
+\bibitem{epoc} S. Moustafa. EPOC: Exact Parallel Online Clustering.
+arXiv:2612.09859v1,2026. Focused refresh of Sections4.2--4.7 and A.5/A.11;
+full proof dependencies, code and experiments not audited or reproduced.
+Commuting fixed-label updates and replay-exact versus reconstructed arithmetic
+are explicitly separated in that work.
+\bibitem{symbolic} E. Catsigeras, P. Guiraud, A. Meyroneinc. Complexity of
+injective piecewise contracting interval maps. arXiv:1702.03599v1.
+Focused abstract, Introduction, Definition1.1 and Theorem1.2 statement;
+later proofs/constructions not audited. The displayed document date2018
+differs from the identifier's2017 submission; no journal-version claim.
+\end{thebibliography}
+\end{document}

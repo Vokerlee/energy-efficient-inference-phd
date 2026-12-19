@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Dropped-code bits, change support and observer price}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\section{Status and the distinct claims}
+The general rounding and counting arguments below are analytical, not newly executed
+theorems or novel information theory. A separate hosted test verified the
+partial-Gram observer on24local forward cases; its results do not prove these
+general statements. The standard normal-range rounding model is established
+\cite{higham}. Cheaply predicting observation work is distinct from cheaply
+certifying numerical quality. This note groups that distinction with concrete
+price tests for the existing reference implementation.
+
+\section{The support of a fixed shift query is a code property}\label{basis0}
+Let $q\in\{-127,\ldots,127\}$ be a fine integer code, let
+$b\in\{2,\ldots,7\}$ be a coarse bit width and $R=2^{8-b}$.
+Define the coarse code
+\[
+ r=\operatorname{clip}_{[-2^{b-1},\,2^{b-1}-1]}
+           (\operatorname{RN}_{\rm even}(q/R)).
+\]
+Let $t>0$ be a normal finite binary32 scale. The decoded fine and coarse
+values are $y_f=\operatorname{RN}_{32}(qt)$ and
+$y_c=\operatorname{RN}_{32}(Rrt)$. Admit only cases in which all needed
+products round finitely without overflow. Nonzero products have magnitude
+at least the normal $t$, so the normal relative rounding model applies.
+
+For distinct integers $m,n$ of magnitude at most128, the standard unit
+roundoff $\epsilon=2^{-24}$ gives
+\[
+ |\operatorname{RN}_{32}(mt)-\operatorname{RN}_{32}(nt)|
+ \ge t\{1-\epsilon(|m|+|n|)\}>0.
+\]
+Zero has zero error. Thus the relevant integer-to-decoded-value map is
+injective. Since $|q|\le127$ and $|Rr|\le128$, the decoded values agree
+exactly when $q=Rr$. A fine code divisible by R has quotient strictly within
+the coarse endpoint range and is preserved by rounding and clipping.
+Consequently
+\[
+                    y_f=y_c\quad\Longleftrightarrow\quad q\equiv0\pmod R.
+\]
+This is the standard dropped-bit/parity mechanism, not a new codec or ISA.
+Different scales, arbitrary nonuniform codebooks, underflow/FTZ or other
+arithmetic require another argument. It does not assert raw-source accuracy.
+
+For $K$ coordinates let $H=\{i:y_{f,i}\ne y_{c,i}\}$ and $s=|H|$.
+The low-bit test can collect $s$ while codes are already produced. For random
+codes with a declared law,
+\[
+ \mathbb E[s]=\sum_{i=1}^{K}
+         \{1-\Pr(q_i\equiv0\pmod R)\}.
+\]
+This expectation uses no independence assumption. Uniform residues are an
+extra source assumption, not a property of neural activations. If each fine
+code is instead marginally uniform over all255signed values, exactly
+$2^b-1$ codes are preserved, and
+\[
+ \mathbb E[s]=K\frac{256-2^b}{255}.
+\]
+The fractions are $16/17$ for b4 and $64/85$ for b6. No such distribution
+was established for the captured data. These are illustrative exact counts,
+not an activation-model fit or confidence statement.
+
+\section{Activity predicts a cost term, not the loss contrast}
+For a fixed receiver $V\in\mathbb R^{N\times K}$ and actual source x,
+let $a=q_f-x$, $c=q_c-x$, $d=c-a$, $u=c+a$ and $G=V^TV$.
+Decoded-real loss contrast is $d^TGu$. The support of d is H, but unchanged
+coordinates can still have $u_j\ne0$ and affect the crossing terms.
+The count s therefore describes a work parameter of a row-query observer;
+it is not a sufficient statistic for the loss or a network-quality budget.
+Prepared weight coefficients, retained source values and code placement
+remain relevant. No additional matrix computation is hidden in the bit test.
+
+\section{Literal product and descriptor frontiers}\label{basis1}
+Let $\lambda$ be the number of selected coefficients per Gram row. A fresh
+selected-row evaluation uses $s\lambda$ coefficient products, before outer
+products, tails, encoding or setup. Directly evaluating $Vu$ and sparse $Vd$
+uses $N(K+s)$ products in the declared dense reference. A necessary condition
+for fewer products in this comparison is
+\[
+                         s\lambda<N(K+s).
+\]
+It is not sufficient for speed or energy. A stronger exact structural
+reference may use less work still. At K384/N96 and full $\lambda=384$,
+the inequality requires $s<128$.
+
+The literal tested cascade reevaluates prefixes at the specified levels.
+Through level128 their lengths sum to255, so coefficient work is255s,
+not128s. For K384/N96 it exceeds the direct comparison whenever
+$159s>36864$, in particular for integer $s\ge232$.
+These are operation-count identities for this implementation, not lower
+bounds on every observer. Prefix reuse could reduce repeated products, at
+the price of accumulator state and source/version lifetime. Finite outward
+evaluation and any reassociation need their own proof; the exact rational
+test does not implement that optimized arithmetic automatically.
+
+For the declared two-byte indices, four-byte coefficients and one four-byte
+radius per row, a level descriptor uses
+\[
+ P_{\lambda}=K(6\lambda+4)\text{ bytes}.
+\]
+The decoded FP32 receiver uses $P_V=4NK$ bytes. Thus $P_{\lambda}<P_V$
+requires $6\lambda+4<4N$. At N96, level64 already has148992bytes for K384,
+compared with147456bytes for V. Compact weight codes, symmetry, implicit
+indices, caches and actual bank transactions can change this comparison.
+This formula is not a universal storage lower bound or physical energy law.
+
+\section{What the completed forward test contributes}
+Run49524337997 verified24cases/240levelrecords with an independent direct-output
+auditor. Captured supports were344--365for b4 and281--301for b6. The code
+differences are therefore dense in this sample. Level8 gave no additional
+nonnegative-budget interval; level128 gave one in20records. These are twelve
+local source rows fromONEimage, not independent population measurements.
+
+One b6case already gains an interval at level64 with18240fresh coefficient
+products versus64224direct products. Its literal cascade uses36195coefficient
+products, but434340source-word gather bytes and a148992byte descriptor.
+This is a constrained positive decision result with a material data-service
+obligation. It does not establish a beneficial native implementation.
+
+The general methodological consequence is to distinguish three questions:
+is additional numerical information useful; can it be acquired before the
+decision; and does its complete acquisition price beat a strong alternative?
+Existing decision, compiler and resource theories already express these
+questions. A new contribution requires a constructive, verified advantage
+or a substantive limitation, not the terminology or these elementary prices.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The support of a fixed shift query is a code property} (p.~\pageref{basis0}) and
+\emph{Literal product and descriptor frontiers} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-partial-gram-forward-contrast.md}{2026-12-15 partial gram forward contrast} (run 49524337997).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+2nd edition. SIAM,2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Existing canonical source; standard normal-range rounding premise only,
+not a new full-text or implementation audit in this turn.
+\end{thebibliography}
+\end{document}

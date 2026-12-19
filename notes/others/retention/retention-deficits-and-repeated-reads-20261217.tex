@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Joint lower bounds on retained values and repeated reads}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Resource model.}\label{basis0}
+A fixed consumer schedule uses value \(x\) at integer times
+\(u_{x,1}<\cdots<u_{x,m_x}\). Each value has one backing location.
+A read can use a slot in its bank's calendar and must start in
+\([r_x,e_x)\), where \(r_x\) is the producer release and \(e_x\)
+is the overwrite time. A read starting at \(s\) delivers at \(s+1\).
+A value is either forwarded to a use at delivery or retained for
+later uses. Let \(L(t)\) count values kept after the uses at
+boundary \(t\) and before the arrival of reads initiated at \(t\).
+The peak limit is \(C\) values. Each bank slot can start one read.
+There are no other backing copies in this model.
+
+\paragraph{Pointwise optimum for one read per value.}
+The one-read job for \(x\) has an eligible slot in
+\([r_x,\min(e_x,u_{x,1}))\), with the slot also in the bank
+calendar. In nonincreasing order of release, choose the latest
+available eligible slot for each job. To exchange this slot with
+the one used by a feasible schedule, consider the displaced
+job, if any. Its release is no later, and the vacated slot is
+earlier than the slot it loses. The exchange is feasible and
+weakly decreases the number of deliveries up to every time.
+Each value's last use is fixed. With ideal final-use bypass,
+occupancy is the number of arrivals by the boundary minus
+the number of last uses by the boundary. The constructed
+occupancy \(L_1(t)\) is therefore minimal at every cut among
+all one-read plans.
+
+\paragraph{A lower bound at one time cut.}
+For each value with a use strictly after \(t\), let \(v_x(t)\)
+be its next such use. If the value is absent after time \(t\),
+its bank must supply a read in
+\([\max(t,r_x),\min(e_x,v_x(t)))\).
+The maximum-cardinality matching of those requests to slots
+gives the largest number that could avoid retention at that cut.
+For interval eligibility, processing requests by increasing
+deadlines and taking the earliest feasible available slot
+obtains the maximum matching. Subtract the matching cardinality
+from the number of values with a future use. The result is a
+lower bound on \(L(t)\). Different cuts can require different
+matchings.
+
+\begin{proposition}
+Joint deficits \(\max(0,L_1(t)-C)\) over all cuts give a lower
+bound on the number of additional reads. Solve a unit-cost
+interval multicover whose candidate intervals have one interval
+for each consecutive pair of uses of a value. The interval for
+\(u<v\) starts at cut \(u\) and ends at the greatest available
+bank slot \(s<\min(e_x,v)\) with \(s\ge\max(u,r_x)\). Omit
+an interval when no such slot exists. Its selection supplies
+one unit of coverage at each integer cut from \(u\) through
+\(s\).
+\end{proposition}
+
+\begin{proof}
+Take any feasible schedule with repeated reads. Remove reads
+that deliver no used copy. Collapse every value's reads to
+its first read, keeping this copy through the last use. The
+first read was legal and the collapse uses a subset of the
+original bank slots. The collapsed schedule retains at least
+\(L_1(t)\) values at each cut. Hence at least
+\(\max(0,L_1(t)-C)\) collapsed copies must correspond to
+gaps in retention of the original repeated-read plan. For
+each such gap, a previous use has occurred and a later
+use requires a new read. The missing-copy interval at cut
+resolution is contained in the candidate interval for those
+consecutive uses. No useful additional read accounts for
+two separate gaps. The original plan supplies a feasible
+multicover with at most its number of extra reads.
+\end{proof}
+
+\paragraph{Greedy solution of the relaxation.}\label{basis1}
+Process cuts in time order. If a positive residual demand
+remains, choose the eligible unselected interval with the
+latest endpoint until the demand is met. Any viable solution
+extending the existing choices must use at least one new
+interval covering this cut. Replacing such an interval by
+the greedy choice preserves coverage at the current cut and
+at all later cuts formerly covered by the replaced interval.
+Prior cuts are covered by earlier irrevocable choices.
+This proves the optimum of the relaxed cover.
+An infeasible cover rules out the requested capacity, given
+the fixed use schedule. A feasible cover still requires the
+actual chosen reloads to compete for their bank slots.
+When all independently latest reads have no slot conflicts,
+choosing the relaxed intervals and evicting immediately
+after their first endpoint constructs a plan attaining the
+relaxation. This sufficient condition concerns the combined
+first reads and selected gap reads.
+
+\paragraph{Finite witness.}
+Take bank 0 slots 0 through 7 and bank 1 slots 1 through 7.
+On bank 0 let one word be readable in \([2,8)\) and used at
+3, 6 and 8, and a second readable in \([0,5)\) and used at 7.
+On bank 1 let one word be readable in \([3,7)\) and used at
+5 and 8, and a second readable in \([2,4)\) and used at 6 and 7.
+The pointwise latest one-read plan retains four words at each
+of cuts 5 and 6. With capacity two both cuts require two
+omissions. The only candidate interval covering both cuts
+is \([5,6]\). The other two intervals \([3,5]\) and \([6,7]\)
+help one of the two cuts each. Thus the four base reads and
+three extra reads are necessary. A legal schedule reads the
+first bank-0 word at 2, 5 and 7, and its second word at 4.
+It reads the first bank-1 word at 4 and 6, and the second
+word at 3. Direct inspection gives peak capacity two.
+The peak deficit at a single cut only forces two extra reads.
+
+\paragraph{Interpretation.}
+The number of necessary refetches measures a bandwidth or
+dynamic-energy cost of reducing retained state. The same
+apparatus applies to convolution windows, shared intermediate
+values, and a prepared operand retained as an exact fallback,
+when release, expiry, consumer uses and the permitted backing
+reads are explicitly described. Changing the lowering changes
+the use intervals even when both paths draw on the same
+source tensor. The validation uses independent per-tick state
+enumeration and finite paired feeds. It does not substitute
+feeder completion for full convolution latency.
+
+\paragraph{Weighted extension.}
+Suppose each backing copy \(x\) occupies \(b_x\) bytes, and
+its next legal reacquisition for a gap \(j\) costs at least
+\(c_j\) in a declared traffic or energy model. Let \(I_j\)
+be the allowed gap cuts and \(d_t\) a certified lower
+bound on the byte deficit at time \(t\) of any collapsed
+one-read execution. Such a bound can be derived independently
+of the planned reacquisitions if a collapsed copy is always
+available through its last use. For every choice of weights
+\(\lambda_t\ge0\) satisfying
+\[
+b_{x(j)}\sum_{t\in I_j}\lambda_t\le c_j\quad\text{for all }j,
+\]
+the extra cost is at least \(\sum_t\lambda_t d_t\).
+Indeed, any selected reacquisition contributes at most its
+cost to the summed weighted coverage obligations. This
+provides a certificate even when a unit-cost greedy selector
+is unavailable. The antecedent on \(d_t\) is essential.
+The latest-slot count proof for equal-sized values need not
+minimize cumulative bytes under arbitrary sizes. Cross-format
+transport also requires an explicit representation that
+survives the collapse and an accounting choice for conversion
+and decode service.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Resource model} (p.~\pageref{basis0}) and
+\emph{Greedy solution of the relaxation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

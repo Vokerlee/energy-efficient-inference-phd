@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+
+\title{Causal retention with a local credit and a backed fallback}
+\author{}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Resource assumption and safety invariant}\label{basis0}
+
+Let $K$ be the receiver's local result capacity. Reserve
+$S$ for the largest concurrent producer scratch, $M$
+for the row metadata and $W$ for a fixed streaming workspace.
+The capacity available for persistent data is
+$C=K-S-M-W$. Let a row contain $P$ retained panels at most,
+and let any committed panel fit in $E$ bytes. A pending
+lookahead record can require up to $J$ bytes, either as
+one raw panel or as a catalog of encoded candidates.
+Allow at most one pending record per row. For $R$ live
+rows, a separate backing reservation
+\[
+ B\geq R(PE+J)
+\]
+is sufficient under a nonfragmenting byte model. The same
+bound applies if some rows finish before others.
+
+On publication of a record of size $c$, store it locally
+if $c$ fits the unoccupied persistent credit. Otherwise
+write it to the backing reservation and keep its location
+in metadata. The publication rule needs the record size
+at its production event, without knowing later tensor
+values. Reads and writes to backing have to complete
+on the shared link. Shrinking a pending encoded catalog
+can commit the selected member in place. A pending raw
+record can be read into $W$, release its old allocation
+after consumption, and then publish the selected code.
+The normalizer can consume the retained records as a
+stream rather than rematerialize all of them locally.
+
+If $C\geq0$, $W$ covers a single record's transition,
+and both memories are usable under their declared
+scheduling rules, this procedure always has a placement
+for an arriving record. It does not need to hold a full
+row in $W$. Normalization consumes the row only after
+the recorded channel dependency is satisfied. The numerical
+guarantee remains the prefix certificate of the encoding
+policy. Storage location alone does not change arithmetic
+in this model.
+
+\section{A causal exact-retention reservation}\label{basis1}
+
+For immediate encoding, suppose the stripe geometry is
+known, so the number $F$ of retained slots still to arrive
+is known. Count the current slot in $F$. Let $L$ be the
+locally occupied persistent bytes. If
+\[
+ L+FE\leq C
+\]
+the controller can place this slot exactly and stop testing
+narrow formats for the remainder of the stripe. Publishing
+a local exact record increases $L$ by at most $E$ and
+decreases $F$ by one. The inequality is preserved; any row
+release only increases the credit. If the inequality fails,
+a conservative policy can try to compress the current
+panel, use its certified exact fallback if necessary, and
+apply the same placement rule. Earlier backed records do
+not invalidate a reservation for future local records.
+This is a sufficient capacity condition. It does not require
+estimates of compressibility for future activations.
+
+This reservation has a separate service question. Exact
+retention skips the numerical observation and encoding work
+on those slots, while it may use more local bytes and can
+change the service timing of context prefetch. Backing can
+allow a placement that exceeds the resident credit in the
+unmodified schedule, at the price of explicit transfers.
+
+For the immediate policies, a controller that uses the
+same compression choices before the reservation succeeds
+has exactly the same backing traffic as always testing for
+compression. To show this, compare histories at the first
+exact-reservation decision. All earlier publications and
+backed records coincide. Thereafter the exact completion
+fits by the reservation invariant. A corresponding
+compressed completion also fits locally, since every
+candidate record is at most $E$ bytes and shares the same
+release events. Neither completion makes new backed
+publications, and both read the same earlier backed records.
+The switched policy skips only receiver work on the exact
+suffix. Its local occupancy can be higher. In a model with
+independent producer epochs and serial charged receiver
+actions, the intervention removes that receiver work without
+any additional link bytes. More general scheduling needs
+to account for whether each removed operation changes
+other available overlap.
+
+\section{A lower bound on useful backed traffic}
+
+Suppose all finalized records live at a cut $e$ will
+eventually be consumed, and let their total size be $F_e$.
+Under local persistent capacity $C$, at least
+$\max(0,F_e-C)$ bytes of those records reside outside the
+local store at that cut. If they originated locally and
+the consumer reads them from backing, each such byte needs
+one write and one read. Hence total useful backing traffic
+is bounded below by
+\[
+ 2\max_e(F_e-C)_+ .
+\]
+This bound deliberately excludes discarded menu members,
+traffic rounding, and transfers required by raw conversion.
+It can be applied to a fixed finalized representation
+policy. Different choices of representation change the
+profile $F_e$.
+
+The distinction between capacity and service is material.
+Availability of backing provides a feasible ownership
+fallback, while its service cost can remove any elapsed-time
+advantage. Read and write directions, arbitration with
+weights and scratch reservation all need explicit prices.
+The model's proof is independent of observed future
+activations; a preferred policy among the safe ones may
+still depend on which numerical observations are affordable.
+
+For a fixed producer epoch the implemented service comparison
+uses two schedules of the corresponding work. A lower bound
+allows same-wave packed transfers and overlaps link, matrix
+and vector service. It also checks total shared-resource work
+over the weight context. A conservative witness completes
+producer work and executes the receiver's backing reads,
+arithmetic and writes in dependency order, charging one
+rounded transaction size for each transferred record. The
+witness can stream each record through the reserved one-row
+workspace. The service interval therefore includes, without
+assuming, overlap and aggregation of different rows' requests.
+
+In the serial receiver witness, with a fixed placement policy
+and fixed producer prefetch, let $t$ price a receiver action.
+Its service time has the form $T_p(0)+tW_p$, where $W_p$
+is the counted number of receiver actions. Exact retention
+often lowers $W_p$ while raising the backing traffic in
+$T_p(0)$. For two such witnesses with $W_1>W_2$,
+the second finishes sooner when
+$t>(T_2(0)-T_1(0))/(W_1-W_2)$.
+This comparison is between two concrete service witnesses.
+A proof against every schedule of the first policy
+requires the second witness to beat the first policy's
+service lower bound.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Resource assumption and safety invariant} (p.~\pageref{basis0}) and
+\emph{A causal exact-retention reservation} (p.~\pageref{basis1}).
+
+\end{document}

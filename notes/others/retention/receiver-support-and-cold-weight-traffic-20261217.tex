@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\title{Receiver support, physical footprint and cold weight traffic}
+\date{}
+\author{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{A spatial lowering of a three-dimensional convolution}\label{basis0}
+Consider a convolution with three spatial taps along each of its two
+spatial axes, three temporal taps and \(C\) input channels. Take one
+physical output panel of width \(N\) and a spatial F(2,3) Winograd
+tile, at one time coordinate. Let \(S\) be the individually required
+spatial sites. For a fixed spatial transform pair, the Winograd
+contraction sums over all temporal-tap/channel pairs. Thus with
+packed contraction width \(K\), one direct output site requests
+\(k_D=\lceil 27C/K\rceil\) matrix commands, while one Winograd plane
+requests \(k_W=\lceil 3C/K\rceil\). This differs from multiplying
+the issue count of a single temporal slice by three. Partial groups
+can cross a temporal-slice boundary in the packed view.
+Let \(U(S)\) be the union of the Winograd inverse-transform
+support of the sites. The array command counts are
+\[
+  I_D(S)=|S| k_D,\qquad I_W(S)=|U(S)| k_W.
+\]
+Assume all direct spatial sites share the same K-fragment weights
+and the transformed coefficient planes use distinct addresses.
+The distinct RHS block counts are
+\[
+  M_D(S)=k_D\;\; (S\ne\varnothing),\qquad
+  M_W(S)=|U(S)| k_W .
+\]
+This distinction matters even with an arbitrarily efficient
+FIFO: the instance uses fewer array commands under Winograd
+whenever \(|S|>|U(S)|k_W/k_D\), while it can simultaneously
+need more cold weight movement because \(|U(S)|k_W>k_D\).
+In particular, for a full \(2\times2\) output tile with
+\(C=256\) and \(K=256\), the issue counts are \(108\) and \(48\),
+whereas the distinct RHS block counts are \(27\) and \(48\).
+The result assumes no physical aliases between coefficient planes
+of a single view. A resident cache removes some cold transfers.
+Price reloads separately when neither view fits.
+
+For the direct schedule, if site issue orders preserve their
+individual K ordering, an interleaved-by-K schedule can use
+one separately retained RHS block across all active sites before
+evicting it. Site-by-site raster issue can instead demand
+multiple passes over the same bank. This exposes a temporal
+reuse effect at fixed mathematics and fixed storage layout.
+The cold-stream replay allows packet preparation to overlap
+an in-order refill, reserves staging for the entire selected
+tile and charges the declared backing port. Its choice of
+which order to issue is over the compared fixed schedules.
+
+\section{Selective ReLU computation and necessary conditions}
+Let \(z_{sj}\) be the exact preactivation at site \(s\) and panel
+lane \(j\) after all additive terms needed by the receiver.
+With a sound upper bound \(U_{sj}\ge z_{sj}\), a site is removable
+for a ReLU-only receiver when \(U_{sj}\le0\) for every required
+lane. The corresponding downstream vector is known to be zero.
+Under this particular sign-based rule, exact reference signs
+therefore give an upper bound on the removable site count.
+This bound applies even before choosing a hardware observer.
+Native lane masking can reduce some traffic for partially
+inactive sites, but a live output elsewhere in the fixed
+\(N\)-lane panel still needs at least the site or plane's array
+command. The proof does not cover approximate skipping under
+a nonzero error budget or nonlinear branches with a live sibling
+observing the preactivation.
+
+For grouped lanes, the sign criterion applies separately to
+each lane group. If groups are independently gated but share
+one command, group inactivity alone establishes a bound on
+gatable lane work and not on whole array commands. Measuring
+zero-counts on an exact reference is an oracle study rather than
+a runtime certificate. Introducing a margin \(\delta \ge 0\)
+gives the stronger necessary condition \(z_{sj}\le -\delta\)
+for a certificate of the form \(z_{sj}+\delta\le0\).
+
+\section{Coverage from a per-sample oracle}\label{basis1}
+For a fixed operator, receiver, support, and relative tolerance,
+partition samples into the four sets that admit both routes,
+only direct, only Winograd, or neither under the same numerical
+contract. Write \(a\) for the direct-only cardinality and \(b\)
+for the Winograd-only cardinality. A policy choosing one route
+throughout this cohort admits the both-route cases plus
+\(\max(a,b)\) cases. A per-sample oracle admits the both-route cases
+plus \(a+b\). Its exact coverage gain on this cohort is
+\(\min(a,b)\). This identity separates sample adaptation from a
+fixed per-layer choice without needing to assume a fallback is
+free. The oracle can use reference outputs; a causal policy needs
+input statistics or online error bounds, their service cost, and
+its own evidence of how closely it approaches the oracle.
+
+\section{Allowing a nonzero receiving error}
+At an elementwise receiver, let \(v_i\) be the reference vector at
+site \(i\), and \(\widehat v_i^{(m)}\) be the vector produced by route
+\(m\). If sites outside a retained set \(S\) are forced to zero,
+write
+\[
+  e_i^{(m)}=\|\widehat v_i^{(m)}-v_i\|_2^2,\qquad
+  r_i=\|v_i\|_2^2 .
+\]
+Then the total squared receiving error is exactly
+\[
+  E(m,S)= \sum_{i\in S}e_i^{(m)}+\sum_{i\notin S}r_i .
+\]
+If all sites are initially evaluated at route \(m\), removing
+site \(i\) changes the error by \(r_i-e_i^{(m)}\). The raw
+reference magnitude alone is therefore insufficient to price
+removal relative to a finite baseline. The property is a
+linear budget rule on disjoint site outputs; a zero-reference
+site is a special case. For pairwise differences the receiving
+errors at the two endpoints interact. Each edge instead needs
+one error cost for every kept/removed endpoint combination,
+and its contribution can be attached to a graph edge
+rather than charged twice as independent decisions.
+Evaluation with exact reference is an oracle. A predictive
+runtime contract needs upper bounds on the respective costs,
+plus the energy or time of obtaining them before preparation or
+matrix issue. Learned lane-level or spatial sparsity is then
+measured at the granularity that can actually remove work.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A spatial lowering of a three-dimensional convolution} (p.~\pageref{basis0}) and
+\emph{Coverage from a per-sample oracle} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-receiver-bank-service/README.md}{2026-12-17 receiver bank service}.
+\end{itemize}
+
+\end{document}

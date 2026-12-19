@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Packet Gram invariance at a common convolution source}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed observations}\label{basis0}
+Let $X\in\mathbb R^{m\times n}$ contain the raw streams of one source
+packet, with $m$ streams and $n$ physical lane positions. For the
+four-frame temporal convolution example $m=4$. Let $T$ apply the
+forward transform across streams to give $TX$. Let $O$ be a right
+orthogonal lane map. Then
+\[
+ (XO)(XO)^T=XX^T,
+ \qquad (TXO)(TXO)^T=TXX^T T^T.
+\]
+The cross terms between raw and transformed streams are also
+preserved. In particular, exact energies of all raw and transformed
+streams stay fixed. Fixing the all-ones vector by $O$ preserves sums.
+Fixing a lane position vector by $O$ preserves the first positional
+moments. The code cells and native represented lattice are additional
+constraints on $XO$.
+
+Let $Q_x$ and $Q_t$ be the decoded carriers under the fixed codes and
+scale headers in each view. If $Q_x O=Q_x$ and $Q_t O=Q_t$, the two
+residual matrices change by right multiplication by $O$, and their
+Grams are invariant. Permuting lanes with identical coded tuples in
+both views is one finite construction that satisfies these carrier
+constraints. This preserves the complete residual multiset in each
+stream. A positional reflection can preserve the raw Gram and the
+position moment while changing residual covariance when a decoded
+carrier is not fixed.
+
+\section{Preserving energies using transform sparsity}
+The energy measurements need only diagonal entries of the raw and
+transformed Gram matrices. They can admit further motions. If a
+single source stream $x_f$ is changed by $d$ with its own energy
+fixed, the energy change in transformed row $j$ is
+\[
+ 2 T_{jf}\sum_{g\ne f} T_{jg}\langle x_g,d\rangle .
+\]
+Draw an edge between source streams $f,g$ if they occur together
+with nonzero coefficient in a measured transform row. Applying a
+lane orthogonal map to the active stream alone preserves both
+sets of energies whenever that map fixes every neighboring stream.
+It may change covariances corresponding to other pairs. Applying
+a reflection whose normal is orthogonal to the neighboring streams
+gives such a map. To preserve positional moments, also make the
+normal orthogonal to the all-ones and position vectors.
+
+For temporal Winograd the interaction edges are $(0,2)$, $(1,2)$
+and $(1,3)$. A swap in source frame 0 therefore needs only equality
+of frame 2 at the swapped positions for the affected transformed
+row to undergo the same swap. Together with equality of the raw
+and affected transformed codes at those lanes, this construction
+preserves each relevant residual multiset. The analogous leaf
+for frame 3 is frame 1. More generally, pair sums in the neighboring
+frames must agree across the positive and negative supports of a
+four-position reflection. This gives a sparse filter for generating
+finite witnesses without requiring the full source Gram to stay
+unchanged.
+
+\section{Effect on a linear receiver}\label{basis1}
+Let $A$ be the coefficient array after pulling a downstream linear
+functional back to the raw streams at this source cut. Its response is
+$\langle A,X\rangle_F$. For the Householder map
+$O=I-2vv^T/(v^Tv)$, the response difference equals
+\[
+ -\frac{2\langle Av,Xv\rangle}{v^Tv}.
+\]
+The formula identifies how a source change with unchanged quadratic
+observations can still change a receiving value. For four lanes
+indexed $i,j,k,l$ with $i+j=k+l$, the signed normal $(1,1,-1,-1)$
+fixes the sum and position vectors. The move subtracts half the
+difference of the two lane-pair sums on the first pair and adds it
+on the second. Comparing the pair sums in the same parity class
+ensures that this offset lies on the integer lattice. Native BF16
+representability and both code constraints are checked separately.
+
+\begin{proposition}
+In a real-valued relaxation, fix all lane vectors in a subspace $P$
+and allow every orthogonal action on $P^\perp$. The response is
+constant for the entire family if and only if $X_N^T A_N=0$, where
+$X_N$ and $A_N$ are the respective restrictions to an orthonormal
+basis of $P^\perp$.
+\end{proposition}
+The variable part is $\langle A_N,X_N U\rangle_F$ with $U$ ranging
+over the full orthogonal group on the complement. This family
+contains $U$ and $-U$, so a constant value must be zero. If
+$X_N^T A_N\ne0$, its singular vectors give an orthogonal $U$ for
+which the value is its strictly positive nuclear norm. Conversely,
+the zero matrix makes every value zero. Knowing the code cell and
+requiring native values can exclude those orthogonal actions. The
+relaxation characterizes the unconstrained family and the finite
+test gives a witness only when both represented views agree.
+
+\section{Admission at a finite receiving operation}
+To test two temporal lowerings on a common source, replay both code
+streams for each proposed source and reuse the fixed decoded candidate
+outputs. Re-evaluate the wide reference with the declared FP32
+partial sums and the exact comparison rule after the diagnostic
+RMSNorm contrast. Evaluate prefixes of a disjoint move plan, since
+each prefix preserves the invariants and need not be interpolated
+off the native lattice. Compare the sets of legal low modes and
+whether the wider action is necessary. A change of error magnitude
+alone need not alter the selected low mode at the stated tolerance.
+If the menus are disjoint, an observer consisting of the preserved
+messages cannot safely select a low path for both inputs. A known
+commitment deadline then fixes when a distinguishing observation
+must be available. The arithmetic existence test does not leave a
+hardware certificate unless that extra observation can be acquired
+and checked on time.
+\section{Observation boundaries for a single-stream swap}
+For a swap of two different values at lanes $i,j$ in an active
+stream, a linear summary with lane coefficients $a$ changes by
+$(a_i-a_j)(x_j-x_i)$. A sum taken over any subgroup that either
+contains both lanes or excludes both gives the same value. The
+same is true for its energy and every symmetric function of its
+lanes. A sum over a subgroup containing exactly one changed lane
+sees a nonzero difference. For arrival-time observations, the
+change in the running sum can therefore be exposed between the
+two arrivals and disappear at packet close. If both lanes arrive
+in one input beat and only completed-beat summaries are exported,
+that intermediate value is unavailable. A lane-sensitive reduction
+inside the beat, or a finer partition of the beat, is a different
+observation with its own arithmetic and output costs.
+
+A family of distinguishable swaps can be treated as constraints
+on lane coefficients. If a pair causes incompatible numerical
+decisions, at least one emitted coefficient vector must differ
+between its two endpoints for this class of linear measurements
+to resolve the pair. For quantized measurements, the difference
+must also survive the represented bins. This condition is necessary
+on the witness pairs. It does not certify the full code cell.
+In the recorded one-swap witness, the changing stream is the
+fourth frame and the changed lanes are 1035 and 1111 in
+zero-based order. They are in the first beat of the fifth 256-lane
+packet. Using the earlier ideal ingress model of nine packets per
+frame and two 128-value beats per packet, the first source
+contribution that can distinguish the pair arrives in tick 63
+under frame-major ingress and tick 39 under packet-major ingress.
+A 32-lane signed sum can retain the difference once its beat
+arrives. This calculation concerns source availability on the
+declared calendar. A controller also needs the descriptor's
+reduction and transfer latency, the joint-code readiness premise,
+and the commitment deadline for the actual issue schedule.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed observations} (p.~\pageref{basis0}) and
+\emph{Effect on a linear receiver} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-wan-joint-gram/README.md}{2026-12-18 wan joint gram}.
+\end{itemize}
+
+\end{document}

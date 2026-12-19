@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Representation width, resident capacity and ordered GEMM: useful baselines and limits}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and reference apparatus}\label{basis0}
+All derivations below are analytical, not newly executed experiments or established
+novelty. Communication lower bounds, projection geometry and mixed-width
+convolution analysis already exist~\cite{ballard,chen}. Shared argument storage,
+a separate wider accumulator and precision-dependent schedule restrictions also
+appear in existing mapping work~\cite{dinh}. Partial reduction is itself an
+existing I/O-model extension~\cite{papp}; it is not numerical refinement.
+An abstract native matrix primitive linked to I/O bounds is also already
+provided by the TCU model~\cite{tcu}; the inspected version omits limited
+numerical precision and assumes no concurrency. These exclusions are historical
+scope, not proof that no later extension addresses them.
+The purpose is to prevent two tempting but inadequate research claims:
+merely weighting stored words is not a new theory, and preserving an ordered
+sum does not by itself force an asymptotically larger GEMM communication cost.
+
+\section{Continuous resident rectangular capacity}
+Consider three complete, simultaneously resident, uncompressed rectangular
+arrays $A\in\mathbb R^{m\times k}$, $B\in\mathbb R^{k\times n}$ and
+$C\in\mathbb R^{m\times n}$. Their physical numerical widths are positive
+$b_A,b_B,b_C$ bits per element. No metadata, staging, padding, duplicate copy,
+partial expansion or double buffer is included. This is a declared relaxation,
+not the footprint of every legal execution. Let $P=mnk$ count distinct scalar
+products. Here $m,n,k>0$ may first be real, for a continuous capacity bound;
+real array dimensions must ultimately be integers within problem/interface limits.
+
+With unified resident budget $S$ bits,
+\[
+ b_A mk+b_Bkn+b_Cmn\le S
+ \quad\Longrightarrow\quad
+ P\le \frac{(S/3)^{3/2}}{\sqrt{b_A b_B b_C}}.
+\]
+Indeed, the product of the three left terms is $b_A b_B b_C P^2$;
+AM--GM bounds it by $(S/3)^3$. Equality in the relaxation requires all
+three byte allocations equal; finite dimensions or native tiles can prevent it.
+
+For shared argument budget $S_{\rm arg}>0$ and separate result budget
+$S_{\rm res}>0$, both in bits, assume instead
+\[
+ k(b_A m+b_B n)\le S_{\rm arg},\qquad
+ b_Cmn\le S_{\rm res}.
+\]
+Put $p=mn$. The inequality $b_A m+b_B n\ge2\sqrt{b_A b_Bp}$ gives
+\[
+ P\le \frac{S_{\rm arg}\sqrt{S_{\rm res}}}
+                 {2\sqrt{b_A b_B b_C}}.
+\]
+Continuous equality requires $p=S_{\rm res}/b_C$,
+$m/n=b_B/b_A$ and $k=S_{\rm arg}/(2\sqrt{b_A b_Bp})$.
+These are elementary resident-capacity consequences, not total-traffic lower
+bounds. A communication phase may create/discard intermediates or stream many
+values through the same memory; its proof needs the actual phase/cut conditions.
+Low-bit labels decoded into wider numeric arrays do not acquire the label width
+in these formulas. Encoding and decoding placement must be specified.
+
+\section{A fixed-byte interface changes the interpretation}\label{basis1}
+Let a native panel have reduction length $k_b=V/b$ and output width $n$,
+where $V$ is a fixed positive number of input bits per row and both arguments
+use the same $b$-bit format. Require $V/b$ integral. A panel with $m$ input rows
+then occupies
+\[
+ bmk_b+bk_bn=V(m+n)\quad\text{argument bits},\qquad
+ b_Cmn\quad\text{result bits}.
+\]
+Thus the simultaneous argument/result feasibility of a \emph{single native
+panel}, under these assumptions, is independent of $b$. Its scalar-product
+count is $mnV/b$ and increases as $b$ decreases. A wider reduction dimension
+absorbs the nominal per-value capacity gain: one may gain products per panel
+without gaining more resident input/output rows or columns.
+
+For the declared example $V=2048$ bits (256 bytes), $n=128$ and $b_C=32$,
+BF16 uses $b=16,k_b=128$; FP8 uses $b=8,k_b=256$. With shared arguments
+and result budgets both $2$ MiB, i.e. $2^{24}$ bits, a full resident panel
+allows $m\le4096$ from result capacity in both cases. Argument capacity alone
+would allow $m\le8064$ in both cases. The result budget is binding in this
+relaxation; no $m=128$ rule was imposed. These integer values are analytical algebra,
+not a simulator measurement, achievable schedule or permission to ignore staging.
+
+This statement assumes equally narrow RHS representation. Unknown RHS ports,
+internal layout, padding, accumulator availability and read/write overlap must
+not be inferred from the LHS service. Lowering $b$ does not itself narrow the
+fixed 128-FP32 result vector (512 bytes). Native INT4/INT8 support is not part
+of the declared BF16/FP8 machine. Actual energy and throughput need a service
+model and a legal numerical contract; array shape alone supplies neither.
+
+\section{Ordered finite GEMM need not incur a new I/O exponent}
+Let the full matrices have positive integer dimensions $M,K,N$. Fix the
+reference recurrence for every output independently:
+\[
+ c_{ij}^{(0)}=0,\qquad
+ c_{ij}^{(t)}=\operatorname{add}_C\bigl(c_{ij}^{(t-1)},
+                      \operatorname{mul}_{AB}(a_{it},b_{tj})\bigr),
+ \quad t=1,\ldots,K.
+\]
+Here $\operatorname{mul}_{AB}$ is one specified finite product operation and
+$\operatorname{add}_C$ one specified finite addition, including rounding,
+underflow and overflow policy. The claim is bit-identical replay of this
+recurrence, not one correctly rounded real dot product. Observable exception
+flags, global side effects and cross-output state are excluded. The zero and
+its sign are fixed. Native scalar operations and every operand's representation
+must implement this contract; no fused operation is substituted silently.
+
+Assume a software-level fast memory of $S$ bits permits ordinary per-output
+updates and reuse of a loaded operand across output cells. This is deliberately
+a relaxed interface, not a black-box fixed-reduction matrix instruction.
+Reserve $S_0$ bits for the scalar product/addition workspace and control state,
+where $0<S_0<S$ and the reserve is sufficient for the declared finite operations.
+Choose integer block sizes $1\le m\le M$, $1\le n\le N$ satisfying
+\[
+ b_Cmn+b_A m+b_Bn\le S-S_0.
+\]
+Retain each $m\times n$ output block in its exact accumulator representation.
+For $t=1,\ldots,K$ \emph{in that order}, load the corresponding input column
+and weight row and update its output cells. Distinct cells may be interleaved;
+each cell sees exactly the specified recurrence. No partial sum is rounded to
+a different external representation. Finally store the complete block.
+
+Every source element in $A$ is loaded at most $\lceil N/n\rceil$ times;
+every element in $B$ at most $\lceil M/m\rceil$ times. Ignoring separate
+instruction/address metadata, the bit traffic of this construction is at most
+\[
+ Q\le b_A MK\lceil N/n\rceil
+       +b_BKN\lceil M/m\rceil+b_CMN.
+\]
+The final term writes outputs once; initialized zeros require no load.
+Consequently, with $S_0\le S/2$, sufficiently large $S$ and dimensions permitting blocks
+$m,n=\Theta(\sqrt{S})$ at fixed numerical widths,
+\[
+ Q=O(MNK/\sqrt S+MK+KN+MN),
+\]
+where fixed widths enter the hidden constants. This matches the classical
+communication order in the appropriate nondegenerate regime while preserving
+every intermediate reference rounding. A wider retained accumulator alone is
+not a new counterexample to communication-optimal ordered GEMM.
+
+For continuous $p=mn$ near $(S-S_0)/b_C$, the leading repeated-input term is
+$MNK(b_A/n+b_B/m)$. Its optimal aspect ratio is $m/n=b_B/b_A$ and its
+value is $2MNK\sqrt{b_A b_B/p}$. The linear operand buffers still consume
+memory, so setting $p=(S-S_0)/b_C$ exactly is generally infeasible; use a strictly
+smaller allocation and charge tails. No leading constant optimum is proved.
+
+\section{A native block result is not generally a continuation summary}
+This is an analytical contextual counterexample, not an experiment or a new
+functional-coding principle. Let $h=2^{-24}$, and consider two length-128
+BF16 product tapes, padded by zeros after their first three entries:
+\[
+ t^A=(h,h,-h,0,\ldots,0),\qquad
+ t^B=(h,-h,h,0,\ldots,0).
+\]
+All products can be realized by these BF16 LHS entries and an all-ones
+BF16 receiving column; replicate that column for a full 128-output panel.
+Products are exactly representable in FP32. Every binary reduction from zero
+is exact on these small multiples of $h$, so the native zero-initialized
+block result is $h$ for both tapes, irrespective of the selected sum tree.
+The tapes have identical multisets, ranges, sign counts and all permutation-
+invariant statistics; the matrix shape and weights are also identical.
+
+Let $J(s,t)$ be the declared increasing-index FP32 nearest-even recurrence
+on tape $t$ with incoming FP32 accumulator $s$. For $s=1$,
+\[
+ J(1,t^A)=1-h,\qquad J(1,t^B)=1.
+\]
+Indeed, $1+h$ is a tie rounding to the even value $1$, while $1-h$ is
+exactly the previous FP32 number. Two positive ties followed by $-h$ leave
+$1-h$; the order $h,-h,h$ instead returns $1$. Thus the standalone native
+block output together with these common statistics cannot recover the
+correct continuation for both inputs. Arbitrary scalar postprocessing of
+\emph{those same observations} cannot restore the lost distinction.
+
+Formally, if an observation map $F$ of a tape is all that an adapter may
+read, an adapter $G$ satisfying $G(s,F(t))=J(s,t)$ for every permitted
+$(s,t)$ exists if and only if $J(s,\cdot)$ is constant on every fibre of
+$F$ for every permitted $s$. Necessity follows by identical adapter inputs;
+sufficiency defines $G$ by the common fibre value. This elementary
+factorization condition is established contextual/function-directed
+reasoning~\cite{doshi}, not a proposed new theory. The example fails it.
+
+A live BF16 observation of either endpoint is $1$, so observing that rounded
+value alone also loses the distinction. If the FP32 accumulator is retained
+and a common later scalar $-1$ is added, the outputs are instead $-h$ and
+$0$, both BF16-representable. If the contract \emph{actually replaces} the
+accumulator by its BF16 encoding before this suffix, both histories give
+zero: that is a different legal data cut, not the same hidden FP32 state.
+The position and meaning of the representation boundary matter.
+
+This is deliberately NOT a general lower bound on GEMM replay. If an adapter
+may read the ordered source operands or recompute products, the two tapes
+are distinguishable. This particular pair needs very little additional
+information; it proves no $\Omega(KN)$ cost, minimal retained width, unavoidable
+reference GEMM or practical neural failure frequency. Those stronger claims
+would require a declared access/computation model and a family defeating its
+strongest legal scalar, sparse and structured controls. No new numerical
+anchor experiment is justified merely to reproduce the dyadic identities.
+
+\section{What remains a substantive question}
+The last construction may be unavailable on a fixed-block matrix primitive:
+its internal reduction order, supplied/returned accumulator, visible partial
+results and scalar fallback determine legality and cost. That is a specific
+interface issue; non-associativity alone does not establish an I/O separation.
+Existing optimistic ordered accumulation already supplies a strong arithmetic
+baseline~\cite{kapre}; the retained tie-mask draft and its unfavorable measured
+controls remain relevant and must not be rerun as a new idea.
+
+A useful next problem must declare those primitives, a finite reference and
+the permitted reconstruction actions, then seek a quantitative gap or an
+attaining construction unavailable from generic mapping alone. Do not claim
+that appending precision weights, output buffers or a semantic label creates
+a new scientific apparatus. Do not run another neural sweep to illustrate the
+resident identities. The bounds above are supporting baselines; the main
+research question remains open.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and reference apparatus} (p.~\pageref{basis0}) and
+\emph{A fixed-byte interface changes the interpretation} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{ballard} G. Ballard, J. Demmel, O. Holtz, O. Schwartz.
+Minimizing Communication in Numerical Linear Algebra. SIAM J. Matrix Anal.
+Appl. 32(3), 2011. Introduction/Section 2 inspected; later results not audited.
+\url{https://doi.org/10.1137/090769156}.
+\bibitem{chen} A. Chen et al. Communication Bounds for Convolutional Neural
+Networks. PASC 2022. Primary v1 model, selected single-processor proof passages,
+blocking/application inspected; full proofs/experiments not reproduced.
+\url{https://arxiv.org/html/2204.08279v1}.
+\bibitem{dinh} G. Dinh. Optimization-Based Mappers and Lower Bounds for Tensor
+Problems. Berkeley, 2023. Abstract, Section 2.2.1.2/4.3 inspected; full thesis
+methods not audited. \url{https://escholarship.org/uc/item/1jk021n0}.
+\bibitem{papp} P. A. Papp, A. Sobczyk, A.-J. N. Yzelman.
+The Impact of Partial Computations on the Red-Blue Pebble Game. arXiv v1,
+2025. Sections 3/4 opening/6.1 inspected; application proof not validated.
+\url{https://arxiv.org/html/2506.10854v1}.
+\bibitem{kapre} N. Kapre, A. DeHon. Optimistic Parallelization of Floating-Point
+Accumulation. ARITH 2007. Earlier focused reading and review retained.
+\url{https://doi.org/10.1109/ARITH.2007.25}.
+\bibitem{tcu} R. Chowdhury, F. Silvestri, F. Vella. A Computational Model for
+Tensor Core Units. arXiv:1908.06649v2, 2020. Introduction, Section 3 and
+Section 5/Theorem 12/proof inspected; other algorithms and later-version
+differences not audited. \url{https://arxiv.org/html/1908.06649v2}.
+\bibitem{doshi} V. Doshi et al. Functional Compression Through Graph Coloring.
+IEEE Trans. Inf. Theory 56(8), 2010. Earlier focused primary review retained;
+asymptotic coding theorems are not invoked as native cost bounds.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\end{thebibliography}
+\end{document}

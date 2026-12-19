@@ -1,0 +1,156 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Banked admission with overwrite, metadata and retention}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed use and variable read times}\label{basis0}
+Let a source word $w$ reside in bank $b_w$ between release
+$r_w$ and the next producer overwrite $x_w$. A read occupies
+one bank slot $t$ and makes the old value available at $t+1$.
+Let $f_w$ and $l_w$ be the first and last times the fixed
+preparation schedule needs it. Admissible reads satisfy
+$r_w\le t<\min(x_w,f_w)$ and use a bank slot left free by
+the concurrent writes. The word is retained from $t+1$
+through its last use. Retention uses half-open storage
+intervals; last-use bypass occupies no stored word.
+
+A one-beat metadata request has an analogous bank and time
+window, independent of the activation values. Its deadline
+is derived from the scheduled issue and observer service.
+Unlike a source read it is optional: when metadata is absent,
+the controller can issue the original wide packet. A staging
+reservation bounds the number of descriptors held ahead of
+their protected issue times.
+
+\section{Maximum optional reads with mandatory raw traffic}
+Build a directed network from each request to its admissible
+bank--time vertices, then from each such vertex to its time
+vertex. Bank--time vertices have outgoing capacity one.
+Each time vertex has outgoing capacity equal to the aggregate
+read-bus allowance. Unit source arcs model integral requests.
+With a fixed raw witness one can remove its occupied bank
+slots and reduce the aggregate capacities accordingly.
+The maximum flow then counts the most optional one-beat
+metadata requests that fit that protected raw schedule.
+
+For joint assignment, first enable only mandatory raw source
+arcs and saturate all of them. Then enable the optional arcs
+and augment. The augmenting paths can reroute raw reads
+through residual reverse edges, while leaving all the
+mandatory source arcs saturated. They cannot revisit the
+source. When there is no augmenting path, the residual cut
+certifies maximum flow value, and subtracting the number of
+mandatory raw demands gives the maximum optional count.
+The statement is for unit, splittable-by-request traffic
+within fixed windows. Multi-beat descriptors with an
+all-or-nothing completion condition require a further model.
+
+Without a retention cap, delaying the fixed launch
+weakly expands every raw read window until overwrite closes
+it. This gives a monotone feasibility test and a binary
+search for the earliest launch of a specified cadence.
+The objective fixes the downstream preparation order
+and does not minimize physical transfer energy.
+
+\section{Exact raw retention at a fixed launch}\label{basis1}
+Let $R(t)$ be the count of words whose reads complete by
+time $t$, and let $D(t)=|\{w:l_w\le t\}|$ be the
+number retired by then. Any feasible assignment must
+read these retired words first, so the exact live count is
+$R(t)-D(t)$. A capacity $C$ is equivalent to the
+cumulative constraints $R(t)\le C+D(t)$.
+
+For raw reads alone, enforce these constraints by replacing
+the time vertices' outgoing edges to the sink. Route each
+time vertex through its aggregate-capacity edge into a
+chronological chain. The outgoing chain edge after
+the deliveries at time $t$ has capacity $C+D(t)$.
+The chain flow there counts all earlier deliveries as
+well as the current ones. Thus saturating raw reads with
+this network is equivalent to finding a raw allocation with
+peak retention at most $C$. Only times at which reads can
+complete need chain vertices, since live occupancy cannot
+increase between deliveries. Binary search in $C$ at a
+fixed launch gives the minimum raw cache.
+
+The same construction prices a *fixed* prepared-packet
+residence profile and source cache in the same store. Let
+$E(t)$ be the space already occupied by prepared packets,
+expressed in source-word units. Replace the chain capacity
+by $C-E(t)+D(t)$ and reject if $E(t)>C$ at any time.
+Insert every prepared-state transition among the chain
+cuts, even when no source word can arrive at that time.
+This yields the exact minimum common footprint for that
+prepared schedule. Summing the separately measured peaks
+can overestimate the common footprint; optimizing just
+the raw peak can also give a needlessly large shared peak.
+If the choice of metadata changes issue times, the prepared
+occupancy for the joint problem becomes schedule dependent.
+
+The earlier binary search in launch does not extend to
+a fixed retention budget. For example, two words that
+can both only be read at time one arrive together at time
+two. If both retire at time two they bypass storage; if
+they retire at time three they need two retained words.
+The larger launch relaxed their first-use deadlines but
+made a one-word cache infeasible. The cache-only flow proof
+also relies on carrying raw reads alone along the chain.
+If metadata shares those capacity edges, its different
+residence cannot be recovered from indistinguishable flow
+units without additional modeling.
+
+\section{Why completed metadata count is a separate objective}
+For a fixed realized packet stream let $u_i$ be packet $i$'s
+effective issue release, including any decision wait, and let
+$s_i>0$ denote its service duration. The ordered issue
+recurrence $F_i=\max(F_{i-1},u_i)+s_i$ gives
+\[
+   F_n=\max\left(F_0+\sum_{i=1}^n s_i,+        \max_{1\le j\le n}\left(u_j+\sum_{i=j}^n s_i\right)\right).
+\]
+This follows by repeated substitution. Replacing two wide
+issues by one narrow issue changes the suffixes containing
+that packet. Counting all narrow packets ignores which
+suffix is critical and whether the additional decision
+postponed an effective release. Thus a maximum-cardinality
+metadata schedule and even a larger number of narrow choices
+can have a later completion than another safe schedule.
+This does not violate a fallback guarantee based on a
+third, fixed all-wide release calendar.
+
+\section*{Numerical and physical scope}
+The accompanying replay reconstructs two horizontally
+adjacent activation patches and checks that their overlap
+is bit-identical. Both hardware lowerings use the same
+captured BF16 source and exact reference convolution. The
+decision processes packet intervals in native order and
+never waits beyond the protected wide deadline. It admits
+the narrow K256 candidate only when the cumulative
+preactivation box meets the supplied tolerance. Source
+retention, prepared packet occupancy and metadata staging
+are charged in the same modeled argument budget.
+The bank map groups 32 BF16 lanes into a 64-byte word
+and allows up to four grouped reads per modeled tick.
+It is a parameterized hardware schedule, without a claim
+about physical chip latency, measured energy, or accuracy
+of a complete model.
+
+The wide issue in this model carries an exact arithmetic
+reference on a declared packet size. Exact Winograd preparation
+can widen the input values. A finite-format audit therefore
+checks the exact represented value of each prepared operand.
+If an exact transformed value does not fit BF16, using BF16
+for it would introduce an additional numerical error. A wider
+fallback or an explicitly rounded transform then needs its own
+packet-budget and downstream error contract. The 512-byte
+prepared wide interface in the simulated schedule is conditional
+on its declared representation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed use and variable read times} (p.~\pageref{basis0}) and
+\emph{Exact raw retention at a fixed launch} (p.~\pageref{basis1}).
+
+\end{document}
