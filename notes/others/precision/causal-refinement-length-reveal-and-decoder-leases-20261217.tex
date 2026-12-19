@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Causal length revelation and ordered exact reconstruction}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{State and deadlines.}\label{basis0}
+Two wide operand halves have fixed deadlines \(D_0\le D_1\).
+Each half requires the corresponding narrow code and exact suffix.
+The shared scale is exposed by the first code. Let \(a\) be the
+earliest time the suffix lengths are observed and \(g\) the format
+decision time. The tested lossless-only protocol may send both
+types of messages from \(a\); the adaptive protocol holds the exact
+suffixes until a rejection is known. Each half takes \(d\) consecutive
+ticks of a serial decoder. Decoder starts \(s_0,s_1\) must satisfy
+\[
+s_i+d\le D_i,\qquad s_0+d\le s_1.
+\]
+Each code and suffix must arrive by its reconstruction start.
+Other accepted decoder leases remain fixed. On reaching an admitting
+report before the first reconstruction starts, the controller can
+cancel suffix reservations and tighten the remaining prefix delivery
+to \(D_0\), after independently checking link feasibility.
+
+\begin{proposition}
+Fix all prior leases, a common lower bound on both decoder starts,
+and all other link jobs. Choose the latest free second interval,
+then the latest free first interval ending by its own deadline and
+the second start. Whenever any ordered pair exists, its two starts
+are bounded above componentwise by those of the constructed pair.
+\end{proposition}
+
+\begin{proof}
+The latest second start is at least the second start of any
+feasible pair. That feasible pair's first interval also ends by
+the new second start. It therefore remains a valid choice for the
+first interval. The latest such first interval is at least as late
+as the original first interval.
+\end{proof}
+
+With known lengths and fixed message releases, both resulting
+message deadlines are therefore weakly later than in any other
+ordered pair. If the preemptible link cannot meet those deadlines,
+earlier decoder starts cannot make the same link jobs feasible
+under the fixed leases. Cross-operand lease rearrangement is
+outside the proposition.
+
+\paragraph{Paying for information.}\label{basis1}
+A controller can skip opening the encoder unless the raw path
+remains feasible while withholding it through time \(a\), and at
+least one optimistic compressed path meets the current constraints.
+In the exact path the relaxation sets both suffix lengths to zero.
+Keeping every other job and lease fixed, failure of that relaxation
+implies failure for any nonnegative suffix sizes. After the notice,
+the controller chooses a feasible compressed reservation with the
+actual lengths or returns to the proved raw path. This screen can
+miss opportunities under future changes to other work. Its tested
+128 and 160 encode-attempt counts replace 256 attempts in each
+of the lossless-only and adaptive controls, respectively, and
+keep the same admissions on 64 aligned learned-GEMM profiles.
+
+In the 480 finite link cases prepared from the two learned
+convolution routes, known geometry permits omitting the literal
+word for some padded positive zeros. Across 120 captured packets
+per lowering this removes 3,840 suffix bytes for implicit im2col and
+5,120 for Winograd relative to encoding all zero cells as literals.
+With bank-feeder releases and one tick for the length notice, the
+lossless route saves total bytes in 15 of 30 im2col cases and zero
+Winograd cases at zero decoder service. One tick per half is
+enough to remove those byte wins in the tested scenarios. This
+compares finite prepared-operand delivery and preserves the
+original deadline. It leaves full convolution time, physical
+energy and downstream numerical accuracy to separate comparisons.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{State and deadlines} (p.~\pageref{basis0}) and
+\emph{Paying for information} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-operand-link-reservation/README.md}{2026-12-17 operand link reservation} (run 49976276709).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-causal-operand-refinement/README.md}{2026-12-17 causal operand refinement} (run 49978108878).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{fallback}
+Tensor inference experiments.
+\emph{Packed operand placement with exact wide deadlines}.
+Hosted replay 49976276709, 2026.
+
+\bibitem{decoder}
+Tensor inference experiments.
+\emph{Causal operand refinement with a finite decoder}.
+Hosted replay 49978108878, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Mixed source-exact modes: a boundary of refinement-gap independence}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the reason to examine this boundary}
+NEW analysis after gate49437014838. No new numerical run, compilation
+or publication checks this note at creation.  Priority is unresolved. The older heterogeneous/core notes
+are frozen and unchanged; this companion records additional scope scrutiny.
+
+The heterogeneous criterion assumes EVERY fine coordinate has
+$3\le p_i\le b_i-1$, including unchanged coordinates. In the later core
+note this requires the baseline bound $q_i\le b_i-1$ also OUTSIDE the
+upgradable set. Its invocation of the companion criterion is conditional;
+the shorthand $q_i\ge3$ is not permission to admit unchanged identity modes.
+
+An all-source-exact fine vector has zero decoded quantization loss, a
+previously recorded trivial case. A MIXED fine vector need not. Allowing a
+coarse action to introduce error on a fine-exact coordinate can cancel an
+error elsewhere. This is related to the already recorded inactive-coordinate
+correction-code caveat in the nested-grid note, not a new general principle
+of error cancellation or a new lattice apparatus\cite{mv,conway}.
+The question here is whether the specific gap-independent row/core law
+extends to source-exact coordinates and what useful special cases survive.
+
+\section{Unchanged exact coordinates must leave the error-support metric}\label{basis0}
+Let $b_1=b_2=5$, $x_i\in\{1,1+1/16,\ldots,2-1/16\}$, and
+\[
+ V=\begin{bmatrix}1&3\\0&1\end{bmatrix},\quad
+ p=(4,5),\; q=(3,5).
+                                                        \tag{1}
+\]
+Here $Q_5(x_2)=x_2$ in both modes. Fine and coarse receiving errors depend
+only on the first input, so scalar nearest-grid inclusion proves the fine
+error is no greater for EVERY source. Nevertheless the old unrestricted
+two-coordinate row test would require $2(1/16)G_{11}\ge(1/16)|G_{12}|$,
+or $2\ge3$, which fails. This is outside the old theorem's premises,
+not a counterexample to its properly bounded statement.
+
+If all source-exact coordinates are UNCHANGED, remove them from BOTH error
+vectors and use the principal Gram submatrix on the remaining coordinates.
+The companion theorem then applies to those nonidentity coordinates. This is
+ordinary exact-zero error support restriction, not a new projection theorem.
+If an exact coordinate COARSENS, that reduction is no longer valid: its
+fine error is zero but its coarse error need not be zero.
+
+\section{A sharp adjacent-gap class with one exact input}
+Let the common source precision be $b\ge4$, source unit $d=2^{1-b}$ and
+independent source alphabet $\mathcal X_b=\{1,1+d,\ldots,2-d\}$.
+Fix $3\le p\le b-1$, $h=2^{b-p-1}$, and triangular receiver
+\[
+ V_{a,t}=\begin{bmatrix}a&1\\0&t\end{bmatrix},\; a>0,\ t>0.
+                                                        \tag{2}
+\]
+All products and losses in this note are exact decoded-value operations.
+The fine vector has precisions $(b,p)$: its first coordinate is source-exact.
+Compare it with nearest-even coarse precisions $(q,p-1)$, where
+$2\le q<b$. There is no clipping, FTZ or reconstruction rounding.
+Let $r$ be the second fine error divided by $d$, $s$ the second coarse error
+divided by $d$, and $u$ the first coarse error divided by $d$.
+Then $u$ is integer, $|s|\ge|r|$, and
+\[
+                       |s|+|r|\le2h.                    \tag{3}
+\]
+To see (3), a coarse cell has radius $2hd$, and its midpoint boundary is
+a fine-grid point. At distances at most $hd$ from its center, fine and
+coarse reconstruction coincide, so $|s|=|r|\le h$; at greater distances
+the nearest fine point is that midpoint and $|s|+|r|=2h$.
+Ties can change the selected endpoint, not this bound on magnitudes.
+
+\begin{proposition}[analytical]
+For (2), universal fine-no-worse loss against $(q,p-1)$ holds if and only
+if $a\ge2h$, independently of the first coarse precision $q$.
+\end{proposition}
+\begin{proof}
+Fine loss in $d^2$ units is $(1+t^2)r^2$; coarse loss is
+$(au+s)^2+t^2s^2$. If $u=0$, scalar nearest-grid inclusion suffices.
+If $|u|\ge1$ and $a\ge2h$, then
+$|au+s|\ge a-|s|\ge|r|$ by (3), and also $t^2s^2\ge t^2r^2$.
+
+If $0<a<2h$, choose $x_1=3/2+d$, $x_2=3/2-hd$.
+Every admitted first coarse precision returns $3/2$ at $x_1$; at the
+finest such coarse mode its midpoint tie chooses the even center.
+Fine and coarse second codes both return $3/2$, so $u=-1$, $r=s=h$.
+The loss contrast is $a(a-2h)d^2<0$. These are actual source values.
+\end{proof}
+
+\section{Skipping another second-coordinate level changes the answer}\label{basis1}
+Take $b=8$, $p=4$, $h=8$, $t=1/32$ and $a=17$.
+All source and weight values are exactly BF16-representable. Fine
+precisions are $(8,4)$. Against coarse $(2,3)$, the proposition proves
+the fine vector never has larger receiving loss on $\mathcal X_8^2$.
+Against coarse $(2,2)$ the SAME fine mode and receiver do not have that
+universal order. At
+\[
+ \begin{gathered}x=(193/128,175/128),\quad
+ Q_{(8,4)}x=(193/128,176/128),\\
+ Q_{(2,3)}x=(192/128,160/128),\quad
+ Q_{(2,2)}x=(192/128,192/128),\end{gathered}
+                                                        \tag{4}
+\]
+the squared receiving losses in units $2^{-24}$ are respectively
+\[
+                 1025,\quad1048801,\quad289.           \tag{5}
+\]
+The all-source-exact $(8,8)$ fallback has losszero. For the skipped coarse
+mode, errors $(-d,17d)$ cancel in the first receiver row, while fine error
+$(0,d)$ does not. The second row keeps the receiver full rank.
+Thus zero fine error at one coordinate cannot be represented just by setting
+its old error-radius weight to zero and keeping the old row/core law.
+The gap independence of the nonidentity theorem has an actual boundary.
+
+This example is not an IEEE rounding artifact. With input units $1/128$,
+coefficient units $1/32$, product/partial units are $2^{-12}$, and the sum
+of absolute integer product bounds for these rows is below $2^{24}$.
+Products and partials therefore fit exactly in a declared standard FP32
+separate-product/add model, in either summation order. A future finite check
+must verify the full units and witness words independently. No claim follows
+about a nonstandard native device or a supported mixed-format vector ISA.
+
+\section{An aligned class and a wider sufficient bound}
+The same scalar-cell argument for second coarse gap $R=2^{p-q_2}$ gives
+$|s|+|r|\le Rh$. Thus $a\ge Rh$ is sufficient, for every first coarse
+precision, though it need not be necessary.
+
+For example $a=16=2h$ remains safe even for coarse $(2,2)$ where $Rh=32$.
+Indeed $ax_1$ is a multiple of the second fine spacing $16d$ for every
+source-exact $x_1$. Fine first output $ax_1+Q_4(x_2)$ is a closest point
+to $ax_1+x_2$ on that uniform output grid. Every coarse first output also
+belongs to it, and the second output's scalar error cannot be smaller
+after coarsening. This is ordinary translated-lattice nearest-point reasoning.
+It applies more generally to $a$ an integer multiple of $2h$.
+
+Consequently $a=16$ is safe, $a=17$ is unsafe and $a=32$ is safe for
+the skipped comparison. A single increasing threshold in this receiver
+coefficient cannot describe that entire mode-order relation. The distinction
+is arithmetic compatibility plus the numerical query, not condition number
+alone or a new generic concept of a lattice.
+
+\section{Implications for the research program}
+The existing core construction remains a supporting restricted consequence,
+under its original nonidentity premises. It must not be presented as a
+general mixed-precision catalog solver. If every coordinate may become
+source-exact, selecting ALL such upgrades trivially gives zero decoded
+quantization loss; largest-safe-set synthesis alone then solves an easy
+surrogate objective, not the desired low-cost adaptive problem.
+
+The useful scientific questions concern the joint action family, permitted
+source observations, actual decision objective and cost. The previous
+generalized-core algorithm is known; this boundary and aligned subclass
+help test whether our numerical classification adds useful new content.
+No neural prevalence, runtime selection benefit or energy saving has been
+established. Do not spend another campaign merely increasing precision cases.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Unchanged exact coordinates must leave the error-support metric} (p.~\pageref{basis0}) and
+\emph{Skipping another second-coordinate level changes the answer} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-heterogeneous-refinement.md}{2026-12-15 heterogeneous refinement} (run 49437014838).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{mv} D. Micciancio and P. Voulgaris. A Deterministic Single Exponential
+Time Algorithm for Most Lattice Problems Based on Voronoi Cell Computations.
+SIAM J. Computing42(3),1364--1391,2013.
+\url{https://eccc.weizmann.ac.il/report/2010/014/revision/1/download/}.
+Focused Section1.1/Observation3.1 proof/Theorem3.2 statement, as recorded
+in the existing literature review; algorithms not audited.
+\bibitem{conway} J. H. Conway and N. J. A. Sloane. Fast Quantizing and
+Decoding Algorithms for Lattice Quantizers and Codes. IEEE TIT28(2),227--232,1982.
+\url{https://neilsloane.com/doc/Me83.pdf}. Existing focused SectionsIII--V
+review; no reproduction. The aligned argument above uses known geometry,
+not a claim to have invented translated lattice quantization.
+\bibitem{bz} V. Batagelj and M. Zaver\v{s}nik. Generalized Cores.
+arXiv:cs/0202039v1,2002. \url{https://arxiv.org/pdf/cs/0202039}.
+Existing Section2/Theorem2.1/3.1 review; core peeling is prior.
+\end{thebibliography}
+\end{document}

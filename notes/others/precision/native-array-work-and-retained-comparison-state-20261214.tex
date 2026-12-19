@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Native array work and retained state for a comparative resource claim}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, foundations and what this does not establish}
+All new constructions and proofs are analytical, UNIMPLEMENTED, unexecuted. Earlier frozen numerical gates do not execute this note.
+No device energy, cycles, trained-network prevalence or final accuracy is
+measured. Existing four-execution, persistent-memory and finite-comparison-
+gain notes are retained, not superseded.
+
+Relational cost analysis already studies cost differences\cite{relcost}.
+Linear switched-system realization already supplies observability and
+minimal reductions\cite{switched}; population counter abstraction is also
+established\cite{counter}. Precision scheduling with evolving controller
+state, quality constraints and computation cost also has a joint formulation
+\cite{schedule}; that focused reading is not a full control-literature audit.
+The generic apparatus below is therefore PRIOR.
+The restricted application asks which part of uncertain numerical-control
+history affects a matrix-resource COMPARISON, how it evolves after a guard
+divergence, and what obtaining that information costs. These applications
+do not establish a new general theory or a selected dissertation topic.
+
+\section{A native-format-valid matrix family and an explicit score}\label{basis0}
+Use the declared matrix interface: $128$ FP32 result lanes, BF16 reduction
+capacity $128$, FP8 reduction capacity $256$, and $256$ LHS bytes per issue.
+For positive integer dimensions $M,N,K$ and zero-padding where required,
+the ideal count of full-capacity native row/panel issues is
+\[
+ I_b=M\lceil N/128\rceil\lceil K/128\rceil,\qquad
+ I_f=M\lceil N/128\rceil\lceil K/256\rceil.                    \tag{1}
+\]
+This assumes an otherwise legal independently issuable mapping and is an
+ARRAY-WORK score. It is not target latency: fill/drain, RHS ports, bank
+conflicts, output accumulation, scale compatibility and overlap are not
+determined by (1). There is no $M=128$ requirement.
+
+Let $a=M\lceil N/128\rceil$ and $n=\lceil K/128\rceil$. Then
+\[
+       w=I_b-I_f=a\lfloor n/2\rfloor.                         \tag{2}
+\]
+Thus a format-choice error affects different matrix shapes differently;
+when $K\le128$, (2) is zero even if a mode bit is wrong. Quantization does
+not automatically improve this work score for an underfilled reduction.
+
+At $M=1,N=128,K=256$, consider ANY dense operands with entries in
+$\{-1,1\}$. BF16 and any admitted signed FP8 format containing $\pm1$
+represent both operands exactly at scale one. All products are $\pm1$;
+every reduction subtotal is an integer of magnitude at most $256$, exactly
+representable even at binary precision eight. Hence standard FP32 product/
+addition reductions, including a final sum of two BF16-panel partials, return
+the SAME complete $128$-word vector for every such operand pair.
+This is a numerical-model statement, not conformance of unknown internal
+hardware arithmetic. It needs no proposed INT4/INT8 multiplier mode.
+
+The full BF16 RHS is $65536$ bytes and LHS $512$; the FP8 versions are
+$32768$ and $256$ bytes. Assume sufficient operand capacity. BF16 needs two
+row/panel issues and FP8 one in (1). Their issued LHS payloads are $512$
+and $256$ bytes. Each exported native result vector has $128$ FP32 values,
+or $512$ bytes. Whether both BF16 partials must be exported or accumulated
+internally is a separate interface question; no free internal accumulator
+or suppressed return is assumed. The family is a correctness/score witness,
+not evidence that a trained binary network should use these kernels instead
+of other available algorithms.
+
+\section{An existing memory counter now grounded in native matrix work}
+The earlier persistent-memory note gives a normal BF16 producer with entries
+$(1,2^{-24},-2^{-24},0,\ldots,0)$ and unit weights. Reference order $H$
+first cancels the opposite small terms; candidate order $L$ adds left to
+right. Under unfused binary32 nearest-even addition they produce $u_H=1$
+and $u_L=1-2^{-24}$.
+The result is observed as FP32 before a BF16 conversion that would erase
+this initial discrepancy. With a hysteretic mode $q$,
+thresholds $1/2,1$ and initial mode zero, initialize $s_0^m=u_m$ in model
+$m\in\{H,L\}$. A statistic at least one selects mode one; a statistic at
+most $1/2$ selects zero; an interior statistic retains the old mode.
+Thus the initial modes become $q_H=1,q_L=0$. At later observations $z$ use
+\[
+ s'=\operatorname{RN32}\bigl(\operatorname{RN32}(s/2)
+                           +\operatorname{RN32}(z/2)\bigr),
+\]
+where $\operatorname{RN32}$ is binary32 nearest-even rounding. This mandatory
+BF16 prefix precedes the format selection for subsequent requests in both
+policies. A next common observation $3/4$ makes both stored smoothers $7/8$
+by nearest-even rounding; they remain
+inside the deadband while the mode difference persists. The original note
+contains the full arithmetic, rather than a new execution being asserted here.
+
+This can control the native BF16/FP8 work in (1), rather than unsupported
+integer modes. Take a stream of independent dense GEMM requests in the
+preceding family. For each request use an all-one LHS and a RHS whose first
+column has $224$ ones and $32$ minus ones; the other $127$ columns may be
+arbitrary signed ones. The first output is exactly $192$ in both formats
+and both arithmetic models. Observing that lane times $2^{-8}$ gives the
+actual common $3/4$ at every later step. This is a declared input stream,
+not teacher-forcing an asserted general neural trajectory. Other columns
+need not make the matrix rank one; no typical-network claim follows.
+
+Let policy $A$ use the mode controller, with mode one BF16 and zero FP8;
+let policy $B$ use BF16 throughout. Over $T$ later requests, the ARRAY-WORK
+differences are $D_H=0$ and $D_L=-T$: the candidate predicts a strict
+advantage where the reference is tied. Initial common producer work cancels
+in the difference, not in total resource usage. Including a declared positive
+adaptive overhead can make the reference strictly prefer $B$, as in the
+older abstract-price example; the full physical price must first be justified.
+All later actual matrix outputs and current smoother values can agree while
+the work prediction differs by an amount linear in the number of dense jobs.
+This is a stronger format-valid instantiation of an EXISTING memory effect,
+not a new hysteresis theorem or a measured speedup.
+
+\section{What a comparison needs from many mode histories}
+For a fixed scheduled family of $n$ mode-controlled jobs, suppose their
+declared resource comparison has an affine form
+\[
+           D(q)=d_0+\sum_{i=1}^{n}d_iq_i,\qquad q_i\in\{0,1\}. \tag{3}
+\]
+The $d_i$ are known INTEGER score increments, for example differences of
+the shape-dependent increments (2) between two policies. A shared mode
+between policies must be a proved relation, not inferred from equal initial
+inputs. Separate policy modes can instead be separate coordinates with
+opposite signed cost coefficients. Fixed job shapes, legal format choices
+and this affine cost form are premises; nonlinear gating/packing costs
+need their own observables.
+
+Let $q^H,q^L$ be actual reference and cheap-model modes, and let
+$\delta_i=q_i^H-q_i^L$. The cheap modes are known from the executed cheap
+trace. At one stage the comparison bias is
+\[
+                  D(q^H)-D(q^L)=d^\top\delta.                 \tag{4}
+\]
+If the SAME uncertain mode changes both policies by the same array-work
+increment, its $d_i=0$ and it is irrelevant to (4), despite changing both
+individual work predictions. This is ordinary relational cancellation.
+
+\section{A certified hold/reset suffix is an affine state system}
+Suppose a paid numerical argument determines, for each reference controller
+at a step, whether it HOLDS its previous mode or RESETS to a known bit $b_i$.
+Let $r_i=0$ denote hold and $r_i=1$ reset. Knowing reference statistics or
+branch categories is not free; their certificate is an explicit precondition.
+Write $l_i,l'_i$ for the known cheap mode before/after that step. Then
+\[
+ \delta'_i=(1-r_i)\delta_i+u_i,\qquad
+ u_i=\begin{cases}l_i-l'_i,&r_i=0,\\b_i-l'_i,&r_i=1.\end{cases} \tag{5}
+\]
+This follows from $q_i^H=l_i+\delta_i$. It covers different H/L mode choices;
+it does not require the two numerical tensors or smoothers to coincide.
+All reference categories and $u_i$ must be available legitimately. An
+unresolved category requires refinement or an uncertainty relation, not
+pretending that (5) has a known mask. Inputs and accumulated scores of all
+four executions retain their actual source versions.
+
+\section{Exact sufficient and necessary comparison state for a reset menu}\label{basis1}
+Fix a disclosed finite menu of masks $r^{(1)},\ldots,r^{(J)}\in\{0,1\}^n$.
+Here EVERY finite word of mask choices is admitted; otherwise necessity
+below must be recomputed for the restricted language. Known additive inputs
+in (5) may vary and are the SAME disclosed inputs when two possible initial
+states are compared. Let $\Delta$ be the admitted nonempty finite initial-state set,
+including its source-history/cheap-mode constraints.
+
+Group coordinates by their reset signature
+$\sigma_i=(r_i^{(1)},\ldots,r_i^{(J)})$. Ignore $d_i=0$ coordinates, and
+for each nonempty signature class $S_\sigma$ retain
+\[
+                    z_\sigma=\sum_{i\in S_\sigma}d_i\delta_i.   \tag{6}
+\]
+Under mask $j$, the whole class is either held or reset, giving
+\[
+ z'_\sigma=(1-\sigma_j)z_\sigma+
+                  \sum_{i\in S_\sigma}d_i u_i,\qquad
+ d^\top\delta=\sum_\sigma z_\sigma.                           \tag{7}
+\]
+Thus (6) updates and reports (4) exactly. Integer widths/overflow and the
+cost of obtaining the known sums in (7) remain explicit implementation work.
+
+\begin{proposition}[Restricted switched-observability specialization; analytical]
+For this complete mask-word/readout interface, two initial states in $\Delta$
+are indistinguishable by future scalar outputs (4) if and only if all their
+weighted signature sums (6) coincide. Hence an unrestricted scalar-state
+encoding requires and admits
+$\lceil\log_2|\{z(\delta):\delta\in\Delta\}|\rceil$ source-dependent bits.
+An arbitrary decoder/index is only an information upper bound, not a cheap
+machine implementation.
+\end{proposition}
+\begin{proof}
+Sufficiency follows from (7). For necessity subtract two trajectories with
+the SAME masks and disclosed additive inputs; those inputs cancel. Put
+$s^{(j)}=1-r^{(j)}$. Each actual mask word gives a survival coefficient
+$d_i\prod_{j\in A}s_i^{(j)}$ for some subset $A$; the empty word is allowed.
+The indicator of a signature class is
+\[
+ 1_{S_\sigma}(i)=
+ \prod_{j:\sigma_j=0}s_i^{(j)}
+ \prod_{j:\sigma_j=1}(1-s_i^{(j)}).
+\]
+Expanding the second product expresses its weighted sum as a linear
+combination of actual word responses. If one class sum differs, at least
+one of those responses differs. Counting distinct necessary observations
+gives the information bound. This is standard observability/functional
+compression reasoning, not a new general realization theory.
+\end{proof}
+The lower argument needs the relevant words jointly admissible from BOTH
+source states. Source-dependent mask constraints or only one fixed future
+schedule can merge additional states. Arbitrary hidden switching is not
+the externally disclosed switching model of (5)--(7).
+
+For accumulated score bias, separately update an exact counter by adding
+the scalar (4) at each charged step. That counter and known policy-specific
+terms are not free retained state. Time-varying score weights require more
+projections: the span of each future weight vector multiplied by admitted
+survival masks, rather than assuming one $d$ works forever.
+
+\section{Late matrix shapes can destroy the aggregate-state saving}
+Here is an analytical application of that last qualification, not a new coding
+lower-bound principle. Suppose a summary is prepared before a caller selects
+which one of $n$ independent requests will have reduction length $256$.
+All other requests have length $128$; every request has $M=1,N=128$ and
+exact signed-one operands as above. The selected index is $j$ and no
+controller reset occurs before dispatch. Compare adaptive-format policy $A$
+with always-FP8 policy $B$ under (1). The $128$-length requests have zero
+BF16-minus-FP8 increment; the selected request has increment one. Thus
+\[
+                       D_j(q)=q_j.                         \tag{8}
+\]
+If cheap modes are zero and the declared admitted reference-mode source
+set is the full cube, a summary that must answer every LATE $j$ needs all
+$n$ bits: any two different mode vectors differ in one permitted query.
+For $n\ge2$, merely keeping their common population count is insufficient.
+If $j$ is known BEFORE acquisition, its one bit suffices for this one
+readout. This does not save initial physical acquisition automatically.
+If a guaranteed global reset precedes the readout, even the late-query
+obligation can vanish; the no-reset premise matters.
+
+Both lengths use native interface dimensions, with exact format-independent
+outputs, but the full cube is a declared initial-mode class, not an asserted
+set of histories reachable by every initialized neural controller. The
+construction concerns selection before the jobs execute; it does not
+silently replace two policies' different products by shared later inputs.
+It shows why output relevance depends on future workload/ISA choices as
+well as on the present reset menu. An all-context observer may lose the
+storage benefit of a fixed-comparison observer, even when every individual
+query is one bit. This is the established early-versus-late observation
+distinction instantiated with actual matrix-work coefficients.
+
+\section{Constructive controls, acquisition and the real research bar}
+If $d_i=1$, cheap modes are initially zero and $\Delta=\{0,1\}^n$, a single
+global-reset mask leaves just the count $\sum_i\delta_i$: $n+1$ possible
+states versus $2^n$ possible full mode vectors. If singleton resets are
+allowed for every coordinate, signatures are distinct and the full $n$
+bits are needed. Both have the SAME current scalar score and source domain;
+the future reset granularity changes the sufficient retained information.
+The full cube is a declared source class, not an asserted reachable set of
+every controller initialized from zero under a restricted prefix programme.
+
+With $g$ independently resettable blocks of size $b$ and unit weights,
+the exact class-count image has $(b+1)^g$ states on that source cube. A
+direct packed implementation uses $g\lceil\log_2(b+1)\rceil$ bits. Ordinary
+32-bit counters may erase the apparent storage benefit: for $g=8,b=32$,
+eight such counters occupy the SAME $256$ bits as the complete mode bitset.
+Packed counters require their own access/update costs. Arbitrary unequal
+weights can make almost every subset sum different. Saturating counts at
+two, as used for a DIFFERENT liveness property in\cite{counter}, cannot
+preserve exact unit-weight resource scores: counts two and three already
+have different outputs. This is not a criticism of that stated theorem.
+
+If the only acquisition primitive reveals one unknown mode bit, a complete
+exact unit-weight count requires all $n$ bits in the worst case: an unread
+bit can be flipped while leaving the transcript fixed. Returning a complete
+native vector in one batch is a mandatory equally batched control. Neither
+the smaller retained image nor the general realization theorem saves those
+initial reference calls. Obtaining the count during already required reference
+dispatch can avoid an additional scan, but that dispatch remains paid.
+
+Likewise, a full reference-mode bitset can update cheaply under the SAME
+certified hold/reset information and avoid later reference GEMMs too. The
+compressed observer has no demonstrated reference-call advantage over that
+baseline. Its exactness/verification-state reduction is useful knowledge,
+not proof of a faster simulator or a whole PhD. A new useful contribution
+must resolve acquisition of the reference categories or a substantive priced
+frontier for a less trivial numerical-controller class. No new numerical
+job is justified merely to reproduce the count examples above.
+
+\section{Recovery has a trajectory cost, not just an instruction cost}
+Return to the native-format stream with reference mode one, cheap mode
+zero, and common observations strictly inside the hysteresis deadband.
+Let $p_b>p_f$ be DECLARED per-request work scores and $w=p_b-p_f$.
+For (1) at the displayed dimensions, $p_b=2,p_f=1,w=1$; these are issue
+counts, not energy or time prices. Consider a PROPOSED recovery policy:
+before charging each request $t=1,\ldots,T$, a fresh common Bernoulli event
+of probability $\rho\in(0,1]$ forces BOTH mode bits to one. Otherwise they
+hold. This is an analytical controller modification, not a current ISA or
+an implemented random-number source.
+
+Let $\tau$ be the first recovery event, or infinity if none occurs in the
+horizon. The reference mode stays one, while the cheap mode is zero
+exactly when $t<\tau$. Once recovered, both modes stay one: the subsequent
+observations remain in the deadband. The matrix outputs of this family
+are identical in either format, so recovery does not secretly force a
+common numerical trajectory. Define
+\[
+ R_T=w\sum_{t=1}^{T}1_{\{t<\tau\}},\qquad
+ E_T=w\sum_{t=1}^{T}1_{\{t\ge\tau\}}.                       \tag{9}
+\]
+Here $R_T$ is remaining reference-minus-cheap matrix-work bias after the
+recovery modification; $E_T$ is EXTRA cheap matrix work relative to its
+unrecovered all-low trajectory. Pointwise $R_T+E_T=wT$. Independence of
+the proposed recovery events gives
+\[
+ \mathbb E R_T=
+ w\frac{(1-\rho)(1-(1-\rho)^T)}{\rho},\qquad
+ \mathbb E E_T=wT-\mathbb E R_T.                            \tag{10}
+\]
+These are finite geometric sums, not a numerical experiment. As the
+horizon grows, expected residual bias is bounded by $w(1-\rho)/\rho$,
+but the extra matrix work approaches $wT$ up to that bounded term. Charging
+only $\rho Tw$ for the instantaneous recovery commands misses their
+permanent change of the later mode trajectory. Actual command, RNG,
+state-access and synchronization costs would be ADDITIONAL. Fees shared
+by both numerical models may cancel in their comparison while still
+costing the proposed policy resources.
+
+A deterministic first recovery before request $L$, with $1\le L\le T+1$
+and $L=T+1$ denoting no recovery, similarly gives
+$R_T=w(L-1)$ and $E_T=w(T-L+1)$. Resetting instead to low precision when
+provably safe could reduce the reference policy's work, but would MODIFY
+the reference controller rather than reproduce its original trajectory.
+The elementary conservation identity is not a new resetting theorem.
+It is a negative control against treating synchronization as a cheap
+black-box fix for a comparative-fidelity problem. In a general neural
+trajectory, a mode reset need not synchronize tensor, filter, memory or
+random state, and later numerical differences can split the modes again.
+No general recovery guarantee or measured energy benefit follows here.
+
+\section{Two cost ledgers and a strong simulator control}
+There are TWO distinct ledgers. The work scores $p_b,p_f$ and $E_T$ above
+describe the modeled matrix interface. Host time or work spent running a
+simulator is a separate quantity $S$. No inequality for $E_T$ establishes
+an inequality for $S$. In particular, correcting an erroneously low modeled
+work count can increase that reported count WITHOUT requiring a slower
+host arithmetic kernel. The missing apparent advantage was never a
+demonstrated advantage of the reference device policy.
+
+In this exact signed-one family a simulator may retain the reference mode
+one, charge two virtual BF16 issues, and compute the common result with ANY
+proved equivalent host kernel. It need not physically reproduce those two
+virtual issues, use host BF16 arithmetic or rerun a reference GEMM. The
+shared exact-output proof above supplies this restricted control. Knowing
+the initial reference mode still has an acquisition price, but its future
+retention/update does not need new reference GEMMs in the known deadband.
+Consequently (9)--(10) are a trajectory-cost control for changing the
+EXECUTED DEVICE controller. They are NOT a simulator-overhead lower bound
+or evidence that cheap comparative simulation is impossible.
+
+The generalization remains conditional: reference guard categories must be
+obtained from legitimate sources, the cheap arithmetic must supply the
+needed output contract, and hidden state influencing later outputs or
+resource charges must be represented. One cannot charge two virtual BF16
+issues yet silently use different FP8 values that violate that contract.
+A useful next result must price $S$ and certify the reference resource
+comparison together, rather than confusing their two units. Ordinary
+functional/timing separation and shadow state are existing simulator ideas;
+this control does not invent them.
+Existing functional/detail warming and paired architecture comparisons
+\cite{smarts,simflex} remain strong baselines; their sampling guarantees
+do not automatically validate this different arithmetic substitution.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A native-format-valid matrix family and an explicit score} (p.~\pageref{basis0}) and
+\emph{Exact sufficient and necessary comparison state for a reset menu} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{relcost} E. \c{C}i\c{c}ek et al. Relational Cost Analysis. POPL2017.
+\url{https://www.cs.cmu.edu/~janh/papers/CicekBGGH17.pdf}.
+Existing focused review; full metatheory not independently audited.
+\bibitem{switched} M. Petreczky, L. Bako, J. H. van Schuppen. Realization
+theory of discrete-time linear switched systems. Automatica49(11),3337--3344,2013.
+\url{https://doi.org/10.1016/j.automatica.2013.07.022}.
+Read extended arXiv1103.1343v2 Sections3--4, Definition6, Theorems3--4 and
+Procedure3; numbering differs from journal. Full proofs/algorithms not audited.
+\bibitem{counter} A. Pnueli, J. Xu, L. Zuck. Liveness with
+$(0,1,\infty)$-Counter Abstraction. CAV2002,107--122.
+\url{https://doi.org/10.1007/3-540-45657-0_9}.
+PRIMARY ABSTRACT/METADATA ONLY: saturated counters and stated liveness scope;
+full fairness construction/proofs not read or reproduced.
+\bibitem{history} companion note
+\nolinkurl{persistent-control-memory-and-numerical-recovery-20261213.tex}.
+Earlier analytical native rounding/EMA traces and actual equal encoded tensors.
+No claim of a newly executed extension of its earlier protocols.
+\bibitem{schedule} D. Banerjee, D. Lohar, S. Ghosh. Precision Switching
+Schedule for Efficient Control Implementations. arXiv2603.00616v1,2026.
+\url{https://arxiv.org/pdf/2603.00616v1}.
+Focused Introduction, Sections2--3.1, Table1 and Figures2--3 only; later
+bound construction, full optimization, proofs and experiments not audited
+or reproduced. Prepared schedules are not online reference observations.
+\bibitem{smarts} R. E. Wunderlich et al. SMARTS: Accelerating
+Microarchitecture Simulation via Rigorous Statistical Sampling. ISCA2003.
+\url{https://users.ece.cmu.edu/~jhoe/distribution/2003/isca03.pdf}.
+Existing focused review: Sections2,3.1 and5.1 bias caveat; no reproduction.
+\bibitem{simflex} T. F. Wenisch et al. SimFlex: Statistical Sampling of
+Computer System Simulation. IEEE Micro26(4),18--31,2006.
+\url{https://doi.org/10.1109/MM.2006.79}.
+Existing focused review of sampling/warming, online results and matched-pair
+comparison paragraphs/Figures7--8; no reproduction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,381 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Source-consistent window counts and late view queries}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, question and prior apparatus}
+All derivations below are analytical, unexecuted. No earlier numerical gate tests this piece.
+Interval sum consistency already has LP/flow formulations\cite{flow}.
+Binary local histogram reconstruction and periodic ambiguity are studied
+directly\cite{binary}. A general algebra of overlapping histograms and
+disjoint-region reconstruction already exists\cite{algebra}. Window-restricted
+binary reconstruction has an established complexity theory under its precise
+measurement assumptions\cite{tomography}. Finite-state recognition is
+classical\cite{automata}. None is a missing general abstraction to rename.
+
+The restricted question is whether statistics of overlapping matrix-operand
+views are compatible with ONE underlying activation source. A source alphabet
+at each event is not the same as the joint source language. The construction
+also gives sharp bounds for a late copied view without enumerating every
+compatible source. Its priority and practical value are unestablished.
+
+\section{Typed flags and observations}\label{basis0}
+Let$x_i$ be a fixed version of an activation source and let
+$b_i=\mathbf1\{|x_i|>\tau\}\in\{0,1\}$, with a threshold$\tau$ fixed
+for this analysis. With$\tau=1/2$ and source valueszero/one, every binary
+assignment has an exact ordinary BF16 realization. Other fixed predicates
+are possible if their attainable flag domains are specified.
+
+An im2col copy referring to source coordinate$i$ refers to the SAME$b_i$,
+not an independent copy. Padding and known flags are explicit constants.
+For a selected operand multiset$V_t$ the count is
+\[
+                  k_t=\sum_{i\in V_t}b_i.              \tag{1}
+\]
+Repeated occurrences count with multiplicity. A normalized native statistic
+is$y_t=E_{n_t}(k_t)$ for a declared denominator$n_t$ and actual encoder graph
+$E$: direct rounded ratio and rounded reciprocal are different graphs.
+The source-language argument below concerns the integer$k_t$ BEFORE encoding.
+It transfers to normalized observations only with the correct image/preimages.
+
+A threshold chosen separately from each window's range need not assign the
+same flag to one reused value. Then(1) with a single$b_i$ is invalid; threshold
+and source versions must enter the state. Winograd arithmetic transformations
+are also not copies. The theorem below does not cover them automatically.
+
+\section{Exact fixed-length one-dimensional count fibres}
+Fix integers$w\ge1,T\ge1$. There are$w+T-1$ source bits, indexed fromzero,
+and$T$ densely overlapping windows of length$w$:
+\[
+      k_t=\sum_{i=t}^{t+w-1}b_i,\qquad0\le t<T.         \tag{2}
+\]
+All source assignments are initially allowed. Set$d_t=k_{t+1}-k_t$,
+$0\le t<T-1$. The necessary recurrence is
+\[
+                   b_{t+w}=b_t+d_t.                  \tag{3}
+\]
+For a residue$j\in\{0,\ldots,w-1\}$ define$P_{j,0}=0$ and
+\[
+ P_{j,r}=\sum_{a=0}^{r-1}d_{j+aw}
+ \quad\text{whenever }j+(r-1)w\le T-2.                \tag{4}
+\]
+Thus$b_{j+rw}=b_j+P_{j,r}$. The allowed seed set is
+\[
+ B_j=\{z\in\{0,1\}:z+P_{j,r}\in\{0,1\}
+                       \text{ for every existing }r\}.         \tag{5}
+\]
+Write$L$ for the number of singleton sets$B_j=\{1\}$ and$F$ for the
+number of free sets$B_j=\{0,1\}$. Sets$\{0\}$ are forcedzero.
+
+\begin{proposition}[Restricted exact feasibility and fibre size; analytical]
+An integer count word$k_0,\ldots,k_{T-1}$ in$[0,w]^T$ is realizable iff
+every$B_j$ is nonempty and$L\le k_0\le L+F$. When realizable, the exact
+number of compatible binary sources is
+\[
+                         \binom{F}{k_0-L}.            \tag{6}
+\]
+One witness, the seed sets and this binomial representation can be obtained
+in$O(T+w)$ integer operations and$O(w)$ working words, without enumerating
+all compatible sources, given read-only access to the count word. Witness
+emission may use a second pass over that input; this is NOT an irrevocable
+one-pass output claim. Bit complexity and emitting all witnesses are separate.
+\end{proposition}
+\begin{proof}
+Every source must satisfy(3), so its first$w$ bits belong to(5) and sum to
+$k_0$. Conversely choose$k_0-L$ of the$F$ free seeds asone and use all
+forced seeds. Recurrence(3) reconstructs all remaining bits in$\{0,1\}$.
+The initial count is right, and subtracting adjacent window sums gives$d_t$,
+so all subsequent counts match. Different seed choices give different sources,
+and every source is so obtained. This proves(6). Each$d_t$ updates one
+residue prefix sum and its two allowed seed values; the final selection is
+linear in$w$. Computing the numerical binomial coefficient itself is not
+claimed constant-time or fixed-width hardware arithmetic.
+\end{proof}
+
+Fixed raw flags restrict the corresponding$B_j$ using the known$P_{j,r}$.
+Arbitrary cross-source correlations do NOT factor this way. For constant
+counts all$P$ vanish, giving the familiar periodic ambiguity
+$\binom{w}{k_0}$\cite{binary}. This construction decides/counts a specific
+fibre, while the cited reconstruction algorithms can emit its members.
+Different task and output size must not be used to manufacture a speed claim.
+
+\section{Full histogram fibres: only unchanged residue chains remain free}
+Replace the binary source by labels in a fixed alphabet
+$\mathcal A=\{1,\ldots,m\}$, $m\ge1$. Let$e_a$ denote its$a$-th unit
+vector and$H_t\in\mathbb Z_{\ge0}^m$ the complete length-$w$ histogram,
+with$\sum_aH_t(a)=w$. Differences satisfy
+\[
+ D_t=H_{t+1}-H_t=e_{x_{t+w}}-e_{x_t}.                 \tag{6a}
+\]
+A zero difference leaves the residue chain's label unchanged. A nonzero
+difference MUST be$e_v-e_u$, with$u\ne v$; it identifies both the outgoing
+label$u$ and entering label$v$. On a previously unconstrained residue chain,
+its FIRST nonzero difference therefore fixes its initial label to$u$.
+Every following nonzero difference must name the current label as its outgoing
+one, otherwise the profile is impossible. A residue chain with no nonzero
+difference stays completely free, not restricted to an intermediate label set.
+
+Let$L_a$ count forced initial labels$a$, let$F$ be the number of free chains,
+and set$R_a=H_0(a)-L_a$. The exact analogue of(6) is
+\[
+ \text{feasible}\ \Longleftrightarrow\
+ \text{all chain transitions are consistent and }R_a\ge0\text{ for all }a,
+ \qquad \#\text{sources}={F!\over\prod_a R_a!}.         \tag{6b}
+\]
+Here$\sum_aR_a=F$ is automatic after checking the initial histogram mass.
+Indeed assign the$F$ free seeds the remaining label multiset; every assignment
+is legal and determines one full source via(6a). Conversely every source must
+have precisely those seed labels. This proves(6b). It is a restricted
+multinomial fibre calculation within the existing local-histogram apparatus,
+not an asserted new general algebra or established priority result.
+
+Processing dense histogram input takes$O(Tm+w+m)$ integer operations and
+$O(w+m)$ working words; with initial histogram plus a validated sparse
+zero-or-two-entry difference stream the bound is$O(T+w+m)$. Each forced
+chain needs its initial and current label, while a free chain needs one flag.
+Input integer widths, record validation and native histogram production are
+paid. Full reconstruction still needs source output space or another pass.
+
+For a late count of a subset of labels$A\subseteq\mathcal A$ inside the
+INITIAL window, the free membership bits have exactly
+$R_A=\sum_{a\in A}R_a$ ones. Their sharp copied-view extrema again follow
+by selecting the$R_A$ smallest/largest query multiplicities in(9); the
+remaining per-label counts can always be assigned afterward. This supports
+late thresholds only at boundaries of the FIXED acquired bins. A threshold
+inside a bin requires finer source information and is not certified by(6b).
+
+\section{No bounded lookback characterizes every valid count stream}
+Even for$w=2$, adjacent count bounds$0\le k_t\le2$ and
+$|k_{t+1}-k_t|\le1$ are incomplete: $(2,1,2)$ cannot be realized.
+More strongly, for EVERY$r\ge1$ and fixed$w\ge2$, the word
+\[
+                         0,1^{rw},2                  \tag{7}
+\]
+is impossible, while every proper contiguous factor of it is realizable.
+Here$1^{rw}$ denotes$rw$ consecutive count-one symbols, not raw source bits.
+
+\begin{proof}
+Initial countzero forces the first$w$ bits tozero. The first rise toone
+adds aone. Repeated countone thereafter makes the source repeat its outgoing
+bits, with oneone per period$w$. At the transition after$rw$ count-one
+windows thatone is exactly the outgoing bit; a rise tocounttwo would require
+an entering bittwo, violating(3). The proper prefix$0,1^{rw}$ is realized
+by this periodic continuation. The proper suffix$1^{rw},2$ is realized by
+choosing a oneone initial window whose outgoing bit at the final rise iszero;
+such a phase exists because$w\ge2$. Every other proper contiguous factor is
+contained in that prefix or suffix, hence is also realizable.
+\end{proof}
+
+For any proposed fixed check length$H$, choose$rw+2>H$. Every length-at-most$H$
+factor of(7) is legitimate, yet the complete word is not. Thus no fixed set
+of local bounded-length forbidden factors exactly recognizes this language.
+This is a finite-history limitation, NOT infinite memory or new symbolic
+dynamics theory. Finite-state source recognition still works.
+It concerns time-homogeneous checks using only bounded count factors. An
+external phase/clock, source-state hint or known anchored prefix is additional
+information and may change that model; none is declared impossible here.
+
+For$w=2$ an exact deterministic recognizer has four states: $U=\{0,1\}$,
+$Z=\{0\}$,$O=\{1\}$ and rejection$\bot$. A set stores possible next source
+bits consistent with the count prefix. Initial state is$U$; every nonrejecting
+state accepts. Readcountzero sends$U,Z$ to$Z$ and rejects$O$; readcounttwo
+sends$U,O$ to$O$ and rejects$Z$; readcountone exchanges$Z,O$ and fixes$U$.
+Rejection is absorbing. This is subset construction on the ordinary
+two-node graph whose edge$z\to z'$ has label$z+z'$.
+The four states are minimal: zero distinguishes$Z,O$; two distinguishes
+$U,Z$; zero distinguishes$U,O$; the empty suffix distinguishes rejection.
+Two state bits suffice although no fixed count-history window is exact.
+Native normalization bytwo preserves all labels exactly in BF16/FP32.
+
+For general$w$, the standard graph retains the last$w-1$ source bits, appends
+an entering bit and emits their length-$w$ count. It has$2^{w-1}$ raw states;
+this is an upper construction, not a proved minimum for every observation
+contract. Neither count encoding nor a local dwell controller automatically
+preserves this source language.
+
+\section{A source-constrained native controller consequence}\label{basis1}
+Consider a DIFFERENT observation clock: one complete spatial convolution
+window per event, not one native128/256-coordinate issue. Use a3by3 window
+with$C\ge1$ channels, direct correctly rounded count normalization
+$E_{9C}(k)=\operatorname{RN}_r(k/(9C))$, $r\ge8$, and a half-EMA controller
+of precision$p\ge8$. Here$\operatorname{RN}$ is binary rounding to nearest
+with ties to even. Assume no FTZ/overflow, unfused operations and exact normal
+halvings. Its inclusive low/high thresholds are$1/8,1/2$. Reset statistic
+and mode tozero. CONDITION on the FIRST observed window having all$9C$
+flagsone; its first controller output is exactly$1/2$, modeone.
+
+Now slide horizontally by one spatial site at each event. Among all later
+binary source completions, every incoming columnzero gives pointwise minimal
+counts. The first subsequent normalized real counts are
+\[
+                         2/3,\quad1/3,\quad0,\quad0.             \tag{6c}
+\]
+Every other completion has coordinatewise no smaller counts: the known
+original columns still inside each window remainone, and all additional
+flags are nonnegative. Monotonicity of direct rounding and native half
+updates makes this one actual source completion a simultaneous lower
+trajectory for all future controller statistics. This is a restricted
+monotonicity construction, not a universal common-adverse-source theorem
+for signed comparisons or arbitrary adaptive thresholds.
+
+In exact real arithmetic the four subsequent statistics are
+\[
+                  7/12,\quad11/24,\quad11/48,\quad11/96.         \tag{6d}
+\]
+Thus the earliest low exit is the fourth subsequent event; the completed
+high-mode run has lengthfour including the birth event. This statement
+also holds for the stated native direct-encoder formats. For values in
+$[0,1]$, each source rounding has absolute error at most
+$\epsilon=2^{-9}$, and each rounded controller addition at most$\epsilon$;
+halvings are exact. After the exact birth, the statistic discrepancy obeys
+$e_{j+1}\le e_j/2+3\epsilon/2$, hence$e_j<3\epsilon=3/512$.
+All three pre-exit values in(6d) remain above$1/8$, and the fourth remains
+below because$1/8-11/96=1/96>3/512$. Monotonicity prevents any other source
+completion from exiting earlier; the zero-column completion attains this
+four-event exit. The derivation is analytical, not an executed native campaign.
+
+If the source statistic could instead be freely chosen per event, inputs
+$1,0,0$ would produce the completed high run110 of lengthtwo. That word
+does not describe the saturated first window and the subsequent real
+3by3 source motion. Source geometry alone changes the sharp dwell claim.
+No numerical error, energy price or network calibration is needed for this
+separation. It is not a claim that saturated outlier windows are common.
+
+The statement does NOT cover rounded-reciprocal normalization, independently
+retuned thresholds, another source version, an arbitrary observer reset,
+Winograd values or a native K-panel count. A3by3 multi-channel window can
+span many native issues, and the observation/decision/acquisition schedule
+must be paid. Full FP32 returns and device issue counts are not measured
+by four spatial shifts. Larger1D windows have another trajectory; the
+integer25 is not a justification for treating a5by5 window as1by25.
+
+\section{Sharp late copied-view queries from the fibre}
+Suppose the full count word has already been acquired, the raw source is
+unavailable, and a later query specifies nonnegative coordinate multiplicities
+$a_i$ on the SAME finite source. Its count is
+$Q=\sum_i a_i b_i$. Grouping(4) by residue gives
+\[
+ Q=C+\sum_{j=0}^{w-1}v_j b_j,\qquad
+ C=\sum_i a_i P_{i\bmod w,\lfloor i/w\rfloor},\quad
+ v_j=\sum_{i\equiv j\ (\mathrm{mod}\ w)}a_i.            \tag{8}
+\]
+Absorb forced seeds into$C'$ and set$R=k_0-L$. The free seeds are precisely
+a binary vector of weight$R$. Sort their$v_j$ as
+$v_{(1)}\le\cdots\le v_{(F)}$. Exact attainable extrema are
+\[
+ Q_{\min}=C'+\sum_{j=1}^{R}v_{(j)},\qquad
+ Q_{\max}=C'+\sum_{j=F-R+1}^{F}v_{(j)}.                \tag{9}
+\]
+For$R=0$ the sums are empty. Choosing the respective seed subsets attains
+each endpoint. This is elementary fixed-cardinality linear optimization
+(a uniform-matroid base), not a new optimization algorithm. Selection rather
+than full sorting may compute the endpoint sums. A numerical threshold guard
+can use these integer bounds, but a rounded nonlinear controller history
+cannot be replaced by an arbitrary affine score in(8).
+
+An interval between the endpoints need not contain only attainable values;
+for example free weights$0,2$ with$R=1$ give possible answerszero/two, notone.
+For an EXISTENCE query in the interior, full subset-sum information may matter.
+Thus(9) proves sharp extrema, not an exact interval-valued answer language.
+
+The observation contract is essential. Known query during raw scanning
+permits direct counting. A retained full source flag word or the feeder's
+existing raw line buffer is a mandatory strong baseline. The$T$ input count
+records and their acquisition are not free storage. Existing raw memory can
+make an apparent retained-state lower bound have ZERO incremental SRAM cost.
+Preparing the residue relation and query weights costs host work too.
+For arbitrary later raw positions, computing$C$ in(8) also needs their
+prefix sums$P_{j,r}$ from retained count records, an appropriate index or
+a paid input replay. The$O(w)$ seed summary alone does NOT answer every
+such query. For queries confined to the initial window, all$P_{j,0}=0$,
+so this extra transcript requirement disappears. Neither result grants
+unpaid history storage or sublinear one-pass acquisition of arbitrary views.
+No proof of useful energy, bandwidth or simulator speed follows merely from
+reducing a generic reconstruction to(9).
+
+A simple storage control is already unfavorable to a literal count-tape
+implementation. For binary sources, a packed flag map of the WHOLE source
+uses$N=w+T-1$ bits and answers every later flag/count query exactly. Fixed-width
+count records use at least$T\lceil\log_2(w+1)\rceil$ bits BEFORE metadata.
+For$w\ge2,T\ge w$, this is at least$2T>N$. This rejects a blanket memory
+compression claim for the uncompressed count tape. Compressed counts,
+already-required common telemetry, retained raw sources, restricted queries
+and different acquisition access need their own complete comparisons. An
+uncertainty bound and exact actual-source reconstruction are different
+obligations; one cannot claim a compression gain by comparing their sizes.
+
+\section{Why two-dimensional fixed windows need another integrality argument}
+On a5by5 source, indexed fromzero, keep only three unknown flags:
+$a$ at$(1,1)$, $b$ at$(2,3)$, $c$ at$(3,2)$. Every other flag is KNOWNzero.
+Select valid3by3 windows with origins$(0,1)$,$(1,0)$,$(2,2)$. Their counts are
+\[
+                     (a+b,\ a+c,\ b+c).               \tag{10}
+\]
+The common source assignment needed for counts$(1,1,1)$ would be
+$a=b=c=1/2$, impossible for flags. Its fractional LP relaxation IS feasible.
+The incidence submatrix has determinant$-2$. Therefore the complete translated
+3by3 incidence matrix need not be totally unimodular; the one-dimensional
+interval proof cannot be imported by flattening the pixels.
+The exact three-count image also requires an even count sum and the individual
+solutions$(k_1+k_2-k_3)/2$, etc., to lie in$\{0,1\}$.
+
+KNOWNzero flags outside the three coordinates are crucial for infeasibility
+of that particular triple: unknown other pixels can change its answer.
+The submatrix proof establishes non-unimodularity, not NP-hardness or a typical
+sparse activation distribution. No exact complexity transfer from the
+row/column-and-block reconstruction problem in\cite{tomography} is asserted.
+
+\section{Research implication and remaining application obligation}
+This identifies three different useful source models: independently allowed
+window statistics (a relaxation), joint linear/fibre consistency, and a
+finite source-language recognizer. The normalized native encoder and matrix
+execution must be composed with the appropriate one. All of these models
+have established adjacent apparatus; a generic algebra is already prior.
+
+The earlier C cost-profile construction cannot use a post-divergence NN tape
+for free. Here source legality is derived before any simulated NN tensor is
+claimed. It can tighten a claim model, but is not yet a cheaper correct
+end-to-end comparison. Nor does excluding one impossible adverse history
+prove a significant global energy bound: a different realizable history may
+attain the same worst cost. A useful next test needs a stated query, source
+contract, complete acquisition cost and equally fused/source-aware controls.
+No additional numerical campaign is warranted merely to verify elementary
+subset construction or accumulate more passing gates.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Typed flags and observations} (p.~\pageref{basis0}) and
+\emph{A source-constrained native controller consequence} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{flow} M. Maher et al. Flow-Based Propagators for the SEQUENCE and
+Related Global Constraints. CP2008,159--174.
+\url{https://cquimper.github.io/publications/sequenceflow.pdf}.
+Focused Sections6--7, Theorems3--4 and local Theorem4 proof; experiments not
+reproduced. General interval feasibility is existing apparatus.
+\bibitem{binary} J. Sporring, S. Darkner. Reconstructing Binary Signals from
+Local Histograms. Entropy24(3),433,2022. DOI10.3390/e24030433.
+\url{https://www.mdpi.com/1099-4300/24/3/433}.
+Read Sections2--3/equations6--22 and Section4.1; later bounds/code not audited.
+\bibitem{algebra} J. Sporring, S. Darkner. An Algebra for Local Histograms.
+Frontiers in Computer Science4,939563,2022. DOI10.3389/fcomp.2022.939563.
+\url{https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2022.939563/full}.
+Read Sections2--4 definitions/explanatory text; some displayed formulas absent
+from reader, exact formulas/Section5 proof not audited or reproduced.
+\bibitem{tomography} A. Alpers, P. Gritzmann. Reconstructing Binary Matrices
+under Window Constraints from Their Row and Column Sums. Fundamenta
+Informaticae155(4),321--340,2017. DOI10.3233/FI-2017-1588.
+\url{https://arxiv.org/html/1702.06121v1}.
+Focused Introduction/Section2/definitions/Theorems1--2 statements only;
+proofs and algorithms not audited or reproduced.
+\bibitem{automata} M. O. Rabin, D. Scott. Finite Automata and Their Decision
+Problems. IBM JRD3(2),114--125,1959. Existing primary review reading scope
+applies; no new full proof audit here. Subset recognition/minimality is prior.
+\end{thebibliography}
+\end{document}

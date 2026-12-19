@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Whole-receiver error envelopes and exact checking of an approximate frame}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the scientific discriminator}
+The protocol was frozen BEFORE implementation. This grouped derivation is
+written AFTER source preparation but BEFORE its first hosted numerical run.
+It uses classical Rayleigh quotients, congruence and Gershgorin bounds, not a
+new eigenvalue method or a claimed PhD apparatus. Generic approximate-and-
+certify methods are established\cite{flint}. The earlier panel-scope
+note already supplies a full-isometry/singular-panel example; it is not
+rediscovered here. No trained-weight result or hardware benefit is known yet.
+
+\section{One output claim, two valid scalar envelopes}\label{basis0}
+Let $V\in\mathbb R^{N\times K}$ be a fixed decoded receiving matrix,
+$N,K\ge1$, and $e\in\mathbb R^K$ a source reconstruction error.
+Stack $P\ge1$ consecutive row panels $V_p$ into $V$, without dropping any
+output. Define $G_p=V_p^TV_p$, $G=\sum_pG_p=V^TV$, and $E=\|e\|_2^2$.
+Then the SAME whole-output squared error $D=\|Ve\|_2^2$ obeys
+\[
+ \lambda_{\min}(G)E\le D\le\lambda_{\max}(G)E
+                  \le\left(\sum_p\lambda_{\max}(G_p)\right)E. \tag{1}
+\]
+The last inequality is the ordinary spectral-norm triangle bound for PSD
+matrices. Individual panel null spaces need not intersect nontrivially.
+No source randomness or independence of quantization errors is needed.
+The whole-output budget is not a guarantee on each individual panel.
+
+Suppose a valid full upper bound $u$ and valid panel lower bounds $l_p$ satisfy
+$u<\sum_p l_p$. For $E=1$, every squared budget
+$u\le\beta<\sum_p l_p$ is certified by the full scalar envelope, while even
+the ideal SUM of panel spectral envelopes exceeds it. This proves an interval
+of possible budgets, not a frequency of neural admissions, a realized residual
+direction or task accuracy. The strong global scalar norm bound is an existing
+baseline, not a proposed novel observer. Testing its actual usefulness before
+building more expensive observers is the purpose of this diagnostic.
+
+\section{An approximate frame is an untrusted proposal}\label{basis1}
+Let $Q\in\mathbb R^{K\times K}$ be any proposed finite dyadic frame, not
+assumed orthogonal. Define $S=Q^TQ$ and $H=Q^TGQ$.
+Exact Gershgorin calculations give numbers $s_-,s_+,h_-,h_+$ such that
+\[
+ s_-I\preceq S\preceq s_+I,\qquad
+ h_-I\preceq H\preceq h_+I.
+\]
+For a real symmetric matrix $A$, these are the minimum of
+$A_{ii}-\sum_{j\ne i}|A_{ij}|$ and maximum of
+$A_{ii}+\sum_{j\ne i}|A_{ij}|$. They are classical bounds.
+
+\begin{proposition}[Standard congruence/Rayleigh consequence]
+If $s_->0$, then $Q$ is invertible and
+\[
+ \max\{0,h_-/s_+\}\le\lambda_{\min}(G)
+ \le\lambda_{\max}(G)\le h_+/s_-.                       \tag{2}
+\]
+Each ratio $H_{ii}/S_{ii}$ is additionally a Rayleigh quotient of $G$.
+Thus its maximum lower-bounds the largest eigenvalue, and its minimum
+upper-bounds the smallest eigenvalue.
+\end{proposition}
+\begin{proof}
+The positive bound on $S$ proves $Q$ invertible. Every nonzero vector is
+$Qz$ for some nonzero $z$. Its Rayleigh quotient is
+$z^THz/(z^TSz)$. Positive denominator bounds give (2); if $h_-<0$, use
+$G=V^TV\succeq0$ rather than an invalid negative-numerator ratio argument.
+Taking $z$ equal to a coordinate vector gives the last assertion.
+\end{proof}
+If $s_-\le0$, refuse this certificate. Do not repair it by assuming approximate
+orthogonality. A different valid certificate may still exist.
+
+Write $V=2^aW$ and $Q=2^bZ$, with integer matrices $W,Z$. Then
+$S=2^{2b}Z^TZ$, $H=2^{2a+2b}Z^T(W^TW)Z$.
+All products and Gershgorin sums can be computed exactly using integers;
+the common frame exponent cancels from each ratio, leaving $2^{2a}$.
+The independent check can form $H$ instead as
+$2^{2a+2b}(WZ)^T(WZ)$, avoiding reliance on the producer's Gram-congruence
+implementation. Wide Python integers here are an OFFLINE verification tool,
+not an inexpensive hardware observer.
+
+For every panel, a nonzero supplied dyadic vector $v$ gives the exact lower
+bound $\|V_pv\|_2^2/\|v\|_2^2$ on $\lambda_{\max}(G_p)$.
+No convergence of its numerical power iteration is needed for soundness.
+Poor proposals can give loose bounds and a negative research result.
+
+\section{Actual input and native boundaries}
+The frozen input is one complete stored expansion receiver, N768/K192.
+INT8 codes are padded to256 only in storage, with one FP32 step per output
+row. The declared coefficients are the original bank's FP32 reconstruction
+of code times step, trimmed to192. The experiment binds its reconstructed
+word hash. It does NOT recover original unquantized trained weights.
+
+Binary64 exactly multiplies a binary32 step by a seven-bit integer; conversion
+to binary32 reproduces that reference. An independent integer nearest-even
+converter verifies every reconstructed word. No native BF16/FP8 multiplication,
+device-specific rounding, receiving tensor or task metric is implied by (1).
+A relative receiving budget cannot use an unobserved reference denominator.
+The final intended native comparison needs its own coefficient and arithmetic
+defect bounds, as in the older native-fidelity notes.
+
+The diagnostic's conditional geometry uses twelve BF16 or six FP8 row issues
+for M1,N768,K192. This is not a device-cycle/energy result or an assertion
+that the stored FP32 weights are admitted FP8 operands. M is not forced to128.
+The two formats' padded RHS frames total589824bytes; their source buffers,
+metadata and all other live objects still share argument memory.
+Each exposed return
+contains128FP32 scalars. No RHS bandwidth or internal accumulation is assumed.
+
+The frozen gate includes the actual input and two small known diagonal-Gram
+controls, complete frames/probes/reports, an independent exact check and eight
+damage controls. A successful audit verifies this finite calculation, not
+novelty, network prevalence, a new policy or the general proofs mechanically.
+No automatic layer/rank/sweep extension follows from either sign of the result.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One output claim, two valid scalar envelopes} (p.~\pageref{basis0}) and
+\emph{An approximate frame is an untrusted proposal} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-whole-receiver-scope.md}{Related record on whole receiver scope}.
+The spectral comparison concerns one saved expansion receiver.
+
+\begin{thebibliography}{9}
+\bibitem{flint} FLINT3.7.0-dev documentation. Eigenvalue enclosures.
+\url{https://flintlib.org/doc/algorithms/ball-arithmetic/eigenvalues.html}.
+Focused approximation/global-enclosure description,15December2026; no library
+execution or cited-proof audit. The documentation warns that parts are LLM-
+generated. This source records prior practice, not proof of the derivation here.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{When numerical values can change a refinement decision}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Status and purpose.}
+ The derivations below are elementary
+analytical baselines, not established scientific novelty or measured hardware
+benefits. They specialize optimal recovery and functional compression; neither
+adaptive information nor property-preserving abstraction is a new apparatus
+\cite{Basu2019,Basu2022,Giacobazzi2000,Krieg2025,Permuter2011}.
+The purpose is to distinguish
+conditions under which observing actual values can alter the necessary reads.
+The companion note
+\texttt{future-\allowbreak{}contexts-\allowbreak{}and-\allowbreak{}retained-\allowbreak{}numerical-\allowbreak{}state-\allowbreak{}20261212.tex} considers
+all admissible future contexts; here the consumer is fixed and observations
+are explicitly restricted to revealing source blocks.
+
+\section{Fixed linear consumer and block observations}\label{basis0}
+
+Let $B$ be a finite index set of disjoint source blocks. For each $b\in B$,
+let $d_b\geq1$ be its dimension, $c_b\in\mathbb R^{d_b}$ a known centre,
+and $S_b\subset\mathbb R^{d_b}$ a nonempty compact set satisfying $S_b=-S_b$.
+The admissible source is the full Cartesian product
+\[
+ x_b=c_b+s_b,\quad s_b\in S_b,\qquad
+ \mathcal D=\prod_{b\in B}(c_b+S_b).
+\]
+This is a set-valued guarantee, not an independence assumption about random
+samples. Every combination in the product must remain admissible after any
+observations of other blocks. Correlations narrowing this set are excluded.
+
+Let $p\geq1$ be the output dimension, $y_0\in\mathbb R^p$ a known offset,
+and $A_b:\mathbb R^{d_b}\to\mathbb R^p$ known linear maps. The exact-real
+reference consumer is
+\[
+ F(x)=y_0+\sum_{b\in B}A_bx_b.
+\]
+An observation reveals one entire $x_b$ exactly. Let $O\subseteq B$ be the
+revealed blocks and $U=B\setminus O$ the unrevealed ones. Define
+\[
+ m_O=y_0+\sum_{b\in B}A_bc_b+
+                  \sum_{b\in O}A_b(x_b-c_b),\qquad
+ Z_U=\left\{\sum_{b\in U}A_bs_b:s_b\in S_b\right\}.
+\]
+The possible outputs after this transcript are exactly $m_O+Z_U$.
+All statements concern information/recovery cost; computing $m_O$, a decoder,
+or a radius is not assumed to be free in an eventual implementation.
+
+\begin{lemma}[Exact radius for the symmetric conditional output set]
+Fix any norm $\|\cdot\|$ on $\mathbb R^p$. If the decoder may output any
+$z\in\mathbb R^p$, its minimum worst-case absolute error is
+\[
+ \inf_z\max_{u\in Z_U}\|m_O+u-z\|
+       =R(U):=\max_{u\in Z_U}\|u\|.
+\]
+Thus feasibility for a fixed absolute tolerance $\tau\geq0$ depends on $U$
+alone: it is equivalent to $R(U)\leq\tau$.
+\end{lemma}
+\begin{proof}
+The set $Z_U$ is compact and centrally symmetric. The choice $z=m_O$ has
+error $R(U)$. For any $u\in Z_U$, both $m_O+u$ and $m_O-u$ are possible.
+The triangle inequality gives
+\[
+ 2\|u\|\leq\|m_O+u-z\|+\|m_O-u-z\|.
+\]
+At least one term is at least $\|u\|$. Taking a maximising $u$ proves the
+opposite inequality, including $Z_\varnothing=\{0\}$.
+\end{proof}
+
+\begin{proposition}[No value-dependent reduction in refinement cost]
+Assign each block a fixed positive read cost $w_b$. A deterministic adaptive
+policy must terminate with an output having error at most $\tau$ on every
+source in $\mathcal D$. Define
+\[
+ C_* = \min_{O\subseteq B:\,R(B\setminus O)\leq\tau}
+                      \sum_{b\in O}w_b.
+\]
+Every terminating transcript of every such policy costs at least $C_*$.
+One fixed observation set achieves $C_*$ on every input. Hence adaptation
+to revealed values cannot reduce either worst-case or expected read cost,
+for any input distribution, within this model.
+\end{proposition}
+\begin{proof}
+At a stopping transcript, the full remaining product is still possible:
+adaptive choices made earlier depend only on already revealed blocks.
+The lemma therefore forces $R(B\setminus O)\leq\tau$. Its cost is at least
+the displayed minimum. A minimising fixed $O$ followed by output $m_O$
+attains this minimum for every source. Repeated reads only add cost.
+\end{proof}
+
+Convexity of the source sets is not needed here. The decisive condition is
+that each remaining output set has the same shape, up to translation,
+independently of the observed values. This is a more restricted observation
+model than arbitrary adaptive linear information. No general zero-adaptivity
+theorem for arbitrary numerical systems follows.
+
+For scalar interval blocks, $p=d_b=1$, $S_b=[-h_b,h_b]$ with known
+$h_b\geq0$, and scalar $A_b=a_b$, the exact radius is
+\[
+ R(U)=\sum_{b\in U}|a_b|h_b.
+\]
+Computing the cheapest feasible set is a separate combinatorial problem.
+An explicit radius does not make that optimisation automatically efficient.
+
+\section{A mixed absolute and relative contract changes the conclusion}
+
+Restrict the output to a scalar. After any observation, suppose its attainable
+minimum and maximum are $\ell=m-R$ and $v=m+R$, with $R\geq0$.
+This holds for the preceding compact symmetric scalar model, even if the
+interior points do not fill the interval. Require one decoder output $z$ to
+satisfy
+\[
+ |z-y|\leq\alpha+r|y|
+\]
+for every still possible scalar reference output $y$, where the absolute
+allowance $\alpha\geq0$ and relative allowance $0\leq r<1$ are fixed.
+Define the lower and upper allowed-output functions
+\[
+ L(y)=y-\alpha-r|y|,\qquad H(y)=y+\alpha+r|y|.
+\]
+Both functions are increasing. Therefore the intersection of all allowed
+output intervals is exactly $[L(v),H(\ell)]$, when nonempty.
+
+\begin{proposition}[Exact scalar stopping rule]
+A common admissible output exists if and only if
+\[
+ \boxed{R-r\max(|m|,R)\leq\alpha.}
+\]
+When it exists, the midpoint $(L(v)+H(\ell))/2$ is a valid decoder output.
+\end{proposition}
+\begin{proof}
+The condition is $L(v)\leq H(\ell)$, or
+$2R-r(|m+R|+|m-R|)\leq2\alpha$.
+Use $|m+R|+|m-R|=2\max(|m|,R)$. Monotonicity ensures all intermediate
+attainable targets impose no stronger bounds than the two attained extremes.
+\end{proof}
+
+With $r=0$, the condition is the earlier value-independent $R\leq\alpha$.
+For $r>0$, observing values changes $m$ and can change whether refinement
+may stop. If $\alpha=0$ and $y=0$ remains possible, its allowed output is
+exactly zero; no relative-error denominator or implicit zero exclusion is used.
+
+\paragraph{Finite exact counterexample to extending the absolute result.}\label{basis1}
+Let $x_1\in\{0,16\}$ and $x_2\in\{-1,1\}$ with every pair admissible,
+and let $F(x)=x_1+x_2$. Each block read costs one. Use $\alpha=0$ and
+$r=1/10$. Reading $x_1$ first gives:
+\begin{itemize}
+ \item $x_1=16$: $m=16$, $R=1$. The stopping condition holds, and $z=16$
+       meets the relative tolerance for both possible outputs $15$ and $17$.
+ \item $x_1=0$: $m=0$, $R=1$. The condition fails. Reading $x_2$ then
+       permits exact reconstruction.
+\end{itemize}
+No fixed single-block policy is sufficient for all inputs. Reading only
+$x_1$ fails on $x_1=0$. Reading only $x_2$ leaves outputs $-1,15$ or $1,17$,
+whose relative-acceptance intervals are disjoint. With equally likely values
+of $x_1$, the adaptive policy costs $3/2$ in expectation, whereas a fixed
+valid read set costs two. This expected cost is optimal among these policies:
+the first read is necessary, starting with $x_2$ always requires the other
+read, and starting with $x_1$ needs the second read exactly half the time.
+The worst-case cost remains two. This is an analytical proof, not an executed
+experiment, network result or measured speedup.
+
+\paragraph{Comparator clarification after the sequential-testing reading.}
+The fixed comparator above is a preselected complete read set, not a fixed
+test order with certificate-based stopping. The order $x_1$ then $x_2$, with
+the stated stopping rule, already attains the $3/2$ expected cost. There is
+no demonstrated benefit from changing the next test in response to its value.
+Paid Boolean evaluation explicitly uses certificate stopping and has
+established optimal fixed orders for conjunctions and disjunctions
+\cite{Deshpande2014}. Future experiments must compare early stopping and
+adaptive ordering separately. The absolute-error no-gain proposition is
+stronger: in its restricted class even value-dependent stopping cannot beat
+the cheapest valid fixed set.
+
+\section{Scientific use and limits}
+
+This separates three questions: how much uncertainty remains, which output
+contract is required, and whether acquiring actual values can change the
+admissible action. Source precision or residual radius alone does not answer
+the third question. The mixed scalar rule provides a finite sufficient
+stopping statistic $(m,U)$, with $R$ determined by $U$. It does not imply
+that these statistics are cheaply available for a dense matrix consumer.
+Nor does a low-dimensional real statistic imply a small fixed-width word:
+the precision needed to retain it is a separate obligation.
+
+For an unrestricted vector decoder and coordinatewise mixed tolerances, the
+scalar criterion applies to each output coordinate separately; the required
+centres and radii may themselves be expensive to obtain. It does not transfer
+unchanged to Euclidean relative error or a restricted joint output codebook.
+
+Other explicit ways to leave the no-gain class include conditional source
+correlations, nonlinear/discontinuous consumers, value-dependent costs or
+deadlines, partial-bit observations, bounded failure risk and a context that
+is learned over time. These are possible mechanisms, not proven benefits.
+Exact preservation of quantized output codes is a discontinuous output
+contract, distinct from an absolute error allowance before quantization.
+The existing finite Winograd witness and paid prefix-refinement prototype
+must be interpreted with their actual contracts; neither contradicts this
+restricted absolute-error result.
+
+The next substantive step is to determine whether a tractable, reusable class
+of finite-arithmetic consumers admits similarly useful stopping-state and
+service-cost results. A generic Bellman recurrence, a renamed hypergraph or
+an expanded partially observed game would not establish new scientific value.
+No claim of a missing general apparatus is made here.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed linear consumer and block observations} (p.~\pageref{basis0}) and
+\emph{Finite exact counterexample to extending the absolute result} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Basu2019} S. Basu, D. Seo, and L. R. Varshney.
+\emph{Functional Epsilon Entropy}. arXiv:1910.08276v1, 2019;
+DCC 2020, pp. 332--341. DOI: 10.1109/DCC47342.2020.00041.
+Focused model/characteristic-hypergraph and partially known function reading.
+\bibitem{Basu2022} S. Basu, D. Seo, and L. R. Varshney.
+\emph{Hypergraph-Based Source Codes for Function Computation Under Maximal
+Distortion}. IEEE JSAIT 3(4), 824--838, 2022.
+DOI: 10.1109/JSAIT.2022.3232222; arXiv:2204.02586v2.
+Focused definitions, side-information decoder and successive-refinement statement.
+\bibitem{Giacobazzi2000} R. Giacobazzi, F. Ranzato, and F. Scozzari.
+\emph{Making Abstract Interpretations Complete}. JACM 47(2), 361--416, 2000.
+DOI: 10.1145/333979.333989. Focused Introduction and Section 5.1 statements.
+\bibitem{Krieg2025} D. Krieg, E. Novak, and M. Ullrich.
+\emph{On the power of adaption and randomization}. arXiv:2406.07108v2, 2025.
+Introduction and model; general information-count comparisons do not account
+for the read costs of the restricted model used in this draft.
+\bibitem{Permuter2011} H. H. Permuter and T. Weissman.
+\emph{Source Coding With a Side Information ``Vending Machine''}.
+IEEE TIT 57(7), 4530--4544, 2011.
+DOI: 10.1109/TIT.2011.2145510. Focused decoder model, action timing and
+theorem scope; paid information acquisition already has a coding model.
+\bibitem{Deshpande2014} A. Deshpande, L. Hellerstein, and D. Kletenik.
+\emph{Approximation Algorithms for Stochastic Boolean Function Evaluation
+and Stochastic Submodular Set Cover}. SODA 2014, 1453--1466.
+DOI: 10.1137/1.9781611973402.107; arXiv:1303.0726v2.
+Focused problem, certificate and threshold formulations; approximation proofs
+not audited.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Causal receiver admission with an exact-width completion}
+\author{}
+\date{16 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+Let an ordered sequence of matrix tiles feed deterministic vector
+operators. Tile $i$ has a common raw-source view with a numerical
+observation arriving at a modeled cost. The compiler fixes the
+tile order and known service options for wide reference arithmetic.
+Narrow options can be admitted using the newly available tile data.
+The downstream receiver combines branch vectors by specified
+coefficients $c_i$ and then applies a coordinatewise ReLU.
+Archived participants include two hardware convolution lowerings
+and a standalone four-row GEMM control with BF16 source activation
+captures and synthetic static weights. No future branch numerical
+certificate is available to the policy.
+
+\paragraph{Numerical stopping invariant.}\label{basis0}
+Let $E_i$ be a vector of signed intervals enclosing the error of
+the chosen branch output. A zero-error action is always available.
+Carry the sum $Q_t=\sum_{i\le t} c_iE_i$ using signed interval
+arithmetic. Let $L_t>0$ be a nondecreasing lower bound on
+the final reference receiver scale $A$. Admit a new prefix only if
+\[
+  \sup_{e\in Q_t}\lVert e\rVert_\infty \le \epsilon L_t .
+\]
+For a sum of nonnegative branch outputs, each seen branch gives
+lower bounds on its exact ReLU output. Their nonnegative
+coordinate sums, maximized across coordinates and compared with
+a fixed positive floor, provide $L_t$. Unseen branches and
+unobserved current branches may contribute their trivial
+nonnegative lower bound. For a signed contrast the common floor
+is a valid default. At the final cut the true preactivation error
+of the join belongs to $Q_t$. The final ReLU is nonexpansive
+coordinatewise, and $L_t\le A$, which proves the final
+normalized contract. During execution, a zero-error suffix
+also preserves the numerical bound. Directed cancellation may
+tighten $Q_t$ in regions where the signed component bounds prove
+it. This construction does not rely on cancellation of unknown
+independent errors.
+
+\paragraph{Time reserve invariant.}\label{basis1}
+For a service state $s$ at a tile boundary and $m$ remaining
+tiles, let $V_m(s)$ be the minimum completion time among known
+wide continuations. All bank, conversion, matrix, link and live
+release clocks at the boundary are part of $s$. Future source
+read costs and the service of wide actions are known for this
+control; the numeric values and their certifiable narrow options
+are not. Before paying the next observation, test whether at
+least one wide action after paying still has completion time
+at most $V_m(s)$ with a wide suffix. If the test fails, take
+an optimal wide action and skip this observation. If it passes,
+at least one such action remains certified regardless of the
+observation outcome. Execute a numerically admissible action
+only when its continuation fits that same time reserve.
+
+\begin{proposition}
+Under the stated service model, the time reserve is nonincreasing
+along the causal policy, its final completion is no later than
+the initial exact-width optimum, and the receiving tolerance
+remains certified.
+\end{proposition}
+For an observation that passes its guard, the selected action is
+tested using the actual paid transition. The new state $s'$
+has $V_{m-1}(s')\le V_m(s)$ by the guard and action test.
+If the observation is skipped, a minimizing first wide
+action exists in the declared finite service model and attains
+equality. The numerical invariant admits both cases by the
+availability of a zero-error action and the nondecreasing
+lower scale. At $m=0$ the reserve is the actual finish clock.
+This argument does not introduce a cohort-wide numerical
+preview. It does use either a computable minimum over known
+wide suffixes or a replacement certificate with the correct
+time inequality.
+
+\paragraph{What can fail to transfer.}
+An observer delayed by data-dependent service or a warm state
+not described by $s$ can violate its modeled price. Delaying
+remaining optional observations cannot make a promised wide
+completion impossible only when they were excluded from that
+completion in the first place. For general DAGs a wide
+completion still supplies an incumbent, but computing an exact
+minimum over all wide schedules can be expensive. A fixed
+wide successor witness can replace that minimum at the cost of
+a weaker time reserve; suffix summaries or ISA hints can cache
+such witnesses. The numerical and timing claims here are relative
+to the fixed finite receiver and service model. They do not
+establish hardware energy savings or neural task accuracy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Numerical stopping invariant} (p.~\pageref{basis0}) and
+\emph{Time reserve invariant} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-streamed-receiver-admission/README.md}{2026-12-16 streamed receiver admission}.
+\end{itemize}
+
+\end{document}

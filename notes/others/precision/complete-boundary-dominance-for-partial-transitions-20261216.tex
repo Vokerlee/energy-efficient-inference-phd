@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Dominance of partial wide hardware transitions}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{The pointwise order to preserve.}\label{basis0}
+A fixed producer schedule can be timed by a state of resource
+clocks at a tile boundary. A scalar finish clock alone gives
+too little information for an arbitrary continuation. In the
+ordered convolution and GEMM model, a complete boundary for
+wide continuations contains the bank, preparation, matrix,
+return-link and vector clocks, the last pending conversion
+completion, ordered input-release clocks, and an output-storage
+release function $Q(d)$ for admitting another $d$ bytes.
+Only wide continuations are under consideration. A later
+narrow conversion can require an additional history of
+conversion credits and its launcher clock.
+
+We compare states by componentwise inequality, including
+$Q_s(d)\le Q_t(d)$ for all demands $d$ queried by legal
+allocation schedules. If all planned sizes and the capacity
+are integer multiples of $g$, and the arithmetic for credit
+requests of a subsequent stage uses only sums of such sizes,
+it suffices to provide entries at demand steps $g$.
+For capacity $C$, there are exactly $C/g$ positive demands
+in this grid. This does not claim that every entry is necessary.
+Order within a given input release sequence and within the
+credit-demand grid provides additional inequalities that can
+reduce terms.
+
+\begin{proposition}
+For the stated fixed-order wide service model, the next tile
+transition is monotone in this boundary order. Consequently,
+if partial transitions $F$ and $G$ satisfy $F(s)\preceq G(s)$
+on every allowed input boundary $s$, then every common wide
+continuation of $F$ is no slower than the same continuation
+of $G$.
+\end{proposition}
+
+Every ordinary stage step is an addition of a fixed duration
+or maximum with a resource predecessor. To compute a storage
+wait, first inspect the ordered symbolic records produced by
+the current tile. If their live suffix crosses capacity, the
+release time responsible for the wait is one of their
+monotone stage clocks. If all those records fit, use the old
+$Q$ at the remaining demand plus the newly allocated bytes.
+The choice of expression depends on byte sizes and fixed order,
+so it is identical in the two states being compared. The same
+rule computes every output entry $Q'(d)$ needed by the next
+tile. Input clocks shift in the same fixed order. The per-step
+monotonicity then follows, and composition preserves it.
+The result includes cases where the old buffer histories have
+different lengths or record sizes.
+
+\paragraph{An incremental compiler.}\label{basis1}
+For a single wide tile, each output coordinate is a maximum
+of boundary coordinates plus fixed offsets. Compose by
+substituting those earlier coordinate functions into the
+next tile's functions. This keeps only a finite dictionary
+of scalar clocks and credit demand functions at each
+depth, rather than the whole symbolic allocation history.
+Discard a candidate transition when a surviving one is no
+slower in every output coordinate for all supported input
+states. Termwise monotone coverage is a sufficient certificate
+for this predicate. A chain of such dominance relations ends
+at a retained transition. Appending all legal actions only
+to the retained transitions preserves the optimal scalar
+completion at every completed horizon. One may then use
+scalar dominance again for the actual completion-time
+query. A faster scalar tile prefix is insufficient for
+intermediate elimination unless its remaining resource state
+is also ordered.
+
+The representation is a sufficient symbolic order for
+this service class. It does not imply polynomial frontier
+size or comparison cost. It also does not extend automatically
+to reordered release, bank conflicts outside the mapped stage
+model, or choices of actual next representations that require
+unmodeled state. If pruning is capped, report the last exact
+depth reached and the work of the search. Do not equate
+fewer symbolic transitions with a hardware-cycle saving.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The pointwise order to preserve} (p.~\pageref{basis0}) and
+\emph{An incremental compiler} (p.~\pageref{basis1}).
+
+\end{document}

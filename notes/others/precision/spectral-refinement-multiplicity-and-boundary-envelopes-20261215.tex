@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Spectral refinement: multiplicity and a boundary-envelope floor}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the exact claim being checked}
+All derivations are analytical, unexecuted; These are classical spectral and convolution
+calculations, not an established new norm algorithm or dissertation apparatus.
+They supply controls for using existing Gram-based certificates\cite{gi23,gi24}.
+No numerical source, network, GPU implementation or external response has
+been tested. Neither example disproves every upper bound in those works.
+
+The 2023 primary Appendix B.1 explicitly records linear convergence for a
+repeated largest singular value. The 2024 v1 Theorem 3 instead states
+R-quadratic convergence for any matrix norm; its Appendix C argument was read.
+The first calculation below is a direct counterexample to that unrestricted
+rate statement, not a discovery of a new spectral convergence principle.
+The second calculation separates exact finite-matrix Gram iteration from
+the filter envelope used in a selected source implementation.
+
+\section{Exact Frobenius Gram bounds and repeated singular values}\label{basis0}
+Let $A\in\R^{p\times q}$ be a nonzero matrix, where $p,q\ge1$.
+Let $s=\min(p,q)$ and $\sigma_1\ge\cdots\ge\sigma_s\ge0$ be its singular
+values. Define $A^{(1)}=A$ and $A^{(t+1)}=(A^{(t)})^T A^{(t)}$ for
+integers $t\ge1$. Its rooted Frobenius upper bound is
+\[
+ b_t=\|A^{(t)}\|_F^{2^{1-t}}
+     =\left(\sum_{j=1}^s\sigma_j^{2^t}\right)^{1/2^t}\ge\sigma_1.
+ \tag{1}
+\]
+The equality follows by squaring singular values at every Gram step. This
+is the standard Schatten-norm identity behind Gram iteration, not new here.
+
+Let $m\ge1$ be the multiplicity of the largest singular value. Dividing by
+$\sigma_1>0$, taking logarithms and using the finite remaining spectral gap
+gives
+\[
+ \log(b_t/\sigma_1)
+ =2^{-t}\log\left(m+\sum_{j>m}(\sigma_j/\sigma_1)^{2^t}\right).
+ \tag{2}
+\]
+For $m>1$, the sum tends to zero and therefore
+\[
+       b_t-\sigma_1\sim\sigma_1(\log m)2^{-t}.
+ \tag{3}
+\]
+Here $a_t\sim c_t$ means $a_t/c_t\to1$. Thus the asymptotic error ratio is
+$1/2$, not a universal superlinear rate.
+
+For the explicit matrix $A=I_2$, every Gram iterate is still $I_2$ and
+\[
+ b_t=2^{2^{-t}},\quad \sigma_1=1,\quad
+ \frac{b_{t+1}-1}{b_t-1}\longrightarrow\frac12.
+ \tag{4}
+\]
+The Frobenius norm is consistent: $\|UV\|_F\le\|U\|_F\|V\|_F$ for
+compatible matrices. Hence this example satisfies the norm premise of
+2024 v1 Theorem 3. Nor can its positive geometric error be bounded by an
+R-quadratic envelope tending to zero: any eventually Q-quadratic envelope
+decays faster than every fixed geometric sequence. This contradicts that
+unqualified rate as written, while leaving its convergence and upper-bound
+properties intact. No floating-point implementation result is asserted.
+
+\section{Finite zero-padded convolution is not closed under bulk Gram rules}
+For $n\ge1$, let $B_n\in\R^{n\times n}$ be the symmetric tridiagonal matrix
+with ones on its diagonal and first off-diagonals. It is the one-dimensional
+centered three-tap filter $(1,1,1)$ with SAME-sized zero-padded output.
+The two-dimensional all-one $3\times3$ filter on an $n\times n$ map is
+\[
+                          T_n=B_n\otimes B_n.          \tag{5}
+\]
+The tensor product follows from applying the same separable filter in
+both spatial directions. This is one input and one output channel.
+
+For $j=1,\ldots,n$, the vector with entries
+$v_i=\sin(ij\pi/(n+1))$, $i=1,\ldots,n$, satisfies the zero boundary
+conditions $v_0=v_{n+1}=0$. The identity
+$v_{i-1}+v_{i+1}=2\cos(j\pi/(n+1))v_i$ gives the eigenvalues
+\[
+ \lambda_j(B_n)=1+2\cos\frac{j\pi}{n+1},\qquad
+ \|T_n\|_2=\left(1+2\cos\frac{\pi}{n+1}\right)^2<9.
+ \tag{6}
+\]
+The largest positive eigenvalue has magnitude at least that of the most
+negative eigenvalue. Singular values of a tensor product multiply, proving
+the norm formula. At $n=3$ it is $3+2\sqrt2$.
+
+The first finite Gram already has a boundary correction. In one dimension,
+\[
+ B_3^TB_3=\begin{pmatrix}2&2&1\\2&3&2\\1&2&2\end{pmatrix},\qquad
+ G_{\rm bulk}=\begin{pmatrix}3&2&1\\2&3&2\\1&2&3\end{pmatrix}.
+ \tag{7}
+\]
+Here $G_{\rm bulk}$ comes from the full filter autocorrelation restricted
+to the three source coordinates; it equals the Gram of the FULL-output
+filter, before output cropping. Its difference from the actual Gram is
+$\operatorname{diag}(1,0,1)$. This is an exact integer identity. Treating
+every entry of the finite Gram as a shift of the bulk correlation loses
+the two edge terms. Toeplitz products and boundary corrections are classical
+structure, not a new matrix-theory result.
+
+\section{More filter iterations need not remove that floor}\label{basis1}
+Let $h^{[0]}$ be the all-one $3\times3$ scalar-channel filter and let
+$h^{[j+1]}$ be its full autocorrelation, iterated on the resulting filter.
+All coefficients remain nonnegative. For any finitely supported scalar
+filter $h$, the sum of its full autocorrelation coefficients is
+$(\sum_a h(a))^2$. Therefore
+\[
+ \sum_a h^{[j]}(a)=9^{2^j},\qquad
+                 g_j=\left(\sum_a|h^{[j]}(a)|\right)^{2^{-j}}=9.
+ \tag{8}
+\]
+The known infinite-domain norm bound $9$ is valid for this finite crop too,
+but it cannot converge to (6) at fixed finite $n$. In particular,
+$g_j-\|T_3\|_2=6-2\sqrt2>0$ for every $j$.
+
+This calculation matches the EXACT-REAL algebra of the inspected routine
+\texttt{compute\_spectral\_rescaling\_conv} at repository revision
+\texttt{7d11545b\allowbreak{}0ce47999\allowbreak{}cddcf833\allowbreak{}94b92cb8\allowbreak{}f8e5b05e}. It normalizes the current
+filter, performs full-padding self cross-correlation, then takes a rooted
+absolute coefficient sum and restores accumulated normalization. Repeated
+normalization cancels in exact arithmetic. Neither this routine nor its
+\texttt{compute\_delattre2024} caller receives the image dimension $n$.
+Their actual rounded output was NOT executed or verified here.
+
+This separates the two representations; it does not refute an upper bound
+simply because it is loose. The paper's finite-matrix sequence and its
+filter-based estimate must be kept distinct when invoking convergence.
+Its Appendix D equalities involving finite Gram entries need additional
+boundary justification under the SAME-sized setting of Section III-B.
+This is a scoped analytical concern, not a reproduced public erratum or a
+claim about all possible interpretations, later versions or implementations.
+
+\section{Refinement axes and research use}
+For any prepared bound on a deployed operator, identify separately:
+\begin{enumerate}
+ \item the finite operator and its source/output domain;
+ \item a relaxation or envelope used to represent it;
+ \item numerical evaluation error of that representation;
+ \item iteration error of a solver applied to that representation.
+\end{enumerate}
+Improving the last item alone need not remove the second. For (8), an
+exact-real norm budget $\|T_3v\|_2\le6\|v\|_2$ holds for every $v$, while
+the bound $9$ cannot certify it at any iteration. No neural threshold or
+native implementation guarantee follows from this illustrative budget.
+Likewise, increasing numerical precision cannot restore omitted boundary
+information. This is an elementary model-versus-solver distinction, not a
+new universal scientific apparatus.
+
+Do not launch a tiny numerical gate merely to reconfirm (4) or (7). Keep
+these as precise analytical controls for future certificate preparation. A useful
+positive construction would need a domain-aware, paid, native-safe bound
+whose advantage survives existing structured spectral methods and exact
+reference controls. Any correction programme also needs to price the
+growing spatial support: after $j$ full autocorrelations the side length
+here is $2^{j+1}+1$. Static weight preparation and live activation observation
+have different lifetimes; neither is free.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exact Frobenius Gram bounds and repeated singular values} (p.~\pageref{basis0}) and
+\emph{More filter iterations need not remove that floor} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{gi23} B. Delattre, Q. Barth\'elemy, A. Araujo, A. Allauzen.
+Efficient Bound of Lipschitz Constant for Convolutional Layers by Gram Iteration.
+ICML, PMLR202,7513--7532,2023.
+\url{https://proceedings.mlr.press/v202/delattre23a.html}.
+Selected Section4.1/4.2 and AppendixB.1 closing qualification; full proofs,
+code and experiments not audited.
+\bibitem{gi24} B. Delattre, Q. Barth\'elemy, A. Allauzen.
+Spectral Norm of Convolutional Layers with Circular and Zero Paddings.
+arXiv2402.00240v1,2024. \url{https://arxiv.org/html/2402.00240v1}.
+Selected SectionsIII--VI, AppendixC andD; selected source routines inspected
+at the revision above. Other proofs and numerical implementation unreproduced.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Rounding increments with a shared late operand}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Finite residual error with the skip held fixed}\label{basis0}
+Let \(\mathcal R\) be finite round-to-nearest even with a
+declared precision and subnormal quantum. Consider two
+representations of a matrix result \(z,\widehat z\) that
+feed a gate-and-add operation. For a lane with gate \(g\)
+and common skip value \(s\), put
+\[
+ a=\mathcal R(gz),\qquad b=\mathcal R(g\widehat z),\qquad
+ e_s=\mathcal R(s+b)-\mathcal R(s+a).
+\]
+The shared skip is essential. If \(a=b\), then \(e_s=0\)
+for every possible skip. If \(a\le b\), monotonicity fixes
+the sign of \(e_s\), despite the discontinuities of both
+roundings. Assume that overflow is excluded throughout
+the support. The exact support function of the absolute
+error for a feasible skip set \(S\) is
+\[
+ \Phi_S(a,b)=\sup_{s\in S}\big|\mathcal R(s+b)-\mathcal R(s+a)\big|.
+\]
+It is nondecreasing under enlargement of \(S\). Bounds
+from multiple skip descriptors can be intersected, and
+the receiver error of the vector is bounded by the square
+root of the sum of squared lane bounds. The latter is
+exact if the allowed skip sets are independent and each
+lane maximum is attained. Knowing the skip norm can
+couple the lanes; ignoring that coupling in the numerator
+is conservative.
+
+\section{A finite exact support calculation}
+Suppose \(S\) is the intersection of one integer interval
+with an aligned skip lattice of step \(h\) in a common
+dyadic unit. Split the interval where either \(s+a\) or
+\(s+b\) reaches an input binade boundary of \(\mathcal R\).
+On one piece the rounding pitches \(p,q\) are fixed
+powers of two. Let \(D=\max(p,q)\). If \(h\ge2D\), each
+feasible increment of \(s\) changes both rounded arguments
+by exactly the same amount, including at ties. Otherwise
+the rounded difference is \(2D\)-periodic along the
+lattice as long as both arguments stay in the piece.
+A translation by \(2D\) shifts both grid indices by even
+integers. Thus checking one lattice period suffices.
+
+Within that period the coarser quantizer has at most
+two interior transition positions, with possible endpoint
+ties. Between coarser transitions it is constant and the
+finer quantizer is monotone. The maximal difference is
+therefore attained at a lattice endpoint or a lattice
+point adjacent to a coarse transition. Evaluate predecessor,
+nearest lattice point below or at the boundary, and
+successor to cover even ties. The transition positions
+are half-integer grid steps minus the appropriate offset.
+This gives a constant number of evaluations per input
+binade piece regardless of the interval length. The
+calculation remains valid when \(a,b\) have opposite signs
+or straddle the zero/subnormal transition.
+
+An inexpensive fallback when \(|s|\le B\) is
+\[
+ |e_s|\le |b-a|+
+     \max_{\lvert x\rvert\le B+\max(|a|,|b|)} d(x),
+\]
+where \(d(x)\) is a rounding pitch at input magnitude \(x\).
+Use the zero-increment case separately. With a known
+skip binade and no crossing of the common output pitch,
+the shift by one skip quantum changes only tie parity;
+two parity cases suffice. Otherwise use the piecewise
+solver or the pitch bound. For a carrier with a known
+maximum quantization radius, directed endpoints on
+\(g\widehat z\) can be rounded first. Monotonicity then
+gives a bound without selecting individual codes.
+
+\section{Why phase can matter even with exact skip norms}
+Let \(d\) be the pitch in a positive binade and choose
+two consecutive skip grid points \(s_0,s_1=s_0+d\) with
+even and odd grid indices, away from the boundary. With
+\(a=0,b=d/2\), the increment is zero for \(s_0\) and
+\(d\) for \(s_1\). On two channels use
+\((a_0,a_1)=(0,0)\), \((b_0,b_1)=(d/2,0)\).
+Swapping \(s_0,s_1\) preserves the skip peak, norm,
+signs, both binades and the wide reference norm, but
+changes the finite error norm from zero to \(d\).
+The example is about this finite operator and does not
+assert reachability from a particular trained model
+under a prescribed carrier. It fixes a boundary for
+what a magnitude-only descriptor can determine.
+
+\section{Early energy credit for the rounded reference}\label{basis1}
+The reference has two explicit steps:
+\(r=\mathcal R(s+a)\), \(a=\mathcal R(gz)\).
+Before the full skip arrives, the known norm interval of
+\(s\) and the norm of \(a\) give a lower bound \(L\) on
+\(\|s+a\|\) using their separation. If the normal
+relative rounding bound is \(u\) and the subnormal
+quantum is \(\eta\), then
+\[
+ \|r\|\ge\big((1-u)L-\sqrt n\,\eta/2\big)_+ .
+\]
+This follows from the reference-relative rounding error
+bound \(\|\mathcal R(v)-v\|\le u\|v\|+\sqrt n\,\eta/2\)
+and applies before the late full reference energy.
+Charge squared increments against squared reference credit
+at each decision. Upgrade an early lower bound to the exact
+finite reference energy only when the full skip is ready.
+The rule preserves the error budget under exact raw
+fallback. Combining multiple receivers requires tracking
+where their errors live and where energies still add.
+
+\section{Couple lane charges with a shared energy constraint}
+The cheapest tested skip summary contains a squared-norm
+interval and one peak magnitude. Its upper energy
+\(E^+\) jointly constrains the numerator:
+\(\sum_i |s_i|^2\le E^+\). Let \(F_i(r)\) be the
+squared peak-envelope charge for lane \(i\) at
+\(|s_i|\le r\). It is constant between the thresholds
+where \(r+\max(|a_i|,|b_i|)\) reaches a higher output
+binade. It vanishes identically if the products agree.
+For every multiplier \(\lambda\ge0\),
+\[
+ \sum_i e_{s_i}^2\ \le\
+ \lambda E^+
+  +\sum_i \max_{0\le r\le B}\big(F_i(r)-\lambda r^2\big).
+\]
+Indeed, each lane is bounded by the maximum plus
+\(\lambda|s_i|^2\), and the sum of those last terms is
+at most \(\lambda E^+\). The lane maximization uses
+just the left endpoints of the constant intervals.
+For a pitch \(d=2^k\) in lattice units and precision
+\(p\), the non-subnormal threshold is
+\(r=\max(0,2^{k+p-1}-\max(|a_i|,|b_i|))\).
+The implementation takes the minimum of the independently
+valid bounds for zero and six dyadic multipliers.
+This accounts for the fact that the same finite skip
+energy cannot put every lane at its peak simultaneously.
+It replaces neither the skip descriptor nor the domain
+assumptions of the peak enclosure. The dual score for
+a given multiplier also remains safe after removing
+lanes: keep the common term and omit their per-lane
+maxima.
+
+\section{Synthesize exceptions from the receiver bound}
+\(\Phi_S(a,b)^2\) is a per-channel error charge after both
+finite vector operations. Fix the panel scale and the ordinary
+code payload. Replacing a lane by its exact raw BF16 value
+removes precisely its charge while keeping the other lane
+bounds valid. If all exception entries have the same size,
+the largest \(k\) charges maximize the reduction for a fixed
+\(k\). An exchange proof replaces any chosen smaller charge
+by an unchosen larger charge. The minimum feasible number
+of entries at a spent-credit level therefore comes from the
+sorted cumulative reductions. This claim is local to the
+panel, the current budget and the fixed scale. An online
+policy that spends all currently available credit can
+affect the later choices, and minimizing each panel's
+payload need not minimize the full sequence.
+
+A conservative switching rule runs the base policy as a second
+credit ledger and restricts an exception proposal to the base
+decision's charged error for the current panel. The base choice
+remains feasible: initially both credits are identical, and after
+every decision the modified policy has spent no more than the
+base. They receive the same future credit events. Minimizing the
+current payload among this feasible set can only reduce or
+preserve the current byte count, so it can also never increase
+the sum of bytes for the row under the same metadata. The
+proof does not extend to an encoder that changes the representation
+of a future panel, or changes the delivery schedule of its credit.
+It also does not amortize the extra selection work.
+
+The replay charges one byte for an exception count and
+three bytes for each entry (lane index and BF16 value),
+in addition to the complete base payload and skip metadata.
+The exact retained scale ensures that other codes and the
+certificate do not change. At equal bandwidth a more
+detailed skip descriptor must beat its own byte overhead,
+including any changes in the chosen exception footprint.
+Sorting, support calculation and discrete vector service
+are further costs, independent of the payload arithmetic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Finite residual error with the skip held fixed} (p.~\pageref{basis0}) and
+\emph{Early energy credit for the rounded reference} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-finite-skip/README.md}{2026-12-18 sana finite skip}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Matched physical lowerings of a horizontal convolution contrast}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Equivalence.}\label{basis0}
+For a valid unit-stride spatial convolution with a \(3\times3\)
+filter, let the required receiver produce only
+\(y_{u,v+1}-y_{u,v}\) for each row of a \(2\times2\)
+output tile. There is no intervening spatial nonlinearity.
+Suppress the input and output channel indices for clarity.
+The usual affine bias cancels because the horizontal outputs
+share it. In exact arithmetic,
+\[
+ \begin{aligned}y_{u,v+1}-y_{u,v}&
+ =\sum_{j=0}^2\sum_{i=0}^2 w_{j,i}
+     (x_{u+j,v+i+1}-x_{u+j,v+i})
+ \\&=\sum_{j=0}^2\sum_{i=0}^3
+     (w_{j,i-1}-w_{j,i})x_{u+j,v+i},\end{aligned}
+\]
+where \(w_{j,-1}=w_{j,3}=0\).
+Thus three comparisons are required at a common receiver:
+direct convolution of input differences with the original
+filter; direct convolution on the original input with a
+\(3\times4\) differenced filter; and spatial Winograd with
+the contrast folded into its inverse. The existing Winograd
+plane-pruning study verifies twelve live planes for this
+readout. It also examines how a sibling spatial output or
+a spatial ReLU changes the admissible pruning.
+
+\paragraph{Physical issue counts.}
+Let \(D\) count channel terms at each spatial offset,
+including direct temporal terms when appropriate. For one
+\(N\)-wide output panel and one data path per K-issue,
+without packing independent outputs in an issue, the three
+dense counts for the two output contrasts are
+\[
+ 2\left\lceil\frac{9D}{K}\right\rceil,\quad
+ 2\left\lceil\frac{12D}{K}\right\rceil,\quad
+ 12\left\lceil\frac{D}{K}\right\rceil.
+\]
+The first path spends vector subtraction service and must
+hold or regenerate the required overlapping differences.
+The second has no runtime input differences and may require
+different prepared weight width, traffic and residency.
+The third pays input transforms and reconstructs the
+two contrast outputs from active planes. These expenses
+depend on the banks, vector units, accumulator order and
+available result storage.
+
+For \(D=64\), the counts at \(K=128\) are \(10,12,12\),
+and at \(K=256\) are \(6,6,12\). For \(D=128\), they
+are \(18,24,12\) at \(K=128\), and \(10,12,12\) at
+\(K=256\). These examples follow from the physical issue
+shape and the stated packing restrictions. The useful
+throughput metric is the number of completed contrasts
+delivered to the receiver, with their correctness and
+resource conditions attached.
+
+\paragraph{Numerical question.}
+Quantizing the already formed input differences changes the
+error source. For nearby activations, the resulting scale can
+shrink with the differential signal. Independent activation
+rounding uses scales based on the original values and can
+therefore expose a large relative error in the horizontal
+contrast. This phenomenon motivates a comparison rather than
+a uniform guarantee: the conditioned convolution response
+can itself be small. Finite subtraction and accumulation,
+the differenced filter's exponent range, siblings that need
+unmixed outputs, and receiving nonlinearities are explicit
+conditions. A comparison should price these legal paths
+under the same graph cut before optimizing one of them.
+
+\paragraph{A quantization counterexample in the source format.}\label{basis1}
+Take one contributing scalar weight equal to one, and adjacent
+BF16 source values \(1\) and \(1+2^{-7}\).
+The symmetric covering INT8 power-of-two scale for their
+shared group is \(2^{-6}\). The second value lies exactly
+between codes 64 and 65 and rounds to 64 by ties-to-even.
+The decoded input contrast is zero although the exact
+contrast is \(2^{-7}\). If the vector subtractor first
+forms the exact BF16 difference \(2^{-7}\), a group
+consisting of that value and zeros has scale \(2^{-13}\)
+and code 64. Its decoded result is exact.
+The example can be embedded in a padded physical packet
+and the spatial filter by setting the other weights to
+zero. This is a distinction between the locations of
+quantization, not a result about the optimum possible
+codes for the original group.
+
+For a fixed direction of the difference \(d\), ordinary
+covering steps of an unclamped symmetric quantizer
+shrink in proportion to \(\|d\|_\infty\) within one
+binary scale step. Consequently the simple absolute
+input error bound also shrinks when the differential
+signal shrinks. The reference \(Wd\) can still approach a
+null direction of the filter; a useful relative guarantee
+must account for that conditioning separately.
+Neither the algebraic equality nor the quantization
+example makes the original nonlinear consumer equivalent
+to a contrast taken before that nonlinearity.
+
+\paragraph{A common pre-issue error contract.}
+For a K-fragment of any lowering let \(a,w\) be exact
+prepared operands in that lowering's basis, and let
+\(\widehat a,\widehat w\) be the decoded finite operands
+that it will issue. The product error splits exactly as
+\[
+\widehat a^\top\widehat w-a^\top w
+=(\widehat a-a)^\top w+
+ \widehat a^\top(\widehat w-w).
+\]
+For any vector \(u\) with coordinate range \([l,h]\), and
+fixed vector \(b\) with positive and negative sums
+\(S_+=\sum\max(b_i,0)\) and \(S_-=\sum\min(b_i,0)\),
+the dot product lies in
+\([lS_++hS_-,hS_++lS_-]\).
+Both terms above admit this bound. Source extrema are
+obtained in the preparation pass and weight statistics
+are computed once for the exact and recoded filter.
+A competing symmetric bound takes the smaller of
+\(\|u\|_1\|b\|_\infty\) and
+\(\|u\|_\infty\|b\|_1\).
+Intervals propagate through each known inverse coefficient
+with its sign and are summed for the final contrast.
+An independent FP32 accumulation allowance is then added.
+An absolute error budget supplied to the entire receiver
+can therefore compare these plans without an extra matrix
+operation. A relative error target still requires a certified
+reference floor or an externally supplied absolute budget.
+
+\paragraph{Physical comparison policy.}
+Use the same acquired source rectangle and output-panel budget.
+The three paths can have different legally prepared operands,
+so quantify transform work and raw/derived lifetimes separately.
+An exact raw read calendar for a fixed prep and issue order
+does not certify every possible prep or issue order. In the
+timing proxy the finite source banks, vector preparation,
+prepared RHS refresh, array issue and local inverse have
+explicit schedules. The stable reverse list order chosen for
+the transforms and the output-major or RHS-major matrix order
+are policies within that model. When the RHS cache is warm,
+the last distinct identities of a complete traversal determine
+the next initial LRU state. Cold and warm comparisons may use
+different schedules. A warm system can always reproduce an
+earlier valid timing plan by honoring the old idle slots if no
+other interface changes, even when a particular fixed policy
+reshapes its schedule.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Equivalence} (p.~\pageref{basis0}) and
+\emph{A quantization counterexample in the source format} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-conv-fused-contrast/README.md}{2026-12-16 conv fused contrast} (run 49809276627).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{fused}
+Tensor inference experiments.
+\emph{Winograd plane pruning for a known receiving contrast}.
+Hosted audit 49809276627, 2026.
+\end{thebibliography}
+\end{document}

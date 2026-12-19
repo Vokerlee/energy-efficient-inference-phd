@@ -1,0 +1,387 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Finite-source ties, refinement order and lattice optimality}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, prior apparatus and scope}
+All proofs in this piece are analytical; no numerical gate has executed this new
+piece. The earlier finite
+source laws and counterexample notes are preserved unchanged. This piece
+replaces neither their evidence nor their declared scope.
+
+Diagonal-dominant quadratic cones and their pairwise decompositions are prior.
+Directed discrete midpoint convexity gives an established adjacent
+apparatus~\cite{tamura}. QArray already uses proximity to rounding boundaries
+to restrict candidate search~\cite{qarray}; its later correction was located
+but not read. No claim is made that such boundary-aware reasoning is new.
+The specific equivalence and finite-source embedding below require their
+own priority assessment. General Max-Cut/QUBO hardness is also
+prior~\cite{maxcut,adaround}.
+
+\section{Sources, lattices and three different requirements}\label{basis0}
+Fix integer source precision$b$ and fine precision$p$ with$3\le p\le b-1$.
+Set
+\[
+ \delta=2^{1-b},\qquad \Delta=2^{1-p}=2h\delta,
+ \qquad h=2^{b-p-1}\in\{1,2,4,\ldots\},
+ \quad X_b=\{1,1+\delta,\ldots,2-\delta\}.
+\]
+Fix$N,K\ge1$, receiver$W\in\R^{N\times K}$ and$G=W^\top W\succeq0$.
+On$X_b^K$, let$Q_f$ be coordinate nearest-even rounding to
+$\Lambda_f=(\Delta\mathbb Z)^K$, and let$Q_c$ be the corresponding rounding
+to$\Lambda_c=(2\Delta\mathbb Z)^K$. Rounded endpoint2 is admitted.
+No clipping, changing receiver, dynamic scale, subnormal or finite receiving
+arithmetic is silently included. The lattices are UNIFORM: this is not a
+search over every codeword of a floating format in every binade.
+
+For any specified source set$S\subseteq X_b^K$, define
+\begin{align*}
+ A(S):\quad&\|W(Q_f(x)-x)\|^2\le\|W(z-x)\|^2
+                    &&(x\in S,\ z\in\Lambda_f),\\
+ O(S):\quad&\|W(Q_f(x)-x)\|^2\le\|W(Q_c(x)-x)\|^2
+                    &&(x\in S).
+\end{align*}
+Here$\|\cdot\|$ is Euclidean. Always$A(S)\Rightarrow O(S)$.
+Define the tie-free source set
+\[
+ S_{\rm nt}=\{x\in X_b^K:
+       x_i\notin\Delta(\mathbb Z+1/2)\ \text{for every }i\}.
+\]
+On this set the source-unit residual$r=(Q_f(x)-x)/\delta$ is integer and
+$|r_i|\le h-1$. Excluding ties changes the source domain; it is not merely
+a change of tie convention on the original domain.
+
+\section{Full-source fine optimality is much stronger}
+\begin{theorem}[analytical]
+$A(X_b^K)$ holds if and only if$G$ is diagonal.
+\end{theorem}
+\begin{proof}
+For diagonal$G\succeq0$, each coordinate nearest point minimizes its weighted
+squared error independently. Conversely, suppose row$i$ has a nonzero
+off-diagonal entry. The fine-grid index at$c=3/2$ is even because$p\ge3$.
+Choose
+\[
+ x_i=c-h\delta,\qquad
+ x_j=c-h\delta\operatorname{sign}(G_{ij})\quad(j\ne i),
+ \qquad \operatorname{sign}(0)=0.
+\]
+These are admitted source values, and nearest-even returns$c$ in every
+coordinate. Let$e=Q_f(x)-x$, so$e_i=h\delta$ and
+$e_j=h\delta\operatorname{sign}(G_{ij})$. Change only fine code$i$ from$c$
+to$c-\Delta$. The new residual$e'$ has$e_i'=-h\delta$, and
+\[
+ (e')^\top Ge'-e^\top Ge
+       =-4h^2\delta^2\sum_{j\ne i}|G_{ij}|<0.
+\]
+The changed code$c-\Delta$ remains inside the normal source binade.
+Thus(A) fails. No alternative global optimum needs to be identified.
+\end{proof}
+This elementary finite witness does not audit the inaccessible H\"ubner
+proofs or establish priority. The previous full-source refinement law instead
+requires$G_{ii}\ge h\sum_{j\ne i}|G_{ij}|$, allowing nonzero off-diagonals.
+The two properties therefore differ on the same finite domain.
+
+\section{An integer pair inequality for tie-free sources}
+\begin{lemma}[analytical; standard cone ingredients]
+For real$m\ge1$, let$B_m=\begin{pmatrix}m&1\\1&m\end{pmatrix}$.
+For every$k\in\mathbb Z^2$,
+\[
+       (m+1)k^\top B_m k\ \ge\ m\|B_m k\|_1.
+\]
+The same holds when both off-diagonal entries are$-1$.
+\end{lemma}
+\begin{proof}
+Permutation and sign reversal reduce to$k=(a,b)$ or$(a,-b)$ with integers
+$a\ge b\ge0$. For equal signs, subtracting the right side gives
+\[
+ (m+1)\{m[a(a-1)+b(b-1)]+2ab\}\ge0.
+\]
+For opposite signs put$t=a-b\ge0$. If$a\ge mb$, the desired difference
+divided by$m+1$ equals
+$m t(t-1)+2(m-1)b(t+b)\ge0$.
+If$a<mb$, the difference equals
+\[
+ m(m+1)t^2+2(m^2-1)b(t+b)-m(m-1)(2b+t).
+\]
+Using$t^2\ge t$ and$b^2\ge b$ bounds this below by
+$2mt+2(m^2-1)bt+2(m-1)b\ge0$. These use integer coordinates, not integer$m$.
+Sign inversion proves the negative off-diagonal case.
+\end{proof}
+
+\begin{lemma}[analytical]
+If$G$ is symmetric and$G_{ii}\ge m\sum_{j\ne i}|G_{ij}|$ for$m\ge1$,
+then every$k\in\mathbb Z^K$ satisfies
+\[
+             (m+1)k^\top Gk\ge m\|Gk\|_1.
+\]
+\end{lemma}
+\begin{proof}
+Decompose$G$ into a nonnegative diagonal remainder and embedded pair matrices
+$|G_{ij}|B_m$, with the appropriate off-diagonal sign. This is the familiar
+diagonal-cone decomposition. Each diagonal generator satisfies
+$(m+1)k_i^2\ge m|k_i|$. Sum the previous lemma over the pair generators and
+use the triangle inequality for the1-norm of their summed images.
+\end{proof}
+
+\section{A sharp equivalence after removing fine ties}
+\begin{theorem}[analytical]
+For$h\ge2$, the following are equivalent:
+\[
+ A(S_{\rm nt}),\qquad O(S_{\rm nt}),\qquad
+ G_{ii}\ge(h-1)\sum_{j\ne i}|G_{ij}|\quad(1\le i\le K).
+\]
+For$h=1$, all tie-free sources are fine-representable, so both properties
+hold for every receiver without a diagonal-dominance restriction.
+\end{theorem}
+\begin{proof}
+Only sufficiency of the row condition for(A) and necessity from(O) are needed.
+For sufficiency let$m=h-1\ge1$, and write an arbitrary fine code as
+$z=Q_f(x)+2h\delta k$, with$k\in\mathbb Z^K$. Since$|r_i|\le m$,
+\[
+ \|W(z-x)\|^2-\|W(Q_f(x)-x)\|^2
+ =4h\delta^2\{h k^\top Gk+k^\top Gr\}
+ \ge4h\delta^2\{h k^\top Gk-m\|Gk\|_1\}\ge0.
+\]
+For necessity, if row$i$ fails choose actual tie-free source values
+\[
+ x_i=1+3\Delta+(h-1)\delta,\qquad
+ x_j=3/2+(h-1)\delta\operatorname{sign}(G_{ij})\quad(j\ne i).
+\]
+All lie in$[1,2)$ for$p\ge3$. At$i$ the fine/coarse residuals in source
+units are$-(h-1)$ and$h+1$; elsewhere both equal
+$-(h-1)\operatorname{sign}(G_{ij})$. Direct expansion gives
+\[
+ \|W(Q_c(x)-x)\|^2-\|W(Q_f(x)-x)\|^2
+ =4h\delta^2\{G_{ii}-(h-1)\sum_{j\ne i}|G_{ij}|\}<0.
+\]
+Thus(O) fails. For$h=1$, removing midpoints leaves only fine-grid sources,
+which proves the stated separate boundary case.
+\end{proof}
+
+The gap is not a new general discrete-convexity theory. At$h=2$ the row
+condition is the existing ordinary diagonal-dominance cone; at$h>2$ it is
+stronger. For nonzero columns it then forces full column rank when$h>2$.
+At$h=2$, the rank-one receiver$W=(1,1)$ meets the condition, so full column
+rank is not necessary on this tie-free domain. This is not a statement about
+wide learned layers or native mixed-format weights.
+
+\section{Nearest tie choices can still encode a hard optimization}\label{basis1}
+Here$h=2,b=5,p=3$ remain FIXED. Let an arbitrary finite simple graph have$n$
+vertices,$M$ edges and degrees$d_i$. Construct$W$ with one row$e_i+e_j$ per
+edge, $d_i$ separate rows$e_i$ per vertex, and one row$e_i/2$ per vertex.
+Here$e_i$ is coordinate vector$i$ of$\R^n$. Thus$K=n$, $N=3M+n$ and
+\[
+ G_{ii}=2d_i+1/4,\qquad
+ G_{ij}=\mathbf1\{\{i,j\}\text{ is an edge}\}\quad(i\ne j).
+\]
+Every receiver coefficient is0,1/2 or1 and$W$ has full column rank. The
+FULL-source refinement condition$G_{ii}\ge2\sum_{j\ne i}|G_{ij}|$ holds.
+Set every source coordinate to$22/16$. Its two nearest fine codes are20/16
+and24/16, giving residuals$s_i/8$ with$s_i\in\{-1,1\}$. If$C(s)$ counts
+edges crossing the associated sign cut, the loss equals
+\[
+       \frac{24M+n-16C(s)}{256}.
+\]
+Minimizing over these tie choices is exactly maximum cut. This does not
+discover QUBO hardness or adaptive rounding. The point is that the hardness
+survives the strong UNIVERSAL-refinement condition in a fixed-precision,
+finite-source, full-rank receiver class.
+
+It also describes a full fine-lattice optimum for this particular all-tie
+input. Normalize any residual by$1/8$; every coordinate is an odd integer.
+The matrix is ordinarily diagonally dominant and decomposes into nonnegative
+diagonal terms and signed pair squares. Clipping every coordinate to$[-1,1]$
+cannot increase a diagonal square or$|u_i\pm u_j|$: clipping is odd and
+1-Lipschitz. Thus some optimum lies among the nearest tie choices, and the
+positive diagonal remainder makes a non-nearest magnitude strictly worse.
+
+This is asymptotic hardness for varying$n,N$, not for one fixed128/256-wide
+device. Receiver preparation is not activation calibration. With this fixed
+source and fixed weights the tie assignment could be prepared offline;
+the reduction proves no online lower bound against free unlimited
+preprocessing, no trained-network frequency and no energy advantage.
+Established DDM local criteria inspect a complete1-neighborhood, not merely
+the$2K$ individual coordinate moves. Their existence does not erase this
+discrete optimization cost.
+
+\section{When optimal correction really is confined to ties}
+For a fixed actual source$x$, let$T$ be its fine-tie coordinates, let
+$R=\{1,\ldots,K\}\setminus T$ and write$t=|T|$. Under the STRONG condition
+$G_{ii}\ge h\sum_{j\ne i}|G_{ij}|$, some global fine-lattice optimum keeps
+the nearest code at every coordinate in$R$ and chooses only between the two
+nearest codes at each coordinate in$T$.
+
+To prove this claim, use the integer pair inequality already proved in
+\texttt{nested-\allowbreak{}grid-\allowbreak{}parity-\allowbreak{}and-\allowbreak{}coarse-\allowbreak{}choice-\allowbreak{}20261215.tex}: if
+$|u_i|\le h$, $v_i=u_i+2h k_i$, and odd$k_i$ implies$|u_i|\le h-1$, then
+$D_i=v_i^2-u_i^2\ge0$ and
+\[
+       2|v_i v_j-u_i u_j|\le h(D_i+D_j).
+\]
+This previously derived analytical lemma is the explicit dependency here; it does
+not require$v$ to be an actual coarse quantizer output. Given ANY candidate
+fine residual$v$, set$u_i$ to its original unique nearest residual for$i\in R$.
+For$i\in T$, $v_i/h$ is odd; choose$u_i\in\{-h,h\}$ with
+$v_i-u_i$ divisible by$4h$. Thus$k_i$ is even at every tie, and the lemma's
+premises hold. Summing its bound yields
+\[
+ v^\top Gv-u^\top Gu\ge
+       \sum_i\left(G_{ii}-h\sum_{j\ne i}|G_{ij}|\right)D_i\ge0.
+\]
+Consequently one of the finite$2^t$ nearest-tie assignments is no worse than
+any fine code. This also establishes existence even when$G$ is singular.
+It is a consequence of the earlier parity law, not a new general QUBO solver.
+
+For selecting among those assignments, let$r_R$ be the fixed source-unit
+residuals outside$T$ and let$s\in\{-1,1\}^t$. Up to a constant independent
+of$s$, squared receiving loss divided by$\delta^2$ is
+\[
+           2h\,s^\top G_{TR}r_R+h^2s^\top G_{TT}s.
+\]
+Preparing the linear field requires$t(K-t)$ products in a dense direct
+implementation and the corresponding coefficient/source access. Gray-code
+enumeration then costs$O(t2^t)$ arithmetic after$O(t^2)$ initialization.
+Sparse structure may reduce acquisition work; it is not assumed. Exact
+arithmetic or outward numerical certification is required for implemented
+comparisons. No scalar-operation count here is a target cycle/energy count.
+The set$T$ is input-dependent: obtaining it late does not grant earlier
+residuals or the selected Gram rows for free.
+
+A generic dense Gram preparation costs$O(NK^2)$ arithmetic and$O(K^2)$
+storage. It can be prepared from fixed weights without activation calibration,
+but its certification, lifetime, loads and invalidation still cost resources.
+For a receiver depending on current activations, this is current-input work;
+calling it metadata does not make an additional matrix multiplication cheap.
+No such preparation is proposed as an affordable online hardware observer.
+
+\paragraph{The weaker tie-free condition does not justify this localization.}
+At$b5,p3,h2$, take the five receiving rows
+\[
+ (1,1,0),\ (0,2,2),\ (1/2,0,0),\ (0,1/2,0),\ (0,0,1/2).
+\]
+The full-rank Gram has diagonal$(5/4,21/4,17/4)$ and off-diagonals
+$G_{12}=1,G_{23}=4,G_{13}=0$. It is ordinarily diagonally dominant, meeting
+the tie-free criterion$h-1=1$, but not the strong$h=2$ condition.
+For$x=(25,26,23)/16$, nearest residuals in source units are$(-1,-2,1)$;
+only coordinate2 is a tie. Its two nearest choices give losses$29/512$
+and$77/512$. Changing the NON-tied first coordinate from24/16 to28/16
+while keeping the other nearest codes gives residual$(3,-2,1)/16$ and
+loss$17/512$. Thus optimization restricted to the tie is strictly insufficient.
+All these are analytical fractions, not executed tests or a neural frequency claim.
+
+\section{One late tie can need many earlier source bits}
+The next construction is a specialization of the established late-query/Index
+information argument and function-directed compression~\cite{doshi}, not a
+new coding lower bound. Again$b5,p3,h2$ are fixed.
+For$n\ge1$, use$K=2n,N=3n$; here$e_i$ denotes coordinate vector$i$ of
+$\mathbb R^{2n}$. For each$i\in\{1,\ldots,n\}$, give$W$ the three rows
+$e_i+e_{n+i}$,$e_i$ and$e_{n+i}$. Its independent Gram blocks are
+$\begin{pmatrix}2&1\\1&2\end{pmatrix}$, so the strong condition holds.
+Let$c=3/2$. A source prefix consists of$n$ independently variable values
+$x_i=c-\delta b_i$ with$b_i\in\{-1,1\}$. All quantize to$c$, losing the
+sign bits from the prefix's nearest-code payload. The suffix has one tie:
+for a later chosen$j\in\{1,\ldots,n\}$, let$x_{n+j}=c-2\delta$;
+every other suffix value is$c$.
+
+The optimum keeps the prefix nearest codes, by the localization result.
+Its single tie residual is$2\delta s$ with$s\in\{-1,1\}$, and the only
+sign-dependent loss term is$4\delta^2 s b_j$. The unique optimal choice is
+$s=-b_j$. Hence one unknown suffix tie asks for one earlier erased sign,
+despite a fixed known receiver and only ONE ambiguous output decision.
+
+This conclusion cannot be evaded by another global optimum with non-nearest
+prefix codes. In the queried block, normalized residuals$a,b$ have$a$ odd,
+$b\in2+4\mathbb Z$, and loss$2a^2+2ab+2b^2\ge a^2+b^2$.
+The nearest optimum has loss6. Any non-nearest$a$ or$b$ gives the lower
+bound13 or37, respectively. In every other block the nearest loss is2,
+whereas a non-nearest residual gives lower bound at least9. Thus the global
+optimum has the stated unique tie choice. The nearest prefix payload is
+identical across all sign words; extra retained metadata must be counted.
+
+If the original prefix is discarded with no further access, a deterministic
+exact summary that
+must make this optimal choice for every prefix and every possible suffix
+needs at least$n$ bits: any two different prefixes collide in a shorter
+summary, and a suffix selecting a differing index requires opposite choices.
+Storing the$n$ signs attains that bound. Free offline preparation of the
+fixed weights does not reveal the unknown current prefix. Conversely, if
+the original prefix is available by indexed reads, ONE selected source-word
+read after$j$ is known suffices. This is a sharp stated access separation,
+not an$n$-read lower bound for one query and not a general$S+R\ge n$ bound.
+Both query index and source compatibility are explicitly realized by the
+suffix; they are independent of all prefix bits in this admitted family.
+
+Keeping original BF16 operands in general/argument memory, a residual/sign
+map, a second source pass and direct row-wise acquisition are mandatory
+controls. Sufficient local storage may make such access entirely practical.
+No device speedup, minimum energy, external-query oracle or fixed128-width
+asymptotic lower bound follows. This connects the numerical ambiguity result
+to the existing B acquisition question rather than treating$t=1$ as proof of
+a constant-state one-pass implementation.
+
+\section{Practical boundary and next question}
+In a hypothetical independent UNIFORM source-word model, one coordinate has
+fine-tie probability$1/(2h)$, and an entire$K$-vector is tie-free with
+probability$(1-1/(2h))^K$. For$b=8,p=4$ this is$(15/16)^K$. This is an
+exact counting statement for that model, not an observed activation law.
+A negligible continuous-measure set need not be negligible for finite words.
+Checking ties, obtaining the appropriate receiver metadata and proving that
+the fixed-grid assumptions hold still cost work.
+
+For the full BF16 source alphabet$b=8$ and fine$p=3$ or4, $h$ is16 or8.
+Even the weaker tie-free criterion is then strictly diagonally dominant
+when all columns are nonzero. It cannot hold for a K256/N128 receiver:
+$\operatorname{rank}(G)\le128<256$. Removing ties therefore does NOT rescue
+this universal controller for the central wide native panel. Restricted source
+supports, different receiving scopes or weaker claims require separate work.
+The b5 examples above must not be relabeled an unrestricted b8 guarantee.
+
+This piece gives an analytical distinction useful for prior comparison and
+for specifying a numerical contract. It does not select the whole PhD,
+establish novelty, implement a cheap online policy or justify another toy
+numerical campaign. Under the strong condition a compact ambiguity reduction
+is now proved; under the weaker condition its naive extension is explicitly
+false. The late-query example separately prices acquiring the reduced problem.
+The next useful question concerns source-conditioned or structured receiving
+classes that escape the wide-panel obstruction and permit genuinely cheap
+acquisition. Another refinement-grid catalogue alone is insufficient. All
+earlier B/C/D and practical results remain.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Sources, lattices and three different requirements} (p.~\pageref{basis0}) and
+\emph{Nearest tie choices can still encode a hard optimization} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{tamura} A. Tamura, K. Tsurumi. Directed discrete midpoint convexity.
+Japan J. Ind. Appl. Math.38,1--37,2021; online2020.
+Focused definitions, local criterion, Theorem9/proof and pair decomposition;
+later algorithms not reproduced.
+\url{https://doi.org/10.1007/s13160-020-00416-0}.
+\bibitem{qarray} B. van Straaten et al. QArray. SciPost Phys. Codebases35,2024.
+Focused arXiv2404.04994v1 SectionsIII-B and AppendicesE--F; no reproduction.
+Correction DOI10.21468/SciPostPhysCodeb.35-update-1 metadata only, not read.
+\url{https://arxiv.org/abs/2404.04994}.
+\bibitem{maxcut} M. R. Garey, D. S. Johnson, L. Stockmeyer.
+Some simplified NP-complete graph problems. Theor. Comput. Sci.1,237--267,1976.
+Established unweighted Max-Cut premise; full gadget proof not audited here.
+\url{https://doi.org/10.1016/0304-3975(76)90059-1}.
+\bibitem{adaround} M. Nagel et al. Up or Down? Adaptive Rounding for
+Post-Training Quantization. ICML/PMLR119,7197--7206,2020.
+Focused Sections2--3 and supplementaryB; experiments not reproduced.
+\url{https://proceedings.mlr.press/v119/nagel20a.html}.
+\bibitem{doshi} V. Doshi, D. Shah, M. M\'edard, M. Effros.
+Functional Compression Through Graph Coloring. IEEE Trans. Inf. Theory56,
+3901--3917,2010. General foundation only: its asymptotic error/rate results
+are not used as a fixed-width zero-error theorem here.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Produced matrix responses: native inversion and conditional recovery information}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose, prior and limits}\label{basis0}
+This continues the joint controller/response note without modifying its frozen
+claims. All proofs below are analytical, not mechanically checked. No kernel,
+neural workload, target timing or energy was measured.  Finite-fibre coding, the fast Walsh--Hadamard
+transform, positional decoding and reversible computation are known apparatus.
+The contribution of this piece is a scoped recovery construction and its
+native arithmetic guard, not a new general theory or established priority.
+
+Existing reversible learning stores information lost in finite-precision
+updates; its information buffer can even reuse a numerical variable
+\cite{maclaurin}. RevNet distinguishes exact-arithmetic reconstruction from
+float32 reconstruction errors \cite{gomez}. Integer discrete flows deliberately
+use integer additive coupling \cite{hoogeboom}. None of these observations
+alone proves exact or inexpensive inversion of an arbitrary native matrix
+response. Conversely, auxiliary bits and numerical information carriers cannot
+be claimed as new merely by applying those names to an accelerator.
+
+\section{The produced-response contract}
+Let $n=2^m$, $m\ge1$, and $M=2^b$, $b\ge2$. The unscaled Sylvester Hadamard
+matrix $H=H_2^{\otimes m}$, with
+$H_2=\left[\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right]$,
+satisfies $H^\top H=nI$. Define $W=[H\ MH]$.
+In two blocks of $n$ coordinates let
+\[
+ p_L=q_L/M,\quad p_R=q_R/M,\qquad
+ q_{L,j},q_{R,j}\in\{-M/2+1,\ldots,M/2-1\},
+ \quad k_L,k_R\in\{0,1\}^n.                         \tag{1}
+\]
+The cumulative state is $Z=(p_L+k_L,p_R+k_R)$. Its currently produced response
+and the coordinates before the Hadamard transform are
+\[
+ y=WZ=Ha,\qquad a=p_L+k_L+M(p_R+k_R).                \tag{2}
+\]
+The response $y$ is ALREADY materialized in canonical FP32 words, under the
+exact production guard in the companion note. It remains live and readable
+until recovery. Retaining it longer than a reference schedule is a paid
+change. It may not be replaced by an arbitrary code with the same byte count.
+All auxiliary retained information also counts. The demand here is to recover
+the current $p_L,p_R,k_L,k_R$ exactly, not the entire input history or the
+particular initial fine input. With arbitrary subsequent binary inputs $u$,
+the earlier coarse controller has $z=u-k$, $k'=u$, $p'=p$.
+
+\section{A producer-dependent exact inverse guard}\label{basis1}
+Write $B_i$ for the Hadamard butterfly acting on tensor coordinate $i$ and
+as identity on the others. Then $B_iB_j=B_jB_i$, $B_i^2=2I$, and
+$H=\prod_{i=1}^m B_i$. For a subset $T$ of applied inverse stages,
+\[
+ \left(\prod_{i\in T}B_i\right)Ha
+       =2^{|T|}\left(\prod_{i\notin T}B_i\right)a.    \tag{3}
+\]
+Every row of the remaining product has exactly $n/2^{|T|}$ nonzero
+coefficients, each $\pm1$. Consequently every intermediate in this inverse
+has magnitude at most $n\|a\|_\infty$; multiplying a loose bound for $y$ by
+another factor $n$ would discard the producer constraint $y=Ha$.
+
+\begin{proposition}[analytical native exactness on the produced domain]
+Suppose all coordinates of $a$ are multiples of a dyadic unit $\delta$, with
+integer numerators of magnitude at most $A$, and $nA<2^{24}$. Suppose the
+intermediate values, the unit and the final division by $n$ stay in normal
+binary32 range, apart from exact zero. Standard FP32 butterfly additions and
+subtractions, followed by division by the power of two $n$, recover $a$
+exactly from the exact produced $y$.
+\end{proposition}
+\begin{proof}
+Equation (3) bounds every exact intermediate numerator in unit $\delta$ by
+$nA$. Such integers are representable in binary32. Induction over the
+butterfly stages therefore gives exact rounded additions and subtractions.
+The final result before scaling is $na$; the exact power-of-two division
+recovers representable $a$ under the stated range guard. This proves native
+value equality; signed-zero words and effects require a separate contract.
+\end{proof}
+
+For (1), $\delta=1/M$ and a sufficient numerator bound is
+\[
+ A=(M+1)(3M/2-1).
+\]
+At $n=128,M=256$, $nA=12\,599\,168<2^{24}$ and the range guard holds.
+Thus a standard inverse FWHT needs $n\log_2 n=896$ scalar additions or
+subtractions and 128 power-of-two scalings, without FP64, integer64 or a
+second GEMM. This is an arithmetic count, not target cycles. Shuffle,
+load/store, packing and vector-unit service are additional costs. Different
+device arithmetic needs a new conformance argument. The producer's original
+matrix service and its legal BF16 panels remain paid.
+
+\section{An attaining minimal sidecar for this current response}
+Let $t_j=\operatorname{RNE}(a_j)$ be integer nearest-even rounding. Because
+$|p_{L,j}|<1/2$, there is no tie and
+\[
+ t_j=q_{R,j}+k_{L,j}+M k_{R,j},\qquad p_{L,j}=a_j-t_j. \tag{4}
+\]
+When $k_{R,j}=0$, $t_j\in[-M/2+1,M/2]$. When $k_{R,j}=1$,
+$t_j\in[M/2+1,3M/2]$. These integer intervals are disjoint. Given the
+retained bit $k_{L,j}$, exact reconstruction is therefore
+\[
+ \begin{split}
+ k_{R,j}&=\boldsymbol{1}\{t_j\ge M/2+1\},\\
+ q_{R,j}&=t_j-Mk_{R,j}-k_{L,j},\\
+ p_{R,j}&=q_{R,j}/M,\qquad p_{L,j}=a_j-t_j.
+ \end{split}                                                     \tag{5}
+\]
+At the native instantiation all these operations are exactly representable
+FP32 scalar operations; rounding is safely separated from a midpoint by at
+least $1/M$. The sidecar encoder copies $n$ already available bits. It does
+not compute an extra matrix product or preserve a free phase copy.
+
+\begin{proposition}[analytical worst-case conditional sidecar count]
+For the unchanged produced response $y$ in (2), a fixed-width sidecar of $n$
+bits is necessary and sufficient for exact current-state recovery over (1).
+\end{proposition}
+\begin{proof}
+The inverse determines $a$, (4) determines $p_L,t$, and the disjoint intervals
+determine $k_R$. Each coordinate has at most two choices, indexed by $k_L$;
+(5) gives the sufficient sidecar. For necessity take $p_L=0$, $t=0$, $k_R=0$
+in every coordinate. Either $(q_R,k_L)=(0,0)$ or $(-1,1)$ is legal and gives
+the same $a=0$, independently in all $n$ coordinates. Hence the identical
+response $y=0$ has $2^n$ source states needing distinction. These states also
+give different admitted future receiver responses: the next binary input
+zero yields $Wp$, and their different $q_R$ produce distinct values under
+invertible $H$. This is a fixed-width fibre argument, not an entropy theorem.
+\end{proof}
+
+The sidecar minimum is conditional on keeping this EXACT current response.
+It does not contradict the larger joint-state count when no live output is
+available for free. At $n=128$ the sidecar is16 bytes. Keeping all 256 current
+bits instead costs32 bytes, but lets ordinary updates use $u-k$ without an
+inverse transform. The16-byte option pays inverse decoding whenever the
+discarded $k_R$ is needed. A rarely invoked recovery and a per-update decoder
+have different costs; neither schedule is established faster here.
+
+\section{Output precision and lifetime defeat an unconditional benefit}
+Retaining phase bytes can be avoided when the exact512-byte FP32 output is
+already live for an independent consumer. If it would otherwise be evicted,
+output retention is charged: the output plus minimal sidecar occupies528
+bytes, while the direct packed phase/bit state uses $18n=2304$bits, or288
+bytes. These are explicit representations, not global coding optima.
+Compressed outputs, occupied-state dictionaries and structured source
+representations remain strong controls. No target-energy win follows.
+
+Even keeping all $k$ does not repair arbitrary output rounding. Set all
+coordinates to zero except one right bit $k_R=1$. Compare $p_L=0$ and
+$p_L=1/256$ at its paired coordinate, with $p_R=k_L=0$. In (2), $a$ differs
+between256 and $256+1/256$; each component of $y$ is the corresponding signed
+value. BF16 rounding maps both output vectors to the same words, although
+the exact phases and later native responses differ. Thus the exact FP32
+output is part of the proof, not an interchangeable narrow cache.
+
+The construction needs the known Hadamard/positional factorization.
+Generic learned weights do not inherit this decoder from equal dimensions
+or real rank. Cumulative $Z=p+k$ can fail BF16 representability even after
+exact recovery. Its legal emitted/phase/bit operands must be generated under
+their actual format contract; one mathematical $WZ$ is not one legal BF16
+matrix call.
+
+\section{Research decision and a rejected novelty shortcut}
+This resolves a concrete gap in the previous example: its exact produced
+response admits an explicit constant-FP32-width inverse, and a tight
+conditional sidecar count. It is an example of a paid recovery contract,
+not evidence of common neural prevalence, speed or a final dissertation
+concept. No numerical gate is justified merely to confirm these identities.
+
+Packing recovery metadata in low FP32 bits before a later BF16 cast is not
+promoted as a new algorithm. Those bits may be consumed earlier, changing
+values is illegal under the unchanged-output contract, and an allowed early
+cast already permits ordinary value-plus-sidecar packing. Maclaurin et al.
+explicitly use a numerical variable as part of an information buffer. Any
+future proposal needs a stronger invariant and a complete lifetime/cost
+comparison, rather than a new name for this known mechanism.
+
+The next general question is synthesis of a useful recovery route from
+existing operator structure and the ACTUAL native arithmetic/access rules.
+Before adding another construction, compare existing reversible-program and
+activation-rematerialization synthesis. If established machinery already
+provides this, it is a baseline to apply, not a fresh apparatus. Seek a
+separating implication for a common compute-bound operator family before
+launching a new network sweep or infrastructure project.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose, prior and limits} (p.~\pageref{basis0}) and
+\emph{A producer-dependent exact inverse guard} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{maclaurin} D. Maclaurin, D. Duvenaud, R. Adams.
+Gradient-based Hyperparameter Optimization through Reversible Learning.
+ICML, PMLR37:2113--2122,2015.
+\url{https://proceedings.mlr.press/v37/maclaurin15.html}.
+Focused arXiv text Sections2.2--2.3 and Algorithm3; implementation unaudited.
+\bibitem{gomez} A.N. Gomez, M. Ren, R. Urtasun, R.B. Grosse.
+The Reversible Residual Network: Backpropagation Without Storing Activations.
+NeurIPS30,2017. \url{https://arxiv.org/html/1707.04585}.
+Focused Sections3.1--3.2, including numerical-error qualification.
+\bibitem{hoogeboom} E. Hoogeboom, J. Peters, R. van den Berg, M. Welling.
+Integer Discrete Flows and Lossless Compression. NeurIPS32,2019.
+\url{https://arxiv.org/html/1905.07376}. Focused Section3.1 and composition
+opening; appendix, implementation and experiments unaudited.
+\end{thebibliography}
+\end{document}

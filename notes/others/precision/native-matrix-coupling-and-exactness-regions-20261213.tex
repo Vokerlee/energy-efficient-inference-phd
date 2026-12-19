@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{When a native matrix error admits a linear coupling}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose, reference and status}
+The question is whether two cheaper executions can be compared using a
+justified relation between their numerical corrections, rather than two
+unrelated output-error bounds. Relational numerical analysis and accumulation
+verification already exist\cite{unstable,networks}; their generic abstraction
+is not claimed new. The statements below are elementary analytical derivations,
+not executed numerical results, a new general analysis framework, or measured
+hardware improvements.
+
+A native operation here has specified operands, product arithmetic, reduction
+graph and output conversion. Binary32 means IEEE nearest-even, gradual
+underflow, no overflow, no reduced accumulator, no flush-to-zero and no hidden
+intermediate conversion. Other target arithmetic requires a different proof.
+Numeric equality below ignores the sign of zero; a bit-pattern-sensitive
+consumer needs an additional signed-zero contract.
+
+\section{An actual arithmetic correction need not be a fixed matrix}\label{basis0}
+Use a BF16 row of length $K=128$, a BF16 matrix with $N=128$ identical columns
+of ones, and binary32 accumulation. Zeros pad all unspecified coordinates.
+Let $H$ first add coordinates two and three, then coordinate one. Let $L$
+first add coordinates one and two, then coordinate three. Both use the same
+exact products, with all remaining zero additions exact. Define
+\[
+ x=(1,2^{-24},-2^{-24},0,\ldots),\quad
+ z=(1,0,0,0,\ldots),\quad h=x-z.
+\]
+All three rows are exactly BF16 representable. Write $F_H,F_L$ for the two
+native row-to-output functions, and $r(v)=F_H(v)-F_L(v)$ for their correction.
+Nearest-even gives $\operatorname{RN}_{32}(1+2^{-24})=1$, while
+$1-2^{-24}$ is exactly representable. Consequently, with $\mathbf1_N$ the
+length-$N$ vector of ones,
+\[
+ r(x)=2^{-24}\mathbf1_N,\qquad r(z)=r(h)=0.
+\]
+Thus $r(x)-r(z)\ne r(x-z)$. There is no single linear map describing this
+correction on the admitted set $\{x,z,h\}$. This is a fixed legal reduction
+counterexample, not an assertion that the reference arithmetic is exact on
+all inputs or that a native device uses these particular trees.
+
+The same producer, fixed weights and small input difference do not by
+themselves justify a common correction. An arbitrary tensor norm bound cannot
+repair the missing additivity premise. This is ordinary floating-point
+nonlinearity\cite{higham}, not a new impossibility theorem for relational tools.
+
+\section{A sufficient exactness region available from exponent metadata}
+Consider a contraction of $K$ terms per output. Every nonzero operand is a
+finite normal BF16 value; zeros are allowed. For row inputs and receiver
+weights write
+\[
+ x_i=\sigma_i m_i2^{a_i-7},\qquad
+ w_{ij}=\tau_{ij}n_{ij}2^{b_{ij}-7},
+\]
+where signs $\sigma_i,\tau_{ij}\in\{-1,1\}$, integers
+$m_i,n_{ij}\in\{128,\ldots,255\}$, and $a_i,b_{ij}$ are the unbiased binade
+exponents. Zero coordinates need no exponent. Take valid enclosing extrema
+$a_-,a_+,b_-,b_+$ for all relevant nonzero operands and define
+\[
+ h_x=a_+-a_-,\quad h_w=b_+-b_-,\quad
+ \ell=a_-+b_--14,\quad
+ B=K\,255^2\,2^{h_x+h_w}.
+\]
+Extrema may conservatively cover several columns or both implementations.
+A zero row/receiver is dealt with separately. Suppose
+\[
+ -149\le\ell\le103,\qquad B\le2^{24}. \tag{1}
+\]
+Then every binary32 product and every partial sum of distinct products is
+exact, for any reduction tree using each product once. Sequential FMA also
+has exact partial results under these premises.
+
+\paragraph{Proof.}\label{basis1}
+Each product is an integer multiple of $2^\ell$ and its integer magnitude is
+at most $255^2 2^{h_x+h_w}$. The absolute magnitude of the integer coefficient
+of every partial sum is at most $B$, including arbitrary sign cancellation.
+Every integer of magnitude at most $2^{24}$ times $2^\ell$ is exactly binary32
+representable under (1): the grid is no finer than $2^{-149}$, at most24
+significant bits are needed (the endpoint $2^{24}$ is a power of two), and
+its magnitude is at most $2^{127}$. Products and additions therefore round
+an already representable result to itself. Induction over the tree proves
+the statement. The same induction applies to exact fused product-plus-sum.
+This is a sufficient lattice argument from standard arithmetic, not a
+necessary condition or a new accumulation-verification algorithm. It explicitly
+specializes the earlier companion note\newline
+\texttt{state-\allowbreak{}local-\allowbreak{}arithmetic-\allowbreak{}equivalence-\allowbreak{}20261211.tex}; that earlier lattice
+argument and the integer-GEMM/exact-accumulation priors remain authoritative.
+
+For $K=128$, $h_x+h_w\le1$ suffices for the mantissa condition, since
+$128\,65025\,2=16646400<16777216$. For $K=256$, zero combined spread suffices.
+The range condition on $\ell$ is still required. A failed test means unknown,
+not demonstrated error. These constants concern contraction length, not an
+assumed number of input rows.
+
+\section{What the certificate makes legitimate}
+Let two fixed BF16 receiving matrices be $W_H,W_L\in\mathbb R^{N\times K}$,
+and two admitted source vectors be $x_A,x_B\in\mathbb R^K$. Suppose (1)
+holds jointly for their actual stored operands and the declared native
+arithmetic, with no later lossy conversion. Each native output then equals
+its real matrix product. With $E=W_H-W_L$, one really has
+\[
+ e_p=(W_H-W_L)x_p=Ex_p,\qquad
+ e_A-e_B=E(x_A-x_B),\quad p\in\{A,B\}. \tag{2}
+\]
+In contrast to the preceding counterexample, (2) is now justified on the
+admitted domain. The stored matrices must be fixed within this comparison;
+dynamic clipping or input-dependent weight reconstruction changes that premise.
+
+For a positive integer $s$, if an independently justified weight-difference structure is
+$E=\sum_{k=1}^s u_k v_k^T$, then group/sign-vector projections
+$v_k^T(x_A-x_B)$ can establish a differential correction without another
+full GEMM. Dense arbitrary $v_k$ do not inherit that cost. The structural
+factorization, projection accuracy and source-version relation are separate
+obligations; exponent extrema do not supply them. This is existing kernel
+algebra, not a novel low-rank method.
+
+For dynamic activation quantization, a different correct decomposition is
+$WQ_H(x)-WQ_L(x)=W[Q_H(x)-Q_L(x)]$ when the receiving products satisfy the
+same exactness premise. Here $Q_H,Q_L$ are specified scalar quantizer maps
+whose decoded outputs are BF16; this is not a fixed weight perturbation.
+Their residual can be acquired during encoding, with paid throughput. It
+still needs receiver-sensitive information to bound or predict the output.
+A shared histogram does not imply equal directional residuals.
+
+\section{A boundary that invalidates naive composition}
+Exactness of each $K=128$ product block does not prove exactness of their
+final binary32 merge. The same three nonzero terms $1,2^{-24},-2^{-24}$ can
+be placed in three distinct zero-padded blocks. Every block is exact, but
+the two merge orders in the first example differ. Either apply (1) to the
+entire contraction, or keep a separate merge-error relation.
+
+Even an identical correction to a final sum need not remain common after
+rounding. Let cheap intermediate scalars be $s_A=1$ and
+$s_B=1+2^{-23}$, both exactly formed from BF16 terms. Add the same exact
+increment $c=2^{-24}$ in the reference. Then
+\[
+ \operatorname{RN}_{32}(s_A+c)-s_A=0,\qquad
+ \operatorname{RN}_{32}(s_B+c)-s_B=2^{-23}.
+\]
+The first midpoint rounds to the even lower word, the second to the even
+upper word. Thus a common pre-rounding correction becomes differential.
+These are analytical finite-arithmetic facts, not executed device measurements.
+An output BF16 cast, layer normalization, clipping or divergent controller
+can similarly require a new relation; this note supplies no whole-DAG theorem.
+
+\section{Paid observations and the research decision}
+A block predicate can use a nonzero/domain flag, contraction length and
+minimum/maximum exponents for source and receiver operands. Source extrema
+can be produced while those operands are already streamed; fixed-weight
+extrema can be updated at loading. Neither needs another matrix product.
+For128 incoming BF16 lanes this still means128 exponent extractions and
+coalesced min/max reductions at the required input rate, not one scalar
+operation. An extra serialized pass has the already established scan-floor
+problem. Metadata storage, epochs, both policies' actual inputs, comparisons
+and fallback work remain paid.
+
+A local exactness region is therefore a possible typed premise for a
+comparative certificate, not evidence that typical networks admit it or
+that reference computation becomes cheaper. Quantizer-derived zeros are
+allowed, but broad outlier ranges often defeat the predicate. Do not fetch
+models or launch another toy sweep merely to confirm the arithmetic above.
+A useful next test needs a concrete claim preserved after block merging and
+a justified source of differential information, compared against existing
+relational/affine analysis and exact-accumulation controls.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An actual arithmetic correction need not be a fixed matrix} (p.~\pageref{basis0}) and
+\emph{Proof} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms.
+Second edition, SIAM,2002. Standard binary arithmetic and dot-product error
+analysis; no claim that the specific sufficient predicate (1) is a new theorem.
+\bibitem{networks} D. K. Zhang and A. Aiken.
+Automatic Verification of Floating-Point Accumulation Networks. CAV2025,
+LNCS15933,215--237. Existing repository reading covers introduction and
+Section2, not the full abstraction proof or implementation.
+\url{https://theory.stanford.edu/~aiken/publications/papers/cav25.pdf}.
+\bibitem{unstable} E. Goubault and S. Putot.
+Robustness Analysis of Finite Precision Implementations.
+Existing repository FLUCTUAT review records treatment of unstable tests;
+this note does not claim a new self-composition or relational domain.
+\url{https://arxiv.org/abs/1309.3910v1}.
+\end{thebibliography}
+\end{document}

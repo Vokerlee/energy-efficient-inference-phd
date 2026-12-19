@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Joint controller/response state and a native finite-alphabet matrix witness}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and known foundations}
+The preceding future-alphabet note shows that reducing a controller can remove
+a response-rematerialization action. The general repair is not a new principle:
+include the required response in the continuation observations. Functional
+equivalence and information counting already express this, and detecting
+matrices already establish injectivity of linear maps on finite alphabets
+\cite{lindstrom}. All statements below are analytical, not executed or formally
+mechanized. Priority and practical gain are unresolved; No new numerical gate is justified by these examples alone.
+
+The addition here is an explicit joint state contract, attaining coordinate
+representations, and dense $128\times256$ examples with finite FP32 arithmetic
+guards. Rank is not a retained-bit or native-decoding cost. Earlier response-
+basis, occupied-class dictionary, reread and materialization results remain
+strong controls, not discoveries to repeat.
+
+\section{Joint observations at a fixed matrix boundary}\label{basis0}
+Let $M=2^b$, $b\ge2$, and define the interior phase alphabet
+\[
+ P_M=\{q/M:q\in\mathbb Z,\ -M/2+1\le q\le M/2-1\}.
+\]
+Use $C\ge1$ independent controller lanes with phases $p\in P_M^C$ and
+bits $k\in\{0,1\}^C$. Their cumulative emitted vector is $Z=p+k$.
+This explicitly excludes the absorbing half-phase, a valid restricted
+reachable family from the companion model. Future raw inputs are arbitrary
+binary vectors $u\in\{0,1\}^C$, with coarse step one. The exact nearest-even
+reference then has
+\[
+                   z=u-k,\qquad k'=u,\qquad p'=p.
+\]
+For fixed $W\in\mathbb R^{N\times C}$ the linear response is
+$y=W(p+k)$. A retained representation must support both the SAME future
+emitted vectors and response queries at the current or any later boundary.
+It must also regenerate the response if its materialized cache is absent.
+All retained source-dependent information counts; there is no free cache or
+phase copy. Arithmetic is real exact until the native guard below.
+
+\begin{proposition}[Classical joint-equivalence consequence; analytical]
+Two states are equivalent for this complete observation family exactly when
+\[
+                       k=k',\qquad Wp=Wp'.
+\]
+The minimum retained-state cardinality is therefore
+\[
+                  2^C\,|W(P_M^C)|.                    \tag{1}
+\]
+\end{proposition}
+\begin{proof}
+Input zero emits $-k$, distinguishing every different bit vector. With bits
+equal, a current response query distinguishes different $Wp$. Conversely
+equal bits and equal phase response give equal current output, identical
+future emitted vectors, and responses $Wp+Wu$ after each update.
+The independent Cartesian source family realizes every bit vector for every
+phase response, yielding (1). Encoding the class attains the information
+count, not necessarily an efficient numerical implementation.
+\end{proof}
+One representation is $(k,Wp)$; another is $(k,y)$. Converting between them
+can require $Wk$, which is a paid matrix product. A class identifier's small
+cardinality does not make its encoder or decoder cheap. Native response
+rounding can change these classes; (1) is not automatically a float theorem.
+
+If emitted vectors are NOT observations, a weaker contract asks only for
+current and future receiver responses. Its exact classes are instead
+\[
+             Wp=Wp',\qquad Wk=Wk',
+\]
+and the minimum count is $|W(P_M^C)|\,|W(\{0,1\}^C)|$.
+A response after the admitted next raw input zero reveals $Wp$; combining
+it with the current response distinguishes $Wk$. Conversely those two
+quantities determine every future response $Wp+Wu$. This is a distinction
+between observation contracts, not a requirement to issue an extra zero-input
+GEMM online. The zero continuation is only a distinguishability witness in
+the declared input family. No arbitrary neural workload is assumed to permit
+an inserted zero operation. The stronger count (1) must not be used when
+only the weaker observations are actually required.
+
+\section{Dense equal-rank families with different joint requirements}
+Let $n$ be a power of two and $H\in\{-1,1\}^{n\times n}$ be a Sylvester
+Hadamard matrix, so $H^\top H=nI$. Set $C=2n,N=n$ and
+\[
+             W_0=[H\ H],\qquad W_1=[H\ MH].            \tag{2}
+\]
+Both are dense with rank $n$. Write $p=(p_L,p_R)$ in $n$-coordinate blocks.
+Since $H$ is invertible, the first phase response identifies exactly
+$p_L+p_R$. Its integer numerators range independently over
+$\{-M+2,\ldots,M-2\}$, giving
+\[
+ |W_0(P_M^{2n})|=(2M-3)^n,
+ \qquad K_0=2^{2n}(2M-3)^n.                            \tag{3}
+\]
+An attaining representation retains $k$ and these $n$ phase sums. They can
+be formed with $n$ additions from available phase coordinates, without an
+extra receiving GEMM. Regenerating a response still requires applying $H$.
+
+For the second family, $p_L+Mp_R$ identifies BOTH phase vectors. Indeed
+equality implies $q_L-q_L'=-M(q_R-q_R')$ in integer numerators, while
+$|q_L-q_L'|\le M-2<M$. Both differences must be zero. Therefore
+\[
+ |W_1(P_M^{2n})|=(M-1)^{2n},
+ \qquad K_1=2^{2n}(M-1)^{2n}.                          \tag{4}
+\]
+Here storing the original phases and bits is an attaining direct control.
+This is ordinary positional encoding composed with an invertible transform,
+not an invented detecting-matrix theorem. Equal shape, real rank and declared
+formats alone do not identify the finite information required by recovery.
+The matrices do not have equal column norms, and no such stronger claim is made.
+
+At $M=256$, independent phase-sum/bit blocks use 11 bits per pair in (3),
+versus 18 bits per pair for the direct representation in (4). These per-pair
+attainments are not a claim of optimal block packing: the full information
+counts are exactly (3)--(4), with minimum fixed width $\lceil\log_2K_i\rceil$.
+For forward emitted vectors alone, only the $2n$ bits $k$ are needed in BOTH
+families. The changed requirement is the response/recovery observation.
+
+The rank counterexample survives even under receiver-only observations.
+For $W_0$, binary pair sums give $|W_0(\{0,1\}^{2n})|=3^n$, so its weaker
+count is $[3(2M-3)]^n$. For $W_1$, positional encoding also distinguishes
+every binary bit vector, giving $|W_1(\{0,1\}^{2n})|=2^{2n}$.
+Its weaker count therefore STILL equals $K_1$ in (4): current and future
+matrix responses alone require the complete finite phase/bit information.
+Preserving every internal controller decision is not necessary for this
+particular lower-bound example. All counts concern the stated full future
+input family, not task-level accuracy on one network or one known input tape.
+
+\section{An explicit finite FP32 guard at the target matrix dimensions}\label{basis1}
+Choose $n=128,M=256$. Weights in (2) are BF16 values $\pm1,\pm256$.
+Phases are BF16 values, since their integer numerators have magnitude at most
+127 in unit $1/256$. A preceding fine input in $[0,1]$ is also BF16; later
+coarse emitted values are $-1,0,1$. This respects two BF16 contraction panels
+of length128 or one256-entry one-byte panel when the actual FP8 formats
+cover the operands. It assumes no limit of128 on the number of source rows.
+
+For $W_1$, every current cumulative-coordinate numerator in unit $1/M$ has
+magnitude at most $3M/2-1=383$. Thus the absolute integer sum of ANY partial
+product reduction within one output is at most
+\[
+ n(M+1)(3M/2-1)=12\,599\,168<2^{24}.                  \tag{5}
+\]
+All products and partial sums are exact binary32 values in unit $1/256$.
+The initial fine product has the smaller bound $nM(M+1)=8\,421\,376$;
+the same bound applies to each coarse emitted-update product. The exact
+updated response again obeys (5), so adding the previous response and the
+computed update is exact as well. Cancellation does not require the sum of
+the two operand magnitudes to satisfy (5); the exact resulting sum does.
+The $W_0$ bounds are smaller. Any reduction order under standard FP32
+products/additions is therefore exact on this family. Canonicalizing zero
+and fixing effects are additional conditions for full word/trace identity.
+No custom-chip arithmetic conformance or actual kernel was measured.
+
+Crucially, an arbitrary cumulative $Z=p+k$ need NOT fit BF16 or FP8: some
+coordinates require nine significant bits. A mathematical formula $WZ$ is
+not automatically one legal native recovery call. One legal operand route
+may use separate BF16 phase and binary-bit products, followed by addition;
+its extra matrix work is paid. A phase sum can need more bits than either
+original phase, but format eligibility must be checked for the actual values.
+The information attainment is distinct from port/format attainment, just as
+in the earlier response-basis analysis.
+
+In the SPECIFIC $W_0$ family, the phase sum DOES fit BF16: its numerator in
+unit $1/256$ has magnitude at most254, requiring at most eight significant
+binary bits. A legal recovery input is therefore the concatenation
+$[p_L+p_R;\ k_L+k_R]$, whose second block is in $\{0,1,2\}$.
+Multiplication by $W_0=[H\ H]$ recovers the response through two length128
+BF16 contraction panels. Forming the binary pair sums needs only $n$ scalar
+additions from retained bits; the phase sums are already the carrier.
+Both panel products and their sum satisfy a smaller FP32 exactness bound.
+These are paid recovery operations, not additional per-step observer GEMMs.
+This gives an actual format-legal attainment, but not a speedup over the
+strong factorized control that retains raw phases and forms their sums on
+demand. That known factorization is available to both implementations.
+
+These are diagnostic constructed families, not measured learned networks.
+The shared Hadamard structure provides a strong fast-transform control;
+it must not be hidden to claim an inference or GEMM acceleration. No energy
+gain, prevalence or optimization of a compute-bound workload is inferred.
+
+\section{What the comparison changes}
+The useful joint descriptor is a CONTINUATION contract plus finite response
+distinguishability, acquisition/retention paths and legal native recovery.
+A forward-controller quotient, real matrix rank or scalar stored-bit count
+alone misses part of it. These distinctions already fit existing information,
+coding and memory theories; their application is not a new general apparatus.
+The present result supplies native numerical separating cases and explicit
+controls, not the final scientific concept.
+
+The next substantive step must identify a useful joint representation for a
+broader matrix/operator family with cheap encoding and legal recovery, or a
+limitation law for its native cost. Another test of these two exact examples
+would not establish that value. Preserve the negative/control evidence and
+do not make a new infrastructure project from this analytical comparison.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Joint observations at a fixed matrix boundary} (p.~\pageref{basis0}) and
+\emph{An explicit finite FP32 guard at the target matrix dimensions} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{1}
+\bibitem{lindstrom} B. Lindstr\"om. On a combinatory detection problem I.
+A Magyar Tudom\'anyos Akad\'emia Matematikai Kutat\'o Int\'ezet\'enek
+K\"ozlem\'enyei 9(1--2),195--207,1964.
+\url{https://real.mtak.hu/189070/}.
+Focused primary Introduction/Section2 detecting-matrix and bounded-difference
+definitions, printed pages 195--196; later constructions/proofs not audited.
+\end{thebibliography}
+\end{document}

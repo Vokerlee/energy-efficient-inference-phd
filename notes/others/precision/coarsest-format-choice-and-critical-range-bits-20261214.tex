@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\title{Format-choice queries, coarsest scales and critical range information}
+\author{}
+\date{14 December2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, scientific role and strong controls}
+All results in this piece are analytical, UNIMPLEMENTED, unexecuted.
+No existing
+gate verifies these propositions. The companion finite-native-cache gate
+checked ALL specified-scale queries using signed-byte power exceptions; the
+subsequent lossless-source gate showed exact palette/prefix frames are smaller
+on its repetitive correctness fixtures. Neither result is altered here.
+Classical query equivalence, scale-interval reasoning, functional compression
+and bit planes are priors, not a new general theory\cite{core,coding}.
+
+The new question is narrower and policy-relative: for each allowed format,
+does SOME scale satisfy one fixed original error budget, and can the cache
+emit a legal operand at such a scale? This can require less information than
+answering every caller-specified scale. Cheap per-format choice is relevant to
+a proposed auto-precision ISA only when its legal scale/RHS/arithmetic contract
+allows the selected scale. It is not a native throughput or energy claim.
+
+\paragraph{Realizability refresh, 14 December2026.}\label{basis0}
+The companion \texttt{scale-\allowbreak{}realizability-\allowbreak{}and-\allowbreak{}context-\allowbreak{}sensitive-\allowbreak{}choice-\allowbreak{}20261214.tex}
+separates legal E8M0 headers, defined decoded values, coupled scale constraints
+and accumulation arithmetic. Its restrictions are required before transferring
+this symbolic result to an execution interface. In particular, a canonical
+witness $2^{128}$ is not a defined finite-FP32 MX value. Format-only existence
+does not determine existence under a separately imposed joint-scale contract.
+
+\section{Source and witness contract}
+Fix a positive absolute tolerance$\varepsilon$ BEFORE preparation. A retained
+parent contains canonical scalar witnesses$y_i$ of finite BF16 sources$x_i$,
+with signed zeros identified. The structural companion\cite{witness} supplies
+the following properties, assumed here rather than reproved:
+\begin{itemize}
+\item $|x_i-y_i|\le\varepsilon$; if$|x_i|\le\varepsilon$, then$y_i=0$.
+\item For$y_i\ne0$, its odd-significand form is
+      $|y_i|=m_iq_i$, $m_i$ odd, $q_i=2^{t_i}>\varepsilon$.
+\item The minimum admitted source precision equals the significand length
+      of$y_i$, and its coarsest safe grid is$q_i$.
+\end{itemize}
+A nonempty view selects ordered coordinates from one or more valid parents at
+the SAME fixed tolerance and source epoch; duplicates are allowed. Its required
+precision$P$ is the maximum witness significand length. Unless every selected
+witness is zero, define
+\[
+       q=2^t=\min_{i:y_i\ne0}q_i,\qquad q>\varepsilon.       \tag{1}
+\]
+The retained physical native values and original frame can recover these
+fields without the original source tensor. This does not make their decoding,
+reduction, addressing or buffer service free.
+
+\section{The policy query reduces to one scale per format}
+Let a target format have finite value set
+$V=\mathcal P_p\cap2^g\mathbb Z\cap[-B,B]$, containing its endpoints, and
+scale$a\in\mathbb Z$. Here$\mathcal P_p$ denotes binary values with at most$p$
+significant bits and unbounded exponent. Define the integer ratio$Q=B2^{-g}$.
+The supported family here includes E4$(p,g,B)=(4,-9,448)$,
+E5$(3,-16,57344)$ and symmetric integers
+$(p,0,2^p-1)$ for$p\in\{3,7\}$. Native device support is not assumed.
+
+The old finite-distance identity\cite{range} separates significant precision,
+grid loss and clipping excess. Every admissible scale must obey$P\le p$ and
+$a+g\le t$. Its largest possible exponent is therefore
+\[
+             a_* = t-g,\qquad H_*=B2^{a_*}=Qq.             \tag{2}
+\]
+If ANY scale is safe, $a_*$ is safe: its precision condition is unchanged,
+its grid is safe by definition of$t$, and its clipping range is larger.
+This is the earlier monotone-interval argument, not a new optimization rule.
+If all selected witnesses are zero, output zero is already safe in every
+format and scale; (1)--(2) need not be formed.
+
+The present selection contract assumes$a_*$ is permitted whenever the format
+is considered. A limited or gapped header menu must CHECK this premise. If it
+fails, this fast path is incomplete and requires another valid observer or
+fallback; replacing$a_*$ by an arbitrary permitted finer scale does not inherit
+the proof. A format-only price is assumed when using existence to preserve a
+cheapest-format decision. Scale-dependent price, RHS compatibility, bitwise
+fresh-RNE requirements and receiving arithmetic need separate contracts.
+
+\section{A gap criterion eliminates all FP8 range exceptions}\label{basis1}
+The boundary companion\cite{range} proves that for a ZERO or NONPOWER witness,
+original finite admissibility equals exact membership of that witness in any
+supported all-ones-endpoint book. Powers can lose finite range information.
+At the specific scale(2), however, they have an additional integral separation.
+Let
+\[
+ d(Q)=2^{\lfloor\log_2Q\rfloor+1}-Q,                       \tag{3}
+\]
+the integer gap from$Q$ to the next STRICTLY larger binary power.
+
+\begin{proposition}[analytical: side-free existence when$d(Q)\ge2$]
+For an all-ones-endpoint format with integer$Q$ and$d(Q)\ge2$, a source view
+has some admissible scale iff$P\le p$ and every retained witness lies in
+$2^{a_*}V$. No power side information or original parent maximum is required.
+\end{proposition}
+\begin{proof}
+If the witnesses fit, emitting them preserves the original$\varepsilon$.
+Conversely suppose some witness exceeds$H_*=Qq$. A nonpower implies true
+source range failure by the boundary result. For a power,$|y_i|=q_i$ and
+$q_i/q$ is an integer binary power. Hence
+$|y_i|-H_*\ge d(Q)q\ge2q>2\varepsilon$. Since
+$|x_i|-\varepsilon\ge|y_i|-2\varepsilon>H_*$, the original finite range
+condition fails at$a_*$, and therefore at every allowed finer scale. A failed
+precision condition also forbids all scales. These exhaust the failures.
+\end{proof}
+
+E4 has$Q_4=7\,2^{15}$ and$d(Q_4)=2^{15}$; E5 has
+$Q_5=7\,2^{29}$ and$d(Q_5)=2^{29}$. Thus both satisfy the proposition.
+This removes side bytes for this EXISTENCE/output query; it does not answer
+all the specified-scale queries from the earlier finite gate. The earlier
+power collision at a much finer cap remains a valid counterexample there.
+One-parent views already admit at least their initial parent format; cross-
+parent regrouping or a constrained requested format supplies the nontrivial
+format-choice cases. No benefit should be inferred just from the trivial
+one-parent existence case.
+
+\section{Integer formats localize the missing information further}
+For symmetric integer formats $Q=2^p-1$, so$d(Q)=1$ and the preceding proof
+does not apply. If a power exceeds$H_*=(2^p-1)q$, it can be rescued only when
+\[
+                  |y_i|=2^pq,\qquad q\le2\varepsilon.       \tag{4}
+\]
+Indeed any larger power has range gap at least$(2^p+1)q>2\varepsilon$;
+even the immediate power cannot be rescued when$q>2\varepsilon$.
+There is exactly one binary power
+\[
+ q_\varepsilon=2^{\lfloor\log_2\varepsilon\rfloor+1}
+       \quad\hbox{with}\quad\varepsilon<q_\varepsilon\le2\varepsilon.
+                                                               \tag{5}
+\]
+Thus (4) can matter only for$q=q_\varepsilon$. For the two integer precisions
+$p\in\{3,7\}$, only witnesses with magnitudes
+$8q_\varepsilon$ or$128q_\varepsilon$ ever need extra information.
+
+At preparation, store one bit$c_i$ at such a coordinate, namely
+\[
+ c_i=\mathbf1\{|x_i|\le(2^{p_i}-1)q_\varepsilon+\varepsilon\},\qquad
+ p_i=\log_2(|y_i|/q_\varepsilon)\in\{3,7\}.                \tag{6}
+\]
+Set$c_i=0$ otherwise. The two magnitude classes are disjoint, so no coordinate
+needs two bits for these precisions. This is a query-specific bit, not an exact
+source reconstruction delta. Its preparation needs the original source while
+available and the SAME known tolerance.
+
+\begin{proposition}[analytical: one bit plane suffices for integer format choice]
+Together with canonical native values, bits(6) completely determine integer
+format existence and provide an admissible output at its coarsest scale.
+\end{proposition}
+\begin{proof}
+Check$P\le p$ first. At$a_*=t$, every retained value is on the integer lattice
+$q\mathbb Z$. An in-range value is emitted exactly. An out-of-range nonpower
+means original range failure. For an out-of-range power, all cases other than
+(4)--(5) are impossible by the range-gap bound. In the remaining case,(6) is
+EXACTLY the source range condition. If it passes, emit the signed endpoint
+$(2^p-1)q$; both the infinite precision/grid conditions and original range
+condition hold, so the finite-distance identity proves its error is within
+$\varepsilon$. Any refusal rules out$a_*$ and every finer candidate.
+\end{proof}
+
+Consequently one FULL coordinate bit plane needs$\lceil N/8\rceil$ bytes for
+$N$ retained native values. This avoids exception rank lookup entirely and
+gives payload$N+\lceil N/8\rceil$ bytes before frame/tolerance/binding/index/
+codec costs. Bits need reading only in the critical branch. A compact sparse
+plane can be smaller but again pays rank/addressing. No packed INT4 arithmetic,
+native integer ISA or photonic service is asserted by this metadata bound.
+
+\section{BF16-valid counterexamples requiring the critical bit}
+Take$q_\varepsilon=1$, $\varepsilon=3/4$, and a fixed anchor3. The I4 worlds
+contain$117/16=7.3125$ or$139/16=8.6875$. Both scalar witnesses are8; the
+anchor's witness is3 and sets the view's coarsest grid$q=1$. At I4 frame0,
+clipping errors are$5/16$ and$27/16$. Only the first passes. A coarser grid
+fails at the anchor, and finer grids only decrease the range. Therefore only
+the first world admits ANY I4 scale. All source values are exactly BF16.
+
+For I8 use127.5 or128 with the same anchor and tolerance. Both scalar witnesses
+are128. At the coarsest frame0, errors are$1/2$ and1, again separating existence.
+These are analytical examples, not cases verified by the preceding lossless gate.
+They concern integer existence, rather than a failure of the FP8 proposition.
+
+With a fixed anchor3 and one of these two critical worlds at each of$k$
+independent coordinates, all canonical native values are identical. Future
+two-coordinate views selecting the anchor and one coordinate expose each bit.
+Add the same large anchor if the original parent maximum must also agree.
+This gives$2^k$ distinct required answers and at least$k$ bits of information
+CONDITIONAL ON retaining the same canonical native values. It is not a lower
+bound for arbitrary recoding, unused header states or alternate native values.
+
+\section{A candidate algorithm, with its exact limits}
+For each retained view, reduce witness precision and trailing exponent from
+native codes. For each requested format, form$a_*$ and verify its legality.
+The FP8 path tests exact witness membership only. Integer paths additionally
+consult(6) only when$q=q_\varepsilon$ and the range-critical power appears.
+Emit exact witnesses or certified integer endpoints. Select the least-priced
+feasible FORMAT if price is constant across its scales; tie rules are declared.
+The only new per-coordinate retained information in this construction is the
+bit plane. No extra GEMM is used; reductions, bit extraction, conversions,
+epilogue scaling, memory requests and setup remain paid operations.
+
+This is a constructive specialization of compiling a policy's ACTUAL query,
+not evidence that arbitrary late epsilon/all-scale completeness is cheap.
+It also does not establish energy advantage over the stronger exact-source
+controls, network quality, native arithmetic fidelity, observational priority
+or the full PhD apparatus. Fixed/gapped scale menus, shared weight restrictions,
+FTZ, accumulator behavior and scale-dependent prices can require more state
+or a different fast-path condition. The successful gates above are immutable;
+a future focused gate must have a NEW question/protocol and independent oracle.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Realizability refresh, 14 December2026} (p.~\pageref{basis0}) and
+\emph{A gap criterion eliminates all FP8 range exceptions} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-finite-native-cache/README.md}{Related record on finite native cache}.
+This earlier cache check concerns representation feasibility only.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-lossless-source-cache/README.md}{Related record on lossless source cache}.
+This earlier check compares lossless source representations on a fixed input set.
+
+\begin{thebibliography}{9}
+\bibitem{core} companion note:
+\texttt{canonical-\allowbreak{}action-\allowbreak{}observers-\allowbreak{}and-\allowbreak{}monotone-\allowbreak{}acquisition-\allowbreak{}20261214.tex}.
+Existing format-existence versus specified-scale distinction and finite policy cores.
+\bibitem{witness} companion note:
+\texttt{precision-\allowbreak{}grid-\allowbreak{}witnesses-\allowbreak{}in-\allowbreak{}native-\allowbreak{}carriers-\allowbreak{}20261214.tex}.
+Structural proof analytical; the independently verified finite source/run scope is separate.
+\bibitem{range} companion note:
+\texttt{native-\allowbreak{}boundary-\allowbreak{}geometry-\allowbreak{}and-\allowbreak{}exceptional-\allowbreak{}range-\allowbreak{}information-\allowbreak{}20261214.tex}.
+Fixed-budget boundary law, source-state floor and executed finite gates have distinct scope.
+\bibitem{coding} Existing focused primary review:
+S. Basu, D. Seo, L. R. Varshney. Hypergraph-Based Source Codes for Function
+Computation Under Maximal Distortion. IEEE JSAIT3(4),824--838,2022.
+General functional-compression apparatus, not the specific numerical propositions here.
+\end{thebibliography}
+\end{document}

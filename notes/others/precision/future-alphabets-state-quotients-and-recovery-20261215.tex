@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Future input alphabets, exact controller quotients and lost recovery actions}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, scientific question and priors}
+State equivalence under every allowed continuation is classical
+\cite{rabin,saarikivi}. Input predicates and register invariants already
+support symbolic reduction, and minimum state does not imply minimum guard
+or output-formula cost \cite{saarikivi}. Relay memory is also established
+\cite{brokate}. This is an analytical numerical specialization, not a new general
+automata or abstraction framework. No computation, compilation or numerical
+gate verified the formulas below; priority and practical gain are unresolved.
+
+The companion periodic-rounding note derives an exact relay realization of
+a specified nearest-even herding reference after a fine-to-coarse step
+change. Here the question is what state can be discarded under a legitimate
+promise about FUTURE raw inputs, and which recovery capabilities that
+reduction fails to preserve. A long observed zero run is not such a promise.
+
+\section{Complete reference and declared observation boundary}\label{basis0}
+Fix $M=2^b$, $b\ge1$. Raw inputs have values $u=j/M$,
+$j\in\{0,\ldots,M\}$. A fine step $1/M$ precedes a coarse step one.
+During the coarse regime the reference cumulative emission $Z$ changes by
+\[
+       z=\operatorname{RNE}(u-Z),\qquad Z'=Z+z,
+\]
+where RNE is nearest-integer rounding with midpoint ties to even. Arithmetic
+is exact initially; for $M\le256$ all source/control examples below admit
+the companion's exact binary32 common-unit interpretation.
+
+Every reachable state is either an absorbing state $\bot$ with $Z=1/2$,
+or a pair $(h,k)$ with $h\in H=\{1,\ldots,M-1\}$, $k\in\{0,1\}$ and
+\[
+                 Z=(h-M/2)/M+k.
+\]
+The $2M-1$ states are all reachable before binding the future-input promise.
+For integer input code $j$, the exact transition and observed emission are
+\[
+ k'=\begin{cases}0,&j<h,\\1,&j>h,\\k,&j=h,\end{cases}
+       \qquad z=k'-k.                                  \tag{1}
+\]
+The threshold $h$ stays unchanged. State $\bot$ always emits zero and stays
+absorbing for this input range and coarse mode.
+
+Bind a nonempty declared set $J\subseteq\{0,\ldots,M\}$. Every future
+input code is promised to lie in $J$, and every future step remains coarse.
+All finite words in $J^*$ are admitted. The set is common to all possible
+past states in this analysis; it is not an uncounted source-dependent label.
+The retained-state comparison has no free history, response-cache or original
+threshold reread. Its observations are the emitted integers, for the SAME
+given input word, not just the set of possible output words. Cumulative $Z$
+or a linear-response cache is not observed at this controller boundary.
+
+Write $s=|J|$, $\alpha=\min J$, $\beta=\max J$. Two states are equivalent
+if their emitted words agree for every word in $J^*$. Put
+\[
+ \sigma_J(h)=\bigl(\operatorname{sgn}(j-h)\bigr)_{j\in J},
+\]
+with $J$ listed in increasing order and signs in $\{-1,0,1\}$.
+
+\begin{proposition}[analytical; exact quotient of this relay family]
+Every $(h,0)$ with $h\ge\beta$, every $(h,1)$ with $h\le\alpha$, and
+$\bot$ belong to one always-zero class. All remaining states are active.
+Two active states are equivalent exactly when their bits $k$ agree and
+their signatures $\sigma_J(h)$ agree.
+\end{proposition}
+\begin{proof}
+The stated inactive states cannot change $k$, so every output is zero.
+Each active state has an admitted input producing a nonzero output, so it
+cannot join that class. Active states with bit zero can emit only zero or
+one on their first step; active bit-one states only zero or minus one.
+An input producing one in the former distinguishes any such cross-bit pair.
+
+Equal bit/signatures give equal transitions and outputs by induction.
+For active bit-zero states with different signatures, a difference in the
+predicate $j>h$ distinguishes immediately. If only $j<h$ differs, common
+input $\beta$ first sets both bits to one with identical emission, after
+which that predicate difference distinguishes them. Active bit-one states
+use the symmetric argument with $\alpha$. Thus every remaining pair has
+a distinguishing word of length at most two.
+\end{proof}
+
+\section{Closed state count and its geometric dependence}
+List $J=\{j_1<\cdots<j_s\}$ and define
+\[
+ g(J)=\#\{i:1\le i<s,\ j_{i+1}-j_i\ge2\},
+\]
+the number of gaps containing an available integer threshold. Let
+\begin{align*}
+ c_0(J)&=\mathbf1[\alpha\ge2]
+        +|J\cap\{1,\ldots,\beta-1\}|+g(J),\\
+ c_1(J)&=\mathbf1[\beta\le M-2]
+        +|J\cap\{\alpha+1,\ldots,M-1\}|+g(J).
+\end{align*}
+An integer interval with its lower endpoint above its upper endpoint is
+empty; $\mathbf1$ denotes an indicator.
+
+\begin{proposition}[analytical; minimal count and a sharp alphabet-size bound]
+The minimal exact retained-state count for all admitted starting states and
+future emitted words is
+\[
+                 \boxed{N(J)=1+c_0(J)+c_1(J).}          \tag{2}
+\]
+In particular $N(J)\le4|J|-1$. The upper bound is attained by
+$J=\{2,4,\ldots,2s\}$ whenever $M\ge2s+2$.
+\end{proposition}
+\begin{proof}
+For active bit zero, thresholds range over $1\le h<\beta$. Distinct
+signature classes are: the nonempty lower tail before $\alpha$; the
+admitted singleton thresholds $j\in J$ in that range; and each nonempty
+gap between consecutive admitted inputs. This gives $c_0$.
+The upper-tail symmetric count gives $c_1$ for active bit one. The previous
+proposition gives one additional zero class and proves minimality.
+Both singleton counts and the gap count are at most $s-1$; the two tails
+add at most two. This yields $1+2(s-1)+2(s-1)+2=4s-1$.
+For the displayed spaced interior alphabet every gap and both tails exist,
+and both singleton counts equal $s-1$, attaining the bound.
+\end{proof}
+
+Consequences, all analytical rather than measured counts:
+\begin{itemize}
+\item Full $J=\{0,\ldots,M\}$ gives $N=2M-1$ as before.
+\item Endpoint-only $J=\{0,M\}$ gives $N=3$, independently of $M$.
+For $M=256$, this changes a nine-bit isolated controller into a two-bit one.
+\item Adjacent interior inputs $J=\{a,a+1\}$ with
+$2\le a<a+1\le M-2$ give $N=5$. The same two-letter alphabet size can
+therefore require more state than the endpoint pair because of tie geometry.
+\item For contiguous interior $J=\{\alpha,\ldots,\beta\}$,
+$2\le\alpha\le\beta\le M-2$, putting $r=\beta-\alpha$ gives
+$N=2r+3$, including the singleton case $r=0$.
+\item Constant-zero promise $J=\{0\}$ gives $N=2$; after processing its
+first zero every state is in the single zero-output class. Without that
+FUTURE promise, the companion's $M$ silent phases cannot be merged.
+\end{itemize}
+Fixed-bit storage has size $\lceil\log_2N(J)\rceil$. Empty $J$ admits no
+future inputs and has a single observation class, a separate trivial case.
+
+\section{Construction costs and valid ISA hints}
+An encoder can retain the exact quotient class instead of the original
+threshold. A signature is determined by the threshold's sorted insertion
+position in $J$ and whether it equals an admitted input. With an admitted
+input's ordered rank available, comparisons of these small indices reproduce
+the sign tests in (1). Mapping states that become inactive to the common
+zero class implements the minimal quotient. This is ordinary symbolic
+state minimization specialized to an ordered comparison, not a new algorithmic
+principle. A constant-time lookup implementation can instead prepare a table.
+
+Neither construction has free service: finding the initial insertion position,
+validating membership, encoding input rank, decoding compact classes, retained
+alphabet tables and version identifiers all cost work and storage. A general
+lookup table can cost $O(sN(J))$ entries. Input rank may already be supplied
+by a numerical code format, but it cannot be assumed for arbitrary BF16
+values. A single full-width threshold comparison is a strong direct control;
+less retained information need not make the arithmetic faster.
+
+An ISA/software promise may follow from a specified input format or a known
+producer. Empirical samples or prediction alone do not prove it. If the set
+is phase-dependent, its own description can carry phase information and
+must be included. If future precision modes change, the promise here no
+longer describes the whole allowed continuation family.
+
+\section{A uniform source type gives an attaining bit-level construction}\label{basis1}
+There is an exact family where input rank is supplied by the source code
+itself. Let $M=2^b$, choose integers $r\ge1$, $a\ge1$ with $b=r+a$,
+and put $s=2^r$. Promise that future raw inputs are the decoded unsigned
+$r$-bit codes $u=c/s$, $c\in\{0,\ldots,s-1\}$. Thus
+\[
+            J=\{2^a c:0\le c<s\}.                    \tag{3}
+\]
+The coarse emitted update still has step one. This specifies a numerical
+input type, not an assumption of native INT4 matrix arithmetic.
+
+\begin{proposition}[analytical; exact type-dependent state width]
+For the full previously reachable phase family, (3) gives
+\[
+                  N(J)=4s-3,
+       \qquad \lceil\log_2N(J)\rceil=r+2.             \tag{4}
+\]
+\end{proposition}
+\begin{proof}
+There are $s-1$ nonempty gaps, $s-2$ active singleton thresholds for bit
+zero, $s-1$ for bit one, no lower tail and one upper tail. Substitute into
+(2). For $s=2^r\ge2$, $2^{r+1}<4s-3<2^{r+2}$, giving the bit count.
+\end{proof}
+
+An explicit encoding attains this bound. For original threshold $h>0$,
+retain
+\[
+ t=\lfloor h/2^a\rfloor\in\{0,\ldots,s-1\},\qquad
+ e=\mathbf1[2^a\text{ divides }h],\qquad k\in\{0,1\}.
+\]
+These fields use $r+2$ bits. Represent the zero class by $(t,e,k)=(0,1,0)$.
+Map original $\bot$ and either inactive state with $t=s-1,k=0$ to it.
+Otherwise keep the fields. The three unused patterns are
+$(0,1,1)$, $(s-1,0,0)$ and $(s-1,1,0)$; all other $4s-3$ patterns are valid.
+
+The zero class emits zero. For an active state, receive the ordinal source
+code $c$ directly. If $e=0$, set $k'=\mathbf1[c>t]$; if $e=1$, compare
+$c$ with $t$, resetting below/above and retaining $k$ at equality.
+Emit $z=k'-k$. If $k'=0,t=s-1$, canonicalize to the zero class; otherwise
+keep $t,e$ and update $k$. The comparison implements exactly the sign
+of $2^a c-h$, with ties only in the divisible case. No full transition
+table, source search or floating residual update is needed.
+
+For $M=256,r=4$, the future source is $\{0,1/16,\ldots,15/16\}$.
+There are 61 classes, so six bits replace the previous nine-bit isolated
+controller state. All past uniform sources and future values in this
+example are BF16; the companion's integer-unit guard gives exact FP32
+reference operations. These are analytical implementation/correctness statements,
+not an executed compiler or kernel. A one-time shift/mask encoder, source
+type/version, code extraction and membership contract still have costs.
+
+A scalar byte container may hold the six-bit state while a nine-bit state
+needs a larger scalar container, but the strongest block-packed nine-bit
+control must also be compared. Its immutable threshold can already be
+separated from the mutable bit. This rule therefore proves an information
+and logical-capacity reduction, not a byte-traffic, cycle or energy gain.
+If the future operand is arbitrary BF16 rather than the supplied ordinal
+source type, obtaining $c$ or proving membership is an additional operation.
+The reference policy's quantization quality is not improved by rewriting it.
+
+\section{A smaller menu cannot later be enlarged without recovery}
+Shrinking a future menu only merges observation classes. Enlarging it may
+split them. A deterministic adapter from a stored quotient to a new one,
+without additional data, exists only if every old class lies within a
+single new class. This is a classical partition-refinement requirement.
+
+A concrete control uses $M=4$ and old menu $J=\{0,4\}$. States
+$(h,k)=(2,0)$ and $(3,0)$ are equivalent there. Their physical cumulative
+values are zero and $1/4$, both reachable with common current raw input zero.
+If the next menu admits code $j=3$, the first emits one while the second
+emits zero. The same stored old class cannot supply both correct answers.
+Detecting that the old promise expired does not reconstruct the lost phase.
+Retained original state, an external copy or paid replay can make expansion
+legal, but must be specified. A temporary hint does not authorize irreversible
+discarding if broader later continuations are still required.
+
+Even a post-state synchronization does not by itself repair transition effects.
+For the same two states at raw input zero, refining to step $1/8$ sends both
+new cumulative values to zero. Their emitted updates are respectively zero
+and $-1/4$. Thus equal new state does not reveal the correct intervening
+emission, zero-gating event or resource trace. This does not contradict the
+companion's post-state join criterion; it identifies a different observation.
+
+\section{Controller reduction can remove a rematerialization option}
+Take a fixed scalar linear receiver $W=1$ and retain its response cache $y=Z$.
+Replacing the controller by its endpoint-menu quotient preserves future emitted
+updates. If the original cache is kept, updating it with the same emissions
+preserves each execution's response. The two example states nevertheless have
+different current cached responses, zero and $1/4$.
+
+If that cache is evicted, the compressed controller class, current raw zero
+and endpoint menu do not determine which response to reconstruct. Full phase
+state would determine it. A protocol admitting a response-rematerialization
+query therefore needs a stronger state contract than a forward-emission-only
+protocol. This is a concrete loss of an available recovery action, not merely
+a different current dtype. For a matrix receiver, regenerating a response
+may itself cost a matrix product and finite accumulation must be specified.
+
+No global hardware memory lower bound follows: another retained object can
+already encode the phase, and the response cache itself may be compressed.
+A comparison must price the strongest common cache, source/history retention,
+replay and adapters rather than call a full FP32 cache mandatory. This example
+supports joint state/recovery analysis; it does not invent pebbling or
+observational equivalence, or show target energy saving.
+
+\section{Scientific role and stopping boundary}
+The derived closed quotient links future input geometry to exact retained
+state, with explicit midpoint effects and a two-symbol distinguishing bound.
+It also shows why forward-only minimization does not preserve every later
+ISA/recovery action. These are supporting laws for the broader program.
+Symbolic transducer minimization already supplies the general language.
+No new numerical gate, generic compiler or experiment campaign is justified
+merely to reconfirm the small examples. Next select a meaningful joint
+forward/recovery client or another primitive; a dissertation cannot rest on
+minimizing one old relay controller.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Complete reference and declared observation boundary} (p.~\pageref{basis0}) and
+\emph{A uniform source type gives an attaining bit-level construction} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{3}
+\bibitem{rabin} M. O. Rabin and D. Scott. Finite Automata and Their Decision
+Problems. IBM Journal of Research and Development 3(2),114--125,1959.
+\url{https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf}.
+Existing focused reading of right-invariant equivalence/minimality foundations.
+\bibitem{saarikivi} O. Saarikivi and M. Veanes. Minimization of Symbolic
+Transducers. CAV 2017. \url{https://www.microsoft.com/en-us/research/wp-content/uploads/2017/05/cav17paper.pdf}.
+Primary integer-predicate/modulo example, Theorem4/local proof, transition-formula
+cost discussion and register-invariant opening refreshed 15 December 2026;
+full implementation and experiments not reproduced.
+\bibitem{brokate} M. Brokate. Hysteresis Operators. CTU Prague course notes,
+Winter 2021/22. \url{https://mediatum.ub.tum.de/doc/1701112/fyj2z4shi75stj647pz0ujxj9.pdf}.
+Existing focused relay/play reading; not a new primary proof audit here.
+\end{thebibliography}
+\end{document}

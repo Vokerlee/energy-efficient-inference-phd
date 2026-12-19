@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{Finite randomness, conditional rounding contracts and receiving risk}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status and scope.}
+All derivations below are analytical, unexecuted and not independently audited.
+No numerical gate, native implementation, measured energy benefit or new
+general apparatus is claimed. This grouped note separates a continuous law,
+a finite arithmetic realization, a rounding rule, and a receiving observable.
+Classical hashing, orthogonal arrays and stochastic-rounding identities are
+explicitly prior.
+
+\paragraph{Fixed state and served observable.}\label{basis0}
+Let $\mathcal H$ denote everything available before the current random seed,
+including earlier executions. Condition on $\mathcal H$. The current source
+$x\in\mathbb R^K$, receiving matrix $W\in\mathbb R^{N\times K}$ and selected
+quantization mode are then fixed. For coordinate $i$, the chosen decoded grid
+has adjacent levels $l_i\le x_i\le u_i$, gap $\Delta_i=u_i-l_i>0$, and exact
+upper-level probability $p_i=(x_i-l_i)/\Delta_i$. Exactly representable entries
+may instead be emitted deterministically with zero error. There is no
+saturation in this contract. For a threshold alphabet of size $q=2^r$, require
+$n_i=q p_i\in\{0,\ldots,q\}$ to be an integer. Given random thresholds
+$R_i\in\{0,\ldots,q-1\}$, define
+\[
+ Z_i=\mathbf1\{R_i<n_i\},\qquad
+ Q_i=l_i+\Delta_i Z_i,\qquad e_i=Q_i-x_i.
+\]
+$Q$ is the decoded candidate, $e$ its error, and
+$L=\|We\|_2^2$ the exact-real receiving squared error. This observable does
+not include a native matrix accumulator, later nonlinear layers or task quality.
+
+If the thresholds are pairwise independent and uniform conditional on
+$\mathcal H$, their errors are centered, their off-diagonal covariances vanish,
+and the established second-moment identity is
+\begin{equation}
+ \E[L\mid\mathcal H]
+ =\sum_{i=0}^{K-1}g_i\Delta_i^2p_i(1-p_i),\qquad
+ g_i=\|W_{:,i}\|_2^2.                         \label{eq:risk}
+\end{equation}
+Here $W_{:,i}$ is receiving column $i$, and $g_i$ is its squared norm.
+This follows by expanding the square; it is not a new inference theorem.
+The continuous pairwise-dither proof in Lin et al.~\cite{lin} already uses
+conditional centering to eliminate cross terms. No continuous formula alone
+establishes the finite premise above.
+
+\paragraph{A finite ring and its high-bit outputs.}
+Let $s\ge r\ge1$, $M=2^s$, and let $A,B$ be independent uniform integers in
+$\{0,\ldots,M-1\}$, independent of $\mathcal H$. At fixed integer lane IDs,
+define
+\[
+ U_i=(A+iB)\bmod M,\qquad
+ R_i=\left\lfloor U_i/2^{s-r}\right\rfloor.
+\]
+The modulo is unsigned reduction, not a finite field operation. The outputs
+are the high $r$ bits. Strong multiply-add-shift with sufficient guard bits
+is classical~\cite{thorup}. The following explicit defect calculation is a
+analytical specialization, not a priority claim.
+
+\begin{proposition}[Pair law and threshold covariance]
+For distinct lane IDs $i,j$, let $t=\min\{v_2(|j-i|),s\}$, where $v_2(d)$
+is the exponent of two dividing a positive integer $d$. Set
+$h=\max\{0,t-(s-r)\}$ and $H=2^h$. Then
+\[
+ \Prb(R_i=a,R_j=b\mid\mathcal H)
+ =\begin{cases}H/q^2,&a\equiv b\pmod H,\\0,&\text{otherwise},\end{cases}
+ \quad 0\le a,b<q.
+\]
+In particular, $h=0$ gives pairwise uniformity. For thresholds $n_i,n_j$,
+let $b_i=n_i\bmod H$ and $b_j=n_j\bmod H$. The indicator covariance is
+\begin{equation}
+ \operatorname{Cov}(Z_i,Z_j\mid\mathcal H)
+ =\frac{H\min(b_i,b_j)-b_i b_j}{q^2}.       \label{eq:cov}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The variable $U_i$ is uniform and independent of $B$: conditioning on $B$
+only translates the uniform $A$. The difference $(j-i)B\bmod M$ is uniform
+over multiples of $2^t$, independently of $U_i$. Thus $(U_i,U_j)$ is uniform
+over pairs with equal residues modulo $2^t$.
+If $2^t\le2^{s-r}$, each high-bit cell contains the same number of every
+permitted low residue, giving $1/q^2$ for every output pair. Otherwise equal
+low residues require the low $h$ bits of $R_i,R_j$ to agree. Each permitted
+output pair has probability $H/q^2$, including the case $t=s$ of duplicate
+ring IDs. For the threshold covariance, write $n_i=H a_i+b_i$. The number of
+integers below $n_i$ in residue class $c$ is $a_i+\mathbf1\{c<b_i\}$.
+Summing the products of these counts over $0\le c<H$, then subtracting
+$n_i n_j/q^2$, gives~\eqref{eq:cov}.
+\end{proof}
+
+For consecutive IDs $0,\ldots,K-1$, $K\ge2$, all threshold pairs are uniform
+exactly when
+\[
+ s\ge r+\lceil\log_2 K\rceil-1.
+\]
+When $K>M$, duplicate ring IDs already invalidate this guarantee. Otherwise
+the largest $v_2(j-i)$ is $\lceil\log_2 K\rceil-1$ and the proposition applies.
+For $K=256,r=4$, eleven arithmetic bits suffice, with two eleven-bit seeds.
+This is the existing strong multiply-add-shift condition, not a new generator.
+For a particular source, nonuniform output pairs can still have zero
+\emph{threshold} covariance if either threshold is divisible by $H$.
+Hence full threshold-generator independence is sufficient but can be stronger
+than the actual rounded-error requirement.
+
+\paragraph{Receiving error exposes the defect.}
+With $c_{ij}$ denoting~\eqref{eq:cov}, the correct law is
+\begin{equation}
+ \E[L\mid\mathcal H]
+ =\sum_i g_i\Delta_i^2p_i(1-p_i)
+  +2\sum_{i<j}\langle W_{:,i},W_{:,j}\rangle\Delta_i\Delta_j c_{ij}.
+                                                        \label{eq:full}
+\end{equation}
+All $c_{ij}$ in this ring construction are nonnegative, but column inner
+products can have either sign. Ignoring the defect can therefore be optimistic
+or pessimistic depending on the receiving operation. Computing all correction
+terms online is generally quadratic in $K$; it is not an allowed free observer
+or a proposal to perform an extra GEMM.
+
+\paragraph{an analytical BF16-to-E4M3FN counterexample.}
+Put nonzero source entries $x_0=x_2=33/32$, all others zero, and pad to
+physical $K=256$. These are exact BF16 values. The smallest covering
+power-of-two E4M3FN scale is $2^{-8}$: the preceding scale covers only $7/8$.
+The adjacent decoded levels are $1$ and $9/8$, with gap $1/8$ and $p=1/4$.
+Use the deliberately insufficient generator $s=r=2$; the four-symbol
+threshold is a rounding coin, NOT a two-bit activation format.
+For IDs $0,2$, $H=2$ and $c_{02}=1/16$, whereas each indicator variance is
+$3/16$. For one receiving output with weights $(W_0,W_2)=(1,1)$ or $(1,-1)$,
+respectively, the exact-real expected errors are
+\[
+ \E L_+=\frac1{128},\qquad \E L_-=\frac1{256};\qquad
+ \text{diagonal-only prediction in both cases}=\frac3{512}.
+\]
+A mean-error budget $7/1024$ admits both diagonal predictions but is exceeded
+by $\E L_+$. This is an existence counterexample, not a trained-network result
+or an executed word audit. The original continuous proof is unaffected.
+
+\paragraph{A classical finite-field alternative and its precise optimum.}\label{basis1}
+Let $K\le2^w$, $1\le r\le w$, choose distinct fixed IDs $d_i$ in
+$\mathrm{GF}(2^w)$, and fix a surjective binary-linear map
+$\pi:\mathrm{GF}(2^w)\to\mathbb F_2^r$. For independent uniform
+$a\in\mathrm{GF}(2^w)$ and $b\in\mathbb F_2^r$, define
+\[
+ R_i=\pi(a d_i)\oplus b.
+\]
+Interpret the resulting $r$ bits as an unsigned threshold. Since multiplication
+by $d_i-d_j\ne0$ is invertible, the output difference is uniform. The offset
+$b$ makes either output uniform independently of $a$, proving pairwise
+uniformity. This is a projection of the classical affine field family
+\cite{vadhan}; zero $a$ MUST remain in the seed space.
+
+For $K=192$ or $256$, $w=8,r=4$ uses twelve uniform seed bits. This is
+\emph{fixed-length binary seed-length optimal under the pairwise-uniform
+threshold contract}. Indeed a deterministic generator driven by $L_b$ fair
+bits gives an orthogonal array with $S=2^{L_b}$ rows; the classical Rao bound
+\cite{rains} requires $S\ge1+K(q-1)$. For these two $K$, eleven bits violate
+the bound and twelve suffice by the construction. This does not meet the Rao
+bound with equality, minimize entropy for a particular source, or prove
+minimum physical RNG energy. A physical PRNG expands state and is a different
+probability contract; packing several thresholds per generated word is a
+necessary strong baseline.
+
+\paragraph{Native eligibility, conditioning and resource price.}
+The probability-denominator predicate $2^r p_i\in\mathbb Z$ is mandatory.
+In the matching normal binade with power-of-two scale, BF16-to-E4M3 loses
+four significand bits and E5M2 loses five; this does not cover arbitrarily
+small source values relative to a shared scale. Subnormal targets and large
+exponent separation can require many more random bits. A truncated probability
+introduces a bias vector $\mu=\E e$. Even if the centered errors are pairwise
+uncorrelated, their risk is then
+\[
+ \E\|We\|_2^2=\|W\mu\|_2^2+\sum_i g_i\operatorname{Var}(e_i),
+\]
+not~\eqref{eq:risk}. The bias term needs an honest bound or a legal fallback.
+
+Modes and source predicates must be fixed before a fresh seed independent
+of $\mathcal H$. Selecting a mode after observing its random outcome, or
+reusing an affine seed in an adaptive trajectory, does not inherit the same
+conditional law. Pairwise moments do not supply a sub-Gaussian tail or a
+deterministic per-input guarantee. A shared rare seed can align many errors;
+removing that seed changes the model.
+
+With prepared $g_i$, equation~\eqref{eq:risk} uses scalar work and a reduction
+rather than another receiving GEMM. Its cost still includes coefficient loads,
+native error bounds for the statistic, seed delivery, threshold generation,
+eligibility, scale discovery, source retention, packing and fallback. The
+known 256-byte BF16 ingress supplies 128 fresh BF16 elements per cycle, not
+256 just because the FP8 array consumes 256 bytes. Reuse across output panels
+may amortize conversion but must belong to the schedule. RHS ports, native
+accumulation and SRAM transaction costs remain unspecified.
+
+\paragraph{A conditional descriptor-traffic screen.}
+Take a stated byte-count model, not an asserted SRAM transaction schedule.
+Let $m$ source rows share one receiving descriptor of $K$ coefficients.
+Suppose each coefficient has one sound 32-bit upper representation, loaded
+once for these $m$ rows and kept resident, and suppose each source element
+would otherwise cross the counted operand interface once as BF16. Changing
+that transfer to FP8 saves $mK$ bytes while the new descriptor load costs
+$4K$ bytes. The descriptor alone therefore needs $m>4$ for a strict net
+byte reduction at this particular interface. With no descriptor reuse, the
+coefficient traffic exceeds the activation-byte saving. If descriptors were
+already resident, this load term is absent; if other traffic dominates, the
+screen says nothing about total energy. Native statistic rounding, random
+state, conversion, buffering and fallback only add obligations. This is a
+classical amortization calculation, not an energy measurement or a new bound
+on the full device. Its purpose is to reject a free-descriptor comparison
+before developing a runtime observer.
+
+\paragraph{What composes through an affine graph.}
+For a fixed affine directed acyclic graph, let $e_l$ be the error injected at
+node $l$ in topological order, and $T_l$ the fixed linear transfer from that
+node to the final output, including all outgoing paths. Let $\mathcal H_l$
+contain all earlier injected errors and the current node input. If
+$\E[e_l\mid\mathcal H_l]=0$ and all second moments exist, then exact affine
+expansion and conditional expectation give the classical martingale identity
+\[
+ \E\Bigl\|\sum_l T_l e_l\Bigr\|_2^2
+ =\sum_l\E\|T_l e_l\|_2^2.
+\]
+For $l<j$, the earlier error and both fixed transfers are measurable before
+$e_j$; conditioning on $\mathcal H_j$ eliminates their cross term. Full
+independence between nodes is not necessary. A nonlinear network does not
+inherit this exact formula by replacing $T_l$ with a state-dependent Jacobian:
+linearity defects and transfer dependence require separate bounds. This is
+an established probability principle, not new propagation theory. It explains
+why an adaptive seed schedule is part of the mathematical premises and why
+a local expected-risk result alone does not certify the full network.
+
+\paragraph{Research interpretation and next discriminator.}
+The useful class of questions is whether a property-specific statistical
+contract survives finite representation and scheduling at an acceptable price.
+The constructions and moment algebra above are existing apparatus, so their
+combination alone is insufficient PhD novelty. Do not launch an automatic
+seed sweep or network campaign. First identify a same-contract client where
+the full risk observation is cheaper than independent packed RNG, deterministic
+rounding with a sound bound, field hashing and strong multiply-add-shift.
+An explicit expected-loss contract is admissible, but must not be presented
+as observed task quality or compared against a stronger deterministic target
+as if guarantees were identical. The older finite dithered observation-bank
+note analyzes a DIFFERENT served observable with a conditional product law.
+It is not validated by the present pairwise argument. Broader research paths
+on simulation, memory, ISA and composition remain independent.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed state and served observable} (p.~\pageref{basis0}) and
+\emph{A classical finite-field alternative and its precise optimum} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{lin} H. Lin, V. Mirrokni, D. P. Woodruff.
+Pairwise-Independent Dithering for Single-Stage Hadamard Quantization.
+arXiv:2608.02564v1, 2026. Focused Section 3.
+\url{https://arxiv.org/html/2608.02564v1}.
+\bibitem{thorup} M. Thorup. High Speed Hashing for Integers and Strings.
+arXiv:1504.06804v9, 2020 revision of 2015 notes. Focused Section 3.3.
+\url{https://arxiv.org/html/1504.06804v9}.
+\bibitem{vadhan} S. P. Vadhan. Pseudorandomness. 2012, Section 3.5.
+\url{https://people.seas.harvard.edu/~salil/pseudorandomness/basic.pdf}.
+\bibitem{rains} E. M. Rains, N. J. A. Sloane, J. Stufken.
+The Lattice of N-Run Orthogonal Arrays. arXiv:math/0205299v1, 2002.
+Focused Sections 1 and 5.
+\url{https://arxiv.org/html/math/0205299v1}.
+\end{thebibliography}
+\end{document}

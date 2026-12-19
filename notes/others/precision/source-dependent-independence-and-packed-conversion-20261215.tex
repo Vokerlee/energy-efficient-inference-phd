@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\title{Source-dependent independence in packed stochastic conversion}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status and corrected premise.}
+analytical derivations only: unexecuted and not independently audited.
+No device-law correspondence, neural benefit, energy result or general
+apparatus priority is established. This note follows the finite-randomness
+contract-transfer note and preserves all its original claims and scope.
+Shared random storage must not be confused with identical threshold events.
+The source mapping investigated here is already implemented, not our proposal.
+Digital-net and association principles below are established mathematics.
+
+The primary PTX 8.7 conversion documentation specifies a supplied random
+operand and halfword allocation~\cite{ptx}. It does not by itself establish
+the following complete joint law. A pinned Quack implementation uses a word
+and its bit reversal within a pair~\cite{quack}; upstream correspondence
+claims were not reproduced. The earlier upstream report explicitly describes
+limited hardware coverage~\cite{issue}. All conclusions below are conditional
+on the stated mathematical mapping, not a proof of NVIDIA hardware behavior.
+
+\section{Fixed state, finite seed and effective probability precision}\label{basis0}
+Let $\mathcal H$ contain the complete execution history, current source values,
+scales, parameters and selected layout BEFORE the current random word. A fresh
+word $U$ is uniform on $\{0,\ldots,2^S-1\}$ independently of $\mathcal H$.
+Write $M=2^S$ and let $\operatorname{rev}_S$ reverse exactly its $S$ bits.
+The paired threshold words are
+\[
+ R_1=U,\qquad R_2=\operatorname{rev}_S(U).
+\]
+For integer probability counts $0\le n_i\le M$, define the away-round events
+\[
+ Z_i=\mathbf1\{R_i\ge M-n_i\},\qquad p_i=n_i/M,\qquad i=1,2.
+\]
+They have exact Bernoulli marginals $p_i$. Define their effective prefix widths
+\[
+ r_i=\begin{cases}
+ 0,&n_i\in\{0,M\},\\
+ S-v_2(n_i),&0<n_i<M,
+ \end{cases}
+\]
+where $v_2(n)$ is the number of trailing zero bits in the positive integer
+$n$. Thus $r_i$ is the exponent of the reduced dyadic denominator of $p_i$,
+not the activation bitwidth or the physical width of the random operand.
+
+\begin{proposition}[Exact conditional independence criterion; analytical]
+If neither event is constant, $Z_1$ and $Z_2$ are independent conditional on
+$\mathcal H$ if and only if $r_1+r_2\le S$. If either is constant, they are
+independent. If $r_1+r_2>S$, their conditional covariance is strictly positive.
+\end{proposition}
+\begin{proof}
+The first event depends precisely on the leading $r_1$ bits of $U$, and each
+of those bits is essential: a nontrivial binary threshold with odd reduced
+count cannot omit any of its prefix bits. The second depends precisely on
+the trailing $r_2$ bits of $U$, in reversed order. Disjoint bit sets give
+independent functions of independent fair bits. This is the familiar binary
+rank/prefix structure of the Hammersley net~\cite{kritzer}.
+
+If they overlap, choose one shared essential bit $B$. Both events are
+coordinatewise increasing functions of the original independent bits.
+Association~\cite{esary} implies nonnegative conditional covariance after
+fixing $B$. Each essential bit has strictly positive influence under the
+full-support product law, so $\E[Z_i\mid B=1]>\E[Z_i\mid B=0]$ for both $i$.
+The total covariance decomposition
+\[
+ \operatorname{Cov}(Z_1,Z_2)
+ =\E\operatorname{Cov}(Z_1,Z_2\mid B)
+ +\operatorname{Cov}(\E[Z_1\mid B],\E[Z_2\mid B])
+\]
+therefore has a strictly positive second term and nonnegative first term.
+\end{proof}
+
+This criterion concerns one fixed current input under the conditional seed
+law. Reusing the seed after adaptive decisions can invalidate that law.
+A deterministic PRNG is a distinct implementation premise.
+
+\paragraph{A general uniform-seed obstruction.}
+The necessary width is not peculiar to bit reversal. Suppose any deterministic
+map of one uniform $L$-bit word emits two nonconstant Bernoulli variables with
+reduced dyadic probabilities $a/2^{r_1}$ and $b/2^{r_2}$, where $a,b$ are odd.
+Independence requires the joint-success probability
+$ab/2^{r_1+r_2}$. Every event in this seed space has probability an integer
+multiple of $2^{-L}$, so necessarily $L\ge r_1+r_2$. The reversal mapping
+attains this minimum for the two specified probabilities whenever its word
+is wide enough. This is a classical finite probability/divisibility argument,
+not an information-entropy bound or a new random generator. Nonuniform seeds,
+variable-length sampling, allowed probability error or a different numerical
+observable have different obligations. In particular, adding deterministic
+logic to an insufficient uniform seed cannot repair the independence law
+while retaining both exact marginals; changing packing can allocate the two
+successes to different seed halfwords instead.
+
+\section{A scalar exact covariance recurrence}
+Let $C_S(n,m)$ count integers $0\le u<M$ for which
+$u<n$ and $\operatorname{rev}_S(u)<m$. For $S\ge1$, put $H=2^{S-1}$.
+Splitting by the least significant bit gives
+\[
+ C_S(n,m)=\begin{cases}
+ C_{S-1}(\lceil n/2\rceil,m),&m\le H,\\
+ \lceil n/2\rceil+C_{S-1}(\lfloor n/2\rfloor,m-H),&m>H.
+ \end{cases}
+\]
+The terminal case is $C_0(n,m)=nm$ for $n,m\in\{0,1\}$. This needs at most
+$S$ scalar steps, not an enumeration or a receiving matrix multiplication.
+Complementing all bits preserves the reversal relation and maps upper to
+lower events. Consequently
+\[
+ c_S(n,m):=\operatorname{Cov}(Z_1,Z_2)
+ =\frac{M C_S(n,m)-nm}{M^2}.
+\]
+This is a finite rectangle-count calculation, not a new digital-net theorem.
+The steps, multiplications and native integer widths still cost work.
+
+For receiving columns $w_i\in\mathbb R^N$, gaps $\Delta_i>0$ and source signs
+$s_i\in\{-1,1\}$, let centered errors be
+$e_i=s_i\Delta_i(Z_i-p_i)$. Their exact-real pair receiving risk is
+\[
+ \E\|w_1e_1+w_2e_2\|_2^2
+ =\|w_1\|_2^2\Delta_1^2p_1(1-p_1)
+  +\|w_2\|_2^2\Delta_2^2p_2(1-p_2)
+  +2s_1s_2\langle w_1,w_2\rangle\Delta_1\Delta_2c_S(n_1,n_2).
+\]
+Independent pairs add in expectation if each has a fresh independent seed.
+If the actual source's away probability is not exactly $n_i/M$, its conditional
+bias must also be retained. Centered covariance alone does not remove that bias.
+
+\section{A restricted finite-format bridge, not a device proof}\label{basis1}
+Take E4M3FN scale one, decoded neighbors $1$ and $9/8$, and $S=16$.
+For any $0\le n<65536$, set
+\[
+ x_n=1+n2^{-19},\qquad \Delta=1/8,\qquad p=n/65536.
+\]
+Every $x_n$ is exactly binary32. In the inspected software path, E4 prescaling
+by $2^{-8}$ is exact and the dither increment is $U2^{-27}$. Thus the FMA input
+is $2^{-8}+(n+U)2^{-27}$, exactly representable in binary32. FMA toward zero
+does not change it. Binary16 truncation followed by the E4 mantissa mask and
+exact unscaling emits $1$ or $9/8$ according as $n+U<65536$ or not. All values
+stay finite and normal throughout this restricted path; no saturation or
+subnormal premise is used. This is an analytical source-level derivation, not a build,
+full converter proof, generated-code audit or hardware execution.
+
+For BF16 values in this source interval, $n$ is divisible by $2^{12}$, hence
+nonconstant probabilities have $r\le4$. Both members of such a pair are
+independent under the stated mapping. For binary16 sources the corresponding
+bound is $r\le7$. Thus the shared random halfword is already sufficient in
+these classes; replacing it with a new RNG supplies no missing independence.
+The general same-binade significand argument gives $r\le5$ for BF16-to-E5M2,
+but is not a full native conversion proof. Non-power-of-two preprocessing,
+subnormal outputs or different source exponent ranges require a new predicate.
+
+At $n=1$, $x=1+2^{-19}$ and $r=16$. Both paired upper events require all
+sixteen bits to be one; they are identical. This is compatible with their
+correct marginal probability $1/65536$ and strictly positive covariance.
+It is a constructed binary32 source, not a captured trained activation.
+
+\section{A constructive four-value layout client}
+Suppose one packed conversion serves two independent $S$-bit halfwords, each
+shared with a reversed partner. Let four effective widths be sorted as
+$0\le a\le b\le c\le d\le S$. A pairing with independent events in both pairs
+exists exactly when
+\[
+                 a+d\le S\quad\hbox{and}\quad b+c\le S.
+\]
+Pair the extremes to attain sufficiency. Necessity follows because the largest
+must be paired with at least $a$; if $b+c>S$, every one of the three matchings
+contains a pair at least as large as $b+c$. This is a classical bottleneck
+matching argument, not a new general matching algorithm.
+
+For the constructed quad $(x_1,x_1,384,0)$, default pairs have widths
+$(16,16)$ and $(0,0)$. Permuting to $(x_1,384,x_1,0)$ gives $(16,0)$ twice.
+The exact E4 value $384$ also makes scale one the smallest covering power of
+two: the preceding scale covers only $224$. Reordering the output codes back
+to the original coordinates preserves the mathematical operands. Both layouts
+use one declared packed conversion and one uniform 32-bit word. Routing and
+restoration are additional work; no free swizzle or target-cycle saving is
+assumed. This is a constructed layout, not a trained-network prevalence claim.
+
+Let $v=\Delta^2p(1-p)$ for $p=2^{-16}$. A receiver whose two nontrivial
+columns are $+1,+1$ has expected SSE $4v$ in the default layout and $2v$
+after separation. With columns $+1,-1$, the corresponding values are $0$
+and $2v$. A diagonal-only model predicts $2v$ in both layouts. The repair
+restores its premise; it does not improve every receiver's error. A mean budget
+$3v$ distinguishes the positive-column case. In contrast, using the BF16
+source $129/128$ gives width four; the default layout already has the desired
+independent law. This control must accompany any claimed layout benefit.
+
+\section{Two priced analysis choices and their limits}
+One option tests prefix widths and restores pair independence by choosing one
+of three quad matchings when possible. This avoids receiving Gram cross terms,
+but pays the input predicate, permutation, restore and ordinary diagonal risk
+statistic. Failed matchings require an explicit alternative or fallback.
+Choosing the permutation must occur before sampling the current seed.
+
+A second option retains the layout and computes $c_S$ using the recurrence.
+For each fixed pair it needs two prepared column norms and their inner product.
+Preparation is linear in receiving weights for fixed pairs, not a runtime
+extra GEMM; storage and delivery remain paid. With 32-bit stored enclosures,
+three coefficients per pair cost $6K$ bytes for a $K$-coordinate descriptor.
+The descriptor-only one-load amortization screen against $mK$ bytes saved by
+BF16-to-FP8 transfer needs $m>6$. Considering all six cross terms of every
+quad plus its four diagonals would cost $10K$ bytes, giving $m>10$ in that
+specific model. Residency, sound coefficient/statistic bounds and actual
+transactions change the resource ledger. None of these are energy measurements.
+
+The broader scientific question is which source predicates and layout rules
+preserve a required observable at an acceptable complete cost. Existing
+digital nets, moment methods, stochastic semantics and source dependency
+analysis are strong apparatus baselines. These scoped constructions do not
+yet establish a new dissertation apparatus. A numerical gate is justified only
+if it distinguishes the declared software word path, a cheaper legal layout
+and strong existing controls; a generic seed sweep alone adds little knowledge.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed state, finite seed and effective probability precision} (p.~\pageref{basis0}) and
+\emph{A restricted finite-format bridge, not a device proof} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{ptx} NVIDIA. PTX ISA 8.7, CUDA 12.8.0, cvt and Figure 40.
+\url{https://docs.nvidia.com/cuda/archive/12.8.0/parallel-thread-execution/index.html#data-movement-and-conversion-instructions-cvt}.
+\bibitem{quack} Quack contributors. rounding.py, revision
+ca3d0fc4189675ff6ca4a331d235b82c1e52d284, focused FP8 paths.
+\url{https://github.com/Dao-AILab/quack/blob/ca3d0fc4189675ff6ca4a331d235b82c1e52d284/quack/rounding.py}.
+\bibitem{issue} PyTorch issue 175409, comment 5254339839, 11 August 2026.
+\url{https://github.com/pytorch/pytorch/issues/175409#issuecomment-5254339839}.
+\bibitem{kritzer} P. Kritzer. On some remarkable properties of the
+two-dimensional Hammersley point set in base 2. JTNB18(1),203--221,2006.
+Focused introduction and generating matrices.
+\url{https://www.numdam.org/item/10.5802/jtnb.540.pdf}.
+\bibitem{esary} J. D. Esary, F. Proschan, D. W. Walkup.
+Association of Random Variables, with Applications. Ann. Math. Statist.
+38(5),1466--1474,1967. Definition1.1, propertiesP1--P4, Theorem2.1.
+\url{https://www.stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf}.
+\end{thebibliography}
+\end{document}

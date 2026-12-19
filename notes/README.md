@@ -33,6 +33,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
 | [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 30 |
 | [Decisions and continuation](others/decisions/README.md) | Which later decisions can still be implemented? | 19 |
+| [Precision and numerical feasibility](others/precision/README.md) | When does one numerical choice dominate another? | 29 |
 
 ### Earlier notes and methodology
 

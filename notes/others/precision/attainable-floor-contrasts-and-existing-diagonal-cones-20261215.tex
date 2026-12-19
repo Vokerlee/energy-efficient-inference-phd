@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Attainable floor-rounding contrasts and an existing diagonal-cone dual}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, content and prior boundary}
+This piece was derived AFTER run49423635471. That finite gate checks the
+companion row criterion, integer pair lemma, signs and near-isometric
+witnesses, NOT the complete cone equality or decompositions below.
+This piece is analytical, unexecuted; No scientific priority is established.
+
+Dual cones are standard\cite{boyd}. Diagonally dominant matrix cones and
+their generators are established\cite{ahmadi}, whose Lemma3.5 attributes
+the generator result to Barker and Carlson (1975). Their original paper
+has not yet been audited. We do NOT introduce a new cone, conic method or
+abstract notion of numerical contracts. The candidate additional content
+is exact realizability by finite-source rounding contrasts, with an explicit
+coefficient and attaining inputs. Its absence from prior literature is open.
+The level-set rounding framework\cite{hubner} also precludes claiming a new
+general geometric approach merely from the representation below.
+
+\section{Source, quantizers and contrast matrices}\label{basis0}
+Fix integers $K\ge1$, $b\ge4$ and $2\le q<p\le b-1$. Source coordinates
+range independently over $\mathcal X_b=\{1,1+\delta,\ldots,2-\delta\}$,
+where $\delta=2^{1-b}$. Define $\Delta_r=2^{1-r}$ and the coordinatewise
+floor quantizer $T_r(x)=\Delta_r\lfloor x/\Delta_r\rfloor$ at precision $r$.
+Scale is fixed, with no clipping, exponent change or joint coarse-code choice.
+Set
+\[
+ A=\Delta_p/\delta=2^{b-p},\quad R=A-1,\quad
+ \gamma=2R/A\in[1,2).                                  \tag{1}
+\]
+For $x\in\mathcal X_b^K$, write $e_r(x)=T_r(x)-x$ and define the symmetric
+contrast matrix
+\[
+ D_{p,q}(x)=e_q(x)e_q(x)^T-e_p(x)e_p(x)^T.                \tag{2}
+\]
+For a real linear receiver $W\in\mathbb R^{N\times K}$ with $N\ge1$,
+$G=W^TW$ is its Gram matrix. Exact decoded-value receiving losses satisfy
+\[
+ \|We_q\|_2^2-\|We_p\|_2^2=\langle G,D_{p,q}\rangle,
+ \qquad \langle H,D\rangle=\operatorname{tr}(HD).        \tag{3}
+\]
+The trace pairing counts the two symmetric off-diagonal entries separately.
+Taking a conic hull in (2) preserves the signs of all tests (3); it does NOT
+preserve their nonzero numerical budgets or probabilities. This distinction
+prevents transferring the cone result to arbitrary budget-admission queries.
+
+Let $\mathcal C_{p,q}$ be the set of all finite nonnegative linear
+combinations of matrices (2). Define the following already elementary
+polyhedral matrix cone:
+\[
+ \mathcal K_\gamma^+=\{D=D^T:D_{ii}\ge0,\quad
+           0\le2D_{ij}\le\gamma(D_{ii}+D_{jj})\ (i\ne j)\}. \tag{4}
+\]
+Its use here is descriptive, not a claim that the cone itself is new.
+
+\section{An exact attainable-cone claim}
+\begin{theorem}[analytical]
+For every declared coarse precision $q<p$, $\mathcal C_{p,q}=\mathcal K_\gamma^+$.
+In particular the conic hull is independent of the number of skipped coarse
+bits, whereas its coefficient depends on source precision relative to $p$.
+\end{theorem}
+\begin{proof}
+Write fine-error magnitudes in source units as $u_i\in\{0,\ldots,R\}$.
+Coarse magnitudes are $v_i=u_i+At_i$ with nonnegative integer $t_i$.
+Then diagonal and cross differences are nonnegative. The companion analytical
+integer-pair lemma gives
+\[
+ 2(v_iv_j-u_iu_j)\le\gamma[(v_i^2-u_i^2)+(v_j^2-u_j^2)]. \tag{5}
+\]
+Thus each actual contrast belongs to (4), proving one inclusion. The finite
+pair checks do not replace the companion lemma's general proof.
+
+For $i\in\{1,\ldots,K\}$ and any subset $J$ of the other indices, let
+$E_{ij}$ have entry one at $(i,j)$ and zero elsewhere, and set
+\[
+ F_{i,J}=E_{ii}+\frac\gamma2\sum_{j\in J}(E_{ij}+E_{ji}). \tag{6}
+\]
+Choose the actual source $x_i=1+A\delta$, $x_j=1+R\delta$ for $j\in J$,
+and $x_j=1$ elsewhere. Every coarse $q<p$ returns one at $i$, and both
+quantizers return one at $J$. Hence
+\[
+             D_{p,q}(x)=\delta^2 A^2F_{i,J}.             \tag{7}
+\]
+These sources are in the declared alphabet. Thus all stars (6), including
+$J=\varnothing$, belong to $\mathcal C_{p,q}$.
+
+For any $D\in\mathcal K_\gamma^+$ put $d_i=D_{ii}$ and, for $i\ne j$,
+\[
+ r_{ij}=\begin{cases}2D_{ij}/[\gamma(d_i+d_j)],&d_i+d_j>0,\\
+                         0,&d_i+d_j=0.\end{cases}       \tag{8}
+\]
+By (4), $r_{ij}=r_{ji}\in[0,1]$. On subsets of indices other than $i$ define
+\[
+ \pi_i(J)=\prod_{j\in J}r_{ij}\prod_{j\ne i,\,j\notin J}(1-r_{ij}). \tag{9}
+\]
+These nonnegative coefficients sum to one. The mixture
+\[
+                  \sum_i d_i\sum_J\pi_i(J)F_{i,J}       \tag{10}
+\]
+has diagonal $d_i$ and off-diagonal entry
+$\gamma(d_i+d_j)r_{ij}/2=D_{ij}$. If both diagonals are zero, (4) makes
+that entry zero as well. Thus (10) equals $D$, giving the other inclusion.
+The product weights in (9) are a proof device, not stochastic rounding or
+an efficient hardware synthesis algorithm.
+\end{proof}
+
+Taking the dual of (6), universal nonnegative contrast is equivalent to
+\[
+ G_{ii}+\gamma\sum_{j\in J}G_{ij}\ge0\quad\hbox{for all }i,J,
+ \quad\Longleftrightarrow\quad
+ G_{ii}\ge\gamma\sum_{j\ne i,\,G_{ij}<0}|G_{ij}|.        \tag{11}
+\]
+This equivalence holds for any symmetric test matrix $G$; a physical
+Euclidean receiver restricts $G$ additionally to $W^TW\succeq0$.
+It recovers the companion condition while identifying the entire contrast
+cone rather than only testing one receiver.
+
+\section{Known signs, arbitrary signs and established cone geometry}\label{basis1}
+For a known source-sign diagonal $S=\operatorname{diag}(s_i)$ with
+$s_i\in\{-1,1\}$, truncation toward zero gives the congruent cone
+$S\mathcal K_\gamma^+S$. Allowing every sign pattern before taking the conic
+hull instead gives
+\[
+ \mathcal K_\gamma^{\pm}=\{D=D^T:D_{ii}\ge0,\quad
+              2|D_{ij}|\le\gamma(D_{ii}+D_{jj})\}.       \tag{12}
+\]
+To see the reverse inclusion, repeat (8)--(10) with $|D_{ij}|$ and signed
+stars. At each center, arbitrary edge signs are realizable by choosing its
+source signs. Different stars can use different allowed source-sign patterns;
+this is a conic-hull statement, not a claim about one fixed sign vector.
+The dual criterion is $G_{ii}\ge\gamma\sum_{j\ne i}|G_{ij}|$.
+
+Let $\mathrm{DD}$ denote the EXISTING cone of symmetric diagonally dominant
+matrices with nonnegative diagonal. Its generator description\cite{ahmadi}
+uses $E_{ii}$ and $(e_i\pm e_j)(e_i\pm e_j)^T$, where $e_i$ here is a
+coordinate basis vector, not the quantization error in (2). Thus its dual
+is exactly (12) with $\gamma=1$. Define the self-adjoint linear map
+$\mathcal T_\gamma$ which preserves diagonal entries and divides off-diagonal
+entries by $\gamma$. The identification is
+\[
+ \mathcal K_\gamma^{\pm}=\mathcal T_\gamma^{-1}(\mathrm{DD}^*),
+ \qquad (\mathcal K_\gamma^{\pm})^*=\mathcal T_\gamma(\mathrm{DD}). \tag{13}
+\]
+Consequently the algebraic cone is an established diagonal-cone dual under
+a simple coordinate scaling. Claiming a new cone from (12) would be false.
+
+For positive sources, let $\mathcal N$ be the cone of entrywise nonnegative
+symmetric matrices. Condition (11) also gives the explicit decomposition
+\[
+                   (\mathcal K_\gamma^+)^*
+                  =\mathcal T_\gamma(\mathrm{DD})+\mathcal N. \tag{14}
+\]
+Indeed put the negative off-diagonal entries of $G$ into $M$, put
+$M_{ii}=\gamma\sum_{j:G_{ij}<0}|G_{ij}|$, and set all other off-diagonals of
+$M$ to zero. Then $M\in\mathcal T_\gamma(\mathrm{DD})$ and $G-M\in\mathcal N$.
+Conversely adding an entrywise nonnegative matrix preserves (11).
+Neither generic conic duality nor this elementary decomposition supplies
+independent novelty. Once the all-symmetric-test row criterion is known,
+the cone equality is an equivalent representation by finite-dimensional
+duality; it must NOT be counted as an additional independent contribution.
+
+\section{Compositional consequence and remaining research value}
+For a fixed source/quantizer contract, two admissible receiving metrics
+$G_1,G_2$ yield an admissible nonnegative weighted sum, by dual-cone convexity.
+This concerns a pooled squared-loss contract. It does not imply each branch
+is admissible when only the sum is: at $\gamma>1$ the receiver rows
+$(1,-1)$ and $(1,1)$ give respectively an unsafe first metric and a safe
+sum $2I$. Nor does a spectral contraction preserve precision order:
+a rescaled near-isometric counterexample can have operator norm at most one
+while still reversing a comparison. Output isometries, in contrast, leave
+$W^TW$ unchanged. These are mathematical metric statements, not arbitrary
+native DAG propagation theorems.
+
+A valid universal order also orders the per-input predicates $E_p(x)\le\tau$
+for a fixed nonnegative budget $\tau$, enabling ordinary monotone search on
+an ordered catalog segment. This does not construct an affordable predicate
+oracle: evaluating receiving error by another GEMM is outside the runtime
+cost budget. Source observations, certificates or fallbacks must provide
+that predicate at a justified cost. Order of a conservative upper bound also
+need not preserve the cheapest actually admissible mode.
+
+Possible useful content is the exact identification (7) of finite arithmetic
+with all generators of an existing cone, its source-resolution coefficient,
+and reductions that become exact rather than conservative. It still needs
+prior scrutiny and a new useful capability. No free Gram preparation,
+calibration replacement, native-mode catalog, task accuracy or energy saving
+is inferred. A full-input contrast cone answers a universal ordering question;
+query-specific observation, actual budgets and sequential acquisition require
+additional information beyond this homogeneous representation. This is a
+component of the broad research program, not a final dissertation topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Source, quantizers and contrast matrices} (p.~\pageref{basis0}) and
+\emph{Known signs, arbitrary signs and established cone geometry} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-directed-precision-order.md}{2026-12-15 directed precision order} (run 49423635471).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{boyd} S. Boyd, L. Vandenberghe. Convex Optimization. CUP,2004.
+Section2.6.1, equation(2.19), focused indexed primary reading.
+\url{https://stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf}.
+\bibitem{ahmadi} A. A. Ahmadi, A. Majumdar. DSOS and SDSOS Optimization.
+SIAM J. Applied Algebra and Geometry3(2),193--230,2019.
+Focused Definition3.3, Lemma3.5 and nearby dual discussion in author manuscript;
+later hierarchies/experiments not audited.
+\url{https://doi.org/10.1137/18M118935X}.
+\bibitem{hubner} R. H\"ubner. A Level Set Approach to Integer Nonlinear
+Optimization. Doctoral dissertation, G\"ottingen,2013.
+Indexed primary overview and selected excerpts only; full proof audit unavailable.
+\url{https://d-nb.info/1044871393/34}.
+\end{thebibliography}
+\end{document}
