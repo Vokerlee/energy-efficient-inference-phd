@@ -1,0 +1,163 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+
+\title{Causal state precision under a fixed byte capacity}
+\author{}
+\date{17 December 2026}
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+\maketitle
+
+\section{A state for precise allocation and incomplete information}\label{basis0}
+Consider an acyclic vector expression with a fixed event order.
+A value receives a stored format at its birth and retains it until its last
+required use. The event order fixes the sets of live identities but does not
+fix their widths. Each cut has a byte capacity. Some events, such as a new
+matrix partial entering a vector graph, require a full-width incoming slot
+before the new value can be stored in its selected format.
+
+At event $t$ let $s_t$ be the format assignment of live identities.
+Build a finite transition table whose edges allocate the arriving value,
+release last uses, and respect both the incoming and retained byte cuts.
+Discard any edge that cannot reach the end of the declared schedule.
+A controller following the remaining edges has a feasible memory completion
+for every reachable prefix, regardless of the signs or magnitudes it observes.
+Output formats and metadata allocations are part of the capacity model.
+
+For a fixed receiver and locally linear expression, assign a nonnegative
+static weight $w_t$ to the rounding location at event $t$. A suffix cost
+$V_{t+1}(s)$ can optimize future surrogate costs with no activation values.
+When the current value is available, a causal score for choosing format $p$
+and reaching $s'$ is
+\[
+  w_t b_t(p) + \widehat \sigma_t V_{t+1}(s').
+\]
+Here $b_t(p)$ bounds local conversion error from the observed value, and
+$\widehat \sigma_t$ predicts the scale of the unknown future costs.
+The predictor can update from one range descriptor produced at a value birth.
+The surviving edge condition certifies capacity. The score determines a
+preference among feasible edges. A certificate of numerical quality
+requires a further argument.
+
+\begin{proposition}
+A capacity-aware online controller need not have a finite multiplicative
+guarantee on rounding cost over its offline counterpart even for two
+overlapping records with the same format menu.
+\end{proposition}
+\begin{proof}
+Suppose memory can hold at most one record in the wide format when the two
+are simultaneously live. Narrowing the first has positive error cost $a$.
+If the controller narrows it, take the second record to have zero narrowing
+cost. The offline cost is then zero. If the controller keeps the first wide,
+take the second record to have narrowing cost $b>a$. The controller has to
+pay $b$, and the offline controller pays $a$. The ratio $b/a$ can grow without
+bound over arbitrary magnitudes. The example uses zero error cost for
+narrowing a value exactly representable in both formats.
+\end{proof}
+This argument assumes irrevocable first-format choice, no spill or
+recomputation, and an unknown second value. Additional observation of
+correlated values, a constrained range model, or a reversible encoding changes
+the feasible information structure.
+
+\begin{proposition}
+If an irreversible encoding maps two distinct prefix sums to the same
+retained state including metadata, and a common suffix can cancel one
+prefix, it cannot guarantee a final relative-error tolerance strictly
+below one for both computations.
+\end{proposition}
+\begin{proof}
+Let the merged sums be $x$ and $x'$. Supply the same suffix $-x$ to both.
+The exact completions are $0$ and $x'-x$. The stored state and later
+observations agree, so the resulting approximation must be the same.
+The error budget relative to zero requires it to be zero. The second
+completion then has relative error one. The argument also applies
+after a deterministic receiver mapping zero to zero and $x'-x$ to a
+nonzero value, including RMSNorm with positive epsilon.
+\end{proof}
+The guarantee depends on the admitted suffix set. A positive lower bound
+on the receiver norm, an absolute tolerance floor, or a recoverable
+state changes the conclusion. This is the reason to distinguish a
+capacity-feasible prefix from one with a certified relative-error
+completion.
+
+\section{A certificate from observed conversion tails}\label{basis1}
+Fix the actual expression graph, including its rounding locations. Let
+$\delta_v$ be the local additive error at a node or storage conversion,
+evaluated on the operands that actually arrived. Let $a_{kv}$ be the
+coefficient from this perturbation to output coordinate $k$ under the
+remaining exact linear operations. A fixed linear readout can be incorporated
+in these coefficients. The exact difference from the unrounded expression is
+$\sum_v a_{kv}\delta_v$ at coordinate $k$.
+
+For a partition of vector lanes into groups $g$, let
+$\rho_{vg}\ge\|\delta_v[g]\|_2$. Then a valid per-output bound is
+\[
+ E_k =
+ \left[\sum_g\left(\sum_v |a_{kv}|\rho_{vg}\right)^2\right]^{1/2}.
+\]
+It follows from the triangle inequality within each group and the
+Pythagorean identity across disjoint groups. With exact group norms of the
+same residuals, partition refinement can only improve this bound. Indeed
+the coarse-group triangle bound sums the lengths of the local norm vectors,
+whereas the fine bound takes the length of their weighted sum. This is
+Minkowski's inequality. Computing groups requires extra reduction work and
+separate live scalar accumulators for the relevant output coordinates.
+
+A hardware realization can extract local conversion tails from already
+available representations. The numerical replay uses explicit differences,
+squares and a reduction over a current vector. In addition to conversion
+error, an FP32 addition incurs local error bounded by
+$2^{-24}(|x|+|y|)+2^{-150}$ for finite round-to-nearest arithmetic without
+overflow. Upward-rounded magnitude summaries of live values give the
+corresponding arithmetic-error terms. Operand precision upstream of the
+inverse and error introduced by later operations belong to other cuts.
+
+For ordinary RMSNorm on $C$ channels, let $x$ be the reconstructed candidate,
+$y$ its exact-inverse reference and $e\ge\|x-y\|_2$. Write
+$q=\sqrt{C\epsilon}$ and $m=\sqrt{\|x\|_2^2+q^2}$. RMSNorm is the projection
+onto the channel coordinates of the unit direction of $(x,q)$, scaled by
+$\sqrt C$. If $e<m$, the augmented reference lies in a ball contained within
+a cone about $(x,q)$ with sine of half angle $e/m$. Setting $z=e/m$ gives
+\[
+ \|\operatorname{RMSNorm}(x)-\operatorname{RMSNorm}(y)\|_2
+ \le \sqrt C\,z\sqrt{\frac{2}{1+\sqrt{1-z^2}}}.
+\]
+For $e\ge m$ use the trivial $2\sqrt C$ bound. A lower bound on the reference
+RMSNorm norm uses $\ell=\max(0,\|x\|_2-e)$ and is
+$\sqrt C\,\ell/\sqrt{\ell^2+q^2}$.
+This certificate uses the observed candidate and an upper error envelope.
+It does not need a second matrix multiplication or the original dense output.
+It concerns the incremental error from storing and reconstructing these
+same input planes.
+
+\section{Range hints and a costed wider completion}
+For a homogeneous linear stage, a common power-of-two change of units
+commutes with the exact transform. With a producer-supplied exponent,
+normalizing the stream before choosing a storage format can prevent exponent
+overflow or underflow across a whole tile. This is different from receiving a
+future maximum for free. The hint and the scaling or exponent handling must
+be priced. A shift applied to the pre-bias operands has to be undone before
+adding an unscaled bias. The linear equality does not give bitwise equality
+through finite rounding, saturation or subnormal handling.
+
+A post-hoc certificate cannot recover an already discarded state.
+One valid completion stores the original completed FP32 plane vectors in
+general SRAM until the decision. Rejection rereads them and executes the
+wider inverse, with no repeat of the matrix contractions. The shadow incurs
+writes even on acceptance. An end-to-end comparison must also account for
+range estimation, conversion, the observation reduction, staged spatial
+outputs, the decision deadline and the fallback reads. A budget measured
+against the exact inverse on the input planes is not a budget on the complete
+neural network or the original unquantized convolution.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A state for precise allocation and incomplete information} (p.~\pageref{basis0}) and
+\emph{A certificate from observed conversion tails} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-ltx-causal-inverse-precision/README.md}{Related record on ltx causal inverse precision}.
+The finite comparison concerns the widths of stored Winograd inverse values at a fixed computation order.
+
+\end{document}

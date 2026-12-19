@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_\infty}
+\title{Observing approximation error by controlled fidelity changes}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Scope.}
+The statements below combine classical consistency and interpolation facts.
+They do not establish priority, an inference speedup, or a neural-network quality
+guarantee. The question is whether choosing an existing evaluation's numerical
+fidelity can provide useful observations without a paired evaluation at every
+input. Mixed-precision integration is established work~\cite{rk,review}; the
+proposed use needs comparison with existing multifidelity correction methods.
+
+\paragraph{Reference and observations.}\label{basis0}
+Let $x_j$ be the actual state passed to a neural evaluator at time $t_j$.
+Define the unexecuted or executed higher-fidelity value
+$H_j=F_H(x_j,t_j)\in\mathbb R^d$, and the lower-fidelity value
+$L_j=F_L(x_j,t_j)=H_j+r_j$. The residual $r_j$ is defined at the \emph{same}
+input. Differences between two independently evolving trajectories are not
+measurements of $r_j$. The reference $F_H$ is a declared finite implementation,
+not exact real arithmetic. A mode $z_j\in\{0,1\}$ yields the observation
+$g_j=H_j+z_jr_j$, where $z_j=1$ selects lower fidelity.
+
+For conditional interpolation analysis, let $H(t)$ and $r(t)$ be functions
+agreeing with these values along the actual sampled path. Their regularity is
+an assumption; current quantizer statistics or history alone do not prove it.
+
+\paragraph{A blind direction of embedded error estimates.}
+For consistent embedded weights $b_i,\widehat b_i$,
+$\sum_i b_i=\sum_i\widehat b_i=1$. The stage discrepancy is
+\[
+ E=h\sum_i(b_i-\widehat b_i)K_i.
+\]
+A common additive stage error $a\in\mathbb R^d$ contributes zero to $E$,
+because $h a\sum_i(b_i-\widehat b_i)=0$. Both updates nevertheless receive
+the contribution $ha$. For $x'=c$ and an evaluator returning $c+a$, an
+Euler--Heun discrepancy is identically zero while the endpoint error over
+duration $T$ equals $Ta$. Refining the step cannot remove this fixed bias.
+This is a standard inexact-evaluation obstruction, not a new general theorem.
+
+\paragraph{Identifiability from mixed observations.}
+Assume temporarily that $H(t)$ is quadratic and $r(t)=r$ is constant.
+Four all-low observations cannot separate their constant terms:
+$(H+a,r-a)$ produces the same data. The observation design with columns
+$1,t,t^2,z$ therefore has deficient rank when $z$ is constant.
+Three low observations at distinct times $s_0,s_1,s_2$ and one high observation
+at $\tau$ instead determine $r$ uniquely. Let $w_i$ be the classical Lagrange
+weights at $\tau$~\cite{dlmf},
+\[
+ w_i=\prod_{k\ne i}\frac{\tau-s_k}{s_i-s_k},\qquad
+ \widehat r=\sum_{i=0}^2w_i L(s_i)-H(\tau).
+\]
+Polynomial exactness and $\sum_iw_i=1$ give $\widehat r=r$.
+This is an experimental-design observation using known interpolation, not a
+claim that polynomial fitting or bias correction is newly invented.
+
+\begin{proposition}[Conditional current-output error]
+Suppose each component of $H$ has a continuous third derivative bounded in
+absolute value by $M$ on the interval spanning all nodes. Suppose
+$\norm{r(t)-r(s)}\le R|t-s|$ there. Include the current low time $t_n$ among
+$s_0,s_1,s_2$. For $\widetilde H_n=L(t_n)-\widehat r$,
+\[
+ \norm{\widetilde H_n-H(t_n)}
+ \le R\sum_{i=0}^2|w_i|\,|t_n-s_i|
+ +\frac{M}{6}\prod_{i=0}^2|\tau-s_i|.
+\]
+\end{proposition}
+\begin{proof}
+Write $P_H(\tau)=\sum_iw_iH(s_i)$ and similarly $P_r$.
+Then the error is $r(t_n)-P_r(\tau)-[P_H(\tau)-H(\tau)]$.
+Apply the triangle inequality, $\sum_iw_i=1$, the residual Lipschitz bound
+and the scalar Lagrange remainder~\cite{dlmf} component by component.
+The remainder points may differ between components; no common vector-valued
+mean-value point is assumed.
+\end{proof}
+
+\paragraph{Causal uniform example.}\label{basis1}
+At times $0,h,2h,3h$, execute modes low, low, high, low, respectively.
+The weights for low nodes $0,h,3h$ at the high anchor $2h$ are
+$(-1/3,1,1/3)$. Consequently
+\[
+ \widehat r=-\tfrac13L_0+L_1+\tfrac13L_3-H_2,\qquad
+ \widetilde H_3=\tfrac13L_0-L_1+\tfrac23L_3+H_2,
+\]
+\[
+ \norm{\widetilde H_3-H_3}\le 3Rh+\tfrac13Mh^3.
+\]
+All inputs are available at time $3h$. Correcting this value does not repair
+earlier state updates or restore the higher-fidelity trajectory.
+
+\paragraph{Necessary strong controls and failures.}
+For $H(t)=t^3$ and constant residual, the current error is $2h^3$.
+Quadratic extrapolation from high-only anchors $-6h,-2h,2h$ has error $45h^3$.
+That control can omit the low evaluations and is therefore cheaper; the ratio
+$45/2$ is not a quality-at-equal-cost superiority claim. A paired high/low
+anchor measures residual without conflating physical curvature, and must also
+be compared. For constant $H=1$, low values $(2,1,1)$ at $0,h,3h$ and high
+value $1$ at $2h$, correction introduces error $1/3$ at a current point whose
+raw low output was exact. This violates a zero-drift assumption.
+
+\paragraph{Cost and remaining research question.}
+Let $C_H,C_L$ be complete high/low evaluation costs at fixed shapes, including
+format preparation and memory work. One four-evaluation cycle costs
+$C_H+3C_L+C_{\rm switch}+C_{\rm vector}+C_{\rm history}$.
+The last three terms represent mode changes, vector arithmetic and retained
+history traffic. A paired-anchor cycle additionally pays a low evaluation.
+No numerical cost ratio is an accelerator energy measurement.
+
+The contribution question is a useful online controller and its observation
+design, with a demonstrated quality/cost advantage over uniform low precision,
+static mixed precision, paired-anchor correction and cache-only prediction.
+Neither the fixed mode pattern nor the conditional bound alone answers it.
+Residual drift can be discontinuous under quantization. A test must first
+collect matched-input $H,L$ observations and test the required regularity.
+Prepared per-model reference statistics, as used in QuAKE~\cite{quake}, are a
+different information contract; their presence does not settle every online
+observation design.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Reference and observations} (p.~\pageref{basis0}) and
+\emph{Causal uniform example} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{rk} M. Al-Sayed Ali et al., \emph{Mixed-Precision in adaptive Runge-Kutta
+method for large ODE systems}, arXiv:2605.23727v1, 2026. Focused reading:
+Sections 2.2--2.5; reported experiments not reproduced.
+\bibitem{review} T. Andena and M. Croci, \emph{Reduced- and mixed-precision
+Runge--Kutta methods in floating-point arithmetic}, SeMA Journal, 2026,
+doi:10.1007/s40324-026-00428-9. Publisher abstract/notes only.
+\bibitem{dlmf} NIST DLMF, Section 3.3(i), equations 3.3.1--3.3.5,
+\url{https://dlmf.nist.gov/3.3}, accessed 9 December 2026.
+\bibitem{quake} Q. Shi et al., \emph{Quantization-Aware Kalman Estimation for
+Diffusion Sampling}, arXiv:2609.21407v1, 2026. Focused contract reading;
+implementation not reproduced.
+\end{thebibliography}
+\end{document}

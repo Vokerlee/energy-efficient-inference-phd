@@ -31,6 +31,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 33 |
 | [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 44 |
 | [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
+| [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 30 |
 
 ### Earlier notes and methodology
 

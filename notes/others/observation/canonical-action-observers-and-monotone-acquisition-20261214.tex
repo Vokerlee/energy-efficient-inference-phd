@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\title{Canonical numerical action observations and conditional acquisition}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, purpose and scope}
+All derivations and examples below are analytical, unexecuted.
+The frozen
+floating observer gate at source6cb2722fe/run49175940542 does NOT verify this
+normal form, its state count or conditional acquisition algorithm. The
+construction starts from the exact covered-codebook identity in the companion~\cite{floating}. It uses known query equivalence, mergeable-summary,
+predicate-evaluation and program-specialization ideas~\cite{merge,synthesis,sbfe}.
+It is not a new general minimal-automaton or adaptive-testing theorem.
+
+The scientific use is constructive: start with allowed future actions,
+derive the exact observation they require, eliminate irrelevant distinctions,
+then derive which observation components can be skipped during acquisition.
+Whether this becomes a useful component of a broader scientific apparatus is
+open. Saving a metadata byte or a few bit tests alone is not the PhD goal.
+
+Fix an absolute tolerance $\varepsilon>0$ BEFORE any source observation.
+The source $D$ is a finite multiset of finite BF16 numerical values, interpreted
+as exact real numbers. Signed zero, NaN and infinity bit semantics are excluded.
+Allow either E4M3FN or E5M2 with arbitrary integer power-of-two scale exponent,
+nearest numerical reconstruction, and NO CLIPPING. A query asks whether a
+specified format/scale covers every value and gives maximum absolute source
+encoding error at most $\varepsilon$. Future whole-multiset unions are allowed.
+Changing tolerance, querying a subset after source discard, using FTZ/native
+casts or asking exact error values requires a different interface. These are
+not network-quality or receiving-GEMM error guarantees.
+
+\paragraph{Later finite executable verification,14December2026.}
+New frozen source 8164784e\allowbreak{}548f670d\allowbreak{}13b632b0\allowbreak{}905054ae\allowbreak{}a7957f84,
+run49187227507/\allowbreak{}job151313660637 passed on its FIRST execution. Reusing the
+old pinned seed gives130560 NEW canonical singleton states at its two
+prior tolerances; this is explicitly seed-dependent, not a second fresh
+numerical audit of those fields. Independent raw FP8 bitfield/nearest-codebook
+checks cover52 ordered fixtures,3348 prefixes,14640 joins and1304 distinct
+source/tolerance answer tables over the declared finite scale band.
+The exact-scaling/deletion witnesses and8 naive-core tail-only failures are
+reconstructed independently. Five corruptions are rejected;8 boundary contracts
+pass. Full6-member capsule95263bytes,raw1999079bytes,SHA256
+967429ad\allowbreak{}1f6dc428\allowbreak{}6792ccba\allowbreak{}7b67fbac\allowbreak{}b37b49c3\allowbreak{}1a543878\allowbreak{}bcf77466\allowbreak{}64fabd4f,
+complete logs and all source bindings are retained. The modeled precision
+checks are1737 versus15442 in the equal-refusal complete control, over the
+specified fixtures/chunks; this is not a neural workload frequency, native
+latency/energy or optimal-observation claim. General proofs, minimality,
+infinite scales/all tolerances, physical headers and broader transform/view
+closures remain outside this finite execution.
+
+\section{From numerical fields to feasible action intervals}\label{basis0}
+For integer $p\ge1$, let $\mathcal P_p$ contain zero and all real binary
+numbers with at most $p$ significant bits and unbounded exponent. Define
+\[
+ M=\max_{x\in D}|x|,\qquad
+ R_p=\max_{x\in D}\dist(x,\mathcal P_p),\qquad
+ f(k)=\max_{x\in D}\dist(x,2^k\Z).
+\]
+Empty maxima are zero. Since $2^{k+1}\Z\subset2^k\Z$, $f$ is nondecreasing.
+Let $b=\min\{k\in\Z:f(k)>\varepsilon\}$, using $b=+\infty$ when
+$M\le\varepsilon$. When $M>\varepsilon$, the minimum exists: sufficiently
+fine dyadic grids represent all finite BF16 values, whereas sufficiently
+coarse grids round a maximum-magnitude value to zero with error $M$.
+For $M>0$ set $c=\lceil\log_2(M/448)\rceil$, and set $c=-\infty$ at $M=0$.
+
+E4M3FN has precision $4$, minimum lattice exponent $-9$ and maximum
+magnitude448; E5M2 has precision $3$, minimum lattice exponent $-16$ and
+maximum magnitude57344$=128\cdot448$~\cite{fp8}. The companion covered-error
+identity gives the complete safe scale sets
+\[
+ I_4(D)=\begin{cases}[c,b+8]\cap\Z,&R_4\le\varepsilon,\\
+ \varnothing,&R_4>\varepsilon,\end{cases}\qquad
+ I_5(D)=\begin{cases}[c-7,b+15]\cap\Z,&R_3\le\varepsilon,\\
+ \varnothing,&R_3>\varepsilon.\end{cases}                 \tag{1}
+\]
+Intervals whose lower endpoint exceeds the upper endpoint are empty.
+The E5M2 coordinate $u=a_5+7$ shifts its interval to $[c,b+22]$.
+This is a fixed bijection on queries, not a physical scale change. Put $U=b+8$.
+Since $\mathcal P_3\subset\mathcal P_4$, $R_3\ge R_4$.
+
+\begin{proposition}[Canonical action-set form; analytical]
+Every such source has one of the following action sets, in the coordinates
+$(a_4,u)$ just defined:
+\begin{enumerate}
+ \item ZERO: both scale sets are all integers, for $M=0$.
+ \item REFUSE: both scale sets are empty.
+ \item BOTH: E4M3FN has $[c,U]$ and E5M2 has $[c,U+14]$, with $c\le U$.
+ \item E4-ONLY: E4M3FN has $[c,U]$ and E5M2 is empty, with $c\le U$.
+ \item E5-ONLY: E4M3FN is empty and E5M2 has $[c,U+14]$,
+       with $U<c\le U+14$.
+ \item RAY: both scale sets are $[c,+\infty)$, for $0<M\le\varepsilon$.
+\end{enumerate}
+The representation is unique when its parameters describe actual nonempty
+intervals; no assertion that all syntactically listed states are reachable
+at one fixed tolerance is made.
+\end{proposition}
+\begin{proof}
+For $M\le\varepsilon$, nearest reconstruction can use zero, so every covered
+scale is safe and the zero/ray cases follow. Otherwise use (1). When $R_4$
+fails, neither format survives. When $R_3$ passes, both precision conditions
+pass; compare $c$ with $U$ and $U+14$. If only $R_4$ passes, only the E4
+interval can survive. These cases are exhaustive. Interval endpoints uniquely
+identify each nonempty scale set, and the kinds have different format support.
+\end{proof}
+
+\section{Exact merge and what minimality means}
+Let $A(D)$ denote the full set of safe format/scale actions. For any two
+sources $D,E$ and every fixed action, both range coverage and maximum error
+hold on the union exactly when they hold on both children. Therefore
+\[
+                 A(D\uplus E)=A(D)\cap A(E).                \tag{2}
+\]
+Intersect same-format intervals and put the result in canonical form. This
+defines an exact associative, commutative and idempotent merge. ZERO is its
+identity and REFUSE is absorbing. In particular, distinctions between two
+already-refused sources need not be retained for this interface, even if their
+maxima or precision losses differ greatly.
+
+Two distinct reachable canonical states are separated by an allowed immediate
+query: pick an action in their symmetric difference. Equal states answer all
+immediate queries and, by (2), all queries after any common whole-union context.
+Thus equality of $A$ is the exact semantic quotient for this interface. This
+is the standard query/continuation-equivalence argument, not a new general
+lower-bound technique. It does not prove a minimum hardware register width:
+reachable states, tolerance binding, source identity and validity need separate
+accounting. Nor does it preserve operand values: encoded values and signs still
+have to be produced from source data.
+
+\section{Range implies precision: a numerical dependency useful for acquisition}
+\begin{lemma}[Sharp REAL lattice implication; analytical]
+For integer $p\ge1$, real $M>0$ and integer $k$,
+\[
+ \bigl[\dist(x,\mathcal P_p)\le\dist(x,2^k\Z)
+       \text{ for every } |x|\le M\bigr]
+ \quad\Longleftrightarrow\quad
+                    M\le(2^p+1/2)2^k.                  \tag{3a}
+\]
+\end{lemma}
+\begin{proof}
+By symmetry scale to $x\ge0,k=0$. All integers from0 through$2^p$ have at
+most$p$ significant bits. Up to $2^p+1/2$, a nearest integer can be chosen
+among them, proving sufficiency. If $M>2^p+1/2$, choose
+$x=2^p+t\le M$ with $1/2<t\le1$. The adjacent $p$-bit numbers in this
+binade are $2^p$ and $2^p+2$. Their distance from $x$ is $t$, whereas the
+nearest integer has distance $1-t<t$. This proves necessity. Rescaling
+restores $k$. The necessity quantifies over REAL sources; transfer to a
+finite source alphabet requires an actual representable witness.
+\end{proof}
+
+\begin{lemma}[analytical]
+For a nonzero source and its least covering E4M3FN exponent $c$,
+\[
+                  R_3\le f(c+6),\qquad R_4\le f(c+5).       \tag{3}
+\]
+Consequently $b>c+6$ implies both precision tests pass, and $b>c+5$ implies
+the precision4 test passes.
+\end{lemma}
+\begin{proof}
+Since $M\le448\,2^c=7\,2^{c+6}$, a nearest point of the lattice
+$2^{c+6}\Z$ for any $|x|\le M$ can be chosen with absolute integer index
+at most7. Such an integer has at most3 significant bits, so that point belongs
+to $\mathcal P_3$. Its distance upper-bounds distance to $\mathcal P_3$.
+Likewise $M\le14\,2^{c+5}$ and all integers of magnitude at most14 have
+at most4 significant bits. Take maxima over $D$. Monotonicity and the
+definition of $b$ yield the stated implications, including equality
+$f(k)=\varepsilon$ on the safe side.
+\end{proof}
+
+The E4 cover constant448 gives $448<8.5\cdot2^6$ for precision3 and
+$448<16.5\cdot2^5$ for precision4. Reducing either grid exponent by one
+fails in general. Actual BF16 witnesses are $9\,2^{c+5}$ for precision3
+and $17\,2^{c+4}$ for precision4: both have least E4 covering exponent$c$,
+zero error on the proposed finer grid and positive significand loss.
+
+At the action-query level the threshold boundaries also require information
+beyond $(c,b)$. At $\varepsilon=2^{-26}$, the two BF16 sources
+$\{1,1/8\}$ and $\{1,9/8\}$ have $c=-8,b=-2$ but different precision3
+acceptance (both versus E4-only). Similarly $\{1,1/16\}$ and
+$\{1,17/16\}$ share $c=-8,b=-3$ but differ in precision4 acceptance
+(both versus refusal). Therefore simply extending either safe-inference
+condition by one exponent is unsound even on the actual finite source type.
+The E4-only example also attains its width bound14 below. These are analytical
+counterexamples, not an independence assumption about arbitrary input words.
+
+\section{A finite syntactic state bound; not a minimum-bit theorem}\label{basis1}
+For a nonzero finite BF16 source, $-141\le c\le120$ (262 possibilities),
+from the minimum value $2^{-133}$ and maximum $(2-2^{-7})2^{127}$.
+When $M>\varepsilon$, a lattice with step at least $2M$ gives error $M$ at
+a maximum-magnitude source value, hence
+\[
+ b\le\lceil\log_2(2M)\rceil\le c+10,\qquad U-c\le18.    \tag{4}
+\]
+BOTH therefore has widths $U-c\in\{0,\ldots,18\}$. E4-ONLY necessarily has
+$R_3>\varepsilon$, so (3) implies $b\le c+6$ and widths only0 through14.
+E5-ONLY has normalized E5 widths $U+14-c\in\{0,\ldots,13\}$. Add one RAY
+pattern per $c$, ZERO and REFUSE, obtaining at most
+\[
+                  262(19+15+14+1)+2=12840                 \tag{5}
+\]
+syntactically represented states. This gives a 14-bit information upper bound,
+not an exact reachable-state count or matching lower bound.
+
+A straightforward proposed representation uses a9-bit $c+141$ field and
+a6-bit shape field: shapes0--18 for BOTH width;19--33 for E4-ONLY width;
+34--47 for E5-ONLY width;48 for RAY;62/63 for ZERO/REFUSE with canonical
+zero $c$ code. It uses15 bits, fitting a proposed2-byte record. A theoretical
+14-bit ordinal code would require a different decode; no cheapest-circuit
+claim is made. Epoch/source/tolerance bindings, validity, alignment and
+transport headers are extra. This TWO-format NO-CLIPPING interface differs
+from the earlier21-bit FOUR-format SATURATING fixed-tolerance proposal;
+their widths are not a fair same-query comparison.
+
+For a normal BF16 magnitude $x=m2^d$, $128\le m\le255$, singleton $c_x$
+is $d-1$ for $m\le224$, and $d$ otherwise. This follows by comparing $m2^d$
+with $448\,2^{d-1}$. Subnormals require leading-bit normalization and an
+adjusted exponent. This specific field needs no hardware division/logarithm;
+it does not make the entire observer free.
+
+\section{Conditional streaming acquisition without prefix rereading}
+Under source appends, $c$ is nondecreasing and $b$ is nonincreasing.
+Thus the regime $b>c+6$, once left, cannot be reentered. While in that regime,
+(3) proves both precision flags false without computing their actual losses.
+If the next chunk makes $b\le c+6$, all OLD prefix values remain known to pass
+both precision tests. Only the new chunk needs the missing precision checks.
+This avoids rescanning old values, provided the current chunk remains available
+until its new range/grid state and any required flags are obtained.
+
+An exact streaming specialization follows:
+\begin{enumerate}
+ \item Acquire/join range exponent $c$ and first-grid-failure $b$ from the
+       incoming chunk. Source decode, comparisons and reductions remain paid.
+ \item If the joined state has $b>c+6$, infer both precision passes.
+       Otherwise acquire unresolved precision information from the new chunk,
+       preserving any earlier precision failures. Use $b>c+5$ to infer
+       precision4 where applicable.
+ \item Canonicalize the action set. After E4-ONLY, E5 can never revive, so
+       do not keep testing precision3. After E5-ONLY, E4 can never revive,
+       so only precision3 remains relevant. REFUSE permits stopping ALL
+       further observer arithmetic for this fixed indivisible group.
+\end{enumerate}
+If the prefix was already outside the wide regime, its prior flags or exact
+canonical action set provide the needed information; no unrecorded precision
+pass may be assumed. Parallel lanes may speculatively compute flags instead
+of holding a chunk, or serialize the checks with bounded retention. Guard and
+enable generation, reduction timing, current-chunk buffering, control toggles
+and actual critical path must all be charged. Precision tests may already be
+so cheap that gating them gives no net gain. Early refusal still requires
+source data to flow for baseline execution. Early acceptance before the end
+of an unconstrained group is NOT justified. Refusing a whole group does not
+prove that a different finer grouping is unprofitable.
+
+\paragraph{analytical transitions, $\varepsilon=2^{-26}$.}
+For prefix $D=\{1\}$, $c=-8,b=1$, so $b-c=9$ and precision checks can be
+inferred. Appending $9/8$ gives $b=-2$ and $b-c=6$; precision3 fails and
+precision4 passes, yielding E4-ONLY. A singleton $2^{-25}$ has $c=-33,b=-24$
+and the wide regime; appending1 yields $c=-8,b=-24$ and E5-ONLY, with
+normalized interval $[-8,-2]$. A source containing $17/16$ fails precision4
+at this tolerance, so it is REFUSE. These examples are not executed tests.
+
+\section{An exact obstruction to moving the observer across a transform}
+Minimality for union does not establish a homomorphic update through another
+tensor operation. For a transform $T$, an exact update $A(TD)=h_T(A(D))$
+exists on the source domain if and only if
+\[
+       A(D)=A(E)\ \Longrightarrow\ A(TD)=A(TE).            \tag{6}
+\]
+Necessity follows by applying $h_T$; sufficiency defines $h_T$ on each
+reachable equivalence class. This is the standard quotient/factorization
+condition, not a new general theorem. It provides a concrete closure test.
+
+For an analytical failure with ONLY nonzero, initially accepted states, fix
+$\varepsilon=1/16$, $D=\{3/2\}$, $E=\{3/2,17/16\}$ and $T(x)=2x$.
+All source and transformed values are exactly representable BF16 values.
+Both initial sources have $M=3/2,c=-8,b=0$, and $R_3,R_4\le\varepsilon$:
+the extra value has distance exactly $1/16$ to both precision sets and
+to all grids through exponent0. The anchor $3/2$ first fails at exponent0,
+so it controls both block failure indices. Both sources also have minimum
+required significant precision2: the anchor fails precision1 and is exact
+at precision2, while $17/16$ already passes precision1 at this tolerance.
+Thus even the earlier full $(M,b,p_{\rm required})$ observations agree,
+not only their canonical action states. Both initial canonical states are
+BOTH with E4 interval $[-8,8]$ and normalized E5 interval $[-8,22]$.
+After $T$, $D$ remains exactly representable
+at suitable scales, whereas $17/8\in TE$ has precision4 loss $1/8>\varepsilon$.
+Thus $A(TE)$ is REFUSE while $A(TD)$ is not, violating (6). The failure is
+not caused by nonlinearity, overflow, rounding during $T$, signed zeros or
+an initially refused state.
+
+Changing a format's query scale is distinct from multiplying the source
+while keeping the absolute tolerance fixed. For exact dyadic scaling,
+\[
+ A_{\varepsilon}(2^tD)
+ =\{(j,a+t):(j,a)\in A_{\varepsilon2^{-t}}(D)\},           \tag{7}
+\]
+where $j$ denotes either format and $a$ its ACTUAL scale coordinate.
+Coverage and numerical error both scale by $2^t$; this proves (7).
+If the tolerance is allowed to scale to $2^t\varepsilon$ as well, the
+original fixed-tolerance action state can instead be updated by shifting
+all actual scale exponents by $t$. It is the contract that changes.
+
+Consequently one must either observe after the transform, acquire a richer
+profile covering the pulled-back tolerances, or propagate the numerical
+budget compatibly. An arbitrary late-tolerance interface, exact error
+response and unknown transform must not be assigned the small fixed-query
+header from (5). For one known later scale, observing directly at the
+required upstream tolerance is a strong simpler control. This concrete
+failure connects observer minimality to transform placement and explains
+why an upstream observer can be too weak despite exact union composition.
+
+\section{What the construction adds and what is still missing}
+\subsection{Later analytical extension: a finite witness-scale core for a policy query}
+Answering EVERY specified scale query is stronger than selecting ONE feasible
+scale. The distinction permits the following construction, still unexecuted
+and outside the frozen gate. It uses elementary interval stabbing and is not
+a new generic finite-abstraction theorem.
+
+For a finite BF16 source, every grid of exponent at most$-133$ represents
+all source values exactly. Also any grid of exponent at most
+$\lfloor\log_2\varepsilon\rfloor+1$ has half-step error at most$\varepsilon$
+for every real input. Therefore every finite first failure satisfies
+\[
+ b\ge b_*:=\max\{-132,\lfloor\log_2\varepsilon\rfloor+2\}.\tag{P1}
+\]
+For a precision-admissible format, use normalized lower endpoint$c\le C_*=120$
+and upper endpoint$V_j$, where $j=4$ or5 denotes E4M3FN or E5M2 and
+$V_4=b+8$, $V_5=b+22$. Their global upper-endpoint floors are
+$v_4=b_*+8$ and$v_5=b_*+22$. Infinite upper endpoints satisfy the same floors.
+Thus each nonempty format interval has lower endpoint at most$C_*$ and
+upper endpoint at least$v_j$.
+
+If$v_j\le C_*$, the finite integer scale set
+\[
+                     H_j=[v_j,C_*]\cap\Z                 \tag{P2}
+\]
+hits every nonempty such interval, and every nonempty whole-union intersection
+of such intervals. To see this, intersect any interval$[c,V_j]$ with$H_j$:
+its lower endpoint is $\max(c,v_j)$, no larger than both$V_j$ and$C_*$.
+If$v_j>C_*$, the singleton$H_j=\{C_*\}$ suffices because every interval
+contains$C_*$. ZERO and RAY obey the same existence argument. Restricting
+actions to these cores preserves existence and supplies a legal scale witness,
+but it does NOT preserve arbitrary caller-specified scale answers.
+
+For $\varepsilon=2^{-26}$, $b_*=-24$, so the cores are E4 actual scales
+$[-16,120]$ and E5 normalized scales$[-2,120]$ (actual E5 scales$[-9,113]$).
+They contain137 and123 integer choices, respectively. These are analytical domain
+bounds, not a minimum-cardinality claim or an enumerated reachable-state count.
+
+An ISA or prepared operand may permit only a set$S_j\subseteq\Z$ of normalized
+scales. Simply intersecting$S_j$ with$H_j$ can lose valid actions: for example,
+a tiny source may accept the only permitted scale below$H_j$.
+For$v_j\le C_*$, instead keep all permitted points inside$[v_j,C_*]$,
+plus the largest permitted point below$v_j$ and the smallest permitted point
+above$C_*$, if those tails are nonempty. The integer extrema exist. If an
+interval accepts some lower-tail point, it also accepts the kept largest one,
+since its upper endpoint is at least$v_j$. The symmetric statement holds
+for the upper tail since its lower endpoint is at most$C_*$. This proves
+existence preservation even with gaps in$S_j$. If$v_j>C_*$, keep any one
+permitted point inside$[C_*,v_j]$, plus the nearest permitted point on each
+outer side when present; every interval contains that whole central band.
+
+The pruned domain therefore preserves a cheapest feasible FORMAT when price
+is constant within each format and the allowed scale set is valid. It need
+not preserve a scale-dependent optimum, arithmetic code words, switching cost,
+weight reconstruction error or stateful native behavior. Such terms require
+more representatives or a different query contract. No particular native
+scale instruction or RHS compatibility is assumed. The useful candidate for
+the apparatus is compiling a policy's ACTUAL query and allowed contexts, then
+deriving a sufficient finite action/observation domain; minimum semantic state
+for all scales is not automatically the cheapest realizable policy.
+
+\subsection{Two consumer contracts give different observation requirements}
+Let one producer expose a BF16 source $D$, and let $r$ consumers apply exact
+dyadic scalings $T_i(x)=2^{t_i}x$, where $t_i\in\Z$ is known. Consumer$i$
+has maximum absolute encoding-error budget $\varepsilon_i>0$ after that
+scaling. This declared example does not model Winograd sums or receiving
+GEMM rounding. Its source format must match the observed boundary; observing
+FP32 results before a BF16 cast is a different source contract.
+
+If each consumer separately encodes its scaled source, the required upstream
+queries are $A_{\varepsilon_i2^{-t_i}}(D)$, with scale coordinates shifted
+by$t_i$. One fixed-tolerance action state need not answer these independent
+queries, as the preceding counterexample shows. Known equal pulled-back
+tolerances share one exact state; a finite set can use the corresponding
+states or a sufficient joint profile. A profile for arbitrary tolerances
+is unnecessary if this finite query set is fixed.
+
+If instead ONE common source encoding is reused and then scaled for ALL
+consumers, its source error $e$ must satisfy
+\[
+       2^{t_i}e\le\varepsilon_i\quad\hbox{for all }i
+       \quad\Longleftrightarrow\quad
+       e\le\varepsilon_*:=\min_i\varepsilon_i2^{-t_i}.     \tag{8}
+\]
+For this common-encoding contract, a single observer at$\varepsilon_*$
+therefore suffices. Tightening all independent consumer decisions to this
+minimum can remove legal cheaper actions, so the two contracts must not
+be confused. This is a simple budget-pullback law, not a new fanout theorem.
+It generates a meaningful placement distinction from the same source graph.
+
+\subsection{A mandatory equally fused placement control}
+Suppose raw source blocks are already written into an argument buffer before
+the consumer begins. An observer fused into that necessary load can collect
+the current group's fields without an EXTRA source read. Therefore a producer
+observer cannot claim to save a full scan merely by comparing against an
+unfused two-pass consumer observer. Both placements pay their actual decode,
+enabled reductions, coding, header transport and retention. A producer record
+can still enable earlier decisions or genuine narrow upstream storage, but
+these are additional mechanisms to demonstrate, not consequences of (2).
+
+For a planned fused producer cost $C_P$, load-fused alternative cost $C_L$,
+header traffic cost $C_H$, extra retained-state cost $C_B$, and demonstrated
+downstream service saving $S$, the proposal is favorable only if
+\[
+                    S>C_P-C_L+C_H+C_B.                   \tag{9}
+\]
+All terms must use one physical cost unit and account for overlap consistently;
+this inequality is bookkeeping, not a target energy model. A smaller source
+representation must reduce actual accesses or useful service, including RHS
+and128 FP32 returns; smaller payload alone is insufficient. Neither loading
+a panel nor writing it costs zero merely because observation is fused.
+
+\subsection{An aligned-window reuse model and a deletion obstruction}
+Consider a declared im2col-like COPY view family. Each source spatial site
+has $C$ channels, and each query joins $k$ whole spatial sites with all those
+channels at one fixed tolerance. There are $P$ distinct acquired source sites
+and $W$ window queries. Count only real source sites in $k$; if edge windows
+have different counts, replace $kW$ below by their actual total incidence. Source headers are computed once per site and then
+joined per query. Padded zeros use ZERO. This complete-site contract does
+not automatically describe arbitrary native K-panels: cuts through source
+blocks require residual raw values or finer headers, as in the earlier exact
+block-cover construction. Nor does it replace Winograd sums with copies.
+
+Compare to a SAME-PLACEMENT always-complete observer fused into necessary
+consumer loading, evaluating each encountered source scalar. Let $e_o$ be
+the charged field-acquisition cost per scalar, $h_w e_w$ the cost of writing
+one header, $h_r e_r$ the cost of reading one header, $e_j$ the cost of one
+header join, and $C_X$ all added buffering, routing, enable and scheduling
+costs. Here $h_w,h_r$ are ACTUAL transported bytes after access granularity,
+not automatically the proposed2byte payload; $e_w,e_r$ are respective costs
+per transported byte in the same unit as $e_o,e_j$. With no extra raw-source
+read, the modeled saving is
+\[
+ S_{\rm obs}=(kW-P)C e_o-P h_w e_w
+                  -kW(h_r e_r+e_j)-C_X.                  \tag{10}
+\]
+This compares observation work only. Raw operand reads, bank conflicts,
+matmul work and output service are common unless separately changed; no
+automatic raw-traffic or array-speed saving follows. Valid source/tolerance
+epochs and a way to serve headers without stealing necessary operand ports
+are obligations. If $kW\le P$, this declared reuse mechanism cannot recover
+its extra costs for nonnegative prices. Otherwise its break-even channel
+count follows directly from (10), and small-channel layers are structurally
+less able to amortize per-site headers. For equal $C$ this is a consequence
+of declared incidence counts, not a measured energy law or new range-query
+algorithm. Costed view selection and sliding extrema already have prior art.
+
+A running window cannot in general be maintained by merely subtracting a
+removed value from its canonical state. At $\varepsilon=2^{-26}$, the
+BF16 sources $\{17/8,1\}$ and $\{17/8,9/8\}$ share $M=17/8,b=-2$ and
+minimum required precision5, hence are both REFUSE. Remove the SAME known
+element $17/8$. The first remainder permits both FP8 formats; the second
+permits only E4M3FN. Thus neither the full old three-field observation nor
+the canonical state supplies an exact deletion update. This is the familiar
+noninvertibility of extrema/idempotent summaries, instantiated here with
+actual finite numerical actions. Window reuse must retain an appropriate
+fine-grained basis, raw values or a priced sliding-window structure. One
+2byte record for the entire current window is insufficient by itself.
+
+The constructive chain is: action semantics $\to$ interval normal form
+$\to$ exact query quotient $\to$ numerical implication $\to$ conditional
+observation acquisition. Classical predicate evaluation already has paid tests
+and certificate stopping; synthesis already studies efficient auxiliary
+summaries. The potentially useful domain result is deriving an exact finite
+FP8 action interface and acquisition implications from codebook structure,
+rather than declaring generic costed observation to be new.
+
+For tensor views, a whole-source canonical state answers whole unions only.
+Exact gathers need aligned block covers plus residual source values, or a
+separately paid view observer. For kernel transforms, nonlinear operations
+and changing error budgets, exact closure is unproved here. A scale selected
+after a group scan requires retention or a second pass for coding. A common
+format with independent row scales differs from one common format/scale.
+Native FP8 support, RHS representations, a scale interface and128 FP32 output
+service remain separate device obligations. The proposed record is not an ISA.
+
+Next verification should distinguish canonical joins and conditional
+acquisition from the always-complete observer on identical sources, count
+actual enabled operations and held values, and include close controls:
+known single candidate; direct format-error evaluation; always-complete
+three-field observer; static/fixed grouping; no-observation baseline.
+Only a bounded independent hosted protocol would execute these claims;
+the old source/gate must not be relabeled. Net benefit requires a priced
+producer/view/consumer placement, not merely a smaller state count.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{From numerical fields to feasible action intervals} (p.~\pageref{basis0}) and
+\emph{A finite syntactic state bound; not a minimum-bit theorem} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-floating-observations/README.md}{2026-12-14 floating observations} (run 49175940542).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-action-observations/README.md}{2026-12-14 action observations} (run 49187227507).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{floating} companion note. Finite Floating Codebooks and Shared
+Quantization-Error Observations,14December2026. Definitions and covered-codebook
+identity reused; later normal form and acquisition remain outside its frozen gate.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning,2022.
+\url{https://arxiv.org/pdf/2209.05433v2}. Earlier focused Sections2--3/Table1
+reading; no new native rounding experiment.
+\bibitem{merge} P. K. Agarwal et al. Mergeable Summaries,2013.
+\url{https://doi.org/10.1145/2500128}. Existing mergeability apparatus;
+read-scope receipt remains in the canonical literature review.
+\bibitem{synthesis} A. Farzan and V. Nicolet. Modular Synthesis of
+Divide-and-Conquer Parallelism for Nested Loops,2019.
+\url{https://www.cs.toronto.edu/~victorn/papers/pldi19-extended.pdf}.
+Existing efficient auxiliary-summary synthesis and continuation arguments;
+read-scope receipt remains in the canonical review.
+\bibitem{sbfe} A. Deshpande, L. Hellerstein and D. Kletenik. Approximation
+Algorithms for Stochastic Boolean Function Evaluation and Stochastic
+Submodular Set Cover,2014. \url{https://arxiv.org/html/1303.0726v2}.
+Existing paid-predicate/certificate apparatus; its probability/independence
+premises are not automatically assumed in the deterministic construction above.
+\end{thebibliography}
+\end{document}

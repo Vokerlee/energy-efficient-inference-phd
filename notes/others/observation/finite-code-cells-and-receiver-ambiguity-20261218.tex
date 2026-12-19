@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Directional uncertainty and ambiguity after finite activation encoding}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Two uses of the same encoded packet}\label{basis0}
+Let $x\in\mathbb R^K$ be a vector of source activations and let $q$ be
+the decoded vector of a specified finite encoder with shared scales.
+Let $d=x-q$. For a fixed output map $A$ over these operands, the
+ideal preactivation difference is $Ad$. Any difference from the
+declared finite recurrences is a further port error. A following
+vector receiver can be linear, giving a new coefficient map, or
+nonlinear, requiring an enclosure of its input or a bound on its
+finite action. A conditional upper bound answers whether the current
+low output is admissible. A pair of valid native inputs with the
+same message can answer whether any message-only output can meet
+the tolerance on both inputs.
+
+\section{A finite conditional support bound}
+For a fixed packet let $[l_i,u_i]$ be outer intervals on residuals
+with the observed code, scale and raw extrema. In E4M3, adjacent
+decoded levels give the midpoint walls. Using closed outward walls
+is sound at ties. Let $E$ be the observed sum of squared residuals in
+the packet. For a fixed output functional with coefficients $a_i$
+and any $\mu>0$,
+\[
+ \sup_{d\in\prod_i[l_i,u_i],\ \sum_i d_i^2\le E} a^T d
+ \le \mu E + \sum_i \max_{t\in[l_i,u_i]}(a_it-\mu t^2).
+\]
+The bound follows by adding $\mu(E-\sum_i d_i^2)\ge0$ to each
+objective value and then maximizing separately. In the replay, relax
+each interval to contain zero. For $a_i\ge0$ take $c_i=\max(0,u_i)$,
+and otherwise take $c_i=\max(0,-l_i)$. A maximizer on this relaxed
+range has the sign of $a_i$ and magnitude
+$\min(c_i,|a_i|/(2\mu))$. Apply the formula again with $-a$ to obtain
+the other end. This is a conservative paired bound, including when
+the true signed interval excludes zero.
+
+For integer operands, choose $R=\lceil\sqrt E\rceil>0$ and
+$M=\lceil\|a\|_2\rceil>0$, then take $\mu=M/(2R)$. The upper
+endpoint is bounded using an integer numerator over $2RM$. The
+energy term contributes $M^2E$. For each lane with
+$|a_i|R\ge Mc_i$, add $Mc_i(2|a_i|R-Mc_i)$; otherwise add
+$R^2a_i^2$. Round upward only at the end. Exact zero energy or
+coefficients give zero support. Taking the minimum of this bound,
+the simple box support and the Cauchy bound is sound. Sum these
+supports across packets independently and expand by a conservative
+finite-port allowance. The experiment evaluates every receiving
+row in both signs. The work is charged as an offline quality
+diagnostic, with no free full-length contractions in a controller.
+
+For a fixed linear receiver let $y$ be the decoded candidate and
+$e$ its reference-minus-candidate difference after the receiver.
+The relative test $\|e\|\le\|y+e\|/k$ is equivalent to
+\[
+ (k^2-1)\|e\|^2-2y^T e-\|y\|^2 \le 0.
+\]
+The scalar summand is convex for $k\ge1$. Given coordinate intervals
+for $e$, sum the larger endpoint value of each summand to give a
+sufficient check. It ignores dependence between different output
+coordinates. For RMSNorm, use a certified input radius with the
+visible-norm receiver check instead.
+
+\section{Two exact alternatives with identical messages}\label{basis1}
+Use the source's native number format and preserve the original
+extrema on each packet. Mark a lane movable if its residual may be
+reflected around its decoded value without violating its code,
+scale, native number format, signed zero convention or packet
+extrema. Fix all other lanes. For each packet and each nonzero
+absolute residual $m$ in the movable set, preserve the original
+count $p_m$ of positive residuals. Every sign assignment in that
+group with this count preserves all coded values, signs of zero
+codes, coordinatewise absolute residuals and the full signed
+residual multiset. The fixed extrema preserve the scale selected
+from the peak. Thus the group sums and squared norms are equal.
+
+\begin{proposition}
+For a fixed direction $a$, the largest value of $a^T x$ over these
+assignments places positive residuals on the $p_m$ largest
+coefficients in each group. The smallest places them on the
+$p_m$ smallest coefficients.
+\end{proposition}
+To see this, exchanging a positive sign at coefficient $a_i$ with
+a negative sign at $a_j>a_i$ raises the objective by
+$2m(a_j-a_i)$. The groups have independent sign counts. The
+extrema are exact for the declared family and affine functional.
+For a nonlinear receiver the replay uses the resulting endpoints
+as witnesses, with their actual finite recurrences evaluated.
+
+For reference outputs $z_+$ and $z_-$, a sufficient condition for
+the impossibility of a uniformly valid message-only answer is
+\[
+ k\|z_+-z_-\|_2 > \|z_+\|_2+\|z_-\|_2 .
+\]
+The two relative-error balls are then disjoint by the triangle
+inequality. This is a stronger test than whether the current
+candidate passes on one endpoint and fails on the other. The
+same code can hide a failure even when a different shared
+correction is possible. Verification of each endpoint includes
+re-encoding and checking the signed residual multiset and the
+absolute residual of every lane.
+
+\section{Transfer to matched convolution}
+For implicit im2col, pull the output functional back through the
+packed dot products and spatial gather. All uses of a shared
+source activation must stay consistent. For Winograd, pull the
+functional back through the inverse transform and transformed dot
+products. A witness in transformed coordinates additionally needs
+joint native realizability through the forward transform, including
+overlapping source windows. The upper bound can relax these
+dependences if the cost of the relaxation is recorded. The lower
+bound needs a single source assignment satisfying them. This is
+where the geometry of the two lowerings enters the same
+observation-to-receiver analysis.
+
+For a joint witness on raw and transformed packets, let $q_x$ be
+the decoded raw carrier, $q_t$ the decoded carrier after the exact
+stacked input transform $T$, and $x'$ the proposed native source.
+Using a common represented source and the same two carriers,
+coordinatewise residual magnitudes are equal on both paths exactly
+when, for $\delta=x'-x$,
+\[
+ \delta_i\in\{0,-2(x_i-q_{x,i})\},\qquad
+ (T\delta)_j\in\{0,-2((Tx)_j-q_{t,j})\}.
+\]
+The equations follow by squaring the two absolute-value equalities.
+Here $T$ may contain rows from several overlapping windows of the
+same source. Re-encoding, the native number format and any packet
+statistics must still be verified. For the special choice
+$x'=2q_x-x$, $Tx'=2Tq_x-Tx$. At each transformed coordinate that
+changes, magnitude preservation is therefore possible exactly when
+$(Tq_x)_j=q_{t,j}$. This gives a coefficient-level test for sharing
+full reflections between lowerings. Partial reflections require the
+whole system of two-choice constraints. The result is algebraic and
+has not yet been replayed on overlapping transformed source windows.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two uses of the same encoded packet} (p.~\pageref{basis0}) and
+\emph{Two exact alternatives with identical messages} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-e4m3-cell-reachability/README.md}{2026-12-18 e4m3 cell reachability}.
+\end{itemize}
+
+\end{document}

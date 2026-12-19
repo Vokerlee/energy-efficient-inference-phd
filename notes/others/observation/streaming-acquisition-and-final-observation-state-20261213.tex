@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Final observation state and the memory required for its acquisition}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and explicit access contract}\label{basis0}
+This is an analysis, not an established novelty or hardware benefit. It
+extends the earlier continuation-summary and consumer-contract notes. Its
+lower-bound method is standard one-way communication counting~\cite{roughgarden};
+generic adversarial-context summary arguments also occur in~\cite{farzan}.
+The domain construction distinguishes the state of a completed answer function
+from working state during a restricted forward acquisition.
+
+A deterministic processor reads one ordered product tape forward once before
+its initial accumulator is available. There is no source reread, regeneration,
+unpaid scratch store, source-dependent specialized code or output log. ALL
+information crossing a cut in the input stream counts as retained state.
+After preprocessing, one context from a fixed public set is supplied, and the
+required answer is one fixed Boolean predicate of the native ordered result.
+The predicate and public parameters are known before the first term arrives.
+The algorithm must be correct for every allowed source and every allowed later
+context. Only one context need be requested. No distribution or neural model
+is assumed. A context known initially or available source probes changes this task.
+
+\section{The native arithmetic family}
+Let $p\ge5$, $n<2^{p-4}$, $U=2^p$, and let $u$ be a power of two with
+sufficient exponent headroom. Rounding is binary nearest-even with $p$
+significand bits. Zero is permitted; NaNs, exceptions and signed-zero effects
+are not observed. Blocks $A=u(1,2,2,1,1,1)$ and $B=u(2,1,2,1,1,1)$ encode
+bits0 and1 respectively. The length-$6n$ tape $t(z)$ is indexed by
+$z\in\{0,1\}^n$. Contexts are $s_i=(U-8i)u$ for $0\le i\le n$.
+The earlier two-binade identity is
+\[
+ J_p(s_i,t(z))=u[U+4c_i(z)],\qquad
+ c_i(z)=n-i+\sum_{j=i+1}^n z_j.
+\]
+It has an analytical proof and separate finite verification; this note does not claim
+that the full growing family was exhaustively tested.
+
+Append two terms $-Uu$ and $-(4r-2)u$, where $0\le r\le2n$ is an integer.
+The first subtraction is exact; its operands are sufficiently close positive
+magnitudes. The resulting integer coefficient is $4c_i$. The second is exact
+because $|4(c_i-r)+2|\le8n+2<2^{p-1}$ under the stated range. Therefore
+\[
+ J_p(s_i,t(z)\mathbin{\|}[-Uu,-(4r-2)u])
+       =u[4(c_i(z)-r)+2].
+\]
+The fixed terminal predicate ``result at least zero'' is exactly $c_i(z)\ge r$,
+and the distance to zero is at least $2u$. Reverse access below observes the
+original tape in reverse; it does NOT reverse the arithmetic accumulation.
+
+Since $c_i-c_{i+1}=1+z_{i+1}>0$, accepted contexts form one prefix of indices.
+Let $k\in\{-1,0,\ldots,n\}$ be the last accepted index; $k=-1$ means none.
+After the full tape is processed, retaining $k$ suffices for every later query:
+accept exactly when $i\le k$. This is an $O(\log n)$-bit final summary, not yet
+an affordable forward algorithm for acquiring it.
+
+\section{A genuinely early fixed consumer still needs linear acquisition state}\label{basis1}
+Set $n=3m$ for an integer $m\ge1$ and fix $r=4m$ BEFORE preprocessing. The
+first $m$ blocks encode an arbitrary word $a\in\{0,1\}^m$. The remaining
+$2m$ blocks are a public canonical word containing exactly $v$ ones, where
+$v\in\{0,\ldots,2m\}$ is not known at the prefix cut. For example, take
+$2m-v$ zero blocks followed by $v$ one blocks. For $0\le i\le m$,
+\[
+ c_i=n-i+S_i(a)+v,\qquad S_i(a)=\sum_{j=i+1}^m a_j,
+ \qquad c_i\ge r\ \Longleftrightarrow\ S_i(a)+v\ge m+i.
+\]
+The two appended terms are fixed constants in this model; this is not an
+unknown late threshold disguised as an early consumer.
+
+\begin{proposition}
+At the cut after the first $m$ blocks, any processor with the declared forward
+access contract requires at least $m$ retained logical bits. Nevertheless the
+completed predicate has exactly $m+2$ possible answer functions over all words
+of length $3m$, so its optimal final state is
+$\lceil\log_2(m+2)\rceil$ bits.
+\end{proposition}
+\begin{proof}
+Different prefix words have different suffix-count vectors $S_i$. Select an
+index $0\le i<m$ where they differ and write $S_{\max}$ for the larger count.
+Use the SAME future word for both prefixes with $v=m+i-S_{\max}$ ones.
+This is legal: $0\le S_{\max}\le m-i$ gives $0\le v\le2m$.
+For that future and later context $s_i$, one predicate is true and the other
+false. Therefore no pair of the $2^m$ prefixes may share the same state at
+the cut. Information counting gives at least $m$ bits.
+
+For final state, $c_i\le2(n-i)$ implies $k\le m$ when $r=4m$.
+Thus only $k=-1,0,\ldots,m$ occur. Every value is attained: choose a length-
+$3m$ word with $T$ trailing ones. Values $T=m,\ldots,2m$ give $k=T-m$;
+$T=m-1$ gives $k=-1$. Distinct $k$ give distinct later Boolean answers,
+and storing $k$ attains the claimed final logical size.
+\end{proof}
+
+A promised-pattern processor can retain the complete binary word and decode
+later, using $O(n)$ bits plus counters. Thus worst-case forward working state
+is $\Theta(n)$ for this family, whereas final state is $\Theta(\log n)$.
+For fixed $p$ the permitted $n$ is bounded; the asymptotic statement varies
+$p$ with $n$. Logical bits are not aligned SRAM transactions or circuit area.
+
+\section{Reverse access is a constructive escape with a real price}
+Given reverse access to the already available bit word, start with $i=n,c=0$.
+When reading bit $z_i$, decrease $i$ by one and add $1+z_i$ to $c$.
+The first descending index with $c\ge r$ is $k$; if $r=0$ set $k=n$, and if
+the threshold is never reached set $k=-1$. Continuing the scan can verify the
+promised pattern. Only indices, a count and $k$ need $O(\log n)$ bits.
+This is a weighted reverse rank/select scan, not a new rank data structure.
+The input itself is external storage, not a free reversed in-memory copy.
+Reading or regenerating it, validating block patterns and any reverse port or
+bank changes are paid. Arbitrary dense products are not a free bit word.
+
+The same scalar arithmetic family therefore permits a concrete prediction:
+an acquisition plan ranked only by final descriptor size can miss a linear
+forward-memory requirement, and a priced reverse path can change that feasible
+set. This is stronger than observing that output has one bit. It remains a
+specific numerical specialization of established streaming principles, not
+an independently new general apparatus or an energy win.
+
+A second analytical escape needs no reverse port. First scan forward to obtain
+$T=\sum_{j=1}^n z_j$. Then the accepted-index condition is
+$i+\sum_{j=1}^i z_j\le n+T-r$. A second forward scan maintains that strictly
+increasing left-analytical count and locates its last admitted index. Two forward
+passes therefore suffice with $O(\log n)$ working bits; the reread or retained
+source store is paid. This is elementary weighted select, not a new algorithm.
+It has not been added to the executed finite protocol. If original operands
+remain available anyway, waiting for the actual incoming context and replaying
+once is also a mandatory control. Preparing a cut earlier trades query latency
+against preparation/access work; it is not automatically cheaper overall.
+
+\section{A late-tail variant and the fixed BF16/FP32 case}
+If the whole word $z$ arrives before an UNKNOWN tail parameter $r$, the cut
+before the two last terms instead requires at least $n$ logical bits.
+Indeed distinct $c_i$ vectors differ at some index; selecting
+$r=\min(c_i,c_i')+1\le2n$ separates their predicates with the same future tail.
+After the tail, the $n+2$ possible final cuts require only
+$\lceil\log_2(n+2)\rceil$ bits. This is a separate late-effective-consumer
+contract, not the preceding fully early fixed-threshold result.
+
+For binary32 choose $p=24,u=2^{-23},n=21=3\cdot7$. Prefix126 terms plus the
+two tail terms fit $K=128$. All terms are exactly BF16: $-Uu=-2$, the other
+tail has integer coefficient $-(4r-2)$ of magnitude at most166, and all small
+terms are $u$ or $2u$. The final signed coefficients have magnitude at most170
+and are also exactly BF16 after the cancellation. No early BF16 conversion
+of the large prefix accumulator is allowed; that changes the predicate.
+All-one receiving weights lift the construction to128 equal output columns,
+not128 independent hard columns.
+
+In the early fixed case $m=7,r=28$, the prefix-cut lower bound is7 logical
+bits and the optimal final summary is4 bits. In the late-tail case it is21
+versus5 bits. The latter21-bit lower bound uses the whole $2^{21}$ family; checking
+selected native words would not be an exhaustive verification of that bound.
+These are small fixed-format bounds, not evidence that current SRAM is a
+practical bottleneck. A normal GEMM whose incoming accumulator is already known
+uses ordinary sequential accumulation; our acquisition premise must not be
+silently imposed on it. No present device predicate-output mode is assumed.
+
+\section{Scientific status and verification target}
+The potential useful knowledge is the distinction between final information,
+causally maintainable information and priced access order for a concrete native
+operation. The underlying counting and streaming reductions already exist.
+The next finite check should factor native prefix states, future completions
+and cancellation tails instead of replaying every cross product. It must keep
+complete finite tables, exact query coverage and failed controls. No model
+download, local numerical job, timing interpretation or topic commitment follows.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and explicit access contract} (p.~\pageref{basis0}) and
+\emph{A genuinely early fixed consumer still needs linear acquisition state} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{roughgarden} T. Roughgarden. CS369E Lecture2: Lower Bounds for One-Way
+Communication: Disjointness, Index, and Gap-Hamming.15January2015.
+Introduction/stream-state reduction, deterministic-counting discussion and
+Section4 definition/Theorem4.1 inspected; randomized proof not imported.
+\url{https://theory.stanford.edu/~tim/w15/l/l2.pdf}.
+\bibitem{farzan} A. Farzan, V. Nicolet. Modular Synthesis of Divide-and-Conquer
+Parallelism for Nested Loops.2019extended version. Section6 adversarial-context
+argument is an established comparator; see precise reading scope in literature.
+\url{https://www.cs.toronto.edu/~victorn/papers/pldi19-extended.pdf}.
+\end{thebibliography}
+\end{document}

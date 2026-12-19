@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Approximate coefficient classes with bounded receiving error}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{A class observation and its residual}\label{basis0}
+
+Partition the input columns of $W$ into groups $C_g$. Let
+$c_g$ be the representative column of group $g$, and write
+$w_j=c_g+r_j$ for $j\in C_g$. An observation computes signed
+group sums $s_g=\sum_{j\in C_g}x_j$ and absolute masses
+$m_g=\sum_{j\in C_g}|x_j|$. For receiving bias $b$, form
+the conceptual center $y_c=b+\sum_g c_gs_g$. Its squared
+norm is available from the precomputed Gram matrix of
+representatives:
+\[
+ \|y_c\|^2=s^T(C^TC)s+2s^TC^Tb+\|b\|^2.
+\]
+There is no need to evaluate the full receiver vector just
+to obtain this scalar. If
+$\rho_g\geq\max_{j\in C_g}\|r_j\|$, then
+\[
+ \|Wx+b-y_c\|\leq B_1=\sum_g \rho_g m_g .
+\]
+This defines a reference norm interval
+$[(\|y_c\|-B_1)_+,\|y_c\|+B_1]$. The same construction
+applies to an input perturbation, using its own sums and
+masses and zero bias.
+
+With exact group means, residual columns sum to zero
+within each group. Consequently $Rx=R(x-\bar x)$, where
+$\bar x_j=s_g/|C_g|$ on group $g$. If
+$\lambda\geq\|R^TR\|_2$, a squared radius bound is
+\[
+ B_2^2=\lambda\left(\sum_j x_j^2-\sum_g s_g^2/|C_g|\right).
+\]
+When representatives are rounded, the zero-sum identity
+must be checked. An exact class mean is represented
+dyadically for power-of-two group sizes, or the norm
+calculation must retain the small mean defect. If $d_g$
+is the discrepancy between the exact mean and its stored
+representative, a safe radius is the sum of an
+exact-mean residual bound and $\|\sum_g d_gs_g\|$.
+The energy statistic has an acquisition cost independent
+of the choice of residual norm enclosure.
+
+\section{Metadata, observation bandwidth and precision decisions}\label{basis1}
+
+For a fixed mask, $G$ groups require $2G$ moment words per
+observed view and $G(G+1)/2$ symmetric Gram terms. A compact
+representation is possible only when the class count and
+the residual radius are both small enough. Reducing the
+radius by increasing the class count can make the observer
+too expensive. If class accumulators operate on a stream of
+input words, let $f_w$ count the distinct destinations needed
+by the lanes of word $w$. Under a no-reordering snapshot
+model with $P$ class-accumulator ports and at most one word
+introduced per cycle, a schedule that completes one word
+before the next costs $\sum_w\lceil f_w/P\rceil$ cycles.
+Buffering can change that cost. It cannot remove the
+per-destination work under the same grouping. The word
+geometry and physical port count must be established
+before interpreting this as device timing.
+
+When comparing several physical K-block masks, a class may
+cross an issue boundary. To reconstruct the observed
+perturbation of any such mask, keep partial sums by both
+class and issue block. A single whole-class sum then
+cannot support all candidates. Given block summaries, a
+candidate composes the active block contributions. Their
+center-norm terms are a quadratic form in the selected
+block centers. This can share computation across candidate
+masks, with cost governed by class--block intersections.
+
+More explicitly, let $s_b$ contain the class sums of the
+perturbation in block $b$, and let $z_b$ indicate that block
+$b$ is narrowed. The vector of sums for a candidate is
+$\sum_b z_b s_b$, and its center energy is $z^T A z$ with
+$A_{ab}=s_a^T(C^TC)s_b$. When each class belongs to one
+block, the sum of the sizes of these sparse class vectors
+is just $G$. A class spanning several blocks contributes
+one coordinate to each relevant vector. A partition that
+improves geometric approximation can therefore increase
+both source routing and arithmetic across candidate
+decisions, even when its number of representatives stays
+fixed.
+
+\section{Exactness and ambiguity of compact observations}
+
+Let $Sx$ contain just the signed sums of a fixed partition.
+An exact map from these sums to $\|Wx\|^2$ for every real
+input exists if and only if $\ker S\subseteq\ker W$.
+Necessity follows by comparing a vector in $\ker S$ with
+zero and using positive semidefiniteness of $W^TW$.
+For sufficiency, any two inputs with the same observation
+then have the same linear receiver output. Since
+$e_j-e_k\in\ker S$ for two columns in the same class,
+exactness requires identical columns in each class.
+Distinct learned columns therefore prevent exact recovery
+from a partition into fewer sum classes on this domain.
+Exactness of admitted precision decisions can still hold
+at a stated tolerance.
+
+Publishing absolute masses and input energy in addition
+to signed sums still permits different receiving error
+within a group. The perturbations
+$a(e_i-e_j)$ and $a(e_u-e_v)$ have the same signed sum,
+absolute mass and Euclidean energy when their indices
+are all in the same group. The output energies are
+$a^2\|w_i-w_j\|^2$ and $a^2\|w_u-w_v\|^2$.
+The spread of distances within a group therefore gives a
+lower bound on uncertainty of any receiver-energy
+estimator using only these observations on this
+continuous source domain. A useful group partition needs
+to control this spread and its acquisition cost. Native
+quantization can restrict which such perturbations occur,
+so these vectors alone do not characterize reachable
+errors on a trained layer.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A class observation and its residual} (p.~\pageref{basis0}) and
+\emph{Metadata, observation bandwidth and precision decisions} (p.~\pageref{basis1}).
+
+\end{document}

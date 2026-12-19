@@ -1,0 +1,144 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Observer readiness, operand ownership and an ordered wide fallback}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed comparison boundary}\label{basis0}
+Consider an ordered stream of matrix argument packets from
+either packed implicit im2col or plane-wise Winograd. The two
+lowerings execute the same convolution through the same spatial
+output boundary. A raw packet represents 256 BF16 scalars
+and occupies 512 bytes. A narrow INT8 packet occupies 256 bytes.
+An ordered issue resource handles a wide packet in two
+primitive issues; a narrow packet normally needs one.
+Any regeneration cost can be charged before its narrow issue.
+An input slot is reserved from the first raw beat to the
+last use in the issue service. Output reservations and
+downstream service may also delay issue.
+
+\section{A same-capacity nonblocking guarantee}
+Let $f_i$ be packet $i$'s frontend ready time, $p_{i-1}$ the
+time when the raw producer next becomes free, $a_j$ the issue
+completion and raw release of packet $j$, and $R$ the number
+of interchangeable raw slots. When there is no prior slot
+occupant, use release zero. If each raw acquisition takes
+$d_\mathrm{raw}$ and metadata has independent service,
+the raw publication time is
+\[
+   r_i=\max(f_i,p_{i-1},a_{i-R})+d_\mathrm{raw},\qquad
+   p_i=r_i .
+\]
+For the packet's tile let $g_i$ be the most recent result-space
+reservation gate. Let
+$b_i=\max(r_i,a_{i-1},g_i)$ be the earliest wide issue.
+The numerical observer can offer a narrow mode only if its
+decision is ready by $b_i$ and its total remaining service
+does not exceed the wide service. Otherwise issue wide at $b_i$.
+Under a fixed monotone downstream resource order, every raw
+publication, issue completion and result release is no later
+than that of the all-wide schedule with the same $R$ and raw
+ports.
+
+Indeed, all incoming times in the recurrence are monotone in
+earlier completions. A nonblocking observer does not enter
+the raw recurrence or the issue-start maximum. The eligible
+mode can only decrease the next issue duration. Output
+release is a monotone function of incoming completions under
+the declared FIFO rules. Induction therefore proves the
+claim for all events, including the feedback edge from result
+release to the next reservation. The proof does not require
+any future activation values.
+
+The numerical invariant is separate. A running output-error
+interval is extended by a narrow packet's certified box only
+if the total remains inside the specified tolerance. Taking
+a wide packet adds zero error and preserves the invariant.
+The replay uses a preactivation infinity-norm budget, which
+remains sufficient after any fixed bias and ReLU.
+
+\section{Where the guarantee stops}\label{basis1}
+If speculative codes reserve another 256 bytes per in-flight
+packet or streamed weight metadata reserves additional local
+buffer space, the same byte budget may buy fewer raw slots.
+Then $a_{i-R}$ refers to a later predecessor, so the capacity
+comparison cannot follow from the same recurrence. As a minimal
+example consider raw acquisition duration 2, wide issue
+duration 2, and all source available at time zero. With two
+slots the first two raw records are ready at 2 and 4 and its
+issues end at 4 and 6. With one slot they are ready at 2 and 6,
+and issues end at 4 and 8. This gap needs no wait for the
+observer. A model must compare both equal slots and equal bytes
+to distinguish it. A metadata stream sharing the raw port can
+also delay $p_i$ despite independent decision dispatch.
+
+Independent transport does not by itself decouple ownership.
+If a per-packet metadata copy returns after the matrix issue
+has finished, either keep its slot reserved through that
+return or discard the late copy on a tagged interface.
+Without that choice, a late write can target a reused slot.
+The holding contract changes the release to the maximum of
+matrix and metadata completion, so the preceding dominance
+proof no longer applies. The tagged contract restores the
+matrix release time while the outstanding transfer still
+consumes metadata service. A finite generation tag needs
+enough distinct values to avoid wraparound during the oldest
+outstanding request to the same slot. A statically protected
+maximum number of such reuses would determine that width.
+
+When metadata and code need not be simultaneously retained
+per packet, a regeneration policy keeps the raw record and
+uses separate small converter scratch. It incurs another
+raw read after admission and before the narrow issue. Let
+$d_m$ denote one primitive issue duration and $d_c$ the
+priced regeneration service. In this fixed combined service
+model regeneration is locally nonblocking precisely when
+$d_c+d_m\le2d_m$, subject to readiness by $b_i$.
+An equality saves traffic at the matrix port without saving
+issue time. It can still increase local raw-read traffic.
+
+\section{Static metadata reuse across ordered issues}
+Each im2col tap packet can reuse the same compiled weight
+moments at four spatial positions of a tile. A Winograd
+sequence can reuse its plane descriptors on later tiles.
+Under a cyclic scan of $D$ distinct descriptors, unpinned
+least-recently-used storage of capacity $C<D$ has no steady
+state hits: there are $D-1$ distinct intervening references
+between successive references to any descriptor. Reserving
+the first $C$ descriptors instead gives $C$ hits per cycle
+after their initial loads. This policy uses the compiled
+packet order and does not see runtime activation values.
+
+Metadata bytes can still reduce raw concurrency. In the
+replay, the cache reserve and each live packet's metadata
+copy are charged against the same argument arena. Cache
+misses occupy raw-port tokens; a hit can supply its copy
+in parallel with the packet's raw acquisition. A pinned
+descriptor may reduce load traffic and increase main-path
+time if it removes a raw slot. The right comparison controls
+byte capacity as well as observer readiness.
+
+\section*{Scope}
+The accompanying scoped replay begins at the frontend's
+publication boundary. It models independent and compulsory
+shared metadata service, aggregate publication of source packets,
+limited operand ownership, FP32 return and an external
+Winograd inverse. It uses captured numerical prefixes in
+native packet order with a supplied output amplitude.
+Exact target bank addresses, transform and observer latency,
+physical energy, and final task behavior are outside the
+experiment.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed comparison boundary} (p.~\pageref{basis0}) and
+\emph{Where the guarantee stops} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-compact-observer-idle-metadata/README.md}{2026-12-16 compact observer idle metadata}.
+\end{itemize}
+
+\end{document}

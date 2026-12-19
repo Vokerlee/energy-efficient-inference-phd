@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Adaptive linear observations and finite-word information}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status and purpose.}
+Information-based complexity already studies the power of adaptive
+measurements~\cite{krieg}; optimal recovery already distinguishes what can
+be inferred from prescribed information~\cite{foucart}. The elementary
+arguments below extend a fixed-observer diagnostic to a deterministic
+adaptive transcript and state why it does not automatically transfer to
+finite activation alphabets. They are supporting results, not established
+new general theorems, a hardware controller or an energy measurement.
+
+\section{A real-valued adaptive observation model}\label{basis0}
+Let $K,N\ge1$ be integers and let $W\in\mathbb R^{N\times K}$ be fixed.
+Write $m=\operatorname{rank}(W)$ and assume $m\ge1$. Order the eigenvalues
+of $W^TW$ as $\lambda_1\ge\cdots\ge\lambda_K\ge0$, with an orthonormal
+eigenbasis $v_1,\ldots,v_K$. In particular $\lambda_m>0$.
+The unknown residual is a real vector $e\in\mathbb R^K$ of a KNOWN fixed
+norm $\|e\|_2=\rho$, where $\rho>0$. No other residual-dependent information
+is supplied. In a real-product model the receiving error is $We$; finite
+device arithmetic is not included in this identity.
+
+A deterministic procedure asks at most $r$ exact linear queries
+\[
+ y_j=a_j(y_1,\ldots,y_{j-1})^T e,
+\]
+where each chosen vector $a_j\in\mathbb R^K$ may depend arbitrarily on the
+previous answers, on $W$ and on the known norm. It then either accepts a
+low action or rejects it. For a fixed tolerance $\tau\ge0$, sure safety
+means accepting only when $\|We\|_2\le\tau$. No distribution or randomized
+failure allowance is assumed. Unlimited arithmetic for choosing queries and
+interpreting their exact real answers makes this an information relaxation.
+
+\begin{proposition}[A zero-transcript ambiguity]
+Assume $0\le r<m$ and $K>m+r$. There are two residuals of norm $\rho$
+that produce identical all-zero query transcripts, one with receiving
+error zero and the other with receiving error at least
+$\rho\sqrt{\lambda_{r+1}}$. Consequently, if
+$\tau<\rho\sqrt{\lambda_{r+1}}$, any sure-safe procedure must reject
+at least one residual whose receiving error is zero.
+\end{proposition}
+\begin{proof}
+Follow the procedure's zero-answer branch, padding with zero queries after
+early termination if necessary. Let $T$ have the resulting at most $r$
+query vectors as rows. These vectors are fixed along this branch, even
+though the complete procedure is adaptive. Dimension counting gives
+\[
+ \dim(\ker W\cap\ker T)\ge K-m-r>0.
+\]
+Choose a unit vector $u$ in this intersection. Also
+$\operatorname{span}\{v_1,\ldots,v_{r+1}\}$ intersects $\ker T$
+nontrivially. Choose a unit vector $v$ in that intersection. Then
+$\|Wv\|_2^2\ge\lambda_{r+1}$. The inputs $e_s=\rho u$ and
+$e_b=\rho v$ both return zero at every query on the branch, by induction
+over its length. They therefore cause identical stopping and decisions.
+The first has zero receiving error; the second violates the stated
+tolerance. Sure safety forbids accepting their common transcript.
+\end{proof}
+
+This is an adversarial all-real ambiguity, not a claim that typical neural
+residuals follow these directions. It does not exclude useful decisions on
+other transcripts, a sound fallback, nonlinear observations, additional
+code/range information, or probabilistic and empirical contracts. Fixing a
+random seed does not turn it into a uniform lower bound for every allowed
+randomized bounded-error method.
+
+\begin{corollary}[A sharp query-count special case]
+Suppose $K\ge2m$ and $0\le\tau<\rho\sqrt{\lambda_m}$. In the stated
+exact-real model, distinguishing $\|We\|_2\le\tau$ from
+$\|We\|_2>\tau$ for EVERY residual of norm $\rho$ requires $m$ queries
+in the worst case, and $m$ queries suffice.
+\end{corollary}
+\begin{proof}
+For every $r<m$, $K>m+r$ and
+$\tau<\rho\sqrt{\lambda_{r+1}}$, so the proposition excludes a complete
+correct classifier using at most $r$ queries. For sufficiency, query
+$v_1^Te,\ldots,v_m^Te$. Then
+$\|We\|_2^2=\sum_{j=1}^m\lambda_j(v_j^Te)^2$ is known exactly.
+\end{proof}
+The upper construction counts real linear information, not cheap scalar
+operations. Generic acquisition needs $mK$ scalar products, and computing
+or representing the eigenvectors is separately charged in a physical model.
+An always-rejecting safe procedure needs no queries, which is why the lower
+bound's requirement to classify every safe input must not be omitted.
+
+\section{Why finite input words invalidate a rank-only transfer}
+Let $n\ge1$ and $B\ge2$ be integers, and consider the finite alphabet
+$\mathcal D=\{0,\ldots,B-1\}^n$. The single real linear measurement
+\[
+ L(x)=\sum_{i=1}^{n} B^{i-1}x_i
+\]
+is injective on $\mathcal D$, since its integer value is the base-$B$
+encoding of the coordinates. Thus one exact scalar suffices to reconstruct
+the entire finite vector, despite the real map having rank one.
+Its possible answers number $B^n$, so a fixed-width result representation
+needs at least $\lceil n\log_2 B\rceil$ bits. If $B=2^b$, this is exactly
+$nb$ bits. Treating that growing integer as one constant-cost machine
+scalar conceals both representation and acquisition work.
+
+This is a standard finite-encoding observation, not a proposed accelerator
+implementation. It shows why the real nullspace proof cannot be imported
+onto BF16/code residuals without constructing admissible indistinguishable
+finite inputs. Conversely, observing one ordinary bounded-width hardware
+scalar does not implement this unbounded-precision encoding.
+
+\section{A separate finite-answer counting baseline}\label{basis1}
+Let $\mathcal D_o$ be the finite set of source states compatible with one
+fixed already known metadata value $o$. Let
+$F:\mathcal D_o\to\mathcal V$ be the deterministic task whose answer must
+be returned exactly. An encoder may retain at most $S$ additional
+source-dependent bits. A deterministic decoder may then make at most $r$
+adaptive queries, each returning at most $b$ bits, with $S,r,b$ nonnegative
+integers. Query identities and stopping are determined by known history;
+there are no uncharged state-dependent timing or address side channels.
+
+\begin{proposition}[Finite-answer capacity]
+Exact correctness for every source requires
+\[
+ S+rb\ge\log_2|F(\mathcal D_o)|.
+\]
+\end{proposition}
+\begin{proof}
+There are at most $2^S$ initial retained states. Each adaptive answer tree
+has at most $2^{rb}$ leaves. Sources reaching one leaf must have the same
+required output. Counting the distinct outputs proves the inequality.
+\end{proof}
+For identity recovery the right side is $\log_2|\mathcal D_o|$. For a
+binary decision it is at most one, so this crude bound alone says almost
+nothing about acquisition complexity. A powerful allowed query could
+compute the decision itself. Information cardinality, permitted arithmetic
+and physical data access must therefore remain distinct obligations.
+If the metadata or requested task depends on the source, first condition
+on the admissible source/metadata/request pairs. Its computation and storage
+cannot be made free by changing notation. Sketch/probe theory already makes
+the distinction between fixed functions and request families~\cite{garg}.
+
+\section{Research implication and remaining question}
+Adaptive exact linear queries do not evade the stated real residual
+ambiguity merely by changing directions after previous answers. Yet a
+finite alphabet defeats a rank-only transfer when answers have unbounded
+precision. These two statements are compatible because their input and
+information models differ.
+
+The domain dimension must be the actual receiving domain. A wide panel may
+have a nullspace even when stacking all panels gives an injective full
+receiver. The proposition cannot exclude complete-operator decisions by
+silently using one panel's rank. In particular its hypotheses need not
+hold for a tall full expansion. Worst-case completeness is a diagnostic
+contract here, not a mandatory requirement of all useful neural policies.
+
+A candidate AI-system apparatus must specify at least the source domain,
+side information, answer encoding, legal acquisition computation, time of
+availability and service granularity. This list is a model requirement,
+not itself new scientific knowledge. The next substantive problem is a
+restricted finite-word, paid-acquisition class with a useful bound AND an
+attaining legal construction or synthesis rule. Further generic projection
+sweeps would not establish that result. No energy or quality advantage is
+claimed by this note, and the general thesis concept remains under study.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A real-valued adaptive observation model} (p.~\pageref{basis0}) and
+\emph{A separate finite-answer counting baseline} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{3}
+\bibitem{krieg} D. Krieg, E. Novak, M. Ullrich.
+On the power of adaption and randomization.
+Forum of Mathematics, Sigma13,e152,2025.
+Inspected arXiv2406.07108v2 PDF, Introduction, Theorem1 statement and
+Section2 definitions; main proofs not reproduced.
+\url{https://arxiv.org/pdf/2406.07108v2}.
+\bibitem{foucart} S. Foucart, C. Liao. Radius of information for two
+intersected centered hyperellipsoids and implications in optimal recovery
+from inaccurate data. Journal of Complexity83,101841,2024.
+Existing focused review: Introduction and Section2, Theorem1/Lemma2;
+not re-audited here.
+\url{https://doi.org/10.1016/j.jco.2024.101841}.
+\bibitem{garg} S. Garg et al. Systematic Data Structure Lower Bounds via
+the Query-With-Sketch Model. CCC2026,LIPIcs383,41:1--41:44.
+Focused Introduction, Section2.1 definitions and Lemma8 statement.
+\url{https://doi.org/10.4230/LIPIcs.CCC.2026.41}.
+\end{thebibliography}
+\end{document}

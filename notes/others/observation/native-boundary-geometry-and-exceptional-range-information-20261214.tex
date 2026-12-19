@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Native boundary geometry and exceptional source-range information}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the executed premise being extended}
+This piece is NEW analytical mathematics, unimplemented, unexecuted.
+Scientific
+priority is NOT established. Generic functional compression, source exceptions,
+base-relative codes and metadata lookup have existing apparatus
+\cite{coding,bdi,lcp}. They are not claimed as new mechanisms.
+
+The preceding scalar-witness source\texttt{2a7412ad12a1\allowbreak{}840b4c076517\allowbreak{}086f85fead41\allowbreak{}0529}
+passed run49206861403:16384normalized scalar cases,20native fixtures,
+96views/1106queries, with564new versus544old admissions under the SAME
+ORIGINAL-PARENT coverage and exact post-clipping membership guard\cite{scalar}.
+That gate DOES NOT test the finite-range law or exception scheme below.
+Do not expand its scope merely because it verifies the scalar premises.
+
+The new question is whether loss of original source range is equally serious
+for every retained witness. The answer below depends on binary boundary
+geometry. It is not a classification of arbitrary quantizers or hardware.
+
+\section{Model and an effective source-range interval}\label{basis0}
+Fix a positive absolute tolerance $\varepsilon$ before encoding. Let $x$ be
+a finite dyadic source and let $y$ be its canonical scalar witness from the
+companion\cite{scalar}. If $|x|\le\varepsilon$, $y=0$. Otherwise write
+\[
+ |y|=m q,\qquad q=2^t,\quad m\text{ positive and odd}.        \tag{1}
+\]
+The scalar construction gives $|y-x|\le\varepsilon$, $q>\varepsilon$,
+first failing grid $2q\mathbb Z$, and minimum significant precision
+$\operatorname{bitlength}(m)$. A nonzero witness has the same sign as $x$.
+Define the effective source-range threshold $T=|x|-\varepsilon>0$.
+
+\begin{lemma}[analytical effective-range enclosure]
+For every nonzero canonical witness,
+\[
+                         (m-1)q<T\le mq.                   \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+Because $||x|-mq|\le\varepsilon<q$, the magnitude lies between the adjacent
+even grid points $(m-1)q$ and $(m+1)q$. Failure of the next coarser grid means
+its distance to EACH of these points is greater than $\varepsilon$.
+In particular $|x|>(m-1)q+\varepsilon$, giving the strict lower bound.
+The original approximation bound gives $|x|\le mq+\varepsilon$, proving
+$T\le mq$. This strict/inclusive distinction matters at native endpoints.
+\end{proof}
+
+\section{All-ones endpoints avoid every nonpower ambiguity}
+Consider a positive endpoint
+\[
+                  H=(2^r-1)2^a,\qquad r\ge1,\ a\in\mathbb Z. \tag{3}
+\]
+Its odd significand is all ones. E4M3FN's unscaled448 is $7\,2^6$; E5M2's
+57344 is $7\,2^{13}$. Finite BF16 maximum is $255\,2^{120}$. Symmetric logical
+integer bounds such as7or127 have this form too. This is a numerical
+codebook statement, not an assertion that the current ISA provides INT modes.
+
+\begin{lemma}[analytical endpoint separation]
+If the odd integer $m\ge3$, no endpoint(3) lies strictly inside
+$((m-1)q,mq)$. Consequently
+\[
+             T\le H\quad\Longleftrightarrow\quad |y|\le H. \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Divide by the dyadic $q$. If $H/q$ is integer, it cannot lie strictly between
+the consecutive integers $m-1,m$. Otherwise it equals $(2^r-1)/2^j$ for
+some positive $j$. For $j<r$, its ceiling is the EVEN integer $2^{r-j}$;
+for $j\ge r$, its ceiling is one. An interior point of $(m-1,m)$ would have
+ceiling the ODD integer $m\ge3$, impossible. If $H\ge mq$, both sides of(4)
+hold. Otherwise $H\le(m-1)q<T$, so neither holds, by(2).
+\end{proof}
+
+Let a finite target book be
+\[
+ S=\mathcal P_p\cap2^k\mathbb Z\cap[-H,H],                  \tag{5}
+\]
+where $p\ge1$, $k\in\mathbb Z$, $\mathcal P_p$ has unbounded exponent and
+at most$p$ significant bits, and BOTH endpoints belong to the unbounded
+precision/grid set. Subnormal holes, FTZ, non-dyadic scaling and exceptions
+are not silently included. The identity
+\[
+ \operatorname{dist}(x,S)=\max\{\operatorname{dist}(x,\mathcal P_p\cap2^k\mathbb Z),
+                                  (|x|-H)_+\}              \tag{6}
+\]
+is elementary. Inside the range an included endpoint is closer than any
+excluded point beyond it; outside the range the closest permitted point is
+that endpoint. The companion proves the unbounded precision/grid distance
+identity and its witness equivalence.
+
+\begin{proposition}[analytical complete finite-book predicate away from powers]
+If $y=0$ OR $y\ne0$ has at least two significant bits, then for every target
+book(5) whose endpoint has form(3),
+\[
+             \operatorname{dist}(x,S)\le\varepsilon
+                         \quad\Longleftrightarrow\quad y\in S. \tag{7}
+\]
+No original-parent coverage premise is required for this proposition.
+\end{proposition}
+\begin{proof}
+If $y=0$, $|x|\le\varepsilon$ and zero belongs to every target, proving both
+sides. Otherwise the companion makes the unbounded precision/grid predicate
+equivalent to exact membership of$y$. The remaining condition in(6) is
+$T\le H$, which by(4) is equivalent to$|y|\le H$. These are exactly the
+three membership conditions in(5).
+\end{proof}
+
+The exception class is NONZERO powers of two, equivalently one significant
+bit. It is invariant under dyadic frame rescaling and can be detected from
+a native code's exponent/fraction structure. For example $u=2^{-133}$,
+$\varepsilon=u$, sources$3u$ and$5u$ both have witness$4u$. A target E4
+endpoint$7u/2$ admits the first source but not the second. It is not sufficient
+to inspect the witness alone. At the first source, the safe E5 book with
+quantum$4u$ and the safe E4 book with endpoint$7u/2$ intersect only at zero,
+which is outside its tolerance ball. Thus a single close point with IDENTITY
+membership cannot answer all those finite predicates. This is not a lower
+bound against action-dependent decoders or arbitrary byte carriers.
+
+Not every power witness is necessarily ambiguous: other source promises can
+make its original source unique. The proposition gives a uniform NONPOWER
+class and an unavoidable general power-class exception, not an inputwise
+minimality theorem. Endpoints with other significand patterns can cross the
+interval(2), so the conclusion must not be extended to arbitrary learned
+alphabets or clipping limits.
+For a concrete excluded endpoint, take $x=11/4$, $\varepsilon=1/4$.
+Its canonical witness is $y=3$, of two significant bits and quantum one:
+the grid of spacing two fails, and precision one fails. The artificial book
+$\mathcal P_3\cap(\tfrac12\mathbb Z)\cap[-5/2,5/2]$ has an included endpoint
+$5/2$ and source distance$1/4$, while$y=3$does not belong to it. Its endpoint
+has odd significand five, not all ones, and crosses$(2,3)$. This analytical
+counterexample shows why nonpower status alone is not the theorem.
+
+\section{One additional byte suffices for BF16 power exceptions}
+For a power witness $|y|=q$, the source conditions imply
+\[
+                         q/2\le |x|\le3q/2.                \tag{8}
+\]
+Indeed $|x|$ lies in BOTH $[q-\varepsilon,q+\varepsilon]$ and
+$(\varepsilon,2q-\varepsilon)$; the larger lower endpoint is at least$q/2$
+and the smaller upper endpoint is at most$3q/2$.
+
+Assume ORIGINAL finite BF16, including gradual subnormals. Let $J(|x|)$ be
+its sign-cleared16-bit encoding, interpreted as a monotone unsigned integer.
+For $q=2^h$, $-133\le h\le128$, define a VIRTUAL anchor index
+\[
+ I(q)=\begin{cases}
+ 2^{h+133},&-133\le h<-126,\\
+ (h+127)2^7,&-126\le h\le128.
+ \end{cases}                                                \tag{9}
+\]
+For finite normal powers this is the usual BF16 index; at $h=128$ it equals
+\texttt{0x7f80}, used ONLY as an integer anchor, never as a decoded infinity.
+
+\begin{proposition}[analytical BF16 exception upper bound]
+The signed encoding-index difference
+\[
+                         d=J(|x|)-I(q)                     \tag{10}
+\]
+lies in$[-128,64]$ and therefore fits one signed eight-bit metadata field.
+The source magnitude is reconstructed EXACTLY from index$I(q)+d$.
+\end{proposition}
+\begin{proof}
+For ordinary normal powers, the BF16 binade from$q/2$ to$q$ spans128encoding
+steps, and from$q$ to$3q/2$ spans64. Thus(8) bounds the index difference.
+At the normal/subnormal transition the lower interval has fewer steps; for
+subnormal anchors the uniform lattice has at most64steps in either half.
+At the upper finite boundary intersect(8) with the finite BF16 set; the virtual
+anchor may lie just beyond its last index, but the same lower128step bound
+holds. Sign is supplied by the nonzero witness. Restoring$I+d$ therefore
+recovers the original finite source word. Invalid reconstructed indices must
+still be rejected by an actual implementation.
+\end{proof}
+
+This is base-relative indexing, an established coding idea\cite{bdi}; its new
+analytical role here is confined to the power-witness exception geometry. With$N$
+retained native bytes and$P$nonzero power witnesses, this route uses$N+P$value/
+exception bytes BEFORE headers, frames, tolerance, source/version bindings,
+allocation and indexing. At$P=N$the payload alone equals raw BF16 size;
+complete residency can be larger. No real-network$P/N$has been measured.
+
+The native byte itself identifies an exception, but finding its side-byte
+address in arbitrary copied views can require prefix power counts, an index,
+reading earlier codes or another layout. Such work and ports are not free.
+An explicit escape mask is not mathematically necessary, but an efficient
+physical rank/address service still needs construction. No INT8 multiplier
+support is implied by storing an eight-bit metadata delta.
+
+\section{A complete finite-action guard, conditional on paid exceptions}\label{basis1}
+For a copied coordinate set at the SAME original tolerance, decode each
+witness. A zero needs no range information; a nonpower uses$|y_i|$ as a range
+surrogate. A nonzero power uses its reconstructed original magnitude to give
+$|x_i|-\varepsilon$. Define
+\[
+ R_V=\max_i\begin{cases}
+ 0,&y_i=0,\\
+ |y_i|,&\operatorname{sig}(y_i)>1,\\
+ |x_i|-\varepsilon,&\operatorname{sig}(y_i)=1,
+ \end{cases}                                                \tag{11}
+\]
+and let$P_V$be maximum significant precision of the witnesses, and$K_V$their
+minimum trailing exponent, ignoring zero. Empty nonzero sets use$P_V=1$ and
+$K_V=+\infty$. Equations(4)--(7) imply that finite target(5) satisfies ALL
+original coordinatewise error bounds iff
+\[
+                        P_V\le p,\quad k\le K_V,\quad R_V\le H. \tag{12}
+\]
+The first two constraints are obtained directly from the native bytes. The
+third reads original information ONLY at the power exceptions. It does not
+need the full original-parent maximum as its range guard. Duplicates reuse the
+same source binding and side byte; transformations/tolerance changes require
+another proof.
+
+If(12)holds, exact target conversion of a nonpower witness is possible. For a
+power, clip$y_i$to$[-H,H]$; the resulting target endpoint is included. When
+$y_i$exceeds the range, the original error bound gives$x_i>H-\varepsilon$
+in the positive case, while the certified range term gives$x_i\le H+\varepsilon$.
+Hence clipping stays within$\varepsilon$even when the original source itself
+was just outside the target range. The negative case is symmetric.
+
+Initial parent FP8 encoding must still be admissible so every witness fits its
+native frame. Sources requiring more than the supported precision can retain
+raw BF16. Original parent statistics, input availability until framing,
+exception creation, query reads, temporaries and decoder work remain paid.
+Trust in original encoder state is an explicit obligation, not authentication.
+
+\section{A scoped operational consequence for late instruction selection}
+Fix an immutable source region and a declared family of COPY views at the same
+original tolerance. Suppose a planner's source-dependent queries are ONLY
+finite-action admissibility in the family(5), and its other inputs (shape,
+mode prices, known memory permissions and tie rules) are unchanged. If the
+proposed cache and its paid exceptions answer those predicates exactly, the
+planner can be run after original source release with the SAME query answers
+and therefore the SAME chosen instruction plan. Induction on its adaptive
+query transcript proves this ordinary simulation consequence. No full-source
+error product or extra receiving GEMM is needed to answer the predicates.
+
+This applies to a fixed source epoch, not an entire changing neural execution.
+A histogram, original maximum, EMA prediction, receiving output or a stricter
+future tolerance is a different observable. Changed operands can change later
+layers and later policy states. The article and relational model-fidelity work
+still need to certify those continuations; local profile preservation does not
+supply them. Costs of producing/keeping/reading this state also belong in the
+comparison, so equal instruction choices do not imply equal total system cost.
+
+In particular an exact ``quantization off'' request cannot be serviced by
+merely expanding an approximate witness to BF16. It requires a lossless source
+route or original raw retention if that future contract is permitted. The
+current construction permits retargeting within its SAME declared error
+allowance, not arbitrary restoration of lost source information. This boundary
+must be explicit in an ISA or engine API that offers exact and adaptive modes.
+
+\section{Strong controls and what must be verified next}
+The small$3u/5u$counterexample is NOT a competitive benchmark: those source
+values can be stored exactly in a finer FP8 frame. Lossless FP8 plus recomputed
+source predicates is a mandatory strong control when that route is available.
+The obstruction concerns the chosen witness and identity-membership decoding,
+not all possible eight-bit encodings. Also compare direct original BF16,
+fixed-format/current-max quantization, source-cell guards, residual storage and
+complete functional coding with equally paid original information.
+
+The possible new knowledge is a structural localization of lost range
+information by native endpoint geometry, with a sufficient bounded exception
+representation. It is not a novel generic bit trick, base-delta code, interval
+projection or complete PhD apparatus. Priority, prevalence and practical benefit
+remain open. The previous transaction-service note remains binding: payload
+reduction does not imply fewer requests or lower switching energy.
+
+Next critical verification should use the already preserved scalar/native
+outputs as immutable inputs, a direct finite-codebook oracle and explicit
+negative/zero/subnormal/extreme cases. Verify(7)over nonpowers, the allowed
+power exceptions, exact source index deltas and full copied-view decisions.
+Do not rerun the previous gate, silently remove parent coverage in its source,
+or call its20additional admissions a test of this extension. Freeze a NEW
+focused protocol only after reviewing the proof and strong controls.
+
+\section{Subsequent executed reference scope, 14 December 2026}
+The previously proposed finite extension is now implemented in frozen source
+\texttt{7caa3f6d0bd3\allowbreak{}7d2edab489a1\allowbreak{}5319765bd1d1\allowbreak{}0247}, run49212299071,
+job151394572275, first attempt successful. Eight interface contracts and an
+independent original-source finite-codebook audit checked16384scalar profiles,
+22native parents,110copied views and2747target queries. The minimal retained
+cache has no original parent maximum or source array. Nonzero power witnesses
+carry signed index exceptions; lazy queries request them only after the cheaper
+checks. All full decisions, output bytes, source-error vectors and read traces
+passed. Six prescribed corruptions were rejected. These executed finite cases
+are not machine verification of the general proofs above.
+
+The complete nine-member capsule has153400bytes, SHA256
+\texttt{8794308ad70a\allowbreak{}fb1b3ae6a763\allowbreak{}d56afb9bcd07\allowbreak{}ec33b314e0e6\allowbreak{}e3db8c377637\allowbreak{}bdff}.
+It reuses the previous immutable seed rather than repeating its scalar gate.
+The D/G examples retain other high-precision entries, so neither admits exact
+native FP8 source storage; the tiny range collision does have that strong
+control. Full source-error bounds are not network-quality guarantees.
+
+The simple reference performs6872logical exception reads and417318prefix flag
+inspections, with2331of2747queries needing no exceptions. Repeated prefix scans
+are not a lower bound: known batched scans, bitmaps/popcount and paid rank
+indexes are mandatory physical-service baselines. Payload $N+P$ excludes their
+cost and every header, frame, binding, buffer and codec cost. No device energy,
+physical scale support, timing, task quality or compression optimality follows.
+
+\section{Later tolerance: an executed separation and an analytical source-state floor}
+The fixed-$\varepsilon$ guarantee above does not automatically support a larger
+future tolerance. The subsequent lossless-source control at frozen source
+\texttt{6cf9387af276\allowbreak{}86c3577fc9ad\allowbreak{}fb2374176cc7\allowbreak{}49bc}, run49215915500,
+job151406207848, first attempt successful, verifies the following example.
+Two128-value sources repeat $x_L=137/128$ or $x_R=143/128$. At the announced
+budget $\varepsilon_0=1/16$, both produce the SAME retained finite witness
+cache: $y=9/8$, E4 frame6, no nonzero-power exceptions, same identity/epoch.
+A later singleton E5 query at frame$-15$ has nearest distances
+\[
+ d_L=9/128\le\tau=3/32=12/128<15/128=d_R.                  \tag{13}
+\]
+Both worlds have that same fresh covering exponent. Thus even RELAXING the
+budget requires information that this fixed-budget carrier discarded.
+The old API correctly refuses a changed budget; removing its guard would not
+repair the indistinguishability. The exact-source control reconstructs the
+words and answers both budgets correctly. This is a finite executed example,
+not the general lower bound below.
+
+\paragraph{Declared future-query family for the next analytical result.}
+Let $\mathcal X$ be all finite BF16 real values, identifying signed zeros.
+A source-independent action family contains E4M3FN finite books
+$T_a=2^aV_4$ for ALL integer $-126\le a\le120$ and ALL nonnegative finite
+FP32 tolerances $\tau$, including subnormals and zero. Here $V_4$ is the usual
+unscaled finite E4M3FN value set, with maximum448 and minimum positive$2^{-9}$.
+The retained state must answer EXACTLY whether
+$\operatorname{dist}(x,T_a)\le\tau$ and, on acceptance, emit SOME value in
+$T_a$ within$\tau$ of$x$. Fresh RNE identity is not required. No original-source
+reread or uncounted source-dependent metadata is allowed. Format/shape/epoch
+metadata common to all worlds can be supplied independently.
+The frame factors are finite normal FP32 values; actual chip header/FTZ and
+arithmetic support are NOT claimed by this exact-real query model.
+
+\begin{proposition}[analytical: two fixed frames distinguish source magnitudes]
+The admission predicates for frames$a=0$ and$a=-27$ alone, over the declared
+FP32 tolerance alphabet, distinguish every distinct BF16 magnitude.
+\end{proposition}
+\begin{proof}
+Put $H=448\,2^{-27}=7\,2^{-21}$, the cap of$T_{-27}$. Distinct nonnegative
+BF16 magnitudes $0\le m_1<m_2$ satisfy
+\[
+               m_2-m_1\ge m_2/256.                         \tag{14}
+\]
+For normal$m_2$ this follows from its preceding BF16 spacing, with equality
+allowed at a binade boundary; for subnormal$m_2=j2^{-133}$, the preceding gap
+is$2^{-133}\ge m_2/127$. Nonadjacent values have at least the preceding gap.
+Let $\Delta=m_2-m_1$ and choose the SAME tolerance$\tau=m_1$ in both worlds;
+it is a finite FP32 value. If$\Delta>H$, saturation gives
+$\operatorname{dist}(m_2,T_{-27})=m_2-H>m_1$, whereas the zero code ensures
+$\operatorname{dist}(m_1,T_{-27})\le m_1$. If$\Delta\le H$, (14) implies
+$m_2\le256H=7\,2^{-13}<2^{-10}$. Both magnitudes lie in the zero rounding
+cell of$T_0$, whose minimum positive value is$2^{-9}$. Their distances are
+therefore exactly$m_1,m_2$, separated by$\tau=m_1$. The argument uses a query
+from a family fixed BEFORE the source; it does not supply a free runtime
+source-dependent observation. Signed sources have the same distances.
+\end{proof}
+
+\begin{proposition}[analytical: source-word state is necessary for the full family]
+Every deterministic complete retained state serving this family for one scalar
+has at least65279states and needs at least16fixed bits in the worst case.
+\end{proposition}
+\begin{proof}
+The preceding result separates all32640distinct source magnitudes, including
+zero. For each nonzero magnitude$m$, select
+\[
+ a(m)=\max\{-126,\lceil\log_2(m/448)\rceil\},\qquad
+                         \tau=m/2.                         \tag{15}
+\]
+Then$-126\le a(m)\le120$, the book covers$m$, and$\tau$ is exactly finite
+FP32, even when it is below the BF16 subnormal quantum. With an unclamped
+fresh covering frame, $m/2^{a(m)}$ lies in$(224,448]$, so the nearest error
+is less than$m/2$. In the clamped frame$-126$, the smallest source magnitude
+$2^{-133}$ is four target quanta and is exact; every larger covered source is
+normal in the scaled E4 book and has nearest relative error at most$1/16$.
+Thus the action is accepted for BOTH$x=m$ and$x=-m$ at tolerance$m/2$.
+Their admissible output balls are disjoint, so they cannot share one retained
+state. There are $255\cdot128-1=32639$ positive finite BF16 values and their
+negatives, plus one identified zero: $2\cdot32639+1=65279>2^{15}$ states.
+This is the classical distinguishable-query counting method\cite{coding},
+applied to the explicit restricted numerical family, not a new coding theorem.
+\end{proof}
+
+For$N$ independent source coordinates and arbitrary later singleton views,
+the same argument gives at least$65279^N$ states and
+$\lceil N\log_2(65279)\rceil$ fixed bits. It does NOT assert exactly$16N$
+bits for every block length or disallow correlation-based lossless coding.
+A common fixed parent maximum can be provided by adding the same BF16 maximum
+anchor to every block and querying the other coordinates. Every source-
+dependent field, including an otherwise supplied maximum, must be counted.
+
+These analytical propositions have NOT been tested by the new finite counter gate,
+which does not sweep the entire BF16 domain. They require complete answers,
+the declared budget/frame family and output obligations. Sound but incomplete
+selection, an earlier fixed budget, restricted views, narrower source languages,
+FTZ, or another finite tolerance alphabet can change the floor. In particular,
+the old whole-block late-error profile is not contradicted: it need not emit
+every selected original coordinate. The highly repetitive control fixtures
+occupy a much smaller source language and compress exactly to few bytes.
+This distinguishes source information, query capability and native service;
+it does not turn the lower bound into a main PhD novelty claim or an energy law.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Model and an effective source-range interval} (p.~\pageref{basis0}) and
+\emph{A complete finite-action guard, conditional on paid exceptions} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-scalar-witnesses/README.md}{2026-12-14 scalar witnesses} (run 49206861403).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-finite-native-cache/README.md}{2026-12-14 finite native cache} (run 49212299071).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-lossless-source-cache/README.md}{2026-12-14 lossless source cache} (run 49215915500).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{scalar} companion note:
+\texttt{precision-\allowbreak{}grid-\allowbreak{}witnesses-\allowbreak{}in-\allowbreak{}native-\allowbreak{}carriers-\allowbreak{}20261214.tex}.
+Frozen source/run scope above; general proofs analytical, current range guard conservative.
+\bibitem{coding} S. Basu, D. Seo, L. R. Varshney. Hypergraph-Based Source Codes
+for Function Computation Under Maximal Distortion. IEEE JSAIT3(4),824--838,2022.
+Existing focused general functional-coding review.
+\bibitem{bdi} G. Pekhimenko et al. Base-Delta-Immediate Compression. PACT2012.
+Existing focused primary review; new exception-specific bound not attributed to it.
+\bibitem{lcp} G. Pekhimenko et al. Linearly Compressed Pages. MICRO2013.
+Existing focused metadata/exception/placement review; no reproduction.
+\end{thebibliography}
+\end{document}

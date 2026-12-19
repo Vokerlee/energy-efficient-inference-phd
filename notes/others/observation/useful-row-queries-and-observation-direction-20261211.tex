@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Useful row queries and the direction of error observation}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\section{A separate unexecuted sensing alternative}\label{basis0}
+The executed right-projection observer needs a prepared $RW$ and skinny
+products. This draft records a distinct alternative, not a validated algorithm
+or a novelty claim. Prepared verification and batch amortization already have
+precedent\cite{slalom}; the proposed confidence rule still needs a reviewed source. Let $X,Q\in\mathbb R^{M\times K}$ be fixed input and
+candidate, and let $W\in\mathbb R^{N\times K}$ be a fixed weight. Here $M,K,N$
+are row count,reduction length and output columns. Define real reference
+$Y=XW^T$, candidate $Z=QW^T$ and error $E=Z-Y$. Exact row queries could reveal
+$e_i=\|E_{i,:}\|_2^2$ and $y_i=\|Y_{i,:}\|_2^2$, where $i=1,\ldots,M$.
+They require receiving products on selected rows, not free output statistics.
+
+Assume known nonnegative caps $e_i\leq u_i$, $y_i\leq v_i$ and positive totals
+$U=\sum_i u_i$, $V=\sum_i v_i$. For a fixed $a\in(0,1)$, choose
+\[
+ p_i=a u_i/U+(1-a)v_i/V.
+\]
+If both caps vanish, both energies vanish and the row may have zero probability.
+For independent row draws $I_j$ with probabilities $p_i$, the estimators
+$e_{I_j}/p_{I_j}$ and $y_{I_j}/p_{I_j}$ have means
+$\|E\|_F^2$ and $\|Y\|_F^2$, and bounds
+\[
+ 0\leq e_{I_j}/p_{I_j}\leq U/a,\qquad
+ 0\leq y_{I_j}/p_{I_j}\leq V/(1-a).
+\]
+These follow directly by summing $p_i$ times each queried value and using the
+caps. They are classical importance-sampling identities, not a new confidence
+bound. Valid one-sided finite-sample confidence rules, stopping budgets and
+native query errors still need a separately reviewed derivation. No
+small-sample or failure-probability guarantee is asserted here. Query caching
+can reuse repeated row draws without changing this fixed-data sampling law;
+query count and number of independent draws must remain distinct.
+
+A possible real-arithmetic cap is
+$u_i=\Lambda\|Q_{i,:}-X_{i,:}\|_2^2$ and
+$v_i=\Lambda\|X_{i,:}\|_2^2$, where
+$\Lambda\geq\|W\|_2^2$ is a valid static operator bound. Its formation and
+validity are not free: a numerical spectral estimate alone is not a finite
+certificate. Loose inexpensive bounds may make sampling useless. Actual
+served low/reference kernels also require their arithmetic terms.
+
+\section{Useful-output reuse changes the price}\label{basis1}
+Suppose the specified row-local low and reference kernels produce $Z_L$ and
+$Y_H$, with row behavior independent of query batch size and memory layout.
+Then a query may compute both kernels on selected rows and observe the actual
+row difference. This row-local invariance must be tested; a library that
+changes reduction order with batch shape need not satisfy it.
+
+Let $k$ distinct rows be queried and let $\lambda<1$ be the low kernel's
+normalized issue demand. If all low outputs are selected, the queried low
+outputs can be retained; if reference output is selected, queried reference
+outputs can be retained. Ignoring extra resource costs only as a transparent
+opportunity lower model, the accepted and rejected prices are
+\[
+ C_A=\lambda+k/M,\qquad C_R=1+\lambda k/M.
+\]
+Unlike the right-projection path, there is no $RW$ preparation. This does not
+make selected-row matrix products free. Weight reprogramming, full-weight
+retention, query gather, counters and input-statistic formation still matter.
+A global decision after complete queried rows can require another pass over
+weights. Reusing the last tile out of K order can invalidate the specified
+reference arithmetic. A low speculative full product followed by checks is a
+different schedule and must not silently replace selection before completion.
+
+The global output must be a fixed candidate or the fixed reference under the
+sampling guarantee. Keeping already queried reference rows on an otherwise
+low result can only decrease Frobenius error for disjoint rows, but it does
+not justify arbitrary adaptive candidates. Whole-network quality remains
+another contract.
+
+\section{What would decide this direction}
+Before implementation, review actual row-sampling confidence and adaptive
+precision comparators; none are claimed absent. First use existing complete
+Y/Z captures to simulate exact paid row queries and cheap-cap versus spectral-
+oracle controls. If even the ideal paid sampler loses, do not build a native
+pipeline around it. If it wins, verify actual served row outputs, batch-shape
+invariance and a finite confidence implementation. Selected capture rows are
+a separate tested matrix; they are not proof for unobserved full-network rows.
+Current N128 panel controls may be useful for this axis even though two HIGH
+right-projection streams were unprofitable. No new model campaign is needed
+for the first distinction. This branch is parked while the saved-data paid
+pilot study is the immediate next experiment.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A separate unexecuted sensing alternative} (p.~\pageref{basis0}) and
+\emph{Useful-output reuse changes the price} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{slalom} F. Tram\`er, D. Boneh.
+Slalom: Fast, Verifiable and Private Execution of Neural Networks in Trusted
+Hardware. ICLR2019,arXiv:1806.03287v2. Focused primary Section3.2,Table2,Lemma3.1;
+not a claim that the proposed row-energy sampler appears there.
+\url{https://arxiv.org/pdf/1806.03287v2}.
+\end{thebibliography}
+\end{document}

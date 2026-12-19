@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{example}{Example}
+\newcommand{\R}{\mathbb{R}}
+\title{Limited observations, numerical decisions, and layer sensitivity}
+\author{}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An adaptive numerical method must distinguish states requiring different
+actions. This note separates available numerical opportunity, information lost
+by an observer, conservatism of an error certificate, and the cost of obtaining
+the observation. It also states what controlled perturbation experiments
+identify about a fixed linear response. The constructions are elementary
+decision and linear-algebra facts, not claims of a new general theory.
+\end{abstract}
+
+\section{States, actions, and the reference computation}\label{basis0}
+Let $\mathcal Z$ be a declared set of admissible states, containing the operands,
+prepared parameters, and any relevant execution state. Let $\mathcal A$ be a
+finite set of numerical actions. The reference result is $H_0(z)\in\R^p$;
+action $a\in\mathcal A$ returns $H_a(z)\in\R^p$, where $p\geq1$ is the output
+dimension. These maps may denote specified finite arithmetic. Fix a quality
+loss $\ell:\R^p\times\R^p\to[0,\infty)$ and a tolerance $\tau\geq0$. Define
+\[
+ S(z)=\{a\in\mathcal A:\ell(H_a(z),H_0(z))\leq\tau\}.
+\]
+A fallback action is assumed to belong to every $S(z)$. This assumption must
+be checked for the chosen reference, rather than inferred from a format name.
+
+For a real matrix $W\in\R^{p\times n}$, input $x\in\R^n$, and input quantizer
+$Q_a:\R^n\to\R^n$, a special case is $H_0(x)=Wx$ and $H_a(x)=WQ_a(x)$.
+Only in this special real-arithmetic case is the error exactly
+$W(Q_a(x)-x)$. Finite accumulation, changed weights, or a different reference
+requires additional terms. Numerical validation therefore starts by fixing
+the reference semantics.
+
+\section{Safe decisions from restricted observations}
+Let $O:\mathcal Z\to\mathcal Y$ be the observation available at decision time.
+For an attained observation $o\in\mathcal Y$, define the nonempty set
+$\mathcal Z_o=\{z\in\mathcal Z:O(z)=o\}$. A policy $\pi:\mathcal Y\to\mathcal A$
+must choose the same action for every state in this set.
+
+\begin{proposition}[Observation-restricted safety]
+The policy is safe for every state in $\mathcal Z$ if and only if
+\[
+ \pi(o)\in S_O(o):=\bigcap_{z\in\mathcal Z_o}S(z)
+ \qquad\text{for every attained }o.
+\]
+\end{proposition}
+\begin{proof}
+Safety requires the chosen action to be allowed in every state sharing its
+observation. This is precisely membership in the intersection. Conversely,
+membership implies safety in each such state.
+\end{proof}
+
+Suppose action cost $c:\mathcal A\to[0,\infty)$ is state-independent. Choosing
+the cheapest member of $S_O(o)$ minimizes action cost among all safe policies
+using $O$, pointwise and hence under any fixed distribution of states. This
+does not include the cost of computing $O$. On a finite measured corpus the
+statement applies to that corpus; it does not certify unseen inputs.
+
+If $O_1$ is a function of $O_2$, the second observation refines the first
+partition. Its safe intersections can only grow, so its optimal action cost
+cannot increase. Its \emph{total} cost can increase when the extra observation
+must be paid. Classical optimal recovery similarly studies what prescribed
+observations and a prior model set permit one to infer~\cite{foucart2024}.
+The present intersection construction is elementary and does not replace that
+theory or prove a new hardware lower bound.
+
+\section{Separating four obstacles to useful adaptation}\label{basis1}
+Let $\mathcal Z$ now be finite, with fixed probabilities $\mu(z)\geq0$ summing
+to one. Let $C_{\rm fixed}$ be the least cost of one action safe on all states.
+Define the perfect-information action cost and optimal observation-only cost
+by
+\[
+ C_{\rm oracle}=\sum_{z\in\mathcal Z}\mu(z)\min_{a\in S(z)}c(a),
+ \qquad
+ C_{\rm info}=\sum_{z\in\mathcal Z}\mu(z)\min_{a\in S_O(O(z))}c(a).
+\]
+Suppose a sound certificate permits a subset
+$\widehat S(o)\subseteq S_O(o)$ containing a fallback. Let $C_{\rm cert}$ be
+the average cost of its cheapest permitted action. Then
+\[
+ C_{\rm oracle}\leq C_{\rm info}\leq C_{\rm cert},
+ \qquad C_{\rm oracle}\leq C_{\rm fixed}.
+\]
+If the average observation and control overhead is $C_{\rm obs}\geq0$, the
+net saving relative to the fixed action is exactly
+\begin{align*}
+ C_{\rm fixed}-(C_{\rm cert}+C_{\rm obs})
+ ={}&\underbrace{C_{\rm fixed}-C_{\rm oracle}}_{\text{available action opportunity}}\\
+ &-\underbrace{(C_{\rm info}-C_{\rm oracle})}_{\text{information restriction}}
+ -\underbrace{(C_{\rm cert}-C_{\rm info})}_{\text{certificate conservatism}}
+ -\underbrace{C_{\rm obs}}_{\text{paid observation and control}}.
+\end{align*}
+This is a telescoping identity, not a new optimality theorem. An implementation
+that does not choose its cheapest certified action adds a further policy gap.
+If actions change buffering, scheduling, fusion, or reuse, these effects belong
+in the cost model; independent layer costs cannot be assumed additive.
+
+An experiment can therefore distinguish no available cheap action, an
+uninformative observer, a loose certificate, and excessive control cost.
+Perfect-information computations used for this diagnosis are research oracles,
+not free runtime inputs. Sensitivity-weighted live activation selection already
+exists~\cite{fgmp}; a new contribution needs a specific improvement and a fair
+comparison of information, guarantees, and complete cost.
+
+\section{What controlled layer perturbations identify}
+Fix one operating point and an exactly linear downstream response
+$J:\R^n\to\R^p$. Let the injected probe vectors be columns of
+$D\in\R^{n\times r}$, with observed full responses $R=JD\in\R^{p\times r}$.
+Here $r\geq1$ counts probes; repeated or dependent probes need not increase
+information. Let $V=\operatorname{span}(D)$.
+
+\begin{proposition}[Unobserved directions remain unidentified]
+The pair $(D,R)$ determines $Jd$ for every $d\in V$. If $d\notin V$, then,
+without an additional restriction on $J$, maps agreeing on all probes can
+produce arbitrarily different responses to $d$.
+\end{proposition}
+\begin{proof}
+If $d=D\alpha$, then $Jd=R\alpha$; consistency of $R=JD$ makes this independent
+of the choice of coefficients $\alpha\in\R^r$. If $d\notin V$, there exists
+$v\in V^\perp$ with $v^\top d\ne0$. For any nonzero $u\in\R^p$ and scalar
+$t\in\R$, the map $J_t=J+tuv^\top$ satisfies $J_tD=R$, while
+$J_td=Jd+tu(v^\top d)$ is unbounded as $|t|$ grows.
+\end{proof}
+
+This is a classical identification/nullspace argument, not a claim that neural
+Jacobians have arbitrary norms. A known norm bound or a justified model set
+restricts the ambiguity. If only response norms are recorded, even interactions
+between observed errors can be lost.
+
+\begin{example}[Equal isolated sensitivities, different joint errors]
+Two injection sites have scalar downstream gains $(1,1)$ in one linear system
+and $(1,-1)$ in another. Injecting magnitude $t\ne0$ at either site alone gives
+the same squared response $t^2$. Injecting $(t,t)$ jointly gives squared
+responses $4t^2$ and $0$, respectively. Isolated scalar sensitivities therefore
+do not determine the joint error. Full signed responses for those same
+directions determine their cross term when the map is fixed and linear.
+\end{example}
+
+For perturbations $d_l$ at sites $l=1,\ldots,L$, with fixed linear responses
+$J_l d_l\in\R^p$, the joint squared error is
+\[
+ \left\|\sum_{l=1}^L J_l d_l\right\|_2^2
+ =\sum_{l=1}^L\|J_l d_l\|_2^2
+  +2\sum_{1\leq l<m\leq L}\langle J_l d_l,J_m d_m\rangle.
+\]
+For nonlinear networks this expression needs a justified linearization and a
+remainder bound. For finite arithmetic it also needs an explicit semantic
+error model. Calibration responses do not automatically cover a trajectory
+changed by earlier quantization. Prepared directional interaction measurements
+are already studied~\cite{dhiman2026}; their generic use is not new.
+
+\section{Use and limitations}
+An empirical ratio $\|Jd\|_2/\|d\|_2$ for a nonzero probe describes that direction
+at the fixed operating point. It is not automatically a worst-case layer gain,
+a probability guarantee, or a valid budget for every quantization residual.
+The relevant error class, available information, reference computation and cost
+must be stated before designing the observer or collecting more model data.
+
+\section{Overlapping acceptable actions need more than pairwise witnesses}
+For a cost ceiling $B\geq0$, define
+$S_B(z)=\{a\in S(z):c(a)\leq B\}$. A shared observation permits an action
+within that ceiling exactly when
+$\bigcap_{z\in\mathcal Z_o}S_B(z)\ne\varnothing$.
+Pairwise nonempty intersections do not imply this joint condition.
+
+\begin{example}[A three-state cheap-action obstruction]
+Let $\mathcal A=\{a,b,c,h\}$ with costs $c(a)=c(b)=c(c)=1$ and $c(h)=10$.
+Let three states $z_1,z_2,z_3$ share one observation, with legal sets
+\[
+ S(z_1)=\{a,b,h\},\quad S(z_2)=\{b,c,h\},\quad S(z_3)=\{a,c,h\}.
+\]
+For $B=1$, every pair of $S_B(z_i)$ intersects, but the intersection of all
+three is empty. The only universally safe action before further observation
+is $h$. A diagnostic looking solely for pairs with disjoint cheap-action sets
+misses this obstruction. This is elementary finite-set algebra, not a new
+active-learning theorem or a measured neural controller result.
+\end{example}
+
+Any future observer/policy synthesis method must treat overlapping legal
+regions explicitly and pay for information acquisition. Primary HEC and DIRECT readings now confirm that overlapping successful
+regions and paid decision-specific observations are established methods
+\cite{hec,direct}. A universal fallback makes plain test-cost DRD terminate
+immediately; total numerical execution cost still needs the proper objective. Counterexample-based numerical synthesis already
+exists in CEG4N and Pine; the former's prepared layer widths and the latter's
+loop invariants are not themselves a runtime observer-cost solution. This
+question is unimplemented.
+the older PDF does not include this addendum.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{States, actions, and the reference computation} (p.~\pageref{basis0}) and
+\emph{Separating four obstacles to useful adaptation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{hec} S.~Javdani et al. Near Optimal Bayesian Active Learning for
+Decision Making. AISTATS, PMLR33,430--438,2014. Sections2--3.5.
+\url{https://proceedings.mlr.press/v33/javdani14.html}.
+\bibitem{direct} Y.~Chen et al. Submodular Surrogates for Value of Information.
+AAAI,3511--3518,2015. Problem formulation, Equations1--4.
+\url{https://las.inf.ethz.ch/files/chen15submsrgtvoi.pdf}.
+
+\bibitem{foucart2024} S. Foucart and C. Liao.
+Radius of information for two intersected centered hyperellipsoids and
+implications in optimal recovery from inaccurate data.
+\emph{Journal of Complexity}, 83:101841, 2024.
+\href{https://doi.org/10.1016/j.jco.2024.101841}{doi:10.1016/j.jco.2024.101841}.
+Section 2, especially Theorem 1 and Lemma 2.
+\bibitem{fgmp} C. Hooper et al.
+FGMP: Fine-Grained Mixed-Precision Weight and Activation Quantization for
+Hardware-Accelerated LLM Inference. arXiv:2504.14152v1, 2025.
+Sections 3.1--3.4; prepared sensitivity and live activation assignment.
+\bibitem{dhiman2026} R. Dhiman.
+Where Compression Hurts: Function-Space Sensitivity for Mixed-Precision Neural
+Network Quantization. arXiv:2612.03270v1, 2026.
+Sections 3 and 5.6; directional responses and allocation-validity limits.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert_2}
+
+\title{Sparse shift-and-add observation of a learned linear receiver}
+\author{}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{An observation and its sharp conditional interval}\label{basis0}
+
+Consider a fixed receiver weight vector $w\in\R^K$ and a runtime
+feature or residual vector $x\in\R^K$. The desired scalar is
+$w^{\mathsf T}x$. Suppose the observer returns $s=a^{\mathsf T}x$
+for a fixed nonzero code word $a$ and the input energy $E=\norm{x}^2$.
+Set
+\[
+ d=\norm{a}^2,\qquad g=a^{\mathsf T}w,\qquad
+ D=d\norm{w}^2-g^2.
+\]
+The desired scalar belongs to
+\[
+ \frac{gs}{d}\;\pm\;\frac{\sqrt{D(dE-s^2)}}{d}.
+\]
+Decompose both vectors into their component on $a$ and the
+orthogonal remainder. The squared remainder lengths are
+$D/d$ and $E-s^2/d$. Their inner product has magnitude at most
+the product of those lengths. This gives the interval, and
+parallel or antiparallel remainders attain its endpoints whenever
+those lengths are positive and the complement is nontrivial.
+It is a worst-case certificate from the declared observations
+over real vectors. Network- or format-specific constraints can
+shrink the feasible set.
+
+The worst halfwidth at fixed input energy occurs at $s=0$.
+Thus, subject to a code constraint, minimizing that unconditional
+worst halfwidth is equivalent to maximizing $g^2/d$.
+The same measurement and the same weight constants serve both
+the reference input and a quantization residual. Their respective
+energy observations and measured values differ. When the input
+is assembled from issue blocks, evaluate each block with its own
+code and add signed endpoints before squaring for a projected
+output-energy certificate.
+
+\section{Compilation under an instruction constraint}\label{basis1}
+
+Constrain each entry of $a$ to $0$, $\pm1$, or $\pm2$.
+Permit at most $m$ nonzeros. Require $d$ to be a power of two:
+division by $d$ then maps to directed integer shifts.
+Signs can be chosen to agree with the signs of $w$ without
+decreasing $g^2$. For specified support size $p$ and number
+$h$ of magnitude-two entries, rearrangement assigns the
+$h$ largest magnitudes of $w$ to twos, the next $p-h$ to
+ones, and the rest to zero. A swap between two positions
+cannot help if the larger code magnitude is already on
+the larger weight. Let $S_j$ be the sum of the $j$ largest
+weight magnitudes. The objective becomes
+\[
+ \frac{(S_p+S_h)^2}{p+3h},\qquad
+ 0\le h\le p\le m,\quad p+3h\in\{1,2,4,\ldots\}.
+\]
+For each $h$, enumerate dyadic norms and recover $p$ as the
+norm minus $3h$. This takes $O(m\log m)$ candidates after
+the weight sort. Set $h=0$ for a ternary code. The comparison
+uses integer products before compilation and has no dependence
+on the evaluation inputs. It optimizes worst interval width
+for one declared receiver direction, without implying
+optimality of the entire normalization decision.
+
+An observer implements the lane scan using sums, sign changes,
+and possibly a shift by one. It still needs an input energy
+reduction and a few scalar products per issue block. A
+directed upper enclosure for the square root can round the
+integer ceiling to a short mantissa. This increases the
+interval and keeps the original certificate valid. Counting
+probe arithmetic alone omits coefficient reads, routing,
+accumulator width, and observation delivery time.
+
+\section{Joint observations of the feature and its perturbation}
+
+The separate intervals above can be strengthened when the
+hardware supplies the cross moment. Let $X$ have columns
+$x$ and $e$, where $e$ is a candidate quantization error.
+Observe $y=X^{\mathsf T}a$ and $G=X^{\mathsf T}X$. Let
+\[
+ H=G-yy^{\mathsf T}/d.
+\]
+For any direction $u\in\R^2$, the signed uncertainty in
+$u^{\mathsf T}X^{\mathsf T}w$ around
+$g u^{\mathsf T}y/d$ has exact worst-case radius
+\[
+ \sqrt{(D/d)\,u^{\mathsf T} H u}.
+\]
+The quantity under the second square root is the energy of
+the unobserved part of $Xu$. This follows by the same
+orthogonal decomposition as the scalar case. For a given
+feasible observation, the unobserved vectors can be rotated
+together in the complement of $a$ so that this single
+unobserved combination aligns with the weight remainder.
+Capturing two independent intervals forgets the off-diagonal
+entry of $H$. For example, if the unobserved parts of $e$
+and $x$ are equal, the uncertainty of their difference is
+zero while each individual interval can be wide. This is
+information a receiving normalization or residual join can
+exploit. The hardware price of the cross moment and a
+certificate for the joint nonlinear decision are separate
+from the shift-code experiment.
+
+For a quantized vector $q=x+e$, the cross moment does not
+require a dot product of the original feature and error when
+their energies are already available:
+\[
+ 2x^{\mathsf T}e=\norm{q}^2-\norm{x}^2-\norm{e}^2.
+\]
+For a shared dyadic scale in each issue block, $\norm{q}^2$
+can be recovered from the accumulated squared integer codes
+and the square of that scale. This preserves a possible
+path to the cross moment with a low-bit code-energy reduction.
+Native rounding of each energy statistic requires an
+outward interval.
+
+The same cross moment yields a scale/error split before
+an affine receiver. If $x\ne0$, set
+$\alpha=x^{\mathsf T}e/\norm{x}^2$ and
+$e_\perp=e-\alpha x$. For $v=Wx+b$ the candidate output is
+\[
+ W(x+e)+b=(1+\alpha)v+We_\perp-\alpha b.
+\]
+Positive scaling is invisible to ideal unit normalization.
+With a positive stabilizer $\epsilon$, scaling $v$ by a
+factor $c>0$ changes the effective stabilizer to
+$\epsilon/c^2$. The orthogonal input remainder and the
+bias term still need a receiving-output bound. Tests
+comparing this split with the previous full-error energy
+should charge any handling of unaffected blocks induced
+by the common $\alpha$. This is an analytical extension
+of the observed trade-off, without a measured admission
+result for the joint statistic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An observation and its sharp conditional interval} (p.~\pageref{basis0}) and
+\emph{Compilation under an instruction constraint} (p.~\pageref{basis1}).
+
+\end{document}

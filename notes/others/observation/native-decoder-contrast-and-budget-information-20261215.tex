@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Actual decoder values: bounded comparison state and its admission limit}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the precise comparison}
+This companion preserves rather than modifies the earlier FP4
+locality note. It is an analytical mathematical derivation, not a machine-checked
+proof, numerical experiment, kernel implementation or measured gain.
+Shared-reference
+squared-loss cancellation is already in the earlier shared-reference note;
+finite-word alignment is elementary arithmetic, not a new general theory.
+Four Over Six already has an online packed CUDA selector~\cite{cook}.
+
+Let $x=(x_i)_{i=1}^n$ be finite binary source values of precision at most
+$p\ge1$, let $n\ge1$, and let $A=\max_i|x_i|>0$.
+Define the integer $e=\lfloor\log_2 A\rfloor$.
+There are finitely many candidate modes $a\in\mathcal A$.
+For mode $a$, let $y_{a,i}$ be the ACTUAL final stored decoder value on
+source coordinate $i$, not an ideal unrounded scale times a code.
+All comparisons in this note concern the exact-real losses
+\[
+       L_a=\sum_{i=1}^n(y_{a,i}-x_i)^2,
+       \qquad D_{ab}=L_a-L_b.                         \tag{1}
+\]
+The notation does not prescribe how codes were obtained. In particular,
+the result below does not need exact nearest reconstruction, provided
+its explicit support, precision, magnitude and sign guards hold.
+It does NOT promise the winner of two separately rounded FP32 reductions.
+
+\section{A guarded finite-word result}\label{basis0}
+Let $r,s,u$ be nonnegative integers. Assume the following conditions.
+Every source with leading exponent at most $e-r-1$ is decoded to zero by
+every candidate. Source zero is also decoded to zero. On all other indices,
+every nonzero $y_{a,i}$ is finite, has at most $q\ge1$ significant binary
+bits, has leading exponent at least $e-s$, obeys
+$|y_{a,i}|<2^{e+u}$, and has the same sign as $x_i$.
+Zero decoder values are allowed. The leading exponent of a nonzero number
+$v$ means $\lfloor\log_2|v|\rfloor$, including subnormal stored values.
+
+Set
+\[
+ \ell=\max(r+p-1,s+q-1),\quad
+ \delta=2^{e-\ell},\quad v=\max(u,1),\quad
+ b_n=\lceil\log_2 n\rceil.                             \tag{2}
+\]
+Here $\delta$ is an exact dyadic unit, not necessarily a representable
+FP32 floating-point value. Alignment can be performed on stored sign,
+exponent and significand fields instead of forming $\delta$ in FP32.
+
+\begin{proposition}[Conditional exact contrast width, analytical]
+Under these guards, $D_{ab}/\delta^2$ is an integer for every pair of
+candidates. A signed accumulator with
+\[
+                 B=1+2(\ell+v)+b_n                    \tag{3}
+\]
+bits holds every prefix sum of its retained-coordinate contributions.
+The bound is sufficient; it is not asserted minimal.
+\end{proposition}
+\begin{proof}
+Skipped coordinates have identical losses $x_i^2$ in all candidates, so
+their pairwise contributions cancel exactly. A retained source has leading
+exponent at least $e-r$ and precision at most $p$, hence is an integer
+multiple of $2^{e-r-p+1}$ and therefore of $\delta$.
+A nonzero decoder value is similarly a multiple of $2^{e-s-q+1}$ and of
+$\delta$; zero also aligns. Put $X_i=x_i/\delta$ and
+$Y_{a,i}=y_{a,i}/\delta$ on retained coordinates.
+Since source and reconstruction have the same sign,
+\[
+ |y_{a,i}-x_i|\le\max(|y_{a,i}|,|x_i|)<2^{e+v}.
+\]
+Thus the integer residual has magnitude less than $2^{\ell+v}$.
+The difference of two nonnegative squared residuals has magnitude less
+than $2^{2(\ell+v)}$, rather than twice that bound. Every prefix sum has
+magnitude less than $n2^{2(\ell+v)}\le2^{B-1}$, proving (3).
+The argument remains valid for subnormal values because the actual
+subnormal lattice is at least as coarse as the stated precision bound.
+\end{proof}
+
+One contribution can be formed as
+\[
+       (Y_{a,i}-Y_{b,i})(Y_{a,i}+Y_{b,i}-2X_i).        \tag{4}
+\]
+The product equals the difference of squared residuals exactly.
+Intermediate factors still need their own width check; an implementation
+must not first compute this identity in FP32 and then claim integer exactness.
+Two bounded exact loss counters after the SAME tail elimination are a
+strong legal control. Cancellation is not exclusive to a one-counter design.
+
+\section{Conditional BF16-to-FP4 instantiation with an FP32 decoder}
+For a BF16 source, take $p=8$. Consider two E2M1 payload modes, conventionally
+called4 and6, with a positive finite actual normalization multiplier $b_a$.
+Assume the stored normalized value is the declared monotone, sign-symmetric
+FP32 multiplication $m_a(x)=\operatorname{fl}(x b_a)$ followed by nearest-even
+E2M1 conversion. The codebook magnitudes are
+$\{0,1/2,1,3/2,2,3,4,6\}$. PTX distinguishes nearest rounding from the
+random-bit-dependent stochastic mode~\cite{ptx}; it is not enough to know
+that the payload dtype is E2M1.
+
+The following actual-operation guard is sufficient for common-zero support:
+\[
+                    m_a(2^{e-5})<1/4
+                    \quad\hbox{for both modes}.       \tag{5}
+\]
+Every source of leading exponent at most $e-6$ has magnitude less than
+$2^{e-5}$. Monotonicity, sign symmetry and the strict nearest-zero cell
+therefore imply zero payload in both modes. Decode must map zero code to
+zero. The strict test avoids relying on midpoint ownership. For finite BF16,
+the guard input is representable in FP32, even at the smallest source exponent.
+Underflow flags and the actual multiplication instruction are part of the
+contract; this note does not infer a compiled instruction stream from C++.
+
+For every permitted positive code, check that its actual final decoded
+FP32 value is zero or has leading exponent at least $e-4$ and magnitude
+less than $2^{e+2}$. Require finite values and sign-symmetric decoding.
+This is a finite decoder-palette check, not an assumption that the effective
+scale has only four significant bits. It can instead be checked on each
+observed nonzero decoded value BEFORE alignment and accumulation; any failure
+requires a declared fallback with the needed source state still available.
+Both forms of guard cost work. A palette may be shared only where the actual
+headers, tensor factor and decoder instruction contract are identical.
+
+These guards give $r=5$, $s=4$, $q=24$, $u=2$, so $\ell=27$ and
+\[
+                B=59+\lceil\log_2 n\rceil.            \tag{6}
+\]
+Consequently groups of 16 and 32 need at most 63 and 64 signed bits respectively.
+Groups of 256 have the bound 67, not 64. In this instantiation $|X_i|<2^{28}$
+and $|Y_{a,i}|<2^{29}$. The first factor in (4) has magnitude less than
+$2^{29}$ by the common sign, and the second less than $2^{30}$; their
+product fits signed 64-bit arithmetic. Prefix accumulation still requires (6).
+
+If the source instead has $p=24$ with the same guards, $\ell=28$ and
+$B=61+\lceil\log_2 n\rceil$. Thus a dtype-only ``FP32 input means 64 bits''
+claim is not supported by this bound. Source and decoder precision interact
+with DIFFERENT exponent floors. This does not contradict the narrower earlier
+four-significand-bit-header model, whose residual bounds were stronger.
+
+\section{What the pinned implementation does and does not establish}
+The focused source reading used \texttt{mit-han-lab/fouroversix}, commit
+\texttt{dadfad6901d4\allowbreak{}73a734fe71e0\allowbreak{}b082e70ee993\allowbreak{}e23a}, specifically CUDA
+\texttt{utils.h}, lines 342--422 and 470--520, and
+\texttt{fp4\_quant\_kernel.h}, lines 35--80, 165--228 and 400--445.
+These windows are preserved as blob/SHA256 metadata in the private source
+reading record. No checkout, compilation, execution or generated-code audit
+was performed. The snapshot predates the paper's May 2026 revision.
+
+In the adaptive branch the global tensor maximum $\Gamma$ and block headers
+$h_a$ enter an encode factor $1536/\Gamma$, its reciprocal, the normalization
+multiplier and a decoder expression equivalent at source level to
+$c\,h_a\,\Gamma/1536$, with floating operations. Here $c$ is the decoded
+E2M1 code value. This expression is not automatically one exact scale multiply:
+operation order, division lowering, underflow and overflow remain obligations.
+Its actual stored output can require full FP32 precision even for BF16 input.
+The code has a nearest branch using \texttt{cvt.rn.satfinite.e2m1x2.f32}
+and another branch using stochastic \texttt{cvt.rs.satfinite.e2m1x4.f32}.
+The latter cannot inherit (5): positive values below the nearest-zero midpoint
+can have a nonzero stochastic result. A fixed-randomness support analysis
+would be a different theorem, not supplied here.
+
+The caller can reduce errors over two-dimensional cohorts; their cardinality
+and possibly differing headers must not be silently replaced by a single
+length 16 or 32 block. Palette guards are per actual header context, and all
+contexts must satisfy the same stated exponent floors relative to $A$.
+Equation (6) is a conditional decoder-output result, NOT proof that this
+uncompiled kernel satisfies every guard on all inputs. It also targets (1),
+not the bitwise winner of the kernel's rounded float error accumulations.
+
+\section{Composition needs a shared numerical unit}\label{basis1}
+Suppose a larger decision sums local contrasts from disjoint groups
+$j=1,\ldots,J$, with positive local maxima of exponents $e_j$, local
+cardinalities $n_j$ and the same valid parameters $\ell,v$.
+Let $e_{\min}=\min_j e_j$, $e_{\max}=\max_j e_j$,
+$R=e_{\max}-e_{\min}$ and $n_{\rm all}=\sum_j n_j$.
+Zero groups can be omitted. The local exact coordinates have units
+$\delta_j^2=2^{2(e_j-\ell)}$, which are generally DIFFERENT.
+With $Z_j=D_j/\delta_j^2$, the common-unit sum is
+\[
+ \frac{\sum_j D_j}{2^{2(e_{\min}-\ell)}}
+       =\sum_j 2^{2(e_j-e_{\min})}Z_j.                \tag{7}
+\]
+The preceding absolute bounds imply a sufficient signed width
+\[
+        1+2(\ell+v+R)+\lceil\log_2 n_{\rm all}\rceil.\tag{8}
+\]
+This follows by bounding each aligned local sum by
+$n_j2^{2(\ell+v+R)}$ and summing; it is not an optimal-width theorem or a
+lower bound against floating expansions, symbolic sums or sign filters.
+Even if each group has a signed 64-bit local counter, unrestricted exponent
+spread does not justify adding those integers without their units.
+Using (6) at the larger cardinality is valid only when the guards already
+hold relative to one shared maximum, or a separately proved tighter
+composition bound is available. In a two-dimensional kernel different
+local headers can make that shared-maximum condition fail. An interval
+sign filter could sometimes avoid full alignment when margins are large;
+its bounds, fallback and native costs would have to be established.
+
+\section{Why ranking locality does not certify an absolute budget}
+Let $I$ be the retained coordinates and let
+\[
+ T=\sum_{i\notin I}x_i^2,\quad
+ S_I=\sum_{i\in I}x_i^2,\quad
+ E_{a,I}=\sum_{i\in I}(y_{a,i}-x_i)^2.
+\]
+All skipped coordinates decode to zero, so their common loss is $T$.
+For a relative squared-error budget $0\le\beta<1$, admission requires
+\[
+ \frac{E_{a,I}+T}{S_I+T}\le\beta
+ \quad\Longleftrightarrow\quad
+ E_{a,I}-\beta S_I+(1-\beta)T\le0.                    \tag{9}
+\]
+The source energy is positive since $A>0$. Although $T$ cancels in candidate
+ranking, it does not cancel in (9). With a valid bound $0\le T\le U$, one
+may universally admit if $E_{a,I}-\beta S_I+(1-\beta)U\le0$, and universally
+reject if $E_{a,I}-\beta S_I>0$. The remaining interval needs refinement or a
+declared safe fallback; these two tests are sufficient, not complete over
+all feasible finite-source tails.
+
+an analytical boundary example uses BF16 $x=(1,3/4,t)$ with $t=0$ or $2^{-133}$,
+and the target6 exact-nearest scale $11/64$. The active reconstruction is
+$(33/32,11/16)$, hence $S_I=25/16$ and $E_{6,I}=5/1024$.
+At $\beta=1/320$ the zero-tail source is exactly admitted, while the other
+source violates the same exact threshold, however small its positive tail.
+Both have the same maximum, length and retained top-band values. This is
+an exact-boundary limitation, not a claim that practical quality changes
+materially or that all controllers need a very wide absolute accumulator.
+An allowed decision margin or conservative tail bound can remove this issue.
+The earlier narrower model supplies this example; no claim is made that its
+scale equals every actual tensor-factor recipe.
+
+\section{Research implication and development decision}
+The useful distinction is between information sufficient to RANK candidates,
+information sufficient to ADMIT one under a budget, and information needed to
+reproduce a particular rounded implementation. They are separate contracts.
+This example supports the broader decision-relative observation program;
+the identities and a sufficient integer width alone do not establish a
+level-4 apparatus, priority or practical value.
+
+Do not build a dedicated selector merely to obtain another passing fixture.
+First identify a client requiring exact ranking or a certified budget, and
+account for guards, source/amax reads, candidate generation, both retained
+payloads or source replay, final emission and the strongest same-claim
+two-counter implementation. A signed 64-bit product is not automatically cheaper
+than packed CUDA float instructions. The present device has no assumed FP4
+mode. No additional matrix multiplication is introduced by this derivation,
+but no target timing or energy saving has been measured either.
+The next general question is which claim-preserving reductions survive paid
+acquisition and continuation constraints, not how many formats can be tabulated.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A guarded finite-word result} (p.~\pageref{basis0}) and
+\emph{Composition needs a shared numerical unit} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{cook} J. Cook et al. Four Over Six.
+\url{https://arxiv.org/pdf/2512.02010v5}.
+Focused Section 3/Table 2/implementation; experiments not reproduced.
+\bibitem{ptx} NVIDIA. PTX ISA 9.5, Sections 5.2.3, 6.5.2, 9.7.3.5 and 9.7.10.24.
+\url{https://docs.nvidia.com/cuda/parallel-thread-execution/}.
+Focused format, multiplication and packed-conversion semantics reading,
+15 December 2026; no generated-code conformance claim.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{What scalar quantizer cells determine at a protected output}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{The admissible raw alternatives}\label{basis0}
+Fix a packet-decoded source \(q\), fixed packet scales and extrema,
+and the signs of zeros in a floating codebook. Let \(e=q-x\)
+be the residual of the true source \(x\). The source is in a
+product of admissible scalar quantizer cells, so write
+\(\ell_i\le e_i\le u_i\) for the corresponding residual intervals.
+Some intervals may be singletons. Retaining boundary values
+can additionally ensure the scale and extrema do not change.
+In a real-coordinate search, use the closed hull of the accepted
+integer endpoints and independently reapply the frozen-scale
+rounding rule to exclude any inadmissible tie. This is a declared
+continuous relaxation with bounded scalar cells. It does not impose
+the native BF16 lattice on the alternative.
+
+Let \(H e=y\) collect exact source projections and the linear
+restrictions induced by a protected reference output \(W_hx\).
+When \(q\) is fixed, knowing \(W_hx\) is equivalent to fixing
+\(W_he=W_hq-W_hx\), even if computing the second term is
+expensive. Let \(E=\|e\|^2\) additionally be observed. The
+hidden source uncertainty is
+\[
+  \mathcal F(y,E)=
+  \{e: He=y,\ \|e\|^2=E,\ \ell\le e\le u\}.
+\]
+It is the intersection of an affine space, a sphere and a box.
+If the correction depends only on the already observed quantities,
+it is the same across this fiber. At the final cut the candidate
+and protected reference panel are fixed; the unprotected reference
+\(W_t(q-e)\) may change.
+
+For a fixed matrix \(H\), the fiber before the box restriction
+has center \(p\), the minimum norm solution of \(Hp=y\).
+Every point in this affine space can be written \(p+v\), where
+\(v\in K=\ker H\). With exact energy all such vectors have
+\(\|v\|^2=E-\|p\|^2=\rho^2\). This representation separates
+a useful wide panel from arbitrary claims about how the
+uncertainty set of a low-precision matrix contraction should
+be populated.
+
+\section{Local ambiguity inside the cells}
+First remove any fixed coordinate, including a retained scale
+extremum used by the quantizer. Interpret \(K,H,p\) in the
+remaining coordinates. Suppose a feasible point lies strictly
+inside the remaining box, \(\dim K\ge2\), and \(\rho>0\).
+A neighborhood on the \(\rho\)-sphere in \(K\) then survives.
+The range of its linear result \(W_t(p+v)\) is a singleton if
+and only if \(W_t\) vanishes on \(K\). To see necessity, restrict
+to any scalar component that is nonzero on \(K\). A nonzero
+linear functional cannot be constant on an open patch of a
+sphere of positive dimension. In particular, if
+\(W_t|_K\) has rank at least two, some tangential direction
+already changes the output to first order at every interior
+point. For rank one there can be an isolated first-order
+stationary direction, with variation at second order. These
+are real-coordinate local statements. They imply neither a
+threshold crossing nor an available move on a discrete lattice.
+
+For a constructive test pick a unit tangent \(d\in K\)
+orthogonal to \(v\). The arc
+\[
+ e(\theta)=p+v\cos\theta+\rho d\sin\theta
+\]
+preserves all linear observations and the residual energy.
+With symmetric available slack \(s_i>0\) on a changing coordinate,
+\(\theta\le1\) and
+\[
+ |\theta|\bigl(|v_i|/2+\rho |d_i|\bigr)\le s_i
+ \quad\text{for all changing }i
+\]
+suffice for feasibility. Larger endpoint moves can be verified
+against the full asymmetric box. Freezing more coordinates
+reduces the search space but preserves any valid counterexample.
+In the implementation \(d\) is constructed from a gradient of
+the normalized error using a weighted projection onto the combined
+linear kernel and the sphere tangent. The optimizer is a lower
+bound on the worst attainable error. Independent re-encoding
+and equality checks validate its output.
+
+\section{An independent upper enclosure}
+For the observed starting residual \(e_0\), let
+\(b=e-e_0\in K\). Project any receiving row \(a\) to \(a_K\),
+which gives the same increment on every feasible point. The
+increment \(a_K^{\mathsf T}b\) lies in both the signed box sum
+\[
+ \left[\sum_i \min\{a_{K,i}(\ell_i-e_{0,i}),a_{K,i}(u_i-e_{0,i})\},
+       \sum_i \max\{a_{K,i}(\ell_i-e_{0,i}),a_{K,i}(u_i-e_{0,i})\}\right]
+\]
+and the sphere interval
+\[
+ \left[-\rho\|a_K\|-a_K^{\mathsf T}(e_0-p),
+         \rho\|a_K\|-a_K^{\mathsf T}(e_0-p)\right].
+\]
+The two constraints can be combined further by a scalar directional
+dual with a multiplier on the sphere and affine observations.
+The rowwise bound used in the replay needs only their
+intersection. It captures the actual fixed wide panel in
+each projected row. Taking the maximum squared error in
+each resulting coordinate interval and summing encloses all
+joint preactivation errors. The maxima can come from different
+points, so this enclosure can be loose. It is an offline
+quality control and has no inference-time cost claim.
+
+\section{Lifting the Winograd planes to raw frame ranges}\label{basis1}
+The real-valued preimage test can be sharpened when raw frame
+intervals are available. For the three active temporal planes
+\(p_0=x_0-x_2,\ p_1=x_2-x_1,\ p_2=x_1-x_3\), write
+\[
+  (x_0,x_1,x_2,x_3)=(z+p_0+p_1,z,z+p_1,z-p_2).
+\]
+With offsets \(o=(p_0+p_1,0,p_1,-p_2)\) and fixed raw frame
+ranges \([L_j,U_j]\), a real preimage exists exactly when
+\(\bigcap_j[L_j-o_j,U_j-o_j]\) is nonempty. The condition
+is equivalent to six two-sided linear strips on the plane
+values, because pairwise overlap of intervals on the real
+line implies mutual overlap.
+
+For exact dyadic transforms on a fixed native exponent interval,
+choose the common integer unit in which raw frame \(j\) must be
+a multiple of \(2^{s_j}\). The same preimage additionally
+needs \(z\equiv-o_j\pmod{2^{s_j}}\). The moduli are nested.
+A residue satisfying the largest modulus fixes all the
+smaller residues, giving an exact congruence consistency
+check, followed by one lattice-point check on the interval
+intersection. The result is a per-position preimage criterion.
+It does not enforce the global wide-panel or code constraints
+or model rounding of the Winograd transform itself. Those
+conditions must be imposed separately. The hosted cell search
+uses the continuous relaxation and does not apply the exponent
+interval test.
+
+\section{An exact finite search reduction}
+If a native lane admits two values \(x_i=a_i\) and
+\(x_i=a_i+d_i\) that both round to \(q_i\), parameterize the
+raw value by \(x_i=a_i+d_i b_i\), \(b_i\in\{0,1\}\).
+The total residual energy is affine in the binary choices:
+\[
+ \|q-x\|^2
+ =\sum_i(q_i-a_i)^2
+   +\sum_i\bigl(d_i^2-2d_i(q_i-a_i)\bigr)b_i .
+\]
+Linear source measurements and protected wide outputs are affine
+in the same \(b_i\). Their exact equality, including the energy
+condition, is therefore a finite system of linear equations on
+binary choices after clearing denominators. This is a different
+search from moving over the real sphere. A finite solution needs
+the actual stored probe coefficients, packet-scale witnesses and
+native representability of all chosen values. For a transformed
+input there is the further exact lift into raw frames and any
+rounding imposed by the preparation path. The identity gives a
+test specification for finite ambiguity with exact equality; it
+does not ensure that the finite fiber contains a second element,
+or that its possible outputs cross a tolerance.
+
+\section{Interpretation for operation choice}
+When a corrected candidate passes on one admissible source but
+fails on another with the same observations, the tested data
+cannot justify unconditional acceptance at that tolerance.
+When only the box-aware certificate passes, it supplies a
+sound conservative decision for the declared model.
+A failing witness search and a failing upper bound leave the
+decision unresolved. An exact native claim additionally
+requires representable raw frames, exact native transformations,
+and the correct packet scales and ties. In real arithmetic,
+the three retained temporal Winograd planes have independent
+rows of the temporal input transform and admit a four-frame
+preimage. This fact alone does not establish a native feasible
+preimage. Keep hardware port, preparation and inverse timing
+separate from these numerical constraints.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The admissible raw alternatives} (p.~\pageref{basis0}) and
+\emph{Lifting the Winograd planes to raw frame ranges} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-protected-cell-geometry/README.md}{2026-12-17 protected cell geometry}.
+\end{itemize}
+
+\end{document}
