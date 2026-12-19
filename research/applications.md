@@ -149,6 +149,32 @@ occupy at least 37.3% of the original critical-path time, with the remaining
 time fixed. The critical-path share and physical port schedule are open.
 
 
+## From a local precision budget to a task receiver
+
+The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
+certificate for the archived probability and value operands using a
+16-bit outward interval state. A [comparison of exact optima](https://github.com/Vokerlee/tensor-inference-experiments/blob/129f78d91b6f7aad314627f33877309f687cfff8/reports/statistics/2026-12-20-attention-mass-oracles/README.md)
+separates the constraint imposed by future mass from the order picked
+by a greedy selector. This uses recorded post-softmax values, with
+no native logit arrival evidence. The [packet comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/d52704e5a31e9533165531e2f6ae33d1101b8610/reports/statistics/2026-12-20-attention-window-packets/README.md)
+holds one K256 window per selector. Ranking masks by compatible
+physical packets saves four packets against ranking by logical bits.
+A further mass signal saves another four before observation cost.
+The experiment does not provide a mixed-format matrix command.
+
+The [separate recognition archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/54a0f4b235bd441505b96b76c5d0e904066a38b4/reports/statistics/2026-12-20-attention-task-receiver/README.md) uses frozen DINOv3
+descriptors and a fixed 5-neighbor classifier. A class vote can remain
+the same even when the neighbor set changes. A tied vote can also
+change when the set stays fixed and the order changes. In the
+[common-descriptor model](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b6ebb5070599fb2ac022f24be1fa6dae7bf39ae/reports/statistics/2026-12-20-attention-task-shared-error/README.md), a spherical cap and
+pairwise constraints raise the uniform INT8 class certificates from
+25 to 48 out of 100 queries using the same late error radius. They
+certify at most three queries in each tested INT4 policy. One
+additional oracle projection does not add a certificate. Both
+descriptors are needed to measure the supplied radius. This is a
+task-level receiver test with no causal precision selector, and it
+does not measure recognition changes from the PV packet policies.
+
 ## Panel order
 
 [Finite gate intervals](../notes/others/foundations/finite-gated-receiver-intervals.pdf)
