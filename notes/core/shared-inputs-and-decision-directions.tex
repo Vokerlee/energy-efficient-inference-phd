@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\ri}{\operatorname{relint}}
+\setlength{\emergencystretch}{2em}
+\title{What must survive a shared matrix input?\\
+\large Decision directions and the cost of certifying intervals}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller accumulates vector contributions from a finite alphabet.
+A nonlinear graph consumes their mean and produces a threshold decision.
+At a sufficiently small fixed positive margin we characterize the leading
+bit cost twice. For an unrestricted controller it is set by the directions
+along which the decision can change. If every answer must also be valid
+on the intersection of prescribed linear intervals, the cost is set by
+the smallest collection of measured directions spanning the decision
+directions. The difference can grow with the number of matrix rows even
+for a single output bit. Two rows followed by RMS normalization illustrate
+why the joint input support matters.
+\end{abstract}
+
+\section{The interface}
+
+At each of $N$ steps one vector $a_t$ arrives from a fixed finite
+alphabet $\cA\subset\R^d$. Every sequence is legal. The terminal input
+to the receiver is
+\[
+             x=\frac1N\sum_{t=1}^N a_t,\quad
+             P=\operatorname{conv}\cA,\quad V=\spn(P-P).
+\]
+For a matrix block $B$ and activation alphabet $U$, use
+$\cA=\{Bu:u\in U\}$. This preserves which row contributions can occur
+together. The model requires the same attainable set at each step.
+It includes repeated blocks and excludes arbitrary changes of the
+matrix along the reduction.
+
+A query $q$ from a fixed finite set arrives after accumulation.
+It can be a singleton. For each query, a continuous score $F_q:P\to\R$
+forces acceptance at $F_q(x)\le-\gamma$ and rejection at
+$F_q(x)\ge\gamma$ for $\gamma>0$. Either answer is allowed in between.
+Assume each zero set has empty interior relative to $P$. The receiver
+can include nonlinear operations and joins. All queries are legal for
+every history. The controller reads the stream once, with deterministic
+updates and a public step number. We count peak persistent states
+through the cut just before the query, with unrestricted transition
+logic. Only the binary answer is owed \cite{cuts}.
+
+\paragraph{Two contracts for the same answer.}
+Write $S$ for the least peak width when correctness is required on
+actual histories. For the second contract let $\cL$ be a fixed finite
+set of linear forms on $V$. Evaluate a form on $x$ by first subtracting
+a fixed origin $a_0\in\cA$. A terminal label represents a set $H$ of
+actual means. Its interval enclosure is
+\[
+ \mathcal B_{\cL}(H)=
+ \{x\in P:\ \min_{h\in H}\ell(h)\le\ell(x)\le
+              \max_{h\in H}\ell(h)\quad\text{for all }\ell\in\cL\}.
+\]
+Write $S_{\cL}$ for the optimum when the label's answer for each query
+must be valid throughout this enclosure. A controller can encode the
+history jointly and need not maintain separate intervals at every step.
+Only the final certificate is restricted. For coordinate forms the
+enclosure is an axis-aligned box intersected with $P$. It can include
+points absent from $H$. This stronger contract models a verifier that
+knows $P$ and retains only the specified interval information.
+
+\section{Directions determined by the decision}
+
+Call $v\in V$ invisible if no chord of $P$ parallel to $v$ has
+endpoints with strictly opposite scores for any one query. Include
+zero among the invisible directions. Write $K$ for their set.
+
+\begin{lemma}\label{lem:space}
+$K$ is a linear subspace.
+\end{lemma}
+\begin{proof}
+Scaling is immediate. Suppose $u,v\in K$ but a chord parallel to
+$u+v$ has opposite signs for a query. Contract its endpoints slightly
+toward a common relative interior point, keeping the signs. The new
+segment has a tube of positive relative radius inside $P$. Follow it
+by alternating equal small multiples of $u$ and $v$, chosen to reach
+the other endpoint exactly. With enough subdivisions the polygon
+stays inside the tube. Translate the whole finite polygon slightly to
+avoid zeros at every vertex while keeping the endpoint signs. This is
+possible because the nonzero set is open and dense in the relative
+interior, and only finitely many translations of that condition are
+needed. Some edge now has opposite signs, a contradiction.
+\end{proof}
+
+Define the subspace of linear forms
+\[
+ D=K^\perp=\{\ell\in V^*:\ell(v)=0\text{ for all }v\in K\},\qquad
+ r=\dim D .
+\]
+Here the perpendicular symbol denotes the annihilator in the dual.
+If two means agree on $D$, their difference lies in $K$ so they
+cannot force opposite decisions. Conversely any linear summary
+identifying no strictly opposite pair must have kernel contained
+in $K$. Thus $r$ is its smallest possible rank. This definition
+depends on the signs. Replacing a score by its cube leaves $D$
+unchanged even though all first derivatives at zero then vanish.
+
+For a prescribed interval interface define
+\[
+ r_{\cL}=\min\{|J|:J\subseteq\cL,\ D\subseteq\spn J\}.
+\]
+Use infinity if there is no such subset. Restricting the forms to
+$V$ before computing either rank is essential.
+
+\begin{theorem}\label{th:main}
+For every sufficiently small fixed $\gamma>0$, as $N$ grows,
+\[
+           S=\Theta_\gamma(N^r),\qquad
+           S_{\cL}=\Theta_\gamma(N^{r_{\cL}})
+                         \quad (r_{\cL}<\infty).
+\]
+If $r_{\cL}=\infty$, the interval contract is infeasible at sufficiently
+small fixed margins for all sufficiently large $N$. The constants may
+depend on the alphabet, scores and forms. If a selected basis of the
+required size takes values on a fixed lattice on $\cA-a_0$, the
+corresponding finite bound is uniform for $0<\gamma\le\gamma_0$
+for some $\gamma_0>0$.
+\end{theorem}
+
+\paragraph{Why this changes a design choice.}
+The leading costs in bits are $r\log_2 N$ and $r_{\cL}\log_2 N$,
+up to additive constants at fixed margin. If arbitrary extra forms
+can be measured, the smallest number of additions to the menu that
+restores the unrestricted exponent is
+\begin{equation}
+                 r-\dim\spn(\cL\cap D).
+                 \label{eq:add}
+\end{equation}
+Indeed, any $r$ forms spanning $D$ must themselves belong to $D$.
+Complete a basis of the available forms inside $D$ to obtain equality.
+This counts extra types of measurements. It assigns no latency or
+area to obtaining them.
+
+\section{Upper bound and the role of the margin}
+
+Take $s=r$ basis forms for $D$, or $s=r_{\cL}$ forms from a minimizing
+subset. For each query the compact forced sets have disjoint images
+under these forms. Otherwise a common image would identify an opposite
+pair. In maximum norm their separation is positive whenever both are
+nonempty. Choose $\eta>0$ smaller than all these separations. If no
+query has both forced sets, a constant state suffices.
+
+Round each contribution in these $s$ coordinates to a fixed mesh
+smaller than $\eta/2$ and accumulate the integer indices exactly.
+After division by $N$ the coordinate errors are below $\eta/4$.
+Every mean in a terminal label has its coordinates in the same box of
+diameter below $\eta$. In the interval case its entire enclosure lies
+in this box in the selected coordinates. Thus no query forces both
+answers. The $s$ counters each take $O_\gamma(N)$ values. For lattice
+forms exact accumulation eliminates dependence on the margin.
+
+At an isolated cut, a fresh encoding of the whole prefix only needs
+to round the partial sum divided by $N$ once. A common suffix then
+translates the same box. Consequently a constant number of labels
+depending on $\gamma$ suffices at each cut in isolation. Bounding
+the cost of updates over time requires a separate argument.
+
+\section{How a legal continuation exposes a difference}
+
+A direction outside $K$ has a strict sign change somewhere inside
+$P$. The next lemma makes this witness usable after a short prefix.
+Use a Euclidean norm on $V$ and relative balls in the affine hull of $P$.
+
+\begin{lemma}\label{lem:step}
+For each unit vector $v\notin K$ there are a neighborhood of $v$ on
+the unit sphere, a length $l>0$ and a depth $\sigma>0$ with the
+following property. For every direction $v'$ in that neighborhood
+and every $0<h\le l$, there are two interior points differing by
+$hv'$ with strictly opposite scores for the same query. Their midpoint
+has a relative ball of radius $\sigma$ in $P$.
+\end{lemma}
+\begin{proof}
+Start at an interior point $p$ with a segment to $p+Lv$ whose endpoints
+have strictly opposite signs. Such a segment follows by contracting
+a witnessing chord as in Lemma~\ref{lem:space}. Perturbing its direction
+slightly preserves a tube inside $P$ and open neighborhoods of opposite
+signs at the ends. For sufficiently small $h$ the equally spaced points
+$p+jhv'$ through $j=\lfloor L/h\rfloor$ end inside the second
+neighborhood. A small common translation avoids zeros at the finitely
+many sample points and keeps both endpoint signs. An adjacent pair
+has opposite signs. The tube can be chosen with positive clearance
+independent of the step and nearby direction by keeping all perturbations
+within a smaller tube.
+\end{proof}
+
+\paragraph{Two ways to use the lemma.}
+Set $s=r$ or $s=r_{\cL}$ according to the contract, assuming $s>0$.
+We construct an $s$-dimensional subspace $W$ generated by differences
+of sums of equal-length words over $\cA$. We will use the following
+property for every sufficiently short nonzero displacement $d\in W$.
+There is a midpoint $p$ at a uniform positive depth in $P$ and a
+vector $e$ such that $p\pm e/2$ have opposite signs for one query.
+For ordinary decisions $e=d$. For interval certificates it suffices
+that
+\begin{equation}
+                  |\ell(e)|\le|\ell(d)|\qquad(\ell\in\cL).
+                  \label{eq:box}
+\end{equation}
+In that case the interval enclosure of $p\pm d/2$ contains both
+witnesses. They need not be reachable by the two original histories.
+
+For ordinary decisions choose $r$ differences of alphabet elements
+independent modulo $K$. Their span $W$ is complementary to $K$.
+A finite cover of its unit sphere by the neighborhoods of
+Lemma~\ref{lem:step} gives the claimed property with uniform length
+and depth.
+
+For the interval contract choose $W$ so that every $s$ independent
+forms from $\cL$ remain independent on $W$. To see existence, let
+$s$ candidate generators be real linear combinations of the spanning
+set $\cA-a_0$. For each independent tuple the determinant of their
+evaluations is a nonzero polynomial in the coefficients, since some
+choice of generators makes it nonzero. The finite product is nonzero
+on an open set. Pick rational coefficients there and clear denominators.
+Each integer combination of alphabet differences is the difference
+of two equal-length sums, by swapping symbols between the two words
+for negative coefficients. Padding both words equally preserves it.
+
+For a unit $u\in W$, the forms vanishing on $u$ have rank below $s$.
+Their span therefore cannot contain $D$, by minimality of $s$.
+There is a unit vector $v\notin K$ killed by all these forms.
+For a sufficiently small constant $\lambda>0$,
+$|\ell(\lambda v)|\le|\ell(u')|$ for every $\ell\in\cL$ and every
+unit $u'$ in a neighborhood of $u$. This follows by continuity for
+the finitely many forms nonzero at $u$ and by the choice of $v$ for
+the others. Apply Lemma~\ref{lem:step} to $v$ with length
+$\lambda\|d\|$ and take $e=\lambda\|d\|v$ for $d/\|d\|$ in this
+neighborhood. A finite subcover again supplies uniform constants.
+
+\paragraph{From ideal witnesses to actual suffixes.}
+There are constants $d_0,\alpha>0$ such that the following holds for
+any fixed $0<\delta<d_0$. At cuts $t\le\alpha N$, two histories whose
+partial sums divided by $N$ differ by $d\in W$ with
+$\delta\le\|d\|\le d_0$ must occupy different states for all sufficiently
+small margins and large $N$. The margin bound here may depend on $\delta$.
+
+Indeed, the compact annulus admits uniform strict score gaps and a
+uniform radius of permissible midpoint error. For ordinary decisions
+each strict witness persists for nearby $d$ and midpoint by continuity.
+In the interval case use the local construction of \eqref{eq:box},
+where $e$ varies continuously with the length of $d$ on the chosen
+neighborhood. Take a finite subcover and shrink the neighborhoods
+if necessary. Choose $d_0$ smaller than the guaranteed depth, so the
+original endpoints also lie in $P$.
+
+Let $m$ be the midpoint of the two empirical prefix means in $P$, each
+computed over the first $t$ steps.
+For $t>0$, a suffix with mean
+\[
+              p'=\frac{p-(t/N)m}{1-t/N}
+\]
+would place the final midpoint exactly at $p$. This $p'$ belongs to
+$P$ if $\alpha$ is small enough, since its distance to $p$ is at
+most $\alpha\operatorname{diam}(P)/(1-\alpha)$. Only the uniform depth
+matters for choosing $\alpha$, independently of $\delta$. Round the
+convex coefficients of $p'$ on the finite alphabet to integer counts
+totaling $N-t$. The final midpoint error is $O(1/N)$, within the
+permissible radius for large $N$. Use the same suffix for both histories.
+Their displacement is unchanged. If they shared a state, so would
+their final means. The direct witnesses or their enclosed counterparts
+would force opposite answers. This proves the separation claim.
+
+\section{Why repeated updates need all the counters}
+
+Choose pairs of equal-length words with independent sum differences
+$w_1,\ldots,w_s$ spanning $W$. A round uses one word from each pair
+in a fixed order and has constant length $L$. Its contribution is a
+fixed base plus $\sum_i b_iw_i$ with each $b_i\in\{0,1\}$ chosen
+independently. Put $R=\lfloor cN\rfloor$ with $c>0$ small enough
+that $3RL\le\alpha N$ and $3c\sum_i\|w_i\|\le d_0$. After $R$
+rounds every count vector in $\{0,\ldots,R\}^s$ is reachable.
+Continue with $R$ pairs of rounds, each pair allowing all translations
+in $\{0,1,2\}^s$.
+
+At any of these boundaries, a difference of count vectors of maximum
+norm greater than $B=R/(4s)$ gives a displacement in the preceding
+annulus. Indeed independence supplies $\kappa>0$ with
+$\|\sum_i z_iw_i\|\ge\kappa\|z\|_\infty$. One may use
+$\delta=\kappa c/(8s)$ for large $N$. The choice of $c$ preceded
+the choice of $\delta$. Thus for a sufficiently small fixed margin,
+each state's count vectors have width at most $B$ in every coordinate.
+
+For clarity, the moving-minimum argument of \cite{routing,wang} now
+converts this width restriction into a peak bound. At boundary $j$
+take the bounding box of count vectors for each occupied state, with
+lower corner $a$ and total side length $w$. For each integer anchor
+$x\in[0,R]^s$ follow the maximum over these boxes of
+\[
+                  w-\tfrac12\|a-x-j\mathbf1\|_1 .
+\]
+It starts nonnegative and stays at most $sB$. Translate the histories
+of a maximizing state by $\mathbf1+\operatorname{sign}(x+j\mathbf1-a)$.
+They have a common successor, and each nonzero integer discrepancy
+decreases in magnitude by one relative to the next target. Enlarging
+the translated box in that successor adds at least as much total
+width as the downward movement of its minima. Thus the potential
+never decreases and gains at least $1/2$ whenever no lower corner hits
+the target. Each anchor is missed at most $2sB=R/2$ times. At one
+boundary distinct hits require distinct states. Averaging over the
+first $R$ boundaries gives at least $(R+1)^s/2$ states at some cut.
+
+If $r_{\cL}=\infty$, some direction invisible to all available forms
+lies outside $K$. Choose a strict sign-changing chord in this direction
+in the interior. Approximate its midpoint by a length-$N$ empirical
+mean. The single history's enclosure already contains the two translated
+endpoints, since the forms are constant along the chord. They still
+force opposite answers at small margins. This proves infeasibility.
+The case $s=0$ requires only one state, completing the theorem.
+
+\section{What two rows reveal}
+
+\paragraph{A common input and two different supports.}
+At each step let the input be $(u,v)\in\{0,1\}^2$. Compare the identity
+matrix with a matrix whose two rows both read $u$. Each output
+coordinate separately has the same attainable increments and partial
+sums in the two cases. Their convex supports are a square and its
+diagonal, respectively. Write $(x,y)$ for the mean output. The table
+gives the coefficient of $\log_2 N$ in the optimal bit count at a
+sufficiently small fixed positive margin. The interval menu consists
+of the two row coordinates restricted to the true support.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{Square} & \multicolumn{2}{c}{Diagonal}\\
+Score & Actual & Intervals & Actual & Intervals\\
+\hline
+$x-y-1/4$ & 1 & 2 & 0 & 0\\
+$x-2y+1/2$ & 1 & 2 & 1 & 1\\
+$\displaystyle x/\sqrt{x^2+y^2+1/4}-1/2$ & 2 & 2 & 1 & 1\\[2pt]
+\hline
+\end{tabular}
+\end{center}
+
+For the first two rows, the boundary line crosses the square's
+interior. Exactly its tangent directions are invisible. Neither
+coordinate alone spans the required contrast. On the diagonal the
+first score is constantly negative and the second changes sign at
+$x=1/2$. For the last row, the score is a rescaled first coordinate
+of RMS normalization \cite{norm}. Its sign on the square is that of
+$3x^2-y^2-1/4$. The interior boundary has nonparallel normals
+$(6x,-2y)$ at different points. Every nonzero direction is transverse
+somewhere and therefore has a strict sign-changing chord. On the
+diagonal the sign is that of $2x^2-1/4$. This changes once in the
+interior. The difference from \cite{norm} is that both contributions
+now accumulate during the stream. No side norm is supplied.
+
+\paragraph{A certificate can require information the answer discards.}
+For $x-y-1/4$, histories ending at $(0,0)$ and $(1,1)$ agree exactly
+in contrast. Their coordinate enclosure on the square contains $(1,0)$,
+which forces the other answer for small margins. Adding the single
+form $x-y$ recovers the optimal exponent. More generally on the full
+binary cube a linear threshold with all $d$ coefficients nonzero
+and an interior crossing has $r=1$ and $r_{\cL}=d$ for coordinate
+intervals. Thus a single additional contrast can remove
+$(d-1)\log_2 N+O(1)$ bits of certificate cost for fixed $d$.
+The same reasoning applies to a strictly increasing scalar transform
+of the contrast with a correspondingly transformed threshold, including
+a two-logit softmax probability.
+
+\paragraph{Scope.}
+The decision is evaluated on the mean with a fixed positive margin.
+The proof gives no useful universal numerical value for the margin
+at which the leading order starts. In particular a very small
+nonlinearity may have no effect at a chosen practical tolerance.
+Alphabet, dimension, menu and queries stay fixed as the horizon grows.
+Correlations across steps, input-dependent stopping, changes of matrix
+block and a requirement to reproduce the tensor can alter the answer.
+A plateau at the threshold can invalidate the dense-sign argument.
+The result concerns retained information. It gives no device timing,
+cost of forming a contrast or claim of publication priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cuts}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/432288379bd701bffbb0ecb3615e05e6a47a6c9f/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Common futures and the fixed-graph small-margin setting.
+\bibitem{routing}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/432288379bd701bffbb0ecb3615e05e6a47a6c9f/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Moving minima for multidimensional counts.
+\bibitem{wang} Y. Wang.
+\href{https://doi.org/10.1137/1.9781611978322.66}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals in one-pass counting.
+\bibitem{norm}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/432288379bd701bffbb0ecb3615e05e6a47a6c9f/notes/supporting/context-timing-and-normalized-reductions.tex}{When does learning the normalization context earlier save memory?}
+Single-coordinate normalization with the side norm supplied.
+\end{thebibliography}
+\endgroup
+\end{document}

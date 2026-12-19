@@ -300,3 +300,31 @@ The range of legal inputs can matter much more. At fixed score tolerance
 strictly between zero and one and $0<z\le Z$, both state counts are
 $\Theta(1+\min(N,Z))$, with constants depending on the tolerance.
 This is a storage bound for a single coordinate in real arithmetic.
+
+## Decision directions
+
+[What must survive a shared matrix input?](../notes/core/shared-inputs-and-decision-directions.pdf) · [Proof](../notes/core/shared-inputs-and-decision-directions.tex)
+
+At each of $N$ steps a vector comes from the same finite alphabet.
+Every sequence is legal. A finite set of late queries tests continuous
+scores on the mean. Assume each zero set has empty relative interior.
+A direction is invisible if no chord parallel to it in the convex input
+support has strictly opposite scores under a common query. Such directions
+form a subspace $K$. Write $D$ for the linear forms vanishing on $K$.
+
+For a sufficiently small fixed positive decision margin the optimum
+takes $r\log_2 N+O(1)$ bits, where $r=\dim D$. If a label must certify
+all combinations admitted by a finite menu of linear intervals within
+the convex support, replace $r$ by the smallest number of menu forms
+whose span contains $D$. This counts directions after restriction to
+the joint support. The lower bound allows joint encoding at every update.
+The leading coefficient can be restored by adding a basis for the
+directions missing from the span of menu forms already in $D$.
+
+On the binary square, a threshold on the row difference has coefficient
+one for the decision and two for coordinate interval certification.
+For a [normalized coordinate](#normalization-context) with both rows
+accumulated, the tested curved boundary gives coefficient two on the
+square and one when both rows read the same input. Each row has the
+same marginal range in both examples. The plateaus, horizons and
+changing margins outside the theorem require separate analysis.
