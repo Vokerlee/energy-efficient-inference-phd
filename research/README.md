@@ -24,7 +24,9 @@ flowchart TD
     H -.-> C
     T -->|vary the direction of later updates| D["Decision or exact route?"]
     T -.-> C
+    D -->|supply the key early and vary the late context| Y["Can several responses share a counter?"]
     D -.-> C
+    Y -.-> C
     C --> A["Check output, lifetime, capacity and time"]
 ```
 
@@ -41,6 +43,7 @@ account for. No timing result follows from a state bound alone.
 | Which hint to send before the choice | [Receiver and timing](results.md#public-hints) → [four-panel comparison](applications.md#panel-hints) |
 | When the activation determines its own route | [Difference graph](results.md#activation-dependent-routing) → [cost of producing the hint](applications.md#activation-routing) |
 | When data and comparison inputs should share a summary | [Directed margins](results.md#directed-margins) → [conditions for using the result](limitations.md) |
+| When pairs agree but the group fails | [Joint compatibility](results.md#joint-compatibility) → [cycle witness](../notes/core/joint-compatibility-of-receiver-responses.pdf) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 

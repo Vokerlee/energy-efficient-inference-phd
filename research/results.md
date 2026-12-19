@@ -215,3 +215,30 @@ $L$ or both to stay equal gives quadratic growth. Requiring the exact
 route or maintaining independent encoders restores cubic growth.
 This concerns a worst-case decision over specified inputs. It does
 not estimate savings on a trained graph.
+
+## Joint compatibility
+
+[Can a single streaming state serve several downstream responses?](../notes/core/joint-compatibility-of-receiver-responses.pdf) · [Proof](../notes/core/joint-compatibility-of-receiver-responses.tex)
+
+Change the schedule of the [two-branch problem](#directed-margins).
+The key $i$ arrives first. A level $h$ accumulates over $R$ steps, then
+a context $w$ determines the response $F_i(w)$. The decision tests
+$h+F_i(w)$ plus a late residual. The response can include nonlinear
+operations, provided the accumulated level enters additively.
+
+For each ordered pair compute $D_{ij}=\max_w(F_i(w)-F_j(w))$.
+Shifts $a_i$ under a common label must satisfy
+$a_j\ge a_i+D_{ij}-b$ at tolerance $b$. The classical cycle condition
+says they exist exactly when every directed cycle has average excess
+at most $b$. The shifts then give an encoding that retains the group
+and the level minus its shift. Counting how many keys one state can
+serve over time gives the complementary memory bound.
+
+With $n$ keys, the largest tolerance needed across pairs can understate
+the joint tolerance by a factor of $2(1-1/n)$ before integer rounding.
+The proof gives a sharp matrix example. Two families have the same
+optimal tolerance $n$ for every pair. At that tolerance one permits
+all keys to share a counter and the other permits at most two per
+state. For $R\ge8n$ their peak state counts are $\Theta(R)$ and
+$\Theta(Rn)$ respectively. The counterexample concerns offsets chosen
+separately for each pair. With fixed offsets, testing every pair suffices.
