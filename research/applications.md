@@ -1,7 +1,7 @@
 # From a claim to the experiments
 
 [Research map](README.md) · [Find notes by report](evidence.md) · [Quantitative comparisons](../code/README.md) ·
-[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/catalogue/README.md)
+[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/catalogue/README.md)
 
 Each section links a principle to a comparison. The examples test its
 practical relevance. The [mathematical results](results.md) stand on

@@ -12,6 +12,7 @@ EXPERIMENTS = "https://github.com/Vokerlee/tensor-inference-experiments/"
 REFERENCE = re.compile(
     re.escape(EXPERIMENTS) + r"(blob|tree)/([^/]+)/([^}\s)#]+)"
 )
+CATALOGUE = "59a405c542a0fe1e84baae9c5f744ad33a86d74b"
 ARCHIVE = "abd13bb60fe1faee67c86fadc3cce93d54a09823"
 LEGACY = {
     "convolution-lowering-feed-retirement-and-receiver-20261216",
@@ -47,6 +48,12 @@ def target_label(path):
     return path.split("/")[-1]
 
 
+def day_page(path):
+    match = re.match(r"reports/(?:statistics/)?(\d{4}-\d{2}-\d{2})", path)
+    if match:
+        return "blob", CATALOGUE, f"reports/catalogue/{match.group(1)}.md"
+
+
 def verify(repo, targets):
     objects = [f"{revision}:{path}" for _, revision, path in sorted(targets)]
     result = subprocess.run(
@@ -76,7 +83,8 @@ def render(repo):
                 comparisons[path.removesuffix("/README.md")].add(section)
 
     if repo:
-        verify(repo, set(citations) | set(references(guide)))
+        days = {day_page(path) for _, _, path in citations}
+        verify(repo, set(citations) | set(references(guide)) | (days - {None}))
 
     lines = [
         "# From experiment records to notes", "",
@@ -87,6 +95,9 @@ def render(repo):
         "inputs, a comparison or a counterexample. Read the source for its role. "
         "The last column links the application guide by matching path, possibly "
         "at another revision. Its comparisons can include reports outside the notes.", "",
+        "Open **Day links** and find the identifier in the first column to see "
+        "which reports link to that record and which records it links to. "
+        f"This navigation uses the catalogue at `{CATALOGUE[:8]}`. "
         "The record links use the cited revision. For older branch links the index "
         f"uses the inspected archive at `{ARCHIVE[:8]}`. This preserves a lookup "
         "snapshot without assigning a historical revision to the original author. "
@@ -104,6 +115,10 @@ def render(repo):
                           "| Record | Notes that cite it | Related comparison |", "|---|---|---|"])
             previous = group
         url = EXPERIMENTS + "/".join(record)
+        record_link = f"[{target_label(path)}]({url})"
+        day = day_page(path)
+        if day:
+            record_link += f" · [Day links]({EXPERIMENTS}{'/'.join(day)})"
         notes = [
             f"[{titles[s]}](../{s.with_suffix('.pdf')}) · [TeX](../{s})"
             for s in sorted(citations[record])
@@ -112,7 +127,7 @@ def render(repo):
             f"[{name}](applications.md#{name.lower().replace(' ', '-')})"
             for name in sorted(comparisons[path.removesuffix("/README.md")])
         ]
-        lines.append(f"| [{target_label(path)}]({url}) | {'<br>'.join(notes)} | {'<br>'.join(related)} |")
+        lines.append(f"| {record_link} | {'<br>'.join(notes)} | {'<br>'.join(related)} |")
     return "\n".join(lines) + "\n"
 
 
