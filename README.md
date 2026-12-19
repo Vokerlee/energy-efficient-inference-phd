@@ -32,7 +32,8 @@ change saves cycles, frees memory or reduces energy use.
 - **Which combinations matter?** For [two accumulating rows](research/results.md#decision-directions),
   a threshold on their difference can require one counter. Certifying
   the same answer using independent coordinate intervals can require two.
-  A contrast interval recovers the first bound.
+  A contrast interval recovers the first bound. With [cyclic input groups](research/results.md#cyclic-reductions),
+  the number of visits can change the leading cost at fixed input volume.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.
