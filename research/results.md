@@ -83,4 +83,42 @@ the Euclidean unit ball, two constructed matrix families match in the
 singular values of every prefix–suffix cross block. Yet the largest safe
 grid steps scale as $g/\sqrt{T}$ and $g/T$ for small margins. Alignment
 across updates changes how errors combine. This comparison constrains
-that update only. It leaves the optimal finite arithmetic encoder open.
+that update only. The next comparison changes the accounting to include
+all persistent state and allows a different update.
+
+## Optimal memory
+
+[Interaction duration and panel choice](../notes/core/optimal-memory-and-interaction-duration.pdf) · [Proof](../notes/core/optimal-memory-and-interaction-duration.tex)
+
+Reuse the two matrix families above. A controller sees $T$ real scalars
+once, with squared input norm at most one. Test the output norm at radius
+$1/2$ with margin $g$. Permit arbitrary deterministic updates and charge
+every bit retained between scalars. For sufficiently large $T$ and small
+positive $g$, the optimal peak counts are as follows.
+
+| Required decision | Peak states, up to constant factors |
+|---|---|
+| Only neighboring coordinates interact | $T/g^2$ |
+| Earlier coordinates keep interacting with the suffix | $T^2/g^2$ |
+| A bit selects one of these two panels before input | $T^2/g^2$ |
+| That bit first arrives after the shared input | $T^3/g^4$ |
+
+In the adjacent case, a large recent input consumes more of the bounded
+input energy. The encoder can then spend more absolute rounding error on
+the energy register. The resulting scale-dependent fields include their
+metadata. For the lower bounds, histories sharing a state must continue
+to permit a common answer. Following their uncertainty over many cuts
+shows that a late selector can force essentially the sum of the two bit
+budgets even though only one answer is needed.
+
+If the selector arrives after a known $k$ inputs, $k^3\le T^2 g^2$
+suffices to retain the early peak order. The prefix uses coarser grids
+because it has fewer updates. Waiting any fixed positive fraction of the
+stream still incurs the late order for sufficiently small margins. The
+crossover between these regimes remains open.
+
+The result also transfers to an orthogonal residual followed by RMS
+normalization with the transformed thresholds in the proof. A rotation
+that makes the tests identical removes the late-choice penalty. The bounds
+concern persistent bits. They leave the cost of field packing, coefficient
+access and achievable throughput open.

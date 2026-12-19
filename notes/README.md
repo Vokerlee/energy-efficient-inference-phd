@@ -14,7 +14,7 @@ Consider an activation that is about to leave a buffer. The accelerator
 could keep a short summary, use a lower precision for a matrix product,
 or preserve more data until it knows how the result will be used. A later
 sum can cancel an error, and a normalization can change its effect.
-The five notes below follow that decision from the graph to the bits
+The six notes below follow that decision from the graph to the bits
 in a streaming accumulator.
 
 | Read in order | What the argument establishes |
@@ -24,10 +24,12 @@ in a streaming accumulator.
 | 3. [Memory for a matrix decision](core/matrix-threshold-memory-profile.pdf) · [TeX](core/matrix-threshold-memory-profile.tex) | The remaining matrix columns determine which directions can still interact with the prefix. Reachable threshold crossings determine the leading bit cost as the decision band narrows. |
 | 4. [Order and the receiving operation](core/matrix-order-and-vector-receiver.pdf) · [TeX](core/matrix-order-and-vector-receiver.tex) | The same matrix product can require different amounts of state under two input orders. The difference depends on the norm tested downstream. |
 | 5. [Precision of retained directions](core/retained-directions-and-roundoff.pdf) · [TeX](core/retained-directions-and-roundoff.tex) | For a specified update, alignment across steps changes the rounding precision needed even when every cross block has the same singular values in both examples. |
+| 6. [Optimal memory and delayed choice](core/optimal-memory-and-interaction-duration.pdf) · [TeX](core/optimal-memory-and-interaction-duration.tex) | For the pair in step 5, interaction duration changes the optimal joint state count even with arbitrary deterministic updates. A late choice of panel can require both memory budgets on the same input. |
 
 The first two notes define what the decision requires and what the encoder
-can compute. The last three isolate memory, order and precision under
-different assumptions. A bit bound alone does not establish a cycle saving.
+can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
+the entire persistent state for two specific families. A bit bound alone
+does not establish a cycle saving.
 
 ## Supporting
 

@@ -51,6 +51,14 @@ control for order selection. The repeated basis matrix in the
 
 ## Shared activations
 
+The [late panel theorem](results.md#optimal-memory) isolates an external
+choice between two norm tests on a shared input. It predicts a penalty
+when the relevant summaries can vary independently along the stream.
+For a real trace, first check whether the request is still unknown when
+storage is released and whether both alternatives remain possible.
+The following gradient comparison changes the request and input domain.
+It illustrates the timing question without validating the asymptotic law.
+
 [Two uses of an activation](../notes/supporting/shared-activation-forward-backward.pdf)
 connects a forward matrix product to a later gradient request.
 The [constructed loss](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-late-gradient/README.md)

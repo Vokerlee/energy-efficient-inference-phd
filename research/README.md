@@ -15,9 +15,10 @@ flowchart TD
     G -->|specialize to a norm test| M["Memory at a matrix cut"]
     M -->|vary order and receiver| O["Peak states for a matrix family"]
     M -->|fix an update rule| R["Rounding of retained coordinates"]
+    R -->|optimize over all encoders for this pair| J["Joint state and late panel choice"]
     W -.-> C["Compare feasible schedules"]
     O -.-> C
-    R -.-> C
+    J -.-> C
     C --> A["Check output, lifetime, capacity and time"]
 ```
 
@@ -30,6 +31,7 @@ account for. No timing result follows from a state bound alone.
 | Why equal low-bit codes can lead to different decisions | [Common futures](foundations.md#common-futures) → [lost distinctions](limitations.md) → [overlapping convolution windows](applications.md#convolution) |
 | Why a one-bit answer may be expensive | [Observation work](results.md#observation) → [early eligibility](applications.md#matrix-decisions) |
 | Why the same matrix product can need different storage | [Threshold geometry](results.md#matrix-memory) → [order and receiver](results.md#order) → [panel order](applications.md#panel-order) |
+| How much a late choice can cost | [Fixed update](results.md#roundoff) → [optimal joint encoding](results.md#optimal-memory) → [shared activation comparison](applications.md#shared-activations) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
