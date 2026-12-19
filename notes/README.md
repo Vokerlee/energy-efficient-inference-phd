@@ -18,6 +18,8 @@ The resource being bounded changes from one question to the next.
    Which parts of a partial product can change a future norm decision? Reachable threshold crossings give a lower bound. Projection and a scalar norm give a matching update for fixed horizons.
 3. **[Reduction order and the receiving operation](core/matrix-order-and-vector-receiver.pdf)** · [LaTeX](core/matrix-order-and-vector-receiver.tex)
    Can identical products require different memory when the order or output test changes? A pair of permutations gives matching bounds for two norms and a conditional transfer to RMS normalization.
+4. **[Precision of the retained directions](core/retained-directions-and-roundoff.pdf)** · [LaTeX](core/retained-directions-and-roundoff.tex)
+   Do identical cross-block singular values imply identical rounding requirements? An exact perturbation identity and two constructed matrix families separate aligned and orthogonal rounding errors.
 
 ## Others
 
