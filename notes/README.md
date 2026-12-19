@@ -9,25 +9,33 @@ in its experiment report or model record.
 
 ## Core
 
-Read these notes in order. Each states its own model and proves its bounds.
-The resource being bounded changes from one question to the next.
+**What must an accelerator remember to decide whether a cheaper computation
+will keep the final output within tolerance?**
 
-1. **[Work before storage](core/observation-work-and-bits.pdf)** · [LaTeX](core/observation-work-and-bits.tex)
-   How many independent nonlinear inputs must a controller inspect before it can store a shorter message? An annihilating direction bounds the number of scalar fields. A maximum reduction attains the bound.
-2. **[Decision memory at a matrix cut](core/matrix-threshold-memory-profile.pdf)** · [LaTeX](core/matrix-threshold-memory-profile.tex)
-   Which parts of a partial product can change a future norm decision? Reachable threshold crossings give a lower bound. Projection and a scalar norm give a matching update for fixed horizons.
-3. **[Reduction order and the receiving operation](core/matrix-order-and-vector-receiver.pdf)** · [LaTeX](core/matrix-order-and-vector-receiver.tex)
-   Can identical products require different memory when the order or output test changes? A pair of permutations gives matching bounds for two norms and a conditional transfer to RMS normalization.
-4. **[Precision of the retained directions](core/retained-directions-and-roundoff.pdf)** · [LaTeX](core/retained-directions-and-roundoff.tex)
-   Do identical cross-block singular values imply identical rounding requirements? An exact perturbation identity and two constructed matrix families separate aligned and orthogonal rounding errors.
+Consider an activation that is about to leave a buffer. The accelerator
+could keep a short summary, use a lower precision for a matrix product,
+or preserve more data until it knows how the result will be used. A later
+sum can cancel an error, and a normalization can change its effect.
+The five notes below follow that decision from the graph to the bits
+in a streaming accumulator.
+
+| Read in order | What the argument establishes |
+|---|---|
+| 1. [Decisions across a graph](core/decision-memory-across-cuts.pdf) · [TeX](core/decision-memory-across-cuts.tex) | Two histories can share a state only if each common future permits a common answer. A summary must also support the next update. Minimizing each stage separately can fail. |
+| 2. [Work before storage](core/observation-work-and-bits.pdf) · [TeX](core/observation-work-and-bits.tex) | A short answer can require substantial computation before the input disappears. A maximum reduction gives a tight storage bound under a restricted set of operations. |
+| 3. [Memory for a matrix decision](core/matrix-threshold-memory-profile.pdf) · [TeX](core/matrix-threshold-memory-profile.tex) | The remaining matrix columns determine which directions can still interact with the prefix. Reachable threshold crossings determine the leading bit cost as the decision band narrows. |
+| 4. [Order and the receiving operation](core/matrix-order-and-vector-receiver.pdf) · [TeX](core/matrix-order-and-vector-receiver.tex) | The same matrix product can require different amounts of state under two input orders. The difference depends on the norm tested downstream. |
+| 5. [Precision of retained directions](core/retained-directions-and-roundoff.pdf) · [TeX](core/retained-directions-and-roundoff.tex) | For a specified update, alignment across steps changes the rounding precision needed even when every cross block has the same singular values in both examples. |
+
+The first two notes define what the decision requires and what the encoder
+can compute. The last three isolate memory, order and precision under
+different assumptions. A bit bound alone does not establish a cycle saving.
 
 ## Others
 
-Supporting notes are grouped by the question they address. The four Core notes above form the main argument.
-
 | Topic | Question | Notes |
 |---|---|---:|
-| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 29 |
+| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 28 |
 | [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 33 |
 | [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 44 |
 | [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
@@ -49,6 +57,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | Principles for comparing inference optimizations | Matched quality/resource contracts; representation versus physical traffic; whole-workload relevance; combined-cost interactions and capacity-driven receiver reuse; strong controls and negative results. | [PDF](fair-optimization-comparisons.pdf) · [LaTeX](fair-optimization-comparisons.tex) |
 | Activation-error direction and matrix-output error | Why equal activation-error norms can produce different matrix-output errors; the Gram-matrix identity, reinforcement and cancellation, spectral bounds, and cross terms between finite reduction blocks. | [PDF](activation-error-direction.pdf) · [LaTeX](activation-error-direction.tex) |
 | Systematic and random components of propagated error | How mean error and centered fluctuations propagate through fixed linear maps; cross-covariance terms, directional versus RMS gains, normalization, and the assumptions behind linear versus square-root growth. Includes a first-order network interpretation and literature references. | [PDF](systematic-and-random-error-propagation.pdf) · [LaTeX](systematic-and-random-error-propagation.tex) |
+
 
 Notes distinguish established theory, conditional reasoning, measured properties
 of specific configurations and proposed methodology. An identity, reflection or
