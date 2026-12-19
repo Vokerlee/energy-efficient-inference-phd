@@ -14,6 +14,8 @@ decision. The main applications are matrix multiplication and convolution
 in compute-intensive networks. At a fixed output tolerance, we ask whether the
 change saves cycles, frees memory or reduces energy use.
 
+**[Follow the research argument](research/README.md)** · [Results and assumptions](research/results.md) · [Limits](research/limitations.md) · [Connected experiments](research/applications.md)
+
 ## Current findings
 
 - **Theory.** The [five core notes](notes/README.md#core) follow one decision
@@ -38,7 +40,7 @@ change saves cycles, frees memory or reduces energy use.
 | What changes if an assumption fails? | [Supporting derivations](notes/supporting/README.md) |
 | Is there a counterexample or a specialized case? | [Reference catalogue](notes/others/README.md) |
 | Which measurements or models support an application? | [Experiments and their limits](code/README.md) |
-| What does earlier work establish? | [Literature by topic](literature/topics) · [Paper index](literature/README.md#paper-index) |
+| What does earlier work establish? | [Foundations and topic reviews](literature/README.md) · [Paper index](literature/README.md#paper-index) |
 | Where is the analysis of numerical error in simulation? | [Matrix multiplication manuscript](publications/gemm-simulator-accuracy/README.md) · [All publications](publications/README.md) |
 
 ## Reproducing a repository snapshot
