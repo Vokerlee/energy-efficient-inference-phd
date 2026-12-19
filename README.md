@@ -15,8 +15,10 @@ and build instructions.
 
 ## Notes
 
-The [notes index](notes/README.md) describes each standalone mathematical note
-and links its LaTeX source and compiled PDF.
+Start with the [five core notes](notes/README.md#core) on decisions, memory
+and precision in tensor graphs. For a particular question, use the
+[supporting derivations](notes/supporting/README.md) or the
+[specialized reference catalogue](notes/others/README.md).
 
 ## Experiments
 

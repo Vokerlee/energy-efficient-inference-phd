@@ -1,6 +1,6 @@
 # Rounding and error propagation
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **Which error components can reinforce or cancel?**
 

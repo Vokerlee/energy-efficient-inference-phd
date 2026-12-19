@@ -1,6 +1,6 @@
 # Supporting notes
 
-[Reading guide](../README.md#core) · [Specialized references](../README.md#others)
+[Reading guide](../README.md#core) · [Specialized references](../others/README.md)
 
 Choose one question. Each row gives the condition under which that derivation is useful.
 

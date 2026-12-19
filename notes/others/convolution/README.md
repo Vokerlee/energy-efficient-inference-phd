@@ -1,6 +1,6 @@
 # Convolution and matrix algorithms
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **How does the lowering affect what must be carried through the matrix operation?**
 

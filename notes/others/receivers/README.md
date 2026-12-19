@@ -1,6 +1,6 @@
 # Attention, normalization and nonlinear operations
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **Which features of the downstream operation determine a safe error bound?**
 

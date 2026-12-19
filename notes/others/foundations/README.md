@@ -1,6 +1,6 @@
 # Decision memory in tensor graphs
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **What information must survive the loss of an input?**
 

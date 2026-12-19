@@ -1,6 +1,6 @@
 # Precision and numerical feasibility
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **When does one numerical choice dominate another?**
 
