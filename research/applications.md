@@ -312,6 +312,19 @@ controlled inputs is a native SANA attention capture. Compare the
 physical alternative of [partitioned head cores](../literature/papers/2026-wu-plena.md)
 at equal operand and result bandwidth.
 
+The [centered-score replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3ab8e4654f477ae185f7fd7fc132d3d1c64a2e3d/reports/statistics/2026-12-20-sana-centered-score/README.md)
+changes what is encoded as well as what is observed. On held
+smooth score fixtures, centering the numerator raises FP8
+acceptance from 15 to 96 of 96 queries. A conservative six-byte
+summary carried by the query producer certifies 72 of those 96.
+On archived post-softmax P/V rows, value centering lowers the
+pass count from 42 to 39 of 48 under the quantized-mass divisor.
+At narrow backing, the preformatted FP8 calendar grants fused
+restoration and free upstream summary computation. Its shared
+consumer still takes 116,414 ticks versus 109,840 for BF16,
+before any fallback. This locates an accuracy benefit without
+an established speed benefit for the tested interface.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
