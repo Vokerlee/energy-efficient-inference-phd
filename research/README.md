@@ -5,7 +5,7 @@ releases its storage. A later residual addition can cancel a discrepancy.
 A normalization can change which part of that discrepancy matters. Could a
 summary made before release tell us whether the cheaper execution is safe?
 
-[Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
+[Find notes by experiment](evidence.md) · [Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
 
 ```mermaid
 flowchart TD
