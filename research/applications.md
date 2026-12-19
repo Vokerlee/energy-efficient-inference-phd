@@ -296,6 +296,22 @@ layouts receive the same scheduling and retention options. This
 rules out a reversal from overlap at the tested inventory.
 Another layout could change the inventory or the operand cut.
 
+The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
+uses the same SANA geometry at the next product. Each head occupies
+K32/N33 including its quotient denominator. Splitting a head across
+blocks reduces the BF16 count from 12 to 11 packets per query row.
+Shared query, result and vector service can reverse the packet
+ranking. On the two wider backing profiles, unmoved FP8 conversion
+alone exceeds the best BF16 triple calendar. At narrow backing the
+preformatted FP8 path with an optimistic observer leaves only
+282 ticks against the best shared-resource BF16 route, with fallback
+still unpaid. On one controlled outlier family, centering the
+quotient error at a score-derived pivot certifies 88 of 96 FP8
+queries where an unsigned bound certifies zero. None of these
+controlled inputs is a native SANA attention capture. Compare the
+physical alternative of [partitioned head cores](../literature/papers/2026-wu-plena.md)
+at equal operand and result bandwidth.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
