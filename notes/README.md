@@ -31,32 +31,37 @@ The first two notes define what the decision requires and what the encoder
 can compute. The last three isolate memory, order and precision under
 different assumptions. A bit bound alone does not establish a cycle saving.
 
+## Supporting
+
+Open one group when a specific assumption or design choice changes.
+
+- [When do streaming bounds change?](supporting/README.md#streaming-memory)
+- [Which distinctions must survive a graph branch?](supporting/README.md#shared-data-and-late-decisions)
+- [How does the receiving operation change the error?](supporting/README.md#error-propagation)
+- [When can a precision choice be delayed?](supporting/README.md#precision-and-storage)
+- [Does a theoretical difference affect the hardware decision?](supporting/README.md#hardware-comparisons)
+
 ## Others
 
 | Topic | Question | Notes |
 |---|---|---:|
-| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 28 |
-| [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 33 |
-| [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 44 |
-| [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
-| [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 30 |
+| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 18 |
+| [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 32 |
+| [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 43 |
+| [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 13 |
+| [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 29 |
 | [Decisions and continuation](others/decisions/README.md) | Which later decisions can still be implemented? | 19 |
 | [Precision and numerical feasibility](others/precision/README.md) | When does one numerical choice dominate another? | 29 |
 | [Scheduling and service](others/scheduling/README.md) | When does a feasible operation fit the schedule? | 17 |
 | [Retention and capacity](others/retention/README.md) | What occupies the storage while a decision is pending? | 31 |
-| [Attention, normalization and nonlinear operations](others/receivers/README.md) | Which features of the downstream operation determine a safe error bound? | 23 |
+| [Attention, normalization and nonlinear operations](others/receivers/README.md) | Which features of the downstream operation determine a safe error bound? | 22 |
 
 ### Earlier notes and methodology
 
 | Note | What it explains | Files |
 |---|---|---|
-| Scaling granularity, range and quantization resolution | Integer resolution versus floating exponent range; conditional binary-scale FP8 rounding invariance, its boundary cases and the separate cost of scale groups inside physical reductions. | [PDF](scaling-range-and-resolution.pdf) · [LaTeX](scaling-range-and-resolution.tex) |
 | A controlled search process for inference optimizations | Evidence gates, stronger baselines and arithmetic controls; observation-to-decision reasoning, negative outcomes and reopening conditions; combined contributions and evaluation of the search method itself. | [PDF](optimization-search-methodology.pdf) · [LaTeX](optimization-search-methodology.tex) |
 | Generative inference: workload scope and optimization relevance | Pinned SANA/LTX whole-request profiles, decoder versus denoiser relevance, temporal causality and chunking, and shared activation consumers; exact evidence boundaries. | [PDF](generative-workload-scope.pdf) · [LaTeX](generative-workload-scope.tex) |
-| Winograd and im2col: a hardware comparison contract | Common output regions, multiplication and fixed-block issue counts; tails, transforms, quantization placement, filter expansion, reuse and bank/buffer obligations. | [PDF](winograd-im2col-hardware-comparison.pdf) · [LaTeX](winograd-im2col-hardware-comparison.tex) |
-| Principles for comparing inference optimizations | Matched quality/resource contracts; representation versus physical traffic; whole-workload relevance; combined-cost interactions and capacity-driven receiver reuse; strong controls and negative results. | [PDF](fair-optimization-comparisons.pdf) · [LaTeX](fair-optimization-comparisons.tex) |
-| Activation-error direction and matrix-output error | Why equal activation-error norms can produce different matrix-output errors; the Gram-matrix identity, reinforcement and cancellation, spectral bounds, and cross terms between finite reduction blocks. | [PDF](activation-error-direction.pdf) · [LaTeX](activation-error-direction.tex) |
-| Systematic and random components of propagated error | How mean error and centered fluctuations propagate through fixed linear maps; cross-covariance terms, directional versus RMS gains, normalization, and the assumptions behind linear versus square-root growth. Includes a first-order network interpretation and literature references. | [PDF](systematic-and-random-error-propagation.pdf) · [LaTeX](systematic-and-random-error-propagation.tex) |
 
 
 Notes distinguish established theory, conditional reasoning, measured properties
@@ -70,7 +75,7 @@ Run from this directory with `latexmk` and `pdflatex` installed:
 
 ```sh
 make
-make activation-error-direction.pdf
+make supporting/activation-error-direction.pdf
 make core/observation-work-and-bits.pdf
 make clean
 ```

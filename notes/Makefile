@@ -1,4 +1,4 @@
-SOURCES := $(wildcard *.tex core/*.tex others/*/*.tex)
+SOURCES := $(wildcard *.tex core/*.tex supporting/*.tex others/*/*.tex)
 PDFS := $(SOURCES:.tex=.pdf)
 
 .PHONY: all clean
