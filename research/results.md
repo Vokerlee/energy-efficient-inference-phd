@@ -578,3 +578,21 @@ in the RMS example by the constant $1/2$ gives $\Theta(NQ)$ states.
 Every probe in that proof uses a remaining network input. These are
 bounds for the stated decisions on ideal arithmetic. They give no
 measured bit allocation or cycle count on a trained network.
+
+## Finite product bounds
+
+[How many unfinished products can a counter support?](../notes/supporting/finite-memory-bounds-for-open-products.pdf) · [Proof](../notes/supporting/finite-memory-bounds-for-open-products.tex)
+
+For the [shifted product family](#one-residual-test), take four pairs,
+$N=2^{16}$ and $\gamma=1/N$. When all first factors come first,
+any controller needs **at least 45 bits**. When partners arrive together
+in consecutive groups, **40 bits suffice**. Each statement concerns
+fixed-width persistent state for the same final comparison. Neither
+number is an estimate of silicon area.
+
+The proof bounds the spacing of possible first factors by changing
+one future partner at a time. At each closing phase the upper construction
+initializes the counter with the running total divided by a stored factor.
+That factor lies in $[1,3]$. The argument bypasses the response table
+and uses the earlier moving-minimum principle. This is a second analytic
+derivation, with no numerical validation claimed.

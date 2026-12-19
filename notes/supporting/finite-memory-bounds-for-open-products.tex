@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{How many unfinished products can a counter support?\\
+\large Finite bounds and a direct check of the ordering law}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit state bounds for a shifted inner product followed
+by one comparison. This second derivation of the ordering law uses
+legal suffixes and a streaming encoder with specified rounding rules.
+It avoids both the table of future values and the quadratic coefficient
+classification. A finite example separates the two orders even after
+the constants are included. The lower bound still uses the principle
+of tracking uncertainty over time.
+\end{abstract}
+
+\section{Contract and counts}
+
+For $k\ge1$ let
+\[
+  \lambda=18k,\qquad
+  H=\frac1{\lambda}\sum_{i=1}^k(2+x_i)(2+y_i),\qquad F=H-z.
+\]
+Every scalar is the mean of a separate stream of $N$ symbols from
+$\{-1,0,1\}$. Every combination is legal. The $2k$ operands arrive
+in a fixed order, one whole stream at a time, and $z$ comes last.
+Accept at $F\le-\gamma$, reject at $F\ge\gamma$, allow either in
+between. Let $S$ be the optimal peak number of states for a deterministic
+one-pass controller with public time and unrestricted transition work.
+Only the decision is required. Call a pair open when one operand has
+arrived and its partner has not. Let $w$ be the maximum number open
+between groups.
+
+\begin{theorem}
+Assume $1/N\le\gamma\le 1/(96\lambda)$. Define
+\[
+ R=\lfloor N/8\rfloor,\quad
+ D=\lfloor6\lambda\gamma N\rfloor+1,\quad
+ m=1+\lfloor 2N/D\rfloor,\quad
+ J=\lceil 1/\gamma\rceil,\quad P=2J+1.
+\]
+Then
+\begin{align*}
+ S&\ge m^w (R+1)(1-3\lambda\gamma N/R),\\
+ S&\le \max\left\{
+ P^{w-1}(10kJ+1)(2N+1),\
+ P^w\big(2(10k+1)N+1\big),\ 4N+1\right\}.
+\end{align*}
+For fixed $k$ this yields $S=\Theta_k(N\gamma^{-w})$ uniformly
+in the stated range.
+\end{theorem}
+
+\section{What any encoder must distinguish}
+
+Choose a closing phase that starts with $w$ open products. Fix all
+completed pairs identically. For each open factor allow an unshifted
+mean $-1+jD/N$ for $0\le j<m$. These are attainable by integer
+sums in $[-N,N]$. Fix one stream per value. This supplies $m^w$
+possible pasts.
+
+If two histories share a label, every common completion before $z$
+must give values of $H$ within $2\gamma+1/N\le3\gamma$. Otherwise
+the legal $z$ nearest the midpoint forces opposite answers.
+Indeed $0<H\le1/2$. Consider any cut in the first half of the closing
+phase. For an open pair other than the one being closed, compare
+two continuations that change only its future partner from $-1$ to $1$.
+Subtracting the two discrepancy bounds shows that its first factors
+differ by at most $3\lambda\gamma$. For the closing pair, change
+all remaining active symbols from $-1$ to $1$. Their normalized
+contribution changes by at least one, so the first factors differ
+by at most $6\lambda\gamma$. This subtraction cancels any discrepancy
+in the active partial sums. Both bounds are strictly smaller than
+the grid spacing. Thus the $m^w$ state families are disjoint at
+every such cut.
+
+Within one past, fixing the rest of the input shows that the active
+integer sums within any label have width at most $b=3\lambda\gamma N$.
+Here the first shifted factor is at least one. To count across cuts,
+initialize all anchors $x=0,\ldots,R$ in $R$ active steps. Take $R$
+rounds of two steps each with permissible increments $0,1,2$.
+All the cuts occur before the midpoint of the phase.
+
+Follow the moving minima argument of \cite{count,wang}. For one anchor
+start from a state containing $x$. At round $i$, let $l$ be the
+state minimum among the restricted histories for this past.
+Use increment 2 at positive lag $x+i-l$ and 1 at zero lag.
+Translate all those histories by the same input word. If the
+successor minimum drops by $f$ below the translated minimum, width
+grows by at least $f$. Lag remains nonnegative and changes by $f$
+minus the indicator of positive lag. The initial lag is bounded by
+initial width. Therefore at most $b$ starts have positive lag.
+At one time distinct zero-lag anchors have distinct minima.
+Summing at least $(R+1)(R-b)$ incidences per past over disjoint
+families and dividing by $R$ gives the lower bound. In the stated
+range $R\ge N/16$ and $b\le N/32$.
+
+\section{What a controller can store}
+
+Let $B$ be the retained approximation of the unscaled sum of finished
+products. Start with $B=0$. Round each stored factor and each new
+$B$ to the nearest multiple of $1/J$, using a fixed tie rule.
+All first shifted factors lie in $[1,3]$ and have $P$ possible labels
+after rounding.
+
+\paragraph{Opening a pair.}
+There are at most $w-1$ earlier open factors to retain. Count the
+new integer sum exactly and keep $B$. The error estimate below gives
+$0\le B\le 10k$, hence at most $10kJ+1$ values. Form and round the
+shifted factor at the end of the phase. This gives the first term
+of the upper bound.
+
+\paragraph{Closing a pair.}
+For a retained factor $A$ initialize the active counter at
+$\operatorname{round}(NB/A)$. Add the $N$ incoming symbols. At the
+end, with final counter $c$, set
+\[
+                  B_{\rm new}
+                  =\operatorname{round}_{1/J}\!\left(A(2+c/N)\right).
+\]
+There is no need to retain the old $B$ after initialization. The
+counter magnitude is at most $(10k+1)N$, since $A\ge1$ and the
+upper endpoint $10kN$ of the initial range is integral. Keep all
+open factors, including $A$, until this update. This gives the
+second term. Boundary labels can be the initialized labels for the
+next phase because time and order are public.
+
+\paragraph{Error over all updates.}
+A rounded first factor changes its product by at most $3/(2J)$.
+The counter initialization contributes at most $3/(2N)$ and the
+final grid rounding at most $1/(2J)$. After $j$ closings the error
+is therefore at most $7j\gamma/2$. The true sum lies in $[j,9j]$,
+which justifies the claimed range of $B$ by induction.
+The last phase starts at $\operatorname{round}(NB/\lambda)$ and
+subtracts every symbol of $z$. Its absolute count is at most $2N$.
+The error after division by $N$ is at most
+\[
+           \frac{7k\gamma}{2\lambda}+\frac1{2N}
+           \le (7/36+1/2)\gamma<\gamma .
+\]
+This proves correctness. Since $m,P$ are both of order $1/\gamma$
+for fixed $k$ and $J\le N$, the two bounds agree in order.
+
+\section{A finite separation and its limits}
+
+Take $k=4$, $N=2^{16}$ and $\gamma=1/N$. Then $\lambda=72$,
+$D=433$, $m>256$, $R=8192$ and $b=216$.
+Opening all pairs first gives $w=4$. The lower bound exceeds
+$2^{32}2^{12}=2^{44}$ states, requiring at least 45 fixed bits.
+Reading partners consecutively gives $w=1$ and $J=N$. Each upper
+bound term is below $256N^2=2^{40}$, since $P\le3N$,
+$10kJ+1\le41N$ and $2(10k+1)N+1\le83N$.
+Thus at most 40 fixed bits suffice. This separation is a conservative
+inequality, not a measurement of register use. It prices neither
+operand scheduling nor the division in the initialization rule.
+
+The construction fails if $A$ can approach zero. The initial offset
+may become unbounded, and the within-past width estimate also changes.
+The zero-slope analysis in \cite{quadratic} explains why many distinct
+scales can then matter. Removing $z$ in the present example leaves
+a positive score and a constant answer. Finally, the constants
+depend strongly on $k$. Extrapolating the displayed asymptotic order
+to increasing $k$ or to a particular device requires new evidence.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{original}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6c0dd1bdca528d56437f4f05fcc9f2992f79e6f5/notes/supporting/memory-of-future-responses.tex}{What can share the running counter?}
+Source of the product family and asymptotic prediction checked here.
+\bibitem{count}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6c0dd1bdca528d56437f4f05fcc9f2992f79e6f5/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Lower bound via moving minima.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Uncertainty in a streaming counter.
+\bibitem{quadratic}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6c0dd1bdca528d56437f4f05fcc9f2992f79e6f5/notes/core/quadratic-decisions-and-vanishing-slopes.tex}{How much memory does a quadratic decision require?}
+The criterion when a scalar slope reaches zero.
+\end{thebibliography}
+\endgroup
+\end{document}

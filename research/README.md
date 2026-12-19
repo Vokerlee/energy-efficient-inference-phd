@@ -44,6 +44,7 @@ alone cannot establish a timing gain.
 | Which group to complete first | [Conditional dimension](results.md#conditional-order) → [proof and zero-score example](../notes/core/conditional-dimensions-and-input-order.pdf) |
 | When accuracy cancels a benefit of grouping | [Resolution between visits](results.md#resolution-between-visits) → [two-group comparison](../notes/supporting/resolution-and-return-frequency.pdf) |
 | How to tell which earlier inputs can share the current counter | [One residual test](results.md#one-residual-test) → [unfinished products and the additive control](../notes/supporting/memory-of-future-responses.pdf) |
+| When constants still allow an order comparison | [Finite separation](results.md#finite-product-bounds) → [direct proof and rounding rules](../notes/supporting/finite-memory-bounds-for-open-products.pdf) |
 | When two orders with the same cut ranks have different costs | [Quadratic decisions](results.md#quadratic-decisions) → [zero slopes and optimal ordering](../notes/core/quadratic-decisions-and-vanishing-slopes.pdf) |
 | How to prove a memory cost for a new graph | [Motion of a decision boundary](results.md#moving-decision-boundaries) → [matrix norm, RMS and centered normalization](../notes/core/decision-boundaries-and-streaming-memory.pdf) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
