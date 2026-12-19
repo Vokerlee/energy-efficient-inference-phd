@@ -1,6 +1,6 @@
 # From a theoretical bound to an accelerator decision
 
-[Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core)
+[Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
 A reduction in stored bits matters when it changes the execution schedule
 or lets a workload fit in memory. The three comparisons below isolate

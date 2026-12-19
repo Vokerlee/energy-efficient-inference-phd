@@ -1,6 +1,6 @@
 # From a claim to the experiments
 
-[Research map](README.md) · [Quantitative comparisons](../code/README.md) ·
+[Research map](README.md) · [Find notes by report](evidence.md) · [Quantitative comparisons](../code/README.md) ·
 [Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/catalogue/README.md)
 
 Each section links a principle to a comparison. The examples test its
