@@ -18,11 +18,14 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-- **Theory.** The [ten core notes](notes/README.md#core) follow one decision
+- **Theory.** The [eleven core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
   as many bits as maintaining both decisions separately, up to a constant.
+- **Can the summary be updated?** For a [binary dot product followed by ReLU](research/results.md#monotone-receivers),
+  one bit suffices at each cut with full access to the prefix. Updating
+  from the previous state alone takes $\log_2 N+O(1)$ bits over $N$ inputs.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.

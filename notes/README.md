@@ -14,7 +14,7 @@ Consider an activation that is about to leave a buffer. The accelerator
 could keep a short summary, use a lower precision for a matrix product,
 or preserve more data until it knows how the result will be used. A later
 sum can cancel an error, and a normalization can change its effect.
-The ten notes below follow that decision from the graph to the bits
+The eleven notes below follow that decision from the graph to the bits
 in a streaming accumulator.
 
 | Read in order | What the argument establishes |
@@ -29,6 +29,7 @@ in a streaming accumulator.
 | 8. [Selection from the activation](core/activation-dependent-routing.pdf) · [TeX](core/activation-dependent-routing.tex) | A direction removed by normalization can determine a tie. The possible differences between subsequent branch updates determine which comparisons must survive. |
 | 9. [Joint state and directed margins](core/joint-state-and-directed-margins.pdf) · [TeX](core/joint-state-and-directed-margins.tex) | Count how many comparison keys one state can serve. A matching additive update for two branches separates the cost of certifying a decision from that of reporting the exact route. |
 | 10. [Joint compatibility of downstream responses](core/joint-compatibility-of-receiver-responses.pdf) · [TeX](core/joint-compatibility-of-receiver-responses.tex) | For a common accumulated level and late context, derive a cycle test for using one set of shifts. Equal pairwise tolerances can conceal different memory orders. |
+| 11. [A nonlinear receiver after a reduction](core/monotone-receivers-and-streaming-memory.pdf) · [TeX](core/monotone-receivers-and-streaming-memory.tex) | Use the shape of the conflicting endpoint pairs to bound memory and construct updates. For a ReLU test, one bit at every isolated cut can coexist with a logarithmic streaming cost. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -38,6 +39,8 @@ Step 8 charges the controller for computing the choice from the stream.
 Step 9 allows a retained sum to compensate for differences in the choice.
 Step 10 tests whether several keys can consistently share a counter when
 the key is supplied at the start. This changes the input schedule of step 9.
+Step 11 puts the sum inside a monotone function and distinguishes
+compatibility at one cut from a summary that survives every update.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

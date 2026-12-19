@@ -242,3 +242,36 @@ all keys to share a counter and the other permits at most two per
 state. For $R\ge8n$ their peak state counts are $\Theta(R)$ and
 $\Theta(Rn)$ respectively. The counterexample concerns offsets chosen
 separately for each pair. With fixed offsets, testing every pair suffices.
+
+## Monotone receivers
+
+[How a nonlinear receiver determines memory during a reduction](../notes/core/monotone-receivers-and-streaming-memory.pdf) · [Proof](../notes/core/monotone-receivers-and-streaming-memory.tex)
+
+Put the sum inside a nonlinear operation. Consider $N$ binary inputs and
+a downstream test that forces acceptance at low totals and rejection at
+high totals. A late context can change the thresholds. Record a pair
+$(x,y)$ in $D$ if some common context forces opposite answers at totals
+$x$ and $N-y$. The conflict region $D$ is downward closed.
+
+For each downward closed cover $E$ of $D$ in the nonnegative integer
+triangle $x+y<N$, count the minimal points $c(E)$ of its complement.
+Let $P$ be the smallest possible maximum of $c(E)$ and $|E|/N$.
+The optimal deterministic peak state count $S$ satisfies
+
+$$
+P\le S\le18P .
+$$
+
+Each state can exclude at most one new grid point per input. Conversely,
+a schedule for adding points gives an update rule. The proof constructs
+a schedule and gives a recurrence for selecting a cover. A clipped log
+ratio and a square conflict region show why area alone can miss an
+unbounded memory cost.
+
+For $N$ divisible by four, apply ReLU to the sum minus $N/4$. Accept
+at zero and reject at outputs at least $N/2$. Every isolated cut needs
+at most one bit with access to the entire prefix. Over the whole stream
+the optimum is $\log_2 N+O(1)$ bits. Exact blocks of $B$ terms reduce
+the boundary cost to $\log_2(N/B)+O(1)$ bits for $B$ dividing $N$.
+This excludes the block adder. For several keys the note gives an exact
+interval update test. The area bound applies to the single-count case.
