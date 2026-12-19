@@ -10,6 +10,7 @@ summary made before release tell us whether the cheaper execution is safe?
 [Find notes by experiment](evidence.md) · [Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
 
 [Start with the argument](foundations.md#from-an-output-contract-to-a-memory-prediction) if the output contract is new.
+[Check the experimental claims](applications.md#what-the-evidence-can-support) against the strongest available controls.
 [Choose a memory bound](results.md#choosing-a-memory-bound) by input order,
 available continuations and whether the tolerance decreases with length.
 

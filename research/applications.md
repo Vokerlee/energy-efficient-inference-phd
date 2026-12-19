@@ -8,6 +8,54 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## What the evidence can support
+
+The question is whether changing the information available at the last
+irreversible action changes a feasible execution at matched output quality.
+The [deadline result](results.md#commitment-and-fallback) separates
+deciding, keeping the wide path executable and retaining every original
+operand. Its exact threshold uses a constructed independent error budget.
+The measured inputs below do not establish that budget model for a network.
+
+| Proposed inference | Strongest check in the linked sequence | What remains unresolved |
+|---|---|---|
+| A better observer can save time | On [ConvNeXt](#matrix-decisions) even free perfect eligibility leaves 282 modeled ticks unchanged at issue gap one. The gap-eight result depends on an imposed service constraint. | Identify the dependency, contention or capacity limit that creates an opportunity in the target schedule. |
+| A signal cheap to compute can select a valid route | In the [LTX comparisons](#convolution) each fitted family makes at least one invalid selection. One separate raw pass already costs more than the available margin on the call analyzed below. | Test a signal available on the existing path, with its latency, against the same admissibility condition. |
+| The input order must be dynamic | On [SANA](#panel-order) one fixed panel matches the observed gate-first choice. | Find a held workload where the correct order changes with information available before the first differing issue. |
+| A memory advantage transfers | In the [shared activation comparison](#shared-activations) each frozen policy passes all queries in one of eight held cohorts per loss. | Test a frozen rule on independent inputs. Per-cohort optimization gives a ceiling. |
+| Faster packet reads mean faster inference | The [access comparison](#representation-and-access) starts with prepared packets. | Include production, overlap, fallback and retirement in a common timeline. |
+
+### A quantitative rejection test
+
+The [operator 25 fold](#convolution) admits four of eight regions with
+the raw score. The fixed im2col schedule takes 20,840 model ticks and
+the selected routes take 19,664 before observer cost. The available
+margin is 1,176 ticks. Reading the 73,728-byte patch for each of the
+eight decisions through an additional serialized 256-byte path costs
+$8\times288=2{,}304$ ticks. Even with free arithmetic this version
+loses 1,128 ticks. With the same decisions and prices, at least
+1,129 ticks of that service must be avoided or hidden for a strict win.
+This calculation excludes a full separate serial read on that call.
+It does not exclude fused observation. The invalid choices on other
+calls are a separate accuracy problem.
+
+### What would connect a bound to a device decision?
+
+For one fixed operation and downstream output, specify the original
+and candidate arithmetic, shared tensors, admissible future values,
+decision deadline, retained payload and right to replay. Identify a
+resource threshold at which the two schedules are predicted to differ.
+A lower bound can rule a schedule out. A proposed implementation needs
+an upper bound with an actual update, live storage and service cost.
+
+Freeze the prediction, comparator and threshold before evaluating new
+inputs. Use both the best eligible fixed mode and software control
+under the same budget. Report rejected inputs, unsafe admissions and
+the final task metric as well as operator error. A model tick can
+support a claim about a stated model. Device time and energy each
+need their own evidence. A negative result is informative when the
+test distinguishes lack of information from lack of useful work to save.
+
 ## Matrix decisions
 
 [Commitment and fallback](results.md#commitment-and-fallback) distinguishes

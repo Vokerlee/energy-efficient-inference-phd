@@ -25,6 +25,14 @@ or [choose a memory bound](research/results.md#choosing-a-memory-bound) for a sp
 An action may be impossible even with the whole observed prefix. A controller
 that can decide may still lack the data needed to execute the wide path.
 
+The [evidence audit](research/applications.md#what-the-evidence-can-support)
+shows which claims survive fixed controls. In one convolution replay,
+a separate serialized input read costs 2,304 model ticks against only
+1,176 available before observation.
+
+<details>
+<summary>Results by research question</summary>
+
 - **Theory.** The [sixteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
@@ -79,6 +87,8 @@ that can decide may still lack the data needed to execute the wide path.
   existing input pass to beat the best eligible fixed mode and software
   control after paying for observation, storage and fallback? The timing
   comparisons so far use models. A device-level speedup remains unproven.
+
+</details>
 
 ## Where to look
 
