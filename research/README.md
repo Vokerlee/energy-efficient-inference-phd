@@ -43,6 +43,7 @@ alone cannot establish a timing gain.
 | When the number of visits to a group matters | [Cyclic reductions](results.md#cyclic-reductions) → [one versus two visits](../notes/supporting/memory-under-cyclic-reductions.pdf) |
 | Which group to complete first | [Conditional dimension](results.md#conditional-order) → [proof and zero-score example](../notes/core/conditional-dimensions-and-input-order.pdf) |
 | When accuracy cancels a benefit of grouping | [Resolution between visits](results.md#resolution-between-visits) → [two-group comparison](../notes/supporting/resolution-and-return-frequency.pdf) |
+| When several counts can share one counter | [Terminal tolerances](results.md#parallel-counts) → [two-coordinate construction and lower bound](../notes/supporting/parallel-counting-and-tolerance.pdf) |
 | How to tell which earlier inputs can share the current counter | [One residual test](results.md#one-residual-test) → [unfinished products and the additive control](../notes/supporting/memory-of-future-responses.pdf) |
 | When constants still allow an order comparison | [Finite separation](results.md#finite-product-bounds) → [direct proof and rounding rules](../notes/supporting/finite-memory-bounds-for-open-products.pdf) |
 | When two orders with the same cut ranks have different costs | [Quadratic decisions](results.md#quadratic-decisions) → [zero slopes and optimal ordering](../notes/core/quadratic-decisions-and-vanishing-slopes.pdf) |

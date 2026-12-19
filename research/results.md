@@ -596,3 +596,32 @@ initializes the counter with the running total divided by a stored factor.
 That factor lies in $[1,3]$. The argument bypasses the response table
 and uses the earlier moving-minimum principle. This is a second analytic
 derivation, with no numerical validation claimed.
+
+## Parallel counts
+
+[How many parallel counts need full counters?](../notes/supporting/parallel-counting-and-tolerance.pdf) · [Proof](../notes/supporting/parallel-counting-and-tolerance.tex)
+
+At each of $n$ positions all $k$ binary coordinates arrive together.
+Require all counts at the end with worst-case additive errors $\delta_i n$,
+where $0\le\delta_i\le1/2$. For fixed parameters write
+$A=\sum_i(1-2\delta_i)$. When $A$ is nonintegral the optimal peak
+number of deterministic states is $\Theta(n^{\lceil A\rceil})$.
+A schedule counts selected intervals exactly, rounds completed pieces
+and substitutes midpoints for the rest. The lower bound counts how
+many coordinates must simultaneously match a state minimum. Integer
+$A$ with fractional observation requirements can leave a one-power gap.
+
+For $k=2$, $n=12m$ and error $n/3$, count the first coordinate in
+the first half and round its count to the nearest of $m,3m,5m$.
+Keep that label and count the second coordinate in the second half.
+Add $3m$ to each estimate for its ignored half. The worst errors are
+$4m$ and $3m$ with at most $3(6m+1)$ states. This contradicts the
+stronger quadratic width proposed as a question in [Wang's preprint,
+Open Problem 5.7](../literature/papers/2024-wang-approximate-counting.md).
+It is consistent with the paper's proved lower bound. Priority for
+this observation has not been established.
+
+This contract is also equivalent to supporting any terminal coordinate
+and threshold with the strict conventions in the proof. A fixed nonlinear
+test may expose fewer distinctions. The known horizon and size of the
+tolerances are essential to the schedule.

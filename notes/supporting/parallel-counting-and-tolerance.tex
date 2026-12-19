@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{How many parallel counts need full counters?\\
+\large A scheduling bound and a counterexample for terminal accuracy}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A deterministic stream receives every binary coordinate on every
+step. At the end it must report all counts within prescribed additive
+errors. For fixed dimension we derive matching powers of the input
+length whenever the sum of the required observation fractions is
+nonintegral. The lower bound counts how many coordinates must be
+simultaneously at a state minimum. The upper bound schedules exact
+counting over fractions of the stream and rounds completed counts.
+For two coordinates and error one third of the length an explicit
+linear-width program rules out the full quadratic lower bound asked
+about in Open Problem 5.7 of Wang's preprint.
+\end{abstract}
+
+\section{Contract and a two-coordinate check}
+
+We use the layered deterministic read-once branching program of
+Definitions 3.1 and 3.4 in \cite{wang}. At each of $n$ positions the
+entire symbol $x_t\in\{0,1\}^k$ is supplied. Every word is legal.
+A state and the symbol determine the next state. The layer index is
+public. The last state outputs $k$ real estimates simultaneously.
+For every input and every $i$ require
+\[
+             \left|\widehat c_i-\sum_{t=1}^n x_{t,i}\right|
+                         \le \delta_i n .
+\]
+Write $W$ for the least possible maximum number of reachable states
+in any layer. The horizon is known. There is no output requirement
+at earlier layers. We use fixed $k$ and fixed $0\le\delta_i\le1/2$.
+The common choice $\delta_i=1/3$ is the setting of Open Problem 5.7
+in the linked preprint.
+
+\paragraph{Counterexample.}
+Let $k=2$ and $n=12m$ for a positive integer $m$.
+During the first $6m$ positions count only the first coordinate.
+Replace that count by a nearest member $b$ of $\{m,3m,5m\}$,
+breaking ties consistently. The possible count interval $[0,6m]$
+is covered to error $m$. During the remaining $6m$ positions keep
+$b$ and count only the second coordinate, obtaining $c$. Return
+\[
+                            (b+3m,\ c+3m).
+\]
+Each ignored half contributes some value in $[0,6m]$, within $3m$
+of its midpoint. Thus errors are at most $4m$ and $3m$, respectively.
+The first half uses at most $6m+1$ states and the second at most
+$3(6m+1)$, including its outputs. Every edge reads the full symbol.
+Two symbols that differ only in an ignored bit may share a successor.
+The rounding at the boundary can be part of the last transition of
+the first half.
+
+This infinite sequence alone contradicts a necessary $\Omega(n^2)$
+width for fixed $k=2$. The general construction below also covers
+all sufficiently large lengths. There is no conflict with Wang's
+Theorem 5.1, which gives an exponent proportional to $k$. We address
+the stronger question in the cited version, without claiming priority
+over other solutions.
+
+\section{A bound with heterogeneous tolerances}
+
+Define
+\[
+        f_i=1-2\delta_i,\qquad A=\sum_{i=1}^k f_i .
+\]
+The reason for $f_i$ is that omitting $l$ bits and substituting their
+midpoint costs at most $l/2$ in worst-case error. This interpretation
+suggests a schedule. The lower bound must also exclude cheaper encoders
+that never select such a schedule.
+
+\begin{theorem}\label{th:main}
+For fixed parameters as above, if $A$ is not an integer then
+\[
+                         W=\Theta(n^{\lceil A\rceil}).
+\]
+If $A$ is an integer, then
+$W=\Omega(n^A)$ and $W=O(n^{\min(k,A+1)})$. If all $f_i$ are zero or one, $W=\Theta(n^A)$.
+Constants need not be uniform in the distance from an integer or in $k$.
+\end{theorem}
+
+\subsection{Upper bound by sharing counting intervals}
+
+Ignore coordinates with $f_i=0$ and count those with $f_i=1$
+exactly. Set $d=\lfloor A\rfloor+1$ when some $0<f_i<1$.
+If there are no fractional coordinates the assertion is immediate
+by keeping the exact counts. Otherwise select $\eta>0$ small enough
+that $f_i+\eta<1$ for every fractional coordinate and the sum of
+these increased fractions, including the exact coordinates at one,
+is less than $d$. In particular $d\le k$.
+
+After reserving one full row of $n$ time slots for each exact
+coordinate, place a segment of $\lceil(f_i+\eta)n\rceil$ slots
+for each fractional coordinate in the remaining rows of a
+$d$ by $n$ array. Fill rows consecutively from left to right.
+The strict slack ensures a fit for large $n$. A split segment ends
+one row and starts the next. Its two sets of time indices are
+disjoint because the segment has length at most $n$. Each column
+is one input position. At most $d$ counts are active there.
+
+Count each piece exactly while it is active. At its end round the
+count to a nearest multiple of $\eta n/4$. The two pieces of a split
+segment can be processed in either chronological order. Each stored
+rounded piece has $O_\eta(1)$ possibilities. The terminal estimate
+adds the rounded pieces and half the number of unmonitored positions.
+At most two roundings give error at most $\eta n/4$ in total, while
+the omitted bits contribute at most $\delta_i n-\eta n/2$.
+All rounded labels together take constantly many values at fixed
+parameters. The current counts take at most $(n+1)^d$ values. The
+schedule depends only on the layer. Removing unreachable vertices
+gives a program meeting the stated convention.
+
+\subsection{Lower bound for arbitrary deterministic updates}
+
+At every time, the range of counts in coordinate $i$ within any
+one state has width at most $2\delta_i n$. Otherwise appending
+only zeros would make the terminal error guarantee impossible.
+Write $l_i$ for the minimum count in a state. The vector of minima
+may combine coordinates of different histories.
+
+Take $A>0$, set $d=\lceil A\rceil$ and choose $m=\lfloor cn\rfloor$
+for a sufficiently small fixed $c>0$ specified below. In the first
+$m$ steps every anchor $x\in\{0,\ldots,m\}^k$ is attainable.
+Follow one path per anchor from a state containing it.
+The next input in coordinate $i$ is one if the lag $x_i-l_i$ is
+positive, zero otherwise. This defines a legal common symbol for all
+histories in the state for this path. If the translated minimum
+decreases by $e_i\ge0$ on taking the full successor, the width in
+that coordinate increases by at least $e_i$. Lag stays nonnegative
+and evolves as
+\[
+     (x_i-l_i)'=(x_i-l_i)-\mathbf1_{\{x_i>l_i\}}+e_i .
+\]
+The initial lag is at most initial width. Telescoping shows that
+at most $2\delta_i n$ of the $n-m$ steps can start with positive lag
+in that coordinate. This is a fixed-target version of the
+moving-minimum argument in \cite{moving}, using the interval
+uncertainty approach of \cite{wang}.
+
+For each anchor, the total number of zero-lag coordinate incidences
+over these steps is at least $An-km$. Let $T$ count the starts
+with at least $d$ simultaneous zero lags. Since all other starts
+have at most $d-1$,
+\[
+ An-km\le (d-1)(n-m)+(k-d+1)T,\qquad
+ T\ge\frac{(A-d+1)n}{k-d+1}-m .
+\]
+Choose $0<c<(A-d+1)/(2(k-d+1))$. Then $T=\Omega(n)$ for every
+anchor. At one time and state, at most
+$\binom{k}{d}(m+1)^{k-d}$ anchors can have $d$ or more zero lags.
+Indeed choose $d$ matching coordinates, whose values are fixed
+by the state minima. Counting over all anchors and times gives
+\[
+ (m+1)^k\,\Omega(n)
+        \le (n-m)W\binom{k}{d}(m+1)^{k-d}.
+\]
+Thus $W=\Omega(n^d)$. For $A=0$ one constant output suffices.
+Together with the upper bound this proves Theorem~\ref{th:main}.
+
+\section{Consequences and restrictions}
+
+\begin{corollary}
+At common error $n/3$ and fixed $k$ not divisible by three,
+$W=\Theta(n^{\lceil k/3\rceil})$. For every fixed $k\ge2$,
+$W=O(n^{\lfloor k/3\rfloor+1})=o(n^k)$.
+\end{corollary}
+This follows by taking $A=k/3$. When $k$ is a positive multiple
+of three, the sharp exponent at this error is left open by these
+bounds. At that boundary the construction with only $A$ rows has
+no spare interval to pay for rounding completed pieces.
+
+\paragraph{A decision interpretation.}
+Suppose instead that a late query selects a coordinate $i$ and
+real threshold $t$. Require a low answer for $c_i<t-\delta_i n$,
+a high answer for $c_i>t+\delta_i n$, and allow either at equality
+or between. A terminal state is legal for every such query exactly
+when its count ranges have width at most $2\delta_i n$ for every $i$.
+The midpoint of a wider range forces opposite answers. Conversely,
+the coordinate midpoints provide estimates meeting all the error
+bounds and can be compared with $t$. Thus the pre-query state count
+is the same for this contract. The strict inequalities here matter
+at equality. The reduction needs the full menu of legal thresholds.
+
+\paragraph{Transfer to reductions.}
+The counterexample changes the number of binary coordinates being
+tracked at each time without reordering input words. It exploits
+large, explicit error allowances and a known terminal horizon.
+For equal $\delta<1/(2k)$ the lower bound already forces order $n^k$
+states. Therefore applying the full counter cost from a small-margin
+argument at all tolerances would be invalid. For example,
+correlated input bits, online outputs at all prefixes or a different
+norm can change the conclusion. For real valued arithmetic, a bound
+on per-coordinate count error must first be justified from the
+actual output decision.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/pdf/2406.12149v1}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Definitions 3.1 and 3.4, Theorem 5.1 and Open Problem 5.7.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6df0f401fc580fa5931140c7752923134bbfea57/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Moving minima for a simultaneous update guarantee.
+\end{thebibliography}
+\endgroup
+\end{document}
