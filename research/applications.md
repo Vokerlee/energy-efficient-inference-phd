@@ -163,6 +163,17 @@ reader at equal BF16 outputs. The capacity saving is contingent on
 skip storage and bank mapping, and the calendar starts after skip
 preparation. It does not give a new runtime selector.
 
+The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
+extends that comparison to the full 1,024-row SANA geometry and charges
+RHS reloads and row assembly. At 2 MiB of result memory both resident
+skip layouts use 28,737,536 backing bytes. On-demand skip with a
+K-streamed layout uses 25,722,880 while keeping a larger FP32 working
+set. Whether that improvement pays depends on partial feedback and
+the ability to service resident weights. In the ConvNeXt geometry
+both weight panels fit in argument memory, and every layout reaches
+the one-pass backing inventory. The same lifetime saving can therefore
+have different consequences at whole-layer scope.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
