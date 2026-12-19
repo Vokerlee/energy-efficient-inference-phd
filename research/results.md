@@ -7,6 +7,55 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Choosing a memory bound
+
+Start with the **legal continuations** of a prefix. A common future
+that forces opposite answers separates two states. A controller also
+has to update its state as each new symbol arrives. The [graph argument](#graph)
+explains why solving the final decision at isolated cuts can miss this cost.
+
+The table gives optimal peak bits up to additive constants for deterministic
+one-pass controllers with public time and unrestricted transition work.
+Logs are base two. Symbols come from fixed finite alphabets. All combinations
+across steps are legal. A shared activation contributes one joint symbol.
+$N$ counts symbols per group unless separate lengths $N_j$ are given.
+Open the linked result for its precise hypotheses.
+
+| Input order and decision | Quantity to determine | Peak bits |
+|---|---|---|
+| [One joint stream](#decision-directions) | Rank $r$ of directions visible to the decision on the joint support | $r\log N$ |
+| [Fixed number of phases](#conditional-order) | Rank $r_j$ during phase $j$ conditional on the completed groups | $\max_j r_j\log N_j$ |
+| [Sufficiently many cyclic visits](#cyclic-reductions) | Joint decision rank $r$, largest projected group rank $h$, visits $m$ per group | $h\log N+(r-h)\log m$ |
+| [Integer sums and separating queries](#resolution-between-visits), $m\ge2$ | Joint and largest group span dimensions $r,h$, visit length $B=N/m$ | $r\log N-(r-h)\log(1+\gamma B)$ |
+| [One residual test](#one-residual-test) after scalar reductions | Largest packing $W$ of slopes and offsets perpendicular to them | $\log N+\log W$ |
+
+The first three rows hold at sufficiently small **fixed** positive margin
+$\gamma$. In each, a finite family of continuous scores must have zero
+sets with empty relative interior. The fourth allows shrinking margins
+under uniform separation and regularity conditions. The fifth uses
+$1/N\le\gamma\le\gamma_0$, a function affine in each input separately
+and a slope norm bounded away from zero.
+
+**Where the answers agree**
+
+- At $m=N$, one cycle takes one symbol from each group. Buffering that
+  fixed tuple takes constant extra bits. Conversely a tuple can be fed
+  to a cyclic controller in order. When only the sum matters, each sum
+  symbol can be expanded using any fixed legal decomposition. Both
+  descriptions give $r\log N+O_\gamma(1)$.
+- At fixed margin, $1+\gamma B$ is within constant factors of $B$.
+  Substitution in the fourth row recovers the third wherever both sets
+  of hypotheses hold and the ranks coincide.
+- In the last row a fixed margin makes $W$ bounded. One scalar counter
+  then suffices up to constant extra bits. At increasing accuracy the
+  [sum of products](#one-residual-test) separates orders tied by the
+  fixed-margin coefficient. Removing the residual can even make the
+  answer constant. A graph drawing alone cannot determine the bound.
+
+These comparisons check consistency of the derivations. Exact finite
+widths, work per update and the cost of making a different order available
+remain separate questions. See [limits and counterexamples](limitations.md).
+
 ## Graph
 
 [Successive cuts](../notes/core/decision-memory-across-cuts.pdf) · [Proof](../notes/core/decision-memory-across-cuts.tex)

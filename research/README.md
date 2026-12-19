@@ -9,44 +9,23 @@ summary made before release tell us whether the cheaper execution is safe?
 
 [Find notes by experiment](evidence.md) · [Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
 
+[Choose a memory bound](results.md#choosing-a-memory-bound) by input order,
+available continuations and whether the tolerance decreases with length.
+
 ```mermaid
 flowchart TD
-    G["Output decision on a graph"] -->|restrict available operations| W["Work to observe the input"]
-    G -->|specialize to a norm test| M["Memory at a matrix cut"]
-    M -->|vary order and receiver| O["Peak states for a matrix family"]
-    M -->|fix an update rule| R["Rounding of retained coordinates"]
-    R -->|optimize over all encoders for this pair| J["Joint state and late panel choice"]
-    G -->|shared sums and public choices| H["Receiver and hint timing"]
-    W -.-> C["Compare feasible schedules"]
-    O -.-> C
-    J -.-> C
-    H -->|compute the choice from the stream| T["Which comparisons must survive?"]
-    H -.-> C
-    T -->|vary the direction of later updates| D["Decision or exact route?"]
-    T -.-> C
-    D -->|supply the key early and vary the late context| Y["Can several responses share a counter?"]
-    D -.-> C
-    Y -->|put the sum inside a monotone function| Z["Which summary can be updated?"]
-    G -->|restrict to a binary reduction| Z
-    Y -.-> C
-    Z -->|accumulate several coordinates| V["Decision directions on the joint support"]
-    G -->|restrict the final certificate| V
-    V -->|alternate groups of updates| B["Local and joint dimensions"]
-    V -->|condition on completed groups| P["Order for a fixed number of phases"]
-    P -.-> C
-    P -->|vary the margin for one output test| F["What can share a counter?"]
-    F -.-> C
-    B -->|tighten the margin with separating queries| U["Resolution between visits"]
-    U -.-> C
-    B -.-> C
-    V -.-> C
-    Z -.-> C
-    C --> A["Check output, lifetime, capacity and time"]
+    G["What future decisions can separate two histories?"] --> O["What can be observed before release?"]
+    G --> R["Which input differences can reach the output?"]
+    R --> P["Which groups have already arrived?"]
+    R --> T["What can a later hint or residual expose?"]
+    P --> M["Which summaries support every update?"]
+    T --> M
+    O --> C["Check output quality, lifetime, capacity and time"]
+    M --> C
 ```
 
-Solid arrows show how the question changes. The example families have
-their own proofs. Dotted arrows identify quantities a schedule must
-account for. No timing result follows from a state bound alone.
+The proof paths below give conditions for each step. A memory bound
+alone cannot establish a timing gain.
 
 | If you want to understand… | Follow this path |
 |---|---|

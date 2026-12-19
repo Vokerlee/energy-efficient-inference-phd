@@ -18,6 +18,9 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
+[Choose a memory bound](research/results.md#choosing-a-memory-bound) for a
+specific input schedule, decision and tolerance.
+
 - **Theory.** The [thirteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
