@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Connected implementation choices and exact service windows at a receiver graph}
+\date{}
+\author{}
+\setlength{\emergencystretch}{3em}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\paragraph{Setting.}\label{basis0}
+Let \(G=(V,E)\) be the simple graph of binary choices and potential
+pairwise interactions. A vertex represents an independently
+selectable matrix output, and a label \(z_v\in\{0,1\}\) specifies
+its execution route. A group is required to induce a connected
+subgraph, use a single route, and satisfy an additive capacity bound
+on vertex weights \(w_v>0\). The simple quotient has one edge for
+any nonempty interface between groups. All internal pair costs
+become unary, and the crossing pair costs between the same groups
+are summed. Our structural requirement is a forest quotient or a
+quotient made acyclic after fixing a small number of group labels.
+It is sufficient for sign-independent tractability within the
+declared objectives, and is distinct from deciding whether a
+particular realized signed objective is submodular after relabeling.
+
+\paragraph{Monochromatic interface decomposition.}
+For a prescribed assignment \(z\), let \(C_1,\ldots,C_t\) be the
+connected monochromatic components, and let \(Q_z\) be their simple
+quotient. Every compatible connected partition refines these
+components. For neighboring components \(C_a,C_b\), let
+\(P_{a,b}\subseteq C_a\) denote all vertices in \(C_a\) that have
+an edge to \(C_b\).
+
+\begin{proposition}
+A prescribed labeling \(z\) can be realized by a connected forest
+partition of capacity \(B\) if and only if \(Q_z\) is a forest and
+every \(C_a\) admits an internal connected forest partition of
+capacity \(B\) with each port set \(P_{a,b}\) lying within a single
+group. Additional per-group restrictions can be checked in each
+internal partition if they depend only on that group's members.
+\end{proposition}
+
+\begin{proof}
+A connected partition that realizes \(z\) can be contracted further
+to obtain \(Q_z\). Contracting connected vertex sets of a forest
+cannot create a cycle, so \(Q_z\) must be a forest. Within each
+\(C_a\), the refined quotient is connected and must also be a tree.
+If the interface \(C_a\)--\(C_b\) lifts to two distinct refined
+edges, the connected internal quotients on the two sides supply
+the two connecting paths. The two paths, one of which may have
+length zero, and the distinct crossing edges constitute a cycle.
+Thus each interface must map to a single edge, proving the port-set
+constraint on both sides. Conversely, substitute an internal
+tree for each coarse vertex and connect these trees with the
+single edges for the coarse interfaces. The result is a forest.
+\end{proof}
+
+If an induced monochromatic component is already a tree, the
+minimal connected set containing a port set is the union of
+unique paths joining its members. Mark each such path for all
+port sets. The connected components of the marked edges, adding
+singleton vertices for uncovered positions, are the finest
+possible groups. Every feasible partition contains these groups.
+The marked grouping itself satisfies all port constraints and is
+acyclic. The maximum group weight is therefore the exact minimum
+capacity within this monochromatic component. An added common
+release-window condition is monotone under merging. If one
+minimal marked group has no common time window, no enlargement
+repairs it. Internally cyclic components still require a connected
+forest partition calculation.
+
+\paragraph{Capacity lower bound from edge isoperimetry.}
+For a connected original graph with \(n\) vertices and \(m\)
+edges, let \(\phi(s)\) be the least edge cut over vertex subsets of
+size \(s\). A connected partition into \(g\) groups with a tree
+quotient satisfies
+\[
+  \sum_{e\in E(Q)} \phi(s_e)\le m-n+g,
+\]
+where \(s_e\) is the size of one side of the original cut induced
+by deleting edge \(e\) from the quotient tree. The cuts for distinct
+quotient edges use disjoint original edges, and internal
+connectivity needs at least \(n-g\) further edges.
+This can be stronger than bounding every cut by global edge
+connectivity. On the cube, connectivity three and cycle rank
+five give at most three connected groups. If the capacity were at
+most three vertices there would have to be three groups of sizes
+\(2,3,3\). The quotient path has two leaves whose cuts use at least
+four and five original edges, respectively, and connectivity uses
+at least five internal edges. This would require at least fourteen
+edges, while the cube has twelve. Two half-cubes of four vertices
+show that the exact capacity threshold is four.
+
+\paragraph{Recovering an exact source-residence deadline.}\label{basis1}
+Index vertices in issue order by \(i=1,\ldots,n\). Source records
+become available at nondecreasing times \(r_i\) in that same order.
+Let \(w_i\) be the storage occupied by one source record.
+For a required peak \(B\), define \(e_i\) as the earliest arrival
+\(r_j\), \(j\ge i\), for which \(\sum_{k=i}^j w_k>B\); use infinity
+if no such \(j\) exists. If \(s_i\) is the issue start, and a record
+lives on \([r_i,s_i)\), the peak bound is equivalent to
+\(s_i\le e_i\) for every \(i\). For necessity, if \(i\) is still
+live at \(r_j\), order implies that the records indexed \(i\)
+through \(j\) are live, violating the bound. For sufficiency,
+any oversized live set has an earliest live record \(i\) and a
+last arrived record \(j\). Ordered issue makes the live set the
+whole interval of indices from \(i\) through \(j\), which would
+violate the deadline \(e_i\). Equal-time handoff uses the
+half-open convention.
+
+Let a fixed route assignment give duration \(p_i>0\) and a
+preceding setup time \(a_i\ge0\), charged serially. Let \(R_i\)
+be the time the whole decision group for \(i\) is ready; this is
+the maximum source release among its members. In the fixed-order
+earliest schedule,
+\[
+ f_i=\max(f_{i-1},R_i)+p_i+a_i,\qquad s_i=f_i-p_i .
+\]
+Given a final deadline \(H\), replace the storage limit by a
+completion deadline \(\Gamma_i=\min(H,e_i+p_i)\). Starting at
+\(L_{n+1}=H\), set
+\[
+ L_i=\min(L_{i+1},\Gamma_i)-p_i-a_i,\qquad i=n,\ldots,1 .
+\]
+Then meeting every completion and storage deadline is equivalent
+to \(R_i\le L_i\) for each \(i\), with nonnegative initial time
+as used by this model. This follows by unwinding the max-plus
+recurrence. It is equivalent to the group windows
+\(\bigcap_{i\in C}[r_i,L_i]\) being nonempty for all groups \(C\).
+The windows can be passed directly to the port decomposition.
+The assumptions include in-order source release, serialization
+and a source record freed at issue start. Separate setup overlap,
+a different release order, switched weight residency, or keeping
+sources through the end of the product requires another service
+model.
+
+\paragraph{Bounded pinning and hard quality budgets.}
+A feedback vertex set of the simple quotient is a set \(S\) of
+groups whose removal leaves a forest. Fix its \(k=|S|\) labels and
+turn each incident pair term into a unary term or a constant. For
+a weighted sum of work and error, the forest can be relabeled
+and solved by one minimum cut. Enumerating all pinned labels
+therefore uses at most \(2^k\) cuts, irrespective of the numerical
+signs. A spanning forest supplies a feedback set with at most
+one endpoint chosen per non-tree edge, although a smaller set
+can exist. The coefficient values still have to be known or
+bounded to select a mode.
+
+A hard quality budget needs different arithmetic. On each
+rooted tree and possible root label, retain the nondominated
+pairs of additive work and squared receiving error. Merge
+the child frontiers with their edge costs, pruning dominated
+pairs after each sum. Dominance is valid because future
+choices depend only on the current boundary label and add the
+same possible future pairs. Combine components and take the
+union over the pinned choices. This finds the exact
+work-error frontier and retains points a weighted sum could
+miss. With an integer work cap \(U\), bounded nonnegative work
+terms, and a quadratic convolution of arrays, an upper bound
+is \(O(2^k g U^2)\) for \(g\) quotient vertices. Sparse
+frontier sizes can be smaller but are instance-dependent.
+This computation is an offline oracle in the replay. If an
+online method uses upper error bounds rather than actual
+values, it still needs a causal source of sufficiently tight
+bounds. Nonadditive service deadlines are treated by the
+window calculation after the route assignment is fixed.
+\paragraph{An ordered interface for the joint hard deadline and quality problem.}
+The preceding time inversion fixes the route assignment. A
+different exact procedure can jointly choose labels for a fixed
+physical grouping and issue order. At a prefix of that order,
+remember the labels of groups used so far with either a physical
+member still to issue or a receiver edge to a group that has not
+yet been assigned. Keep the last physical route to account for
+serial setup. Charge a group unary term when its label is first
+chosen, and an edge term when its second endpoint is assigned.
+Thereafter the associated numeric term is a scalar contribution
+to a prefix error. Fixed group releases are maxima over their
+member releases. The source residence limits \(e_i\) above depend
+only on the source weights and physical release order.
+
+For every set of remembered labels and last physical route,
+retain the nondominated pairs of completion time and accumulated
+receiver SSE. When a new group is encountered, extend the state
+with either label. Compute the next stage completion from the
+max-plus recurrence, reject any prefix whose current issue start
+exceeds \(e_i\), and add any newly evaluable pair error. Forget a
+group once neither an edge nor a physical issue can read its
+label. This gives an exact search within the declared service and
+additive numerical model. To prove sufficiency, two prefixes
+with the same remembered labels and last route have identical
+choices of continuation. Their next stage completion maps are
+monotone in prefix completion, and they add the same next error
+for each common continuation label. An earlier completion and a
+smaller error therefore dominate for every continuation. A
+negative cluster or pair coefficient does not invalidate this
+argument when the full already charged pair costs are used.
+
+If at most \(h\) group labels must be remembered at any cut,
+there are at most \(2^{h+1}\) assignments to the remembered
+labels and last route at that cut. The Pareto lists add a
+separate capacity cost. Reversing the number of cycles alone
+does not control this ordered state. Even a chain of receiver
+edges has at most one open receiver label in chain order but
+can have half its labels open when all even-indexed vertices
+issue before all odd-indexed vertices. This is a count for the
+declared representation, not a lower bound against all possible
+compression of equivalent continuation costs. A physically
+usable grouping and schedule should bound both the numerical
+separator and the ordered label lifetimes. Causal quality bounds
+would be substituted for exact observed pair losses when their
+assumptions hold.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Setting} (p.~\pageref{basis0}) and
+\emph{Recovering an exact source-residence deadline} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-route-partition-replay/README.md}{Related record on route partition replay}.
+The finite search compares connected route partitions under numerical and resource constraints.
+
+\end{document}

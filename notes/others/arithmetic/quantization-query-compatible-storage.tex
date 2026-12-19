@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\RNE}{RNE}
+\DeclareMathOperator{\clip}{clip}
+
+\title{Preserving Future Integer Quantization of BF16 Activations}
+\author{}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A compressed activation can preserve a family of future quantization results
+without preserving its original floating-point value. For finite BF16 inputs,
+we give an 11-bit scalar representation that preserves every symmetric integer
+quantizer with nearest-even rounding and a sufficiently large scale. A matching
+worst-case scalar lower bound and a block lower bound specify the required
+information. These are mathematical representation bounds, not measurements of
+hardware energy or a claim that the underlying counting principle is new.
+\end{abstract}
+
+\section{Reference operations and admissible inputs}\label{basis0}
+
+Let $\mathcal D$ be the set of finite BF16 numerical values; signed zeros are
+identified. BF16 has one sign bit, eight exponent bits and seven stored fraction
+bits. For a nonnegative finite BF16 bit pattern $u$, let $\nu(u)$ denote its
+numerical value. If $E$ is the exponent field and $f$ the fraction field, then
+\[
+ u=128E+f,\qquad
+ \nu(u)=\begin{cases}
+ f\,2^{-133},& E=0,\\
+ (128+f)\,2^{E-134},&1\le E\le254.
+ \end{cases}
+\]
+The sign bit is excluded from $u$. Positive finite bit patterns have the same
+ordering as their numerical values.
+
+A source block has a known maximum absolute value $A>0$, itself a finite BF16
+value. Each element $x$ belongs to $\mathcal D\cap[-A,A]$. The maximum is retained
+as separate block metadata. For an integer code bound $B\ge1$ and real scale
+$s>0$, define
+\[
+ Q_{s,B}(x)=\clip_{[-B,B]}\!\left(\RNE(x/s)\right).
+\]
+Division in this definition is exact over the reals; $\RNE$ rounds to the
+nearest integer and resolves half ties to the even integer. The output is an
+integer, with no signed zero. The query family considered below has
+$s\ge A/127$. In particular, a containing signed INT8 quantizer with $B=127$
+is admissible. Smaller code bounds are also allowed; clipping is explicit.
+
+The contract concerns these quantization queries. It does not concern arbitrary
+arithmetic on the original activation, floating-point exception flags, or an
+unrestricted future scale smaller than $A/127$.
+
+\section{A constructive 11-bit carrier}
+
+Let $u_A$ be the nonnegative BF16 bit pattern of $A$ and set
+\[
+ u_0=\max(0,u_A-1023).
+\]
+For $u_x$, the sign-cleared bit pattern of $x$, encode
+\[
+ c(x)=\begin{cases}
+ 0,&u_x\le u_0,\\
+ \operatorname{sgn}(x)(u_x-u_0),&u_x>u_0.
+ \end{cases}
+\]
+Since $u_x\le u_A$, this code lies in $[-1023,1023]$ and fits signed 11-bit
+two's complement. The unused value $-1024$ can be rejected. Decode $c=0$ to
+zero; otherwise reconstruct the original sign and magnitude bit pattern
+$u_0+|c|$. Only the zero code can merge distinct original values.
+
+\begin{lemma}
+For the base defined above, $\nu(u_0)<A/254$ whenever $u_0>0$.
+\end{lemma}
+\begin{proof}
+Write $u_A=128E+f$. If $u_A\le1023$, then $u_0=0$ and there is nothing to prove.
+Otherwise $E\ge8$. If $E\ge9$ and $f\le126$, the base has exponent field $E-8$
+and fraction $f+1$, hence
+\[
+ \frac{A}{\nu(u_0)}
+ =\frac{256(128+f)}{129+f}
+ \ge\frac{256\cdot128}{129}>254.
+\]
+If $f=127$, the base is the power of two with exponent field $E-7$, and the
+ratio equals $255$. Finally, for $E=8$ and $f\le126$, the base is subnormal and
+\[
+ \frac{A}{\nu(u_0)}
+ =\frac{128(128+f)}{f+1}\ge256.
+\]
+These cases exhaust the positive base patterns.
+\end{proof}
+
+\begin{theorem}[Query preservation]
+For every admitted source value $x$, every $B\ge1$, and every $s\ge A/127$,
+\[
+ Q_{s,B}(\operatorname{decode}(c(x)))=Q_{s,B}(x).
+\]
+\end{theorem}
+\begin{proof}
+A nonzero code reconstructs $x$ exactly. A zero code satisfies
+$|x|\le\nu(u_0)<A/254\le s/2$, or $x=0$ if $u_0=0$. Its reference integer
+rounding is therefore zero, as is the rounding of the decoded zero.
+\end{proof}
+
+The producer needs its ordinary maximum observation, one saturated integer
+subtraction per block, and comparisons/subtractions on bit patterns per value.
+This operation inventory is not a latency or area model. Future quantization
+still has to execute: the construction removes neither arbitrary-scale division
+nor the consumer's normalization and packing work.
+
+\section{A matching scalar lower bound}
+
+Call two source values equivalent when all admissible queries return identical
+integer codes. Any exact carrier must distinguish different equivalence classes.
+
+\begin{theorem}[Worst-case scalar information]
+For $A=127$ and $B=127$, the query family $\{Q_{s,127}:s\ge1\}$ has exactly
+$2045$ equivalence classes on finite BF16 values in $[-127,127]$. Consequently
+an independently encoded scalar needs at least 11 fixed bits in the worst case.
+\end{theorem}
+\begin{proof}
+Every value in $[-1/2,1/2]$ produces zero for every admissible scale, including
+the nearest-even half ties. For any distinct $1/2<x<y\le127$, choose $s=x+y$.
+Then $x/s<1/2<y/s<1$, so the two queries return zero and one. Negative values
+are distinguished by symmetry. A value of magnitude greater than $1/2$ is
+distinguished from the zero class and from values of opposite sign by $s=1$.
+
+The positive BF16 bit pattern of $1/2$ is hexadecimal $\mathtt{3f00}$ and that
+of $127$ is $\mathtt{42fe}$. The number of positive values strictly above $1/2$
+and at most $127$ is therefore
+\[
+ \mathtt{42fe}-\mathtt{3f00}=1022.
+\]
+There are $2\cdot1022+1=2045$ classes. Since $2^{10}<2045<2^{11}$, 11 fixed
+bits are necessary. The previous construction supplies an 11-bit upper bound.
+\end{proof}
+
+This lower bound is for the stated scale family, not automatically for a smaller
+family generated by a particular hardware min/max implementation. It also does
+not establish an expected-rate or entropy lower bound under a data distribution.
+
+\section{A block bound with fixed maximum metadata}\label{basis1}
+
+\begin{corollary}
+A block of 32 values with its last value fixed to $127$ requires at least
+341 total data-dependent bits to preserve all of the preceding queries, even if
+the block is encoded jointly and its maximum is known in advance.
+\end{corollary}
+\begin{proof}
+The other 31 values have $2045^{31}$ distinguishable query signatures. A common
+scale for the whole block suffices to distinguish any two signatures: choose a
+coordinate at which they differ and a scale distinguishing that coordinate.
+Moreover,
+\[
+ 2^{340}<2^{341}\left(1-\frac3{2048}\right)^{31}
+ =2045^{31}<2^{341},
+\]
+where the left inequality follows from
+$(1-3/2048)^{31}\ge1-93/2048>1/2$. Thus 341 bits are necessary.
+\end{proof}
+
+For example, 32 nine-bit scalar codes plus a 16-bit header provide only 304
+bits; ten-bit codes plus that header provide 336. Neither budget can implement
+the full worst-case contract without extra information elsewhere. This counts
+all data-dependent side information, copies and exceptional paths.
+
+\section{A collision for INT8 plus one continuation bit}
+
+Consider a source block with maximum $127$ and an initial nearest-even scale
+of one. The following three BF16 values share its INT8 code:
+\[
+\begin{array}{c|ccc}
+ x&Q_{1,127}(x)&Q_{8,127}(x)&Q_{380/127,127}(x)\\\hline
+ 15/4&4&0&1\\
+ 17/4&4&1&1\\
+ 9/2&4&1&2
+\end{array}
+\]
+The two future queries have three distinct output pairs. A fixed per-element
+format consisting only of that INT8 code and one additional bit cannot
+distinguish all three. Both future scales can occur as ideal min/max INT8
+scales from BF16 maxima: $1016/127=8$ and $380/127$, respectively. This is a
+specific failure of that carrier contract, not a new general double-rounding
+principle or a lower bound for every possible nine-bit scalar encoding.
+
+\section{Dependence on source precision and future code width}
+
+The information cost can also be expressed as a function of the source
+significand and the permitted future integer width. Let $p\ge2$ be the source
+significand precision including its implicit leading bit, and put
+$P=2^{p-1}$. A normal source value has integer significand $m$ with
+$P\le m\le2P-1$. Let the future signed integer width be $b\ge2$, with symmetric
+code bound $B=2^{b-1}-1$. This section assumes that the interval from
+$A/(2B)$ to $A$ stays in the source format's normal range. It makes no claim
+about a smaller implementation-specific scale menu.
+
+\begin{theorem}[Normal-interval bound]
+For all scales $s\ge A/B$, the maximum number of positive, nonzero
+query-equivalence classes is
+\[
+ M_{p,b}=Pb-\left\lfloor\frac{P}{B}\right\rfloor.
+\]
+The maximum is attained when $A$ is a power of two and the normal-range
+assumption holds. The minimum uniform scalar width supporting every such
+block maximum is therefore
+\[
+ r_{p,b}=\left\lceil\log_2(2M_{p,b}+1)\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+Values with magnitude at most $\theta=A/(2B)$ form one zero class. Any two
+positive source values above $\theta$ are distinguished by $s=x+y>A/B$ as
+before. Thus it remains to count representable values in $(\theta,A]$.
+
+Write $A=m2^{e-(p-1)}$, where $e$ is the unbiased normal exponent of $A$.
+Relative to exponent $e-b$, the threshold has
+significand $t=m(B+1)/B=m+m/B$. If $t<2P$, the difference between the ordered
+source indices of $A$ and the greatest representable value at most $\theta$ is
+\[
+ Pb-\lfloor m/B\rfloor\le Pb-\lfloor P/B\rfloor.
+\]
+If $t\ge2P$, normalization increases the threshold exponent by one and the
+count is
+\[
+ Pb-P+m-\lfloor t/2\rfloor
+ =Pb-P+\left\lceil\frac{m(B-1)}{2B}\right\rceil.
+\]
+This is at most $Pb-\lfloor P/B\rfloor$: use $m\le2P-1$ and
+\[
+ \left\lfloor\frac PB\right\rfloor
+ \le\frac PB\le\frac12+\frac{P-1/2}{B}.
+\]
+For $m=P$ and $B>1$, the first case attains the upper bound. For $B=1$
+(hence $b=2$), the second case gives exactly $P$. The class count includes
+negative values and the zero class. A monotone interval index encodes these
+classes with the stated width.
+\end{proof}
+
+For BF16, $p=8$ and $P=128$. Under the preceding normal-interval assumptions:
+\[
+\begin{array}{c|rrrrrrr}
+ b&2&3&4&5&6&7&8\\\hline
+ M_{8,b}&128&342&494&632&764&894&1023\\
+ r_{8,b}&9&10&10&11&11&11&11
+\end{array}
+\]
+These are derived worst-case information counts. Even a family of future
+two-bit quantizers can require nine source bits when its scale is not fixed
+at encoding time. They are not measured codec rates or new native hardware
+precisions. The earlier explicit 11-bit BF16 construction separately covers
+subnormal inputs and block maxima; no unproved general subnormal extension is
+needed for that construction.
+
+\section{Implementation and comparison boundaries}
+
+For blocks of 32, independently packed 11-bit codes plus a 16-bit maximum use
+46 logical bytes rather than the 64 bytes of raw BF16. Banking, alignment,
+headers, read/write traffic and other live consumers can remove this advantage.
+No throughput, energy, or whole-network benefit is inferred from this count.
+
+This carrier does not preserve raw moments, arbitrary VPU operations or all
+smaller-scale clipping policies. Correctly rounded division in a concrete host
+format, approximate reciprocals, FTZ, signed zeros and scale rounding need their
+own execution contract. The theorems use the reference operation defined above.
+No exhaustive implementation test or mechanized proof is claimed here.
+
+If a later INT8 consumer reads a union of complete producer blocks, its maximum
+$A_{\rm consumer}$ is at least each constituent block maximum. Its ideal
+min/max scale $A_{\rm consumer}/127$ therefore meets the theorem's lower bound
+for every source block. A consumer reading only part of a producer block need
+not satisfy this condition. Neither arbitrary regrouping nor an exact maximum
+for arbitrary subsets follows from one stored block maximum. The representation
+needs an explicit query/grouping contract or an appropriately priced fallback.
+Intentional clipping and scale prediction below the admitted minimum similarly
+require a different contract.
+
+Correct rerounding and retained rounding information have established
+foundations~\cite{saiki2026,kornerup2012}. Early convolution quantization and
+reuse are also prior art~\cite{facq2026}. The distinction examined here is the
+information required to answer a declared set of \emph{future} quantization
+queries. The elementary counting argument and compact exponent encoding alone
+do not establish a novel PhD contribution.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Reference operations and admissible inputs} (p.~\pageref{basis0}) and
+\emph{A block bound with fixed maximum metadata} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{saiki2026}
+B.~Saiki, B.~Zorn, C.~Richey, and Z.~Tatlock.
+\emph{When Double Rounding is Correct}.
+arXiv:2610.09005v2,2026.
+\url{https://arxiv.org/abs/2610.09005v2}.
+
+\bibitem{kornerup2012}
+P.~Kornerup, J.-M.~Muller, and A.~Panhaleux.
+\emph{Floating-Point Arithmetic on Round-to-Nearest Representations}.
+arXiv:1201.3914v1,2012.
+\url{https://arxiv.org/abs/1201.3914v1}.
+
+\bibitem{facq2026}
+R.~Facq, S.~Ben Ali, and O.~Sentieys.
+\emph{MicroQonv: Reshaping Convolution Tensors for Efficient Microscaling in
+Training and Inference}.
+arXiv:2609.28358v1,2026.
+\url{https://arxiv.org/abs/2609.28358v1}.
+\end{thebibliography}
+\end{document}

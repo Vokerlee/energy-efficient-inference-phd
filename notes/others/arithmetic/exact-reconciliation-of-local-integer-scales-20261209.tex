@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Exact reconciliation of independently scaled integer source cells}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Question and established mechanisms.}\label{basis0}
+Can a previously quantized activation vector with several local scales feed
+one ordinary integer dot product without another rounding operation?
+Short scaled dot products are an established hardware mechanism
+\cite{vsquant}; bounded integer scale absorption is also established
+\cite{integerexact}. The following classical GCD criterion separates that
+capability from an unconditional rewrite of already full-range operands.
+It is not a new quantization principle or a selected PhD contribution.
+
+\paragraph{Reference and variables.}
+There are $r\ge1$ consecutive source cells. Cell $g\in\{1,\ldots,r\}$
+contains $n_g\ge1$ integer codes $q_{g,k}\in[-L,L]$, where
+$k\in\{1,\ldots,n_g\}$ and $L=127$ for symmetric INT8.
+Its finite positive binary32 scale is $s_g$.
+The \emph{real encoded coefficient} is $x_{g,k}=s_gq_{g,k}$.
+An all-zero cell may use scale zero and imposes no coefficient constraint.
+For arbitrary receiving weights $w_{g,k}$ the encoded linear operator is
+\[
+ y=\sum_{g=1}^r\sum_{k=1}^{n_g}s_gq_{g,k}w_{g,k}.
+\]
+We seek a positive scalar $\beta$ and integer codes
+$v_{g,k}\in[-L,L]$ such that
+$x_{g,k}=\beta v_{g,k}$ at every coordinate. This suffices to write
+$y=\beta\sum_{g,k}v_{g,k}w_{g,k}$ in real arithmetic.
+It is necessary when the rewrite must work for \emph{every} receiving weight
+vector, as seen by choosing each coordinate basis vector in turn.
+A specific fixed matrix may admit additional coincidences.
+
+\paragraph{Dyadic summaries.}\label{basis1}
+Choose a power-of-two denominator $D$ such that $s_g=a_g/D$ with integer
+$a_g>0$ for every nonzero cell. Define
+\[
+ d_g=\gcd_k|q_{g,k}|,\qquad
+ p_g=\max_k|q_{g,k}|,\qquad
+ G=\gcd_{g:p_g>0}(a_gd_g),\qquad
+ P=\max_{g:p_g>0}(a_gp_g).
+\]
+Here the GCD of an all-zero list is zero; those cells are omitted in $G$.
+Treat an entirely zero vector separately. $G/D$ is the greatest common
+quantum of its nonzero encoded coefficients, while $P/D$ is their maximum
+absolute value.
+
+\begin{proposition}[Exact lane-width criterion]
+With an unrestricted exact scalar $\beta$, a symmetric INT8 representation
+exists if and only if $P/G\le127$. The smallest achievable maximum absolute
+integer code is $P/G$.
+\end{proposition}
+\begin{proof}
+Taking $\beta=G/D$ gives integer codes $a_gq_{g,k}/G$ with maximum $P/G$.
+Conversely, if every coefficient equals $\beta v_{g,k}$, then the integer
+numerators $a_gq_{g,k}$ are multiples of $\beta D$.
+Their integer linear combinations include $G$ by B\'ezout's identity, hence
+$G/(\beta D)$ is a positive integer. Thus $\beta\le G/D$, and the largest
+integer magnitude $P/(\beta D)$ is at least $P/G$.
+\end{proof}
+
+\begin{proposition}[Full-range cells leave no scale headroom]
+Suppose every active cell has $d_g=1$ and $p_g=127$.
+If any two active scales differ, exact common-scale INT8 is impossible.
+\end{proposition}
+\begin{proof}
+Now $G=\gcd_g a_g$ and $P=127\max_g a_g$.
+Distinct positive $a_g$ imply $\max_g a_g/G\ge2$,
+so $P/G\ge254$.
+\end{proof}
+
+The hypotheses matter. Scales $1$ and $2$ with respective
+$(d_g,p_g)=(2,126)$ and $(1,63)$ give $G/D=2$ and $P/G=63$;
+these unequal scales \emph{can} merge. The code GCD must be computed from
+the actual complete cells rather than inferred from scale names.
+
+\paragraph{Contiguous partitions and restricted cost.}
+A consecutive interval of cells is admissible when its criterion satisfies
+$P/G\le127$. Every subinterval of an admissible interval is admissible.
+Therefore taking the longest admissible prefix, then repeating on the
+remainder, minimizes the number of admissible contiguous parts: an optimal
+first part cannot end after the greedy prefix, and removing that prefix
+leaves subintervals of the remaining optimal parts. Zero-only parts can be
+absorbed into neighbours or omitted.
+This is a restricted partition result, not a bound for arbitrary
+reordering, local-scale hardware, approximate recoding or weight-specific
+rewrites.
+
+One constructive single-scale, 256-lane implementation uses the same full
+weight bank for every part, with zeros in activation positions belonging to
+other parts.
+It needs no dynamic RHS permutation, but each part then pays a complete
+input/output transaction unless a separate accumulation mechanism is supplied.
+Native scaled-partial hardware \cite{vsquant} is a stronger alternative;
+its internal partial sums need not traverse an external result interface.
+
+\paragraph{Finite arithmetic and practical limits.}
+The criterion concerns $s_gq_{g,k}$ as a real product, not
+$\operatorname{RN}_{32}(s_gq_{g,k})$ rounded separately per coordinate.
+Here $\operatorname{RN}_{32}$ denotes nearest-even binary32 rounding.
+It also does not equate scaled partial-dot summation with one rescaled dot
+under binary32 rounding. A positive result permits an unrestricted scalar:
+its representability, storage and actual multiplication need separate checks.
+The oracle uses exact rational arithmetic; no cheap online GCD circuit,
+hardware throughput, area or energy saving is established.
+Reduced initial codebooks can reserve scale headroom \cite{integerexact};
+the full-range obstruction must not be extended to them.
+
+\paragraph{Executed gate.}
+On the existing 48 saved convolution operators, linear early INT8 has
+$156\,158$ nonzero query groups. Exact contiguous parts total $170\,655$, exactly
+the active-scale-run count; no unequal-scale query becomes a single INT8
+part. Separate constructed examples demonstrate admissible unequal scales.
+These are frozen-source observations, not a universal distribution claim
+or a receiving-product/task-quality experiment.
+The previously implemented power-of-two-compatible continuation control uses
+a different scale policy; its numerical and interface costs must be compared
+without calling it equivalent to arbitrary linear scales.
+Quantizing before convolution lowering is already established
+\cite{microqonv}; it does not remove local scale-application costs.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Question and established mechanisms} (p.~\pageref{basis0}) and
+\emph{Dyadic summaries} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{3}
+\bibitem{vsquant} S.~Dai et al. VS-Quant: Per-vector Scaled Quantization for
+Accurate Low-Precision Neural Network Inference. MLSys, 2021.
+\url{https://arxiv.org/abs/2102.04503v1}. Section 5.
+\bibitem{integerexact} S.~Kang et al. Integer-Exact Microscaling:
+Accurate 4-Bit Weight Formats for INT8 Matrix Units. Preprint, 2026.
+\url{https://arxiv.org/abs/2611.00486v2}. Section 3.
+\bibitem{microqonv} R.~Facq et al. MicroQonv: Reshaping Convolution Tensors
+for Efficient Microscaling in Training and Inference. Preprint, 2026.
+\url{https://arxiv.org/abs/2609.28358v1}. Sections III-B and IV-B.
+\end{thebibliography}
+\end{document}

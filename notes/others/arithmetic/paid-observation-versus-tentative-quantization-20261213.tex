@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Paying for a precision decision: observation, tentative encoding and rereads}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the decision being compared}
+This is NEW analysis AFTER source02aca4853/run49081724267. It is not
+part of that finite gate, a measured implementation, a priority claim or a
+hardware energy result. It tests whether a useful numerical summary actually
+avoids work when a strong direct implementation is allowed.
+
+Let$X=(x_1,\ldots,x_n)$,$n\ge1$, be available finite binary source values.
+Fix$\varepsilon>0$ and one symmetric positive integer code bound$q$.
+For$M=\max_i|x_i|>0$, set$a=\lceil\log_2(M/q)\rceil$. The low representation
+uses nearest-even reconstruction on$2^a\mathbb Z$, with no clipping or exponent
+exceptions. Its exact source-error contract is
+\[
+ \max_i\operatorname{dist}(x_i,2^a\mathbb Z)\le\varepsilon.       \tag{1}
+\]
+The policy chooses low exactly when(1) holds; otherwise it emits an exact
+source representation. The zero block is handled separately. A certified-safe
+higher format could replace the exact fallback only after specifying its
+own arithmetic and encoding costs. This local contract is not final neural
+task quality or the error of a receiving GEMM.
+
+Both implementations below must choose the SAME policy action and deliver
+the SAME selected codes before the next consumer can use them. A tentative
+code is not committed output. Source storage, transaction access, scratch
+capacity and the action's commit point are part of the comparison.
+
+\section{Two legal implementations and a half-step control}\label{basis0}
+The observer computes the already-derived fixed-tolerance quantities
+\[
+ B=\min_i b_\varepsilon(x_i),\qquad
+ b_\varepsilon(x)=\min\{k:\operatorname{dist}(x,2^k\mathbb Z)>\varepsilon\},
+\]
+with$+\infty$ when$|x|\le\varepsilon$. It selects low iff$a<B$ and then
+encodes the source in the selected representation. Acquiring$B$ has a cost;
+its small retained size is not a cheap acquisition theorem.
+
+The direct implementation, after$a$ is known, encodes the low candidate
+and checks its exact residual while traversing the source. It retains
+tentative low codes, checks once per legal transaction, and stops on a failed
+transaction. It then emits fallback for the already inspected prefix by
+rereading it, and emits fallback for the previously unread tail on its first
+read. The prefix may need destination reallocation or overwrite; those costs
+and the provisional-code capacity are charged. The original source must
+remain available until commit. If the interface does not allow this schedule,
+it must be replaced with its actual legal schedule, not assumed for free.
+
+If$2^{a-1}\le\varepsilon$, the universal half-step bound already proves(1).
+Then the direct path skips all per-value error checks and encodes low once.
+An observer prepared before the final$M$ was known may have paid for$B$
+unnecessarily. This strong control is required before claiming that an error
+observer is necessary for every block.
+
+\section{Transaction-rounded source service}
+Let one legal source transaction carry at most$d$ values and let
+$T=\lceil n/d\rceil$. This is an explicitly chosen source service, not an
+assertion that every memory path on the accelerator has the LHS interface.
+Let$f\in\{0,1\}$ indicate failure of(1). On failure let$J$, $1\le J\le T$,
+be the number of source transactions actually read before stopping. It includes
+in-flight reads. A serialized legal checker can achieve
+$J=\lceil r/d\rceil$ when the first violating coordinate is$r$; pipelining
+can increase$J$. Set$fJ=0$ on success. All costs below count transactions,
+including a masked last transaction, rather than a fractional scalar prefix.
+
+\begin{proposition}[Restricted source-read comparison; analytical]
+If$M$ is supplied before the first source read and the observer first acquires
+$B$ without retaining a source-recovering representation, it uses$2T$ source
+transactions: observation then selected encoding. The direct path described
+above uses$T+fJ$. Thus the observer saves no source reads for this one decision:
+\[
+ R_O-R_D=T-fJ\ge0.                                           \tag{2}
+\]
+If instead BOTH methods must first scan the retained source to obtain$M$,
+and the observer fuses acquisition of$B$ into that scan, then
+\[
+ R_O=2T,\qquad R_D=2T+fJ.                                  \tag{3}
+\]
+\end{proposition}
+Equation(2) counts a deliberately stated observer schedule, not every possible
+algorithm using the same statistic. Buffering raw values during observation
+can replace external rereads with local storage and local reads, but changes
+the paid interface; it is not an uncharged exception. In(3), both algorithms
+already pay for the range pass. Only the failed tentative prefix is an extra
+direct read; claiming a mandatory whole-source replay on every rejection
+would weaken the control. If sources cannot be reread, the comparison must
+price their retention or regeneration instead.
+
+The claim is about source service, not total work or latency. It is valid
+under the retained-source and tentative-buffer conditions stated above; it
+does not assert which implementation wins on a real device.
+
+\section{The observer's actual break-even obligation}\label{basis1}
+For the second contract(3), subtract common range acquisition, selected-code
+emission and selected consumer work. Let$C_B(X)$ be observer acquisition and
+state-service cost. Let$C_Q(X)$ be direct residual-check cost up to acceptance
+or rejection. Let$C_L^{\rm wasted}(X)$ be the discarded low-encoding work on
+a rejected prefix, zero on acceptance. Let$C_R(J)$ be extra prefix-read cost,
+and$C_T(X)$ the net direct provisional-buffer, rollback and control costs.
+These are explicitly priced resource terms; a scalar comparison, a transaction
+and a cycle are not interchangeable units. When comparing in one chosen
+additive price model, the observer is preferable precisely when
+\[
+ C_B(X)<C_Q(X)+C_L^{\rm wasted}(X)+fC_R(J)+C_T(X).             \tag{4}
+\]
+Shared overhead can be cancelled only if it is actually equal on both paths.
+Different scratch lifetimes, extra writes or changed overlap belong in(4).
+For a population expectation one must measure or justify the JOINT law of
+failure and prefix length, not insert an independent failure probability.
+Equation(4) is elementary accounting, not a new optimization theorem.
+
+The earlier analytical first-failure construction uses at most
+$\lceil\log_2(p+1)\rceil$ residual comparisons per source value of at most
+$p$ significand bits, after a magnitude check. Four comparisons for$p=8$ or11
+are NOT automatically cheaper than one trial-format check. Comparisons at
+different grids, extraction, reduction lanes and critical-path service have
+different hardware costs. Conversely, expensive rereads or repeated later
+queries may make a prepared observer worthwhile. No numerical break-even
+ratio follows from the count four alone.
+
+For genuine later reuse, let$C_{{\rm avoided},j}$ be work avoided for query$j$
+relative to its strongest direct legal path, and$C_{{\rm query},j}$ the
+observer's additional query and metadata-service cost. A necessary positive
+benefit ledger is
+\[
+ \sum_j(C_{{\rm avoided},j}-C_{{\rm query},j})>C_B.            \tag{5}
+\]
+Source emission remains paid per consumer. Later queries must retain the SAME
+tolerance and valid grouping/source version, or a separately sufficient state.
+Im2col aliases are reuse of existing values, not independent future sources.
+Neither a hypothetical large reuse count nor a free arbitrary gather is allowed.
+
+\section{The accelerator interface is not an abstract byte counter}
+Consider a device with separate argument and result memories. Its LHS service is256bytes per cycle:
+128BF16 or256FP8 values. Its fixed return is128FP32 scalars,512bytes.
+Proposed INT4/INT8 storage or compute modes are not the current FP8 instruction.
+
+If the compared observer really traverses the BF16 LHS path, $d=128$ is a
+permitted transaction model. A separate general-memory observer needs its
+actual ports and granularity. An$n$-value raw buffer, provisional low buffer,
+headers, retained RHS and any double buffering must jointly fit the relevant
+memory. There is no assumed minimum$M=128$ row dimension or unspecified extra
+RHS port. Output codes do not erase the obligatory FP32 result transfer.
+Throughput requires enough observation lanes or an explicit pipeline and
+overlap schedule. Cheap scalar arithmetic alone establishes none of these.
+
+\section{Prior art and research decision}
+Inline range detection and data-dependent width packing already exist.
+Padaki et al. disclose monitoring load/store/arithmetic traffic with leading
+and trailing counts; this is a technical disclosure, not a physical-energy
+measurement~\cite{padaki}. DPRed detects group widths in hardware, aligns
+containers and decompresses to local formats; its lossy cutoff uses profiling,
+and its main width detector preserves the represented fixed-point data~\cite{dpred}.
+These mechanisms cannot be claimed new by adding the word dynamic.
+
+The present consequence is restrictive: the known-range, single-format,
+retained-source case does not justify a separate prepass as a memory-read
+optimization. With an already mandatory range pass it remains a conditional
+trade under(4). The more promising observer role, if any, must come from an
+actual late-query/reuse contract or from analysis of unavailable reference
+values, with acquisition and uncertainty generation paid explicitly.
+The adjacent note on existential safe scales gives a four-extrema construction
+for independent REAL interval sources and odd symmetric code bounds. That
+construction avoids arbitrary-source enumeration, but obtaining the interval
+radii and verifying the source relation may still dominate its benefit.
+Its later one-sided completeness argument gives an even stronger ONE-query
+control: a range reduction and fixed-grid interval-distance reduction suffice
+for the exact worst local error when the actual coordinate projections are
+real intervals and the code bound is odd. Joint independence is not needed
+for that universal query. It remains needed for the simple existential
+capability intersection. Correlated connected sources can preserve the worst
+error while changing whether any safe source exists. This prevents a false
+claim that every source correlation necessarily makes the local guard looser.
+
+No new experiment is warranted solely to generate another successful algebra
+table. First select a reachable decision and source contract using existing
+operator/controller evidence, compare direct interval/encoding baselines, and
+derive what expensive work can be removed. Existing selective-reference timing
+negatives and conditional native arithmetic assumptions remain unchanged.
+This supporting accounting is not the sought level4 scientific apparatus.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two legal implementations and a half-step control} (p.~\pageref{basis0}) and
+\emph{The observer's actual break-even obligation} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-quantizer-safety-composition.md}{2026-12-13 quantizer safety composition} (run 49081724267).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{padaki} G. Padaki et al.
+Zero overhead block floating point implementation in CPU's. US8788549B2,2014.
+\url{https://patents.google.com/patent/US8788549B2/en}.
+Focused technical description of Figures3A--4 and scaling reviewed again;
+no legal-status interpretation or performance reproduction.
+\bibitem{dpred} A. Delm\'as Lascorz et al.
+DPRed: Making Typical Activation and Weight Values Matter In Deep Learning Computing.
+arXiv1804.06732v3,2018. Section4 detector, packing and decompression reviewed again.
+\url{https://arxiv.org/html/1804.06732v3}.
+\end{thebibliography}
+\end{document}

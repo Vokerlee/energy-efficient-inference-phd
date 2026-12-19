@@ -1,0 +1,179 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\dotp}[2]{\langle #1,#2\rangle}
+\title{A guarded five-product filtering path with a fixed precision policy}
+\author{}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status: working note for review.} The filtering identity is
+established algebra. The derivation below states sufficient finite-arithmetic
+conditions for a particular execution order; it is not a novelty, hardware
+energy or native-network accuracy claim.
+
+\section{Context and notation}
+Consider two adjacent outputs of a three-tap filter. One physical reduction
+block has length $K\in\{128,256\}$. Fix one input row and one output column;
+vectorization across rows and columns does not change this argument. Let
+$a,b,c,d\in\mathbb Z^K$ be stored activation codes, and let
+$u,v,w\in\mathbb Z^K$ be stored weight codes. Every code has magnitude at most
+$Q=127$. Activation exponents $e_a,e_b,e_c,e_d$ and the common weight exponent
+$E$ are integers in $[-50,50]$. Weight scales may vary between columns and
+reduction blocks but are shared by the three taps within the block.
+The represented real vectors are
+\begin{equation}
+ A=2^{e_a}a,\quad B=2^{e_b}b,\quad C=2^{e_c}c,\quad D=2^{e_d}d,
+ \qquad U=2^Eu,\quad V=2^Ev,\quad W=2^Ew.
+\end{equation}
+Here $\dotp{x}{y}=\sum_{k=1}^Kx_ky_k$ denotes a dot product.
+The reference first adds its first two tap products, then the third:
+\begin{align}
+ z_0&=\fl\bigl(\fl(\dotp{A}{U}+\dotp{B}{V})+\dotp{C}{W}\bigr),\\
+ z_1&=\fl\bigl(\fl(\dotp{B}{U}+\dotp{C}{V})+\dotp{D}{W}\bigr).
+ \label{eq:reference}
+\end{align}
+The operator $\fl$ is binary32 rounding to nearest, ties to even. Dot
+products in this reference use exact code products accumulated in binary32,
+then a power-of-two scale. Bounded integers make those dot products exact;
+this is proved below. Native BF16 inference is a separate reference.
+
+\section{Known identity and runtime guards}\label{basis0}
+Define finer shared exponents $h_0=\min(e_a,e_b)$ and
+$h_1=\min(e_c,e_b)$. Form integer difference vectors
+\begin{align}
+ r_0&=2^{e_a-h_0}a-2^{e_b-h_0}b,\\
+ r_1&=2^{e_c-h_1}c-2^{e_b-h_1}b,
+ \qquad s=u+v.
+\end{align}
+The exponent differences and ranges are checked without a dot product:
+\begin{equation}
+ |e_a-e_b|\le1,\quad |e_c-e_b|\le1,\qquad
+ \|r_0\|_\infty\le Q,\quad\|r_1\|_\infty\le Q,\quad\|s\|_\infty\le Q.
+ \label{eq:guards}
+\end{equation}
+The infinity norm is the maximum absolute vector entry. Prepared weight
+codes restricted to $[-63,63]$ guarantee $\|s\|_\infty\le126$; otherwise the
+weight condition is checked once during preparation.
+Using the standard two-tap filtering identity, followed by the unchanged
+third tap, compute five dot products:
+\begin{align}
+ p_0&=2^{h_0+E}\dotp{r_0}{u},&
+ p_1&=2^{h_1+E}\dotp{r_1}{v},&
+ p_s&=2^{e_b+E}\dotp{b}{s},\\
+ p_c&=2^{e_c+E}\dotp{c}{w},&
+ p_d&=2^{e_d+E}\dotp{d}{w}.
+\end{align}
+Reconstruction uses
+\begin{equation}
+ \widetilde z_0=\fl\bigl(\fl(p_0+p_s)+p_c\bigr),\qquad
+ \widetilde z_1=\fl\bigl(\fl(p_1+p_s)+p_d\bigr).
+ \label{eq:five}
+\end{equation}
+Fast-filtering identities and their transformation costs are established
+background~\cite{Lavin2016}; restricting pre-transform ranges to avoid integer
+Winograd overflow is also established~\cite{Yao2022}. Those sources do not
+by themselves establish the particular binary32 execution-order claim below.
+
+\section{Sufficient finite-arithmetic guarantee}
+\begin{proposition}
+Under the stated code/exponent bounds and guards~\eqref{eq:guards},
+\eqref{eq:five} equals the fixed-code reference~\eqref{eq:reference} in
+binary32 arithmetic. Bit identity additionally assumes the same canonical
+positive zero for an exact zero dot product and exact cancellation, and
+identical treatment of zeros in subsequent operations.
+\end{proposition}
+\begin{proof}
+Every code dot product has sum of absolute product magnitudes at most
+$KQ^2\le256\cdot127^2=4\,129\,024<2^{24}$. Each code product and every
+partial sum are therefore exactly representable in binary32, independently
+of their reduction order. This uses binary32's 24-bit significand, not a
+statistical cancellation assumption~\cite{Goldberg1991}.
+
+On the common grid $2^{h_0+E}$, the direct first-two-tap result is the integer
+\begin{equation}
+ t_0=2^{e_a-h_0}\dotp{a}{u}
+       +2^{e_b-h_0}\dotp{b}{v}.
+\end{equation}
+At most one of the two shifts is one; the other is zero. Consequently its
+absolute-sum bound is $3KQ^2$. The alternative reconstruction is the same
+integer because
+\begin{equation}
+ \dotp{r_0}{u}+2^{e_b-h_0}\dotp{b}{u+v}=t_0.
+\end{equation}
+Each intermediate in this reconstruction is bounded in absolute value by
+$3KQ^2\le12\,387\,072<2^{24}$. Hence both first-two-tap additions are exact.
+The same argument on grid $2^{h_1+E}$ applies to
+$\dotp{B}{U}+\dotp{C}{V}$ and $p_1+p_s$.
+
+Scaling by the stated powers of two is exact and remains normal and finite:
+nonzero grid values are at least $2^{-100}$, and the magnitude bounds remain
+below the binary32 overflow range. The unchanged third tap is then added
+to the identical binary32 first-two-tap result in the identical order.
+This final addition may round, but does so identically in both paths.
+\end{proof}
+
+\paragraph{Multiple reduction blocks.}\label{basis1}
+Apply the proposition separately at each block, retain the original block
+order, and use the same binary32 block-summation operation. Induction then
+preserves the final result. Combining blocks before reconstruction, changing
+scales or using a different accumulation format requires a separate proof.
+Hardware departures from the specified arithmetic are outside this result.
+
+\section{A stronger direct comparator}
+For code vectors $x,y\in\mathbb Z^K$, define
+\begin{equation}
+ c(x,y)=\mathbf1_{x\ne0}+\mathbf1_{y\ne0\,\wedge\,y\ne x}.
+\end{equation}
+The symbol $\mathbf1_P$ is one if predicate $P$ holds, zero otherwise; vector
+comparisons concern all entries. One integer dot product can serve two equal
+code vectors with the same weights even when their reconstruction scales
+differ. A zero-aware direct comparator thus costs
+\begin{equation}
+ n_{\mathrm{direct}}=c(a,b)+c(b,c)+c(c,d)
+\end{equation}
+issued row vectors per output-column window. The guarded identity costs
+\begin{equation}
+ n_5=\mathbf1_{r_0\ne0}+\mathbf1_{r_1\ne0}
+           +\mathbf1_{b\ne0}+c(c,d).
+\end{equation}
+Select it only if the range conditions hold and $n_5<n_{\mathrm{direct}}$.
+Equal-code reuse is a baseline optimization, not a new identity. Further
+signed-code reuse or structural reuse can strengthen this comparator.
+No result here prices transform scans, compaction, weight setup, fan-out,
+ports or energy; fewer issued vectors need not reduce total energy.
+
+\section{Safe substitution beneath a fixed precision selector}
+Suppose an existing deterministic selector chooses quantized activation
+codes and scales before execution. Keep those decisions unchanged. Preserve
+its original four-product rows, and substitute the guarded five-product
+path only for its previously direct rows. By the proposition, each selected
+block result remains unchanged; so does its block sum. Complete network
+outputs remain unchanged if every modified operation satisfies this contract
+and all other operations and their inputs are deterministic and unchanged.
+This is a conditional substitution theorem, not a proof that the original
+precision selector preserves native-network quality or causal dependencies.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Known identity and runtime guards} (p.~\pageref{basis0}) and
+\emph{Multiple reduction blocks} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Lavin2016} A. Lavin and S. Gray.
+Fast Algorithms for Convolutional Neural Networks. CVPR,2016.
+\url{https://arxiv.org/abs/1509.09308v2}.
+\bibitem{Yao2022} Y. Yao, C. Wang and J. Huang.
+Quantized Winograd Acceleration for CONV1D Equipped ASR Models on Mobile
+Devices. ICASSP,4803--4807,2022.
+\url{https://doi.org/10.1109/ICASSP43922.2022.9746285}.
+\bibitem{Goldberg1991} D. Goldberg. What Every Computer Scientist Should Know
+About Floating-Point Arithmetic. ACM Computing Surveys 23(1):5--48,1991.
+\url{https://doi.org/10.1145/103162.103163}.
+\end{thebibliography}
+\end{document}

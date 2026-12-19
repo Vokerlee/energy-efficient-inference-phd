@@ -1,0 +1,481 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Dyadic rounding responses: positive state realizations and prefix-bank tradeoffs}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+All propositions in this piece are analytical derivations. No code, numerical gate,
+formal proof checker or device implementation was run for them. The earlier
+35/36-feature gate942d0010d/run49140907391 remains unchanged and does not verify
+this later realization or its state updates. Priority and practical benefit
+are unestablished.
+
+Positive realization, transition-compatible nonnegative factorization and
+minimum positive state dimension are established subjects\cite{benvenuti,liu}.
+Finite-word implementation forms already expose intermediate arithmetic,
+scaling and representation-dependent error\cite{feng}. This note does not
+introduce a new general realization theory. Its potential contribution is an
+explicit construction and a scoped optimal tradeoff for one rounding family.
+All arithmetic costs below count algebraic vector additions or input copies,
+not chip cycles, energy, bytes or complete implementation cost.
+
+\section{Quantizer and finite future family}\label{basis0}
+Let $p,R$ be integers with $2\le p<R-1$, let $H=R-p$, and set $q=2^{1-R}$.
+The nonnegative quantizer $Q$ uses nearest rounding, ties to the even ordered
+code, and saturation at one. Its ordered reconstruction set is
+\[
+ \{nq:0\le n<2^{p-1}\}\ \cup\
+ \{a q2^k:2^{p-1}\le a<2^p,\ 0\le k<H\}\ \cup\{1\}.
+\]
+Here $n,a,k$ are integers. The quantum $q$ is the least positive value; $p$
+is significand precision. A source $w\in[0,1]$ has response vector
+\[
+ b(w)=(Q(w),Q(w/2),\ldots,Q(w/2^{R-1}))^T\in\R_+^R.
+\]
+Later responses are zero, since $w/2^R\le q/2$ and the zero midpoint belongs
+to zero. This is a fixed final quantizer, not block-local rescaling.
+
+Quarter-cell representatives are
+\[
+ w=(a+t)q2^k,\qquad t\in\{1/4,3/4\},
+\]
+where $0\le a<2^p$ when $k=0$, and $2^{p-1}\le a<2^p$ when $1\le k<H$.
+They give $2^p(H+1)$ future classes, including the zero-response class.
+To see sufficiency, in binade $k$ a preimage of a normal midpoint has spacing
+$q2^k$ and half-step offset; preimages of subnormal midpoints supply only
+integer multiples of $q2^k$. Their union therefore has half-step spacing.
+The low range has half-quantum spacing. Each open cell has the indicated
+quarter representative. At a boundary, every affected comparison has the same
+tie owner: normal comparisons retain the same significand parity under exact
+dyadic scaling, while an integer boundary has one relevant subnormal tie.
+Assign the boundary to that adjacent cell. The endpoint one belongs to the
+last class. Thus the representation can be assigned by the whole response
+class, including ties, rather than by rounding the source only once.
+
+This argument concerns the specified real/dyadic family. For the concrete
+$p=4,R=18$ case, relevant FP32 source attenuations are exact above the zero
+threshold, which is well inside the normal range. No such machine-format
+claim is made for arbitrary $R$. The construction does not assert
+arbitrary-factor continuation, FTZ behavior or another format's conformance.
+
+\section{A minimum-state positive binary representation}
+Define $R$ response generators $u_j\in\R_+^R$ for $0\le j<R$:
+\[
+ u_0(r)=q\,\mathbf1_{r=0},\qquad
+ u_j(r)=\begin{cases}
+ q2^{j-r-1},&0\le r<j,\\ q,&r=j,\\0,&r>j,
+ \end{cases}\quad(1\le j<R).
+\]
+The matrix $U=[u_0\ \cdots\ u_{R-1}]$ is upper triangular with diagonal $q$.
+Define the prefix generator $P_k=\sum_{j=0}^k u_j$, for $0\le k<R$. Then
+\[
+ P_k(r)=q2^{k-r}\mathbf1_{r\le k}.
+\]
+The quantity $P_k$ is a response vector, not a stored scalar numerator.
+
+Write $a=\sum_{i=0}^{p-1}a_i2^i$, with bits $a_i\in\{0,1\}$, and let
+$c=\mathbf1_{t=3/4}$. For a representative $(a+t)q2^k$,
+\begin{equation}\label{eq:binary}
+ b(w)=\sum_{i=0}^{p-1}a_i u_{k+i+1}+cP_k.
+\end{equation}
+Indeed, at $r\le k$ nearest rounding gives $(a+c)q2^{k-r}$. At $r=k+s>k$,
+uniform subnormal rounding gives
+$q(\lfloor a/2^s\rfloor+a_{s-1})$, with missing bits defined as zero.
+The positive offset $t$ resolves each half-step in the direction determined
+by that bit. Substitution of $u_j$ gives the same expression. There are no
+coefficient overlaps: mantissa indices exceed $k$, while the carry prefix
+uses indices0 through$k$.
+
+\begin{proposition}
+The full family has an $R$-state positive realization with binary source
+coefficients and at most $R$ unit-copy contributions per source. Its real
+linear dimension and minimum positive realization dimension are both $R$.
+\end{proposition}
+\begin{proof}
+Expand $P_k$ in\eqref{eq:binary}. Every source coefficient is zero or one.
+The top representative has $a=2^p-1$, $k=H-1$, $c=1$, hence uses all $R$
+generators. Every generator occurs as a source response: $u_0$ is obtained
+with $a=0,k=0,c=1$; low $u_j$ use a single mantissa bit at $k=0$; for $j\ge p$
+use $a=2^{p-1}$, $k=j-p$, $c=0$. Thus the response family contains the $R$
+independent columns of $U$. No real linear summary of smaller dimension
+represents all responses for arbitrary value vectors. This lower bound does
+not cover arbitrary nonlinear finite-word encodings or imply a device-call
+bound. Positivity needs no extra dimension for this particular family.
+\end{proof}
+
+Let $S$ shift an $R$-component response one place, $(Sx)_r=x_{r+1}$, with
+$(Sx)_{R-1}=0$. Then $Su_j=u_{j-1}$ for $j\ge1$ and $Su_0=0$. If retained
+value rows are $X_j\in\R^N$, where $N$ is the number of value columns,
+attenuation is a shift of the $R$ state rows, and appending $(w,v)$ adds the
+binary source coefficients times $v\in\R^N$. Define $C$ as row0 of $U$;
+then the numerator after $r$ attenuations is $CA^rX$, with $UA=SU$.
+Feature counts obey the same update and give the matching mass. A zero mass
+requires refusal or an explicitly defined fallback.
+
+\subsection{A scalar test for this positive binary realization}
+For an arbitrary response vector$b\in\mathbb R^R$, the unique coordinates
+$f=U^{-1}b$ satisfy
+\[
+ qf_r=b_r-\sum_{t=r+1}^{R-1}b_t,\qquad0\le r<R.
+\]
+Substitution into the upper triangular system proves the identity by
+cancellation. Thus a response is in this positive cone exactly when every
+current entry dominates its later tail sum. It has binary coordinates exactly
+when each displayed difference belongs to$\{0,q\}$.
+The dyadic quantizer family above satisfies this stronger binary condition.
+This is a standard triangular inverse used here as a format-specific test,
+not a new general cone theorem.
+
+The test also explains a headroom limit. For a cap-at-one book and source2,
+the19-entry response begins$1,1,1/2,\ldots,q$. Its tail after the first entry
+sums to$2-q>1$, so its first coordinate in the19-state version of$U$ is
+negative (with the original quantum$q$ retained in the extended basis). The positive binary H1 representation cannot be transferred to
+that clipped H2 source merely by adding one shift position. A different
+positive state or separate initial product is needed.
+
+\subsection{Uniform integer quantization is another case, with different costs}
+This paragraph uses a separate uniform quantizer$Q_J(x)=\operatorname{RNE}(x)$
+clipped to the integer interval$[0,J]$, where$J$ is a positive integer and
+$J\le2^{R_u-1}$. Here $R_u$ is the number of possible nonzero dyadic responses;
+the quantum in the corresponding$U$ is1. Restrict sources to$0\le x\le J$,
+so clipping does not alter any response. For a noninteger$x=a+t$,
+$0<t<1$, the binary$U$ coordinates are
+\[
+ f_0=\mathbf1_{t>1/2},\qquad
+ f_j=\text{bit}_{j-1}(a)\quad(1\le j<R_u).
+\]
+At an exact midpoint use its tie owner. At an integer boundary all affected
+roundings have one consistent adjacent-cell owner, so a nearby noninteger
+representative gives the correct binary coordinates too. The endpoints are
+handled by their exact response; no source beyond the admitted range is
+required by the actual algorithm. This gives$R_u$ positive states, at most
+$R_u$ unit input copies, and a shift with no vector additions.
+For signed INT8 magnitudes the bounds127 and128 both fit$R_u=8$; a fixed source
+sign can be absorbed into the value vector. Restoring a physical scale and
+handling saturation outside the source range remain separate obligations.
+No native INT8 or bit-plane state primitive is thereby implied. This is a
+real-arithmetic construction and comparison case, not a new executed engine.
+It must also be compared with existing bit-serial/prefix arithmetic, rather
+than advertised as its invention.
+
+\section{Prefix banks: less input work, more state and update work}\label{basis1}
+Choose $K=\{k_1<\cdots<k_m\}\subseteq\{1,\ldots,R-1\}$ and add the
+$m$ generators $P_k$, $k\in K$, to all $R$ base generators $u_j$.
+Call this the \emph{prefix-bank family}; no optimum over arbitrary positive
+generators is claimed. $P_0=u_0$ is already available. The scheme uses the
+minimum-copy encoder of Lemma\ref{lem:copies} for each response and a transition
+compatible with every generator. Thus unused allocated banks are not counted
+as active extra states. All source coefficients remain binary, and a unit-copy contribution means adding one whole value
+vector to one feature. It is not a free scatter or an accelerator cycle.
+
+Let $a_K(z)=\max(\{0\}\cup\{k\in K:k\le z\})$, and let $L=\max(K\cup\{0\})$.
+Let $G_0$ be the greatest gap between consecutive entries of
+$0, K\cap\{1,\ldots,H-1\}, H$, in sorted order. The symbol $L$ here is an
+integer endpoint, not a decoder matrix or a network layer. Also define
+\[
+ J_K=\max_{p\le j<R}\bigl(j+1-a_K(j)\bigr).
+\]
+
+\begin{lemma}\label{lem:copies}
+The smallest possible worst-source unit-copy count for this fixed generator
+set, allowing any nonnegative source coefficients, is
+\[
+ c_*(K)=\max\{p+G_0-1,\ J_K\}.
+\]
+Binary coefficients attain the bound. If every added prefix ends below$H$,
+this simplifies to$\max\{p+G_0-1,R-L\}$.
+\end{lemma}
+\begin{proof}
+In the $U$ coordinates, every response is a binary vector. If $c=0$ its
+coordinate0 is zero, forbidding every prefix bank, so at most$p$ base copies
+are required. If $c=1$ and the mantissa has $t_1$ trailing one bits, its initial
+run of ones ends at $k+t_1$. Only prefix banks ending within that run can
+appear with a nonnegative coefficient. The largest such bank, with endpoint
+$\ell=a_K(k+t_1)$, covers the lower run using one contribution; every remaining
+one above$\ell$ requires its own base generator. No positive combination can
+use a larger bank or avoid these upper singleton contributions. The exact
+minimum is
+\[
+ k+1+\operatorname{popcount}(a)-a_K(k+t_1).
+\]
+For a non-all-one normalized mantissa, popcount is at most$p-1$ and the
+endpoint is at least$a_K(k)$. This gives at most$p+G_0-1$ copies. It is attained
+at the last $k$ of a greatest low-domain gap using the even mantissa$2^p-2$,
+which has$p-1$ ones and no trailing one. For the all-one mantissa, the count is
+$k+p+1-a_K(k+p)$, whose maximum is exactly$J_K$.
+Low-range mantissas at$k=0$ need at most$p$ contributions and do not increase
+the maximum. These arguments also rule out fewer contributions through
+fractional positive coefficients. When$L<H$, $J_K$ is at most
+$\max(G_0,R-L)$ and attains$R-L$ at$j=R-1$; the stated simplification follows.
+\end{proof}
+
+For exact attenuation the generator matrix $V_K=[U\ P_{k_1}\cdots P_{k_m}]$
+needs a nonnegative transition $A_K$ satisfying $V_KA_K=SV_K$.
+For successive anchors, the minimum positive decomposition is
+\[
+ SP_{k_i}=P_{k_i-1}
+ =P_{k_{i-1}}+\sum_{j=k_{i-1}+1}^{k_i-1}u_j,
+ \qquad k_0=0,
+\]
+where the first $P_{k_0}$ means $u_0$. Thus only copies and unit additions
+are required.
+
+\begin{lemma}\label{lem:shift}
+For $m\ge1$, the minimum worst-case number of vector additions for one
+attenuation in this prefix-bank family is $L-m+1$. The canonical transition
+above attains it; pointer/data movement and zero-state initialization are
+additional costs.
+\end{lemma}
+\begin{proof}
+The base shift has $R-1$ edges. The prefix columns need in total
+$\sum_i(k_i-k_{i-1})=L$ edges. Its nonzero output rows number $R+m-2$;
+canonical row accumulation therefore uses$L-m+1$ additions.
+For a lower bound independent of this counting schedule, the first prefix
+forces nontrivial sums at base rows0 through$k_1-1$, while each later prefix
+forces them at rows$k_{i-1}+1$ through$k_i-1$. Each such row has its own
+independent old base variable and an additional old prefix variable.
+Nonnegative generators cannot remove these contributions. These distinct,
+nonproportional output functions each require an addition, even if other
+intermediate expressions are shared. Their number is
+$k_1+\sum_{i>1}(k_i-k_{i-1}-1)=L-m+1$.
+All base-coordinate states are reachable from one source. Every added prefix
+also occurs as a source response: $P_k=b(q2^k)$. The minimum-copy encoder
+selects that bank alone. Thus all retained coordinates are reachable and
+span the whole state space. Hence compatibility is not being imposed
+only on an unreachable artificial coordinate space. The statement concerns
+positive linear updates and scalar arithmetic, not arbitrary bitwise encodings.
+\end{proof}
+
+\begin{proposition}\label{prop:tradeoff}
+Fix a copy budget$p\le s\le R$ and put$g=s-p+1$. The minimum number of added
+prefix banks is
+\[
+ m_{\min}=\left\lfloor\frac{H}{g}\right\rfloor.
+\]
+Equivalently, with$m$ added banks the minimum worst-source copy count is
+\[
+ s_{\min}(m)=p+\left\lfloor\frac{H}{m+1}\right\rfloor,
+ \qquad 0\le m<R.
+\]
+For a feasible fixed$m\ge1$, the minimum worst-case attenuation additions are
+\[
+ a_{\min}(m,s)=\max\{1,R-s-m+1\}.
+\]
+The base case$m=0$ uses$R$ copies and no attenuation additions.
+\end{proposition}
+\begin{proof}
+Lemma\ref{lem:copies} requires a low-domain backward gap of at most$g-1$ at
+every$k<H$, and$J_K\le s$. In particular the last anchor must satisfy$L\ge R-s$.
+Write$H=vg+r$, with$0\le r<g$. If$r>0$, the low-domain positions
+$g,2g,\ldots,vg$ each force a distinct anchor in
+$((i-1)g,ig]$, giving at least$v$ anchors. If$r=0$, those positions up to
+$(v-1)g$ force$v-1$ anchors, and$L\ge R-s=(v-1)g+1$ forces another. Thus at
+least$\lfloor H/g\rfloor$ banks are necessary even if high prefixes are allowed.
+
+For$r>0$, anchors$g,2g,\ldots,vg$ attain the copy budget: their low gaps are
+at most$g$, their final low tail is$r\le g-1$, and the high tail is at most$s$.
+For$r=0$, use$g,2g,\ldots,(v-1)g,(v-1)g+1$. When$g=1$ this includes$H$,
+which is why restricting prefixes to carry endpoints below$H$ would miss the
+$s=p$ case. For$s=R$, $g=H+1$ and the empty set suffices.
+Inverting the integer feasibility condition gives$s_{\min}(m)$.
+
+For attenuation cost, every scheme has$L\ge\max(m,R-s)$, so
+Lemma\ref{lem:shift} gives the stated lower bound. If$m<H$ and$g\ge2$,
+choose$m$ positive gaps at most$g$ with sum$L=\max(m,R-s)$; feasibility ensures
+$L\le mg$ and$L<H$. The final low tail is at most$g-1$, so these anchors meet
+the copy budget. If$m\ge H$, the initial segment$1,\ldots,m$ attains at most$p$
+copies and one addition. These constructions attain the lower bound. The
+$g=1$ feasible case has$m\ge H$ and is covered as well.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+The budget$p+1$ needs at least$\lfloor H/2\rfloor$ extra prefix banks and that
+many suffice. The resulting realization has
+\[
+ d=R+\lfloor(R-p)/2\rfloor,\qquad
+ c_{\max}=p+1,\qquad a=\lceil(R-p)/2\rceil.
+\]
+The minimum possible budget within all prefix-bank schemes is$p$. It is
+attained by$H$ extra banks$P_1,\ldots,P_H$, giving$d=2R-p$ and one attenuation
+addition. These are scoped optima over prefix generators, not all positive
+factorizations or all possible machine encodings.
+\end{proposition}
+\begin{proof}
+For$s=p+1$, Proposition\ref{prop:tradeoff} has$g=2$. Choose every second index
+ending at$H-1$: odd indices for even$H$, even indices for odd$H$.
+An explicit encoder uses a bank at$k$ when available. At a missing$k$, an even
+mantissa uses the previous bank, one extra base component and at most$p-1$
+mantissa bits. An odd mantissa instead uses the next bank, absorbing its
+lowest one bit. Both use at most$p+1$ contributions.
+A carry-zero all-one mantissa needs$p$ independent base generators, since its
+coordinate0 is zero and forbids all prefixes; thus fewer than$p$ copies are
+impossible in this family. For$s=p$, the even mantissas force every low bank
+$P_1,\ldots,P_{H-1}$, and the top all-one source additionally needs an anchor
+at least$H$. The initial segment through$H$ attains$p$ copies and one addition.
+\end{proof}
+
+For$p=4,R=18$, representative attaining points are:
+\begin{center}
+\begin{tabular}{rrrr}
+Extra banks$m$&Total states$d$&Worst input copies$s$&Attenuation additions$a$\\
+\toprule
+0&18&18&0\\
+1&19&11&7\\
+4&22&6&9\\
+7&25&5&7\\
+13&31&5&1\\
+14&32&4&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The25-state form uses banks$P_1,P_3,\ldots,P_{13}$. The32-state form shows why
+five copies must not be called a universal minimum: one bank beyond the31-state
+carry-chain construction reduces that bound to four. These are analytical
+constructions, not measured hardware Pareto points. They do not prove global
+25-state optimality outside the specified prefix-bank family. Different
+source frequencies can favor extra banks even when worst-case counts agree.
+
+\section{Inductive finite-word metadata, not an additional matrix product}
+This section specifies a possible sufficient error calculation; it was not
+implemented or numerically executed. Consider the H1 unit-copy realization.
+Let $X_{fj}$ be the exact retained value at feature$f$, column$j$, and
+$\widehat X_{fj}$ the FP32 state. Let $n_f$ be its exact nonnegative input
+count, and let $M_j$ bound the absolute values of all source values that may
+contribute. A monotone maximum over all inputs seen in the current epoch is
+sufficient; reducing it needs a separate validity proof. Maintain one scalar
+$e_f\ge0$ per feature with
+\[
+ |\widehat X_{fj}-X_{fj}|\le e_fM_j,\qquad
+ |X_{fj}|\le n_fM_j\quad\hbox{for all }j.
+\]
+All metadata must have the same source/version epoch as the value state.
+Unsigned count overflow, nonfinite state or insufficient range cause refusal,
+not wraparound. Increasing a valid $M_j$ preserves the bound.
+
+Let $u=2^{-24}$. For an exactly converted BF16 source vector appended once to
+feature$f$, one FP32 addition per column gives a sufficient update
+\[
+ n_f' =n_f+1,\qquad
+ e_f'\ge(1+u)e_f+u(n_f+1).
+\]
+For a merge of old features$f,g$ into$h$, a sufficient update is
+\[
+ n_h'=n_f+n_g,\qquad
+ e_h'\ge(1+u)(e_f+e_g)+u(n_f+n_g).
+\]
+Copies propagate $(n_f,e_f)$; a structurally zero state has $(0,0)$.
+These inequalities follow by separating the input errors from the rounded
+addition. FP32 additions that produce subnormal results are exact under the
+stated gradual-underflow model, since operands lie on its common subnormal
+lattice. No overflow or FMA contraction is permitted. The implementation must
+evaluate the metadata formulas outward with guarded integer conversions;
+writing a real inequality does not make its machine evaluation sound.
+
+The metadata updates are scalar and independent of$N$, whereas the retained
+value updates operate on whole vectors. Their counts, memory and schedule
+remain paid; they are not an extra observer GEMM. This is ordinary inductive
+componentwise error propagation, not a new general verification method.
+
+For a readout with nonnegative decoder coefficients$C_f$, suppose each scaling
+is exact in FP32, and the balanced addition depth is$g$. Exactness of those
+scalings needs its own range/lattice contract; the raw E4M3/BF16 case is
+explained in the companion precision-boundary note. Define
+$D=\sum_fC_fn_f$ and $\gamma_g=gu/(1-gu)$, assuming$gu<1$.
+The numerator error is bounded by
+\[
+ E_j\le\left((1+\gamma_g)\sum_fC_fe_f+\gamma_gD\right)M_j.
+\]
+Indeed, the propagated state error is at most$\sum C_fe_fM_j$ and the readout
+rounding error at most$\gamma_g\sum C_f(n_f+e_f)M_j$.
+The bound depends on the \emph{current} positive coefficient mass$D$ and
+current retained error metadata. It does not divide a cancelled old mass by a
+new small one. Intrinsic cancellation among signed values remains and can
+force a certificate to refuse. Lossy word conversion or negative transition
+coefficients require a different bound.
+
+For a matched mean, an integer-mass conversion and a final native division
+also need their errors. Their existing sufficient quotient formula and BF16
+cell test can be reused only with this new numerator bound and valid epochs;
+the old compiled metadata is not automatically valid for a new state graph.
+A once-per-row scalar reduction of$C_fe_f$ may be shared across value columns,
+followed by column-range products. It is not a free per-input computation.
+
+The updated feature representation need not equal a fresh canonical encoder
+of the attenuated source. Compatibility $V_KA_K=SV_K$ preserves its responses,
+not a unique redundant coordinate vector. Replacing counts by counts of the
+fresh encoder would therefore be unsound. With the actual unit transition,
+each origin still occupies disjoint supports in the$U$ coordinates, so it
+contributes at most one copy to any current feature, although its number of
+occupied features can grow after shifts. The initial five-copy guarantee is
+not a guarantee of five live coordinates forever. Actual transition, count
+and metadata work must be recorded.
+
+\section{What does not follow}
+The general positive-order problem is already difficult\cite{liu}; its hardness
+is not transferred to this bounded nilpotent family. In this example the
+ordinary and positive minimum state dimensions coincide. Input-copy sparsity,
+transition work and finite-word behavior add objectives beyond that dimension.
+This observation is not a new general apparatus by itself.
+
+The initial separate product for sources in$[0,2]$ requires care. A static
+construction uses one additional state and the$[0,1]$ representation on$w/2$.
+Writing its current output as$CX$, one attenuation has block transition
+\[
+ \begin{pmatrix}0&C\\0&A_K\end{pmatrix}.
+\]
+The first row requires decoding the future state; the cheap H1 attenuation
+count therefore does not automatically apply to H2. Codebook clipping changes
+that initial product. A stale-range source cannot silently inherit the H1
+cost or domain contract.
+
+The states contain signed value sums even though their coefficients are
+nonnegative. Native append/update rounding needs a new, paid error analysis;
+positivity of the coefficient path is not a bitwise native proof. Shared
+scales, ranges, counts, versions, normalization and fallback must remain
+explicit. The older frozen gate supplies primitives and counterexamples, not
+verification of this new dynamic implementation.
+
+A dense tensor mapping with$d$ feature rows can issue more operations than
+computing all$R$ responses directly. A software copy count is not an array
+schedule. Actual vector lanes, memory banks, result widths and acquisition
+rates must be priced before a new numerical or model experiment is justified.
+The finite-word and implementation-form issues are classical\cite{feng,ahrens}.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Quantizer and finite future family} (p.~\pageref{basis0}) and
+\emph{Prefix banks: less input work, more state and update work} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-13-positive-response/README.md}{2026-12-13 positive response} (run 49140907391).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{benvenuti} L. Benvenuti,L. Farina. Minimal positive realizations:
+a survey of recent results and open problems. Kybernetika39(2),217--228,2003.
+\url{https://dml.cz/bitstream/handle/10338.dmlcz/135523/Kybernetika_39-2003-2_11.pdf}.
+Focused definition and Section3/Theorem2 statement; full proofs not audited.
+\bibitem{liu} Z. Liu. The Complexity of Minimal Positive Realization.
+arXiv2610.27962v1,20October2026.
+\url{https://arxiv.org/html/2610.27962v1}. Focused Sections1--2, definitions,
+Theorem1 statement and Corollary2/proof; full hardness reduction not audited.
+\bibitem{feng} Y. Feng,P. Chevrel,T. Hilaire. A Practical Strategy of an
+Efficient and Sparse FWL Implementation of LTI Filters. ECC2009,1383--1388.
+\url{https://www.docmatic.fr/wp-content/papercite-data/pdf/feng09a.pdf}.
+Focused Introduction/II/III scaling definitions/conclusion; construction not reproduced.
+\bibitem{ahrens} W. Ahrens,J. Demmel,H. D. Nguyen. Algorithms for Efficient
+Reproducible Floating Point Summation. ACM TOMS46(3),Article22,2020.
+\url{https://willowahrens.net/assets/documents/ahrens_algorithms_2020.pdf}.
+Focused definitions, update and Theorem6.1 statement; proofs and code not reproduced.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Amax codebook envelopes and the elimination of error statistics}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the paid-observation question}
+All derivations and proposed compilation rules are analytical, unexecuted. No novelty,
+native conformance, network accuracy, energy benefit or implemented lookup
+is established. Earlier POT triage and bounded-counter gates do not execute
+these different current-amax statements. The old source-query compilation
+note already removes energy/error counters at a sufficient POT tolerance.
+Here a finite codebook gives a general exact envelope and a max-only
+information boundary. Fractional optimization, rounding cells and partial
+evaluation are prior; this is not a new general constant-propagation theory.
+
+\section{Exact current-amax scaling}\label{basis0}
+Let $C$ be a fixed finite symmetric numerical codebook containing zero.
+Choose a positive anchor code $T\in C$. Write
+$0=c_0<c_1<\cdots<c_L=T$ for the codes at most $T$; larger codes cannot be
+nearest on $[0,T]$. Ties have a fixed owner, immaterial to squared error.
+For $x\in\R^n\setminus\{0\}$, $n\ge1$, set $A=\|x\|_\infty$, $s=A/T$,
+and let $q_s(x)$ be coordinatewise nearest reconstruction from $sC$.
+All these operations are exact real operations on declared represented values.
+The source-relative squared error is
+\[
+ R(x)=\|q_s(x)-x\|_2^2/\|x\|_2^2.                       \tag{1}
+\]
+All-zero input has ratio zero by convention; $n=1$ is exact. Put $m=n-1$
+for $n\ge2$. Here $n$ is scale-group size, not necessarily native matrix $K$.
+
+\begin{proposition}[Sharp real-source envelope; analytical]
+\[
+ \sup_xR(x)=\Phi_C(n,T)=\max_{0\le j<L}
+ \frac{m(c_{j+1}-c_j)^2}{4T^2+m(c_{j+1}+c_j)^2}.         \tag{2}
+\]
+One anchor $A$ and $m$ equal payloads $s(c_j+c_{j+1})/2$ attain the maximum
+for a maximizing cell. A finite BF16 source is bounded by (2), but need not
+attain an arbitrary cell at a SPECIFIED $A$.
+\end{proposition}
+\begin{proof}
+Normalize by $s$ and remove one exact anchor of magnitude $T$. For absolute
+payload $z\in[0,T]$ put $d(z)=\dist(z,C)$. If
+$\lambda=\max_z m d(z)^2/(T^2+mz^2)$, then
+$d(z)^2\le\lambda(T^2/m+z^2)$. Sum over $m$ payloads to bound (1);
+repeating a maximizing $z$ attains the bound. Inside a nearest-code cell
+with nonnegative code $c$, the derivative of $(z-c)^2/(T^2/m+z^2)$ is
+\[
+       \frac{2(z-c)(T^2/m+cz)}{(T^2/m+z^2)^2}.
+\]
+It decreases up to $c$ and increases thereafter. Hence a maximum is at a
+cell endpoint. Zero and $T$ are exact; adjacent-code midpoints give (2).
+\end{proof}
+This is not expected MSE or a uniform-noise assumption. Each term in (2)
+is nondecreasing in $m$, so a known upper bound on active positions suffices.
+Certified zero padding does not increase the actual error. Obtaining a live
+nonzero mask is paid; producer-known zero lanes are a different premise.
+
+\section{A max-only admission boundary}
+Fix budget $\rho\ge0$, requiring $R(x)\le\rho^2$. If
+$\rho^2\ge\Phi_C(n,T)$, the query is universally ACCEPT: no source-energy
+or error counter is needed. Amax gathering and operand generation remain.
+If $\rho^2<\Phi_C(n,T)$, an exact accept/refuse classifier cannot generally
+use only $(A,n)$: the attaining source fails, while the all-anchor vector
+with the SAME $(A,n)$ is exact. The statement transfers to the BF16 class
+when a BF16 attainer exists, as below. It does not assert ambiguity at every
+fixed BF16 $A$, or require a second pass instead of fused observation.
+
+Above the bound, zero additional error-statistic acquisition is attainable
+and minimal among nonnegative extra-work accounts, assuming amax is supplied.
+Below it the rule returns REFINE, not refusal of the current source.
+A safety-only controller may always refuse or use an allowed exact fallback;
+complete classification is a stronger task. No matrix product is needed by
+this admission rule, and no receiving-output/network guarantee follows alone.
+
+\section{FP8 and integer instances}
+Use the OCP numerical codebooks with gradual subnormals. For $2\le n\le256$,
+\[
+ \Phi_{\rm E4}(n,448)=\frac{m}{784+289m},\qquad
+ \Phi_{\rm E5}(n,57344)=\frac{m}{196+81m}.                \tag{3}
+\]
+Every normal gap $\Delta$ has endpoint sum at least $(2^p+1)\Delta$.
+The largest gaps32 and8192 have first endpoints $(256,288)$ and
+$(32768,40960)$. Smaller gaps or later cells increase the denominator in
+(2) after dividing by $\Delta^2$. The largest subnormal-cell ratio comes
+from zero and minimum quantum $\eta$; its denominator $4(T/\eta)^2+m$
+exceeds those in (3) for $m\le255$, using $\eta=2^{-9}$ and $2^{-16}$.
+Do not extend the simplified expressions to unbounded $n$ without comparison
+with that zero cell; (2) remains general.
+
+An E4 BF16 attainer has anchor $7/4$ and $m$ copies of $17/16$, scale
+$2^{-8}$, error $m/256$ and source energy $(784+289m)/256$.
+An E5 attainer has the same anchor and payload $9/8$, scale $2^{-15}$,
+error $m/64$ and energy $(196+81m)/64$. These normal BF16 words establish
+global BF16 sharpness for the ideal recipes, not native conformance tests.
+
+For symmetric integer codes $\{-Q,\ldots,Q\}$, integer $Q\ge1$, the
+zero-to-one midpoint maximizes (2):
+\[
+                \Phi_{\rm INT}(n,Q)=\frac{m}{4Q^2+m}.   \tag{4}
+\]
+For $Q=127$, BF16 anchor $127/64$ and payload $1/128$ attain (4) at scale
+$1/64$. Comparing (3)--(4), E4 has the smaller WORST-CASE ratio iff
+$288m\ge63732$, i.e. $n\ge223$; symmetric INT8 has it for $2\le n\le222$.
+The maximizing sources differ, so there is no pointwise dominance.
+INT8 support, issue cost and energy are not assumed on the modeled device.
+
+\section{FP4 targets four and six}\label{basis1}
+For E2M1 positive codes $\{0,1/2,1,3/2,2,3,4,6\}$ and EXACT scale $A/T$,
+\[
+ \Phi_6(n)=\frac{m}{\min\{36+25m,576+m\}},\qquad
+ \Phi_4(n)=\frac{m}{\min\{64+25m,256+m\}}.                \tag{5}
+\]
+For target6 only cells $(4,6)$ and $(0,1/2)$ can maximize; for target4
+they are $(2,3)$ and $(0,1/2)$. All other cells have larger denominators.
+Their midpoints at scale one give BF16 attainers. Among these two STATIC
+recipes, target4 has the smaller worst-case ratio for $2\le n\le10$,
+target6 for $n\ge11$, and both are exact at $n=1$. This does not compute
+the minimax distortion of a data-adaptive choice between the two.
+
+Four Over Six already performs online adaptive scaling in CUDA~\cite{cook}.
+The different proposed task here is satisfying a declared source budget
+without always acquiring both candidate errors, not preserving its MSE winner.
+Its rounded block scales and changed tensor-wide scale must be modeled;
+they are not the exact scales of (5). No improvement over its actual kernel
+is established. Strong source budgets can leave this entire fast path unused.
+
+\section{An actual nonzero rounded scale}
+Use the FULL finite codebook $C$, including codes above the positive target
+$T$. For actual stored scale $\hat s>0$, set $\ell=T\hat s/A$,
+$d_\ell(z)=\dist(z,\ell C)$ and $a=d_\ell(T)$. The anchor can now be inexact.
+The sharp real-source envelope is
+\[
+ \Phi_C(n,T;\ell)=\max_{0\le z\le T}
+       \frac{a^2+m d_\ell(z)^2}{T^2+mz^2}.               \tag{6}
+\]
+For $n=1$ it is $a^2/T^2$. For $n\ge2$, evaluate (6) only at zero, $T$,
+and adjacent-code midpoints of $\ell C$ strictly inside $[0,T]$.
+Both endpoints give $a^2/T^2$; a midpoint gives
+\[
+ \frac{4a^2+m\ell^2(c_{j+1}-c_j)^2}
+      {4T^2+m\ell^2(c_{j+1}+c_j)^2}.                    \tag{7}
+\]
+\begin{proof}
+Divide the anchor error equally among $m$ payload terms in the repeated-value
+proof of (2). In a cell with scaled code $q\ge0$, the derivative sign is
+that of $mqz^2+(T^2-a^2-mq^2)z-qT^2$. For $q>0$ its unique positive
+root is a minimum; for $q=0$ the derivative is nonnegative because $a\le T$
+(zero is available). Cell endpoints therefore suffice. This permits finite
+saturation, not NaN-producing conversion semantics.
+\end{proof}
+A scale rounded to zero is outside (6). If the recipe maps that group to
+zero, its nonzero-source ratio is one. Existing microscaling work already
+identifies that effect~\cite{fasoli,schaefer}; an unrestricted rounded-scale
+recipe need not inherit a bound below one from (5). Formula (6) is decoded
+real arithmetic; no phase-specific BF16 attainment is asserted.
+
+\section{Finite-phase compilation and native lifting}
+Write a BF16 maximum as $A=v2^{e-7}$, integer $128\le v\le255$. If a fixed
+binary scale recipe $Q_S(A/T)$ is in a guarded normal regime satisfying
+$Q_S(2^k y)=2^kQ_S(y)$, then $\ell=TQ_S(A/T)/A$ depends only on $v$.
+Underflow, clipping, zero, exponent caps, transition cells and recipe changes
+need explicit guards or separate entries. For fixed $n$, $\rho$, $T$ and $C$,
+one can propose an OFFLINE 128-phase mask with bit
+$\mathbf1\{\Phi_C(n,T;\ell(v))\le\rho^2\}$. This is format-based proof
+preparation, not per-network calibration. Runtime needs amax phase extraction,
+guards and metadata lookup. A zero bit means REFINE. The mask is 128 logical
+bits, but none has been built, checked or benchmarked. It may be empty at a
+tight budget. This is not a minimum area or free-read claim.
+
+One sufficient native lifting premise is that normalization produces $w$ with
+$\|w-x\|_2\le\zeta\|x\|_2$, then selects an exact nearest $\hat s C$ value
+for $w$, and decoding has relative norm error at most $\nu$, with known
+$\zeta,\nu\ge0$. Then
+\[
+ \frac{\|\widetilde q-x\|_2}{\|x\|_2}
+ \le(1+\nu)\bigl(\sqrt{\Phi_C(n,T;\ell)}+2\zeta\bigr)+\nu.\tag{8}
+\]
+Distance to a fixed codebook is 1-Lipschitz. Triangle inequality bounds the
+nearest reconstruction error for $w$ against $x$ by the ideal distance for
+$x$ plus $2\|w-x\|$; apply decoding error. No stability of the selected code
+near a midpoint is required. Actual reciprocal coupling, subnormals and
+overflow must justify $\zeta,\nu$; FP32 storage alone does not. Fixed valid
+bounds can reduce the compiled acceptance budget without a runtime root.
+
+\section{Costs and scientific limits}
+The candidate eliminates source-energy/error reductions for a SPECIFIED
+query. Amax gathering, source storage, encoding, RHS preparation, metadata
+service and native issues remain paid. Final amax may arrive too late for
+early one-pass emission; previous lifetime/cut results still apply. Group
+size here is scale granularity, not automatically matrix $K=128$ or256.
+FP4/INT8 are possible extensions, not assumed own-chip modes.
+
+Worst-case bounds may leave realistic tight budgets unresolved. Better source
+encoding does not establish better receiving error, model quality or energy;
+a downstream budget must be justified separately. ConQuR supplies an existing
+max/norm SQNR baseline~\cite{conqur}, not refuted by a sharper all-input
+envelope. The possible content is a generative format/scale/query compilation
+and observation boundary, not a new claim for generic partial evaluation or
+the existing Four Over Six algorithm. No numerical job is justified merely
+to enumerate these midpoint fractions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exact current-amax scaling} (p.~\pageref{basis0}) and
+\emph{FP4 targets four and six} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{conqur} C. Thrash, A. Abbasi and S. Kolouri. ConQuR.
+arXiv:2605.10793v3, 2026. \url{https://arxiv.org/pdf/2605.10793v3}.
+Focused abstract/Appendix B symmetric equations (4)--(5); main methods and
+experiments not audited.
+\bibitem{cook} J. Cook et al. Four Over Six. arXiv:2512.02010v5, 2026
+revision of a 2025 preprint. \url{https://arxiv.org/pdf/2512.02010v5}.
+Focused Section 3, Table 2 and implementation subsection; not reproduced.
+\bibitem{schaefer} C. Schaefer and G. Tabak. Finer is Better (with the Right
+Scaling). arXiv:2605.08565v2, 2026.
+\url{https://arxiv.org/pdf/2605.08565v2}.
+Focused II/III-A and hardware paragraph; no reproduction or matched timing
+against Cook's kernel. Its overhead concern is not a measured contradiction.
+\bibitem{fasoli} A. Fasoli et al. Is Finer Better? ICLR 2026.
+Focused conference-primary Sections 3.1/4.1 and Appendix F.3--F.4;
+existing review retained. Distributional MSE differs from this envelope.
+\end{thebibliography}
+\end{document}

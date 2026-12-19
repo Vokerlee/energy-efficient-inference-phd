@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Directional error certificates with rounded projection coefficients}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+Let $W\in\mathbb R^{N\times K}$ be the receiver matrix for one
+changed input panel, $e\in\mathbb R^K$ its rounding residual,
+$E=\|e\|_2^2$, and $y=We$. The desired certificate is an upper
+bound for $\|y\|_2^2$ before the low-precision matrix path commits.
+Let $Q$ be a square, possibly rounded, output frame, and set
+$A=Q^{\mathsf T}W$, $z=Ae$. Suppose exact static preparation proves
+the following inequalities in positive semidefinite order:
+\[
+ Q^{\mathsf T}Q\succeq sI,\qquad AA^{\mathsf T}\preceq
+ D=\operatorname{diag}(b_1,\ldots,b_N),\qquad
+ s>0,\ b_1\geq\cdots\geq b_N>0.
+\]
+A rounded approximate eigenframe of $WW^{\mathsf T}$ provides a
+proposal for $Q$. Exact row interval bounds can verify the two
+inequalities regardless of how the frame was generated. Sort the
+frame columns and corresponding $b_i$ together.
+
+\section{Conditional bound with an explicit observation cost}\label{basis0}
+
+The smallest singular value squared of $Q$ is at least $s$.
+Consequently $\|y\|_2^2\leq \lVert z\rVert_2^2/s$. Also
+$D^{-1/2}AA^{\mathsf T}D^{-1/2}\preceq I$, so
+$\sum_i z_i^2/b_i\leq E$. For $r$ directional queries set
+$t=b_{r+1}$, with $t=0$ at $r=N$. Bounding each unknown $z_i^2$
+by allocating its weighted energy to the largest remaining coefficient
+gives
+\[
+ \|We\|_2^2\leq
+ \frac{tE+\sum_{i=1}^{r}(1-t/b_i)z_i^2}{s}.
+\]
+For a true orthonormal eigenframe and nonzero eigenvalues this reduces
+to the usual spectral residual-energy bound. The derivation above
+uses only two verified inequalities, so it admits a rounded frame.
+The nonnegative coefficients $1-t/b_i$ also let each exact $|z_i|$
+be replaced by a certified upper bound.
+
+Write $a_i^{\mathsf T}$ for row $i$ of $A$ and
+$\tilde a_i^{\mathsf T}$ for the inexpensive to store version.
+If the static coefficient error has a bound
+$\eta_i\geq\lVert a_i-\tilde a_i\rVert_2$, then
+\[
+ |z_i|\leq |\tilde a_i^{\mathsf T}e|+\eta_i\sqrt E.
+\]
+The replay uses signed 16-bit codes and a power-of-two step for each
+projection row. It rounds both square roots upward in integer units.
+Runtime operand rounding of the accumulation, saturation and limited
+accumulator width would require outward bounds as well. A dense set of
+$r$ queries costs $rK$ scalar multiplications plus additions. Large
+$r$ can exceed the work a useful precision reduction is meant to save.
+Static preparation does not make the dynamic observations free.
+
+\section{A separate optimistic rank control}
+
+If $Q^{\mathsf T}Q\preceq uI$ and $AA^{\mathsf T}\succeq L$
+for diagonal $L$, the ordered eigenvalues of $WW^{\mathsf T}$ are
+bounded below by the ordered diagonal entries of $L$ divided by $u$.
+This follows by applying the min--max principle to the generalized
+Rayleigh quotients in the $Q$ coordinates. For the ideal top-eigenvector
+query family, the exact upper envelope at rank $r$ is at least
+$\max\{\lVert We\rVert_2^2,\lambda_{r+1}E\}$.
+Using the verified lower eigenvalue in this expression gives an
+optimistic admission screen for that specific family, not a certificate
+or a pointwise lower bound for arbitrary adaptive queries.
+The prior real-valued nullspace argument and its finite-word limits
+are stated separately in the spectral headroom and adaptive linear
+information notes.
+
+This construction separates mathematical feasibility, accuracy of
+stored observer coefficients, information acquired per input and
+acquisition work. The accompanying archived GRN test compares the
+same activation residuals, weights and receiving norm across these
+controls, at a single affine boundary.
+
+\section{Stop early relative to a fixed maximum query rank}\label{basis1}
+
+Let $U_a$ denote the certified real upper bound after $a$ queries
+before taking minima across prefixes. Let $c_a$ be the smallest
+upward-rounded bound through prefix $a$. Set $t_a=b_{a+1}$ with
+$t_N=0$. Fix a maximum rank $R\geq a$. For every future prefix
+$j\in(a,R]$, the known terms in the numerator have larger or equal
+coefficients when $t_j\leq t_a$, and the new terms are nonnegative.
+It follows that $U_j\geq U_a-(t_a-t_R)E/s$. Also, every prefix
+through $R$ has a bound at least $t_RE/s$. Thus the final integer
+certificate cost $c_R$ satisfies
+\[
+ \max\!\left\{\left\lceil t_R E/s\right\rceil,\,
+          c_a-\left\lceil(t_a-t_R)E/s\right\rceil\right\}
+ \;\leq\;c_R\;\leq\;c_a.
+\]
+The interval uses the accumulated bound and static tail coefficients.
+It requires no value from a future projection. It bounds the score
+that the same certificate would attain at the maximum rank. The true
+output error can be smaller than the interval's lower endpoint.
+
+For a cohort of independently narrowed rows, suppose every admitted
+row saves one issue and the comparison has one fixed error budget.
+Compute the maximum number of affordable rows under all current upper
+endpoints and under all lower endpoints. These two counts enclose the
+maximum-rank policy's count. When the counts agree, the current upper
+endpoints already certify that count even if the remaining queries
+were abandoned. When the counts differ, among the cheapest rows under
+the lower endpoints needed to attain the optimistic count there must
+be a row short of the maximum rank. Otherwise those rows would already
+attain that count under the upper endpoints. This permits observation
+to stop without losing issue savings relative to the chosen rank cap.
+The comparison presumes the cohort's reference budget and the residual
+norms are available. Cohort buffering and the time when the resulting
+decision is ready belong to its execution model.
+
+\section{Time available to acquire information from a mandatory prefix}
+
+Consider a FIFO result stage that needs $\ell$ time units per row
+and can overlap with the matrix engine. For $n$ ordered completions
+of the final matrix issue at times $f_1,\ldots,f_n$, the last result
+arrives at
+\[
+ T=\max_{1\leq i\leq n}\bigl(f_i+(n-i+1)\ell\bigr).
+\]
+This follows by unrolling the result-stage recurrence. A prescribed
+last-result deadline $T_0$ is therefore equivalent to per-row matrix
+deadlines $f_i\leq T_0-(n-i+1)\ell$. They provide an independent
+feasibility test for a simulated matrix schedule with local retention.
+
+Suppose the matrix layer consumes a mandatory tail and a
+precision-dependent head. The wide head takes two issues, the
+narrow head one, and every issue takes $\tau$. Before the observer
+chooses the widths, execute a fixed number $q$ of mandatory tails
+into $q$ private credits. Declare their order as part of the prefix,
+so the prefix is independent of every later observation result.
+Let $T_0$ be the best all-wide completion without observers or a
+forced prefix. After the fixed prefix, find the latest head-release
+barrier $D_\ast$ that still permits an all-wide completion by $T_0$.
+An observer may use time through $D_\ast$. If a query cannot finish by
+that time, retain the already proved decisions or complete all
+remaining heads wide. Deleting a now unnecessary wide issue from
+any feasible all-wide continuation preserves dependency times and
+never increases occupied tail credits. Keeping the original slots
+witnesses the claimed timing guarantee. This argument relies on
+constant wide/narrow readiness at the declared barrier, ordered
+returns and an observer that does not contend for the modeled matrix
+or result-link service.
+
+In the special case where all rows are available at time zero,
+the common prefix takes $q\tau$. For the all-wide continuation with
+head barrier $D$, the best matrix completion of row $i$ is exactly
+$\max(D,q\tau)+(2i+\max(0,i-q))\tau$. Counting remaining mandatory
+issues for the first $i$ rows proves the lower bound. Processing
+heads in order and acquiring each remaining tail immediately before
+its head attains it for every $i$. Thus a barrier is feasible if and
+only if
+\[
+ \max(D,q\tau) \leq
+ \min_{1\leq i\leq n}
+  \bigl[T_0-(n-i+1)\ell-(2i+\max(0,i-q))\tau\bigr].
+\]
+A premature prefix can make the right-analytical side smaller than its
+own duration under some result-link constraints. Delayed arrivals
+require the general release-time checks and can also make the
+forced prefix miss the wide deadline. In either case the protocol
+has no safe observation window for this prefix. Dense shared access, finite accumulation semantics
+and the bitwise effects of reordering reduction panels require their
+own constraints before transferring this result to a device.
+
+When all rows are available at time zero and $\ell\leq2\tau$,
+the wide baseline completes at $3n\tau+\ell$. Substitution gives
+$D_\ast=q\tau$: finishing all wide work leaves no matrix idle time,
+and the FIFO deadline of any earlier row is met by the tail prefix
+followed by ordered heads. If setup costs $A$ scalar-operation units
+and $B$ bytes per row, scalar service is $v$ units per issue,
+read service is $b$ bytes per issue and the decision costs $h$ ticks,
+then the whole cohort can enter the guard exactly when
+\[
+ n\left(\left\lceil A\tau/v\right\rceil+
+         \left\lceil B\tau/b\right\rceil\right)+h\leq q\tau.
+\]
+The read term is zero for a separate resident plane in the experiment.
+Let $x=\lfloor(q\tau-h)/n\rfloor-\lceil B\tau/b\rceil$.
+For $A>0$, any scalar service rate is insufficient when $x\leq0$;
+otherwise $v\geq\lceil A\tau/x\rceil$ is sufficient and necessary
+for integer service rates. Query acquisition can only use the time
+remaining after setup. Thus some configurations can be ruled out
+from an interface-service bound before any projection is requested.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Conditional bound with an explicit observation cost} (p.~\pageref{basis0}) and
+\emph{Stop early relative to a fixed maximum query rank} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-archived-grn-directional-credit/README.md}{2026-12-16 archived grn directional credit}.
+\end{itemize}
+
+\end{document}

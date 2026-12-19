@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Source resolution controls universal precision order after a linear receiver}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the scientific question}
+The general proofs remain analytical. A new FIRST finite gate49396480304,
+attempt1, at frozen source3733010e11969c8b1e860d3845250ce3c4f93688 now
+independently checked15 parameter pairs,120 receivers,815616 complete
+contrasts,41 failing-row witnesses, five rank-exception fixtures and six
+corruptions. Codebook/Gram production and quotient/direct-product audit
+agreed. This does not prove the theorem for every matrix or establish
+priority. The old run49315540344 concerns only the fixed BF16/E4/E5 family
+and was not rerun. No numerical code ran locally.
+Gram-weighted product error,
+deterministic rounding and diagonal dominance are existing tools
+\cite{product,funk}; no generic new apparatus or established priority is claimed.
+
+The earlier finite-source note derived coefficient8 for one pair of FP8
+formats. Here source resolution is a parameter. The question is whether a
+receiver preserves a precision order for \emph{every} source in a declared
+Cartesian domain. It differs from choosing a good representation for a
+single live source, mean error on a distribution, or native energy savings.
+
+\section{Declared sources and quantizers}
+Fix integers $b,p$ with $3\le p\le b-1$. Source precision is $b$ significant
+binary bits. Put
+\[
+ \delta=2^{1-b},\quad
+ \mathcal X_b=\{1,1+\delta,\ldots,2-\delta\},\quad
+ \Delta=2^{1-p},\quad h=\frac{\Delta}{2\delta}=2^{b-p-1}.
+                                                               \tag{1}
+\]
+The fine and coarse quantizers $Q_p,Q_{p-1}$ are nearest-even binary rounding
+on this normal binade, with steps $\Delta$ and $2\Delta$ respectively. The
+endpoint2 is allowed; there is no clipping, FTZ, stochastic rounding or
+data-dependent scale. For $b\le8$ every source and reconstruction is exactly
+representable in BF16. For $p\notin\{3,4\}$ no native FP8 mode is asserted.
+
+Let $x\in\mathcal X_b^K$ vary independently by coordinate, with $K\ge1$.
+A fixed receiver $V\in\mathbb R^{N\times K}$ has $N\ge1$ and Gram matrix
+$G=V^TV$. Define
+\[
+ E_p(x)=\|V(Q_p(x)-x)\|_2^2,\qquad
+ E_{p-1}(x)=\|V(Q_{p-1}(x)-x)\|_2^2.                       \tag{2}
+\]
+Products in (2) are exact-real products of decoded values. Additional native
+rounding and changing the receiver between modes require different contracts.
+
+\section{Sharp characterization}\label{basis0}
+\begin{theorem}[analytical]
+Under (1)--(2), $E_p(x)\le E_{p-1}(x)$ for all $x\in\mathcal X_b^K$ if and
+only if
+\[
+             G_{ii}\ge h\sum_{j\ne i}|G_{ij}|
+             \quad\hbox{for every }i.                    \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Measure errors in source units: $r=(Q_p(x)-x)/\delta$ and
+$s=(Q_{p-1}(x)-x)/\delta$. The attainable scalar pairs are exactly
+\[
+ \{(t,t):-h\le t\le h\}
+ \ \cup\ \{(-t,2h-t):0\le t\le h-1\}
+ \ \cup\ \{(t,t-2h):0\le t\le h-1\},                     \tag{4}
+\]
+with integer $t$. Common pairs are attained around coarse center$3/2$.
+The two changed families are attained around fine centers$1+3\Delta$ and
+$1+\Delta$. At distance$h\delta$ from an odd fine center, nearest-even
+selects a coarse center, so the changed families exclude$t=h$.
+
+Let $C$ be the changed coordinates. A changed diagonal obeys
+$s_i^2-r_i^2\ge4h$. A changed/unchanged pair obeys
+$|s_is_j-r_ir_j|\le2h^2$, and a changed/changed pair obeys the bound$4h^2$.
+Expanding the symmetric quadratic form and charging each cross term to its
+changed endpoints gives
+\[
+ s^TGs-r^TGr\ge4h\sum_{i\in C}
+             \left(G_{ii}-h\sum_{j\ne i}|G_{ij}|\right).
+                                                               \tag{5}
+\]
+Thus (3) is sufficient.
+
+For necessity take a failing row$i$ and choose
+\[
+ x_i=1+3\Delta+(h-1)\delta,\qquad
+ x_j=\frac32+h\delta\operatorname{sign}(G_{ij})\quad(j\ne i),
+                                                               \tag{6}
+\]
+where $\operatorname{sign}(0)=0$. These are actual source values in$[1,2)$
+for$p\ge3$, including$h=1$. At$i$ the pair is$(-(h-1),h+1)$; elsewhere
+it is$(-h\operatorname{sign}(G_{ij}),-h\operatorname{sign}(G_{ij}))$.
+The fine code at$3/2$ is even. Therefore
+\[
+ E_{p-1}(x)-E_p(x)=4h\delta^2
+          \left(G_{ii}-h\sum_{j\ne i}|G_{ij}|\right)<0.    \tag{7}
+\]
+This constructive counterexample proves necessity and sharpness.
+\end{proof}
+
+For$b=8,p=4$, (3) recovers the earlier coefficient8. More source bits at a
+fixed quantizer precision increase$h$ and tighten the permissible receiver
+coupling. Holding$V,p$ fixed and requiring the order for every arbitrarily
+fine source grid forces every off-diagonal$G_{ij}$ to zero. This recovers the
+continuous-source obstruction through a quantitative finite-grid condition.
+
+\section{A genuine rank boundary, not a universal rank obstruction}
+If$h>1$ and all$K$ columns are nonzero, (3) implies strict diagonal dominance
+and positive definiteness of$G$, hence$K\le N$. Thus$K>N$ forces an actual
+precision-order reversal somewhere in the declared source domain.
+
+At$h=1$, equivalently$p=b-1$, (3) is only weak diagonal dominance. The rank
+conclusion fails: for$V=[1\;1]$, $G$ is the all-one two-by-two matrix,
+which satisfies(3) but has rankone. More generally, 128 disjoint pair-sum
+rows form a$128\times256$ receiver satisfying(3) at$h=1$. Both quantizers
+still lose source bits; this is not the trivial case$Q_p(x)=x$ everywhere.
+For BF16$b=8$, it concerns$p=7$ versus$p=6$, not E4M3 versus E5M2.
+The old restricted FP8 rank corollary remains valid for$h=8$.
+
+This predicts a change in which operators preserve refinement as source and
+quantizer resolutions approach one another. It does not show trained
+activations fill the Cartesian domain, nor a useful frequency of reversals.
+Computing a full Gram matrix is expensive and is not proposed as a hardware
+runtime observer. A structural/offline proof and a cheap dynamic observation
+are different possible uses of this characterization.
+
+\section{Later analytical: mixed binades remove the exceptional rank escape}\label{basis1}
+This section was derived AFTER the first new source freeze/gate. That gate
+did not execute it. A separate FIRST finite gate49400706559 now checked
+the declared mixed-binade/support corpus independently; its general proof
+remains analytical. The later coarse-choice parity extension is outside that gate. Assume the quantizers have sufficient
+normal exponent range for all values and reconstructions below, so that
+$Q_p(2^ez)=2^eQ_p(z)$ holds. In particular no clipping or exponent boundary
+may be introduced silently.
+
+First give coordinate$i$ a fixed integer binade$e_i$ and sources
+$x_i\in2^{e_i}\mathcal X_b$. Write
+$D_e=\operatorname{diag}(2^{e_1},\ldots,2^{e_K})$ and$x=D_ez$.
+Apply the preceding theorem to the effective receiver$VD_e$. Its Gram matrix
+is$D_eGD_e$, so the exact criterion becomes
+\[
+         G_{ii}\ge h\sum_{j\ne i}2^{e_j-e_i}|G_{ij}|.
+                                                               \tag{8}
+\]
+This is an ordinary diagonal change of variables, not a new general
+diagonal-scaling theorem.
+
+Now allow each coordinate independently to choose any binade from
+$e_-\le e_i\le e_+$, where$D=e_+-e_-\ge0$ is an integer. The entire source
+class is the Cartesian union of those binades. Requiring(8) for every such
+assignment is equivalent to
+\[
+               G_{ii}\ge h2^D\sum_{j\ne i}|G_{ij}|
+               \quad\hbox{for every }i.                    \tag{9}
+\]
+Sufficiency follows by bounding each exponent ratio by$2^D$. If a row fails,
+choose its binade$e_-$ and all other coordinates' binades$e_+$, and apply
+the attaining source(6) to$VD_e$. This proves necessity under the declared
+independent source domain.
+
+Thus already$D=1$ makes the coefficient strictly larger than one even at
+$h=1$, restoring the rank obstruction for more than$N$ nonzero columns.
+The single-binade rank escape is real but fragile with respect to the
+admissible input class. A union of two binades is not interchangeable with
+one wider real interval or a correlated producer range.
+
+A concrete analytical example uses$b=5,p=4$, $V=[1\;1]$ and two binades$e=0,1$.
+Take$x=(11/8,25/8)$. Fine rounding gives$(11/8,3)$, while coarse rounding
+gives$(3/2,3)$. The exact reference sum is$9/2$, so
+\[
+                       E_p=1/64,\qquad E_{p-1}=0.        \tag{10}
+\]
+All stored values and sums are exact BF16/FP32 dyadics. The mixed source
+is in the separate finite gate's corpus; the first single-binade gate did
+not execute it. Neither(9) nor this
+example estimates a reversal frequency or supplies free runtime Gram data.
+
+\section{Later analytical: sparsity replaces the full row sum by a prefix sum}
+This further consequence was AFTER the first gate. The separate finite
+gate49400706559 checked its declared support corpus; the general proof
+remains analytical and the stronger coarse-choice extension is not executed.
+Let zero be exactly representable and admit at most$s$ nonzero coordinates,
+where$1\le s\le K$. Nonzero entries range independently over the binade union
+from the preceding section; support locations are unrestricted. For row$i$,
+let$T_i(s-1)$ be the sum of the largest$s-1$ values in
+$\{|G_{ij}|:j\ne i\}$, with$T_i(0)=0$.
+
+Applying(9) to each active support gives the exact candidate criterion
+\[
+                  G_{ii}\ge h2^D T_i(s-1)\quad\forall i. \tag{11}
+\]
+For sufficiency, any actual support's row sum is bounded by the stated
+prefix. For necessity choose a failing row and its$s-1$ largest neighbors,
+set all other coordinates to zero, use the low binade on that row and the
+high binade on its neighbors, and apply the attaining construction(6).
+If the prefix is zero the row cannot fail, because$G$ is positive semidefinite.
+Fixed known supports instead use their actual principal Gram submatrix.
+
+For unit-norm receiving columns, the maximum$\max_i T_i(s-1)$ is exactly
+the existing cumulative coherence/Babel quantity\cite{tropp}; its definition
+and Gershgorin use are PRIORS, not an invented new descriptor. Here the
+candidate new content to check is the SHARP source/rounding-dependent factor
+and attaining comparison witness. Diagonal normalization is not a free
+change of a physical receiver or its input domain.
+
+At$s=1$, scalar nearest refinement passes every receiver. Larger supports
+can introduce cancellation and fail the order. The possible causal interface
+is a valid current nonzero count and nonzero exponent range, combined with
+a valid structural receiving profile. Preparing a Gram/prefix table costs
+real work and may dominate; this is NOT a claimed efficient runtime algorithm.
+The certificate concerns a paired quality ordering, not absolute task error,
+native issue savings or an energy-optimal action. Its conservatism on real
+networks, source dependencies and cheaper alternatives remain to be tested.
+
+\section{Finite verification contract and practical limits}
+The new protocol over$b=4,\ldots,8$, $p=3,\ldots,b-1$ was frozen before
+code. It exhausts actual source pairs for fixed diagonal, null-column,
+rank-one, signed equality, strict-violation and zero receivers. Complete
+contrast profiles, cast tables and constructive witnesses are retained.
+The independent checker rounds by a different method and multiplies
+through$V$ rather than reusing the producer's Gram quadratic form.
+The$h=1$ rank exception has explicit256-input/128-output fixtures; their
+full256-dimensional Cartesian domains were not exhausted. This tests the
+generalization's finite consequences, not its mathematical proof or priority.
+Recheck neighboring precision-order literature before claiming a new result.
+No new models or simulator integration were required.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Sharp characterization} (p.~\pageref{basis0}) and
+\emph{Later analytical: mixed binades remove the exceptional rank escape} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-nested-precision-dominance.md}{2026-12-14 nested precision dominance} (run 49315540344).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-source-resolution-order.md}{2026-12-15 source resolution order} (run 49396480304).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-sparse-binade-order.md}{2026-12-15 sparse binade order} (run 49400706559).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{product} P. Sao et al. Product-Aware Deterministic Rounding for
+Quantized Matrix Multiplication. arXiv:2609.31641v1,2026.
+\url{https://arxiv.org/html/2609.31641v1}. Fixed-grid product-error apparatus;
+adjacent-level definitions refreshed15December2026, no reproduction.
+\bibitem{funk} C. Funk et al. Conservative Quantization of Covariance
+Matrices with Applications to Decentralized Information Fusion.
+Sensors21(9),3059,2021. \url{https://doi.org/10.3390/s21093059}.
+Previously focused diagonal-dominance/PSD-rounding prior; not a claim that
+the paper states this source-resolution criterion.
+\bibitem{tropp} J. A. Tropp. Greed is Good: Algorithmic Results for Sparse
+Approximation. IEEE Transactions on Information Theory50(10),2231--2242,2004.
+\url{https://tropp.caltech.edu/papers/Tro04-Greed-Good-preprint.pdf}.
+Focused SectionII.B.2 equation6, Proposition2.1 and Lemma2.3/Gershgorin proof,
+15December2026; no OMP recovery proof or experiments reproduced.
+\end{thebibliography}
+\end{document}

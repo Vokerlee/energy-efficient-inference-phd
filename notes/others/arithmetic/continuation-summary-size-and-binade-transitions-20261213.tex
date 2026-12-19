@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{The price of an exact continuation summary: one binade and two binades}
+\author{}
+\date{13 December 2026}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Question, contract and established apparatus}\label{basis0}
+The prior output-only counterexample is not a replay-complexity theorem.
+Here we ask a different, restricted storage question. A finite ordered product
+tape $t=(t_1,\ldots,t_K)$ is processed \emph{before} the incoming accumulator
+$s$ is selected. An encoder retains a deterministic summary, after which the
+ordered tape is unavailable. A decoder must return the final value of
+\[
+ J_p(s,t)=\operatorname{RN}_p(\cdots\operatorname{RN}_p(
+                 \operatorname{RN}_p(s+t_1)+t_2)\cdots+t_K),
+\]
+for every declared later $s$. Here $\operatorname{RN}_p$ is binary nearest-even
+rounding with $p$ significand bits. All examined paths are finite normal numbers;
+exponent headroom is a premise. Products are separately specified; this is not
+rounding the exact sum once. Other costs and exception flags are excluded.
+
+Every source-dependent code table, hash, specialized program or retained identifier
+counts as summary information. Public $p,K$, common tape statistics and algorithm
+code do not. A pointer to an available source would change the problem.
+Only one later accumulator need be requested: the summary must support any
+permitted choice. No claim is made about a decoder allowed extra source probes.
+These are standard functional-coding distinctions~\cite{coding}.
+Associative scans and recurrence lifting already exist~\cite{scan}; speculative
+ordered floating accumulation is also established~\cite{kapre}. The specific
+constructions below are analytical and their novelty is unestablished. They extend
+the earlier actual-initial-state tie-mask calculation, not replace its results.
+
+\section{A constant-field, context-independent summary inside one binade}
+Fix a normal binade $[2^e,2^{e+1})$ and its spacing $u=2^{e-p+1}$.
+Let $a=2^{p-1}+1$ and $b=2^p-1$. We accept only integer incoming codes
+$n=s/u$ and every intermediate output in $[a,b]$. Thus initial and all rounded
+outputs lie strictly inside this binade. A term has exact normalized value
+$x=t_j/u$, integer floor $v=\lfloor x\rfloor$ and remainder $r=x-v\in[0,1)$.
+For incoming code parity $q\in\{0,1\}$ the leaf displacement is
+\[
+ d_q=\begin{cases}
+ v,&r<1/2,\\v+1,&r>1/2,\\
+ v+((q+v)\bmod2),&r=1/2.
+ \end{cases}
+\]
+Its domain is the integers of parity $q$ in
+$[\max(a,a-d_q),\min(b,b-d_q)]$. Empty domains are explicit.
+
+A block summary stores for each incoming parity $q$ a displacement $d_q$
+and an interval $[L_q,U_q]$ restricted to that parity. On the interval its
+exact result is $n+d_q$ and every prefix satisfies the binade contract.
+There are at most six integers, besides the public format/scale and empty flags.
+
+\begin{proposition}[Closed exact composition]
+Let $T$ precede $S$, with the same binade. For a nonempty branch $q$ of $T$,
+set $q'=(q+d^T_q)\bmod2$. If branch $q'$ of $S$ is nonempty, define
+\begin{align*}
+ d_q&=d^T_q+d^S_{q'},\\
+ L_q&=\max(L^T_q,L^S_{q'}-d^T_q),\\
+ U_q&=\min(U^T_q,U^S_{q'}-d^T_q).
+\end{align*}
+Intersect endpoints with parity $q$ and declare empty if no code remains.
+This exactly represents the concatenation's admissible incoming codes and outputs.
+\end{proposition}
+\begin{proof}
+The first block shifts the code by a constant determined by its incoming parity.
+The output parity selects one branch of the second. Its valid-domain condition
+is translated by that first displacement and intersected with the first domain.
+Every prefix in each block is valid exactly under those two conditions.
+Function composition gives the stated displacement and associativity as partial
+maps. Canonical parity endpoints and one empty representation remove irrelevant
+representation ambiguity. For a valid leaf, the rounded output's cell is strictly
+inside the binade, so fixed-grid and native rounding agree. Induction supplies
+the floating-point result for every accepted incoming code.
+\end{proof}
+
+If leaf increments have magnitude at most $G$, integer fields need
+$O(p+\log K+\log(G+1))$ bits, with explicit sufficiently wide workspace.
+Leaf preparation reads all terms. A balanced reduction costs $O(K)$ integer
+operations and $O(\log K)$ depth on a suitable parallel machine; a sequential
+fold also exists. These are arithmetic counts, not hardware timing. Each
+accepted later query uses one branch check and addition. A rejected domain
+requires a declared fallback; final-value proximity is insufficient.
+
+If terms arise from dense matrix products, obtaining all tapes can itself cost
+$\Theta(MKN)$ scalar products. No free source-only observer, GEMM speedup or
+amortization is implied. The old tie-mask CUDA timing negatives remain binding.
+
+\section{Two adjacent binades can encode linearly many order bits}
+Let $p\ge5$, $1\le n<2^{p-4}$, $U=2^p$, and choose a power-of-two $u$
+with sufficient exponent headroom. It is the spacing immediately below $Uu$;
+immediately above that boundary the spacing is $2u$. Consider six-term blocks
+\[
+ A=u(1,2,2,1,1,1),\qquad B=u(2,1,2,1,1,1).
+\]
+Both have four copies of $u$ and two of $2u$, with exact sum $8u$.
+A binary string $z=(z_1,\ldots,z_n)$ selects $A$ for bit0 and $B$ for bit1,
+producing a length-$6n$ tape $t(z)$. Every tape has the same histogram and
+permutation-invariant statistics. Its zero-initialized reduction equals $8nu$
+in any binary tree: all partial sums are positive integer multiples of $u$
+with integer coefficients at most $8n<2^{p-1}$, hence exactly representable.
+
+The common later contexts are $s_i=(U-8i)u$, $i=0,\ldots,n$.
+For a lower-binade accumulator before the boundary, either block adds exactly
+$8u$. Starting at an upper-binade code divisible by4, block$A$ instead adds
+$4u$ and block$B$ adds$8u$, both returning to a code divisible by4. The
+$u$-increments are half-spacing ties and the $2u$-increments are exact.
+Because $n<2^{p-4}$, these paths remain in the two adjacent binades and cannot
+overflow. After exactly$i$ blocks from$s_i$ the accumulator reaches$Uu$.
+Consequently,
+\begin{equation}
+ J_p(s_i,t(z))=
+ u\left[U+4(n-i)+4\sum_{j=i+1}^n z_j\right].
+ \label{eq:suffix}
+\end{equation}
+The identity was analytical-derived before the fixed hosted verification below.
+
+\begin{proposition}[Exact-summary lower bound for the declared family]
+Any deterministic summary supporting all the later contexts $s_i$, without
+further access to the tape, needs at least $n=K/6$ information bits in the
+worst case. The common zero sum and all permutation-invariant statistics
+do not reduce this bound.
+\end{proposition}
+\begin{proof}
+The displayed outputs determine every suffix count, and differences of
+adjacent suffix counts recover each bit $z_j$. Thus the $2^n$ tapes define
+$2^n$ distinct functions of the permitted context. Two tapes sharing a summary
+would have to agree for every context, a contradiction. At least $2^n$ summary
+states are required. Storing the $n$ bits and counting the requested suffix
+attains the logical state bound, with charged decoding work and physical packing.
+\end{proof}
+
+The same lower bound holds for a uniform absolute-error allowance strictly
+less than $2u$, because two different functions have an output gap at least
+$4u$ at some context. Coarser approximation is a different query problem.
+Equation~\eqref{eq:suffix} is an exact reduction to suffix-rank queries on a
+binary string. It does not invent information counting or rank data structures.
+Allowing fresh probes, source-dependent context selection or fixed known
+incoming state changes the bound's premises. No probe lower bound is claimed.
+
+For fixed binary32 choose $p=24,u=2^{-23}$ and $n=21$:126 positive BF16
+product terms plus two zero pads fit K128, with an all-ones BF16 receiver.
+The accumulator is FP32, not necessarily BF16. Subtracting the common scalar2
+from the result gives $4u$ times an integer at most42, exactly representable
+in BF16. Therefore that explicitly placed linear suffix followed by BF16
+conversion preserves all the distinguishing queries. Converting the large
+accumulator to BF16 \emph{before} the subtraction would coalesce these values
+and invalidate that observation claim. No neural prevalence or chip gain follows.
+
+At growing$p=\Theta(\log K)$ and bounded normalized leaf increments, the
+one-binade constant-field representation has $O(\log K)$ bits, whereas the
+declared two-binade family needs $\Omega(K)$ bits. The domains differ; this is
+not a claim that one extra boundary worsens every tape or that fixed FP32 admits
+an unbounded asymptotic sequence. The fixed K128 consequence is only a21-bit
+logical lower bound, not an impractical storage requirement by itself.
+
+\section{analytical accuracy--state continuation, not a new rank theorem}\label{basis1}
+The fixed verification below does not execute this additional approximation
+construction. Let a uniform raw-value allowance be $\tau\ge0$, and put
+$\delta=\tau/(4u)$. A continuation decoder for the two-binade family is
+exactly a suffix-count estimator with symmetric additive error at most$\delta$,
+using the known affine offset in Equation~\eqref{eq:suffix}.
+Approximate-rank data structures and their error/state tradeoffs are already
+explicitly studied~\cite{rank}; their one-sided strict error convention and
+word-RAM cost must not be copied as this symmetric native guarantee.
+
+For $L=\lfloor2\delta\rfloor+1$, restrict the order word to constant binary
+macroblocks of length$L$, with a fixed-zero tail. Distinct macroblock words
+have a suffix-boundary rank gap$L>2\delta$ at their rightmost disagreement.
+Their allowed answers are disjoint, so any summary needs at least
+\[
+ S\ge\left\lfloor n/(\lfloor2\delta\rfloor+1)\right\rfloor
+\]
+information bits. This is the ordinary block-counting proof applied through
+the native identity; it is not a new information-theoretic method.
+
+A simple matching-order construction illustrates an upper bound. Choose integer
+$r=\lfloor\delta/2\rfloor+1$ and reverse the order word so that suffix
+queries become prefixes. For complete position blocks of$r$ bits, let$P_j$
+be the count in the first$jr$ bits and$q_j=\lfloor P_j/r\rfloor$, with$q_0=0$.
+Store$q_j-q_{j-1}\in\{0,1\}$ for$j=1,\ldots,\lfloor n/r\rfloor$.
+For a prefix length$\ell$, choose$j=\lfloor\ell/r\rfloor$ and return$r q_j$.
+Then
+\[
+ 0\le P(\ell)-r q_j\le(r-1)+(r-1)=2r-2\le\delta.
+\]
+The first term is discarded count precision at the sampled position, the
+second the unsampled suffix of that position block. This uses$\lfloor n/r\rfloor$
+logical bits, before physical packing. Querying the stored prefix directly
+requires reading/counting those bits; no constant-time hardware implementation
+is claimed. Known succinct rank support can change this cost under its own model.
+The affine reconstruction is still an exactly representable output code in the
+declared family, since its integer correction is a multiple of4 and underestimates
+the true suffix count. No uncharged final rounding allowance is introduced.
+
+Together these give the familiar order$\Theta(n/(1+\delta))$ over, for example,
+$0\le\delta\le n/4$, up to constants and integer endpoint effects. They do not
+supply an optimal hardware codec or a task-quality criterion. At large tolerance
+an even cheaper constant estimator can apply; the displayed bounds are not a
+universal all-regime equality. The value here is the precise reduction of a
+native rounding continuation to an existing query problem, including the
+observable boundary and costs, rather than relabelling approximate rank.
+
+\section{Executed finite scope}
+Source 74ec97e5\allowbreak{}e3464872\allowbreak{}b0894de3\allowbreak{}7785d79e\allowbreak{}df528703, hosted run49052416162,
+passed11tests and independent rational replay. The one-binade check covers156tapes/
+2340queries (2132admitted,208rejected), with exact complete parity domains.
+The two-binade check covers842tapes/7304queries:780tapes/5940queries exhaust
+all prescribed small-format words, and62 selected FP32 words/1364queries verify
+the K128/BF16 lifting, suffix and alternative early data cut. It does NOT
+exhaust $2^{21}$ native words. General proofs, the new approximation extension and
+novelty remain separate from this bounded evidence. No local numeric replay,
+model download or device timing occurred. Complete capsule12822bytes/loggzip20674
+and first pre-campaign Git provenance failure retained in EXP.
+
+\section{A stronger control for interval-only queries}
+For a fixed tape, $J_p(s,t)$ is monotone in$s$, since native nearest-even
+rounding and addition by a fixed term are monotone. Therefore the exact image
+endpoints of an admissible interval$[s_-,s_+]$ are obtained by only two endpoint
+replays. This does not require storing a function for every intermediate context.
+The all-context retention lower bound cannot be applied to this weaker task,
+and a fixed known context also needs no such reusable encoding. These are
+ordinary interval/function facts, not a new theorem or executed extension.
+A useful reuse claim must identify actual distinct late queries, source-discard
+constraints or required relations. Arbitrarily choosing a large query count to
+manufacture amortization, or assigning the same tape to policies with different
+quantized inputs, is not a valid practical argument.
+
+\section{Scientific gate and limitations}
+This is a quantitative domain distinction, not another isolated non-associative
+triple. It could support a theory of context-parametric native substitutions,
+provided useful constructions and costs survive stronger comparisons. Generic
+functional compression and scan lifting are already supplied by prior apparatus;
+a new dissertation contribution is not established by this note. Stagnation and
+its dependence on order/precision are also already studied~\cite{stagnation}.
+The present state-count claim concerns possible continuation functions, rather
+than an absorption detector for one already executed trajectory.
+
+Verify the small complete families, exact valid domains and composition before
+using this distinction. Test an independently implemented native rounding oracle;
+do not assume the summary's own rules as truth. No new model/weight download,
+GPU timing, runtime-scale optimization or general infrastructure is needed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Question, contract and established apparatus} (p.~\pageref{basis0}) and
+\emph{analytical accuracy--state continuation, not a new rank theorem} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-continuation-summary.md}{2026-12-13 continuation summary} (run 49052416162).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{scan} G. E. Blelloch. Prefix Sums and Their Applications.
+Synthesis of Parallel Algorithms, 1993,35--60. Sections1.1--1.2/1.4.1 inspected;
+operator costs and algebraic assumptions are explicit.
+\url{https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf}.
+\bibitem{kapre} N. Kapre, A. DeHon. Optimistic Parallelization of Floating-Point
+Accumulation. ARITH2007. Earlier focused primary review retained.
+\url{https://doi.org/10.1109/ARITH.2007.25}.
+\bibitem{coding} V. Doshi et al. Functional Compression Through Graph Coloring.
+IEEE Trans. Inf. Theory56(8),2010. Earlier focused review; asymptotic coding
+results not imported as a native cost bound.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\bibitem{stagnation} M. Mikaitis, W. Woolfenden. Analysis and Detection of
+Stagnation in Floating-Point Summation. arXiv:2610.10819v2,2026. Definitions,
+positive-addend analysis and detector design inspected; proofs/tool not reproduced.
+\url{https://arxiv.org/html/2610.10819v2}.
+\bibitem{rank} R. Ben Basat, S. Jo, S. R. Satti, S. Ugare. Approximate Query
+Processing over Static Sets and Sliding Windows. ISAAC2018,54:1--54:12.
+Primary definitions and Section2.1/Theorems4--5/proof text inspected; full
+proof dependencies and implementations not audited or reproduced.
+\url{https://doi.org/10.4230/LIPIcs.ISAAC.2018.54}.
+\end{thebibliography}
+\end{document}

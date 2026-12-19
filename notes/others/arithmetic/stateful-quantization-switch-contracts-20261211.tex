@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}{Proposition}
+\title{State and range contracts for switching quantization modes}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Unimplemented, untested
+for publication. Switching-stability analysis is classical~\cite{liberzon};
+feedback-aware adaptive ranges are also established~\cite{aldajani}.
+Spatial neural activation feedback already has hardware prior art
+\cite{dither}, and receiver-weighted filter design has known stability
+premises~\cite{tariq}. The elementary constructions below specify useful
+contracts and comparisons. No new general control theorem, useful neural
+controller or target-energy saving is established.
+
+\section{Fixed-mode tests do not define a switched controller}\label{basis0}
+Consider a discrete real state $z_t\in\R^2$, $t\geq0$, and two transition
+matrices
+\[
+ A=\begin{pmatrix}0&2\\0&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&0\\2&0\end{pmatrix}.
+\]
+Each fixed mode reaches zero in two steps, since $A^2=B^2=0$. Yet
+$BA=\operatorname{diag}(0,4)$; starting from $z_0=(0,1)^\top$ and
+alternating $A,B$ gives $z_{2k}=(0,4^k)^\top$ for $k\geq0$.
+This analytical construction illustrates a classical switching issue, not a
+failure of any particular neural quantizer or the survey's actual example.
+
+A common positive-definite matrix $H$ and $0\leq\rho<1$ satisfying
+$A_m^\top H A_m\preceq\rho^2H$ for all allowed matrices $A_m$ suffice
+for arbitrary switching. With disturbances $d_t$ bounded by
+$\|d_t\|_H\leq\eta$, the norm of the recurrence
+$z_t=A_{m_t}z_{t-1}+d_t$ obeys
+\[
+ \|z_t\|_H\leq\rho^t\|z_0\|_H+
+          \eta\frac{1-\rho^t}{1-\rho},\qquad
+ \|z\|_H=\sqrt{z^\top H z}.
+\]
+The triangle inequality and induction prove this familiar result. A common
+quadratic certificate is sufficient, not necessary in every stable system.
+Restrictions on switching are another option, with paid delays and control.
+Crucially, a nonlinear quantizer may have a direct invariant unavailable in
+this linear model; the counterexample cannot reject such a quantizer.
+
+\section{A pointwise invariant for a finite-level adaptive quantizer}
+At sample/position $t\geq1$, a group has $C\geq1$ scalar source activations
+$x_t\in\R^C$. Retain $L\geq1$ physical residual vectors $r_{t-j}$ for
+$j\in\{1,\ldots,L\}$. A current mode chooses coefficient vectors
+$h_{t,j}\in\R^C$ and an integer $Q_t\geq Q_{\min}\geq1$. Define
+\[
+ v_t=x_t+\sum_{j=1}^L h_{t,j}\odot r_{t-j},\qquad
+ q_t=\Delta_t\operatorname{RNE}(v_t/\Delta_t),\qquad
+ r_t=v_t-q_t.
+\]
+RNE acts coordinatewise with nearest-even ties and integer output levels
+in $\{-Q_t,\ldots,Q_t\}$. The symbol $\odot$ denotes coordinatewise
+multiplication. Codes have zero as a level: this is not a claim about a
+two-level one-bit alphabet. One signed-integer example uses
+$Q_t=2^{b_t-1}-1$, $b_t\geq2$, leaving the extra negative endpoint unused.
+These are proposed integer encodings, not automatic native FP8 arithmetic.
+
+Let $\operatorname{pot}(a)$ be the least power of two greater than or equal
+to $a>0$, with $\operatorname{pot}(0)=0$. Given a fixed positive power-of-two
+floor $\Delta_{\min}$, choose
+\[
+ \Delta_t=\max\{\Delta_{\min},
+                 \operatorname{pot}(\|v_t\|_\infty/Q_t)\}.
+ \label{eq:range}
+\]
+Therefore $\|v_t\|_\infty\leq Q_t\Delta_t$: no clipping is required,
+and $\|r_t\|_\infty\leq\Delta_t/2$ in exact arithmetic. This range uses
+the signal entering the quantizer, not only $\|x_t\|_\infty$.
+
+\begin{proposition}[A common state bound under arbitrary allowed choices]
+Suppose $\|x_t\|_\infty\leq M$ for a fixed $M\geq0$, and every allowed
+mode satisfies
+\[
+ \max_c\sum_{j=1}^L|h_{t,j,c}|\leq a<2Q_{\min}.
+\]
+Choose a positive power of two $U$ such that all initial residual norms are
+at most $U$, $\Delta_{\min}\leq2U$, and
+$(2Q_{\min}-a)U\geq M$. Then $\|r_t\|_\infty\leq U$ for all $t$,
+even when modes depend on current data and history.
+\end{proposition}
+\begin{proof}
+If the preceding residuals are bounded by $U$, then
+$\|v_t\|_\infty\leq M+aU\leq2Q_{\min}U\leq2Q_tU$.
+Because $2U$ is itself a power of two, equation~\eqref{eq:range} gives
+$\Delta_t\leq2U$. Nearest rounding consequently yields
+$\|r_t\|_\infty\leq U$. Induction from the declared initial state proves
+the result. No stochastic-noise assumption is used.
+\end{proof}
+This is an elementary greedy-quantization invariant, not a new general
+sigma-delta theorem or a reuse of the unread numerical conditions in
+\cite{aldajani}. It does not show improvement of receiving error, unbiasedness
+or low-frequency noise. If a valid bound on future input magnitude is
+unavailable, the per-step nonsaturation statement still applies, but this
+fixed-$M$ global statement cannot be advertised from a few observed maxima.
+Finite scale-exponent limits, invalid values and unavailable levels require
+a separately specified escape path.
+
+\paragraph{Finite-state allowance.}
+Suppose the actual construction instead satisfies
+\[
+ v_t=x_t+\sum_jh_{t,j}\odot r_{t-j}+\epsilon_t,\qquad
+ r_t=v_t-q_t+\zeta_t,
+\]
+with $\|\epsilon_t\|_\infty\leq\epsilon$ and
+$\|\zeta_t\|_\infty\leq\eta$ for supplied nonnegative
+$\epsilon,\eta$. Codes and decoded levels must still implement the stated
+RNE rule on the actual finite $v_t$; overflow, subnormal handling and scale
+selection errors are not silently excluded from that contract.
+If a power of two $U_0$ satisfies
+\[
+ \Delta_{\min}\leq2U_0,\qquad
+ (2Q_{\min}-a)U_0\geq M+a\eta+\epsilon,
+\]
+and initial state norms are at most $U_0+\eta$, the same induction gives
+$\|r_t\|_\infty\leq U_0+\eta$. Indeed the quantizer input norm is at
+most $2Q_tU_0$, the raw residual is at most $U_0$, and its stored defect
+adds at most $\eta$. This explicitly prices the accuracy of state storage;
+calling it FP32 or a small integer does not establish an error allowance.
+
+\section{Stored units are part of the transition}\label{basis1}
+If physical residual $r$ is stored in normalized coordinates
+$z=r/\Delta$, changing the scale from $\Delta$ to $\Delta'$ requires
+\[
+ z'=\frac{\Delta}{\Delta'}z.
+\]
+Keeping the same numeric $z$ instead changes the physical state by
+$(\Delta'-\Delta)z$. analytical: $\Delta=1,z=1/2,\Delta'=2$ requires
+$z'=1/4$; leaving $z=1/2$ adds a physical $1/2$ residual. Growth of
+normalized $z$ when scale shrinks need not be physical instability.
+Dyadic conversion can use shifts, but available exponent range, rounding,
+saturation, metadata ownership and service cycles remain part of the design.
+Conversion defects belong in the actual state allowance, not a fictitious
+exact renormalization. Stream identity, row boundaries and consumer ownership
+also define which previous residual is valid.
+
+Bounded state does not imply a small exact representation. analytical scalar
+$x_t=1/4$, $h_{t,1}=1/2$, $r_0=0$, $Q_t=1$ and
+$\Delta_{\min}=\Delta_t=1$ give
+\[
+ q_t=0,\qquad r_t=\frac12-2^{-(t+1)}\quad(t\geq1).
+\]
+The pre-rounding value stays strictly below the half-step threshold. Exact
+state denominators keep growing although source and coefficient are
+BF16-representable. This demonstrates exact STATE bit growth, not a lower
+bound for preserving all output codes under a restricted future input set.
+A rounded finite-state implementation can be perfectly legitimate; its
+$\zeta_t$ must be included rather than claiming exact ideal-state execution.
+
+\section{Switches and resets have a receiving-error ledger}
+For this section use one lag and scalar coefficient $\alpha_t$, with
+receiver $W_t\in\R^{N\times C}$ for $N\geq1$. Define the actual defects
+by $v_t=x_t+\alpha_t r_{t-1}+\epsilon_t$ and
+$r_t=v_t-q_t+\zeta_t$. Then the source discrepancy is exactly
+$q_t-x_t=\alpha_t r_{t-1}-r_t+\epsilon_t+\zeta_t$.
+For $T\geq1$, the total real receiving discrepancy obeys the identity
+\begin{align*}
+ \sum_{t=1}^T W_t(q_t-x_t)
+ &=\alpha_1W_1r_0-W_Tr_T\\
+ &\quad+\sum_{t=1}^{T-1}(\alpha_{t+1}W_{t+1}-W_t)r_t
+       +\sum_{t=1}^TW_t(\epsilon_t+\zeta_t).
+\end{align*}
+Substitution and a one-index shift prove the identity. Ordinary unit feedback
+with zero defects recovers the classical receiver-variation argument.
+An arbitrary scale/feedback switch cannot reuse that fixed-mode expression
+unchanged. Resetting the stored state to zero may preserve its magnitude
+bound, but generally creates a nonzero $\zeta_t$ relative to the raw residual.
+Local boundedness therefore does not imply that receiving errors vanish.
+No additional matrix products are proposed to evaluate this identity online.
+Norm/interval summaries may bound its terms, with paid preparation or live
+receiver statistics. Nonlinear consumers and finite receiving accumulation
+require their own contracts; the identity is not a whole-network theorem.
+
+\section{A hardware candidate and its necessary controls}
+One bounded candidate family chooses activation bit width, a coarse feedback
+coefficient such as $0,\pm1/2$, and a declared state-storage format. Existing
+source-scale summaries and stored-state bounds can test headroom before
+encoding:
+\[
+ A_t+\max_c\sum_j|h_{t,j,c}|R_{t-j}+\epsilon
+       \leq Q_t\Delta_t,
+\]
+where $A_t\geq\|x_t\|_\infty$ and
+$R_{t-j}\geq\|r_{t-j}\|_\infty$ are current supplied bounds. This
+sufficient condition can reject a mode that would actually fit due to
+cancellation. Enlarging the step, increasing width or disabling feedback
+are different actions with different codes, state transitions and costs.
+A headroom pass only establishes range safety, not receiving/task quality.
+Known receiver-weighted objectives or a proved error ledger are still needed
+for a quality-constrained selector. A fallback that clears state must account
+for that transition and any prior accumulated error. Adaptive internal-range
+selection alone is already prior~\cite{aldajani}.
+
+The proposal needs no extra receiving GEMM, but recurrence, source scans,
+all attempted encodings, coefficient/state reads, exponent changes and
+finite conversions are real work. A C-lane one-lag FP32 state costs4C bytes
+per active stream; eight-bit state would costC bytes plus scale metadata,
+but its defects can spoil receiving quality. These capacity figures alone
+do not quantify total traffic: no large energy saving or primary PhD importance
+follows from this payload ratio. Row-stream concurrency and update bandwidth decide
+whether the trade is material. BF16 K128/FP8 K256 and256 LHS bytes/cycle do
+not expose an unpriced residual-state path, and integer modes remain proposals.
+
+an analytical throughput example updates128 independent residual lanes per input
+vector. FP32 state supplies512B of values and retires512B; eight-bit state
+supplies128B and retires128B, excluding headers and coefficient access.
+The associated BF16 source vector is256B. These are logical state-service
+volumes, not proof of1KiB of SRAM/bus traffic: local registers or a different
+schedule change the physical implementation. State capacity can be small
+while full-rate updates still demand meaningful port/register service.
+The matrix unit's128 FP32 output scalars do not become narrower because
+the encoder state or input codes are narrower.
+
+Before a future experiment, compare fixed feedback with declared rounding,
+no feedback, live headroom-only selection and transition-aware selection,
+using matched actual arithmetic and final-quality controls. Retain all reset,
+clipping, state-format and scale-transition events. Stable state, local
+reconstruction error, receiving error and task quality are distinct targets.
+This is not another prototype to queue before existing source validation;
+the current draft is mathematical/source work only.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed-mode tests do not define a switched controller} (p.~\pageref{basis0}) and
+\emph{Stored units are part of the transition} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{liberzon} D. Liberzon, A. S. Morse. Basic Problems in Stability
+and Design of Switched Systems. IEEE Control Systems Magazine19(5),59--70,
+1999. Focused introductory/common-Lyapunov/slow-switching text; not a full
+proof audit. \url{https://www.eng.yale.edu/controls/1999/basic.pdf}.
+\bibitem{aldajani} M. A. Aldajani, A. H. Sayed. Stability and Performance
+Analysis of an Adaptive Sigma--Delta Modulator. IEEE Transactions on Circuits
+and SystemsII48(3),233--244,2001. Focused textI--II,III-A--C; extracted formula
+glyphs damaged, numerical conditions/proofs not audited.
+\url{https://asl.epfl.ch/wp-content/uploads/publications/journal_articles/tcs_mar_2001.pdf}.
+\bibitem{dither} K. Ando et al. Dither NN: Hardware/Algorithm Co-Design
+for Accurate Quantized Neural Networks.2019. Earlier focused reading3--6
+and appendix; current PDF refresh failed, no new state-format claim.
+\url{https://doi.org/10.1587/transinf.2019PAP0009}.
+\bibitem{tariq} M. R. Tariq, S. Ohno. Unified LMI-based design of
+Delta-Sigma modulators. EURASIP JASP2016,29; use2017 erratum for signs.
+\url{https://doi.org/10.1186/s13634-016-0326-2};
+\url{https://doi.org/10.1186/s13634-017-0454-3}.
+\bibitem{keung} W.-Y. Keung et al. Revisiting Error Feedback for Model
+Quantization. arXiv:2610.18139v1,2026. Focused2--4.1 from the existing review;
+no complete proof/artifact audit. \url{https://arxiv.org/html/2610.18139v1}.
+\end{thebibliography}
+\end{document}
