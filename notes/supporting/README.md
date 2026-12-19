@@ -21,6 +21,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [Partial panel deadlines](partial-panel-deadlines.pdf) · [TeX](partial-panel-deadlines.tex) | A panel request arrives after a growing prefix. Compare the joint storage cost with how far the weakest relevant direction can move. | Proof · [quadratic panels](../core/optimal-memory-and-interaction-duration.pdf) |
 | [Safe low-precision coverage](safe-admission-coverage.pdf) · [TeX](safe-admission-coverage.tex) | A wide fallback is always legal. Count how many safe narrow choices a storage limit preserves. | Proof |
 | [A shared summary at a join](shared-decision-graph.pdf) · [TeX](shared-decision-graph.tex) | Two consumers share an activation and a nonlinear operation combines their results. | Proof |
 | [Identical activation codes](finite-code-cells-and-receiver-ambiguity-20261218.pdf) · [TeX](finite-code-cells-and-receiver-ambiguity-20261218.tex) | Different originals produce one packet. Check whether the downstream operation still distinguishes them. | Analysis · [record 1](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-e4m3-cell-reachability/README.md) |
