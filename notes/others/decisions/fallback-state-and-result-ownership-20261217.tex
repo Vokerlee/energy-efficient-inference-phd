@@ -1,0 +1,140 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Exact fallback and result ownership under a receiving deadline}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{Preserve a path for every outcome of the guard}\label{basis0}
+Let a producer have a wide result that meets the consuming graph's
+contract. It also exposes a numerical guard for using a smaller
+representation. A trial is legal only if every possible observation
+outcome leaves a way to deliver a valid result on time. For a single
+auxiliary server reserved from time $s$ through the observation and
+the selected branch, let $G$ be the observation duration, $S$ the
+success service and $F$ the exact-fallback service. If a separate
+early overflow sends wide in $O$ ticks from $s$, the worst reserved
+time is $\max\{G+\max(S,F),O\}$. This fits a release-to-deadline
+window when combined with the server's previously committed release
+and a feasible live memory reservation. The actual success flag
+cannot be used when checking this admission. After the outcome
+becomes observable, any unused tail service can be released.
+
+At the paired convolution cut, let $W$ be the ordinary wide pair size,
+$P$ the packed pair size, and $F_b$ the fused wide coordinate size
+that the observer uses. In the replay $F_b=W$. Three ways of retaining
+the exact ordinary output are relevant.
+\begin{itemize}
+\item Store the ordinary $W$ bytes as independent backing. A rejected
+trial can transfer the backed result to its already reserved consumer
+slot.
+\item Store a bounded number of exact FP32 correction tags and escape
+words. The ordinary output is computed temporarily at the producer.
+If the escape cap is exceeded, that wide pair is published from the
+producer. Once tags are retained, rejection reads them along with
+the fused coordinates and reconstructs the original words.
+\item Retain the shared producer intermediates and replay the
+ordinary wide operation on rejection. This avoids computing it on
+the narrow success path. The required intermediate representation
+and the last possible replay differ between the two convolutions.
+\end{itemize}
+The scratch reservation is the sum of the observer coordinates, the
+speculatively packed result, and the declared backing capacity.
+The correction reservation uses the cap before any escape count is
+known. These are contracts for the replay and can overestimate the
+storage of an allocator that overlays nonoverlapping intermediate
+states. Arithmetic and byte counts cannot in general be inferred
+from the compressed-state size alone.
+
+\section{A copy can buy earlier release of scarce storage}
+Suppose a successful packed packet must remain until consumer time
+$D$. A copy keeps the packet in the trial scratch until the copy
+finishes, then places it in an already reserved consumer-owned
+slot. Promotion changes the owner in place at the smaller commit
+cost and keeps those $P$ bytes in trial scratch until $D$.
+
+If these are interchangeable slots of one storage pool, the source
+bank permits the consumer's access schedule, and addresses can be
+aliased, any copy schedule has a promotion schedule with no greater
+pool occupancy or transfer work. Replace the allocated destination
+from completion onward by the old source bytes. Before completion,
+the copy may have needed both allocations. On the success path the
+numeric result is identical, and no new transfer is introduced.
+The argument requires interchangeable placement and the same consume
+time; it need not hold for physically separate ownership pools.
+
+For separate pools, let $H$ be the second trial's scratch requirement
+and $C$ the scratch capacity. If $H\le C<H+P$ and no other leases are
+live, a promoted packet prevents the second trial from reserving
+scratch at its release before $D$. A copy finished by that release
+permits it, provided the second trial can also finish within its own
+time budget. The converse arises when both scratch layouts fit but
+the copy service misses a deadline that promotion can meet. Thus
+copy and promotion can be incomparable even under identical arithmetic
+and identical valid precision choices.
+
+\section{A causal placement rule}\label{basis1}
+At a successful guard, the current payload and known leases are
+visible. A rule can check whether a copy that fits the current
+deadline would release the scratch at a declared future producer
+arrival that otherwise cannot reserve its worst-case live state.
+Only the arrivals, existing leases, fixed service and the next
+geometric requirement enter this check. Future guards and escape
+counts are not used. If no such release conflict is detected, promote.
+This is an online rule and does not search future placements. It may
+miss conflicts caused by subsequent reservations or select a copy
+whose freed slot is ultimately unused. Numerical admissibility,
+rollback reconstructibility and ownership feasibility remain three
+separate restrictions on a legal execution.
+
+\section{Fused convolution replay}
+The replay consumes the previous explicit-tree fallback and numeric
+traces for both hardware lowerings at the same result and receiver cut.
+It uses a deterministic source calendar, an independently reserved
+wide consumer slot for every outstanding result, and a separate trial
+scratch quota. A promotion occupies trial scratch until the scheduled
+consumer visit even if the corresponding wide slot goes unused.
+The unified-credit comparison allows that packet to take its already
+reserved consumer ownership credit in the same pool without movement.
+It requires the bank or address mapping premises stated above.
+The auxiliary link and arithmetic overlap within each declared service
+duration. Converter work, fallback reads, writes, packing and the
+optional copy are priced separately. No power result follows from these
+quantities without marginal resource costs.
+
+For patch backing with width $n$, if the reserved escape fraction is
+at most $1/k$, the backing is at most
+$\lceil(2n)/4\rceil+4\lfloor 2n/k\rfloor$ bytes. A smaller cap can
+make a trial schedulable and still reduce the number of admitted
+packets by forcing exact-wide exits on cap overflow. It also changes
+the charged duration of each trial. The actual escape distribution
+must be inspected at the pair granularity, including the correlations
+between cap overflow, numerical eligibility and arrival order.
+
+In the Winograd INT8 intermediate-replay example with 24 panel ticks
+of slack and 8 KiB trial scratch, copying publishes 266 narrow pairs
+and the selective policy publishes 280. The selective policy removes
+178,304 copy bytes, but only 72,672 total local bytes once changed
+attempts and recoveries are counted. It also removes 10,640 bytes from
+the outgoing boundary and adds 35,328 modeled arithmetic operations.
+If the modeled operations have one marginal price $c_A$ and the local
+and boundary byte prices are $c_L,c_B$, then the traffic and arithmetic
+component of the selective energy advantage requires
+\[
+       35{,}328\,c_A < 72{,}672\,c_L + 10{,}640\,c_B .
+\]
+Any other difference in marginal work must be included separately.
+This calculation addresses the two realized policies on the same
+workload, with both preserving the same numerical receiver contract.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Preserve a path for every outcome of the guard} (p.~\pageref{basis0}) and
+\emph{A causal placement rule} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-ltx-pair-backing/README.md}{Related record on ltx pair backing}.
+The schedule comparison accounts for the backing state and ownership of packed results.
+
+\end{document}

@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newtheorem{proposition}{Proposition}
+\title{Conditional quadratic error budgets on a computation graph}
+\author{}
+\date{11 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\noindent\textbf{Scope.} These are elementary conditional-moment and
+Lipschitz arguments supporting research, not a new concentration theorem,
+a selected PhD contribution, measured neural quality or device energy.
+Probability concerns numerical randomness for a fixed external input, not
+an input-data distribution. Compare the probabilistic numerical analysis
+in~\cite{higham2019probabilistic,beuzeville2026neuralrounding}.
+No numerical replay is assumed.
+
+\section{Fixed comparison graph and causal numerical errors}\label{basis0}
+Let $1,\ldots,L$ be a finite computation DAG in topological order, with
+fixed external input $y_0\in\R^{n_0}$ and output node $L$. Parents of
+node $l$ form $P_l\subseteq\{0,\ldots,l-1\}$. The real reference is
+\begin{equation}
+ y_l=f_l((y_j)_{j\in P_l})\in\R^{n_l},\qquad n_l\geq1.
+\end{equation}
+The reference maps include their fixed parameters. Tensor norms are
+Euclidean after a fixed vectorization, equivalently Frobenius for matrices.
+Let $\mathcal F_{l-1}$ contain the information before node $l$ draws its
+new numerical coins, including earlier results and its chosen mode.
+Suppose the implemented value admits the decomposition
+\begin{equation}
+ \widehat y_l=f_l((\widehat y_j)_{j\in P_l})+\eta_l+r_l,
+ \quad \E[\eta_l\mid\mathcal F_{l-1}]=0,
+ \quad \E[\|\eta_l\|_2^2\mid\mathcal F_{l-1}]\leq\nu_l.
+ \label{eq:local}
+\end{equation}
+Here $\nu_l\geq0$ is measurable before these coins. All variables have
+finite second moments. The nuisance term $r_l$ need not be centered or
+independent of the current coins. A bound $d_l\geq\|r_l\|_2$ must hold
+on every allowed outcome. It covers finite-probability bias, clipping if
+certified, and other arithmetic defects omitted from $\eta_l$.
+An empirical near-zero mean is not the conditional centering contract.
+
+Assume deterministic nonnegative coefficients $a_{lj},c_{lj}$ satisfy
+\begin{align}
+ \|f_l((u_j))-f_l((v_j))\|_2^2
+    &\leq\sum_{j\in P_l}a_{lj}\|u_j-v_j\|_2^2,\label{eq:quad}\qquad\\
+ \|f_l((u_j))-f_l((v_j))\|_2
+    &\leq\sum_{j\in P_l}c_{lj}\|u_j-v_j\|_2.\label{eq:lin}
+\end{align}
+They must be fixed before the numerical coins, and hold on domains
+containing the reference, implemented AND auxiliary states below.
+For a chain with Lipschitz constant $\rho_l$, take $a=\rho_l^2,c=\rho_l$.
+For several parents, squaring a sum requires its cross terms; one must not
+merely square each $c$ separately. For addition of two vectors,
+$a_{l1}=a_{l2}=2$ is valid and $a_{l1}=a_{l2}=1$ is generally false.
+Global Lipschitz constants or separately proved invariant domains suffice.
+Ordinary finite RNE maps cannot silently replace real Lipschitz maps.
+
+\section{Auxiliary trajectory separates bias from centered noise}
+Define the mathematical trajectory
+\begin{equation}
+ z_0=y_0,\qquad z_l=f_l((z_j)_{j\in P_l})+\eta_l.
+ \label{eq:shadow}
+\end{equation}
+It uses the SAME realized centered noises as the actual implementation,
+even though those noises were generated using actual inputs. This is an
+analysis device, not another network execution or an online reference GEMM.
+It is adapted to the same filtration; its parents are known before
+$\eta_l$. Hence conditional centering cancels the cross term and gives
+\begin{equation}
+ \E\|z_l-y_l\|_2^2
+ \leq\sum_{j\in P_l}a_{lj}\E\|z_j-y_j\|_2^2+\E\nu_l.
+ \label{eq:energy}
+\end{equation}
+This calculation permits nonlinear $f_l$. It does not assert that
+$z_l-y_l$ is centered after nonlinear transformations.
+
+Define deterministic output weights backwards, with $\omega_L=\psi_L=1$:
+\begin{equation}
+ \omega_j=\sum_{l:j\in P_l}\omega_l a_{lj},\qquad
+ \psi_j=\sum_{l:j\in P_l}\psi_l c_{lj}\quad(1\leq j<L).
+ \label{eq:weights}
+\end{equation}
+Unrolling~\eqref{eq:energy} yields
+\begin{equation}
+ \E\|z_L-y_L\|_2^2\leq\E\sum_{l=1}^L\omega_l\nu_l.
+ \label{eq:variancebudget}
+\end{equation}
+No independence between parent errors is used. Nodes sharing an ancestor
+retain the cross effects through~\eqref{eq:quad}.
+Meanwhile~\eqref{eq:lin} gives the pathwise relation
+\begin{equation}
+ \|\widehat y_L-z_L\|_2\leq\sum_{l=1}^L\psi_l d_l.
+ \label{eq:driftbudget}
+\end{equation}
+
+\begin{proposition}[A whole-output budget with adaptive local modes]
+Fix deterministic caps $V,B\geq0$. Suppose every execution satisfies
+$\sum_l\omega_l\nu_l\leq V$ and $\sum_l\psi_l d_l\leq B$.
+Then for every $\varepsilon>B$,
+\begin{equation}
+ \Pr(\|\widehat y_L-y_L\|_2>\varepsilon)
+       \leq\min\!\left(1,\frac{V}{(\varepsilon-B)^2}\right).
+ \label{eq:global}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equation~\eqref{eq:driftbudget} bounds the difference to the auxiliary
+trajectory by $B$. Markov's inequality applied to its squared output error,
+using~\eqref{eq:variancebudget}, proves the claim.
+\end{proof}
+Thus a target risk $\alpha\in(0,1)$ is met by
+$V\leq\alpha(\varepsilon-B)^2$. If $\varepsilon=B$ and $V=0$, the
+strict exceedance event has probability zero; handle that case separately.
+No local tail-risk allocation or union over all numerical operations is
+needed for this particular contract. The inequality and composition are
+classical; useful metadata, sharp constants and paid implementation remain
+research questions. Very large norm products can make it unusable.
+
+\section{What adaptivity this proof permits}
+Widths, scales, finite marginals and local variance bounds may depend on
+earlier numerical outcomes, provided~\eqref{eq:local} holds and the global
+caps hold on every path. This does NOT mean an observed random variance
+ledger bounds the conditional error given that ledger. Its unconditional
+expectation and a deterministic cap are different claims.
+
+The coefficients in~\eqref{eq:weights} cannot simply become local derivatives
+measured along the noisy execution. For example let a previous scalar error
+$\xi$ equal $-1,0,1$ with probabilities $1/4,1/2,1/4$, reference zero,
+and next map $f(t)=\max(t,0)$. Its actual output MSE is $1/4$.
+Replacing the fixed squared Lipschitz coefficient 1 by the observed
+$a=\mathbf1\{\xi>0\}$ and multiplying it by the earlier MSE $1/2$
+gives an expected ledger of $1/8$, which is invalid. The dependence on
+earlier error matters. The law of $\xi$ is realizable by summing two
+independent half-probability centered Bernoulli errors.
+
+Future fallback cannot undo spent error. To guarantee completion, a first
+controller needs valid envelopes for all remaining fallback operations and
+must reserve their weighted contributions before accepting a cheaper mode.
+The highest machine precision is not automatically a zero-error fallback.
+If the caps or state domains cannot be maintained, the proof does not provide
+a completing controller; a declared refusal is different from a valid result.
+
+A local action may offer a pair $(\nu_l,d_l)$: deterministic RNE can be
+treated as $\eta_l=0$ with a valid error bound in $d_l$; a stochastic action
+spends variance and finite-bias budgets. Two scalar weighted ledgers support
+this comparison, but do not prove a greedy cost optimum. Finite-probability
+error need not be monotone in width, so testing a sorted width menu cannot
+silently assume a binary-search predicate.
+Also, smaller same-input local MSE does not prove that one complete adaptive
+network is more accurate than another on its own changed trajectory.
+Each controller must satisfy its own full budget; the distinct comparison
+problem has explicit assumptions in~\cite{guo2026inheritedcompensation}.
+
+\section{Changing a remaining reduction is not refinement of its prefix}
+Fix a real receiver $W=[W_P\;W_F]$ whose columns are partitioned into an
+already executed prefix $P$ and a remaining suffix $F$. For corresponding
+source parts $x_P,x_F$ and their chosen encoded values $q_P,q_F$, define
+\[
+ p=W_P(q_P-x_P),\qquad f=W_F(q_F-x_F).
+\]
+The final real-product discrepancy is $p+f$. Replacing only the suffix by
+an exact source representation sets $f=0$ but leaves $p$. Moreover, it
+does not monotonically improve the ACTUAL discrepancy of an arbitrary
+deterministic quantizer: the removed suffix error may have canceled $p$.
+This is the same classical cross-term issue discussed in
+\cite{guo2026inheritedcompensation}, now applied to reduction scheduling.
+
+an analytical BF16-representable example is $W=(1,1,0)$ and
+$x=(1/2,3/2,7)^T$. A containing symmetric A4 nearest-even grid has step one
+and gives $q=(0,2,7)^T$. Both all-exact and all-A4 products equal2.
+Keeping only the first coordinate in A4 while representing the remaining
+coordinates exactly instead returns $3/2$, with absolute discrepancy $1/2$.
+An absolute tolerance $1/4$ accepts both uniform actions and rejects this
+mixed action. These are analytical computations, not native array measurements,
+neural prevalence or a claim that INT4 is an existing hardware mode.
+
+For a DIFFERENT, centered conditional contract, the conclusion is sharper
+and must not be conflated with that deterministic example. Let $\mathcal H$
+contain the full prefix history, let the random prefix discrepancy $p$ be
+$\mathcal H$-measurable, and suppose $\E[f\mid\mathcal H]=0$ with finite
+second moments. Then
+\[
+ \E\|p+f\|^2=\E\|p\|^2+\E\|f\|^2.
+\]
+Indeed the cross term vanishes by conditional expectation. Exact suffix
+execution minimizes MSE within THIS centered-suffix class while leaving the
+spent prefix MSE. Biased finite-probability rounding, shared coins and
+selection from earlier random outcomes need their actual conditional law;
+unconditional zero marginals alone do not justify this identity.
+
+Correcting the old prefix instead requires $W_P(q_P^{\rm high}-q_P)$ in
+real arithmetic, where $q_P^{\rm high}$ is the desired finer representation.
+It needs retained finer information and receiving work. Lossy prefix codes
+alone do not supply that information, and another dense prefix product is
+not a free scalar correction. Ordered finite accumulation also need not
+reproduce the reference by appending such a correction. Bit-serial refinement,
+suffix mode selection and reference replay therefore have distinct cost and
+arithmetic contracts. Any physical switch must occur at an explicitly
+supported array boundary. If the switch changes represented weights as well,
+the fixed-$W$ decomposition above needs additional weight-error terms.
+No new controller, prototype or mandatory numerical campaign follows from
+this elementary distinction.
+
+\section{Physical reuse fixes the ownership of a random error}\label{basis1}
+Suppose a single activation vector is quantized once and its code is reused
+by several matrix panels. Its error has one owner. Computing another panel
+with the SAME coins does not create a conditionally centered new increment
+after the previous panel has revealed information about those coins.
+Represent the quantizer as one graph node, or treat the whole receiving
+operator and all its shared-coin outputs as one joint event. Independent
+rounding at each consumer is a DIFFERENT implementation/law.
+
+A scalar fork illustrates the difference. Let $\xi=\pm h$ equiprobably,
+$h>0$, and copy it to two branches. Addition produces MSE $4h^2$;
+subtraction produces zero. Incorrectly treating the two copies as fresh
+independent errors gives $2h^2$ in either case. A general squared-norm
+comparison for the join is safe but may lose the exact cancellation.
+
+The same issue appears at nonlinear gates. For a fixed $x$, centered
+activation error $\eta$ with covariance $\Sigma$, and receiving matrices
+$U,V\in\R^{H\times K}$, define
+\begin{equation}
+ g=Ux,\quad u=Vx,\quad
+ \widehat g=U(x+\eta),\quad\widehat u=V(x+\eta).
+\end{equation}
+The elementwise product, denoted $\odot$, has the exact mean discrepancy
+\begin{equation}
+ \E[\widehat g\odot\widehat u]-g\odot u
+       =\operatorname{diag}(U\Sigma V^\top).
+ \label{eq:gatedbias}
+\end{equation}
+Independent centered activation errors for the two projections remove this
+cross term, but change quantization work, payload reuse and other errors.
+Computing the full diagonal online can cost $O(HK)$, comparable to a
+projection: it is NOT a free observer. A SiLU or GELU gate is not this pure
+bilinear map; it adds nonlinear effects needing their own analysis.
+Equation~\eqref{eq:gatedbias} is classical covariance algebra, not a new
+gated-network optimization. It prevents false application of a centered-noise
+contract to the product after sharing quantized activations.
+
+\section{A realizable constructed budget example}
+Use a chain of 16 real affine maps on two coordinates,
+$f_l(t,a)=(t+1/2,31)$, starting from $y_0=(0,31)$.
+At every node quantize both coordinates with symmetric signed six-bit codes,
+a common range-covering power-of-two step and stochastic rounding.
+All possible first coordinates remain in $[0,16]$ and the exact anchor 31
+forces step 1 with code range $[-31,31]$. There is no saturation.
+The anchor has zero error. Each first-coordinate increment has fresh error
+$\pm1/2$ with equal probability. Thus $\omega_l=1$, $d_l=0$, $\nu_l=1/4$,
+and terminal MSE is exactly $16/4=4$.
+At $\varepsilon=4$,~\eqref{eq:global} certifies risk at most $1/4$,
+while summing the 16 worst magnitudes gives 8. RNE ties-to-even remains at
+first coordinate zero and has terminal error 8. These are analytical-derived
+constructed results, not executed neural measurements.
+
+Compensated deterministic rounding or more structured dependence can beat
+this stochastic toy; include them as strong controls. It establishes neither
+an SR energy advantage nor a novel algorithm. INT6 is a proposed representation,
+not an existing physical array mode. The example interface assumes BF16 K128 or
+FP8 K256 with 256 LHS bytes/cycle and 128 FP32 output values.
+
+\section{A tempting adaptive toy and a stronger deterministic control}
+This analytical check prevents a misleading future benchmark, not a new controller
+claim. Take four affine maps $f(t,a)=(t/2+1/2,4)$, initial $(0,4)$, followed
+by source quantization for the next map. The target first coordinate is
+$15/16$. A containing symmetric A4 grid has unit step; A8 has step $1/16$.
+All stated affine values are dyadic and represented exactly in the ideal
+reference. The cost labels4 and8 denote abstract source-width work per node,
+not native formats, energy or chip cycles.
+
+Quantize the first half-integer with A4 unbiased stochastic rounding. Its
+state is0 or1, each with probability1/2. If it is1, subsequent affine outputs
+remain1, so A4 is exact for all remaining nodes. If it is0, A8 executes the
+remaining outputs $1/2,3/4,7/8$ exactly. The resulting final error is
+$\pm1/16$, MSE $1/256$, and expected abstract cost
+$(16+28)/2=22$, excluding RNG/observation cost. The fixed first-A4-SR then
+three-A8 schedule costs28 and has the same output law. This looks like
+adaptation saving work against that particular fixed control.
+
+However, deterministic upward A4 rounding at EVERY node reaches1 immediately
+and stays there. It costs16, has final error $1/16$ and the SAME MSE $1/256$.
+Thus the adaptive toy loses to a cheap allowed rounding alternative under
+this MSE contract. An externally required unbiased-output contract would be
+a DIFFERENT justification, not a restriction added after observing this loss.
+The affine map is realizable by $\operatorname{diag}(1/2,1)$ and a bias;
+this is not evidence that a representative dense network has the same gain.
+
+No numerical job was launched for this analytical-eliminated toy. A future graph
+contract test can still verify correctness, ownership and fallback reservation,
+but should not present this example as a practical advantage over strong
+rounding controls. The purpose is to keep scientific policy improvements
+separate from favorable mode catalogs and missing competitors.
+
+\section{Connection to existing work and the article}
+Shared-noise graph restrictions and a martingale/drift decomposition already
+appear in~\cite[Sections 3 and 5]{castro2025sumproduct}. That paper's
+structural multiplication condition is sufficient, not necessary for zero
+drift in every special case. Our auxiliary trajectory is NOT a claim that
+the nonlinear output error is a martingale or its Doob decomposition.
+It supplies a coarse norm comparison under additional domain conditions.
+
+Probabilistic floating-point neural analysis is established. In the inspected
+May-2025 manuscript~\cite{beuzeville2026neuralrounding}, Section 4 distinguishes
+centering assumptions for matrix arithmetic and activation implementations;
+its later published revision has not been read in full. Calibration-based
+compensation guarantees also have explicit nonlinear/finite-codebook limits
+in~\cite{guo2026inheritedcompensation}. The simulator-accuracy manuscript
+supplies the DAG and distinction between local and propagated discrepancies.
+Its observed deterministic GPU discrepancies do not satisfy conditional SR
+assumptions just because measured errors cancel or average near zero.
+The article is unchanged here.
+
+Prepared comparison constants and graph weights cost model-load/compiler
+work and storage; they are not fitted calibration statistics. Local observers
+still pay for their receiving metadata, input statistics and seed generation.
+Two scalar weighted ledgers per logical event do not prove that the local
+observer keeps up with the ingress. Streaming sub-event adaptation needs a
+separate granularity/measurability proof; this first statement selects a
+valid node contract before its coins. No extra inference GEMM or auxiliary
+trajectory execution is proposed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed comparison graph and causal numerical errors} (p.~\pageref{basis0}) and
+\emph{Physical reuse fixes the ownership of a random error} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{castro2025sumproduct} P. de Oliveira Castro, E.-M. El Arar,
+E. Petit, D. Sohier. Error Analysis of Sum-Product Algorithms under
+Stochastic Rounding. SIAM J. Sci. Comput. 47(6), B1481--B1502, 2025.
+Reviewed arXiv:2411.13601v2, Sections 2, 3 and 5.
+\url{https://arxiv.org/html/2411.13601v2}.
+\bibitem{higham2019probabilistic} N. J. Higham, T. Mary.
+A New Approach to Probabilistic Rounding Error Analysis.
+SIAM J. Sci. Comput. 41(5), A2815--A2835, 2019.
+\url{https://doi.org/10.1137/18M1226312}.
+\bibitem{beuzeville2026neuralrounding} T. Beuzeville, A. Buttari,
+S. Gratton, T. Mary. Deterministic and probabilistic rounding error analysis
+of neural networks in floating-point arithmetic.
+IMA J. Numer. Anal., draf130, 2026.
+Reviewed author manuscript revised 20 May 2025, Sections 2.6 and 4.
+\url{https://perso.lip6.fr/Theo.Mary/doc/BEA_NN.pdf}.
+\bibitem{guo2026inheritedcompensation} T. Guo.
+When Does Compensating Inherited Quantization Error Help?
+Mean-Square Guarantees for Layer-Wise Quantization and Their Limits.
+arXiv:2610.16020v1, 2026.
+\url{https://arxiv.org/html/2610.16020v1}.
+\end{thebibliography}
+\end{document}

@@ -32,6 +32,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 44 |
 | [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
 | [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 30 |
+| [Decisions and continuation](others/decisions/README.md) | Which later decisions can still be implemented? | 19 |
 
 ### Earlier notes and methodology
 

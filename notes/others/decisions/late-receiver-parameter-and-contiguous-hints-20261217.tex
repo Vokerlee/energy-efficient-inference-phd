@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Selecting a numerical representation when a receiver coefficient is revealed late}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\author{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Interface.}\label{basis0}
+Consider an already declared pair of vectors \(x_0,x_1\in\mathbb R^d\).
+An affine linear receiver forms \(x_0+t x_1\) for
+\(t\in I=[\ell,u]\). Assume the reference receiver result has
+positive squared norm on \(I\). Representation \(p\) supplies
+\(x_0+e_{p,0}\) and \(x_1+e_{p,1}\). Each pair may be vectors from
+two tiles or two portions of the same matrix output. The receiver
+and error metric refer to this cut. Further numerical effects
+must be modeled separately.
+
+Define \(z(t)=(1,t)^{\mathsf T}\), the reference Gram matrix \(G_x\)
+of \((x_0,x_1)\), and the error Gram matrix \(G_p\) of
+\((e_{p,0},e_{p,1})\). For a relative norm tolerance
+\(\eta>0\), exact admissibility at the stated receiver is
+\[
+ q_p(t) = z(t)^{\mathsf T}(G_p-\eta^2G_x)z(t)\le0 .
+\]
+The signed cross terms in the two Gram matrices affect the
+answer. A scalar error energy cannot identify them. The
+calculation ignores new rounding inside the receiver. If both
+Gram matrices are acquired by computing compared implementations,
+this is an offline oracle.
+
+\paragraph{Resource deadlines.}
+Let \(T_p\) be the verified completion time for the fixed physical
+schedule of representation \(p\) up to this receiver. Assume
+the receiver runs the same work for all \(t\) on a separate
+resource, and its service is independent of the chosen
+representation after delivery. The reported end time in this
+experiment stops at delivery. If a changed receiver shares the
+producer's resource or can induce backpressure, first derive
+\(T_p(t)\) with the actual coupled states. The constant-time
+results below apply to the stated fixed delivery deadline only.
+
+For deadline \(D\) define
+\(P_D=\{p:T_p\le D\}\) and
+\(S_p=\{t\in I:q_p(t)\le0\}\). A choice before observing \(t\)
+is feasible precisely when \(S_p=I\) for some \(p\in P_D\).
+A choice using all of \(t\) is feasible precisely when
+\(I=\bigcup_{p\in P_D} S_p\). The latter holds if and only if
+\[
+        \max_{t\in I}\min_{p\in P_D} q_p(t)\le0 .
+\]
+The change in quantifier order describes what receiver information
+can buy. The earliest feasible deadlines are minima over the finite
+set of prefix completion times. If disclosure and dispatch add a
+serial cost \(h\) to every late choice, the late policy improves
+the guaranteed deadline only when \(h<D_{\mathrm{early}}-D_{\mathrm{late}}\).
+Speculative work or overlap needs its own resource analysis.
+
+\begin{proposition}
+For a nonempty finite menu, the lower envelope of the quadratics
+achieves its maximum at an endpoint, a crossing of two distinct
+quadratics, or a stationary point of a concave quadratic.
+\end{proposition}
+\begin{proof}
+Sort the pairwise crossings inside \(I\). On an open segment
+between crossings, the same quadratic attains the envelope,
+up to identical copies. A convex or linear quadratic has a
+maximum at the segment's boundary. A concave one may attain
+its maximum at its stationary point. The envelope is continuous
+on the compact interval. Identical quadratics need no crossings.
+\end{proof}
+The data in the replay are finite binary numbers. Put them on
+a common dyadic lattice, so decisions can use integer quadratic
+coefficients. At an irrational root the sign of a quadratic
+reduces to the sign of \(a+b\sqrt{d}\) for integers
+\(a,b,d\), \(d\ge0\). If the two terms have opposing signs,
+the difference of their squared magnitudes resolves the order
+and preserves equality. No sampling of \(t\) is necessary for
+the admission statement. A sampled grid may describe how often a
+faster choice is admissible under that grid. It supplies no
+probability law for a real deployment.
+
+\paragraph{Threshold hints.}
+Suppose a sideband returns only one of a fixed sequence of bin
+identifiers. The bins are adjacent closed coefficient intervals.
+Each bin uses one representation. At a shared endpoint either
+adjacent rule is admissible. For each \(p\), split \(S_p\) into
+its connected intervals. The fewest bins can be constructed
+greedily by choosing, at the uncovered left endpoint, the safe
+component whose right endpoint is farthest to the right. Every
+candidate cover must start with a component ending no farther
+right. Replacing the first component by the greedy one removes
+a prefix of the remaining obligations. By induction the choice
+minimizes the number of bins. If no component advances the
+current endpoint within \(I\), there is no cover. A binary
+hint at an optimized threshold is possible exactly when this
+minimum is at most two. This statement concerns monotone threshold
+hints. An unrestricted producer label can describe disconnected
+safe regions of one mode.
+
+\paragraph{Controls.}\label{basis1}
+Take \(G_x=I_2\), and two modes with error coefficients
+\((e_0,e_1)=(1,1)\) and \((1,-1)\) in the same error direction.
+At unit tolerance the two budget polynomials are \(2t\) and
+\(-2t\). They have equal local error energy and opposite
+admissible halves. Neither covers \([-1,1]\), though one bit
+suffices to select a mode for the whole interval. For the
+different polynomials \(3t-1\) and \(1-3t\), the proper split
+is instead at \(1/3\). For endpoint insufficiency, set
+\(G_x\) through the reference receiver \((1,1-t)\), use
+a constant error vector of squared norm \(1/2\), and take
+\(\eta^2=1/3\). The endpoints 0 and 2 meet budget while 1 fails.
+The denominator stays positive throughout.
+
+\paragraph{A sufficient causal replacement for the oracle.}
+Suppose both inputs use the same fixed weight matrix \(W\), and
+activation packing produces source residuals \(r_0,r_1\). Let
+\(R=[r_0\ r_1]\). A compiled spectral bound \(L\ge\lVert W\rVert_2\)
+gives the positive-semidefinite bound
+\[
+  (WR)^{\mathsf T}(WR)\preceq L^2R^{\mathsf T}R .
+\]
+Thus a signed source Gram matrix bounds all receiver coefficients
+at once. It can be reduced from the packing stream with three
+products per source pair. The bound assumes the same decoded
+weights and no additional accumulation error. If a checked
+reference Gram lower bound \(G_{\rm lo}\preceq G_x\) is available,
+substitute
+\(L^2R^{\mathsf T}R-\eta^2G_{\rm lo}\) into the same
+quadratic admission check. For instance, known orthogonal
+projections of the wide reference give such a lower bound.
+This construction leaves open how to obtain a strong lower
+projection in time and how many source pairs must be retained
+or reread across the physical tile boundary. A coarse bound or a
+paid projection can destroy the advantage even when the exact
+oracle exposes one. Generalizing to different matrix lowerings
+requires deriving their own error bounds on the common receiver.
+
+\paragraph{Application and limits.}
+The experiment uses fixed learned im2col, Winograd and GEMM
+outputs, and pairs spatial positions, frames or channels as
+diagnostic continuations. The parameter range is imposed. If the
+captured activations do not offer a robust gain from the
+disclosure, the exact floor can distinguish a true equality from
+a coarse tolerance grid. A fixed mode can meet the worst-case
+deadline while the oracle chooses a faster mode for some
+coefficients. This is a separate opportunity, whose value
+requires a distribution or a workload-specific service goal and
+a charged policy. A practically implementable change must also
+bound the signed moments before the irreversible choice.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Interface} (p.~\pageref{basis0}) and
+\emph{Controls} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-parametric-receiver-admission/README.md}{2026-12-17 parametric receiver admission}.
+\end{itemize}
+
+\end{document}

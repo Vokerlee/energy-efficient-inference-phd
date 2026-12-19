@@ -1,0 +1,495 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{The coarse choice set changes precision-order laws even at rank one}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the unresolved source-phase case}
+This is a new analysis, not a result of any previous numerical gate.
+No protocol/source/job is frozen.
+The older source--scale congruence note identifies an even-denominator
+phase where a scalar diagonal-dominance coefficient cannot describe every
+receiver. We study its rank-one subcase while separating FOUR different
+coarse-choice domains. Existing fixed-input product-aware rounding already
+optimizes adjacent endpoints\cite{sao}; generic lattice optimization and
+superincreasing sequences are not claimed as new concepts.
+
+\section{One fixed finite source and four quantified comparisons}\label{basis0}
+Let $K\ge1$ be an integer and let $x\in\{0,1,2\}^K$ vary independently by
+coordinate. There is NO actual-maximum condition. A fixed header3 is merely
+a covering range. Fine nearest rounding on the book $\{0,3/2,3\}$ gives
+$f(0)=0$ and $f(1)=f(2)=3/2$. All values are exactly BF16. For a real
+receiver row $v\in\mathbb R^K$, compare squared errors
+\[
+       L_F(x)=\bigl(v^T(f(x)-x)\bigr)^2,\qquad
+       L_C(x,c)=\bigl(v^T(c-x)\bigr)^2.
+\]
+The reference is the real dot product $v^Tx$. Finite accumulation, flags,
+hardware cost and a different source trajectory are outside this model.
+The statement in each domain is $L_F(x)\le L_C(x,c)$ for EVERY source
+and EVERY admitted coarse choice, equivalently no allowed coarse oracle
+beats the fine scalar rule.
+
+\begin{enumerate}
+\item FIXED NEAREST: $c_i=0$ at $x_i=0,1$ and $c_i=3$ at $x_i=2$.
+\item ADJACENT: $c_i\in\{3\lfloor x_i/3\rfloor,
+ 3\lceil x_i/3\rceil\}$. Thus $c_i=0$ at a zero source and either0or3
+ otherwise. The zero cannot be changed.
+\item FINITE FULL: $c_i\in\{0,3\}$ even at a zero source.
+\item UNBOUNDED: $c_i\in3\mathbb Z$ with no range or adjacency restriction.
+\end{enumerate}
+These are nested choice sets, but not interchangeable mathematical problems.
+In particular a physical finite code range does not by itself imply an
+adjacent or zero-preserving rounding algorithm.
+
+Put $u_i=2(f(x_i)-x_i)\in\{-1,0,1\}$. Every ternary vector is attained.
+In FIXED NEAREST the normalized coarse error is always $-2u$, so
+$L_C=4L_F$ for every receiver. Thus this first universal class is ALL$v$.
+
+\section{Exact rank-one class for adjacent choices}
+In ADJACENT, normalized coarse error at a nonzero $u_i$ is either
+$-2u_i$ or $4u_i$, and at zero $u_i$ is zero. Absorb the signs of $v_i$
+into the independent ternary signs and discard zero coefficients. Let the
+remaining positive magnitudes be sorted
+$0<w_1\le\cdots\le w_m$, where $m$ is the support size.
+
+For a selected subset receiving multiplier4 and its complement receiving
+multiplier$-2$, write the disjoint signed sums as $P,Q$. The fine normalized
+dot error is $P+Q$ and the coarse error is $4P-2Q$. Their squared contrast is
+\[
+ (4P-2Q)^2-(P+Q)^2=3(5P-Q)(P-Q).                         \tag{1}
+\]
+It is negative exactly when $P,Q$ have the same sign and $1<Q/P<5$.
+Zero sums and ratio endpoints do not cause a strict reversal.
+
+\begin{theorem}[analytical adjacent-choice classification]
+Universal adjacent-choice order holds iff the sorted nonzero magnitudes
+obey the following rule. A single initial weight is allowed; the first two
+may be equal. Apart from that ONE initial equal pair, every subsequent
+weight must satisfy
+\[
+                    w_j\ge5\sum_{i<j}w_i.                \tag{2}
+\]
+The all-zero receiver is also allowed. The endpoint5 is included.
+\end{theorem}
+\begin{proof}
+For necessity, any subvector inherits the property by setting omitted ternary
+coordinates to zero, which also forces their adjacent coarse error to zero.
+Two unequal magnitudes must have ratio at least5 by (1). An equal top pair
+with any third positive magnitude $z$ is impossible: one sum can be the top
+weight $W$ and the other $W+z$, giving a forbidden ratio in $(1,2]$.
+Thus only the first two weights can form an equal pair.
+
+Proceed inductively. Suppose the lower weights already obey the rule, with
+sum $S$ and largest lower magnitude $w$. They have $S\le2w$: it is immediate
+for a singleton/equal pair; if the lower top is unique, its inductive bound
+gives $S\le(6/5)w$. A strictly larger new weight $W$ must have $W\ge5w$,
+so $W>S$. Taking $P=S$, $Q=W$ in (1) then forces $W\ge5S$. This proves (2).
+
+For sufficiency, a singleton or equal pair has no forbidden disjoint signed
+sum ratio. Add a new $W\ge5S$, with the lower system already valid. If
+neither sum contains $W$, induction applies. Otherwise let $S_P$ be the sum
+of lower magnitudes assigned to the same signed sum as $W$, and let $S_Q$
+be the lower magnitude sum in the other one. The former has magnitude at
+least $W-S_P\ge5S-S_P\ge5(S-S_P)\ge5S_Q$. It therefore dominates the other
+by at least5. Opposite signs are harmless in (1), and same signs cannot have
+the forbidden strict ratio. This proves sufficiency.
+\end{proof}
+
+For a two-input receiver $v=(L,1)$, $L\ge1$, the exact adjacent-choice class
+is $L=1$ or $L\ge5$. Large anisotropy can therefore preserve the fine rule
+against EVERY adjacent coarse choice. A blanket scalar Gram-row coefficient
+cannot express this family: a positive coefficient rejects arbitrarily
+large admitted $L$, while coefficient zero accepts the failing $L=2$.
+This is a different contract from the older full-lattice rank-two example.
+
+\section{A finite-word support obstruction}
+For $m\ge3$, (2) implies
+\[
+             \frac{w_m}{w_1}\ge10\,6^{m-3}.              \tag{3}
+\]
+Indeed the first two weights sum to at least $2w_1$, every later partial
+sum grows by at least6, and the final weight is at least five times its
+preceding sum. For nonzero finite BF16 weights, including subnormals,
+$w_m/w_1<2^{261}$: the maximum is below $2^{128}$ and the minimum is
+$2^{-133}$. Already $m=103$ is impossible, since
+\[
+ 10\,6^{100}>2^{261}.
+\]
+An integer-only justification is $3^{12}=531441>2^{19}$ and
+$3^4=81>2^6$, giving $3^{100}>2^{158}$ and then
+$10\,6^{100}>2^{100+161}$. Thus at most102nonzero BF16 coefficients can
+satisfy this universal adjacent-choice property. This is a safe upper bound,
+not an attained or sharp BF16 support maximum. It makes no claim that all
+FP32 products/sums of such extreme weights are finite or exact.
+
+A dense rank-one BF16 receiving matrix can use any nonzero row as $v$;
+its other rows are scalar multiples, so the real squared-error comparison
+differs only by a positive common factor. Accordingly a dense rank-one
+128- or256-input receiver cannot have this universal property in the decoded-
+real model. A physical output panel is not assumed to describe a whole layer.
+The result excludes a very strong oracle comparison, NOT useful ordinary
+quantization or a per-input accuracy budget.
+
+\section{An actual-maximum anchor also depends on the action domain}
+Now enlarge the source alphabet to $\{0,1,2,3\}$ and require an actual
+maximum3. With FIXED NEAREST or ADJACENT rounding, a coordinate equal to3
+has both fine and coarse error zero. For any chosen maximum coordinate$a$,
+the other coordinates can vary independently in$\{0,1,2\}$. Conversely,
+any admitted source can be handled by deleting one maximum coordinate;
+additional coordinates equal to3 also have zero error and can be replaced
+by0 for the error comparison. Therefore universal order is equivalent to
+the corresponding theorem for EVERY coordinate-deleted receiver$v_{-a}$.
+This gives an exact anchor reduction under these declared choices, not a
+rule that an actual maximum can always be deleted.
+
+For example, three equal nonzero coefficients fail the unanchored ADJACENT
+test but pass the actual-maximum test: at most two nonzero errors coexist.
+A dense BF16 rank-one receiver with128 inputs still fails, since deleting
+one coordinate leaves127 active coefficients, beyond the102 upper bound.
+The same conclusion holds at256 inputs. These are analytical decoded-real
+consequences, not native accumulation or measured network results.
+
+In FINITE FULL or UNBOUNDED choices, a source equal to3 may instead receive
+coarse code0. Its fine error is zero but its coarse error is nonzero and
+can cancel another coordinate's coarse error. Deleting it would discard an
+allowed oracle action and could turn an invalid theorem into an apparently
+valid one. An anchor requires BOTH a source promise and a zero-error action
+promise. Requiring exact codepoints to remain fixed defines a different
+action domain; its class must be derived separately.
+
+\section{Finite full choices change even the two-input threshold}
+For $v=(L,1)$ with $L\ge1$, allowing either0or3 at ZERO sources gives
+universal order iff $L=1$ or $L\ge6$.
+For $1<L<5$, the adjacent witness $x=(1,1)$, $c=(0,3)$ already fails:
+fine error magnitude $(L+1)/2$ exceeds $|L-2|$.
+For $5\le L<6$, use $x=(1,0)$ and $c=(0,3)$: fine magnitude $L/2$
+exceeds $L-3$. This explicitly creates a nonzero coarse value from a zero
+source. It is not an allowed adjacent rounding.
+
+For $L\ge6$, the complete nine-source table below lists fine magnitude and
+the minimum coarse magnitude over the four finite code pairs. Each minimum
+is at least the fine magnitude. At $L=1$, direct inspection of the same
+nine sources gives the order as well; the displayed expressions are scoped
+to $L\ge6$ and must not be evaluated at1 as if they were the same minima.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Source $x$ & Fine magnitude & Minimum finite-full coarse magnitude\\
+\midrule
+$(0,0)$ &0&0\\
+$(0,1)$ &1/2&1\\
+$(0,2)$ &1/2&1\\
+$(1,0)$ &$L/2$&$L-3$\\
+$(1,1)$ &$(L+1)/2$&$L-2$\\
+$(1,2)$ &$(L-1)/2$&$L-1$\\
+$(2,0)$ &$L/2$&$L$\\
+$(2,1)$ &$(L-1)/2$&$L-1$\\
+$(2,2)$ &$(L+1)/2$&$L-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are analytical complete small-domain calculations, not an executed audit.
+The sign-absorption argument for ADJACENT does not automatically transfer
+when zero sources may acquire a nonzero coarse error. The following separate
+derivation retains the coefficient signs instead of making that transfer.
+
+\section{The complete finite-full rank-one class retains coefficient signs}\label{basis1}
+Discard zero coefficients and sort the magnitudes$w_j=|v_j|$. For each new
+largest coefficient, let$P$ be the sum of PRECEDING magnitudes whose signs
+agree with it and$N$ the sum of those whose signs oppose it; put$S=P+N$.
+The definitions apply afresh at each index, not once for the whole row.
+
+\begin{theorem}[analytical finite-full classification]
+Universal FINITE FULL order holds iff a singleton or an initial equal pair
+is allowed, and every subsequent coefficient satisfies
+\[
+             w_j\ge5(P+N)+\max(P,N).                    \tag{6}
+\]
+The all-zero receiver is also allowed. There can be no other equal pair.
+For coefficients of one sign, this specializes to$w_j\ge6S$.
+\end{theorem}
+\begin{proof}
+Every subvector inherits this property: an omitted coordinate can use
+source0/coarse0. The ADJACENT necessity already excludes any equal pair
+except an initial one. An unequal two-coefficient restriction requires a
+magnitude ratio at least6. For equal signs this is the earlier finite table
+and witnesses. For opposite signs, ratios between1and5 fail the adjacent
+test; at$5\le L<6$, take$v=(L,-1)$, source$(2,0)$ and coarse$(3,3)$.
+The fine magnitude is$L/2$, the coarse magnitude$L-3$. Equal magnitudes
+of either sign pass even UNBOUNDED choices by the earlier equal-pair law.
+
+Induct on support size. The lower system has sum$S\le2w$, where$w$ is its
+largest magnitude: this is immediate at the singleton/equal-pair base, and
+the inductive rule gives the stronger bound afterward. A strictly larger
+new$W$ must have$W\ge6w\ge3S$. Multiply the whole receiver by$-1$ if
+needed so its largest coefficient is positive.
+
+Use the following two legal source/action patterns. First, at$W$ use
+source1/coarse0; on all positive lower coefficients use source0/coarse3,
+and on negative lower coefficients use source2/coarse0. Fine dot error is
+$(W+N)/2$, while coarse error is$-W+3P+2N\le0$. Order forces
+$W\ge6P+5N$. Second, at$W$ use source2/coarse3; on positive lower
+coefficients use source2/coarse0, and on negative lower coefficients use
+source0/coarse3. Fine error is$-(W+P)/2$, coarse error is$W-2P-3N\ge0$.
+This forces$W\ge5P+6N$. Together these are exactly(6).
+
+For sufficiency, suppose the lower system already passes and$W$ obeys(6).
+If the largest coordinate has source0/coarse0, invoke induction. If it has
+source0/coarse3, coarse magnitude is at least$3W-3S$, while fine magnitude
+is at most$S/2$, which is safely smaller under(6). In the four remaining
+cases, $W\ge3S$ fixes both leading error signs (including zero at a boundary).
+For a lower scalar, write$f$ for its fine error and$e$ for its coarse error,
+INCLUDING its signed coefficient. Its possible unweighted$(f,e)$ pairs are
+\[
+ (0,0),(0,3),(1/2,-1),(1/2,2),(-1/2,-2),(-1/2,1).
+\]
+The smallest coarse-minus-fine magnitude over all lower choices is bounded
+as follows. The first and fourth bounds use exactly the two inequalities
+already demanded; the middle two are weaker than(6).
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Largest source & Largest coarse code & Lower bound on magnitude difference\\
+\midrule
+1&0&$W/2-3P-5N/2$\\
+1&3&$3W/2-3P/2-3N$\\
+2&0&$3W/2-3P-3N/2$\\
+2&3&$W/2-5P/2-3N$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They follow by independently minimizing$e-f$, $-e+f$ or$e+f$ over the
+six displayed scalar possibilities, reversing signs for negative lower
+coefficients. All four bounds are nonnegative, completing induction.
+\end{proof}
+
+This gives a finite exact sign-sensitive example: coefficient rows
+$(1,-1,11)$ and$(1,1,11)$ have identical magnitudes. The former passes
+ALL sources and finite coarse choices by(6); the latter fails at
+source$(0,0,1)$, coarse$(3,3,0)$, with fine magnitude$11/2$ and coarse
+magnitude5. ADJACENT sees neither reversal from these zero sources.
+These small products and any intermediate sums are exact in ordinary
+FP32. This is an analytical proof/example, not a numerically executed gate.
+It shows why an absolute-Gram or coefficient-magnitude abstraction can lose
+completeness when a source zero admits only a positive nonzero alternative.
+It does NOT say nonzero weights can cheaply be observed at runtime or that
+universal precision order is required for a useful adaptive controller.
+
+\section{Unbounded coarse codes have a different complete rank-one class}
+Normalized UNBOUNDED errors are $s=-2u+6k$, with arbitrary $k\in\mathbb Z^K$
+and ternary $u$. Absorbing coefficient signs into $u,k$ is legitimate here.
+
+\begin{theorem}[analytical unbounded-choice classification]
+Universal unbounded-coarse order holds iff $v$ is zero, has one nonzero
+coefficient, or has exactly two nonzero coefficients of equal magnitude.
+No rationality assumption on $v$ is required.
+\end{theorem}
+\begin{proof}
+Any unequal pair can be rescaled to magnitudes $(L,1)$ with $L>1$, keeping
+all other source errors/coarse codes zero. For $1<L<2$ the adjacent witness
+above fails. For $L\ge2$, use $x=(1,1)$ and coarse code $(0,3k)$ where
+$k$ is nearest to $(L+1)/3$. Coarse magnitude is at most $3/2$, while fine
+magnitude is $(L+1)/2$. The inequality is strict for $L>2$, and at $L=2$
+the chosen $k=1$ gives coarse error zero. Thus every unequal pair fails.
+With at least three equal nonzero magnitudes, source1 at three coordinates
+gives fine magnitude $3/2$ times that magnitude, while one coarse3 and two
+coarse0 give zero receiving error. Hence at most two equal magnitudes remain.
+
+For one active magnitude, a nonzero ternary coordinate has every coarse
+normalized magnitude at least2. For two equal magnitudes, let
+$n=u_1+u_2\in\{-2,-1,0,1,2\}$. The normalized coarse sum is $-2n+6l$,
+$l\in\mathbb Z$, whose minimum magnitude is0 for $n=0$,2 for $|n|=1$,
+and2 for $|n|=2$. This is always at least $|n|$. Signs were absorbed,
+so the sufficiency covers opposite as well as equal coefficient signs.
+\end{proof}
+
+In the two-positive-input slice, the four exact classes are therefore:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Coarse-choice contract & Admitted $L\ge1$\\
+\midrule
+Fixed nearest &All $L$\\
+Adjacent floor/ceil & $L=1$ or $L\ge5$\\
+Every finite code0or3 & $L=1$ or $L\ge6$\\
+Every integer multiple of3 & $L=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $L=5$ passes all adjacent choices, fails finite full choices at
+source $(1,0)$ with coarse $(0,3)$, and also fails the unbounded choice
+$(0,6)$ at source $(1,1)$. These finite values and products are exactly
+representable in ordinary FP32, unlike a general arbitrary-weight theorem.
+
+\section{A rational multi-output obstruction from the zero-residue class}
+The next analytical result is for UNBOUNDED choices ONLY, with the original
+independent source alphabet and no maximum condition. Let
+$V\in\mathbb Q^{N\times K}$ have no zero columns and real rank$r$. Every
+finite BF16 receiving matrix is rational, but accumulation is still real.
+Let $\mathcal L=V\mathbb Z^K$. This is a rank$r$ lattice in its real span.
+Choose a lattice basis$B$ and write $V=BA$, where
+$A\in\mathbb Z^{r\times K}$ maps$\mathbb Z^K$ ONTO$\mathbb Z^r$. This is
+an analytical change of coordinates, not a cheap device computation.
+
+Consider the ternary linear space
+\[
+ C=\ker(A\bmod3)\subseteq\mathbb F_3^K,\qquad \dim C=K-r.
+\]
+Represent each word in$C$ by its unique real ternary lift
+$u\in\{-1,0,1\}^K$. Since$Au\in3\mathbb Z^r$, surjectivity gives an
+integer$k$ with$Au=3Ak$. The allowed coarse normalized output error is
+$V(-2u+6k)=0$. Universal order would therefore require$Vu=0$, hence
+$Au=0$. EVERY ternary lift of$C$ must lie in the real kernel, not merely
+in the kernel modulo3.
+
+\begin{proposition}[analytical disjoint-relation obstruction]
+Under universal unbounded-coarse order, $C$ has a basis of ternary words
+with pairwise disjoint supports. Those words also form a basis for the
+real kernel of$V$. Each support has size at least2. Consequently
+\[
+                         K\le2r.                         \tag{4}
+\]
+\end{proposition}
+\begin{proof}
+For ternary lifts$u,v$ in$C$, let$\rho$ return the ternary representative
+after coordinatewise reduction modulo3. Then$\rho(u+v),\rho(u-v)$ are
+also lifts in the real kernel. The scalar identity
+\[
+ \rho(u+v)+\rho(u-v)-2u=-3\,u v^2
+\]
+holds coordinatewise, where products and the square are coordinatewise.
+Thus$uv^2$ lies in the real kernel and its residue belongs to$C$.
+
+Choose a nonzero word$g$ with minimal support$S$. For every$v\in C$,
+the word$vg^2$ is the restriction of$v$ to$S$ and also belongs to$C$.
+Every nonzero such restriction must be proportional to$g$: otherwise
+subtracting a suitable nonzero multiple kills some, but not all,
+coordinates and contradicts minimality. Subtract this restriction from$v$.
+It follows that$C$ is the direct sum of$\operatorname{span}(g)$ and a code
+supported outside$S$. Induction gives a disjoint-support basis.
+Its$K-r$ lifts are real linearly independent and in the real kernel, which
+has exactly that dimension. A singleton support would imply a zero column
+of$A$, contrary to the assumption. Therefore$2(K-r)\le K$.
+\end{proof}
+
+The disjoint-support step is established code-power structure\cite{codepowers}:
+polarizing$uv^2\in C$ gives closure under triple products, while$c^3=c$
+over$\mathbb F_3$ gives$C^{\langle3\rangle}=C$. Monotonic dimensions then
+stabilize at power1; Corollary2.36 gives the same decomposition. The
+minimal-support proof above is included for this finite setting, not as a
+new coding theorem. The numerical zero-residue premise needs its own proof.
+
+This structural obstruction is stronger than a receiver rank count alone:
+all real dependencies must decompose into disjoint relations with coefficients
+$\pm1$. It is NECESSARY, not sufficient, for the full error inequality.
+For example $V=\left[\begin{smallmatrix}1&2\\0&1\end{smallmatrix}\right]$
+has no kernel and meets the obstruction, yet source$(1,1)$ has fine error
+$(3/2,1/2)$ and coarse choice$(3,0)$ has error$(0,-1)$, which is smaller.
+
+At equality$K=2r$, all disjoint supports must have size2. Thus, after column
+permutation and sign changes, $V=[B\ B]$ for an independent-column matrix$B$.
+It is a paired-column structure, not an arbitrary dense matrix of that shape.
+The bound is attainable, for example with orthogonal columns of$B$, by
+applying the rank-one equal-pair inequality independently to each component.
+For a128-output panel, a rational receiver with more than256 nonzero input
+columns cannot satisfy the strong unbounded comparison; at256 columns,
+rank128 and the paired-column restriction are necessary. This concerns the
+declared panel only, not a larger operator hidden behind it.
+
+The lattice basis, modular kernel and minimal-support arguments use ordinary
+integer linear algebra/coding concepts; their priority needs checking in
+those literatures as well as numerical rounding. Equation(4) is not a new
+architecture limit. An actual finite or adjacent hardware codec may exclude
+the integer coarse choices needed for the zero-residue witness, and then
+the proof does not apply. No device energy, finite-FP32 result or practical
+advantage follows merely from this obstruction.
+
+\section{The tight paired-column case has an exact receiver test}
+Still in UNBOUNDED choices, let$V=[B\ B]$ up to column signs and permutation,
+with independent columns$b_i$ and $H=B^TB$. Pairwise fine normalized sums
+$t_i$ independently range over$\{-2,-1,0,1,2\}$. The allowed coarse
+normalized sum is $s_i=-2t_i+6k_i$ with arbitrary integer$k_i$.
+Then universal order holds iff
+\[
+                  H_{ii}\ge4\sum_{j\ne i}|H_{ij}|.
+                                                               \tag{5}
+\]
+This is a scalar-semantics instance of the earlier known cone argument,
+not discovery of a new diagonal-dominance cone.
+
+For sufficiency, put$D_i=s_i^2-t_i^2\ge0$. If$D_i=0$, then$s_i=t_i$.
+When $D_i>0$, $|s_i-t_i|\le D_i$ because the nonzero integer
+$|s_i+t_i|$ is at least1. For a pair with one unchanged coordinate,
+$2|s_i s_j-t_i t_j|\le4(D_i+D_j)$, since$|t_j|\le2$.
+If both change, $t_i^2\le D_i/3$ and$t_j^2\le D_j/3$, as is checked
+from the three cases $|t|=0,1,2$ and nearest non-identical integer$k$.
+Hence
+\[
+ 2|s_i s_j-t_i t_j|
+ \le s_i^2+s_j^2+t_i^2+t_j^2
+ \le\tfrac53(D_i+D_j)\le4(D_i+D_j).
+\]
+Summing against$|H_{ij}|$ proves sufficiency of(5).
+For necessity, choose$t_i=1,s_i=-2$, and for each$j\ne i$ choose
+$t_j=s_j=2\operatorname{sgn}(H_{ij})$ (choose0 when$H_{ij}=0$).
+These are attainable pair sums. The loss contrast is
+$3H_{ii}-12\sum_{j\ne i}|H_{ij}|$, proving necessity.
+
+The exact paired-boundary class combines a modular obstruction with a
+finite pair-bound/attainer proof. Neither component is an accelerator
+optimization; the possible new quantitative content is the fully scoped
+combination and its limits, pending independent verification and prior work.
+
+\section{Scientific role and limits}
+The source alphabet, fine rule and receiver are unchanged; only the
+admitted coarse choices change. The conclusions range from no receiver
+restriction to a separated-weight hierarchy, a different finite threshold,
+and an equal-pair-only class. A proof for one oracle must not be transferred
+to another by writing ``coarse rounding'' without its actual choices.
+Pointwise optimization hardness\cite{sao} also does not imply hardness of
+this universal classification; here explicit structure makes the rank-one
+cases tractable.
+
+The finite-full counterexample connects numerical optimization with zero
+preservation: activating a zero source may improve output error while
+invalidating a gating/sparsity promise. This is not a new claim that sparsity
+and accuracy interact. It is a precise example of which admissible action
+changes the universal theorem and potential hardware work. No sparse-cycle,
+native throughput, energy or full-model benefit is claimed.
+
+Superincreasing sequences and the algebra used above are established. The
+source-specific constants, choice-set distinctions and finite-word support
+consequence are candidate quantitative content whose priority remains to be
+checked. The apparatus must explain and generate such results, not merely
+rename the four rows of the table. No current gate proves these general laws,
+and no prototype or automatic numerical sweep is prescribed by this note.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One fixed finite source and four quantified comparisons} (p.~\pageref{basis0}) and
+\emph{The complete finite-full rank-one class retains coefficient signs} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{codepowers} H. Randriambololona. On products and powers of linear
+codes under componentwise multiplication. arXiv1312.0022v3,2014. Focused
+definitions1.1--1.5 and results2.32--2.36/nearby proofs, printed23--25;
+earlier dependencies and later sections not independently audited.
+\url{https://arxiv.org/pdf/1312.0022v3}.
+\bibitem{sao} P. Sao et al. Product-Aware Deterministic Rounding for Quantized
+Matrix Multiplication. arXiv2609.31641v1,2026. Existing focused primary review:
+adjacent fixed-input product-aware rounding is direct prior. Its hardness
+statement is not attributed to the universal rank-one tests above.
+\url{https://arxiv.org/html/2609.31641v1}.
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition. SIAM,2002. Existing scoped rounding/range foundation, not
+attribution of the four domain classifications. The BF16 range bound and
+all structural proofs here are analytical arguments with declared semantics.
+\end{thebibliography}
+\end{document}

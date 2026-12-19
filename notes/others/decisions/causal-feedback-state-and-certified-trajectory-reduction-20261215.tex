@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Causal feedback state and certified reduction of a rounding trajectory}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Purpose and novelty boundary}\label{basis0}
+This is supporting analysis for the broad research program, not a selected
+dissertation or an established new algorithm. Quasiseparable matrices and
+sequential generators already provide a state-space apparatus for triangular
+linear maps~\cite{pernet}. GPTQ-2D already exploits structured feedback to
+reuse intermediate corrections, with explicit work/depth distinctions~\cite{gptq2d}.
+Receiver-sensitive feedback design is also prior~\cite{keung}.
+The derivations below are analytical and have not been tested or compiled.
+
+\section{Declared adaptive computation and exact linear state}
+Fix $K\ge2$, a strictly lower triangular real matrix
+$T\in\mathbb R^{K\times K}$ and a deterministic scalar quantizer $Q$.
+An input $x\in\mathbb R^K$ is processed in coordinate order by
+\[
+ v_i=x_i+\sum_{j<i}T_{ij}e_j,\qquad
+ z_i=Q(v_i),\qquad e_i=z_i-v_i,\qquad 1\le i\le K.
+\]
+All arithmetic in this first model is exact real arithmetic. The source
+quantizer, tie convention and order are part of the reference. Changing them
+changes the question. A finite-format native execution requires additional
+error and state obligations; it is not silently identified with this model.
+
+After coordinate $t$, define the future-feedback map
+\[
+ B_t=T_{t+1:K,1:t},\qquad r_t=\operatorname{rank}(B_t).
+\]
+Suppose the retained state is a linear function $s_t=A_t e_{1:t}$ in
+$\mathbb R^{d_t}$ and a linear decoder must reproduce $B_t e_{1:t}$ for
+every error vector in a nonempty open subset of $\mathbb R^t$.
+\begin{proposition}[Classical factorization consequence]
+Necessarily $d_t\ge r_t$, and dimension $r_t$ attains this requirement at
+this cut. Variable-dimension linear state can also advance causally.
+\end{proposition}
+\begin{proof}
+Exact decoding gives $B_t=D_t A_t$ by equality of linear maps on an open
+set, so its rank is at most $d_t$. A rank factorization of $B_t$ attains
+$r_t$. To advance, let $U_t$ be a basis matrix for its column space and
+retain the coordinates of $B_t e_{1:t}$ in that basis. At the next cut the
+future feedback is the previous vector with its first coordinate removed,
+plus $T_{t+2:K,t+1}e_{t+1}$. Both summands lie in the column space of
+$B_{t+1}$, so a prepared left inverse of $U_{t+1}$ gives the next state.
+\end{proof}
+This is a linear-state result, not a lower bound for arbitrary nonlinear
+word encodings, rounding outputs alone, arithmetic work, bits or cycles.
+The decoder has no free past-source reread or other uncounted past state.
+Dense basis-transition maps can cost $O(r^2)$ per coordinate with
+$r=\max_t r_t$; smaller work needs additional structure. Preparation is paid.
+For unrestricted real sources and unbounded nearest rounding, every sequence
+of local errors in $(-1/2,1/2)^K$ is reachable: choose $v_i=-e_i$ and
+$x_i=v_i-\sum_{j<i}T_{ij}e_j$, so $z_i=0$. A fixed BF16 source alphabet
+does not provide this open-set premise.
+
+\section{A receiver-metric identity and an ordering control}
+Let $W\in\mathbb R^{N\times K}$, $N\ge1$, be a fixed receiver and
+$\lambda>0$. Set $H=\lambda I+W^TW$, and let $L D L^T=H^{-1}$ be its
+unit-lower LDL factorization. Choose $T=L-I$. Partition $W=[W_P\ W_F]$
+after coordinate $t$. Then
+\[
+ \operatorname{rank}(L_{t+1:K,1:t})
+       =\operatorname{rank}(W_F^TW_P).
+\]
+Indeed the lower off-diagonal block of $H^{-1}$ is
+$-S^{-1}H_{21}H_{11}^{-1}$, where
+$S=H_{22}-H_{21}H_{11}^{-1}H_{12}$ is the positive Schur complement.
+Its rank equals that of $H_{21}=W_F^TW_P$. The same inverse block is
+$L_{21}D_{11}L_{11}^T$, which has rank equal to $L_{21}$.
+These are ordinary block identities, not a new low-rank factorization theorem.
+Regularization also changes the chosen metric; it is not an accuracy theorem.
+
+As a concrete analytical control take $K=2N$, $W=[I_N\ I_N]$, $\lambda=1$.
+Then
+\[
+ H=\begin{pmatrix}2I&I\\I&2I\end{pmatrix},\quad
+ L=\begin{pmatrix}I&0\\-I/2&I\end{pmatrix},\quad
+ D=\operatorname{diag}(2I/3,I/2).
+\]
+The middle cut has rank $N$, but the feedback consists of only $N$
+independent scalar edges. Its total work is linear and its graph has two
+levels. Interleaving each pair of matching columns gives maximum cut rank
+one with the SAME independent pair computations. Thus ordering can change
+linear retained-state dimension without changing rounding outputs, work or
+dependency levels. A large cut rank alone is not proof of GEMM-size work.
+Actual reordering, buffering and data movement remain paid. Native bitwise
+equivalence additionally requires unchanged per-pair operation graphs and
+deterministic effects; global RNG state cannot be ignored.
+
+\section{A candidate-only correction formula under an equal-prefix condition}\label{basis1}
+Let $\widetilde T$ be another strictly lower triangular feedback matrix.
+For the SAME input and scalar quantizer, write candidate values as
+$\widetilde v,\widetilde z,\widetilde e$. Assume that earlier rounded codes
+agree. For $d_i=v_i-\widetilde v_i$, earlier errors then satisfy
+$e_j-\widetilde e_j=-d_j$. Hence, through the current prefix,
+\[
+ d=(T-\widetilde T)\widetilde e-Td,\qquad
+ d=M\widetilde e,\quad
+ M=(I+T)^{-1}(T-\widetilde T).
+\]
+The matrices are nilpotent below the diagonal, so $M$ is strictly lower
+triangular and its row $i$ needs only candidate errors with indices $j<i$.
+This conditional identity must not be used beyond an unverified divergence.
+It is exact algebra rather than a new generic simulation or filtering theory.
+
+Prepare valid bounds $\beta_i\ge\sum_{j<i}|M_{ij}|$. During candidate
+execution retain $E_i=\max_{j<i}|\widetilde e_j|$, with $E_1=0$. Then
+$|d_i|\le\beta_iE_i$. For nearest rounding, let $m_i$ be the distance
+of $\widetilde v_i$ to the nearest decision boundary of $Q$. Strict tests
+\[
+                       \beta_i E_i<m_i\qquad(1\le i\le K)
+\]
+certify equality of all rounded codes by prefix induction. Ties are refused
+unless their exact convention is separately resolved; an exactly zero
+perturbation bound also permits a tie. A group can also use
+one maximum $E$ and minimum margin $m$, paying for their acquisition.
+No additional GEMM is needed to evaluate these scalar bounds, but forming
+$M$ or valid $\beta_i$ can be expensive and needs version-bound preparation.
+
+In the special trial $\widetilde T=0$, suppose
+$a=\|T\|_\infty<1$, where the matrix infinity norm is the maximum absolute
+row sum. The nilpotent geometric series gives
+\[
+ \|M\|_\infty=\|(I+T)^{-1}T\|_\infty\le\frac{a}{1-a}.
+\]
+Thus independently rounded inputs with residual maximum $E$ and minimum
+boundary margin $m$ have the SAME complete feedback trajectory when
+$aE/(1-a)<m$. This is a conservative numerical filter, not evidence that
+useful receivers satisfy the premise. Equality on accepted inputs preserves
+the reference codes; it supplies no new quality guarantee for that reference.
+
+\section{A finite-source warning before any new numerical gate}
+The older finite-source tie note already gives midpoint probability
+$\tau=2^{p-b}$. Explicitly let $b>p\ge1$ be integers, use independent
+uniform sources from
+$X_b=\{1+j2^{1-b}:0\le j<2^{b-1}\}$ and nearest-even rounding to the
+grid of step $2^{1-p}$, with endpoint two allowed. The probability of an exactly represented
+source is also $\tau$. Apply this constructed law to the zero-feedback
+trial, with strictly positive $\beta_i$ for every $i>1$.
+After the first nonzero candidate error, a midpoint necessarily fails the
+strict margin test. Even allowing every zero-bound tie before that event,
+the complete-group pass probability is at most
+\[
+ \tau^K+\sum_{j=1}^K\tau^{j-1}(1-\tau)^{K-j+1}
+ =\tau^K+\frac{(1-\tau)((1-\tau)^K-\tau^K)}{1-2\tau}
+ \quad(\tau\ne1/2).
+\]
+Here $j$ is the first nonzero-error coordinate. This is only a necessary
+no-later-midpoint condition; non-midpoint margins can also reject.
+For $b=8,p=4$ the old $\tau=1/16$ gives exponential suppression with group
+size, regardless of how small but positive the bounds are. These are analytical
+probabilities under an explicit artificial source law, not measurements of
+neural activations. They warn against a blind whole-vector filter campaign.
+
+\section{Equal codes do not provide the reference residual state for repair}
+Take three BF16-representable inputs
+$x=(1/4,3/16,11/16)$, nearest-even integer rounding, and
+\[
+ T=\begin{pmatrix}0&0&0\\1/4&0&0\\0&1&0\end{pmatrix},
+ \qquad \widetilde T=0.
+\]
+The first two reference codes and trial codes are both $(0,0)$.
+Their residuals at coordinate two differ:
+$e_2=-1/8$ but $\widetilde e_2=-3/16$.
+The true third corrected value is $11/16-1/8=9/16$, rounding to one.
+A purported local reference repair that reuses the trial residual instead
+gets $11/16-3/16=1/2$, rounding to zero.
+The first two margin certificates above actually pass; the third refuses.
+Thus a validated code prefix does not license this partial repair.
+
+Valid recovery can replay from a retained source/checkpoint, retain a
+legitimate reference residual state, or reconstruct the needed discrepancy
+with separately paid work. Generic state-complete repair is established;
+this example identifies the relevant hidden state for this candidate.
+If the entire region passes and only codes escape, its differing internal
+residuals may be discarded. Escaping controller/error state would require
+an additional certificate. No new experiment verified this analytical example.
+
+\section{What remains before a prototype would be justified}
+The useful candidate question is whether a structured or zero-feedback trial
+plus such a certificate can preserve a worthwhile reference quantizer at
+less total work. Strong controls include exact structured generators,
+ordinary conservative interval propagation and direct reference execution.
+A special small matrix with large cut rank is not a work lower bound; a
+passing filter is not a measured energy advantage. Regularizing a metric
+until its feedback is negligible can make the reference itself uninteresting.
+
+For live activation use, prepared receiver data may be allowed without
+activation calibration, but actual source arithmetic, scale selection,
+clipping, state effects and row/format versions must be explicit. A native
+roundoff envelope must supplement the exact-real prefix identity. Fallback
+needs a valid retained source and checkpoint; its complete cost is paid.
+In the target architecture, 256-byte LHS issue width and 128 FP32 returns
+are service constraints, not evidence that a serial coordinate algorithm
+can emit one vector per cycle. Conversely, the span of one given feedback
+DAG is not a lower bound on every equivalent algorithm.
+
+The wider scientific question concerns the joint role of numerical
+equivalence, causal state, work and dependency depth. The apparatus cited
+below already expresses important parts. New knowledge would require a
+useful derived boundary or synthesis rule beyond these classical ingredients.
+No next experiment or universal hardware speedup is implied by this note.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and novelty boundary} (p.~\pageref{basis0}) and
+\emph{A candidate-only correction formula under an equal-prefix condition} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{pernet} C. Pernet, A. Storjohann.
+Time and space efficient generators for quasiseparable matrices.
+J. Symbolic Computation85(2018),224--246.
+\url{https://arxiv.org/html/1701.00396v2}.
+Focused introduction, Definition1 and SSS discussion; later proofs unaudited.
+\bibitem{gptq2d} J. Chen, T. Hoefler, D. Alistarh.
+GPTQ-2D: Cubic-Time Two-Sided Adaptive Rounding. arXiv2607.27042v2,2026.
+\url{https://arxiv.org/html/2607.27042v2}.
+Focused Sections3.1--3.2,4.1--4.3 including Theorem1proof; Theorem2statement.
+\bibitem{keung} W.-Y. Keung et al.
+Revisiting Error Feedback for Model Quantization. arXiv2610.18139v1,2026.
+\url{https://arxiv.org/html/2610.18139v1}.
+Existing focused review Sections2--4.1; appendix proofs not audited here.
+\end{thebibliography}
+\end{document}

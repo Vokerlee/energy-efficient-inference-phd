@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Receiver rank, feedback strength and the scope of a quantization core}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Question and established ingredients}\label{basis0}
+The preceding code-space experiment used a full-column-rank receiver of
+the form $W=I-R$, with very small strictly lower triangular $R$.
+Its successful midpoint-limited repair is not evidence that the same
+regime is available for a wide matrix tile. This note screens that premise
+before developing another implementation. No numerical experiment was run
+for this note. The examples below are analytical calculations in exact arithmetic.
+
+The trace/rank/Frobenius inequality is classical; the frame-potential
+form appears as the Welch bound in Proposition 1 of Mixon et al.
+\cite{mixon}. Damped inverse factorization and batched error compensation
+are established GPTQ ingredients \cite{gptq}. Neither ingredient, nor
+their elementary norm estimates below, is a new general scientific apparatus.
+The derived applicability test is a scoped consequence, with priority
+unestablished. It does not show measured neural prevalence or energy savings.
+
+\section{Receiver, metric and feedback convention}
+Let $W\in\mathbb R^{N\times K}$, $K\ge2$, have positive rank
+$d=\operatorname{rank}(W)$ and column squared norms
+$g_i=\|W_{:,i}\|_2^2$. Set
+\[
+ G=W^\top W,\quad \lambda>0,\quad H=G+\lambda I,
+ \quad h_{\max}=\max_i(g_i+\lambda).
+\]
+Here $H$ is a regularized receiving-error metric: a source error $u$ has
+cost $u^\top Hu=\|Wu\|_2^2+\lambda\|u\|_2^2$.
+Let the inverse factorization be
+\[
+ H^{-1}=LDL^\top,\quad L\text{ unit lower triangular},\quad D>0
+ \text{ diagonal}.
+\]
+Define the strictly lower triangular matrix $R=I-L^{-1}$ and
+$P=D^{-1}=\operatorname{diag}(p_1,\ldots,p_K)$. Then
+\[
+ H=(I-R)^\top P(I-R),\qquad
+ r=\|R\|_\infty=\max_i\sum_j|R_{ij}|.
+\]
+This is the convention in which feedback $T=L-I$ gives
+$R=I-(I+T)^{-1}$. A different factor orientation needs its own translation.
+All statements in this section concern real exact factorizations, not
+native floating-point instructions or the cost of obtaining the factor.
+
+For a square matrix $A$, $\operatorname{off}(A)$ sets its diagonal to zero;
+$\|A\|_F$ is its Frobenius norm. The rank inequality gives
+\[
+ \|\operatorname{off}(G)\|_F^2
+ =\operatorname{tr}(G^2)-\sum_i g_i^2
+ \ge \frac{(\sum_i g_i)^2}{d}-\sum_i g_i^2.
+\]
+The final expression can be negative for unequal column norms; only its
+positive part then supplies information. This follows by Cauchy--Schwarz
+on the $d$ positive eigenvalues, without a new probabilistic assumption.
+
+\begin{proposition}[analytical; a rank/feedback necessary condition]
+With $[a]_+=\max(a,0)$, define
+\[
+ \Omega=\sqrt{\left[\frac{(\sum_i g_i)^2}{d}
+                              -\sum_i g_i^2\right]_+}.
+\]
+Every such inverse factorization satisfies
+\[
+ \boxed{\quad
+ \Omega\le h_{\max}\bigl(\sqrt{2K}\,r+Kr^2\bigr).
+ \quad}
+\]
+\end{proposition}
+\begin{proof}
+The diagonal identity
+$H_{ii}=p_i+\sum_{k>i}p_kR_{ki}^2$ gives $0<p_i\le h_{\max}$.
+Expansion of $H$ gives
+\[
+ \operatorname{off}(G)
+ =\operatorname{off}(-R^\top P-PR+R^\top PR).
+\]
+The strictly upper and strictly lower terms $R^\top P$ and $PR$ have
+disjoint support, hence their sum has Frobenius norm
+$\sqrt2\|PR\|_F\le\sqrt2h_{\max}\|R\|_F$.
+The matrix $R^\top PR$ is positive semidefinite, so its Frobenius norm is
+at most its trace, which is at most $h_{\max}\|R\|_F^2$.
+Discarding a diagonal cannot increase Frobenius norm. Finally, each row's
+Euclidean norm is at most its absolute row sum, giving
+$\|R\|_F\le\sqrt K r$. Combine these estimates with the preceding
+rank inequality. No assumption $r\sqrt K<1$ is needed.
+\end{proof}
+
+\begin{corollary}[analytical; balanced columns]
+If every $g_i=g>0$ and $d<K$, then $r>0$ and
+\[
+ \frac{g}{g+\lambda}\sqrt{\frac Kd-1}
+       \le\sqrt2r+\sqrt K r^2.
+\]
+In particular, for $K=256$, $d\le128$ and $r\le1/24$,
+\[
+                    \boxed{\lambda\ge8g.}
+\]
+\end{corollary}
+\begin{proof}
+Substitute $\Omega=g\sqrt{K(K/d-1)}$. If $r=0$, the proposition would
+give a positive number at most zero. For the stated dimensions,
+$\sqrt2r+16r^2\le2/24+16/24^2=1/9$, while
+$\sqrt{K/d-1}\ge1$. Thus $g/(g+\lambda)\le1/9$.
+The rational constant is deliberately conservative, not sharp.
+\end{proof}
+
+The inequality applies in every coordinate order: permutations can change
+$r$ but preserve rank and the multiset of column norms. It is necessary,
+not sufficient, for a small-feedback regime. A highly unequal or zero
+column can make $\Omega$ uninformative. Column normalization changes the
+source coordinates, quantizer grids and format obligations; it is not free.
+
+For a preparation-time screen that does not require exactly equal columns,
+let $\bar g=K^{-1}\sum_i g_i>0$ and
+$v_g=(K\bar g^2)^{-1}\sum_i(g_i-\bar g)^2$.
+The same condition becomes
+\[
+ \frac{\bar g}{h_{\max}}
+       \sqrt{[K/d-1-v_g]_+}\le\sqrt2r+\sqrt K r^2.
+\]
+Here $v_g$ is a squared coefficient of variation, not runtime activation
+variance. The geometric rank upper bound $d\le N$ may replace $d$ for a
+weaker necessary condition. Stored weight-column norms suffice for this
+screen; neither new model inference nor a damping sweep is mathematically
+required. No such weight-statistic measurement is reported in this note.
+
+\section{What this excludes, and what it does not}\label{basis1}
+The previous finite-source midpoint-only mask used a strong sufficient
+small-norm condition, with a construction satisfying $r<1/24$.
+For a balanced $128$-output, $256$-input tile, that condition forces a
+regularizer at least eight times an individual column's output energy.
+Increasing the regularizer until the condition holds changes the reference
+objective. This is not a useful-output-quality demonstration by itself.
+GPTQ's reported damping fraction refers to its calibration Hessian, not
+automatically to this activation receiver's $g$; it must not be transplanted.
+
+Failure of this strong condition does NOT refute general code-space repair,
+the weaker $r<1/3$ mask, source-specific certificates, sparse supports or
+an alternative reference. Nor does it prove a particular network inaccurate.
+The full operator may stack many physical output panels and have rank $K$.
+An $N=128$ output service limit is not a whole-layer output-dimension limit,
+and there is no assumed physical limit of $128$ source rows.
+For a chunk of a longer contraction, errors in other chunks introduce cross
+terms; a separate Gram alone is not a proof of independent chunk optimization.
+
+\section{Input zeros are not automatically frozen code coordinates}
+For an unconstrained receiver-aware reference, a zero-valued source can
+receive a nonzero quantized code to compensate other errors. A concrete
+control uses $K=3$, $N=1$, $W=(1,1,1)$, $\lambda=1/4$, and nearest-even
+integer rounding $Q$. Then
+\[
+ H=\mathbf1\mathbf1^\top+\tfrac14I,\qquad
+ H^{-1}=4I-\tfrac{16}{13}\mathbf1\mathbf1^\top,
+ \qquad
+ L=\begin{pmatrix}1&0&0\\-4/9&1&0\\-4/9&-4/5&1\end{pmatrix}.
+\]
+With $T=L-I$, reference recurrence
+$v=x+Te$, $z=Q(v)$, $e=z-v$, and BF16-representable source
+$x=(3/8,9/32,0)^\top$, the first two steps give
+\[
+ v_1=3/8,\ z_1=0,\ e_1=-3/8,\qquad
+ v_2=43/96,\ z_2=0,\ e_2=-43/96.
+\]
+The final step is $v_3=21/40>1/2$, so $z_3=1$ despite $x_3=0$.
+The weights and source are BF16 values, but rational factor coefficients
+are not a claim of exact BF16/FP32 feedback execution. This example is
+outside the strong small-norm regime and was not executed.
+
+A hardware validity mask can instead FORCE padding coordinates to remain
+zero. The legitimate reference then quantizes only active coordinates with
+receiver $W_{:,A}$, where $A$ is that declared active set. Its dimension
+$|A|$ may be at most $N$, removing this rank obstruction, but neither a small
+feedback norm nor efficient native service follows. Ordinary activation
+sparsity does not establish such a constraint. For convolution, kernel area
+alone does not determine $|A|$: channel packing, window layout and the actual
+feeder validity semantics matter.
+
+\section{Output panels also cannot be optimized independently for free}
+Let $W$ stack output panels $W_1,\ldots,W_s$. A common activation code $z$
+has objective
+\[
+ J(z)=\sum_{p=1}^s J_p(z),\qquad
+ J_p(z)=\|W_p(z-x)\|_2^2+\lambda_p\|z-x\|_2^2,
+ \quad \lambda_p\ge0,\quad \sum_p\lambda_p=\lambda.
+\]
+The classical feasible-set relation is
+$\min_z\sum_pJ_p(z)\ge\sum_p\min_{z_p}J_p(z_p)$.
+Equality requires compatible minimizers, not just small independent errors.
+This statement concerns exact optima; it does not assert that a sequential
+feedback quantizer finds those optima.
+
+For an analytical integer-grid example, take $x=(3/8,3/8)$,
+$W_1=(1,1)$, $W_2=(1,-1)$, and $\lambda_1=\lambda_2=1/4$.
+The first panel is minimized by codes $(1,0)$ or $(0,1)$, the second by
+$(0,0)$. Their separate outputs are $(1,0)$, which no common integer code
+can produce under the stacked $W$: solving $z_1+z_2=1$, $z_1-z_2=0$
+would require $z_1=z_2=1/2$. In contrast, the joint metric is
+$(5/2)I$ and its unique integer minimizer is $(0,0)$.
+
+Panel-dependent source recoding is a possible DIFFERENT contract, paid in
+encoding, retention and repeated LHS service. Pooling output panels to obtain
+the full-rank metric is another different implementation obligation. A
+rank argument for one panel must not be advertised as a whole-layer theorem,
+nor may independent tile minima be claimed as one shared activation encoding.
+
+\section{Research implication and remaining verification}
+The useful derived link is between receiver rank, norm balance, regularized
+feedback strength and the availability of a sparse certified code core.
+It screens a tempting implementation before another constructed-data run.
+It also distinguishes three restrictions: source values that happen to be
+zero, coordinates constrained to stay zero, and separate output-panel
+objectives. These have different references and data-service prices.
+
+No additional numerical gate is justified merely to check these small
+rational controls. First seek an operator class with an independently useful
+reference and a valid core outside the excluded regime. The prior full-rank
+experiment remains correct within its scope. The next apparatus-level result
+would need a general useful synthesis or limitation law beyond these standard
+matrix ingredients and its consequences. Novelty remains provisional.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Question and established ingredients} (p.~\pageref{basis0}) and
+\emph{What this excludes, and what it does not} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{2}
+\bibitem{mixon} D. G. Mixon, T. Needham, C. Shonkwiler and S. Villar.
+Three proofs of the Benedetto--Fickus theorem.
+Sampling, Approximation, and Signal Analysis, 2023, pp. 371--391.
+\url{https://arxiv.org/html/2112.02916v1}.
+Focused primary Proposition 1 and proof refreshed on 15 December 2026;
+its Welch/frame-potential bound is prior, not this note's invention.
+\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler and D. Alistarh.
+GPTQ: Accurate Post-Training Quantization for Generative Pre-trained
+Transformers. ICLR 2023.
+\url{https://arxiv.org/html/2210.17323v2}.
+Focused Section 4, especially Steps 2--3 and Algorithm 1, read on
+15 December 2026; kernels, appendices and experiments not independently audited.
+\end{thebibliography}
+\end{document}

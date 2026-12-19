@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Constraint defects must be priced when simplifying a receiving-error bound}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, existing apparatus and the scientific question}
+Hu and Sotirov~\cite{hu}, Section3, provide established equality/diagonal
+linearization machinery. Their Section4 and opening Section5 also provide
+bound construction. The preceding balanced-sign decomposition is therefore
+not evidence of a new general apparatus. This note spells out an elementary
+robust transfer and a finite-format counterexample before any implementation.
+The formulas are direct algebra and standard norm/Young bounds, not claimed
+new general mathematics. No numerical experiment, native instruction test,
+neural-quality measurement or hardware saving has been performed here.
+
+The useful question is narrower than whether constraints can simplify a
+quadratic function: can a real producer and encoder supply valid, cheaply
+observed constraints whose complete certified service improves a precision
+decision? A zero assumed defect and a zero measured defect are different
+contracts. An inexpensive implementation of a known method can still be
+useful, but does not automatically establish dissertation-level novelty.
+
+\section{An exact defect ledger for the receiving error}\label{basis0}
+Let $W\in\mathbb R^{N\times K}$ be a fixed decoded-real receiver,
+$x\in\mathbb R^K$ its reference input and $q\in\mathbb R^K$ an encoded input.
+Define the source encoding residual $e=q-x$, $G=W^TW$ and the receiving
+squared error $F(e)=\|We\|_2^2=e^TGe$. These are exact-real quantities; a
+native reference/candidate arithmetic bridge requires additional allowances.
+
+Suppose a prepared, verified decomposition has the form
+\[
+ G=D+B^TY+Y^TB+H,
+\]
+where $D=\operatorname{diag}(d_1,\ldots,d_K)$, $B,Y\in\mathbb R^{p\times K}$,
+and $H\in\mathbb R^{K\times K}$ is symmetric. The small integer $p$ counts
+constraints, not matrix outputs. Let the nominal residual identities be
+$Be=b$ and $e_i^2=c_i$, with fixed $b\in\mathbb R^p$ and $c_i\geq0$.
+These are hypotheses about residuals, not arbitrary consequences of source
+normalization. For an actual residual define their defects
+\[
+ r=Be-b,\qquad \zeta_i=e_i^2-c_i.
+\]
+Then the following identity holds for every real $e$, even if the nominal
+constraints fail:
+\[
+ \boxed{\quad F(e)=e^THe+\sum_i d_i c_i+2b^TYe
+                  +\sum_i d_i\zeta_i+2r^TYe.\quad}
+\]
+It follows simply by expanding the prepared matrix identity. Removing
+quadratic terms using nominal constraints removes neither their actual
+defects nor the obligation to obtain $Be$, $Ye$ or valid bounds on them.
+Equalities of nominal squared magnitudes must also be checked or bounded.
+For binary residual signs these squares are exact by the declared encoding;
+arbitrary BF16-to-FP8 residuals do not satisfy that binary premise.
+
+\section{A simple safe bound without another receiving product}
+Suppose verified preparation supplies a diagonal matrix $C$ with $H\preceq C$,
+a scalar $\kappa\geq\|Y\|_2$, and a valid current bound
+$\|r\|_2\leq\rho$. Suppose also that
+$\sum_i d_i\zeta_i\leq\eta$ is justified, for example from actual weighted
+residual squares or separate magnitude-defect bounds. Write
+$E=\|e\|_2^2$ and $c_0=\sum_i d_i c_i$. The exact identity gives
+\[
+ F(e)\leq c_0+2b^TYe+e^TCe+\eta+2\kappa\rho\sqrt E.
+\]
+For any prepared $\tau>0$, Young's inequality yields the weaker root-free
+test
+\[
+ \boxed{\quad F(e)\leq U_\tau(e):=
+ c_0+\ell^Te+e^T(C+\tau I)e+\eta+
+                         \frac{\kappa^2\rho^2}{\tau},\qquad
+ \ell=2Y^Tb.\quad}
+\]
+Thus a declared absolute squared budget $\beta\geq0$ is satisfied whenever
+$U_\tau(e)\leq\beta$. The vector $\ell$ and scalar coefficients are prepared;
+at $b=0$ the linear dot vanishes. If $B$ has a few cheap rows, acquiring
+$\rho$ may use a few reductions rather than a receiving GEMM. This is a
+possibility, not a proved throughput or energy advantage. Conversely a dense
+$B$ or a costly $\eta$ service can defeat the purpose of the simplification.
+
+Prepared coefficients and the reduction must be exact or outward bounded;
+they are not assumed so merely because $x,q$ have finite formats. Coefficient
+storage, weight/version binding, source retention, current-range acquisition,
+encoding, residual formation, buffer service and fallback all remain paid.
+A comparison must also allow the ordinary global $LE$ bound, existing
+weighted-source bounds and a safe higher mode with no query. One may take
+the minimum of valid bounds; a tighter symbolic expression alone is not a
+lower-cost selector. A native output/accumulation defect must be composed at
+the error-norm level or through an independently justified squared bound.
+
+\section{A zero-mean source need not give a zero-mean residual}\label{basis1}
+If the producer satisfies $Bx=b_x$, then
+\[
+ B(q-x)=Bq-b_x.
+\]
+It is zero only when the encoder also preserves that constraint. More
+generally, writing $r_x=Bx-b_x$ gives $Be=Bq-b_x-r_x$. The producer's
+invariant allowance and the encoder's constraint defect are distinct.
+
+Here is an analytical example using actual BF16-representable numbers and the
+scaled E4M3FN format~\cite{fp8}. Use the three active inputs
+\[
+ x=(17/16,\ 9/8,\ -35/16),\qquad \mathbf1^Tx=0,
+\]
+with any additional zero padding. The least containing power-of-two E4M3FN
+scale is $s=2^{-7}$: scale $2^{-8}$ has largest finite reconstructed
+magnitude $448/256=7/4<35/16$, whereas $448/128=7/2$ covers the source.
+At scale $s$, the unscaled values are $(136,144,-280)$. Nearest-even maps
+them to $(128,144,-288)$:136is the midpoint of128and144and selects the
+even lower code; -280is closer to-288than to-256. Thus
+\[
+ q=(1,\ 9/8,\ -9/4),\qquad
+ e=(-1/16,\ 0,\ -1/16),\qquad \mathbf1^Te=-1/8.
+\]
+All three source values are BF16 representable. This is an analytical
+finite-conversion counterexample, not an independently executed word audit
+or evidence that these exact values occur in a neural layer. It refutes the
+inference from source zero mean alone to residual zero mean.
+Learned affine gains/offsets and native summation introduce additional
+producer-domain questions already covered in the earlier companion note.
+
+\section{A tiny defect can destroy an arbitrarily sharp nominal estimate}
+Let $K=2$, $B=(0,1)$, $b=0$ and choose a scalar $T>0$. Take
+$W=\operatorname{diag}(1,T)$, so $G=\operatorname{diag}(1,T^2)$.
+On the nominal residual domain $e_2=0$, the exact receiving SSE is $e_1^2$.
+At $e=(0,\rho)$, $\rho>0$, it is instead $T^2\rho^2$, which is unbounded
+as $T$ grows. One valid decomposition uses
+$D=\operatorname{diag}(1,0)$, $Y=(0,T^2/2)$ and $H=0$.
+The missing term is exactly $2r^TYe=T^2\rho^2$.
+This example shows why small native invariant leakage cannot be judged
+without the sensitivity of the eliminated directions. It is not a claim of
+such an effect in the stored receiver. A direct diagonal-weighted bound is
+a strong exact and inexpensive control in this example.
+
+\section{What would justify a constructive next test?}
+First identify an actual producer/encoder pair, from existing retained data
+and source, for which residual constraints and their validity are operationally
+available. A normalization output is insufficient by itself. Shared im2col
+copies can give equality constraints only if matching source values use
+matching scale/conversion semantics; independently scaled copies need a
+different residual relation. No such new client has been established here.
+
+Next derive a restricted prepared decomposition whose $B$, coefficients and
+defect bounds have small complete service, then compare against global,
+diagonal, low-rank/sketch, exact-statistic and no-query controls. The relevant
+scientific gain must survive imperfect invariants and finite arithmetic.
+Do not run a solver, model or synthetic sweep solely to demonstrate the
+already established linearization identity. No next protocol/source/job is
+frozen by this note. The wider A/B/C/D programme remains open.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An exact defect ledger for the receiving error} (p.~\pageref{basis0}) and
+\emph{A zero-mean source need not give a zero-mean residual} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{hu} H. Hu, R. Sotirov. The linearization problem of a binary
+quadratic problem and its applications. Annals of Operations Research307,
+229--249,2021. Primary arXivv3(2020), Sections3--5 focused reading as recorded
+in the literature review; later comparisons and DAG algorithm not audited.
+\url{https://arxiv.org/html/1802.02426v3}.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning.
+arXiv:2209.05433v2. Existing focused format review, Table1/Sections3.1--3.2;
+native implementations not reproduced here.
+\url{https://arxiv.org/html/2209.05433v2}.
+\end{thebibliography}
+\end{document}
