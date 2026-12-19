@@ -383,6 +383,17 @@ each frozen policy satisfies every query on only one of eight held cohorts
 per loss. All cohorts share a capture. A native training trace would be a
 different test.
 
+The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
+prices the actual FC1 shape and the following global normalization.
+Keeping the normalized GRN statistic avoids a full-spatial reduction.
+The fastest conditional 16-bit input replay still loses to the fixed
+retention control in the dense weight-gradient schedule, 6,888
+versus 6,499 modeled ticks at one tick per issue and 8,192 B/tick
+for programming. The shared matrix must switch weights between
+restoring input strips and consuming them. The 16-bit route requires
+a matching original forward. This is a declared gradient fixture,
+rather than a native training measurement.
+
 ## Panel hints
 
 [Receiver and timing](results.md#public-hints) asks which projections
