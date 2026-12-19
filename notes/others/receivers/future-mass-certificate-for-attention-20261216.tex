@@ -1,0 +1,152 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Certifying a normalized attention value readout before the final keys}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Two normalization contracts}\label{basis0}
+Consider one row of a weighted value readout such as an attention head.
+Let $p_i\ge0$ denote an original weight in a common scaling unit, let
+$q_i\ge0$ denote its rounded counterpart, and let $v_i$ be one coordinate
+of the value vector at key $i$. Use the following sums over the processed
+prefix:
+\[
+   A=\sum_i p_i v_i,\qquad B=\sum_i q_i v_i,\qquad
+   D=\sum_i p_i,\qquad E=\sum_i q_i.
+\]
+Assume $D,E>0$. An exact suffix adds the same mass $T\ge0$ and the same
+numerator $Tu$ to the two prefixes. If $T>0$, then $u$ is the
+weighted mean of the suffix values. If those values are known to lie
+in $[\ell,h]$, one also has $u\in[\ell,h]$.
+
+With the original mass retained for both outputs, the difference
+is $(B-A)/(D+T)$. Its absolute value cannot grow after appending
+an exact suffix. With separately computed masses the difference is
+\begin{equation}
+   \frac{B+Tu}{E+T}-\frac{A+Tu}{D+T}
+   =\frac{DB-EA+T(B-A+(D-E)u)}{(D+T)(E+T)}.
+   \label{eq:difference}
+\end{equation}
+For $D=A=1$ and $E=B=2$, the prefix outputs agree. Appending $T=1$,
+$u=-1$ gives outputs $0$ and $1/3$. Thus an exact continuation
+can amplify a previously invisible difference in mass.
+
+\section{Robust prefix certificate}
+For each coordinate, suppose the prefix controller has intervals
+for $DB-EA$ and $B-A$. For each sign $\sigma\in\{-1,1\}$,
+let $a_\sigma$ upper-bound $\sigma(DB-EA)$ and let
+$b_\sigma$ upper-bound $\sigma(B-A+(D-E)u)$ uniformly in
+$u\in[\ell,h]$. Because $T\ge0$, these bounds yield a sufficient
+test for the absolute allowance $M/k$, where $M>0$ is a fixed value
+scale and $k>0$ is a precision parameter:
+\[
+   M T^2+\bigl(M(D+E)-k b_\sigma\bigr) T
+        +MDE-k a_\sigma\ge0\qquad (T\ge0).
+\]
+For $f(T)=aT^2+bT+c$ with $a>0$, this is equivalent to
+$c\ge0$ and either $b\ge0$ or $4ac\ge b^2$. No division or
+square root appears in this final test. With exact prefix numerators
+and known bounds on $u$ it is necessary and sufficient for all
+suffixes in the declared relaxation. For a finite upper bound $T\le U$,
+the exact test instead checks the polynomial at the vertex clamped
+to $[0,U]$.
+
+This proves a causal fallback invariant. Begin from an exact prefix.
+Accept a rounded tile only if the resulting prefix admits every exact
+continuation. On rejection execute the tile exactly. The new exact
+tail possibilities are a subset of the previous ones after incorporating
+that tile, so safety remains even if coarsening the moment state no longer
+proves it at the newer boundary. The argument assumes the suffix's
+exact values and weights lie inside the original uncertainty set.
+
+\section{Grouped projections}\label{basis1}
+Write $e_i=q_i-p_i$ and $e_\Sigma=E-D$. For any pair
+$(\alpha,\beta)$ of scalar coefficients set $g_i=\alpha p_i+\beta e_i$.
+For a group of $n$ keys, the first two moments of $g_i$ follow from
+$\sum p_i,\sum e_i,\sum p_i^2,\sum e_i^2,\sum p_i e_i$. With
+$s=\sum g_i$, $s_2=\sum g_i^2$, $w=\sum v_i$ and $w_2=\sum v_i^2$,
+Cauchy--Schwarz gives
+\[
+ \left|\sum_i g_i v_i-\frac{s w}{n}\right|
+   \le\frac{\sqrt{(n s_2-s^2)(n w_2-w^2)}}{n}.
+\]
+Sum the signed group intervals. Choosing $(\alpha,\beta)=(0,1)$
+yields the slope's prefix term $B-A$. Choosing
+$(\alpha,\beta)=(-e_\Sigma,D)$ yields the intercept $DB-EA$ directly.
+The intercept coefficients sum to zero. A common shift of the
+value coordinates thus preserves the intercept enclosure. It
+adds cancelling shifts to the prefix and suffix parts of the slope.
+The comparison uses a fixed absolute tolerance under such shifts.
+
+Before any integer outward rounding, the centered radius for the joint
+intercept is at most that of the separate intervals. The centered
+coefficient vector $D\bar e-e_\Sigma\bar p$ has Euclidean norm at
+most $D\|\bar e\|+|e_\Sigma|\|\bar p\|$ by the triangle inequality.
+Here each barred vector has its within-group mean subtracted. All
+stored sums are additive across groups. Groups can therefore be merged
+to bound state, while generally loosening their enclosures.
+
+\section{Rounded radius from binary shifts}
+For positive integer variances $a,b$, put
+$L_a=\lceil\log_2 a\rceil$, $L_b=\lceil\log_2 b\rceil$ and
+$j=\lfloor(L_b-L_a+1)/2\rfloor$. Use the rounded upper radius
+\[
+   R=\left\lceil\frac{a2^j+b2^{-j}}{2}\right\rceil .
+\]
+The arithmetic mean bounds $\sqrt{ab}$ from above. Since
+$|j-\tfrac12\log_2(b/a)|\le1$, before rounding its ratio to
+$\sqrt{ab}$ is at most $(2+1/2)/2=5/4$. The case of a zero
+variance has zero radius. With $j\ge0$, compute the integer
+ceiling as $(a2^{2j}+b)/2^{j+1}$ rounded upward. With $j<0$,
+swap $a,b$ and use $-j$. This replaces the product and square
+root in each matrix-output coordinate's enclosure with shifts
+and additions. It still needs the two input variances, signed
+center arithmetic and group-size normalization. Their widths,
+schedule and charge are part of the implementation contract.
+
+\section{A limit of joint coefficient moments}
+Start with $p=(32,9,9,7,7)$ and unsigned four-bit rounding relative
+to the tile peak. In the common integer unit with original weights
+multiplied by 15, one has
+\[
+ p'=(480,135,135,105,105),\quad
+ q'=(480,128,128,96,96),\quad D=960,\quad E=928.
+\]
+The two arrangements $v=(0,1,-1,0,0)$ and $v'=(1,0,0,-1,0)$
+have the same extrema, sum and squared sum. They give the same
+coefficient moments and thus the same grouped observer state if
+all five keys are grouped together. In the first arrangement
+$A=B=0$. For any $T$ and $|u|\le1$, equation~\eqref{eq:difference}
+has magnitude at most $32/(4\min(D,E))=1/116$, since both
+denominator factors are at least $\min(D,E)+T$.
+In the second arrangement $A=375$ and $B=384$, giving prefix error
+$384/928-375/960>1/64$. At allowance $1/64$ no rule that sees
+only the shared group state can certify the first and reject the
+second. Any additional observation must reveal some alignment
+between the coefficients and the values.
+
+\section*{Scope}
+The accompanying replay uses stored DINOv3 probability and value
+arrays on a fixed common scale. It bounds recomputed readout error;
+it does not replay the native score exponentials or online maximum
+update. The whole-head value envelope is supplied as metadata.
+In an implementation its acquisition, format, sharing and live
+storage must enter the resource contract. The original-mass
+variant computes a different approximation. Neither variant
+requires an additional matrix multiplication for its grouped
+guard. The replay's exact-prefix oracle does compute receiving
+products and is used only as a control.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two normalization contracts} (p.~\pageref{basis0}) and
+\emph{Grouped projections} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-attention-mass-preserving/README.md}{2026-12-16 attention mass preserving}.
+\end{itemize}
+
+\end{document}

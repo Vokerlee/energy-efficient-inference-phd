@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Early observations and partial-output normalization certificates}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{The output norm as an observation}\label{basis0}
+In the conditioned linear receiver, $W$ is the fixed reconstructed
+weight bank, $x$ is the original source, $q$ is a proposed decoded
+low-bit source, and the receiving stage is clamped length normalization.
+Let $X=\|x\|^2$, $Q=\|q\|^2$, $J=x^\mathsf{T}q$ and let $L$ be a
+prepared upper bound for $\|W\|_2^2$. The late certificate observes
+$S=\|Wq\|^2$. For positive $J$ and a compatible bound, the center of
+the possible reference-output ellipsoid along $Wq$ has coordinate
+$C=J\sqrt S/Q$, and its axial radius is
+$U=\sqrt{(X-J^2/Q)(L-S/Q)}$. The clamp condition
+$C-U\geq\epsilon$ becomes easier as $S$ increases. The angle condition
+is $L(XQ-J^2)\leq(1-c_0^2)XS$ for a minimum cosine $c_0$,
+and also becomes easier. Hence any certified lower bound on $S$
+can be substituted for an early decision. This use of a lower
+bound does not require the early query to estimate the full output.
+
+A receiving row probe gives the lower bound $(w_i^\mathsf{T}q)^2$.
+It requires one scalar dot per selected row, and enough access to
+the actual decoded source and weights before matrix issuance. A
+few such probes can reduce unwanted replay only if their conservative
+admission gain justifies that work. On N96 and K384, one and four
+row probes entail 384 and 1536 scalar multiplies, before scalar/vector
+delivery and reduction, versus 36864 logical multiplies for a complete
+projection. These are counts, not relative runtime. The current
+captured test uses static row selection by weight energy and uses the
+same candidate, reference and error budget before and after the
+actual product. The held-out reference is used only for labels.
+
+\section{A source template with a prepared product}
+One can observe along the opposite side of the matrix instead. Let
+$v\ne0$ be a fixed source template or a previously retained source
+for the same weight bank, with known product $z_v=Wv$. Suppose
+the early input path can evaluate $v^\mathsf{T}q$. Write
+\[
+ b=\frac{|v^\mathsf{T}q|}{\|v\|},\qquad
+ d^2=\|q\|^2-b^2,\qquad k=\frac{\|z_v\|}{\|v\|}.
+\]
+
+\begin{proposition}[Sharp early lower bound from one source template]
+Under $\|W\|_2\leq\Lambda$ and the supplied template product,
+the minimum possible candidate norm is
+\[
+ \min_{W:Wv=z_v,\ \|W\|_2\leq\Lambda}\|Wq\|_2
+ =\bigl[bk-d\sqrt{\Lambda^2-k^2}\bigr]_+.
+\]
+\end{proposition}
+\begin{proof}
+Use the conditioned operator image on the one-dimensional source
+span of $v$. The center has magnitude $bk$ along $z_v$ or its
+opposite, and the axial radius is $d\sqrt{\Lambda^2-k^2}$.
+Projecting onto this axis proves the lower bound. The ellipsoid
+contains its entire axial segment, so choosing the nearest point
+to zero on that segment attains it. When $z_v=0$, a compatible zero
+output on both spanned directions suffices and the bound is zero.
+If $d=0$ the product is known exactly up to the source ratio.
+\end{proof}
+
+For $v$ supported on a group with unit coefficients, $Wv$ is a
+prepared sum of the corresponding weight columns. Its norm can
+be prepared with the weights, and the query $v^\mathsf{T}q$ is
+the same activation sum a group quantizer or offset correction
+may already accumulate. These are specific opportunities to
+reuse summaries, contingent on the actual data path. A near-zero
+source mean can make the bound vacuous even when the real full
+product has a large norm. A source resembling the template can
+make it tight. Reusing an earlier nonconstant $v$ instead requires
+retaining its source or having a cheaper way to obtain the overlap.
+This template test is an analytic extension and has not run on the
+captured receiver cases.
+
+\section{Keeping the three-moment check well conditioned}\label{basis1}
+The angular gate involves the determinant $D=XQ-J^2$. Direct finite
+subtraction can lose information when $x$ is almost proportional to
+$q$. For any trial gain $\alpha$, set $h=x-\alpha q$ and let
+$A=\|h\|^2$, $T=h^\mathsf{T}q$. The exact identity
+$D=QA-T^2$ follows by substituting $X=A+2\alpha T+\alpha^2Q$
+and $J=T+\alpha Q$. Thus $QA$ is a conservative upper bound using
+only an outward residual-energy enclosure and $Q$. A power-of-two
+trial near a known common scale can make this residual easier to
+accumulate. The $T^2$ term can be restored when a suitably tight
+interval for $T$ is available. If no good trial is known and the
+sources are poorly aligned, the cheaper upper bound can be loose.
+The clamp and orientation conditions still require their own
+enclosures. Finite reductions and the cost of obtaining $h$ must be
+shown at the actual quantization boundary.
+
+\section{Preserving separate partials changes the information cut}
+Suppose the implemented K-panel products $u_j=W_jq_j$ are already
+emitted. The candidate output is $z=\sum_j u_j$. On each panel,
+write $x_j=\alpha_j q_j+r_j$ with $r_j\perp q_j$, and prepare
+$\|W_j\|\leq\Lambda_j$. Let $d_j=\|r_j\|$. From the exact
+conditioned image of a single product, the possible reference
+contributions on the panel are the ellipsoids centered at
+$\alpha_j u_j$ with shape matrix
+\[
+ H_j=\Lambda_j^2I-u_ju_j^\mathsf{T}/\|q_j\|^2.
+\]
+The reference total lies in their Minkowski sum, and this set is
+exact relative to the observation model when the panel operators
+can independently range over their respective norm constraints.
+In particular, for any output direction $v$ its support function is
+\[
+ h(v)=v^\mathsf{T} c+\sum_jd_j\sqrt{v^\mathsf{T}H_j v},\qquad
+ c=\sum_j\alpha_j u_j.
+\]
+For a zero $q_j$, use a zero center and the ball of radius
+$\Lambda_j\|x_j\|$. Any shared global weight constraints can
+further reduce the compatible set. The norm and rank claims are
+for real arithmetic, with the same weights in the reference.
+
+For $p=z/\|z\|$, set $m=-h(-p)$. If $\|z\|\geq\epsilon$
+and $m\geq\epsilon$, both sides are certainly outside the clamp.
+For the acute angular allowance $\theta$, the reference direction
+fits exactly when $h(v-p\tan\theta)\leq0$ for every unit
+$v\perp p$. This is a geometric test on the declared information,
+not an instruction to perform a dense search in the live observer.
+A cheaper sufficient version uses
+$\|(I-pp^\mathsf{T})c\|+\sum_jd_j\Lambda_j\leq m\tan\theta$.
+It requires the partial center accumulation and the axial scalar
+terms, rather than replaying a matrix product. These vector
+operations, and retention of partials if $p$ arrives later, are paid.
+
+\paragraph{Strict witness at the same target.}
+In two panels choose $q_1=q_2=(1,0)$ and
+$x_1=x_2=(1,1/4)$. Suppose the observed partials are
+$u_1=(1,0)$, $u_2=(-1/2,0)$, with $\Lambda_1=1$ and
+$\Lambda_2=1/2$. Both known directions saturate their respective
+operator bounds, so residuals are perpendicular to the shared
+axis. The block contract fixes axial output $1/2$ and permits
+transverse magnitude at most $3/8$. Thus it guarantees the
+clamp $\epsilon=1/4$ and cosine at least $4/5$.
+
+If the observer retains only the total $z=(1/2,0)$ and the
+global norm bound $\Lambda^2=5/4$, its conditioned ellipsoid
+has center $1/2$, squared axial radius $9/64$ and squared
+transverse radius $5/32$. The tangent point has squared norm
+$119/1024>\epsilon^2$ and squared cosine $7/17<(4/5)^2$.
+The global observation is therefore compatible with a real failure
+at the same target, even if its clamp regime is handled exactly.
+Preserving the partial observations is sufficient to exclude that
+failure. The input values are dyadic, and fixed per-panel diagonal
+weights realize the stated partials. The gain concerns the
+information lost by coalescing them, with no speed or prevalence
+claim. This strict witness is analytical and is separate from the
+96-case hosted audit of the global observation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The output norm as an observation} (p.~\pageref{basis0}) and
+\emph{Keeping the three-moment check well conditioned} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-captured-operator-receiver-cut/README.md}{2026-12-16 captured operator receiver cut}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\RNE}{RNE}
+\title{Current-range precision queries: recoding and a nine-bit carrier}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and existing apparatus}
+All derivations below are analytical, unexecuted. These are restricted numerical and representation
+claims, not a finished scientific apparatus or measured hardware advantage.
+Functional equivalence classes and refinement are classical. The earlier
+eleven-bit BF16 carrier covers ALL later scales above a bound; this
+piece uses a smaller finite query family. Neither replaces the other.
+
+Nested sliced codes are already explicit in MatQuant\cite{matquant} and
+DQT\cite{dqt}. Successive refinement is established\cite{equitz}. Here the
+required answers are fresh source-based codes with a separately range-fitted
+scale at each width. A cheap conversion with different numeric semantics
+is a valid comparator, not a counterexample to this exact-answer question.
+Priority of the particular finite-family classifications below is unresolved.
+
+\section{Source and query contract}\label{basis0}
+Let $\mathcal D$ be the finite BF16 numerical values, identifying signed zero.
+A block has known maximum $A\in\mathcal D$, $A>0$. It is retained as metadata.
+Every queried source value belongs to $\mathcal D\cap[-A,A]$. A fixed extra
+coordinate equal to $A$ can ensure that this is the ACTUAL block maximum in
+all witness blocks below. For integer width $b\in\{2,\ldots,8\}$ set
+\[
+ q_b=2^{b-1}-1,\qquad
+ Q_b(x;A)=\RNE(q_bx/A),\qquad
+ \widehat x_b=(A/q_b)Q_b(x;A).                         \tag{1}
+\]
+Nearest rounding resolves half ties to the even integer. Codes are in
+$[-q_b,q_b]$; saturation does not change (1). Normalization and reconstruction
+are EXACT REAL operations. This is not a promise about FP32 scale rounding,
+intermediate division, clipping conventions, FTZ or a native matrix product.
+The requested result is an integer code, not original-source recovery or a
+task-quality guarantee. $A=0$ is a separate all-zero case.
+
+\section{When a master code suffices for one later code}
+For $2\le b\le B\le8$, call a recoding exact if a function of $A$ and the
+stored master code $Q_B(x;A)$ returns $Q_b(x;A)$ for EVERY admitted $A,x$.
+Arbitrary decoder computation is allowed in this definition.
+
+\begin{theorem}[analytical recoding classification]
+The identity query $b=B$ is exact. For $b<B$, exact recoding exists if and
+only if $b\ge3$ and $(b-1)$ divides $(B-1)$. In that case, with
+$L=q_B/q_b$, a valid decoder is $\RNE(Q_B/L)$.
+\end{theorem}
+\begin{proof}
+First suppose $q=q_b$ divides $Q=q_B$. Both are odd. Their scalar decision
+boundaries align when their ratio $L=Q/q$ is an odd integer. A coarse boundary
+has normalized location $(k+1/2)/q$, and the corresponding fine boundary
+index is $Lk+(L-1)/2$. Its RNE ownership agrees with the coarse ownership
+when $L\equiv1\pmod4$. For $b\ge3$, $q\equiv Q\equiv3\pmod4$, so their
+integer quotient has precisely this congruence. Between boundaries the code
+cells nest, and at boundaries the tie owners agree. This proves the decoder
+formula, also for negative values by oddness of RNE. The elementary identity
+$2^a-1\mid2^c-1$ iff $a\mid c$ follows by division of $c$ by $a$ and reducing
+modulo $2^a-1$; it yields the stated width condition.
+
+If $q$ does not divide $Q$, take the SAME maximum $A=q$ and the BF16 values
+$x_-=1/2-1/256$ and $x_+=1/2+1/256$. Their direct coarse codes are0 and1.
+A fine boundary has location $q(2j+1)/(2Q)$. Its distance from $1/2$ is
+$|Q-q(2j+1)|/(2Q)$. The numerator is a nonzero even integer, so this
+distance is at least $1/Q>1/256$. Thus both values lie in one OPEN fine
+cell and have the same master code. Every integer $q\le127$ and both
+payloads are exactly BF16 representable. Appending the common anchor $A$
+gives identical full master-code blocks and metadata but different answers.
+
+It remains to consider $b=2<B$, where $q=1$ divides every $Q$ but the RNE
+tie owners disagree. Set $A=1$, $x_0=1/2$ and $x_+=1/2+1/256$. Since
+$Q=2^{B-1}-1\equiv3\pmod4$, both master codes equal $(Q+1)/2$, whereas
+the direct two-bit codes are0 and1. The perturbation $Q/256<1/2$ does not
+leave that fine cell. These too are finite BF16 witnesses. No decoder of
+the identical retained state can answer both correctly.
+\end{proof}
+
+In particular, an eight-bit master in this symmetric current-range family
+cannot reproduce ANY smaller width from its code and $A$ alone. The result
+concerns exact fresh codes; a nested or shifted approximation can remain
+useful under a different error contract.
+
+\paragraph{Code recoverability and error order are different.}
+If $q_b\mid q_B$, the decoded scalar grids are nested and the finer scalar
+distance cannot be larger. Yet the two-bit tie case above is not recodable.
+Conversely, if divisibility fails, the block $(A,1)$ at $A=q_b$ is exact
+under the coarse quantizer but not the finer one. For ANY nonzero decoded
+receiver $V$ with at least two input columns, put payload1 on a nonzero
+column, the anchor on a different column and zeros elsewhere. Then the
+coarse receiving error iszero and the fine receiving error is nonzero in
+exact real arithmetic. This is an all-source counterexample, not prevalence.
+Nested scalar grids themselves do not establish receiving-error order:
+their cross-coordinate errors can still reinforce or cancel. The earlier
+fixed-binary-grid Gram criterion does not transfer without new premises.
+
+\section{A finite menu has a smaller exact carrier than arbitrary scales}\label{basis1}
+The retained answer family is now ALL seven queries $b=2,\ldots,8$.
+Let $t=x/A\in[-1,1]$. Each target is the monotone integer function
+$\RNE(q_bt)$. Positive boundaries are odd fractions $(2j+1)/(2q_b)$.
+After reducing the odd denominator, their union has denominator $2d$ with
+\[
+ \mathcal E=\{1,3,5,7,9,15,21,31,63,127\}.
+\]
+Here $d$ ranges over the union of divisors of $1,3,7,15,31,63,127$.
+For an odd $d$, there are $\varphi(d)$ positive reduced odd-numerator
+fractions of this form in $(0,1)$, with $\varphi(1)=1$. Consequently the
+number of distinct positive boundaries is
+\[
+ 1+2+4+6+6+8+12+30+36+126=231.                          \tag{2}
+\]
+There are462 signed boundaries and463 intervening relative-open intervals.
+
+All widths $b\ge3$ have $q_b\equiv3\pmod4$. At any shared boundary the
+parities of their lower integer codes therefore agree, so their tie answers
+all belong to the same adjacent joint-code vector. Only the two-bit query
+differs: at $t=\pm1/2$ it selects zero while every wider query selects its
+nonzero side. These two boundary points have their own joint-code vectors.
+Thus the entire real menu has EXACTLY
+\[
+                         463+2=465                  \tag{3}
+\]
+distinct answer vectors. Monotonicity ensures that different intervals, and
+the two mixed-owner singletons, cannot rejoin the same vector later.
+
+\begin{theorem}[analytical fixed scalar width]
+Nine independently stored fixed bits per value suffice for every finite
+BF16 $A,x$ in (1). Nine bits are also necessary in the worst case, even
+when $A$ is supplied exactly as separate metadata.
+\end{theorem}
+\begin{proof}
+Encode the index of the joint-answer class in (3); $465<512$. Decode a
+requested integer code by its static class/width table. BF16 values form a
+subset of the real domain, so this is a uniform finite-source upper bound.
+
+For necessity fix $A=127$. Integer payloads $-127,\ldots,127$ are all BF16
+and have255 distinct eight-bit answers. Payload $85/4=21.25$ also has
+eight-bit code21, but its three-bit code is1, whereas payload21 has
+three-bit code0: $255/508>1/2$ and $63/127<1/2$. Negation gives a second
+extra class within master code$-21$. Hence this ONE maximum admits at
+least257 different answer classes, requiring at least nine fixed bits.
+Use the common anchor127 for every scalar payload if a block is required.
+\end{proof}
+
+This is not a minimum average rate, entropy code, block code or hardware-state
+bound. The previous eleven-bit lower bound uses a CONTINUUM of future scales;
+its distinguishing queries need not belong to this finite menu. There is
+no contradiction and no assertion that the generic counting principle is new.
+
+\section{Nine repacked bits differ from eight bits plus one continuation bit}
+Suppose the original eight-bit code must remain literally unchanged and a
+fixed number of extra bits is appended independently per scalar. At $A=127$:
+\[
+\begin{array}{c|ccc}
+ x&Q_8&Q_6&Q_7\\\hline
+ 213/8&27&6&13\\
+ 27&27&7&13\\
+ 109/4&27&7&14
+\end{array}                                                     \tag{4}
+\]
+All three payloads are BF16 values. Direct substitution in (1) gives the
+table. Their common master code needs THREE distinguishable continuations,
+so one extra bit cannot suffice.
+
+Two extra bits DO suffice. Among the smaller positive-boundary sets, those
+for $q=3,7$ are subsets of the sets for $q=15,63$; the remaining generators
+are $15,31,63$. Each contributes at most one boundary inside a master cell
+of length $1/127$, since their spacings are at least $1/63$. Their tie owners
+agree. Thus every master fibre away from the two-bit exceptional ties has
+at most four answer vectors. The fibres containing $\pm1/2$ have only their
+mixed-owner singleton and one adjacent class: the next smaller-mode boundary
+is farther than their entire fibre length. Label the at most four vectors
+inside each master code by a two-bit index.
+
+Hence the minimum FIXED extra width with the byte held unchanged is two,
+or ten bits total, whereas a newly labelled nine-bit representation suffices.
+This is a finite, deterministic distinction between embedding and replacement,
+not an asymptotic rate--distortion claim. It does not exclude variable-length,
+inter-coordinate or mode-specific continuation formats.
+
+\section{Acquisition and service are still paid}
+The class table is source-independent: no weights, network calibration or
+receiving multiplication is needed. It is not a native nine-bit matrix
+operand. It must be decoded to the requested code and then packed into a
+supported representation. The present accelerator's BF16/FP8 interface is
+not assumed to provide these integer modes.
+
+A global encoder can binary-search462 rational boundaries, with exact tie
+handling. If the ordinary master code is ALREADY available, at most three
+additional interior boundary comparisons suffice to identify its local
+class, with separate handling of $\pm1/2$. A fixed offset/rank table converts
+the pair to the global class index. These are possible constructions, not
+implemented cycle or energy results.
+
+For boundary $a/(2d)$, compare $2d|x|$ with $aA$ exactly instead of forming
+a rounded ratio. Coefficients satisfy $2d\le254$, $a\le253$. A BF16
+significand has at most eight bits; each coefficient product fits sixteen
+bits. Exponent/leading-bit comparison and bounded alignment then decide the
+ordering. Subnormal source values require their actual significand/exponent
+decomposition, not FTZ. All such comparisons, table reads and packing cost
+work. Rounded normalization is a different query family.
+
+At a logical K256 row, nine-bit payload is288bytes versus512raw BF16bytes;
+the common maximum and other headers are additional. A preserved-byte ten-bit
+payload is320bytes. These are analytical payload counts, not transactions, cycles
+or energy. The table can use at most465 one-byte entries per queried width;
+layout, ports, pipeline and cache/residency determine actual service.
+
+The final current maximum must be known before this encoding. The method
+does not eliminate the source lifetime needed to obtain it. Nor does it
+preserve a later unquantized BF16 fallback or arbitrary smaller scales.
+If those are required, retaining raw data or a different carrier remains
+necessary. If only ONE width is known early, direct quantization is a
+stronger and simpler comparator; collecting the entire future menu is waste.
+
+\section{Reference implementation boundary and next verification}
+The completed partial-Gram gate uses an upward FP32 master step and coarse
+codes derived by rounded integer shifts with asymmetric signed clipping.
+That is NOT (1). Its positive/negative conclusions remain valid for its
+declared queries; no archived result is relabelled as fresh range fitting.
+
+The new results warrant a bounded independent check of the finite code family,
+not another full model or GEMM run. Normalize a positive maximum to $m/128$,
+$128\le m\le255$, in exact reals. All potentially nonzero answers are covered
+by BF16 normalized source binades $-8,\ldots,0$ up to that maximum, pluszero
+and signs: values below $2^{-8}<1/254$ answerzero in every mode. Underflow
+restrictions only remove normalized possibilities. This reduction and the
+general theorems remain analytical even if all declared representatives later pass.
+
+The required check must compare fresh direct queries, the nine-bit replacement
+and the ten-bit embedded carrier; include tie endpoints, nondivisibility,
+the257-class lower witness and the three-way master fibre. It must retain
+complete records and an auditor importing neither candidate nor producer.
+Finite scalar-code correctness does not demonstrate task quality, native
+FP32 equivalence or practical price benefit. Final PhD novelty is not settled.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Source and query contract} (p.~\pageref{basis0}) and
+\emph{A finite menu has a smaller exact carrier than arbitrary scales} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{matquant} P. A. Nair, P. Datta, J. Dean, P. Jain, A. Kusupati.
+Matryoshka Quantization. ICML, PMLR267,45484--45506,2025.
+\url{https://proceedings.mlr.press/v267/nair25a.html}.
+Selected preprint v3 Section3.1 equations1--3 and Section3.2 through equation6
+and interpolation; appendix, training and code not reproduced.
+\bibitem{dqt} H. H. Y. Shalby et al.
+DQT: Dynamic Quantization Training via Dequantization-Free Nested Integer Arithmetic.
+AAAI40(30),25252--25259,2026. \url{https://arxiv.org/html/2508.09176v1}.
+Existing focused Section4/5 and AppendixB/C review; no reproduction.
+\bibitem{equitz} W. H. R. Equitz, T. M. Cover.
+Successive Refinement of Information. IEEE Transactions on Information Theory
+37(2),269--275,1991. Earlier focused Introduction/Theorem2 statement;
+not an attribution of these finite code counts to that asymptotic theorem.
+\end{thebibliography}
+\end{document}

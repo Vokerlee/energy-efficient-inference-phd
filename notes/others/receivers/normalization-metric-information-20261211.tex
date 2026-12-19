@@ -1,0 +1,408 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}{Proposition}
+\title{Normalization error: sufficient metric records and consumer scope}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Status and question.}
+Consumer-dependent quantization objectives and normalization geometry are
+established~\cite{pdquant,dong,kang}. This note gives elementary identities
+for deciding which scalar records suffice for a specified diagnostic. It
+does not claim a new normalization theorem, online observer, precision
+controller, neural-quality improvement or hardware saving. No numerical verification is assumed.
+
+\section{Paired vectors and a declared real normalization}\label{basis0}
+Let $d\geq1$ be the complete normalization-domain dimension. Fix paired
+reference and modified output vectors $y,\widehat y\in\R^d$. Their origin
+must be declared: they may be stored outputs of specified finite matrix
+implementations, or products of declared real operators. These are different
+reference contracts. This section treats their finite entries as real numbers.
+Define the three scalar energies
+\[
+ Y=\|y\|_2^2,\qquad Z=\|\widehat y\|_2^2,\qquad
+ D=\|\widehat y-y\|_2^2.
+\]
+For a fixed regularizer $\varepsilon\geq0$, define
+\[
+ R_\varepsilon(v)=\frac{v}{\sqrt{\|v\|_2^2/d+\varepsilon}},\qquad
+ a=\sqrt{Y/d+\varepsilon},\quad b=\sqrt{Z/d+\varepsilon}.
+\]
+Require $a,b>0$; for $\varepsilon=0$ this excludes zero vectors.
+The operator here has no learned coordinate gain or shift. It is not a
+claim about bitwise results of a native normalization implementation.
+
+\begin{proposition}[Three-energy identity]
+The exact real-normalization discrepancy is determined by $Y,Z,D$:
+\begin{equation}
+ \|R_\varepsilon(\widehat y)-R_\varepsilon(y)\|_2^2
+ =\frac{Z}{b^2}+\frac{Y}{a^2}-\frac{Y+Z-D}{ab}.
+ \label{eq:three}
+\end{equation}
+For $\varepsilon=0$ and positive $Y,Z$, this becomes
+\begin{equation}
+ \frac{\|R_0(\widehat y)-R_0(y)\|_2^2}{d}
+ =2-\frac{Y+Z-D}{\sqrt{YZ}}.
+ \label{eq:chord}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Polarization gives $2\langle y,\widehat y\rangle=Y+Z-D$.
+Expand the squared difference of $\widehat y/b$ and $y/a$ and substitute.
+This is classical inner-product algebra, not a new inference result.
+\end{proof}
+
+If $Y>0$, the same records identify the squared transverse component of
+the output discrepancy relative to $y$:
+\[
+ D_\perp=D-\frac{(Z-Y-D)^2}{4Y}.
+\]
+Indeed $\langle y,\widehat y-y\rangle=(Z-Y-D)/2$, and orthogonal
+projection subtracts its squared radial component. The finite chord in
+\eqref{eq:chord} is not merely the first-order transverse approximation.
+
+\section{What two energies leave unknown}
+Reference energy and raw-error energy alone do not identify the normalized
+error in this all-real paired-vector class. Take the analytical representable
+vectors $y=(1,0)^T$, $\widehat y_A=(3/2,0)^T$ and
+$\widehat y_B=(1,1/2)^T$. Both pairs have $Y=1,D=1/4$. The first has
+$Z=9/4$ and zero $R_0$ discrepancy. The second has $Z=5/4$ and squared
+discrepancy $4-8/\sqrt5>0$. This is an information counterexample, not a
+constructed preimage of a particular quantizer or an observed neural event.
+
+Adding $Z$ suffices for \eqref{eq:three} under its stated operator contract;
+it does not recover the complete error direction, every consumer response
+or a final task metric. Selecting a metric that follows the consumer is
+already a known principle~\cite{pdquant}; useful inexpensive online decisions
+remain a separate research problem.
+
+\section{Stable forms still need an arithmetic contract}
+When $Y,Z>0$, put
+\[
+ h=\sqrt Z-\sqrt Y=\frac{Z-Y}{\sqrt Z+\sqrt Y},\qquad
+ r_y=\sqrt Y/a,\quad r_{\widehat y}=\sqrt Z/b.
+\]
+Another exact decomposition is
+\begin{equation}
+ \|R_\varepsilon(\widehat y)-R_\varepsilon(y)\|_2^2
+ =(r_{\widehat y}-r_y)^2+\frac{D-h^2}{ab}.
+ \label{eq:radialangular}
+\end{equation}
+It follows by expanding the first term and using
+$h^2=Y+Z-2\sqrt{YZ}$. The first term compares normalized radii; the second
+measures angular separation. Both are nonnegative in exact arithmetic.
+At $\varepsilon=0$ the radii both equal $\sqrt d$ and the first term vanishes.
+
+These forms avoid some subtraction of quantities of order $d$, but do not
+make a finite computation automatically safe. Nearly radial pairs can have
+tiny $D-h^2$, and already rounded energy records can violate exact geometric
+identities. Preserve input precision and error allowances; a negative computed
+value is not a zero-error certificate. Neither clamping nor changing the
+reference silently is a validity argument. No finite implementation is supplied.
+
+\section{Gains, axes and graph branches change the required information}
+For a fixed learned gain $\gamma\in\R^d$ and shift $\beta\in\R^d$, define
+$T(v)=\gamma\odot R_\varepsilon(v)+\beta$, where $\odot$ is elementwise
+multiplication. Retain the UNWEIGHTED $Y,Z$ for $a,b$, and define
+\[
+ Y_\gamma=\|\gamma\odot y\|^2,\quad
+ Z_\gamma=\|\gamma\odot\widehat y\|^2,\quad
+ D_\gamma=\|\gamma\odot(\widehat y-y)\|^2.
+\]
+Then
+\[
+ \|T(\widehat y)-T(y)\|^2
+ =\frac{Z_\gamma}{b^2}+\frac{Y_\gamma}{a^2}
+       -\frac{Y_\gamma+Z_\gamma-D_\gamma}{ab}.
+\]
+The common shift cancels. Arbitrary coordinate gains cannot be recovered
+from just the three unweighted energies. LayerNorm additionally centers
+each vector and therefore needs suitable mean/centered records. Fixed
+$\varepsilon>0$ also prevents blanket scale invariance: for $\alpha>0$,
+$R_\varepsilon(\alpha y)=R_{\varepsilon/\alpha^2}(y)$.
+
+A normalization domain need not match a matrix-output panel or one attention
+head. If disjoint panels cover the SAME complete paired vectors coherently,
+their $Y,Z,D$ records sum to the complete energies. This permits a paired
+diagnostic without retaining all output vectors. Independently normalizing
+each panel instead evaluates a different operation. Missing panels, different
+inputs or inconsistent encodings cannot be repaired by summing their norms.
+
+Finally, an invariance of one consumer is not an invariance of a graph fork.
+For $\varepsilon=0$, $y\neq0$ and $\alpha>0$, the normalized branch cannot
+distinguish $y$ from $\alpha y$, but an identity branch can. The tuple
+$(R_0(y),y)$ changes by raw squared discrepancy $(\alpha-1)^2Y$ in its
+second component. Residual addition, biases, modulation and other consumers
+must be included before attributing a whole-network budget to a local invariant.
+No universal contraction through the rest of the DAG follows.
+
+\section{Offline information economy versus online observation cost}
+A paired experiment that ALREADY computes both outputs can accumulate the
+three energies using $O(d)$ scalar work and constant state per row; the
+gain-aware variant needs the additional weighted reductions. This is an
+offline evidence-storage choice, not a free hardware observer. If the
+reference output has not been computed, neither $Y$ nor $D$ appears merely
+because a real normalization computes the candidate's $Z$.
+
+For fixed $W\in\R^{d\times K}$, source $x\in\R^K$ and a modified source
+$q\in\R^K$, exact real arithmetic equates $W(q-x)$ and $Wq-Wx$.
+Finite executions can differ. A recorded residual-product norm is therefore
+not automatically the norm of the difference of two separately computed
+finite outputs required by the paired metric. Declare or enclose this
+difference rather than silently exchanging references.
+
+The current N128 receiver capsule stores $Y,D$ and source residual norms,
+but omits $Z$. Its local matrix norms therefore cannot supply an exact
+post-normalization diagnostic, nor represent an unobserved full normalization
+domain. Do not invent missing energy values, reuse Q/K semantics for output
+projections, or load another model just to fill a new metric table. Add such
+records only to an otherwise justified paired experiment. The previously
+planned finite support validation and old-array diagnostic batch remain first.
+No controller, new capture or additional numerical campaign is prescribed.
+
+\section{A candidate-only bound without a reference output}\label{basis1}
+Exact identification from $Y,Z,D$ and conservative certification from less
+information are different questions. The earlier missing-$Z$ diagnostic must
+not become a claim that every reference-free normalization bound is impossible.
+The geometry below is elementary sphere/ball algebra; radial rejection is
+already prior art~\cite{nda}. No new general normalization theorem is claimed.
+
+Fix a candidate vector $z\in\R^d$, $d\geq2$, and a radius $\delta\geq0$.
+Suppose the unknown reference $y$ satisfies $\|y-z\|\leq\delta$.
+When $\varepsilon=0$, $r=\|z\|>0$ and $\delta<r$, the exact all-real supremum is
+\begin{equation}
+ \sup_{\|y-z\|\leq\delta}
+ \frac{\|R_0(y)-R_0(z)\|^2}{d}
+ =2\left(1-\sqrt{1-\delta^2/r^2}\right).
+ \label{eq:ball}
+\end{equation}
+The ball excludes zero. To prove the result, let $u=z/r$ and consider a ray
+at angle $\phi$ to $u$. Its distance from $z$ is at least $r|\sin\phi|$,
+and every point in the ball has positive projection on $u$.
+Thus $\phi\leq\arcsin(\delta/r)$. A tangent point attains equality:
+for any unit $v\perp u$, take
+\[
+ y=(r-\delta^2/r)u+\delta\sqrt{1-\delta^2/r^2}\,v.
+\]
+The normalized squared chord is $2(1-\cos\phi)$, proving \eqref{eq:ball}.
+At $\delta=r$ the supremum is two, excluding the undefined zero reference;
+at $\delta>r$ it is four. These endpoint statements use $d\geq2$;
+the one-dimensional sign-only problem differs.
+
+This sharpness also gives a stopping limit. For small $\delta/r$, the bound
+in \eqref{eq:ball} is $\delta^2/r^2+O(\delta^4/r^4)$.
+A candidate norm and an isotropic error radius alone do not certify removal
+of a large radial error: the same radius permits a transverse error.
+One must add directional information or a restricted error class to exploit
+that cancellation.
+
+For $\varepsilon>0$, set $c=\sqrt{d\varepsilon}$ and embed a vector as
+$v^\sharp=(v,c)\in\R^{d+1}$. Then $R_\varepsilon(v)$ is $\sqrt d$ times
+the first $d$ coordinates of $v^\sharp/\|v^\sharp\|$.
+Projection cannot increase distance. Therefore \eqref{eq:ball}, with
+$r^2=\|z\|^2+d\varepsilon$, remains a sufficient bound when $\delta<r$.
+It need not be sharp: the reference's last coordinate is fixed to $c$.
+No zero-floor approximation to the actual positive epsilon was made.
+
+\section{A paid source-direction gate for a normalized matrix result}
+This is an UNIMPLEMENTED candidate specialization of the preceding geometry,
+not a validated controller or established novelty. It uses no extra receiving
+GEMM for its check, but acts AFTER the candidate GEMM. Rejection requires a
+paid, declared fallback. Generic invariant error geometry is known~\cite{nda};
+weighted scores and runtime fallback also have existing comparators.
+
+Fix a real receiver $W\in\R^{d\times K}$, source $x\in\R^K$, and proposed
+quantized source $q\in\R^K$. For this section only, the paired products are
+$y=Wx$ and $z=Wq$ in real arithmetic, using the SAME weights.
+Prepare a diagonal matrix $H=\operatorname{diag}(h_1,\ldots,h_K)$ such that
+\[
+ h_i\geq0,\qquad W^\top W\preceq H.
+\]
+Here $\preceq$ denotes the PSD order. A valid squared operator bound
+$\Gamma\geq\|W\|_2^2$ supplies $H=\Gamma I$; tighter existing diagonal
+metric controls may be used. Column norms alone do NOT generally supply
+$W^\top W\preceq\operatorname{diag}(\|W_{:,i}\|^2)$.
+
+Compute the three source statistics
+\[
+ U=x^\top Hx,\qquad V=q^\top Hq,\qquad T=x^\top Hq.
+\]
+The scalar $T$ is an inner product, not an output tensor or a measured
+downstream derivative. A diagonal $H$ needs $O(K)$ scalar work and metadata
+reads; the $\Gamma I$ control needs only three unweighted reductions and
+scalar scaling. No dense $K\times K$ quadratic form is hidden here.
+Let $Z=\|z\|^2$ be the complete-domain candidate norm, as acquired by its
+ordinary normalization. Define
+\[
+ A=U+d\varepsilon,\quad B=T+d\varepsilon,\quad
+ C=V+d\varepsilon,\quad S=Z+d\varepsilon.
+\]
+For any auxiliary $a>0$, compare augmented vectors
+$(z,c)$ and $(ay,ac)$, where $c=\sqrt{d\varepsilon}$.
+The latter has exactly the normalized direction of $(y,c)$, while
+\begin{align}
+ \|(z,c)-(ay,ac)\|^2
+ &=\|W(q-ax)\|^2+(a-1)^2d\varepsilon\\
+ &\leq (q-ax)^\top H(q-ax)+(a-1)^2d\varepsilon\\
+ &= Aa^2-2Ba+C.
+\end{align}
+The epsilon term is essential: a positive floor does not reject arbitrary
+radial rescaling exactly. The parameter $a$ is used only in the proof;
+neither activations nor the candidate result are actually rescaled.
+
+When $A>0$ and $B>0$, the best positive $a$ for THIS quadratic upper bound is
+$a_*=B/A$, and the minimum is
+$\overline\Delta^2=C-B^2/A\geq0$. This optimizes the bound, not the
+quantizer or the true normalized discrepancy, which does not depend on $a$.
+For $A\leq0$ or $B\leq0$, this formula is not a positive-scale certificate;
+use a separately valid $a=1$ control or reject.
+
+Let $\gamma,\beta\in\R^d$ be the common learned gain and shift, let
+$g>0$ satisfy $g\geq\|\gamma\|_\infty$, and prescribe $0\leq\theta<2$.
+Put $\kappa_\theta=\theta-\theta^2/4\in[0,1)$.
+The root-free, division-free gate is
+\begin{equation}
+ A>0,\quad B>0,\quad S>0,\qquad
+ AC-B^2\leq\kappa_\theta AS.
+ \label{eq:sourcegate}
+\end{equation}
+It implies $\overline\Delta^2/S\leq\kappa_\theta<1$. Applying the
+augmented sphere/ball argument and solving
+$2(1-\sqrt{1-t})\leq\theta$ for $0\leq t<1$ gives
+\[
+ \|\gamma\odot R_\varepsilon(z)+\beta
+       -\gamma\odot R_\varepsilon(y)-\beta\|
+ \leq g\sqrt{d\theta}.
+\]
+At zero epsilon, the strict radius condition also establishes nonzero
+reference and candidate outputs. At positive epsilon, zero raw vectors
+are allowed. This is a pointwise real-operation result for any $q$,
+including deterministic RNE; it needs no stochastic-rounding law or coins.
+
+\paragraph{Residual form and a cheap headroom pretest.}
+Let $e=q-x$, $E=e^\top He$ and $R=x^\top He$; the signed scalar $R$ is
+distinct from the normalization operator $R_\varepsilon$.
+Then $T=U+R$ and $V=U+2R+E$, so
+\[
+ A=U+d\varepsilon,\quad B=A+R,\qquad
+ AC-B^2=AE-R^2,\quad
+ \overline\Delta^2=E-\frac{R^2}{A}.
+\]
+The gate can therefore collect $U,E,R$ instead of subtracting the large
+$UV$ and $T^2$ terms. Positive scale still requires $A+R>0$.
+Finite cancellation, signed range and outward evaluation are still required.
+For $E>0$, the fraction of this $a=1$ squared-radius bound removed is exactly
+$\chi=R^2/(AE)\in[0,1]$. If $\chi\leq\xi$ with $0\leq\xi<1$, the optimized bound is at least
+$(1-\xi)E$: THIS scalar-fit mechanism has little headroom when $\xi$ is small.
+At zero epsilon with $H=\Gamma I$, $\chi$ is the squared cosine between
+$x$ and $q-x$, independent of $\Gamma$. That pretest needs no weight pass,
+receiving product or candidate-output norm. It does not show whether an actual
+matrix error or another observer is small. Actual stored sources must supply
+the signed cross statistic; it is not reconstructible from two norms alone.
+
+\paragraph{an analytical witness, with a strong-control warning.}
+Take
+\[
+ x=(7,3/4,3/4),\quad q=(7,1,1),\quad
+ W=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix},\quad
+ H=\operatorname{diag}(0,1,1).
+\]
+All entries are BF16-representable. Step-one nearest-even quantization on
+the symmetric four-bit grid produces $q$; anchor seven sets that declared
+range-covering power-of-two step. Then $d=2$, $U=9/8,V=2,T=3/2,Z=2$.
+At zero epsilon, $a_*=4/3$ and $AC-B^2=0$, reflecting exact radial rejection.
+The $a=1$ radius instead has squared value $1/8$.
+For $c_0=d\varepsilon\in(0,1/128]$, the optimized squared radius fraction is
+\[
+ \frac{\overline\Delta^2}{S}
+ =\frac{c_0}{(9+8c_0)(2+c_0)}
+ \leq\frac1{2304}
+ <\kappa_{1/1024},
+\]
+whereas the $a=1$ fraction is at least $16/257>1/1024$.
+Thus the new gate passes this analytical real example at the stated budget while
+the unoptimized isotropic-radius gate fails. No numerical test ran.
+The receiver has a cheap exact structured control: this witness does not
+establish trained-network prevalence, savings or superiority to all controls.
+
+\paragraph{Deployment obligations and rejection cost.}
+A candidate procedure forms $q$ and its source records, computes $Wq$ once,
+then checks \eqref{eq:sourcegate} while collecting the normalizer's complete
+$Z$. It must retain the source/reference operands and buffer the affected
+result until accepting it or completing the declared reference fallback.
+The check is not a pre-GEMM precision choice, nor a reference-trajectory reset.
+Physical cohort/array granularity may force a larger replay than one row.
+There is no second GEMM solely to measure error, but failed candidates cost
+real reference computation; the earlier selective-reference baseline is not revived.
+
+For a fixed cohort, suppose $C_{\rm low}$ is candidate cost,
+$C_{\rm obs}$ observer cost, $C_{\rm hold}$ additional retention/service cost,
+$C_{\rm ref}>0$ full fallback cost and $p$ rejection probability.
+Under those CONSTANT-cost premises, expected cost is
+$C_{\rm low}+C_{\rm obs}+C_{\rm hold}+pC_{\rm ref}$.
+Beating an immediate reference requires
+$p<1-(C_{\rm low}+C_{\rm obs}+C_{\rm hold})/C_{\rm ref}$.
+If the right side is nonpositive, no acceptance rate rescues this design.
+Weights, bandwidth, repeat programming and changed scheduling can invalidate
+the constant-cost model; CPU/CUDA timings do not supply target energy.
+
+Actual device products need separate bounds. If their deviations from $Wq$
+and $Wx$ are at most $\rho_q,\rho_x$, respectively, then the augmented radius
+must use
+\[
+ \left(\sqrt{(q-ax)^\top H(q-ax)}+\rho_q+a\rho_x\right)^2
+       +(a-1)^2d\varepsilon.
+\]
+The simple quadratic optimizer need not survive those extra terms.
+Native normalization errors, changed weights, matrix bias, rounding,
+nonfinite values, and finite reductions need declared contracts too.
+Outward upper evaluation of $C-B^2/A$ is necessary; cancellation in
+$AC-B^2$ is not permission to clamp it or claim zero. One sufficient
+interval form uses positive lower $B$, upper $A,C$, lower $S$ and lower
+$\kappa_\theta$, with outward products. No universal uint64 width is asserted.
+
+LayerNorm can apply the same reasoning to $PW$, with
+$P=I-\mathbf1\mathbf1^\top/d$, a prepared bound $(PW)^\top PW\preceq H$,
+and candidate centered norm $Z=\|Pz\|^2$. The full centering domain matters.
+An affine matrix bias needs its own term or an explicitly augmented source
+and receiver. A raw residual branch is not controlled by this normalized
+consumer's contract.
+
+Before any implementation, test whether source-direction removal and a
+valid cheap $H$ leave useful headroom under actual epsilon/consumer domains.
+The first safe tasks remain the FIVE pending support-source validations and
+the single prespecified old-array screen. No new prototype/model campaign
+or inferred full-domain normalized measurements is queued by this derivation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Paired vectors and a declared real normalization} (p.~\pageref{basis0}) and
+\emph{A candidate-only bound without a reference output} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-24-selective-reference.md}{selective reference}.
+
+\begin{thebibliography}{4}
+\bibitem{nda} B.J.Kim,M.Kawano,Y.Iwasawa,Y.Matsuo.
+Neural Dimensional Analysis: Foundations of Dimensionless and Scale-Consistent
+Computation. arXiv:2610.17969v1,2026.
+Focused Section5.5,AppendixE.7,E.8 through Lemma1,andG.9.
+\url{https://arxiv.org/html/2610.17969v1}.
+\bibitem{dong} L.Dong. A Geometric Analysis of Sign-Magnitude Asymmetry in a
+ReLU + RMSNorm Block under Ternary Quantization. arXiv:2605.18933v1,2026.
+Focused Sections2.2--2.4,4,7.1,10.3; full asymptotic proofs unreproduced.
+\url{https://arxiv.org/html/2605.18933v1}.
+\bibitem{pdquant} J.Liu,L.Niu,Z.Yuan,D.Yang,X.Wang,W.Liu.
+PD-Quant: Post-Training Quantization based on Prediction Difference Metric.
+arXiv:2212.07048v3,2023. Focused Sections3.1--3.3,5.1--5.3; unreproduced.
+\url{https://arxiv.org/html/2212.07048v3}.
+\bibitem{kang} Y.Kang,D.Wang. Hardware-Oriented Approximations of Softmax
+and RMSNorm for Efficient Transformer Inference. Micromachines17(1),84,2026.
+Existing focused review; no new reading upgrade or reproduction here.
+\url{https://www.mdpi.com/2072-666X/17/1/84}.
+\end{thebibliography}
+\end{document}

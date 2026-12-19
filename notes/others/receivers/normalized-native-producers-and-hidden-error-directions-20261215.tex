@@ -1,0 +1,124 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Native normalized producers can retain hidden quantization-error directions}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{The producer-domain gap}\label{basis0}
+The completed balanced-FP8 diagnostic used valid source words but did not
+establish that a normalization operation could produce them. This piece
+constructs a different source family with an explicit native producer.
+Layer normalization and its affine parameters are established~\cite{ba}.
+Its moments do not specify native reduction, square-root or cast semantics;
+those are declared separately here. The argument is analytical, not an executed
+test, a trained-network reachability proof or a novel normalization apparatus.
+
+\section{A finite family with the same moments and codes}
+Let $K$ be a positive multiple of four with $K\leq256$ and $\delta=2^{-7}$.
+Define $b\in\{-1,1\}^K$ with the first $K/2$ entries positive and the rest
+negative. Choose $v\in\{-1,1\}^K$ with exactly $K/4$ positive and $K/4$
+negative entries in EACH half. Set $x=b-\delta v$. Its four source values
+$\pm127/128,\pm129/128$ are BF16 representable and each occurs $K/4$ times.
+Thus
+\[
+ \mathbf1^Tx=0,\qquad K^{-1}\|x\|_2^2=1+2^{-14},\qquad
+ \mathbf1^Tv=0,\qquad b^Tv=0.
+\]
+
+\section{A declared FP32 LayerNorm followed by a BF16 store}\label{basis1}
+Normalize the LOGICAL $K$ entries only. Each scalar arithmetic operation
+is IEEE binary32 nearest-even, with normal finite values and correctly
+rounded square root. Compute the source sum and divide by $K$ for the mean.
+Subtract the mean, square each centered value, sum those squares and divide
+by $K$ for variance. Add $\varepsilon=2^{-16}$, take the square root, divide
+each centered source by it and store nearest-even BF16. Gain is one and
+bias is zero. No approximate reciprocal square root or library-kernel
+identity is assumed.
+
+\begin{proposition}[analytical]
+The final BF16 store is exactly $x$ for every member of this family.
+\end{proposition}
+\begin{proof}
+The source denominator is128. Every sum partial has absolute numerator at
+most $256\cdot129<2^{24}$, so binary32 additions are exact in any tree and
+the mean is zero. Each square has denominator16384 and numerator at most
+$129^2=16641$. Every square-sum partial has numerator at most
+$256\cdot16641<2^{24}$, so squares and additions are exact. Dividing by $K$
+returns exactly $1+2^{-14}$. The stabilized variance is the binary32 value
+$d=1+5\cdot2^{-16}$. Its rounded square root $s$ lies in $[1,d]$, since
+the exact square root lies between those representable endpoints.
+
+Write $t=5\cdot2^{-16}$ and $u=2^{-24}$. The rounded normal division gives
+a quotient $z$ with
+\[
+ |z-x_i|\leq|x_i|(t+u)<(129/128)2^{-13}<2^{-12}.
+\]
+For all four sources the nearest BF16 rounding-cell boundary is at least
+$2^{-9}$ away. Therefore the store equals $x_i$, strictly away from every
+BF16 tie. The intermediate FP32 quotient and exact-real normalized output
+need not equal $x_i$.
+\end{proof}
+
+Padding for a physical matrix input is appended AFTER normalization.
+Normalizing256entries when the logical width is192 changes this contract.
+Other gains, biases, stabilizers, approximate reciprocal square roots, FTZ
+or producer algorithms require separate transfer arguments. This is not a
+claim about all LayerNorm implementations or a particular trained model.
+
+\section{FP8 conversion retains the hidden direction}
+Use the full finite E4M3FN codebook with maximum448~\cite{fp8}, a common least
+covering power-of-two scale and nearest-even conversion. The maximum source
+magnitude is $129/128$. Scale $2^{-9}$ covers only $7/8$, while $2^{-8}$
+covers $7/4$, so scale $2^{-8}$ is selected. Unscaled magnitudes254and258
+are both nearest to256. Consequently
+\[
+ q=b,\qquad e=q-x=\delta v,\qquad \|e\|_2^2=K2^{-14}.
+\]
+The active E4 codes are0x78on the positive half and0xf8on the negative half.
+At logicalK192 append64positivezero source/candidate words. Every arrangement
+has the SAME ordered candidate codes, source histogram/energy/range, residual
+sum, pointwise residual squares and residual sum in each half.
+
+For a fixed receiver $W\in\mathbb R^{N\times K}$ let $G=W^TW$. The exact
+decoded-real receiving SSE is $D(v)=2^{-14}v^TGv$. Every fixed diagonal
+residual metric agrees across the family, but off-diagonal terms can vary.
+This does not prove a contrast on every receiver: a diagonal Gram makes it
+constant. Ordered-source observations and a safe higher mode remain allowed.
+
+The construction resolves a generic producer-domain concern, not reachability
+in the saved receiver's actual upstream trajectory. No trained affine
+parameters, final task quality, native receiving arithmetic or energy result
+is established.
+
+\section{A bounded discriminator frozen before code}
+normalized-fp8-protocol-v1.json freezes one finite test. Reuse the
+same reconstructed W8 receiver N768/K192 and its parent frame. Use fixed
+columns5and3 from the already completed experiment. For each column sort
+coordinates within each96-entry half and assign48each sign. No fresh
+spectrum, direction, layer, amplitude or tolerance search. The independent
+audit must validate the full producer trace, all words and receiving outputs.
+Either sign of a contrast is allowed; equal losses are a retained negative.
+
+No implementation or new numerical run existed at this protocol freeze.
+The proposition remains analytical. Existing numerical/observation-price controls
+remain; an integrity pass is not proof of contrast, novelty or admission gain.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The producer-domain gap} (p.~\pageref{basis0}) and
+\emph{A declared FP32 LayerNorm followed by a BF16 store} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{ba} J.L. Ba,J.R. Kiros,G.E. Hinton. Layer Normalization.
+arXiv:1607.06450v1,2016. Focused primary Section3andSection5.1opening; implementations
+and experiments not audited. \url{https://arxiv.org/html/1607.06450v1}.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning.
+arXiv:2209.05433v2. Existing focused Table1/Sections3.1--3.2 format review;
+native implementations not reproduced. \url{https://arxiv.org/html/2209.05433v2}.
+\end{thebibliography}
+\end{document}

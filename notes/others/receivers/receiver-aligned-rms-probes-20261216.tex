@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Receiver-aligned observations for RMS admission}
+\author{}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\section{The output subspace determined by a linear observation}\label{basis0}
+
+Fix a receiver matrix $W$, bias $b$, and a linear
+observation $Sx=s$. Choose any $x_s$ consistent with the
+observation. The possible receiver vectors are
+$Wx_s+b+W\ker S$. Thus the exact lower bound on their norm
+over unconstrained real inputs is the norm of the
+orthogonal projection of $Wx_s+b$ onto
+$Z=(W\ker S)^\perp$.
+This subspace is also
+\[
+ Z=\{u:W^Tu\in\operatorname{row}S\}.
+\]
+The equality follows because $u^TWv=0$ for every
+$v\in\ker S$ precisely when $W^Tu$ is orthogonal to that
+kernel. With full row rank $W$ and disjoint row spaces
+of $W$ and $S$, the subspace $Z$ is zero. In that case
+the signed sums alone imply no positive norm lower
+bound for any observation $s$. Absolute masses, energy
+and known format ranges can further constrain the input.
+An exact rank test on the vertically stacked matrices
+can distinguish this structural loss from a loose
+numerical solver.
+
+\section{What an exact input-energy statistic can repair}
+
+Let $x_s=S^+s$ be the minimum-norm solution to a consistent
+observation $Sx=s$, and let $V$ have orthonormal columns spanning
+$\ker S$. Write $a=Wx_s+b$ and $B=WV$. The inputs consistent with
+an input-energy upper bound $E\geq\|x_s\|^2$ are exactly
+$x=x_s+Vz$ with $\|z\|\leq\rho$, where
+$\rho=(E-\|x_s\|^2)^{1/2}$. The least possible receiving norm is
+\[
+ \min_{\|z\|\leq\rho}\|a+Bz\|
+ =\max_{\|u\|\leq1}\left(u^T a-\rho\|B^Tu\|\right).
+\]
+To see this, write the norm as the support function of the Euclidean
+unit ball. The bilinear objective on two compact convex balls permits
+minimizing over $z$ first, yielding the stated dual. Any single $u$
+therefore supplies a lower bound, even if the maximizing direction
+would be too expensive to compute online. The right-analytical side is
+nonnegative since $u=0$ is allowed.
+
+If $B$ has full row rank, a zero output is compatible with the measured
+sums and the energy cap exactly when
+\[
+ E\geq E_0(s):=\|x_s\|^2+\|B^+a\|^2 .
+\]
+Indeed, $z=-B^+a$ is the least-energy solution of $Bz=-a$. With an
+\emph{exact} energy measurement the same criterion holds when
+$\ker B$ contains a nonzero vector, since a component orthogonal
+to the least-energy solution can absorb any surplus energy. This
+claim concerns a single global energy statistic and real inputs.
+Per-block energies, absolute masses, and a finite payload alphabet
+restrict a different domain. When groups are disjoint, $x_s$ is just
+the vector of group means. With full output rank,
+$BB^T=W(I-S^+S)W^T$ and $\|B^+a\|^2=a^T(BB^T)^{-1}a$, so the
+ambiguity threshold can be computed without constructing $V$.
+
+\section{A small aligned observation can serve two sides of the bound}
+
+Let $U$ contain $r$ orthonormal output directions. The
+observer evaluates the signed probes $U^T Wx$ using the
+fixed coefficients $U^TW$. Adding $U^Tb$ gives a
+reference energy lower bound
+\[
+ \|Wx+b\|^2 \geq \|U^T(Wx+b)\|^2 .
+\]
+For a perturbation $e$, the orthogonal split gives
+\[
+ \|We\|^2
+ = \|U^TWe\|^2+\|(I-UU^T)We\|^2
+ \leq \|U^TWe\|^2 + \lambda_\perp\|e\|^2 ,
+\]
+where $\lambda_\perp$ bounds the largest eigenvalue of
+$W^T(I-UU^T)W$. Both bounds use the same fixed probes.
+The probe work scales with $r$ and the input width, while
+the residual spectral bound is a precomputed constant.
+Interval evaluation of the probes can account for
+quantized coefficients or finite arithmetic by taking
+the minimum or maximum possible output magnitude of each
+probe for the reference or perturbation, respectively.
+
+The directions need not be learned from the observed
+input data. Choosing and quantizing them still determines
+the information left in the residual. Comparisons should
+include a simple fixed bank of directions and a scalar
+spectral baseline, charge the probe arithmetic rather
+than assume it can overlap, and retain the exact receiver
+as an oracle. These identities are algebraic tools. No
+admission or throughput improvement for the captured
+learned layer follows without a new check.
+
+\section{Using the same observations to tighten a perturbation upper bound}\label{basis1}
+
+For an input perturbation $e$, use exact observations $Se=t$ and
+the bound $\|e\|^2\leq E$. Set $e_s=S^+t$, $a=We_s$, $B=WV$
+and $\rho^2=E-\|e_s\|^2$, where $V$ spans the kernel as above.
+For any $\lambda>\|B\|_2^2$, define
+$G=\lambda I-B^TB$ and $g=B^Ta$. Completing a square gives
+\[
+ \|a+Bz\|^2
+ =\|a\|^2+\lambda\|z\|^2+g^TG^{-1}g
+   -(z-G^{-1}g)^TG(z-G^{-1}g).
+\]
+Consequently, a proved upper bound for $\|B\|_2^2$ and a fixed
+$\lambda$ above it give the online candidate
+\[
+ \|We\|^2\leq\lambda E+t^T Q_\lambda t,\qquad
+ Q_\lambda=(WS^+)^T(I+BG^{-1}B^T)(WS^+)
+              -\lambda(S^+)^TS^+ .
+\]
+If the matrices and $\lambda$ are precomputed, the dynamic quadratic
+form has dimension equal to the number of observed scalars.
+One can evaluate several fixed, certified $\lambda$ values and take
+the minimum. If the measured $t$ is an interval because of coefficient
+quantization, the quadratic term needs an upper bound over that
+interval and the same valid input-energy bound. A deployed bound
+must also charge approximation and rounding of $Q_\lambda$.
+
+For an exact observer spanning right singular directions of $W$,
+$a$ is orthogonal to the image of $B$. The upper bound simplifies
+to $\|a\|^2+\|B\|_2^2\rho^2$ and is attained by placing the
+remaining energy along a largest right singular direction of $B$.
+With a mask fixing the support of $e$, compile the same formula
+with the masked columns of $S$ and $W$. Right singular directions
+of the full matrix can cease to be singular directions on a mask;
+the cross term then matters. This clarifies why selecting probes
+to preserve reference energy and selecting them to constrain the
+residual energy can prefer different directions.
+
+\section{Synthesis from one energy statistic per issue block}
+
+Let $B_j$ map the perturbation $e_j$ in input block $j$ into a
+common receiving vector space and assume $\|e_j\|^2\leq E_j$.
+For fixed positive weights $t_j$ and any spectral upper bound
+$\lambda_t$ on $\sum_j B_jB_j^T/t_j$, Cauchy--Schwarz gives
+\[
+ \left\|\sum_jB_j e_j\right\|^2
+ \leq \lambda_t \sum_j t_j E_j.
+\]
+Indeed, for each unit direction $u$, the receiving projection is at
+most $\sum_j\sqrt{E_j}\,\|B_j^T u\|$, and its square is at most
+$\left(\sum_j t_jE_j\right)u^T\left(\sum_j B_jB_j^T/t_j\right)u$.
+A finite menu of fixed weights gives a minimum of weighted sums of
+the measured energies. Powers of two give shifts and additions for
+the weights. This bound can be applied to the part orthogonal to an
+output probe, with the enclosed energy of the observed part added
+separately. When $\lambda_t$ is prepared offline it costs one stored
+scalar per menu point at runtime. Partial energy observations require
+an upper bound for any outstanding terms before an action is certified.
+For a fixed mask and family of probes, every menu entry is a vector
+of nonnegative coefficients $c_j=\lambda_t t_j$. An entry that is
+componentwise dominated can be removed for all inputs. More generally,
+if one entry dominates a convex combination of other entries, its
+linear form is always at least their minimum and can be removed as
+well. Conversely, an entry outside the convex hull of other entries
+plus the nonnegative orthant is strictly best in some nonnegative
+energy direction by separation. This characterizes the removable
+compile-time entries for an unrestricted nonnegative energy vector.
+An implementation can round stored coefficients upward and repeat
+pruning after rounding. Rounding each observed nonnegative energy
+upward preserves the validity of every retained bound.
+
+Here is the best possible result within the continuum of these
+certificates. Let $B=[B_1\ \cdots\ B_m]$, let $P_j$ select the
+coordinates of block $j$, and let $G=B^TB$. The exact energetic
+problem is to maximize $e^TGe$ subject to its block caps. The
+semidefinite relaxation maximizes $\operatorname{tr}(GX)$ over
+$X\succeq 0$ satisfying $\operatorname{tr}(P_jX)\leq E_j$ for each
+$j$, dropping the requirement $X=ee^T$. For $E_j>0$, strict
+feasibility gives equality with the dual minimum of
+$\sum_j d_j E_j$ subject to $\sum_j d_j P_j\succeq G$, $d_j\geq0$.
+Remove blocks with $E_j=0$ first. To express a positive dual point,
+write $d_j=\lambda_t t_j$. Congruence by the inverse square root of
+$\sum_jd_jP_j$ shows dual feasibility is equivalent to
+$\lambda_{\max}(\sum_j B_jB_j^T/t_j)\leq\lambda_t$.
+Zero dual entries can be approached by positive ones. Thus even
+an infinitely fine weight menu with exact eigenvalues can meet a
+relaxation gap.
+
+For one or two active blocks there is no such gap. The relaxed
+feasible set is compact and has an extreme maximizer. If that
+maximizer has rank $r$ with $r(r+1)/2>m$, then within its image a
+nonzero symmetric perturbation preserves every active trace.
+Sufficiently small steps of either sign preserve positive
+semidefiniteness and all inactive inequalities. This contradicts
+extremality. Hence $r\leq1$ when $m\leq 2$. With three scalar
+blocks a gap can already occur. Take the columns of $B$ to be
+$(1,-1,0)^T,(0,1,-1)^T,(-1,0,1)^T$ and let all $E_j=1$.
+The exact maximum is $8$: the convex quadratic reaches a maximum
+at a sign vector, and a single sign differing from the other two
+attains $8$. The relaxation has value $9$: $X=G/2$ attains it and
+$d_j=3$ proves the upper bound. For two of the same columns the
+exact and dual values are both $6$.
+
+\paragraph{Another exact case with arbitrary block count.}
+Write $G_j=B_jB_j^T$. If all the $G_j$ commute, their simultaneous
+orthogonal eigenbasis gives $g_{ji}\geq0$, the eigenvalue of $G_j$
+in direction $i$. The exact worst-case receiving magnitude is
+$\max_{\|u\|=1}\sum_j\sqrt{E_j u^TG_j u}$. In the common basis
+$p_i=u_i^2$ ranges over the entire probability simplex. For any
+fixed $p$, the square of this sum equals
+\[
+ \inf_{t_j>0:\ \sum_jE_jt_j=1}
+ \sum_{i,j}\frac{p_i g_{ji}}{t_j}.
+\]
+The value follows by equality in weighted Cauchy--Schwarz, using
+a limit for zero terms. The objective is linear in $p$ and convex
+in $t$, and the $p$ simplex is compact. The convex minimax equality
+permits exchanging the maximum and infimum, yielding exactly the
+continuum spectral dual. Thus interacting blocks can be numerous
+without an energy-only relaxation gap when their output Grams
+share eigenvectors.
+
+A computable perturbation version uses commuting positive
+semidefinite approximants $G_j^0$ with
+$\|G_j-G_j^0\|_2\leq\delta_j$. For every unit direction the
+difference between the two square-root terms is at most
+$\sqrt{E_j\delta_j}$. Hence the two worst-case receiving
+magnitudes differ by at most $\sum_j\sqrt{E_j\delta_j}$.
+Taking $G_j^0$ to be the diagonal of $G_j$ in one fixed orthogonal
+basis preserves nonnegativity. This gives a sufficient structural
+test for when a commuting model approximates a receiving graph;
+block count alone cannot provide that test.
+
+The width of a physical issue does not alone identify an independent
+source of error. When a source perturbation is shared across routes,
+combine their maps before assigning its energy block. For example,
+if one encoded activation is copied to several im2col windows,
+the common source error maps through the gather and spatial weights
+as one variable. If Winograd instead rounds separate transformed
+coordinates, the corresponding errors propagate through the inverse
+and may form different blocks. Both realizations use the same maps
+for perturbations introduced before an exact lowering. At an active
+nonlinear vector boundary, the linear maps apply within a fixed
+region or to the linearized part with a separately bounded remainder.
+
+\section{Shared observations across two convolution realizations}
+
+For fixed weights, suppose two alternative executions of a logical
+convolution factor its reference map as $L=H_1A_1=H_2A_2$. Here
+$A_i$ maps the logical source to a chosen internal boundary and
+$H_i$ completes the ideal arithmetic from there. Given an existing
+linear observation $S$ and linear maps $M_i$ of desired quantities,
+the minimum number of additional exact linear measurements of $x$
+needed to recover all $M_i x$ from the combined observations is
+\[
+ \operatorname{rank}\!\begin{bmatrix}S\\ M_1\\ M_2\end{bmatrix}
+  -\operatorname{rank}S .
+\]
+Every recovered linear functional must vanish on the kernel of the
+combined observation, so its row is in that observation's row space.
+Adding a basis of the missing row directions attains the bound.
+Use the full real input space for this statement and count scalar
+outputs, without assumptions about coefficient size or execution cost.
+
+For a fixed output probe $u$, both lowerings require only the common
+row $u^TL$ to recover its reference value. If each has its own internal
+quantizer, its local errors at the respective boundary require the
+different coefficients $H_i^Tu$. Likewise, estimating quantizer inputs
+from the source calls for selected rows from $A_i$. A shared statistic
+designed only for $u^TL$ may preserve neither set of intermediate
+quantizer inputs. This gives a way to test portability of an observer
+between banked im2col and a Winograd preparation/inverse pipeline
+without changing the common output tolerance. For a nonlinear
+receiver a fixed derivative probe supplies a local analysis only;
+the actual validity decision must include its nonlinear remainder
+or an exact comparison at the receiving output.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The output subspace determined by a linear observation} (p.~\pageref{basis0}) and
+\emph{Using the same observations to tighten a perturbation upper bound} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-receiver-probes/README.md}{2026-12-16 receiver probes}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Attention key rounding under an invariant output contract}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Why change the contract}\label{basis0}
+The companion cached-operand bound concerns the error of each individual
+product with independently rounded consumers. Applying that budget
+unchanged to attention can charge an error mode removed by normalization.
+Subtracting a common key offset is established practice in attention
+quantization\cite{sage,bit}. This paper-sized note works with that known
+invariance. It derives a sharp discrete optimizer for the adjacent-code
+choices and a causal lower bound for immutable cache encoding. No runtime
+or neural-model measurement is attached to these claims.
+
+\section{The output sees differences across keys}
+Fix query vector $q$, decoded query $\widehat q$, keys $k_j$ and decoded
+keys $\widehat k_j$ for $j$ in one attended set. Consider exact mathematical
+logits $\ell_j=q^T k_j/\sqrt d$ and decoded logits
+$\widehat\ell_j=\widehat q^T\widehat k_j/\sqrt d$.
+Let $r_j=\widehat k_j-k_j$ and define
+$\operatorname{osc}(v)=\max_j v_j-\min_j v_j$ on the attended set.
+Adding the same vector to every $r_j$ shifts every logit of this query
+by the same scalar, including when $\widehat q$ is quantized.
+Softmax discards that shift exactly. With
+$D_i=\max_j r_{j,i}-\min_j r_{j,i}$ the useful certificate is
+\[
+ \operatorname{osc}(\widehat\ell-\ell)
+ \leq \frac{
+ \operatorname{osc}( ((\widehat q-q)^T k_j)_j )
+ +\sum_i |\widehat q_i|D_i}{\sqrt d}.
+\]
+This follows by taking pairwise differences. If the query is unchanged
+and arbitrary with $\|q\|_1\leq A$, the worst key-only logit oscillation
+is exactly $A\max_i D_i/\sqrt d$. The upper bound follows from the
+display. An attaining query is concentrated on a coordinate with the
+largest residual span. The Euclidean-query-ball analogue depends on
+the largest Euclidean norm of a pairwise residual difference. We do
+not claim the coordinatewise solution below optimizes that coupled
+metric.
+
+The certificate directly bounds the attention output with fixed values
+$v_j$. If the logit perturbation has oscillation $D$, the softmax
+probability vectors have total variation at most $\tanh(D/4)$.
+To prove it, translate the perturbation so its exponential factor lies
+in $[1,R]$, $R=e^D$. Under the original softmax law let this factor be
+$X$ of mean $\mu$. The new probabilities are proportional to $X$ and
+the total variation is $\mathbb E|X-\mu|/(2\mu)$. The secant bound for
+$|x-\mu|$ on $[1,R]$ gives $(\mu-1)(R-\mu)/[\mu(R-1)]$, maximized at
+$\mu=\sqrt R$. The resulting factor is $(\sqrt R-1)/(\sqrt R+1)$.
+For $R=1$ the variation is zero. Common probability mass cancels in
+the difference of the two convex combinations of values, leaving at
+most $\max_{i,j}\|v_i-v_j\|\tanh(D/4)$. Quantized values add a separate
+term, such as the largest norm of a value perturbation. Float dot
+products, finite softmax arithmetic and underflow can violate exact
+shift cancellation at the implementation level, and must be charged
+separately before transferring the certificate.
+
+\section{Offline optimum on a shared grid}
+Consider one coordinate. Fix a uniform grid of step $\Delta>0$ with
+no clipping and legal endpoints. At key $j$ write the scalar source as
+$x_j=\Delta(n_j+p_j)$, where $n_j$ is an integer and $p_j\in[0,1)$.
+The admissible errors are $-\Delta p_j$ and $\Delta(1-p_j)$ when
+$p_j>0$, and zero alone when $p_j=0$. Define the residue of an error in
+units of $\Delta$ as $\alpha_j=(-p_j)\bmod1$ on the unit circle.
+
+\begin{proposition}[Shortest covering arc]
+The smallest possible residual span $\max_j r_j-\min_j r_j$ over
+the permitted adjacent codes is $\Delta(1-G)$, where $G$ is the
+largest cyclic gap between the distinct $\alpha_j$. A singleton
+residue set has gap one and optimum zero.
+\end{proposition}
+\begin{proof}
+An error interval of length below one step projects to a circle arc
+covering every residue. Its complement contains no residue, so its
+length is at least $1-G$ in normalized units. For attainment remove
+a largest gap and choose consecutive representatives in the remaining
+arc, starting at an observed residue in $[0,1)$. Their interval is
+contained in $[0,2)$ and has width less than one. If its endpoint
+is at least one, shift all representatives down by one. Then the
+wrapped residue zero, if present, is exactly zero, and every other
+representative lies strictly between minus one and one. If its
+endpoint is below one and residue zero is present it already equals
+zero. Each representative is therefore an allowed adjacent error.
+Restore units by multiplying by $\Delta$.
+\end{proof}
+
+When all fractional positions agree, one choice of error representative
+per coordinate gives exactly the same error at every key. Thus a single
+stored encoding preserves exact softmax probabilities in the key-only
+real comparison, even if its raw score biases are nonzero. If some
+keys are rounded independently, the invariant does not follow merely
+from their identical scalar marginals. Conversely, ordinary independent
+nearest rounding can pick opposite sides of its boundary across close
+fractional positions. For $p_1=7/16$, $p_2=9/16$, nearest rounding
+produces span $14\Delta/16$, while choosing both lower endpoints
+produces $2\Delta/16$. The exact optimum is the latter. These actual
+fractions fit BF16-to-E4 between decoded $8$ and $9$ at scale $1/32$.
+Individual errors may increase in magnitude while logit differences
+improve. Optimizing raw product SSE would price a different objective.
+
+For regular BF16-to-E4 cells with one shared scale and one shared
+binade spacing, the fractional grid has 16 residues. Each coordinate
+can accumulate a 16-bit phase mask and choose a largest empty cyclic
+arc from the mask. This supports a finite protocol without sorting all
+keys. The preparatory scan cannot decide an already committed code
+without another source path. It must either precede conversion, retain
+source information, or select an online policy with a weaker guarantee.
+When cells have different gaps or scales, the same modulo class and
+bitmask do not apply. A possible general exact decision at a prescribed
+span $D$ is to intersect, over all keys, the unions
+$\bigcup_{r\in\mathcal E_j}[r-D,r]$, where $\mathcal E_j$ are the
+actual allowed errors. A common left endpoint in the intersection
+is necessary and sufficient. This interval formulation is distinct
+from a single 16-bit residue mask.
+
+\section{Sharp cost of committing the cache in order}\label{basis1}
+Consider even $L\geq2$, with source phases on the grid $1/L$ of the
+unit circle. The policy sees one scalar at a time and must choose an
+adjacent code irrevocably. It can retain auxiliary state. The cost is
+its final residual span. Compare to the offline optimum for the same
+source sequence. The grid and step are fixed before the first key
+arrives, and the guarantee is for individual outcomes.
+
+\begin{proposition}[Sharp deterministic competitive factor]
+On this source class a deterministic one-pass immutable-code policy
+can attain worst-case ratio $2-2/L$ on nonzero-optimum sequences.
+No deterministic policy has a smaller worst-case ratio.
+Zero optimum can be attained exactly.
+\end{proposition}
+\begin{proof}
+For the upper bound, round the first error to a representative
+$r_0/\Delta\in[-1/2,1/2]$. For every later residue lift it to the
+half-open interval of length one centered at $r_0/\Delta$, choosing
+the included boundary so zero is included if it is an endpoint.
+Choose either consistent half-open convention when zero is interior.
+The interval is contained in $[-1,1]$ and excludes any disallowed
+unit error at residue zero. Thus every selected representative is an
+admissible adjacent error. On the $1/L$ lattice its span is at most
+$(L-1)/L$. If the optimal enclosing arc has width less than $1/2$,
+it contains the first residue, so every element of that arc lifts to
+the unique representative within distance less than $1/2$ of the
+first. The algorithm therefore achieves the offline span. Otherwise
+its ratio is at most $(L-1)/(L/2)$.
+
+For the lower bound first present residue zero, then residue $1/2$.
+The second code has residual either $+1/2$ or $-1/2$ in normalized
+units. If the choice is positive, present residues $j/L$ in order
+for $j=L/2+1,\ldots,L-1$. If the policy first chooses the negative
+lift $j/L-1$, the previous positive lift and this one differ by
+$(L-1)/L$. Stop there. If all lifts stay positive, the first and
+last errors differ by $(L-1)/L$. The negative initial choice uses
+the reflected sequence. The complete prefix always has offline
+span $1/2$. It contains the opposite pair $0,1/2$, and the rest fit
+the semicircle using the opposite lift of the second key. For
+a deterministic policy this construction defines a concrete sequence
+once its first decisions are known. It does not assert the same
+lower bound on expected competitive ratio against an oblivious
+adversary for randomized policies.
+\end{proof}
+At $L=16$ the factor is $15/8$. The upper algorithm uses the first
+residue's choice and a per-value lift rule. The lower bound applies
+despite unlimited auxiliary state because the written code is
+irreversible. The loss is the price of committing early under this
+contract, not the cost of representing a scalar in bits.
+
+\paragraph{An exact online admission rule below half a step.}
+For any specified $B<\Delta/2$, the first-residue policy is feasible
+at span budget $B$ exactly on the same sequences as the offline
+optimum. If an offline plan is feasible then its arc width is less
+than half a step, so the proof above shows the first-residue policy
+attains its optimum. If the policy itself is feasible then it is
+already a witness for the offline bound. Consequently an irreversible
+encoder can maintain just the first representative and two running
+extrema per coordinate. Once its span exceeds $B$, it can prove that
+no permitted adjacent encoding of that prefix would meet the budget.
+Appending keys cannot restore feasibility for the same query scope
+and grid. It still cannot output a guaranteed low-precision cache
+for rejected inputs without access to a fallback. With separately
+declared sub-half-step coordinate budgets, this admission property
+applies simultaneously to the key-only $\ell_1$-query guarantee.
+
+The strict threshold is substantive. At budget half a step, a pair
+of opposite residues allows two choices of orientation. A later
+residue can make either original choice nonextendable, and its
+orientation cannot be known at the time of commitment. The offline
+feasibility decision itself can retain a small residue mask, but
+even a correct decision after seeing the last key cannot repair a
+wrong earlier orientation.
+
+\section{Hardware decision and scope}
+For immutable same-grid caches, the choice is now explicit. A two-pass
+phase mask can attain the optimum but needs a producer that supplies
+the mask in time, an extra read, or retention of the unrounded
+values. A first-residue policy is causal and pays a worst-case factor
+in the certified key error. An observer that measures the realized
+span after writing codes can prove a later budget, but a failed budget
+does not undo the committed encodings. Budget rejection needs a real
+fallback, source recovery or a different admission time.
+
+A separate offset per key block does not disappear in a softmax
+spanning several blocks. It changes their relative mass. A blockwise
+method must align residual spans globally, charge the correction of
+block logit offsets in the online softmax, or restrict visibility to
+one block. This distinguishes global cache decisions from local
+matrix tile correctness. The common-offset identity only removes the
+same perturbation on all keys visible to the query. Existing local
+P/V archives do not contain the Q/K phases needed to estimate
+how often the shared-grid and span hypotheses hold. The result is a
+testable contract and a known obstacle to one-pass compilation, not a
+measurement on those archives.
+
+\paragraph{A retained representation for deferring the cut.}
+For the declared regular $L=16$ domain, retain the lower FP8 code and
+the four-bit fractional position per key coordinate. An aggregate
+16-bit mask per coordinate supplies the optimal aperture, while the
+per-key phase chooses its lift at consumption. After choosing the cut,
+the body may be materialized once in FP8 and the phase storage released.
+If the cut or visible set can change, the per-key information remains
+needed for that interface. This is a 12-bit logical payload per
+coordinate during the preparation lifetime, versus 16 bits for raw
+BF16 and 8 bits for an immutable FP8 code, before alignment, masks
+and ports. Keeping BF16 or producing the mask earlier are strong
+alternatives.
+
+The aggregate phase mask alone cannot answer arbitrary future
+threshold queries on individual keys. With the lower codes fixed,
+two distinct phase sequences differ at a coordinate and can be
+distinguished by a threshold between those two fractions for that
+key. Thus a deterministic encoder with no other phase input must
+distinguish $L^n$ possibilities for $n$ independently variable key
+phases when it promises all these queries. This is a lower bound
+for the declared random-access threshold interface, including its
+fixed lower codes. It does not force that state size for a
+preannounced cut or a smaller family of future queries.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Why change the contract} (p.~\pageref{basis0}) and
+\emph{Sharp cost of committing the cache in order} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{sage} J. Zhang et al., SageAttention2, arXiv:2411.10958v6.
+Existing focused reading on Q/K smoothing and its numerical scope.
+\bibitem{bit} D. Du et al., BitDecoding-FP4, arXiv:2611.09825v1.
+Existing focused reading on key smoothing and block-level scale choices.
+\end{thebibliography}
+\end{document}

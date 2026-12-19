@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Causal error certificates for a recomputed RMS scale}
+\author{}
+\date{16 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+Let the reference receiver input be $x\in\mathbb{R}^n$
+and the approximation $y=x+e$. An unchanged residual
+input can be included in both $x$ and $y$. For $\epsilon>0$
+the receiver is
+\[
+  N(x)=\frac{x}{\sqrt{\lVert x\rVert^2/n+\epsilon}}.
+\]
+The approximate receiver recomputes its own denominator.
+Define $u=(x,\sqrt{n\epsilon})$ and $v=(x+e,\sqrt{n\epsilon})$.
+The visible output divided by $\sqrt n$ is the projection
+of $u/\lVert u\rVert$ or $v/\lVert v\rVert$ onto the first
+$n$ coordinates. Hence the distance between the unit
+vectors upper-bounds the RMS error after normalization.
+
+\begin{proposition}
+Let $0<\tau\le1$ and put $\alpha=\tau^2(1-\tau^2/4)$.
+Suppose $E\ge\lVert e\rVert^2$ and
+$R_0^2\le R^2=\lVert u\rVert^2$. If
+$E\le\alpha R_0^2$, then the RMS receiver error is at most
+$\tau$. If there is additionally a certified
+$0\le C_0\le\langle x,e\rangle$, the same result holds under
+\[
+ (1-\alpha)E\le\alpha(R_0^2+2C_0).
+\]
+\end{proposition}
+
+The first inequality places $v$ within a ball about $u$
+whose squared radius is at most $\alpha R^2$.
+The maximum angle occurs on the tangent ray; cosine is
+at least $\sqrt{1-\alpha}=1-\tau^2/2$.
+For the second inequality let $c=\langle x,e\rangle$ and
+$d^2=\lVert e\rVert^2$. The cosine is positive and the
+squared sine is
+\[
+ \sin^2\theta=
+ \frac{R^2d^2-c^2}{R^2(R^2+2c+d^2)}
+ \le \frac{d^2}{R^2+2c+d^2}.
+\]
+The second test bounds this last expression by $\alpha$.
+That test discards the helpful $c^2$ term. The reported
+experiment uses the union of the two conditions, since
+retaining neither extra cross information nor assuming its
+sign can be useful on some inputs.
+
+\paragraph{Streaming invariant.}\label{basis0}
+If distinct tiles contribute disjoint receiver coordinates,
+a partial execution can carry three additive quantities:
+a lower bound on reference energy, an upper bound on
+squared residual energy, and a lower bound on the inner
+product. Apply coordinate boxes to obtain the per-tile
+terms. For instance, the contribution to lower reference
+energy is the sum of squared distances of its intervals
+from zero. Include $n\epsilon$ from the beginning.
+For an unobserved, wide tile, all its error and cross
+contributions are zero and its reference energy contributes
+a valid zero lower bound. If a candidate prefix is accepted,
+a wide continuation keeps its squared error and cross bound
+and can only increase the reference-energy lower bound.
+This proof does not hold for accumulation into the same
+unnormalized coordinates, where unresolved cross terms
+change the energy. That topology needs its own contract.
+
+The timing guard can be attached without replacing this
+numerical argument. A timed wide suffix verifies that a
+paid observation can always be followed by a sufficiently
+fast legal execution under the declared service model.
+The two contracts meet at the per-tile decision but carry
+different state. Observation price and lookahead can be
+varied without changing the proof of the RMS tolerance.
+
+\paragraph{Additional reference information and irreversible choices.}\label{basis1}
+A greater certified reference-energy lower bound can only expand
+the numerically admissible actions at a fixed state. This is
+not an ordering of the closed-loop schedules produced by a
+greedy policy. An early choice changes the time reserve,
+source and vector occupancy, and the error credit available at
+the next boundary. A fixed wide fallback bounds both traces by
+the same initial deadline. It does not bound the new trace by
+the faster realized completion of another policy. The better
+information always allows an optimal policy to reproduce the
+less informed policy if both acquisition contracts are the same:
+ignore the information. Achieving that comparison online after
+physically committing to a different action may require a
+stronger continuation witness than the wide fallback.
+In the recorded GEMM example knowing the exact energy admits a
+more aggressive second tile, yielding a smaller second-tile
+time reserve. The third paid observation is then unavailable
+to the greedy controller and the total modeled time is larger.
+Compare a fixed initial deadline, a refreshed deadline reserve,
+and a policy that carries feasible timing and error targets
+together before interpreting the value of more information.
+
+\paragraph{Independent error test.}
+With $R^2=\lVert x\rVert^2+\eta$,
+$S^2=\lVert y\rVert^2+\eta$ and $\eta=n\epsilon$, the exact
+visible RMS error squared is
+\[
+ 2-\eta/R^2-\eta/S^2-
+  \frac{2\langle x,y\rangle}{\sqrt{R^2S^2}} .
+\]
+For rational lattice inputs and rational epsilon, comparison
+with $\tau^2$ uses one signed radical. After checking signs,
+squaring compares it exactly and avoids a floating-point
+cancellation near the boundary. This test independently
+verifies the observed receiver error. It does not bound
+error from the native finite-precision implementation
+of the normalization itself.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Streaming invariant} (p.~\pageref{basis0}) and
+\emph{Additional reference information and irreversible choices} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-streamed-rms-receiver/README.md}{2026-12-16 streamed rms receiver}.
+\end{itemize}
+
+\end{document}

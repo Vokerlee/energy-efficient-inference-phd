@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Signed partial observation at a normalized matrix-output join}
+\author{}
+\date{18 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Common projection and a nonlinear join}\label{basis0}
+For two adjacent matrix outputs let \(w_0,w_1\in\mathbb R^n\) be
+the wider results and \(l_0,l_1\) their narrow alternatives. Define
+\(N(x)=x/s(x)\), where \(s(x)=(\|x\|_2^2+n\varepsilon)^{1/2}\)
+and \(\varepsilon>0\). The diagnostic receiver is
+\(G(x_0,x_1)=N(x_1)-N(x_0)\). This is an RMS normalization up to a
+common factor \(\sqrt n\), which cancels in the relative error.
+Choose an orthogonal projection \(P\) that both branches use and
+set \(Q=I-P\). Using the same \(P\) in both branches lets the
+following split carry signed cancellation into the observed part. The
+calculation can use coordinate selection, which preserves the
+finite matrix accumulation independently on each selected output.
+A dense projection of the output is a different implementation and
+needs an allowance for accumulation and projection rounding.
+
+For each branch, suppose \(Pw_i,Pl_i\) are available. Supply lower
+and upper bounds on \(\|Qw_i\|_2^2,\|Ql_i\|_2^2\), and an upper
+bound \(b_i\) on \(\|Q(l_i-w_i)\|_2\). These give intervals for the
+norms \(s(w_i),s(l_i)\) and thus for the observed normalized vectors.
+In particular, form intervals for the \emph{signed} difference
+\[
+ P(G(l_0,l_1)-G(w_0,w_1))
+ =\frac{Pl_1}{s(l_1)}-\frac{Pl_0}{s(l_0)}
+  -\frac{Pw_1}{s(w_1)}+\frac{Pw_0}{s(w_0)}.
+\]
+Let \(U\) bound its norm above and \(L\) bound
+\(\|PG(w_0,w_1)\|_2\) below. Independent branch errors would lose
+cancellation even in this observed part.
+
+For a branch write \(w=w_i,l=l_i,b=b_i\). Let \(s_w^-,s_l^->0\)
+be lower norm bounds and \(h_w^+,h_l^+\) upper bounds on the hidden
+norms. One may take
+\[
+ g=\min\left\{
+   \sqrt{\|P(l-w)\|_2^2+b^2},
+   \ \max(s_w^+-s_l^-,s_l^+-s_w^-)
+ \right\}
+\]
+as an upper bound on the normalization scale difference.
+The first term follows by adjoining the same coordinate
+\(\sqrt{n\varepsilon}\) to each vector and applying the reverse
+triangle inequality. Write the hidden normalized difference either
+with \(Q(l-w)/s(l)\) as the difference term, or with
+\(Q(l-w)/s(w)\). This gives two complete bounds. Their minimum is
+\[
+ H_i=\min\left\{2,
+ \frac{b s_w^-+g h_w^+}{s_w^-s_l^-},
+ \frac{b s_l^-+g h_l^+}{s_w^-s_l^-}
+ \right\}.
+\]
+The two addends within a bound correspond to the same decomposition.
+Mixing the smaller denominator term from one with the smaller
+hidden norm from the other can understate the error.
+
+Orthogonality and the triangle inequality on the unobserved part
+give the admission test for tolerance \(\tau>0\)
+\[
+ L>0,\qquad
+ U^2+(H_0+H_1)^2\ \le\ \tau^2 L^2.
+\]
+The hidden branch differences can align adversarially within this
+test. When exact hidden energies are available as a retrospective
+control, a remaining gap can arise from this relaxed cross-branch
+geometry. When only scalar energy bounds from the operands exist,
+the normalization scales are uncertain as well.
+
+\section{Paid observations on a common wide prefix}
+Use the same finite BF16 prefix accumulators for both continuations.
+For either narrow lowering the decoded suffix \(q\) and its appropriate
+unquantized operand \(x\) live in the same contracted representation.
+If the fitted exact row map on the hidden outputs is \(M_Q\), an
+absolute row-sum bound \(\lambda\) on its Gram matrix \(M_Q M_Q^\top\)
+gives
+\[
+ a\ge\sqrt{\lambda}\|q\|_2+\rho_l,\qquad
+ b\ge\sqrt{\lambda}\|x-q\|_2+\rho_w+\rho_l.
+\]
+Here \(\rho_w,\rho_l\) enclose the finite suffix fragment rounding on
+the hidden channels. Use the algebraic equivalence of exact direct and
+Winograd maps before enclosing their distinct rounding steps. If \(p\)
+is the common prefix, the hidden low norm lies between
+\((\|Qp\|_2-a)_+\) and \(\|Qp\|_2+a\), and the corresponding wide
+bounds replace \(a\) by \(a+b\). No re-use of a narrow output is
+assumed for unobserved lanes. Nonetheless obtaining the norm messages
+costs reductions and movement.
+
+The implementation under study obtains both partial results on a
+separate dot engine. For \(r\) selected channels, two branches, three
+streams per branch, and \(m\) active scalar lanes per stream, it performs
+\(12rm\) product terms for wide and narrow together. The original wide
+tail takes \(6nm\) dense product slots. Thus the independent shadow
+reaches the wide-tail product count already at \(r=n/2\), before
+accounting for the later narrow tail. A mixed pack that reuses the
+selected columns rather than repeating them would change the issue
+schedule and needs a separate analysis. In the attached model four
+FP32 values per channel add \(16r\) bytes under a batched interface.
+The shadow service prices the actual staggered arrivals of wide
+operands and narrow code packets. The unpriced costs are tail
+rounding control, norm reduction, coefficient fetch, partial
+retention and the admission calculation. The results thus describe
+a favorable service setting, which is sufficient to detect a missed
+deadline under that setting.
+
+\section{Exact risk range from per-branch Gram data}\label{basis1}
+The preceding enclosure can be compared with the best possible
+conclusion from the per-branch Gram data in a relaxation. On the
+hidden subspace, fix
+\(v_i=QN(w_i)\) and \(e_i=Q(N(l_i)-N(w_i))\) through the
+two-by-two Gram matrix \(G_i=[v_i\ e_i]^\top[v_i\ e_i]\).
+These Gram matrices are determined by the two hidden energies,
+hidden distance and full normalization denominator of each branch.
+They determine the individual branch geometry and leave the
+relative orientation of the two branches free.
+The admissible actual outputs of a fixed convolution form a
+subset of this relaxation.
+
+Consider the signed margin
+\[
+ F=k^2\|G(l_0,l_1)-G(w_0,w_1)\|_2^2-\|G(w_0,w_1)\|_2^2
+\]
+for relative tolerance \(1/k\). With all visible contributions and
+the four hidden vector lengths fixed, collect the constant terms in
+\(F_0\). Write \(A_i=[v_i\ e_i]\) and
+\(D=\operatorname{diag}(1,-k^2)\).
+The only unknown term in \(F\) is
+\(2\operatorname{tr}(A_0^\top R A_1D)\) over an orthogonal relative
+orientation \(R\) on the hidden subspace. Every placement with the
+specified two-by-two Gram matrix is an orthogonal image of any one
+such placement. The extrema are
+\[
+ F_{\min,\max}=F_0\mp 2\|A_1 D A_0^\top\|_*.
+\]
+To see attainability, take a singular-value decomposition of
+\(A_1 D A_0^\top\); the alignment of the two singular frames
+maximizes its inner product with an orthogonal matrix. Negating
+that matrix attains the other extreme. Since the operator has rank
+at most two,
+\[
+ \|A_1 D A_0^\top\|_*^2
+ =\operatorname{tr}(D G_0 D G_1)
+  +2|\det D|\sqrt{\det G_0\det G_1}.
+\]
+Indeed, squaring the sum of singular values gives the Frobenius
+norm squared and twice the product of the two singular values.
+Their product is the absolute area factor of the two column pairs
+and of \(D\). The determinant term vanishes in rank zero or one.
+The extrema suffice to certify the sign of the margin, with a
+separate check for nonzero reference. A simple reflect-the-hidden
+branch construction gives explicit pairs of abstract outputs with
+the same observations. It preserves the pre-normalized within-branch
+Gram as well. A flip in the margin sign gives a counterexample to
+identification from these summaries alone in the relaxation. It
+does not imply a source-level pair exists for the trained weights.
+
+The mechanism extends to several normalized branches joined linearly:
+use the same projection in all branches, keep signed contributions on
+its range, and bound the joint hidden contribution before squaring.
+A vector nonlinearity that couples channels differently needs its
+own relationship between observed and hidden parts. A contrast after
+two RMS normalizations is the concrete check in this note.
+
+\section{A boundary for generalizing Gram summaries}
+Write the matrix \(X\) with one column for each vector available to
+a vector operator. Suppose \(f(RX)=Rf(X)\) for every orthogonal
+change \(R\) of channel basis. Then the output has the form
+\[
+ f(X)=X a(X^\top X).
+\]
+Every reflection that fixes the column span of \(X\) fixes \(f(X)\),
+so the output belongs to that span. Any two matrices with the same
+Gram matrix are related by an orthogonal change of basis, obtained by
+extending the span isometry to the whole space. The minimum-norm
+coefficient vector \(X^\dagger f(X)\) is identical for both, since
+orthogonal changes of basis preserve the least-squares problem.
+This proves the representation including rank-deficient \(X\).
+In particular any squared norm of an equivariant result is a
+function of the Gram matrix at the declared boundary. It can still
+depend on cross terms between branches, as the example above shows.
+
+The same argument allows fixed anchor vectors if the allowed
+rotations fix the anchor columns. For example channel centering can
+include the all-ones vector as an anchor. If a fixed family of
+orthogonal channel blocks is preserved but each can rotate
+independently, apply the reflection and isometry separately in each
+block. The sum of observations across the blocks can omit needed
+information. A diagonal channel scale restricts rotations to its
+equal-scale eigenspaces. Conversely, an elementwise product of two
+vectors is not equivariant under unrestricted rotations. Even its
+norm is not determined by the two-vector Gram: \(x=y=(1,0)\) and
+\(x'=y'=(1,1)/\sqrt2\) have identical Gram matrices, but
+\(\|x\odot y\|_2=1\) and \(\|x'\odot y'\|_2=1/\sqrt2\).
+This provides a testable distinction for matrix-to-vector graph cuts.
+A basis-dependent gate can need matched channel observations where
+a normalized linear join can be described by a few joint contractions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Common projection and a nonlinear join} (p.~\pageref{basis0}) and
+\emph{Exact risk range from per-branch Gram data} (p.~\pageref{basis1}).
+
+\end{document}

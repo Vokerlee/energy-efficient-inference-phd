@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Fitting packet gains and certifying a normalized output ray}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{A correction which keeps the activation codes}\label{basis0}
+Let \(x_g\) be the original activation terms in packet \(g\) and
+\(q_g\) the terms decoded by its current codebook and scale.
+For a fixed matrix \(W=[W_1\ \cdots\ W_G]\) and bias \(b\),
+the large-precision and native preactivations in the linear
+model are \(Wx+b\) and \(Wq+b\). Choose a positive gain
+\(\alpha_g\) from a finite hardware-supported set containing one.
+Changing only the packet's dequantization scale to
+\(\alpha_g\) times its old value gives
+\[
+ y=\sum_g \alpha_g W_g q_g+b.
+\]
+The inner products \(W_gq_g\) do not need to be recomputed.
+This statement assumes a linear dequantization boundary for each
+packet's independently accumulated result. A reduction that merges
+all packets at a common integer scale before applying an output
+scale may require different arithmetic or an earlier boundary.
+Internal fixed-point and floating-point rounding must be separately
+bounded if the guarantee is applied to an actual accelerator.
+
+The minimum source error for each packet is found by minimizing
+\(\|x_g-\alpha_g q_g\|^2\), which is quadratic in the gain.
+Before restricting to the finite positive menu, the minimum is
+at \(\alpha_g=x_g^\top q_g/\|q_g\|^2\) if \(q_g\ne0\).
+In a uniform dyadic menu it suffices to check adjacent grid values
+and apply the grid limits. Only two sums per packet affect the
+gain comparison. If \(q_g=0\) the choice leaves the packet unchanged.
+One is always permitted, so the chosen source error cannot increase.
+The same is true of its upper estimate
+\(\lambda\sum_g\|x_g-\alpha_gq_g\|^2\) for the output squared
+error, where a prepared constant \(\lambda\ge\|W\|_2^2\) is
+independent of the current data.
+
+An improvement in this envelope does not imply true output
+improvement. For example, take \(x=(1,1,1)\), \(q=(1,0,1/2)\),
+packets \(\{1,2\}\) and \(\{3\}\), and
+\(Wv=(v_1+v_2,v_3)\). The original output \((1,1/2)\) shares
+the reference direction \((2,1)\). A strictly higher gain on
+the last term improves the input fit but changes the output
+direction. Conversely, if only the reference length changes
+and RMSNorm uses negligible regularization, a nonzero error
+before normalization can be harmless after it.
+
+\section{A receiver certificate without an extra matrix product}\label{basis1}
+Use \(z=\operatorname{concat}_g\alpha_g q_g\),
+\(u=Wx+b\), \(y=Wz+b\), and \(s=\sqrt{n\varepsilon}\)
+for \(n\) channels and positive RMSNorm parameter \(\varepsilon\).
+Append the common coordinate \(s\) to \(u\) and \(y\).
+The normalized, augmented direction of \(u\) is unchanged
+when the entire augmented vector is multiplied by \(\beta>0\).
+In contrast to packet gains, \(\beta\) is used only in the proof.
+The spatial residual satisfies
+\[
+ \|\beta u-y\|\le
+ R_{\rm sp}(\beta)=
+ \sqrt{\lambda}\|\beta x-z\|+|\beta-1|\,\|b\|.
+\]
+The augmented residual radius \(R\) satisfies
+\(R^2=R_{\rm sp}^2+(\beta-1)^2s^2\).
+Thus the reference direction belongs to the angular cone subtended
+by the ball of radius \(R\) about \((y,s)\), for every
+admissible \(\beta\). If \(t=R^2/(\|y\|^2+s^2)<1\), the
+maximum squared unit chord is \(2t/(1+\sqrt{1-t})\).
+Dropping the augmented coordinate can only reduce the
+distance. The lower bound
+\(L=(\|y\|-R_{\rm sp})_+/\beta\) on the reference norm
+gives a reference RMSNorm energy floor \(L^2/(L^2/n+\varepsilon)\).
+With positive floor, divide \(n\) times the unit chord bound by
+this energy to bound the relative squared output discrepancy.
+
+For zero bias, minimizing the augmented residual radius gives
+\[
+ \beta=1-\frac{\lambda\langle x-z,x\rangle}
+                        {\lambda\|x\|^2+s^2},
+\]
+when that value is positive and in the supported range. The
+same rule with \(\lambda\) replaced by \(2\lambda\) and
+\(s^2\) by \(s^2+2\|b\|^2\) minimizes a valid quadratic
+upper radius for nonzero bias. An implementation can choose the
+better of \(\beta=1\) and the analytic candidate. A smaller
+augmented radius alone need not improve the final relative
+bound because the reference energy floor changes with \(\beta\).
+This observer uses source residual moments, a static norm
+bound and the native output norm. No reference output or error
+energy is needed for the computed certificate. The output norm
+is available after the existing matrix work. It could gate
+a downstream format or an exact fallback, but cannot select
+that past matrix issue without a separate earlier observation.
+
+\section{A lower bound for all gain choices with those codes}
+Fix \(x,W,b\) and the packet codes \(q_g\). The achievable
+preactivations under arbitrary packet gains are contained in
+\[
+ S=\operatorname{span}\{b,W_1q_1,\ldots,W_Gq_G\}.
+\]
+The normalized candidates remain in \(S\) because unweighted
+RMSNorm multiplies by a scalar. Writing \(p=N(u)\) for the
+normalized reference, every gain choice therefore has squared
+relative error at least
+\[
+ \frac{\|(I-P_S)p\|^2}{\|p\|^2}
+\]
+when \(\|p\|>0\). This lower bound allows arbitrary signed gains
+and relaxation of the fixed bias coefficient. In fact it is the
+exact optimum over all native preactivations in \(S\) when the
+regularizer is positive. RMSNorm maps \(S\) onto the open ball
+of radius \(\sqrt n\) in \(S\), and \(P_Sp\) lies in that ball.
+With zero regularizer and nonzero reference the achievable
+normalized values have one fixed radius. If \(S\ne\{0\}\), the
+corresponding relaxed squared relative optimum is
+\(2(1-\|P_Sp\|/\|p\|)\). The orthogonal-distance rule remains a
+valid lower bound in either case. Enlarging the gain range
+cannot remove the missing-component error. Changing codes or
+adding new independent partial-result directions can enlarge
+the attainable span, at a separate matrix and memory cost.
+
+The numerical audit obtains this floor from the captured
+reference and independently evaluated packet products. It
+tests expressiveness of a correction family rather than giving
+an inexpensive runtime rejection rule. An observer which already
+has a certified component of the reference orthogonal to \(S\)
+could reuse that component for runtime rejection.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A correction which keeps the activation codes} (p.~\pageref{basis0}) and
+\emph{A receiver certificate without an extra matrix product} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ray-aligned-source/README.md}{2026-12-18 ray aligned source}.
+\end{itemize}
+
+\end{document}

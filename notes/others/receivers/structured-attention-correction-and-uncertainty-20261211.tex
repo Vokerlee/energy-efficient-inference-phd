@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newtheorem{proposition}{Proposition}
+\title{Structured attention corrections: known transport and uncertainty limits}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} analytical-derived examples and elementary robust
+correction arguments; no implementation, numerical audit, model result,
+hardware benefit. Sparse finite attention-response
+transport, including precision repair, is explicit prior
+\cite{huang2026finiteattention}. Covariance-based diagonal correction also
+appears in token-merging HAC \cite{ichikawa2026hac}. The formulas below are
+not claimed as a new attention algorithm or a selected PhD contribution.
+
+\section{Declared reference and known sparse transport}\label{basis0}
+Fix one deterministic attention row with a nonempty finite attended set
+$\{1,\ldots,T\}$, real finite scores $s_j$, fixed value vectors
+$v_j\in\R^d$, probabilities $p_j=e^{s_j}/\sum_k e^{s_k}$, and readout
+$y_0=\sum_j p_jv_j$. There is no dropout or changing mask. Choose an
+unmasked index $j_*$ and change ONLY its score by a finite real $\delta$.
+Write $p=p_{j_*}$ and $u=v_{j_*}-y_0$. Direct normalization gives
+\begin{equation}
+ y(\delta)=y_0+\alpha_p(\delta)u,\qquad
+ \alpha_p(\delta)=\frac{p(e^\delta-1)}{1+p(e^\delta-1)}.
+ \label{eq:update}
+\end{equation}
+Indeed the denominator changes by the factor $1+p(e^\delta-1)>0$,
+and the numerator changes by $p(e^\delta-1)v_{j_*}$ in the same units.
+This is the single-score, fixed-value specialization of the established
+sparse-response identity, not a new formula \cite{huang2026finiteattention}.
+For $0<p<1$,
+\begin{equation}
+ \alpha_p'(\delta)=\frac{pe^\delta}{[1+p(e^\delta-1)]^2}>0,
+ \qquad \alpha_p(0)=0.
+\end{equation}
+At $p=1$, $u=0$ and the readout is unchanged. Masked $p=0$ entries
+stay excluded; a finite score edit does not remove a hard mask.
+
+If the exact shift is known, \eqref{eq:update} needs one scalar nonlinear
+update and a length-$d$ vector update rather than another dense score/value
+product. It still needs $p,y_0,v_{j_*}$ and their actual finite semantics.
+Online normalization state is established \cite{milakov2018onlinesoftmax};
+state availability, not its invention, is the implementation question.
+Near concentration or extreme shifts the displayed subtraction/division can
+be unstable; complement-mass and log-space formulations are already discussed
+in the finite-response prior. Real-algebra equivalence is not bitwise equality.
+
+\section{An uncertain single shift gives a conditional safety statement}
+Suppose the TRUE reference readout is exactly $y(\delta_*)$ with unchanged
+values and all other scores, and a sound observation supplies
+$\delta_*\in[\delta_-,\delta_+]$. Let
+$\delta_c=\min\{\delta_+,\max\{\delta_-,0\}\}$.
+Monotonicity puts $\alpha_p(\delta_c)$ between $0$ and
+$\alpha_p(\delta_*)$, so
+\begin{equation}
+ \|y(\delta_c)-y(\delta_*)\|_2
+ \leq \|y_0-y(\delta_*)\|_2.
+ \label{eq:safesingle}
+\end{equation}
+Both errors are scalar multiples of the SAME vector $u$. Consequently
+the inequality also holds after any fixed linear map $A$, using $Au$,
+and after adding the same residual vector. This is a one-dimensional
+projection argument. It does not cover an arbitrary nonlinear suffix.
+
+This premise does NOT follow from an expected diagonal score bias.
+Quantizing Q/K inputs generally changes off-diagonal scores as well,
+and quantizing a shared QKV source can change the values. Q/K normalization
+invalidates the simple affine covariance calculation. A diagonal bias estimate
+alone supplies neither the realized interval nor a bound for omitted errors.
+
+\section{Robust extension and an actual-output admission test}\label{basis1}
+More generally suppose an attainable certificate encloses the reference as
+\begin{equation}
+ y_* = y_0+\theta u+r,\qquad
+ \theta\in[\ell,h],\qquad \|r\|_2\leq R.
+ \label{eq:tube}
+\end{equation}
+The vector $r$ includes every unmodeled score/value effect and reference or
+device-arithmetic discrepancy. Its radius $R\geq0$ must be established,
+not inferred from a mean shift. For $D=\|u\|_2>0$, set
+\begin{equation}
+ a=\operatorname{proj}_{[\ell-R/D,\ h+R/D]}(0),\qquad y_c=y_0+au.
+\end{equation}
+If $a>0$, then $a=\ell-R/D$ and expansion gives
+\begin{align}
+ \|y_c-y_*\|_2^2-\|y_0-y_*\|_2^2
+ &=a^2D^2-2a\theta D^2-2a\langle u,r\rangle\\
+ &\leq a^2D^2-2a\ell D^2+2aDR=-a^2D^2.
+\end{align}
+For $a<0$, use $h$ and the same Cauchy--Schwarz bound; $a=0$ is unchanged.
+At $D=0$, this direction cannot correct anything. If the enlarged interval
+contains zero, the corrector abstains. This is elementary robust directional
+shrinkage, not an asserted new theorem.
+
+Finite vector evaluation need not return exactly $y_0+au$. For an actual
+finite baseline $b_0$ and stored direction $u_0$, first establish the NEW
+enclosure $y_*=b_0+\theta u_0+r$ with $\theta\in[\ell,h]$ and
+$\|r\|_2\leq R$. Its radius must cover the difference from the ideal
+$y_0,u$; identifying the finite and ideal baselines without a proof is invalid.
+If the proposed finite output is $\widehat y_c$, let
+$d_c=\widehat y_c-b_0$, $m=\langle d_c,u_0\rangle$, and $n=\|d_c\|_2$.
+A sufficient test is
+\begin{equation}
+ n^2\leq2\{\min(\ell m,hm)-Rn\}.
+ \label{eq:finitegate}
+\end{equation}
+Indeed the right side is a lower bound on $2\langle d_c,y_*-b_0\rangle$.
+The usual squared-distance identity proves nonincrease if the test passes.
+One must compute enclosing intervals for these dot products, differences
+and norms, compare an upper left side to a lower right side, and include
+all uncertainty in $u_0,\ell,h,R$. Uncertified FP32 evaluation is not a proof.
+If the test fails, retain $b_0$. Candidate evaluation and certification
+still cost vector work, state and buffering; this does not add a dense GEMM.
+
+For an output projection $A$ in the tube case, the same statement needs
+direction $Au$ and remainder radius at least $\|A\|_2R$, or a tighter
+sound bound. Computing $Au$ may itself be expensive. Unlike
+\eqref{eq:safesingle}, unprojected tube safety does not imply projected safety.
+
+\section{Exact mean score correction can worsen readout MSE}
+Consider two scores with second score zero, values $(1,0)$ and true first
+score zero. The true scalar readout is $1/2$. Suppose the approximate first
+score error $\varepsilon$ has the constructed two-outcome law
+\begin{equation}
+ \varepsilon=4\log3\text{ with probability }2/5,\qquad
+ \varepsilon=-\log3\text{ with probability }3/5.
+\end{equation}
+Then $b=\mathbb E\varepsilon=\log3$. Subtracting the EXACT mean reduces
+score MSE from $7(\log3)^2$ to $6(\log3)^2$. However the uncorrected readout
+is $81/82$ or $1/4$, while the corrected one is $27/28$ or $1/10$.
+Their readout MSEs relative to $1/2$ are exactly
+\begin{align}
+ M_0&=\tfrac25(20/41)^2+\tfrac35(1/4)^2
+       =\frac{17843}{134480}\in(13/100,14/100),\\
+ M_c&=\tfrac25(13/28)^2+\tfrac35(2/5)^2
+       =\frac{8929}{49000}\in(18/100,19/100).
+\end{align}
+Thus $M_c>M_0$ despite lower score MSE. The intervals follow by integer
+cross multiplication; no numerical experiment was executed. This is a
+constructed ideal logit-noise law, NOT an identified quantizer law, model
+frequency or hardware error distribution. It refutes an unrestricted
+nonlinear implication, not a particular trained-model method.
+
+\section{Composition and placement controls}
+Two separately safe head corrections need not stay safe after a mixing map:
+take true head outputs $(1,1)$, baseline $(0,0)$, corrected $(1,0)$, and
+the output map $A=(1,-1)$. Each head error does not increase, but the
+projected error changes from zero to one. Joint errors and cancellation
+must be retained. No full-network dominance follows from headwise tests.
+
+For a diagonal score edit known BEFORE the ordinary softmax scan, the strong
+baseline is to add it in the existing fused score/softmax path. This avoids
+a separate output-vector correction and may be cheaper. Current-source
+quantization variance is ordinarily available before the attention stage;
+its availability does not justify postponing the edit. Late transport is
+useful as a reusable audit or only if correction readiness, backend limits
+or repeated counterfactual evaluation provide a measured reason.
+
+No numerical/build/rendering job is allowed while the unchanged host-space
+guard fails. Future tests must compare direct corrected softmax, sparse
+transport, unchanged output, mean-bias correction and oracle actual shifts,
+including other-score/value noise, concentration, masks, finite arithmetic
+and multihead cancellation. Adding source models is not the next step.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared reference and known sparse transport} (p.~\pageref{basis0}) and
+\emph{Robust extension and an actual-output admission test} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{huang2026finiteattention} J. Huang, M. Chlon, G. Gutin, L. Chlon.
+Exact Finite Attention Responses From RoPE Derivatives.
+arXiv:2609.14127v1, 2026. Sections 2.2--3.2 and Appendix D.1--D.3, D.6.
+\url{https://arxiv.org/html/2609.14127v1}.
+\bibitem{ichikawa2026hac} Y. Ichikawa, M. Motomura, T. V. Chu, D. Fujiki.
+Efficient Vision Transformers via Token Merging with Head-Wise Attention
+Correction. WACV, pp. 3908--3917, 2026. Sections 3--4 and supplement A,C.2,D.2.
+\url{https://openaccess.thecvf.com/content/WACV2026/papers/Ichikawa_Efficient_Vision_Transformers_via_Token_Merging_with_Head-wise_Attention_Correction_WACV_2026_paper.pdf}.
+\bibitem{milakov2018onlinesoftmax} M. Milakov, N. Gimelshein.
+Online normalizer calculation for softmax. arXiv:1805.02867v2, 2018.
+Sections 2--4. \url{https://arxiv.org/pdf/1805.02867v2}.
+\end{thebibliography}
+\end{document}

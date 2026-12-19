@@ -36,6 +36,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | [Precision and numerical feasibility](others/precision/README.md) | When does one numerical choice dominate another? | 29 |
 | [Scheduling and service](others/scheduling/README.md) | When does a feasible operation fit the schedule? | 17 |
 | [Retention and capacity](others/retention/README.md) | What occupies the storage while a decision is pending? | 31 |
+| [Attention, normalization and nonlinear operations](others/receivers/README.md) | Which features of the downstream operation determine a safe error bound? | 23 |
 
 ### Earlier notes and methodology
 

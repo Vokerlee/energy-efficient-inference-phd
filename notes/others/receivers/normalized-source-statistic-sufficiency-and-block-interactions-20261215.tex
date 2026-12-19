@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Statistic sufficiency and block interactions on a native normalized source family}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the exact question}
+Run49614687791 verifies two members of a declared normalized-producer family.
+It does NOT verify the general classification or variance formula below.
+Those are analytical consequences of standard quadratic algebra. Weak-sum
+linearization~\cite{hu} and fixed-weight Boolean function spaces~\cite{filmus}
+are established apparatus. This is a scoped connection to the finite native
+producer, not a new general theory, neural admission result or hardware gain.
+No numerical block decomposition has been evaluated on the saved matrix.
+
+\section{Producer, observations and quality target}\label{basis0}
+Let $n\geq4$ be even, $2n\leq256$, $K=2n$, and $\delta=2^{-7}$.
+Let $\mathbf1\in\mathbb R^n$ be the all-one vector and set
+\[
+ \mathcal B_n=\{u\in\{-1,1\}^n:\mathbf1^Tu=0\},\qquad
+ b=(\mathbf1,-\mathbf1),\quad r=(u,v),\quad x=b-\delta r,
+ \quad (u,v)\in\mathcal B_n\times\mathcal B_n.
+\]
+The reference producer computes LayerNorm in the explicitly declared binary32
+nearest-even model: mean; centered squares/variance by division by logicalK;
+stabilizer $2^{-16}$; correctly rounded square root; division; unit gain,
+zero bias; and a nearest-even BF16 store. The companion native-producer note~\cite{producer}
+proves that this store returns $x$: exact sums give mean0andvariance
+$1+2^{-14}$, and the normalization change is smaller than the BF16 cell margin.
+This is not every library kernel or a trained layer's upstream trajectory.
+
+Current-range E4M3FN with scale $2^{-8}$ then yields $q=b$ and residual
+$e=q-x=\delta r$. Across this family the ordered candidate codes, source
+histogram/range/energy, scalar producer moments, residual squares and residual
+sum within each half are fixed. Prefix traces and arbitrary ordered-source
+observations are NOT asserted equal.
+
+Fix a decoded-real receiver $W\in\mathbb R^{N\times2n}$, $N\geq1$, and write
+its symmetric Gram matrix in blocks
+\[
+ G=W^TW=\begin{pmatrix}A&B\\B^T&D\end{pmatrix},\qquad
+ A,D\in\mathbb R^{n\times n},\quad B\in\mathbb R^{n\times n}.
+\]
+The receiving SSE is
+\[
+ Q(u,v)=\delta^2\{u^TAu+v^TDv+2u^TBv\}.
+\]
+An observer restricted to the listed fixed observations cannot distinguish
+members of the family. It can recover exact $Q$ for all members exactly when
+$Q$ is constant. Equivalently, it can reproduce all absolute-budget decisions
+for every externally supplied budget exactly when $Q$ is constant. At a single
+fixed budget, a varying $Q$ can still give the same decision everywhere.
+A conservative no-query fallback remains possible under another contract.
+
+\section{A canonical remainder for each within-group block}
+For any symmetric $M\in\mathbb R^{n\times n}$ define
+\[
+ s_i(M)=\sum_{j\ne i}M_{ij},\quad T(M)=\sum_{i<j}M_{ij},\quad
+ a_i(M)=\frac{s_i(M)-T(M)/(n-1)}{n-2}.
+\]
+Set $R(M)_{ii}=0$ and
+$R(M)_{ij}=M_{ij}-a_i(M)-a_j(M)$ for $i\ne j$.
+Then $R(M)\mathbf1=0$. Define
+$c(M)=\operatorname{tr}M-2T(M)/(n-1)$. For every $u\in\mathcal B_n$,
+\[
+ u^TMu=c(M)+u^TR(M)u.
+\]
+Diagonal squares are constant, and additive off-diagonal terms reduce to
+$-2\sum_i a_i(M)$. The earlier balanced-sign note gives an elementary
+four-coordinate swap proof~\cite{balanced} that this quadratic is constant on $\mathcal B_n$
+exactly when $R(M)=0$. This specialization belongs to existing weak-sum
+and slice algebra, not an original rounding theorem.
+
+Let $P=I-\mathbf1\mathbf1^T/n$ and $C=PBP$, where $I$ is the $n$-dimensional
+identity. Since both signs sum to zero, $u^TBv=u^TCv$. Consequently
+\[
+ Q(u,v)=\delta^2\{c(A)+c(D)+u^TR(A)u+v^TR(D)v+2u^TCv\}.
+\]
+
+\begin{proposition}[analytical sufficiency classification]
+The listed observations determine $Q$ on this entire family if and only if
+\[
+ R(A)=0,\qquad R(D)=0,\qquad PBP=0.
+\]
+Equivalently, both within-group off-diagonal blocks are additive weak sums,
+and the cross block is a sum of a row term and a column term:
+$B=\alpha\mathbf1^T+\mathbf1\beta^T$ for some
+$\alpha,\beta\in\mathbb R^n$.
+\end{proposition}
+\begin{proof}
+Sufficiency follows by substitution. For necessity, assume $Q$ constant.
+Compare $(u,v)$ and $(-u,v)$, both legal sources. Their difference is
+$4\delta^2u^TBv$, so this vanishes for all balanced signs.
+Balanced sign vectors span $\mathbf1^\perp$: swapping one positive and one
+negative entry gives coordinate differences. Thus $PBP=0$. The remaining
+sum of two independently variable within-group quadratics is constant, so
+each is constant and $R(A)=R(D)=0$ by the scalar-block criterion.
+Finally $PBP=0$ implies
+$B=(I-P)B+PB(I-P)$, a row-plus-column form. The reverse implication is
+immediate. No assumption of positive definiteness is needed for this algebra.
+\end{proof}
+
+The theorem characterizes a specific finite input/encoder/producer contract,
+not every normalized network. Failure predicts some distinct-loss pair in
+this family, not its frequency or a cheap method to find it online. The two
+observed unequal losses imply failure of at least one of these conditions;
+they do not identify which block is responsible.
+
+\section{A comparison-population dispersion identity}\label{basis1}
+For this section ONLY, let $u,v$ be independent, uniform on $\mathcal B_n$.
+This is a declared comparison law, NOT a neural residual distribution.
+For $R=R(M)$ the previous single-group calculation~\cite{balanced} gives
+\[
+ \mathbb E[u^TRu]=0,\qquad
+ \operatorname{Var}(u^TRu)=
+ h_n\|R\|_F^2,\qquad h_n=\frac{2n(n-2)}{(n-1)(n-3)}.
+\]
+Also $\mathbb E[uu^T]=nP/(n-1)$. Independence and zero means make the
+within-group and cross-group terms uncorrelated: conditioning on the other
+group removes each mixed cross term. Therefore
+\[
+ \mathbb E[Q]=\delta^2\{c(A)+c(D)\},
+\]
+\[
+ \boxed{\operatorname{Var}(Q)=\delta^4\left[
+ h_n\bigl(\|R(A)\|_F^2+\|R(D)\|_F^2\bigr)
+ +4\left(\frac n{n-1}\right)^2\|PBP\|_F^2\right].}
+\]
+For the cross term use
+$\mathbb E[(u^TCv)^2]=\operatorname{tr}(C\mathbb E[vv^T]C^T
+\mathbb E[uu^T])=(n/(n-1))^2\|C\|_F^2$.
+No numerical mean, variance, block norm or rank of the saved receiver has
+been computed here. The formula neither certifies every input nor supplies
+a task-quality probability bound without the declared law.
+
+\section{Research implication and cost limits}
+Ambient matrix rank/condition number does not by itself describe the missing
+information on this finite support. Both within-group and cross-group
+remainders matter. Conversely known producer moments do not erase those
+remainders. The classification gives a precise sufficient-statistic test
+and explains why another norm-only normalization argument cannot resolve
+the measured contrast.
+
+Computing the dense Gram costs preparation and storage; dynamic weights may
+not amortize it. An exact constant-class certificate would remove runtime
+order queries, but the measured receiver is outside that class. Approximate
+remainders, low-rank/sketch observers and positivity bounds are established
+controls, not automatically a new method. A useful next algorithm must
+generate a materially cheaper valid observation or a justified relaxed
+quality contract, with native arithmetic and complete acquisition priced.
+Theoretical classification alone is not the dissertation's target apparatus.
+No new numerical protocol, bank, spectrum or model sweep follows from this
+AFTER-RUN piece. The wider A/B/C/D programme is preserved.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Producer, observations and quality target} (p.~\pageref{basis0}) and
+\emph{A comparison-population dispersion identity} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-normalized-fp8.md}{2026-12-15 normalized fp8} (run 49614687791).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{producer} Companion analytical note,15December2026.
+Native normalized producers can retain hidden quantization-error directions.
+Sibling source: \texttt{normalized-native-producers-and-hidden-error-directions-20261215.tex}.
+Selected finite instances were separately checked by run49614687791;
+the general argument remains analytical.
+\bibitem{balanced} Companion analytical note,15December2026.
+Producer domains, equivalent receivers and the relevant part of finite
+quantization sensitivity. Sibling source:
+\texttt{affine-domain-extensions-and-in-domain-quantization-20261215.tex}.
+Single-group decomposition, swap criterion and variance argument; unexecuted.
+\bibitem{hu} H. Hu,R. Sotirov. The linearization problem of a binary
+quadratic problem and its applications. Annals of Operations Research307,
+229--249,2021. Existing focused Sections3--5 review.
+\url{https://arxiv.org/html/1802.02426v3}.
+\bibitem{filmus} Y. Filmus. An orthogonal basis for functions over a slice
+of the Boolean hypercube. Electronic Journal of Combinatorics23(1),P1.23,
+2016. Existing focused Definition2.1/Lemma2.1statement/Theorem4.1review.
+\url{https://arxiv.org/html/1406.0142v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[margin=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\title{Proof directions and partial observability at a normalized matrix receiver}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{Positive scale as a proof variable}\label{basis0}
+Let $a$ be a useful wide prefix and let $W$ be the unfinished
+matrix contraction. Let $x$ and $e=q-x$ be its raw source and
+quantization residual. The augmented output vectors are
+\[
+ R=(a+Wx,\sqrt\varepsilon),\qquad
+ Q=(a+W(x+e),\sqrt\varepsilon).
+\]
+The output normalization projects $R/\|R\|$ and $Q/\|Q\|$ onto
+the visible coordinates, with the layer's usual common scalar
+normalization. A positive proof scale $\gamma$ can multiply the
+entire augmented $Q$ without changing its normalized direction.
+No division or rescaling of the deployed candidate is required.
+
+For integer $d>1$, put $\kappa=4d^4/(4d^2-1)$. The condition
+\[
+ F_\gamma=\kappa\|\gamma Q-R\|^2-\|R\|^2\le0
+\]
+guarantees a visible normalized error at most $1/d$. If the
+angle is acute, minimizing $F_\gamma$ over positive $\gamma$
+gives $\gamma_*=\langle R,Q\rangle/\|Q\|^2$. The minimum residual
+norm is $\|R\|^2(1-\cos^2\theta)$. Consequently the existence of
+a positive, unrestricted proof scale is equivalent to the
+$1/d$ augmented unit-chord test. This equivalence is for the
+augmented comparison. Projection onto the visible outputs can
+reduce the error. A scale chosen after learning the exact two
+outputs is an oracle for evaluation, not an available observer.
+
+\section{A quantifier gap for a common proof scale}
+Write $b=(\|R\|^2,\|Q\|^2,\langle R,Q\rangle)$ for the output Gram
+triple of one feasible completion. The unknown-completion set
+of such triples is $\mathcal B$. For a compact positive scale
+interval $\Gamma$ and compact $\mathcal B$, a certificate using
+one shared proof scale has optimum
+\[
+ \min_{\gamma\in\Gamma}\max_{b\in\mathcal B}F_\gamma(b)
+ =\max_{b\in\operatorname{conv}\mathcal B}
+            \min_{\gamma\in\Gamma}F_\gamma(b).
+\]
+An elementary proof uses that $F_\gamma$ is a convex quadratic
+in $\gamma$ and affine in $b$. At an interior minimizing scale of
+the upper envelope, the slopes of the active quadratics straddle
+zero. A convex combination of at most two active triples gives a
+quadratic with derivative zero there and attaining the same
+score. At an interval endpoint an active slope with the correct
+one-sided sign is enough. Thus two attainable triples can
+witness the loss of information caused by convexification.
+
+For example, without augmentation take one fixed $R$ and two
+candidates $t_1R,t_2R$ with $0<t_1<t_2$. Their exact normalized
+errors are zero. The best common relative proof distance is
+$(t_2-t_1)/(t_2+t_1)$. A guard may reject an entire physically
+accurate set if one scale must cover both cases. This is a
+limit of that certificate form, distinct from a case in which
+the same measurements admit a genuinely inaccurate output.
+
+\section{Compile the ray test using existing moments}\label{basis1}
+Let $Y=[Wx\ We]$, $C=WW^{\mathsf T}$ and $G$ be the Gram matrix of
+$(x,e)$. Its ambient fixed-map uncertainty can be written
+$Y=C^{1/2}Z$, $Z^{\mathsf T}Z\preceq G$. For a fixed scale put
+$s=\gamma-1$, $M=\left(\begin{smallmatrix}1&s\\0&\gamma\end{smallmatrix}\right)$,
+$D=\operatorname{diag}(-1,\kappa)$, $v=(-1,\kappa s)^{\mathsf T}$,
+and $b_0=\kappa s^2-1$. Express the tail in the two columns
+$(x,sx+\gamma e)$. A positive semidefinite multiplier $H$ with
+$H-\lambda_jD\succ0$ gives the bound
+\[
+ F_\gamma\le \operatorname{tr}(MHM^{\mathsf T}G)
+ +\sum_j \bigl[b_0+\lambda_j v^{\mathsf T}
+              (H-\lambda_jD)^{-1}v\bigr]a_j^2+b_0\varepsilon .
+\]
+This is obtained by pricing the joint Gram constraint and completing
+the square for each eigenmode of $C$. Its coefficients are static
+for fixed multiplier and scale. The observer uses the same source
+Gram and anchor-band energies as the unscaled guard. Extra
+scales still cost table selection and reduction. The example
+selector compares the input-domain projection gain
+$\langle x,x+e\rangle/\|x+e\|^2$ to dyadic thresholds and verifies
+the prevailing scale. It does not discover the true normalized
+output alignment.
+
+\section{Constructive ambiguity and explicit refinements}
+In the compact singular decomposition $W=U S V^{\mathsf T}$, for
+an orthonormal two-column matrix $Z$ choose raw ambient tail
+columns $VZF$ with $F^{\mathsf T}F=G$. They realize the exact Gram
+and map to $U SZF$. A numerical ascent on $Z$ finds a feasible
+bad normalized output when one is present in the search.
+This witnesses ambiguity of the ambient observer, even with full
+knowledge of $W$ and $a$. It cannot establish that the alternative
+is within the native quantizer cells. A separate construction takes
+a fixed reference on the anchor ray, obtains two candidate scales
+on that ray through minimum-norm preimages, and fills the remaining
+Gram in $\ker W$. It tests the common-scale gap without conflating
+it with actual angular failure.
+
+If the observer acquires exact projections of both $x$ and $e$
+on $r$ prepared right singular directions, their contribution can
+be evaluated exactly after projection onto the associated left
+directions. The tail uncertainty uses $G$ minus the measured
+projection Gram, with the remaining singular spectrum. This costs
+$2rk$ scalar products for a $k$-coordinate tail in the specified
+vector-probe model. The same observation restricts the adversary
+to the unmeasured singular subspace. This prices information
+acquisition separately from a chosen numerical certificate.
+
+For an exact finite control keep every decoded code $q$ and
+every wide-prefix coordinate unchanged. In a tail packet choose
+four lanes for which $q_1+q_2=q_3+q_4$. The reflection with
+$h=(1,1,-1,-1)^{\mathsf T}$ fixes $q$ and hence preserves
+$\|x\|^2,\|e\|^2$ and $\langle x,e\rangle$ together. Since
+$\sum h_i=0$, the sums are fixed as well. Check the original
+packet extrema, every original code on re-encoding, the useful
+prefix, and exact BF16 representability in the raw lanes.
+In Winograd the inverse of the coordinatewise temporal transform
+must be taken before checking that last condition. The search
+rechecks the joint Gram in integers, without relying on equality
+within a numerical tolerance.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Positive scale as a proof variable} (p.~\pageref{basis0}) and
+\emph{Compile the ray test using existing moments} (p.~\pageref{basis1}).
+
+\end{document}

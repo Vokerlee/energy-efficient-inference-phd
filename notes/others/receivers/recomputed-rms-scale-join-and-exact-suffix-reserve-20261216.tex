@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Exact RMS scale compatibility and a causal exact-suffix reserve}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Output contract}\label{basis0}
+Let the original samples $x_i$ and candidates $q_i$ be integer magnitudes
+on a common lattice. Their signs are identical and can be restored after
+normalization. Put $A=\epsilon+g\sum_i x_i^2$ and
+$B=\epsilon+g\sum_i q_i^2$, where $g>0$ is the energy-lattice factor
+and $\epsilon>0$ is the regularizer on the same lattice. Use coordinate
+budget $P/(k\sqrt A)$ in these common units, with $P=\max_i x_i$ and
+$k\ge 2$. The equivalent exact comparison is
+\[
+        |kq_i t-kx_i|\le P,\qquad t=\sqrt{A/B}.
+\]
+For $q_i>0$ this gives a rational interval in $t$, and $q_i=0$ either
+imposes no condition or rejects the choice. Intersect the coordinate
+intervals within a block. For a nonnegative lower endpoint $l$ and
+positive upper endpoint $u$, the resulting interval in the integer
+final energy is $[\lceil A/u^2\rceil,\lfloor A/l^2\rfloor]$, with no
+upper bound if $l=0$. All comparisons use cross-multiplication on
+integers. This proof assumes real normalized outputs, sign-preserving
+encoding, and the specified common regularizer and peak budget.
+
+\section{Exact additive cost with an energy conservation constraint}
+A partial assignment of panels contributes energy $e$ and bytes $c$,
+and intersects the admissible final-energy intervals to obtain $[l,u]$.
+Split the menu into two halves. Let $C$ include the regularizer and any
+known exact tail, $L$ be a candidate left partial assignment and $R$ be
+a candidate right partial assignment. The combined assignment is feasible
+exactly when
+\[
+  e_R\in[l_L-e_L-C,u_L-e_L-C],\qquad
+  e_L\in[l_R-e_R-C,u_R-e_R-C].
+\]
+In each half also intersect with the interval required by the known exact
+tail, where applicable. Otherwise a combination can preserve all compressed
+numerators while changing the denominator too much for the exact ones.
+Fixing a proposed energy without the conservation equation is insufficient.
+
+Sweep the left candidates by increasing $e_L$. A right candidate is active
+exactly in its second displayed interval. The first interval is a range
+minimum query on active candidates keyed by $e_R$. Each right state is
+inserted and removed at most once, and each left state performs one range
+query. With balanced interval data structures the join takes
+$O((N_L+N_R)\log(N_L+N_R))$ after partial states are enumerated, where
+$N_L,N_R$ count the partial states. This maintains exact optimum byte
+cost and a deterministic tie break. The number of partial states can
+still be exponential. The join is an offline comparator, with no claim
+of a corresponding runtime circuit for arbitrary menus.
+
+\section{A streaming guarantee without the final norm or peak}
+For a prefix, let $a$ and $b$ include the positive regularizer. All unseen
+panels use the original values in the fallback. Their shared contribution
+$T\geq0$ yields
+\[
+             t(T)=\sqrt{(a+T)/(b+T)}.
+\]
+It moves monotonically from $t(0)$ to 1. When admitting a panel, compute
+its prepared interval using the maximum original magnitude seen so far.
+Keep the intersection of previously admitted intervals without widening
+those earlier guarantees. If the intersection contains $t(0)$ and 1,
+all retained candidates satisfy the output requirement for every exact
+suffix. An exact-suffix coordinate of magnitude $z$ contributes error
+$|t(T)-1|z$, so $|t(0)-1|\le1/k$ protects every future exact coordinate
+relative to the full-row peak. These tests use no future panel data.
+
+\paragraph{Using the amplitude implied by suffix energy.}\label{basis1}
+With observed prefix peak $P_0$, every exact suffix coordinate satisfies
+$z\le\sqrt{T/g}$. For $T<gP_0^2/4$, its magnitude lies below $P_0/2$.
+In that regime $|t(0)-1|\le 2/k$ suffices. For higher $T$, monotonicity
+shows that $|t(gP_0^2/4)-1|\le 1/k$ suffices. Together the two scalar
+conditions provide a safe alternative to the original suffix guard.
+The ratio at the split is $(4a+gP_0^2)/(4b+gP_0^2)$ before the square root.
+If a new compact candidate fails both guards, keeping the next panel exact
+restricts the previously guaranteed family of exact suffixes. A new
+coordinate's worst scale discrepancy occurs with zero remaining suffix.
+Its interval taken at the new observed peak therefore remains valid if
+retained across later decisions. This fallback remains available even if
+re-evaluating the sufficient split test would fail.
+
+One can describe a sharp continuous relaxation for the exact-tail part.
+Among suffixes of fixed energy $T$, concentrating the energy in one
+coordinate maximizes the relative factor up to the final normalization
+peak. The resulting maximum is
+\[
+ |t(T)-1| \min\left(1,\sqrt{T/(gP_0^2)}\right)
+\]
+for $P_0>0$. For $0<T<gP_0^2$ and $a\ne b$, its derivative has the sign
+of $b\,t(T)-T$. This follows from differentiating
+$\sqrt{T}|t(T)-1|$ and factoring $|t(T)-1|$. The ratio $T/t(T)$ increases
+strictly on $T>0$, so at most one stationary point can give the maximum
+before the plateau. This expression concerns the exact suffix, not the
+frozen prefix bounds, and does not model any native rounding of the
+normalizer. The experiment implements only the two integer comparisons
+for the split guard and the exact offline join.
+
+\section{Availability in the execution graph}
+The stream state across panels consists of two energy sums, an observed
+peak and two rational endpoints. Producing each local interval still
+requires source and candidate lanes, and the candidate coding and comparisons
+must be paid. The observed outputs are already produced by the incoming
+matrix operation. This supports a decision about storage or transmission
+before the vector normalizer. It cannot retroactively change the matrix
+work that emitted those panels. Relating approximate inputs to an upstream
+GEMM requires a distinct producer contract. The tests use archived matrix
+outputs and exact real normalized-coordinate inequalities, not measured
+energy or timing on the accelerator.
+
+\section{Extension to centering and learned affine reception}
+For LayerNorm, let $q$ now contain signed decoded values. The shared
+statistics are $S_1=\sum_i q_i$ and $S_2=\sum_i q_i^2$. Before learned
+affine parameters, the output coordinate is $\alpha q_i+\beta$, with
+\[
+ \mu=S_1/n,\qquad
+ \alpha=(S_2/n-\mu^2+\varepsilon)^{-1/2},\qquad
+ \beta=-\mu\alpha.
+\]
+A coordinatewise output contract is a strip in the $(\alpha,\beta)$
+plane, because the local mode fixes $q_i$. Fixed learned gains and biases
+can be included in the affine coefficients of that strip. A panel's
+admissible region is their intersection. Two energy-moment conservation
+constraints still connect the panel choices to the shared parameters.
+The scalar interval sweep for RMS does not directly apply to these
+coupled compatible regions. This is a separate synthesis problem.
+
+If a subset of modes preserves the original two moments globally, the
+shared affine normalization is exactly the original one in real arithmetic.
+Under independent per-panel moment preservation, this gives an immediate
+product of local feasibility tests. Matching the two moments leaves the
+local output discrepancies unconstrained. It only fixes the shared
+map that transports them. Matching the squared norm alone is insufficient:
+$(1,-1)$ and $(1,1)$ have the same squared norm and different centered
+outputs. A test of moment-preserving code choices should therefore compare
+its byte cost and per-coordinate errors with the unmodified menu and its
+exact conditioned optimizer. No LayerNorm capture or preservation gain was
+measured in this experiment.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Output contract} (p.~\pageref{basis0}) and
+\emph{Using the amplitude implied by suffix energy} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-rms-deadline-reserve/README.md}{Related record on rms deadline reserve}.
+The timing comparison uses the stated reconstructed quality model and fixed matrix menus.
+
+\end{document}

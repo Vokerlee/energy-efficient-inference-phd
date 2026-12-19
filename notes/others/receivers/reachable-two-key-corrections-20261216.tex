@@ -1,0 +1,182 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{The attainable interval for two nonnegative weight corrections}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed weights and one projection}\label{basis0}
+Let $q_i\ge0$ be decoded weights, let $z_i\in\mathbb{R}$ be one
+receiving coordinate per key, let $\delta$ be the mass correction,
+and let $\mu$ be the desired correction along $z$.
+A pair $(a,b)$ changes its weights by $x,y$ with $x+y=\delta$,
+$x\ge-q_a$ and $y\ge-q_b$. A pair may coincide, in which
+case the entire correction is applied to one key. For distinct
+keys with $z_a\le z_b$, the projected correction $xz_a+yz_b$
+fills the interval
+\begin{equation}
+ I_{ab}=[\delta z_a-q_b(z_b-z_a),\
+          \delta z_b+q_a(z_b-z_a)]
+ \label{eq:pair-interval}
+\end{equation}
+provided $\delta\ge-q_a-q_b$. This follows by eliminating $y$
+and sweeping $x$ on $[-q_a,\delta+q_b]$. Equal observations
+give a singleton. The case $\delta<0$ below assumes that each
+positive weight satisfies $q_i\ge-\delta$ and that some weight
+is positive. It holds for nonempty positive-mass tiles with
+power-of-two prefix rounding, since positive weights are at
+least one step and the mass deficit is at most half a step.
+
+\section{Linear-time reachability}
+Let $\ell$ and $h$ be keys with minimum and maximum $z$,
+respectively. Let $J$ be all keys for $\delta\ge0$ and all
+positive-weight keys for $\delta<0$. Choose
+\[
+   L\in\arg\max_{i\in J} q_i(z_i-z_\ell),\qquad
+   H\in\arg\max_{i\in J} q_i(z_h-z_i).
+\]
+Then the union of all feasible pair intervals is
+\begin{equation}
+ \bigl[\delta z_\ell-q_L(z_L-z_\ell),\
+        \delta z_h+q_H(z_h-z_H)\bigr].
+ \label{eq:union}
+\end{equation}
+For $\delta\ge0$ it is covered by $(\ell,L),(H,h),(\ell,h)$.
+For $\delta<0$ it is covered by $(\ell,L),(H,h),(L,H)$.
+Repeated pairs and singleton intervals are allowed.
+
+For the left bound, consider any pair with $z_a\le z_b$.
+If $b\in J$, its lower endpoint is at least the endpoint of
+$(\ell,b)$ because their difference is
+$(\delta+q_b)(z_a-z_\ell)\ge0$. If $\delta<0$ and $b\notin J$,
+then $q_b=0$ and feasibility requires $a\in J$.
+Its lower endpoint $\delta z_a$ is at least that of
+$(\ell,a)$ since $\delta+q_a\ge0$. Taking the largest downward
+shift over $J$ yields the left endpoint of~\eqref{eq:union}.
+Applying the argument to $-z$ proves the right bound. Both are attained.
+
+When $\delta\ge0$, the bridge $(\ell,h)$ contains the projected
+correction from adding the whole $\delta$ at either extreme.
+Those are also attainable in $(\ell,L)$ and $(H,h)$,
+respectively. When $\delta<0$, the bridge $(L,H)$ contains
+the corrections from removing the whole $-\delta$ at either
+donor. Those are also attainable in $(\ell,L)$ and $(H,h)$.
+The three intervals therefore join without a gap.
+This construction gives both the optimal scalar discrepancy to a
+target $\mu$ and a witness pair in $O(n)$ work for $n$ keys.
+It does not optimize the choice of pair for orthogonal output error.
+
+Three intervals can be necessary. Let $z=(0,1,2,3)$,
+$q=(0,2,2,0)$ and $\delta=-1$. Using indices $0$ through $3$,
+the unique pairs attaining the two ends of the overall range
+are $(0,2)$ with interval $[-4,-2]$ and $(1,3)$ with interval
+$[-1,1]$. They leave a gap between $-2$ and $-1$. The donor
+bridge $(1,2)$ covers that gap with its interval $[-3,0]$.
+
+\section{Finite correction and information cost}\label{basis1}
+After choosing a pair, clamp $\mu$ to its attainable interval
+and solve for $x$. To use a transfer grid of spacing $g$, choose
+the closest grid point inside $[-q_a,\delta+q_b]$ and set
+$y=\delta-x$. This preserves mass if the complement is exactly
+represented. The projection discrepancy introduced by gridding
+is $|z_b-z_a|$ times the transfer discrepancy; clipping to a
+feasible grid endpoint can cost more than half of $g$.
+If both corrections are independently rounded to a finite
+binary significand, either constraint can lose exactness.
+Applying the exact-suffix error test to the resulting coefficients
+accounts for both losses.
+
+Computing the target from an existing code tile needs one
+projected residual product per key, followed by a reduction.
+For one observed output coordinate this avoids a dense second
+value product. The search for $L,H$ adds two scalar score
+products per key when the extrema are already available.
+Each applied correction also scales a selected full value
+vector. These costs differ in their dependence on key count,
+value width and number of query rows. Retaining the selected
+vectors trades read traffic against live state. Even without
+applying a correction the projected residual can tighten the
+error bound; comparing that control isolates the value of
+changing coefficients from the value of the extra observation.
+
+\section{Limit the correction by the existing error bound}
+Let $e_0$ be the weight-error vector after the single-key correction,
+and let $d$ be the difference between the two-key and the single-key
+correction vectors. Both corrections preserve mass. Their segment
+therefore preserves mass and nonnegativity in exact arithmetic.
+It changes the error energy according to
+\[
+   \|e_0+\lambda d\|_2^2
+     = \|e_0\|_2^2+2\lambda\langle e_0,d\rangle
+       +\lambda^2\|d\|_2^2,\qquad 0\le\lambda\le1.
+\]
+For $d\ne0$ the energy-minimizing choice is
+$\lambda=\operatorname{clip}(-\langle e_0,d\rangle/\|d\|_2^2,0,1)$.
+The coefficients $d_i$ are nonzero at no more than three keys.
+The quadratic parameters need only the existing weight error
+at those keys. If the two-key endpoint also reduces the absolute
+projected error, every point on the segment is no worse than the
+single-key correction along that projection. This is the convexity
+of absolute value applied to its affine error.
+
+On an integer lattice, round all but one retained correction and
+put the exact mass complement in the remaining correction.
+Check the realized coefficient energy, nonnegativity and observed
+projection before accepting this candidate. Fall back to the
+single-key correction if any check fails. For any common accepted
+prefix, replacing a single equal-mass tile by this construction
+cannot worsen its Cauchy enclosure under the same grouping. The
+tile error sum stays zero while its squared error sum cannot
+increase. For a finite outward shift radius, the original
+enclosure still applies by monotonicity of the underlying square
+root, so the two valid enclosures can be intersected.
+This is a one-decision certificate dominance statement. Earlier
+observed projected errors can cancel the current error. Thus
+the controller also compares the two accumulated errors in
+the probed coordinate, adding the same measured prefix to each
+candidate. It falls back to the single-key candidate if the
+absolute projected prefix error would increase. Together the
+two checks preserve each of the single-key observer's coordinate
+bounds at the common prefix. Earlier greedy choices can still
+change which later tile is admitted under distinct policies,
+and a stronger certificate does not guarantee a smaller
+realized full-vector error.
+
+The shift-based radius can itself be made monotone. Let
+$F_j(a,b)=(a2^j+b2^{-j})/2$ for positive variances $a,b$ and
+integer $j$. The minimum over $j$ is monotone in each variance,
+since every $F_j$ is. The minimizing integer is nearest to
+$\tfrac12\log_2(b/a)$, by the symmetry and monotonicity of the
+hyperbolic cosine in that distance. The bit-length choice of
+$j$ is within one of this real optimum, so a single adjustment
+suffices. Write $A=a2^j$, $B=b2^{-j}$. Increase $j$ by one
+if $2A<B$, decrease it by one if $2B<A$, and retain it otherwise.
+These comparisons follow by subtracting adjacent shift costs.
+The unrounded radius is then at most $3/(2\sqrt{2})$ times the
+true radius because the adjusted integer is within one half
+of the real optimum. The integer ceiling preserves monotonicity.
+This alternative is an analytical consequence and has not been
+timed or included in the replay.
+
+\section*{Scope}
+The accompanying comparison uses stored DINOv3 probability
+and value tiles. It selects the coordinate with the widest
+whole-head range, supplied as metadata. Reachability is
+geometric and concerns only the declared scalar projection,
+while the guard covers all coordinates. A better scalar
+projection can coincide with a worse full-vector error.
+Native score exponentials, actual silicon cost and neural
+task performance are outside this calculation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed weights and one projection} (p.~\pageref{basis0}) and
+\emph{Finite correction and information cost} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-attention-two-anchor/README.md}{2026-12-16 attention two anchor}.
+\end{itemize}
+
+\end{document}

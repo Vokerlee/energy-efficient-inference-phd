@@ -1,0 +1,386 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Norm-summary aggregation: a sharp loss and a controlled alternative}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\paragraph{Status and scope.}
+The proofs below are
+analytical derivations over real finite-dimensional vectors. A fixed exact-integer
+check of20412 ternary cases, four collision pairs and one redundant bank has
+passed independent replay and13tests. This is not a universal proof, a native
+norm implementation, a hardware measurement or a novelty determination. Norm compression and
+multiplicative grids are existing methods; the precise sharp comparison
+requires further prior checking. This is a potential component of a broader
+research programme, not an entire dissertation concept.
+
+\section{The observable and two prepared summaries}\label{basis0}
+Let $K\ge1$ be an integer, $x\in\mathbb R^K$ a live source vector, and
+$w_1,\ldots,w_p\in\mathbb R^K$ fixed receiving vectors, $p\ge1$.
+For example $x$ can be a quantization residual, not necessarily an activation.
+Define source statistics
+\[
+ A=\|x\|_\infty,\; B=\|x\|_1,\; C=\|x\|_2,
+\]
+and prepared receiving statistics
+\[
+ d_j=\|w_j\|_1,\; m_j=\|w_j\|_\infty,\; q_j=\|w_j\|_2.
+\]
+H\"older's inequality gives
+\[
+ |w_j^T x|\le h_j:=\min(A d_j,B m_j,C q_j).
+\]
+The receiving maximum is bounded by the per-output envelope
+\[
+ T=\max_{1\le j\le p} h_j.
+\]
+Keeping only three global receiving maxima instead produces
+\[
+ R=\min\{A\max_j d_j,\ B\max_j m_j,\ C\max_j q_j\}.
+\]
+Always $\max_j|w_j^Tx|\le T\le R$. The question is the price in
+bound tightness of exchanging the maximum over outputs with the minimum
+over available dual norm pairs. This is not a bound relative to the actual
+receiving error: cancellation can make that error arbitrarily smaller.
+
+\section{Sharp dimension-dependent aggregation loss}
+\begin{proposition}
+For all the stated vectors,
+\[
+ T\le R\le K^{1/3}T.
+\]
+For every integer $u\ge1$ the upper factor is attained with $K=u^3$ and
+just two receiving vectors. Thus no dimension-independent factor suffices
+for this particular three-scalar aggregation.
+\end{proposition}
+\begin{proof}
+If $x=0$ or every receiving vector is zero, both bounds vanish. Otherwise
+$A,B,C,T>0$. Put $s=B/A$ and $t=C/A$. Standard norm inequalities give
+\[
+ 1\le s\le K,\; t\ge1,\; t^2\le s,\; s\le\sqrt K\,t.
+\]
+For each output at least one of $A d_j$, $B m_j$, $C q_j$ is at most $T$.
+Using $m_j\le q_j\le d_j$, $d_j\le K m_j$,
+$d_j\le\sqrt K q_j$ and $q_j\le\sqrt K m_j$ in those three cases gives
+\begin{align*}
+ \frac{A\max_jd_j}{T}
+ &\le\max\{1,K/s,\sqrt K/t\}=K/s,\\
+ \frac{B\max_jm_j}{T}
+ &\le\max\{s,1,s/t\}=s,\\
+ \frac{C\max_jq_j}{T}
+ &\le\max\{t,\sqrt K t/s,1\}
+ \le\max\{\sqrt s,\sqrt{K/s}\}.
+\end{align*}
+Consequently
+\[
+ R/T\le\min\{K/s,s,\max(\sqrt s,\sqrt{K/s})\}.
+\]
+For $s\le\sqrt K$ this is at most
+$\min\{s,\sqrt{K/s}\}\le K^{1/3}$: split at $s=K^{1/3}$.
+For $s\ge\sqrt K$ it is at most
+$\min\{K/s,\sqrt s\}\le K^{1/3}$: split at $s=K^{2/3}$.
+The lower inequality is the elementary max--min inequality.
+
+For sharpness let $K=u^3$, let $x$ have $u$ entries equal to one, including
+its first entry, and all others zero. Let $w_1$ be the all-ones vector and
+$w_2=u e_1$, where $e_1$ is the first coordinate vector. Then
+\[
+ (A,B,C)=(1,u,\sqrt u),\;
+ (d_1,m_1,q_1)=(u^3,1,u^{3/2}),\;
+ (d_2,m_2,q_2)=(u,u,u).
+\]
+Both output envelopes equal $u$, whereas the global bound equals $u^2$.
+Both actual products also equal $u$, so this example has no cancellation
+and $T$ is exact. Hence $R/T=u=K^{1/3}$.
+\end{proof}
+
+\subsection{The same descriptor forces the loss for any sound decoder}
+The preceding comparison alone concerns the particular decoder $R$. A
+stronger statement is possible for the declared information descriptor.
+Define
+\[
+ \begin{gathered}\mathcal D(x,W)=(K,p,A,B,C,D,M,Q),\\
+ D=\max_jd_j,\ M=\max_jm_j,\ Q=\max_jq_j.\end{gathered}
+\]
+A scalar decoder $F$ is sound if
+$F(\mathcal D(x,W))\ge\max_j|w_j^Tx|$ for every admissible $x,W$.
+Its definition must be uniform over all matrices sharing this descriptor;
+reading weights, a matrix-specific code table or extra metadata is an
+additional information channel and is outside this restriction.
+
+\begin{proposition}
+For $K=u^3$ and $p=2$, every such sound decoder has an instance satisfying
+$F(\mathcal D(x,W))/T\ge K^{1/3}$. Thus the preceding decoder $R$ attains
+the optimal worst-case factor relative to $T$ for this specific descriptor
+at these dimensions. This is not a lower bound for arbitrary three-scalar
+encodings or additional weight-dependent observations.
+\end{proposition}
+\begin{proof}
+Use $x,w_1,w_2$ from the sharpness construction. Form a second matrix by
+keeping $w_1$ and replacing $w_2$ with
+\[
+ w'_2=u\sum_{i\in\operatorname{supp}(x)}e_i.
+\]
+Its receiving triple is $(u^2,u,u^{3/2})$. Both matrices therefore have
+exactly the same global descriptor $(D,M,Q)=(u^3,u,u^{3/2})$; the source
+itself, $K$ and $p$ are unchanged. The original maximum is $u$, and its
+per-output envelope is $T=u$. The second maximum is $u^2$. A sound decoder
+must return at least $u^2$ on the shared descriptor, including the original
+matrix. Hence its ratio to the original $T$ is at least $u$.
+The upper bound follows from soundness of $R$ and the preceding proposition.
+\end{proof}
+
+This collision persists even if the decoder knows the complete source
+vector rather than only its three norms, because the two sources are
+identical. At $u=4,K=64$, the norms, source/weight entries and products used
+in the collision are all exactly representable in BF16 or FP32 as applicable.
+The relevant sums are small nonnegative integers. This is an analytical-checkable
+finite witness under ordinary RN32 products/sums, not a measured native
+kernel test. It gives no claim about unspecified custom arithmetic.
+
+\paragraph{A concrete analytical-checkable case.}\label{basis1}
+At $K=64$, take four source ones, $w_1$ all ones and $w_2=4e_1$.
+Then $(A,B,C)=(1,4,2)$, the receiving triples are $(64,1,8)$ and $(4,4,4)$,
+$T=4$ and $R=16$. All vector entries are finite BF16 values. This does not
+make the preceding real-norm proof a certificate for any native accumulator.
+
+\subsection{A zero-loss class and a magnitude-spread bound}
+The complete ternary grid has $R=T$ everywhere. This is explained without
+enumeration: if every nonzero source entry has magnitude $\alpha>0$ and
+every nonzero receiving entry has the same magnitude $\beta>0$ across
+all columns, let $s$ count nonzero source entries and $n_j$ count those
+in column $j$. For nonzero source and columns,
+\[
+ h_j=\alpha\beta\min\{n_j,s,\sqrt{s n_j}\}
+     =\alpha\beta\min\{n_j,s\}.
+\]
+Hence
+\[
+ T=R=\alpha\beta\min\{s,\max_j n_j\}.
+\]
+Zeros are handled directly. Signs need not agree: this is equality of norm
+envelopes, not equality to the actual product, which may cancel. The binary
+endpoint H\"older principle is already present in Low--Zheng,Lemma2.1;
+no novelty is asserted for this special case. Neither arbitrary integer
+weights nor arbitrary quantization residuals have constant nonzero magnitude.
+
+More generally suppose every nonzero source magnitude lies in
+$[\alpha,\kappa_x\alpha]$ and every nonzero receiving magnitude across
+all columns lies in $[\beta,\kappa_w\beta]$, where
+$\kappa_x,\kappa_w\ge1$. Norm monotonicity relative to the constant-magnitude
+support vectors gives
+\[
+ T\ge\alpha\beta\min(s,\max_jn_j),\;
+ R\le\kappa_x\kappa_w\alpha\beta\min(s,\max_jn_j).
+\]
+Consequently, when $T>0$,
+\[
+ R/T\le\min\{K^{1/3},\kappa_x\kappa_w\}.
+\]
+These are additional analytical consequences, not newly executed general tests or
+an assertion about neural distributions. The spread bound may be vacuous
+when tiny nonzero entries are present. Measuring the live smallest nonzero
+magnitude is itself an observation cost. The sharp family uses unequal
+receiving magnitudes and cannot be inferred from the no-loss ternary control.
+
+\section{A controlled summary using multiplicative shape bins}
+Fix $\epsilon>0$ and write $\rho=1+\epsilon$. Ignore zero receiving vectors,
+which contribute nothing, and let their nonzero count be $p_+$. For each
+remaining output store its shape ratios
+\[
+ b_j=m_j/d_j\in[1/K,1],\; c_j=q_j/d_j\in[1/\sqrt K,1].
+\]
+Partition each ratio axis into intervals whose endpoint ratio is at most
+$\rho$; boundary points are assigned consistently. This yields at most
+\[
+ G\le\min\left\{p_+,\bigl(1+\lceil\log_\rho K\rceil\bigr)
+ \bigl(1+\lceil\tfrac12\log_\rho K\rceil\bigr)\right\}
+\]
+nonempty groups. For each group $g$ keep three prepared maxima
+$D_g=\max_{j\in g}d_j$, $M_g=\max_{j\in g}m_j$, $Q_g=\max_{j\in g}q_j$.
+At runtime evaluate (with $R_G=0$ if $G=0$)
+\[
+ R_G=\max_g\min\{A D_g,B M_g,C Q_g\}.
+\]
+\begin{proposition}
+The fixed grouped summary satisfies, for every live source $x$,
+\[
+ T\le R_G\le(1+\epsilon)T.
+\]
+\end{proposition}
+\begin{proof}
+The lower inequality follows groupwise from max--min. Within a group choose
+$j_*$ with largest $d_j$. Then $D_g=d_{j_*}$; the common ratio bins imply
+$M_g\le\rho m_{j_*}$ and $Q_g\le\rho q_{j_*}$, since $d_j\le d_{j_*}$.
+Therefore the group's bound is at most
+$\rho\min(A d_{j_*},B m_{j_*},C q_{j_*})\le\rho T$.
+Taking the maximum over groups proves the upper inequality.
+\end{proof}
+
+\section{The cost of collecting another norm: an endpoint comparison}
+If the live source supplies only $A=\|x\|_\infty$ and $B=\|x\|_1$,
+set $T_2=\max_j\min(A d_j,B m_j)$ and
+$R_2=\min(A\max_jd_j,B\max_jm_j)$. For $s=B/A\in[1,K]$,
+\[
+ R_2/T_2\le\min(K/s,s)\le\sqrt K
+\]
+when $T_2>0$. The proof is the preceding three-norm argument without its
+third case. Sharpness uses $K=u^2$, $u$ source ones and receiving vectors
+$\boldsymbol1$ and $u e_1$. Replacing the latter by $u\operatorname{supp}(x)$
+keeps the two global norms and changes the actual maximum from $u$ to $u^2$.
+Thus the same descriptor-specific lower-bound reasoning applies to those
+two global norms. These are additional analytical consequences, not newly executed
+experiments or a statement of novelty.
+
+A factor-$\rho$ grouping of the one ratio $m_j/d_j$ gives a grouped bound
+between $T_2$ and $\rho T_2$ with at most
+$\min\{p_+,1+\lceil\log_\rho K\rceil\}$ groups. This needs no live source
+squares or square root. It does not dominate the three-norm bound, which
+uses more source information. Choosing between observers must compare a
+common acceptance target and include preparation, data arrival and service,
+not just the number of scalar coordinates.
+
+\section{A separate finite-arithmetic interface and fixed executed check}
+The integer check did not implement native norm preparation. The following
+analytical-derived interface now has a fixed software-reference check:512edge
+operations, three norm families, nine upward-root fields and14tests passed
+independent Fraction replay. This is not a GPU/chip run or a universal proof.
+Let $\mathbb F_+$ denote nonnegative binary32 values including zero and
+$+\infty$, and let $U(z)$ be rounding toward $+\infty$ into this set for
+nonnegative real $z$. No NaNs are admitted. Define the saturated dyadic
+scaling $S(z)=U(2z)$. Monotonicity and representability imply
+\[
+ U(2z)\le S(U(z)).
+\]
+Indeed $S(U(z))$ is a representable upper bound for $2z$. If $S(U(z))$
+is finite it equals $2U(z)$ exactly, including a subnormal input.
+This rounding fact is classical; no new arithmetic theorem is claimed.
+
+Suppose source coefficients $\widehat A,\widehat B,\widehat C$ and
+receiving coordinates $\widehat d_j,\widehat m_j,\widehat q_j$ are
+\emph{stored} finite nonnegative upper bounds for the corresponding real
+norms. Nonzero receiving triples have positive $\widehat d_j$.
+Construct factor-two shape bins using exact ratios of these stored values,
+not unrounded ideal norms. Group maxima are taken among stored coordinates.
+The implemented per-output bound is
+\[
+ f_j=\min\{U(\widehat A\widehat d_j),
+ U(\widehat B\widehat m_j),U(\widehat C\widehat q_j)\},\;
+ \widehat T=\max_jf_j.
+\]
+Let $\widehat R_G$ be the same rounded min/max expression with the stored
+group maxima. Then, in the extended ordered floating set,
+\[
+ \widehat T\le\widehat R_G\le S(\widehat T).
+\]
+For the upper bound select a group member with maximal $\widehat d$ and
+one product attaining that member's minimum. Every corresponding group
+coordinate is at most twice that member's coordinate. The rounded group
+minimum is at most that chosen rounded product, which is at most its
+dyadically scaled counterpart by the preceding inequality. Monotonicity
+allows taking the maximum over groups. The lower bound is monotonicity.
+If $2\widehat T$ is representable and finite, this is a real factor-two
+comparison; otherwise the extended upper bound may be vacuous.
+
+This statement compares \emph{rounded stored-profile} envelopes, not the
+ideal $T$. Arbitrary outward profile overestimates need not obey the ideal
+norm-ratio ranges, so the earlier dimension-only group-count bound is not
+automatically inherited. The validity and price of obtaining the stored
+upper norms remain assumptions. No custom accumulator contract follows.
+
+\subsection{Two reasons that naive composition fails}
+For a nondyadic factor the exact multiplicative statement can fail at
+underflow. Let $\eta=2^{-149}$. Then
+\[
+ U(\tfrac32\eta)=2\eta>\tfrac32 U(\eta).
+\]
+Thus a real $(1+\epsilon)$ guarantee needs a new finite-arithmetic allowance;
+one cannot silently reuse it for arbitrary factors after rounding.
+
+Nor does monotonicity alone preserve a dyadic comparison through saturated
+intermediates. With $z=2^{127}$ and $\gamma=2^{-16}$, define
+$H(v)=U(\gamma v)$ and $H(+\infty)=+\infty$. Then
+\[
+ S(z)=+\infty,\; H(z)=2^{111},\;
+ H(S(z))=+\infty>S(H(z))=2^{112}.
+\]
+This is a loss of a \emph{useful multiplicative guarantee}, not an unsafe
+upper bound: infinity remains conservative. Safe positive affine
+postprocessing requires explicit intermediate headroom, or a separately
+proved change of arithmetic staging. For
+$H(v)=U(U(\gamma v)+\eta_0)$ with fixed $\gamma>0,\eta_0\ge0$, headroom
+for both $2\widehat T$ and $2H(\widehat T)$ suffices for the staged
+factor-two comparison, by repeated monotonicity and the dyadic rounding
+inequality. The fixed check covers zero additive offset and the two small finite-headroom
+controls. Nonzero-offset composition remains analytical-derived and unexecuted.
+
+\subsection{an analytical-predicted norm-envelope overflow witness}
+There is a compatible norm example, rather than only an arbitrary scalar
+map. Put $a=5\,2^{124}$, let the source be $(a,a,a,0)$, and take receiving
+vectors
+\[
+ w_1=(1,1,1,1),\; w_2=(11/8,11/8,1/4,0).
+\]
+Store exact $A=a$, $B=3a$, $d_1=4$, $m_1=1$, $q_1=2$ and
+$d_2=3$, $m_2=11/8$. Store upward-rounded
+$C=U(\sqrt3\,a)$ and $q_2=U(\sqrt{123/32})$.
+Both stored shape triples lie in the same factor-two bins. Each individual
+rounded min is the finite value $3a$, but all three products using group
+maxima overflow to infinity. Both actual real dot products are $3a$.
+Applying $\gamma=2^{-16}$ after this group bound leaves infinity, whereas
+folding $\gamma$ into the source coefficients before the products predicts
+a finite bound. All source/receiving entries are BF16-representable. The
+irrational norm upper bounds require a declared exact upward-square-root
+codec; no native run has been made. This is a fixed next counterexample,
+not measured prevalence on ordinary neural activations or a new general
+rescaling algorithm. The alternative staging must be priced and its
+arithmetic contract kept explicit.
+
+\section{Cost, limitations and known apparatus}
+Prepared norms cost a scan of all $Kp$ receiving entries. Source norms require
+access to all $K$ live source entries; the direct extra arithmetic is $O(K)$,
+including a square root. Once source norms exist, the grouped envelope uses
+$O(G)$ arithmetic and $3G$ prepared scalars instead of $O(p)$ and $3p$.
+The bin description need not be consulted by the live envelope computation.
+This is not a claim of minimal state, optimal grouping or hardware cycles.
+For small $p$ or small $\epsilon$, $G$ can equal $p$, yielding no saving.
+If a candidate output maximum is also needed, its $p$-entry reduction is
+an additional cost. Buffering and source availability are not removed.
+
+The grouped guarantee is a factor relative to $T$, not relative to the true
+error or the coverage of a rounding-cell test. An additive backend error
+term must be separately justified. Native outward norm computations and
+safe bin assignment need their own error analysis. No archived neural
+per-output bound was retrospectively relabeled as this grouped observer.
+
+Low--Zheng already use prepared mixed-norm matrix compression and live query
+summaries with exact refinement. Papadimitriou--Yannakakis already supply
+multiplicative geometric grids for approximate Pareto sets. The grouped
+construction is an application of this existing principle; it is not a new
+compression paradigm. The exact $K^{1/3}$ max--min comparison is a specific
+analytical-derived result whose publication novelty has not been established.
+A useful next check must test its assumptions, arithmetic and cost on a
+fixed explicit protocol, not assume a dissertation contribution from it.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The observable and two prepared summaries} (p.~\pageref{basis0}) and
+\emph{A concrete analytical-checkable case} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{Low} Y. Low, A. X. Zheng. Fast Top-K Similarity Queries Via Matrix
+Compression. CIKM2012,2070--2074. Extended MSR-TR-2012-81,Sections2.1--2.4
+inspected, including Lemmas2.1--2.2,Theorem2.3 andCorollary2.4.
+\url{https://www.microsoft.com/en-us/research/wp-content/uploads/2012/08/topk.pdf}.
+\bibitem{PY} C. H. Papadimitriou, M. Yannakakis. On the Approximability of
+Trade-offs and Optimal Access of Web Sources. FOCS2000,86--92. FocusedSection2
+throughTheorem1 anditsproof; lateralgorithmsnotaudited.
+\url{https://doi.org/10.1109/SFCS.2000.892068}.
+\end{thebibliography}
+\end{document}
