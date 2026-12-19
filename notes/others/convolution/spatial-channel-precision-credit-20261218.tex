@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Causal precision credit at a spatial matrix-to-vector boundary}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Receiver and sufficient condition}\label{basis0}
+Fix one spatial position of a convolution, or one output row of a
+matrix multiplication. Let \(x=(x_1,\ldots,x_m)\in\mathbb R^n\) be
+the finite uncoded reference at that position, split into disjoint
+channel panels \(x_j\). After coding panel \(j\) in mode \(q\), the
+receiver sees \(x_j+e_{jq}\). The receiver is unweighted RMSNorm
+with positive regularizer \(\varepsilon\), applied across all
+\(n\) channels. Let \(1/k\) be the target extra relative Euclidean
+error after the receiver, for integer \(k\ge1\).
+
+Define \(X_j=\|x_j\|_2^2\), \(E_{jq}=\|e_{jq}\|_2^2\), and
+\(a=(k+1)^2\). The sufficient condition is
+\[
+ \sum_j E_{j,q_j}\le \frac{1}{a}\sum_j X_j.
+\]
+Disjoint channel supports give both sums exactly before normalization.
+Append the coordinate \(\sqrt{n\varepsilon}\) and write RMSNorm
+as unit normalization followed by projection and multiplication by
+\(\sqrt n\). For any two nonzero vectors \(u,v\) the squared distance
+of their normalizations equals
+\((\|u-v\|^2-(\|u\|-\|v\|)^2)/(\|u\|\|v\|)\).
+With \(\delta=1/(k+1)\), the sufficient condition yields an error
+relative to the uncoded projected RMSNorm output of at most
+\(\delta/\sqrt{1-\delta}\le 1/k\).
+If \(x=0\), the condition forces zero coded error.
+
+\section{State and prefix feasibility}
+Suppose the producer can obtain a lower bound \(L_j\le X_j\) and
+upper bounds \(U_{jq}\ge E_{jq}\) as panel \(j\) arrives.
+The exact-return mode always has \(U_{jq}=0\).
+Let \(D\) denote a monotone, nonnegative downward rounding map.
+Starting with \(R_0=0\), accept a mode when
+\(R_{j-1}+L_j-aU_{jq}\ge0\), and store
+\[
+ R_j=D(R_{j-1}+L_j-aU_{jq}).
+\]
+Inductively \(0\le R_j\le
+\sum_{i\le j}(X_i-aE_{i,q_i})\). Therefore all committed modes
+remain extendable with exact delivery. A variant with \(R_{j-1}=0\)
+at each decision enforces independent per-panel budgets.
+The shared rule can use earlier surplus without receiving future
+panels, reopening a transmission or evaluating a second GEMM.
+It can keep one scalar per simultaneously active spatial position.
+
+The exact unrounded prefix constraint is necessary for guaranteeing
+the same \emph{additive sufficient condition} against all unseen
+continuations if an all-zero suffix is admissible. A negative
+prefix then remains negative for that suffix even with exact
+delivery. This claim neither makes the additive condition necessary
+for RMSNorm error nor makes the greedy mode choice globally
+byte-optimal. A future low-cost mode could spend credit more
+efficiently than a present one.
+
+\section{Which boundaries share the same state}\label{basis1}
+Bilinear computation before the boundary may use a banked implicit
+im2col gather, Winograd followed by its local inverse, or a direct
+matrix product. Once it emits disjoint channel panels of the same
+receiver row, the units and update rule coincide. The arrival order,
+size of \(L_j,U_{jq}\), and costs of reaching that boundary may differ.
+Transformed-plane messages before a Winograd inverse do not generally
+give disjoint spatial residuals. For example, two perturbations
+of value \(d\) at inputs to a sum give error energy \(4d^2\),
+twice their separately counted energies. One would need the signed
+support map or a coupled bound there. The same issue arises with two
+independently coded parents of a residual addition.
+
+For covering signed dyadic integer codes with step \(h\) and no
+clipping, \(|e_i|\le \min(|x_i|,h/2)\), since zero is a grid point.
+Exponent-bin counts \(c_b\) and binwise upper input magnitudes
+\(M_b\) imply
+\[
+ E_{\mathrm{integer}}\le U_{\mathrm{integer}}=
+ \sum_b c_b\,\min(M_b,h/2)^2
+\]
+where \(E_{\mathrm{integer}}\) is the panel's squared coding error.
+It is possible to accumulate bins and a
+running energy lower bound in a common pass and price the bin
+processing separately. A uniform bound based on the single peak
+is cheaper. The implementation uses unsigned outward dyadic
+summaries on a common binary32 lattice for both observations.
+The receiving normalization is evaluated in binary64 in the
+archive audit. Quantized normalization or affine modulation
+requires an additional contract.
+
+\section{Coupling to storage and packet service}
+Let \(M\) be the producer capacity available for result records,
+\(s\) the reserved record size for one in-flight tile, and \(l\)
+the storage for all live row ledgers in an issue order. A reuse
+batch of \(B\) tiles is admissible only when \(Bs+l\le M\).
+In particular, at \(M=Bs\) any positive \(l\) removes that batch
+unless the state is placed elsewhere or an existing lifetime is
+shortened. Which weight traffic is added then depends on the
+weight order and initial cache state. If the admitted batch set
+is \(1,2,4,8\), a small reservation can halve the maximum batch.
+
+On a link moving \(w\) bytes per tick with whole-message service,
+a vector carrying \(p\) data bytes and \(t\) tag bytes occupies
+\(\lceil(p+t)/w\rceil\) ticks. Reducing \(p\) can leave that service
+time unchanged. Even a strict reduction in link service may
+leave the end-to-end makespan unchanged if the critical path
+is in matrix or weight service. The storage and packet tests
+are separate from numerical feasibility and are applied to the
+same set of typed graph cuts. They explain why a proof of
+admissibility and a smaller packed payload can coexist with
+increased completion time.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Receiver and sufficient condition} (p.~\pageref{basis0}) and
+\emph{Which boundaries share the same state} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-spatial-precision-credit/README.md}{2026-12-18 spatial precision credit}.
+\end{itemize}
+
+\end{document}

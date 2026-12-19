@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Joint activation-code cells for two temporal convolution lowerings}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{One perturbation across the two hardware paths}\label{basis0}
+Let $x=(x_0,x_1,x_2,x_3)$ be the source values at one physical
+tap/channel lane of four frames. Adjacent three-frame convolution
+windows share two frames. Implicit im2col uses the same $x$ in its
+overlapping gathers. Temporal Winograd evaluates
+\[
+ T x=(x_0-x_2,\ x_1+x_2,\ x_2-x_1,\ x_1-x_3).
+\]
+For fixed E4M3 packet codes, scales and source extrema, define the
+four raw code intervals $C_i$ and four transformed code intervals
+$D_i$, with native raw values restricted to a set $G$ of BF16 values
+on the declared common lattice. The feasible set is
+\[
+ F = \{x\in G^4:x_i\in C_i,\ (Tx)_i\in D_i\
+               \text{ for } i=0,1,2,3\}.
+\]
+Fixed endpoint lanes can ensure that every raw and transformed
+packet retains its extrema and thus its chosen scale. The full
+fixed-message set also allows those extrema to move to other lanes.
+Fixing their locations yields a subset suitable for constructing
+lower bounds on ambiguity. For an upper bound on the full knowledge
+cell, allow moving extrema or use the broader box without anchors.
+
+\section{A two-coordinate support calculation}
+\begin{proposition}
+For a fixed pair $(x_1,x_2)=(b,c)$ in $(C_1\cap G)\times(C_2\cap G)$,
+the feasible outer coordinates form the product
+\[
+    (G\cap C_0\cap(c+D_0))\;\times\;
+    (G\cap C_3\cap(b-D_3)),
+\]
+provided $b+c\in D_1$ and $c-b\in D_2$. When either factor is
+empty, the pair has no completion. For the other pairs, maximizing
+any linear functional over the outer coordinates requires just
+the smallest or largest BF16 value of each factor.
+\end{proposition}
+The statements follow by substituting $b,c$ into the four transform
+rows. Fixing $b$ restricts $c$ to the interval
+$(D_1-b)\cap(D_2+b)\cap C_2$. The support over the full case can
+therefore enumerate feasible middle pairs and use endpoint queries
+on sorted $G$. Within the anchored set, separate tap/channel lanes
+can optimize independently. If a middle set is subsampled, the
+result is an attainable lower bound on maximal support. A spatial
+transform involving different lanes can invalidate this product
+factorization. The support then depends on the shared-source
+constraints coupling its transform rows.
+
+\section{Preserving both residual streams}\label{basis1}
+Within a lane, also require absolute residual magnitudes in both
+code systems to remain identical. Every raw coordinate then has
+at most two choices, namely its original value and the reflection
+about its decoded value, so the four-coordinate case checks at most
+sixteen assignments. Verify native representability, code intervals
+and the transformed magnitude conditions on each candidate. There
+is no corresponding assumption that the entire transform commutes
+with quantization.
+
+If two lanes in one packet admit opposite nonzero raw changes
+$\delta$ and $-\delta$, then their transformed changes are also
+opposite by linearity. In a raw or transformed stream whose value
+changes, magnitude preservation gives signed residuals $r$ and
+$-r$ in the two lanes, and the change exchanges them. Consequently
+each such pair preserves the complete signed residual multiset in
+all eight streams, and preserves each coordinate's absolute
+residual. Disjoint pairs compose while the fixed code constraints
+and extrema hold. This suffices to construct alternatives, even
+when a complete search for all histogram-preserving assignments
+would be expensive.
+
+\section{What the receiver can distinguish}
+Re-encode every proposed raw source and verify both representations.
+Call $r_A,r_B$ the wide reference outputs at the same receiving node.
+If $k\|r_A-r_B\|>\|r_A\|+\|r_B\|$, their relative-error balls at
+budget $1/k$ are disjoint, excluding every answer determined by the
+joint message alone. A route selection counterexample additionally
+needs the admissible route menus to be nonempty and disjoint. A
+menu that becomes empty establishes a required fallback for that
+source. Finite reconstruction of the receiving values and the
+traffic for gathering a second set of codes are separate steps.
+The joint-message case is an information control. A runtime
+selector can use both views before issue only if it can afford
+both source encodings and can see them before commitment.
+
+For two fixed candidates $y_d,y_w$, their ranking at a common
+nonzero reference $r$ under relative Euclidean error is decided by
+the sign of
+\[
+ \|r-y_d\|^2-\|r-y_w\|^2
+ = 2(y_w-y_d)^T r + \|y_d\|^2-\|y_w\|^2.
+\]
+The relative denominator is the same for both. Hence the receiving
+direction $y_w-y_d$ isolates the question of ranking. This direction
+does not determine whether either candidate meets the absolute
+relative-error limit. Pull back this direction through the two
+normalizations and trained convolutions about the original source
+to obtain a linear search objective. Its extrema are proposals.
+The exact finite receiving evaluation decides both ranking and
+the two threshold tests.
+
+To examine intermediate sources, let $x_\theta=(1-\theta)x+\theta z$
+for a source $x$ and supported endpoint $z$. A real interpolant
+can lack native representability. In each lane choose a nearest
+native point in $F$ under the $\ell_1$ distance to $x_\theta$.
+For fixed middle coordinates, choose each outer value nearest to
+its target in the relevant sorted BF16 interval. Compare the total
+distance across middle pairs. This search stays inside both code
+cells and is exact on the retained middle grid for the anchored
+set. Along the resulting discrete path the candidate outputs are
+constant. Test the reference before and after the vector receiver
+using the common finite arithmetic contract. This provides a way
+to locate changes in admissible menus without assuming continuity
+of a program containing finite rounding.
+\section{Cost and guarantees of a refinement}
+Let $h$ denote the pair of code streams and any metadata already
+available at the commitment event. A further observation $g(x)$
+refines the fiber of $h$. For a pre-issue policy with two candidate
+lowerings, feasibility is equivalent to at least one route being
+admissible throughout each observed refined fiber, or to the
+availability of a feasible wider action on that fiber. A witness
+pair with disjoint nonempty low-precision menus gives a necessary
+condition: a refinement that claims to choose a low-precision
+route for both inputs must separate the pair. Separating a finite
+witness set is only a minimum requirement for a uniform guarantee.
+The observation also has a deadline determined by when the raw
+source can be released and when either array path commits. This
+is where the service contract joins the numerical one. A shaped
+linear statistic that distinguishes code-equivalent inputs can
+still be too late or too expensive if it duplicates the second
+operand encoding or the matrix work.
+
+The temporal case permits a product across lanes after the extrema
+anchors are chosen. Spatial Winograd over adjacent tiles can share
+source coordinates across multiple transformed planes and tiles.
+An extension should identify the connected components or separator
+coordinates of those constraints. An independent lane solution
+is an outer support bound unless it can reconstruct one common
+spatial source, with the original buffer layout and packet scale
+contracts.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One perturbation across the two hardware paths} (p.~\pageref{basis0}) and
+\emph{Preserving both residual streams} (p.~\pageref{basis1}).
+
+\end{document}

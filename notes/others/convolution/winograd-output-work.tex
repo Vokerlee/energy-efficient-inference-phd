@@ -1,0 +1,146 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\title{Winograd axis selection and the cost of the output path}
+\author{}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Established filtering identities and derived
+conditional work counts. This note does not claim a new convolution algorithm,
+a cycle-accurate schedule or measured energy savings.
+
+\section{Common output and arithmetic contract}\label{basis0}
+Consider dense convolution in $D\in\{1,2,3\}$ dimensions, with a size-three
+kernel in every dimension, unit stride and dilation, $C\geq1$ input channels
+and $O\geq1$ output channels. All sizes are integers. Select $d$ transformed
+axes, where $0\leq d\leq D$, and use the established $F(2,3)$ identity on
+each selected axis~\cite{lavin,lan}. Other axes retain ordinary three-tap
+reductions. One complete output tile has length two along each selected
+axis and length one otherwise, hence $2^d$ output positions. Masked tails,
+source availability, causal chunk boundaries and padding require separate
+accounting.
+
+Let $K\geq1$ be the physical reduction width and $N\geq1$ the output-panel
+width. Each primitive multiplies one length-$K$ row by one $K\times N$
+weight panel. The discussion counts one output panel; multiply tile counts
+by $\lceil O/N\rceil$. With dense packing of all untransformed taps into
+the reduction, define
+\begin{equation}
+ P_d=4^d,\qquad R_d=3^{D-d}C,\qquad
+ g_d=\left\lceil R_d/K\right\rceil.
+\end{equation}
+Here $P_d$ counts transformed coordinates, $R_d$ is the logical reduction
+length per coordinate, and $g_d$ counts physical K groups. There are
+$V_d=P_dg_d$ partial output vectors per tile. A vector contains $N$ scalars;
+it is a work unit, not necessarily one clock cycle. Precision changes can
+change legal $K$ without changing $N$ or the output scalar type.
+
+\section{The separable inverse and K accumulation}
+For one transformed axis the inverse matrix is
+\begin{equation}
+ A=\begin{pmatrix}1&1&1&0\\0&1&-1&-1\end{pmatrix}.
+\end{equation}
+Each four-vector input line produces two output vectors using four vector
+additions or subtractions. Applying the axes successively gives
+\begin{equation}
+ I_d=4\sum_{j=0}^{d-1}2^j4^{d-1-j}
+     =2^{d+1}(2^d-1),\qquad I_0=0.
+\end{equation}
+The index $j$ counts axes already transformed: each has length two; the
+remaining input axes have length four. Thus $I_d$ equals $0,4,24,112$ for
+$d=0,1,2,3$. These are operation counts for this separable graph, not minimal
+circuit counts or claims about a vector unit's throughput.
+
+If all $g_d$ partials leave the matrix unit and are summed externally before
+one inverse, the external vector-add count is
+\begin{equation}
+ J_d=P_d(g_d-1)+I_d.
+\end{equation}
+The first term performs K accumulation. It must also be charged for direct
+convolution ($d=0$). Normalizing both counts by the same $2^d$ final output
+positions gives
+\begin{equation}
+ v_d=2^dg_d,\qquad j_d=2^d(g_d+1)-2.
+\end{equation}
+Lower-case $v_d,j_d$ denote counts per final output position and output panel.
+The inverse is applied after reduction, so its work is not multiplied by
+$C$ in this schedule~\cite{lan}.
+
+Two established alternatives require distinct ledgers. Internal K retention
+can reduce emitted vectors from $P_dg_d$ to $P_d$, but needs actual internal
+accumulation and compatible partial scales. Alternatively, inverse-before-K-sum
+requires $g_d I_d+2^d(g_d-1)$ external additions and can change retained-state
+requirements. Equality in real arithmetic does not establish identical
+floating-point results after reordering. Quantized partial-scale retirement
+is additional work~\cite{andri}.
+
+\section{A precision-dependent tie}\label{basis1}
+Take $D=3$, $C=128$ and complete tiles. Per final output position:
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+ & \multicolumn{2}{c}{$K=128$} & \multicolumn{2}{c}{$K=256$}\\
+$d$ & $v_d$ & $j_d$ & $v_d$ & $j_d$\\
+\midrule
+0 &27&26&14&13\\
+1 &18&18&10&10\\
+2 &12&14&8&10\\
+3 &8&14&8&14\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $K=256$, two-axis and three-axis mappings emit equally many partials,
+but the three-axis inverse requires more additions. At $K=128$, the
+three-axis mapping saves partials without increasing this external-add count.
+This is a geometry/cost coupling, not proof that either mode has better
+network quality or lower total energy.
+
+Weight representations differ too. Before padding, a mapping needs
+$P_dR_dO$ coefficients. For one output panel, dense physical storage requires
+$P_dg_dKN$ coefficient slots. In the $K=256$ example the three-axis mapping
+uses twice as many padded coefficient slots as the two-axis mapping, despite
+equal partial counts. Reload frequency, precision and SRAM access energy
+still need their own schedule.
+
+\section{A faster core does not remove interface bounds}
+Assume FP32 partial emission. Its conditional output volume per tile and
+panel is $B_{\rm out}=4NV_d$ bytes. For $N=128$, every emitted vector has
+512 bytes, independently of input precision. Quantizing the input alone
+cannot shrink this declared output width. Inverse fusion or internal
+accumulation can change the volume only through an implemented alternative.
+
+For a full workload let $V$ count core primitives, $J$ count external vector
+additions, and $B_{\rm in},B_{\rm out}$ count transfers on declared input and
+output links. Let $\rho_{\rm core},\rho_{\rm add}$ be sustainable operation
+rates per second, and $\beta_{\rm in},\beta_{\rm out}$ link bytes per second.
+Any implementation obeying those resources has the optimistic lower bound
+\begin{equation}
+ t\ \geq\ \max\!\left\{
+ \frac{V}{\rho_{\rm core}},\frac{J}{\rho_{\rm add}},
+ \frac{B_{\rm in}}{\beta_{\rm in}},\frac{B_{\rm out}}{\beta_{\rm out}}
+ \right\}.
+\end{equation}
+The variable $t$ is execution time in seconds. Shared resources, dependencies,
+weight setup, input transforms and finite buffering can increase it. Raising
+only $\rho_{\rm core}$ cannot bypass another term. None of these counts
+assigns energy coefficients or equates GPU runtime with target-device time.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Common output and arithmetic contract} (p.~\pageref{basis0}) and
+\emph{A precision-dependent tie} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{lavin} A. Lavin and S. Gray. Fast Algorithms for Convolutional Neural
+Networks. CVPR, 2016. \url{https://arxiv.org/abs/1509.09308}.
+\bibitem{lan} Q. Lan et al. High Performance Implementation of 3D Convolutional
+Neural Networks on a GPU. Computational Intelligence and Neuroscience,
+2017, 8348671. \url{https://doi.org/10.1155/2017/8348671}.
+\bibitem{andri} R. Andri et al. Going Further With Winograd Convolutions:
+Tap-Wise Quantization for Efficient Inference on 4x4 Tiles. MICRO, 2022.
+\url{https://arxiv.org/abs/2209.12982}.
+\end{thebibliography}
+\end{document}

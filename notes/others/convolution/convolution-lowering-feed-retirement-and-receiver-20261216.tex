@@ -1,0 +1,393 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+\title{Convolution lowers to different feed and retirement demands}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Matched hardware paths}\label{basis0}
+Consider a dense stride-one $3\times3$ convolution on an interior
+$2\times2$ output tile with $C$ input channels and one group of 128
+output channels. The hardware alternatives are banked implicit
+im2col and Winograd $F(2,3)$. Implicit im2col can gather and pack
+windows directly from the feeder. Its schedule need not allocate an
+expanded tensor. Winograd reads a $4\times4$ patch, transforms its
+activations, executes 16 channel contractions with prepared weight
+planes, then reconstructs four spatial outputs. Both execute
+contractions on the same matrix engine.
+
+Let $K$ be the physical reduction width. Assume dense packing of
+the $9C$ direct terms, one Winograd coordinate per contraction, and
+no bundling across distinct LHS vectors. The matrix-input issue
+counts per output tile are
+\[
+ I_D=4\left\lceil\frac{9C}{K}\right\rceil,\qquad
+ I_W=16\left\lceil\frac{C}{K}\right\rceil.
+\]
+Each LHS issue is 256 B and an externally returned vector is 512 B
+(128 FP32 values). If the engine can finish all $K$ panels of a
+contraction before external retirement, with the Winograd inverse
+located beyond that boundary, the return counts are $R_D=4$ and
+$R_W=16$. If every $K$ panel instead retires separately, the counts
+are $R_D=I_D$ and $R_W=I_W$. These are two explicit architectural
+controls. Pinning the inverse inside or beyond that boundary changes
+which path pays for its input traffic. The return bus and each
+buffer it can access must be specified for that case.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Format ($C=64$) & $K$ & $I_D$ & $I_W$ & $R_D/R_W$ with local $K$ sum \\
+\midrule
+BF16 & 128 & 20 & 16 & 4/16 \\
+FP8 & 256 & 12 & 16 & 4/16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The padded LHS volumes are 5120/4096 B and 3072/4096 B,
+respectively. Completed contraction returns occupy 2048/8192 B.
+These are per-tile interface volumes. The logical Winograd weight
+planes, their padding, residency, and reload traffic are separate.
+
+\section{A feed--retirement crossover}\label{basis1}
+Let $p>0$ denote sustained LHS issues per unit time and $q>0$ denote
+sustained complete contraction returns per unit time. In the ideal
+projection with independent resources and perfect overlap, define
+\[
+ T_D=\max(I_D/p,4/q),\qquad T_W=\max(I_W/p,16/q).
+\]
+The expressions are lower bounds on elapsed time per completed tile
+when the same rates hold on a physical schedule. In this projection,
+$T_W<T_D$ holds if and only if $I_W<I_D$ and $q/p>16/I_D$.
+Indeed $16/q>4/q$, so any Winograd advantage requires the direct
+path to be limited by its issue time and both Winograd terms to be
+strictly below $I_D/p$. At $C=64$ in BF16 the threshold is $q/p=4/5$.
+In the FP8 case the Winograd issue count already exceeds the direct
+count. If instead each K partial retires separately, the two projected
+costs are $I_D\max(1/p,1/q)$ and $I_W\max(1/p,1/q)$, and this
+particular return-driven reversal disappears. Accelerating $p$
+while leaving $q$ fixed can thus reverse the projected ranking in
+one retirement design and preserve it in the other.
+
+\subsection{Shared link and inverse placement}
+Now place the 256 B LHS transfers and 512 B returns on one common link.
+Let $s$ be the time for one matrix issue in units of one 256 B link
+transfer. In an ideal steady-state projection, the direct and
+Winograd demands are
+\[
+ S_D=\max(s I_D,I_D+8),\qquad S_W=\max(s I_W,I_W+32).
+\]
+The result follows by adding traffic on the shared link and taking the
+maximum across it and the matrix engine. With an external inverse,
+Winograd has a strictly lower projection precisely when
+$I_W<I_D$ and $I_W+32<S_D$. If $I_W\ge I_D$, both resources
+favor direct or tie. If $I_W<I_D$ and $I_W+32<S_D$, both terms
+of $S_W$ are strictly below $S_D$.
+
+At $C=64$ and $K=128$, the two paths therefore require 28 and 48
+link tokens per tile. The pure Winograd projection wins only if
+$s>48/20=2.4$. At $C=64$ and $K=256$, it cannot win in this
+projection because both its issue and return counts are larger.
+The same BF16 example can take a different rank when the inverse
+is moved before the shared link and can write final spatial outputs
+directly. The Winograd path then sends four final vectors across the
+link, giving 24 link tokens per tile. If the inverse uses a dedicated
+resource that can overlap with both the matrix engine and the link,
+write $v$ for its sustained 128-lane addition rate per 256 B link
+transfer time. One separable $F(2,3)$ inverse costs 24 vector
+additions per tile. Its service projection is
+\[
+ S_W^{\rm local}=\max(16s,24,24/v).
+\]
+At $s=2$, the three projected service times for direct, Winograd
+with external inverse, and Winograd with local inverse are
+$40$, $48$ and $\max(32,24/v)$. The local inverse changes the
+ranking when $v>3/5$, conditional on the projected service rates,
+ready inputs, and enough local buffering to overlap these stages.
+The internal 16 results still need to reach the inverse. If their
+transfer shares a budget with other traffic or the inverse prevents
+local $K$ reductions from overlapping, its service is charged on
+the corresponding resource.
+
+The shared-link example also separates potential energy savings from
+lower projected time. With external inverse, let $e_I$ denote energy
+per matrix issue including its LHS link transfer, and $e_R$ the
+energy per raw FP32 return over that link. Under a common per-event
+energy approximation, $E_W-E_D=-4e_I+12e_R+\Delta E_{\rm rest}$,
+where $\Delta E_{\rm rest}$ accounts for all other differences,
+including input preparation, weight service and reconstruction.
+A lower issue count can therefore coincide with higher projected
+energy even when the shared-link time condition holds.
+
+For a physical comparison add all limiting resources. Use the same
+input tile, output coverage and precision contract. Count source-bank
+reads and simultaneous writes, extraction and packing, input
+transforms, padded issues, weight traffic, result and reconstruction
+state, and output-vector work. Shared resources combine their demands
+before taking a maximum. Pipeline precedence and finite queues can
+make the lower bound unattainable. Energy requires per-resource costs
+and is separate from the projected time. The prior shape inventory
+contains partial-emission and inverse-transform counts for spatial,
+full 3D and one-axis paths~\cite{axis}.
+
+\section{Source reuse and numerical contract}
+The union of the four spatial windows for an interior tile is the
+same 16 source pixels accessed by the Winograd patch transform.
+For an $h$ by $w$ contiguous grid of such tiles, the union has
+$(2h+2)(2w+2)$ pixels. Under dense sensitivity to every source
+coordinate and with no initial cached copy or equivalent summary,
+if the same source representation is stored in the same banks, both
+paths require reading each corresponding source word at least once.
+This follows by changing a single unread scalar on which a reference
+output depends. It is an exact-convolution lower bound. If $n_b$
+distinct words lie in bank $b$ with one read port, $\max_b n_b$
+cycles are necessary at each bank's clock. Overlap reuse could let
+either path attain the compulsory distinct-word count, subject to
+routing and live capacity. The im2col sequence can reuse cached words
+across LHS issues. The 16 Winograd coordinates can reuse the same
+source patch but incur transform operations and live storage. Their
+order, spatial halo lifetimes and partial-result service determine
+whether they can overlap with the bank stream. In particular, proof
+of a lower matrix-issue count does not establish a higher sustained
+rate of complete tiles. The previously audited feeder policy used
+conditional bank maps and explicit finite queues~\cite{feeder}.
+
+\subsection{Bank feasibility at a proposed output cadence}
+Fix a candidate order and launch times for all packets of one lowering.
+For each required source word $j$, let $b(j)$ be its physical bank,
+$r_j$ the first cycle when the written word can be read, and $d_j$
+the last legal read cycle. The latter is the earlier of the first
+requiring packet's deadline and the last read before overwrite in the
+circular buffer. Assume one read suffices because the word can be
+retained for subsequent uses. Let $S_b$ be the set of free read slots
+in bank $b$, after excluding occupied slots. In a shared single-port
+scenario this excludes write slots. With independent read and write
+ports a concurrent write can affect word availability without consuming
+the read slot.
+
+For independently served banks, a read calendar exists exactly when
+every integer interval $[u,v]$ in each bank satisfies
+\[
+ \#\{j:b(j)=b,\ r_j\ge u,\ d_j\le v\}
+ \;\le\; |S_b\cap[u,v]|.
+\]
+Necessity follows because the indicated words must all be read within
+those slots. For sufficiency, any collection of word windows has a
+union of disjoint contiguous intervals before occupied slots are removed.
+Each window belongs to one component. The inequality for each component
+provides at least as many free slots as windows belonging to it. Summing
+over the components gives the matching condition for the selected words.
+Apply the condition only to nonempty windows. An empty window is
+individually infeasible.
+
+This gives a short explanation when a proposed packet cadence fails.
+In one bank with free slots $0,1$, two windows $[0,0]$ overload cycle~0.
+The same two reads with windows $[0,0]$ and $[0,1]$ fit. Both calendars
+request the same byte count and use the same bank. The difference is
+the concentration of deadlines. For a common spatial output cadence,
+derive the two lowerings' deadlines from their preparation schedules
+and identify any overloaded interval. An interval from a fixed order
+proves that order infeasible at the prescribed cadence. Excluding a
+lowering at that cadence requires exclusion of its allowed orders.
+The criterion grants enough live storage and independent per-bank
+read steering. Check actual retained-word lifetimes, simultaneous
+multi-bank routing, and result credits in the combined schedule.
+
+\subsection{Trading RHS loads for live partial results}
+Fix one output-channel panel and $T$ spatial groups. In a family of
+weight-stationary schedules, all groups in a batch use the same list of
+$M$ distinct weight blocks, one block at a time in a fixed order.
+Reorder independent accumulators while preserving the ordered $K$
+reductions of every individual accumulator. Each group reserves $r$
+bytes for partial results and reconstruction until it completes. Let
+$A$ be the number of weight blocks that fit in a least-recently-used
+cache and $B\ge r$ the result capacity available to this panel.
+With cold weights, complete prepared operands, no other weight accesses,
+and a barrier after each batch, the minimum number of loads in this
+family is
+\[
+ L(T,M,A,B,r)=
+ \begin{cases}
+ M,& A\ge M,\\
+ M\left\lceil T/\lfloor B/r\rfloor\right\rceil,& A<M.
+ \end{cases}
+\]
+For $A\ge M$ the first batch leaves all blocks resident. For $A<M$,
+between two touches of a block in successive batches there are exactly
+$M-1$ distinct other blocks, so every batch loads all $M$. A batch of
+size $\lfloor B/r\rfloor$ attains the stated bound after allowing the
+last batch to be shorter. The formula concerns weight loads in this
+scheduling family. Operand preparation, return service and the latency
+of opening larger batches enter the full comparison separately.
+
+The no-reload boundary also has a schedule-independent form under
+explicit residency assumptions. Suppose each result group needs all
+$M$ weight blocks, no result group can retire before consuming all of
+them, and the cache has $A<M$ block slots. Require exactly one load
+per block, with no recomputation, spill or second copy. At the first
+eviction that frees a slot for a previously unloaded block, each group
+must already have consumed every evicted block. Otherwise it will miss
+a required contribution. Each group has therefore started. None can
+have completed, since a required block is still unloaded. If a started
+group reserves a fixed $r$ bytes until completion, the result store
+must hold $Tr$ bytes at that cut. A weight-stationary batch of all $T$
+groups attains the bound for a single panel with sufficient LHS
+storage, serial retirement and at least one RHS block slot. More
+precise subvector representations can change the byte bound while
+preserving the requirement for $T$ live identities. With sparse or
+heterogeneous dependencies, the same cut identifies the groups that
+need at least one already evicted block and at least one unloaded
+block. Their live state provides a lower bound for each allowed
+weight-loading order.
+
+With one RHS block slot and immediate independent retirement, the
+sparse case is exact for a fixed loading order. At position $j$ in
+that order, let $C_j$ sum the record sizes of groups whose first
+required block precedes $j$ and whose last required block follows
+$j$. Let $F_j$ sum the groups finishing at $j$ that started earlier,
+and $S_j$ sum the groups starting at $j$ that finish later. Finally
+let $U_j$ be the largest record of a group needing only block $j$
+(zero if there is none). The required capacity is
+\[
+ \max_j\left(C_j+\max(F_j,S_j,U_j)\right).
+\]
+The earlier- and later-side residency cuts force $C_j+F_j$ and
+$C_j+S_j$, and an isolated group at this block forces $C_j+U_j$.
+Serve finishing groups first, then isolated groups one at a time,
+then starting groups. The crossing groups stay allocated throughout,
+and their contributions at $j$ can be placed within the same bound.
+This attains the three cuts. A prescribed downstream retirement order
+or asynchronous writeback makes the cuts lower bounds and requires an
+additional completion model. The sparse extension supplies a testable
+prediction for any proposed order of RHS blocks, including the
+operand groups created by an activation-dependent mask.
+
+\subsection{Certificates from two required weight blocks}
+Use the one-slot, one-load schedule, with all uses of a block served
+before it is replaced.
+For distinct RHS blocks $u,v$, let $P(u)$ contain $u$ and all its
+mandatory predecessors, and let $S(v)$ contain $v$ and all its
+mandatory successors. These relations may encode the native order of
+reduction fragments. If a legal order places $u$ before $v$, consider
+the cut immediately after retiring $u$. Every result group that
+requires some block in $P(u)$ has started. Every group that also
+requires some block in $S(v)$ remains unfinished. The sum of their
+record sizes is a lower bound for that orientation. If both orientations
+are possible, the minimum of the two bounds holds over all legal
+orders. The maximum over all tested pairs is a valid capacity bound.
+It also holds for a controller that only knows some active incidences,
+provided the prerequisite and successor relations used are mandatory
+for every permitted completion of the partial observations.
+
+A pair of blocks required by every group certifies the dense live
+group bound even if almost all other incidences disappear. For $T$
+groups and $M$ blocks, two common blocks and an exclusive allocation
+of all remaining blocks can have $2T+M-2$ incidences while still
+requiring every group to be live at once. Alternatively, if each
+block is required by only one group, loading all blocks of each group
+consecutively requires only one result record. Thus a percentage of
+zero lanes or omitted products does not determine the live-state
+requirement. This remains true at equal block count and equal group
+degrees. For $T=3q+1$, give every group two common blocks and one
+private block, for $T+2$ distinct blocks and three incidences per
+group. The required peak is $T$ records. In a second instance use
+$q$ cohorts of three groups and one singleton cohort. Give each
+cohort its own three blocks, required by every group in the cohort.
+It again uses $T+2$ distinct blocks and three incidences per group.
+Scheduling one cohort at a time gives peak three, which the three
+cohort-common blocks also force for $q\ge1$. Both examples admit the
+one-slot schedule and have the same total nonzero incidence count.
+
+A targeted online witness needs to see only the required
+edges for a pair. It may prioritize their preparation and reuse the
+prepared packets in the normal issue order. Its benefit depends on
+the advance of the certificate relative to the added raw-bank and
+packed-operand lifetimes.
+
+For a stride-one $3\times3$ spatial stencil with one-cell zero padding
+and no holes in the input, the number of valid coordinate--tap pairs is
+$(3H-2)(3W-2)$ on an $H$ by $W$ image. In one dimension the three
+offsets have $L-1,L,L-1$ valid pairs, and the two dimensions factor.
+The structural padding fraction of the spatial tap work therefore
+decays with the perimeter-to-area ratio. Complete packed issue skips
+have a separate count. If tap $j$ occupies $[jC,(j+1)C-1]$ in the
+flattened reduction dimension, then the active issues at one spatial
+site are exactly the union of the $K$-block intervals intersecting
+these ranges for valid taps. This count can be compiled from the
+convolution geometry and repeated for each of the central and boundary
+classes. It gives the padded-packet baseline against which to measure
+any additional activation-dependent mask.
+
+For a $3\times3\times3$ convolution on a $2\times4\times4$ output
+region, let a group be one $2\times2$ spatial tile at one output time.
+There are eight groups. At reduction width 256, spatial Winograd
+$F(2,3)$ reduces across $3C$ terms per transform coordinate, and direct
+implicit im2col across $27C$ terms per output. Thus the panel uses
+$M_D=\lceil27C/256\rceil$ and $M_W=16\lceil3C/256\rceil$ distinct
+weight blocks, respectively. If the direct group reserves four FP32
+vectors and the Winograd group reserves sixteen plane vectors and four
+inverse destinations, $r_D=2048$ and $r_W=10240$ bytes. At 16 KiB
+available for results, a batch can cover all eight direct groups or
+one Winograd group. At 80 KiB it can cover all eight in either route.
+These are capacity boundaries for this reservation rule. They are
+distinct from changes in matrix throughput or in the vector error
+after reconstruction.
+
+For fixed issue order, let $a_i$ be packet $i$'s preparation time and
+$s_i$ its issue and any deterministic weight load service. Starting a
+batch at time $t$ gives the completion of its $j$th issue as
+\[
+ \max\left(t+\sum_{i=1}^{j}s_i,\
+      \max_{1\le k\le j}\left(a_k+\sum_{i=k}^{j}s_i\right)\right).
+\]
+This follows by expanding the serial recurrence
+$c_i=\max(c_{i-1},a_i)+s_i$. The two terms can be compiled once per
+required spatial-group milestone. Credit and return timing then reuse
+the same preparation and weight-service trace. With a fixed FIFO
+completion order, a homogeneous result record size and $Q$ credits,
+admitting $b$ groups after $j$ earlier admissions requires completion
+of at least $\max(0,j+b-Q)$ earlier groups. The earliest feasible
+start satisfies that credit condition and the preceding matrix
+completion. Every subsequent milestone is monotone in that start, so
+the earliest recurrence minimizes completion for the fixed batch and
+service order. A different mode order or cache action changes the
+compiled transfer and requires a separate schedule.
+
+Use a common receiving vector operation $G$ (for example a residual
+join and ReLU), and require the same bound on
+$\|G(\widehat Y)-G(Y)\|$ for each physical path. Here $Y$ is the
+common reference convolution output, $\widehat Y$ is the output
+reconstructed by that path, and the same residual input and vector
+parameters are held on both evaluations. Share input rounding in
+one control, and in the remaining controls move rounding to the
+native window or Winograd coordinate. Quantization of repeated
+windows, coordinate mixing and the inverse transform can all change
+the joint error delivered to $G$. On constructed fixed-scale INT4
+and E2M1 cases, a common-source control yields identical tiles, and
+moving rounding can reverse the error ranking after ReLU~\cite{relu}.
+A real hardware comparison needs the full format and scale/accumulator
+contract and trace-backed producer and consumer rates. The crossover
+above is a prediction for those traces in its declared projection.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Matched hardware paths} (p.~\pageref{basis0}) and
+\emph{A feed--retirement crossover} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-04-winograd-reduction-and-output-cost.md}{2026-12-04 winograd reduction and output cost}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-05-finite-window-feeder}{2026-12-05 finite window feeder}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-lowbit-convolution-vector-contract}{2026-12-16 lowbit convolution vector contract}.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{axis} Tensor Inference Experiments.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/master/reports/2026-12-04-winograd-reduction-and-output-cost.md}{Reduction width, Winograd axes and output arithmetic}, 4 December 2026.
+\bibitem{feeder} Tensor Inference Experiments.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-05-finite-window-feeder}{Finite spatial feeder evidence}, 5 December 2026.
+\bibitem{relu} Tensor Inference Experiments.
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-16-lowbit-convolution-vector-contract}{Low-bit convolution lowering and vector-stage error}, 16 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\R}{\mathbb{R}}
+\title{Spatial basis transport through global affine normalization}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent This note records an established linear-algebra identity, its
+zero-mask consequence, and the conditions needed when retaining compressed
+activations across a normalization barrier. It does not claim a new theorem,
+a hardware implementation, or an energy improvement. Orthogonal computational
+invariance is used in quantization methods such as QuaRot~\cite{quarot}; spatial
+wavelet compression before pointwise convolution is also established~\cite{wcc}.
+The transformed axis and the handling of affine parameters determine which
+operators are compatible with a particular transformation.
+
+\section{Definitions and transport identity}\label{basis0}
+Let $M$, $C$, and $N$ be positive integers. The activation matrix
+$X\in\R^{M\times C}$ contains spatial positions in its rows and channels in its
+columns. Let $U\in\R^{M\times M}$ be orthogonal, so $U^{\mathsf T}U=I_M$,
+and define $V=UX$. Write $\mathbf 1_M$ for the all-one column vector and
+$w=U\mathbf 1_M$. Let $s(X)$ be the statistics used by an operator, and suppose
+\begin{equation}
+ s(UX)=s(X).
+ \label{eq:stat}
+\end{equation}
+The functions $a(s)\in\R^C$ and $b(s)\in\R^C$ define channel gains and biases.
+The operator is affine in $X$ once its statistics are fixed:
+\begin{equation}
+ F(X)=X\diag(a(s(X)))+\mathbf 1_M b(s(X))^{\mathsf T}.
+ \label{eq:operator}
+\end{equation}
+Here $\diag(a)$ is the diagonal matrix with diagonal $a$. The vectors can depend
+on current input statistics; they need not be constant across different inputs.
+
+\begin{proposition}
+Under~\eqref{eq:stat}, the basis-domain output is
+\begin{equation}
+ UF(X)=V\diag(a(s(V)))+w b(s(V))^{\mathsf T}.
+ \label{eq:transport}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Left-multiply~\eqref{eq:operator} by $U$, use $UX=V$ and
+$U\mathbf 1_M=w$, and replace $s(X)$ by $s(V)$ using~\eqref{eq:stat}.
+\end{proof}
+Applying the original bias to every transformed row generally violates this
+identity. In particular, its bias term is $w b^{\mathsf T}$, rather than
+$\mathbf 1_M b^{\mathsf T}$. A channel gain acts on the right, whereas the spatial
+basis acts on the left; their matrix products are compatible without rotating
+the channel gain.
+
+\section{A global-response normalization example}
+Global response normalization (GRN) uses spatial channel norms~\cite{grn}.
+For channel $c\in\{1,\ldots,C\}$, define
+\begin{equation}
+ g_c(X)=\left(\sum_{m=1}^{M}X_{mc}^2\right)^{1/2},\qquad
+ \bar g(X)=\frac{1}{C}\sum_{c=1}^{C}g_c(X),\qquad
+ n_c(X)=\frac{g_c(X)}{\bar g(X)+\varepsilon},
+ \label{eq:grnstat}
+\end{equation}
+where $\varepsilon>0$ is the numerical stabilizer. With learned channel
+parameters $\gamma_c$ and $\beta_c$, the real-arithmetic GRN map is
+\begin{equation}
+ F(X)_{mc}=X_{mc}+\gamma_c X_{mc}n_c(X)+\beta_c.
+\end{equation}
+It has $a_c=1+\gamma_c n_c$ and $b_c=\beta_c$ in~\eqref{eq:operator}.
+Each column norm is invariant under left orthogonal multiplication. Thus
+$g_c(V)=g_c(X)$, $n_c(V)=n_c(X)$, and~\eqref{eq:transport} applies.
+
+This statement does not generally apply to a spatial basis placed across
+per-position RMSNorm or LayerNorm over channels: their statistics belong to
+individual rows, which the proposed $U$ mixes. The feature-axis RMSNorm
+construction in QuaRot has a different transformed axis and affine-gain
+handling~\cite{quarot}. Pointwise nonlinearities such as GELU or SiLU also do
+not generally commute with a spatial basis. The graph between the transformed
+source and a receiving matrix multiplication must be checked explicitly.
+
+\section{Constant support and retained zero rows}\label{basis1}
+Suppose $U$ applies a complete orthonormal two-dimensional Haar transform to
+each $r\times r$ spatial block, with $r$ a supported power of two. Real
+incomplete boundary positions use the identity. Within a complete block,
+\begin{equation}
+ w_{\mathrm{block}}=r e_{\mathrm{LL}},
+ \label{eq:dc}
+\end{equation}
+where $e_{\mathrm{LL}}$ has one at the final low-frequency coordinate and zero
+elsewhere. The transformed bias therefore affects only that coordinate.
+At identity-mapped boundary positions, the corresponding entry of $w$ is one.
+For $r=4$, the low-frequency bias is $4\beta_c$ in channel $c$.
+
+Let $\widehat V$ be a retained, possibly compressed representation. Keep the
+original statistics $s(X)$, and define the corresponding affine reconstruction
+\begin{equation}
+ \widehat F_U=\widehat V\diag(a(s(X)))+w b(s(X))^{\mathsf T}.
+ \label{eq:retained}
+\end{equation}
+If an entire row $i$ satisfies $\widehat V_{i,:}=0$ and $w_i=0$, then
+$(\widehat F_U)_{i,:}=0$. This is an exact real-arithmetic zero-mask property,
+not a claim about the acceptability of dropping the row. A low-frequency row or
+an identity boundary has nonzero $w_i$ and cannot use this argument to ignore
+a nonzero bias.
+
+For a receiving channel-linear map with weights $W\in\R^{C\times N}$ and bias
+$d\in\R^N$, the exact uncompressed result satisfies
+\begin{equation}
+ F(X)W+\mathbf 1_M d^{\mathsf T}
+ =U^{\mathsf T}\left[\bigl(V\diag(a)+w b^{\mathsf T}\bigr)W\right]
+   +\mathbf 1_M d^{\mathsf T}.
+\end{equation}
+Thus zero detail rows can remain absent from the matrix product. The output
+is reconstructed before adding the receiving map's own ordinary-domain bias.
+This identity leaves the channel weights unchanged and does not require an
+additional matrix product to select a source precision.
+
+\section{Compression and statistics are separate error sources}
+Let $E=\widehat V-V$ and hold the original statistics fixed. The basis-domain
+affine error in~\eqref{eq:retained} is
+\begin{equation}
+ \Delta_F=\widehat F_U-UF(X)=E\diag(a),\qquad
+ \|\Delta_F\|_F^2=\sum_{c=1}^{C}a_c^2\|E_{:,c}\|_2^2
+ \leq \|a\|_\infty^2\|E\|_F^2.
+ \label{eq:error}
+\end{equation}
+The Frobenius norm is the square root of the sum of squared entries;
+$\|a\|_\infty=\max_c|a_c|$. A pre-normalization error budget on $E$ therefore
+does not by itself give the same relative error after normalization or at the
+network output. The dynamic gains and the downstream operators matter.
+
+If statistics are instead recomputed from the retained data, let $\widehat a$
+and $\widehat b$ denote the resulting gains and biases. The exact error becomes
+\begin{equation}
+ \widehat F_U-UF(X)
+ =E\diag(\widehat a)+V\diag(\widehat a-a)
+     +w(\widehat b-b)^{\mathsf T}.
+ \label{eq:staterror}
+\end{equation}
+The last two terms are absent only under additional conditions. Original norm
+statistics must be acquired before destructive compression if an algorithm
+relies on~\eqref{eq:error}; they cannot be silently replaced by statistics of
+lossy coefficients.
+
+All identities above concern real arithmetic. Moving additions, changing
+reduction order, or replacing ordered multiply/add operations by a collapsed
+affine expression can change floating-point results. Their numerical effects
+need separate checks. Retained zero masks and smaller payloads also do not
+establish a physical gain: transforms, statistics, staging, bias handling,
+post-gain requantization, inverse arithmetic, ports, and producer readiness must
+be included in a matched comparison. Channel-dependent gains generally prevent
+reusing one pre-normalization row/group quantization scale unchanged at a
+fixed-integer matrix interface.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Definitions and transport identity} (p.~\pageref{basis0}) and
+\emph{Constant support and retained zero rows} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{grn} S. Woo et al. ConvNeXt V2: Co-designing and Scaling ConvNets with
+Masked Autoencoders. CVPR, 2023.
+\url{https://arxiv.org/abs/2301.00808}.
+\bibitem{quarot} S. Ashkboos et al. QuaRot: Outlier-Free 4-Bit Inference in Rotated
+LLMs. NeurIPS, 2024.
+\url{https://proceedings.neurips.cc/paper_files/paper/2024/file/b5b939436789f76f08b9d0da5e81af7c-Paper-Conference.pdf}.
+\bibitem{wcc} S. E. Finder et al. Wavelet Feature Maps Compression for Image-to-Image
+CNNs. NeurIPS, 2022.
+\url{https://arxiv.org/abs/2205.12268}.
+\end{thebibliography}
+\end{document}

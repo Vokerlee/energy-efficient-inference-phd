@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Uniform receiving-error bounds and the deadline of a wide fallback}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Enclosing the whole joint code cell}\label{basis0}
+A packet observation gives the represented E4M3 codes, their
+scales, and the signed raw or transformed extrema. Closed
+midpoint intervals of adjacent representable levels give outer
+code cells, including tie boundaries. Clipping to the extrema
+conditions on the declared header. This relaxation does not pin
+which position attains an extremum and allows real values
+between native BF16 values. An upper bound over this set is also
+valid for every compatible native source.
+
+For one temporal lane use $a,b,c,d$ for the four raw coordinates
+and let $A,B,C,D$ denote their code intervals. Let $P,S,T,Z$
+be the code intervals of $a-c,b+c,c-b,b-d$, respectively. First
+intersect $B$ with $D+Z$ and $C$ with $A-P$. Let $B',C'$ denote
+the resulting intervals. Conditional on $b$, a valid $c$ is in
+\[
+ C'\cap(S-b)\cap(T+b).
+\]
+Pairwise comparison of the three lower and upper endpoints,
+together with $b\in B'$, gives the exact marginal interval of
+$b$. In particular the middle two transform rows imply
+$(S_{\min}-T_{\max})/2\le b\le(S_{\max}-T_{\min})/2$.
+Similarly for $c$. Recover the marginal intervals of $a$ and
+$d$ from $A\cap(C'+P)$ and $D\cap(B'-Z)$ using the tighter
+marginal intervals of the corresponding middle coordinates.
+The audit rounds interval endpoints outward on a dyadic lattice.
+It then relaxes the dependence between coordinates, so independent
+support computations still bound the joint cell.
+
+\section{What a signed sum can certify}
+In a source group, each value $x_i$ has a bound $l_i\le x_i\le u_i$.
+An early observer supplies $s_{\min}\le\sum x_i\le s_{\max}$.
+This interval is a singleton for a perfectly represented exact
+sum. For a signed INT8 moment, use the full rounding cell of
+the represented sum. The step must cover the possible group sum.
+
+\begin{proposition}
+For any coefficients $w_i$, the maximum of $\sum_i w_i x_i$
+is obtained by starting at all lower bounds and placing the
+available increment in descending order of $w_i$. Select the
+total sum of the increments by clipping the unconstrained
+maximum's sum to the permitted sum interval. Ascending order
+gives the minimum by the analogous construction.
+\end{proposition}
+For a fixed total increment, an exchange from a smaller weight to
+a larger one cannot decrease the objective until its capacity is
+filled. The optimal value as a function of total increment is
+piecewise linear with descending slopes. An optimum of the
+unconstrained problem is obtained by filling all strictly
+positive coefficients. This gives the clipping rule. The
+support result is exact for the relaxed box plus sum, including
+when the sum is quantized.
+
+The implementation applies this support to each branch output
+coefficient row and adds the FP32 rounding allowance of the
+declared wide fragment accumulation. It prices the coefficient
+visits separately. Ranking the coefficients can be done
+statically, whereas capacities and the moment clip depend on the
+activations. Treating this sweep as instantaneous yields a
+numerical feasibility control rather than an implementation.
+
+For pre-issue candidate bounds, a code vector with signed sum
+$s$ and absolute sum $a$ against weights in $[l,h]$ contributes
+within $(l+h)s/2\pm(h-l)a/2$. Add port rounding before bounding
+the receiving operation. Also evaluate a control using the
+already computed exact candidate direction, which has a later
+availability and a nonzero matrix cost.
+
+\section{A receiving error test and its commitment time}
+Map both preactivation enclosures through the two RMSNorms and
+the difference. Each denominator is bounded from above and below
+using the squared norm bounds from its input intervals and its
+positive regularizer. Let the resulting reference and candidate
+intervals be $R_i$ and $Y_i$. To admit at relative tolerance
+$1/k$ it is sufficient that
+\[
+ \sum_i \max_{r_i\in R_i,\ y_i\in Y_i}
+                 \left(k^2(r_i-y_i)^2-r_i^2\right) \le 0.
+\]
+For $k\ge1$ the maximands are convex separately in $r_i$ and
+$y_i$, so check four corners. This safely overapproximates
+correlations across the two normalization branches and between
+the coordinates. A positive upper bound leaves admission
+unresolved. A separate lower distance and upper reference energy
+test can prove rejection.
+
+In the service model, fragment $i$ has source-ready tick $r_i$
+and the matrix consumes one fragment per tick in a fixed order.
+With a whole-route commitment time $g$,
+\[
+ F(g)=L+\max\left(g+n,\ \max_i(r_i+n-i+1)\right),
+\]
+where $n$ counts fragments and $L$ is the receiving latency.
+The form follows by unrolling the issue recurrence. Provided
+the second term admits the deadline $D$, the latest commitment
+is $D-L-n$. A controller with both actions still available
+requires the minimum of the low-route and wide-fallback latest
+times. If the certificate assumes a computed candidate, that
+candidate's actual array time belongs in the policy. Completing
+it can consume the protected wide schedule. The audit includes
+this dependence, preserves the source state in the fallback
+budget, and keeps service ticks distinct from any device
+measurement.
+\section{Preserving the mixed temporal difference}\label{basis1}
+Let $a,b$ be two preactivation vectors and $d=b-a$. Compute a
+third support using the difference between the two receiving
+coefficient rows, so a shared input term contributes with its
+actual signed coefficient. Enlarge this support by the sum of
+the two port-rounding allowances. For $\alpha=N(a)/a$ and
+$\beta=N(b)/b$, interpreted as the positive scalar RMSNorm
+multipliers, two equivalent expressions for the normalized
+difference are
+\[
+ \beta d +(\beta-\alpha)a
+ \quad\text{and}\quad \alpha d +(\beta-\alpha)b.
+\]
+The multiplier gap can use
+$\|a\|^2-\|b\|^2=-(a+b)^Td$ as a coupled numerator over the
+positive product of the two regularized norms and their sum.
+Intersect both resulting intervals with the independent
+normalization bound. In the proof computation, evaluating
+the extra support requires visiting the weights of the
+difference map. It is not a third array multiplication in the
+execution model.
+
+\section{Useful wide prefixes}
+When a temporal transform mixes frames but stays within the
+same packet index, one can issue an exact wide prefix for
+the first few packet indices and preserve each branch's
+FP32 accumulator. The remaining packet indices can then
+continue with direct wide, direct FP8, or transform FP8.
+Use the matched all-wide continuation with the same prefix
+order as the numerical reference. This separates rounding
+order changes from the late precision choice. The certificate
+treats the exact prefix accumulator as a known constant.
+It applies source-cell supports only to the remaining packet
+indices, and the rounding allowance starts at the retained
+prefix value. The wide fallback no longer needs those already
+issued prefix operands, although it retains the live suffix.
+
+In the service model, credit each prefix issue only once. If
+$n_p$ useful wide fragments have already executed and $n_s$
+wide fragments remain, the homogeneous wide path still uses
+$n_p+n_s$ fragments. A low tail can save issue count on the
+remaining $n_s$ fragments. Because the reordered prefix can
+create source stalls, compare both continuations against a
+matched all-wide split order and against the original earliest
+wide order. Neither a smaller issue count nor a protected
+fallback deadline guarantees that the full certificate can be
+evaluated before commitment.
+\section{Tail energy and a known prefix as an anchor}
+For a fixed prepared tail map \(W\), compile a bound \(s\ge
+\|W\|_2^2\) using the maximum absolute row sum of \(WW^T\).
+If the encoder reports exact residual energy \(E\) for the
+active source streams, the ideal preactivation perturbation
+is at most \(\sqrt{sE}\) in Euclidean norm. Add a conservative
+norm of the two finite port-rounding errors. In a mixed path
+both continuations start from the same finite wide prefix.
+The exact temporal factorization applies to the aligned
+remaining packet indices. Use raw residuals for direct
+lowering and transformed residuals for Winograd.
+
+Write \(\widetilde x=(x,\sqrt{n\varepsilon})\) for the
+augmented vector of length \(n+1\). Squaring the difference
+of two unit directions gives
+\[
+ \left\|\frac{\widetilde x}{\|\widetilde x\|}
+       -\frac{\widetilde y}{\|\widetilde y\|}\right\|^2
+ =\frac{\|x-y\|^2-(\|\widetilde x\|-\|\widetilde y\|)^2}
+        {\|\widetilde x\|\|\widetilde y\|}.
+\]
+Dropping the augmented coordinate can only decrease the
+distance. If the narrow result is already available, bound
+the other augmented norm by the known norm minus the
+preactivation perturbation, and by the regularizer.
+For a pre-issue test, use the common prefix as the point
+anchor. The decoded tail energy bounds how far the narrow
+completion moves from the prefix. Add the source residual
+bound to enclose the wide completion's displacement. These
+two radius bounds supply both denominators. They also
+give a lower bound on the wide normalized contrast norm
+by subtracting its largest departure from the prefix contrast.
+Test the resulting relative error before the suffix commits.
+This second test only uses the wide prefix, operand energies
+and compiled constants. The availability and cost of obtaining
+the exact energy while retaining the raw fallback remain
+separate parts of the implementation contract.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Enclosing the whole joint code cell} (p.~\pageref{basis0}) and
+\emph{Preserving the mixed temporal difference} (p.~\pageref{basis1}).
+
+\end{document}

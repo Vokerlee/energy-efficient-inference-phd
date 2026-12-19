@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Square-only observation bounds and a served-kernel reference}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\section{One common statistical event}\label{basis0}
+Let $X,Q\in\mathbb R^{M\times K}$ and $W\in\mathbb R^{N\times K}$ be fixed
+independently of a sign bank $R\in\{-1,1\}^{s\times N}$. Define real reference
+$Y=XW^T$, candidate $Z=QW^T$ and error $E=Z-Y$. Dimensions $M,K,N$ denote
+rows,reduction length,output columns; $s$ is the direction count. Let
+$e=ER^T$ and $y=YR^T$. Assume a common event $\mathcal G$ of probability at
+least$1-\delta$ on which
+\[
+ \ell\|E\|_F^2\leq\|e\|_F^2,\qquad
+ \|y\|_F^2\leq c\|Y\|_F^2,
+\]
+where $\ell,c>0$ are fixed statistical calibrations and $\delta$ the total
+risk. Their derivation is an input contract here, not a new theorem.
+Let computed observations $\widehat e,\widehat y$ satisfy deterministic
+bounds $\|\widehat e-e\|_F\leq\rho_e$ and
+$\|\widehat y-y\|_F\leq\rho_y$, with $\rho_e,\rho_y\geq0$.
+Set $T_e=\|\widehat e\|_F^2$ and $T_y=\|\widehat y\|_F^2$.
+
+\section{An elementary square-only certificate}
+For any $a,b\geq0$ and $\tau>0$,
+$2ab\leq\tau a^2+b^2/\tau$, since
+$(\sqrt\tau a-b/\sqrt\tau)^2\geq0$. Apply this to triangle bounds. For
+$\tau_e>0$ and $0<\tau_y<1$, define
+\[
+ U_e(\tau_e)=(1+\tau_e)T_e+(1+1/\tau_e)\rho_e^2,
+\]
+\[
+ L_y(\tau_y)=(1-\tau_y)T_y-(1/\tau_y-1)\rho_y^2.
+\]
+Then $\|e\|_F^2\leq U_e$ and $\|y\|_F^2\geq L_y$. The latter is trivial
+if $L_y\leq0$; if $L_y>0$, then $T_y>\rho_y^2/\tau_y>\rho_y^2$, so the
+positive reverse-triangle bound can be squared and the displayed inequality
+applied. Thus on $\mathcal G$ the test
+\[
+ L_y>0,\qquad c U_e\leq\varepsilon^2\ell L_y
+\]
+implies $\|E\|_F\leq\varepsilon\|Y\|_F$, where $\varepsilon>0$ is the
+relative-error tolerance. It uses squared quantities and preselected rational
+coefficients, not online square roots. The inequality is classical; no novelty
+claim is made for it.
+
+A finite set of positive $\tau_e$ and $\tau_y\in(0,1)$ may be searched after
+seeing $T_e,T_y$. Every deterministic inequality holds on the \emph{same}
+statistical event $\mathcal G$, so minimizing $U_e$ and maximizing $L_y$
+does not itself require another union budget. This is distinct from selecting
+a new quantizer/input or a new direction count whose underlying random event
+changes. Quantized coefficients and finite arithmetic still require outward
+validation; this is currently an unexecuted derivation.
+
+\section{The actual served reference is not an exact real product}\label{basis1}
+Let $Z_L$ be the output of the chosen low kernel and $Y_H$ the output of the
+specified reference kernel. Assume deterministic bounds
+$\|Z_L-Z\|_F\leq\rho_L$ and $\|Y_H-Y\|_F\leq\rho_H$,
+where $\rho_L,\rho_H\geq0$ include each kernel's real arithmetic/order contract.
+Generic IEEE error analysis is classical supporting mathematics\cite{higham};
+custom hardware requires a separate contract. The desired comparison is now
+$\|Z_L-Y_H\|_F\leq\varepsilon\|Y_H\|_F$. Fallback to $Y_H$ is exact relative
+to this chosen reference by definition; highest precision is not declared exact.
+
+For $\tau_m>0$ and $0<\tau_h<1$, a sufficient root-free test on$\mathcal G$ is
+\[
+ B_H=(1-\tau_h)L_y-c(1/\tau_h-1)\rho_H^2>0,
+\]
+\[
+ c\big[(1+\tau_m)U_e+
+ 2\ell(1+1/\tau_m)(\rho_L^2+\rho_H^2)\big]
+ \leq\varepsilon^2\ell B_H.
+\]
+Indeed triangle inequality gives an added norm at most$\rho_L+\rho_H$;
+its square is at most$2(\rho_L^2+\rho_H^2)$. The previous elementary inequality
+bounds the remaining error sum and the reference reverse triangle. Positivity
+of$B_H$ ensures its use is valid. The four scalar parameters can be optimized
+in small predefined grids on the same$\mathcal G$, subject to conservative
+finite implementation. This does not authorize post-selection of candidates,
+counts, or statistics without their own contracts.
+
+\section{What still needs execution}
+No gate above has yet been implemented or measured. A next test must include
+actual high BF16/K128 and proposed low INT8/K256 served outputs, their stage
+orders/ranges, cheap analytically justified$\rho_H,\rho_L$, and outward norm,
+calibration and scalar-decision arithmetic. A higher precision offline oracle
+may validate these, but an extra full receiving GEMM is not a runtime bound.
+The existing direct-residual experiment validates an observation ingredient,
+not these served-kernel inequalities, final neural-network quality or energy.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One common statistical event} (p.~\pageref{basis0}) and
+\emph{The actual served reference is not an exact real product} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition. SIAM,2002. Existing review covers excerpts Chapters1--3 and
+ASNA02lecture pages3/6--8; not the full book. The elementary inequalities above
+are derived here, not claimed as quoted new results.
+\url{https://doi.org/10.1137/1.9780898718027}.
+\end{thebibliography}
+\end{document}

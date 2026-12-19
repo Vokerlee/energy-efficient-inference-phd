@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{The coefficient ring changes the cost of exact convolution lowerings}
+\author{}
+\date{17 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+Let $P$ be a finite nonempty set of requested output sites in
+$\mathbb Z^d$, and let $S$ be a finite nonempty set of filter taps.
+Write $m=|P|$, $s=|S|$, and $U=P+S$ for the source footprint.
+Inputs $x_u$ and filter coefficients $w_t$ are independent variables.
+The operator returns $y_p=\sum_{t\in S}w_t x_{p+t}$, for $p\in P$.
+A uniform bilinear lowering with $r$ products takes $r$ pairs of
+linear forms in $x$ and $w$ and reconstructs $y$ linearly from their
+products. Its fixed linear coefficients belong to a declared ring.
+This contract charges products between activations and weights and
+leaves preparation, vector operations and scheduling as separate costs.
+It does not apply to a circuit specialized to one fixed filter, or
+to an algorithm with data-dependent routing or truncation.
+
+\begin{proposition}[Footprint bound]
+Every such lowering over a field needs at least $|U|$ products. A
+lowering with $|U|$ products exists over $\mathbb Q$ and $\mathbb R$.
+\end{proposition}
+
+\begin{proof}
+Flatten the bilinear operator across the source variables. In its
+matrix with rows indexed by $(p,t)$, row $(p,t)$ copies the source
+coordinate $p+t$. Every distinct source coordinate has a nonzero
+column, and distinct columns have disjoint support. The matrix
+therefore has rank $|U|$. Each bilinear product supplies a rank-one
+summand to this matrix.
+
+Pick $a\in\mathbb Z^d$ so the integers $a\cdot u$ are distinct for
+$u\in U$. For $j=0,\ldots,|U|-1$, define the source vector
+$v_j(u)=2^{j(a\cdot u)}$. The $v_j$ form a basis, since the transpose
+of their matrix is a Vandermonde matrix at the distinct nonzero
+points $2^{a\cdot u}$. On one such source vector the convolution gives
+\[
+ y_p=2^{j(a\cdot p)}\sum_{t\in S}w_t 2^{j(a\cdot t)}.
+\]
+For general $x$, express it in this basis. The coefficient of $v_j$
+times the displayed linear form in $w$ is one product. Fixed output
+coefficients recover the result. This construction may involve large
+coefficients or non-dyadic denominators.
+\end{proof}
+
+\begin{proposition}[Small-field bound]
+Over a field with $q$ elements, every such lowering needs
+\[
+ r\ \ge\ \max\!\left\{|U|,\
+ \left\lceil m\frac{q^s-1}{(q-1)q^{s-1}}\right\rceil\right\}.
+\]
+The bound transfers to any allowed coefficient ring with a homomorphism
+onto that field, including $\mathbb Z$ for $q=2$ and
+$\mathbb Z[1/2]$ for $q=3$.
+\end{proposition}
+
+\begin{proof}
+For any nonzero filter direction the operator from $x$ to $y$ has
+row rank $m$. A relation among its rows would give a product of two
+Laurent polynomials equal to zero: one with coefficients from the
+relation on $P$ and one from the filter on $S$. The latter polynomial
+is nonzero, and the Laurent polynomial ring over a field is an integral
+domain. Hence the row relation is trivial.
+
+A single product can contribute rank at most one for a fixed filter
+direction. There are $(q^s-1)/(q-1)$ projective filter directions, and
+each nonzero filter linear form is active on exactly $q^{s-1}$ of them.
+This follows by normalizing the value of the linear form to one; each
+projective direction off its kernel then has one representative.
+Counting active products over directions proves the bound. Applying a
+ring homomorphism coefficient-wise to a putative lowering gives a
+lowering over the field with at most as many products. These are formal
+polynomial identities, so the reductions remain valid for the fixed
+linear coefficients and product expressions.
+\end{proof}
+
+For a complete $12\times12$ output and a full $3\times3$ filter the
+source footprint is $196$. Thus the minimum is 196 over rational or
+real coefficients, while at least 288 products are necessary with
+integer coefficients and at least 216 with dyadic coefficients.
+The latter two figures are lower bounds. They are counts for one
+input--filter channel pair and cannot be interpreted as array issue
+counts by padding each product independently without checking the mapping.
+
+\section*{Composition with exact vector receivers}\label{basis0}
+
+Let $T_w$ denote the convolution with a fixed filter. For one or more
+linear receivers stack their coefficient rows into $B$. The required
+output is $BT_w x$. For every nonzero $w$ over the field, $T_w$ is
+surjective onto the unprojected output space, hence
+$\operatorname{rank}(BT_w)=\operatorname{rank}(B)$. The same projective
+counting proof applies with $m$ replaced by the rank of the stacked
+receiver over the field. The flattening bound is now computed for
+the composed tensor, which can differ from the raw footprint.
+Reducing $B$ modulo a prime is part of the transfer from a ring to a
+field. For example, sum and difference of two outputs are independent
+over the dyadic ring, which allows their inverse using halves. They
+become the same operation modulo two. For exact integer lowerings of
+the receivers alone, the specialization argument therefore counts
+rank one for that projection over the binary field.
+
+If an exact spatial reader is also present, its rows must be included in
+$B$. As a small attainable example, a two-tap chain with three outputs
+needs five products over the integers if all three spatial outputs must
+be materialized. When the only reader selects the first two outputs the
+exact minimum is three. Adding a reader for the last output restores the
+five-product minimum even if the readers execute at different times.
+Nonlinear receivers, activation-dependent branches, limited source
+inspection and rounded observations need a different argument. A fixed
+linear receiver in an exact representation and a comparison at the
+actual nonlinear graph boundary are different contracts.
+
+\section*{Exact integer and dyadic counts for two taps}\label{basis1}
+
+For a chain of $m$ outputs $y_i=a x_i+b x_{i+1}$, the small-field
+bound is $m+\lceil m/q\rceil$. Over the integers the $q=2$ bound is
+attained by consecutive pairs of outputs, with a direct two-product
+tail when needed. The three-product identity for two outputs uses
+\[
+ M=x_1(a+b),\;
+ y_0=M+a(x_0-x_1),\; y_1=M+b(x_2-x_1).
+\]
+Over the dyadics, the $q=3$ bound is attained by blocks of three with
+the corresponding smaller tail. For three outputs set
+\[
+ M_+=\tfrac{x_2+x_1}{2}(a+b),\;
+ M_-=\tfrac{x_2-x_1}{2}(a-b),\;
+ M_0=(x_0-x_2)a,\; M_\infty=(x_3-x_1)b.
+\]
+Then $y=(M_0+M_++M_-,\ M_+-M_-,\ M_\infty+M_++M_-)$.
+For an arbitrary two-tap mask on a $2\times2$ output tile, the source
+pairs form disjoint directed paths along the difference of the taps.
+Their maximum length is two edges. The three-product identity or the
+direct one-edge construction on each path attains the footprint bound
+even with integer coefficients. Neighboring horizontal or vertical
+taps need six products, diagonal neighboring taps need seven, and taps
+separated by two sites along either axis need eight. These counts apply
+to an output tile in the interior with no implicit padding.
+
+\section*{Finite packed operands and the downstream contract}
+
+Winograd lowering for neural-network convolutions is a concrete
+example of a bilinear construction~\cite{lavin}. An exact dyadic
+identity can still fail a fixed-width operand interface.
+For the three-output identity, absorb factors of two into fixed
+metadata and examine a packet of integer differences or sums before
+the factors of two. At symmetric INT4 the raw codes range from $-7$
+to $7$. Each pairwise sum or difference then has magnitude at most
+$14$. An exact common power-of-two scale exists if all values have
+magnitude at most seven or if every value is even. Comparing scales
+one and two proves sufficiency; larger scales imply evenness already,
+and subunit scales amplify any nonzero code. The exponent is assumed
+to be representable. Zero has no sign requirement.
+
+Under independent uniform operand pairs, the single-lane counts for
+these two events and their intersection are $169$, $113$, and $81$ out
+of 225 respectively. For a packet of $L$ independent pairs the exact
+fit probability is $(169/225)^L+(113/225)^L-(81/225)^L$. A real source
+stream can have structured spatial and channel correlations. The
+formula is a synthetic control of the scale mechanism. A producer can
+inspect a max reduction and a parity OR to decide this particular
+exactness requirement without running the matrix multiply. A larger
+packet, separate exponents for groups, and a fallback have distinct
+metadata, readiness, and data-movement costs. The two-tap integer
+alternative also forms sums and differences, so its five-product
+minimum for three outputs does not guarantee INT4 operand fit.
+
+To compare physical execution with im2col and the full Winograd path,
+include the raw bank map, represented scale factors, per-plane packing,
+output additions and timing at the actual vector receiver. Additional
+rounding or narrower accumulation changes the numerical problem. The
+finite-field counting argument supplies a baseline for uniform exact
+lowerings; earlier algebraic work already establishes field-dependent
+multiplicative complexity~\cite{winograd,book}. The specific relation
+between the output geometry, represented coefficients and legal array
+operations is the architectural question.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Composition with exact vector receivers} (p.~\pageref{basis0}) and
+\emph{Exact integer and dyadic counts for two taps} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{3}
+\bibitem{winograd} S. Winograd. Some bilinear forms whose multiplicative
+complexity depends on the field of constants. Mathematical Systems
+Theory 10, 169--180, 1977. \url{https://doi.org/10.1007/BF01683270}.
+\bibitem{book} S. Winograd. \emph{Arithmetic Complexity of Computations}.
+SIAM, 1980. \url{https://doi.org/10.1137/1.9781611970364}.
+\bibitem{lavin} A. Lavin and S. Gray. Fast algorithms for convolutional
+neural networks. CVPR, 2016. \url{https://arxiv.org/abs/1509.09308}.
+\end{thebibliography}
+\end{document}
