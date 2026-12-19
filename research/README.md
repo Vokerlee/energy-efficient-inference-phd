@@ -26,7 +26,10 @@ flowchart TD
     T -.-> C
     D -->|supply the key early and vary the late context| Y["Can several responses share a counter?"]
     D -.-> C
+    Y -->|put the sum inside a monotone function| Z["Which summary can be updated?"]
+    G -->|restrict to a binary reduction| Z
     Y -.-> C
+    Z -.-> C
     C --> A["Check output, lifetime, capacity and time"]
 ```
 
@@ -44,6 +47,7 @@ account for. No timing result follows from a state bound alone.
 | When the activation determines its own route | [Difference graph](results.md#activation-dependent-routing) → [cost of producing the hint](applications.md#activation-routing) |
 | When data and comparison inputs should share a summary | [Directed margins](results.md#directed-margins) → [conditions for using the result](limitations.md) |
 | When pairs agree but the group fails | [Joint compatibility](results.md#joint-compatibility) → [cycle witness](../notes/core/joint-compatibility-of-receiver-responses.pdf) |
+| When a small summary cannot be updated in place | [Monotone receiver](results.md#monotone-receivers) → [ReLU and block sums](../notes/core/monotone-receivers-and-streaming-memory.pdf) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 

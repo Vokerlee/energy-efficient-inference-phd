@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\grid}{\Z_{\ge0}^2}
+\newcommand{\corn}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{How a nonlinear receiver determines memory during a reduction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller reads a binary dot product once. A later monotone operation
+and an optional late context determine which totals force opposite
+answers. We derive an exact description of deterministic state updates
+on a two-dimensional grid and bounds within a universal factor for the
+optimal peak number of states. The bounds involve the area and number
+of corners of a covering region. The proof constructs a controller.
+A rectified linear unit can require logarithmically many bits over the
+stream even when one bit suffices at each cut considered separately.
+A second example shows why counting conflicting totals alone misses
+a growing memory cost.
+\end{abstract}
+
+\section{A nonlinear interface}
+
+The row $(1,\ldots,1)$ multiplies a binary input of length $N\ge1$.
+Let $s$ be the resulting number of ones. Every stream is legal. A
+context $w$ arrives after the reduction, independently of the stream.
+For each $w$, a low initial segment of the counts forces acceptance,
+a disjoint high final segment forces rejection and either answer is
+allowed in between. Empty segments are allowed. A nondecreasing score
+$F(s,w)$ with two ordered thresholds gives this contract. The score
+can include a nonlinear function of the sum itself.
+
+The controller is deterministic. Its next state depends only on the
+current state, the next input and the public step number. Let $S$ be
+the smallest peak number of persistent states from the initial cut
+through the cut just before $w$. The output is combinational. This
+charges $\lceil\log_2 S\rceil$ fixed bits. It excludes logic and
+temporary storage within a step. An isolated cut instead allows reading
+the entire prefix there, without requiring that its label can be updated
+from a previous label \cite{cuts,ordered}.
+
+\paragraph{The conflict region.}
+Write $x$ for a lower count of ones and $y$ for a lower count of zeros.
+Define
+\begin{align*}
+ \Delta_N&=\{(x,y)\in\grid:x+y<N\},\\
+ D&=\{(x,y)\in\Delta_N:\text{some }w\text{ forces acceptance at }x
+               \text{ and rejection at }N-y\},
+\end{align*}
+where the two tested counts must belong to $[0,N]$. Then
+$D\subseteq\Delta_N$ is downward closed in both coordinates. For
+example if $w$ includes an arbitrary threshold $q$ and the tests are
+$F(s,w')\le q$ and $F(s,w')>q+b$, with $b\ge0$, then
+\[
+  (x,y)\in D\quad\Longleftrightarrow\quad
+  F(N-y,w')-F(x,w')>b\quad\text{for some }w'.
+\]
+The two endpoint values use the same context. In contrast to an
+additive level outside the receiver \cite{joint}, a common increment
+can change the gap between responses.
+
+\section{A static optimization for a streaming problem}
+
+For a finite downward closed set $E\subset\grid$, let
+$\corn(E)$ be the coordinatewise minimal points of $\grid\setminus E$
+and let $c(E)=|\corn(E)|$. In particular $c(\varnothing)=1$. Set
+\begin{equation}
+ P(D)=\min_{D\subseteq E\subseteq\Delta_N,\ E\ {\rm downward\ closed}}
+              \max\{c(E),\,|E|/N\}.
+ \label{eq:cost}
+\end{equation}
+A larger region can cost less by having fewer corners.
+
+\begin{theorem}\label{th:main}
+For every such receiver, $P(D)\le S\le18P(D)$. In particular
+the optimal fixed bit width is $\log_2 P(D)+O(1)$ with an absolute
+additive constant.
+\end{theorem}
+
+We first prove an exact description using successive regions. We then
+show why a single covering region suffices up to a constant factor.
+
+\subsection{Which regions can follow one another?}
+
+\begin{proposition}\label{pr:steps}
+The exact minimum $S$ equals the minimum of $\max_{0\le t\le N}c(E_t)$
+over sequences of finite downward closed regions satisfying
+\[
+ E_0=\varnothing,\qquad D\subseteq E_N,\qquad
+ E_{t+1}\subseteq E_t\cup\corn(E_t).
+\]
+The inclusion allows points to leave the region.
+\end{proposition}
+\begin{proof}
+For each reachable state at step $t$ record the least number of ones
+and the least number of zeros among its histories. They may occur
+on different histories. The pair $(x,y)$ describes the count interval
+$[x,t-y]$. This uses the uncertainty intervals of streaming counting
+\cite{wang}. Take the union $U_t$ of all upper quadrants rooted at
+these pairs and put $E_t=\grid\setminus U_t$. The all-zero and
+all-one histories ensure finiteness. Each minimal point of $U_t$ is
+a recorded pair. At the final cut no pair can be in $D$, since its
+two witnessing histories would require opposite answers for the same
+context. Downward closure gives $D\subseteq E_N$.
+
+Appending a one to all histories in a state increases the first minimum
+by one and leaves the second unchanged before any merging. Merging can
+only decrease minima. A zero gives the other unit translation.
+Consequently every point of $U_t$ except possibly its minimal points
+remains in $U_{t+1}$. This proves the required inclusion.
+
+Conversely, store a minimal point of $U_t=\grid\setminus E_t$ bounded
+above by the actual counts of ones and zeros. Start at $(0,0)$. Translate
+the stored point by the observed unit vector. The result belongs to
+$U_t$ and is not minimal there, so it lies in $U_{t+1}$. Move to any
+minimal point below or equal to it using a fixed tie rule. The invariant
+is preserved. At the last cut a label $(x,y)$ covers $[x,N-y]$. Because
+$(x,y)\notin D$, for each context this interval contains no opposing
+requirements. Reject if the upper endpoint forces rejection and accept
+otherwise. This works even if some intermediate counts never reach the
+label.
+\end{proof}
+
+Since each new point has all its strict predecessors in the old
+region, $E_t\subseteq\Delta_t$ by induction. At most $c(E_t)$ new points
+can enter in one step. Thus $|E_N|\le NS$ and $c(E_N)\le S$ for the
+regions obtained from an optimal controller. This proves the lower
+bound in Theorem~\ref{th:main}.
+
+\subsection{Building the cover in time}
+
+Fix an optimal $E$ in \eqref{eq:cost}, put $P=P(D)$,
+$r=\lceil4P\rceil$ and $m=\lfloor N/4\rfloor$. Split $E$ into three
+possibly overlapping downward closed sets
+\[
+ H=E\cap\{y<r\},\qquad V=E\cap\{x<r\},\qquad
+ B=E\cap\{x<m,\ y<m\}.
+\]
+They cover $E$. A point outside all three would have one coordinate
+at least $m$ and the other at least $r$. Its predecessor rectangle
+would contain at least $(m+1)(r+1)>NP$ points.
+
+Grow the three sets in parallel from the empty set. A cell can be added
+once all its strict predecessors are present. Taking unions of the
+three partial sets after each step respects this rule, since each
+new cell already has its predecessors in the corresponding partial
+set. The union is represented by its own corners. There is no need
+to store a Cartesian product of three labels.
+
+\begin{itemize}
+\item Add each point of $H$ and $V$ at step $x+y+1$. This fits in
+$N$ steps. Each partial strip has at most $r+1$ corners by its thickness.
+\item Build $B$ in successive batches of at most $r$ consecutive rows
+starting at $y=0$. Finish a batch before starting the next. Within a
+batch add points on consecutive diagonals, in order of $x$ plus the
+row number relative to the batch start. A batch takes at most its
+height plus its first row length. The sum of heights is at most $m$.
+The first row lengths sum to at most $m+|B|/r$, since after the first
+batch each such length is bounded by the preceding full batch's average.
+Thus the total is at most $2m+|E|/r\le3N/4$.
+\end{itemize}
+
+For a downward closed region $c$ is one plus the number of distinct
+positive row lengths. Row lengths decrease weakly, and each strict
+drop contributes a corner in addition to the initial one. Truncating
+the completed rows of $E$ to the central square cannot increase that
+number. At most $r$ current rows add new lengths. A union takes the
+maximum length in each row, so its corner count is at most the sum
+of the three counts. The peak is at most
+$2(r+1)+c(E)+r\le18P$ since $P\ge1$. Idle steps are allowed. Apply
+Proposition~\ref{pr:steps} to obtain the controller. This proves
+Theorem~\ref{th:main}.
+
+\paragraph{Finding a cover.}
+Let $d_i$ be the length of row $i$ of $D$ for $0\le i<N$. For a
+budget of $j$ constant positive runs let $A(i,j)$ be the minimum
+covering area of rows $i,\ldots,N-1$. Use zero when all remaining
+rows vanish and infinity if a nonempty suffix has no budget. Otherwise
+\[
+ A(i,j)=
+ \min_{\substack{i\le t<N\\d_i\le N-t}}
+     \big((t-i+1)d_i+A(t+1,j-1)\big).
+\]
+Indeed the first run through row $t$ can be reduced to length $d_i$,
+and an optimal suffix can be taken with lengths at most $d_i$ by
+clipping. The constraint enforces containment in the triangle.
+Minimizing $\max\{j+1,A(0,j)/N\}$ over $0\le j\le N$ recovers $P(D)$.
+This design calculation uses only the receiver and the input horizon.
+
+\section{Consequences for matrix reductions}
+
+\subsection{One isolated bit and a growing streaming cost}
+
+Let $4$ divide $N$. After the dot product apply
+$\operatorname{ReLU}(s-N/4)=\max(0,s-N/4)$. Require acceptance at zero
+and rejection at outputs at least $N/2$. This gives
+$D=\{0,\ldots,N/4\}^2$. The area lower bound alone gives
+$S\ge (N/4+1)^2/N$. Exact counting uses $N+1$ states. Thus a single
+stream needs $\log_2 N+O(1)$ bits.
+
+In contrast, at an isolated cut after $t$ inputs, any two prefix
+counts differing by less than $N/2$ cannot be forced apart by a
+common suffix. If $t<N/2$ one label works. Otherwise split the
+counts at $\lfloor t/2\rfloor$ when $t<N$ and split $0,\ldots,N$
+at $N/2$ for the last cut, keeping the midpoint on the lower side.
+At $t=N$ the lower half contains no forced rejection and the upper
+half no forced acceptance. For $t<N$ each half has span below $N/2$.
+Hence every isolated cut costs at most one bit. The largest isolated
+minimum is one bit since the stream endpoints force opposite decisions.
+
+\paragraph{Exact addition within each block.}
+Let $B$ divide $N$ and supply $M=N/B$ block sums from $0$ to $B$.
+For the same ReLU contract the optimal peak at block boundaries is
+$\Theta(M)$ states uniformly in $B$. To see this, one state with
+minima $(x,y)$ leads before merging to the pairs
+$(x+j,y+B-j)$ for all $0\le j\le B$. Their upper quadrants cover the
+old quadrant except for a triangle of $B(B+1)/2$ points. Therefore
+\[
+  S_{\rm block}\ \ge\ \frac{(N/4+1)^2}{M B(B+1)/2}
+  \ \ge\ M/16 .
+\]
+For an upper bound accumulate $\lfloor u/d\rfloor$ per block sum
+$u$, with $d=\lfloor B/4\rfloor+1$. Multiplying the accumulator by
+$d$ underestimates $s$ by at most $M(d-1)\le N/4$. Accept if the
+estimate is at most $N/4$. A forced rejection has estimate at least
+$N/2$. Each increment is at most four, giving at most $4M+1$ states.
+This comparison holds at matched output tolerance. It excludes the
+exact internal block adder and any storage needed to supply its inputs.
+
+\subsection{Why both area and shape enter}
+
+Two receivers can have $\Theta(N)$ conflicting pairs of endpoints and
+very different streaming costs. First require acceptance for
+$s\le a$ and rejection for $s\ge N-a$, with $a=\lfloor\sqrt N\rfloor$
+and $N$ sufficiently large. The square region has two corners in its
+complement and area $(a+1)^2$. Theorem~\ref{th:main} gives $S=\Theta(1)$.
+
+For the second receiver put $K=\lfloor N/\log N\rfloor$, using natural
+logarithms and $N$ large enough that $2K<N$. Consider a clipped log
+ratio with late threshold $q$,
+\[
+ F(s)=\log\frac{\min(s+1,K+1)}{\min(N-s+1,K+1)},\qquad
+ b=\log(K+1).
+\]
+Accept if $F(s)\le q$ and reject if $F(s)>q+b$. The set of attainable
+scores suffices as the context set for $q$. The response lies between
+$-b$ and $b$, and is zero in the middle. A gap greater than $b$
+needs one negative and one positive score. Substitution then gives
+\[
+       D=\{(x,y)\in\grid:(x+1)(y+1)\le K\}.
+\]
+Its area $\sum_{u=1}^K\lfloor K/u\rfloor$ is $\Theta(K\log K)=\Theta(N)$
+by comparison with the harmonic integral. Nevertheless
+\[
+                S=\Theta\left(\frac{\log N}{\log\log N}\right).
+\]
+
+\begin{proof}
+For the lower bound, take an optimal cover $E$ and use one-based
+column indices $u=1,\ldots,K$. Its column heights are constant on
+$r\le c(E)$ runs. Write $a_1=1<a_2<\cdots<a_{r+1}=K+1$ for run
+boundaries. On run $i$ the height is at least
+$\lfloor K/a_i\rfloor\ge K/(2a_i)$. Thus
+\[
+ NP(D)\ge |E|\ge
+ \frac K2\sum_{i=1}^r\left(\frac{a_{i+1}}{a_i}-1\right)
+ \ge \frac{Kr}{2}\big((K+1)^{1/r}-1\big).
+\]
+The last step uses the arithmetic and geometric means. For $z>0$ the
+function $t(e^{z/t}-1)$ decreases on $t>0$, as follows by differentiation.
+Since $r\le P(D)$, replacing $r$ by $P(D)$ on the right yields
+\[
+             P(D)\ge\frac{\log(K+1)}{\log(1+2N/K)} .
+\]
+For the upper bound put $L=\lfloor\log N\rfloor$. Use column runs
+starting at $1,L,L^2,\ldots$ through $K$, with constant height
+$\lfloor K/a_i\rfloor$ from each start. The cover lies in the square
+of side $K$ inside $\Delta_N$. There are $O(\log N/\log\log N)$ runs,
+each of area at most $KL\le N$. Their corner count and their total area
+divided by $N$ have the desired order. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+This example separates two predictors of storage. The total number of
+conflicts limits how quickly they can be excluded. Reducing the number
+of corners by admitting extra cells into the cover consumes the same
+time budget. The logarithmic ratio is a constructed receiver. No
+assumption about its frequency in inference workloads is required.
+
+\section{What carries over to several branches?}
+
+Suppose a key $i$ is known initially and fixed. A common binary stream
+updates the count and an arbitrary nondecreasing score $F_i(s,w)$ is
+tested with a late threshold and gap $b$. At a cut after $t$ inputs
+choose one representative count $h_i$ in a prescribed integer interval
+$[l_i,u_i]\subseteq[0,t]$ for each of several keys. To share a label
+each pair must permit a common answer on all future sums $z$ and
+contexts $w$. For the late threshold test define
+\[
+ L_{ij}(h)=\min\left\{v\in[l_j,u_j]\cap\Z:
+ F_j(v+z,w)\ge F_i(h+z,w)-b
+ \ \text{for all }0\le z\le N-t,\ w\right\},
+\]
+using integer $z$ and infinity for an empty set. All thresholds needed
+to separate scores are assumed available. The map is nondecreasing.
+The exact inequalities are $h_j\ge L_{ij}(h_i)$ for all ordered pairs.
+Start from the lower endpoints and repeatedly raise any violating
+coordinate to its required value. Every feasible vector dominates every
+iterate by monotonicity. Thus overflow certifies infeasibility and
+otherwise finiteness gives the least feasible vector. For
+$F_i(s,w)=s+f_i(w)$ these inequalities reduce to the difference
+constraints of \cite{joint} with interval restrictions.
+
+\paragraph{An exact test over the stream.}
+For a state, keep an interval of possible counts for each represented
+key, leaving absent keys empty. A sequence of families of such tuples
+of intervals is implementable as covers if it satisfies three conditions.
+\begin{enumerate}
+\item Every initial key at count zero has a containing tuple.
+\item For each tuple and each next input, a single successor tuple
+contains all its nonempty intervals translated by that input.
+\item In a terminal tuple the largest upper-endpoint response minus the
+smallest lower-endpoint response over represented keys is at most $b$
+for every common $w$.
+\end{enumerate}
+These conditions are necessary for the interval hulls of reachable
+state histories. Translation preserves endpoints and monotonicity makes
+the endpoints witnesses. They suffice because a controller can store
+the tuple index, follow a chosen containing successor and use the minimum
+test at the end. Minimizing the peak family size therefore gives the
+exact state cost. The single-cut feasibility iteration alone imposes
+no common successor. The ReLU example already shows the cost of omitting
+that condition for one key. The constant-factor area and corner theorem
+above concerns a single count with a common receiver. Extending that
+bound to coupled tuples remains open.
+
+\paragraph{Boundaries of the model.}
+The results use full binary support, a known horizon and a monotone
+test in one accumulated coordinate. For a signed or correlated
+convolution, a general matrix row or a normalization mixing several
+varying coordinates, these hypotheses require a separate argument.
+A nonmonotone response can have conflicting interior points even if
+the endpoints agree. The proofs concern necessary information and a
+possible update. They do not price a transition table, prove a device
+speedup or establish publication priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cuts}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5357c26300ee02e842feb210ffafc70bc7978/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Compatible answers and closure under a common next input.
+\bibitem{ordered}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5357c26300ee02e842feb210ffafc70bc7978/notes/supporting/ordered-decisions-and-streaming-sums.tex}{When local decision summaries compose and when reduction order costs memory}.
+Isolated tests, sums and exact grouping within a block.
+\bibitem{joint}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5357c26300ee02e842feb210ffafc70bc7978/notes/core/joint-compatibility-of-receiver-responses.tex}{Can a single streaming state serve several downstream responses?}
+Simultaneous shifts of an additive level outside the receiver.
+\bibitem{wang} Y. Wang.
+\href{https://doi.org/10.1137/1.9781611978322.66}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals in deterministic counting.
+\end{thebibliography}
+\endgroup
+\end{document}
