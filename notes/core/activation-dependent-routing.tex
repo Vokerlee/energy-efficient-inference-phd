@@ -1,0 +1,359 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{When a direction removed by normalization still costs memory}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tensor component can disappear from every normalized output and
+still control which branch supplies that output. We relate the state
+needed before a decision to the differences the branches can develop
+after selection. For a family of streamed matrix products with $p$
+candidate contrasts, connect candidates if their future updates can
+differ by more than the decision tolerance. Under symmetric support
+with $c$ connected components, the optimal one-pass controller needs
+$(2p-c)\log_2 k+O_p(1)$ bits, where $k$ is the selection time. We
+derive an exact test for retaining groups of differences, give a
+matching lower bound for arbitrary deterministic encoders and identify
+which assumptions make the test necessary.
+\end{abstract}
+
+\section{Which uses of a tensor survive?}
+
+Consider a graph with a matrix product, a choice of branch and a
+downstream test. A controller sees each input block once and owes only
+the answer to that test. The step number and graph are public. Every
+input-dependent quantity retained across a step counts, including
+the branch index. Let $S$ be the minimum possible peak number of
+states. A reusable field needs $\lceil\log_2 S\rceil$ bits with
+unrestricted step-dependent encoding. We do not charge transient
+logic here. A branch computed from the stream has a cost even if its
+interface is one bit. This changes the public-choice problem in
+\cite{public}.
+
+\paragraph{A general decomposition.}
+For a finite deterministic graph with a unique required answer, let $h$
+be a history before selection, $u$ the blocks up to and including
+selection, and $v$ all later inputs. Assume full product support across
+steps. Write $R_h(u)$ for the selected branch relevant to the answer.
+Let $B_j(h)$ be the retained quantity for candidate $j$ before processing
+$u$. Assume that for each fixed $u$, two histories give identical answer
+functions of $v$ exactly when the following pairs agree:
+\[
+       \big(R_h(u),\,B_{R_h(u)}(h)\big).
+\]
+Thus some common later input can expose any difference of the pairs.
+The minimum width at this cut is
+\begin{equation}
+ \sum_{r\in\{R_h\}}
+ \left|\left\{(B_j(h))_{j\in\operatorname{im}r}\ \big|\ R_h=r\right\}\right|.
+ \label{eq:fibers}
+\end{equation}
+Indeed, differing routing functions disagree for some $u$. Within
+one function, every index in its image can be selected. The stated
+test then separates exactly the distinct tuples. Conversely, histories
+with identical answer functions on all futures can be merged at every
+cut. Fixing the next block preserves equality on the remaining futures
+\cite{graph}. This proves attainability. With only sufficiency of
+equal pairs, the sum is an upper bound. With multiple allowed answers,
+the equality argument alone no longer constructs an optimal controller.
+
+\section{A matrix family with a choice inside the graph}
+
+Fix $p\ge2$ and $T=k+L$ with $k\ge1$ and $0\le L\le k$. Write
+$D_a(t)$ and $M_a(t)$ for cumulative sums from zero in channel $a$.
+For the first $k$ blocks the $D$ increments are independent binary
+values and the $M$ increments are independent values in $\{-1,0,1\}$.
+Independence here means all joint streams are legal. At step $k$ freeze
+$i$ maximizing $M_i(k)$ and $j$ lexicographically maximizing
+$(D_j(k),M_j(k))$, with the smallest index resolving any remaining tie.
+Even a score $D_j(k)+\lambda M_j(k)$ with $0<\lambda<1/(2k)$ gives
+this choice. The primary-only control omits the second coordinate.
+
+The final $L$ binary updates of the contrasts may be correlated. Their
+attainable total increments form a nonempty set
+$\mathcal U\subseteq\{0,\ldots,L\}^p$ independent of the prefix. Write
+$U\in\mathcal U$ for these totals. Common sums may continue to change.
+For each fixed pair of indices the matrix has two output rows. They
+produce the vector
+\[
+  T^{-1}\big(M_i(T)+D_j(T),\,M_i(T)-D_j(T)\big).
+\]
+Add $(q,-q)/T$ for a late integer $q\in[0,T]$ independent of all
+blocks. Layer normalization with unit gain, zero bias and stabilizer
+one subtracts the mean $M_i(T)/T$. The mean squared normalized output is
+\[
+  f_T(n)=\frac{n^2}{T^2+n^2},\qquad n=D_j(k)+U_j+q .
+\]
+Accept for $n\le T$, reject for $n>T+b$ and allow either answer in
+between. The integer $0\le b\le T$ measures ambiguity in units of the
+accumulated contrast. For a score margin $\gamma\ge0$, take the largest
+such $b$ with $f_T(T+b)\le 1/2+\gamma$. Monotonicity gives the same
+contract. In particular, $\gamma=1/(8T)$ gives $b=0$ since
+$f_T(T+1)-1/2=(2T+1)/(4T^2+4T+2)>1/(8T)$.
+
+\section{Which comparisons must survive?}
+
+On the $p$ indices form two undirected graphs. Put an edge $a,d$ in
+$G_+$ if $\max_{U\in\mathcal U}|U_a-U_d|>b$. Put it in $G_-$ if
+both $U_a-U_d>b$ and $U_d-U_a>b$ are attainable, possibly on different
+tails. Denote the component counts by $c_+$ and $c_-$. Closure under
+$U\mapsto L\mathbf1-U$ suffices for equality of the graphs.
+
+\begin{proposition}\label{pr:groups}
+Partition the channels into groups. At selection retain all $D(k)$ and
+only differences of $M(k)$ within each group. This observation permits
+a correct decision exactly when every edge of $G_+$ lies inside a group.
+\end{proposition}
+\begin{proof}
+Among the indices attaining the largest contrast, find the secondary
+winner within each represented group. The true winner is one of these.
+Candidates from different groups have equal contrasts at selection and
+differ by at most $b$ at the end. Accept if the smallest candidate total
+including $q$ is at most $T$. Then every candidate total is at most
+$T+b$. Otherwise none requires acceptance.
+
+Conversely, suppose an edge crosses groups. Make just its two endpoints
+tie for first by giving both a single unit of contrast and the others
+zero. A common shift of all secondary values within a group can select
+either endpoint while preserving all retained differences. Use a legal
+tail with gap greater than $b$ and set $q$ to $T$ minus the smaller
+final contrast. The histories require opposite answers.
+\end{proof}
+
+A spanning forest of $G_+$ therefore suffices. One can retain a
+difference to a reference in each component, using $p-c_+$ counters.
+A path can force two endpoints into the same group even when they
+never differ by more than $b$ themselves. For example, with $b=1$ the
+tail totals $(0,2,1)$ and $(1,2,0)$ and their complements for $L=2$
+give the path joining 1 to 3 through 2.
+
+\paragraph{Fixed linear observations.}
+For a fixed rational matrix $A$ used to retain $AM(k)$, all edge
+differences must lie in its row space for correctness at all sufficiently
+large $k$ with a fixed tail set and band. Otherwise there is an integer
+vector $z$ in the kernel with unequal endpoint entries, by rational
+elimination and clearing denominators. Use $M(k)=z$ and $-z$ in the
+two-endpoint test above. Both are attainable for $k\ge\|z\|_\infty$.
+Conversely all edge differences recover the forest comparisons.
+Hence the minimum rank here is $p-c_+$. This restriction on fixed
+linear observations is distinct from the bit bound below. A coefficient
+chosen to grow with $k$ could pack several sums into one wide integer.
+
+\section{Peak memory with arbitrary state transitions}
+
+\begin{theorem}\label{th:main}
+Let $R=\lfloor k/10\rfloor\ge1$ and $0\le b\le R/(4p)$. With fixed
+$p$ and the stated input support, the minimum peak width satisfies
+\[
+  \Omega_p(k^{2p-c_-})\ \le\ S\ \le\ O_p(k^{2p-c_+}).
+\]
+In particular, when both graphs have the same component count $c$,
+$\log_2 S=(2p-c)\log_2 k+O_p(1)$. The primary-only rule needs
+$p\log_2 k+O_p(1)$ bits throughout this range.
+\end{theorem}
+
+\paragraph{Upper bound.}
+Before selection, keep $p$ contrasts and $p-c_+$ secondary differences,
+each in an interval of size $O(k)$. At selection apply
+Proposition~\ref{pr:groups}, keeping a candidate mask and tracking the
+final contrasts of those candidates. At most $p$ counters of range
+$O(k)$ and $p$ mask bits suffice. The primary-only rule needs just the
+contrasts and then the winner and its sum.
+
+\paragraph{Why a single cut does not suffice.}
+A tolerated difference of $b$ might suggest binning a counter into
+intervals of length $b+1$. The controller must also update a bin from
+its label and the next input. We use a moving grid of minima, adapting
+the interval argument in \cite{wang,public} to count over time.
+
+\begin{lemma}\label{lem:min}
+Consider $R+1$ successive boundaries numbered $0,\ldots,R$. At the
+first, every integer vector in $[0,R]^d$ is reachable. From each
+boundary to the next, a common input can translate any histories
+by any chosen vector in $\{0,1,2\}^d$. At each boundary histories
+in one state have coordinate widths at most $b$. If $N_j$ counts
+the occupied states, then
+\[
+  \sum_{j=0}^{R-1} N_j\ \ge\ (R-2db)(R+1)^d .
+\]
+\end{lemma}
+\begin{proof}
+Use the coordinate bounding box $B$ of the vectors in each state.
+Write $a(B)$ for its minima and $w(B)$ for the sum of its widths.
+For each integer anchor $x\in[0,R]^d$ set
+\[
+  F_j(x)=\max_B\left(w(B)-\tfrac12\|a(B)-x-j\mathbf1\|_1\right).
+\]
+Initially $F_0(x)\ge0$ and always $F_j(x)\le db$. Translate the
+maximizing set of histories by $\mathbf1$ plus the coordinate signs
+of $x+j\mathbf1-a(B)$, with sign zero at zero. Relative to the
+next target, every nonzero integer discrepancy decreases in magnitude
+by one. All translated histories enter a common successor state.
+Enlarging the translated box to that state's box can only improve
+the potential since each unit of downward movement of a minimum adds
+at least one to total width. Thus the potential is nondecreasing and
+gains at least $1/2$ whenever no current box has minima $x+j\mathbf1$.
+Each anchor can be missed at most $2db$ times. At fixed $j$, different
+anchors require different minima. Summing the hits proves the bound.
+\end{proof}
+
+\paragraph{Lower bound.}
+Let $d=c_-$, choose a root in each component of $G_-$ and write $g(a)$
+for the component of channel $a$. Construct a family of prefixes at time
+$2R$ with
+\[
+ D_a=\ell_{g(a)}+e_a,\qquad M_a=m_a .
+\]
+Each component height $\ell_g$ ranges independently over $0,\ldots,R$.
+Both offsets $e_a,m_a$ are zero at roots. At every other vertex each
+ranges independently over the even integers in $[0,R]$. All such sums
+are attainable. Call a fixed pair of offset vectors a shape. There are
+$\Theta_p(k^{2(p-d)})$ shapes. During the next $R$ pairs of steps,
+raise each component height independently by $0,1$ or $2$ per pair,
+using identical binary updates within that component. Leave $M$ fixed.
+Every boundary has $D_a\le4R$ and at least $6R$ steps left to selection.
+
+\emph{Different shapes cannot share a state at the same boundary.}
+If the $e$ vectors differ, some edge $(a,h)$ has different differences
+$e_a-e_h$ because the roots are fixed. Add $5R$ to $D_a$ and $5R+z$
+to $D_h$, where $z$ is strictly between the two differences. The even
+grid permits an integer $z$ with $|z|\le R$. Leave all other contrasts
+unchanged. Both additions fit in the remaining $6R$ steps. The larger of
+the two updated values is at least $5R$ and all other channels are at
+most $4R$. The two histories therefore select different endpoints.
+
+If only the $m$ vectors differ, choose an edge with different
+$m_a-m_h$. Use the same contrast additions with $z=e_a-e_h$ to tie
+the endpoints at the top. Add to $M_h$ an integer strictly between
+the two secondary differences, leaving $M_a$ unchanged. Signed updates
+are legal and the winners again differ. In either case choose a common
+tail favoring the endpoint with the larger selected contrast at step
+$k$ by more than $b$, breaking equality arbitrarily. This uses the
+two directions in $G_-$. A common $q$ placing the smaller final contrast
+at $T$ now forces opposite answers.
+
+\emph{Within a shape, each height has state width at most $b$.}
+Force its root to win in both histories by adding ones only there up
+to selection. Append any common tail. A larger height gap would yield
+opposite answers by the same residual test. Lemma~\ref{lem:min} therefore
+applies to the $d$ heights separately for each shape. Since the state
+sets of different shapes are disjoint at every boundary, sum the lemma
+over shapes and divide by $R$. Some boundary needs at least
+\[
+  \Theta_p(k^{2(p-d)})\,(1-2db/R)(R+1)^d
+  =\Omega_p(k^{2p-d})
+\]
+states. This avoids assuming that each shape peaks at the same time.
+For the primary-only rule take $p$ singleton groups, zero offsets and
+the same root test. This completes the proof.
+
+\paragraph{Two consequences.}
+With all binary tails legal, $L\le b$ gives $p$ isolated vertices,
+while $L>b$ gives a complete graph. For $b=0$ a single independent
+step after selection therefore changes the leading coefficient from
+$p$ to $2p-1$. If all channels receive identical tail increments,
+the coefficient remains $p$ for every $L$. The change depends on
+which discrepancies the receiver can expose after selection.
+
+\section{Exact two-way check and the cost of a comparison bit}
+
+For $p=2$, label the candidates 0 and 1, with 0 winning exact ties.
+Take $b=0$, $L>0$ and all binary tails. At cut $t<k$ let $s=k-t$,
+$x=D_0(t)-D_1(t)$ and $y=M_0(t)-M_1(t)$. A common continuation up to
+selection can change these differences independently by any integers in
+$[-s,s]$ and $[-2s,2s]$. Distinct selected indices can always be
+distinguished by the tail favoring the larger selected value. For the
+same selected index different sums can be distinguished by $q$. Thus
+\eqref{eq:fibers} applies with $B_j=D_j(t)$.
+
+For a primary tie the residual secondary comparison varies with the
+future exactly for $-2s\le y<2s$. The number of distinct nonconstant
+thresholds and indicators of attainable constant decisions are
+\[
+ A=\min(4t+1,4s),\qquad z=\mathbf1_{\{t\ge s\}},\qquad
+ o=\mathbf1_{\{t>s\}} .
+\]
+Here $z$ counts a lock to zero and $o$ a lock to one. Let $I$ count
+ordered pairs in $\{0,\ldots,t\}^2$ with absolute difference below $s$
+and write $[a]_+=\max(a,0)$. The exact state count at this cut is
+\begin{align*}
+ N_t={}& I(A+z+o)+[t-s+1]_+(2A+z+o)\\
+       &+[t-s+z]_+ +[t-s+o]_+ .
+\end{align*}
+In the interior both indices can win strictly, so both contrasts must
+survive and all tie thresholds can be tested. On $x=s$, the lock to
+zero gives a constant route. The remaining $A+o$ choices still use both
+indices. On $x=-s$ the count is $A+z$. Outside these boundaries the
+route is constant. For a constant zero route, its winning sum can be
+$s+1,\ldots,t$, with $s$ also available if $z=1$. The last two terms
+count the possible winning sums for both constant routes. For
+$k\le t<T$ the count is $2(t+1)$ since any winning sum and index can
+occur and at least one update remains. At $T$ only the $T+1$ sums matter.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\hline
+$T$ & $k$ & Primary-only peak & Secondary tie peak\\
+\hline
+6 & 6 & 19 & 19\\
+7 & 6 & 21 & 208\\
+8 & 6 & 21 & 208\\
+8 & 7 & 27 & 322\\
+8 & 8 & 30 & 30\\
+\hline
+\end{tabular}
+\end{center}
+
+The finite audit \cite{audit} constructs the partitions backwards from
+terminal decisions and checks the formula when $L>0$. With $L=0$ the
+tied contrasts are equal at the output, so both rules give identical
+answers. With $L>0$ the rules can specify different answers. Only
+implementations of the same rule are interchangeable.
+
+At $(T,k)=(8,6)$, implementing the secondary rule with a supplied
+comparison pulse requires 24 peak contrast states, or five bits.
+Producing the pulse from the common inputs takes 13 peak states, or
+four bits, in a separate circuit. The independent pairs peak at 230
+simultaneous states. Packing them jointly takes eight bits, the same
+as the optimal 208-state controller. Five bits describe the marginal
+storage only when the producer is already available on time.
+
+\paragraph{Evidence and scope.}
+A separate enumeration \cite{groups} intersects permitted answers
+for all raw prefixes at $k=1$ for two to four channels. It agrees with
+Proposition~\ref{pr:groups} on 4,104 grouping, tail and band cases.
+When all common inputs are constrained to be equal, the secondary
+comparison is redundant even on a separating edge. The converse in the
+proposition needs the freedom to move group offsets. A fixed late
+residual can also prevent the threshold test. The finite checks do
+not establish the asymptotic lower bound. That bound assumes a
+deterministic controller, a worst-case decision and the specified
+support. Applying it to a trained graph requires checking attainable
+inputs, the cost of the comparison and whether any saved state changes
+allocated storage or the execution schedule.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{graph} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/526a86afad5624c2d9e0fabc6a2b71cf9f7cbb67/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Compatibility of histories and closure under updates.
+\bibitem{public} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/526a86afad5624c2d9e0fabc6a2b71cf9f7cbb67/notes/core/receiver-and-hint-timing.tex}{Which side information should arrive before a matrix reduction ends?}
+Public choices, the matrix construction and moving minima.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals for streaming counters.
+\bibitem{audit} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7f0947ab076c56de57aa71b1d2af6efeb204a63e/reports/statistics/2026-12-19-activation-tie-routing/README.md}{When a component removed by normalization still controls a decision}.
+Two-way counts and split implementation, revision 7f0947ab.
+\bibitem{groups} \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-19-routing-components/README.md}{Which common offsets can be discarded together?}
+Finite grouping check and restricted inputs, revision 27ebdbf7.
+\end{thebibliography}
+\endgroup
+\end{document}

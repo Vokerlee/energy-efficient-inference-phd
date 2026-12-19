@@ -1,7 +1,7 @@
 # From a claim to the experiments
 
 [Research map](README.md) · [Find notes by report](evidence.md) · [Quantitative comparisons](../code/README.md) ·
-[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/catalogue/README.md)
+[Experiment sequences](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/comparisons.md) · [Archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/catalogue/README.md)
 
 Each section links a principle to a comparison. The examples test its
 practical relevance. The [mathematical results](results.md) stand on
@@ -94,6 +94,30 @@ The independent backward enumeration checks the finite example. A direct
 history audit covers two blocks. Public control delivery and transition
 work are outside these state counts. The constructed inputs give no estimate
 of the distribution of requests in a trained network.
+
+## Activation routing
+
+The [selector comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/7f0947ab076c56de57aa71b1d2af6efeb204a63e/reports/statistics/2026-12-19-activation-tie-routing/README.md)
+uses the same matrix and centered receiver as the [public control](#panel-hints).
+The controller now computes the choice from its input. After six blocks
+the larger contrast wins. Equal contrasts can be resolved by a fixed
+index or by the common component. Both rules need 19 peak states when
+the stream ends there. One further independent block raises the counts
+to 21 and 208 respectively. The rules can then give different answers.
+
+For the same tie rule with eight blocks and selection after six,
+a supplied comparison bit leaves five bits of persistent state at the
+receiver. The producer needs four bits in isolation. Packing the two
+state labels takes eight bits at peak, equal to the best joint controller.
+The comparison covers storage only. It leaves allocation, timing and
+the implementation of the comparison open.
+
+The [grouping check](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-19-routing-components/README.md)
+enumerates two to four branches. Direct decoding agrees with the
+[grouping criterion](results.md#activation-dependent-routing) in 4,104
+finite cases. Restricting the offsets to one shared value invalidates
+the necessity argument. These constructed examples provide no estimate
+of tie frequency in a trained graph.
 
 ## Numerical agreement and performance
 
