@@ -142,6 +142,18 @@ best tested static choices on two archived blocks. This supports
 compiler scheduling with a complete memory budget within the tested menu.
 It provides no gain to attribute to a new controller.
 
+The [charged FC1 replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8b55ac74b53e95502ad4ac5f88195385a2c0a1a4/reports/statistics/2026-12-20-grn-shared-producer/README.md)
+feeds that GRN cut through its preceding matrix and activation stages.
+Preparing projections as soon as the prefix is visible delays reciprocal
+readiness on the shared engines. Waiting for the last FC1 activation
+creates a 73-tick interval of root work. One compact attempt or up to two
+certified FP32 pairs fit before the scalar is available. The best
+unencoded timing at free context switching is 4,014 versus 4,046 ticks
+for raw. Faster roots leave only 19 ticks, so the guard chooses raw.
+The dependency on available producer and vector service transfers to a
+graph with a global nonlinear statistic. The realized local gain is
+under one percent and does not establish a hardware benefit.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
