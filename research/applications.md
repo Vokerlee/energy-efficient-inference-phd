@@ -104,6 +104,17 @@ Winograd requires backing or a change to the source contract.
 The early-release rule depends on the other inputs of the final
 reader, as well as that reader's identity and issue resources.
 
+The [endpoint projection audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/7920bb53d043374e32fe7c74ff981948542ab1da/reports/statistics/2026-12-20-wan-endpoint-projection/README.md)
+tests a different way to release that first frame. Exact endpoint
+differences replace one Winograd plane on a common lattice and agree in
+the checked FP32 accumulation. This lattice uses future frames to fix
+the scale. With independently adaptive plane quantization, six archive
+regions admit BF16 neighbors with identical early codes and different
+late plane products. Earlier projection reduces backing traffic in one
+calendar and still finishes later than the matched direct plan.
+Thus observation sufficiency for reproducing a numerical result and
+sufficiency for an acceptable decision need separate checks.
+
 ### In-place inverse
 
 The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
