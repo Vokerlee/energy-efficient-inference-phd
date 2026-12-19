@@ -14,6 +14,8 @@ The resource being bounded changes from one question to the next.
 
 1. **[Work before storage](core/observation-work-and-bits.pdf)** · [LaTeX](core/observation-work-and-bits.tex)
    How many independent nonlinear inputs must a controller inspect before it can store a shorter message? An annihilating direction bounds the number of scalar fields. A maximum reduction attains the bound.
+2. **[Decision memory at a matrix cut](core/matrix-threshold-memory-profile.pdf)** · [LaTeX](core/matrix-threshold-memory-profile.tex)
+   Which parts of a partial product can change a future norm decision? Reachable threshold crossings give a lower bound. Projection and a scalar norm give a matching update for fixed horizons.
 
 ## Others
 
