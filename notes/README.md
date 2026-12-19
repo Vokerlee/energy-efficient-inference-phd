@@ -16,6 +16,8 @@ The resource being bounded changes from one question to the next.
    How many independent nonlinear inputs must a controller inspect before it can store a shorter message? An annihilating direction bounds the number of scalar fields. A maximum reduction attains the bound.
 2. **[Decision memory at a matrix cut](core/matrix-threshold-memory-profile.pdf)** · [LaTeX](core/matrix-threshold-memory-profile.tex)
    Which parts of a partial product can change a future norm decision? Reachable threshold crossings give a lower bound. Projection and a scalar norm give a matching update for fixed horizons.
+3. **[Reduction order and the receiving operation](core/matrix-order-and-vector-receiver.pdf)** · [LaTeX](core/matrix-order-and-vector-receiver.tex)
+   Can identical products require different memory when the order or output test changes? A pair of permutations gives matching bounds for two norms and a conditional transfer to RMS normalization.
 
 ## Others
 
