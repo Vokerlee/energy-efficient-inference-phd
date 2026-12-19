@@ -48,6 +48,7 @@ account for. No timing result follows from a state bound alone.
 | When data and comparison inputs should share a summary | [Directed margins](results.md#directed-margins) → [conditions for using the result](limitations.md) |
 | When pairs agree but the group fails | [Joint compatibility](results.md#joint-compatibility) → [cycle witness](../notes/core/joint-compatibility-of-receiver-responses.pdf) |
 | When a small summary cannot be updated in place | [Monotone receiver](results.md#monotone-receivers) → [ReLU and block sums](../notes/core/monotone-receivers-and-streaming-memory.pdf) |
+| When ideal early information saves only a bounded number of bits | [Timing versus range](results.md#normalization-context) → [one RMSNorm coordinate](../notes/supporting/context-timing-and-normalized-reductions.pdf) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 

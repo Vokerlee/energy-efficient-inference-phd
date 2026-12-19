@@ -26,6 +26,9 @@ change saves cycles, frees memory or reduces energy use.
 - **Can the summary be updated?** For a [binary dot product followed by ReLU](research/results.md#monotone-receivers),
   one bit suffices at each cut with full access to the prefix. Updating
   from the previous state alone takes $\log_2 N+O(1)$ bits over $N$ inputs.
+  For [one RMSNorm coordinate](research/results.md#normalization-context), learning
+  the contribution of the other coordinates early saves at most a constant
+  number of bits in the worst case.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.

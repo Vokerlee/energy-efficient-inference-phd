@@ -11,6 +11,7 @@ Choose one question. Each row gives the condition under which that derivation is
 | Note | When to use it | Basis |
 |---|---|---|
 | [Local and streaming bounds](ordered-decisions-and-streaming-sums.pdf) · [TeX](ordered-decisions-and-streaming-sums.tex) | The number of updates grows, or an additive join replaces an ordered threshold. | Proof · bibliography |
+| [Timing of the normalization context](context-timing-and-normalized-reductions.pdf) · [TeX](context-timing-and-normalized-reductions.tex) | Separate the effect of knowing a parameter early from the effect of restricting its range. Compare a monotone test with one RMSNorm coordinate. | Proof · counterexample |
 | [A vector of integer sums](vector-accumulation-decision.pdf) · [TeX](vector-accumulation-decision.tex) | Several coordinates share one state and only one final decision matters. | Proof · bibliography |
 | [Finite input grids](two-resolutions-of-matrix-decisions.pdf) · [TeX](two-resolutions-of-matrix-decisions.tex) | The input grid can limit the precision of linear coordinates and squared lengths at different scales. | Proof |
 | [Cancellation across a cut](cancellation-at-a-stream-cut.pdf) · [TeX](cancellation-at-a-stream-cut.tex) | A partial product is already available and the remaining inputs can reinforce or cancel it. | Proof |
