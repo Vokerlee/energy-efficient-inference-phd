@@ -274,6 +274,17 @@ Overlapping late reads and decode also removes an apparent need for
 early command knowledge in the 128 B/tick control. The configured
 arrival and release times set the scope of these comparisons.
 
+The [32-panel LTX transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/4a1ef30768697746e30646fd37fef416135b0825/reports/statistics/2026-12-20-ltx-panel-retention-cut/README.md)
+uses the actual FFN and projection shapes. Completing a K prefix
+early has to preserve 16 KiB of FP32 state for one requested format
+or 32 KiB for both. In the shared-arena control those states cost
+more than the entire available input prefix. With a separate result
+store the cut can fit, but the modeled RHS preparation bound exceeds
+both packing and backing the source. This distinguishes the final
+reader of an operand from the first output panel that finishes
+reading it. A bitwise check preserves the archived FP32 results when
+K order is retained within each panel and panel order changes.
+
 [Two uses of an activation](../notes/supporting/shared-activation-forward-backward.pdf)
 connects a forward matrix product to a later gradient request.
 The [constructed loss](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-shared-activation-late-gradient/README.md)
