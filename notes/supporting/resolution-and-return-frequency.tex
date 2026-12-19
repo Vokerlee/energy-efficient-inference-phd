@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\spn}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\title{When does tighter accuracy erase the memory benefit of grouping?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller revisits several groups of integer contributions to a
+matrix reduction. The decision margin may shrink with stream length.
+When later queries can distinguish every sufficiently large displacement,
+we obtain a peak memory law uniform in the margin and number of visits.
+The active directions need full counting resolution. For the other
+directions the transition to full resolution occurs when the margin
+times the visit length is of constant order. We also derive the
+separate expression for a single visit to each group.
+\end{abstract}
+
+\section{Model and an observable decision}
+
+There are $p$ fixed groups with fixed finite alphabets
+$\cA_i\subset\Z^d$, each containing zero. Every sequence is possible.
+In each of $m$ cycles the controller visits groups $1,\ldots,p$ in
+order. Each visit supplies $B$ consecutive fresh vectors from that
+group, one per step. Thus $N=mB$ symbols arrive from each group.
+A fixed rational grid can be rescaled to this integer convention.
+The receiver uses
+\[
+             x=\frac{1}{N}\sum_{i=1}^{p}\sum_{t=1}^N a_{i,t},
+      \qquad a_{i,t}\in\cA_i .
+\]
+A late query $q$ requires acceptance at $F_q(x)\le-\gamma$ and
+rejection at $F_q(x)\ge\gamma$ for $\gamma>0$. Either answer is legal
+in between. All queries remain possible on every input. The deterministic
+controller reads once, with public time and no hidden storage. Its cost
+$S$ is the minimum peak number of states over all steps, including the
+interior of a visit. Only the decision is required.
+
+We impose two uniform conditions in the maximum norm, as in the
+public-query model of \cite{hints}.
+\begin{enumerate}
+\item All $F_q$ are Lipschitz with a common constant on the convex
+domain of means.
+\item If two attainable means admit a common answer for every query,
+their distance is at most $C\gamma$ for a fixed $C>0$.
+\end{enumerate}
+For instance $q=(j,t)$ may request the sign of $x_j-t$ for any
+coordinate $j$ and real threshold $t$. A midpoint threshold separates
+gaps of at least $2\gamma$. For a nonlinear example choose a late
+residual $u$ in a sufficiently large bounded cube and the fixed score
+$\|x+u\|_2^2-1$. Given $x\ne y$, put
+$x+u=\sqrt{1-\gamma}(y-x)/\|y-x\|_2$. The first score is $-\gamma$,
+and if $\|y-x\|_2\ge2\gamma$ the second is at least $\gamma$ for
+$0<\gamma\le1/2$. Such residuals have bounded norm since the input
+domain is bounded. A single fixed test without these legal continuations
+need not satisfy the second condition.
+
+Define the current and cumulative dimensions by
+\[
+ V_i=\spn\cA_i,\quad h_i=\dim V_i,\quad
+ R_i=\dim(V_1+\cdots+V_i),\quad r=R_p,\quad h=\max_i h_i .
+\]
+For a visit $v$ to group $i$, let $r_v$ be the cumulative dimension
+through this visit. It is $R_i$ on the first cycle and $r$ thereafter.
+
+\begin{theorem}\label{th:main}
+For some $\gamma_0>0$, uniformly over $0<\gamma\le\gamma_0$
+and $m\mid N$, the optimum satisfies
+\[
+    S=\Theta\left(\max_{v\ {\rm visiting}\ i}
+                   N^{h_i} Q^{r_v-h_i}\right),\qquad
+    Q=\frac{N}{1+\gamma B}.
+\]
+In particular
+\[
+ S=\begin{cases}
+  \Theta\big(\max_i N^{h_i}Q^{R_i-h_i}\big)&m=1,\\
+  \Theta\big(N^h Q^{r-h}\big)&m\ge2.
+ \end{cases}
+\]
+The constants are independent of the lengths and the margin.
+\end{theorem}
+
+For $m\ge2$ the corresponding fixed bit cost is
+\[
+           r\log_2 N-(r-h)\log_2(1+\gamma B)+O(1).
+\]
+Thus a growing saving over maintaining every independent sum exactly
+requires $r>h$ and $\gamma B$ growing without bound for a diverging
+bit gap. At fixed small margin this recovers the order $N^h m^{r-h}$
+of \cite{cyclic} under the present assumptions. When $\gamma B$ is
+bounded, the bit gap is bounded even if visits grow longer. The
+condition on the query and the presence of a zero symbol allow a
+stronger conclusion about two visits than for general continuous
+scores.
+
+\section{Constructive upper bound}
+
+Let $D=\max(1,\lfloor c\gamma B\rfloor)$ with a sufficiently small
+fixed $c>0$. For every cumulative space choose a basis of integer
+vectors spanning it over the reals. At a visit boundary round the
+running vector, in a basis of the cumulative space there, to integer
+multiples of $D$ in those coordinates. Between boundaries add the
+incoming symbols exactly. Each boundary changes the vector by at most
+$C_1 D$ in norm, with $C_1$ uniform over the finitely many spaces.
+For $D=1$ instead use exact integer sums throughout, without any rounding.
+
+When $D>1$ the final error in the mean is at most
+$C_1Dpm/N\le C_1pc\gamma$. Take $c$ small enough that no two possible
+means in one final state can force opposite answers, by the Lipschitz
+condition. An answer can be selected on the attainable set without
+evaluating the score outside its domain. All running vectors have
+magnitude $O(N)$. At visit starts each stored vector lies in
+$D\Z^d$. This also holds for $D=1$.
+
+\paragraph{Counting labels within a visit.}
+Each stored vector during visit $v$ lies in its cumulative space.
+Its residue modulo $D$ in ambient integer coordinates comes solely
+from the current group's exact partial sum. There are $O(D^{h_i})$
+such residues. To see this, choose a fixed integer matrix $A$ with
+kernel $V_i$ over the reals, using rational elimination. For a residue
+$a\in\{0,\ldots,D-1\}^d$, $Aa/D$ is integral and bounded, so has
+only constantly many possibilities. Each possibility restricts $a$
+to an affine translate of $V_i$, where $h_i$ independent coordinate
+entries determine it.
+
+For a fixed residue, $r_v$ independent ambient coordinates determine
+the stored vector in its cumulative space. Each has $O(1+N/D)$
+possible values. The visit therefore needs at most
+\[
+ O\left(D^{h_i}(1+N/D)^{r_v}\right)
+   =O\left(N^{h_i} Q^{r_v-h_i}\right)
+\]
+states. This counts reachable joint labels with unrestricted coding.
+It does not charge a separate full-precision local sum and a complete
+copy of the same active directions in the rounded total.
+
+\section{A uniform width restriction}
+
+At any cut, append zeros to two histories sharing a state. All later
+queries must then admit a common answer. Thus the two running sums
+differ by at most $C\gamma N$ in maximum norm.
+In any fixed independent list of alphabet vectors used to form
+these sums, each count coordinate consequently has width at most
+\[
+                           b=C_2\gamma N
+\]
+within a state on histories restricted to that list. A fixed left
+inverse gives this bound, with a single $C_2>0$ chosen for the finitely
+many lists used below. The restriction persists at all cuts, regardless
+of the remaining fraction. We only need differences on histories
+expressible in the chosen coordinates.
+
+\subsection{One visit per group}
+
+Fix group $i$. Select $h_i$ independent symbols of this group and
+complete them to a basis of the cumulative space with $R_i-h_i$
+symbols of earlier groups. In the earlier visits allow each selected
+symbol a count between zero and $\lfloor N/(2\max(1,r))\rfloor$,
+with spacing $\lfloor b\rfloor+1$. Zero symbols fill the other
+positions. This gives
+$\Omega(Q^{R_i-h_i})$ distinct earlier coefficient vectors for $m=1$.
+At every cut in the current group, the state sets for distinct earlier
+vectors remain disjoint, since subsequent selected coordinates are
+independent of the earlier ones.
+
+For each earlier vector separately, let $H=\lfloor N/(4\max(1,r))\rfloor$.
+Use $H$ rounds with one position per active symbol to attain every
+active count vector in $\{0,\ldots,H\}^{h_i}$. Follow with $H$ rounds
+using two positions per active symbol to permit all increments in
+$\{0,1,2\}^{h_i}$. This fits in $N$ steps. The moving-minimum lemma
+\cite{moving} gives at least $(H-2h_i b)(H+1)^{h_i}$ incidences
+of occupied states over the $H$ update boundaries. Choose
+$\gamma_0$ sufficiently small that $2h_i b\le H/2$ for large $N$.
+Summing incidences over disjoint earlier vectors and averaging over
+the same $H$ boundaries proves the lower bound for this visit.
+When $h_i=0$ only the earlier vectors are needed. Take the maximum
+over $i$.
+
+\subsection{At least two visits}
+
+If $r=0$ there is nothing to prove. Otherwise choose a group of rank
+$h$, take $h$ independent symbols there and complete them to a basis
+with symbols from other groups. Call the first $h$ count coordinates
+active during the chosen group's visits. All unneeded symbols below
+are zero.
+
+First suppose $B\ge2r$. Let $l=\lfloor B/(2r)\rfloor$ and
+$J=\lfloor m/2\rfloor$, and put $H=Jl=\Theta(N)$.
+In each visit a move uses two positions per selected symbol of that
+group to allow independently 0, 1 or 2 increments. There is room for
+$l$ such moves in each group. Use $J$ cycles to reach all anchors
+$x\in\{0,\ldots,H\}^{r}$ by increments 0 or 1. Then use $J$ further cycles in
+the original order with the full move set. If one cycle remains it
+can be filled by zeros.
+
+For each anchor follow a path starting in a state that contains it.
+At a move boundary let $a$ be that state's vector of count minima,
+$w$ the sum of count widths, and $t_i$ the number of moves involving
+coordinate $i$ since initialization. Use the lag
+$\ell_i=x_i+t_i-a_i$. Initially $\ell_i\ge0$ and $\sum_i\ell_i\le w$.
+Increment an involved coordinate by 2 when its lag is positive and
+by 1 otherwise. Apply the same move to all restricted histories of
+the state. If the minima fall by $e_i\ge0$ on merging with other
+histories in the successor, then
+\[
+       \ell'_i=\ell_i-\mathbf1_{\{i\ {\rm involved},\ \ell_i>0\}}+e_i,
+       \qquad w'\ge w+\sum_i e_i .
+\]
+Lag stays nonnegative. The total number of involved coordinates with
+positive lag, counted over all moves, is at most $rb$. Also the sum
+of all initial lags and subsequent drops is bounded by $rb$.
+These are the path inequalities of \cite{cyclic}.
+
+Set $s=\lceil 8rb/J\rceil$. For sufficiently small $\gamma_0$ we
+have $rb\le H/8$ and $1\le s\le l$. At most $rb$ of the $H$ move
+starts in the chosen group have any positive active lag. For each
+cycle in which some other coordinate has lag greater than $s$ at one
+of those starts, consider that coordinate's own visit.
+\begin{itemize}
+\item If its visit follows the chosen group, at least $s$ of its
+involved moves have positive lag. The lag cannot decrease until
+that visit and then drops by at most one per move.
+\item If its visit precedes the chosen group, either all $l$ moves
+had positive lag, or there was a zero lag at some involved move.
+In the latter case the subsequent drops of minima in this cycle
+contributed more than $s$ units to that coordinate.
+\end{itemize}
+Charge one such coordinate per affected cycle. The charges involve
+disjoint cycles, hence at most $2rb/s\le J/4$ cycles are affected.
+Even discarding their entire chosen visits, at least $H/2$ starts
+per anchor have zero active lag and all other lags at most $s$.
+
+At any such start, time and state fix the first $h$ anchor entries
+and allow at most $s+1$ possibilities in each other coordinate.
+Counting incidences over anchors and starts gives
+\[
+ S\ge\frac{(H+1)^r}{2(s+1)^{r-h}}
+     =\Omega\left(\frac{N^r}{(1+\gamma B)^{r-h}}\right).
+\]
+Here $s+1=O(1+\gamma B)$ since $J$ is of order $m$. Charging only the
+length $l$ of a visit, without tracking drops of minima, would miss
+the margin dependence.
+
+Finally if $B<2r$, combine $2r$ consecutive cycles into one move.
+Each group can supply two positions per selected symbol even for
+$B=1$. The number of such moves is $\Theta(N)$ for large $N$ since
+$r$ is fixed. Use half to initialize the full count cube as above
+and half for simultaneous translations in all $r$ coordinates.
+The moving-minimum lemma gives $\Omega(N^r)$ states for small enough
+$\gamma_0$. This matches the formula because $B$ is bounded.
+Finitely many small lengths can be absorbed in the constants.
+This completes the proof.
+
+\section{Consequences and restrictions}
+
+\paragraph{Permutation under a shrinking margin.}
+Suppose two groups span disjoint spaces of dimensions $a>c\ge1$.
+For $m=1$ the orders with the larger group first and last cost,
+respectively,
+\[
+  \Theta\big(\max\{N^a,N^c Q^a\}\big),\qquad
+  \Theta(N^a Q^c).
+\]
+For $\gamma=N^{-\beta}$ with $0<\beta<1$, their exponents in $N$
+are $\max(a,c+a\beta)$ and $a+c\beta$. Both have exponent $a$ at
+fixed small margin and $a+c$ when $\gamma\le 1/N$. Thus a rule
+optimizing only the leading cost at fixed tolerance can leave
+different shrinking-margin orders tied. With two or more cycles
+both orders have the same leading law in this model.
+
+\paragraph{What the proof needs.}
+The queries separate all relevant displacements on histories followed
+by zeros. If a direction is never visible to the receiver, counting
+it here can overestimate storage. A projection removing such directions
+is legitimate only after checking that the resulting statistic and
+its attainable grid satisfy the two uniform conditions. The conditional
+gate example of \cite{conditional} does not supply these queries.
+Likewise, correlated blocks may make zero continuations impossible.
+The integer residue count needs a fixed lattice description. Exact
+arithmetic in a visit is a construction for persistent state.
+Other controllers may perform different internal operations.
+Physical packing, absolute constants, clock rate and energy are
+outside the theorem. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{hints}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fda9732510af8580372088f8afbe9bbff46a5a35/notes/core/receiver-and-hint-timing.tex}{Which side information should arrive before a matrix reduction ends?}
+Lipschitz and common-query separation assumptions.
+\bibitem{cyclic}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fda9732510af8580372088f8afbe9bbff46a5a35/notes/supporting/memory-under-cyclic-reductions.tex}{How often must a reduction return to the same group?}
+Tracking active and inactive count coordinates at fixed margin.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fda9732510af8580372088f8afbe9bbff46a5a35/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Moving minima for translation families.
+\bibitem{conditional}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fda9732510af8580372088f8afbe9bbff46a5a35/notes/core/conditional-dimensions-and-input-order.tex}{Which reduction should be completed first?}
+Conditional ranks and the scope of fixed-margin order comparisons.
+\end{thebibliography}
+\endgroup
+\end{document}

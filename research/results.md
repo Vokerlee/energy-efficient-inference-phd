@@ -388,3 +388,35 @@ permutable groups, choosing a remaining group of least current
 $r_j(A)\log_2 N_j$ minimizes the displayed leading term. The constants
 can depend on the margin and number of groups. A growing number of
 visits needs the [cyclic argument](#cyclic-reductions).
+
+## Resolution between visits
+
+[When does tighter accuracy erase the memory benefit of grouping?](../notes/supporting/resolution-and-return-frequency.pdf) · [Proof](../notes/supporting/resolution-and-return-frequency.tex)
+
+The [fixed-margin law](#cyclic-reductions) hides constants that can grow
+when the margin shrinks. For a uniform bound take fixed finite integer
+alphabets containing zero and all combinations of inputs. Assume uniformly
+Lipschitz scores and late queries that force opposite answers whenever the
+mean vectors differ by more than a constant times the margin $\gamma$.
+A late threshold on any requested coordinate is one such interface.
+
+For $m\ge2$ visits of length $B=N/m$ per group, let $r$ be the dimension
+of the combined input span and $h$ the largest individual group dimension.
+At sufficiently small positive margins, including margins varying with $N$,
+the optimal peak cost is
+
+$$
+r\log_2 N-(r-h)\log_2(1+\gamma B)+O(1)\quad\text{bits}.
+$$
+
+The upper bound rounds the accumulated vector at visit boundaries.
+Integer residues within a visit vary only along the active directions.
+The lower bound counts how far inactive directions can drift while
+another group updates. At bounded $\gamma B$, grouping saves at most
+a constant number of bits compared with exact sums. For one visit the
+cumulative span at each group matters. Two orders tied at fixed margin
+can then have different exponents as the margin shrinks.
+
+A controller facing one fixed nonlinear test may lack the separating
+queries. The [conditional dimensions](#conditional-order) address that
+case at fixed margin and a fixed number of phases.

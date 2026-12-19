@@ -34,6 +34,8 @@ flowchart TD
     V -->|alternate groups of updates| B["Local and joint dimensions"]
     V -->|condition on completed groups| P["Order for a fixed number of phases"]
     P -.-> C
+    B -->|tighten the margin with separating queries| U["Resolution between visits"]
+    U -.-> C
     B -.-> C
     V -.-> C
     Z -.-> C
@@ -59,6 +61,7 @@ account for. No timing result follows from a state bound alone.
 | When keeping each row separately costs extra | [Decision directions](results.md#decision-directions) → [two rows and RMSNorm](../notes/core/shared-inputs-and-decision-directions.pdf) |
 | When the number of visits to a group matters | [Cyclic reductions](results.md#cyclic-reductions) → [one versus two visits](../notes/supporting/memory-under-cyclic-reductions.pdf) |
 | Which group to complete first | [Conditional dimension](results.md#conditional-order) → [proof and zero-score example](../notes/core/conditional-dimensions-and-input-order.pdf) |
+| When accuracy cancels a benefit of grouping | [Resolution between visits](results.md#resolution-between-visits) → [two-group comparison](../notes/supporting/resolution-and-return-frequency.pdf) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
