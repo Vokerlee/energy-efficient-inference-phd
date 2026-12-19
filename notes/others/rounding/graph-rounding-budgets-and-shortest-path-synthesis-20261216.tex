@@ -1,0 +1,293 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Graph rounding budgets: exact synthesis for one product and conflicts among several products}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Design question}\label{basis0}
+Can a compiler arrange rounding so that errors cancel along specified
+linear paths while keeping a subsequent multiplication unbiased? The
+companion note treats one chain. This piece gives an exact construction
+for an entire signed contrast graph with coherent signs, as well as a
+sharp obstruction to composing many single-product certificates. Graph
+distances and cut inequalities are established mathematics. The results
+here translate the rounding and consumer guarantees to those objects
+with explicit premises. No numerical experiment or priority claim is
+attached to this derivation.
+
+\section{From numerical error to edge budgets}
+Each vertex $i$ denotes one rounding event with centered sign
+$z_i\in\{-1,1\}$ and error $a_i z_i$ for a fixed nonzero vector $a_i$.
+For a midpoint block, $a_i$ includes the signed pattern of the two opposite
+endpoint choices. The source and its receiving maps are fixed before
+drawing these signs. A branch may apply a fixed linear map, which can
+be incorporated into the vectors measuring error at each contrast.
+At edge $ij$, call the two resulting signed contributions $u_{ij}z_i$
+and $v_{ij}z_j$, so the discrepancy is their difference. Any sign of the
+second branch is included in $v_{ij}$. Write $g_{ij}=u_{ij}^T v_{ij}$.
+For $g_{ij}\ne0$, its expected squared error is
+\[
+ E_{ij}=b_{ij}+4|g_{ij}|\Pr[z_i\ne\sigma_{ij}z_j],
+ \qquad b_{ij}=\|u_{ij}\|^2+\|v_{ij}\|^2-2|g_{ij}|,
+ \qquad \sigma_{ij}=\operatorname{sign}(g_{ij}).
+\]
+This follows by expanding the square. For $g_{ij}=0$ the cost is constant.
+Consequently, a budget $T_{ij}<b_{ij}$ is impossible even with perfect
+coordination, and otherwise the edge gives a length
+\[
+ c_{ij}=\min\!\left(1,\frac{T_{ij}-b_{ij}}{4|g_{ij}|}\right).
+\]
+For scalar contributions of magnitudes $\delta_i,\delta_j$, the
+unavoidable term is $(\delta_i-\delta_j)^2$. Equal precision and equal
+nominal scale are thus not prerequisites, and different error magnitudes
+are not compensated merely by choosing the same random sign.
+
+Assume the edge signs are coherent: there exist signs $s_i$ such that
+$\sigma_{ij}=s_i s_j$ on every constrained edge. Such labels are obtained
+by traversing each connected component and checking consistency on its
+remaining edges. Define $w_i=s_i z_i$. The edge bounds are then exactly
+$\Pr(w_i\ne w_j)\leq c_{ij}$. Inconsistent signs cannot be dropped. For
+example a triangle with a negative sign product and all edge budgets zero
+is impossible without any product constraints at all.
+
+A protected product between events $p,q$ is allowed a normalized bias
+$\beta\in[0,1]$. For scalar encoded inputs $x_i+\delta_i z_i$, with fair
+marginals and positive $\delta_i$, its bias is
+$\delta_p\delta_q\mathbb E[z_pz_q]$. For a fixed bilinear map $B$ between
+vector inputs, its bias is $B(a_p,a_q)\mathbb E[z_pz_q]$ by bilinearity.
+When $B(a_p,a_q)\ne0$, a norm budget divided by $\|B(a_p,a_q)\|$ gives the
+same normalized bound. Zero coefficient gives no constraint. With absolute
+bias as the criterion, the gauge signs $s_i$ do not affect the bound.
+Setting $h=(1-\beta)/2$, the two conditions equivalent to the product
+budget are $h\leq\Pr(w_p\ne w_q)\leq1-h$.
+
+\paragraph{An output-wide certificate.}
+Consider an entire affine portion of the computation graph with final
+error $\sum_i a_i z_i$. Here $a_i$ is the injected error direction
+propagated through the affine graph to its output, with all reconverging
+paths of event $i$ added before forming inner products. Let
+$G_{ij}=a_i^T a_j$. The exact expected output SSE is
+\[
+ \sum_i G_{ii}-2\sum_{i<j}|G_{ij}|
+ +4\sum_{i<j}|G_{ij}|\Pr[z_i\ne -\operatorname{sign}(G_{ij})z_j],
+\]
+where the last sum omits zero entries. Thus the same weighted discrepancy
+objective includes complete receiving SSE whenever its preferred signs
+are coherent together with any explicit contrast budgets. This is a
+testable condition on the receiving geometry: one diagonal sign change
+must make all off-diagonal entries of the participating Grams nonpositive.
+It is not a generic property of learned matrices. Three pairwise positive
+off-diagonal entries on a triangle violate it. A common structural case
+has each error event touching components of a signed difference operator,
+giving a Gram with nonpositive off-diagonal entries directly.
+
+The threshold dominance proof below also preserves simultaneous upper
+bounds on several such SSEs sharing one coherent gauge and one protected
+product. Each SSE has nonnegative edge weights in that gauge, and the
+construction lowers every disagreement. Those aggregate constraints can
+be included in a continuous linear formulation. Rounding a prepared
+potential to an integral grid need not preserve every aggregate bound
+in a single outcome. The finite min-cut claim below therefore concerns
+the stated individual edge caps and one weighted objective.
+
+\section{An exact shortest-path compiler for one protected product}
+\begin{proposition}[Threshold construction and exact optimum]
+Let $D(p,q)$ be the shortest-path distance in the undirected graph with
+nonnegative edge lengths $c_{ij}$. Use $D=+\infty$ for disconnected
+vertices. There exists a fair joint rounding law obeying all contrast
+budgets and the product-bias allowance iff $D(p,q)\geq h$.
+The smallest possible absolute normalized bias is
+$\max(0,1-2D(p,q))$, interpreted as zero when the terminals are disconnected.
+\end{proposition}
+\begin{proof}
+For any law, a disagreement between the terminals implies a disagreement
+on at least one edge of any path between them. The union bound gives
+$\Pr(w_p\ne w_q)\leq D(p,q)$. For sufficiency, set
+$t_i=\min(h,D(p,i))$ and use a shared uniform $U$ on $[0,1)$ and an
+independent fair sign $R$. Emit $w_i=R(-1)^{\mathbf1\{U<t_i\}}$.
+For vertices in the component of $p$ the reverse triangle inequality
+and clipping give $|t_i-t_j|\leq c_{ij}$ on each edge. In all other
+components the clipping makes the thresholds equal. Thus disagreement
+probability is $|t_i-t_j|$ on every edge and exactly $h$ at the terminals
+when $D(p,q)\geq h$. Fair marginals follow from the common sign.
+Choosing $h=\min(1/2,D(p,q))$ attains the claimed optimum.
+\end{proof}
+
+The construction needs one prepared threshold and gauge bit per event, a
+comparison to a shared random word, and a phase choice. It does not evaluate
+a receiving product to decide the rounding. For dyadic edge lengths and
+target $h$ with common denominator $M=2^S$, all clipped thresholds are
+on that grid, so a uniform integer word $0,\ldots,M-1$ implements the same
+law exactly. For general real edge bounds, replacing each length by its
+lower lattice point preserves soundness but can erase feasibility. For a
+finite target with $Mh$ integral and $0<h\leq1/2$, a sufficient guard is
+$D(p,q)\geq h+(|V|-1)/M$: a shortest path under the floored lengths can
+be chosen simple and loses less than $(|V|-1)/M$. This guard is not a
+necessity statement for all finite couplings.
+
+Physical reuse is an equality constraint on the actual signs. For
+equal gauge signs, add a zero-length edge between aliased events, or
+contract it. A zero path between the protected endpoints makes any
+$\beta<1$ impossible. Aliases requiring opposite gauge signs are not
+zero-length edges in this coordinate system. Include them in the signed
+constraints and check coherence before use. If the two code alternatives
+cannot be regenerated from a common retained carrier, distinct sign
+decisions may cost separate conversion and memory service. Prepared
+$g_{ij}$ and threshold words are also resources. Neither shortest-path
+complexity nor random bit count is a hardware energy measure.
+
+\section{Synthesis that also minimizes total weighted contrast error}\label{basis1}
+The shortest-path construction can establish feasibility without selecting
+the best arrangement of errors under that guarantee. Suppose contrast
+errors have specified nonnegative prices $\lambda_{ij}$ for their
+disagreement contributions. For example, a weight $v_{ij}\geq0$ on raw
+SSE gives $\lambda_{ij}=4v_{ij}|g_{ij}|$ and a separate constant term.
+Keep the same edge maxima and one protected product. The exact best
+weighted cost over all fair sign laws equals
+\[
+ \min_{t_p=0,\ t_q=h,\ 0\leq t_i\leq h}
+ \sum_{ij}\lambda_{ij}|t_i-t_j|
+ \quad\text{subject to } |t_i-t_j|\leq c_{ij}.
+\]
+For any feasible law let $d_{ij}=\Pr(w_i\ne w_j)$ for all vertex pairs.
+This pseudometric satisfies the triangle inequality. Setting
+$t_i=\min(h,d_{pi})$ yields the two terminal values and decreases every
+edge disagreement individually because $|d_{pi}-d_{pj}|\leq d_{ij}$.
+The common threshold construction realizes those reduced disagreements.
+In the other direction, every feasible potential yields a feasible joint
+law of exactly its listed cost. Thus it suffices to search threshold laws
+for this quantitative objective even though the feasibility problem allows
+arbitrary sign distributions. This dominance requires one terminal product
+and nonnegative weights. It need not preserve a requirement to keep two
+vertices deliberately decorrelated elsewhere.
+
+On the dyadic grid with $M=2^S$, let $x_i=Mt_i$, $H=Mh$ and $C_{ij}=Mc_{ij}$,
+where $H,C_{ij}$ are integers. There is an optimal integral potential:
+for any feasible real potentials in these units apply
+$x_i'=\lfloor x_i+U\rfloor$ with one uniform $U\in[0,1)$ for rounding the
+\emph{prepared} solution. Fixed integer terminals stay fixed. The integer
+edge cap remains feasible by monotonicity of the floor applied to
+$x_i\leq x_j+C_{ij}$. The ordering is preserved and
+$\mathbb E|x_i'-x_j'|=|x_i-x_j|$, so some integral outcome has no larger
+cost. This argument concerns preparing thresholds. It uses no random
+rounding of the deployed thresholds.
+
+An exact graph-cut algorithm for the resulting discrete optimization uses
+one Boolean vertex $(i,\ell)$ for each $1\leq\ell\leq H$. Place it
+on the source side iff $x_i\geq\ell$.
+\begin{itemize}
+\item Force a lower level into the source side whenever a higher level is
+      there. Force all levels of $p$ out and all levels of $q$ in.
+\item For each original edge and level put arcs in both directions
+      between $(i,\ell)$ and $(j,\ell)$, each of capacity $\lambda_{ij}$.
+      The cut pays $\lambda_{ij}$ for each differing level.
+\item For each level $\ell>C_{ij}$ make $(i,\ell)$ imply
+      $(j,\ell-C_{ij})$, and symmetrically. If $x_i-x_j>C_{ij}$, the
+      implication at level $x_i$ would fail. If all caps hold, all these
+      implications hold.
+\end{itemize}
+Represent each required implication by an arc of capacity greater than the
+sum of all finite capacities. A finite feasible cut is equivalent to a
+valid potential, and the level-arc cost divided by $M$ is exactly its
+weighted disagreement cost. The graph has $O(H(|V|+|E|))$ vertices and
+arcs in total. With very fine grid resolution this is a poor compilation
+choice. The original continuous formulation is a linear program with
+absolute values replaced by upper envelopes, followed by the integral
+argument above. Use the actual edge and terminal budgets in either
+implementation. Neither method claims to optimize allocation of physical
+energy when the only prices supplied are on numerical errors.
+
+For an analytical check, join $p$ to $q$ by the two paths $p,a,q$ and $p,b,q$.
+Set the edge caps on the first path to $1/4$ and on the second to $3/8$.
+Require an unbiased $pq$ product, so $h=1/2$. Weight edge $pb$ by three
+and every other edge by one. The distance construction gives
+$t_a=1/4$ and $t_b=3/8$, with weighted disagreement cost $7/4$.
+The optimal potential keeps $t_a=1/4$ and chooses $t_b=1/8$, with cost
+$5/4$. To see optimality, the caps force $t_a=1/4$ and
+$t_b\in[1/8,3/8]$. The objective on this interval is $1+2t_b$.
+A three-bit threshold and one sign bit suffice for both schedules.
+Independent signs violate the contrast caps, and a single common
+phase violates the product requirement. The numbers are analytical
+checks of the stated graph, not measurements.
+
+\section{A sharp failure of pairwise compilation}
+With several protected products a single law must meet all terminal
+bounds. Running the previous construction for each pair independently
+does not provide that law. Here is an exact budget gap.
+
+Use five vertices in parts $A$ of size three and $B$ of size two. Every
+cross edge is a preferred equality with budget $c$. All within-part
+pairs need unbiased products, so their disagreement probabilities must
+be $1/2$. For any cross budget $c=1/4$, every protected pair is
+individually feasible by the preceding theorem, because its shortest
+path has length $2c=1/2$. Nevertheless joint feasibility requires
+$c\geq1/3$. To prove it, assign a scalar $b_i=1$ on $A$ and $b_i=-1$
+on $B$. The signs in a single draw define a cut $S$ of the vertices.
+Writing $t=\sum_{i\in S}b_i$, the within-part cut count minus the
+cross-part cut count is $t(1-t)\leq0$, since $t$ is integral.
+After averaging, the four within-part pairs sum to $2$. The six
+cross edges sum to at most $6c$, proving the lower bound. This is a
+five-vertex cut inequality, with the direct argument given here.
+
+The bound is attained by choosing among the following counts of plus signs
+in $(A,B)$:
+\[
+ (1,1)\text{ with probability }1/2,\qquad
+ (1,0)\text{ with probability }1/4,\qquad
+ (0,0)\text{ with probability }1/4.
+\]
+Conditional on the counts use uniformly chosen positions and apply an
+independent common sign. The within-$A$ disagreement probability is
+$(3/4)(2/3)=1/2$. Within-$B$ it is $1/2$. The mean cross cut count is
+$3/2+2/4=2$, with equality on symmetric edge probabilities $1/3$.
+This result allows arbitrary probabilities. Exact generation of thirds
+from fixed-length fair bits requires further treatment.
+The needed relaxation from $1/4$ to $1/3$ is one third of the original
+normalized edge budget. The separation is on expected contrasts and
+product bias, not on model accuracy or saved hardware traffic.
+
+\paragraph{General feasibility test and its limits.}
+Every sign draw is a cut. Conversely, for any distribution on cuts,
+random global sign restores fair marginals without changing disagreements.
+The exact feasible disagreement vectors are therefore the convex hull of
+the cut indicator vectors. The graph compiler with multiple protected
+products can test the intersection of that hull with the edge and terminal
+bounds, with no logical need to estimate the source distribution. This
+is an exponential-size reference formulation in general. Its practical
+use requires structure, and a solver for this objective is not implied by
+the one-product shortest-path result. A shortest-path check that rejects
+is useful for impossibility, whereas a pass on all pairs is insufficient.
+
+\section{Consequences to carry forward}
+For coherent two-input contrasts and one protected product, the result gives
+an explicit mapping from a numerical tolerance and operator geometry to a
+compiler decision and an attaining finite policy when the lengths are dyadic.
+The same threshold family suffices to optimize nonnegative weighted contrast
+costs, with a linear program or finite graph cut for preparation.
+For overlapping product demands, joint certification can require additional
+constraints even when all individual product certificates pass. Restoring
+feasibility can involve changing precision, retaining data for distinct
+encodings, or changing the contrast or product contract. The two-terminal
+distance is a portable analytic screen, while the five-vertex obstruction
+rejects an attractive but unsound composition rule.
+
+This class assumes linear error injections with fixed amplitudes and a
+bilinear target. Source-dependent amplitudes, dynamic coefficients chosen
+after a draw, nonlinear tails and errors due to actual accumulation require
+their own analysis. At native midpoint cells the endpoint codes can share
+a carrier and be reconstructed at consumption. A compiler or architecture
+comparison must include that alternative, ordinary independent rounding,
+a fixed higher-precision operand and any algebraically equivalent
+factorization. The analytical result neither requires a new model benchmark
+nor supplies a measured advantage.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Design question} (p.~\pageref{basis0}) and
+\emph{Synthesis that also minimizes total weighted contrast error} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

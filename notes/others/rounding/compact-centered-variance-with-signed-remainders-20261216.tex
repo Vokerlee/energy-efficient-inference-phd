@@ -1,0 +1,180 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Compact residual moments and a tight signed remainder variance}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Grid supplied by the quantizer}\label{basis0}
+Let $e_i$ denote the activation rounding residual on lane $i$.
+For nearest rounding in a non-saturating quantizer with dyadic
+step $s$, $|e_i|\le s/2$. Choose a dyadic observer grid
+$g=s/2^t$, or the exact unit if this is below the available
+lattice. Factor each residual into
+\[
+   e_i=g z_i+\rho_i,\qquad
+   z_i=\operatorname{round}(e_i/g),\qquad |\rho_i|\le g/2.
+\]
+When the observer grid is $g=s/2^t$, then
+$|z_i|\le 2^{t-1}$. The observed signed integer
+may therefore require $t+1$ bits at the positive endpoint.
+For $n=2^m$ lanes, unsigned accumulators for $\sum z_i^2$ and
+$A_z=n\sum z_i^2-(\sum z_i)^2$ need at most $m+2t-1$ and
+$2m+2t-1$ bits, respectively. A signed sum needs at most
+$m+t+1$ bits. These are worst-case representation widths,
+including the positive endpoints. The exact centered subtraction
+is now carried out on short coefficients, even when the original
+residuals use a fine common lattice.
+
+\section{Reuse the original quantizer remainder}
+For an original activation $x$, take $|x|=ws+r$ with
+$w\ge0$ integral and $0\le r<s$. Let $u\in\{0,1\}$ be the
+original rounding increment in magnitude and let
+$\sigma$ be the original sign. Then $e=\sigma(us-r)$.
+For $s/g=2^t$, $t\ge1$, define $f=\operatorname{RN}_{\rm even}(r/g)$.
+The short observer integer and its discarded part satisfy
+\[
+   z=\sigma(u(s/g)-f),\qquad
+   \rho=\sigma(g f-r).
+\]
+Nearest-even rounding commutes with an even integer shift,
+and is odd under a sign reversal, proving that this $z$
+equals $\operatorname{RN}_{\rm even}(e/g)$. If the lattice
+clips $g$ to its exact quantum and $s/g=1$, the only possible
+remainder is zero and there is no tie. Thus the hardware
+observer can use the original rounding increment, the short
+fraction of the quantizer remainder, and the sign of its
+discarded part. It need not reconstruct a full-width signed
+integer residual before acquiring $z$ and the two counters.
+The activation-to-code alignment and the production of a
+correct discard sign remain explicit hardware costs.
+
+\section{Sharp variance from signs of the discarded terms}
+Suppose the observer counts $P$ positive and $N$ negative
+remainders, without retaining their magnitudes.
+Scale the discarded terms by $2/g$, so each lies in $[0,1]$,
+$[-1,0]$, or is exactly zero according to its sign.
+The centered variance numerator $n\sum r_i^2-(\sum r_i)^2$
+is a convex quadratic of the scaled remainder vector $r$.
+Its maximum over the sign box is attained at a corner.
+If $p$ positive lanes and $m$ negative lanes select their
+nonzero endpoints, the corner has variance
+\[
+  n(p+m)-(p-m)^2,\qquad 0\le p\le P,\quad 0\le m\le N.
+\]
+For $P\ge N$, one can reach a maximum with $m=N$.
+When both counts are below their caps, adding one of each
+increases the objective by $2n$. If $p=P$ and $m<N$,
+increasing $m$ reduces the imbalance and increases the sum.
+With $m=N$, adding another positive endpoint changes the
+objective by $n-2(p-N)-1$. Thus a maximizing choice is
+$p=\min(P,N+\lfloor n/2\rfloor)$, with the symmetric
+rule when $N>P$. The maximal variance in original units is
+$(g/2)^2$ times this value. This bound is sharp for the
+closed sign-box relaxation, including nearly constant
+same-sign remainders. Knowing the exact data would of course
+permit a smaller variance than the worst sign box.
+
+\section{Receiving interval without a wide residual square}\label{basis1}
+For weight row $w$, let $S_w=\sum w_i$,
+$B_w=n\sum w_i^2-S_w^2$ and let $[w_{\min},w_{\max}]$
+be its coefficient range. The compact part has center
+$g S_w\sum z_i/n$ and radius $g\sqrt{A_zB_w}/n$.
+The discarded part has signed sum in
+$[-Ng/2,Pg/2]$. Applying centered Cauchy with the sign-box
+variance yields a second center interval with a radius
+from the maximal discarded variance derived above.
+
+An independent receiving interval for the discarded part is
+\[
+ \frac{g}{2}\bigl[
+    P\min(0,w_{\min})+N\min(0,-w_{\max}),\
+    P\max(0,w_{\max})+N\max(0,-w_{\min})
+ \bigr].
+\]
+Intersect the two outward intervals for the complete receiving
+error. Static $B_w$ may also be rounded outward to a short
+significand. Monotonicity then keeps both the square-root bound
+and its shift-based substitute valid. Forming the square moments
+only for $z$ and observing the signs of $\rho$ needs no second
+matrix multiplication. This description does not price the
+conversion to $z$, the two counters, static coefficient
+metadata, or the second shift bound.
+
+\section{Replacing the lane-wise squares}
+For $x=|z_i|>0$, let $h$ be its leading power of two.
+On the interval $[h,3h/2]$, the secant of $x^2$ is
+$\tfrac52 hx-\tfrac32 h^2$. On $[3h/2,2h]$, it is
+$\tfrac72 hx-3h^2$. Each secant bounds the square on
+its interval by convexity. Both are implementable with
+shifts, additions and upward rounding of division by two.
+The square of the power of two is just another power of two.
+At zero, return zero.
+
+For general endpoints $a,b>0$, the ratio of the secant to
+$x^2$ is maximized at $x=2ab/(a+b)$ and equals
+$(a+b)^2/(4ab)$. The two binary segments have worst ratios
+$25/24$ and $49/48$ before integer rounding. Summing the upper
+squares in $n Q-S^2$ gives a valid centered variance upper
+bound. The square $S^2$ is still computed once per packet.
+Equality of all compact values permits directly reporting
+zero centered variance. Away from this equality, a tight
+relative bound on each square gives no uniform relative
+bound on the resulting centered variance, since subtraction
+can amplify the approximation. The replay compares this
+variant directly with the compact exact-square observer.
+
+\section{Comparison with independent moment intervals}
+As a competing interval rule, floor and ceil every $e_i/g$
+to enclose both its sum and sum of squares. A forward interval
+for $nQ-S^2$ is valid but forgets that both terms depend on
+the same values. For example, take all $n=256$ errors equal
+to 255 on grid 64. The true variance and compact variance
+are zero. The independent bound uses $Q$ as if all values
+were 4 and $S$ as if all were 3. Its variance numerator
+in grid units is $n^2(4^2-3^2)$. The sign-box upper bound
+for the discarded variance in grid units is $n^2/16$.
+Thus sign information and a separate compact centered moment
+can avoid much of the artificial cancellation loss.
+
+\section{Exact fallback with reduced observation}
+The centered variance is the squared norm of an orthogonal
+projection multiplied by the packet size. The reverse and
+ordinary triangle inequalities therefore give
+\[
+   \max(0,g\sqrt{A_z}-(g/2)\sqrt{A_\rho^{\max}})
+   \le\sqrt{A_e}
+   \le g\sqrt{A_z}+(g/2)\sqrt{A_\rho^{\max}},
+\]
+where $A_\rho^{\max}$ is expressed in scaled unit-remainder
+coordinates. The exact centered receiver mean lies in an
+interval from the signed remainder counters. Together the two
+bounds enclose each endpoint of the original full-moment
+certificate, with the appropriate outward rounding. This
+permits a two-tier gate if reproducing that certificate is
+necessary. The exact residual must still be recoverable from
+source and code when the cheap evidence straddles the budget.
+The numerical comparison here uses the compact certificates
+directly. It leaves the storage and service cost of such a
+fallback for a separate experiment.
+
+\section*{Scope}
+The accompanying hosted replay verifies intervals against exact
+receiving outputs for both convolution lowerings and the learned
+GEMM. The original quantizer step is reused as the observer's
+scale metadata. The replay holds output reference scales fixed
+across variants. It does not impose a native multiplier's precise
+accumulator format, dynamic publication schedule or circuit timing.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Grid supplied by the quantizer} (p.~\pageref{basis0}) and
+\emph{Receiving interval without a wide residual square} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-compact-variance-observer/README.md}{2026-12-16 compact variance observer}.
+\end{itemize}
+
+\end{document}

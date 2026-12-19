@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\lcm}{lcm}
+\title{Scalar error templates and compatible tie rules for nested numerical menus}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+This piece was derived AFTER run49562377005. That264case gate does not test
+these menu-synthesis results. No new protocol, implementation or job exists.
+All proofs are analytical; The goal is to
+identify useful generative numerical content while acknowledging that the
+matrix-cone and selection tools themselves are established.
+
+Barker--Carlson's Theorem2 already provides the relevant signed-star
+generators and diagonal-cone duality\cite{barker}. Kaplan--Ordentlich explicitly
+discuss systematic boundary handling in hierarchical lattice quantization and
+give a small fixed perturbation as one option\cite{kaplan}. Neither consistent
+ties, a lookup table nor hierarchy alone can be claimed as a new concept.
+
+\section{The recent completeness template is a known cone argument}\label{basis0}
+For integer $K\ge1$ and real $\alpha\ge1$, define symmetric matrix cones
+\[
+ \mathcal D_\alpha=\{G:G_{ii}\ge\alpha\sum_{j\ne i}|G_{ij}|\},
+ \quad
+ \mathcal K_\alpha=\{M:M_{ii}\ge0,\;
+                 2|M_{ij}|\le\alpha(M_{ii}+M_{jj})\}.
+\]
+The inner product is $\langle G,M\rangle=\operatorname{tr}(GM)$.
+Barker--Carlson gives $\mathcal D_1^*=\mathcal K_1$ and the signed stars
+generating $\mathcal K_1$. Let $T_\alpha$ leave diagonal entries fixed and
+divide off-diagonal entries by $\alpha$. Then
+$\mathcal D_\alpha=T_\alpha\mathcal D_1$ and
+$\mathcal D_\alpha^*=T_\alpha^{-1}\mathcal K_1=\mathcal K_\alpha$.
+The real symmetric specialization and self-adjointness of this entrywise
+map justify the dual transformation; no new matrix cone is introduced.
+
+For fine/coarse scalar residuals $r_i,s_i$, a contrast matrix is
+$M=ss^T-rr^T$. Its diagonal is $D_i=s_i^2-r_i^2$. The earlier pair
+inequality proves $M\in\mathcal K_\alpha$. A single-changed-coordinate
+attainer with arbitrary common-residual signs produces a positive multiple
+of each required signed star. Hence the generated contrast cone equals
+$\mathcal K_\alpha$ and its receiver test is exactly $\mathcal D_\alpha$.
+This is the earlier completeness lemma expressed through the original
+extremal-ray theorem, not an independent contribution to count again.
+
+The possible numerical content is determining WHICH source/codec contracts
+supply that membership and those attainable stars, or produce another cone.
+A program that only invokes this existing theorem is not a new general
+scientific apparatus. Missing attainers do not refute all other descriptions.
+
+\section{A finite tie-selection problem with explicit demands}
+Let $\mathcal C=\{c_0<\cdots<c_Q\}$ be a finite fine codebook and let
+$\mathcal B_j\subset\mathcal C$, $j=1,\ldots,J$, be nonempty coarse
+codebooks. Here $Q\ge1$, $J\ge1$ are integers. Each coarse quantizer
+$b_j(x)$ is a fixed nearest-point rule, including its own tie choices.
+Let $X\subset\mathbb R$ be the admitted source set. A fine nearest selector
+$f(x)$ is required to satisfy
+\[
+ |f(x)-x|=|b_j(x)-x|\quad\Longrightarrow\quad f(x)=b_j(x)
+                 \quad(x\in X,\;1\le j\le J).            \tag{1}
+\]
+This removes equal-magnitude opposite-sign residuals in this comparison;
+it does not assert universal receiving order by itself.
+
+At a fine midpoint $x=(c_k+c_{k+1})/2\in X$, every coarse rule whose
+distance equals the fine minimum demands its chosen endpoint. Define
+\[
+ H(x)=\{b_j(x):|b_j(x)-x|=(c_{k+1}-c_k)/2\}.
+\]
+Every member of $H(x)$ is $c_k$ or $c_{k+1}$.
+
+\begin{proposition}[Elementary complete demand test; analytical]
+A fine nearest selector satisfying (1) exists iff $|H(x)|\le1$ at every
+admitted fine midpoint. The unique demand forces the tie choice; an empty
+set permits either endpoint. At non-tied inputs the fine point is already
+unique and an equal-distance coarse point must coincide with it.
+\end{proposition}
+Thus a direct finite procedure either emits tie choices or returns one
+midpoint, two coarse books and their conflicting endpoints as a certificate.
+This is a simple finite consistency problem, not a new general constraint
+solver. Ignoring source membership can give an unnecessarily strong test:
+a real conflicting midpoint need not be representable in a finite source
+format. Arbitrary coarse tie choices matter when a coarse book contains both
+fine-adjacent endpoints; they are part of the demands, not free parameters.
+
+\section{Integer nested books and a sharp divisibility obstruction}
+Fix a positive real header $A$, integer fine code bound $Q\ge2$, and a set
+$\mathcal S$ of proper positive divisors of $Q$. Define
+\[
+ \mathcal C_Q=\{Ak/Q:0\le k\le Q\},\qquad
+ \mathcal B_a=\{Ai/a:0\le i\le a\}\quad(a\in\mathcal S).
+\]
+Fine indices in $\mathcal B_a$ are multiples of $u_a=Q/a\ge2$.
+Consequently one coarse book cannot contain both fine-adjacent endpoints.
+Assume for the NECESSITY direction that every fine midpoint belongs to $X$.
+
+\begin{proposition}[analytical integer-menu criterion]
+There is a fine selector agreeing at all equal-distance coarse comparisons
+iff $\lcm(a,b)<Q$ for every pair $a,b\in\mathcal S$.
+\end{proposition}
+\begin{proof}
+For divisors of $Q$,
+$\gcd(Q/a,Q/b)=Q/\lcm(a,b)$. If this is greater than one, an index from
+one coarse book and an index from the other cannot differ by one. Therefore
+no fine edge has conflicting coarse endpoints, and the demand test succeeds.
+
+Conversely let $\lcm(a,b)=Q$. Then $u=Q/a$ and $v=Q/b$ are coprime and
+at least two. Choose $1\le k<v$ with $uk\equiv1\pmod v$ and put
+$l=(uk-1)/v$. These integers satisfy $1\le l<u$ and
+$0<lv<uk\le uv\le Q$, with difference one. The two interior adjacent
+points belong to different coarse books and not to each other's book.
+At their admitted midpoint the coarse nearest choices are unique and
+opposite, giving a contradiction to (1).
+\end{proof}
+If some such midpoint is excluded from $X$, this arithmetic test remains
+sufficient but is not a necessary finite-source test without checking which
+conflicts survive. The proof is elementary integer arithmetic; it is not
+new number theory.
+
+For an explicit native BF16 conflict take $Q=21$, $A=21$ and coarse bounds
+$a=3$, $b=7$. Their books have steps7 and3; the fine book has step1.
+At source $x=13/2$, the coarse outputs are7 and6, while the fine nearest
+output must be6 or7. Every value is BF16-exact. No fine tie rule meets both
+coarse demands. Both comparisons have unchanged common residuals $\pm1/4$
+at sources $1/4$ and $83/4$. For $K\ge3$, a separate source coordinate21
+provides an actual-maximum anchor. For any nonzero receiver Gram entry,
+one of the two coarse comparisons has an admitted sign-flip witness with
+fine-minus-coarse loss $|G_{ij}|/2$. Therefore no single componentwise fine
+tie policy permits universal order relative to BOTH coarse books for a
+nonorthogonal receiver. This is an analytical structured obstruction, not a
+statement about receiver-dependent or jointly optimized rounding\cite{sao}.
+
+\section{A standard Mersenne menu has a compatible construction}
+Let $Q=2^n-1$, integer $n\ge2$, and include only nested coarser Mersenne
+bounds $a=2^d-1$ that divide $Q$, with $d<n$. Dividing $n$ by $d$ and
+reducing powers of two modulo $2^d-1$ proves that divisibility requires
+$d\mid n$. Thus every proper exponent satisfies $d\le n/2$.
+For distinct such exponents $d,e$, $d+e\le n-1$, so
+\[
+ \lcm(2^d-1,2^e-1)\le(2^d-1)(2^e-1)<2^{d+e}<2^n-1.
+\]
+For identical exponents the lcm is already a proper divisor. The criterion
+therefore supplies a compatible policy even if ALL real midpoints are
+admitted. At any fine edge at most one endpoint belongs to the union of
+the proper coarse books. Prefer that endpoint when it exists; otherwise
+retain the original nearest-even choice.
+
+For $Q=63$, its proper nested standard bounds are1,3,7, whose fine-index
+multipliers are63,21,9. Every coarse point has index divisible by3. A
+sufficient cheaper rule is: at a fine tie, prefer an endpoint divisible by3
+if present, otherwise use nearest-even. Preferring an additional multiple
+of3 outside the coarse union cannot conflict with a genuine demand, since
+the other endpoint is then not divisible by3. No source statistics or
+network calibration enters this static rule.
+
+These are only the DIVISIBILITY edges of the bit menu. For example bounds7
+and127 are not nested; this proof does not repair their scalar-error
+incomparability. Removing a zero-gap obstruction also does not by itself
+prove a desired full receiving cone or useful whole-network accuracy.
+
+\section{What follows for receiving tests}
+Suppose $X$ is finite, all codepoints are actual native values, and the fine
+and coarse selectors use their declared nearest books. Their scalar
+improvements $D=s^2-r^2$ are nonnegative. Under (1), $D=0$ implies $r=s$.
+Thus when $D_1+D_2=0$ their pair contrast also vanishes. The maximum finite
+ratio $2|s_1s_2-r_1r_2|/(D_1+D_2)$ over positive denominators is finite
+unless there are no changed pairs, in which case every loss is identical.
+The corresponding pair bound gives a receiver neighborhood near the identity
+with universal order. This does NOT prove that its coefficient is sharp for
+the full receiver class; the separate common-residual attainer test is needed.
+
+If conflicting demands force a zero-gap sign flip and that coarse comparison
+also has an independently attainable nonzero common residual, an arbitrarily
+small off-diagonal perturbation of an identity Gram can violate the order.
+This proves absence of a full neighborhood, not an arbitrary claim about all
+nonorthogonal receivers unless common residual signs and source anchors
+justify the stronger witness. The explicit $Q=21$ example satisfies those
+additional premises. Finite source promises remain essential.
+
+\section{Fresh recoding is another compatibility requirement}\label{basis1}
+Equal-error agreement (1) is different from preserving a fresh coarse query
+through a retained fine value:
+\[
+                  b_a(f_Q(x))=b_a(x).                    \tag{2}
+\]
+Here $a\mid Q$ is a coarser code bound and BOTH sides use the same header,
+book and declared coarse tie rule. The lattice paper already discusses
+direct-versus-composed quantization and perfect tiling for odd integer
+nesting\cite{kaplan}. That observation is prior. The present joint question
+is whether (1) and (2) can hold together across a branching menu.
+
+With $Q=3$, $A=3/2$ and coarse bound1 using RNE, the earlier endpoint-coherent
+policy keeps fine output1 at source $3/4$. It satisfies (1), but recoding1
+to the endpoint book returns $3/2$, whereas the fresh coarse output is0.
+Choosing fine output $1/2$ at that MIDDLE tie instead restores (2) and leaves
+the endpoint demands for (1) intact. The scalar improvement there is unchanged.
+Thus agreement in the receiving comparison did not imply source-free recoding.
+
+Conversely a common one-sided perturbation can implement odd-lattice recoding
+while failing (1) at a fine tie next to the opposite coarse endpoint. Neither
+property should be used as evidence for the other. The paper's own criterion
+is not invalidated by that distinction.
+
+\begin{proposition}[Joint odd-divisor-menu construction; analytical]
+Take a finite menu of positive ODD code bounds containing1 and closed under
+gcd. For every fine bound $Q$ require $\lcm(a,b)<Q$ for all included proper
+divisors $a,b$ of $Q$. Nearest tie policies can be assigned from coarse to
+fine so that every nested pair satisfies BOTH (1) and (2).
+The base endpoint tie can remain RNE. This is a joint property of a newly
+declared menu, not a way to preserve all original independent RNE outputs.
+\end{proposition}
+\begin{proof}
+For fine $Q$, let already assigned coarse books have proper dividing counts
+$a,b$. At each fine midpoint collect two kinds of demands.
+
+First, a coarse point at a fine endpoint demands that point for (1), as
+before. Second, if the midpoint is also a coarse-book decision boundary,
+that book's assigned tie owner demands the corresponding left or right
+fine endpoint for (2). The coarse embedding ratio $u_a=Q/a$ is odd, so
+every coarse boundary is a fine midpoint. The two fine endpoints strictly
+straddle it and are not themselves coarse ties. At nonboundary fine cells
+the coarse output is already constant; only these midpoint choices remain.
+
+Two receiving demands cannot conflict by the previous lcm argument. A
+receiving demand from book $a$ and a recoding demand from book $b$ cannot
+meet: that would require $2u_a k\pm1=u_b(2l+1)$ for integers $k,l$, while
+$\gcd(u_a,u_b)>1$ divides every term except1.
+
+Finally, suppose two coarse decision boundaries coincide. With
+$g=\gcd(a,b)$, their normalized midpoint is an odd multiple of $1/(2g)$.
+The book for $g$ is present by the stated gcd closure. The already assigned
+policies for $a,b$ both satisfy (2) relative
+to $g$ by induction. Their adjacent candidates lie strictly to either side
+of the same $g$ boundary; they must therefore select the side specified by
+the $g$ tie owner. Their recoding demands agree. This also covers one coarse
+book being an ancestor of the other.
+
+All demands at an edge are therefore consistent. Choose the demanded
+endpoint if one exists, otherwise keep any fixed nearest tie rule. Induction
+over the finite menu constructs every policy. Only exact ties change.
+\end{proof}
+
+The elementary Mersenne gcd identity follows by the same Euclidean remainder
+argument for powers of two used above, so the standard complete bit menu
+satisfies the gcd premise as well as the no-complement lcm premise. The
+construction also covers the odd chain $\{1,3,15,45\}$; it is not restricted
+to Mersenne fine bounds. The construction is NOT just the
+earlier ``prefer a coarse point, otherwise RNE'' rule. For example, after
+the bound3 policy chooses its upper endpoint at source $5A/6$, a bound15
+policy must choose code13 rather than RNE code12 at that source to preserve
+the fresh bound3 query. This edge has no receiving demand, so the extra
+recoding constraint can propagate the already chosen coarse owner.
+
+If coarse policies are frozen to independent RNE, incompatibility can already
+occur on a chain. With fine bound63 at an ADMITTED source $x=A/2$ (for
+example BF16 header $A=63$), fresh bound1 chooses0, while
+fresh bound3 chooses $2A/3$. Fine codes31 and32 are the only nearest choices:
+recoding31 matches the former but not the latter, and recoding32 matches the
+latter but not the former. No fine tie adjustment alone fixes both. Changing
+the target policies is a changed contract; retaining more source information
+is a different alternative. This does not refute the earlier retained-state
+lower bounds for fixed fresh-RNE outputs.
+
+The joint result is scoped to the DIVISIBILITY edges. In the2--8bit signed
+menu, retaining a bound63 code can serve new bound1/3/7 policies, but does
+not serve arbitrary bound15/31/127 requests. In particular bound127's only
+proper nested standard bound is1. This is not a seven-bit replacement for
+the earlier nine-bit carrier serving every independent fresh width. POT
+codecs, ordinary nested lattices and extra-bit recoding remain strong
+comparators under their actual query families and arithmetic contracts.
+
+A separate algebraic requirement can also conflict with (1). Suppose a
+uniform fine quantizer of step $\Delta$ must obey full lattice translation
+equivariance, $f(x+\Delta)=f(x)+\Delta$. At an interior coarse codepoint$c$,
+agreement at admitted sources $c-\Delta/2$ and $c+\Delta/2$ demands output$c$
+at BOTH ties. Translation by $\Delta$ instead forces the second output to
+be $c+\Delta$. Thus that algebraic requirement and (1) cannot both hold on
+this source domain. A nonzero common-residual witness turns the disagreeing
+tie into the earlier receiving-order obstruction when its other premises hold.
+This is a conditional incompatibility proof, not a claim that every lattice
+codec or ordinary RNE has the stated equivariance: RNE itself changes
+tie parity after an odd grid translation. Finite interval policies may
+satisfy (1)--(2) without being valid drop-in quantizers for a quotient-lattice
+implementation. Its required identities need separate verification.
+
+\section{Native arithmetic, static flags and paid service}
+A real scaled book need not be a native operand book. For
+$A=2^e m/128$ in BF16 with normalized integer $128\le m\le255$, the earlier
+native-operand note proves that the ENTIRE $Ak/Q$ book is BF16-exact iff
+the odd $Q$ divides $m$, including its subnormal-padding conditions.
+This is a sufficient useful guard for transferring the ideal tie synthesis.
+Guard failure is inconclusive, not proof of incompatibility: actual rounded
+operand cells need separate analysis. An approximate scale/division can
+change which inputs are ties even if final reconstruction is exact.
+
+For signed bounds $Q=2^{b-1}-1$, $b=2,\ldots,8$, one bit per positive
+fine edge needs $1+3+7+15+31+63+127=247$ logical static bits, or31bytes.
+Signs can use a symmetric magnitude rule. These are compile-time policy
+flags, not an implemented device table or per-group memory requirement.
+Exact tie detection, flag delivery, decoder ports/replication and altered
+labels remain paid. The original RNE carrier tables and hosted evidence do
+not automatically verify a changed codec. Nominally tiny flags alone do
+not establish area, throughput or energy savings.
+
+Choosing a different covering header to make the codebook native-exact can
+remove the actual-maximum anchor. For source maximum62 but codebook header63,
+the endpoint coarse code returns63 at that maximum: its error is nonzero.
+One cannot delete that source coordinate using the old actual-header proof.
+POT codecs and raw direct quantization remain strong controls with their own
+finite-range conditions; no preference for the present menu is assumed.
+
+The prior lattice paper's fixed perturbation is a boundary convention for
+its own representation/overload analysis\cite{kaplan}. In the scalar endpoint
+example, a positive perturbation selects the wrong endpoint at the lower
+tie and a negative one at the upper tie for property (1). That does NOT
+invalidate their scheme: their criterion differs, and their general
+systematic tie convention can include other rules. It does show why quoting
+one convenient boundary convention does not settle another receiving claim.
+
+\section{A matched source-error consequence and its restricted storage gap}
+Fix native BF16 header $A=63$, signed source values in $[-63,63]$, canonical
+numeric zero and menu bounds $\{1,3,7,63\}$. All real reconstruction books
+are BF16-exact. Changing only nearest ties leaves EVERY per-mode scalar
+squared error identical to independent RNE. Therefore sums, relative source
+SSE budgets and cost-based decisions depending only on those source errors
+can be preserved exactly while code directions change. Receiving and final
+network errors are not preserved by that statement.
+
+With the newly synthesized joint policies, a retained fine integer code
+in $[-63,63]$ determines each fresh coarser output by (2). There are127fine
+values, all attained at integer sources, so a scalar seven-bit representation
+suffices for these new queries, excluding their shared header/policy/layout.
+
+Independent RNE has a different exact scalar count for this SAME restricted
+menu:129distinct joint code tuples. The fresh bound3 and bound7 codes are
+functions of the fine RNE integer because their nesting steps21 and9 are
+$1$ modulo4. At any coarse boundary the parity of the fine lower index
+therefore equals the parity of the coarse lower index; nonboundary fine
+cells already lie inside one coarse cell. Bound1 instead has step63,
+which is $3$ modulo4. Its two boundaries $\pm63/2$ create extra tuples:
+fine RNE chooses $\pm32$ while the fresh endpoint code is0. At sources
+$\pm32$ that same fine value instead has endpoint code$\pm1$.
+No other coarse boundary creates an extra tuple. Thus the127fine labels
+have two additional classes, and a scalar fixed-width lossless encoder for
+the ORIGINAL fresh-RNE outputs needs at least eight independent bits.
+
+This is not an $8n$ information lower bound for arbitrary block codes.
+A block encoder may pack the129-symbol alphabet near $n\log_2(129)$ bits,
+or store fine codes plus sparse boundary exceptions with a paid index.
+Byte slots can also erase a seven-versus-eight-bit payload difference.
+Compare those strong controls before claiming traffic/energy gains.
+The earlier nine-bit carrier serves a larger seven-width menu; the present
+four-width example is not an equal-contract replacement for it. The older
+safe-retargeting note already distinguishes exact fresh codes from a weaker
+error contract. The additional content here is an explicit family whose
+per-mode source SSE is EXACTLY unchanged, together with joint nearest-policy
+synthesis; the underlying function-coding principle is prior.
+
+The129-class argument, seven-bit construction and error equivalence above
+are analytical, not measured by the old endpoint or range-menu gates. They preserve
+neither original activation values nor arbitrary vector-unit consumers.
+OFF/BF16 fallback still requires its original source or valid recovery.
+
+\section{Research value and the remaining obligation}
+This piece supplies an explicit compatible-menu construction and an
+incompatible native example, relating source membership, codebook nesting,
+tie rules and receiver tests. It uses standard cone/selection/arithmetic
+tools. Its mathematical priority and practical value remain unresolved.
+It is a candidate generative component rather than another proposed PhD
+title, a claimed new matrix cone or a standalone energy optimization.
+
+Changing only exact native ties preserves scalar squared distortion, while
+changing error direction. The article's propagation distinction is relevant,
+but no final neural improvement follows. A useful next test would compare
+derived policies and failure certificates against the declared native
+operation graph and strong ordinary policies, with source promises retained.
+Another successful scalar count alone is insufficient scientific motivation.
+No such next gate is frozen here.
+
+A concrete hardware-oriented design example follows from the general chain,
+not from insisting on the standard bit labels. A signed bound15 integer is
+exactly representable in FP8 E4M3, while bound45 integers fit BF16. Choose
+a covering fine step $\Delta$ that is a power of two, let header$A'=45\Delta$,
+and use the chain $\{1,3,15,45\}$. Its step ratios relative to the fine book
+are45,15,3,1. A synthesized fine code fits seven signed storage bits and
+serves the chain's fresh nearest outputs without a source-side bit. The
+bound15 operand is an integer FP8 value with an external scale$3\Delta$.
+The fine bound45 path can use BF16 with external scale$\Delta$. This suggests
+an execution-menu experiment; it does not assert an existing INT7 matrix ISA.
+
+If native codebooks are required, one may clamp $\Delta\ge2^{-133}$ and
+require $45\Delta$ finite before admitting this BF16 example. Top-range
+overflow needs a declared fallback. The covering header usually differs
+from the actual maximum; no zero-error anchor may be invented. Scalar
+per-mode SSE stays equal to RNE only for the same BOOKS and source, not a
+different coverage/range policy. Metadata, buffers, profiles, packing and
+query deadlines remain paid. An FP8 matmul also needs a legal FP8 RHS and
+its independent numerical contract. Activation coding alone does not supply
+that RHS or establish a twofold whole-system speedup.
+
+The alternative menu containing fine105 and coarse15/7 has a complement
+pair since $\lcm(15,7)=105$, so it fails the joint receiving-agreement
+requirement. That does NOT make it useless: a source-SSE-only controller may
+not require (1), and ordinary odd-lattice recoding remains an alternative.
+The scientific synthesis problem must take the REQUIRED claim as input,
+rather than optimizing a stronger compatibility property for its own sake.
+POT menus, ordinary live FP8, block/sparse exception coding and raw buffering
+remain mandatory matched controls before any practical benefit is asserted.
+
+\section{A strong ordinary carrier removes the proposed bound45 bit gain}
+The bound45 example is NOT a seven-versus-eight-bit storage result. Fix the
+SAME books, native covering step and signed source interval, including all
+half-integer fine boundaries. Original independent RNE has91 fine integer
+values. Bound15 has step3 relative to the fine grid. Its30 signed boundaries
+each split one fine-RNE cell into two joint-output classes, because step3
+is3 modulo4. Bound3 has step15: its boundaries are a subset of those same
+30 boundaries. Their splits can change an additional output within an
+already split cell but create no third class. Bound1 has step45, which is1
+modulo4, and recodes through fine RNE with no extra class. Thus the original
+four-output tuple has exactly $91+30=121$ scalar classes, all attained by
+native BF16 sources in this example. This is an analytical count, not an executed
+enumeration. A power-of-two step preserves the argument only while these
+sources and midpoints remain representable; at the extreme subnormal
+boundary some of the classes disappear rather than forcing extra bits.
+
+An ordinal code for121 tuples also fits seven bits. The synthesized policy
+has91 tuples and different labels but does NOT cross a scalar bit threshold
+relative to this strong ordinary baseline. A weak fine-code-plus-one-flag
+layout would artificially spend eight bits. Its replacement by an ordinal
+carrier needs a paid encoder/decoder; for example, a121-row lookup of the
+four output labels is possible, with widths, banking and replication
+declared separately. Boundary tests and tuple labels can be compiled; do
+not charge the baseline four fresh general divisions by assumption.
+
+The bound63 example above still crosses127 versus129 classes, with its
+restricted menu and block-coding qualifications. It is not evidence that
+the bound45 BF16/FP8 execution menu saves a storage bit. Full FP8 E4M3 also
+offers more values than the integer bound15 subset at the SAME native array
+mode. Fewer integer levels do not reduce that mode's fragment issue cost.
+Only a separate compressed-memory or query-service benefit, at matched
+quality and paid decoder/RHS costs, could justify this menu in practice.
+No such benefit is measured here. This negative control must precede any
+implementation or hardware-oriented claim for the bound45 construction.
+
+The generic intermediate-format and double-rounding problem is already
+formalized in Flocq\cite{flocq}. Its documented odd-intermediate theorem
+has explicit digit-gap and format hypotheses. The present nearest-tie
+synthesis must not be presented as discovering compatible intermediates;
+its extra receiving and source-distortion premises require their own
+analysis. A different question alone does not establish mathematical priority.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The recent completeness template is a known cone argument} (p.~\pageref{basis0}) and
+\emph{Fresh recoding is another compatibility requirement} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-endpoint-tie-order.md}{2026-12-15 endpoint tie order} (run 49562377005).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{flocq} S. Boldo and G. Melquiond. Flocq: A Unified Library for Proving
+Floating-point Algorithms in Coq. ARITH,2011. Existing paper review; current
+theorem guide reread at ordinary rounding, nearest ties and
+\texttt{round\_N\_odd},15December2026. Statements only, no proof execution.
+\url{https://flocq.gitlabpages.inria.fr/theos.html}.
+\bibitem{barker} G. P. Barker and D. Carlson. Cones of diagonally dominant
+matrices. Pacific J. Mathematics57(1),15--32,1975. Section4/Theorem2 and
+nearby generator/dual proof reread; full face-lattice analysis not audited.
+\url{https://msp.org/pjm/1975/57-1/pjm-v57-n1-p03-p.pdf}.
+\bibitem{kaplan} I. Kaplan and O. Ordentlich. High-Rate Nested-Lattice
+Quantized Matrix Multiplication with Small Lookup Tables. arXiv2505.13164v1,
+2025. Focused Introduction, SectionII/Algorithms1--2/Lemmas1--2 and
+SectionIII equations13--18/scaling/dither; no reproduction or independent
+proof audit. \url{https://arxiv.org/html/2505.13164v1}.
+\bibitem{sao} P. Sao et al. Product-Aware Deterministic Rounding for Quantized
+Matrix Multiplication. arXiv2609.31641v1,2026. Existing focused primary review;
+receiver-dependent optimization remains a separate stronger alternative.
+\url{https://arxiv.org/html/2609.31641v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,326 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Source counts, native FP8 work and comparison certificates}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the scientific question}
+The general proofs below remain analytical.
+At initial drafting
+no gate executed this family. Subsequently, FIRSTSUCCESS run49300794017 at
+source a7fbb4a50 verified the frozen finite construction: eight primitive
+cases,192285 source profiles,1099 labeled graphs,363 weighted pair families,
+15 canonical layouts and six rejected malformed claims. Full evidence and
+logs are retained; this does not execute the general complexity proof or
+the nonzero-tolerance extension. The local source-hash manifest was recorded
+AFTER dispatch following a failed unavailable-python command; that deviation
+is retained rather than relabeled a complete preregistration. All previous
+data and negative results remain valid. Matching/cover duality\cite{konig}, efficient bipartite matching
+\cite{hk}, graph hardness\cite{gjs} and mapping-dependent sparse-action cost
+\cite{sparseloop} are established. General cut regularity is also already
+reviewed in the preceding packing note. Nothing here invents those theories.
+
+The earlier window note supplies a precise uncertainty fibre from source
+statistics. The question here is whether the SAME simple source information
+can support a useful execution comparison at the actual128/256 native K
+widths. This differs from the earlier storage-codec XOR score and from a
+path matching that CHOOSES a partition: here a fixed request list may reuse
+each source cell, and every request must execute.
+
+\section{Declared native arithmetic and source family}\label{basis0}
+The interface has N128 outputs, BF16 K128 and FP8 K256; each LHS issue
+contains256 bytes. M isone in this construction, not forced to128. The
+128FP32 outputs are not assigned an invented retirement/partial-sum schedule.
+Use a declared fixed scaleone FP8 binary format with three or four significand
+bits, nearest-even conversion and exact representations ofzero/one. BF16 has
+eight significand bits. Intermediate multiplication/accumulation is declared
+correctly rounded FP32 with normal finite arithmetic. This last arithmetic
+premise is additional to the known width/return interface, not a measured
+statement about a physical device or its software support.
+
+Source cell$i$ contains128BF16 values and has a safe bit$y_i\in\{0,1\}$:
+\[
+       X_i=(1+(1-y_i)2^{-7},1,\ldots,1).               \tag{1}
+\]
+A safe cell is exactly representable in the declared FP8 action. An unsafe
+cell's first value$129/128$ rounds toone, so it is not exact at scaleone.
+For request$(i,j)$, concatenate$X_i,X_j$ into an M1/K256 LHS and use a
+K256/N128 RHS consisting ofones. Both policies return the same128vector
+\[
+             C_{ij}=(256+(2-y_i-y_j)/128)\,\boldsymbol1_{128}.
+                                                               \tag{2}
+\]
+The BF16 implementation uses two K128 issues and an FP32 partial merge;
+the FP8 implementation uses one K256 issue and is selected only when
+$y_i=y_j=1$. Every product and partial sum in the admitted BF16 graph is
+a nonnegative multiple of$1/128$, with integer numerator at most32770,
+hence exactly FP32-representable. All-one FP8 products/sums are exact too.
+Thus(2) is bit-identical across policies in this stated arithmetic contract;
+no error accumulation or statistical approximation is required for the
+resource separation. Arbitrary custom internal arithmetic needs a new proof.
+
+This is a fixed-action example, not an optimal quantization algorithm.
+Arbitrary scales, affine offsets/correction, other algebraic realizations or
+an output-only rather than exact-operand contract can change the allowed
+actions. The all-one RHS has rankone; an optimized HOST reference can evaluate
+(2) by simple scalar arithmetic. No lower bound on reference GEMM work,
+simulator speedup, trained-network prevalence or energy follows from the family.
+
+\section{Source reuse induces an exact work polynomial}
+Let$G=(V,E)$ be a simple undirected graph on$n$ source cells; no loops.
+An edge$\{i,j\}$ denotes one required independent K256 request above, or
+one paired partial in a declared larger exact reduction. Let positive integer
+$w_{ij}$ count repeated occurrences and$W=\sum_Ew_{ij}$. Let$t\ge0$ count
+common one-issue tails, if any. Policy$B$ always uses BF16. Policy$A$ uses
+the exact FP8 action whenever both cells are safe, otherwise BF16. Then
+\[
+ F_G(y)=\sum_{\{i,j\}\in E}w_{ij}y_i y_j,\qquad
+ I_B=2W+t,\quad I_A=2W+t-F_G(y).                     \tag{3}
+\]
+$I$ counts ideal native input-vector issues, NOT chip cycles. It also gives
+the corresponding full-vector array LHS payload$256I$ bytes under this
+interface contract, before conversion, metadata and source loading.
+RHS ports, preparation, output traffic/retirement and physical overlap are
+unspecified. A BF16 source may still need512bytes read before preparing its
+256byte FP8 argument. Source aliases constrain values but do not grant
+free cache residency or gather bandwidth.
+
+The allowed input observation is an exact safe-cell count
+\[
+                 \sum_{i\in V}y_i=m,\quad0\le m\le n.  \tag{4}
+\]
+Every subset of that size is admitted; all have concrete sources(1). This is
+also the seed fibre of a constant-count observation with window length$n$
+and count$m$. This connects the preceding fibre construction without
+pretending that every independent count-event word is realizable.
+The count's acquisition and source version are paid premises. A cheap-model
+count cannot silently replace a different reference-model count.
+
+For a KNOWN point$y$, (3) is directly evaluated in$O(|E|)$ after acquiring
+its flags. The robust question over all sources obeying(4) is different:
+\[
+ f_-(m)=\min_{|S|=m}\sum_{\{i,j\}\subseteq S}w_{ij},\quad
+ f_+(m)=\max_{|S|=m}\sum_{\{i,j\}\subseteq S}w_{ij}.    \tag{5}
+\]
+Here$S$ is the safe-cell subset. These extrema give sharp issue bounds
+$I_B-f_+(m)\le I_A\le I_B-f_-(m)$ for the admitted family, not a distribution
+or expected-density law. Known actual flags, source probes and additional
+correlations change the query and may make a particular instance easy.
+
+\section{A weak guarantee can be harder than its unconstrained counterpart}
+Take all weightsone. The claim that$A$ saves AT LEAST ONE issue for EVERY
+source of safe count$m$ is
+\[
+                         f_-(m)\ge1.                 \tag{6}
+\]
+Its counterexample exists iff$G$ has an independent set of size$m$: exactly
+then one can place all safe cells without a both-safe request. Consequently
+counterexample existence is NP-complete for general request graphs and the
+universal guarantee is coNP-complete. Membership follows by checking a supplied
+subset; hardness uses the standard Independent Set problem, equivalently
+the complement of Node Cover\cite{gjs}, together with(1)--(3).
+The native encoding is polynomial: fixed-width cells and weights, one fixed-size
+request per edge, fixed numerical constants. Input capacity is a parameter
+of this model family or requests are streamed from the admitted source store;
+this is not asymptotic hardness for one fixed finite instance.
+
+Without(4), the all-unsafe source gives$f_-=0$ immediately. Adding the correct
+count excludes that trivial witness and makes the QUERY FAMILY harder. It
+never invalidates an earlier bound or increases the semantic maximum cost.
+This is a restricted numerical/resource realization of known graph hardness,
+not a new generic complexity theorem. It does not show hardness for canonical
+im2col graphs, a point-source run, finding any useful conservative bound or
+choosing a practical adaptive precision method.
+
+Weak issue dominance$I_A\le I_B$ is immediate even WITH(4), independent
+of complexity. The distinction between that claim and guaranteed strict
+improvement is therefore essential. Nor does one guaranteed saved issue
+necessarily make a practically significant fraction of a long workload.
+
+\section{Bipartite source geometry gives an exact inexpensive threshold}
+Let$\nu(G)$ be maximum matching cardinality. For ANY graph and any matching
+$M$ of size$q$, at most$n-q$ safe vertices can be placed without creating
+a both-safe matched edge: each of the$q$ pairs can hold one and the other
+$n-2q$ vertices can hold one each. Therefore
+\[
+                     F_G(y)\ge\max\{0,m-n+q\}         \tag{7}
+\]
+for unit weights. This certificate needs only a valid matching, not an
+optimal one. A bigger matching improves the bound; its actual construction
+and storage are compiler/analysis costs rather than runtime matrix work.
+
+For a BIPARTITE graph, K\H{o}nig's theorem gives a vertex cover of size$\nu$
+and hence an independent set of size$n-\nu$\cite{konig}. The opposite
+bound follows because an independent set uses at most one endpoint of each
+matched edge. Thus
+\[
+   \alpha(G)=n-\nu(G),\qquad
+   f_-(m)\ge1\quad\Longleftrightarrow\quad m>n-\nu(G).  \tag{8}
+\]
+If the inequality fails, any$m$ vertices from the independent set provide a
+zero-saving witness. If it holds, the matching gives the positive bound(7).
+This is a classical theorem specialization, not a new matching algorithm.
+Hopcroft--Karp supplies the established bipartite algorithm\cite{hk}; neither
+its cost nor obtaining the true safe count is free.
+
+Equation(8) is an exact threshold for GUARANTEED POSITIVE saving. It does
+NOT prove$f_-(m)=\max(0,m-n+\nu)$ for every bipartite graph. For example,
+in$K_{3,3}$ at$m=4$, the matching bound isone while the true minimum isthree
+(split1/3 gives3edges, split2/2 gives4). Thus exact worst ISSUE AMOUNT is a
+stronger query than its positivity. A positive/zero certificate must not be
+reported as a sharp numerical bound for all graphs.
+
+\section{Exact full amount for a repeated matching}\label{basis1}
+Suppose the graph consists of$r$ disjoint source pairs, with positive weights
+$w_1,\ldots,w_r$, plus$z$ isolated source vertices. Then$n=2r+z$. Order
+weights as$w_{(1)}\le\cdots\le w_{(r)}$. For source count$m$, put
+\[
+                 a=\max(0,m-r-z),\qquad
+                 b=\min(r,\lfloor m/2\rfloor).
+\]
+The exact extrema are
+\[
+ f_-(m)=\sum_{j=1}^{a}w_{(j)},\qquad
+ f_+(m)=\sum_{j=r-b+1}^{r}w_{(j)}.                    \tag{9}
+\]
+For the minimum, first place one safe vertex per pair and fill isolates;
+any further safe vertex forces a double. Choose the$a$ cheapest pairs to
+double. For the maximum, choose the$b$ most expensive pairs to double;
+if any safes remain, a singleton or isolate holds them. These assignments
+respect(4) and attain both endpoints. Empty sums arezero. Sorting and two
+prefix-sum tables compile this family for constant-time endpoint SUM queries
+given$m$; querying$m$ does not identify which real pairs are safe.
+
+With$r>0$, equal weights, no isolates and$m/(2r)=\theta$, the guaranteed relative
+issue saving is$\max(0,\theta-1/2)$ and the attainable upper fraction is
+$\lfloor m/2\rfloor/(2r)$. This is a deterministic arrangement interval,
+not an independent Bernoulli prediction or measured activation density.
+The scope is the declared native issue/LHS interface; other energy terms
+can dominate or erase this benefit.
+
+\section{Connection to actual convolution pair identities}
+Under the preceding note's aligned128value cells, tap-major order, dense
+valid convolution and fixed consecutive two-cell starts, the source graph
+is constrained by the real copy geometry. An even number of channel cells
+per spatial site gives repeated disjoint pairs, so(9) applies after aggregating
+their occurrence weights. An odd one-cell-per-pixel valid3by3 case has
+offsets$(1,0),(-2,1)$, a skew square-grid subgraph. It is bipartite, so(8)
+applies to the positivity query. The earlier3D skew-grid extension is bipartite
+too; dimension alone does not make this query hard. These geometry statements
+are inherited analytical results, not re-executed feeder traces or a statement
+about arbitrary layouts, group convolutions, tails, padding or adaptive starts.
+
+A conventional convolution sums its partial products; independent requests
+must not be silently relabelled that sum. For the all-one kernel and source(1),
+the larger exact FP32 reduction is legitimate only while every intermediate
+numerator on the$1/128$ grid remains below$2^{24}$. Common unpaired tails
+add the same work to both policies. Actual learned RHS values, their FP8
+encoding and nonexact accumulators require a new numerical contract. Exact
+operand encoding alone does not preserve an arbitrary changed reduction graph.
+
+\section{What can generalize beyond the exact all-one witness}
+The graph results need the group-admission law$\mathrm{safe}(i,j)=y_i y_j$
+and the native issue menu, not the particular constants in(1). For a FIXED
+shared quantization action$a$ (format, scale and encoding rule) and tolerance
+$\varepsilon\ge0$, let$y_i(a)=1$ iff every component in cell$i$ has
+representation error at most$\varepsilon$. The concatenated pair has the
+same property under the SAME action iff$y_i(a)y_j(a)=1$. Thus the cost
+certificate extends conditionally to a nonzero local tolerance without
+requiring learned activations to be exactly FP8-representable.
+
+This is not yet a neural-result guarantee. Receiving weights, FP8 RHS
+representation, changed accumulator arithmetic and propagation through the
+rest of the network need an explicit additional error contract. For example,
+in exact real arithmetic and a COMMON weight matrix$B$ the activation-only
+output error is at most$\varepsilon\max_j\sum_k|B_{kj}|$; the weight
+bound's preparation and native-rounding allowance are separate. No reference
+activation, future scale or calibration measurement is thereby supplied.
+
+Crucially, ``each cell admits SOME low action'' does NOT give the AND law
+when the two cells may need different actions. Their SAFE ACTION SETS must
+have a nonempty intersection. The earlier packet note's BF16 valuesone and
+$2^{-25}$ each admit an exact scaled E4 encoding separately, while their
+joint dynamic range cannot fit one such E4 codebook. Count$y_i(a)$ for a
+declared common action, or analyze full action-set compatibility; do not
+apply(3)--(9) to the existential count for free. Producing the necessary
+action-dependent counts before dispatch is a causal/observation service.
+This is where the older canonical-action observers and new source-fibre
+analysis can connect, not a finished all-network dynamic quantizer.
+
+\section{Actions, certificates and the two cost ledgers}
+Knowing$m$ and a matching proves a performance statement; it does not locate
+a safe pair or supply operands. Executing$A$ still needs its per-pair safe
+test, source reads, conversion, buffering and legal native commands. A source
+flag map, an equally fused operand loader or direct testing of real pairs is
+a mandatory baseline. For a known source, finding ONE safe edge already
+proves some issue saving and may be cheaper than acquiring a global count
+or solving any graph problem. The universal claim(6) is a different task.
+
+Even for the same point source, saving one issue does not prove energy gain.
+If a validated scalar cost model assigns extra observation/preparation cost
+$H$ and a common positive full-scope benefit$\delta$ per safe request, then
+\[
+                         E_A-E_B=H-\delta F_G(y).      \tag{10}
+\]
+The parameters are assumptions, not measured prices. Native geometry does
+not itself establish$\delta>0$; FP8/BF16 compute energy, memory traffic,
+packing and overlap need explicit accounting. If the prices vary by request,
+their weighted graph must replace the common$\delta$ model. HOST preparation,
+verification and reference execution have a separate ledger, not(10).
+
+Sparseloop already models mapping-dependent all-zero/gated/skipped actions,
+reuse and actual-data density\cite{sparseloop}; it is not an independent-
+density-only straw baseline. The potential added specialization is a proved
+source-statistic-to-native-work certificate and its exact claim boundary,
+not the idea that structured data affects utilization. Its novelty and
+practical superiority are unestablished. A useful next experiment must check
+the native arithmetic/command construction and compare equally priced methods;
+no new NN download or density sweep is warranted just by these equations.
+
+\paragraph{Adjacent-prior trap.}
+The cardinality in the inspected MinCutCard paper\cite{bentz} bounds cut
+EDGES, not the number of source vertices satisfying(4). Its hardness is not
+our proof. This distinction prevents a tempting but invalid citation transfer.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared native arithmetic and source family} (p.~\pageref{basis0}) and
+\emph{Exact full amount for a repeated matching} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-14-native-cohort-work.md}{2026-12-14 native cohort work} (run 49300794017).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{konig} D. K\H{o}nig. Graphs and Matrices,1931.
+Authorized English translation by G. Sz\'arnyas,2020,
+\url{https://arxiv.org/html/2009.03780v1}.
+Read bipartite matching/cover statement and alternating-path/four-case proof;
+original Hungarian and historical priority beyond this source not audited.
+\bibitem{hk} J. E. Hopcroft, R. M. Karp. An$n^{5/2}$ Algorithm for Maximum
+Matchings in Bipartite Graphs. SIAM J. Comput.2(4),225--231,1973.
+\url{https://web.eecs.umich.edu/~pettie/matching/Hopcroft-Karp-bipartite-matching.pdf}.
+Focused Introduction, Corollary1, AlgorithmA/Corollary5, Section3/AlgorithmB
+and local cost discussion; full earlier proof dependencies not audited.
+\bibitem{gjs} M. R. Garey, D. S. Johnson, L. Stockmeyer. Some Simplified
+NP-Complete Graph Problems. TCS1(3),237--267,1976.
+\url{https://www.sciencedirect.com/science/article/pii/0304397576900591}.
+Existing abstract/SimpleMaxCut review plus newly inspected indexed primary
+NodeCover reduction statement/proof outline near printedpp260--262;
+OCR incomplete, gadget diagrams/full proof not independently audited.
+\bibitem{bentz} C. Bentz et al. Cardinality Constrained and Multicriteria
+(Multi)cut Problems. J. Discrete Algorithms7(1),102--111,2009.
+\url{https://cedric.cnam.fr/~bentzc/Files/JDA_09.pdf}.
+Read2007preprint abstract/Intro/Section2problem/Theorem1statement and
+Bisection definition only; proof construction not audited.
+\bibitem{sparseloop} Y. N. Wu et al. Sparseloop: An Analytical Approach to
+Sparse Tensor Accelerator Modeling. MICRO2022.
+Existing literature card and focused Sections5.3.2--5.4 revisit are authoritative
+for inspected scope; no new full model or experiment reproduction here.
+\end{thebibliography}
+\end{document}

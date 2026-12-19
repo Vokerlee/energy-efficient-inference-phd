@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Directed rounding changes the sharp universal precision-order condition}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and contrast with the cube construction}
+This piece is analytical, derived AFTER the source freeze
+52695eeb\allowbreak{}1f756494\allowbreak{}27b5655c\allowbreak{}2b02977e\allowbreak{}d4101ccb. The feasibility-cube gate does NOT
+verify this new general directed-rounding condition.  Priority is open.
+The preceding cube note shows that unrestricted receiving weights
+can realize arbitrary feasibility patterns even under truncation. Here the
+question is which weight/source geometry instead forces a universal order.
+
+Gram metrics, positive-cone monotonicity, diagonal bounds and integer rounding
+geometry are prior\cite{hubner,buchheim,kameleo}. The candidate content is a
+sharp finite-source coefficient and its attaining input, not a new general
+notion of monotonicity. The first two papers were reviewed at publisher-
+abstract level; their full proofs have not been compared with this result.
+
+\section{Contract and a pair inequality}\label{basis0}
+Fix integers $b\ge3$, $N,K\ge1$ and $2\le q<p\le b-1$. Source coordinates
+range independently over $\mathcal X_b=\{1,1+\delta,\ldots,2-\delta\}$,
+$\delta=2^{1-b}$. Define $T_p(x)=\Delta_p\lfloor x/\Delta_p\rfloor$ with
+$\Delta_p=2^{1-p}$. There is no clipping or exponent change. For these
+positive sources this is truncation toward zero. Let $V\in\mathbb R^{N\times K}$,
+$G=V^TV$, $A=\Delta_p/\delta=2^{b-p}\ge2$, $R=A-1$, and
+\[
+ \gamma=\frac{2R}{A}=2(1-2^{p-b}),\qquad
+       S_i^-=\sum_{j\ne i,\,G_{ij}<0}|G_{ij}|.             \tag{1}
+\]
+All receiving products below are exact decoded-value products.
+
+Positive fine-error magnitudes $u=(x-T_p(x))/\delta$ satisfy
+$0\le u_i\le R$. Coarse magnitudes have the form
+$v=u+At$, where each $t_i$ is a nonnegative integer (at most $2^{p-q}-1$).
+Let $D_i=v_i^2-u_i^2\ge0$ and $C_{ij}=v_i v_j-u_i u_j\ge0$.
+
+\begin{lemma}[analytical]
+For any two such coordinates, $\gamma(D_i+D_j)\ge2C_{ij}$.
+\end{lemma}
+\begin{proof}
+Write $a=t_i$, $d=t_j$. After minimizing the expression over the independent
+intervals $u_i,u_j\in[0,R]$ and dividing by $A^2$, its lower bound is
+\[
+ F=\gamma(a^2+d^2)-2ad
+  -\gamma\bigl((d-\gamma a)_++(a-\gamma d)_+\bigr),       \tag{2}
+\]
+where $z_+=\max(z,0)$. This follows by expanding the linear terms in $u$;
+$2R/A=\gamma$. By symmetry take integers $a\ge d\ge0$. Since $\gamma\ge1$,
+the first positive-part term is zero. If $a\le\gamma d$, then
+$F=(\gamma-1)(a^2+d^2)+(a-d)^2\ge0$. Otherwise put $e=a-d\ge0$:
+\[
+ F=2(\gamma-1)d(d+e)+\gamma e(e-1)+\gamma d(\gamma-1)\ge0. \tag{3}
+\]
+The final inequality uses that $e$ is a nonnegative INTEGER. This proves
+the pair inequality. It is not asserted for arbitrary continuous shifts.
+\end{proof}
+
+\section{A sharp receiver criterion for every coarse gap}\label{basis1}
+\begin{theorem}[analytical]
+For each fixed $q<p$, universal fine-no-worse receiving loss,
+\[
+ \|V(T_p(x)-x)\|_2^2\le\|V(T_q(x)-x)\|_2^2
+          \quad\hbox{for every }x\in\mathcal X_b^K,        \tag{4}
+\]
+holds if and only if $G_{ii}\ge\gamma S_i^-$ for every row $i$.
+The criterion is independent of the number of skipped coarse bits.
+\end{theorem}
+\begin{proof}
+Expand the loss contrast in $\delta^2$ units as
+$\sum_iG_{ii}D_i+2\sum_{i<j}G_{ij}C_{ij}$. Positive cross terms are
+nonnegative and may be dropped. Each negative cross term is bounded below
+by $-\gamma|G_{ij}|(D_i+D_j)$ by the lemma. The proposed row conditions
+leave a nonnegative diagonal remainder, proving sufficiency.
+
+If row $i$ fails, choose the actual source values
+\[
+ x_i=1+A\delta,\qquad
+ x_j=\begin{cases}1+R\delta,&G_{ij}<0,\\1,&G_{ij}\ge0,
+       \end{cases}\quad j\ne i.                          \tag{5}
+\]
+Fine rounding is exact at $i$, and all coarser precisions $q<p$ return one
+there. Other coordinates return one at both precisions. Hence the SAME
+source defeats every coarser precision, with contrast
+\[
+ \delta^2\bigl(A^2G_{ii}-2AR S_i^-\bigr)<0.               \tag{6}
+\]
+All entries lie in the stated source alphabet; $A\delta=\Delta_p\le1/2$.
+This proves necessity for each $q$ separately.
+\end{proof}
+
+If $G$ is entrywise nonnegative, every $S_i^-$ is zero, so the complete
+truncation precision catalog is universally ordered on this positive-source
+class. The receiver itself need not have nonnegative entries; its column
+inner products are the relevant object. The cube receiver has opposite
+column pairs and does not meet that sufficient geometry. Thus unrestricted
+expressivity and ordered special classes are consistent.
+
+For fixed $G$, $\gamma_p$ decreases from below two toward one as $p$ grows.
+This gives a catalog threshold by testing $\gamma_pS_i^-\le G_{ii}$
+for upper precisions $p=3,\ldots,b-1$;
+$p=b$ separately reconstructs the source exactly. The reverse universal
+order is false for nonzero $V$: take one live coordinate at a fine code
+$1+\Delta_p$ and all others one. Fine error is zero and coarse error is
+strictly positive. Combining with (5) gives the same antichain/upper-chain
+form as the nearest-even catalog, but with a DIFFERENT threshold and only
+negative Gram correlations on this source class.
+
+The proof compares deterministic FLOOR coarse outputs, not arbitrary joint
+coarse code choices. Its nonnegative residual increments do not survive
+silently replacing the coarse rule with a product-aware floor/ceil oracle.
+
+This does not make truncation more accurate than nearest-even. Scalar bias,
+absolute loss, task quality and native costs have not been compared. A more
+orderly precision catalog can still have worse absolute error.
+
+For a KNOWN input-sign pattern and independent positive magnitudes, apply
+the theorem to $V\operatorname{diag}(s)$, $s_i\in\{-1,1\}$. If every sign
+pattern is allowed, universal validity requires and is sufficient for
+$G_{ii}\ge\gamma\sum_{j\ne i}|G_{ij}|$: rowwise worst signs make each
+nonzero off-diagonal entry negative, and the same attaining construction
+applies. These sign extensions also remain analytical/unexecuted. Different binades,
+saturation, native reduction and unknown source dependencies require further
+premises. No neural frequency, cheap observer or energy advantage is inferred.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Contract and a pair inequality} (p.~\pageref{basis0}) and
+\emph{A sharp receiver criterion for every coarse gap} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{hubner} R. H\"ubner and A. Sch\"obel. When is rounding allowed in
+integer nonlinear optimization? EJOR237(2),404--410,2014.
+\url{https://doi.org/10.1016/j.ejor.2014.01.059}. Abstract/highlights only.
+\bibitem{buchheim} C. Buchheim, R. H\"ubner and A. Sch\"obel. Ellipsoid Bounds
+for Convex Quadratic Integer Programming. SIAM J. Optimization25(2),741--769,2015.
+\url{https://doi.org/10.1137/130929187}. Publisher abstract only.
+\bibitem{kameleo} R. Geens et al. Kameleo. arXiv2611.25971v1,2026.
+\url{https://arxiv.org/html/2611.25971v1}. Focused SectionII--III and renewed
+search/prefix passages; empirical monotonicity does not prove (4).
+No citation attributes (1)--(6) to that work or establishes novelty.
+\end{thebibliography}
+\end{document}

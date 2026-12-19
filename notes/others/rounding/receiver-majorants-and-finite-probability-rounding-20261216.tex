@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Choosing a finite rounding law from a receiving-error certificate}
+\author{}
+\date{16 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Later verification status.}
+First frozen run49660667913/source dd2f84be verifies the prescribed finite
+scalar implementation and five receiving controls, with an independent
+auditor and eight faults. It does not machine-verify the general proofs in
+this note. The further ceiling section below was derived AFTER that run
+and is not tested by it. No formal note has been published.
+
+\section{Purpose and prior apparatus}\label{basis0}
+This piece derives a constructive candidate, not another source-law test.
+It is not checked by the completed closure runs. Biased stochastic rounding
+and bias--variance optimization are established\cite{xia,croci}; nonsubtractive
+dither is established\cite{wannamaker}. No new scalar rounding family or
+general probability theory is claimed. The candidate capability is to synthesize
+a cheap local rounding rule from a sound receiving-metric majorant, together
+with an implementable finite-probability certificate. Its priority and practical
+advantage remain unestablished.
+
+\section{Operation, source and available descriptor}
+Condition on the whole state before fresh random words. The source
+$x\in\mathbb R^K$ and decoded receiver $W\in\mathbb R^{N\times K}$ are fixed.
+The target is conditional expected decoded-real receiving SSE
+$\mathbb E\|We\|_2^2$, not a deterministic error, native accumulator or neural
+task-accuracy guarantee. Let $G=W^TW$ and $g_i=G_{ii}$.
+Assume a prepared diagonal majorant
+\[
+ D=\operatorname{diag}(h_1,\ldots,h_K)\succeq G,\qquad h_i\geq g_i\geq0.
+\]
+For a scalar descriptor one may use $h_i=H\geq\|W\|_2^2$ and replace
+every $g_i$ by a sound $g\geq\max_i g_i$, with $0\leq g\leq H$.
+The latter replacement bounds nonnegative coordinate variances. It avoids
+per-coordinate descriptor loads but may weaken the certificate. Preparation,
+validation, retention and ISA delivery of either descriptor are paid. Static
+weights permit preparation without per-network calibration; a dynamic RHS
+does not automatically have the same descriptor available.
+
+For coordinate $i$, fix its actual adjacent decoded levels containing $x_i$.
+There is no clipping. Let $q_i$ be the nearest level (even-code tie rule),
+$q_i'$ the other level, $\Delta_i=|q_i'-q_i|>0$,
+$r_i=q_i-x_i$, $\delta_i=|r_i|\leq\Delta_i/2$ and
+$s_i=\operatorname{sign}(r_i)$. At an exact code set error and all probabilities
+to zero. Otherwise $q_i'=q_i-s_i\Delta_i$.
+Choose a Bernoulli event $Z_i$ with probability $\alpha_i$ and output
+$Q_i=q_i-s_i\Delta_i Z_i$. Pairwise independence of the $Z_i$, conditional
+on the fixed source/descriptor, is sufficient below. Uniform marginal PRNG
+words alone do not establish it. Direct expansion gives
+\[
+ \mu_i:=\mathbb E e_i=s_i(\delta_i-\Delta_i\alpha_i),\qquad
+ \operatorname{Var}(e_i)=\Delta_i^2\alpha_i(1-\alpha_i),\quad e=Q-x.
+\]
+
+\section{A separable certificate and its exact minimizer}
+The established mean--covariance identity and $D\succeq G$ give
+\begin{equation}
+ \mathbb E\|We\|_2^2
+ =\mu^TG\mu+\sum_i g_i\operatorname{Var}(e_i)
+ \leq \sum_i f_i(\alpha_i)=:B(\alpha),\qquad
+ f_i(a)=h_i(\delta_i-\Delta_i a)^2+g_i\Delta_i^2a(1-a).
+ \label{eq:certificate}
+\end{equation}
+This is a sound majorant, not equality for every receiver or source.
+
+\begin{proposition}[analytical constructive certificate optimum]
+If $h_i>g_i$, the minimizer over $0\leq a\leq1$ is
+\begin{equation}
+ \alpha_i^*=\max\left(0,
+       \frac{h_i\delta_i-g_i\Delta_i/2}{(h_i-g_i)\Delta_i}\right)
+       \leq\frac12.                                  \label{eq:continuous}
+\end{equation}
+If $h_i=g_i$, choosing $\alpha_i^*=0$ minimizes the certificate, including
+the constant-objective midpoint case. It is also valid when both are zero.
+\end{proposition}
+\begin{proof}
+Expansion of $f_i$ gives constant $h_i\delta_i^2$, linear coefficient
+$g_i\Delta_i^2-2h_i\delta_i\Delta_i$, and quadratic coefficient
+$(h_i-g_i)\Delta_i^2\geq0$. The vertex of this convex quadratic gives
+\eqref{eq:continuous}; the nearest-level inequality makes the vertex at most
+$1/2$. When the quadratic coefficient is zero its linear coefficient is
+$g_i\Delta_i(\Delta_i-2\delta_i)\geq0$, so zero is a minimizer.
+Separation of the sum proves global optimality for this certificate.
+\end{proof}
+
+At a scalar descriptor $H,g>0$, put $\rho=H/g$ and
+$t_i=\delta_i/\Delta_i$. For $\rho>1$ the same rule is
+\[
+ \alpha_i^*=\max\{0,(\rho t_i-1/2)/(\rho-1)\}.
+\]
+It uses the current scalar's location within its quantization cell and a
+prepared receiver descriptor; no cross-coordinate reduction precedes the
+transformation. On a uniform grid this probability is also produced by
+adding uniform dither of width $(1-1/\rho)\Delta$ before nearest rounding.
+This establishes an existing-family interpretation, not a new dither family.
+It is not a literal global additive-dither equivalence on an arbitrary
+nonuniform floating grid: adjacent gaps change at binade boundaries.
+
+\section{Finite threshold words, without an unpriced unbiasedness premise}\label{basis1}
+Let $M=2^S$, with $S\geq1$. A uniform threshold word in
+$\{0,\ldots,M-1\}$ gives the event $Z_i=\mathbf1\{R_i<n_i\}$, hence
+the \emph{actual} probability is $\alpha_i=n_i/M$. The finite policy minimizes
+$f_i(n/M)$ over all integers $0\leq n\leq M$. For $h_i>g_i$, evaluate the
+two clipped integers bracketing $M\alpha_i^*$ and choose the smaller objective,
+breaking an objective tie by the smaller count. For $h_i=g_i$, choose zero.
+Convexity proves that no other integer can improve it. In particular
+\begin{equation}
+ B_M^*\leq B_{\rm RN},\qquad B_M^*\leq B_{\rm SR,M},        \label{eq:dom}
+\end{equation}
+where RN uses zero counts and SR,M uses the declared nearest-even integer
+to $Mt_i$. Finite SR may be biased; its certificate uses its actual count.
+There is no need to assume exact continuous SR probabilities or add its bias
+a second time. At an interior vertex, nearest-integer displacement gives
+\[
+ 0\leq f_i(n_i/M)-f_i(\alpha_i^*)
+       \leq (h_i-g_i)\Delta_i^2/(4M^2).
+\]
+At a clipped zero vertex the policy is exact. Endpoint and tie cases are
+explicitly part of an implementation audit, not left to a floating division.
+
+For a packed reversal law with independent words between disjoint pairs,
+the previously derived finite covariance bound supplies the additional term
+\[
+ \Gamma=2d_S\sum_{(i,j)}|G_{ij}|\Delta_i\Delta_j,
+ \qquad d_S=S/(2\cdot2^S).
+\]
+Then $\mathbb E\|We\|^2\leq B_M^*+\Gamma$. Its probability-independent
+envelope permits the same scalar minimizer. This is a conservative transferred
+bound, not an independence statement, a verified GPU converter or a new RNG.
+RHS grouping, source normalization and accumulator arithmetic remain separate.
+
+\section{A native positive example and two necessary negative controls}
+Take four BF16 sources $x_i=33/4=8.25$, E4M3FN scale1, receiving row
+$W=(1,1,1,1)$, $H=4$, $g=1$, and $S=4$, so $M=16$.
+Nearest code8 and other code9 give $\delta=1/4$, $\Delta=1$.
+The continuous optimum is $1/6$ and the finite optimum is $n=3$.
+For this source the bound is attained, and exact independent-outcome expansion
+gives receiving SSEs
+\[
+ L_{\rm RN}=1,\qquad \mathbb E L_{\rm SR}=3/4,\qquad
+ \mathbb E L_{\rm candidate}=43/64.
+\]
+Thus a conditional mean-SSE budget $11/16$ admits the candidate while both
+endpoint certificates reject. This is an analytical prediction before execution.
+The example proves no neural prevalence or energy benefit.
+
+Change the source to $(8.25,8.25,8.75,8.75)$ with the same receiver.
+RN now has exact receiving error0 through cancellation, while the candidate
+has expected error $39/64>0$, despite the same bound $43/64$. Thus certificate
+dominance in~\eqref{eq:dom} is not actual pointwise-error dominance.
+Also, coordinated deterministic rounding of one entry upward in the first
+example gives an exact sum and error0. Our policy does not beat arbitrary
+joint rounding or a direct residual-sum observation. Randomized independent
+outputs are a restricted implementable policy class, not a universal optimum.
+
+\section{What is gained and what still costs}
+The result constructs a rounding law from a receiving-error certificate and
+gives exact finite counts, rather than estimating an unknown source law or
+claiming a new scalar bias--variance principle. The bound is valid for each
+fixed unclipped source before drawing its coins; no iid network law or
+calibration dataset is required. Generic majorization, quadratic minimization
+and bias--variance algebra are established. A nontrivial scientific contribution
+would require demonstrating value of this synthesis and its native constraints
+relative to existing biased/dithered rounding and joint-rounding baselines.
+
+The transformation itself uses no block prepass. But testing the current
+aggregate $B_M^*$ against a precision budget still requires a scalar reduction
+and retention of source/fallback state until the decision. A policy based on
+one block-wide interpolation parameter instead needs its statistics before
+conversion and adds a prepass or replay; do not silently substitute it here.
+The required arithmetic/probability setup, random words, bounds and dataflow
+must be priced. A rational reference implementation is not a fast native unit.
+
+There is also a source-free limit. For the continuous rule,
+\[
+ \max_{0\leq\delta_i\leq\Delta_i/2}f_i(\alpha_i^*)
+       =g_i\Delta_i^2/4:
+\]
+SR supplies the upper bound and the midpoint attains it. Thus the rule does
+not improve the universal cell-range worst-case envelope over SR. A finite
+word admits the additional curvature allowance above. The possible gain
+requires current cell-location information and a budget within the improved
+certificate band, rather than merely a range bound. It may still be too small
+to pay for a new native path. No hardware throughput/energy claim or whole-network
+error composition is established here.
+
+\section{AFTER-RUN limit from source resolution and a loose descriptor}
+This section is new analysis after run49660667913. It is not that run's
+result and does not change its frozen protocol. For one regular cell let
+$h=\rho g$, $g>0$, $t=\delta/\Delta$ and $\rho>1$. In the interior regime
+$t>1/(2\rho)$, substitution of the vertex gives
+\[
+ \frac{f(\alpha^*)}{g\Delta^2}
+   =\frac{\rho t(1-t)-1/4}{\rho-1},\qquad
+ \frac{f(t)-f(\alpha^*)}{g\Delta^2}
+   =\frac{(1/2-t)^2}{\rho-1}.
+\]
+These are reductions of the same receiving certificate, not actual-error or
+energy improvements. For a regular BF16-to-E4 normal cell under exact
+power-of-two normalization, a nonzero nearest distance has
+$t\in\{1/16,2/16,\ldots,8/16\}$. This assertion excludes exceptional
+underflow cells, clipping and normalization defects.
+If $\rho\geq15$, SR's endpoint certificate is no worse than RN's on
+every such cell. The possible relative improvement over that endpoint obeys
+\[
+ 0\leq\frac{f(t)-f(\alpha^*)}{f(t)}
+   =\frac{(1/2-t)^2}{(\rho-1)t(1-t)}
+   \leq\frac{49}{15(\rho-1)}.
+\]
+Indeed $t(1-t)$ increases on $(0,1/2]$, and the numerator ratio is
+$1/[4t(1-t)]-1$, maximized at $t=1/16$. For $S\geq4$ the SR count
+$2^St$ is exact, whereas restricting the candidate to finite counts can
+only increase its optimum, so the same improvement ceiling holds for the
+finite implementation. Summing coordinates with nonnegative SR weights
+preserves this ceiling on the same regular-cell class.
+
+At descriptor ratios128/256 the bounds are respectively $49/1905$ and
+$49/3825$. Such ratios are NOT implied by systolic-array width. A cheap
+Frobenius majorant can be much looser than an available spectral/diagonal
+majorant. Thus numerous positive scalar-corpus results can coexist with
+little practical value under a loose descriptor. The next scientific
+question is whether useful sound descriptors and their acquisition/delivery
+cost yield a meaningful admitted-mode advantage. Do not infer this from
+the count of improved scalar records or launch a new model sweep by default.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and prior apparatus} (p.~\pageref{basis0}) and
+\emph{Finite threshold words, without an unpriced unbiasedness premise} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-16-receiver-certified-rounding.md}{2026-12-16 receiver certified rounding} (run 49660667913).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{xia} L. Xia, M. Anthonissen, M. Hochstenbach, B. Koren.
+Improved stochastic rounding. arXiv:2006.00489v1,2020.
+Focused Section3.1 opening mean identity and Sections4.1--4.2;
+experiments not reproduced.
+\url{https://arxiv.org/html/2006.00489v1}.
+\bibitem{croci} M. Croci et al. Stochastic rounding: implementation, error
+analysis and applications. Royal Society Open Science9,211631,2022.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8905452/}.
+\bibitem{wannamaker} R. A. Wannamaker et al. A theory of nonsubtractive
+dither. IEEE Transactions on Signal Processing48(2),499--516,2000.
+Use the existing focused review and its reading limits; no new full proof audit.
+\end{thebibliography}
+\end{document}

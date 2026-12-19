@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\title{Finite floating codebooks and shared quantization-error observations}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and intended scientific use}
+General derivations are analytical.
+Old uniform-grid profile
+gate d9ff83797/run49070761875 does NOT test the floating-codebook statements
+below. Binary representability/gradual underflow and FP8 format tradeoffs are
+established~\cite{higham,fp8}. The new use here is an explicit construction
+linking finite floating formats to the earlier observer/profile interface.
+Priority for this particular use is unestablished. It is not a new floating-point
+theory, complete hardware controller, task-quality result or energy measurement.
+
+\paragraph{Dated finite verification,14December2026.}
+Frozen source6cb2722fe, hosted run49175940542/\allowbreak{}job151277381353 passed on its first
+execution:14850 signed reduced FP8 queries, all65280finite BF16 words at TWO
+tolerances (130560 states),200 block queries,160 restrictions,1366 packet words,
+eight contracts and six corruption rejections. An independent raw-bitfield
+oracle imports neither candidate nor producer. Full6-member capsule217088bytes,
+SHA2563faf\allowbreak{}912ebbba\allowbreak{}2f855e4c\allowbreak{}c58dedfb\allowbreak{}584c4f8a\allowbreak{}31943973\allowbreak{}60f3449e\allowbreak{}f4067a274da8,
+is retained with complete logs. Finite cases plus stated tail/symmetry arguments
+must not be described as exhaustive execution of infinite scales/tolerances,
+native casts, GEMM accumulation or all general proofs. The later21bit
+range-quotient refinement is OUTSIDE that frozen source and remains unexecuted.
+
+\section{Codebook and scale semantics}\label{basis0}
+For integer $p\ge1$, let $\mathcal P_p$ consist of zero and real binary numbers
+with at most $p$ significant bits and UNBOUNDED exponent. Fix integer $g$ and
+finite $B>0$ with $B\in\mathcal P_p\cap2^g\Z$. Define the finite symmetric
+codebook
+\[
+ V(p,g,B)=\mathcal P_p\cap2^g\Z\cap[-B,B].                    \tag{1}
+\]
+For integer scale exponent $a$, quantization is nearest selection from
+$2^aV(p,g,B)$, and its maximum represented magnitude is $B2^a$.
+Only covered inputs $|x|\le B2^a$ are admitted. Ties may use nearest-even;
+the error magnitude below is independent of which nearest point wins a tie.
+The arithmetic in the definitions is exact real arithmetic on stored source
+values. Scale/header limits, native casts, FTZ, saturation and decoded-operand
+arithmetic require separate implementation checks.
+
+The finite numerical values of E4M3FN are (1) with $(p,g,B)=(4,-9,448)$;
+E5M2 uses $(3,-16,57344)$~\cite{fp8}. NaN/Inf encodings and signed-zero bits
+are not members of this real-value model. Other FP8 variants have different
+parameters. For a finite source multiset $D$, define
+\[
+ M_D=\max_{x\in D}|x|,\quad
+ R_p(D)=\max_{x\in D}\dist(x,\mathcal P_p),\quad
+ f_D(k)=\max_{x\in D}\dist(x,2^k\Z).                        \tag{2}
+\]
+The first is range, the second is unbounded-exponent significand rounding
+loss, and the third is the earlier dyadic-grid error response. These are
+local source-encoding observables, not errors of a receiving GEMM or network.
+
+\section{An exact scalar decomposition on the covered domain}
+\begin{proposition}[analytical projection identity]
+For every finite real $x$ with $|x|\le B2^a$,
+\[
+ \dist(x,2^aV(p,g,B))
+ =\max\{\dist(x,\mathcal P_p),\ \dist(x,2^{a+g}\Z)\}.        \tag{3}
+\]
+\end{proposition}
+\begin{proof}
+The codebook is the intersection of the two sets on the right, restricted to
+the covered finite range; therefore its distance is at least their maximum.
+By symmetry suppose $x>0$, set $t=\lfloor\log_2x\rfloor$,
+$s=2^{t-p+1}$ and $\tau=2^{a+g}$. Zero is immediate.
+
+If $\tau\le s$, the neighboring $p$-bit numbers around $x$ are multiples of
+$s$ and hence of $\tau$. A nearest $p$-bit number can be selected inside
+$[0,B2^a]$: its upper endpoint $B2^a$ is itself an admissible $p$-bit/grid
+point, so a point beyond that endpoint cannot be closer to a covered $x$.
+Thus a nearest $p$-bit point belongs to the finite codebook, making its error
+the left side. Its error dominates the unconstrained grid distance.
+
+If $\tau>s$, the dyadic relation gives $\tau\ge2s$ and
+$x/\tau<2^{p-1}$. A nearest nonnegative grid index is at most $2^{p-1}$,
+so its grid point has at most $p$ significant bits (or is zero). Since
+$B2^a/\tau=B2^{-g}$ is an integer and $x$ is covered, this nearest grid point
+can be selected within the finite range as well. It is in the codebook,
+making its error the left side and dominating the unbounded-$p$ distance.
+These two cases prove (3), including their boundaries.
+\end{proof}
+
+Taking maxima over coordinates gives the exact block identity
+\[
+ E_{p,g,B}(D,a)=\max\{R_p(D),f_D(a+g)\},\qquad M_D\le B2^a. \tag{4}
+\]
+The maximum is important: this is not a sum of two independent error budgets.
+It also does not give the same decomposition for squared-error sums or a
+receiver-dependent objective. Their elementwise maxima would have to be
+retained before summation. An arbitrary learned/nonuniform codebook need not
+have the structure (1).
+
+For nearest SATURATING selection, the coverage restriction can be removed.
+Outside the range the nearest endpoint is $\operatorname{sgn}(x)B2^a$;
+its distance dominates the distances to both unrestricted supersets. Thus,
+with $(z)_+=\max(z,0)$, the exact global extension is
+\[
+ E^{\rm sat}_{p,g,B}(D,a)=
+ \max\{R_p(D),f_D(a+g),(M_D-B2^a)_+\}.                     \tag{4a}
+\]
+This applies to deterministic nearest saturation, not overflow-to-NaN or
+stochastic rounding. It is not a new general clipping theorem.
+
+\section{Restriction, regrouping and fixed-tolerance observation}
+Choose the least covering power-of-two exponent
+$a_m(D)=\lceil\log_2(M_D/B_m)\rceil$ for format $m=(p_m,g_m,B_m)$ and
+$M_D>0$. The all-zero block uses a separate exact-zero convention.
+On a submultiset $D'$, range and $a_m$ do not increase; $R_p$ cannot increase;
+and the old nested-grid law makes $f_{D'}(a_m(D')+g_m)$ no larger than
+$f_D(a_m(D)+g_m)$. Thus a common maximum-absolute-error tolerance is hereditary
+under restriction, even for these NONUNIFORM floating codebooks.
+This does not follow for arbitrary absmax scales or normalized error criteria.
+
+Fix one tolerance $\varepsilon>0$ before acquisition and define
+\[
+ b_\varepsilon(D)=\min\{k\in\Z:f_D(k)>\varepsilon\},          \tag{5}
+\]
+with $+\infty$ when no grid fails. Nested dyadic grids make this a first-failure
+threshold. Format $m$ is admitted exactly when
+\[
+ R_{p_m}(D)\le\varepsilon
+ \quad\hbox{and}\quad a_m(D)+g_m<b_\varepsilon(D).             \tag{6}
+\]
+For a finite format menu, retain a common range $M_D$, a common threshold
+$b_\varepsilon(D)$, and one failure flag
+$r_p(D)=\mathbf1\{R_p(D)>\varepsilon\}$ per distinct precision $p$.
+Merge whole blocks by maximum range, minimum threshold and OR of the flags.
+This is exact for (6) on actual source values. Duplicated values do not change
+these extrema; no probabilistic independence is required for this deterministic
+merge. Uncertainty sets and overlapping future source choices need their
+separate relation-aware contracts.
+
+Because $\mathcal P_p\subseteq\mathcal P_{p+1}$, the precision failure flags
+are ordered, not independent. If the source format has precision $p_0$, define
+\[
+ p_\varepsilon(D)=\min\{p\in\{1,\ldots,p_0\}:R_p(D)\le\varepsilon\}.
+                                                               \tag{6b}
+\]
+The set is nonempty because the stored source is exactly representable at
+$p_0$. All precision queries $p\le p_0$ are answered by
+$p\ge p_\varepsilon(D)$, and whole-block merge takes the maximum of these
+thresholds. Thus a unified fixed-tolerance state is
+$(M_D,b_\varepsilon(D),p_\varepsilon(D))$, rather than independent flags per
+format. This is the ordinary nested-set threshold reduction, not a new
+information-theoretic theorem or proof of a minimum encoding.
+
+For finite BF16 values with gradual subnormals, a nontrivial first-failure
+exponent lies in $[-132,129]$: all values are multiples of $2^{-133}$, and
+at grid $2^{129}$ their nearest point is zero. Include $+\infty$ when
+$M_D\le\varepsilon$. Nine bits suffice for this exponent/sentinel alphabet;
+$p_\varepsilon\in\{1,\ldots,8\}$ needs three bits and a positive maximum
+needs16 BF16 bits. Their28 bits fit a proposed four-byte packed summary BEFORE
+versioning, validity, tolerance binding or alignment requirements. A finite
+format menu might permit fewer bits. This is numerical-state accounting, not
+an implemented header, chip area estimate or claim that operand storage is
+unnecessary. Tiny tolerances still require exact outward residue comparisons.
+
+The SAME summary answers every later SATURATING power-of-two scale at this
+fixed tolerance. Besides $r_p=0$ and $a+g<b_\varepsilon$, require
+$B2^a\ge M_D-\varepsilon$. If $M_D>\varepsilon$, all safe exponents for format
+$m$ therefore form precisely the integer interval
+\[
+ \left[\left\lceil\log_2\frac{M_D-\varepsilon}{B_m}\right\rceil,
+             b_\varepsilon(D)-g_m-1\right]\cap\Z,           \tag{6a}
+\]
+provided its precision flag is zero; an inverted interval is empty. If
+$M_D\le\varepsilon$, all exponents are safe in the ideal real-value model.
+Native header limits are intersected separately. This permits bounded clipping
+WITHOUT a fresh scan for each candidate exponent; it does not prescribe a
+task-level clipping tolerance. Exponents outside native scale limits cannot
+be granted merely because (6a) is nonempty.
+
+The old binary-source first-failure search can produce (5). For a source
+magnitude $m2^d$ with $r$ significant bits, unbounded $p$ rounding loss is
+computed by the residue at $j=\max(r-p,0)$:
+\[
+ e_p(m2^d)=2^d\min\{m\bmod2^j,\ 2^j-(m\bmod2^j)\},          \tag{7}
+\]
+with zero residual for $j=0$. Thus the precision flags can reuse source-word
+residual operations rather than a candidate GEMM. This does not make their
+lane throughput, comparisons, reductions or buffers free. First-failure flags
+also do not emit the eventual operand codes without the retained values.
+
+\section{Late tolerances reuse one dyadic profile}
+Let the finite menu be known, but allow a later tolerance and a later covered
+scale. Put $Q_m=B_m2^{-g_m}\in\mathbb N$, $Q_* =\max_m Q_m$.
+The requested grid exponent $k=a+g_m$ satisfies
+\[
+ k\ge L_D=\lceil\log_2(M_D/Q_*)\rceil.
+\]
+For $U_D=\lceil\log_2(2M_D)\rceil$, all $k\ge U_D$ have $f_D(k)=M_D$.
+The SAME dyadic profile from the earlier piece therefore suffices:
+\[
+ (M_D,f_D(L_D),\ldots,f_D(U_D-1),\{R_p(D)\}_p),\qquad
+ U_D-L_D\le\lceil\log_2(2Q_*)\rceil.                        \tag{8}
+\]
+This is not a separate table per format. Child profiles provide exact union
+responses by maxima; their needed exponent ranges only move upward as the
+range increases. The earlier streaming acquisition/whole-block merge proof
+applies to the shared dyadic component; $R_p$ merges by maximum.
+Arbitrary partial gathers still require a suitable spatial representation.
+
+There is a useful finite-source extension: (8) also answers EVERY later
+saturating scale when source values belong to $\mathcal P_{p_0}$ and every
+menu ratio $Q_m\ge2^{p_0-1}$. A query $k<L_D$ is uncovered for every format,
+since $Q_m2^k<M_D$. Then $M_D/2^k>Q_m\ge2^{p_0-1}$, so $M_D/2^k$ is an
+INTEGER: a binary $p_0$-bit number of that magnitude has unit or coarser
+spacing. Since $Q_m$ is also integer, the clipping excess is at least $2^k$.
+It dominates every grid residual, bounded by $2^{k-1}$. Hence below the
+stored horizon (4a) reduces exactly to
+$\max\{R_{p_m}(D),M_D-B_m2^a\}$. Queries at or above $L_D$ use the retained
+profile as before. BF16 $p_0=8$ and E4/E5 satisfy this condition. This is a
+analytical extension, not covered by the old uniform-grid gate. A general real
+source just above the clipping endpoint need not have this integer gap.
+
+A sharper SHARED-menu sufficient condition is $p_0\ge2$ and
+$Q_*\ge2^{p_0-2}$, even if some $Q_m$ is small. If $Q_m<Q_*$ and $k<L_D$,
+the integer gap $Q_*-Q_m\ge1$ already makes clipping excess exceed $2^k$.
+If $Q_m=Q_*$, the first source number $M_D/2^k$ above that integer threshold
+is at least $Q_*+1/2$, because binary $p_0$-bit spacing at or above
+$2^{p_0-2}$ is at least one half. Clipping again dominates the maximum grid
+residual $2^{k-1}$. This includes BF16 plus a menu containing E4/E5 and small
+uniform integer codebooks, or signed-INT8 alone. The older companion's
+one-guard uncertainty section ALREADY used the half-step/source-quantum idea;
+this paragraph transfers that existing analytical ingredient to the present exact
+SATURATING-scale query, rather than claiming its rediscovery as a new theory.
+
+For arbitrary real sources, ONE additional fine response $f_D(L_D-1)$
+always suffices for all saturating scales of the whole menu. If $k\le L_D-2$,
+then $Q_m2^k\le Q_*2^{L_D-2}<M_D/2$ and the clipping excess exceeds $M_D/2$,
+whereas $f_D(k)\le2^{k-1}<M_D/2$. Only the immediately missing finer level
+can matter. That extra response can be necessary when the native-quantum
+condition fails. For $V=\{-7,\ldots,7\}$ and BF16 sources
+$D_0=(7.03125,0.5)$ versus $D_1=(7.03125,0.75)$, both have $L=1,U=4$ and
+the SAME complete covered profile $f(1)=f(2)=f(3)=0.96875$. Both have the
+same $R_3=0.03125$. At saturating scale $a=0$, their errors are respectively
+$0.5$ and $0.25$; tolerance $3/8$ separates them. An unchanged covered-only
+profile cannot answer this extended query contract. All these extension
+arguments and witnesses are analytical and unexecuted; they are not results of
+the old frozen profile gate.
+
+For E4M3FN, $Q_4=7\,2^{15}$ gives at most19 dyadic entries. For E5M2,
+$Q_5=7\,2^{29}$ gives at most33. A joint E4/E5 profile thus needs at most33
+dyadic errors, one maximum and two precision losses. On BF16 inputs these
+residual maxima are exactly BF16-representable under the old integer-residue
+argument, including subnormal metadata. Thirty-six 16-bit fields occupy72
+bytes BEFORE headers/alignment. At a128-value producer block this is compared
+with256 BF16 source bytes; it is not automatically a compression win or a
+cheap hardware implementation. $Q_m$ is a mathematical range-to-quantum ratio,
+not an integer payload code carried in eight bits.
+
+\section{A native-source lower bound for late queries}\label{basis1}
+\paragraph{First restrict the actual query family.}
+The33-response profile is a worst-horizon sufficient construction, not a
+recommended default. If the source block is fixed, its maximum will not change,
+and only its fresh least-covering scale is queried for each format, retaining
+one EXACT error $E_m(D,a_m(D))$ per format already answers all later tolerances.
+That direct candidate-error vector is a mandatory strong baseline; a full
+dyadic profile has no information advantage for this restricted workload.
+
+More generally, suppose future group maxima $\widehat M$ are promised to lie
+in $[M_D,\rho M_D]$, with $\rho\ge1$, and only fresh least-covering scales
+are queried. For format $m$, the only possible grid exponents lie in
+\[
+ \left[\left\lceil\log_2(M_D/B_m)\right\rceil+g_m,
+       \left\lceil\log_2(\rho M_D/B_m)\right\rceil+g_m\right]\cap\Z.
+                                                               \tag{8a}
+\]
+There are at most $\lceil\log_2\rho\rceil+1$ entries per format; their union
+may share entries. Retain the required $R_p$ values and source maxima as well.
+An appended block supplies its OWN compatible summary; the range-growth
+promise must hold for EACH contributing block, not only the largest child.
+This does not cover arbitrary coarse scales, missing smaller-child history,
+or a tolerance/source contract outside the promise. It demonstrates why
+query timing and allowed future regroupings determine the necessary observer,
+rather than format name or source precision alone.
+
+The number of significant bits in one source does not bound the number of
+independent future error questions about a BLOCK. The following is an analytical
+information lower bound, not a byte-optimal codec theorem. Fix one format as
+above, $Q=B2^{-g}\ge1$ and $h=\lfloor\log_2Q\rfloor+1$.
+Take $M=2^t$, where integer $t$ keeps all following source/context values normal
+and in range in the source format. Let
+\[
+ k_j=t-h+j,\quad j=1,\ldots,h,\qquad
+ D_\chi=(M,\chi_1 2^{k_1-1},\ldots,\chi_h2^{k_h-1}),
+ \quad\chi\in\{0,1\}^h.                                    \tag{9}
+\]
+Every block has the same maximum $M$ and every $R_p$ is zero: its values are
+powers of two or zero. Query $j$ appends a source-independent context value
+$z_j=B2^{k_j-g}$ and asks for tolerance $\varepsilon_j=3\,2^{k_j-3}$.
+Since $Q2^{k_j-t}\ge1$, the new maximum is $z_j$ and its least covering
+exponent is exactly $a_j=k_j-g$. The context is itself an exact format value,
+so adds no error. At grid exponent $k_j$, higher powers and $M$ are exact;
+lower powers have error at most $2^{k_j-2}$. The current coordinate has error
+$2^{k_j-1}$ if $\chi_j=1$. Therefore query $j$ is safe iff $\chi_j=0$.
+
+All $2^h$ source blocks have distinct future safety signatures. Any retained
+state supporting every such later context and tolerance without source reread
+needs at least $h$ bits, counting all source-dependent side information.
+This is the standard distinguishability/counting argument applied to this
+explicit numerical family, not a new general coding theorem.
+
+For E4M3FN take $t=0$: $h=18$. For E5M2, $h=32$ and the smallest nonzero
+source is $2^{-32}$. All source values, tolerances and appended contexts are
+normal BF16 values or zero; even the largest E5 context is only $7\,2^{29}$.
+Thus BF16's eight significant bits do NOT imply an eight-bit or eight-query
+limit for a late-context block summary. The bounds18/32 are BITS of arbitrary
+state, while19/33 above are COUNTS of explicit residual words: these are
+different quantities, with no claimed matching space optimum.
+Changing only a fixed announced tolerance gives a smaller query family and
+does not inherit this lower bound. No original-source retention, producer
+replay or free source-dependent context is hidden in the argument.
+
+\section{Two simple format-choice controls}
+These are analytical examples of the known range/precision tradeoff, not claims that
+format selection itself is new. With least covering POT scales, E4/E5 maxima
+differ by $2^7$, so $a_5=a_4-7$. Their subnormal grid exponents differ by14:
+$a_5+g_5=a_4+g_4-14$, while E5 has one fewer significant bit.
+
+For BF16 block $(1,2^{-25})$, $a_4=-8$ and $a_5=-15$.
+All precision losses vanish. E4 error is $2^{-25}$ from its coarse minimum
+quantum $2^{-17}$; E5 represents both values exactly. For block $(1,9/8)$,
+E4 represents both exactly, whereas E5 error is $1/8$ from its three-bit
+significand. The same small positive tolerance, e.g. $2^{-26}$, selects opposite
+formats in the two cases. Both formats have eight-bit payloads; accepting one
+may avoid a BF16 fallback, but no hardware support, throughput or energy gain
+is inferred from these local numerical observations.
+
+\section{Physical and task-level obligations}
+\paragraph{Later analytical refinement, outside frozen source6cb2722fe.}
+The maximum itself can contain more information than the fixed-tolerance
+SAFETY-query family needs. Suppose the only questions are nearest-saturating
+safety for E4, E5 and symmetric integer books7/127, at arbitrary POT scales.
+Let $T=(M_D-\varepsilon)_+$ and, when $T>0$, set
+\[
+ c_7=\lceil\log_2(T/7)\rceil,\qquad
+ c_{127}=\lceil\log_2(T/127)\rceil.                         \tag{10}
+\]
+For $T=0$, both are $-\infty$. Since $B_4=7\,2^6$ and $B_5=7\,2^{13}$,
+their clipping lower exponents are $c_7-6$ and $c_7-13$. For positive $T$,
+$c_7-c_{127}\in\{4,5\}$ because $16<127/7<32$. Thus one range exponent
+and one phase bit encode ALL four clipping lower bounds. Merge takes the
+maximum of $c_7$ and $c_{127}$; the two-field range state is equivalent to a
+lexicographic maximum of $(c_7,c_{127})$, or $(c_7,5-c_7+c_{127})$.
+When $c_7$ increases, $c_{127}$ cannot decrease; at equal $c_7$ its larger
+phase wins. This is the ordinary ordered-threshold quotient of a maximum,
+not a new generic summary minimization theorem.
+
+Only precisions3/4 need a significand flag: state0 when $R_3\le\varepsilon$,
+state1 when $R_4\le\varepsilon<R_3$, state2 when $R_4>\varepsilon$. Its merge
+is maximum. Uniform integer books need no separate significand flag. Together
+with $b_\varepsilon$ and (10), this answers the same complete safety query
+family without storing the exact maximum. It does NOT answer a later tolerance,
+an arbitrary new book, the exact representation error, or a request for the
+least NONCLIPPING exponent; those are stronger query contracts.
+
+If BOTH source values and the nonnegative fixed tolerance are finite BF16,
+positive $T$ is a multiple of $2^{-133}$ and at most the maximum finite BF16.
+Then $c_7\in[-135,126]$:262 possible exponents. With the two possible phase
+bits and the $T=0$ sentinel, at most525 range states fit in10bits. The grid
+first-failure alphabet needs9bits and the ternary precision field2bits:21bits
+fit a proposed three-byte payload BEFORE epochs/tolerance identifiers/validity
+and alignment. This is an upper bound, not a joint-state minimum theorem;
+fields are correlated, and native alignment may erase the one-byte difference
+from the simpler maximum-based state. Arbitrary rational tolerances do not
+inherit this finite exponent bound. No numerical execution, source freeze,
+gate or implementation currently covers this refinement. Actual operand
+values are still required for encoding. The point is query-directed observer
+construction, not claiming substantial energy from one metadata byte.
+
+The observations are current-value statistics and need no per-network
+calibration or extra matrix multiplication. They do require paid source reads,
+parallel residual extraction, extrema/OR reductions, source-version metadata,
+exact exponent comparisons, buffers and outward/native verification. A serial
+extra scan may consume any array saving. A fixed-tolerance state can be much
+smaller than (8); do not acquire a33-response table for one known query.
+
+The example array uses 256 LHS bytes, BF16 $K=128,N=128$, FP8 $K=256,N=128$, and
+128 FP32 outputs. A POT scale header and support for both FP8 encodings are
+capabilities to check or propose through ISA/software, not assumed free native
+features. Scales varying across $K$ require explicit partial sums/merges;
+preparing RHS values and scales, preserving bank service and complete launch
+cohorts are additional costs. This local criterion changes LHS representation;
+FP8 weight conversion and accumulation errors need separate budgets. A fixed
+receiving weight norm may convert an input maximum-error budget to an output
+bound, but no task-level tolerance is supplied by (4) alone.
+
+The promising general contribution is constructive query-specific observation
+across integer and floating representations, with proved limits and paid
+acquisition. These identities are supporting mathematics. Novelty must be
+assessed for that precise restricted capability, rather than proclaimed from
+renaming ordinary rounding or a range/precision tradeoff.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Codebook and scale semantics} (p.~\pageref{basis0}) and
+\emph{A native-source lower bound for late queries} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-dyadic-error-profile.md}{2026-12-13 dyadic error profile} (run 49070761875).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-floating-observations/README.md}{2026-12-14 floating observations} (run 49175940542).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+2nd edition, SIAM, 2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Established background; no new textbook passage audited.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning,
+arXiv:2209.05433v2, 2022. \url{https://arxiv.org/pdf/2209.05433v2}.
+New focused Sections2--3/Table1 revisit; the format paper leaves rounding
+implementation flexible and evaluates wider arithmetic, not this observer.
+Code and experiments not newly reproduced.
+\bibitem{profile} companion note. Late Tolerance Queries and Mergeable
+Dyadic Error Profiles,13December2026. Its frozen uniform-grid finite gate
+does not validate the floating-format extension or lower bound here.
+\bibitem{fixed} companion note. Three-field Composition of Adaptive
+Quantizer Safety,13December2026. The actual-source first-failure construction
+is reused; its uncertain-source Boolean is not a required extra field here.
+\end{thebibliography}
+\end{document}

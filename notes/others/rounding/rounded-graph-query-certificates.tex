@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Rounded-Graph Enclosures and Consumer-Query Preservation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent\textbf{Working note.} The elementary
+claims below specify sufficient conditions; they do not establish a new
+interval algorithm, inexpensive hardware, or neural-network accuracy.
+
+\section{Which numerical result is enclosed?}\label{basis0}
+Let $\mathcal F$ be a finite floating-point format, with positive and negative
+zero identified by numerical value. Let $R$ be its monotone rounding map.
+Exclude NaNs and executions whose intermediate values overflow. Define
+$a\oplus b=R(a+b)$ and $a\ominus b=R(a-b)$ for admissible operands.
+An interval $[l,u]_{\mathcal F}$ contains representable values $x$ with
+$l\leq x\leq u$. Its bounds are themselves representable.
+
+\begin{proposition}
+For $x\in[l_x,u_x]_{\mathcal F}$ and
+$y\in[l_y,u_y]_{\mathcal F}$,
+\begin{align}
+ x\oplus y&\in[l_x\oplus l_y,\ u_x\oplus u_y]_{\mathcal F},\\
+ x\ominus y&\in[l_x\ominus u_y,\ u_x\ominus l_y]_{\mathcal F}.
+\end{align}
+Composing these rules on a fixed directed acyclic operation graph encloses
+the result of that \emph{rounded graph}.
+\end{proposition}
+\begin{proof}
+Real addition is increasing in both operands and real subtraction is
+increasing in its first operand and decreasing in its second. Apply the
+monotone map $R$ to the corresponding endpoint inequalities, then induct
+over the graph's dependency order. Repeated dependencies may widen the
+enclosure but cannot invalidate these inequalities.
+\end{proof}
+
+This is not automatically an enclosure of the exact-real expression.
+For example, binary32 round-to-nearest evaluates
+$R(1+2^{-25})=1$. Singleton machine intervals therefore give $[1,1]$,
+which excludes the exact-real value $1+2^{-25}$. Enclosing that real value
+requires a different interval contract. Nor does the proposition preserve
+signed-zero bits or cover a device using another arithmetic graph.
+Filtered and adaptive exact computations have established precedents
+\cite{shewchuk1997,bronnimann2001}; the target of an enclosure must be explicit.
+
+\section{Certifying a scale, codes, and an observer}\label{basis1}
+Let $z=(z_1,\ldots,z_K)\in\mathcal F^K$ be a consumer input, where $K\geq1$,
+and suppose $z_i\in[l_i,u_i]_{\mathcal F}$. Choose an integer source precision
+$b\in\{2,\ldots,8\}$ and define $Q=2^{b-1}-1$. The containing binary-scale
+exponent for maximum magnitude $a\geq0$ is
+\[
+ H(a)=\begin{cases}\lceil\log_2(a/Q)\rceil,&a>0,\\0,&a=0.\end{cases}
+\]
+The zero branch fixes a canonical unit scale. Bounds on
+$a=\max_i|z_i|$ are
+\begin{align}
+ a_-&=\max_i\min_{t\in[l_i,u_i]}|t|,&
+ a_+&=\max_i\max(|l_i|,|u_i|).
+\end{align}
+Here the inner minimum is zero if the interval contains zero, and otherwise
+the smaller endpoint magnitude. A sufficient condition for one common
+exponent $e$ is
+\[
+ a_+=0\quad\text{or}\quad
+ \bigl(a_->0\ \text{and}\ H(a_-)=H(a_+)\bigr).
+\]
+The first case gives $e=0$; the second gives $e=H(a_-)$ by monotonicity on
+positive arguments. Merely testing equal endpoint exponents is insufficient
+when $a_-=0$: $H(0)=H(Q)=0$, whereas $H(Q/2)=-1$.
+
+Let $s=2^e$ be a representable normal scale, and let $\rho$ round a real
+number to its nearest integer with ties to even. Define the machine
+normalization and integer code by
+\[
+ n_e(t)=R(t/s),\qquad C_e(t)=\rho(n_e(t)).
+\]
+Both maps are monotone. Consequently
+$C_e(l_i)=C_e(u_i)=q_i$ certifies the code of every admissible $z_i$.
+An optional fractional observer may instead also consume
+\[
+ G_{e,q_i}(t)=\rho\!\left(R\!\left(128\,R(q_i-n_e(t))\right)\right).
+\]
+For fixed $q_i$, this map is antitone; equal values at its two endpoints
+certify its state separately. The assumed domain excludes intermediate
+overflow, and the declared rounding map applies at every displayed $R$.
+
+Equality of codes alone does not preserve this observer. With $b=8$,
+the two groups $(127,1/8)$ and $(127,1/4)$ both have $e=0$ and codes
+$(127,0)$, but their second observer values are $-16$ and $-32$.
+A deterministic controller selecting according to whether that value is
+below $-24$ changes its decision. Equal complete observer state preserves a
+deterministic decision only when its other inputs and historical state are
+also equal.
+
+\section{One-pass refinement and memory transactions}
+Assume the original source values remain available in an unchanged backing
+version. For every unsettled expression, refine all unknown source ancestors
+on which it depends. If a group scale is unsettled, this includes ancestors
+of every group entry. The unsettled expressions then have singleton source
+inputs. Previously certified expressions remain certified because refinement
+only narrows their admissible inputs. Thus one union of the required source
+dependencies suffices for this fixed graph; extra values returned by a memory
+line may be refined as well. This does not claim that the union is minimal.
+
+Let $A$ be the set of requested nonnegative backing word addresses, with
+two bytes per word, and let each aligned transaction transfer $B$ bytes,
+where $B$ is a positive even integer. With ideal request deduplication,
+\[
+ F=B\left|\left\{\left\lfloor\frac{2a}{B}\right\rfloor:a\in A\right\}\right|
+\]
+bytes are transferred, whereas scalar requests would transfer $2|A|$.
+Sparse requested values need not imply sparse line traffic. Layout,
+coalescing, padding, versioning and pre-existing cache residency determine
+whether this transaction model applies.
+
+For a separate conditional energy model, let $S$ and $P$ denote the raw and
+compact local-cache byte counts, including their required metadata, with
+$0<P\leq S$. Assume one local write and one local read, equal local energy
+$\epsilon_\ell>0$ per byte, backing-read energy $\epsilon_b>0$ per byte,
+unchanged initial backing reads, and nonnegative extra guard/codec/replay
+energy $E_{\rm extra}$. The energy saving is
+\[
+ \Delta E=2(S-P)\epsilon_\ell-F\epsilon_b-E_{\rm extra}.
+\]
+For $F>0$, improvement therefore requires
+$\epsilon_b/\epsilon_\ell<2(S-P)/F$. This necessary condition is not a
+measured hardware result. For $F=0$, evaluate the preceding expression
+directly. Equal code results do not prove positive $\Delta E$.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Which numerical result is enclosed?} (p.~\pageref{basis0}) and
+\emph{Certifying a scale, codes, and an observer} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{shewchuk1997}
+J.~R.~Shewchuk. Adaptive Precision Floating-Point Arithmetic and Fast Robust
+Geometric Predicates. \emph{Discrete \& Computational Geometry},18:305--363,1997.
+\url{https://www.cs.cmu.edu/~quake/robust.html}.
+\bibitem{bronnimann2001}
+H.~Br\"onnimann, C.~Burnikel, S.~Pion.
+Interval arithmetic yields efficient dynamic filters for computational geometry.
+\emph{Discrete Applied Mathematics},2001.
+\url{https://doi.org/10.1016/S0166-218X(00)00231-6}.
+\end{thebibliography}
+\end{document}

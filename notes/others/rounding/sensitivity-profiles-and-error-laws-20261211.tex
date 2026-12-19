@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\tr}{tr}
+\newtheorem{proposition}{Proposition}
+\title{Sensitivity profiles must match the numerical error law}
+\author{}
+\date{11 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Classical matrix/moment arguments and analytical-derived
+examples, not a new general sensitivity theorem, implemented policy,
+neural measurement or hardware saving. Directional
+quantization sensitivity and covariance/Jacobian objectives are already
+studied \cite{dhiman2026,keung2026}. Randomized trace estimation is established
+\cite{avron2011,meyer2021}. The question here is the precise contract permitting
+one prepared profile to support several live numerical choices.
+
+\section{Fixed response and conditional error law}\label{basis0}
+Fix positive dimensions $n,p\geq1$, a declared observation state $\omega$
+before the numerical random coins,
+and a fixed real linear receiving map $J\in\R^{p\times n}$.
+It may be an exact matrix operation or a declared Jacobian at ONE operating
+point. It is not automatically a valid map at other inputs or along a changed
+network trajectory. Conditional on $\omega$, numerical action $a$ introduces
+$e_a\in\R^n$ with finite second moments. Define
+\begin{equation}
+ b_a=\E[e_a\mid\omega],\quad
+ \Sigma_a=\E[(e_a-b_a)(e_a-b_a)^\top\mid\omega],\quad
+ M_a=\E[e_ae_a^\top\mid\omega]=\Sigma_a+b_ab_a^\top.
+\end{equation}
+All three can depend on current values, scale, action and available state.
+Then the conditional receiving MSE is exactly
+\begin{equation}
+ L_a=\E[\|Je_a\|_2^2\mid\omega]=\tr(JM_aJ^\top).
+ \label{eq:mse}
+\end{equation}
+Centering alone discards the bias term. Deterministic rounding at a fixed
+input has $\Sigma_a=0$, $M_a=e_ae_a^\top$, rather than isotropic noise.
+Additional finite accumulation or different reference weights need extra
+declared error terms; they are not absorbed for free into $Je_a$.
+
+For symmetric matrices, $A\preceq B$ means $z^\top Az\leq z^\top Bz$
+for every real vector $z$. Matrices $M_a$ are positive semidefinite (PSD).
+
+\section{One profile: a necessary and sufficient transfer condition}
+Let $P\succeq0$ be a fixed probe/template second moment, and let its exact
+profile be $s(P)=\tr(JPJ^\top)$.
+\begin{proposition}[Uniform covariance transfer]
+For a fixed $M\succeq0$ and $\kappa\geq0$, the bound
+\begin{equation}
+ \tr(JMJ^\top)\leq\kappa\tr(JPJ^\top)
+ \quad\hbox{for EVERY real receiving map }J
+ \label{eq:transfer}
+\end{equation}
+holds if and only if $M\preceq\kappa P$.
+\end{proposition}
+\begin{proof}
+Sufficiency follows by summing $w^\top(M-\kappa P)w\leq0$ over the
+rows $w^\top$ of $J$. Necessity follows by choosing a one-row map $J=z^\top$.
+\end{proof}
+If $P$ is singular, a finite factor exists exactly when
+$\operatorname{range}(M)\subseteq\operatorname{range}(P)$.
+On that support the smallest factor is
+$\lambda_{\max}(P^{\dagger/2}MP^{\dagger/2})$, where $\dagger$ denotes
+the Moore--Penrose inverse. A component in the nullspace of $P$ is invisible
+to the profile. These are standard PSD comparisons, not a new inequality.
+If $P=M=0$, the least factor is zero; if $P=0$ and $M\ne0$, no finite
+factor exists. These cover the empty-support endpoint.
+
+Equal perturbation norm or equal $\tr M$ is not the transfer condition.
+For example $J_1=(1,0)$ and $J_2=(0,1)$ both have $s(I_2)=1$.
+Two action moments $M_1=\operatorname{diag}(1,0)$ and
+$M_2=\operatorname{diag}(0,1)$ have the same trace, but their losses are
+$(1,0)$ for $J_1$ and $(0,1)$ for $J_2$. One scalar profile cannot recover
+the preferred action at a budget below one. This is a constructed linear
+information example, not a measured neural quantizer family.
+
+\paragraph{Changing only coupling cannot improve MSE for every receiver.}
+Suppose two joint error laws have identical scalar marginals and finite
+second moments $M_1,M_2$. Their diagonals coincide. If law 1 had no larger
+MSE for EVERY fixed linear receiver, the proposition would imply
+$M_1\preceq M_2$. The PSD difference $M_2-M_1$ has trace zero, hence is
+zero. Thus a nontrivial change of second-order coupling cannot be universally
+better for all receivers at those fixed marginals. Equal second moments
+still allow different higher moments and tail risks. This is elementary
+PSD algebra, not a new impossibility theorem for useful quantization.
+Receiver-dependent coupling methods such as CoSR have a specific objective
+and do not need this impossible unrestricted ordering \cite{cai2026}.
+
+For example two centered errors with scalar values $\pm1/2$ can have
+moments $M_\pm=\tfrac14\left(\begin{smallmatrix}1&\pm1\\\pm1&1\end{smallmatrix}\right)$,
+or independent moment $I_2/4$. For receiving rows $(1,1)$ and $(1,-1)$,
+the common coupling gives MSEs $(1,0)$, complementary coupling gives $(0,1)$,
+and independence gives $(1/2,1/2)$. Their sum is invariant. A quantized input
+reused by several consumers needs a declared joint receiving objective.
+Separate consumer codes can change the objective but require their own
+quantization, storage and delivery cost. A later branch merge also needs the
+cross terms; summing isolated consumer losses need not represent that merge.
+
+\section{Several profiles and adaptive selection}
+Choose $G\geq1$ fixed PSD templates $P_1,\ldots,P_G$, before observing probe outcomes,
+and prepare profiles $s_g=\tr(JP_gJ^\top)$.
+Suppose a live, justified action contract supplies nonnegative coefficients
+$\theta_{ag}$ such that
+\begin{equation}
+ M_a\preceq\sum_{g=1}^G\theta_{ag}P_g.
+ \label{eq:cone}
+\end{equation}
+Then $L_a\leq\sum_g\theta_{ag}s_g$. If prepared upper bounds $U_g$
+simultaneously satisfy $s_g\leq U_g$, the bound
+$L_a\leq\sum_g\theta_{ag}U_g$ holds for EVERY admissible coefficient vector.
+Selecting an action after seeing these bounds needs no new union bound over
+actions. The fixed-$J$, fixed-template and actual conditional-moment
+contracts remain essential. Mode-dependent templates fitted to the same
+probes do not inherit that simultaneous event.
+
+\paragraph{What exact scalar profiles identify.}
+Writing $A=J^\top J\succeq0$, profiles give the linear functionals
+$\tr(AP_g)$. On the class of ALL PSD $A$, $\tr(AM)$ is determined by these
+profiles for every $A$ if and only if $M$ belongs to the real linear span
+of the $P_g$. Sufficiency is linearity. Otherwise let $H$ be the nonzero
+Frobenius-orthogonal residual of $M$ after projection onto that span.
+Then $\tr(HP_g)=0$ and $\tr(HM)=\|H\|_F^2>0$. For
+$t\geq\|H\|_2$, the two PSD matrices $A_\pm=tI\pm H$ have identical
+profiles and different targets. These can be realized by receiving maps
+with sufficiently large output dimension. A restriction to smaller output
+rank is an additional model constraint; the necessity statement is not
+silently asserted for that restricted class. Span gives exact identification;
+the nonnegative PSD upper cone in \eqref{eq:cone} gives a sufficient bound.
+
+\section{Averaging profiles must preserve state--error pairing}
+The fixed-$J$ contract must not silently become a product of two population
+averages. Matched-direction replay is already methodological prior
+\cite{naouali}; the following algebra is classical conditional expectation.
+Let $s$ be a random operating state, $J_s$ its declared linear response,
+$Q_s=J_s^\top J_s$, and
+$M_s=\E[ee^\top\mid s]$ the actual conditional raw error second moment.
+With finite required moments, the population linearized loss is
+\[
+ L=\E_s\tr(Q_sM_s).
+\]
+It is not generally $\tr(\E Q_s\,\E M_s)$. Their difference is exactly
+\[
+ L-\tr(\E Q_s\,\E M_s)
+ =\E\tr\big((Q_s-\E Q_s)(M_s-\E M_s)\big).
+\]
+If both centered matrices have finite squared Frobenius moments, the
+absolute difference is at most
+\[
+ \sqrt{\E\|Q_s-\E Q_s\|_F^2\,
+             \E\|M_s-\E M_s\|_F^2}.
+\]
+This follows from Frobenius Cauchy--Schwarz followed by scalar
+Cauchy--Schwarz. Neither a small average error norm nor conditional centering
+forces that interaction to vanish.
+
+For an analytical $n\geq2$ state family, let $s$ be uniform on $1,\ldots,n$,
+let $u_s$ be the corresponding coordinate basis vector, set
+$J_s=u_s^\top$, and conditionally draw $e=\pm u_s$ with equal probability.
+Then $Q_s=M_s=u_su_s^\top$, every error is centered with norm one, and
+$L=1$. Both matrix averages are $I_n/n$, so multiplying the averages gives
+$1/n$, an underestimate by factor $n$. Reassigning each error direction by
+a permutation with no fixed point makes the paired loss zero while preserving
+both marginal populations. All nonzero entries are representable, but this
+is a constructed linear family, not a measured neural quantizer or spectrum.
+
+Consequently, a sensitivity test should preserve the error's actual state
+pairing and compare matched magnitudes/metrics. Fresh isotropic, transported
+and actual quantization residuals are different probe populations.
+Paired signed probes identify a finite local response; they do not prove a
+worst-case Jacobian bound or exact nonlinear transport. Deterministic
+normalization certificates and empirical sensitivity profiles remain distinct
+contributions under the broader information/error/cost programme.
+
+\section{A quantizer-compatible group contract, with bias}
+Let $I_1,\ldots,I_G$ partition the coordinates, and let $P_g$ be the
+diagonal projector onto group $I_g$. Assume the actual centered error has
+diagonal covariance $\Sigma_a=\operatorname{diag}(v_1,\ldots,v_n)$.
+Let $v_g^{\max}=\max_{i\in I_g}v_i$,
+$B_1=\sum_i|b_i|$, and $b_g^{\max}=\max_{i\in I_g}|b_i|$.
+Cauchy--Schwarz gives
+\begin{equation}
+ (b^\top z)^2\leq B_1\sum_i|b_i|z_i^2,
+ \qquad bb^\top\preceq B_1\operatorname{diag}(|b|).
+\end{equation}
+Therefore a valid sufficient coefficient is
+\begin{equation}
+ \theta_{ag}=v_g^{\max}+B_1b_g^{\max}.
+ \label{eq:groupcoeff}
+\end{equation}
+All-zero bias needs no division or special limiting argument. Conditional
+centering/covariance must follow from the finite RNG and clipping semantics.
+Correlated coordinates or cross-group coin reuse invalidate the stated
+diagonal-covariance premise; they need different PSD templates or envelopes.
+Mean clipping error is not automatically zero. Computing conditional moments,
+their finite upper bounds and deciding before consuming the group are paid.
+Here $B_1$ concerns the WHOLE action vector. Sequential group choices cannot
+use an unknown final $B_1$ as an already available observation: reserve a
+sound bound on future bias or pay for buffering/replay. Changing receiver
+weights or numerical reference across actions also requires a matched
+receiving-map contract, rather than silently retaining one fixed $J$.
+
+For a known exact linear receiver $J=W$, the profiles
+$s_g=\sum_{i\in I_g}\|W_{:,i}\|_2^2$ can be computed from weights alone;
+random probes and activation calibration are unnecessary. This local endpoint
+is ALREADY in the compressed-moment support pretest as
+$v_g^{\max}\sum_i d_i$, with $d_i=\|W_{:,i}\|_2^2$. Do not rediscover it
+as a new controller or rerun old cases merely under another name. Richer
+threshold metadata and the old exact conditional means are strong controls.
+
+\section{im2col changes the error class when values are reused}\label{basis1}
+Let $R\in\{0,1\}^{m\times n}$ lower logical source coordinates into
+physical occurrences, with one selected source per valid row. Padding rows
+may be zero. If a logical value is quantized ONCE before lowering, the
+physical error is $R\xi$ and its second moment is $RM_\xi R^\top$.
+If every occurrence is independently quantized later, a different moment
+matrix results. These are different stochastic algorithms, not layout-only
+variants. Reusing the same quantized code reuses its error.
+
+For $M_\xi\preceq\theta I_n$,
+$RM_\xi R^\top\preceq\theta RR^\top$. Let $m_i$ be the number of
+occurrences of source $i$. Since $R^\top R=\operatorname{diag}(m_i)$,
+$RR^\top\preceq (\max_i m_i)I_m$, and this factor is sharp. Logical
+templates $RP_gR^\top$ preserve the reuse structure; independent physical
+templates may pay the multiplicity factor in a worst-case bound.
+
+The familiar fork witness applies: one centered scalar error of variance $v$
+copied twice gives physical moment $v(1,1)^\top(1,1)$. Two independent
+copies give $vI_2$. Both physical Frobenius MSEs equal $2v$, while the next
+maps $(1,-1)$ or $(1,1)$ give respectively $0$ versus $2v$, or $4v$ versus
+$2v$. Matching isolated-layer MSE does not match downstream noise geometry.
+This is the existing shared-noise/fork principle in lowering coordinates,
+not a new convolution algorithm or neural prevalence claim.
+
+\section{A cohort bound from logical window conflicts}
+The preceding reuse principle is already established in this note and the
+companion DAG contracts. The following supplies a concrete geometry-based
+control; it is not a new general concentration theorem. Decomposition into
+independent covers and dependency graphs is classical~\cite{janson2004}.
+
+Condition on a fixed current source tensor, receiver weights, geometry and
+chosen quantization laws before the relevant rounding draws. Let
+$\xi=(\xi_1,\ldots,\xi_n)$ be centered logical-source errors with finite
+fourth moments. Assume every subset of at most four distinct coordinates is
+independent. For an output position $p$ in a finite cohort $\mathcal P$, let
+$T_p\in\R^{d_p\times n}$ be its fixed real receiving operator, including
+all repeated-source aliases. Here $d_p\ge1$ is its output-vector dimension.
+Define the logical support $S_p=\{i:(T_p)_{:i}\ne0\}$ and energy
+$Z_p=\|T_p\xi\|_2^2$. Suppose valid bounds
+$\E Z_p\le\overline\mu_p$ and
+$\operatorname{Var}Z_p\le\overline v_p$ are available, with nonnegative
+$\overline\mu_p,\overline v_p$. These bounds still require preparation,
+observations and arithmetic; no receiving product is supplied for free.
+If the objective spans several N panels at one position, $T_p$ stacks those
+receivers and its row envelope must include their shared-error covariance.
+Spatial coloring does not make same-position output panels independent.
+
+Join two positions when their logical supports intersect; conservative
+supersets of these supports are also permitted. Partition this
+conflict graph into $\chi$ nonempty color classes $C_1,\ldots,C_\chi$, so
+supports are disjoint within each class. Put
+$A_c=\sum_{p\in C_c}\overline v_p$. Then
+\[
+ \E\sum_p Z_p\le\sum_p\overline\mu_p,\qquad
+ \operatorname{Var}\sum_p Z_p
+ \le\left(\sum_{c=1}^\chi\sqrt{A_c}\right)^2
+ \le\chi\sum_p\overline v_p.
+\]
+To prove the variance statement, expand each $Z_p$ as a quadratic polynomial
+in $\xi$. For disjoint supports, four-wise independence factors every term
+of $\E[Z_pZ_q]$, hence $\operatorname{Cov}(Z_p,Z_q)=0$.
+Thus each class has variance at most $A_c$. The triangle inequality in
+centered $L^2$, followed by Cauchy--Schwarz, proves both inequalities without
+independence across colors. Full mutual independence within colors is NOT
+established by four-wise input independence: Janson's exponential bounds
+cannot simply replace this moment argument under that weaker premise.
+
+With $\overline V$ either valid variance bound, Cantelli gives for
+$\alpha\in(0,1)$
+\[
+ \Pr\left\{\sum_p Z_p>
+ \sum_p\overline\mu_p+
+ \sqrt{\frac{1-\alpha}{\alpha}\overline V}\right\}\le\alpha.
+\]
+At $\overline V=0$ the centered energy is deterministic and the strict
+exceedance probability is zero. This is one conditional cohort event,
+not a whole-network risk allocation or task guarantee. Deterministic bias,
+native-arithmetic defects and subsequent graph effects remain separately
+payable as in the companion contracts. Larger mean/variance bounds can make
+the test useless; validity alone is not useful admission.
+
+\paragraph{Ordinary convolution and a static color upper bound.}
+For kernel size $k_h\times k_w$, dilations $d_h,d_w$ and strides $s_h,s_w$,
+all positive integers, define extents
+$E_h=(k_h-1)d_h+1$, $E_w=(k_w-1)d_w+1$ and periods
+$q_h=\lceil E_h/s_h\rceil$, $q_w=\lceil E_w/s_w\rceil$.
+Assign output $(i,j)$ color $(i\bmod q_h,j\bmod q_w)$.
+Distinct same-color positions differ by at least a full window extent on
+one input axis, so their logical source supports are disjoint. There are at
+most $q_hq_w$ occupied colors; dilation holes and boundaries may permit fewer.
+This calculation concerns direct windows of independently indexed logical
+source errors, not an arbitrary producer with its own aliases or feedback.
+It requires no physical row reordering or runtime graph coloring.
+
+\paragraph{Nearest-neighbor expansion of already quantized values.}
+Encode each logical source once BEFORE expansion. In one dimension let
+integer expansion factor $a\ge1$ map expanded position
+$t$ to logical coordinate $\lfloor t/a\rfloor$. For a unit-stride dense
+window of extent $E\ge1$, the conservative color period is
+$q=E+a-1$: two positions separated by $q$ have disjoint logical support,
+because their closest endpoint coordinates differ by at least $a$ before
+the floor map. In two dimensions use the product of those periods.
+For the conservative geometric conflict graph retaining every possible
+source occurrence, with dense stride-one windows without dilation and a
+sufficiently large interior cohort, this count is exact: one source belongs to
+$(k_h+a_h-1)(k_w+a_w-1)$ output windows, forming a clique, and the residue
+coloring attains that count. Coefficient zeros or cancellation can make the
+actual support graph smaller. This is a geometric graph fact, not an error-
+variance equality for every kernel.
+
+analytical: a three-position window after nearest2 expansion at output0 uses
+logical coordinates $\{0,1\}$, while output3 uses $\{1,2\}$.
+Period3, valid for ordinary windows, is therefore invalid after this expansion;
+period4 is valid. In two dimensions the corresponding dense3-by-3 interior
+geometry has16 colors instead of9. Within a single window, repeated source
+coordinates must FIRST be merged in $T_p$; independent-occurrence weight
+metadata is not automatically a valid per-row bound. Such algebraic folding
+does not prove finite-arithmetic equality of two convolution implementations.
+
+\paragraph{Scope and paid implementation.}
+Geometry and logical-source ownership may be supplied by a verified software/
+ISA descriptor; they do not require activation calibration. The cheap bound
+$\chi\sum_p\overline v_p$ needs only the already valid row-variance sum and
+a static multiplier, with its actual width and rate paid. The sharper
+color-class expression requires its additional accumulators/root arithmetic.
+Neither changes the source encoding cost, stored-code reuse or number of
+matrix products automatically. A physical implementation must still price
+buffering, metadata, native operation groups and decision readiness.
+
+Coin-dependent feedback, outcome-dependent precision selection, gates or
+shared PRNG streams can invalidate these fixed-operator/support premises.
+Those mechanisms need an enlarged valid dependency model or a separately
+proved joint law; memory-bank separation alone does not supply independence.
+Equal numerical values at separately and independently encoded positions
+do not alone create shared errors. Encoding the expanded occurrences
+independently is a different law from the before-expansion example.
+The saved20-panel
+diagnostic concerns a specified matrix-row law, not pre-im2col convolution
+reuse, so no old numerical result is declared invalid or relabeled here.
+No new prototype, model campaign or empirical gain is claimed.
+
+\section{Probe confidence is distinct from live rounding risk}
+For a fixed factorization $P_g=B_gB_g^\top$, where
+$B_g\in\R^{n\times r_g}$ and $r_g\geq1$, one probe
+$z\in\{-1,1\}^{r_g}$ with
+independent equiprobable signs gives
+$q_g=\|JB_gz\|_2^2$. If $A_g=B_g^\top J^\top JB_g$, classical trace
+identities give $\E q_g=s_g$ and
+$\operatorname{Var}(q_g)=2\sum_{i\ne j}(A_g)_{ij}^2\leq2s_g^2$
+\cite{avron2011}. Many stronger query-efficient results exist
+\cite{meyer2021}; the following deliberately simple construction is not
+proposed as a new estimator.
+
+With 32 independent probes in one batch, Chebyshev bounds the probability
+that the batch mean is below $s_g/2$ by $1/4$. For an odd number $k$ of
+independent batches, Hoeffding bounds the probability that their median is
+below $s_g/2$ by $e^{-k/8}$. Thus twice the median is an upper profile with
+that confidence. For $s_g=0$, every exact probe is zero. A union bound over
+the FIXED $G$ templates supplies the simultaneous event; the cost is
+$32kG$ map applications before reuse. This is an analysis reference, not
+a lightweight online hardware observer.
+
+For a finite measured response $\widehat r$ with a supplied error bound
+$\|\widehat r-JB_gz\|_2\leq\eta$, use an outward upper value
+$(\|\widehat r\|_2+\eta)^2$ instead of $q_g$. Without such a bound a
+finite difference or autograd output is evidence, not this exact certificate.
+
+An unbiased estimator can be misused by selection: for $J=I_2$, let
+$M_\pm=w_\pm w_\pm^\top$ with $w_\pm=(1,\pm1)/\sqrt2$.
+Both true losses equal one. For one Rademacher probe, the two estimates
+$z^\top M_\pm z$ are always zero and two, in opposite order. Choosing the
+smaller estimate always reports zero while the chosen true loss is one.
+This is an analytical enumeration of four signs, not a new measured failure rate.
+
+If profile validity fails with probability at most $\delta$, and on its
+GOOD event the accepted conditional MSE is at most $\alpha\varepsilon^2$,
+Markov gives joint failure probability at most $\delta+\alpha$ for one
+request. With a fixed profile reused across requests, its failure event is
+shared, not fresh per request. A complete prefix with pathwise sum of valid
+conditional request risks at most $A$ can charge that shared event once and
+the request risks by $\delta+A$, provided the contracts hold for ALL request
+states. A fixed operating-point Jacobian does not meet that final condition
+on arbitrary network inputs. No new nonlinear graph theorem is asserted.
+
+\section{Nonlinear and finite-arithmetic transfer limits}
+For a real differentiable map $F$, at point $x$ write
+$F(x+e)-F(x)=J_xe+r_x(e)$. If $J$ is Lipschitz with constant $L$ on the
+whole line segment, then $\|r_x(e)\|_2\leq L\|e\|_2^2/2$.
+Minkowski consequently bounds output RMS by
+\begin{equation}
+ \sqrt{\tr(J_xM J_x^\top)}+
+ \frac L2\sqrt{\E\|e\|_2^4}.
+\end{equation}
+The domain and fourth moment are additional requirements; exact second
+moments alone do not control the remainder. For a finite forward difference
+with step $h>0$ in direction $v$, the derivative error bound includes
+$Lh\|v\|_2^2/2$. If its two finite function evaluations have absolute
+errors bounded by $\rho_1,\rho_0$, it also includes $(\rho_1+\rho_0)/h$.
+Making $h$ arbitrarily small is not a free proof of linearity. The article's
+measured finite discrepancies and its first-order model remain separate.
+
+\section{Constant-variance noise is known and can destroy useful zeros}
+Nonsubtractive triangular dither already controls low-order moments without
+subtracting dither at the receiver \cite{wannamaker2000}. Analog moments do
+not automatically survive digital tie handling, saturation or bounded RNG.
+For example let each of two independent dithers be $\pm1/4$ with equal
+probability, giving their sum $\nu=-1/2,0,1/2$ with probabilities
+$1/4,1/2,1/4$. Round $x+\nu$ to the nearest integer with ties to even.
+At $x=0$ the output is always zero. At $x=1/2$ it is zero with probability
+$3/4$ and one with probability $1/4$, so the mean error is $-1/4$.
+This analytical-exact digital law is not the claimed centered continuous law.
+The digital theory itself treats endpoint conventions separately.
+
+More fundamentally, if $Q(0)=0$ almost surely, its MSE at zero is zero.
+A strictly positive input-independent MSE at all source values is therefore
+incompatible with preserving exact zero. A structural mask can exclude padded
+lanes, but that changes the moment template; it does not restore isotropy
+over all physical lanes. No new dither design is selected here. Compare
+ordinary finite SR, RNE, existing DitherNN and actual source-support rules
+before considering added noise merely to simplify a sensitivity profile.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed response and conditional error law} (p.~\pageref{basis0}) and
+\emph{im2col changes the error class when values are reused} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{naouali} D.Naouali.
+Cross-Time Directional Selection in Diffusion Sampling.
+arXiv:2610.05199v1,2026. Focused primary reading; unreproduced.
+\url{https://arxiv.org/html/2610.05199v1}.
+\bibitem{avron2011} H. Avron, S. Toledo. Randomized algorithms for estimating
+the trace of an implicit symmetric positive semi-definite matrix.
+JACM 58(2), Article 8, 2011. Sections 2--4 and Theorem 7.1.
+\url{https://www.cs.tau.ac.il/~stoledo/Bib/Pubs/randomized-trace.pdf}.
+\bibitem{meyer2021} R. A. Meyer, C. Musco, C. Musco, D. P. Woodruff.
+Hutch++: Optimal Stochastic Trace Estimation. SOSA, pp. 142--155, 2021.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8553228/}.
+\bibitem{wannamaker2000} R. A. Wannamaker, S. P. Lipshitz, J. Vanderkooy,
+J. N. Wright. A Theory of Nonsubtractive Dither. IEEE TSP 48(2), 499--516,
+2000. Focused author manuscript Sections 2.2,3.2--3.3,4; not full journal audit.
+\url{https://www.robertwannamaker.com/writings/ieee.pdf}.
+\bibitem{dhiman2026} R. Dhiman. Where Compression Hurts: Function-Space
+Sensitivity for Mixed-Precision Neural Network Quantization.
+arXiv:2612.03270v1, 2026. \url{https://arxiv.org/html/2612.03270v1}.
+\bibitem{keung2026} W.-Y. Keung et al. Revisiting Error Feedback for Model
+Quantization. arXiv:2610.18139v1, 2026.
+\url{https://arxiv.org/html/2610.18139v1}.
+\bibitem{cai2026} Y. Cai et al. CoSR: Memory-Efficient FP8 Training for
+Multitask Reinforcement Learning. arXiv:2612.10972v1, 2026.
+\url{https://arxiv.org/html/2612.10972v1}.
+\bibitem{janson2004} S. Janson. Large deviations for sums of partly dependent
+random variables. Random Structures and Algorithms24(3),234--248,2004.
+\href{https://doi.org/10.1002/rsa.20008}{doi:10.1002/rsa.20008}.
+Focused Sections1--2/Theorem2.1 and start of its proof in the Newton Institute
+preprint dated19 September2002; final journal proofs not fully audited.
+\url{https://api.newton.ac.uk/website/v0/events/preprints/NI02024}.
+\end{thebibliography}
+\end{document}

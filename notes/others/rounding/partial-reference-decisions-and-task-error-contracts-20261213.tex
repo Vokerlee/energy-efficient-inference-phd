@@ -1,0 +1,474 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Reference contracts and joint error envelopes for normalized tensor reductions}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and purpose}
+This piece contains analytical derivations and counterexamples, not new numerical
+experiments, hardware reproduction or established novel theorems. Its purpose is to keep distinct the
+claims needed for a sound runtime controller. Interval decision, convex
+mixture and classification-margin arguments are standard principles, not
+new generic apparatus. Throughout, $\operatorname{TV}(P,Q)=\tfrac12\sum_j|p_j-q_j|$
+for probability vectors $P=(p_j)$ and $Q=(q_j)$.
+
+The motivating recent comparator is SATIN\cite{satin}, whose Sections3.2--3.5
+connect partial bit-plane scores, relative token thresholds, value truncation
+and a global budget. Section5.2 uses model-specific sensitivity calibration;
+Section5.5 explicitly calls its end-to-end formula a first-order estimate.
+The observations below concern formulas as written under explicit conditions.
+They do not establish that an unavailable implementation violates its guards.
+
+\section{Uniform bit depth can justify a surprisingly small relative bound}\label{basis0}
+Let $q\in\mathbb Z^d$ be a fixed query and $k_j\in\mathbb Z^d$, $j=1,\ldots,n$,
+be signed$b$-bit keys. Let every key have the same processed MSB depth$m$, with
+$1\le m\le b$, so the sign bit has been processed. Write
+\[
+ k_j=\widehat k_j+r_j,\qquad
+ 0\le (r_j)_a\le L_m=2^{b-m}-1\quad(a=1,\ldots,d).
+\]
+All arithmetic in this section is exact integer/real arithmetic; scale factors
+and any finite arithmetic must be included separately in an implementation.
+Set $s_j=q^Tk_j$ and $\widehat s_j=q^T\widehat k_j$.
+Every score residual belongs to the same interval
+\[
+ A_m=L_m\sum_{a:q_a<0}q_a,\qquad
+ B_m=L_m\sum_{a:q_a>0}q_a,\qquad
+ q^Tr_j\in[A_m,B_m].
+\]
+Its width is$\Delta_m=B_m-A_m=L_m\|q\|_1$.
+Let $S=\max_j s_j$ and $\widehat S=\max_j\widehat s_j$.
+
+\begin{proposition}
+Under this common residual interval,
+\[
+ |(s_j-S)-(\widehat s_j-\widehat S)|\le\Delta_m.
+\]
+Consequently a threshold $s_j-S\ge c$, with$c<0$, is safely accepted if
+$\widehat s_j-\widehat S-\Delta_m\ge c$ and safely rejected if
+$\widehat s_j-\widehat S+\Delta_m<c$.
+\end{proposition}
+\begin{proof}
+The common interval gives$S-\widehat S\in[A_m,B_m]$. Subtract that quantity
+from the candidate residual, which is also in$[A_m,B_m]$. The difference has
+absolute value at most the interval width. This is stronger than treating
+both residuals as independent symmetric$[-\Delta_m,\Delta_m]$ intervals.
+It uses the common signed low-plane structure, not the candidate's absolute
+error bound alone. Scalar keys0 and$L_m$ with equal high planes attain the
+negative endpoint, so the coefficient1 cannot be reduced in general.
+\end{proof}
+For softmax-relative retention with ratio$\eta\in(0,1)$, the score-domain
+constant is$c=\sqrt d\log\eta$. Thus an Eq.7-style rule using the candidate
+residual width can be correct at a shared bit depth. It should not be
+criticized merely by blindly adding two symmetric error bars.
+
+\section{Heterogeneous depth needs a reference bound}
+If token$j$ has its own processed depth$m_j$, residual ranges need not be
+common. Write a valid full-score interval$[\ell_j,u_j]$. A safe rule is
+\[
+ \begin{array}{ll}
+ \text{reject }j&\text{if }u_j<\max_{i\ne j}\ell_i+c,\\
+ \text{accept }j&\text{if }\ell_j\ge\max_{i\ne j}u_i+c.
+ \end{array}
+\]
+Self-exclusion is useful because a token that is the true maximum is always
+retained when$c<0$. These are sufficient rules, not a new optimum. The
+extrema may be prepared as top-two bounds, but their acquisition and update
+costs are not free. Unseen tokens require valid domain bounds before an
+acceptance is committed; observed lower bounds can already justify rejection.
+
+A candidate-only residual with the largest heterogeneous partial score is
+insufficient as written. Two exact scalar examples use signed4-bit keys:
+\begin{center}
+\begin{tabular}{llll}
+&Candidate A&Reference B&Threshold constant\\
+\toprule
+False rejection&$q=-1,k_A=-4,m_A=4$&$k_B=-5,m_B=1$&$c=-2$\\
+False acceptance&$q=1,k_A=4,m_A=4$&$k_B=7,m_B=2$&$c=-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first row, the full scores are4 and5, but partial scores are4 and8,
+because B's sign-only key is$-8$. A has zero remaining residual. The partial
+threshold is6, which rejects A, whereas the full threshold is3 and retains it.
+In the second row, both partial scores are4 and the candidate is accepted
+against3; full scores4 and7 require rejection against6. Both examples satisfy
+the per-token residual bound. They do not apply if an implementation first
+completes the reference maximum, keeps a common depth, or uses another proved
+relative-gap bound. A correct software/hardware schedule must say which.
+
+\section{Renormalized pruning depends on diameter}
+Let $a_j\ge0$, $\sum_j a_j=1$, and let $v_j\in\mathbb R^D$ be arbitrary signed
+value vectors. Retain a set$\mathcal K$ with mass$1-\delta>0$. For$0<\delta<1$
+define the retained and discarded conditional means
+\[
+ \mu_K=\frac{\sum_{j\in\mathcal K}a_jv_j}{1-\delta},\qquad
+ \mu_D=\frac{\sum_{j\notin\mathcal K}a_jv_j}{\delta}.
+\]
+The unpruned output is$\mu=(1-\delta)\mu_K+\delta\mu_D$, while proportional
+renormalization returns$\mu_K$. Therefore
+\[
+ \|\mu_K-\mu\|=\delta\|\mu_K-\mu_D\|
+ \le\delta\operatorname{diam}\{v_j\}\le2\delta\max_j\|v_j\|.
+\]
+Here the diameter uses the same norm as the error. This is a convex-mixture
+identity. For two scalar values$+1,-1$ with weights$3/4,1/4$ and only the first
+retained, the error is$1/2$, not bounded by$\delta\max|v|=1/4$.
+Both tokens obey the usual relative threshold with$\eta=1/2$.
+The smaller norm bound needs additional value-range assumptions. This example
+already applies to pruning of an estimated normalized row, without score or
+value quantization. It does not depend on unknown task-level sensitivity.
+
+\section{Leading absolute bit planes do not give a relative value error}
+Let a signed$b$-bit scalar have physical unit$\alpha>0$. Retaining its$t$
+leading absolute-position planes, $1\le t\le b$, leaves an integer low suffix
+between0 and$2^{b-t}-1$. For a$D$-component value vector,
+\[
+ \|v-\mathcal T_t(v)\|_2\le\alpha\sqrt D(2^{b-t}-1).
+\]
+A relative formula$2^{-t}\|v\|_2$ does not follow. With$b=8$, $t=7$,
+$\alpha=1$ and$v=1$, truncation gives0 and error1, while that formula gives
+$1/128$. A normalized floating significand, block exponent or leading-zero
+scheme is a different representation and needs its own bound. If a local
+error calculation charges only value truncation of retained tokens, it must
+also include pruning and score errors before claiming a complete output bound.
+
+\section{Output error is not task-metric degradation}\label{basis1}
+Even a sound output-norm bound does not imply the same numerical percentage
+of classification accuracy loss. For logits$z=(\gamma,0)$ and
+$\widehat z=(-\gamma,0)$ with$\gamma>0$, the infinity-norm error is$2\gamma$
+and can be arbitrarily small, while the predicted class changes. A task-level
+certificate needs a margin/distribution or an explicit task loss contract.
+Calibrated first-order sensitivities need remainder and calibration-domain
+conditions to become all-input guarantees. No violations in a finite test set
+are empirical evidence, not a proof of universal soundness.
+
+\section{A sharp joint envelope for removed mass and retained reweighting}
+This section is a later analytical derivation, not executed or established novel.
+The zero-tail ratio bound is explicit prior in VC-Attention\cite{vc} and
+the sharp Hilbert/variation comparison\cite{hilbert};
+conditional expectation frontiers already have a broader apparatus\cite{ipb}.
+The question here is a scoped closed form with a finite descriptor, not a new
+probability theory or proof of a useful hardware controller. The parameter
+$\log\kappa$ is a bound on the conditional Hilbert projective distance.
+Renaming it as a new metric would not supply novelty. Different tail support
+can make the full projective distance infinite; the conditional region and
+tail masses must therefore be retained explicitly.
+
+Let $P=(p_j)$ and $Q=(q_j)$ be probability distributions on a common finite
+index set, and let $\mathcal K$ be a retained region. Set
+$\alpha=P(\mathcal K^c)$ and $\beta=Q(\mathcal K^c)$, with
+$0\le\alpha,\beta<1$. Their conditional distributions on$\mathcal K$ obey
+\[
+ Q(j\mid\mathcal K)=
+ \frac{P(j\mid\mathcal K)r_j}{\sum_{i\in\mathcal K}P(i\mid\mathcal K)r_i},
+ \qquad 0<a\le r_j\le b.
+\]
+Set $\kappa=b/a\ge1$, $m=\max(\alpha,\beta)$ and
+$n=\min(\alpha,\beta)$. The symbols$m,n$ in this section denote masses, not
+bit depths or tensor dimensions. Tail conditional distributions have no
+additional restrictions. Define
+\[
+ \mathcal E(\alpha,\beta,\kappa)=
+ \begin{cases}
+ m,&\kappa=1,\\
+ \displaystyle n+
+ \frac{\bigl(\sqrt{\kappa(1-n)}-\sqrt{1-m}\bigr)^2}{\kappa-1},
+ &\kappa>1,\quad\dfrac{1-m}{1-n}\ge\dfrac1\kappa,\\
+ m,&\kappa>1,\quad\dfrac{1-m}{1-n}<\dfrac1\kappa.
+ \end{cases}
+\]
+
+\begin{proposition}
+Under these assumptions,
+$\operatorname{TV}(P,Q)\le\mathcal E(\alpha,\beta,\kappa)$.
+This is the sharp worst case over the stated distribution class when two
+retained atoms and, if needed, two distinct tail atoms are allowed. For the
+same value rows$v_j$ with diameter$D_V=\max_{i,j}\|v_i-v_j\|$,
+\[
+ \left\|\sum_j(q_j-p_j)v_j\right\|
+ \le\mathcal E(\alpha,\beta,\kappa)D_V.
+\]
+It is not a claim that the worst case is attainable by a particular finite
+quantizer, native arithmetic circuit or neural network.
+\end{proposition}
+\begin{proof}
+The conditional class is determined by the ratio of the largest and smallest
+likelihood ratios and is symmetric under exchanging$P,Q$; a common scaling of
+all$r_j$ does not change it. Assume$\alpha\ge\beta$, scale$a$ to1, set
+$B=1-\beta$ and $h=(1-\alpha)/(1-\beta)\in(0,1]$.
+Let$z=\mathbb E_{P(\cdot\mid\mathcal K)}r\in[1,\kappa]$.
+Bounding the tail's$\ell_1$ difference by$\alpha+\beta$ gives
+\[
+ \operatorname{TV}(P,Q)\le
+ \beta+B\,\mathbb E\bigl[(r/z-h)_+\bigr].
+\]
+For$\kappa>1$ and fixed$z$, the positive-part function is convex in$r$. Its chord on
+$[1,\kappa]$ bounds that expectation by the endpoint distribution with
+probability$q=(z-1)/(\kappa-1)$ at$\kappa$.
+If$1/z\ge h$, both endpoints are nonnegative and the expectation is$1-h$.
+Otherwise it is
+\[
+ q\bigl(\kappa/z-h\bigr).
+\]
+When$h\ge1/\kappa$, differentiation gives the maximizing mean
+$z_* =\sqrt{\kappa/h}$ and the value
+$(\sqrt\kappa-\sqrt h)^2/(\kappa-1)$. When$h<1/\kappa$, all permissible means
+are in the first case, with value$1-h$. Substitution gives$\mathcal E$.
+Endpoint retained ratios and disjoint tail supports attain the bound. For
+$\kappa=1$, the retained conditionals agree and disjoint tails give$m$.
+Finally, the positive and negative parts of$Q-P$ each have mass$\mathrm{TV}$;
+expressing their normalized means as convex combinations yields the diameter
+bound. Two value levels assigned according to the signs attain it in the
+unrestricted value class.
+\end{proof}
+
+For pruning followed by quantization on the retained indices, $\beta=0$.
+Write$E(\alpha,\kappa)=\mathcal E(\alpha,0,\kappa)$. For$\kappa>1$,
+\[
+ E(\alpha,\kappa)=
+ \begin{cases}
+ \displaystyle\frac{(\sqrt\kappa-\sqrt{1-\alpha})^2}{\kappa-1},
+ &0\le\alpha\le1-1/\kappa,\\
+ \alpha,&1-1/\kappa<\alpha<1.
+ \end{cases}
+\]
+The familiar zero-tail constant is
+$t_0=E(0,\kappa)=(\sqrt\kappa-1)/(\sqrt\kappa+1)$.
+A simple stronger-than-additive control is
+$E(\alpha,\kappa)\le\alpha+(1-\alpha)t_0$;
+comparing only against$\alpha+t_0$ would overstate the improvement.
+For equal tail masses$\alpha=\beta=\tau$, the general sharp expression is
+exactly$\tau+(1-\tau)t_0$.
+
+A rational analytical witness uses$\kappa=4$, $\alpha=5/9$, $\beta=0$.
+On the two retained atoms choose original masses$8/27,4/27$ and multipliers
+$4,1$; the tail has mass$15/27$. The normalized result has masses
+$24/27,3/27,0$, giving$\mathrm{TV}=16/27$.
+The mixture control gives$19/27$, while independent addition gives$8/9$.
+This is a distribution example, not an E4M3 execution or a measured gain.
+
+An actual runtime guard need not calculate all pairwise value distances.
+Let the value rows be$v_i\in\mathbb R^N$, where$N$ is their dimension, and
+write$\mu=\sum_i p_i v_i$ and$\widehat\mu=\sum_i q_i v_i$.
+If paid input statistics provide$L_j\le(v_i)_j\le U_j$ for every source$i$
+and value column$j=1,\ldots,N$, then
+\[
+ \operatorname{diam}_2\{v_i\}\le
+ \sqrt{\sum_{j=1}^N(U_j-L_j)^2},\qquad
+ |(\widehat\mu-\mu)_j|\le\mathcal E\,(U_j-L_j).
+\]
+The latter componentwise statement concerns these two exact weighted means, not their native arithmetic errors. Column ranges can be
+shared across query rows only when the value source and its epoch agree.
+Their acquisition requires a value scan or a valid producer-side reduction;
+there is no extra pairwise matrix product and no assumed free bandwidth.
+Outlier-sensitive boxes can be loose. An exact diameter is a theoretical
+parameter rather than an uncharged expensive runtime observer.
+
+The pruning function is nondecreasing in$\alpha$. Given a certified upper
+bound$\bar\alpha$, substituting it is sound. For a target probability error
+$\varepsilon\in[0,1)$, a worst-case-feasible removed mass exists only when
+$\varepsilon\ge t_0$. With$\kappa>1$, its maximum is
+\[
+ \alpha_{\max}(\varepsilon,\kappa)=
+ \begin{cases}
+ \displaystyle1-
+ \bigl(\sqrt\kappa-\sqrt{\varepsilon(\kappa-1)}\bigr)^2,
+ &t_0\le\varepsilon<1-1/\kappa,\\
+ \varepsilon,&1-1/\kappa\le\varepsilon<1.
+ \end{cases}
+\]
+This could be a static precision/tolerance table; no square root is needed on
+the runtime data path if the relevant parameters are fixed. Outward-rounded
+tables and interval endpoints remain proof obligations. When$a=0$, a positive
+ratio-span bound is absent and the unrestricted worst case can approach1;
+zeroed coefficients must be charged as removed mass, not hidden inside a
+positive-ratio assumption.
+
+The useful synthesis question is whether a paid source service can provide
+$\bar\alpha$, valid retained ratio bounds and value diameter/range estimates
+cheaply enough that this joint frontier changes an actual precision/pruning
+choice. Mass acquisition, normalizer consistency, native rounding, shifts,
+spills and fallback are not free. A scalar table lookup is cheap only after
+its arguments have been obtained. These are exact real probability statements;
+a rounded native normalizer may leave an additional row-scale factor and
+arithmetic error, which are outside this bound. Tensor accuracy still needs a downstream
+contract. No new experiment is justified merely to re-evaluate these formulas.
+
+\section{Prior reduction and a bounded-word inner guard}
+The preceding envelope has a direct reduction to an existing extremal method.
+In Binette\cite{binette}, Corollary2 bounds every convex$f$-divergence at fixed
+likelihood-ratio extrema. Take the conditional likelihood ratio$L=r/z$ and
+\[
+ f_h(t)=(t-h)_+-(1-h),\qquad0<h\le1.
+\]
+It is convex and$f_h(1)=0$. Applying that corollary at extrema$1/z,\kappa/z$,
+then adding$1-h$, gives exactly the endpoint bound used above. Maximizing over
+$z\in[1,\kappa]$ and adding tail masses yields the closed form. Thus the
+claim of a new general divergence/endpoint apparatus is rejected. The specialized
+corollary and a possible inexpensive compiled guard remain useful; their
+application priority and practical advantage are unestablished.
+
+The full envelope$\mathcal E$ is nondecreasing in each tail mass. In its curved
+branch with$m\ge n$,
+\[
+ \partial_m\mathcal E=
+ \frac{\sqrt{\kappa(1-n)/(1-m)}-1}{\kappa-1}\ge0,\qquad
+ \partial_n\mathcal E=
+ \frac{\sqrt{\kappa(1-m)/(1-n)}-1}{\kappa-1}\ge0.
+\]
+The second inequality uses the branch condition; the first is immediate.
+The saturated branch is$m$, the boundaries are continuous, and exchange of
+masses handles the other half. Hence two valid upper mass bounds may be
+substituted independently, although their separate extrema need not be
+compatible with an extremal retained-ratio distribution.
+
+For fixed$\kappa$, the same envelope is convex in$(\alpha,\beta)$. To see this,
+fix the two conditional distributions on the common region and two tail
+conditionals. The complete distributions depend affinely on the masses, so
+their variation is convex. The supremum over those fixed conditional choices
+is still convex, and it equals$\mathcal E$. This is standard convexity, not a
+new abstract-domain or predicate-compilation principle.
+
+Consequently, a polygon whose vertices have certified$\mathcal E\le\varepsilon$
+is a sound inner approximation to the admissible mass region. Its coefficients
+can be prepared once from the format and tolerance, without per-network
+calibration. It can trade some completeness for a simpler runtime predicate.
+A polygon lying outside that region is not made safe by being close to it.
+
+Here is one exact analytical construction for the normal RNE span$\kappa=9/8$ and
+TV tolerance$\varepsilon=1/16$. The three nonzero vertices
+\[
+ (7/128,0),\qquad(1/32,1/32),\qquad(0,7/128)
+\]
+are admissible. At the axis vertex,$1-\alpha=121/128$, and substitution gives
+$E(7/128,9/8)=1/16$. At the diagonal vertex the value is
+$1/32+(31/32)(17-12\sqrt2)\le1/16$; after isolating the radical, the last
+inequality is$263\le186\sqrt2$, and squaring gives$69169\le69192$.
+Include the origin and use convexity. The resulting inner polygon is
+\[
+ 128\alpha+96\beta\le7,\qquad96\alpha+128\beta\le7,
+ \qquad\alpha,\beta\ge0.
+\]
+It admits the axis vertex beyond the equal-tail bound at tolerance$1/16$.
+A complete exact test of the curved frontier can admit more points; this is
+not a claim that two faces are optimal or universally sufficient.
+
+Suppose a source observer supplies nonnegative integer mass endpoints
+$x,y,z,t$, with$y,t>0$, giving
+$\bar\alpha=x/(x+y)$ and$\bar\beta=z/(z+t)$. Define
+\[
+ X=x(z+t),\qquad Y=z(x+y),\qquad Z=(x+y)(z+t)>0.
+\]
+The runtime polygon test is exactly
+\[
+ 128X+96Y\le7Z,\qquad96X+128Y\le7Z.
+\]
+There is no floating division or square root in this predicate. If the count
+observer of the companion count-only weight-tail note supplies$x+y<2^{54}$ and
+$z+t<2^{49}$, then$X,Y,Z<2^{103}$ and both left-analytical sides are below$2^{111}$.
+Unsigned128-bit arithmetic suffices for the three64-by64 products and the
+shift/add comparisons. Coefficients128,96 and7 use shifts and additions or
+subtractions; no128-by128 multiply is required. Actual support and latency
+of these operations remain paid ISA/microarchitectural choices. A four-word
+software emulation is not an implicit single-cycle hardware instruction.
+
+This compilation statement is analytical/unexecuted. It is an example of a possible
+cost/acceptance tradeoff, not a new general filter compiler. It also does not
+supply the cost of obtaining$x,y,z,t$, the value range or a native numerator
+error. The probability tolerance$1/16$ must be related to an actual tensor
+or task requirement before using the rule for inference.
+
+\section{A cell score bound is not a cell mass bound}
+The head--tail identity and diameter bounds above are explicit prior in
+Tzachristas et al.\cite{topk}, Sections5.1--5.5. Their Section7.2 also illustrates
+a separate interface obligation. It defines a cell score bound$U_c$ such that
+$s_j\le U_c$ for every unscored key$j$ in cell$c$. Let$n_c$ be the number of
+remaining keys in that cell, and assume cells partition the unscored keys.
+Then the sound exponential mass bound is
+\[
+ \sum_{j\text{ unscored}}e^{s_j}
+ \le\sum_c n_c e^{U_c}.
+\]
+The sum$\sum_c e^{U_c}$ written in Section7.2 does not supply that bound for
+multi-key cells unless$U_c$ is instead redefined as an aggregate log-mass
+bound. Its stated per-key definition and an aggregate definition are distinct.
+Partially explored cells need their remaining counts, not stale original
+counts treated as exact. Using an original larger count is conservative but
+can waste work; using a smaller count can be unsound.
+
+an analytical counter uses one evaluated head with score0 and one unscored cell
+containing two identical keys of score$-\log4$. Set the query dimension to1,
+the query to1, the cell center to$-\log4$ and its radius to0. The head is the
+true top1. The cellwise expression is$1/4$ and would certify a tolerance
+$\varepsilon=1/4$, while the true discarded probability mass is
+\[
+ \tau=\frac{2(1/4)}{1+2(1/4)}=\frac13>\frac14.
+\]
+This concerns the written bound for multi-key cells, not a reproduced
+implementation or a counterexample to the correct head--tail identity.
+Singleton cells or separately certified aggregate mass avoid it. Section4.6
+of the same paper already uses explicit block-mass bounds and is a valid
+stronger comparator; this is not a new general mass-estimation theory.
+
+If the exact evaluated head mass is$H>0$, evaluated tail mass is$T\ge0$, and
+the remaining tail has a valid upper bound$U\ge0$, monotonicity gives
+\[
+ \tau\le\frac{T+U}{H+T+U}.
+\]
+This is tighter than dividing$T+U$ by$H+T$. It controls truncation of the
+chosen head set even before proving that the set contains the exact top$k$;
+exact index selection is a separate predicate. Acquiring cell centers,
+radii, counts and their query-specific bounds remains paid computation.
+
+The target of a compiler or simulator comparison must therefore distinguish
+full-score decisions, normalized tensor values, rounded native outputs and
+task behavior. The same symbol$\varepsilon$ cannot silently connect all four.
+This distinction is standard verification discipline. A useful research
+contribution would need a new tight or cheaply maintainable contract for a
+specified class, not merely this list of distinctions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Uniform bit depth can justify a surprisingly small relative bound} (p.~\pageref{basis0}) and
+\emph{Output error is not task-metric degradation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{satin} Z. Lu. SATIN: a sparse attention application-specific
+instruction-set processor with custom mixed-precision extensions for
+energy-efficient edge inference of transformer large language models.
+Journal of King Saud University Computer and Information Sciences38,884,2026.
+\url{https://doi.org/10.1007/s44443-026-01313-1}.
+Focused publisher Sections3.1--3.5,4.7,5.2,5.4--5.5; Equations4,7--15.
+Hardware, code and benchmarks not reproduced. Counterexamples above concern
+formulas under stated conditions, not unavailable implementation internals.
+\bibitem{vc} X. Li et al. VC-Attention: Value Smoothing and Softmax Casting
+for Low-bit Attention. arXiv2609.15810v2,30November2026.
+\url{https://arxiv.org/html/2609.15810v2}. AppendixC PropositionC.1 and proof
+focused reading; no benchmark or implementation reproduction.
+\bibitem{binette} O. Binette. A Note on Reverse Pinsker Inequalities.
+IEEE Transactions on Information Theory,2019. doi10.1109/TIT.2019.2896192.
+\url{https://arxiv.org/html/1805.05135v2}. Focused SectionII definitions,
+Theorem1/Corollary2 and SectionIV Lemma4,Corollary5,Corollary2 proof.
+\bibitem{hilbert} S. N. Cohen,E. Fausti. Hyperbolic contractivity and the Hilbert
+metric on probability measures. arXiv2309.02413v2,12November2024.
+\url{https://arxiv.org/html/2309.02413v2}. Focused Definition2.1, Theorem5.1
+and Corollary5.2.1 with proofs; their full variation norm equals twice the
+probability distance used here. Remaining contraction proof not audited.
+\bibitem{ipb} Integral Probability Boundaries. arXiv2610.38036v1.
+\url{https://arxiv.org/html/2610.38036v1}. Existing conditional-frontier comparator;
+see the repository's focused primary review and prior receipt, not a new full
+proof audit in this piece.
+\bibitem{topk} G. Tzachristas,L. Deng,I. Tzachristas,G. Zhang,R. Chen.
+A Mathematical Theory of Top-$k$ Sparse Attention via Total Variation Distance.
+arXiv2512.07647v1,8December2025.
+\url{https://arxiv.org/html/2512.07647v1}.
+Focused Sections4.6,5.1--5.5,7 and limitations; remaining proofs, code and
+experiments not independently audited. Cell counter is a later analytical check.
+\end{thebibliography}
+\end{document}

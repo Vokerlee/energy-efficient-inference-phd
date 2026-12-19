@@ -1,0 +1,218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Streaming rounding with prepared selectors: exactness and limits}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{From the graph compiler to an online path}\label{basis0}
+The anchor-conditioned synthesis in the companion note solves the declared
+finite-word feasibility problem but generally needs the live probability
+profile. A graph solver in the activation path could cost more than the
+operations it saves. This note gives a restricted law in which the graph
+assigns selectors in advance, and each arriving source needs only its own
+fractional position. We prove exactly when the restriction has no cost
+relative to arbitrary joint laws, then give a bound and a strict negative
+control for unequal probabilities. The construction uses common thresholds
+and probability mixtures, both established tools. Its assessment is
+analytical. A compiled device, measured savings and priority have not
+been established.
+
+\section{Threshold selection and exact moments}
+Let $p_i\in[0,1]$ be the exact or stipulated finite upward probability at
+rounding event $i$. Draw independent uniforms $U,V,T$ on $[0,1)$, independent
+of current sources and descriptors. Event $i$ has a prepared selector
+$\lambda_i\in[0,1]$. Choose the same $U$ when $T<\lambda_i$ and the same
+$V$ otherwise. Denote the selected threshold by $R_i$ and the rounding bit
+by $B_i=\mathbf1\{R_i<p_i\}$. This fixes each marginal to $p_i$. Selectors
+zero and one choose one of the two words without a comparison.
+For distinct events define $K(p,q)=\min(p,q)-pq$. If two events use the
+same threshold, their covariance is $K(p_i,p_j)$, while use of different
+thresholds gives covariance zero. The probability of a different choice
+is $|\lambda_i-\lambda_j|$, hence
+\[
+ \operatorname{Cov}(B_i,B_j)
+   =(1-|\lambda_i-\lambda_j|)K(p_i,p_j),\qquad
+ d^{\rm sel}_{ij}
+   =|p_i-p_j|+2K(p_i,p_j)|\lambda_i-\lambda_j|,
+\]
+where $d^{\rm sel}_{ij}=\Pr(B_i\ne B_j)$.
+The same identities hold for independent finite uniform words when the
+two marginal threshold counts and the selector counts are exact on their
+respective grids. For scalar rounded values with exact conditional means,
+multiply the covariance by the two signed gap widths to obtain the product
+bias. If the marginals are approximate, retain their fixed mean-error terms.
+
+For anchor $a$ set $\lambda_a=1$. Then its overlap with event $i$ is
+$m_i=p_ap_i+\lambda_i K(p_a,p_i)$. A protected product can require an
+overlap interval within the nonnegative covariance band. In particular
+$\lambda_i=0$ makes it independent of the anchor for all $p_a,p_i$.
+Fixing $\lambda_i=1$ gives the maximum overlap allowed by the marginals.
+Distinct choices for nonanchors can balance several local cancellation
+budgets while keeping selected products independent of the anchor.
+The formula for the disagreement permits a prepared conservative
+certificate when live probabilities only belong to specified intervals.
+It does not certify observables using untracked cross-lane correlations
+or adaptive disclosure of a threshold.
+
+\section{Exact optimality for common fractional positions}
+Suppose all events, including the anchor, have the same $p\in(0,1)$.
+As in the previous anchor result, let all protected products meet the
+anchor, and let nonanchor constraints or objectives be monotone
+nondecreasing in disagreement. Suppose each anchor-overlap constraint is
+an interval that contains $p^2$ or whose lower endpoint is at least $p^2$.
+This includes absolute covariance caps and any upper bounds on anchor
+disagreement combined with those caps, provided their intersection is
+nonempty. A requirement for strictly negative anchor covariance lies
+outside this condition.
+
+\begin{proposition}[No loss of feasible upper budgets or optimum]
+Under these assumptions the selector construction is sufficient for every
+feasible collection of the preceding upper budgets, and for attaining
+the minimum of every nonnegative weighted sum of disagreements, with
+arbitrary real selector probabilities. If $p$ is dyadic and the selected
+$\lambda_i$ are dyadic, the law is also realized by fixed-length words.
+The latter is an implementation statement for those supplied selectors,
+not an optimality claim over all couplings at a fixed total seed width.
+\end{proposition}
+\begin{proof}
+For any joint law, take the overlap vector $m_i=\Pr(B_a=B_i=1)$.
+The two-segment dominance proof replaces nonanchor disagreements by
+$|m_i-m_j|+|(p-m_i)-(p-m_j)|=2|m_i-m_j|$. Clamp each $m_i$ upward to
+$p^2$ if it lies below it. The allowed intervals remain satisfied under
+the assumption, the disagreements with the anchor $2(p-m_i)$ decrease,
+and absolute differences between nonanchors cannot increase because
+the clamp is nonexpansive. Now set
+$\lambda_i=(m_i-p^2)/(p(1-p))$, in $[0,1]$ since $m_i\leq p$.
+The selector law attains both the new anchor overlaps and exactly the
+nonanchor disagreements $2|m_i-m_j|$. Hence it dominates the original
+law for the stated purposes. Conversely it belongs to the allowed class.
+Dyadic probabilities can be implemented by the corresponding uniform
+integer thresholds.
+\end{proof}
+
+When the common runtime value of $p$ is unknown before compilation, the
+same selector descriptor serves a contract stated in normalized units.
+For example $d_{ij}/(2p(1-p))$ is exactly $|\lambda_i-\lambda_j|$,
+and normalized anchor covariance is $\lambda_i$. Thus feasibility for
+normalized fixed budgets does not require the controller to know that
+common $p$ when it sets the descriptors. Absolute SSE budgets, unequal
+gap widths and nonuniform source probabilities require their corresponding
+bounds. At $p=0,1$ the bits are deterministic and normalization is
+omitted. A claim of common fractional position is a source restriction,
+not an assumption to make about general BF16 activation vectors.
+
+\section{How far the prepared policy can lose on live inputs}\label{basis1}
+For arbitrary fractions compare the selector policy to the
+anchor-conditioned policy with the \emph{same} realized overlaps
+$m_i=p_ap_i+\lambda_i K(p_a,p_i)$. The latter gives
+\[
+ d^{\rm anc}_{ij}=|m_i-m_j|+|(p_i-m_i)-(p_j-m_j)|.
+\]
+It is the smallest possible disagreement for these marginals and anchor
+overlaps. It may still be suboptimal if the overlap constraints allow
+different overlaps. In the comparator at fixed overlaps,
+\begin{equation}
+ 0\leq d^{\rm sel}_{ij}-d^{\rm anc}_{ij}
+ \leq \min\left(2K(p_i,p_j)|\lambda_i-\lambda_j|,
+                  2(|p_i-p_a|+|p_j-p_a|)\right).
+ \label{eq:excess}
+\end{equation}
+For the first bound, $d^{\rm anc}_{ij}\geq|p_i-p_j|$. To prove the second,
+hold $p_a$ and the selectors fixed and compare both laws to their
+values when $p_i=p_j=p_a$. Their disagreements coincide at that point.
+In the selector law use the same three uniforms. Changing $p_i$ changes
+its bit with probability $|p_i-p_a|$. Thus the pair disagreement can
+change by at most the sum of those two probabilities. For the anchor
+law, both $m_i$ and $p_i-m_i$ are nondecreasing functions of $p_i$:
+$m_i=(1-\lambda_i)p_ap_i+\lambda_i\min(p_a,p_i)$ and each term has slope
+between zero and one. The total change of the two segment lengths is
+$|p_i-p_a|$, and its effect on the pairwise absolute differences is at
+most that amount. Add the two bounds.
+
+For a strict finite example set $p_a=1/4$, $p_i=p_j=3/4$,
+$\lambda_i=1$, $\lambda_j=0$. Event $i$ then maximizes cancellation
+with the anchor and event $j$ gives an unbiased anchor product when
+its marginal is exact. The two leaves have $m_i=1/4$, $m_j=3/16$.
+Their exact minimum disagreement with these constraints is $1/8$,
+attained by two nested portions per anchor segment. The streaming
+policy gives $3/8$, despite preserving the same anchor contracts.
+For equal unit gaps under centered scalar rounding their expected
+squared error of the difference equals their disagreement. Midpoint
+proofs and shared-threshold intuitions cannot certify the streaming
+law at budget $1/8$ here. These fractions occur in BF16 with E4M3FN
+scale $1/32$ at source values $8.25$ and $8.75$. Four independent bits
+also suffice for the exact anchored segment construction in this example.
+No new numerical run verifies these derived values.
+
+\section{An exact preparation rule for interval-valued probabilities}
+Let an edge's live probabilities lie in a common certified interval
+$[l,u]\subseteq[0,1]$. They may vary independently inside it. Write
+$\eta=|\lambda_i-\lambda_j|$. Its worst-case disagreement under the
+streaming law is exactly
+\[
+ \max\left(u-l+2\eta l(1-u),\quad
+                  2\eta\max_{x\in[l,u]}x(1-x)\right).
+\]
+To see this, restrict to $l\leq p\leq q\leq u$ by symmetry. For fixed
+$q$ the disagreement $q-p+2\eta p(1-q)$ is affine in $p$, so its
+maximum is on the boundary $p=l$ or $p=q$. On $p=l$ it is affine in $q$
+and reaches one of the endpoints. On $p=q$ it is the displayed
+quadratic, maximized at the point of $[l,u]$ nearest $1/2$.
+For distinct intervals use both orientations of $p\leq q$ and retain
+their rectangular boundary endpoints and any point $p=q$ closest to
+$1/2$ in the intersection. This follows by the same affine maximization.
+
+The common-interval result gives at most two linear constraints on
+$\eta$ for a fixed worst-case disagreement budget, and provides an
+impossibility check even at $\eta=0$ if the interval spread is too large.
+For $[0,1]$ the worst disagreement is one for every selector separation.
+Therefore an activation-range bound that leaves the fractional positions
+unrestricted cannot by itself justify a tight contrast guarantee for this
+law. For fixed thresholds on a discrete probability alphabet, the
+corresponding worst case is over that alphabet. Applying the continuous
+formula remains safe and need not be tight. For nonuniform cells the
+edge SSE also depends on the gaps and marginal bias, which this
+disagreement formula does not bound by itself.
+
+An interval can be certified by the producer contract, or tested on live
+fractions. A late live test requires retaining the source or a separate
+fallback, or buffering output until admission. The rule does not provide
+a free observation pass. It also exposes a genuine negative comparison:
+if enforcing the interval promise is as expensive as the exact
+two-segment counts, the prepared selector no longer buys an online
+certification advantage.
+
+\section{Resource and verification boundary}
+Under the specified finite law, two marginal random words and one selector
+word suffice for one event family sharing the three words. The online
+data path compares the selector, chooses one word, and compares a marginal
+threshold. There is no block reduction or live graph solver in that path.
+The fixed selector metadata, appropriate word routing across event
+lifetimes, fraction extraction and actual quantization are all charged.
+Words for unrelated lanes cannot be silently identified: this would
+introduce receiving correlations outside the certified graph. Nor does
+avoiding a second activation payload follow if the consumers must read
+different rounded values and there is no reconstruction service.
+
+An unconditionally competitive implementation must compare the exact
+two-segment counts, ordinary shared thresholds, independent anchor with
+common leaf thresholds, independent and nearest rounding, and any legal
+unchanged higher-precision operand. Cases using $\lambda$ only at zero or
+one need no selector word. If all that remains is the simple
+independent-anchor baseline, the graph machinery has not added a useful
+runtime capability. The strict example is a meaningful control for a future
+test on an admitted nonuniform class. As written this work supplies an
+exact structural regime, a sound loss guard, and a failure instance
+for an implementable restricted law. It does not infer a neural-network
+quality or measured resource advantage.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{From the graph compiler to an online path} (p.~\pageref{basis0}) and
+\emph{How far the prepared policy can lose on live inputs} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

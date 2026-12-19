@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Arithmetic Error, Mode Changes, and Input Propagation\newline in Adaptive Operators}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Status.}  The identities and examples below are elementary
+analysis, not a claim of a new quantization algorithm or hardware benefit.
+
+\section{Operator and comparison contract}\label{basis0}
+Let $D\subseteq\mathbb{R}^{d}$ be a set of admissible inputs and
+$\mathcal{M}$ a finite set of execution modes, such as source precisions or
+row-presence masks. For each $m\in\mathcal{M}$, let
+$F_m,\widetilde F_m:D\to\mathbb{R}^{n}$ denote two numerical implementations
+of the same declared mode. Their arithmetic order or rounding may differ.
+Let $\pi,\widetilde\pi:D\to\mathcal{M}$ be their mode-selection rules.
+For $x,\widetilde x\in D$, write
+\[
+ m=\pi(x),\qquad \widetilde m=\widetilde\pi(\widetilde x),\qquad
+ y=F_m(x),\qquad \widetilde y=\widetilde F_{\widetilde m}(\widetilde x).
+\]
+Here $x$ and $\widetilde x$ may differ because preceding graph nodes have
+already produced different results. Inputs from several predecessors can be
+concatenated into one vector; no chain-shaped network is assumed.
+
+\section{An exact three-term decomposition}
+\begin{proposition}
+If the indicated branch evaluations exist, then
+\begin{align}
+ \widetilde y-y
+ &=a+s+p,\\
+ a&=\widetilde F_{\widetilde m}(\widetilde x)
+          -F_{\widetilde m}(\widetilde x),\\
+ s&=F_{\widetilde m}(\widetilde x)-F_m(\widetilde x),\\
+ p&=F_m(\widetilde x)-F_m(x).
+\end{align}
+\end{proposition}
+\begin{proof}
+Add and subtract $F_{\widetilde m}(\widetilde x)$ and $F_m(\widetilde x)$.
+\end{proof}
+The term $a$ compares arithmetic at the same input and mode. The term $s$
+compares different modes at the same input using one arithmetic family. The
+term $p$ propagates the input change through a fixed mode. In particular,
+$\widetilde m=m$ implies $s=0$, but does not imply $a=p=0$.
+For any common output norm, the triangle inequality gives
+\[
+ \|\widetilde y-y\|\leq \|a\|+\|s\|+\|p\|.
+\]
+These are counterfactual analysis quantities. Evaluating several branches is
+\emph{not} proposed as an online controller: additional matrix multiplications
+would need their own cost justification. Nor does an unmatched whole-network
+comparison uniquely identify any one of these terms.
+
+\section{Why a derivative alone is insufficient}\label{basis1}
+A fixed branch may itself contain quantization and therefore be discontinuous.
+For example, let $q$ round to the nearest integer, and let
+$x=1/2-\epsilon$, $\widetilde x=1/2+\epsilon$ with $0<\epsilon<1/2$. Then
+\[
+ |\widetilde x-x|=2\epsilon,\qquad |q(\widetilde x)-q(x)|=1.
+\]
+Thus a global small-input Lipschitz or first-order bound for a quantized
+branch does not follow from a smooth underlying neural operation.
+A separate mode boundary can cause the same difficulty even when each branch
+is smooth: choose $F_0(z)=z$, $F_1(z)=z+\alpha$ with $\alpha>0$, and
+$\pi(z)=0$ for $z<0$, $\pi(z)=1$ otherwise. Comparing $-\epsilon$ and
+$+\epsilon$ gives $a=0$, $p=2\epsilon$ and $s=\alpha$.
+These are scalar illustrations, not measured network behavior.
+
+If a particular $F_m$ is differentiable near $x$ and the whole segment to
+$\widetilde x$ stays in that differentiable region, an ordinary first-order
+model can approximate $p$. It does not absorb an unexplained mode switch or
+justify differentiating rounding. Floating-point forward-error assumptions
+also remain explicit~\cite{higham2002}.
+
+\section{A source-side bound for a fixed matrix receiver}
+Let $X\in\mathbb{R}^{M\times K}$ be the same source matrix for both modes,
+$W\in\mathbb{R}^{K\times N}$ a fixed receiving weight matrix, and
+$Q_m(X)$ the reconstructed source in mode $m$. In exact real arithmetic,
+with the same additive bias in both branches, their receiver difference is
+\[
+ S=\bigl(Q_{\widetilde m}(X)-Q_m(X)\bigr)W.
+\]
+For $E=Q_{\widetilde m}(X)-Q_m(X)$, the Frobenius/spectral norm inequality is
+\[
+ \|S\|_F\leq \|E\|_F\,\|W\|_2.
+\]
+Here $\|\cdot\|_F$ is the square root of the sum of squared entries and
+$\|W\|_2$ is the largest singular value. If both representations satisfy
+$\|Q_j(X)-Q_*(X)\|_F\leq B$ for the \emph{same} fine reference $Q_*(X)$,
+input $X$ and bound $B\geq0$, then
+\[
+ \|E\|_F\leq 2B,\qquad \|S\|_F\leq 2B\|W\|_2.
+\]
+The proof is the triangle inequality followed by matrix norm
+submultiplicativity. Actual receiver arithmetic contributes an additional
+error; the bound is not a full-network task guarantee. Different inputs or
+fine references do not satisfy these premises merely because both policies
+use the same named tolerance. Computing spectral norms or counterfactual
+receivers online is not required by this theoretical observation.
+
+\section{Evaluation consequence}
+Keep fixed-input arithmetic comparison, mode and certificate trajectories,
+final task quality, and physical resource cost as separate evidence. Matched
+mode traces can test whether a numerical change is only arithmetic in the
+observed run; different traces require preserving the feedback difference.
+Neither trace equality nor stability alone establishes an energy advantage,
+novelty, or behavior on unobserved inputs.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Operator and comparison contract} (p.~\pageref{basis0}) and
+\emph{Why a derivative alone is insufficient} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{1}
+\bibitem{higham2002} N.~J. Higham.
+\emph{Accuracy and Stability of Numerical Algorithms}, second edition.
+SIAM, 2002. \url{https://doi.org/10.1137/1.9780898718027}.
+\end{thebibliography}
+\end{document}

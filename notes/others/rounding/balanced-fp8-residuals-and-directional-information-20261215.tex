@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Balanced native FP8 residuals: a next information test after full-receiver analysis}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Result being continued and status of this piece}
+The completed frozen diagnostic49595689547 verifies spectral envelopes for
+one complete stored W8 receiver, N768/K192. Its global scalar bound strictly
+improves the sum of panel spectral bounds, but the full Gram remains strongly
+anisotropic. The exact archive and independent audit are authoritative;
+this note is AFTER that run and none of its new constructions was tested.
+It does not invent a new indistinguishability or quadratic-form theorem.
+
+Full-receiver eigenvalue separation concerns all real source-error directions.
+It does NOT prove that a neural quantizer produces the extreme directions.
+The next question should close that missing premise rather than merely test
+more eigensolvers or repeat another network spectrum.
+
+\section{A current-range, native-exact source family}\label{basis0}
+Let $K$ be a positive EVEN integer and let
+\[
+ \mathcal B_K=\{v\in\{-1,1\}^K:\sum_i v_i=0\},\qquad
+ a=3/2,\quad\delta=2^{-7},\quad x(v)=a\mathbf1-\delta v.
+\]
+Here $v$ is a sign pattern, not a random variable unless a law is separately
+declared. Every coordinate of $x$ is191/128 or193/128, both exact BF16 words.
+Each value occurs exactly K/2 times. The actual maximum is A193/128 for every
+member of the family, and the minimum is191/128.
+
+Use the full finite E4M3FN codebook with largest positive value448 and the
+TRUE least covering power-of-two scale $s=2^{-8}$. Indeed448s=7/4 exceeds
+A, while448s/2=7/8 is below A. Around reconstructed value a, adjacent levels
+are11/8 and13/8; their midpoints are farther than delta from a.
+Consequently nearest-even conversion and exact reconstruction give
+\[
+       q(x(v))=a\mathbf1,\qquad e(v)=q(x(v))-x(v)=\delta v.
+\]
+There is no clipping or midpoint tie. The raw FP8 level384 and scale $2^{-8}$
+reconstruct a exactly. For logical K192 inside a K256 physical group, padding
+with64zeros preserves the maximum and adds only zero codes/errors.
+This establishes a front-end operand-conversion family, not a complete
+hardware multiplication with the saved FP32 weight coefficients.
+
+\section{What many cheap observations cannot distinguish}\label{basis1}
+All members have the same complete source histogram, range, mean, source
+energy, reconstructed code vector, residual mean and residual magnitudes:
+\[
+ \|x(v)\|_2^2=K(a^2+\delta^2),\qquad
+ \|e(v)\|_2^2=K\delta^2,\qquad
+ \sum_i e_i(v)=0,\qquad |e_i(v)|=\delta.
+\]
+Therefore every FIXED diagonal residual-energy statistic
+$\sum_i d_i e_i(v)^2$ is also identical, even for known nonuniform weights
+$d_i$. This claim is about weighted RESIDUAL energies; an arbitrary
+position-weighted source statistic need not agree.
+
+For a fixed receiver V with Gram G, the actual decoded-real receiving loss is
+\[
+                       D(v)=\delta^2v^TGv.               \tag{1}
+\]
+If two admitted patterns v,w have different D, an absolute squared budget
+strictly between those losses requires different decisions despite all listed
+observations agreeing. A controller retaining ONLY those observations cannot
+reproduce both decisions. This is the classical observation-fibre argument,
+not a lower bound against reading the ordered source or obtaining additional
+information. A no-query safe fallback remains legal under a weaker objective.
+
+The residual SIGN bits are available from the source/cast relation during
+conversion and are missing from the listed magnitudes. Retaining them costs
+K logical bits before layout and state/version metadata. This family itself
+has only two source values, so ordinary lossless binary source coding is an
+equally strong control; this is NOT a new compression gain. Nor do K retained
+bits provide a cheap evaluation of an arbitrary dense quadratic form.
+Bitwise/popcount summaries, sign projections, block counts and receiver
+descriptors need an explicit paid algorithm and prior comparison.
+
+\section{The concrete proposed test and its limits}
+For the same complete stored receiver, a bounded future protocol could obtain
+two proposed balanced patterns by sorting the components of an approximate
+minimum/maximum Rayleigh direction and assigning half the entries each sign.
+Ties need deterministic coordinate ordering. Exact receiving evaluation would
+then test whether (1) actually differs at useful magnitude, while independent
+native-word conversion verifies every source and FP8 code. The actual Gram
+condition by itself DOES NOT establish this restricted sign-family contrast.
+No such protocol, implementation, source or job is frozen in this note.
+
+This tests a concrete limitation of common observations on valid quantizer
+inputs. It does not show that these sources occur at this particular layer
+of a complete network: normalization and learned affine maps impose additional
+reachability constraints. The receiver is the saved reconstructed W8 bank,
+not its original trained FP32 version or an admitted FP8 RHS. Native receiving
+arithmetic, output denominators, whole-network quality and hardware benefit
+remain separate. Do not claim empirical failure of a deployed selector.
+
+The purpose is to learn whether cheap directional information is worth seeking
+before designing it. A positive contrast alone is not a PhD contribution or
+an algorithm; the subsequent construction must improve a stated quality/risk
+and total-cost objective against strong source-only, direct and no-query controls.
+The exact-action oracle is one optional experiment contract, not mandatory
+for the broader research programme.
+
+\section{Sources and existing foundation}
+The FP8 semantics are from the existing primary format review of
+P. Micikevicius et al., FP8 Formats for Deep Learning,2022,
+\url{https://arxiv.org/abs/2209.05433}. No new format/document implementation
+was executed here. The preceding sensitivity-profile, native-source,
+shared-reference and choice-sufficiency pieces already give the matrix and
+information principles reused above. The completed public report
+\texttt{reports/2026-12-15-whole-receiver-scope.md} records the measured
+full-receiver context; it does not verify this AFTER-RUN proposal.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A current-range, native-exact source family} (p.~\pageref{basis0}) and
+\emph{What many cheap observations cannot distinguish} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-whole-receiver-scope.md}{2026-12-15 whole receiver scope} (run 49595689547).
+\end{itemize}
+
+\end{document}

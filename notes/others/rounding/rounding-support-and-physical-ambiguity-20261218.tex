@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Signed rounding budgets and finite ambiguity across a shared source}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Analyze the receiver in the coordinates that are already available}\label{basis0}
+Stack every occurrence of each spatial source value in a vector,
+including fixed-padding occurrences. Let \(P\) be the orthogonal
+projection onto occurrence vectors that agree on all repeated
+source entries and have zero at fixed padding. Let \(T\) be the
+block-diagonal input transform from these spatial tile
+coordinates to native operand coordinates. For temporal Winograd
+it applies one invertible length-four transform per tile, tap and
+channel. Write \(r=\widehat z-z\) for the residual introduced in
+native operand coordinates. Let \(L\) map spatial occurrences to
+the convolution output at fixed filters, and let \(R\) be a linear
+consumer. What is lost if the operand is replaced by the nearest
+source-consistent one is
+\[
+  d = B r,\qquad B = RL(I-P)T^{-1}.
+\]
+All entries of \(B\) depend only on the prepared filters, layout,
+padding and prescribed linear consumer. An observer can therefore
+work on native residuals without dynamically inverting a tile.
+This equation also applies to direct lowering with \(T=I\).
+It describes the inconsistency component of the error. A complete
+precision decision would need the shared-source component and the
+error induced by finite accumulations as well.
+
+Let \(G\) gather occurrences of a single raw tensor \(x\), with
+fixed-padding rows zero. For exact prequantization transform
+\(z=TGx\), the identity \((I-P)G=0\) implies
+\[
+  (I-P)T^{-1}r=(I-P)T^{-1}\widehat z.
+\]
+The inconsistent component is completely determined by the
+ordered decoded operand, which includes the packet scales.
+Equivalently, if two raw tensors give the same coded operand,
+any difference between their rounding errors lies in the
+shared-source subspace. This exact observability uses the
+whole declared overlap, and evaluating the folded linear
+receiver consumes resources. It establishes neither a free
+metadata statistic nor early access to later tile codes.
+The full error has the decomposition
+\[
+ RL T^{-1}r
+ = RL(I-P)T^{-1}\widehat z
+   + RL(PT^{-1}\widehat z-Gx).
+\]
+Only the second term can vary at fixed ordered decoded operand.
+
+\section{Sharp scalar support of sign-separated packet totals}
+Consider one native packet with \(K\) lanes, a finite nearest
+quantizer with no saturation, and a shared half-step \(h>0\).
+Its residual coordinates \(r_i\) satisfy \(|r_i|\le h\).
+The encoder records the positive mass \(p=\sum_i\max(r_i,0)\)
+and negative mass \(n=\sum_i\max(-r_i,0)\). Let
+\(a_1\le\cdots\le a_K\) be the sorted coefficients of one
+fixed scalar receiver row on this packet. Write
+\[
+ U(a,p,n,h)=
+  \sum_{i=1}^{K} a_{K+1-i}\,[p-(i-1)h]_0^h
+  -\sum_{i=1}^{K} a_i\,[n-(i-1)h]_0^h ,
+ \qquad [u]_0^h=\min(h,\max(0,u)).
+\]
+Every residual with those two masses lies in the interval
+\(\big[-U(-a^{\mathrm{rev}},p,n,h),\ U(a,p,n,h)\big]\),
+where \(a^{\mathrm{rev}}\) denotes the reversed sorted row.
+To prove sharpness in this continuous packet model, place the
+positive mass on the largest available coefficients, taking up
+to \(h\) at each, and the negative mass on the smallest.
+Moving any unsaturated mass toward these extrema can only
+improve the linear objective. The two assignments use disjoint
+supports because realizability of the observed masses requires
+\(\lceil p/h\rceil+\lceil n/h\rceil\le K\). Independently
+maximizing each packet and summing yields exact scalar support
+in the product relaxation. The underlying captured source,
+finite code cells, fixed steps and overlap may constrain
+simultaneous realizability more strongly. A Euclidean radius
+from the per-output intervals also relaxes joint realizability
+across output channels.
+
+The runtime sufficient statistics are two nonnegative
+accumulations per packet. The sharp table uses sorted prepared
+coefficients or their prefix sums for every queried scalar row.
+The endpoint value on a fractionally occupied bin comes from
+its prepared coefficient. That table and the vector evaluation
+have a separate physical cost. The simple extremes-only
+comparator uses \(a_Kp-a_1n\). If coefficients are approximated
+by monotone lower and upper envelopes, use the upper envelope
+for the positive mass and the lower envelope for the negative
+mass. This preserves a conservative upper bound while trading
+table size against support accuracy.
+
+\section{A finite lower limit for permutation-invariant observations}\label{basis1}
+For each spatial tap at a fixed sampled position, take one
+raw source-channel trajectory through the temporal window.
+Each trajectory generates a vector of native codes, one
+component for every transformed plane in both adjacent tiles.
+If two channels have identical code vectors, their raw
+trajectories may be swapped at that tap before lowering.
+The swap is made consistently in the shared raw source. It
+preserves the finite activations, padding and every occurrence
+in the overlapping tiles. Each quantizer sees a permutation of
+its inputs, hence keeps its symmetric peak-derived step and
+the multiset of residuals. Identical code vectors ensure that
+the \emph{ordered} encoded operand and the entire low-precision
+result also stay fixed.
+
+With filters held fixed, the effect of this swap on the scalar
+\emph{full} linear error is
+\[
+ \Delta=(a_i-a_j)^\top(r_j-r_i),
+\]
+where \(a_i,a_j\) are the two channels' coefficients in
+\(RLT^{-1}\) across all planes, and \(r_i,r_j\) are their native
+residual trajectories. The analogous increment for the
+inconsistency receiver is exactly zero. The first replay
+tested swaps against that latter receiver and every increment
+vanished. This illustrates the code-determinacy identity rather
+than a failure to find sufficiently adversarial amplitudes.
+
+Disjoint pairs can be swapped independently. Applying all swaps
+with positive \(\Delta\), or all with negative \(\Delta\), gives
+the exact range of the scalar over this restricted finite family.
+For a scalar error tolerance with observed values on both sides,
+an observer seeing only the encoded operands, the steps and
+per-packet permutation-invariant statistics cannot certify
+the passing member unconditionally. Any centered estimate of
+this scalar has admissible error at least half the distance
+between the extreme values for that observation.
+
+This construction does not rely on treating unrelated planes
+as independently permutable. It retains a genuine common raw
+source and all ordered narrow codes by construction. It applies
+to a fixed spatial tap of the temporal replay. A full spatial
+graph could impose extra equalities across independently
+sampled positions. Selected address-sensitive observations or
+the original activation sequence distinguish some swaps. A
+nonlinear consumer's realized relative error can be measured
+on both raw references, with no transfer of the linear bound
+through that consumer.
+
+\section{A two-equation code check for temporal Winograd}
+For the length-four transform used in the replay,
+\[
+ (z_0,z_1,z_2,z_3)=(a-c,\ b+c,\ c-b,\ b-d).
+\]
+Two adjacent tiles, denoted \(L,R\), overlap in two raw
+coordinates. Consistency requires \(c_L=a_R\) and
+\(d_L=b_R\). Express twice each discrepancy in plane values:
+\begin{align*}
+ 2(c_L-a_R)&= z_{L,1}+z_{L,2}
+                 -2z_{R,0}-z_{R,1}-z_{R,2},\\
+ 2(d_L-b_R)&= z_{L,1}-z_{L,2}
+                 -2z_{L,3}-z_{R,1}+z_{R,2}.
+\end{align*}
+For dyadic plane steps, let \(E\) be the smallest exponent of
+the nonzero packets in one equality for one spatial tap. An
+operand with integer code \(q\) and step \(2^s\) contributes
+\(q\,2^{s-E}\) in units of \(2^E\). Therefore the two equations
+can be evaluated exactly by alignment shifts, sums and a zero
+test, with no weight products. A sufficient signed width is
+one plus the bit length of the input code limit times
+\(\sum_i |a_i|2^{s_i-E}\), where \(a_i\) is the corresponding
+coefficient in one equation. Whole zero packets add nothing and
+can be left out when choosing \(E\). The audit treats fixed
+padding separately and checks these two equalities on the
+physical overlap. They do not measure error after a learned
+filter. The second tile must have supplied the relevant planes
+before these exact checks can be consumed.
+
+\section{Timing of an observation}
+For a packet with an irrevocable issue, its signed masses are
+available after input conversion at the latest by the time the
+converted packet has been produced. A policy that needs masses
+from a future tile to decide whether to issue the present one
+needs a deferred issue, retained state, or an input envelope
+that bounds every legal future tile. A completed-region replay
+can test representational discrimination even in the absence
+of such timing. It cannot grant an earlier decision than its
+last required observation. Similarly, the folded coefficients
+above describe a fixed linear receiver. They do not provide
+a transfer bound through RMSNorm or a nonlinear attention stage.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Analyze the receiver in the coordinates that are already available} (p.~\pageref{basis0}) and
+\emph{A finite lower limit for permutation-invariant observations} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-overlap-rounding-support/README.md}{2026-12-18 overlap rounding support}.
+\end{itemize}
+
+\end{document}

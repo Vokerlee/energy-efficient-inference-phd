@@ -1,0 +1,330 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\newcommand{\R}{\mathbb R}
+\title{Why attenuation alone does not determine a precision budget}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\paragraph{Question and status.}
+Does stronger state forgetting or a smaller gate necessarily permit a larger
+quantization error? The following elementary local counterexamples explain
+why an input-to-output error path is needed. They are applications of standard
+linear-system and normalization identities, not new mathematical contributions
+or evidence about trained-network quality or hardware energy. Mamba-2 supplies
+a relevant selective recurrence, content skip and gated normalization
+context~\cite{ssd,code}; Quamba gives a conditional recurrence-error analysis
+whose fixed-coefficient scope must be preserved~\cite{quamba}.
+
+\paragraph{One continuous scalar system.}\label{basis0}
+Let $s(t)\in\R$ be a state at continuous time $t\geq0$. Fix a decay rate
+$\lambda>0$ and an input coefficient $B\in\R$. On each interval of length
+$\Delta>0$, hold the input $x_k\in\R$ constant. Exact zero-order-hold
+discretization of $ds/dt=-\lambda s+Bx$ gives
+\[
+ s_k=a s_{k-1}+b x_k,\qquad
+ a=e^{-\lambda\Delta}\in(0,1),\qquad
+ b=\frac{B}{\lambda}(1-a).
+\]
+For two executions with the same initial state and coefficients, let
+$\xi_k=\widehat x_k-x_k$ be the input error and
+$E_k=\widehat s_k-s_k$ the state error. Subtraction gives
+$E_k=aE_{k-1}+b\xi_k$, with $E_0=0$.
+If $|\xi_k|\leq\eta$ for a fixed $\eta\geq0$, then
+\[
+ |E_k|\leq |b|\eta\frac{1-a^k}{1-a},\qquad
+ \frac{|b|}{1-a}=\frac{|B|}{\lambda}.
+\]
+Increasing $\Delta$ strengthens forgetting by reducing $a$, but the limiting
+worst-case input-error gain stays constant. Constant-sign input errors attain
+that limiting bound.
+
+If instead $\xi_k$ are independent, zero-mean random variables of common
+variance $\sigma^2\geq0$, with fixed $a,b$ independent of these variables,
+\[
+ \operatorname{Var}(E_k)
+ =b^2\sigma^2\frac{1-a^{2k}}{1-a^2},\qquad
+ \lim_{k\to\infty}\frac{\operatorname{Var}(E_k)}{\sigma^2}
+ =\frac{B^2}{\lambda^2}\frac{1-a}{1+a}.
+\]
+The ratio is interpreted for $\sigma^2>0$. It increases as $a$ decreases.
+For example, its dimensionless factor is $1/3$ at $a=1/2$ and $3/5$ at
+$a=1/4$. Stronger forgetting can therefore increase steady input-noise
+variance. This argument assumes a fixed input-error law; an actual quantizer
+can change both its scale and error distribution. The practical approximation
+$b=\Delta B$ also has a different gain and must not be substituted silently.
+
+\paragraph{Changed coefficients and direct content.}
+For time-varying scalar coefficients, define a reference
+$s_k=a_k s_{k-1}+b_k x_k$ and a computed recurrence
+$\widehat s_k=(a_k+\delta a_k)\widehat s_{k-1}
+ +(b_k+\delta b_k)(x_k+\xi_k)$.
+Here $\delta a_k$ and $\delta b_k$ are the coefficient differences.
+Without linearization,
+\[
+ E_k=a_k E_{k-1}+\delta a_k\widehat s_{k-1}
+       +b_k\xi_k+\delta b_k x_k+\delta b_k\xi_k.
+\]
+An unchanged-input analysis does not include these additional coefficient
+terms. A readout $y_k=c_k s_k+D_k x_k$, with unchanged scalar $c_k,D_k$,
+has error $c_kE_k+D_k\xi_k$. Even vanishing state-mediated error does not
+remove a nonzero direct-content error.
+
+\paragraph{A common gate before RMS normalization.}
+For a vector $v\in\R^d$, integer $d\geq1$ and regularizer $\varepsilon\geq0$,
+define
+\[
+ R_\varepsilon(v)=\frac{v}{\sqrt{\|v\|_2^2/d+\varepsilon}}.
+\]
+When $\varepsilon=0$, require nonzero arguments. For any common gate $g>0$,
+\[
+ R_\varepsilon(gv)=R_{\varepsilon/g^2}(v).
+\]
+In particular, at zero regularizer the gate magnitude disappears. Take
+$d=2$, $v=(1,0)^\top$, and a directional error $e=(0,\theta)^\top$ with
+$\theta\neq0$. Then
+\[
+ \|R_0(g(v+e))-R_0(gv)\|_2^2
+ =4\left(1-\frac{1}{\sqrt{1+\theta^2}}\right),
+\]
+independently of $g$. For positive fixed $\varepsilon$, very small $g$ does
+eventually attenuate the output; the identity does not assert invariance in
+that regime. Channel-dependent gates and gating after normalization are
+different operators.
+
+\paragraph{Use and limitation.}
+These examples reject a universal precision rule based only on a retention
+factor or gate magnitude. A usable rule must account for injection, direct
+paths, coefficient dependence and normalization placement. They do not prove
+that a particular online policy fails, provide a new precision policy, or
+replace a complete-model accuracy test. The associated constructed experiment
+also found no budget-feasible low-format block: zero admissions alone cannot
+establish missed opportunities by its controller.
+
+\paragraph{A contracting map need not rank realized placement errors.}\label{basis1}
+RAMP~\cite{ramp} provides a close comparator for contraction-based placement.
+The following analytical example concerns an abstract output-quantized recurrence,
+not its FP8 implementation or empirical results. It separates a correct
+common-allowance bound from the actual error minimized by a controller.
+
+Let $D=[-1/2,2]\times\{7\}\subset\R^2$, and define the reference map
+\[
+ F(s,a)=(s/2+3/4,7),\qquad (s,a)\in D.
+\]
+For any $u,v\in D$, $\|F(u)-F(v)\|_2=\tfrac12\|u-v\|_2$.
+Both $F$ and the quantized map below preserve $D$.
+Define $Q:\R^2\to\R^2$ on the relevant output range by applying unit-step
+round-to-nearest, ties-to-even to each coordinate. This is realizable by a
+proposed symmetric four-bit activation grid with codes $-7,\ldots,7$:
+the fixed anchor seven forces the shared range-covering step one.
+No clipping occurs. A low step returns $Q(F(u))$; a high step returns $F(u)$.
+The local low-step Euclidean defect is at most $\delta=1/2$ throughout $D$.
+These are real maps with a declared quantizer; no native integer mode is claimed.
+
+Start at $y_0=(-1/2,7)$ and execute exactly two steps. The reference gives
+\[
+ y_1=(1/2,7),\qquad y_2=(1,7).
+\]
+The two schedules each contain exactly one low step:
+\[
+ \begin{array}{c|c|c|c}
+ \text{schedule}&\widehat y_1&\widehat y_2&
+      \|\widehat y_2-y_2\|_2\\\hline
+ \text{low, high}&(0,7)&(3/4,7)&1/4\\
+ \text{high, low}&(1/2,7)&(1,7)&0
+ \end{array}
+\]
+All displayed values are exactly BF16 representable. This does not assert
+bitwise equivalence of arbitrary BF16 graph evaluations to real $F$.
+The first schedule injects a defect $-1/2$ which the remaining contraction
+reduces to $-1/4$. The second low step is on the quantization grid and
+injects zero. There are no two injected errors whose cancellation could
+explain the reversal: unequal realized injection alone suffices.
+
+The common-$\delta$ norm envelope instead assigns final allowances
+$(1/2)\delta=1/4$ and $\delta=1/2$, respectively. It correctly prefers early
+low precision as the smaller worst-case allowance, and both actual errors
+satisfy their allowance. Thus the example neither refutes the placement theorem
+nor proves its measured schedules inferior. It rules out interpreting
+bound-optimal placement as pointwise actual-error optimality without more data.
+
+\paragraph{What a runtime extension would need to observe.}
+For a declared finite horizon $T\geq1$, suppose error magnitudes obey
+$e_{t+1}\leq\rho_t e_t+q_t d_t$, where $e_0=0$, $q_t\in\{0,1\}$ marks a
+low action, $d_t\geq0$ bounds its current local injection and $\rho_t\geq0$
+bounds state propagation on all relevant states. For fixed valid values,
+the terminal envelope is
+\[
+ e_T\leq\sum_{i=0}^{T-1}q_i d_i
+             \prod_{j=i+1}^{T-1}\rho_j.
+\]
+At a fixed low-action count, its optimal offline selection picks the smallest
+weighted injections. When $d_i$ varies, contraction alone does not order them.
+For $i<k$ and a POSITIVE common suffix product
+$\prod_{j=k+1}^{T-1}\rho_j>0$, the earlier term is no larger exactly when
+\[
+ d_i\prod_{j=i+1}^{k}\rho_j\leq d_k.
+\]
+If that common suffix product is zero, both final weights vanish and the
+comparison is a tie regardless of the displayed inequality. Zero injection
+bounds cause no division. This is elementary unrolling
+and sorting, not a new allocation theorem. Different operation costs, context
+switches and shared preparation invalidate the equal-count objective.
+
+Neither the true local output defect nor future propagation factors are free
+live observations. A cheap source-residual bound, a calibrated predictor, and
+an unavailable reference-output label are distinct inputs. Derivatives observed
+on a few perturbed states do not establish the needed domain bound, and future
+quantization defects depend on the chosen trajectory. A useful controller must
+state which quantities it can acquire before a meaningful action, compare
+strong fixed schedules at matched cost, and validate the declared final
+consumer. The observation-limited control problem remains open here; no
+controller, numerical experiment, neural prevalence or energy gain is claimed.
+
+\paragraph{A paid reference update can observe equilibrium distance.}
+The target must first change explicitly: the following contract concerns a
+fixed point, not the result after a prescribed finite number of loops.
+Let $D\subseteq\R^d$ be a nonempty closed set, $d\geq1$, and let $F:D\to D$
+be a contraction with a KNOWN VALID constant $0\leq L<1$ in the Euclidean norm.
+Banach's theorem gives its unique fixed point $z_*\in D$. The map $F$ denotes
+the declared ideal model, not an ordinary finite RNE map silently assumed
+Lipschitz. Let $H$ be a specified higher-fidelity finite implementation.
+At a current state $z\in D$, evaluate $z^+=H(z)$ once and obtain a sound
+allowance $\eta\geq\|H(z)-F(z)\|_2$. Require $z^+\in D$ for the returned
+readout and any further iteration using the same domain contract. Let $a=\|z^+-z\|_2$, or replace it by
+a sound computed upper enclosure. The triangle inequality gives
+\[
+ \|z-z_*\|_2\leq a+\eta+L\|z-z_*\|_2,
+\]
+so the classical a posteriori residual certificates are
+\[
+ \|z-z_*\|_2\leq\frac{a+\eta}{1-L},\qquad
+ \|z^+-z_*\|_2\leq\frac{La+\eta}{1-L}.
+\]
+The second inequality uses $\|H(z)-z_*\|\leq\eta+L\|z-z_*\|$.
+An output map $g:D\to\R^p$ with a valid Lipschitz constant $L_g\geq0$
+then has output discrepancy at most $L_g(La+\eta)/(1-L)$ at $z^+$.
+The output dimension is $p\geq1$. This does not certify task accuracy in
+the absence of an appropriate output loss, threshold or margin contract.
+
+The SAME map $F(s,a)=(s/2+3/4,7)$ from the preceding example has equilibrium
+$z_*=(3/2,7)$. Its unit-grid approximate map $G=Q\circ F$ has a different
+fixed point $z=(1,7)$: $G(z)=z$, but $\|z-z_*\|_2=1/2$.
+A low-update residual of zero therefore gives no reference-fidelity bound.
+The high update $F(z)=(5/4,7)$ has $a=1/4$, $L=1/2$ and $\eta=0$ in this
+analytical exact-real example, and the bound on the RETURNED high update is $1/4$,
+attained exactly. These are symbolic calculations, not a neural experiment.
+
+Computing $a$ costs a vector subtraction and reduction, but $H(z)$ costs a
+complete higher-fidelity evaluation. Returning it as useful refinement avoids
+discarding that work; it does not make the observation free. Retention,
+additional format/weight state, arithmetic allowances, source movement,
+coherent batches, control and switching also need accounting. A sampled
+contraction ratio is not a valid $L$, and $\eta$ is not zero merely because
+$H$ uses BF16. For a finite-reference-trajectory contract, these fixed-point
+formulas cannot replace the original trajectory comparison.
+
+Stop/refine inference is already studied in~\cite{ramp,tilted}; the residual
+certificate is classical Banach/triangle algebra, not a new inference algorithm.
+The same proof in fact applies to ANY finite candidate mode $H_m$ with a
+valid defect allowance $\eta_m$, not only a higher-fidelity mode. Its returned
+update and observed residual can be reused; the lower-precision iteration
+need not always be followed by a paired reference evaluation. A large
+$\eta_m$ correctly prevents a false certificate at an approximate fixed point.
+The remaining research lead is an economical joint choice of mode and
+termination, against valid fixed schedules and existing inexact solver
+methods, and whether a useful domain/allowance is available at all. The mode
+index $m$ belongs to a finite catalogue $\mathcal M$; for each mode the
+residual magnitude is $a_m=\|H_m(z)-z\|_2$.
+Low-only stagnation, fixed terminal finishing, periodic/random reference
+updates, always-high solving and any existing trained halting head are
+necessary controls. No model campaign or novelty assertion follows yet.
+
+\paragraph{Vanishing average error is not vanishing final error.}
+The following exact scalar construction checks which inexact-iteration
+assumptions can safely be transferred. Let $D=[0,1]$, $T(x)=0$,
+$\alpha=1/2$ and $F=(1-\alpha)I+\alpha T$, so $F(x)=x/2$ has fixed point
+zero. At iteration $t\geq1$ let $a_t=1$ when $t=2^j$ for an integer
+$j\geq0$, and $a_t=0$ otherwise. Define the approximate nonexpansive map
+$\widehat T_t(x)=a_t$. Both maps take $D$ into $D$ and
+\[
+ \sup_{x\in D}|\widehat T_t(x)-T(x)|=a_t,
+ \qquad \sum_{t=1}^N a_t\leq 1+\log_2N=o(N).
+\]
+The approximate averaged iteration from $x_0=0$ is
+\[
+ x_t=\tfrac12x_{t-1}+\tfrac12a_t.
+\]
+Every spike has $x_{2^j}\geq1/2$, so
+$|x_{2^j}-F(x_{2^j})|\geq1/4$. The pointwise residual does not vanish,
+despite a fixed target, uniform contraction factor $1/2$, bounded images
+and sublinear cumulative approximation errors. This does not contradict a
+valid averaged-residual estimate. It shows why an averaged condition alone
+cannot certify a selected final iterate.
+
+This example specifically cautions against importing the pointwise
+conclusions of Corollaries 2--3 in the inspected arXiv v1 of
+\cite{runningkm} from their sublinear-sum hypotheses alone. Its finite
+unrolled error estimate and uniformly bounded-error tracking envelope
+remain useful comparisons. Later revisions and other versions were not
+inspected; this is a assumption check, not a published critique.
+
+\paragraph{Nested nonvanishing errors can cancel exactly.}
+Let $F_0(x)=tx$ and $S(v)=sv$ on $\R$, where $s>0$,
+$t\geq0$ and $st<1$. Choose a constant $e\ne0$ and perturb an inner
+evaluation by $\varepsilon_k=e$ and the outer evaluation by
+$\delta_k=-se$. Then
+\[
+ S(F_0(x_k)+\varepsilon_k)+\delta_k=stx_k.
+\]
+This is the unperturbed contraction, converging to zero although neither
+component error tends to zero. A sum of nonnegative error allowances gives
+a sufficient estimate; it cannot establish that both signed components
+must vanish. This qualification concerns the necessity statement in
+Theorem 4 of the inspected 1 October 2013 author preprint associated with
+\cite{birken}. The final 2015 manuscript was not read and is not being
+assigned that statement here. The cancellation is the same general
+distinction between error magnitudes and their combined propagated effect
+already relevant to the simulator-accuracy article, not a new phenomenon.
+Both examples are analytical proofs, not new numerical measurements. This
+extension remains
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One continuous scalar system} (p.~\pageref{basis0}) and
+\emph{A contracting map need not rank realized placement errors} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{7}
+\bibitem{ssd} T. Dao and A. Gu.
+Transformers are SSMs: Generalized Models and Efficient Algorithms Through
+Structured State Space Duality. arXiv:2405.21060v1, 2024, Sections 6--7.
+\href{https://arxiv.org/html/2405.21060v1}{Primary text}.
+\bibitem{code} State Spaces project.
+Mamba-2 block and gated RMSNorm reference, commit
+\texttt{e9594ce1c732}, inspected 9 December 2026.
+\href{https://github.com/state-spaces/mamba/blob/e9594ce1c732d97440f0332fdc43170a2294dbfa/mamba_ssm/modules/mamba2.py}{Block};
+\href{https://github.com/state-spaces/mamba/blob/e9594ce1c732d97440f0332fdc43170a2294dbfa/mamba_ssm/ops/triton/layernorm_gated.py}{normalization}.
+\bibitem{quamba} H.-Y. Chiang et al.
+Quamba: A Post-Training Quantization Recipe for Selective State Space Models.
+arXiv:2410.13229v2, 2024, Section 4.1 and Appendix N.
+\href{https://arxiv.org/html/2410.13229v2}{Primary text}.
+\bibitem{ramp} K. Wan and C. Chen.
+RAMP: Recurrent Adaptive Mixed Precision for Efficient Prefill in
+Recurrent-Depth Language Models. arXiv:2610.13041v1,2026.
+Sections3--4 and AppendixA.1--A.2, inspected12December2026.
+\url{https://arxiv.org/html/2610.13041v1}.
+\bibitem{tilted} S. Kolawole et al.
+A Tilted Bowl Is Not a Slippery Slope: Compressing Looped Models.
+arXiv:2609.39277v1,2026. Sections2,4,limitations; inspected12December2026.
+\url{https://arxiv.org/html/2609.39277v1}.
+\bibitem{runningkm} E. Dall'Anese, A. Simonetto, A. Bernstein.
+On the Convergence of the Inexact Running Krasnosel'skii--Mann Method.
+arXiv:1904.08469v1,2019. SectionsII--III inspected12December2026.
+\url{https://arxiv.org/html/1904.08469v1}.
+\bibitem{birken} P. Birken. Termination criteria for inexact fixed-point
+schemes. Numerical Linear Algebra with Applications22(4),702--716,2015.
+\href{https://doi.org/10.1002/nla.1982}{doi:10.1002/nla.1982}.
+Technical inspection used the author preprint titled Termination criteria
+for inexact fixed point methods,1October2013, not the final manuscript.
+\url{https://www.mathematik.uni-kassel.de/~birken/BirkenPreprintInexactFixedPoint.pdf}.
+\end{thebibliography}
+\end{document}

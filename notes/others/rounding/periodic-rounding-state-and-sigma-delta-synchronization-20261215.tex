@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Periodic rounding, retained phase and exact sigma-delta synchronization}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Purpose and prior construction}\label{basis0}
+The preceding receiver-rank obstruction limits a strong small-feedback
+certificate. It does not exclude other inexpensive exact realizations of
+stateful quantization. Sigma-delta neural updates already use a cumulative
+rounding transformation \cite{oconnor}; parallel scans and recurrence lifting
+are standard \cite{blelloch,farzan}. This note does not invent these principles.
+It supplies analytical tie-aware formulas, a scale-transition criterion and a
+finite-arithmetic guard for this particular reference. Priority and practical
+gain are unestablished. No numerical test or compilation was performed.
+
+The inspected Appendix A of \cite{oconnor} uses a strict half-step inequality
+in its cumulative rounding proof. It does not specify the behavior needed
+to transfer that proof to every nearest-even midpoint. The following control
+concerns an EXPLICIT nearest-even instantiation, not an assertion that the
+authors' implementation has a defect. Focused source inspection at commit
+473038a4\allowbreak{}8b3e2690\allowbreak{}3a5c6499\allowbreak{}08fa8f41\allowbreak{}62fe0e5f finds that the helper computes
+cumulative sums, rounds them and differences the result directly~\cite{artifact}.
+It therefore implements the shortcut as its reference, rather than replaying
+the sequential residual recurrence. The fixed-grid scan is already present
+in that artifact; correcting a sequential ISA realization is a different
+contract. NumPy's current documentation states nearest-even midpoint behavior,
+but historical package/dtype behavior was not executed or reproduced.
+
+\section{Reference and translation condition}
+Fix a step $\Delta>0$ and a deterministic quantizer
+$Q:\mathbb R\longrightarrow\Delta\mathbb Z$ fixing every grid point.
+For input increments $x_1,\ldots,x_K$, define
+\[
+ r_0=0,\quad z_i=Q(x_i+r_{i-1}),\quad
+ r_i=x_i+r_{i-1}-z_i,\qquad
+ S_i=\sum_{j=1}^i x_j,\quad Z_i=\sum_{j=1}^i z_j.
+\]
+Here $r_i=S_i-Z_i$ is the retained residual; $z_i$ is the emitted update,
+whereas $Z_i$ is its cumulative value. All initial quantities are zero.
+The reference has no clipping or other side effects and uses real exact
+arithmetic in this first statement. Its recurrence can equivalently be
+written
+\[
+              Z_i=Z_{i-1}+Q(S_i-Z_{i-1}).                 \tag{1}
+\]
+
+\begin{proposition}[analytical; exact criterion for memoryless cumulative rounding]
+For every finite real input sequence, $Z_i=Q(S_i)$ at every step if and
+only if $Q(a+n\Delta)=Q(a)+n\Delta$ for every real $a$ and integer $n$.
+\end{proposition}
+\begin{proof}
+Translation equivariance substitutes directly into (1).
+Conversely choose the first cumulative input $S_1=n\Delta$, giving
+$Z_1=n\Delta$, and the second $S_2=a$. Equation (1) and the proposed
+identity imply $n\Delta+Q(a-n\Delta)=Q(a)$ for every $a,n$.
+\end{proof}
+Among nearest-grid quantizers with a fixed deterministic tie choice, integer
+translation equivariance requires every midpoint to choose the same side.
+Nearest-even rounding instead commutes with translations by $2\Delta$,
+and fails for odd grid translations at midpoints. This is a simple
+equivariance condition, not a new general group-action theory.
+
+\section{Nearest-even requires a retained parity at ties}
+Write $Q_\Delta(a)=\Delta\operatorname{RNE}(a/\Delta)$, with RNE rounding
+to the nearest integer and ties to even. Let
+$p_i=(Z_i/\Delta)\bmod2\in\{0,1\}$, using nonnegative mathematical
+residues also for negative codes, with $p_0=0$. Set $s_i=S_i/\Delta$.
+
+\begin{proposition}[analytical; reset-or-hold phase]
+If $s_i$ is not a half-integer, then
+\[
+ Z_i=Q_\Delta(S_i),\qquad
+ p_i=\operatorname{RNE}(s_i)\bmod2.
+\]
+If $s_i=n_i+1/2$ for the integer $n_i=\lfloor s_i\rfloor$, then
+\[
+ p_i=p_{i-1},\qquad
+ Z_i=\Delta\bigl(n_i+((p_i-n_i)\bmod2)\bigr).          \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+Off a midpoint, translation by an integer does not change the unique
+nearest lattice point. At a midpoint the emitted integer $z_i/\Delta$
+is even. Hence the cumulative parity is unchanged; exactly one of the two
+adjacent cumulative grid points has that parity, giving (2).
+\end{proof}
+
+For example, use $\Delta=1$ and cumulative inputs $S_1=1$, $S_2=1/2$.
+The emitted updates are $(1,0)$ and $Z_2=1$, whereas
+$Q_1(S_2)=0$. Continuing with constant cumulative input $1/2$ preserves
+the discrepancy indefinitely. All values and reference operations in this
+control are exactly binary32 representable. It is not a measured network.
+
+The parity cannot simply be omitted when only the current cumulative input
+is retained. Histories with increments $(0,1/2)$ and $(1,-1/2)$ both reach
+$S_2=1/2$, but residuals $1/2$ and $-1/2$ respectively. The common next
+increment $1/4$ emits one in the first case and zero in the second.
+One bit distinguishes these histories. This is a scoped state requirement,
+not a lower bound against free past-input rereads or retained cumulative codes.
+If $Z_{i-1}$ is already stored for differencing, its parity is already present.
+
+The phase update is either identity or a constant-zero/constant-one map.
+These three maps are closed under composition. A work-efficient scan over
+them costs $O(K)$ constant-size operations and $O(\log K)$ depth after an
+exact prefix sum supplies $S_i$. Recover $Z_i$ from (2) or direct rounding,
+then emit $z_i=Z_i-Z_{i-1}$. These are standard scan bounds, not measured
+speedups. Numeric prefix sums, code arrays, gathers/layout and input
+availability still cost work and storage; one phase bit is not total state.
+A batch scan assumes its input increments are already available. It cannot
+skip causal generation of future neural inputs that depend on earlier work.
+
+\section{General periodic lifting is an existing finite-state construction}
+If a quantizer obeys $Q(a+m\Delta)=Q(a)+m\Delta$ for a fixed positive
+integer $m$, the phase $p=(Z/\Delta)\bmod m$ is sufficient to update (1):
+\[
+ Z_i=\Delta p_{i-1}+Q(S_i-\Delta p_{i-1}),\qquad
+ p_i=(Z_i/\Delta)\bmod m.                              \tag{3}
+\]
+The integer quotient of the old $Z$ cancels by periodicity. Each supplied
+$S_i$ thus defines a map on $m$ phases, permitting generic function-table
+composition and a scan. Building/combining tables may cost $O(mK)$ work
+and $O(m)$ entries per summary; it is not automatically efficient as $m$
+grows. The three-map nearest-even case is a particularly compact instance.
+This is standard finite-state/recurrence lifting, not a newly invented
+automaton framework. The earlier exact-ordered-rounding note treats a
+different recurrence, $y_i=\operatorname{RNE}(y_{i-1}+x_i)$; its tie-reset
+formula must not be copied as this tie-HOLD rule.
+
+\section{When a change of step removes prior phase}\label{basis1}
+Suppose that, immediately before an update, the cumulative emitted value
+is known to belong to $a\mathbb Z$ for a given $a>0$. For fixed current
+cumulative input $S$, the next cumulative value with step $\Delta$ is
+\[
+              F(S,Z)=Z+Q_\Delta(S-Z),\qquad Z\in a\mathbb Z.
+\]
+\begin{proposition}[analytical; synchronization by a lattice refinement]
+The value $F(S,Z)$ is independent of $Z\in a\mathbb Z$ for EVERY real $S$
+if and only if $a/\Delta$ is an even integer. Then it equals $Q_\Delta(S)$.
+\end{proposition}
+\begin{proof}
+An even integer ratio uses the period $2\Delta$ of nearest-even rounding.
+If $a/\Delta$ is not an integer, compare $Z=0,a$ at $S=0$: the second
+value lies in the distinct coset $a+\Delta\mathbb Z$ and cannot be zero.
+If the ratio is an odd integer, compare those states at $S=\Delta/2$:
+their results are respectively zero and $\Delta$.
+\end{proof}
+Thus a nonincreasing dyadic step schedule has a useful exact realization:
+within a fixed-step segment use reset-or-hold parity; at a strict refinement
+the previous cumulative codes are multiples of twice the new step, and
+current cumulative rounding synchronizes even at a midpoint. Segment starts
+can therefore be reset maps in the phase scan. This assumes the complete
+step schedule is supplied independently or has already been validly computed.
+A policy depending on hidden sequential residuals is not made available free.
+The lattice $a\mathbb Z$ concerns actual retained state, not just the most
+recent quantizer step. After an earlier coarsening, halving the current step
+need not synchronize an older, finer phase.
+
+Coarsening does not have this property. With $x_1=x_2=1/4$, steps
+$\Delta_1=1/4$, $\Delta_2=1$, emitted updates are $(1/4,0)$ and
+$Z_2=1/4$; rounding $S_2=1/2$ to the current integer grid cannot return
+$1/4$. The relevant cumulative lattice is a coset determined by past
+emissions. This exact binary example is not explained by a parity-only
+formula that silently assumes the cumulative value lies on the current grid.
+No universal state-bit lower bound for arbitrary adaptive schedules is claimed.
+
+\section{A tight finite-state cost of coarsening at a raw-input boundary}
+There is a useful restricted counting law, rather than a universal claim
+about all adaptive controllers. Let $M=2^b$, $b\ge1$, and admit raw inputs
+from $U_M=\{j/M:0\le j\le M\}$ throughout. Begin with one fine step
+$1/M$, so the first cumulative emission is exactly $Z_1=u_1$.
+Thereafter fix the COARSE step to one. A reference update is
+\[
+        z=\operatorname{RNE}(u-Z),\qquad Z'=Z+z.       \tag{4}
+\]
+It emits the integer $z$ and retains the cumulative $Z$. There are no free
+past-input/output rereads, response-cache queries or external phase labels
+at this controller boundary. Any such access would change the state model.
+
+\begin{proposition}[analytical; tight state count for this input/mode family]
+After reaching the coarse regime, the minimal exact deterministic controller
+for all allowed future emissions has $2M-1$ distinguishable reachable states.
+It therefore needs exactly $b+1$ fixed state bits. A controller that had used
+step one from the beginning with raw inputs in $U_M$ needs only two states.
+\end{proposition}
+\begin{proof}
+Define the integer set $P_M=\{-M/2+1,\ldots,M/2-1\}$.
+For $p\ge0$, fine raw input $p/M$ followed by coarse input zero or one reaches
+$p/M$ or $p/M+1$. For $p<0$, fine input $1+p/M$ followed by coarse
+input zero or one reaches $p/M$ or $p/M+1$. Thus every state
+$p/M+k$, $p\in P_M$, $k\in\{0,1\}$, is reachable. Fine input $1/2$
+additionally reaches $Z=1/2$, which remains fixed for all $u\in U_M$
+since $\operatorname{RNE}(u-1/2)=0$. This gives $2M-1$ states.
+
+For any $u\in U_M$, $u-p/M$ lies strictly between $-1/2$ and $3/2$.
+Consequently (4) retains the same residue $p/M$ modulo one and updates
+the integer part to a value $k'\in\{0,1\}$, including either nearest-even
+choice at the internal half-integer. Together with the absorbing state
+$1/2$, these form a closed implementation, giving the upper bound.
+
+Two states with different $k$ are distinguished by common next input $u=0$:
+their emissions are $-k$. For equal $k$ but $p<q$, first use $u=0$, leaving
+states $p/M$ and $q/M$ after identical emissions. Then use the common allowed
+input $u=1/2+q/M$. Its pre-round values are respectively
+$1/2+(q-p)/M\in(1/2,3/2)$ and $1/2$; emitted integers are one and zero.
+The absorbing state is distinguished from every $p/M+k$ by input zero if
+$k=1$, and by the sequence $(0,1)$ if $k=0$. Hence every pair has a
+distinguishing future. Equal stored states in a
+deterministic controller could not distinguish them. This is the classical
+continuation/state-counting argument, not a new automata principle.
+
+For $M\ge2$, $M<2M-1<2M$, so the fixed-bit count is $b+1$.
+An offset encoding of $MZ\in\{-M/2+1,\ldots,3M/2-1\}$ realizes it;
+the claim does not assume a signed $b+1$-bit integer can hold that range
+without an offset.
+In contrast, with no preceding fine phase, $Z\in\{0,1\}$ remains invariant
+under all raw inputs $u\in U_M$, and both states are reachable and distinguished
+by next input zero. This proves the final statement.
+\end{proof}
+
+For $M=256$, all sources used in the reachability and distinguishing histories
+are BF16 values. The controller emits only $-1,0,1$ in the coarse regime,
+but it has 511 distinguishable states: nine logical bits, rather than the
+one bit of the fixed-coarse raw-input control. Its past finer phase cannot
+be erased by any sequence of coarse emissions, because $Z\bmod1$ is
+invariant. This is not a measured memory bottleneck or a lower bound for
+controllers allowed another state/output interface. A delta-input boundary
+has a different problem and cannot inherit the fixed-coarse one-bit control.
+
+This example has no hidden exact-real precision requirement: all quantities
+are integer multiples of $1/256$ with bounded numerators well inside the
+binary32 exact range. Canonical integer output zero avoids a signed-zero
+ambiguity. The law isolates a persistent information cost of a precision
+change, even though future symbols remain coarse. Rebasing $Z$ to the
+integer grid changes its value unless its phase is zero; preserving a
+receiving linear response would require an explicit correction or a changed
+error contract. A sequence of integer-valued coarse correction emissions
+cannot rebase a nonzero phase at all: adding integers preserves $Z\bmod1$.
+It requires a noninteger correction, a separately modeled state/response
+write, recovery, or acceptance of a changed numerical contract.
+
+A long silent interval is also insufficient evidence for discarding state.
+After input zero with $k=0$, the $M-1$ interior phases and the absorbing
+half-phase emit zero indefinitely on further zero raw inputs, yet the
+distinguishing future above remains valid. These are $M$ hidden silent states.
+Zero-output gating can preserve those states, but does not justify state
+erasure or power-gating without retention/recovery. Sparsity and precision
+changes therefore cannot be priced independently by current symbol width.
+This is a scoped consequence of the invariant, not a measured gating gain.
+
+Conversely, refining below the common fine lattice by a
+factor of two satisfies the synchronization criterion above. The source,
+reference, phase and permitted continuation must all be specified to price
+such an action.
+
+\subsection{The same state law on more than one coarse interval}
+Let the raw-input alphabet instead be
+$U_{M,A}=\{j/M:0\le j\le AM\}$ for an integer $A\ge2$, retaining the
+same one-fine-step then coarse-step-one schedule. The minimal state count is
+\[
+                         M(A+1)+1.                    \tag{5}
+\]
+Indeed every reachable $Z$ is on the fine grid in $[-1/2,A+1/2]$, so that
+interval has exactly the displayed number of points. Every non-half phase
+is reachable at its $A+1$ nearest representatives by choosing a fine raw
+input with that residue and then an integer coarse input. All interior
+half-integers are directly reachable by a fine input. The lower endpoint
+$-1/2$ is reached from fine input $3/2$ and coarse input zero; the upper
+endpoint $A+1/2$ is reached from fine input $A-3/2$ and coarse input $A$.
+Nearest-even emissions in both cases have magnitude two. This explains why
+the single-interval absorbing half-phase has a different count.
+
+For minimality, apply common next input zero to any two distinct states.
+If the emissions differ, they are already distinguished. Otherwise, after
+that equal emission the states are distinct $a<c$ in $[-1/2,1/2]$.
+The allowed common next raw input $u=1/2+c$ emits zero in state $c$, and
+a nonzero integer in state $a$, since its pre-round value is
+$1/2+(c-a)\in(1/2,3/2]$. Thus no pair can share a deterministic stored state.
+An offset integer encoding attains (5). The fixed-coarse control needs only
+$A+1$ states. Its state width can therefore miss approximately $\log_2 M$
+bits of history information despite an identical future coarse mode.
+For example $A=2,M=128$ gives385states versus three; all inputs are BF16
+and the native arithmetic remains exact under the common-unit bounds.
+These are analytical counts, not numerical measurements or an optimal-circuit claim.
+
+\subsection{A comparator realization separates immutable and updated state}
+For the single-interval family, the tight count produces a particularly
+simple exact implementation. An interior phase $p\in P_M$ has state
+$Z=p/M+k$, $k\in\{0,1\}$. Store the immutable threshold index
+$h=M/2+p\in\{1,\ldots,M-1\}$ and the mutable bit $k$.
+For current raw input $u=j/M$,
+\[
+ k'=\begin{cases}0,&j<h,\\1,&j>h,\\k,&j=h,\end{cases}
+             \qquad z=k'-k.                           \tag{6}
+\]
+The special threshold code $h=0,k=0$ represents the absorbing half-phase
+and always emits zero. The other pattern with $h=0$ is unused. There are
+exactly $2(M-1)+1$ represented states in $b+1$ bits.
+Equation (6) follows by rounding $u-p/M-k$; only at the half-integer
+does the current parity retain $k$. It is a standard reset/hold relay,
+not an invented comparator principle. Its derivation from the mode history
+is the useful specialization.
+
+From the first fine raw input $u_1=j_1/M$, initialize
+\[
+ h=(j_1+M/2)\bmod M,\qquad k=\mathbf1[j_1>M/2].
+\]
+Here $\mathbf1$ denotes an indicator. This also handles $j_1=0,M$;
+$j_1=M/2$ gives the absorbing state. After initialization there is no
+floating residual update, source differencing or integer division in (6).
+One threshold comparison and a bit update suffice per scalar, with the
+threshold stored in its actual source unit. This is an unimplemented exact
+candidate, not a measured improvement over the equally prepared relay control.
+
+Capacity and update traffic differ: the $b$ threshold bits are retained but
+unchanged during this coarse regime, while only one logical state bit changes.
+A physical byte/word/register may still be read or written in full, and the
+threshold must be available to each comparison. Input conversion, metadata,
+state layout, changing modes and response updates remain paid. No resource
+claim follows by pretending that nine retained bits require nine updated bits
+or that a one-bit logical update is one-bit SRAM traffic.
+
+\section{A raw-input streaming implementation and its native guard}
+Consider a vector stream $u_t\in\mathbb R^C$, $1\le C\le256$, $u_0=0$,
+and coordinatewise first-order herding of increments $x_t=u_t-u_{t-1}$.
+The cumulative input is already the current $u_t$; no prefix-sum pass is
+needed. At fixed $\Delta$, compute its nearest cumulative code using the
+previous cumulative-code parity at ties, then emit the code difference.
+This removes the need to retain BOTH $u_{t-1}$ and a residual vector.
+It does not remove a receiving linear-response cache or any unrelated state.
+
+An explicit binary32 exactness guard is
+\[
+ u_{t,c}=j_{t,c}/256,\quad j_{t,c}\in\mathbb Z,\quad |j_{t,c}|\le256,
+ \qquad \Delta=1/8.
+\]
+All these sources are BF16 values. Residuals are multiples of $1/256$
+of magnitude at most $1/16$. Source differences and the pre-rounding sums
+have bounded integer numerators below $2^{10}$ in that unit, so binary32
+addition/subtraction and power-of-two scaling are exact. Cumulative codes
+are integers in $[-8,8]$; emitted code differences belong to $[-16,16]$.
+An integer-output rounding instruction followed by decoding fixes the zero
+convention; arbitrary signed-zero/exception equivalence is not inferred.
+
+At this declared raw-input boundary, retaining previous BF16 source plus
+FP32 residual uses $6C$ logical bytes; retaining the previous cumulative
+code in an eight-bit slot uses $C$ bytes. The comparison excludes common
+step metadata, response caches and physically rounded-up service. A delta-input
+interface that already supplies $x_t$ need not pay a previous-source buffer,
+so this byte comparison must not be transferred unchanged to that interface.
+Moreover, the established Algorithm2 of \cite{oconnor} already retains a
+previous cumulative code. The tie-aware realization uses its existing parity;
+it is not a storage improvement over that equally represented strong control.
+An integer-lattice residual is also a stronger baseline than blindly storing
+every bounded residual in FP32. The displayed bytes compare declared state
+layouts, not an optimal-memory lower bound or a new compression invention.
+
+For a fixed receiver $W\in\mathbb R^{N\times C}$ whose entries are
+$m/256$, integer $|m|\le256$, maintain $y_t=y_{t-1}+Wz_t$, $y_0=0$.
+Each product has unit $1/2048$ and numerator magnitude at most $4096$.
+Any reduction of at most256 such terms has absolute integer sum at most
+$2^{20}$. The response has exact value $WZ_t$, with magnitude at most256;
+its addition to an update stays within the binary32 exact-integer range in
+the same unit. Hence every such FP32 product, reduction and response update
+is exact, and both realizations give the same response. Receiver rank and
+near-diagonality are unrestricted under THESE coefficient/range guards.
+Response equality here is numerical; bitwise identity also requires a common
+signed-zero canonicalization and a matched exception/effect contract.
+
+This supplies a scoped native-arithmetic positive case, not an executed
+kernel or a claim that arbitrary learned layers satisfy the guard. FP8
+matrix-mode eligibility of both operands is an additional condition;
+BF16 receiving weights do not establish it. Variable weights, changing
+scale units, overflow, arbitrary exponents, nonlinear consumers, effects
+and whole-network behavior require additional proof. No latency/energy gain
+follows from logical bytes or scan depth. No new gate is launched merely
+to check the small controls above.
+
+\section{Scientific role}
+This gives a different positive route from a nearly diagonal receiver:
+eliminate a controller's numerical state through the ACTUAL rounding symmetry,
+while retaining the finite phase needed at boundary atoms. Precision refinement
+can cause an exact state join; arbitrary mode changes cannot be treated alike.
+The general symmetry/automaton/scan machinery is prior. A broader useful
+synthesis apparatus, affordable applicability guards and demonstrated benefit
+over these strongest exact controls are still required by the PhD program.
+Classical constant-input sigma-delta analysis already uses modulo dynamics
+\cite{gray}, and stochastic finite-state neural sigma-delta hardware already
+exists \cite{scsd}. Those sources were inspected only through indexed primary
+passages; their full proofs/transitions remain unaudited. Neither naming a
+finite-state model nor using modular arithmetic establishes novelty here.
+The next substantive question is an exact cheaper state representation for
+a declared restricted FUTURE source alphabet, not an assumption that observed
+zeros guarantee all future inputs are zero. Generic automata minimization is
+the baseline; a useful numerical specialization needs an efficient closed
+construction and a justified interface promise.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and prior construction} (p.~\pageref{basis0}) and
+\emph{When a change of step removes prior phase} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{6}
+\bibitem{oconnor} P. O'Connor and M. Welling.
+Sigma-Delta Quantized Networks. arXiv:1611.02024v1,2016.
+\url{https://arxiv.org/html/1611.02024v1}.
+Focused Section3.2/Algorithms1--2, equation4 and AppendixA/equations13--22
+refreshed15December2026. Historical environment and experiments not reproduced;
+the separate source-only inspection is specified in the next reference.
+\bibitem{artifact} P. O'Connor. Sigma-delta author repository,
+commit473038a4\allowbreak{}8b3e2690\allowbreak{}3a5c6499\allowbreak{}08fa8f41\allowbreak{}62fe0e5f,7November2016.
+\url{https://github.com/petered/sigma-delta/blob/473038a48b3e26903a5c649908fa8f4162fe0e5f/sigma_delta/helpers/quantization.py}.
+Focused source-only inspection of sequential\_quantize and the sparse temporal
+forward caller on15December2026; no code execution or environment reproduction.
+\bibitem{blelloch} G. E. Blelloch. Prefix Sums and Their Applications.
+Synthesis of Parallel Algorithms,1993,pp.35--60.
+\url{https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf}.
+Existing focused reading1.1--1.2/1.4.1; not a new performance reproduction.
+\bibitem{farzan} A. Farzan and V. Nicolet.
+Modular Synthesis of Divide-and-Conquer Parallelism for Nested Loops.2019.
+\url{https://www.cs.toronto.edu/~victorn/papers/pldi19-extended.pdf}.
+Existing focused lifting/complexity reading; complete synthesis/metatheory
+not independently audited.
+\bibitem{gray} R. M. Gray. Oversampled Sigma-Delta Modulation.
+IEEE Transactions on Communications35(5),481--489,1987.
+\url{https://doi.org/10.1109/TCOM.1987.1096814}.
+Indexed primary abstract/introduction and concluding modulo-model passages
+only; complete derivations not audited.
+\bibitem{scsd} N. Temenos and P. P. Sotiriadis.
+A Stochastic Computing Sigma-Delta Adder Architecture for Efficient Neural
+Network Design. IEEE JETCAS13(1),285--294,2023.
+\url{https://doi.org/10.1109/JETCAS.2023.3243950}.
+Indexed primary abstract/introduction and Figure1--2/Markov-model opening
+only; direct PDF access failed, complete transitions/proofs not audited.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Statistical closure across nonlinear representations: a native rounding family}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the exact research question}
+This is a derivation. No new numerical protocol, implementation, hosted run
+or native-device test verifies this piece. Earlier gates do not verify it.
+Source covariance,
+coordinate marginals, input-conditioned rounding moments and a fixed live
+source are different objects. The question here is whether the first two
+determine expected receiving error after a specified nonlinear conversion.
+The answer below is negative for a concrete BF16/E4 family. This is not a
+claim that the generic fact ``uncorrelated need not mean independent'' is new.
+
+Task-sensitive scalar hardware design is already developed\cite{shlezinger}.
+Generalized Bussgang projection need not have diagonal gain\cite{demir}.
+Restriction1/Proposition1 and AppendixA of\cite{bernardo} require a careful
+closure check when transferred beyond Gaussian inputs. We retain this
+as a scoped hypothesis check, not an allegation about all results or the
+reported experiments of that work. Published PDF text and preprint agree
+on the relevant condition; no visual proof audit or implementation replay
+was completed. Our counterexample and implications have their own proof.
+
+\section{The classical closure condition, stated without a distribution guess}\label{basis0}
+Let $Y\in\mathbb R^K$ be a zero-mean finite-second-moment random vector,
+with diagonal covariance $C=\mathbb E[YY^T]$ and $C_{ii}>0$.
+Let $q_i$ be a scalar function with $\mathbb E q_i(Y_i)=0$ and finite
+second moment. Write $Q_i=q_i(Y_i)$ and $Q=(Q_1,\ldots,Q_K)^T$.
+The exact linear projection and its residual are
+\[
+ B=\mathbb E[QY^T]C^{-1},\qquad \eta=Q-BY,\qquad
+                         \mathbb E[\eta Y^T]=0.
+\]
+Because $C$ is diagonal, $B$ is diagonal iff
+$\mathbb E[q_i(Y_i)Y_j]=0$ for every $i\ne j$. Zero input covariance
+alone tests only $q_i(y)=y$ and does not establish this condition.
+
+\begin{proposition}[Classical conditional-expectation characterization; analytical]
+For fixed $i\ne j$, the preceding cross moment vanishes for every bounded
+scalar function of $Y_i$ iff $\mathbb E[Y_j\mid Y_i]=0$ almost surely.
+\end{proposition}
+\begin{proof}
+Conditional expectation rewrites the cross moment as
+$\mathbb E[q_i(Y_i)\mathbb E(Y_j\mid Y_i)]$. If the conditional mean is
+zero all such moments vanish. Conversely, testing all indicator functions
+of events measurable with respect to $Y_i$ is the defining property that
+forces this conditional expectation to be zero. Centering the test function
+does not change the result because $\mathbb E Y_j=0$.
+\end{proof}
+This is mean independence, not necessarily pair independence. If all
+bounded functions of two coordinates must remain uncorrelated, the stronger
+requirement is pair independence: use indicators of both events. Thus
+diagonal input covariance, diagonal gain and diagonal distortion covariance
+are separate claims. A finite quantizer menu only requires its particular
+cross moments, not every bounded test function. These are established
+conditional-expectation facts, not a new statistical theory.
+
+\section{Two BF16 source laws with the same second-order input description}
+Fix an even integer $K$ with $2\leq K\leq16384$, and a predetermined sign
+vector $v\in\{-1,1\}^K$. Set
+\[
+ a=8,\qquad d=2^{-4},\qquad m=a/d=128,\qquad
+ \lambda=(K-1)/m^2,\qquad c=a^2+d^2.
+\]
+The number $\lambda$ lies in $[0,1]$. A Rademacher variable means a sign
+with probabilities $1/2,1/2$. Define two source laws as follows.
+
+\paragraph{Independent law I.}
+Draw independent Rademacher variables $S_i,Z_i$ at every coordinate and put
+$X_i=aS_i-dZ_i$. Every coordinate has the uniform marginal distribution
+on $\{-129/16,-127/16,127/16,129/16\}$.
+
+\paragraph{Coupled law C.}
+Draw a sign vector $T\in\{-1,1\}^K$ from a mixture. With probability
+$\lambda$ it is uniform over the vectors having exactly $K/2$ positive
+entries; otherwise its entries are independent Rademacher signs. Draw a
+fresh independent Rademacher sign $Z$ and put
+\[
+                     X_i=v_i(aT_i-dZ).
+\]
+Each $T_i$ is symmetric. For distinct coordinates the balanced component
+has $\mathbb E[T_iT_j]=-1/(K-1)$: expand the identically zero square of
+$\sum_iT_i$ and use permutation symmetry. Consequently the mixture has
+$\mathbb E[T_iT_j]=-1/m^2$. Both source laws have the same complete scalar
+marginals, zero mean and
+\begin{equation}
+                   \mathbb E[XX^T]=cI_K.                 \label{eq:input}
+\end{equation}
+Indeed an off-diagonal moment in law C is
+$v_iv_j(a^2(-1/m^2)+d^2)=0$; diagonal moments are $c$. The independence
+of $Z$ and $T$ removes the two mixed terms. These calculations are exact
+finite probability identities, not sample estimates.
+
+\section{Declared native-format conversion and its different receiving risk}
+All four scalar source values are exactly BF16-representable. Choose the
+smallest power-of-two scale covering the block in E4M3FN's range448.
+Every block has absolute maximum either $127/16$ or $129/16$, so the scale
+is always $s=2^{-5}$: $448\cdot2^{-6}=7$ is too small, whereas
+$448\cdot2^{-5}=14$ covers it. Normalization by this power of two is
+exact in binary32 for these inputs. The normalized magnitudes are254 and258.
+
+Nearest-even E4 conversion maps BOTH magnitudes to256: the preceding
+E4 code is240 with midpoint248 and the succeeding code is288 with
+midpoint272. There is no tie, clipping, subnormal or FTZ issue here.
+After exact scale reconstruction the quantized magnitude is therefore8.
+Define the mathematical error $e=\widehat X-X$. Under law I it is
+$e_i=dZ_i$; under law C it is $e_i=dv_iZ$. In particular,
+\begin{equation}
+ \mathbb E[ee^T]=
+ \begin{cases}
+ d^2I_K,&\text{law I},\\
+ d^2vv^T,&\text{law C}.
+ \end{cases}                                             \label{eq:error}
+\end{equation}
+Both laws have the same scalar error mean zero and scalar squared error
+$d^2$, even pointwise. Nevertheless, for any fixed decoded receiver
+$W\in\mathbb R^{N\times K}$ with $N\geq1$,
+\begin{equation}
+ \mathbb E\|We\|_2^2=
+ \begin{cases}
+ d^2\|W\|_F^2,&\text{law I},\\
+ d^2\|Wv\|_2^2,&\text{law C}.
+ \end{cases}                                             \label{eq:receiving}
+\end{equation}
+These are real products of decoded values. RHS conversion, actual matrix
+accumulation and the remainder of a neural network are not certified.
+Taking the receiving row $W=v^T$ gives a risk ratio $K$. This is an exact
+scope witness at legal K128/K256 source widths, not a typical neural error
+frequency, a hardware energy ratio or a proposed optimized rank-one GEMM.
+
+The joint current-block histogram and indexed observations need NOT agree
+between these laws. We only prove insufficiency of the declared ensemble
+input covariance, coordinate marginals and scalar distortion factors.
+For $W=v^T$ the actual signed residual sum is a cheap exact alternative;
+this construction is not a lower bound against every live observer.
+
+\section{The complete attainable error-covariance class, not just two cases}\label{basis1}
+Let $\mathcal L$ be ALL joint source laws on the stated four-value alphabet
+whose coordinate marginals are uniform and whose covariance is $cI_K$.
+Keep the same native conversion, scale rule and even dimension range.
+Define the standard convex hull of sign-correlation matrices
+\[
+       \mathcal R_K=\operatorname{conv}
+            \{vv^T:v\in\{-1,1\}^K\}.
+\]
+This convex hull is an existing mathematical object, not a new abstraction
+or optimization method.
+
+\begin{proposition}[Exact native-format realization; analytical]
+The possible error covariance matrices over $\mathcal L$ are exactly
+$d^2\mathcal R_K$. For a fixed $W$, the possible expected receiving losses
+form precisely the closed interval
+\[
+ \left[d^2\min_{v\in\{-1,1\}^K}\|Wv\|_2^2,
+       d^2\max_{v\in\{-1,1\}^K}\|Wv\|_2^2\right].
+\]
+\end{proposition}
+\begin{proof}
+Every source realization has $e/d$ a sign vector. Marginal symmetry gives
+$\mathbb E e=0$, so $\mathbb E[ee^T]/d^2\in\mathcal R_K$.
+Conversely the construction of law C realizes each vertex $vv^T$ while
+preserving all the SAME source marginals and covariance. Mixing these
+source laws realizes every convex combination, without changing those
+constraints or the scale rule. Expected receiving loss is a linear
+functional of the error covariance. Its minimum and maximum occur at
+vertices; mixing attaining laws fills every intermediate value.
+\end{proof}
+
+For the receiving row of all ones, the interval is $[0,d^2K^2]$: a balanced
+sign vector attains zero and the all-positive sign vector attains the upper
+endpoint. Independent source coordinates instead give $d^2K$. Thus an
+arbitrarily accurate estimate of the declared source covariance and scalar
+marginals does not shrink this particular worst-case receiving-risk interval.
+It does not say a full joint law, an indexed residual observation or a
+different permitted converter would be equally uninformative. Optimizing a
+sign quadratic form is already a familiar problem; no new solver or generic
+complexity result is supplied.
+
+\paragraph{A real source-resolution boundary.}
+The aligned-error construction cannot extend to arbitrarily large dimension
+at the same four source values and white input covariance. If
+$e=dvZ$ almost surely, scalar marginal identities imply
+$\mathbb E[X_i e_i]=-d^2$, hence $\mathbb E[X_iZ]=-dv_i$.
+Bessel's inequality for the orthogonal variables $X_i/\sqrt c$ gives
+$Kd^2/c\leq\mathbb E Z^2=1$, or $K\leq m^2+1$.
+At equality, write $\widehat X_i=av_iT_i$ as above. The scalar marginals
+give $\mathbb E[T_iZ]=0$, and zero source cross covariance forces
+$\mathbb E[T_iT_j]=-1/m^2$. Therefore $\mathbb E(\sum_iT_i)^2=0$.
+But $K=m^2+1=16385$ is odd, so a sum of $K$ signs cannot vanish. Thus
+$K\leq16384$ is necessary. For an odd $K<16384$, take the first $K$
+coordinates of the construction at even dimension $K+1$; it retains all
+required moments and aligned errors. The dimension limit is therefore sharp
+for this four-value family, although the main proposition used even array
+widths for a simpler construction. This is an analytical finite-source result,
+not an audited universal statement for all BF16 distributions.
+
+\section{What actually fails in the diagonal projection closure}
+For law C the full quantized vector is $\widehat X_i=av_iT_i$ and
+\[
+ C_{\widehat X X}=C_{\widehat X}=cI_K-d^2vv^T,\qquad
+ B=I_K-\rho vv^T,\qquad \rho=d^2/c=1/(m^2+1).
+\]
+The off-diagonal gain entries are nonzero despite~\eqref{eq:input}.
+The exact projection residual covariance is
+\[
+ C_\eta=C_{\widehat X}-BCB^T
+          =d^2(1-K\rho)vv^T,
+\]
+also non-diagonal. Note that $K\rho<1$ in the stated even-width range.
+On the other analytical, $\mathbb E[X\mid\widehat X]=\widehat X$ does hold:
+$\widehat X$ reveals $T$ while $Z$ is independent and centered. Scalar
+centroid identities are therefore satisfied. Each scalar nearest quantizer
+also satisfies its Lloyd centroid/threshold fixed-point conditions.
+
+This refutes deriving diagonal gain merely from the inspected covariance
+restriction and centroid premises in the non-Gaussian domain. It does NOT
+refute the exact dense Bussgang projection, the Gaussian specialization,
+or every optimal decoder result: in this particular family the full
+conditional-mean decoder happens to be the identity. Substituting the
+correct dense matrices recovers~\eqref{eq:receiving}. No broad claim about
+all of\cite{bernardo} is justified by this example.
+
+\paragraph{A separate two-level check of the decoder inference.}
+To avoid relying on empty cells in a full floating codebook, consider a
+different scalar quantizer with exactly two levels, $q(y)=(3/2)\operatorname{sign}(y)$.
+Let $Y\in\mathbb R^2$ be uniform on
+\[
+             (-2,1),\quad(-1,-2),\quad(1,2),\quad(2,-1).
+\]
+Each scalar marginal is uniform on $\{-2,-1,1,2\}$, so this is a genuine
+two-level Lloyd centroid/threshold fixed point. Its central partition has
+scalar SSE $1/4$; the two other nonempty ordered partitions have SSE $7/6$,
+so it is also a globally optimal two-level scalar quantizer on this marginal.
+Direct four-point expectations give
+\[
+ C_Y=\tfrac52 I_2,\quad
+ C_{QY}=\begin{pmatrix}9/4&3/4\\-3/4&9/4\end{pmatrix},\quad
+ C_Q=\tfrac94 I_2,\quad
+ B=\begin{pmatrix}9/10&3/10\\-3/10&9/10\end{pmatrix}.
+\]
+Take task $s=Y$, $A=I_2$ and $\Gamma=I_2$. Then the covariance restriction
+holds, but the best real linear decoder is
+\[
+             D=\begin{pmatrix}1&-1/3\\1/3&1\end{pmatrix},
+             \qquad DQ=Y
+\]
+on every support point. It gives MSE zero, whereas decoder $I_2$ gives
+MSE $1/2$. This checks the consequence of discarding nonlinear cross
+moments in the inspected non-Gaussian decoder claim. It is not a proposed
+hardware decoder, since its arithmetic and implementation would be paid.
+
+The issue is not confined to discrete input measures. Add an independent
+two-dimensional uniform noise $\varepsilon$ on $[-h,h]^2$, with $0<h<1/4$.
+Signs and centroid levels remain unchanged; covariance becomes
+$(5/2+h^2/3)I_2$. The SAME decoder has MSE $2h^2/3$, whereas identity has
+$1/2+2h^2/3$. Thus a continuous-density variant retains the discrepancy.
+This extension is analytical too. It is separate from the BF16/E4 native family
+and from any assertion about the published numerical examples.
+
+\section{A source-law assumption and a converter guarantee are different routes}
+An independent conditionally centered converter has diagonal conditional
+error covariance for EVERY fixed input, without assuming independent source
+coordinates. Existing stochastic/dithered rounding supplies such controls;
+they are not new algorithms. They can pay additional error or randomness.
+
+For the same four source values, ideal adjacent E4 stochastic rounding has
+variance $7d^2$ at magnitude $127/16$ and $15d^2$ at magnitude $129/16$.
+The lower E4 source-unit gap is $1/2$ and the upper gap is1; insert the
+adjacent probabilities $7/8$ and $1/16$ in $\Delta^2p(1-p)$ to obtain
+these exact analytical fractions. All four scalar marginals assign equal mass,
+so independent centered rounding gives expected receiving risk
+$11d^2\|W\|_F^2$ in BOTH source laws. The stipulated finite16-bit paired
+bit-reversal converter has exact marginal counts here; within-pair widths
+are at most4, so the earlier prefix law also gives zero pair covariance,
+provided different pair words remain independent. This is not a full native
+GPU conversion validation.
+
+For $W=v^T$, deterministic nearest is eleven times better in law I, whereas
+stochastic rounding has lower mean receiving loss than nearest in law C
+when $K>11$. The format and fragment count are unchanged; these are quality
+comparisons, not speed or energy gains. Conditioned on any current source,
+the stochastic upper bound $15d^2\|W\|_F^2$ remains valid under the stated
+coin law. An ensemble average must not replace a required per-input budget.
+Native BF16 fallback, deterministic bounds and a paid direct residual-sum
+observer remain strong controls. No extra receiving GEMM is proposed.
+
+\section{Scientific role and limits}
+The finite-source deterministic order laws concern every source under fixed
+policies; the present result concerns two source ensembles with equal low-
+order descriptions. Neither theorem implies the other. Grouped-maximum
+anchor deletions, tie synthesis and coactivity are already in earlier notes
+and must not be rediscovered as fresh consequences here.
+
+A possible broader client is validity and priced repair of statistical
+abstractions across nonlinear representation boundaries. The projection
+language, conditional-expectation closure and covariance propagation are
+existing apparatus. Novelty would require useful new exact domain classes,
+quantitative defect bounds or synthesis capabilities, not this label.
+The construction supplies a concrete native-format boundary and an explicit
+counterexample to a tempting closure premise. It establishes no frequency
+in trained layers, no complete hardware cost frontier and no selected PhD
+topic. A full input covariance is already an expensive observer; cheap range
+or scalar histograms cannot claim to certify more without further structure.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The classical closure condition, stated without a distribution guess} (p.~\pageref{basis0}) and
+\emph{The complete attainable error-covariance class, not just two cases} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{shlezinger} N. Shlezinger, Y. C. Eldar, M. R. D. Rodrigues.
+Hardware-Limited Task-Based Quantization. IEEE TSP67(20),5223--5238,2019.
+\url{https://doi.org/10.1109/TSP.2019.2935864}. Focused primary scope in card.
+\bibitem{demir} \"O. T. Demir, E. Bj\"ornson. The Bussgang Decomposition
+of Nonlinear Systems: Basic Theory and MIMO Extensions. IEEE SPM38(1),
+131--136,2021; primary preprint2005.01597v1 actually read, especiallyV-C.
+\url{https://arxiv.org/html/2005.01597v1}.
+\bibitem{bernardo} N. I. Bernardo, J. Zhu, Y. C. Eldar, J. Evans.
+Design and Analysis of Hardware-Limited Non-Uniform Task-Based Quantizers.
+IEEE TSP71,1551--1562,2023. Restriction1, Proposition1 and AppendixA.
+\url{https://arxiv.org/html/2208.07525v2}. Corresponding published PDF text
+checked; experiments and optimization proof not independently audited.
+\end{thebibliography}
+\end{document}

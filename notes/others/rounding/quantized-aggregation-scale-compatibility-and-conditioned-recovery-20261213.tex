@@ -1,0 +1,484 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RN}{\operatorname{RN}}
+\title{Quantized aggregation: scale compatibility and conditioned recovery}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the scientific question}
+All mathematical specializations below are analytical derivations, not executed
+experiments, machine-checked general proofs, established priority or target
+energy/speed claims. It builds on the verified scalar-state gate
+9bc4f888a/run49130348871 without rerunning that gate or extending its scope.
+The broader PhD apparatus objective is not achieved by this example.
+
+The preceding note~\cite{carrier} separates a byte representation of future
+quantized weights from a completed weighted sum. Here the question is what
+information survives aggregation, when one accumulated pair is sufficient,
+and what a paid scalar summary can certify when it is insufficient.
+
+Mergeable summaries are established~\cite{mergeable}. Conditional expectation
+frontiers, ROC and fractional-knapsack formulas are established~\cite{ipb}.
+Functional descriptors with tight conditional composition already exist in
+privacy~\cite{gdp}. Discrete-scale invariance is established~\cite{dsi};
+normal-range rounding equivariance is explicit in Certunda~\cite{certunda}.
+DBSP already gives a compositional incremental calculus over group-valued
+streams~\cite{dbsp}. No new generic aggregation, information, symmetry or
+incremental-calculus apparatus is claimed.
+
+\section{One completed weighted sum: an exact sufficiency criterion}\label{basis0}
+Fix an integer$T\ge2$, known vectors$a,b\in[0,\infty)^T$, and positive
+masses$D_a=\sum_i a_i$and$D_b=\sum_i b_i$. The unknown values form
+$v\in[L,U]^T$, with$L<U$. These are range bounds; their endpoints need not
+be attained. The retained value-dependent state is only
+\[
+ N_a=\sum_i a_iv_i,\qquad
+ \mu_a=N_a/D_a.
+ \tag{1}
+\]
+All$a,b,L,U$and masses may be known to the decoder. There is no additional
+value-dependent metadata or later access to$v$. The requested answer is
+\[
+ \mu_b={\sum_i b_iv_i\over D_b}.
+ \tag{2}
+\]
+Arithmetic in(1)--(2)is exact REAL arithmetic, independent of any hardware dtype.
+
+\begin{proposition}[Exact one-sum recovery]
+An arbitrary decoder of(1)can return(2)for every admitted$v$if and only if
+$b=\lambda a$for one$\lambda>0$. In that case$\mu_b=\mu_a$.
+\end{proposition}
+\begin{proof}
+Proportionality is sufficient. Otherwise there is a vector$z$with$a^Tz=0$
+and$b^Tz\ne0$, by elementary row-space separation. A sufficiently small
+multiple of$z$can be added to and subtracted from the interior point
+$((L+U)/2)\mathbf1$without leaving the box. These two value vectors have
+identical retained state and different requested answers. No nonlinear decoder
+can distinguish them.
+\end{proof}
+This is the rank-one case of standard linear information recovery, not a
+new abstract theorem. A source support with$a_i=0<b_i$is also an obstruction;
+positive masses alone do not eliminate it. Additional unweighted means or
+signed moments change the information contract and must be charged.
+
+For quantized rescaling set$a_i=Q(w_i)$and$b_i=Q(\gamma w_i)$, where$Q$returns
+decoded nonnegative values, $w_i\ge0$and$\gamma>0$is a late scale. For a fixed
+vector the criterion is proportionality of these two actual weight vectors.
+For all pairs of positive weights with nonzero outputs, it requires
+\[
+ Q(\gamma x)=h(\gamma)Q(x),
+ \tag{3}
+\]
+with the SAME multiplier for every admitted$x$. Thus preserving one
+normalized accumulated output is stronger than preserving individually
+queryable scalar codes. The numerical reference being preserved must specify
+whether$Q$is fixed or has a scale parameter that also changes.
+
+\section{Allowed scale families change the class of compatible quantizers}
+For this section assume$Q:(0,\infty)\to(0,\infty)$; finite clipping and zero
+cells are excluded until explicitly reintroduced. This is a functional model,
+not an unbounded-exponent physical format for free.
+
+\paragraph{Dyadic scales.}
+If$Q(2x)=2Q(x)$for every$x>0$, then
+\[
+ Q(x)=x\,H(\log_2x),\qquad H(t+1)=H(t)>0.
+ \tag{4}
+\]
+Indeed define$H(t)=Q(2^t)/2^t$and substitute$t+1$. Conversely every such$H$
+satisfies the identity. Ordinary fixed-significand binary rounding with an
+unbounded exponent is an example, with piecewise behavior within a binade.
+This is an instance of existing discrete-scale invariance, not a new symmetry.
+A real device's finite exponent range, subnormals, tie rules and input/output
+conversion need a separate domain proof.
+
+\paragraph{Every positive scale.}
+Suppose(3)holds for all$\gamma,x>0$and$Q$is nondecreasing. Then
+$h(\gamma)=Q(\gamma)/Q(1)$is positive, nondecreasing and multiplicative, since
+$Q(\gamma\delta x)=h(\gamma)h(\delta)Q(x)$. Put$k=\log_2h(2)\ge0$.
+Multiplicativity gives$h(2^{m/n})=2^{km/n}$for rational$m/n$; monotonicity and
+rational squeezing give$h(x)=x^k$for every$x>0$. Hence
+\[
+ Q(x)=C x^k,\qquad C=Q(1)>0.
+ \tag{5}
+\]
+A nonconstant finite-level scalar quantizer cannot satisfy this unrestricted
+contract. The constant$k=0$case gives uniform rather than amplitude-dependent
+normalized weights. This elementary functional-equation consequence is not
+new general mathematics.
+
+\paragraph{The quantifier restriction matters.}
+Equation(5)does not cover a vector quantizer whose shared scale is transformed
+together with its inputs. An absmax/block-floating representation can retain
+its codes and update a shared scale. Likewise, only a finite scale menu and a
+bounded domain may suffice for a physical implementation. A zero cell or
+clipping breaks(3)when some admitted weights cross the boundary and others do
+not; this is not evidence that an algorithm with a different reference is wrong.
+Softermax, BAPS, Fused-Softmax and NVFP4-MLA are strong existing alternatives
+\cite{softermax,baps,fused,nvfp4mla}. Merely choosing a dyadic reference is prior.
+
+\section{A later analytical construction: sparse changes despite full response rank}\label{basis1}
+This section is an unexecuted derivation, not part of the earlier scalar gate.
+It does not transfer real sum identities to arbitrary native accumulation.
+
+Let$Q_p$be binary nearest-even rounding with$p\ge2$significand bits, gradual
+underflow quantum$q>0$, minimum normal$t=2^{p-1}q$, and a finite upper endpoint.
+Consider nonnegative sources$w$that do not clip at that endpoint. Define
+\[
+ d_r(w)=Q_p(2^{-r}w)-\tfrac12Q_p(2^{-(r-1)}w),\qquad r\ge1.
+ \tag{6a}
+\]
+For$x=2^{-(r-1)}w\ge2t$, both arguments remain in compatible normal binades,
+so$d_r(w)=0$. For$0\le x\le q/2$, both round to zero. On the remaining
+interval$q/2<x<2^pq$, rounding$x$gives$kq$for an integer$k$. If$k$is even,
+rounding$x/2$gives$kq/2$; if$k$is odd, it gives one of the two neighboring
+integer multiples of$q$. Therefore
+\[
+ d_r(w)\in\{-q/2,0,q/2\},\qquad
+ d_r(w)\ne0\Longrightarrow q/2<2^{-(r-1)}w<2^pq.
+ \tag{6b}
+\]
+The proof includes ties: an even$k$has its scaled rounding cell strictly
+inside the final integer cell; an odd$k$has its center on the final midpoint,
+whose even-owner rule selects one neighboring integer. No other correction
+magnitude occurs. The open interval in(6b)has multiplicative width$2^{p+1}$.
+Successive$x$halve, so a single weight has at most$p+1$nonzero changes.
+This bound is independent of the total number of exponent levels queried.
+
+For the clipped-at-one book of~\cite{carrier}, $p=4$and$q=2^{-17}$. On$[0,1]$
+the bound is five and is attained by the BF16 weight
+$w=(171/16)q$ (word$\mathtt{38ab}$). Its old rounded integer weights are
+$11,5,3,1,1,0$over requests$r=0,\ldots,5$, so its successive changes in
+units$q/2$are$-1,+1,-1,+1,-1$. These numbers are derived by analytical, not a
+newly executed witness. They remain to be independently checked if used in
+a numerical implementation.
+
+For weights in$(1,2]$under the same clipped book, the first halving can have
+a separate clipping correction, potentially larger than$q/2$. Subsequent
+weights are at most one, so only five further ternary changes can occur.
+The total bound is six. BF16$w=171/128$ (word$\mathtt{3fab}$)has a nonzero
+first clipping correction and later the five-change pattern above. This
+headroom exception cannot be hidden in a ternary correction format.
+
+For exact REAL weighted sums$P_r=\sum_i Q_p(2^{-r}w_i)v_i$, set
+$\sigma_{ri}=2d_r(w_i)/q$in the no-clipping case. Then
+\[
+ S_r=\sum_i\sigma_{ri}v_i,\qquad
+ P_r=\tfrac12P_{r-1}+\tfrac q2 S_r
+ =2^{-r}P_0+\tfrac q2\sum_{s=1}^r2^{-(r-s)}S_s.
+ \tag{6c}
+\]
+Every column of the correction matrix$\sigma$has at most$p+1$nonzero signs.
+The response matrix can still have full18/19rank as in~\cite{carrier}; sparse
+changes are not low rank. This supplies a different attaining representation
+than computing every complete response independently.
+
+Preparing all$S_r$for$N$value columns can be organized as at most$(p+1)TN$
+signed scalar contributions, plus an original product and output reconstruction.
+This is an arithmetic upper construction, NOT a lower bound or prediction of
+hardware time. It does not require multiplying an extra dense matrix merely to
+observe the weights. However preparation still reads$V$, writes multiple
+output vectors, creates index/sign streams and competes for vector/memory
+service. A dense array realization may still execute zero correction entries.
+No free sparse MAC, cheap scatter, unused RHS bandwidth or overlap is assumed.
+Shift-Accumulate Attention~\cite{shift}already distinguishes arithmetic savings
+from actual packed-instruction support and an idealized ISA projection.
+On-demand repair needs retained/reread$V$or producer recomputation. A fixed
+GEMM arithmetic order is generally not reproduced by(6c); exact-real recovery,
+permitted tolerance and bit-identical native recovery are different contracts.
+
+Existing unrestricted-exponent/factored-scale references may avoid these
+corrections by choosing a different numerical task. The construction is thus
+a conditional example, not established novelty or a reason to commit to an
+attention-only dissertation. Its priority and paid usefulness remain open. The integration/differentiation
+and linear/bilinear composition mechanism is already general in DBSP. Our
+halving recurrence can be conjugated to ordinary differences by rescaling the
+response stream, so naming it a new derivative is insufficient. Ordinary FP32
+addition is not an abelian-group operation; this does not prove that DBSP cannot
+express a native function. Finite words can be placed in, for example, an XOR
+group and native operations lifted as functions. That encoding does not by
+itself preserve cheap sparse changes. A contribution needs a useful primitive
+bound/construction and a paid execution guarantee, rather than a false
+expressibility gap.
+
+\paragraph{Closure under a late shift and new arrivals.}
+For$H=1$store all18nonzero-request numerator responses$P_0,\ldots,P_{17}$and
+matched masses$D_0,\ldots,D_{17}$, defining every later response as zero.
+A common additional attenuation$2^{-s}$of all existing weights shifts the
+response index:$P'_r=P_{r+s}$and$D'_r=D_{r+s}$. If a new block has weights
+$u$in$[0,1]$and values$W$, its response is added:
+\[
+ P^{\mathrm{combined}}_r=P^{\mathrm{old}}_{r+s}+P^{\mathrm{new}}_r,
+ \qquad D^{\mathrm{combined}}_r=D^{\mathrm{old}}_{r+s}+D^{\mathrm{new}}_r.
+ \tag{6e}
+\]
+This is an attaining REAL summary under append and dyadic renormalization for
+the fixed final-weight reference. It is not proof of bit-identical native
+mergeability. All constituent weights, value data, quantizer identity and source
+epochs must remain consistent; a different quantizer or per-group update has
+another state contract. The sparse changes in(6c)permit preparing a new block's
+responses without18independent dense products, but their signed scalar work
+and state traffic remain paid.
+
+For one illustrative tile with128query rows and128value columns, storing all
+18FP32numerator responses plus18FP32masses per row would take1,188,864payload
+bytes. This is only a capacity calculation:
+128query rows are an example, not a mandatoryMdimension; actual FP32stored sums
+need error/control analysis, metadata and access scheduling. Returning many
+responses through an unchanged128-FP32port, or adding them through vector
+units, does not become free because the payload fits. The state can instead
+be represented by differences, but that does not erase the full-rank lower
+bound for exact real linear summaries.
+
+\paragraph{Full physical E4M3 book: the byte count need not depend on clipping at one.}
+The earlier gate used only raw codes0through120 divided by256, explicitly
+clipped at one. Extend the mathematical target to finite-saturating positive
+E4M3FN raw codes0through126 divided by256, whose maximum is$7/4$.
+On sources$w\in[0,2]$, requests$r\ge1$stay at most one, so only$r=0$changes.
+Its six added midpoint thresholds are
+\[
+ 17/16,19/16,21/16,23/16,25/16,27/16.
+ \tag{6d}
+\]
+Each is already a dyadic preimage of an earlier midpoint below one, with the
+same tie owner: an odd numerator congruent to1mod4belongs below, to3mod4above.
+The common continuation partition is therefore unchanged: the same256states
+and representatives attain it. The arbitrary-factor BF16 zero-class and
+singleton separation argument is also unchanged, giving2433states on$[0,2]$.
+This is a later analytical extension, NOTexecuted full-format conformance. The target
+must specify saturation; NaN/overflow-producing conversions, FNUZ biases and
+other FP8 variants are different tasks. The byte ordinal remains a custom
+retained state rather than a native FP8 multiplier operand.
+
+\section{What a histogram plus the old output can recover}
+Now use the fixed final quantizer and dyadic request family of~\cite{carrier}.
+Let$c_i\in\{0,\ldots,255\}$be the previously retained source class of$w_i$,
+and let$y_c$be its BF16 representative. Set
+\[
+ n_c=|\{i:c_i=c\}|,\qquad
+ a_c=Q(y_c),\qquad b_c(r)=Q(2^{-r}y_c).
+ \tag{6}
+\]
+Here$r\ge0$is an integer. The scalar-state contract guarantees that these
+are the actual old and requested final weights; it does not reconstruct$w_i$.
+Assume$D_0=\sum_c n_ca_c>0$and$D_r=\sum_c n_cb_c(r)>0$.
+A zero$D_r$must abstain or follow a separately declared zero-mass convention.
+
+The normalized old/new group masses are
+\[
+ A_c={n_ca_c\over D_0},\qquad B_c={n_cb_c(r)\over D_r}.
+ \tag{7}
+\]
+Because attenuation cannot create a positive final code from an old zero,
+$A_c=0$implies$B_c=0$. Empty/zero-old-mass classes can be omitted. For a value
+coordinate$j$with sound bounds$L_j<U_j$, let$z_{cj}$be the mean of that
+coordinate over class$c$, and put
+\[
+ f_{cj}={z_{cj}-L_j\over U_j-L_j}\in[0,1],\qquad
+ \alpha_j={\mu_{0j}-L_j\over U_j-L_j}=\sum_c A_cf_{cj}.
+ \tag{8}
+\]
+Then the requested real output is
+\[
+ \mu_{rj}=L_j+(U_j-L_j)\sum_c B_cf_{cj}.
+ \tag{9}
+\]
+A histogram plus the old mean therefore defines exactly the finite-group
+conditional expectation problem already solved in~\cite{ipb},Section3.
+
+Order the occupied classes by decreasing$\rho_c=B_c/A_c$, resolving equal
+ratios by any deterministic order. Define$g_r:[0,1]\to[0,1]$by joining the
+prefix points
+\[
+ (0,0),\quad
+ \left(\sum_{c\le m}A_c,\sum_{c\le m}B_c\right).
+ \tag{10}
+\]
+On a segment, its slope is$\rho_m$. Fractional knapsack gives the exact upper
+boundary for unknown continuous$f_c\in[0,1]$at old mean$\alpha$; its lower
+boundary is$1-g_r(1-\alpha)$. Thus
+\[
+ \mu_{rj}\in L_j+(U_j-L_j)
+ [1-g_r(1-\alpha_j),\ g_r(\alpha_j)].
+ \tag{11}
+\]
+Both endpoints are attainable in this REAL range-only information model.
+Group means are independent and can be assigned by constant values within each
+class. Known exact-extremum attainment, correlations, finite native alphabets
+or additional moments can reduce this set; they have not been assumed here.
+
+The width of(11)sets a worst-case information floor: any point prediction from
+ONLYthese data has error at least half the interval width on some admitted
+source. The interval midpoint attains that real minimax radius. A sharper
+value-blind certificate cannot be obtained by renaming the same information.
+This is a specialization of the prior frontier, not a new information theorem.
+
+\section{Native numerical use and paid preparation}
+Suppose a cached native output$\widetilde\mu_{0j}$has a proved error bound
+$\eta_{0j}$relative to the old real mean in(8). Intersect its interval with
+$[L_j,U_j]$and map it to$[\alpha_j^-,\alpha_j^+]\subseteq[0,1]$.
+An empty intersection is a contract failure, not an accepted query. By
+monotonicity a safe new real interval is
+\[
+ [\ell_j,u_j]=L_j+(U_j-L_j)
+ [1-g_r(1-\alpha_j^-),\ g_r(\alpha_j^+)].
+ \tag{12}
+\]
+If the requested native computation has an independently justified deviation
+bound$\eta_{rj}$from(9), then its result lies in
+$[\ell_j-\eta_{rj},u_j+\eta_{rj}]$. Exact outward construction, arithmetic
+rounding, denominator positivity, division, final stores and source/version
+validity are required. No free/native-universal$\eta_{rj}$is supplied by(12).
+For$L_j=U_j$, the real mean is constant whenever$D_r>0$; native rounding must
+still obey its declared contract.
+
+One scalar curve can be shared over all value columns, but constructing it
+requires a histogram, exact/scaled old/new masses, ratio ordering and prefix
+preparation. Its query needs a segment search and interpolation per column.
+An existing quantizer pass may collect counts, but increments, counter storage,
+conflicts and reads/writes are paid operations. Sound value ranges may require
+a pass over$V$unless already provided and versioned. Native error bounds and
+fallback can dominate. A later source or value change invalidates cached state.
+
+The same retained initial histogram and cumulative dyadic exponent can query
+the original anchor directly. Repeatedly propagating only an interval can lose
+source relations. No privacy tensor-product composition formula applies by
+analogy: its random mechanisms and uniform conditional hypotheses~\cite{gdp}
+are not a model of deterministic weight requantization.
+
+The strong simple references are proportionality(3), direct TV/range bounds,
+and bounds using only the minimum/maximum likelihood ratio plus the old mean.
+Full curves must justify their additional preparation and native service over
+these controls. There is no extra matrix multiplication in the mathematical
+curve query, but that alone does not establish a cheaper hardware path.
+The current256-byte decodedLHS and128FP32/512-byte return remain unchanged;
+a ones-column denominator may add an output panel and is not free.
+
+\section{Later analytical check: the objective of scale optimization matters}
+P-Cast Precision~\cite{pcast}explains deployed order/scale choices under stated
+criteria. It is not a new scalar quantizer algorithm. Its largest-binade
+spacing metric is an envelope; the last partial binade need not contain the
+midpoint needed to attain half that spacing. The following analytical example
+clarifies the distinction, not a claim that its conditioned three-criterion
+scale characterization is refuted.
+
+Let$Q_{\mathrm{FN}}$be nearest-even rounding to the full nonnegative finite
+E4M3FN book, with maximum448. For a real$P\in[0,1]$define the scalar decoded
+cast$F_S(P)=Q_{\mathrm{FN}}(SP)/S$. At$S=256$, the largest complete lower
+binade has spacing16and maximum error8, so
+\[
+ \sup_{P\in[0,1]}|F_{256}(P)-P|=8/256=1/32.
+ \tag{14}
+\]
+At$S=264$, the extra interval$[256,264]$stays below the midpoint272between
+256and288, so it all rounds to256. Its maximum error is8, equal to the
+previous complete-binade error. Consequently
+\[
+ \sup_{P\in[0,1]}|F_{264}(P)-P|=8/264=1/33<1/32.
+ \tag{15}
+\]
+The largest-binade spacing metric instead uses32and gives a half-step envelope
+$16/264$, which is not attained on$[0,264]$. This is an explicit terminal-range
+counterexample to treating that envelope as the actual worst error. It does
+not satisfy the separate demand for exact power-of-two intermediate scaling.
+Worst absolute error, relative error, matched mass, distributional MSE and
+bit-exact intermediate arithmetic are distinct objectives.
+
+For one specified native scalar path, let$P$be any finite nonnegative FP32
+value at most one, compute$X=\RN_{32}(264P)$, then
+$Z=\RN_{32}(Q_{\mathrm{FN}}(X)/264)$with a correctly rounded FP32 division.
+Put$u=2^{-24}$and$\eta=2^{-150}$. Monotonicity gives$0\le X\le264$; standard
+normal-plus-subnormal rounding bounds give
+\[
+ |Z-P|\le1/33+2u+2\eta<1/32.
+ \tag{16}
+\]
+Indeed product rounding is at most$264u+\eta$, rounding to E4M3 on this
+interval costs at most8, and final division costs at most$u+\eta$.
+For$S=256$, both scaling operations are exact here and the FP32input$P=31/32$
+attains error$1/32$:248is the midpoint of240and256and rounds to the even code256.
+Thus this direct-division native scalar variant preserves the strict comparison.
+Reciprocal-multiply epilogues and other operation graphs need their own bounds.
+
+This is analytical, not an executed full-FP32 sweep, independent experimental
+reproduction, optimum over every scale, wholeattention guarantee or new PhD
+direction. Static non-dyadic scaling can be worse on individual samples and
+loses an exactness criterion even when its worst component error is smaller.
+The point is to align the numerical objective before declaring any policy optimal.
+
+\section{Research decision}
+This analysis aligns numerical contracts before measuring a controller. The
+preceding fixed-book byte construction is useful supporting material, but is
+not evidence of superiority over factored shared scales. The conditional
+frontier is already prior, so it is a strong baseline and an information ceiling,
+not the PhD's new apparatus. A new measurement is justified only by an unresolved
+native/resource claim that distinguishes these methods under the SAMEobservable
+and paid source assumptions. No model download, new grid or isolated rank test
+is justified by these elementary derivations alone.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One completed weighted sum: an exact sufficiency criterion} (p.~\pageref{basis0}) and
+\emph{A later analytical construction: sparse changes despite full response rank} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-future-rescale.md}{2026-12-13 future rescale} (run 49130348871).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{carrier} companion note note. Future rescaling and minimal retained
+numerical state,13December2026. \texttt{future-\allowbreak{}rescaling-\allowbreak{}and-\allowbreak{}minimal-\allowbreak{}retained-\allowbreak{}state-\allowbreak{}20261213.tex}.
+General proofs analytical; frozen scalar-state gate separately records finite verification.
+\bibitem{mergeable} P. K. Agarwal et al. Mergeable summaries. ACM TODS38(4),26,2013.
+\url{https://doi.org/10.1145/2500128}. Earlier focused Introduction/Section1.1;
+algorithms and proofs not audited.
+\bibitem{ipb} B. Kulynych,S. Asoodeh. Integral Probability Boundaries,
+arXiv2610.38036v1. \url{https://arxiv.org/html/2610.38036v1}.
+Focused Definition1.1/Propositions2.1,2.4,2.6/Section3; later proofs and
+estimators not audited. ROC/knapsack are prior, not our formula invention.
+\bibitem{gdp} J. Dong,A. Roth,W. J. Su. Gaussian Differential Privacy.
+JRSSB84(1),2022. \url{https://doi.org/10.1111/rssb.12454}.
+RSS manuscript Definition2/Section3.1/Definition5/Theorem4 inspected;
+proofs and limit theorems not audited. No native numerical composition transfer.
+\bibitem{dsi} P. Borgnat,P. Flandrin,P.-O. Amblard. Stochastic Discrete Scale
+Invariance. IEEE SPL9(6),2002. \url{https://doi.org/10.1109/LSP.2002.800504}.
+Focused Introduction/SectionII definitions; deterministic background,
+not an AI quantizer result or source of the specialized proofs here.
+\bibitem{certunda} Y. Zhang et al. Certunda,arXiv2612.12468v1.
+\url{https://arxiv.org/html/2612.12468v1}. Earlier focused5.1--5.4;
+normal-range reference/scale invariance; no formal/hardware reproduction.
+\bibitem{softermax} J. R. Stevens et al. Softermax,DAC2021.
+\url{https://arxiv.org/html/2103.09301v1}. Earlier focusedIII/IV;
+RTL and outcomes not reproduced.
+\bibitem{baps} Z. Ye et al. BAPS,arXiv2602.02071v1.
+\url{https://arxiv.org/html/2602.02071v1}. Earlier focused3.1--3.4/Alg1;
+code/HiF8/outcomes not reproduced.
+\bibitem{fused} T. Wu,J. Korhonen,J. Carabano Bravo. Fused-Softmax,
+arXiv2611.09225v1. \url{https://arxiv.org/html/2611.09225v1}.
+Earlier focused4.1--4.2/Alg1; implementation/outcomes not reproduced.
+\bibitem{nvfp4mla} C. Ni et al. NVFP4-MLA,arXiv2611.18972v1.
+\url{https://arxiv.org/html/2611.18972v1}. Earlier focused3.1--3.4/AppC;
+code/outcomes not reproduced.
+\bibitem{pcast} R. Lau. P-Cast Precision in FP8 Attention,
+arXiv2606.06521v1. \url{https://arxiv.org/html/2606.06521v1}.
+Focused2.1--2.2/3.4/4.2/5.1--5.4; source, experiments and complete proofs
+not reproduced. Equations(14)--(16)here are independent analytical checks of the
+scalar objective, not claimed author results.
+\bibitem{shift} K. Ahmed,A. Noor,A. Ul Haq. Shift-Accumulate Attention,
+arXiv2609.09208v1. \url{https://arxiv.org/html/2609.09208v1}.
+FocusedII.B--F/III.A--B; kernels/disassembly/results not reproduced. Existing
+shift-native projection is not an implemented primitive of the model.
+\bibitem{dbsp} M. Budiu,T. Chajed,F. McSherry,L. Ryzhyk,V. Tannen.
+DBSP: Automatic Incremental View Maintenance for Rich Query Languages.
+PVLDB16(7),1601--1614,2023. \url{https://doi.org/10.14778/3587136.3587137}.
+Focused2.2--3/Definition3.1/Proposition3.2/Theorems3.3--3.4/7.2;
+proof report, Lean and implementation not reproduced.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,596 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Prepared rounding crossings and relative source bounds}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the absolute-bound obstruction}
+General statements remain analytical derivations. The frozen finite source gate at
+0be01f9ecd12\allowbreak{}cdbe6300582a\allowbreak{}2b34673fa39e\allowbreak{}dcc5, hosted run49123042532, now passed
+independent replay on its first attempt:486local cases and eight native queries;
+matched exact/bucketed certificates admitted nonidentical queries2/3/4, raw
+certificates admitted none of them. This is not a general proof, native-kernel
+correspondence, NN prevalence, practical acceleration or established novelty.
+A second frozen gate at74ad70d2fd39397b0c735fe9f3b75a5f13c00611,
+run49126082695, now passed on its first attempt: four compiled predicates,
+1140regions,1148direct probes,32query rows, five scalar controls and two epoch
+refusals. Its FP32 observer retained all original finite admissions. General
+proofs remain analytical; the signed-observable and later inverse-search extension
+remain UNEXECUTED. No practical speed or general apparatus priority follows.
+
+Generic interval filtering, relational-cost reasoning and certified rounding
+are existing work~\cite{relcost,certunda}. The question is a useful PAID source
+observation for a particular claim, not renaming those frameworks.
+
+The preceding positive-weight note bounded a target row against an ideal
+attention row, then against a paid anchor. Two separate absolute bounds can
+charge low-format weight rounding even when its effect is common. TorchLean's
+stored-weight result already separates a mass ratio$\beta$ from an interval
+point$z$, with$|\beta-1|\leq u_L+n\eta_L$~\cite{torchlean}.
+Here$u_L$ is low-format unit roundoff,$\eta_L$ its underflow allowance and$n$
+the weight count. These quantities are not measured actual error.
+
+For a positive ordinary BF16 value$c$ strictly inside a normal binade
+$[2^e,2^{e+1})$, let$\Delta=2^{e-7}$ be the local spacing. Then
+$u_{\rm bf16}c=2^{-8}c>\Delta/2$ unless$c=2^e$. Therefore a symmetric
+interval centered at$c$ with radius at least$u_{\rm bf16}c$ cannot fit its
+BF16 rounding cell. At a power of two above the minimum-normal boundary the
+lower-neighbor spacing is$\Delta/2$, so the same interval also fails.
+The minimum-normal boundary needs its own subnormal-spacing rule.
+This is a failure of THIS worst-case absolute bound to prove a single rounded
+value, not proof that the actual computation differs or that every certificate
+fails. Exact tie ownership must be checked, not replaced by a strict-distance
+heuristic. Certunda already discusses worst-case bound failures and quantized
+probabilities comparable to final BF16 spacing~\cite{certunda}.
+
+A more appropriate relative question may compare two post-quantization
+computations directly. The following preparation preserves the actual
+anchor's code positions rather than charging the format-wide error twice.
+
+\section{A fixed codebook and an exact prepared response}\label{basis0}
+Let$0=c_0<c_1<\cdots<c_L$ be a FIXED nonnegative finite codebook, $L\geq2$.
+Let$Q$ be its monotone nearest-value quantizer with a declared owner at every
+midpoint$b_k=(c_k+c_{k+1})/2$, $k=0,\ldots,L-1$. There is no adaptive scale
+in this statement. Restrict source inputs to$[0,H]$, with supplied$H>0$.
+Let$w=(w_i)_{i=1}^n\in[0,H]^n$ be an OBSERVED anchor, $n\geq1$,
+$q_i=Q(w_i)$ its stored weights. Observation and preparation are paid work.
+For a multiplier$\kappa\geq1$ define the compatible raw-input intervals
+\[
+ \begin{gathered} I_i(\kappa)=[w_i/\kappa,\ \min(H,\kappa w_i)],\\
+ \; a_i(\kappa)=\max\{|Q(w_i/\kappa)-q_i|,
+                  |Q(\min(H,\kappa w_i))-q_i|\},
+ \\ B(\kappa)=\sum_i a_i(\kappa).\end{gathered}                    \tag{1}
+\]
+Zero anchors have a singleton interval and contributezero.
+\begin{proposition}
+For the declared Cartesian raw-input contract,
+\[
+ \max_{w'\in\prod_i I_i(\kappa)}\|Q(w')-Q(w)\|_1=B(\kappa).\tag{2}
+\]
+\end{proposition}
+\begin{proof}
+Monotonicity puts every output between the two quantized endpoint values.
+The maximum distance to$q_i$ is attained at one endpoint. Independent choices
+of those endpoints attain the sum. A genuinely shared-query or normalized-row
+constraint can forbid their simultaneous attainment; (2) then remains an
+upper bound but is not claimed exact for that stronger source domain.
+\end{proof}
+
+\section{At most two events per anchor in a one-crossing region}
+For the positive ordered midpoints define
+\[
+ r_* =\min_{0\leq k<L-1}b_{k+1}/b_k>1.
+\]
+Restrict queries to$1\leq\kappa<r_*$. Starting in the rounding cell of$q_i$,
+each endpoint of$I_i(\kappa)$ can cross at mostone adjacent midpoint in its
+direction. Reaching a second would require a multiplier at least the ratio
+of consecutive midpoints. Known clipping to$[0,H]$ removes an upward event beyond$H$; at$H$ itself
+it keeps only an event whose upper code owns equality. An open event located
+exactly at$H$ can never fire and is removed.
+
+The upward event has threshold$b_k/w_i$ and jump$c_{k+1}-c_k$ if
+$q_i=c_k$; the downward event has threshold$w_i/b_{k-1}$ and jump$c_k-c_{k-1}$.
+Absent neighbors have no event. Each threshold is at leastone. At equality,
+an upward event is active only if the upper code owns the tie; a downward
+event only if the lower code owns the tie. Otherwise activation is STRICTLY
+above its threshold. An anchor exactly on a midpoint can thus create an OPEN
+event atone, although$B(1)=0$ always. No tie may be rounded away in preparation.
+
+For each coordinate sort its at-most-two events by threshold, with closed
+activation before open activation at the same threshold. Maintain its current
+amplitude$h_i$, initiallyzero; an event of amplitude$d_i$ increases it to
+$\max(h_i,d_i)$. Emit only the nonnegative increment. Merge all emitted events
+and their tie bits in threshold order and store prefix sums of increments.
+This prepares at most$2n$ weighted events, with$O(n\log n)$ sorting and
+$O(n)$ metadata. A prefix query, including equality only for closed events,
+returns (1) in$O(\log n)$ comparisons plus output access in an abstract exact
+arithmetic model. It is an ordinary event/prefix data structure, not a new
+sorting or quantization theorem. Threshold representation, metadata bandwidth,
+native safe evaluation and construction costs remain obligations.
+For$\kappa\geq r_*$ the compact profile MUST abstain or use another sound
+bound; silently extrapolating its last prefix is unsound.
+
+For fixed multiplier buckets a conservative alternative moves every event to
+an earlier closed bucket boundary. Prefix sums then upper-bound$B$ and can
+be prepared by streaming counters. Moving an event later can underbound it.
+Tightness loss is at most the total event increment moved across the query;
+it is not a universal small-error or fixed-bin performance guarantee.
+Adaptive INT scales need an additional scale relation: unchanged codes alone
+do not imply unchanged decoded values when their scale changes.
+
+\section{Post-quantization quotient transfer without the low-format floor}
+Let actual decoded value rows$v_i\in\R^N$ satisfy
+$L_j\leq v_{ij}\leq U_j$ and$A_j=\max_i|v_{ij}|$. Put
+$D_0=\sum_iw_i>0$, $S_0=\sum_iq_i>0$ and$q'_i=Q(w'_i)$.
+All sums in this section are REAL sums of the specified represented inputs.
+
+For an unmatched denominator define
+\[
+ F_{0j}={\sum_iq_iv_{ij}\over D_0},\quad
+ F'_j={\sum_iq'_iv_{ij}\over D'},\; D'=\sum_iw'_i.
+\]
+For any compatible$w'$,
+\[
+ |F'_j-F_{0j}|
+ \leq {\kappa A_j B(\kappa)\over D_0}
+       +|F_{0j}|(\kappa-1).                              \tag{3}
+\]
+Indeed$D'\in[D_0/\kappa,\kappa D_0]$ and numerator change is at most
+$A_jB$. This bound charges movement of the actual anchor's codes, not a new
+independent$u_L|F|$ term. It does NOT remove the denominator change: identical
+codes can still produce different unmatched-denominator outputs.
+
+For matching denominators use instead$G_0=(\sum_iq_iv_i)/S_0$ and
+$G'=(\sum_iq'_iv_i)/S'$, where$S'=\sum_iq'_i>0$. Normalized nonnegative
+vectors have
+\[
+ \operatorname{TV}(q/S_0,q'/S')\leq\min(1,B(\kappa)/S_0),
+ \; |G'_j-G_{0j}|\leq(U_j-L_j)\min(1,B(\kappa)/S_0). \tag{4}
+\]
+The variation inequality follows by writing the normalized difference with
+common numerator and bounding its L1 norm by$2B/S_0$; the reversed expression
+also gives$2B/S'$. The directional-diameter step is established~\cite{vc}.
+If$B<S_0$ positivity of$S'$ follows automatically; otherwise it requires an
+independent valid premise. When$B=0$, matching inputs/codes/value rows and an
+identical deterministic reduction/division schedule give an EXACT native-output
+match. Raw inputs may differ. This is data equality at this declared cut only;
+controller state, running maxima, past costs and future append observations
+need their own relation~\cite{append}. Unmatched denominators have no such
+native-equality consequence from$B=0$ alone.
+
+\section{A complete conditional post-weight arithmetic allowance}
+For one declared two-pass baseline, suppose the decoded products$q_iv_{ij}$
+are exact in FP32, all nonzero intermediate results are normal, no overflow
+occurs, and additions/division use nearest-even FP32 with unit roundoff$u$.
+Let$h_N,h_D$ be maximum leaf-to-root addition depths of numerator and
+denominator trees. Write$g_N=h_Nu/(1-h_Nu)$ and$g_D=h_Du/(1-h_Du)$, with
+$h_Nu<1$ and$h_Du<1/2$ (hence$g_D<1$). If$S=\sum_iq_i$ and$D$ is the exact sum of the actual
+nonnegative denominator weights, then the native computed quotient$\hat F_j$
+obeys the standard normal-domain forward bound
+\[
+ |\hat F_j-F_j|\leq {S\over D} A_j\epsilon_{\rm acc},
+ \; \epsilon_{\rm acc}={(1+u)(1+g_N)\over1-g_D}-1. \tag{5}
+\]
+To prove it, bound numerator error by$g_NS A_j$, denominator relative error by
+$g_D$, and final division relative error by$u$. The triangle inequality and
+$|\sum_iq_iv_{ij}|\leq S A_j$ give (5). Inexact products add their own factor;
+subnormals need mixed absolute allowances. FP32 output storage alone does not
+establish these assumptions for a matrix unit~\cite{certunda}.
+
+For an observed native anchor$\hat F_0$ with allowance$E_{0j}$ from (5),
+combine (3), $|F_0|\leq|\hat F_0|+E_0$ and
+$S'/D'\leq\kappa(S_0+B)/D_0$. An unmatched native target then satisfies
+\[
+ |\hat F'_j-\hat F_{0j}|
+ \leq {\kappa A_jB\over D_0}+|\hat F_{0j}|(\kappa-1)
+       +\kappa E_{0j}+E'_j,                              \tag{6}
+\]
+where$E'_j\leq\kappa(S_0+B)A_j\epsilon_{\rm acc}/D_0$ for the SAME
+assumed topology. Matching denominators use (4) plus their two allowances,
+or the stronger identical-input native rule when$B=0$.
+This completes only the POST-WEIGHT baseline. Acquiring a sound$\kappa$ from
+uncomputed QK, finite exponentials and online rescaling is not free or solved
+by (5). A sequential tree can have depth$n-1$, whereas a balanced tree has
+$\lceil\log_2n\rceil$; neither may be silently substituted for the actual
+reference. Correct exponentials or GPU truncation windows require their own
+validated contract. No full target-accelerator guarantee is claimed.
+
+\section{A strong smaller observer for the zero-vector resource query}
+If the query concerns only skipping all-zero physical source packets, the
+full amplitude profile may be unnecessary. Partition source indices into
+nonempty packets$J_g$, $g=1,\ldots,G$, and let$M_g=\max_{i\in J_g}w_i$.
+For a nearest codebook whose zero cell owns its first midpoint$b_0=c_1/2$,
+the compatible packet is certainly zero if
+$Q(\min(H,\kappa M_g))=0$, and certainly nonzero if$Q(M_g/\kappa)>0$.
+Without active upper clipping these conditions are
+\[
+ \kappa M_g\leq b_0,\; M_g/\kappa>b_0.              \tag{7}
+\]
+Sorted packet maxima give lower/upper active-packet counts by threshold
+queries. This is the earlier shared-threshold/OR-max principle, not a new
+zero-gating algorithm. It uses$O(G)$ metadata instead of the amplitude
+profile's$O(n)$ events. Grant it as a stronger comparator before proposing
+an amplitude observer for a control-only query. Unknown relations between
+raw source coordinates can prevent joint attainability; these are sound
+per-packet bounds, not a universal exact whole-execution score range.
+
+For a fixed ungated operator, operation/panel counts are known without ANY
+numerical source observation. Grant that stronger zero-acquisition baseline
+for a static-cost-only claim. A useful exact-output certificate does not
+establish a gain on a resource question that needed no outputs at all.
+One scalar zero is not necessarily a saved transfer or cycle. The known
+interface is256LHSbytes per issue and128FP32 returns, with BF16K128/N128 or
+FP8K256/N128. These are native packet dimensions, not an M128 requirement.
+Even an all-zero packet needs an implemented legal skip/gate contract before
+charging a resource saving. Banks, RHS ports, retained metadata and overlap
+remain explicit. Do not equate count of changed codes with device energy.
+
+\section{Observer fusion changes physical arity and possibly numerical semantics}
+Certunda Section5.4 obtains a matching denominator through an extra column
+of ones, alongside its hardware-specific chunk arithmetic~\cite{certunda}.
+For a width$W$ array, augmenting$N$ useful columns by$r\geq1$ statistic columns
+changes the number of N-panels by
+\[
+ \Delta P=\lceil(N+r)/W\rceil-\lceil N/W\rceil.          \tag{8}
+\]
+At the current$W=N=128$ and$r=1$, this is one additional panel: total two
+instead ofone. This is a declared panel-count consequence, NOT measured
+runtime/energy or a claim about Certunda's evaluated GPUs. Unused tail lanes
+can avoid an additional panel but do not imply zero switching or metadata cost.
+A separate vector reduction is another implementation with its own ports/work.
+
+Moreover a ones column sums the representation actually entering the array.
+It cannot magically observe an unquantized weight sum from quantized inputs.
+Replacing that original denominator by the fused one changes the numerical
+algorithm; it is not neutral instrumentation. Signed LOW partials need their
+center/HIGH corrections before logical positive mass is available. These
+arity and semantics checks are prerequisites to pricing an observer, not a
+new matrix-checksum or abstract-cost framework.
+
+\section{A cheap conditional multiplier for a declared two-pass IEEE path}\label{basis1}
+This section closes the input-multiplier obligation for ONE specified
+arithmetic model, not for online FlashAttention or an unvalidated matrix unit.
+Let$\mathsf K\in\R^{n\times d}$ be the actual BF16 key matrix and$q_m\in\R^d$
+the actual BF16 query. Let$\lambda>0$ be a SUPPLIED FP32 scale constant,
+used as its exact represented real value in the ideal reference. Prepare
+\[
+ A_h=\max_i|\mathsf K_{ih}|,\quad
+ R_h=\max_i\mathsf K_{ih}-\min_i\mathsf K_{ih}.
+\]
+The target scores are FP32 nearest-even multiplication by$\lambda$ after
+an addition tree of depth$h_Q$ over exact BF16 products. Put
+\[
+ a_m=\sum_h|q_{mh}|A_h,\quad
+ C_m=\lambda[\gamma_{h_Q}(u)+u(1+\gamma_{h_Q}(u))]a_m,
+\]
+where$\gamma_h(u)=hu/(1-hu)$ and$h_Qu<1$. Then score error against
+$\lambda\sum_hq_{mh}\mathsf K_{ih}$ is at most$C_m$ for every key.
+For anchor query$q_0$ define
+\[
+ B_m^{\rm key}=\lambda\sum_h|q_{mh}-q_{0h}|R_h,
+ \; W_m=\lambda\sum_h|q_{mh}|R_h+2C_m,
+ \; E_{t,m}=uW_m+\eta_{32},
+\]
+with$\eta_{32}=2^{-150}$ the FP32 half-minimum-subnormal allowance.
+The target takes its EXACT maximum of the finite computed scores, then
+rounds each subtraction to FP32 and applies correctly rounded FP32 exponential.
+Actual score-difference oscillation between queries is bounded by
+$B_m^{\rm key}+2(C_m+C_0)$. Subtracting each row's own maximum removes a
+constant lying between its minimum and maximum score difference. Therefore
+the two actual exponential-input vectors differ coordinatewise by at most
+\[
+ R_m^{\exp}=B_m^{\rm key}+2(C_m+C_0)+E_{t,m}+E_{t,0}.   \tag{9}
+\]
+Assume the rounded exponential inputs lie in$[-64,0]$, so their exponential
+results are normal positive FP32 numbers, and let$u_e=u$ be their relative
+rounding allowance. The observed anchor weights$w_i$ and target weights$w'_i$
+then meet
+\[
+ w_i/\kappa_m\leq w'_i\leq\min(1,\kappa_mw_i),\quad
+ \kappa_m=e^{R_m^{\exp}}{1+u_e\over1-u_e}.              \tag{10}
+\]
+For$0\leq R_m^{\exp}<1$, a simpler sound choice avoiding an exponential in
+the observer is
+\[
+ \bar\kappa_m={1+u_e\over(1-u_e)(1-R_m^{\exp})},         \tag{11}
+\]
+using$e^r\leq1/(1-r)$. Every scalar bound must be exact or outward-rounded.
+Queries outside the profile cap abstain; the larger multiplier must not be
+clipped down to the cap. The target's own exponentials still execute on a
+fallback; (11) only avoids exponentiation in the observer.
+
+Normal-domain product/tree assumptions may be certified conservatively from
+represented inputs. Let$e_q$ and$e_K$ be minimum least-nonzero-bit exponents
+of nonzero query/key values. Every exact product and every partial sum lies
+on grid$2^{e_q+e_K}$. If that quantum is at least FP32 minimum-normal and
+absolute-sum/rounding bounds stay below maximum-finite, all nonzero partials
+are normal. The FP32 scaling product needs its additional$\lambda$ grid and
+range check. This is a sufficient guard, with charged bit/range reductions;
+it can reject valid cases. All-zero operands have a separate exact rule.
+Quantized-weight/value numerator trees need analogous input-grid and range
+checks. Division needs its own minimum-result/range allowance or mixed error.
+This does not silently transfer an IEEE tree proof to hardware truncation.
+
+Equations(9)--(11) cost$O(d)$ per query after$O(nd)$ current-key preparation.
+Their independent score-rounding terms leave a nonzero floor even for equal
+queries; exact input duplication is a stronger trivial specialization.
+The formula is not necessarily tight enough to admit any useful query.
+Online maximum/rescaling histories are excluded: quantizing before later
+rescaling generally cannot be replaced by rounding against one final maximum.
+Preparing one profile per actual tile plus a valid state relation is a different
+method and has not been specified or validated here.
+
+\paragraph{Later analytical extension: query-specific signed response.}
+For a declared ADDITIVE observable$C(w')=C_{\rm fixed}+\sum_i\psi_i(Q(w'_i))$,
+where each$\psi_i$ is an explicitly priced scalar-code function, use the same
+one-crossing events. At a coordinate, compatible codes are its anchor and at
+most its two neighbors. Therefore its upper contrast to the anchor is the
+maximum ofzero and the ACTIVE neighbor contrasts
+$\psi_i(c_{k\pm1})-\psi_i(c_k)$; its lower contrast is their minimum withzero.
+Two monotone nonnegative increment profiles, for the upper contrast and minus
+the lower contrast, give an exact independent-box observable interval below
+$r_*$. No monotonicity of$\psi_i$ is needed in this restricted region.
+Outside it, arbitrary code costs can peak at an interior code and the endpoint
+shortcut is generally invalid. Shared-coordinate guards or resource contention
+also invalidate additivity. Physical packet guards may admit the cheaper
+max-statistic quotient above. This is ordinary finite parametric transfer,
+not a claim that bit flips or scalar zeros have additive device energy.
+The frozen first gate still tests the amplitude/quotient/packet contracts,
+not this later signed-observable extension.
+
+\section{Selection and remaining falsifiable work}
+The profile is a candidate prepared observation service, not a selected PhD
+algorithm or established priority. Searches did not establish an identical
+prepared profile, which does NOT prove novelty. Prefix queries, interval
+endpoints, rounding cells and normalized positive-weight bounds are prior.
+Potential content lies in a useful compositional acquisition/cost result and
+actual domain-specific transfer, not those elementary ingredients alone.
+
+Do not launch a new model campaign or extend the old phase/cycle grids. A
+small frozen exact-arithmetic profile falsification could check event ties,
+zero weights, clipping, abstention outside$r_*$, outward buckets and quotient
+transfer. It must compare against direct endpoint scans AND the cheaper
+packet-max observer for control-only claims. Such a gate would validate this
+service, not finish QK/exp/rescale acquisition, prove NN headroom or justify a
+new general scientific apparatus. A later prepared-probability-protocol.md now freezes ONE finite
+integrated falsification BEFORE implementation. That finite gate is now complete and retained without retuning. Its report is
+in tensor-inference-experiments/reports/2026-12-13-prepared-probability.md.
+It does not execute the later signed-observable or threshold-compilation claims.
+
+\section{Later analytical: compile the actual acceptance query before runtime}
+\textbf{UNEXECUTED after the frozen gate.} This is a stronger baseline for its
+observer, not a new experiment or a new general theory. PiSO already sweeps
+quantizer transitions and maintains objectives incrementally~\cite{piso}.
+Monotone predicate inversion and interval filters are ordinary tools.
+
+Fix the anchor, value tensor, codebook, accumulation graph, exported BF16
+rounding rule and metadata epoch. Only the envelope multiplier$\kappa$ varies.
+Let$B(\kappa)$ be the previously defined nondecreasing exact response. Write
+$c_j$ for the native FP32 anchor output at coordinate$j$, $a_j=\mathrm{RN}_{16}(c_j)$,
+$A_j=\max(|L_j|,|U_j|)$ for its value amplitude, and$\epsilon$ for the fixed
+post-weight accumulation allowance. The BF16 rounding cell of$a_j$ has finite
+boundaries$\ell_j,r_j$, with each boundary owned or excluded by the declared
+tie rule. Assume finite nonoverflow outputs. Set
+\[
+ m_j=\min(c_j-\ell_j,r_j-c_j)\geq0.
+\]
+An interval$[c_j-t,c_j+t]$ rounds entirely to$a_j$ exactly when$t\leq m_j$,
+with strict inequality at a nearest boundary that excludes$a_j$. If both sides
+are equally near, equality requires both boundaries to be owned. Thus a
+margin is a value \emph{and an equality-ownership bit}, not a plain tolerance.
+
+For matched normalization, the symmetric radius is
+\[
+ t_j(B)=(U_j-L_j)\min(1,B/S_0)+2A_j\epsilon,
+\]
+where$S_0>0$ is anchor decoded mass. Every$t_j$ is nondecreasing in$B$.
+The stronger identical-code rule separately accepts$B=0$. Consequently the
+complete sufficient certificate, including this special rule, is downward
+closed in$\kappa$ on$[1,r_*)$. A zero width$U_j=L_j$ removes that coordinate's
+$B$ dependence; a negative$ m_j-2A_j\epsilon$ may make its interval certificate
+empty but does not invalidate the$B=0$ same-graph rule.
+
+For raw normalization, let$D_0>0$ be raw anchor mass. Its radius can be written
+\[
+ t_j(\kappa,B)=\kappa(\alpha_jB+\beta_j)-|c_j|,\quad
+ \alpha_j={A_j(1+\epsilon)\over D_0},\quad
+ \beta_j=|c_j|+{2A_j\epsilon S_0\over D_0}.
+\]
+Both coefficients are nonnegative, so acceptance is also downward closed.
+On any plateau of$B$, all active coordinate tests are scalar rational upper
+bounds on$\kappa$. Degenerate zero coefficients and boundary ownership must
+be handled directly, not by dividing by zero.
+
+For either operator, its full sufficient acceptance set is empty or an interval
+with lower endpoint1 and a single upper cut$\kappa_*$, possibly excluded.
+The cap$r_*$ remains excluded. Preparation can traverse response plateaus,
+intersect the coordinate bounds and retain only this cut, its equality bit and
+the fixed metadata identity. It need not expose the whole response or evaluate
+128 coordinate intervals \emph{per query} when the only requested answer is
+this one fixed certificate. This does not claim that the certificate is complete
+for true native output equality: it compiles the chosen sufficient predicate.
+Changing values, anchor, receiver, tolerance or graph requires invalidation or
+repreparation. Keep the profile for a different family of requested queries.
+
+The source bound admits another ordinary algebraic elimination. Let$u=2^{-24}$,
+$\eta=2^{-150}$, $\gamma=7u/(1-7u)$ and
+$c_A=\lambda[\gamma+u(1+\gamma)]$. For key maxima$A_h$ and ranges$R_h$,
+\[
+ C_0=c_A\sum_h|q_{0h}|A_h,\quad
+ r_0=(2+2u)C_0+u\lambda\sum_h|q_{0h}|R_h+2\eta,
+\]
+\[
+ d_h=\lambda R_h,\quad
+ b_h=(2+2u)c_AA_h+u\lambda R_h.
+\]
+The previous exponential-input discrepancy bound becomes
+\[
+ R(q)=r_0+\sum_h\bigl(d_h|q_h-q_{0h}|+b_h|q_h|\bigr).
+\]
+No new matrix multiplication occurs. For$R(q)<1$, the rational multiplier
+passes an included cut exactly when
+\[
+ R(q)\leq1-{1+u\over(1-u)\kappa_*};
+\]
+an excluded cut requires strict inequality. An empty acceptance set cannot be
+represented by pretending this threshold is positive. All original normality,
+overflow and exp-domain guards still apply; exact duplicate inputs retain their
+cheaper separate rule. The online computation is a weighted absolute-difference
+sum and weighted absolute-value sum, not a response query plus128 certificates.
+
+This describes exact/outward algebra, not a fixed-width observer implementation.
+Representing coefficients and evaluating sums with finite arithmetic needs a
+separate directed bound; a rounded upper$R$ and rounded lower admissible
+threshold give a sufficient guard, with extra possible refusals. Preparation,
+coefficient storage/epoch invalidation, scan timing and fallback are paid.
+The frozen first gate did not execute this compiler or prove its speed.
+The next useful question is whether this stronger query-specific reference can
+be realized cheaply with a sound finite-arithmetic service, not another expansion
+of the same synthetic query set. Generic weakest preconditions or monotone
+filter compilation are not newly invented by this specialization.
+
+\paragraph{analytical finite-arithmetic guard; finite scope now verified by the second gate.}
+The preceding scalar predicate is an instance for existing generated
+floating-point filtering~\cite{filters}, not a proposed new filter framework.
+One conservative explicit realization avoids directed rounding online.
+Let$D_h$ be a finite nonnegative FP32 upper rounding of$d_h/(1-u)$,
+$E_h$ an upper rounding of$b_h$, and$R_0$ an upper rounding of
+$r_0+\eta\sum_hD_h$. Preparation must refuse if these are not finite.
+For finite BF16 inputs represented exactly in FP32, set
+\[
+ z_h=\mathrm{RN}_{32}(q_h-q_{0h}),\quad
+ x_h=\mathrm{RN}_{32}(D_h|z_h|),\quad
+ y_h=\mathrm{RN}_{32}(E_h|q_h|).
+\]
+For finite$z_h$, the mixed RNE bound gives
+$|q_h-q_{0h}|\leq(|z_h|+\eta)/(1-u)$. Therefore
+\[
+ R(q)\leq T:=R_0+\sum_h(D_h|z_h|+E_h|q_h|).
+\]
+For$d=128$, sum the256products$x_h,y_h$ using a balanced depth8 FP32 tree,
+then add$R_0$, obtaining$\widehat T$. Assume ordinary IEEE RNE with gradual
+underflow, no reassociation/FMA substitution, and refuse on any nonfinite
+result. There are256product rounds and256addition rounds; each term passes
+through at most10rounds. Nonnegativity and the usual product-of-errors bound
+then give the sufficient mixed allowance
+\[
+ |\widehat T-T|\leq\gamma_{10}(u)T+\rho,\quad
+ \rho={512\eta\over1-10u},\quad\gamma_{10}(u)<1.
+\]
+Each local absolute rounding allowance propagates through at most ten remaining
+rounds, bounded by$1/(1-10u)$; summing512such allowances gives$\rho$.
+Observer subnormals are allowed by this conservative bound. Target QK/PV
+normality hypotheses remain separate and unchanged.
+
+Let$\theta$ be the exact source admissibility threshold from the previous
+paragraph, and prepare a finite FP32 number
+$\theta_F\leq(1-\gamma_{10}(u))\theta-\rho$. Then
+$\widehat T\leq\theta_F$ is sufficient for$R(q)\leq\theta$; use a strict
+comparison if its endpoint is excluded. Negative thresholds simply admit no
+nonnegative sum. This is a fixed-width sufficient implementation, not exact
+reproduction of every rational-certificate admission. It must retain the
+source normal/range/domain and metadata-epoch checks plus paid fallback.
+
+Its declared graph has128subtractions,256products and256adds, absolute values,
+finite checks and one final comparison, with prepared coefficient/threshold
+reads. This is not a measured instruction count or price for the target device;
+actual vector reduction bandwidth, register/SRAM capacity and overlap with the
+matrix path still need an explicit service model. Underflow protection, invalid
+preparation and exact duplicate specialization are existing filter concerns,
+not new discoveries. The second frozen gate implements this graph only on the stated eight queries and fixed scalar controls; its general derivation is still analytical.
+
+\paragraph{Later analytical: move sufficient source-domain guards into preparation.}
+For a nonempty compiled threshold$0\leq\theta<1$, admission implies
+$R(q)\leq\theta$. The original definitions give$R(q)\geq2C_q$ and
+\[
+ W_q\leq\lambda\sum_h|q_{0h}|R_h+B_q^{\rm key}+2C_q
+      \leq W_0+R(q)-4C_0\leq W_0+\theta.
+\]
+Thus the single PREPARATION condition
+$(1+u)(W_0+\theta)+\eta\leq64$ implies the exp-range guard for every
+admitted query, including the anchor. Also$C_q=c_A\sum_h|q_h|A_h$ with
+$c_A>0$, so admitted queries have$\sum_h|q_h|A_h\leq\theta/(2c_A)$.
+Checking this amplitude upper bound, multiplied by$(1+\gamma_7)\max(1,\lambda)$,
+against the declared QK/scale overflow limit during preparation discharges
+that range test for every admitted query. These are sufficient restrictions;
+failure of preparation need not imply the original certificate is invalid.
+The query's own minimum nonzero LSB and finite-word guard still have to be
+acquired online, and all value/numerator/division guards must be prepared from
+the current value epoch. All-zero queries need an explicitly separate rule or
+refusal. This algebra does not license trusting old per-query truth records as
+an online source observer. These two source-domain reductions are analytical and
+have not been executed by the original gate.
+
+\paragraph{Later analytical stronger preparation baseline: search the final float threshold.}
+This extension is UNEXECUTED and outside both frozen gates. The current compiler
+materializes all pieces for independent audit; no optimal preparation claim is
+justified. Even a sorted profile may be unnecessary for ONEfixed boolean query.
+Fix the prepared coefficients and the finite nonnegative sum$\widehat T$.
+For a candidate nonnegative FP32 threshold$t$, define
+\[
+ \Theta(t)={t+\rho\over1-\gamma_{10}(u)}.
+\]
+Admitting$\widehat T\leq t$ implies$R(q)\leq\Theta(t)$. Test all preparation
+domain conditions at$\Theta(t)$ and apply the original receiver predicate at
+$\kappa=(1+u)/[(1-u)(1-\Theta(t))]$, using a direct endpoint-code scan instead
+of a prepared profile. If this succeeds, the candidate threshold is sound.
+These sufficient tests are monotone in$t$. Nonnegative finite FP32 words have
+the same order as their unsigned bits and fewer than$2^{31}$members. Binary
+search therefore finds the largest successful threshold with at most32such
+predicate evaluations, or finds no nonnegative threshold. The final comparison
+can be inclusive, because endpoint ownership is already tested by the original
+predicate at$\Theta(t)$. This can avoid an unnecessary strict comparison when
+an already downward-rounded threshold lies strictly inside an open exact cut.
+
+This is ordinary monotone search over an ordered finite implementation domain,
+not a new optimizer. Maximality is only relative to the declared coefficients,
+rounding allowance, sufficient predicate and datatype, not all sound observers.
+It neither obtains the live statistics free nor establishes NN prevalence.
+It is a mandatory analytical stronger comparator before claiming that a full
+profile/region compilation is necessary or its preparation optimal. No new
+code, protocol, job or numerical improvement was produced for this extension.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A fixed codebook and an exact prepared response} (p.~\pageref{basis0}) and
+\emph{A cheap conditional multiplier for a declared two-pass IEEE path} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-prepared-probability.md}{2026-12-13 prepared probability} (run 49123042532).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-compiled-observer.md}{2026-12-13 compiled observer} (run 49126082695).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{certunda} Y. Zhang,V. Dimitrov,S. Bojja Venkatakrishnan,S. Hamidi
+Dehshali. Certunda, arXiv2612.12468v1.
+\url{https://arxiv.org/html/2612.12468v1}. Focused Sec4.2/5.4 revisit;
+full proofs/code/hardware validation not reproduced.
+\bibitem{torchlean} TorchLean contributors. OnlineSoftmax.lean, commit
+41562cf021e8419ecc57f18065d2d4485a5444a6.
+\url{https://github.com/lean-dojo/TorchLean/blob/41562cf021e8419ecc57f18065d2d4485a5444a6/TorchLean/Verify/RuntimeApprox/OnlineSoftmax.lean}.
+Stored-weight declarations/source text; no build/dependency or device audit.
+\bibitem{vc} X. Li et al. VC-Attention, arXiv2609.15810v2.
+\url{https://arxiv.org/html/2609.15810v2}. Consistent denominator and
+positive normalized-weight geometry are explicit prior.
+\bibitem{relcost} E. Cicek et al. Relational Cost Analysis, POPL2017.
+Existing limited primary reading; no novel generic relational calculus claimed.
+\bibitem{append} J. He,D. Yu. Append-Observational Geometry and Nonlinear
+Widths of Softmax Attention States, arXiv2611.38381v2. Existing open-loop
+state/continuation comparator, not a native controller-state certificate.
+\bibitem{piso} J. Amboage et al. Optimal Post-Training Quantization Scales
+and Where to Find Them, arXiv2606.10890v2.
+\url{https://arxiv.org/html/2606.10890v2}. Focused Sec3.1--3.2 and
+AppendixC tie/transition reading; full proofs/code/experiments not audited.
+\bibitem{filters} T. Bartels,V. Fisikopoulos,M. Weiser. Fast floating-point
+filters for robust predicates. BIT Numerical Mathematics63,31(2023).
+\url{https://doi.org/10.1007/s10543-023-00975-x}.
+Focused Definition4, Sec3.1 interface and Sec3.3 motivation only; full recursive
+proofs and implementation not audited. This is an existing generic comparator.
+\end{thebibliography}
+\end{document}

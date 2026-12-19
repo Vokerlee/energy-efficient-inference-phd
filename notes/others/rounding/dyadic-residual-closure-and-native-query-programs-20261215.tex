@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Dyadic residual closure and queries on canonical native operands}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, predecessor and the proposed positive construction}
+This is a new analytical derivation, not an experiment or machine-checked proof.
+The canonical witness,
+its integer XOR/MSB implementation, fixed-tolerance action predicates and
+min/max closure ALREADY exist in earlier notes. The interval-bit
+selection problem has public prior~\cite{interval}. Replacing a binary search
+with that old implementation is not a new algorithm.
+
+General completeness of abstract interpretation is established~\cite{complete}.
+Order-invariant lattice aggregation is also established~\cite{ordinal}.
+Neither generic commuting-diagram notation nor structural induction is new.
+The additional candidate is a NONMONOTONE residual primitive that commutes
+with this particular canonical map, closes in a native floating codebook,
+and extends which later query programs can use a retained operand without
+the original source. Priority and practical value remain unestablished.
+
+\section{The same-budget canonical map}\label{basis0}
+Fix an absolute tolerance $\varepsilon>0$. For a nonzero dyadic number
+$z=m2^t$ with odd integer $m$, its coarsest grid is $q(z)=2^t$.
+Zero has highest priority. Let $\phi=\phi_\varepsilon$ select the unique
+dyadic point of highest priority in $[x-\varepsilon,x+\varepsilon]$.
+The map is defined for real $x$ here, with dyadic stored sources as the
+implementation case. All arithmetic in the mathematical specification is exact.
+
+For completeness, choose the unique power of two
+\[
+                         \varepsilon<q\le2\varepsilon. \tag{1}
+\]
+The interval has length $2\varepsilon\ge q$, so it contains a $q$-grid point.
+It contains at most one EVEN multiple of $q$, because $2q>2\varepsilon$.
+If an even multiple is present, it defeats every odd multiple and is selected.
+If none is present, there is exactly one eligible odd multiple: two adjacent
+odd multiples would include an even one between them. Thus this two-grid rule
+defines the same unique highest-priority point. It also covers zero.
+
+The earlier proof gives monotonicity and oddness. The rule immediately gives
+\[
+ |\phi(x)-x|\le\varepsilon,\qquad
+ \phi(x)=0\iff |x|\le\varepsilon,\qquad
+ \phi(\phi(x))=\phi(x).                                \tag{2}
+\]
+Every output is a multiple of $q$ with coarsest grid greater than epsilon.
+The same rule proves the translation identity
+\[
+             \phi(x+2kq)=\phi(x)+2kq\quad(k\in\mathbb Z),\tag{3}
+\]
+because it translates eligible grid points and preserves their parity.
+It does NOT imply equivariance under an arbitrary fixed-point translation.
+For example, at $\varepsilon=1/2$, $\phi(3/2)=2$, while
+$\phi(3/2-1)=0\ne\phi(3/2)-1$.
+
+\section{A nonlinear positive closure}
+For a period $s=2^a$, with integer $a$, define the absolute grid residual
+\[
+              d_s(x)=\operatorname{dist}(x,s\mathbb Z)
+                    =\min_{k\in\mathbb Z}|x-ks|.       \tag{4}
+\]
+It is the magnitude of nearest-grid rounding error, independent of tie
+ownership. This triangular-wave function is not globally monotone.
+
+\begin{proposition}[Dyadic residual commutation; analytical]
+For every real $x$, every $\varepsilon>0$ and every dyadic period $s$,
+\[
+                        d_s(\phi(x))=\phi(d_s(x)).     \tag{5}
+\]
+\end{proposition}
+\begin{proof}
+If $\varepsilon\ge s/2$, then $d_s(x)\le s/2\le\varepsilon$, so the right
+side is zero. Since $q>\varepsilon\ge s/2$ and both $q,s$ are powers of two,
+$q$ is a multiple of $s$. Every $\phi(x)$ is then on $s\mathbb Z$, giving
+zero on the left as well.
+
+If $\varepsilon<s/2$, (1) gives $q\le s/2$, so $s$ is a multiple of $2q$.
+Choose a nearest grid point $ks$ and put $r=x-ks\in[-s/2,s/2]$.
+Translation (3) gives $\phi(x)-ks=\phi(r)$. The endpoints $\pm s/2$ are
+fixed by $\phi$, since their coarsest grid $s/2$ exceeds epsilon and no
+higher-priority point is within epsilon. Monotonicity therefore gives
+$\phi(r)\in[-s/2,s/2]$. It follows that
+\[
+ d_s(\phi(x))=|\phi(r)|=\phi(|r|)=\phi(d_s(x)),
+\]
+where oddness, monotonicity and $\phi(0)=0$ justify the middle equality.
+The magnitude at a nearest-grid midpoint is the same for either choice of $k$.
+\end{proof}
+
+\subsection{Complete period classification at a fixed budget}
+The operator in (4) also makes sense for any real period $s>0$.
+\begin{proposition}[analytical compatibility classification]
+For fixed epsilon and its $q$ from (1), identity (5) holds for EVERY real
+source $x$ if and only if
+\[
+ s\in\{q/m:m\in\mathbb N,\ m\ge1\}
+       \ \cup\ \{2mq:m\in\mathbb N,\ m\ge1\}.          \tag{5a}
+\]
+For a fixed $s$, compatibility for EVERY positive tolerance holds exactly
+when $s$ is a power of two, rather than an arbitrary dyadic rational.
+\end{proposition}
+\begin{proof}
+The image of $\phi$ is exactly $q\mathbb Z$: every such point is fixed and
+the two-grid rule produces no others. Commutation requires
+$d_s(kq)\in q\mathbb Z$ for every integer $k$.
+If $s<q$, already $k=1$ gives $d_s(q)\le s/2<q$, so it must be zero,
+forcing $q/s$ to be an integer. Such a period is sufficient because
+$s/2\le q/2\le\varepsilon$ and every encoded value lies on its grid.
+The case $s=q$ is included by the same sufficient argument.
+
+If $q<s<2q$, then $d_s(q)=s-q\in(0,q)$ contradicts image closure.
+If $s\ge2q$, either $s/(2q)$ is an integer already, or put
+$k=\lceil s/(2q)\rceil$. Then $s/2<kq<s$, so
+$d_s(kq)=s-kq$ and image closure forces $s/q$ to be an integer.
+An odd such integer is at least 3. At $x=s+q/2$, the unique eligible even
+$q$-point is $s+q$, while $d_s(x)=q/2\le\varepsilon$.
+Thus $\phi(d_s(x))=0$ but $d_s(\phi(x))=q$, a contradiction.
+For an even integer multiple of $q$, translation (3) and fixed endpoints
+$\pm s/2$ prove (5) exactly as before.
+
+Every power-of-two period has already been proved compatible for all epsilon.
+If $s$ is not a dyadic rational, choose a power $q<s/2$; then $s/q$ is not
+an integer and (5a) fails. Otherwise write $s=m2^a$ with odd integer $m>1$
+and choose $q=2^a$; its odd multiple fails. Such a $q$ is realized by
+epsilon $q/2$.
+\end{proof}
+This concerns one particular canonical map, not all functions or quantizers.
+The proof is analytical; targeted web searches do not establish priority.
+
+The power-of-two proof uses the period and the actual parity rule, not just a
+Lipschitz bound. At $\varepsilon=1/2$, period $s=3$ and $x=3/2$,
+$\phi(d_3(x))=2$ but $d_3(\phi(x))=1$. An arbitrary real scale cannot be
+substituted for $2^a$.
+
+Signed rounding error also lacks this identity. Let $s=1$,
+$\varepsilon=1/16$, $x=23/16$ and
+$r_s(x)=x-s\operatorname{RN}_{\rm even}(x/s)$.
+Then $\phi(x)=3/2$, $\phi(r_s(x))=1/2$, but
+$r_s(\phi(x))=-1/2$. This is an exact analytical midpoint example, not a measured
+neural phenomenon. Error signs, correlations and receiving products cannot
+inherit (5) from an absolute-residual theorem.
+
+\section{A closed class of future query programs}\label{basis1}
+Consider a finite scalar-output DAG $F$ with source coordinates
+$x_1,\ldots,x_n$. Nodes may be projections/copies, min, max, absolute value,
+ReLU, and any $d_{2^a}$ with a prescribed integer period exponent.
+Constants are permitted only when fixed by $\phi$. All nodes use exact
+mathematical values; no unmodeled casts or exceptional values are admitted.
+The earlier min/max/absolute-value rules and (5) imply by induction
+\[
+ F(\phi(x_1),\ldots,\phi(x_n))=\phi(F(x_1,\ldots,x_n)).\tag{6}
+\]
+The output is the SAME canonical witness of the original query, rather than
+an approximation charged a new epsilon at each node. In particular,
+\[
+ F(\phi(x))=0\iff |F(x)|\le\varepsilon.                \tag{7}
+\]
+The bound and predicate remain independent of DAG depth and fanout. They
+do not preserve arbitrary comparisons, argmax indices, derivative masks,
+counts, sums, squared-error losses, GEMMs or a learned numerical controller.
+For example, a threshold at an arbitrary number cannot be replaced with a
+zero test merely because the threshold itself is a fixed point.
+
+For a finite source multiset $D$, the exact maximum residual profile is
+$f_D(a)=\max_{x\in D}d_{2^a}(x)$. Equation (6) gives
+\[
+                 f_{\phi(D)}(a)=\phi(f_D(a)).          \tag{8}
+\]
+Thus the transformed source gives the canonical residual magnitude and
+answers $f_D(a)\le\varepsilon$ exactly. The latter basic predicate was already
+preserved by the older first-failure observer; it is not rediscovered here.
+The extension concerns the numerical transformed profile and later programs
+combining residuals with other closed primitives on selected coordinates.
+It does not recover the complete raw profile at every later tolerance.
+
+\section{Native floating-codebook closure without widening}
+Let $\mathcal P_p$ be zero and all finite dyadic values with at most $p$
+significant bits. A declared finite parent book has values
+\[
+ V=\mathcal P_p\cap2^h\mathbb Z\cap[-B,B],\quad B>0,
+ \qquad \widehat V=2^b V,                              \tag{9}
+\]
+where $b,h$ are integer exponents and the actual book is assumed to equal
+this set. Finite E4M3FN and E5M2 obey the earlier numerical book model;
+NaNs, infinities, zero-sign distinctions and FTZ are excluded.
+
+\begin{proposition}[Parent-frame residual closure; analytical]
+For any $y\in\widehat V$ and any dyadic period $s$, $d_s(y)\in\widehat V$.
+Min/max and absolute value also stay in the same symmetric parent book.
+\end{proposition}
+\begin{proof}
+Put $z=2^{-b}y\in V$ and use period $s'=2^{-b}s$ in that unscaled frame.
+Write $|z|=m2^d$ with $m$ a positive integer
+of at most $p$ bits and $d\ge h$; zero is immediate. At periods no finer
+than this quantum, the residual has the form
+$\min(m\bmod2^r,2^r-(m\bmod2^r))2^d$ for an integer $r\ge1$.
+Its coefficient is nonnegative, at most $m$, and has at most $p$ bits;
+its value lies on $2^h\mathbb Z$ and is at most $|z|\le B$.
+A finer period gives zero. Scaling back by $2^b$ proves the assertion.
+The other primitives select a stored magnitude or its sign.
+\end{proof}
+
+Semantic compatibility alone does not ensure this native closure. At epsilon
+$1/2$, $q=1$ and period $s=186=2\cdot93q$, (5a) gives compatibility.
+Nevertheless the E4M3FN value 256 has residual 70, which needs six significant
+bits and is not an E4M3FN value. Both are fixed points of $\phi$ in this
+example, so there is no semantic contradiction. This is an analytical separation
+between a valid computation and its representability in the chosen byte frame,
+not an implemented instruction or a claim that only powers of two can ever
+preserve a particular finite book.
+
+In a bit implementation, periods with $r\le0$ return zero; those with
+$r\ge p+1$ return $|y|$. For $1\le r\le p$, the mask, complement and minimum
+need at most $p+1$ unsigned bits AFTER exponent/significand decoding.
+This is the same elementary integer residual arithmetic as the earlier BF16
+profile, now on the parent book. It is not a new arithmetic instruction.
+An E4/E5 exponent decoder, normalization and byte re-encoding still cost work.
+
+Consequently, IF the stored parent bytes actually decode to $\phi(x_i)$ at
+the stated epsilon, a program from (6) can be evaluated within that parent
+book and yields its exact canonical output, without widening its values or
+reading original source words. The parent must share a valid scale frame for
+cross-value operations; reconciliation across different frames is not free.
+Actual scalar hardware operations must implement the specified exact primitives.
+The result does not validate an arbitrary FP8 cast as the required witness.
+
+\section{The paid construction and its proper controls}
+The intended client retains a canonical native operand and later receives
+coordinate/view queries in the closed program language. Copies and repeated
+views are allowed, with source identity and version preserved. Source storage
+can be released ONLY if every remaining consumer accepts this contract;
+a later raw source consumer or arbitrary GEMM invalidates that deletion.
+
+Compared with retaining BOTH raw BF16 and an already needed FP8 carrier,
+source-free closed queries can remove the additional $2n$ source bytes.
+A full coordinate query then reads $n$ carrier bytes rather than $2n$ raw
+bytes, before equal headers, transaction rounding, indexing and caching.
+These are conditional payload counts, not a total-cost or energy theorem.
+Encoder work to produce $\phi$, frame refusal/fallback, headers and any
+critical range bits needed by OTHER queries remain paid. the modeled device
+has a 256-byte LHS vector service, but a separate observer does not
+automatically have that port or enough lanes. There is no M=128 constraint.
+
+Strong controls include direct trial encoding, precomputed residual summaries
+when the future queries are already known, a source-aware compiler simplifying
+the program, and ordinary raw-source rereads. A source support label already
+available upstream must be reused or priced as a competing metadata path.
+No minimum state, minimum query cost or unique advantage over all such controls
+is claimed. No new standalone observer is justified by byte counts alone.
+
+This is a positive structural extension of the earlier canonical-operand
+program, not a completed level-4 apparatus. Before a prototype, freeze a
+bounded independent check of actual byte closure, compiled query outputs and
+the non-dyadic/signed-residual failures. Its purpose must be validating this
+source-free execution capability, not another scalar fraction catalogue.
+Any timing from that check would concern its host only. Matrix acceleration,
+network quality, ISA energy and broad priority remain separate questions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The same-budget canonical map} (p.~\pageref{basis0}) and
+\emph{A closed class of future query programs} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{interval} Integer in an interval with maximized number of trailing
+zero bits. Stack Overflow, 2011; public algorithm discussion, not a paper.
+\url{https://stackoverflow.com/questions/6156502/integer-in-an-interval-with-maximized-number-of-trailing-zero-bits}.
+Prior interval-selection reading; implementations/timings not reproduced.
+\bibitem{complete} R. Giacobazzi, F. Ranzato, F. Scozzari.
+Making Abstract Interpretations Complete. JACM 47(2), 361--416, 2000.
+\url{https://www.sci.unich.it/~scozzari/paper/JACM00.pdf}.
+Earlier focused introduction and Section 5.1 definitions/Theorem 5.3 statement;
+general construction proofs not audited.
+\bibitem{ordinal} J.-L. Marichal, R. Mesiar. Meaningful aggregation functions
+mapping ordinal scales into an ordinal scale: a state of the art. 2009.
+\url{https://arxiv.org/html/0903.2434v1}.
+Focused introduction, Definition 3.1, Definition 4.1 and Propositions 4.1--4.2.
+Their transformation class differs from the specific noninvertible map here;
+the generic invariance apparatus is prior. No exhaustive priority claim.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\RNE}{RNE}
+\title{A shared bounded reciprocal for fresh casts and exact error profiles}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and prior arithmetic}
+All derivations below are analytical work, unexecuted. Run49545050179 validates the Fraction/integer reference,
+not this reciprocal algorithm.
+Multiplication-based invariant division, runtime setup and correction are
+classical\cite{granlund}. Live group maxima do not change that prior. The
+possible useful content is a bounded joint-cast/profile implementation with
+paid arithmetic; no new general division or scientific priority is claimed.
+
+Use the companion exact-real source-error-profile contract. For a known
+positive BF16 maximum $A=2^em/128$, $128\le m\le255$, bulk source values have
+$x=2^{e-15}X$, signed integer $X$, $|X|\le P=256m<2^{16}$.
+Widths$b\in\{2,\ldots,8\}$ have $q_b=2^{b-1}-1$ and require
+\[
+ Q_b=\RNE(q_bX/P),\qquad d_b=q_bX-PQ_b.
+\]
+The exact bulk error contribution is $d_b^2$ before its declared common scale.
+All smaller source values are the earlier common zero-code tail; they use
+the separate exact tail accumulator. This is NOT a native FP32-scale promise.
+
+\section{One header lookup and one shared source product}\label{basis0}
+Prepare the universal table
+\[
+ R_m=\lceil2^{16}/m\rceil,\quad128\le m\le255,
+ \qquad H=|X|R_m.
+\]
+There are128entries, each fitting unsigned16bits (256bytes in this layout).
+The coefficient is fetched ONCE per group and broadcast, not once per value.
+For every width form
+\[
+ n_b=q_b|X|=(|X|\ll(b-1))-|X|,\quad
+ h_b=q_bH=(H\ll(b-1))-H,\quad k_b=h_b\gg24.                 \tag{1}
+\]
+\begin{proposition}[One downward correction; analytical]
+$k_b$ is either $\lfloor n_b/P\rfloor$ or one larger. If $k_bP>n_b$,
+subtract one from $k_b$ and $P$ from its product. The resulting remainder
+$r_b=n_b-k_bP$ lies in$[0,P)$.
+\end{proposition}
+\begin{proof}
+Writing $R_m=2^{16}/m+\epsilon$ with $0\le\epsilon<1$,
+\[
+ h_b/2^{24}=n_b/P+n_b\epsilon/2^{24},\qquad
+ 0\le n_b\epsilon/2^{24}<1/2,
+\]
+since$n_b\le127P<2^{23}$. The approximate floor cannot undershoot and
+overshoots by at most one. Testing its product determines that case exactly.
+\end{proof}
+Round the corrected floor upwards exactly when
+\[
+       2r_b>P\quad\text{or}\quad(2r_b=P\ \text{and } k_b\text{ odd}).
+                                                               \tag{2}
+\]
+Let this Boolean be$u_b$. The unsigned nearest code is$k_b+u_b$,
+and the unsigned-source signed residual is$r_b-u_bP$. Restoring the sign
+of$X$ yields$Q_b$ and$d_b$. Zero has a declared zero sign. This handles
+exact ties; an approximate reciprocal without correction/tie logic would
+not establish equality of fresh codes.
+
+\section{Concrete intermediate bounds and reusable products}\label{basis1}
+$R_m\le512$ fits10bits. The shared product satisfies
+\[
+ H\le256m(2^{16}/m+1)<2^{24}+2^{16}<2^{25}.
+\]
+The shift in(1) fits unsigned32bits, including its pre-subtraction intermediate.
+$n_b<2^{23}$; the candidate quotient is at most$q_b\le127$. Its product
+can be obtained as $(mk_b)\ll8$, where$mk_b<2^{15}$. Correction reuses that
+product. Consequently exact quotient, RNE code and error residual need no
+second multiplication by$mQ_b$. The final residual has magnitude
+$|d_b|\le P/2<2^{15}$ and square below$2^{30}$.
+
+One possible operation family is therefore one16-by10-bit shared product
+per bulk value, seven small$m k_b$ products, shifts/subtractions, seven
+RNE comparisons and seven residual squares, plus accumulator updates and ID
+addition. These are analytical primitive-width bounds, not RTL, cycle, area or
+energy estimates. Carry paths, signed handling, reduction ports and packing
+must be priced. A32bit reference implementation is possible in principle,
+but none is provided or executed here. The earlier reference used exact
+Fraction quotients; its timing is not evidence for this implementation.
+
+\section{Necessary strong control: one classifier then a multi-code table}
+Computing seven independent quotients is not the only baseline. The existing
+nine-bit region encoder obtains a master code and searches its local fibre;
+a region ROM then supplies all seven codes for profile accumulation. Its
+exact rational threshold test can be expressed as a small-integer comparison
+$2qX$ versus an odd integer times$P$, with endpoint ownership retained.
+The existing ordered comparison can reuse equality flags from the same
+integer comparator. This is another candidate circuit/ISA schedule, not an
+extra completed implementation.
+
+Compare this classifier-plus-ROM path against shared reciprocal(1)--(2),
+ordinary direct casts and correctly optimized invariant division. Include
+header preparation, products, ROM ports/replication and source/profile
+traffic. A3960byte logical table does not supply128independent reads per
+cycle for free. Conversely a per-group reciprocal coefficient can be
+broadcast, while late sum-ID decoding still needs a declared lookup service.
+No extra matrix multiplication is required by either construction.
+
+The global-budget pooled-tail companion can reduce persistent metadata;
+it does not remove these source squares, the maximum deadline or late
+operand decoding. Combining the two effects needs a complete legal schedule
+and a same-query baseline. Neither an exact scalar proof nor hardware
+implementation alone supplies the requested general PhD contribution.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One header lookup and one shared source product} (p.~\pageref{basis0}) and
+\emph{Concrete intermediate bounds and reusable products} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-late-budget-precision.md}{2026-12-15 late budget precision} (run 49545050179).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{granlund} T. Granlund and P. L. Montgomery.
+Division by Invariant Integers using Multiplication. PLDI1994,61--72.
+\url{https://gmplib.org/~tege/divcnst-pldi94.pdf}.
+Focused introductory notation/instruction premises only; detailed paper
+proofs were not audited. The specific bounded reciprocal derivation above
+is analytical and does not claim that generic method as new.
+\end{thebibliography}
+\end{document}
