@@ -1,31 +1,51 @@
 # Energy-Efficient Inference PhD
 
-Research on energy-efficient neural network inference: literature reviews,
-hypotheses, findings, and publications.
+**When can an accelerator discard part of a tensor and still make a safe,
+useful decision later?**
 
-## Literature
+Consider a matrix multiplication in a neural network. An accelerator can
+reduce the precision of its input activations to move fewer bytes. Once it
+discards the original values, it may lose the information needed to tell
+whether the error will matter after a residual addition or normalization.
 
-The [literature index](literature/README.md) links topic syntheses, short paper
-reviews, source versions, and the shared bibliography.
+This research studies which information must survive, how much work it
+takes to obtain it, and whether it arrives in time to change an accelerator
+decision. The main applications are matrix multiplication and convolution
+in compute-intensive networks. At a fixed output tolerance, we ask whether the
+change saves cycles, frees memory or reduces energy use.
 
-## Publications
+## Current findings
 
-The [publications directory](publications/README.md) contains manuscript sources
-and build instructions.
+- **Theory.** The [five core notes](notes/README.md#core) follow one decision
+  through a tensor graph. For a family of matrix products, changing the
+  input order can change the memory needed for the same final test.
+  The downstream operation determines which partial errors still matter.
+- **Application.** The [three accelerator comparisons](code/README.md)
+  separate the value of a better decision, the cost of keeping data alive
+  and the effect of a different layout. On the same ConvNeXt inputs, even
+  perfect knowledge saves no modeled ticks at one issue rate and many at another.
+  The tested low-cost observation missed the useful cases.
+- **Open question.** Can a controller obtain enough information during the
+  existing input pass to beat the best eligible fixed mode and software
+  control after paying for observation, storage and fallback? The timing
+  comparisons so far use models. A device-level speedup remains unproven.
 
-## Notes
+## Where to look
 
-Start with the [five core notes](notes/README.md#core) on decisions, memory
-and precision in tensor graphs. For a particular question, use the
-[supporting derivations](notes/supporting/README.md) or the
-[specialized reference catalogue](notes/others/README.md).
+| Question | Start here |
+|---|---|
+| How does the argument fit together? | [Core reading order](notes/README.md#core) |
+| What changes if an assumption fails? | [Supporting derivations](notes/supporting/README.md) |
+| Is there a counterexample or a specialized case? | [Reference catalogue](notes/others/README.md) |
+| Which measurements or models support an application? | [Experiments and their limits](code/README.md) |
+| What does earlier work establish? | [Literature by topic](literature/topics) · [Paper index](literature/README.md#paper-index) |
+| Where is the analysis of numerical error in simulation? | [Matrix multiplication manuscript](publications/gemm-simulator-accuracy/README.md) · [All publications](publications/README.md) |
 
-## Experiments
+## Reproducing a repository snapshot
 
-Reproducible experiment code lives in the
-[`tensor-inference-experiments`](https://github.com/Vokerlee/tensor-inference-experiments)
-repository, included as a submodule at `code/tensor-inference-experiments`.
-Each commit of this repository records the exact experiment-code revision.
+The submodule at `code/tensor-inference-experiments` records one revision of
+the experiment code. For a particular result, follow the versioned report
+linked from the note or [comparison](code/README.md).
 
 Clone the repository with its submodules:
 
