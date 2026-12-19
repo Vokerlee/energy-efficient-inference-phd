@@ -1,0 +1,356 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\im}{\operatorname{im}}
+\setlength{\emergencystretch}{2em}
+\title{When a decision costs less memory than its branch index and data together}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller can sometimes merge two histories that would select
+different branches. The difference in the accumulated data can offset
+the difference in the selected update. We give a lower bound that
+counts how many distinct comparison keys can share one state over
+successive steps, and a sufficient condition for attaining it by
+additive updates. For a two-branch matrix family the bounds match
+for every set of legal later increments in the stated tolerance range.
+Asymmetry can reduce the optimal width from cubic to quadratic in the
+stream length. The saving vanishes if the controller must emit the
+exact branch index or encode the comparison input separately.
+\end{abstract}
+
+\section{An output contract and a memory question}
+
+A deterministic controller reads a sequence once. At the end it owes
+a binary decision about a scalar $n$. Accept if $n\le T$, reject if
+$n>T+b$, and allow either answer in between. The last input is an
+integer $q\in[0,T]$ added to an integer score $v\in[0,T]$, so that
+$n=v+q$. All such $q$ are legal. The peak number of persistent states
+is $S$ when minimized over controllers. The step number is public.
+All information crossing a step counts. Logic used within a step is
+unrestricted. This is the decision model of \cite{cuts}.
+
+For each fixed common future preceding $q$, scores in one state must
+span at most $b$. Otherwise $q=T-\min v$ forces opposite answers.
+Conversely a span of at most $b$ permits acceptance exactly when
+$\min v+q\le T$. This is a decoder test. A controller also needs a
+consistent update of retained information \cite{cuts}. We first give
+two tools for passing between these requirements.
+
+\section{How many keys can one state serve?}
+
+A \emph{key} is a quantity fixed along a chosen family of paths through
+a sequence of cuts. It can affect the decision on continuations outside
+that family. For instance, adding the same increment to both inputs of
+a comparison keeps their difference fixed. The following bound allows
+the same physical state to occur under several keys.
+
+\begin{lemma}\label{lem:overlap}
+Consider $R+1$ boundaries with $R\ge1$. There are $K$ keys. For each
+key, an integer vector of $d$ levels can initially take every value in
+$[0,R]^d\cap\Z^d$. Between adjacent boundaries each translation in
+$\{0,1,2\}^d$ can be applied by a common continuation to all histories
+of that key, keeping the key fixed. At each boundary suppose
+\begin{itemize}
+\item within each state and key, each level has span at most $b$,
+\item each state occurs under at most $Q$ distinct keys.
+\end{itemize}
+Then the peak width satisfies
+\[
+ S\ \ge\ \frac{K}{Q}\left(1-\frac{2db}{R}\right)(R+1)^d .
+\]
+\end{lemma}
+\begin{proof}
+Fix a key. At boundary $j$ let $B$ range over the bounding boxes of
+levels in each occupied state for this key alone. Let $a(B)$ be the
+lower corner and $w(B)$ the sum of its side lengths. For an integer
+anchor $x\in[0,R]^d$ use the moving minimum argument of
+\cite{routing,wang} with
+\[
+ P_j(x)=\max_B\left\{w(B)-\tfrac12\|a(B)-x-j\mathbf1\|_1\right\}.
+\]
+It starts nonnegative and never exceeds $db$. Move a maximizing family
+by $\mathbf1+\operatorname{sign}(x+j\mathbf1-a(B))$, using zero sign at
+zero. Relative to the next target this reduces each nonzero coordinate
+distance by one. The histories remain together by determinism. Any
+further decrease of a minimum in the successor box adds at least as
+much width. The potential never decreases and gains at least $1/2$
+if no current box has lower corner $x+j\mathbf1$. Each anchor can be
+missed at most $2db$ times. At a given boundary distinct hits need
+distinct states within this key. Summing over the first $R$ boundaries
+there are at least $(R-2db)(R+1)^d$ incidences for this key. Sum over
+keys before taking a peak. Each state contributes at most $Q$ times
+per boundary, giving the result.
+\end{proof}
+
+\paragraph{Constructing an update.}
+Suppose a prefix is summarized exactly by an additive integer vector
+$z$ in a box $[-Ck,Ck]^m$ for a constant $C$. Let $\Lambda$ be an
+additive subgroup of $\Z^m$. Retain the class $z+\Lambda$, meaning
+that two vectors share a label whenever their difference belongs to
+$\Lambda$. The next increment adds to the class unambiguously.
+Require that at the end of this phase, vectors in one class give scores
+within $b$ for each common future, with the same set of futures
+available to all. If $J$ subgroup elements lie in $[-Ck,Ck]^m$,
+at most
+\[
+                 \frac{(4Ck+1)^m}{J}
+\]
+classes are reachable at any cut of the phase. Indeed choose one
+representative in the original box per occupied class. Its translates
+by these $J$ elements lie in the doubled box, and the sets for
+different classes are disjoint. The remaining decoder must be budgeted
+separately. When $K$ is of order $k^{m-d}$, $R$ of order $k$,
+$2db/R$ bounded away from one on the low side and $J$ comparable to
+$Q$, the two bounds match in order if decoding also fits. Existence
+of such a subgroup requires proof for the problem at hand.
+
+\section{Two branches of a matrix product}
+
+For $k$ steps accumulate binary increments in $D_0,D_1$ and ternary
+increments from $\{-1,0,1\}$ in $M_0,M_1$, starting at zero. All
+prefix combinations are legal. At step $k$ define
+\[
+ x=D_0-D_1,\qquad y=M_0-M_1.
+\]
+Choose branch 0 if $x>0$ or if $x=0$ and $y\ge0$. Otherwise choose
+branch 1. Write $j$ for this choice. Over $L\le k$ subsequent steps
+the contrasts receive binary increments with totals $(U_0,U_1)$
+in a known nonempty set $\mathcal U\subseteq\{0,\ldots,L\}^2$.
+The legal tails are independent of the prefix. Set
+\[
+ T=k+L,\qquad v=D_j+U_j,\qquad n=v+q .
+\]
+Here and below $D_j$ without a time argument is the sum at selection.
+
+This is the two-branch case of \cite{routing}. For a common component
+$M$ the selected matrix rows yield $(M+v,M-v)/T$. After a residual
+$(q,-q)/T$, LayerNorm with unit gain, zero bias and stabilizer one gives
+mean squared output $n^2/(T^2+n^2)$. This increases on $n\ge0$, so
+the decision thresholds on $n$ are equivalent to thresholds on the
+normalized score. The analysis uses the ordering and the available
+residuals. Any strictly increasing transformation with the corresponding
+thresholds gives the same answer sets.
+
+\paragraph{Directed margins.}
+Let $\ell=\min_{\mathcal U}(U_0-U_1)$ and $g=\max_{\mathcal U}(U_0-U_1)$.
+Focus on $g>b$. If necessary exchange the two branches, carrying along
+the fixed tie convention. The proof then uses that convention at equality.
+Define
+\[
+ E=g-b,\qquad H=\max\{0,\min\{b,b+\ell\}\},\qquad
+ Q=1+\left\lfloor\frac{H}{E}\right\rfloor .
+\]
+The excess $E$ is the smallest offset needed to compensate for the largest
+advantage of branch 0. The allowance $H$ caps the offset when the same
+branch wins in both histories or the least favorable tail occurs.
+If both absolute extremes are at most $b$, the common sums can be dropped
+by \cite{routing}.
+
+\begin{theorem}\label{th:main}
+Let $R=\lfloor k/10\rfloor\ge1$ and $0\le b\le R/4$ be an integer.
+For the binary decision alone, when $g>b$,
+\[
+             S=\Theta(k^3/Q),\qquad
+             \log_2 S=3\log_2 k-\log_2 Q+O(1).
+\]
+Constants are uniform in the tail support and tolerance. Requiring
+the exact branch at selection in addition to the decision gives
+$\Theta(k^3)$ states. The same cubic order holds for the decision alone
+if two encoders process $D$ and $M$ separately without communicating
+until selection, counting the reachable pairs of labels.
+\end{theorem}
+
+\subsection{A pairwise test before selection}
+
+Apply Lemma~\ref{lem:overlap} to a restricted family. At time $2R$
+realize all triples
+\[
+  D_1=h,\quad D_0=h+x,\quad M_0=y,\quad M_1=0,\qquad
+  h,x,y\in\{0,\ldots,R\}.
+\]
+The key is $(x,y)$ and the level is $h$. During the next $R$ pairs of
+steps add the same binary increments to both contrasts and leave the
+secondary sums fixed. Each translation of $h$ by 0, 1 or 2 is feasible.
+At every boundary at least $6R$ steps remain until selection.
+Within one key two levels differing by more than $b$ cannot share a
+state. Their selected indices coincide under every common continuation,
+so the level gap survives.
+
+Consider distinct keys sharing a state and write $A$ for the history
+with the lexicographically larger key, $B$ for the other. In the next
+display $D_i(A)$ and $D_i(B)$ denote sums at the current boundary.
+Define
+\[
+ \delta_i=D_i(B)-D_i(A),\qquad
+ \delta_1-\delta_0=x_A-x_B\ge0 .
+\]
+Under a common continuation the only possible disagreement is that
+$A$ selects 0 and $B$ selects 1. In that case the difference of the
+two winning contrasts, in order $B$ minus $A$, lies in
+$[\delta_0,\delta_1]$. This follows by comparing the maxima of two
+pairs whose coordinate shifts are $\delta_0,\delta_1$.
+
+Both endpoints can occur with disagreement. For $x_A>x_B$, add $x_B$
+to the second contrast and force the resulting tie in $B$ toward 1
+by adding $R+1$ to $M_1$. This gives $\delta_0$. Instead add $x_A$
+to the second contrast and force the tie in $A$ toward 0 by adding
+one to $M_0$. This gives $\delta_1$. If $x_A=x_B$, tie both primary
+comparisons by adding that common value to $D_1$. Add $y_A$ to $M_1$,
+so $A$ wins the secondary tie and $B$ chooses 1. For the reversed tie
+convention use $y_B$ instead. Unused increments can be zero.
+Both histories can also be forced to choose the same prescribed index.
+
+For a disagreement the final score difference is the winning contrast
+difference minus $U_0-U_1$. Hence the complete conditions for a common
+permitted response to every future for this pair are
+\begin{equation}
+    g-b\le\delta_0\le\delta_1\le\min\{b,b+\ell\}.
+    \label{eq:interval}
+\end{equation}
+Indeed, the lower endpoint and $g$ force the left inequality. The upper
+endpoint and $\ell$ force the right inequality together with the
+same-index tests. These constraints also suffice by the interval bound.
+If the right side is negative no pair of distinct keys is compatible.
+
+Choose one history for every distinct key in one state, in decreasing
+key order. The first contrast increases by at least $E$ at each step,
+but by at most $H$ between the first and last histories if there are
+two or more. Thus the number of keys is at most $Q$. Lemma~\ref{lem:overlap}
+with $K=(R+1)^2$ and $d=1$ gives the lower bound. Counting distinct
+keys is essential. There may be many histories at different heights
+for the same key in one state.
+
+\subsection{An additive controller attaining the bound}
+
+Set $C=\lfloor 4k/Q\rfloor+1$. Before selection keep the three integers
+\begin{equation}
+     x,\qquad r=D_1\bmod E,\qquad
+     z=C\lfloor D_1/E\rfloor+y .
+     \label{eq:code}
+\end{equation}
+For contrast increments $a_0,a_1$ and secondary difference increment
+$u$, set $s=r+a_1$. The update is
+\[
+  x'=x+a_0-a_1,\quad r'=s\bmod E,\quad
+  z'=z+u+C\lfloor s/E\rfloor .
+\]
+It needs only a carry and additions once the parameters are fixed.
+Equivalently the code identifies triples $(x,D_1,y)$ differing by
+integer multiples of $(0,E,-C)$.
+
+At selection any two distinct triples sharing a label have identical
+$x$. Their second contrasts differ by $mE$ and their secondary
+differences by $-mC$ for some nonzero integer $m$. Since $|y|\le2k$
+and $QC>4k$, we have $|m|\le Q-1$. If both choose the same branch,
+their scores differ by at most $(Q-1)E\le H\le b$. If they disagree,
+$x=0$ and the history selecting 0 has larger $y$ and smaller contrast.
+The compensating shift lies in $[E,H]$, which gives a score gap at most
+$b$ for every legal tail by \eqref{eq:interval}. For $Q=1$ there is
+no collision.
+
+To decode, compute the smallest possible winning contrast for each
+attainable branch at step $k$, using an absent marker for the others.
+These two minima suffice. Add subsequent increments to the respective
+present entries and accept if the smaller resulting entry plus $q$
+is at most $T$. The span test proves correctness. This takes $O(k^2)$
+states. The minima can be obtained by intersecting the integer range
+of $w=\lfloor D_1/E\rfloor$ with
+\[
+ 0\le Ew+r\le k,\quad 0\le Ew+r+x\le k,\quad |z-Cw|\le2k
+\]
+and, when $x=0$, the sign constraint on $z-Cw$ for the desired branch.
+All these sums are independently attainable at selection.
+
+The label in \eqref{eq:code} uses at most
+\[
+ (2k+1) E\left(4k+1+C\lfloor k/E\rfloor\right)
+     =O(k^3/Q)
+\]
+states since $EQ\le E+H\le g\le k$. This also covers the decoder.
+The construction chooses the coefficient for a known horizon. It
+jointly encodes a contrast and a comparison input, outside the
+fixed linear observation of secondary sums alone in \cite{routing}.
+
+\subsection{Two stronger interfaces}
+
+If the exact route must be emitted, every pair of distinct keys can
+be separated by the disagreement continuation above, regardless of
+the score tolerance. Lemma~\ref{lem:overlap} now applies with $Q=1$.
+
+For separate encoders, at each restricted boundary all $R+1$ values of
+$y$ must have different secondary labels. Otherwise use the same primary
+history with $x=0$ and force disagreement by the secondary tie test.
+The winning contrasts coincide and the tail with gap $g>b$ separates
+the scores. The primary encoder alone needs $\Omega(k^2)$ states at
+some such boundary. To see this, independently vary $D_0,D_1$ in
+$[0,R]$ initially and independently translate each during the $R$ pairs.
+Fix the secondary history. Each coordinate has span at most $b$ in
+a primary state since that coordinate can be forced to win in both
+histories. Apply Lemma~\ref{lem:overlap} with one key and two levels.
+Independence gives every pair of labels at that boundary, even under
+joint packing of the separate labels. Storing both contrasts and the
+secondary difference exactly suffices in both interfaces. This
+completes the proof.
+
+\section{What changes the conclusion?}
+
+\paragraph{Matched families.}
+Take $k=100s$, $b=s$ and $L=s+1$ for positive integers $s$. If both
+$(L,0)$ and $(0,L)$ are legal, then $H=0$ and the optimum is
+$3\log_2 k+O(1)$ bits. Restrict the tails to $(L,0)$ and $(0,0)$,
+leaving the rest unchanged. Now $E=1$, $H=s$, and $Q=s+1$. The optimum
+falls to $2\log_2 k+O(1)$ bits. Both families have an edge in the
+undirected graph of distinguishable branches in \cite{routing}.
+That graph alone cannot determine the cost of a joint encoder.
+
+\paragraph{How large is the useful range?}
+An unbounded saving in bits over separate storage requires $H/E$
+to grow. In particular a bounded integer band gives only a bounded
+saving. With $k=100s$, $b=s$, $L=2s$ and possible tails $(0,0)$
+and $(s+\lceil s^\alpha\rceil,0)$ for $0\le\alpha\le1$, the optimal
+width is $\Theta(k^{2+\alpha})$. This interpolation follows directly
+from $H=s$ and $E=\lceil s^\alpha\rceil$. It concerns a sequence of
+specified input sets. Making the gap much larger than the tolerance
+can destroy the saving even with one-sided updates.
+
+\paragraph{A design test.}
+For a controller that only certifies a proposed execution, the output
+contract may allow the joint representation. For a controller that
+must actually route an operand to the exact winning branch, the
+cubic bound applies. A requirement to reproduce all numerical outputs
+would be yet another contract. No claim follows here about branch
+frequencies, silicon area, energy or latency. In particular the
+decoder, movement of the two inputs to a joint update, and rounding
+to physical field widths all need separate evaluation.
+
+\paragraph{Limits of the argument.}
+The pairwise test uses independent prefix increments, legal common
+futures and a residual that can expose every gap. The time argument
+uses a long interval of common translations. Restricting prefixes or
+removing the late residual may invalidate the lower bound. For more
+than two branches the general counting lemma still applies, but the
+ordering of distinct keys and existence of a matching update must
+be established again. This note gives a derivation within the stated
+model. It does not claim publication priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cuts} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/858be59da1de45baa0dbf5879ed06e15a9be47ff/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Common futures, compatible answers and deterministic updates.
+\bibitem{routing} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/858be59da1de45baa0dbf5879ed06e15a9be47ff/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Matrix family, group comparisons, and moving minima for disjoint keys.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals for additive counters.
+\end{thebibliography}
+\endgroup
+\end{document}

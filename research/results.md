@@ -186,3 +186,32 @@ a common sum in each component over time. It covers arbitrary joint encoders.
 For one-sided differences, using only two-way edges gives a lower bound
 and using all edges gives an upper bound. The [finite tests](applications.md#activation-routing)
 separate the cost of producing a hint from the cost of using it.
+
+## Directed margins
+
+[Joint state and directed margins](../notes/core/joint-state-and-directed-margins.pdf) · [Proof](../notes/core/joint-state-and-directed-margins.tex)
+
+The [difference graph](#activation-dependent-routing) leaves a gap for
+one-sided updates. For two branches let $g$ and $\ell$ be the maximum
+and minimum legal differences $U_0-U_1$ after selection. Orient the
+branches so $g>b$. With $R=\lfloor k/10\rfloor\ge1$ and integer band
+$0\le b\le R/4$, define
+
+$$
+E=g-b,\qquad H=\max(0,\min(b,b+\ell)),\qquad Q=1+\lfloor H/E\rfloor .
+$$
+
+At the cuts used in the proof, two distinct comparison keys sharing a
+state require an offset of at least $E$ in the accumulated contrast.
+The total offset across keys cannot exceed $H$. Thus one state serves
+at most $Q$ keys. Counting the states needed over time for each key
+gives a lower bound. Combining one contrast with the secondary difference
+in the same integer gives a matching update. The minimum peak count is
+$\Theta(k^3/Q)$ for the final decision.
+
+For $k=100s$, $b=s$ and $L=s+1$, allowing either branch to gain $L$
+over the other gives cubic growth. Allowing only branch zero to gain
+$L$ or both to stay equal gives quadratic growth. Requiring the exact
+route or maintaining independent encoders restores cubic growth.
+This concerns a worst-case decision over specified inputs. It does
+not estimate savings on a trained graph.

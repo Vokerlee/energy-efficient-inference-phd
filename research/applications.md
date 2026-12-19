@@ -119,6 +119,13 @@ finite cases. Restricting the offsets to one shared value invalidates
 the necessity argument. These constructed examples provide no estimate
 of tie frequency in a trained graph.
 
+The [directed-margin result](results.md#directed-margins) explains a
+limit of these comparisons. With zero ambiguity and independent updates,
+the constructed joint encoding cannot save a growing number of bits.
+Its saving needs an asymmetric range and enough tolerance. The two
+finite audits above do not test that regime. A block driving an actual
+branch select must also supply the index if the exact route is required.
+
 ## Numerical agreement and performance
 
 [Error propagation](../notes/supporting/systematic-and-random-error-propagation.pdf)

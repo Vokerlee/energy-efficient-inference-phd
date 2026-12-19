@@ -22,7 +22,9 @@ flowchart TD
     J -.-> C
     H -->|compute the choice from the stream| T["Which comparisons must survive?"]
     H -.-> C
+    T -->|vary the direction of later updates| D["Decision or exact route?"]
     T -.-> C
+    D -.-> C
     C --> A["Check output, lifetime, capacity and time"]
 ```
 
@@ -38,6 +40,7 @@ account for. No timing result follows from a state bound alone.
 | How much a late choice can cost | [Fixed update](results.md#roundoff) → [optimal joint encoding](results.md#optimal-memory) → [shared activation comparison](applications.md#shared-activations) |
 | Which hint to send before the choice | [Receiver and timing](results.md#public-hints) → [four-panel comparison](applications.md#panel-hints) |
 | When the activation determines its own route | [Difference graph](results.md#activation-dependent-routing) → [cost of producing the hint](applications.md#activation-routing) |
+| When data and comparison inputs should share a summary | [Directed margins](results.md#directed-margins) → [conditions for using the result](limitations.md) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
