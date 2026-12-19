@@ -1,0 +1,70 @@
+# From a theoretical bound to an accelerator decision
+
+[Research overview](../README.md) · [Theory](../notes/README.md#core)
+
+A reduction in stored bits matters when it changes the execution schedule
+or lets a workload fit in memory. The three comparisons below isolate
+different reasons a proposed improvement can disappear. They use model
+ticks and capacity limits. None measures end-to-end hardware speed or energy.
+
+## 1. Would a better precision decision save time?
+
+**Theory.** [Safe admission](../notes/supporting/safe-admission-coverage.pdf)
+asks which low-precision choices remain safe when several inputs produce
+the same observation. [Late choice and early layout](../notes/supporting/late-choice-and-layout-information.pdf)
+separates changing the arithmetic from changing how the data were stored.
+
+**Evidence.** The [ConvNeXt V2 comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-19-convnext-late-admission/README.md#when-the-oracle-learns-the-admissible-mode)
+uses 47 held rows from one capture and an RMS normalization added after
+the learned FC2 matrix. All choices share a 3 KiB limit. The table shows
+total modeled ticks through the last matrix issue at relative tolerance
+1/128, a shared 256-byte port per tick and 64 ticks of preparation lead.
+
+| Minimum ticks between issues | Best fixed mode | Four-coordinate observation | Perfect decision after layout | Perfect decision before layout |
+|---:|---:|---:|---:|---:|
+| 1 | 282 | 282 | 282 | 282 |
+| 8 | 1,927 | 1,927 | 896 | 892 |
+
+The last two columns give the controller exact eligibility for free.
+With a gap of eight, learning eligibility after layout selection saves
+1,031 modeled ticks. Knowing it early enough to choose the layout saves
+four more. The tested observation captures none of that opportunity.
+At a gap of one even perfect information gives no advantage in this menu.
+A real dependency that enforces the larger gap remains to be demonstrated.
+
+## 2. Can the input wait for the decision?
+
+**Theory.** [Convolution lowering](../notes/supporting/convolution-lowering-feed-retirement-and-receiver-20261216.pdf)
+relates input delivery to output retirement. [Panel retention](../notes/supporting/dual-budget-and-spill.pdf)
+asks whether all overlapping representations fit at once.
+
+**Evidence.** The [LTX comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ltx-decision-source-cut/README.md)
+delays the choice between implicit im2col and Winograd until the raw
+convolution patch has arrived. In one geometry the im2col tile-major
+schedule requires 94,388 bytes before the delay and 99,760 bytes after it.
+A 96 KiB pool holds the first schedule only. The comparison grants
+retrospective eligibility information and omits the cost of obtaining it.
+
+## 3. Does a different layout help when the arithmetic is fixed?
+
+**Theory.** [Preserving a future quantization](../notes/supporting/quantization-query-compatible-storage.pdf)
+asks which future operations a compact representation must support.
+The [comparison rules](../notes/supporting/fair-optimization-comparisons.pdf)
+require a baseline with the same numerical obligations.
+
+**Evidence.** The [Wan and LTX access comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-19-fused-retained-narrow-access/README.md)
+keeps the narrow computation fixed and preserves the original operand.
+At 256 bytes and 256 vector lanes per tick with a one-tick issue gap,
+placing the narrow data first changes the total from 444 to 432 ticks
+on Wan and from 486 to 480 on LTX relative to packed BF16. Packets
+are already prepared. The reference does not include their production
+cost, so the comparison isolates the read path.
+
+## Reproducing the comparisons
+
+Each report links its inputs, assumptions, replay instructions and result
+capsule. The reports above use experiment revision
+[abd13bb6](https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823).
+The [experiment submodule](tensor-inference-experiments) follows the
+revision recorded by the parent commit. For these three reports use the
+linked revision, which is newer than the original submodule snapshot.
