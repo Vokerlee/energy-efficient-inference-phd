@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\title{Known words, unknown future inputs and rounding-dependent decision memory}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, predecessor and the question}
+All statements and examples below are analytical, unexecuted.
+The earlier finite
+fixed-grid cost-profile gate does NOT verify this new construction.
+The earlier rounded-filter note already supplies native versus real
+observer distinctions and a finite-horizon cut upper bound. The present
+piece specializes a DIFFERENT fixed-integer-grid family and counts its
+finite-horizon equivalence classes exactly. It is not a new equivalence
+or minimization principle: distinguishing suffixes are classical\cite{rabin}.
+Output-prediction observability and finite-input observers also exist
+\cite{fan}; their principal real-linear plant and observed-output interface
+must not be identified with internally rounded, unobserved-reference updates.
+Priority of the quantitative specialization is UNVERIFIED. Keyword searches
+are not a priority certificate.
+
+The operational distinction is whether an initial-state summary is formed
+for one disclosed input word or before the future word is known. The latter
+summary must support the same output query for EVERY admitted word. These
+are different information contracts, not contradictory complexity estimates.
+
+\section{Exact machine and summary contract}
+Fix an integer horizon $n\ge0$, let $Q=2^n$, and admit initial states
+$\theta\in S_n=\{0,1,\ldots,Q\}$. A future word is
+$w=(y_1,\ldots,y_n)\in\{0,1\}^n$. Define
+\[
+ X_0=\theta,\qquad X_t=F_{y_t}(X_{t-1}),\qquad
+ F_y(x)=\operatorname{RN}_{\mathbb Z}((x+y)/2),\quad
+ q_n(\theta,w)=\mathbf1\{X_n\ge1\}.                 \tag{1}
+\]
+Here $\operatorname{RN}_{\mathbb Z}$ is nearest-integer rounding, with
+ties to the even integer. Every intermediate state remains in $S_n$.
+The readout is stateless; equivalently integer hysteresis with lower
+threshold zero and upper threshold one has this readout after an update.
+The empty word at $n=0$ reads the initial state directly.
+
+A summary is a deterministic encoder $e_n:S_n\to E_n$ formed BEFORE
+the future word is disclosed, with a decoder satisfying
+\[
+       d_n(e_n(\theta),w)=q_n(\theta,w)
+       \quad\hbox{for all }\theta\in S_n,\ w\in\{0,1\}^n.       \tag{2}
+\]
+There is no later access to $\theta$ outside the summary. Initialization,
+word access and decoding are paid operations. The minimum cardinality
+$|E_n|$ equals the number of equivalence classes for
+\[
+ \theta\equiv_n\theta'
+ \iff \forall w\in\{0,1\}^n:\ q_n(\theta,w)=q_n(\theta',w).
+                                                               \tag{3}
+\]
+This elementary encoder statement supplies a cardinality bound, NOT a
+running-time, GEMM-query, energy or table-storage bound.
+
+\section{Exact inverse cuts and their count}\label{basis0}
+For every positive integer $k$ and $y\in\{0,1\}$,
+\[
+ F_y(x)\ge k\iff x\ge\psi_y(k),\qquad
+ \psi_y(k)=2k-\mathbf1\{k\text{ is even}\}-y.          \tag{4}
+\]
+Indeed at the half-integer immediately below $k$, the tie is rounded to
+$k$ exactly when $k$ is even. Both inverse cuts remain positive.
+Set
+\[
+ C_0=\{1\},\qquad C_{j+1}=\psi_0(C_j)\cup\psi_1(C_j),\qquad
+ N_j=|C_j|.                                             \tag{5}
+\]
+Each fixed word has one initial-state threshold; $C_j$ is the collection
+of all such thresholds over length-$j$ words. Composition order in (5)
+is legitimate because all words are admitted. By induction
+$1\le c\le2^j$ for every $c\in C_j$.
+
+Let $O_j$ count odd members of $C_j$, and let $A_j$ count pairs
+$(k,k+1)$ contained in $C_j$ with odd $k$. An odd parent $k=2m+1$
+produces the pair $\{4m+1,4m+2\}$; an even parent $k=2m$ produces
+$\{4m-2,4m-1\}$. Distinct pairs overlap only for an odd parent
+and its immediately following even parent, and then in one even output.
+Odd outputs from distinct parents never coincide. No output is divisible
+by four. Consequently
+\[
+ N_{j+1}=2N_j-A_j,\qquad O_{j+1}=N_j,\qquad A_{j+1}=O_j.       \tag{6}
+\]
+The last equality follows because every odd--even adjacency of outputs
+must be the internal pair of one odd parent: an odd output congruent to
+three modulo four cannot be followed by an output divisible by four.
+
+\begin{proposition}[Finite-horizon RNE class count; analytical]
+Let $F_0=0$, $F_1=1$ and $F_{j+2}=F_{j+1}+F_j$ denote the Fibonacci
+numbers. The contract (2) requires and permits exactly
+\[
+                 |E_n|_{\min}=F_{n+2}+1.                \tag{7}
+\]
+\end{proposition}
+\begin{proof}
+The initial cut counts are $N_0=1,N_1=2,N_2=3$. From (6),
+$N_{j+3}=2N_{j+2}-N_j$. The sequence $F_{j+2}$ obeys this recurrence
+and these initial values, so $N_j=F_{j+2}$.
+Every cut in $C_n$ lies inside $\{1,\ldots,Q\}$ and separates its
+two neighboring initial states for an actual admitted word. Sorted cuts
+therefore divide $S_n$ into exactly $N_n+1$ nonempty consecutive cells.
+States within a cell agree for every word. States in different cells
+are separated by a cut between them and its witnessing word. Encoding
+the cell is sufficient, and merging two cells violates (2).
+\end{proof}
+
+The manual cut sets begin
+\[
+ \{1\},\ \{1,2\},\ \{1,2,3\},\ \{1,2,3,5,6\},\
+ \{1,2,3,5,6,9,10,11\}.                               \tag{8}
+\]
+These are illustrative analytical examples, not a numerical experiment.
+There are exponentially many classes as a function of $n$, but their
+logical encoding uses only
+$\lceil\log_2(F_{n+2}+1)\rceil=n\log_2((1+\sqrt5)/2)+O(1)$ bits.
+The raw state uses $n+1$ bits and is a mandatory strong baseline.
+No exponential physical-memory or execution lower bound follows.
+
+\section{Rounding alone changes this observation problem}\label{basis1}
+Keep the SAME initial domain, binary inputs and final threshold.
+If the update is instead $F_y^\downarrow(x)=\lfloor(x+y)/2\rfloor$,
+its inverse cut is $2k-y$. Iterating from cut one gives every integer
+cut in $\{1,\ldots,2^n\}$. Thus the minimum summary has $2^n+1$
+classes: every initial state must remain distinct for this query family.
+
+For $F_y^\uparrow(x)=\lceil(x+y)/2\rceil$, a positive initial integer
+stays positive for every word. Initial zero stays zero exactly when
+every input is zero; an input one makes it positive permanently.
+Thus there are exactly TWO classes for every $n\ge0$: initial zero
+and positive initial states. These rules differ only at half-integer ties
+on this integer-average family. They are different specified reference
+machines; replacing one by another is not an allowed optimization merely
+because a real contraction coefficient agrees.
+
+This family changes grid range with horizon and uses a particular readout
+near zero. It does not show that realistic range controllers routinely
+need these state counts, nor that higher precision is generally worse.
+
+\section{What this does and does not add to the cost-profile construction}
+For one disclosed word the final readout has only ONE cut. The earlier
+fixed-grid history-cost construction retains a logarithmic-size profile
+of the entire accumulated score for each actually disclosed word and
+continues causally as further inputs are disclosed independently of the
+unknown initial state. Its small tail-state image concerns that one word.
+Equation (7) concerns an initial summary answering ALL future words.
+Neither conclusion can be substituted for the other.
+
+In particular (7) is NOT a lower bound for tracking an unknown initial
+INTERVAL symbolically, returning a sound range, answering one terminal
+policy ranking, or executing a known actual state. The all-word encoder
+contract would be stronger than those tasks. Unknown future observations
+also do not by themselves imply hard range analysis: for monotone
+transitions a single final mode can have endpoint-based range bounds.
+For a sharp control within THIS family, initial zero remains zero under
+both admitted RNE inputs, whereas initial $2^n$ remains at least
+$2^{n-t}$ through step $t\le n$, by monotonicity against the all-zero
+word. Thus for every disclosed word, over the whole initial domain,
+\[
+       \min_{\theta\in S_n}q_n(\theta,w)=0,\qquad
+       \max_{\theta\in S_n}q_n(\theta,w)=1.                \tag{9}
+\]
+The exact range needs no word-dependent state census. Likewise the
+terminal contrast $1-2q_n$ has exact extrema $-1,1$, attained by those
+same endpoints, despite (7). This range cannot certify a unique winner;
+its cheap construction still disproves any inference from (7) to a
+general hard-ranking-range claim. No neural or energy assumption is used.
+Feedback, attainable joint paths and accumulated signed costs need
+separate analysis; one cannot copy the cheap trajectory's observations
+into a reference trajectory after the trajectories diverge.
+
+For a target-work interpretation, one final $M=1,K=256,N=128$ issued
+matrix job may have score $1+q_n$: FP8 requires one K issue and BF16 two
+under the declared interface. This is a counterprogram readout, not an
+energy model or suggested adaptive policy. Earlier acquisition and all
+other operations remain paid; no fixed M=128 constraint is imposed.
+
+The research consequence is a precise interface obligation: establish
+WHEN the observation word is available and WHICH future questions the
+retained summary must answer. A promising next study compares exact
+terminal ranking ranges with mode-word preservation under the SAME paid
+source relation. A larger state census alone would not advance that study.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exact inverse cuts and their count} (p.~\pageref{basis0}) and
+\emph{Rounding alone changes this observation problem} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{rabin} M. O. Rabin, D. Scott. Finite Automata and Their Decision
+Problems. IBM JRD 3(2),114--125,1959. DOI10.1147/rd.32.0114.
+\url{https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf}.
+Previously focused Chapter I Sections 1--2, Definition 4, Theorems 1--2
+and Corollary 2.1; no new full-paper audit here.
+\bibitem{fan} D. Fan, D. C. Tarraf. Output Observability of Systems Over
+Finite Alphabets with Linear Internal Dynamics. arXiv:1607.03193v1,2016.
+\url{https://arxiv.org/html/1607.03193v1}.
+Focused Sections 2--3, Section 4.1 theorem statements and Section 4.2
+Definition 4; full proofs, later examples and implementation not reproduced.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Common-reference precision admission from partial error geometry}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Sharp support from two energies and signed projections}\label{basis0}
+Consider a completed channel panel. The higher-precision reference
+is \(x\), the uncoded finite result is \(y\), and the transferred
+value is \(z=y+d\). Let \(e=y-x\) denote upstream error, so the
+common-reference error before the receiving operation is \(e+d\).
+Assume the observer knows \(X=\|x\|^2\), \(E=\|e\|^2\), and the
+orthogonal projection \(P e\) of \(e\) onto a stated subspace.
+The source \(y\) and candidate \(z\) are present. Then
+\[
+ e^\top y = \frac{\|y\|^2-X+E}{2}.
+\]
+If \(h=(I-P)y\) is nonzero, the observed projections include
+\[
+ g=Pe+\frac{(\|y\|^2-X+E)/2-(Pe)^\top y}{\|h\|^2}\,h.
+\]
+If \(h=0\), use \(g=Pe\). Write \(Q\) for the projection onto
+\(\operatorname{range}(P)+\operatorname{span}(y)\).
+All compatible errors have known component \(g\) and
+unknown component in \(Q^\perp\) of squared norm \(E-\|g\|^2\).
+Thus their largest possible cross term with \(d\) is
+\[
+ g^\top d+\sqrt{(E-\|g\|^2)\,\|(I-Q)d\|^2}.
+\]
+The smallest term uses a minus sign. When \((I-Q)d\ne0\),
+the two bounds are attained by the two choices of orientation
+along that vector. A vanishing projected candidate yields
+the single value \(g^\top d\). This characterizes the sharp
+information limit for continuous compatible panel errors.
+It does not impose a shared finite upstream mechanism across
+panels. Adding physical information about weights, quantizer
+cells or shared inputs can remove some of the extremizers.
+
+In the case \(P=0\), the direction along the native result is
+available from two energies, even with no signed projection
+packet. Increases in projection rank can tighten the support
+only in directions that matter for the candidate residual.
+The extremizer can differ between candidates. A single observed
+negative cross term at one precision therefore gives no ordering
+of the risks of different formats.
+
+\section{Composition at a normalized vector receiver}
+For one spatial position, use disjoint panels \(j\) and sum
+their totals \(A=\sum_j\|x_j\|^2\), \(B=\sum_j\|z_j\|^2\), and
+the upper distance \(D\ge \sum_j\|e_j+d_j\|^2\) derived above.
+Write \(s_A=\sqrt{A/n+\varepsilon}\) and
+\(s_B=\sqrt{B/n+\varepsilon}\), where \(n\) is the channel count
+and \(\varepsilon>0\). The squared common-reference error
+after RMSNorm is at most
+\[
+ \left(\frac{\sqrt A}{s_A}-\frac{\sqrt B}{s_B}\right)^2+
+ \frac{D-(\sqrt A-\sqrt B)^2}{s_As_B}.
+\]
+The expression is exact with the true squared distance in place of
+\(D\); it follows by expanding the norms and scalar product.
+The known \(A,B\) make the expression monotone in \(D\).
+If panel constraints are independent, their worst cross terms can
+be attained simultaneously. The same calculation describes completed
+im2col spatial vectors, spatial Winograd after inversion and generic
+GEMM output panels. An inner connection before an inverse, or a
+fan-in operation with overlapping supports, needs a different model
+for the joint errors.
+
+\section{A candidate-dependent observation}\label{basis1}
+Consider a region containing receiver rows indexed by \(t\), and
+one fixed candidate for all of its channel panels. Define
+\(s_{A,t}\) and \(s_{B,t}\) as above for each row. Once these
+scales and squared upstream energies are known, the only
+unresolved term in the sum of squared RMSNorm errors is twice
+\[
+ \sum_{t,j}\frac{e_{tj}^{\top}d_{tj}}{s_{A,t}s_{B,t}}.
+\]
+Thus one region-wide scalar dot product with a candidate-dependent
+direction can settle that candidate's verdict. This deals with
+the number of scalar answers, not the work needed to compute the
+dot product. The coefficients depend on the coded and reference
+row energies and become available only when those row quantities
+are known.
+
+On a product of independently constrained panel spheres, knowing
+an error projection resolves exact dot products for a set of
+candidates if the residuals of the candidates' directions lie
+in the observed span on every nonzero-radius panel. If a direction
+has a hidden component on such a panel, the two opposite residual
+orientations on that panel distinguish the two compatible cases.
+For adaptive admission one may discard any candidate whose lower
+bound exceeds the target and use any candidate whose upper bound
+fits it. Requesting the exact directional answer is potentially
+useful between those cases, provided a legal cheaper mode or
+otherwise unavailable admissible mode can result.
+
+\section{When the required energies can be obtained from a sketch}
+Suppose a real-valued affine reference is \(x=Wv+b\), with
+arbitrary input \(v\), and all input-dependent information available
+to the observer is \(Sv\) for a fixed linear map \(S\).
+The exact reference energy \(\|Wv+b\|^2\) is recoverable for all
+\(v\) if and only if \(\ker S\subseteq\ker W\).
+For sufficiency there is a linear map \(T\) on the sketch
+image with \(W=TS\). For necessity, if \(S h=0\) and
+\(W h\ne 0\), changing \(v\) to \(v+t h\) preserves the
+available observation and produces a quadratic in \(t\) with
+positive leading coefficient in the reference energy.
+
+When the observer already sees \(Yv\) from a fixed linear
+native path, the minimum number of additional linear observations
+needed for exact reference energy equals
+\[
+ \operatorname{rank}\begin{pmatrix}Y\\ W\end{pmatrix}
+ -\operatorname{rank}(Y).
+\]
+The additional directions must fill the missing reference row
+space. Conversely, a basis for that difference is sufficient.
+The same condition then gives the exact upstream error energy
+\(\|(Y-W)v+(c-b)\|^2\) for a known native bias \(c\).
+This is a statement about exact, universal inference from linear
+observations. The discrete set of inputs within a quantizer
+cell, an approximate safe bound, or a nonlinear observer may
+admit other state sizes. It gives a reason to treat two exact
+archived energies as a diagnostic even when they are only two
+numbers. A low transport cost for the energies does not imply
+a low cost to acquire them at run time.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Sharp support from two energies and signed projections} (p.~\pageref{basis0}) and
+\emph{A candidate-dependent observation} (p.~\pageref{basis1}).
+
+\end{document}

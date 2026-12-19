@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Value fidelity, query invariance and a native absorption certificate}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and novelty boundary}
+This piece is analytical, unexecuted. It was derived AFTER run49429730535;
+that gate does NOT implement the certificate below. Its finite native witness
+is a control instance, not a verification of this new general implication.
+Absorption and exactness of floating-point operations are classical numerical
+facts\cite{higham}. Query-preserving guarded execution is existing
+apparatus\cite{titolo}. This is a supporting construction and an implementation
+idea, not a new general methodology or established dissertation novelty.
+
+\section{Different propositions require different information}\label{basis0}
+For a stored matrix $W\in\mathbb R^{N\times K}$ and source $x\in\mathbb R^K$,
+let $F_W(x)$ denote a declared deterministic binary32 implementation.
+Let $Q$ be a candidate source quantizer. Full decoded-value fidelity asks
+whether $F_W(x)=Wx$. Native-reference budget admission instead asks
+\[
+        \|F_W(Q(x))-F_W(x)\|_2^2\le\tau,\quad\tau\ge0. \tag{1}
+\]
+A sufficient certificate of full decoded-value fidelity can fail while(1)
+is readily determined. Conversely preserving(1) proves neither decoded-value
+fidelity nor a particular neural task's quality. Exact-operand reconstruction
+$Q(x)=x$ already gives a trivial zero native change; it should be simplified
+before acquiring unnecessary statistics. These are standard query-specialization
+principles, not new facts claimed here.
+
+\section{A sufficient native-prefix certificate}
+Assume a row is evaluated in fixed FORWARD column order with correctly
+rounded binary32 products and additions, nearest-even. There is no overflow,
+underflow or nonstandard arithmetic in the stated contract. Write the row's
+stored coefficients as $(w_0,\ldots,w_{K-1})$. Suppose $Q(x)_0=x_0$ and
+\[
+                 a=\operatorname{fl}_{32}(w_0x_0)\ne0. \tag{2}
+\]
+Assume both adjacent floating-point values of $a$ are finite and define
+\[
+ r(a)=\tfrac12\min\{\operatorname{nextUp}(a)-a,
+                            a-\operatorname{nextDown}(a)\}>0. \tag{3}
+\]
+The radius is a strict safe neighborhood, excluding midpoint ties.
+Let $p_j(z)=\operatorname{fl}_{32}(w_jz_j)$ for $j>0$, and suppose a
+conservative bound $\beta$ satisfies
+\[
+ \max_{j>0}\max\{|p_j(x)|,|p_j(Q(x))|\}\le\beta<r(a).  \tag{4}
+\]
+\begin{proposition}[analytical]
+Under these assumptions both forward dot products return the word $a$.
+In particular the row's native-reference change is zero, independently of
+whether its decoded real dot product equals $a$.
+\end{proposition}
+\begin{proof}
+After the first product/addition the accumulator equals $a$. If it is $a$
+before a tail term, (3)--(4) place the exact addition strictly inside the
+rounding cell of $a$. It rounds back to $a$. Induction applies to every tail
+term for both sources. No exact real sum or receiving residual is required.
+\end{proof}
+This is a direct use of classical absorption. It does NOT hold merely because
+the final exact tail sum is small, and does NOT transfer to arbitrary trees
+or a reverse reduction. The order is part of the certificate.
+
+\section{A paid implementation and a strict distinction from an exactness guard}\label{basis1}
+A version-bound static cache could retain $w_0$ and the largest tail weight
+magnitude per row. A current scan retains $x_0$, the union tail maximum over
+$x$ and $Q(x)$, and necessary range information. When all BF16 products are
+normal binary32-representable, the product of those maxima bounds the tail
+products exactly; otherwise an outward rounded bound or a different primitive
+contract is required. Computing this scalar bound and(2) costs at most two
+scalar products per applicable row, not another dense GEMM. This still has
+cache preparation, data reads, broadcast/gather, invalidation and execution
+costs. Operation counts do not determine target cycles or energy.
+
+For the previously executed four-row Hadamard receiver at exponent26,
+$a=2^{25}$, $r(a)=1$ and the actual maximum tail product is $5/8$.
+The analytical certificate therefore predicts the already recorded zero native
+change for the coarse source, even though its decoded arithmetic is inexact
+and the exact-linear-model guard rejects it. A new implementation of this
+certificate has NOT been tested by that historical gate.
+
+Rows with unchanged active input support can use a separate deterministic
+dependency certificate. For example, an identity row outside the four-row
+block reads one unchanged coordinate. Mixed row certificates could establish
+(1) for the128-wide padded witness. Such support reasoning is standard
+program dependence/sparsity reasoning. It is not being invented here.
+
+Crucially, the prefix certificate already computes the row's returned word.
+If all rows admit these certificates, the proposed optimization is direct
+native-output synthesis; introducing an additional quantization controller
+would be redundant for that invocation. Whether a full GEMM can actually be
+bypassed depends on the ISA, side effects, result interface and paid service.
+No physical speedup is established. The constructed dynamic range is not
+proof of useful occurrence in modern networks.
+
+\section{How to use this result without repeating the old search loop}
+This separates value fidelity from a particular native query and illustrates
+why always strengthening full-output guards can waste work. The separation
+is a supporting example within existing semantic machinery, not a reason to
+launch another broad guard sweep. Before implementation, compare with
+numerical filters, dependence specialization and early-termination priors.
+A practical claim requires meaningful occurrence and a complete cost comparison.
+The wider research program should prioritize independent numerical-source
+laws and a generative use over collecting more instances of absorption.
+No next experiment is frozen by this note.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Different propositions require different information} (p.~\pageref{basis0}) and
+\emph{A paid implementation and a strict distinction from an exactness guard} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-native-gram-fidelity.md}{2026-12-15 native gram fidelity} (run 49429730535).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms.
+Secondedition,SIAM,2002. Existing focused excerpt/lecture review, not fullbook.
+\bibitem{titolo} L. Titolo, M. Moscato, C. A. Mu\~noz.
+Automatic generation and verification of test-stable floating-point code.
+arXiv2001.02981v1,2020. Refreshedabstract/Introduction; laterproofdetails
+notreaudited. Warning-freecontrolflow stability does not mean exactrealvalues.
+\url{https://arxiv.org/html/2001.02981v1}.
+\end{thebibliography}
+\end{document}

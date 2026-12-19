@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Persistent control memory after numerical states agree}
+\author{}
+\date{13 December 2026}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the question}
+Every construction below is analytical and unexecuted. Hysteresis, relational
+cost analysis and automaton synchronization are existing concepts
+\cite{relcost,monadic,volkov}; neither they nor the elementary examples
+are claimed as new general theory. The question is whether restoring a
+current numerical statistic suffices to restore the decision state used
+by an adaptive precision controller. The answer depends on its history.
+
+An earlier four-execution note supplies a BF16 GEMM example with
+different specified binary32 sum trees. Its arithmetic is checked by analytical
+again here where used; no kernel, neural accuracy or device energy has been
+measured. Source formats, observer formats and mode memory are distinct.
+
+\section{A two-threshold controller}\label{basis0}
+Let$\theta_-<\theta_+$ be fixed lower/upper thresholds and$q\in\{0,1\}$ a retained
+mode. For an observed scalar$s$, define
+\[
+ H(q,s)=\begin{cases}
+ 1,&s\ge\theta_+,\\
+ 0,&s\le\theta_-,\\
+ q,&\theta_-<s<\theta_+.
+ \end{cases}
+\]
+Modezero and modeone can denote two specified precision/encoding choices;
+no integer or floating hardware mode beyond a declared implementation is
+assumed. Let$m\in\{H,L\}$ label a reference/candidate arithmetic model,
+not the two precision modes. Its own statistic$s_t^m$ updates its mode
+$q_t^m=H(q_{t-1}^m,s_t^m)$ at each logical step$t$.
+
+If$s_t^H=s_t^L\in(\theta_-,\theta_+)$ but$q_{t-1}^H\ne q_{t-1}^L$, the modes remain
+different. Exact equality of the current statistic is not a state reset.
+This elementary fact has the same state-versus-input distinction as the
+existing reset-word abstraction\cite{volkov}.
+
+\section{Binary32 statistics can coalesce while the modes do not}
+Let$\epsilon=2^{-24}$, $\theta_-=1/2$, $\theta_+=1$, and$q_{-1}^H=q_{-1}^L=0$.
+Use the BF16 matrix input$(1,\epsilon,-\epsilon,0,\ldots,0)$ and
+all-one weights from the earlier example. Exact binary32 products followed
+by the two specified unfused sum orders yield
+\[
+ z_0^H=1,\qquad z_0^L=1-\epsilon.
+\]
+Initialize$s_0^m=z_0^m$ before evaluating the first mode. Thus$q_0^H=1$
+and$q_0^L=0$. All later source observations are exactly$z_t^H=z_t^L=3/4$
+for$t\ge1$. They may, for example, be produced by later declared matrices
+whose only nonzero source entry is$3/4$ and whose products/sums are exact.
+They are not teacher-forced continuations of a claimed general neural network.
+
+Store the filter statistic in binary32 and use this specific update:
+\[
+ F_{32}(s,z)=\operatorname{RN32}
+       \bigl(\operatorname{RN32}(s/2)+\operatorname{RN32}(z/2)\bigr).
+\]
+Here$\operatorname{RN32}$ is binary32 nearest-even rounding. Halving the
+normal inputs is exact. At the first update,
+\[
+ s_1^H=7/8,\qquad
+ s_1^L=\operatorname{RN32}(7/8-2^{-25})=7/8.
+\]
+The second exact sum is the midpoint between$7/8-2^{-24}$ and$7/8$;
+the upper value has even significand. Thus the statistics already coincide
+after one update, with binary32 word\texttt{0x3f600000}.
+All further statistics remain identical in$[3/4,7/8]$, by monotonicity of
+the specified update. This interval is strictly inside$(\theta_-,\theta_+)$, so
+\[
+ q_t^H=1,\qquad q_t^L=0\quad\text{for every }t\ge0.
+\]
+The sum of source-observation discrepancies is$\epsilon$, independent of
+the execution horizon, and statistic discrepancies vanish after$t=0$.
+The controller decision discrepancy nevertheless persists.
+Because the common filter map is nondecreasing and its orbit above$3/4$
+is nonincreasing on a finite native alphabet, that orbit eventually reaches
+a fixed native value inside the deadband. A repeatable self-loop with equal
+statistics and unequal modes is therefore realizable, not just an artifact
+of independently selected interval edges.
+
+This first construction requires a native binary32 observation before the
+guard. Rounding$z_0$ to BF16 first would erase its initial difference.
+It therefore cannot be claimed for that different observation contract.
+
+\section{A separate BF16-observer construction}
+The phenomenon is not restricted to the preceding observation contract.
+Let$\delta=2^{-23}$ and use BF16 source entries
+$(2,\delta,-\delta,-2^{-8},0,\ldots,0)$, again with all-one weights.
+Their nonzero BF16 words are\texttt{0x4000},\texttt{0x3400},
+\texttt{0xb400},\texttt{0xbb80}. A reference order first cancels the
+opposite small terms; a candidate order first adds$\delta$ to two, subtracts
+$\delta$, then subtracts$2^{-8}$. Standard binary32 nearest-even gives
+\[
+ v_H=2-2^{-8},\qquad v_L=2-2^{-8}-2^{-23}.
+\]
+The intermediate$2+2^{-23}$ is a midpoint and rounds to two. The subsequent
+subtractions below two are exact. The output words are\texttt{0x3fff8000}
+and\texttt{0x3fff7fff}. Let$Q_{16}$ mean BF16 nearest-even conversion:
+\[
+ z_0^H=Q_{16}(v_H)=2,\qquad
+ z_0^L=Q_{16}(v_L)=2-2^{-7}.
+\]
+The first is a BF16 midpoint with upper even significand. The second lies
+strictly below that midpoint. The converted words are\texttt{0x4000} and
+\texttt{0x3fff}.
+
+Now use$\theta_-=1$, $\theta_+=2$, initial modeszero, initialize$s_0^m=z_0^m$, and let
+all future observations be exactly$z_t^H=z_t^L=3/2$. Store the statistic
+in BF16 using
+\[
+ F_{16}(s,z)=Q_{16}\left(
+ \operatorname{RN32}\bigl(\operatorname{RN32}(s/2)
+                           +\operatorname{RN32}(z/2)\bigr)\right).
+\]
+At$t=1$, the preconversion sums are$7/4$ and$7/4-2^{-8}$. The latter
+is the BF16 midpoint immediately below$7/4$, whose significand is even.
+Both stored statistics therefore equal$7/4$, word\texttt{0x3fe0}.
+They subsequently stay equal in$[3/2,7/4]\subset(1,2)$, whereas the modes
+stayone andzero. This is a separate analytical trace, not an executed extension
+of the earlier scalar or grouped protocols. It must not be used to claim
+that every BF16 observation policy suffers this divergence.
+
+\section{Quantization-sufficient information can omit a control decision}
+Let$A_H=2$ and$A_L=2-2^{-7}=255/128$ be the two BF16 maxima above.
+For code limits127and7, their minimal containing power-of-two steps are
+identical:
+\[
+ \Delta_8=2^{-5},\qquad\Delta_4=2^{-1}.
+\]
+At the INT8 step their normalized values are64and$255/4=63.75$.
+Both nearest-even codes are64. They also have the same continuation bit
+for every non-finer dyadic query: for levels$h=1,\ldots,6$, both round
+to$64/2^h$; at$h=7$, $64/128=1/2$ and$63.75/128<1/2$ both round tozero;
+all larger levels givezero. Their code-plus-bit state is$(64,0)$ in the
+earlier carrier convention, and their step-pair header is$(-5,-1)$.
+Nevertheless$\mathbf1\{A_H\ge2\}=1$ and$\mathbf1\{A_L\ge2\}=0$.
+
+Thus preserving this complete declared dyadic query family does not preserve
+the additional scalar guard. The step-pair header here is not an exact
+BF16 maximum; an earlier codec that retained the latter has a different
+information contract. This is an ordinary query-sufficiency failure, not
+an error in the dyadic codec or a new general information theorem.
+
+For a stronger functional witness, take any positive row count$M$,
+$K=N=128$, and repeat the BF16 producer row in the previous section across
+$M$ rows. Convert its output to BF16, collect its maximum for the controller,
+then quantize the tensor with either of the declared POTINT4/8 modes.
+Every reconstructed entry equals two under both arithmetic models and
+both encoding choices: the INT8 code is64at$2^{-5}$, the INT4 code is4at
+$2^{-1}$. These are proposed encoded modes, not a claim of existing native
+INT4/INT8 support in the target multiplier.
+
+Feed those actual reconstructed tensors into a next dense matrix whose
+entries are$3/512$. Each product is$3/256$, and summing128products gives
+$3/2$ exactly in binary32 for every reduction tree: every subset subtotal
+has at most9significant binary digits. Use dense weights$1/128$ thereafter;
+the same exact result$3/2$ repeats. All weights are normal BF16 values.
+Both POT modes reconstruct$3/2$ exactly, with steps$2^{-6},2^{-2}$ and
+codes96and6. The later observations$z_t=3/2$ are therefore generated by
+the actual equal reconstructed activations, not imposed by teacher forcing.
+
+The continuous BF16 filter states coincide at$t=1$ as already derived,
+while the modes persistently differ. All post-encoding numerical tensors
+and subsequent represented-value GEMM results can be identical. Their
+encoding widths and declared resource charges need not be identical.
+These are explicit dense instruction streams, not trained networks or a
+physical integer-kernel implementation. No prevalence, timing or energy
+result is inferred from this intentionally constructed example.
+
+To preserve a known control effect, it may suffice to evaluate that effect
+before discarding the information, then retain the correct controller state.
+If an exact BF16 maximum is already available, this can be a scalar update.
+If a producer collects only a step pair, the exact maximum is not free:
+an additional maximum, threshold predicate or other sufficient statistic
+must be acquired during the source scan. A guard bit by itself need not
+preserve the numeric EMA state required by later updates. General recovery
+must price both that state and its observations; the one-bit sufficiency
+claim concerns only the specific already-coalesced example.
+
+\section{Consequences for a comparison score}\label{basis1}
+Fix nonnegative, fully specified per-step charges$p_0<p_1$ for the two
+mode-dependent computation/encoding/service paths, and an additional
+controller observation/update charge$o\ge0$ paid by the adaptive policy.
+Include common producer work in both path charges. Write$w=p_1-p_0>0$.
+These are abstract resource prices,
+not measured energy or native cycle counts. Their physical validity would
+need a separate model. Let$T\ge1$ be a finite number of steps. Policy$A$
+uses the controller above, with a fixed setup charge$\kappa>0$. Policy$B$
+uses modeone throughout and need not pay the adaptive observation charge.
+The four scores are
+\[
+ C_A^H=\kappa+T(p_1+o),\quad C_A^L=\kappa+T(p_0+o),\qquad
+ C_B^H=C_B^L=Tp_1.
+\]
+For$D_m=C_A^m-C_B^m$ and$R_T=D_H-D_L$,
+\[
+ D_H=\kappa+To,\qquad D_L=\kappa+T(o-w),\qquad R_T=Tw.
+\]
+Thus, if$w>o$, a candidate predicts an advantage when$T(w-o)>\kappa$, while the reference
+prefers$B$. This is a comparison over the stated price model, not an empirical
+architecture ranking. A single initial arithmetic perturbation permits bias
+linear in$T$ even when later sources and filter statistics match exactly.
+No horizon-independent gain bound in terms of only the summed current
+observation discrepancies can hold for this class with a fixed finite offset.
+The same conclusion holds for later statistic discrepancies, which arezero.
+
+Each finite horizon has a finite score; the counter is mathematical and
+not a claim that a bounded physical counter never overflows. A single
+finite DAG has its actual fixed horizon. Arbitrarily long prefixes concern
+repeated requests, blocks, frames or iterations whose mode memory persists.
+Resetting controller state per independent operation changes the class.
+
+\section{Re-observation, retained state and synchronization differ}
+After the statistics coincide, revealing the exact current statistic again
+cannot distinguish the two possible reference mode histories. Under only
+these observations, both modes remain possible in the deadband. A future
+mode-dependent charge distinguishes them, so an exact retained reference
+mode needs two distinguishable states: one bit in this restricted example.
+Extra history, score metadata, source replay or program-specific reasoning
+can carry the same information; they are not free. This is ordinary
+query/state distinguishability, not a new coding theorem.
+
+If both current statistics are at least$\theta_+$, the next modes both becomeone;
+if both are at most$\theta_-$, they both becomezero. These are synchronizing events
+for this declared mode transition. With a valid interval$I=[a,b]$ containing
+both statistics, $a\ge\theta_+$ or$b\le\theta_-$ suffices. Merely applying identical
+deadband inputs does not synchronize the mode. Injecting a new reset rule
+alters the controller and must price conversion, memory and task effects;
+it is not equivalent to reconstructing the unmodified reference.
+These statements synchronize the mode bit at that step, not necessarily
+the complete controller or future neural trajectory. Different filter
+states or later input versions can cause another divergence. Permanent
+recovery needs its own valid coupling, not just this one-step condition.
+
+\section{Rounded averaging need not erase even the numeric state}
+Real contraction alone is insufficient to promise a finite warm-up period
+for a rounded filter. Consider BF16 inputs at one uniform-spacing binade.
+Set$h=2^{-7}$, $z=1+h$, and initial state$s\in\{1,1+h,1+2h\}$.
+For the specified$F_{16}$ with constant input$z$,
+\[
+ F_{16}(1,z)=1,\qquad F_{16}(z,z)=z,\qquad
+ F_{16}(1+2h,z)=1+2h.
+\]
+The outer midpoints round to the even neighbours; the centre is exact.
+There are three fixed states, although the ideal real map$(s+z)/2$
+contracts distances byonehalf. BF16 words are\texttt{0x3f80},
+\texttt{0x3f81},\texttt{0x3f82}. The analogous binary32 construction
+uses$h=2^{-23}$ and words\texttt{0x3f800000},\texttt{0x3f800001},
+\texttt{0x3f800002}. No underflow or overflow is involved.
+
+This explicit fixed-point observation is analytical and unexecuted; it does not
+establish novelty over digital-filter roundoff/limit-cycle literature.
+That literature needs a focused primary check before any publication claim.
+A proven mode synchronization event may still suffice for a cost claim
+even when complete numerical states differ. Conversely, exact numerical
+states need not suffice when a relevant mode bit differs.
+
+\section{Remaining research obligation}
+These are baseline counterexamples, not a new controller algorithm. A useful
+method must state which mode/statistic/source relations it retains, how they
+are acquired, which continuations are jointly feasible, and when replay or
+state synchronization is necessary. A finite comparison graph can separate
+bounded bias from repeatable zero-error cost-drift cycles; the underlying
+potential/cycle apparatus is already established\cite{potentials}.
+The gap is a useful, priced numerical-system specialization, not a generic
+claim that existing relational methods cannot express the behaviour.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A two-threshold controller} (p.~\pageref{basis0}) and
+\emph{Consequences for a comparison score} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{relcost} E. \c{C}i\c{c}ek et al. Relational Cost Analysis. POPL2017.
+Earlier focused reading; full proof system not audited.
+\url{https://www.cs.cmu.edu/~janh/papers/CicekBGGH17.pdf}.
+\bibitem{monadic} I. Radi\v{c}ek et al. Monadic refinements for relational
+cost analysis. PACMPL2(POPL),36,2018. Introduction and selected Section5
+judgments/rules/Theorem5.1 statement inspected; full metatheory not audited.
+\url{https://www.radicek.com/papers/popl18.pdf}.
+\bibitem{volkov} M. V. Volkov. Synchronization of finite automata.
+Russian Mathematical Surveys77(5),819--891,2022. Primary HTML Sections1.1--1.2,
+reset definition and Lemma1.1 inspected; later algorithms not audited.
+\url{https://doi.org/10.4213/rm10005e}.
+\bibitem{potentials} \DJ or\dj e \v{Z}ikeli\'{c} et al. Differential Cost
+Analysis with Simultaneous Potentials and Anti-potentials.
+arXiv:2204.00870v2,2022. Sections3--4.2 and AppendixB proof of Theorem4.2
+inspected; remaining proofs/synthesis/evaluation not audited.
+\url{https://arxiv.org/html/2204.00870v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,367 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\RN}{\operatorname{RN}}
+\title{Tight dynamic scales: real interval envelopes and finite arithmetic}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and purpose}
+Initially analytical/UNEXECUTED follow-through after f5a0f8e967/run49102562126;
+NOT tested by that source-gap gate. A later bounded gate at
+e4c93f1b259/run49106721894 now passed eight tests, all5145 REAL boxes against
+an independent all-vertex oracle, 1932 finite source values in84 groups,
+two complete nested-source states and a same-grid midpoint control. Every row
+and the full log are retained. The GENERAL proofs remain analytical. This is not
+NumPy/backend conformance or a universal native arithmetic proof.
+
+Classical nearest-grid geometry, polyhedral
+maximisation and rounding analysis are supporting mathematics, not new general
+theories. Priority and practical benefit of the specialised envelope are OPEN.
+
+The actual \texttt{common\_k\_precision.symmetric8} provider uses a normal
+upward FP32 scale containing $M/127$, not the ideal least-covering power of two.
+Its zero-point8 provider is different again. This note does not change either
+codec to fit the earlier theorem. We first specify ideal narrow symmetric
+quantisation and then derive a conservative bridge to one finite pipeline.
+
+\section{Specified ideal operation and uncertainty}\label{basis0}
+Let $q\ge1$ be an INTEGER code magnitude, not the bit width. For a finite real
+vector $X=(x_1,\ldots,x_n)$, $n\ge1$, put $M(X)=\max_i|x_i|$. If $M>0$,
+define $h=M/q$ and
+\[
+ Q_i(X)=h\,\RN_{\mathbb Z}(x_i/h),\qquad
+ E(X)=\max_i|x_i-Q_i(X)|.                              \tag{1}
+\]
+Here $\RN_{\mathbb Z}$ means nearest integer; ties do not change absolute
+error. The finite codebook is $\{-q,\ldots,q\}$. All-zero vectors decode to
+zero. Arithmetic and decoding in (1) are EXACT REAL operations. The scale is
+recomputed for each whole vector. It is not a fixed independent uncertain input.
+
+Assume the supplied uncertainty is a Cartesian REAL box
+$\mathcal B=\prod_i[\ell_i,u_i]$, with finite $\ell_i\le u_i$.
+It is a paid input contract, not inferred independence of a tensor DAG.
+The magnitude image of coordinate $i$ is $[a_i,d_i]$, where
+\[
+ a_i=\begin{cases}0,&\ell_i\le0\le u_i,\\
+                 \min(|\ell_i|,|u_i|),&\text{otherwise},\end{cases}
+ \qquad d_i=\max(|\ell_i|,|u_i|).                       \tag{2}
+\]
+Every magnitude in this interval has a preimage of an admitted sign. Thus the
+product of magnitude intervals is exact for this absolute-error query. It is
+not exact for a signed receiving product, correlation or controller state.
+
+For $n=1$, the only coordinate sets its own scale and $E=0$ identically.
+For $n\ge2$, define the OTHER-coordinate extrema
+\[
+ A_i^0=\max_{j\ne i}a_j,\quad D_i=\max_{j\ne i}d_j,
+ \qquad A_i=\max(A_i^0,a_i).                           \tag{3}
+\]
+The maximum magnitude of the other coordinates can attain every value
+$t\in[A_i^0,D_i]$: choose an upper-extremum owner $j\ne i$, set its magnitude
+to $t$ (its lower endpoint is at most $A_i^0$), and leave the others at their
+lower magnitudes. If coordinate $i$ exceeds $t$, its error is zero. Otherwise
+its contribution is exactly $\dist(x,(t/q)\mathbb Z)$ on the polygon
+\[
+ \mathcal P_i=\{(t,x): A_i\le t\le D_i,\quad
+                         a_i\le x\le d_i,\quad x\le t\}. \tag{4}
+\]
+Empty polygons and $D_i=0$ contribute zero. Zero-scale points have zero error.
+Consequently $\max_{X\in\mathcal B}E(X)$ equals the maximum over these
+two-dimensional polygons, despite the original box dimension.
+
+\section{A constant number of candidates per coordinate}
+Assume $D_i>0$ and $A_i\le D_i$. For brevity write $A,D,a,d$ for this
+coordinate's quantities. Include the four admitted endpoint candidates
+\[
+ (A,a),\ (A,\min(d,A)),\ (D,a),\ (D,\min(d,D)).          \tag{5}
+\]
+Pairs with zero first coordinate have zero error. Midpoint rays have ratios
+$r_k=(k+1/2)/q$, $k=0,\ldots,q-1$. Define
+\[
+ k_* =\max\{0,\lceil qa/D-1/2\rceil\},\qquad
+ r_*=(k_*+1/2)/q,\qquad t_* =\min(D,d/r_*).             \tag{6}
+\]
+Include one further candidate $(t_*,r_*t_*)$ iff
+$k_*\le q-1$ and $t_*\ge A$. Its error is $t_*/(2q)$.
+
+\begin{proposition}[Candidate envelope; analytical proof]
+Evaluating (5) and the admitted candidate (6) for every coordinate gives exactly
+$\max_{X\in\mathcal B}E(X)$ under the contract of (1)--(4).
+The count is at most four endpoint residuals and one midpoint test per
+coordinate. All-coordinate preprocessing of the largest and second largest
+lower/upper magnitudes takes $O(n)$ logical comparisons. This is not a hardware
+cycle or rational bit-complexity bound.
+\end{proposition}
+\begin{proof}
+On each cone between successive zero rays $x=kt/q$ and midpoint rays
+$x=(k+1/2)t/q$, the distance is an affine function of $(t,x)$. Its maximum on
+the polygon-cone intersection occurs at a vertex. Polygon vertices are the
+four points (5) and possibly $(d,d)$, whose error is zero. Intersections with
+zero rays also have zero error. It remains to maximise the midpoint error
+$t/(2q)$ over feasible midpoint rays. Any ray reaching $x\ge a$ by $t\le D$
+must have $r\ge a/D$. The smallest available such ratio is precisely (6).
+For a fixed $r$, the largest possible $t$ is $\min(D,d/r)$, which decreases
+as $r$ increases. For the smallest ratio this $t_*$ is at least $a/r_*$,
+because $r_*D\ge a$ and $d\ge a$. Thus the remaining feasibility test is
+only $t_*\ge A$. If it fails, every larger ratio fails too. If the smallest
+ratio exceeds the last midpoint ray, none exists. These cases exhaust all
+vertices. Each selected pair has an actual source witness by the construction
+after (3), with signs supplied by (2).
+\end{proof}
+
+The formula uses exact ceiling at boundaries. Floating approximations to (6)
+need outward rounding or an exact check, not an unexplained epsilon.
+
+\paragraph{The largest scale alone is insufficient.}
+Let $q=7$, $x_1=1$, $x_2\in[11/10,13/10]$. At $x_2=14/11$ the first
+coordinate is a midpoint and has error $1/11$. At the largest admitted scale,
+$x_2=13/10$, it instead has error $1/14$. Both numbers follow directly from
+(1). This REAL example is not labelled a BF16-native witness; its interior
+maximiser $14/11$ is not binary-representable. A real envelope remains sound
+for native subsets but need not be attained there.
+
+\section{A bridge to the actual upward-scale symmetric baseline}
+Now the input values are finite binary32, with gradual underflow and RNE.
+Take integer $1\le q\le255$, $M=\max_i|x_i|>0$, and require
+$y=M/q$ to be a normal finite binary32-range REAL value. The actual containing
+scale sequence is $v=\RN_{64}(M/q)$, then round $v$ upwards to binary32, using
+a binary32 RNE cast and one upward successor if the cast is below $v$.
+
+\paragraph{Why the intervening binary64 division does not cross a scale boundary.}
+For $q=1$ the quotient is already exact. For $q\ge2$, adjacent binary32
+values bracketing the normal $y$ are finite. Use their common spacing $\lambda$,
+halved at a binade boundary if necessary. Both $M$ and either endpoint $z$ are
+integer multiples of $\lambda$: $M\ge y$ has no smaller source spacing.
+If $y\ne z$, then
+$|y-z|=|M-qz|/q\ge\lambda/q$, while $y/\lambda<2^{25}$.
+The relative separation exceeds $1/(255\,2^{25})>2^{-33}$, much larger than
+the binary64 division error bound $2^{-53}$. If $y=z$, it is itself exactly
+representable in binary64. Hence $v$ stays in the same open binary32 cell or
+at the same endpoint, and the stored scale is exactly
+\[
+ h'=\operatorname{ceil}_{32}(M/q),\qquad
+ h\le h'\le(1+2u)h,\quad h=M/q,\quad u=2^{-24}.         \tag{7}
+\]
+This is an analytical argument under IEEE division/cast semantics, not an audited
+claim about arbitrary compilers, FTZ devices or source types. A native emulator
+and actual installed implementation would test distinct obligations.
+
+Let $\sigma=2^{-149}$, $r=x/h'$, $\widetilde r=\RN_{32}(r)$,
+$k=\RN_{\mathbb Z}(\widetilde r)$, and decoded value
+$\widehat x=\RN_{32}(h'k)$. Admit no multiplication overflow.
+Because $|r|\le q$, monotone RNE gives $|\widetilde r|\le q$ and $|k|\le q$.
+The standard gradual-underflow bound~\cite{higham} gives
+\[
+ |\widetilde r-r|\le\tau=uq+\sigma/2,\qquad
+ |\widehat x-h'k|\le\beta=uqh'+\sigma/2.                \tag{8}
+\]
+Nearest-integer optimality and the triangle inequality give
+\[
+ \dist(x,h'\mathbb Z)\le |x-h'k|
+ \le\dist(x,h'\mathbb Z)+2h'\tau.                      \tag{9}
+\]
+The finite codebook stays covering. Comparing the same bounded code in both
+finite sets $h\{-q,\ldots,q\}$ and $h'\{-q,\ldots,q\}$ proves their distance
+functions differ by at most $q(h'-h)$. Combining (7)--(9),
+\[
+ \left||x-\widehat x|-\dist(x,h\mathbb Z)\right|
+ \le q(h'-h)+2h'\tau+\beta
+ \le \left(5u+6u^2+\frac{(1+2u)\sigma}{q}\right)M
+            +\sigma/2
+ <8uM+2\sigma.                                        \tag{10}
+\]
+The loose final constant is intentional, with all assumptions explicit.
+If decoding is exact $h'k$ rather than RN32, omit $\beta$. If a receiving
+integer GEMM applies scales after accumulation, (10) is NOT its output-error
+contract: its actual scaling, sums and rounding require their own analysis.
+For a box upper magnitude $D=\max_i d_i$, (10) yields a sound native upper
+envelope $E_{\rm real}(\mathcal B)+8uD+2\sigma$, whenever every admitted nonzero
+scale satisfies the domain assumptions. A box including tiny positives may
+include rejected subnormal scales; it needs a guarded fallback, not this claim.
+
+\section{A laminar failure counterexample survives finite rounding}\label{basis1}
+Let $q=127$, tolerance $\varepsilon=3/512$, and a full two-word BF16 source
+$z\in\{1,129/128\}$. Nested scopes are $S=(z,2)$ and $T=(z,2,127)$.
+In ideal arithmetic their errors, in source order, are
+\[
+ (E_S,E_T)=(1/127,0),\qquad
+ (E_S,E_T)=(1/(127\cdot128),1/128).                     \tag{11}
+\]
+Thus each scope can fail, but no source makes both fail, despite laminarity.
+For the finite pipeline above, $T$ uses the exact scale1 and (11)'s parent
+errors remain exact. For $S$, the margin in (10) with $M=2$ is less than
+$2^{-20}+2\sigma$, smaller than both distances of its ideal errors from
+$\varepsilon$. Hence the opposite failure flags survive under that specific
+finite arithmetic contract, by an analytical bound and now separate complete two-state
+rational native emulation, not an executed NumPy test.
+The zero-point8 provider and its 255-span scale are not covered.
+
+\section{What grid inclusion does and does not transfer}
+For nonempty closed sets $C,D\subset\mathbb R$,
+\[
+ \dist(x,D)\ge\dist(x,C)\ \text{for all real }x
+ \quad\Longleftrightarrow\quad D\subseteq C.            \tag{12}
+\]
+The reverse follows from minimisation; necessity follows by taking $x\in D$.
+For infinite affine lattices $h\mathbb Z+b$ and $h'\mathbb Z+b'$, inclusion
+is equivalent to $h'/h$ being a positive integer and $(b'-b)/h$ an integer.
+This elementary metric fact is NOT a new theorem or a necessary condition on
+a restricted source interval. For example $q=1$ on $[-h,h]$ can have monotone
+errors for every covering $h'\ge h$ without an integer ratio.
+
+Finite coarse codebooks extend range, so do not simply claim they are globally
+subsets. On a domain where each finite nearest error equals its infinite-grid
+distance, lattice inclusion is a sufficient local implication. Integer zero
+points translate by whole steps and do NOT change the infinite lattice residue;
+they do change the finite endpoints and possibly the rounding map. General
+real offsets can change the residue. Checks on ideal scales need not apply to
+their stored FP32 headers. Charging header comparison, coverage and causal
+availability is still necessary before using a dynamic inclusion certificate.
+
+Even matching reconstruction sets does not prove equal decoded data. Existing
+Theorem4.8~\cite{signed} explicitly excludes midpoint ties when equating a
+negative scale with a unit zero-point shift. On a full signed alphabet of at
+least two bits, $x=h/2$ gives
+\[
+ -h\,\RN_{\mathbb Z}(-1/2)=0,\qquad
+ h\bigl(\RN_{\mathbb Z}(1/2-1)+1\bigr)=h               \tag{13}
+\]
+under integer RNE, with no clipping in either expression. Both errors have
+magnitude $h/2$, but the decoded values and signed errors differ. This is a
+specific failure of exact-data substitution, not a contradiction to that paper.
+
+\section{Research implication and remaining obligations}
+The earlier power-of-two phase and laminar laws remain valid under their
+specified contract. They do not form a codec-independent apparatus. A candidate
+general interface must retain scale law, finite alphabet, tie map, rounding
+sequence and query: local norm, signed receiver, mode, decoded data and cost
+have different invariants. Formulae (5)--(10) give one possible specialised
+analysis service for a real baseline. They are not yet a new general apparatus.
+
+The first frozen falsification is now complete: the independent all-vertex
+oracle and finite scale/rounding controls passed without a tuned retry.
+The five-member66597byte capsule, including every witness/control and full
+source bindings, is recorded in the experiment report. Do not grow either
+completed grid or download models merely to extend counts.
+Before a useful runtime claim: legitimate source intervals/statistics; their
+reference relationship; paid acquisition/retention; exact commit point; complete
+competitors including direct trial and halfstep; receiver/continuation error;
+and full physical service/memory ledger. The analysis may be valuable for a
+simulation certificate even if a runtime observer is too expensive.
+
+\section{Later analytical follow-through: a cheap special case and a separate composition law}
+EVERY result in this section is later analytical/UNEXECUTED by e4c93f1b259. The old
+gate checks its own frozen records only. No extra checker or numeric replay
+has been run for this section.
+
+\paragraph{Origin-containing boxes have a top-two closed form.}
+Suppose $0\in[\ell_i,u_i]$ for every coordinate. Let $D_1\ge D_2$ be the
+largest TWO upper magnitudes $d_i$ with multiplicity; set $D_2=0$ for $n=1$.
+Then the exact REAL-box envelope simplifies to
+\[
+ \max_{X\in\mathcal B}E(X)=\min\{D_1/(2q),D_2\}.         \tag{14}
+\]
+For any point source, its largest-magnitude coordinates decode exactly in
+(1). Every other error is bounded both by halfstep and by its input magnitude,
+because zero is a code. Therefore $E(X)\le\min(M/(2q),R)$, where $R$ is the
+second largest absolute SOURCE value with multiplicity. This is at most the
+right side of (14). To attain it, place the largest interval owner at magnitude
+$D_1$, a different second owner at $\min(D_1/(2q),D_2)$, and all others atzero.
+These are admitted magnitudes with admitted signs by (2). The second value is
+at or below the first midpoint and has exactly that absolute error. Cases
+$D_1=0$ or $D_2=0$ givezero. This proves (14) without a numerical experiment.
+
+Dropping all tied maxima when computing a ``runner up'' would be incorrect:
+the order statistic includes multiplicity. General nonzero lower endpoints
+do not inherit (14)'s exactness. The pointwise top-two bound remains sound
+without an origin-containing box, while attainability no longer follows.
+For the finite pipeline, the general margin (10) can be added; in particular a
+single nonzero input need not reconstruct exactly after rounded upward scaling.
+
+This gives a concrete candidate PAID service rather than another box grid.
+If the encoder already must observe CURRENT reference $M$, it can also retain
+the second maximum $R$ during that traversal and test
+$\min(M/(2q),R)+8uM+2\sigma\le\varepsilon$ without trial quantisation of every
+element. The extra comparisons/state, buffer lifetime, group closure and
+scale arithmetic are not free. A scalar streaming implementation can update
+top-two state with comparisons; a vector feeder needs a specified reduction
+and service model. A candidate-output statistic does not establish a reference
+statistic. Pre-GEMM availability is NOT inferred. No additional GEMM is proposed.
+
+The ordinary halfstep bound is mandatory. The new bound helps that comparison
+only when $R$ is below the decision tolerance but $M/(2q)$ is above it, including
+the finite margin. Full direct trial is also a mandatory competitor. If no
+relevant physical groups have this dominance, the specialised controller has
+no practical case; a mathematical special case alone is not a PhD topic.
+No neural frequency, quality, energy saving or priority is claimed.
+
+There is already a strong analytical headroom limit. Strict improvement over
+the SAME finite-margin halfstep test requires $R<M/(2q)$, equivalently
+$M>2qR$. For $q=127$ this is a largest-to-second ratio exceeding254; for $q=7$
+it exceeds14. In ideal arithmetic every nonmaximal code is thenzero, so this
+special case is precisely one surviving magnitude in the group. In fact its
+ideal pointwise infinity error is exactly $R$, not merely upper-bounded by it.
+This does not establish a native sparse hardware mode or final network quality.
+It also gives no reason to collect more NN data solely for this observer
+without existing evidence of such physical groups. The top-two service is
+therefore a WEAK candidate for general INT8 inference; it is retained as a
+negative/headroom boundary, not promoted as a dissertation contribution.
+
+\paragraph{Nested grids do not establish an exact requantisation law.}
+Existing multiresolution quantisation explicitly requires
+$Q_{h'}(Q_h(x))=Q_{h'}(x)$~\cite{mrq}; it is an established apparatus, not a
+new direction invented here. Nearest-grid distance inclusion (12) is weaker.
+For example fixed zero-centred grids with $h=1,h'=2$ and native BF16
+$x=9/8$ under RNE give
+\[
+ Q_1(9/8)=1,\qquad Q_2(Q_1(9/8))=0,\qquad Q_2(9/8)=2.   \tag{15}
+\]
+Finite code bounds $q\ge2$ cover all these values. The native source $7/8$
+also gives $Q_1(7/8)=1$, but $Q_2(7/8)=0$, whereas $Q_2(9/8)=2$.
+Hence even an alternative decoder seeing only the common fine answer1 cannot
+recover both direct coarse answers. Thus even dyadic nesting
+does not permit discarding the original source and later reconstructing its
+independent RNE coarse answer from a fine decoded value alone. Li's binary MRQ
+uses a centred mid-rise map with its own cell structure, not this zero-centred
+independent RNE map. Exact-data retention, norm-error ordering and resource
+guard propagation are three different contracts. The earlier guard theorem
+is not retracted by (15). Double rounding is classical numerical behaviour;
+this example is a concrete boundary, not a new general principle.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Specified ideal operation and uncertainty} (p.~\pageref{basis0}) and
+\emph{A laminar failure counterexample survives finite rounding} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-source-gap-phase.md}{2026-12-13 source gap phase} (run 49102562126).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-tight-absmax-envelope.md}{2026-12-13 tight absmax envelope} (run 49106721894).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+2nd ed., SIAM, 2002. Existing local review records limited primary reading;
+standard rounding mathematics is supporting prior, not an audited whole-book proof.
+\bibitem{signed} I. Colbert et al. Signed Symmetric Quantization for Few-Bit
+Integers. arXiv2607.08779v2, 29 November 2026. Sections3--4 and AppendixA.5
+inspected; Theorem4.8's grid/equality distinction is explicit.
+\url{https://arxiv.org/html/2607.08779v2}.
+\bibitem{filter} R. Bagnara et al. Correct Approximation of IEEE754
+Floating-Point Arithmetic for Program Verification. Constraints27,29--69,2022.
+Existing limited primary review retained; not a new floating-point verifier.
+\bibitem{rate} O. Ordentlich and Y. Polyanskiy. High-Rate Quantized Matrix
+Multiplication I. arXiv2601.17187v2,2026. High-rate/expected-distortion apparatus
+does not alone establish this exact-box envelope or its finite pipeline bridge.
+\bibitem{mrq} C. T. Li. Asymptotically Scale-invariant Multi-resolution
+Quantization. arXiv2006.01949v1,2020. Introduction, Definitions1--2,
+Proposition7 statement/proof and Theorem8 statement inspected; remaining
+construction/proofs not audited.\url{https://arxiv.org/pdf/2006.01949v1}.
+\end{thebibliography}
+\end{document}

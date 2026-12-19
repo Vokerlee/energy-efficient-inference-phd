@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Signed observations of quadratic error at graph joins}
+\author{}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\section{What can be inferred from one baseline energy?}\label{basis0}
+Let $h\in\mathbb R^m$ be a vector of perturbations at an upstream cut
+of a computation graph. The signed linear measurements are $Lh$.
+A known scalar $h^{\mathsf T}Bh$ records baseline energy for a symmetric
+positive semidefinite matrix $B$. The required energy is
+$h^{\mathsf T}Ch$ for a symmetric matrix $C$. Both matrices are fixed
+for this observation, for example by linearization at a known candidate.
+Measurements and energies are exact in this statement.
+
+The measured values determine the required energy for every $h$ if
+and only if there is a scalar $\lambda$ such that
+\[
+       (C-\lambda B)\ker L=0.
+\]
+The scalar can be chosen independently of $h$. Thus the minimum
+number of fixed linear measurements, given the baseline energy, is
+$\min_{\lambda\in\mathbb R}\operatorname{rank}(C-\lambda B)$.
+
+For sufficiency, write $h=v+z$, with $z\in\ker L$ and $v$ its
+orthogonal complement. The measurements determine $v$. By symmetry,
+the difference of the quadratic forms with coefficient $\lambda$ is
+then $v^{\mathsf T}(C-\lambda B)v$.
+
+For necessity let $K=\ker L$ and restrict both forms to $K$. With
+$v=0$, constancy of the target on each baseline level set implies
+$C|_K=\lambda B|_K$ whenever $B|_K\ne0$. Indeed the target is constant
+on the baseline unit level, and scaling extends proportionality to
+positive energies. Continuity extends it to the baseline nullspace.
+For an arbitrary fixed $v\perp K$, complete the square in
+$q_v(z)=(v+z)^{\mathsf T}B(v+z)$ for $z\in K$. A center exists in $K$:
+the linear term lies in the range of $B|_K$, because the null vectors
+of the restriction are null vectors of $B$ by positive semidefiniteness.
+Reflection in that center gives two points with the same baseline
+energy. On this fiber, the target minus $\lambda$ times baseline is
+affine in $z$ because their quadratic terms in $K$ cancel.
+An affine function invariant under reflection in the center has
+zero linear coefficient. For every $v$ this gives
+$z^{\mathsf T}(C-\lambda B)v=0$ for all $z\in K$. If $B|_K=0$, each
+baseline is constant on its whole fiber, which gives $CK=0$ directly.
+To attain the minimum, use observations spanning the row space of
+$C-\lambda B$ for a minimizing scalar.
+
+\section{A low-rank correction at a signed join}
+Let $A_0$ be a frozen-gain Jacobian from error sources to a receiver,
+and the full Jacobian be $A=A_0+UV^{\mathsf T}$ with $r$ columns in
+each factor. Choose $B=A_0^{\mathsf T}A_0$ and $C=A^{\mathsf T}A$.
+Write $b=A_0h$, $a=V^{\mathsf T}h$ and $p=U^{\mathsf T}b$. Then
+\[
+   \|Ah\|_2^2 = \|b\|_2^2 + 2a^{\mathsf T}p
+                         + a^{\mathsf T}(U^{\mathsf T}U)a .
+\]
+At most $2r$ fixed signed measurements are needed once the baseline
+energy is supplied. The reduction can be smaller if the columns of
+$V$ and $A_0^{\mathsf T}U$ overlap. If their combined $2r$ columns are
+independent and $\operatorname{rank} B\ge4r$, then $2r$ is also
+necessary. To see this, write
+\[
+ C-B=[V\ \ A_0^{\mathsf T}U]
+ \begin{pmatrix}U^{\mathsf T}U&I\\I&0\end{pmatrix}
+ [V\ \ A_0^{\mathsf T}U]^{\mathsf T} .
+\]
+The middle matrix is invertible. Therefore $C-B$ has rank $2r$.
+For $\lambda\ne1$, the rank of $C-\lambda B$ is at least
+$\operatorname{rank} B-2r$, also at least $2r$.
+The local graph argument in the signed residual observation note
+gives such factors for several normalizations with shared consumers.
+
+Here fixed means chosen before any of the perturbation observations.
+If $b$ can be held, or reevaluated, another schedule first measures
+$a$ by $r$ reductions, then uses one reduction against $Ua$ to obtain
+the mixed scalar. This uses $r+1$ signed reductions and an extra
+dependence. The $2r$ version can issue both types of reductions in the
+same pass when the frozen vector coefficients and residual lanes are
+ready. Count the reductions, visits to live values, preparation and
+the baseline itself. The theorem does not price an implementation.
+
+\section{Two normalized branches and a finite-error bound}\label{basis1}
+For branch $i\in\{0,1\}$ let $y_i$ be the candidate preactivation,
+$e_i$ its reference minus candidate, and let $n$ be the common channel
+count. Define $s_i=(\|y_i\|_2^2+n\epsilon)^{1/2}$ and $q_i=y_i/s_i$.
+Let $D_i$ be the diagonal gain $\sqrt n/s_i$ multiplied, if applicable,
+by the local SiLU derivative at the normalized candidate. RMSNorm
+followed by this optional pointwise operation has local Jacobian
+$D_i(I-q_iq_i^{\mathsf T})$. At the contrast $g_1-g_0$,
+$b=D_1e_1-D_0e_0$, the signed radial observations are
+$a_i=q_i^{\mathsf T}e_i$, and the two columns of $U$ are
+$D_0q_0$ and $-D_1q_1$. Thus the signed mixed term can preserve
+cancellation across the original shared sources at the join.
+
+An error bound for the full nonlinear receiver adds a remainder to
+the norm of the reconstructed tangent error. Let
+$\ell_i^2=(\max(0,\|y_i\|_2-\|e_i\|_2))^2+n\epsilon$.
+The Hessian norm of RMSNorm on the branch path is at most
+$2\sqrt{n/3}/\ell_i^2$. With SiLU the existing smoothness envelope for
+the composition replaces the numerator by
+$2(1+1/\mathrm e)\sqrt{n/3}+n/2$. Multiply the bound by $\|e_i\|_2^2/2$
+for the branch remainder and add the two. A measured approximate
+receiver norm $M$ then implies a relative error against the true
+receiver of at most $1/d$ whenever $(d+1)$ times the bound is at most $M$.
+
+\section{A one-pass finite calculation before a plain contrast}
+Without SiLU, the finite normalized error of the pair is a quadratic
+form on the four vectors $y_0,y_1,e_0,e_1$. A stream of aligned lane
+values for these vectors can accumulate their ten distinct pair
+products without knowing the normalization factors. Let $S_i^2$ be
+$\|y_i\|_2^2+n\epsilon$ and let $T_i^2=\|y_i+e_i\|_2^2+n\epsilon$.
+Let $a_i=\sqrt n/T_i$ and $b_i=\sqrt n/S_i$. The error of the contrast
+is then
+\[
+ (a_1-b_1)y_1-(a_0-b_0)y_0+a_1e_1-a_0e_0.
+\]
+The squared norm is the resulting coefficient vector's Gram form.
+The reference contrast norm is the Gram form with coefficients
+$(-a_0,a_1,-a_0,a_1)$ in the same vector order. For nearly equal scales,
+compute $a_i-b_i$ using
+\[
+  a_i-b_i=-\frac{\sqrt n\bigl(2y_i^{\mathsf T}e_i+\|e_i\|_2^2\bigr)}
+                      {S_iT_i(S_i+T_i)} .
+\]
+This avoids subtracting two separately computed reciprocal norms.
+The scalar state is independent of the number of lanes. Each moment
+still needs a product and accumulation per aligned lane, and observing
+post-GEMM residual components can require extra work. For a known
+vector format conversion, the difference between the input lane and
+its reconstruction is available in the conversion path after scale
+selection. A separate reduction or retention schedule must allow both
+positions to be aligned. SiLU removes the representation of the finite
+output as the same four vectors with scalar coefficients. The tangent
+moments and remainder test still apply at its receiving cut.
+
+When a matrix or convolution produced the preactivations, the exact
+$e_i$ used in a replay can be retrospective. An implementation needs
+acquisition of these moments at a legal cut with a numerical bound and
+source lineage, for example by consuming already exposed vector-format
+conversion residuals. Choosing im2col or Winograd also changes feeder
+service, bank traffic and the cost of obtaining those moments. Both
+realizations still share the same receiver criterion.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{What can be inferred from one baseline energy?} (p.~\pageref{basis0}) and
+\emph{Two normalized branches and a finite-error bound} (p.~\pageref{basis1}).
+
+\end{document}

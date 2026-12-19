@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Squared-error queries over scaled floating codebooks}
+\author{}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the exact question}
+This is an analytical, unimplemented, unexecuted derivation.
+No prior gate verifies
+the formula below. Floating binades, subnormal grids and expected-error
+analysis are established\cite{ocp,kuzmin}; additive/mergeable summaries are
+established\cite{merge}. This is a proposed exact empirical specialization,
+with priority and practical advantage UNESTABLISHED.
+
+The earlier maximum-error source observer and the companion additive-budget
+note have different queries. Here one source must answer squared-error
+queries at several later power-of-two scales WITHOUT re-quantizing every
+source value for each query. A single disclosed scale has a much stronger
+direct streaming baseline and does not justify the representation below.
+
+\section{Finite source and codebook}\label{basis0}
+Let $D$ be a nonempty finite multiset of finite real binary values; zeros contribute
+no error. For integer $j\ge1$, let $P_j$ contain zero and all binary values
+with at most $j$ significant bits and unrestricted exponent. Write
+$r_j(x)=\operatorname{dist}(x,P_j)$. Fix format precision $p\ge1$, minimum
+unscaled subnormal exponent $g\in\mathbb Z$ and maximum magnitude $B>0$.
+For integer scale exponent $a$, set $k=a+g$ and $h=2^k$ and use
+\[
+ V_a=P_p\cap h\mathbb Z\cap[-B2^a,B2^a],\qquad
+ E_D(a)=\sum_{x\in D}\operatorname{dist}(x,V_a)^2.          \tag{1}
+\]
+Assume $B$ is a format endpoint in $P_p$, $B\ge2^{g+p-1}$, and the query
+is COVERING: $\max_{x\in D}|x|\le B2^a$. Reconstruction is nearest with
+gradual subnormals; tie direction does not change squared error. These are
+decoded-real codebook distances, not a certificate of native accumulator,
+cast/FTZ or finite-scale-generation behavior. Clipping is excluded.
+
+For each binade $e\in\mathbb Z$, let
+$D_e=\{x\in D:2^e\le|x|<2^{e+1}\}$, with multiplicity, and retain
+\[
+ n_e=|D_e|,\quad U_e=\sum_{x\in D_e}|x|,\quad
+ T_e=\sum_{x\in D_e}x^2,\quad
+ A_{e,j}=\sum_{x\in D_e}r_j(x)^2\quad(1\le j\le p).       \tag{2}
+\]
+Missing binades have all moments zero.
+
+\begin{proposition}[Exact binade query; analytical]
+For every admitted covering query,
+\[
+\begin{split}
+ E_D(a)={}&\sum_{e\le k-2}T_e
+       +T_{k-1}-2hU_{k-1}+h^2n_{k-1}\\
+       &+\sum_{j=0}^{p-2} A_{k+j,j+1}
+       +\sum_{e\ge k+p-1}A_{e,p}.                        \end{split}\tag{3}
+\]
+The middle sum is empty if $p=1$.
+\end{proposition}
+\begin{proof}
+By symmetry take $x>0$. If its binade has $e\le k-2$, then $x<h/2$
+and the nearest grid value is zero. If $e=k-1$, then $h/2\le x<h$
+and a nearest grid value is $h$, with error $(h-x)^2$; at the tie the
+zero reconstruction has the same error.
+
+For $e=k+j$ with $0\le j\le p-2$, a $P_{j+1}$ grid in this binade
+has spacing $2^{e-j}=h$. Its nearest values coincide with the subnormal
+grid candidates, including the upper endpoint. Thus the squared error
+is $r_{j+1}(x)^2$. For $e\ge k+p-1$, a nearest $P_p$ value is a
+multiple of $h$, so the error is $r_p(x)^2$. A value below the lower
+binade endpoint cannot beat that endpoint for a source inside the binade.
+Coverage and the representable upper endpoint ensure no closer candidate
+is removed by the magnitude cap. Summing these disjoint cases gives (3).
+\end{proof}
+
+\section{What can be merged, queried or omitted}\label{basis1}
+All fields in (2) merge by addition for multiset concatenation. After prefix
+sums of $T_e$ and suffix sums of $A_{e,p}$ are prepared, (3) uses $O(p)$
+table lookups/arithmetic operations per scale. Preparation, exact arithmetic,
+source parsing and table storage are paid. There are $p+3$ fields per
+occupied binade, not merely one scalar observer.
+
+For conventional finite BF16 values, occupied binades lie from $-133$ to
+$127$, at most261. Sparse storage may use fewer bins; it does not prove a
+net storage saving over a 128/256-value source. Exact dyadic moment counters
+can have wide numerators and grow with source multiplicity. A hardware
+implementation must price these widths and updates rather than treating
+an exact rational field as one cheap register.
+
+For a fixed source, source energy $S_D=\sum_e T_e$ is constant across
+scale queries. The relative squared-error predicate is $E_D(a)\le\rho^2 S_D$
+for a supplied $\rho$. Within the covering region $E_D(a)$ is nondecreasing: a new candidate
+inside the previous range belongs to its finer old grid, while any new
+candidate beyond that range is no closer to a covered source than the old
+representable endpoint. For a nonzero source, existence of an admitted
+covering action can therefore be tested at the LEAST covering exponent.
+Its later selection may still require acquiring the final maximum. An
+all-zero source has zero error at every scale and needs no least exponent.
+This statement does not apply to clipping-aware scale optimization.
+
+One already disclosed scale requires only direct accumulation of its error
+and source energy. If few scales are queried, keeping raw BF16 values and
+replaying direct casts may be cheaper than (2). In an actual GEMM, error
+metadata does not replace the required quantized operand payload. No speed,
+energy, trained-network quality or reference-acquisition advantage follows
+from an $O(p)$ prepared query. Those are the main falsifiers for further work.
+
+The scientific next step is to check close exact-grid/histogram literature
+and determine whether a CAUSAL least-cover or bounded future-scale query
+admits fewer fields, with a matched raw-source/direct-cast control. Do not
+launch a large network campaign merely to confirm the displayed identity.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Finite source and codebook} (p.~\pageref{basis0}) and
+\emph{What can be merged, queried or omitted} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{ocp} Open Compute Project. OCP8-bit Floating Point Specification,
+revision1.0,approved20June2023.
+\url{https://www.opencompute.org/documents/ocp-8-bit-floating-point-specification-ofp8-revision-1-0-2023-12-01-pdf-1/}.
+Previously focused Section5.1/Tables1--2, Section5.2.1/Table3 only.
+\bibitem{kuzmin} A. Kuzmin et al. FP8 Quantization: The Power of the Exponent.
+NeurIPS2022.
+\url{https://papers.nips.cc/paper_files/paper/2022/file/5e07476b6bd2497e1fbd11b8f0b2de3c-Paper-Conference.pdf}.
+Focused Abstract/Sections2--3.1/equation4; later analysis/Appendix/implementation
+and experiments not audited or reproduced.
+\bibitem{merge} P. K. Agarwal et al. Mergeable summaries.
+ACM TODS38(4),Article26,2013. DOI10.1145/2500128.
+\url{https://www.cs.ox.ac.uk/people/graham.cormode/pubs/papers/mergeabletods.pdf}.
+Earlier focused Abstract/Introduction/Section1.1 definitions;
+main algorithms/proofs/experiments not audited or reproduced.
+\end{thebibliography}
+\end{document}

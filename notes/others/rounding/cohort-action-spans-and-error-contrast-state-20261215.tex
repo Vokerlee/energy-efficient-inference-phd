@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Action cohorts, absolute budgets and the cost of error-coordinate bases}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and existing observation apparatus}
+All mathematical and word-count claims are analytical, unexecuted.
+Loss-difference observability
+and distinct reward/feedback maps are established in partial monitoring
+\cite{bartok,kirschner}; classical row-space arguments are not our framework.
+The specific query/word examples below do not follow from repeated-learning
+regret bounds and do not establish priority, native performance or energy.
+
+\section{The query changes when actions must share a precision}\label{basis0}
+Let $g\ge1$ source groups have error values $L_{j,b}$ for modes
+$b\in\{1,\ldots,k\}$, $k\ge2$. Initially treat these as arbitrary real
+coordinates, or an open positive set. For independent choices
+$a=(a_1,\ldots,a_g)$, the query is total error
+\[
+        E(a)=\sum_{j=1}^g L_{j,a_j}.                         \tag{1}
+\]
+A summary here is LINEAR in$L$ and must reproduce every$E(a)$, not merely
+return any admissible action at one budget. Arbitrary nonlinear finite-word
+coding is outside this coordinate-count statement.
+
+\begin{proposition}[Classical incidence-space calculation; analytical]
+The row span of all queries(1) has dimension$1+g(k-1)$. A sufficient basis
+is the single reference sum$E_0=\sum_jL_{j,1}$ and every local contrast
+$D_{j,b}=L_{j,b}-L_{j,1}$ for$b\ne1$.
+\end{proposition}
+\begin{proof}
+Changing only action$j$ from1to$b$ subtracts the all-reference query and
+gives the coordinate difference$e_{j,b}-e_{j,1}$. These$g(k-1)$ differences
+are independent and have zero sum within each group. The reference incidence
+row has sum1within each group and is independent of them. Every action is
+its sum with the selected coordinate differences.
+\end{proof}
+The null directions add constants$c_j$ to entire group rows with$\sum_jc_j=0$.
+This includes the common-tail ambiguity from the preceding pooled-state note.
+A pure comparison$E(a)-E(a')$ needs no$E_0$, whereas arbitrary absolute
+thresholds do. This is the same general contrast-versus-level distinction
+already present in observation theory. It is not a new observability theorem.
+
+Suppose a fixed partition into$c$ cohorts requires all groups in cohort$r$
+to use the SAME mode. Aggregate$L_{r,b}=\sum_{j\in C_r}L_{j,b}$; the query
+span then has dimension$1+c(k-1)$. A uniform mode for the whole invocation
+has$c=1$ and needs$k$ total-error coordinates. If per-cohort errors are also
+requested independently, the query family is stronger. Relative budgets need
+source energy as well; it need not be recoverable from the error basis.
+If the future partition is unknown, retaining one fixed partition's aggregates
+does not preserve arbitrary later regrouping.
+
+\section{A finite numerical specialization: positive improvements can be wider}
+Use the earlier fresh ideal quantizer with widths$b=2,\ldots,8$,
+$q_b=2^{b-1}-1$, per-group maximum$A_j$ and bulk unit$u_j=2^{e_j-15}$.
+The codebook for every width contains$\{-A_j,0,A_j\}$, the entire width2
+codebook. Nearest reconstruction therefore satisfies$E_{j,b}\le E_{j,2}$.
+With the earlier bulk counters$J_{j,b}$ and common tail$t_j$,
+\[
+ E_{j,b}=u_j^2J_{j,b}/q_b^2+t_j,
+ \qquad \Gamma_{j,b}=q_b^2J_{j,2}-J_{j,b}\ge0,
+\]
+so all total errors follow from
+\[
+ E(a)=E_{2,\Sigma}-\sum_j u_j^2\Gamma_{j,a_j}/q_{a_j}^2.      \tag{2}
+\]
+$E_{2,\Sigma}$ is one total width2 error; set$\Gamma_{j,2}=0$.
+The local tails and local source energies need not be stored for this fixed
+GLOBAL query. One total source energy still supports relative budgets.
+
+For$N$ values per group and$B=\lceil\log_2N\rceil$, the previous bound
+$J_{j,2}<2^{B+30}$ gives
+\[
+           0\le\Gamma_{j,b}<2^{B+2b+28}.                    \tag{3}
+\]
+At$N=256$, six unsigned improvements for$b=3..8$ need the sufficient widths
+42,44,46,48,50,52:282bits total. Seven original38bit bulk counters need266bits.
+Thus fewer real summary coordinates can use MORE packed bits, due to rational
+scale denominators. Both alternatives need their other global fields.
+With a fixed64bit software word per counter the ordering reverses: six words
+versus seven. This is a declared representation comparison, not an optimal
+bit bound or hardware measurement. Global counters, headers, accumulation,
+conversion and query arithmetic remain paid. A coordinate-rank theorem cannot
+choose the cheapest representation by itself.
+
+\section{Native operand semantics change the numerical basis cost}\label{basis1}
+The companion native-operand note defines correctly rounded BF16 reconstructed
+values$z_b$ and shows that bulk errors can be represented as
+$u_j^2J^{\rm op}_{j,b}$ with$J^{\rm op}_{j,b}<2^{B+32}$, without$q_b^2$
+denominators. The signed contrasts
+\[
+ D^{\rm op}_{j,b}=J^{\rm op}_{j,b}-J^{\rm op}_{j,2}
+\]
+fit$B+33$ signed bits. For$N=256$, six41bit contrasts use246bits, versus
+seven40bit nonnegative errors using280bits. No assumption of precision
+monotonicity is required. This is analytical and does not validate an operand codec.
+The total reference error and source energy still require correctly bounded
+exact global sums; their update and serialization are not free.
+
+This gives a concrete reason to combine symbolic query reduction WITH the
+actual numerical representation. A real-rank reduction helped or hurt packed
+storage depending on denominator and native reconstruction semantics. The
+algebraic apparatus is old; the useful consequence is a specific choice a
+query compiler could make after pricing its exact words and operations.
+Scientific novelty of that numerical specialization remains unresolved.
+
+\section{A tractable controller is a separate obligation}
+For6272independent groups, the two-group49-plan checker does not verify a
+full$7^{6272}$ allocation search. Large independent actions need a separately
+justified optimizer or approximation and its correctness/cost scope. A
+uniform invocation mode has only seven choices and can accumulate seven total
+errors while streaming groups. This changes the action class, so it may
+sacrifice achievable bit cost. It is a useful strong operational alternative,
+not an equivalent solution to the independent-group optimum.
+
+A software hint fixing a cohort partition before source discard could expose
+this tradeoff without per-network calibration: values and ranges remain live.
+Changing it later needs richer state or replay. ISA configurability itself
+is already prior, and neither a hint nor the rank formula establishes a PhD
+contribution. OFF/unquantized fallback also needs original-source information.
+
+Full-layer shapes and memory thresholds from the native-operand companion
+are applicability data, not evidence that a specific precision policy meets
+neural quality or a hardware deadline. NEXT compare concrete policy classes,
+word bases and actual service under the SAME declared quality claim; do not
+promote a smaller coordinate count directly to energy or practical optimality.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The query changes when actions must share a precision} (p.~\pageref{basis0}) and
+\emph{Native operand semantics change the numerical basis cost} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{bartok} G. Bart\'ok et al. Partial Monitoring---Classification,
+Regret Bounds, and Algorithms. Mathematics of Operations Research39(4),
+967--997,2014. Existing signal/loss observability, focused definitions only.
+\bibitem{kirschner} J. Kirschner, T. Lattimore and A. Krause.
+Linear Partial Monitoring for Sequential Decision Making: Algorithms,
+Regret Bounds and Applications. JMLR24(346),1--45,2023.
+Existing distinct observation/reward maps; fixed-parameter noisy learning
+assumptions are not a per-input numeric guarantee.
+\end{thebibliography}
+\end{document}

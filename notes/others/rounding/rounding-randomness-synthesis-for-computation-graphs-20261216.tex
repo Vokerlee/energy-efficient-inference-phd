@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Choosing shared rounding randomness from the output requirements of a computation graph}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Design question}\label{basis0}
+The earlier fan-out result separates the number of acceptable FP8 vectors
+from their resident bytes. The earlier quadratic graph note explains why
+errors from reused codes have one owner and why sharing one encoded input
+across the two inputs of a multiplicative gate can bias its output. Here we
+ask a constructive question. Given a graph and a prescribed numerical
+observable, which rounding decisions can use the same few random bits while
+preserving an independent-rounding reference?
+
+Pairwise independent seeds, graph coloring and the sign-character identities
+used below are established tools. The derivation connects them to an explicit
+graph compiler input, to physical code identities and to controller visibility.
+The results are analytical and do not establish priority, accelerator
+energy, trained-network prevalence or an implementation.
+
+\section{Contract and extraction from the graph}
+Fix source values, matrix coefficients and a graph schedule before drawing
+the current seeds. The graph contains affine maps and products, including
+linear projections and elementwise multiplicative joins. A proved fixed
+piecewise-affine region may be represented by its affine map. Each rounding
+event $i$ has a sign $z_i\in\{-1,1\}$ and injects a vector error $u_i z_i$
+for a fixed vector $u_i$. A native example has midpoint BF16 inputs in E4M3FN
+cells. The $+$ and $-$ templates choose opposite adjacent endpoints, so
+their average equals the original vector. One $z_i$ may choose the common
+phase for an entire vector template. The reference law is independent signs
+\emph{between the declared events}, including the same within-event template
+structure. It is not necessarily scalar-independent stochastic rounding.
+Physical reuse of one encoded tensor uses the same event at every reference
+to its contents. A fresh event requires a new encoding or a reconstruction
+of its selected code.
+
+For a selected scalar observable $F$, substitute the declared graph into
+$F$ and reduce every monomial using $z_i^2=1$. Then
+\[
+ F(z)=\sum_{A\subseteq\{1,\ldots,n\}} c_A \prod_{i\in A}z_i.
+\]
+For example $F$ can be one output coordinate, an expected squared
+discrepancy relative to a fixed reference output, or a difference of two
+such costs. Expansion is a definition, not an instruction to expand a
+large model exponentially. In an affine subgraph evaluating a final
+squared error, the support has only singletons and pairs. At a join of two
+affine branches the output mean also needs only singletons and pairs, while
+its expected squared error can need supports of up to four events.
+Aliases are resolved before taking the support. A repeated event in an
+even power contributes to the constant. The same rule allows an exact
+cancellation of coefficients when paths reconverge.
+
+The compiler can use the union of supports for several specified
+observables, or a sound superset if zero coefficients are hard to prove.
+Using a structural superset may allocate more seeds. Accidental zeros on
+one example source do not justify deletion for a source class.
+
+\section{Exact synthesis for the linear family of seed generators}
+Take a uniform $B\in\mathbb F_2^s$ and assign a binary mask
+$a_i\in\mathbb F_2^s$ to event $i$. Output
+$z_i=(-1)^{a_i\cdot B}$. Nonzero masks give uniform scalar sign marginals.
+For a support $A$, write $a(A)=\bigoplus_{i\in A}a_i$.
+\begin{proposition}[Output requirements]
+For fixed coefficients, this implementation preserves the independent
+expectation of $F$ exactly iff
+\[
+ \sum_{\substack{A\ne\varnothing\\ a(A)=0}}c_A=0.
+\]
+For an unknown coefficient on each allowed nonempty support, independent of
+the other coefficients in the prescribed family, the exact condition is
+$a(A)\ne0$ for every allowed support. The latter is sufficient for any
+coefficient family, even when its coefficients are constrained.
+\end{proposition}
+\begin{proof}
+The mean of a nonzero binary character is zero by pairing seeds differing
+in a bit where the mask is one. A zero character is identically one.
+Under the independent reference, precisely the constant coefficient survives.
+If an allowed nonempty support has zero mask, the observable consisting only
+of its monomial witnesses failure for the class with arbitrary coefficients.
+\end{proof}
+For graph subfamilies with constrained coefficients the exact condition is
+the sum above, rather than a necessity claim about each support. When
+coefficients vary with the drawn seeds, this fixed-coefficient proof is
+inapplicable unless conditioning leaves the requisite character means.
+
+\paragraph{An exact closed form for pairwise interaction graphs.}
+Suppose all events must be individually centered and all extra supports
+have size two. Form a graph with one vertex per event and an edge whenever
+the corresponding pair moment must vanish. With distinct nonzero masks
+as colors, the exact minimum within the declared linear generator family is
+\[
+ s_{\min}=\left\lceil\log_2(\chi+1)\right\rceil,
+\]
+where $\chi$ is the graph's chromatic number. On an edge the XOR is nonzero
+exactly when the masks differ, and there are $2^s-1$ nonzero masks.
+Graph coloring is the solution of this restricted synthesis problem, not
+a new coloring algorithm. Sources of edges include inner products of
+propagated error directions for affine final SSE, or distinct rounding
+events that interact in multiplicative joins for preservation of output
+mean. Inputs to the two queries differ. Preserving one query does not certify
+the other.
+
+For a concrete family, consider arbitrarily many fixed bilinear joins, with
+left-branch event signs $(-1)^{B_1}$ and right-branch event signs
+$(-1)^{B_2}$. If only the means of those joins and their affine combinations
+are specified and every interaction goes from left to right, the graph is
+bipartite. Two bits attain every required mean. The bound is exact when at
+least one interaction is required. With a linear output containing all
+the same events, dense receiving inner products can require a complete
+interaction graph for expected SSE. Then the bipartite allocation fails
+despite meeting the bilinear mean contract.
+
+Higher-degree interactions impose XOR requirements of the corresponding
+orders. Pairwise certification is insufficient. Assigning masks $01,10,11$
+gives centered signs with all pair moments zero, but their triple product
+is always one. A three-way product of those injected errors distinguishes
+the laws. An independent mask bit per event is a feasible strong control.
+
+\section{Physical identity and causal dispatch}\label{basis1}
+Suppose distinct conceptual events $i,j$ are identified by an implementation
+that emits the same code at both consumers. For the same source and opposite
+endpoint templates, this imposes $a_i=a_j$ and the product $z_i z_j=1$.
+If the pair's contribution needs to vanish on the class, no seed allocation
+can repair this physical identification. For instance, for a scalar midpoint
+$x$, the product of two independently encoded copies has expected value
+$x^2$. The square of one reused encoding has expected value $x^2+\delta^2$.
+If the prescribed reference is instead a square of one shared quantized
+operand, this term belongs in the reference too. The graph and algebra
+alone do not give permission to change what is being compared.
+
+With the restricted midpoint source class the consumer can reconstruct
+the selected code from a shared lower-endpoint carrier and a locally
+generated phase. Thus two events can use different masks without two
+resident payloads. Charge the endpoint selection, seed distribution and
+consumer data path. At a general unequal-distance cell two adjacent codes
+cannot be made unbiased by choosing them equiprobably. Application there
+needs a different conditional law and a priced implementation. Copy count,
+random information and rounded data traffic are different resources.
+
+\paragraph{Exact visibility rule.}
+Suppose a dispatcher observes $Y=LB$ over $\mathbb F_2$ before selecting
+the next observable or coefficients. Here $L$ is a fixed matrix of revealed
+linear functions of the seed. Conditional on $Y=y$, the seed is uniform
+on the corresponding affine coset of $\ker L$. A character with mask
+$a$ remains centered iff $a\notin\operatorname{rowspan}(L)$. Indeed a
+vector in $\ker L$ with dot product one pairs and cancels all terms on the
+coset, while for a mask in the row span the character is fixed by $y$.
+To preserve the independent zero moment for each chosen support after this
+observation, require $a(A)$ outside the row span for the relevant supports.
+Here the comparison is to fresh centered signs for those monomials after the
+dispatch decision. If the reference itself uses revealed events inside the
+monomial, compute its corresponding conditional moments instead.
+Masks fixed from earlier observed bits alone allow underdetermined seed
+directions to remain hidden. For a schedule of adaptive queries that reveals
+linear forms, the same argument applies on each reachable transcript if
+the query mask was chosen only from previous answers and external inputs.
+Arbitrary nonlinear observation of the seed is outside this row-span formula.
+
+With $r=\operatorname{rank}(L)$, masks assigned in one group may be viewed
+in the quotient space of dimension $s-r$. For a pairwise group whose
+singletons and pair moments must stay centered after dispatch, distinct
+nonzero quotient masks on edges are necessary and sufficient. Its minimal
+additional available seed dimension is
+$\lceil\log_2(\chi+1)\rceil$. If the dispatcher sees each previous event's
+sign before the next one and demands a fresh centered sign at each step,
+each used mask must increase the rank of the reveal matrix. With $n$ such
+steps a linear generator needs at least $n$ seed bits. More generally
+the chain rule gives the same entropy lower bound for any generator that
+produces conditionally fair revealed signs at all $n$ steps. The small
+nonadaptive allocation cannot supply that stronger causal contract.
+
+\section{A sharp conflict between cancellation and unbiased multiplication}
+The independent-law comparison does not exploit cancellation that a compiler
+could enforce. To compare the two requirements directly, take a chain of
+distinct rounding events $0,\ldots,k$, with fixed common error magnitude
+$\delta>0$. Adjacent events feed signed linear contrasts. Define
+\[
+ E_i=\mathbb E\left[\delta^2(z_i-\sigma_i z_{i-1})^2\right],
+ \qquad \sigma_i\in\{-1,1\},
+\]
+Writing $p_i=\Pr(z_i\ne\sigma_i z_{i-1})$, we have
+$E_i=4\delta^2 p_i$. Let the first and last encoded scalars also feed a
+multiplication. Their prescribed marginals are fair so the product's bias
+is $\delta^2\mathbb E[z_0z_k]$ relative to the product of the original
+inputs. This graph can have other affine operations between its declared
+error contributions. The calculation uses ideal decoded arithmetic.
+
+\begin{proposition}[Exact feasible budgets for a path and an endpoint product]
+For nonnegative contrast bounds $T_1,\ldots,T_k$ and a product-bias bound
+$b\delta^2$ with $0\leq b\leq1$, a joint law with fair marginals satisfies
+all $E_i\leq T_i$ and $|\mathbb E[z_0z_k]|\leq b$ iff
+\[
+ \sum_{i=1}^k \frac{T_i}{4\delta^2}\geq\frac{1-b}{2}.
+\]
+This equivalence allows arbitrary joint laws. It is not restricted to
+linear generators.
+\end{proposition}
+\begin{proof}
+Put $\sigma=\prod_i\sigma_i$. The event $z_k\ne\sigma z_0$ occurs
+iff an odd number of links mismatch. The product constraint requires
+its probability to be at least $(1-b)/2$. The union bound gives necessity.
+For sufficiency choose $p_i$ in $[0,T_i/(4\delta^2)]$ with total
+$(1-b)/2$, possible by the displayed inequality. Sample either no
+violation or one violated link, with the latter outcomes of probabilities
+$p_i$. Draw an independent fair $z_0$ and propagate signs in order,
+multiplying by $\sigma_i$ except at the selected link where the sign is
+flipped once. This gives fair marginals and the specified contrast losses.
+The endpoint covariance is $\sigma b$, which meets the bias bound.
+\end{proof}
+
+For $b=0$, a chain of exact local cancellations and an unbiased endpoint
+product are incompatible even with unlimited random bits. The sum of the
+contrast SSE budgets must reach $2\delta^2$. Both independent rounding
+of all events and making them all copies can be suboptimal. In a chain
+of four links with equal budgets, draw a uniform index among eight
+outcomes, four of which place the one violation at a distinct link and
+four mean no violation. This plus a global sign uses four random bits,
+gives each link SSE $\delta^2/2$ and makes the endpoint product unbiased.
+Each contrast under independent signs instead has SSE $2\delta^2$.
+Making all desired links exact would give endpoint bias magnitude
+$\delta^2$. These are exact predictions of the analytical model.
+Finite non-dyadic prescribed probabilities need a finite-word
+realization or budget slack. The construction is tailored to a path
+with one endpoint product. Multiple overlapping products or additional
+hard and tail constraints require a different feasibility analysis.
+
+\section{Compiler inputs, decisions and limits}
+For fixed affine and bilinear regions the method gives a construction:
+derive the query's relevant moments, identify physical aliases, express
+the reveal schedule and assign masks subject to the resulting constraints.
+Try ordinary shared encoding, separate code generation from one retained
+carrier, and independent fresh seeds as controls. For a zero-mask violation
+that follows from physical reuse, alternate legal encodings, a prepared
+numerical correction or higher precision must change the execution contract.
+For a violation due to disclosure rather than physical reuse, a later draw
+or a changed dispatch schedule may suffice.
+
+A graph with many pair interactions can have a small coloring, but the
+saved random bits alone do not measure energy. Needed facts include which
+entire code words can be shared, which events are observable by the actual
+controller, conditional source dependence, descriptor cost and operand
+service rate. Output mean, expected squared error and a per-input bound
+are different observables. A future graph-wide result should test whether
+the construction stays effective for full fixed-point regions and for
+accelerator layouts with large reuses, paying the same resources for every
+alternative. This note provides a mathematical synthesis client and two
+exact limits on it.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Design question} (p.~\pageref{basis0}) and
+\emph{Physical identity and causal dispatch} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\nnz}{\operatorname{nnz}}
+\title{Fixed binary encoders: integrality, service and rounding contracts}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Purpose, prior and limits}\label{basis0}
+All statements below are analytical derivations, not machine-checked or experimentally
+verified. No prior gate tests these new
+claims. Balanced-polytope integrality is existing theory~\cite{balanced}.
+Classical rounding analysis and sensitivity to a bilinear representation are
+also established~\cite{higham,ballard}. The corollaries below identify conditions
+under which a sparse-state simplification preserves one explicit conservative
+numerical contract. They do not establish a new general factorization or
+stability theory, a complete PhD apparatus, or practical accelerator savings.
+
+\section{Fixed dictionary and a support-preserving unit encoder}
+Let $R,m$ be nonnegative integers with $R\ge1$. Retain the $R$ canonical states
+and fix an additional binary dictionary $H\in\{0,1\}^{R\times m}$.
+For a source $x\in\{0,1\}^R$, an admissible real encoding is
+\[
+ x=z+H\lambda,\qquad z\in\mathbb R_+^R,\quad
+ \lambda\in\mathbb R_+^m.                                      \tag{1}
+\]
+The vector $z$ supplies canonical-state contributions and $\lambda$ supplies
+added-state contributions. Zero columns of $H$ can be discarded. Every
+nonzero coefficient in a feasible encoding is at most one. A unit encoder
+requires all entries of $z,\lambda$ to be zero or one.
+
+Keep only columns of $H$ with support contained in $\supp x$, and restrict rows
+to $\supp x$; denote the resulting matrix by $H_x$. All columns that can have
+positive coefficient in (1) survive this restriction. For the zero source,
+the zero encoder suffices. A binary matrix is balanced if it has no odd-order
+square submatrix containing exactly two ones per row and column. The existing
+Theorem 2.1 of~\cite{balanced} implies that, for balanced $H_x$, the polytope
+\[
+ P(H_x)=\{\lambda: H_x\lambda\le\mathbf1,\quad
+                       0\le\lambda\le\mathbf1\}                \tag{2}
+\]
+has only integral vertices. The cited characterization requires integrality
+for every submatrix, not only one chosen packing instance.
+
+\begin{proposition}
+If $H_x$ is balanced, every feasible $(z,\lambda)$ in (1) has a unit replacement
+$(z',\lambda')$ in the SAME dictionary satisfying
+\[
+ \supp z'\subseteq\supp z,\qquad
+ \supp\lambda'\subseteq\supp\lambda.                            \tag{3}
+\]
+Consequently every cost monotone under removal of used contributions has a
+unit minimizer, without changing $H$.
+\end{proposition}
+\begin{proof}
+In (2), fix $\lambda_j=0$ wherever the original coefficient was zero. Also
+fix $(H_x\lambda)_i=1$ wherever $x_i=1$ and the original $z_i=0$. Each equality
+fixes a tight valid inequality, so their intersection is a face of (2).
+It is nonempty because it contains the original encoding. A nonempty face of
+this bounded integral polytope has an integral vertex $\lambda'$. Extend by
+zero to the discarded columns and set $z'=x-H\lambda'$. Its entries are zero
+or one. Tight original rows remain tight, and columns absent from the old
+encoding remain absent, proving (3). For $x_i=0$, all retained columns are
+zero on that row, so $z_i'=0$ there as well.
+\end{proof}
+
+Examples of monotone costs are nonzero-update count or a sum of arbitrary
+nonnegative prices for using each state. Computing the replacement, choosing
+the dictionary, data-dependent zero detection, coefficient-dependent service,
+state transitions and finite-word evaluation are NOT priced by this proof.
+Balancedness of $H$ is a sufficient condition for every source $x$.
+Any binary dictionary with at most two added columns is balanced: an odd cycle
+submatrix would need at least three columns. Thus the unit-encoder part for a
+FIXED binary two-column dictionary is an existing integrality corollary.
+The earlier lemma replacing two arbitrary REAL columns by binary columns is
+a different claim; integrality of (2) does not perform that shape change.
+Nested prefix dictionaries are balanced as well: nested column supports
+cannot form an odd cycle submatrix of order at least three.
+
+Failure of balancedness does not itself imply an update-count benefit from
+fractions. For three singleton groups with pair-union columns, the all-one
+source uses three half-weighted contributions, whereas one pair and one
+canonical contribution use only two unit contributions.
+
+\section{The exact fixed-dictionary condition is weaker}
+The balanced sufficient condition can be sharpened using the existing notion
+of a perfect matrix. In Section 4.2 of~\cite{balanced}, a binary matrix $H$ is
+called perfect precisely when $P(H)$ is integral. This is a known class, not
+new terminology. Its Theorem 4.4 gives a perfect-graph characterization in
+terms of the maximal-support rows; that theorem's statement was inspected,
+not its proof or an implementation of recognition.
+
+\begin{proposition}
+For a fixed binary $H$ without zero columns, the following are equivalent:
+\begin{enumerate}
+\item $P(H)=\{\lambda\ge0:H\lambda\le\mathbf1\}$ is integral.
+\item For every binary $x$ and every feasible encoding (1), a unit encoding
+in the same dictionary satisfies (3).
+\item The property in item 2 holds for the all-one source alone.
+\item For every strictly positive vector of per-use prices of the canonical
+and added states, the all-one source has a minimum-cost unit encoding among
+all REAL nonnegative encodings, where cost charges a state once if used.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Nonzero binary columns make $P(H)$ bounded with $\lambda_j\le1$ already implied.
+For item 1 implying item 2, the old encoding lies in the face fixing all old
+zero coefficients, rows with $x_i=0$, and rows with $x_i=1,z_i=0$. All are
+tight inequalities of $P(H)$. An integral vertex of this nonempty face yields
+(3) by setting $z'=x-H\lambda'$. Item 2 trivially implies item 3.
+
+If item 1 fails, take a fractional vertex $\lambda^*$ of $P(H)$ and set
+$x=\mathbf1$, $z^*=\mathbf1-H\lambda^*$. A replacement satisfying (3) must
+fix all zero entries of $\lambda^*$ and every tight row of $H\lambda^*\le1$.
+These are all the active constraints of this bounded polytope, so their face
+is the singleton $\{\lambda^*\}$. A unit replacement is impossible. This proves
+the converse from item 3 to item 1.
+
+Item 3 gives item 4 because removing used states cannot increase any positive
+per-use cost. Conversely, use the same fractional vertex and let $S$ be the
+support of $(z^*,\lambda^*)$. Price states in $S$ at
+$\delta=1/[2(R+m)]$ and all others at one. The fractional encoding costs at
+most $1/2$. Every unit encoding must use a state outside $S$, or it would be
+a prohibited support-subset replacement; hence it costs at least one.
+This violates item 4 and proves the final converse. A minimum exists because
+there are finitely many feasible support patterns; a unit canonical encoding
+is always feasible. These are service prices, not coefficient arithmetic.
+\end{proof}
+
+Thus fractional encoders are unnecessary for ALL monotone support costs in
+this fixed-dictionary class exactly when $H$ is perfect. The converse only
+constructs SOME prices; it does not assert benefit under uniform update cost
+or under a particular accelerator's prices. The fractional vertex may require
+non-dyadic coefficients, so the REAL converse is not automatically realizable
+with stored FP32 coefficients. It is an elementary integrality/support-cost
+corollary, not a new general integer-programming theorem or established novel
+classification for arbitrary native algorithms.
+
+The distinction from balancedness is strict. The matrix with rows
+$(1,1,0),(1,0,1),(0,1,1),(1,1,1)$ is unbalanced by its first three rows.
+Its packing polytope is the integral simplex
+$\{\lambda\ge0:\lambda_1+\lambda_2+\lambda_3\le1\}$ because its last row
+dominates the others. Therefore it is perfect and satisfies the support
+normalization even though its generator matrix contains an odd cycle.
+
+\section{Source grammar is a different object}
+For integers $p\ge2$ and $R-p\ge2$, the earlier dyadic response family has
+binary coordinates
+\[
+ x(a,k,c)=\sum_{i=0}^{p-1}a_i e_{k+i+1}
+                 +c\sum_{i=0}^{k}e_i,
+ \quad 0\le k<R-p,\quad a_i,c\in\{0,1\}.                       \tag{4}
+\]
+At $k=0$ all mantissas are allowed; at $k>0$ the leading bit $a_{p-1}=1$.
+Here $e_i$ is coordinate vector $i$ and indices run from zero to $R-1$.
+For $p\ge2$, the three sources $e_0+e_1,e_0+e_2,e_1+e_2$ occur at $k=0$.
+Their incidence submatrix is
+\[
+ \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix},\qquad
+ \det=-2.                                                       \tag{5}
+\]
+Hence the complete SOURCE matrix is neither balanced nor totally unimodular;
+no ordering of these three rows makes all three column pairs consecutive.
+This does not show that a chosen GENERATOR dictionary $H$ is unbalanced.
+Identity or prefix dictionaries remain valid balanced choices.
+
+All prefixes $P_j=\mathbf1_{\{0,\ldots,j\}}$, $0\le j<R$, occur in (4).
+With $t=\lfloor R/2\rfloor$, coordinates $0,\ldots,t-1$ and source columns
+$P_t,\ldots,P_{2t-1}$ form a complete bipartite subgraph $K_{t,t}$ in the raw
+source-incidence graph. For $t\ge1$, contracting $t-1$ disjoint matching edges
+produces a $K_{t+1}$ minor. Thus its treewidth is at least $t$, and a fixed
+short mantissa window $p$ alone does not bound raw treewidth or pathwidth as
+$R$ grows. This elementary obstruction is not an algorithmic hardness theorem.
+Auxiliary prefix circuits or other graph representations may have smaller
+width; their helper state, lifetimes, rounding depth and relations to an
+arbitrary dictionary must then be included in the cost and numerical model.
+
+\section{A separate finite-word contract}\label{basis1}
+Fix a nonnegative matrix $G\in\mathbb F_{32,+}^{R\times d}$, whose entries are
+the ACTUAL stored binary32 decoder coefficients. For sources $t=1,\ldots,T$,
+let $f_t\in\mathbb F_{32,+}^d$ be stored encoder coefficients and $v_t$ stored
+signed binary32 values. For this section require the exact REAL identity
+\[
+ Gf_t=b_t,\qquad b_t\in\mathbb R_+^R.                           \tag{6}
+\]
+In the preceding setting, take $D=[I_R,H]$, a fixed nonnegative response basis
+$U$, and $G=UD$, requiring this decoder itself to be exactly stored. Then
+$f_t=(z_t,\lambda_t)$ and $b_t=Ux_t$. If quantizing $G$ or forming $f_t$
+violates (6), the extra coefficient/encoding error needs its own bound.
+
+For one value coordinate define the exact REAL feature and output sums
+\[
+ Y_s=\sum_{t=1}^T f_{st}v_t,\quad
+ y_r=\sum_{s=1}^dG_{rs}Y_s=\sum_t b_{rt}v_t,                    \tag{7}
+\]
+where $s$ indexes retained states and $r$ decoder requests. Use one rounded
+binary32 product per nonzero leaf followed by a prescribed addition tree;
+decode with rounded products $G_{rs}\widehat Y_s$ and another prescribed tree.
+Assume round-to-nearest-even, gradual underflow, no FTZ, no contraction into
+FMA, no overflow and no hidden extended arithmetic. Let $h_1,h_2$ bound source
+and decoder addition depths, $d_i=1+h_i$, $u=2^{-24}$, and choose the exactly
+representable conservative underflow allowance $\eta=2^{-149}$. Define
+\[
+ \gamma_i={d_i u\over1-d_i u},\qquad d_i u<1,
+ \quad A_s=\sum_t f_{st}|v_t|,\quad
+ n_s=|\{t:f_{st}>0\}|,\quad m_r=|\{s:G_{rs}>0\}|.              \tag{8}
+\]
+The counters $n_s$ count syntactically present source contributions; they do
+not infer cancellation or exact-zero intermediate values. The maximum tree
+depths are common safe bounds, not assumed equal to array size or GPU time.
+
+\begin{lemma}
+Under this contract, with $C_r=\sum_sG_{rs}A_s=\sum_t b_{rt}|v_t|$,
+\begin{align}
+ |\widehat Y_s-Y_s|&\le\gamma_1 A_s+(1+\gamma_1)n_s\eta,
+                                                               \tag{9}\\
+ |\widehat y_r-y_r|&\le
+ \big[(1+\gamma_1)(1+\gamma_2)-1\big]C_r \nonumber\\
+ &\quad +(1+\gamma_1)(1+\gamma_2)\eta\sum_sG_{rs}n_s
+          +(1+\gamma_2)m_r\eta.                                \tag{10}
+\end{align}
+\end{lemma}
+\begin{proof}
+A product satisfies $|\operatorname{RN}(ab)-ab|\le u|ab|+\eta$.
+A subnormal exact sum of binary32 operands is exactly representable because
+both operands lie on the $2^{-149}$ lattice. Therefore addition requires only
+the standard relative error factor, even in the gradual-underflow range.
+Expanding each tree path and bounding its product of rounding factors by
+$1+\gamma_i$ yields (9). At the decoder, write $E_s$ for the right side of (9).
+Its rounding contribution is at most
+$\gamma_2\sum_sG_{rs}|\widehat Y_s|+(1+\gamma_2)m_r\eta$.
+Use $|\widehat Y_s|\le A_s+E_s$ and add $\sum_sG_{rs}E_s$ for propagated
+feature error. Substitution gives (10). The identity for $C_r$ follows by
+nonnegativity and (6), not by an observed cancellation of signed values.
+\end{proof}
+
+\begin{proposition}
+Suppose a fixed-dictionary unit replacement satisfying (3) (for example, from
+a perfect $H$) is applied independently
+to each source, both encodings satisfy (6), and $G$ and safe tree-depth bounds
+are unchanged. Then (10) for the unit replacement is no larger than for the
+original encoding.
+\end{proposition}
+\begin{proof}
+Both encodings have the SAME invariant $C_r=\sum_t b_{rt}|v_t|$.
+Support inclusion gives $n_s'\le n_s$, and $G\ge0$ preserves this inequality
+after the weighted sum in (10). The common decoder uses the same $m_r$ and
+depth bounds. Thus all terms on the right of (10) are unchanged or smaller.
+Individual $f_{st}'$ may INCREASE, so coefficientwise magnitude domination
+is neither asserted nor needed.
+\end{proof}
+
+This preserves a conservative bound relative to the REAL target on stored
+values. It does NOT prove smaller ACTUAL error, bitwise equality, preservation
+of a BF16 rounding-cell admission, normalization accuracy, task quality, or
+agreement with a fresh native matrix-product tree. The computed center may
+move even if its error radius does not increase. Changing $H$, $G$, transition
+graphs or addition depth is outside this fixed-dictionary result. Tensor-core
+arithmetic and the custom chip require their own contracts.
+
+\section{A word-level boundary even for a perfect dictionary}
+The distinction between bound preservation and actual numerical behavior is
+not only formal. The following is an explicit analytical construction in the SAME
+FP32 contract, with BF16 source values. It is not a new experiment or a claim
+about a tensor-core instruction. Let $u=2^{-24}$, $R=2$, $H=(1,1)^T$, and
+use the first decoder row
+\[
+ G_r=(1,\,2u,\,1+2u).
+\]
+It corresponds to response-basis row $(1,2u)$ and $D=[I_2,H]$; one can
+complete the nonnegative basis with row $(0,1)$ if a full invertible basis is
+required. All decoder entries are exactly stored binary32 numbers. Repeat
+the source $x=(1,1)$ four times with value sequence
+\[
+ (v_1,v_2,v_3,v_4)=(1,\,2u,\,u,\,-2u^2).                       \tag{13}
+\]
+Every value in (13) is an exactly representable normal BF16 value. Compare
+the repeated encoders $f=(1/2,1/2,1/2)$ and $f'=(0,0,1)$.
+The latter is a support-subset unit replacement in this one-column perfect
+dictionary; both satisfy $G_rf=G_rf'=1+2u$ in REAL arithmetic.
+
+Use the source tree $\operatorname{RN}(\operatorname{RN}(a_1+a_2)
++\operatorname{RN}(a_3+a_4))$ after leaf products. Its unscaled result is
+$S=1+2u$: the exact sum is $1+3u-2u^2$, just below the midpoint $1+3u$.
+For $f$, each feature is exactly $S/2=1/2+u$, since the half-scaled products
+and tree remain in the normal range and have the same rounding relation.
+Let $p_1,p_2,p_3$ be the rounded decoder products in column order. For $f$,
+\[
+ (p_1,p_2,p_3)=(1/2+u,\ u+2u^2,\ 1/2+2u).
+\]
+Choose the SAME decoder tree
+$\operatorname{RN}(\operatorname{RN}(p_1+p_3)+p_2)$ for both encodings.
+The first sum for $f$ is the tie $1+3u$ and rounds upward to $1+4u$ because
+that endpoint has even low significand bit. The final addition is strictly
+above the next tie $1+5u$ and rounds to
+\[
+ \widehat y_r=1+6u,
+ \qquad \widehat y_r'=1+4u.                                    \tag{14}
+\]
+For $f'$, only the third product is nonzero:
+$\operatorname{RN}((1+2u)^2)=1+4u$, giving the second value in (14).
+The common exact REAL target is
+\[
+ y_r=(1+2u)(1+3u-2u^2)=1+5u+4u^2-4u^3.
+\]
+Thus the ORIGINAL fractional encoder has absolute error
+$u-4u^2+4u^3$, strictly smaller than the unit encoder's
+$u+4u^2-4u^3$, although the latter uses fewer source contributions and has
+the no-larger conservative bound (10). All nonzero intermediate values are
+normal and finite; underflow or overflow is not the cause.
+
+A common downstream offset can expose the output-word consequence. Set
+$c=2^{-8}-4u$, an exactly representable FP32 constant, add it with RNE and
+then cast to BF16. The two FP32 sums are exactly $1+2^{-8}+2u$ and
+$1+2^{-8}$. The latter is the BF16 midpoint between $1$ and $1+2^{-7}$ and
+rounds to the even endpoint $1$; the former rounds to $1+2^{-7}$.
+The REAL target $y_r+c=1+2^{-8}+u+4u^2-4u^3$ is above that midpoint, so its
+correctly rounded BF16 value is the fractional encoder's result.
+
+This does not assert an old rounding-cell certificate admitted the fractional
+case; the conservative bound may refuse both. It proves that preserving the
+REAL response and a nonincreasing bound is not preservation of the actual
+observed BF16 word, even with fixed positive $G$, a perfect dictionary,
+unchanged trees and BF16 leaves. A downstream graph or task contract must be
+specified independently. The boundary uses constructed rounding positions,
+not an estimated neural-network error rate or a native energy measurement.
+
+\section{Paid range, observation and service obligations}
+The no-overflow condition must be discharged, rather than assumed for a
+measured device. For the binary dictionary setting, $0\le f_{st}\le1$.
+If $|v_t|\le M$ and $T$ are known, sufficient conservative guards are
+\[
+ B_1={TM+T\eta\over1-d_1u}\le2^{127},\qquad
+ B_{2r}={\sum_sG_{rs}B_1+m_r\eta\over1-d_2u}\le2^{127}.          \tag{11}
+\]
+Each subtree has no more leaves/depth than these bounds. Applying its bound
+at the first hypothetical overflowing operation rules overflow out. Equation
+(11) must itself be evaluated with exact or outward-rounded scalar arithmetic;
+ordinary unguarded FP32 evaluation is not the certificate.
+
+Do NOT compute $C_r$ by launching a second observer matrix multiplication.
+A coarser sufficient scalar bound is $C_r\le M D_r$, where
+$D_r=\sum_t b_{rt}$ is the positive response mass. Acquiring $M$ and $D_r$,
+counting $n_s$, evaluating the weighted count bound, handling counter overflow,
+source epochs, buffer occupancy and outward rounding all have a cost. A
+pre-existing paid coefficient histogram may provide $D_r$; it must not be
+invented from unrelated historical counters. Unfused extra scans can already
+consume the full matrix issue budget under earlier service-floor examples.
+
+The algebra reduces support only in a fixed graph. Whether fewer contributions
+save work depends on vector-service granularity, sparsity support, preparation,
+decoding and state movement. Dense preparation of twenty states can still cost
+more than eighteen direct responses. Occupied-class dictionaries, sufficient
+precision, factored scales and tolerance-aware references remain controls.
+
+\section{A conditional price example inside the $p=4$ grammar}
+This is a hypothetical service comparison, NOT measured hardware energy or
+neural-network statistics. Let $R=18,p=4,q=2^{-17}$ and use groups
+$A=\{0,1\},B=\{2,3\},C=\{4,5\}$. Store three added indicator columns
+$A\cup B,A\cup C,B\cup C$. The pair sources and their full union all occur
+in (4): respectively $(k,c,a)=(0,1,7),(1,1,12),(1,0,15),(1,1,15)$,
+where $a$ is the integer four-bit mantissa. Quarter-bin representatives of
+the corresponding scalar weights are
+\[
+ w_{AB}=31\,2^{-19},\quad w_{AC}=51\,2^{-18},\quad
+ w_{BC}=61\,2^{-18},\quad w_{ABC}=63\,2^{-18}.                  \tag{12}
+\]
+They are exactly representable normal BF16 words. Equation (12) is an analytical
+substitution into the earlier source grammar, not a new quantizer experiment.
+The old equal-price strict gap with three groups of size THREE cannot embed
+in $p=4$; the present groups have size TWO and have NO uniform-update-count
+advantage: the full union costs three contributions either way.
+
+Now DECLARE a price of $1$ per added-state use and $3/2$ per canonical-state
+use, with mandatory canonical anchors and at most three arbitrary added
+generators. Let the three pair sources each have probability $0.3$ and the
+full union probability $0.1$. A weighted encoder uses one contribution on
+each pair and three half-weighted contributions on the full union, giving
+feasible mean service cost $1.2$, before coefficient preparation.
+
+Every unit-copy dictionary in this restricted class has mean cost at least
+$1.3$. If all pair costs are one, its three columns must be exactly the three
+pairs; a full union then needs one pair and two canonical entries, costing
+$1+2(3/2)=4$. This gives mean $1.3$. Otherwise at least one pair costs two
+or more, and the other nonzero sources cost at least one, yielding the lower
+bound $0.3(2+1+1)+0.1=1.3$. Thus unit optimum is $1.3$ and is attained by
+the pair dictionary. The weighted value $1.2$ is FEASIBLE, not a proved global
+weighted optimum. One shared half-scaling of the incoming value vector costs
+$c_s$ on full-union arrivals; even the ideal comparison needs $c_s<1$ before
+other overheads to preserve the gap.
+
+This odd-cycle dictionary is unbalanced, so it does not contradict the
+support-preserving theorem. Different state prices have NOT been established
+for the target chip; no forced spill is justified because the canonical states
+can fit. Free placement or a stronger dictionary class may remove the gap.
+A four-source occupied-class dictionary can serve these four patterns with
+one update each if dropping anchors or adding four extras is allowed.
+Coefficient arithmetic, rounding and preparation remain separate obligations.
+Therefore this example only shows why a declared physical-service class can
+change the answer; it is not evidence that fractions improve our accelerator.
+
+\section{Research implication}
+Three contracts must be kept distinct: REAL source response, finite-word
+numerical guarantee, and priced native service. A known algebraic normal form
+can preserve one declared conservative numerical bound under explicit premises,
+yet fail to preserve actual output or a different service objective. The
+useful general research question is which representation changes preserve
+specified observable guarantees under paid execution, and which compositional
+conditions make that preservation decidable or synthesizable. This piece
+supplies scoped positive and negative cases, not a new universal apparatus.
+Next work should seek an informative cross-level law or obstruction beyond
+these standard integrality/rounding corollaries, rather than enlarge toy grids.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose, prior and limits} (p.~\pageref{basis0}) and
+\emph{A separate finite-word contract} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{balanced} M. Conforti, G. Cornu\'ejols, K. Vu\v{s}kovi\'c.
+Balanced Matrices. Discrete Mathematics 306(19--20), 2411--2437, 2006.
+\url{https://doi.org/10.1016/j.disc.2005.12.033}.
+Author manuscript:
+\url{https://eprints.whiterose.ac.uk/id/eprint/74351/2/surveyFINAL.pdf}.
+Focused Introduction, Section 2 definitions/Theorem 2.1 statement and
+Section 4.2 opening definitions/Theorem 4.4 statement;
+the integral-polytope theorem is attributed there to earlier authors.
+Later proofs and recognition algorithms not independently audited.
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+2nd edition, SIAM, 2002. \url{https://doi.org/10.1137/1.9780898718027}.
+Established background for the gamma bounds; no new textbook passage audited.
+\bibitem{ballard} G. Ballard, A. R. Benson, A. Druinsky, B. Lipshitz,
+O. Schwartz. Improving the Numerical Stability of Fast Matrix Multiplication.
+SIMAX 37(4), 1382--1418, 2016. \url{https://arxiv.org/pdf/1507.00687v2}.
+Earlier focused Introduction, Section 3, 4.1--4.3, Definitions 1--2 and
+Theorem 3 statement; full proof, scaling methods and experiments not reproduced.
+\bibitem{previous} companion note notes: Positive Realizations of Dyadic
+Response Families; Two Extra Positive States and Semigroup Query Duality;
+Numerical Response Bases: Stability, Retained State and Preparation Cost.
+13--14 December 2026. analytical derivations; their fixed old computational gates
+do not verify the new statements of this piece.
+\end{thebibliography}
+\end{document}

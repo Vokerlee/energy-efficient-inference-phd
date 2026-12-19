@@ -1,0 +1,292 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Receiving-error envelopes, refinement and the limits of universal observations}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, question and established baselines}
+All deductions and examples here are analytical, unimplemented, unexecuted. No earlier numerical
+gate verifies this note. These are supporting transfer laws and limitations,
+not an established new theory, hardware improvement or completed PhD result.
+
+The companion note\cite{source} studies maximum source error under a budget
+proportional to source magnitude. It does not certify the receiving product.
+Product-sensitive quantization and joint representation/error/reuse analysis
+already exist\cite{gauge}. Interval support functions, induced matrix norms
+and tree pruning below are classical tools. The purpose is to determine what
+must change when a cheap source observation serves a receiving computation.
+
+\section{Declared operation and available information}\label{basis0}
+Consider one activation vector $x\in\R^K$, its decoded quantized vector
+$q=Q_a(x)\in\R^K$, and error $e=q-x$. The quantizer action $a$ includes format,
+scale, grouping, rounding and clipping semantics. Fix $a$ throughout a bound
+or comparison. A data-dependent scale may be chosen first, but changing it
+requires recomputing or revalidating all action-dependent bounds.
+
+Let $V\in\R^{N\times K}$ be the decoded receiving weight matrix. Partition
+the contraction coordinates into disjoint nonempty sets $I_1,\ldots,I_J$.
+Suppose acquired information certifies
+\[
+ |e_k|\leq u_j\quad(k\in I_j),\qquad u_j\geq0.                 \tag{1}
+\]
+The $u_j$ are error bounds, not assumed exact observed maxima. For example,
+under the companion covered nearest dyadic-codebook identity, a common
+covering scale $a$ gives $u_j=\max\{R_{p,j},2^{a+g-1}\}$, where $R_{p,j}$ is
+the largest intrinsic precision loss in group $j$ and $2^{a+g}$ is the
+scaled minimum positive code. This uses a half-grid upper bound and can be
+loose. It is not a receiving-relative quality guarantee.
+
+One target example has $N=128$, $K=128$ for BF16 or $K=256$ for FP8, with
+256 LHS bytes per issue and 128 FP32 outputs. There is no assumption that
+the number of activation rows is 128. Groups may follow 128-coordinate
+source cells, but the mathematics is independent of these particular sizes.
+
+\section{Exact box envelope and a cheaper separable envelope}
+Define the static nonnegative coefficients
+\[
+ A_{o,j}=\sum_{k\in I_j}|V_{o,k}|,\qquad
+ \beta_j=\max_{1\leq o\leq N}A_{o,j}.                        \tag{2}
+\]
+Here $o$ indexes receiving outputs; static means fixed for this weight version.
+For the independent error box in (1), its exact worst-case output bound is
+\[
+ \sup_{|e_k|\leq u_j}\|Ve\|_\infty
+     =\max_o\sum_j A_{o,j}u_j
+     \leq\sum_j\beta_j u_j.                                 \tag{3}
+\]
+The triangle inequality proves the upper bound. Choose an output attaining
+the maximum and align each error sign with that row to attain the box bound.
+This does not prove that the actual quantizer can generate that error-sign
+pattern. It is exact for the declared relaxation, not necessarily for its
+quantizer-consistent subset.
+
+The coefficients $\beta_j$ are componentwise minimal among coefficients of
+a separable bound $\sum_j b_j u_j$ valid for every nonnegative $u$: setting
+all but $u_j$ to zero forces $b_j\geq\beta_j$. This is ordinary induced-norm
+reasoning, not a new general bound.
+
+\paragraph{Refinement can worsen a chosen decoder.}
+Take $V=I_2$. One combined group has coefficient 1 and bound
+$\max\{u_1,u_2\}$. Splitting into singleton groups and using the separable
+decoder yields $u_1+u_2$, twice as large when $u_1=u_2=1$. Conversely, for
+$V=[1\;1]$ and $(u_1,u_2)=(1,0)$, splitting improves the bound from 2 to 1.
+Thus finer observations are not intrinsically harmful: the loss comes from
+moving the output maximum inside the sum. A comparison must specify both
+the information retained and the decoder applied to it.
+
+\section{A constructive monotone family of selectable certificates}
+Arrange the groups as leaves of a fixed binary tree. A node $v$ represents
+the union $S_v$ of its descendant coordinates. Define
+\[
+ \alpha_v=\max_o\sum_{k\in S_v}|V_{o,k}|,\qquad
+ U_v=\max_{j:I_j\subseteq S_v}u_j.                           \tag{4}
+\]
+A cut is a set of tree nodes whose coordinate sets partition the root.
+Every cut $C$ gives a sound certificate $\sum_{v\in C}\alpha_v U_v$.
+The minimum certificate over all available cuts is attained by
+\[
+ B_v=\begin{cases}
+ \alpha_v U_v,&v\text{ a leaf},\\
+ \min\{\alpha_v U_v,B_{v_L}+B_{v_R}\},&v\text{ internal}.
+ \end{cases}                                                \tag{5}
+\]
+Here $v_L,v_R$ are children. Induction proves (5): a cut either stops at
+$v$ or cuts both children. Recording the minimizing choice constructs the
+attaining cut. This is standard optimal tree pruning. Keeping the parent
+option ensures that adding refinement options cannot worsen the available
+bound for the SAME fixed action and data. A change in scale, source budget
+or quantizer is not such a refinement.
+
+Equation (5) optimizes bound value only, not observation or service cost.
+If all leaf statistics have already been acquired, pruning saves none of
+that acquisition. A priced extension must separately charge newly requested
+statistics, coefficient traffic, decoding and retained source data. A generic
+Pareto solver would not itself constitute a new scientific contribution.
+
+\section{Both operands and actual arithmetic}
+Let $W$ be the reference weight matrix and $V$ its decoded low-precision
+version. Define $M_j=\max_{k\in I_j}|x_k|$ and
+$D_{o,j}=\sum_{k\in I_j}|V_{o,k}-W_{o,k}|$. In real arithmetic,
+\[
+ Vq-Wx=V(q-x)+(V-W)x,
+\]
+so
+\[
+ \|Vq-Wx\|_\infty
+ \leq\max_o\sum_j(A_{o,j}u_j+D_{o,j}M_j).                    \tag{6}
+\]
+If native implementations return $y_L,y_H$ with separately established
+$\|y_L-Vq\|_\infty\leq\eta_L$ and
+$\|y_H-Wx\|_\infty\leq\eta_H$, add $\eta_L+\eta_H$ to (6).
+The $\eta$ terms must cover their actual finite execution graphs, scaling,
+overflow and product/accumulation rounding. An unspecified reduction depth
+or assumed IEEE behavior cannot supply this contract. A local absolute
+certificate still does not determine final network task accuracy.
+
+Weight coefficient preparation costs $O(NK)$ per weight version. The full
+$A$ table has $NJ$ coefficients; with 128 FP32 coefficients this is 512
+bytes per group, potentially more than the 256-byte LHS interface. Ports,
+reuse, preparation and vector-unit service are not free. Scalar tree
+coefficients reduce storage but loosen the envelope. Neither construction
+requires an additional full GEMM, but neither establishes that all overheads
+fit the target pipeline. Host CPU/CUDA timings do not establish device costs.
+
+All coefficients and operations above denote exact real quantities. Stored
+coefficients, residual bounds and evaluating reductions must instead be
+outward enclosures. Rounding a positive coefficient down or using an
+ordinary rounded sum can invalidate the certificate. The componentwise
+minimality statement describes the exact coefficients, not arbitrary stored
+approximations; sound upper approximations preserve validity, not tightness.
+
+\section{Source-precision dominance does not order receiving errors}\label{basis1}
+There is a small BF16 source example with nonzero reference output, exact
+FP8 weights and no overflow or subnormal issue. Put
+\[
+ x=(33/32,9/8)^T,\qquad w=(4,-1)^T,\qquad w^Tx=3.
+\]
+Under nearest ties-to-even reconstruction, E4M3 gives
+$q_4=(1,9/8)^T$, whereas E5M2 gives $q_5=(1,1)^T$: $9/8$ is an E5M2
+midpoint and rounds to 1. Scale zero is covering for both. The conventional
+least-covering scales $-8$ and $-15$, respectively, produce the same decoded
+values for this source. Therefore
+\[
+ \|q_4-x\|_\infty=1/32<1/8=\|q_5-x\|_\infty,
+ \qquad |w^T(q_4-x)|=1/8>0=|w^T(q_5-x)|.                    \tag{7}
+\]
+At source-relative budget $\rho=1/8$, both formats are admissible. E4M3
+nevertheless has the larger receiving error: the additional E5M2 error
+cancels the first coordinate's contribution. Embed these coordinates in
+$K=128$ or $256$ with zeros and this row in $N=128$ with zero rows. The
+weights 4 and $-1$ are exactly representable in both FP8 formats. All products
+and partial sums here are exactly representable in ordinary FP32, so a
+declared correctly rounded FP32 graph has no accumulation defect in this
+example. This is not a conformance claim for an unspecified physical array.
+It also is not a new general cancellation principle. It supplies a concrete
+control against eliminating E5M2 using only the source-admission implication
+from the companion note. That implication remains true for its own query.
+Even exact coordinatewise error magnitudes do not make the box envelope a
+ranking oracle: (3) gives $1/8$ for E4M3 and $1/4$ for E5M2 in this example,
+whereas the actual E5M2 error is zero. Tree pruning cannot recover signs
+discarded by its error boxes. A conservative certificate and a useful
+action-ranking statistic are distinct scientific targets.
+
+\section{A structural condition for unrestricted source-error dominance}
+For a fixed receiving matrix $V$, write $G=V^TV$, a positive semidefinite
+$K\times K$ Gram matrix, and let $b_i$ denote coordinate basis vector $i$.
+The following strong property concerns squared Euclidean output error,
+a different query from the maximum-norm box bound above:
+\[
+ |r_i|\leq|s_i|\ \text{for all }i
+ \quad\Longrightarrow\quad \|Vr\|_2^2\leq\|Vs\|_2^2
+ \quad\text{for every }r,s\in\R^K.                           \tag{8}
+\]
+It concerns arbitrary possible errors, not only errors from one quantizer.
+Property (8) holds if and only if $G$ is diagonal. Sufficiency follows from
+$r^TGr=\sum_iG_{ii}r_i^2$ and $G_{ii}\geq0$. For necessity, vectors
+$b_i+b_j$ and $b_i-b_j$ have identical coordinate magnitudes. Applying
+(8) in both directions forces equal quadratic forms, hence $4G_{ij}=0$
+for every $i\ne j$.
+
+Equivalently, all nonzero columns of $V$ must be pairwise orthogonal.
+There can be at most $N$ such columns. Therefore a receiving matrix with
+$N=128$, $K=256$ and more than 128 nonzero columns cannot satisfy this
+unrestricted source-dominance principle. Increasing the number of packed
+contraction coordinates can therefore cross the boundary of this particularly
+strong per-issue quality order. However, the SAME complete $K=256$ operation
+executed as two BF16 issues has the same Gram obstruction. Packing does not
+create coupling in the ideal operator; it changes the physical issue boundary
+across which a certificate must compose. This is not a precision-induced
+rank defect or evidence that two BF16 issues avoid cancellation.
+
+This elementary consequence of quadratic forms is not a new general theorem.
+It does NOT prove that every such matrix reverses E4M3/E5M2 rankings on
+actual BF16 sources, that smaller $K$ guarantees monotonicity, or that FP8
+is harmful. Quantizer-consistent error pairs are a restricted subset of
+$\R^K\times\R^K$. Establishing a useful condition on that subset is a
+separate possible research question. Equation (7) proves one actual pair;
+equation (8) delimits a much stronger universal abstraction.
+
+\section{What a receiver-independent exact observation must distinguish}
+Let an observation $T(e)$ depend only on $e$. Suppose it must reproduce
+$|w^Te|$ exactly for every row $w$ in a family containing all coordinate
+selectors $b_i$ and pair selectors $b_i+b_j$. Here $b_i$ is the $i$th
+standard basis vector. These rows use only 0 and 1 and can be embedded into
+a matrix with 128 outputs by setting the other rows to zero.
+
+\begin{proposition}
+For two errors $e,f\in\R^K$, equality of all these magnitude responses is
+equivalent to $ee^T=ff^T$, hence to $f=e$ or $f=-e$ (with zero handled
+separately). Consequently $T(e)=T(f)$ is permissible only within those
+classes if exact magnitude responses are required.
+\end{proposition}
+\begin{proof}
+Coordinate selectors give $e_i^2=f_i^2$. Pair selectors additionally give
+$(e_i+e_j)^2=(f_i+f_j)^2$; subtracting the individual squares gives
+$e_ie_j=f_if_j$. Thus the outer products agree. If $e\ne0$, choose
+$i$ with $e_i\ne0$. Equality at $(i,i)$ gives $f_i=se_i$ for
+$s\in\{-1,1\}$, and equality at $(i,j)$ gives $f_j=se_j$ for every $j$.
+The converse follows immediately. If $e=0$, the diagonal forces $f=0$.
+\end{proof}
+This is elementary quadratic-form identification. It is not a lower bound
+for one fixed Boolean tolerance, approximate answers, a single fixed weight
+matrix, or learned source distributions. It does explain why an exact
+universal receiver response cannot generally be recovered from only a range
+and an unweighted error norm. A fixed receiver allows quotienting by its
+kernel; constructing its output error is precisely the work we cannot
+silently assume free. Receiver-dependent preparation or conservative
+certificates provide different, legitimate compromises.
+
+\section{Why covered maximum errors cannot simply be forgotten in sums}
+For nonnegative additive contributions $s_i$ and fixed total budget 1,
+prefix sums 0.1 and 0.9 both pass, but adding the same contribution 0.2
+separates them. Replacing both passing prefixes by a single ``covered''
+state is therefore unsound for this additive query. The companion
+maximum-error quotient relies on a different absorption law.
+
+For a FIXED coordinatewise quantizer and a source-relative squared-error
+test $\sum e_i^2\leq\rho^2\sum x_i^2$, the signed margin
+$\sum(e_i^2-\rho^2x_i^2)$ composes additively. However, choosing a new global
+scale after appending data changes old errors $e_i$; the old scalar margin
+does not automatically remain valid. Error aggregation, budget ownership
+and action dependence must all be part of an observation contract.
+
+\section{Research implication and next falsification}
+The negative transfer and exact cut baseline provide a useful distinction:
+composition of source observations, composition of certificates and
+composition of actual errors are different operations. Existing frameworks
+can express them; a new vocabulary alone adds no scientific capability.
+Any candidate broader apparatus must produce a useful specialization, such
+as a causal acquisition rule with an attaining cost bound, beyond these
+known support-function and pruning baselines.
+
+Before another numerical campaign, test whether fixed-action exact native
+profiles and existing receiving-aware certificates can be compiled into
+one paid acquisition rule without changing the quality question. Mandatory
+controls are a full cheap source observer, fused quantize-and-verify, a
+prepared receiver norm bound and the old receiver-weighted scalar reduction.
+If a new rule is only standard interval propagation with a new name, retain
+the limitation and explore the parallel comparative-simulation programme.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared operation and available information} (p.~\pageref{basis0}) and
+\emph{Source-precision dominance does not order receiving errors} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{source} companion note draft, \emph{Source-normalized error and
+the composition of numerical observations}, 14 December 2026.
+\bibitem{gauge} P. Sao et al., \emph{Contraction-Gauge Preconditioning for
+Quantized Matrix Multiplication}, arXiv:2607.18745v1, 2026.
+\url{https://arxiv.org/abs/2607.18745v1}.
+Focused Sections 3.1--3.3, Theorem 4.2 premises, deterministic worst-case
+discussion, Remark 9.3 and Appendix B opening inspected; full proofs and
+experiments not independently audited. This supports prior-art distinctions,
+not attribution of the present elementary derivations to that paper.
+\end{thebibliography}
+\end{document}

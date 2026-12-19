@@ -29,6 +29,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 |---|---|---:|
 | [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 29 |
 | [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 33 |
+| [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 44 |
 | [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 14 |
 
 ### Earlier notes and methodology

@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Comparing finite-precision lowerings at a common receiver}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Common contract}\label{basis0}
+Consider an exact reference map $F$ from a fixed spatial input to a
+specified output. A hardware lowering $s$ expresses it as
+$F(x)=R_s M_s T_s x$, with a source-side linear transformation $T_s$,
+a linear multiplication map $M_s$ for fixed weights, and an exact
+linear receiving transformation $R_s$. Direct convolution uses a gather
+for $T_s$ and a reduction for $R_s$. A Winograd implementation changes
+both transformations. The output coordinates selected by the contract,
+its tolerance, and the original source are held fixed.
+
+For one format assignment, let $d_T$ be the perturbation in the input
+transform, and $d_Q$ the change introduced by packing or quantization.
+Let $d_M$ be the error from returning finite accumulations of the resulting
+operands and $d_R$ the local roundoff in the receiving transform. Each
+local error is evaluated against exact arithmetic on the actual inputs of
+that operation. In these coordinates the exact end-to-end discrepancy is
+\[
+   e_s = R_s M_s d_T + R_s M_s d_Q + R_s d_M + d_R.
+\]
+All four terms use a common output unit. This identity remains valid
+when the local errors depend on the upstream choices. In particular,
+a different $d_T$ can change both $d_Q$ and the finite accumulation path.
+If a downstream piecewise linear activation preserves its branch across
+the two evaluations, its local linear map can be included in the receiver.
+For ReLU without that premise, the chord multiplier in a coordinate lies
+in $[0,1]$. A subsequent redistribution or contrast still acts on the
+resulting signed direction. Individual nonexpansiveness does not permit
+separate magnitudes to be summed and then assigned the realized sign.
+
+\section{A pre-multiplication enclosure}
+For a prepared packet let $d=d_T+d_Q$ have signed totals $S^+=\sum_i
+\max(d_i,0)$ and $S^-=\sum_i\min(d_i,0)$. For one unchanged weight
+row with minimum $a$ and maximum $b$, its product with $d$ lies in
+\[
+  [aS^++bS^-,\ bS^++aS^-].
+\]
+The proof bounds the nonnegative and nonpositive terms separately.
+This bound can be computed without evaluating a second matrix product.
+At a matrix subissue using operand fragment $u$, a compiled maximum
+absolute weight $c$ proves a dot-magnitude bound $c\|u\|_1$.
+
+Suppose $U_j$ bounds the magnitude of the exact $j$th partial product,
+and $p$ denotes the dynamic precision of the running accumulation.
+Let $\rho_p(U)$ bound one nearest-rounding error for every argument
+of magnitude at most $U$ on the declared lattice. With finite range
+verified, the accumulated rounding radius follows by induction from
+\[
+  E_0=0,\qquad
+  E_j=E_{j-1}+\rho_p\!\left(\sum_{k=1}^j U_k+E_{j-1}\right).
+\]
+The cumulative magnitude of the rounded partial sum is bounded by the
+same sum of $U_k$ plus $E_j$. For an output transform factorized as
+$R_s=R_2 R_1$, its local radius can be built with the first stage magnitude
+bound, the absolute second-stage coefficients, and the second-stage
+rounding radius. Add the transported matrix radii to this result. The
+maximum absolute endpoint of the transported signed interval plus that
+roundoff radius gives a sufficient bound at each output coordinate.
+The tolerance must be supplied by the receiving contract. Choosing it
+from an exact reference output computed later is an experimental control.
+
+This enclosure is available after preparing the candidate mode and before
+its matrix multiplication. A physical implementation must still account
+for candidate operand preparation, computation of reductions, availability
+of the weight descriptors, and retention through the choice point. The
+fixed-mode timing experiment does not include that decision circuit.
+
+\section{Receiving order differs from coordinatewise precision order}\label{basis1}
+For a common value and two prepared error vectors $e$ and $f$, even a
+strictly smaller absolute error in every coordinate can make a particular
+receiver worse. In units of $1/64$, let the source be $(85,83)$. Two
+significant binary bits give $(96,96)$ with error $(11,13)$, and four bits
+give $(88,80)$ with error $(3,-3)$. The receiver $(1,-1)$ has absolute
+errors $2/64$ and $6/64$, respectively. Exact arithmetic already exhibits
+the reversal. The exhaustive rounding controls in the experiment include
+this instance.
+
+\begin{proposition}
+For fixed real vectors $e,f$ in the same prepared coordinate system,
+$|w^Tf|\le |w^Te|$ for every linear receiver $w$ if and only if
+$f=\lambda e$ for some $|\lambda|\le1$.
+\end{proposition}
+\begin{proof}
+If the inequality holds, every vector orthogonal to $e$ is orthogonal
+to $f$. Thus $f$ is in the span of $e$. If $e=0$ both vectors are zero.
+Otherwise choose $w=e$ to bound the magnitude of the scalar. Substitution
+proves the converse.
+\end{proof}
+
+The statement is about arbitrary receivers for one fixed pair of errors.
+Fixed convolution filters or compiled receiver families can impose much
+stronger structure. When two routes share an output but use different
+prepared coordinate systems, this criterion applies to their spatial
+error vectors for subsequent common linear receivers. Its consequence
+for search is that a mode catalogue should be pruned using receiver-specific
+bounds or a proved family-wise order. Nominal bits and coordinatewise
+preparation error do not justify pruning by themselves.
+
+\section{Hardware comparison}
+A feasible fixed-mode candidate meets both its numerical tolerance and
+its byte capacity. Its finishing time is the end of the last required
+output transformation or return. Paying each narrow-limb issue is needed
+when emulating FP32 activation preparation with BF16 matrix issues.
+Experimental byte counts and modeled deadlines are conditional on the
+source-bank schedule, transform cadence and partial-return contract.
+Implementation timing, network accuracy and energy require additional
+measurements. The experiment binds both lowerings to identical captured
+spatial inputs and a common exact reference, with synthetic fixed weights.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Common contract} (p.~\pageref{basis0}) and
+\emph{Receiving order differs from coordinatewise precision order} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-ltx-lowering-receiver-comparison/README.md}{2026-12-17 ltx lowering receiver comparison}.
+\end{itemize}
+
+\end{document}

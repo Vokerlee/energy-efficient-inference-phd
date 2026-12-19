@@ -1,0 +1,232 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Causal numerical packet planning: exactness, hints and bounded regret}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and established foundations}
+All new families/bounds are analytical, unexecuted. The frozen6cb2722fe/run49175940542 checks an earlier
+finite value machine, NOT the causal or regret claims here. History determinism,
+regret and value-versus-run distinctions are established~\cite{hd}; splitting
+inspection from execution is established~\cite{inspector}. The earlier grouping-phase piece ALREADY gives bounded-panel planning and weighted local
+repair. This piece derives a specific finite-BF16 obstruction and an explicit
+buffer/regret consequence, not a new general online-planning theory.
+
+\section{Ordered units, numerical validity and declared prices}\label{basis0}
+A logical unit contains128 BF16 source values. An ordered stream has $n$ such
+units. A BF16 fallback covers one unit at declared price $w=2$. An E4M3FN
+packet covers one or two consecutive units at price2; E5M2 at price3.
+Prices are positive integer analysis units, NOT native issue counts, time or
+measured energy. Nearest finite-codebook representation uses a shared
+least-covering POT scale PER PACKET and maximum input error at most
+$\varepsilon=2^{-26}$. Restricting a valid packet keeps its mode legal at the
+same price. All plans are in-order partitions, with additive path-independent
+prices; no reordering, recourse or hidden state-dependent setup is admitted.
+
+Three unit types are enough:
+\[
+ A=(2^{-25})^{128},\quad B=(1)^{128},\quad
+ T=(9/8,(2^{-25})^{127}).                                \tag{1}
+\]
+The notation denotes repeated vector values. All are finite normal BF16.
+$AB$ admits E5 exactly at scale$-15$, but not E4: E4's scale$-8$ has minimum
+quantum$2^{-17}$ and loses the small value. Every $BB$ pair admits E4 exactly.
+No $BT$ packet admits either FP8 format: E4 loses $2^{-25}$, while E5 loses
+the fourth significant bit of$9/8$ with error$1/8$. The single$T$ unit still
+has the exact BF16 fallback. These are local input-representation statements,
+not native GEMM or task-quality guarantees.
+
+Relative to two fallback units costing4, an eligible $AB$ pair saves1 and a
+$BB$ pair saves2. Other packet choices are dominated by monomers or these
+cheapest pairs. Optimal planning is therefore the ordinary maximum-weight
+matching of eligible adjacent edges; no new matching algorithm is claimed.
+
+\section{A distant suffix forces the first decision even at fixed length}
+For integer $r\ge2$, let $n=2r$ be KNOWN in advance and consider
+\[
+ X^+_r=(A,B^{2r-1}),\qquad X^-_r=(A,B^{2r-2},T).           \tag{2}
+\]
+They share their first$n-1$ units. In $X^+_r$, selecting the first pair and
+then the odd-position $BB$ pairs saves $1+2(r-1)=2r-1$. Any plan omitting
+the first pair can contain at most$r-1$ pairs, saving at most$2r-2$.
+Thus EVERY optimum uses the first pair and costs
+\[
+ \operatorname{OPT}(X^+_r)=4r-(2r-1)=2r+1.                \tag{3}
+\]
+In $X^-_r$ the final edge is unavailable. Omitting the first pair permits
+$r-1$ strong even-position pairs, saving$2r-2$. Taking it permits at most
+$r-2$ further strong pairs, saving at most$2r-3$. Hence EVERY optimum omits
+the first pair and
+\[
+ \operatorname{OPT}(X^-_r)=2r+2.                          \tag{4}
+\]
+The opposite initial decisions are strict; a tie does not rescue a controller.
+
+\begin{proposition}[analytical, bounded sequential lookahead obstruction]
+No controller with a fixed bound on the number of future units read before
+irrevocably covering the first unit can attain exact optimum on all streams
+(2). This holds although primitive span is only two units, the alphabet is
+fixed and all numerical eligibility is current-value computable.
+\end{proposition}
+\begin{proof}
+Choose$n-1$ larger than that bound. The two readable prefixes and known length
+are identical, so the first decision must be the same. Equations(3)--(4)
+require opposite decisions. On one input it costs at least one extra declared
+price unit. A guaranteed exact randomized controller cannot avoid this
+indistinguishability either.
+\end{proof}
+
+The premises exclude random access to future metadata, a producer hint about
+the tail, source replay and out-of-order execution. One correct future bit
+distinguishes the TWO worlds of(2) and permits choosing the right matching
+phase. Reading that bit is a changed information service, not a contradiction.
+The result proves unbounded observation delay as $n$ grows, NOT an $\Omega(n)$
+raw-storage lower bound for this highly compressible repeated-$B$ family.
+Compression/reconstruction can alter memory needs. Any physical storage lower
+bound needs a richer source family and explicit access/output obligations.
+
+The extra cost in this example is additive1; its fraction of total cost tends
+to zero. Exact-optimality impossibility must not be relabelled a large practical
+energy loss. Conversely, if both FP8 prices equal2, all valid pairs have equal
+saving2 and the earliest eligible pair rule is optimal with one-unit lookahead.
+The OBJECTIVE's prices can change causal implementability without changing
+the numerical eligibility relation or matrix geometry.
+
+This is not restricted to the particular integer ratio2/3. Set fallback and
+E4 prices to $w>0$ and E5 price to $w+\eta$, where $0<\eta<w$. The SAME
+source family has optima $rw+\eta$ and $(r+1)w$, respectively. Omitting the
+first pair on $X^+$ loses $w-\eta$; taking it on $X^-$ loses $\eta$.
+Thus any strictly positive price difference gives the lookahead obstruction.
+At $\eta=0$ the equal-price greedy control is optimal. On this family the
+optimal value changes by at most $\eta$ from the equal-price model, even though
+the exact-attainment requirement changes. This distinguishes stability of
+cost VALUE from stability of an attaining causal policy. It does not show a
+large near-optimality loss for small $\eta$ or assign those prices to hardware.
+
+The VALUE still has a tiny causal state. Let $D_i$ be the optimum for prefix$i$
+and $\delta_i=D_i-D_{i-1}$, with $D_0=0,\delta_1=2$. If the last pair has
+cheapest price $c_i\in\{2,3\}$, then
+\[
+ \delta_i=\min\{2,c_i-\delta_{i-1}\};
+ \quad\text{if no pair is valid, }\delta_i=2.              \tag{4a}
+\]
+Hence $\delta_i\in\{0,1,2\}$, with only the preceding numerical label needed
+to obtain $c_i$. A three-valued residual counter computes every prefix optimum
+even though no uniformly bounded-lookahead original-action resolver attains
+all full-stream optima. These emitted increments are NOT physical packet
+prices or commands; a zero increment can reflect revising a past partition.
+
+The prior history-determinism framework already studies resolution without
+future input~\cite{hd}. Its finite Sum statements do not automatically prove
+our bounded-delay model: delayed commitments require a specified product or
+buffered encoding, and min-cost versus supremum conventions must be related
+explicitly. Computing a deterministic optimal VALUE is not resolving the
+original choices into an attaining run. Likewise this is not a counterexample
+to proper value equivalence preserving ALL specified policies; equality of
+one scalar optimal cost is a much weaker premise.
+
+\section{A bounded-buffer control with an explicit additive guarantee}\label{basis1}
+Now use a general maximum packet span $L\ge1$, one-unit fallback price $w>0$
+and fixed nonnegative mode prices. Same-price heredity under restriction and
+additive path-independent cost remain required. Let $Q\ge L$ be a declared
+chunk size; prohibit cross-chunk packets and solve each chunk optimally.
+For $n\ge1$ there are $k=\lceil n/Q\rceil-1$ internal chunk cuts.
+
+\begin{proposition}[analytical explicit consequence of the earlier repair control]
+The resulting cost satisfies
+\[
+ 0\le C_Q-\operatorname{OPT}\le k\,w(L-1).                 \tag{5}
+\]
+\end{proposition}
+\begin{proof}
+Start from a globally optimal partition. At each chunk boundary at most one
+packet crosses it. Since $Q\ge L$, no packet crosses two boundaries. Keep
+the nonempty left restriction in the same mode at the same price and cover
+its right remainder by at most$L-1$ fallback units. This adds at most
+$w(L-1)$ per boundary. The repaired partition is chunk-feasible; independent
+chunk optima cost no more. Global optimum is a lower bound for every such plan.
+\end{proof}
+
+If every admitted packet has price at least $c_{\min}>0$, then
+$\operatorname{OPT}\ge c_{\min}\lceil n/L\rceil$. Consequently
+\[
+ \frac{C_Q-\operatorname{OPT}}{\operatorname{OPT}}
+ \le\frac{k\,w(L-1)}{c_{\min}\lceil n/L\rceil}
+ \le\frac{wL(L-1)}{c_{\min}Q}.                            \tag{6}
+\]
+This is a coarse worst-case guarantee, not a tight or new competitive theorem.
+For the declared two-unit model, $w=c_{\min}=2,L=2$ gives at most$2/Q$.
+At$Q=128$ that is at most$1/64$ of LOGICAL partition cost. Retaining128 raw
+LHS units takes$128\cdot256=32768$ bytes, plus observation metadata, plans,
+validity and pipeline state. A proposed four-byte header/unit adds512bytes;
+its actual packed ABI and device support are not implemented. Shared argument memory also contains RHS; it is not all available for this buffer.
+No intrinsicM128row assumption follows from this one-row K-stream calculation.
+
+Acquisition, conversion, DMA scheduling, source lifetime, extra writes and
+delay are outside(5). History-dependent costs or invalidated future numerical
+states can break the repair proof and must be modeled separately. A bound on
+partition regret is not automatically a bound on total hardware energy or
+inference error. Source/range/quality contracts cannot reset at chunk boundaries.
+
+\section{Moving lookahead to a priced observation plane}
+If an existing producer has emitted valid per-unit numerical summaries, a
+runtime planner can inspect those BEFORE reading/repacking operands. It need
+not retain every raw future operand in its own local lookahead buffer, provided
+the original values remain available and their version is bound to the plan.
+This is an instance of established inspector/executor organization
+\cite{inspector}, not a new two-stage runtime invention.
+
+Let $E_P$ be the declared saving of one eliminated matrix packet, $p$ the
+number of paired units, $nE_O$ additional raw observation cost, $h$ bytes of
+metadata per unit with price $e_H$ per transferred byte, and $E_X$ all other
+overheads. A necessary positive-value test is
+\[
+ pE_P>nE_O+nh e_H+E_X.                                  \tag{7}
+\]
+Omitting a raw scan requires justified producer fusion, not merely a small
+header. Inspecting all headers does not eliminate per-unit residual extraction.
+Packing256FP8 values from rawBF16 still consumes512 source bytes; reduced
+matrix-port traffic does not imply a doubled upstream memory service.
+The example array uses 256BLHS/issue, BF16K128/N128, FP8K256/N128 and128FP32returns;
+actual RHS ports, scale/format support and result retention are separate.
+
+For im2col, producer-unit summaries may not match the later window views.
+The companion source-view note proves that a single whole-tensor basis can
+lose linearly many local answers. A legal inspector must receive suitable
+positional summaries or acquire them while gathering the actual view. Current
+values are not slowly changing reuse-invariant dependence metadata. Source
+epochs, view identity and tolerance binding are mandatory. Numerical observer
+closure and physical acquisition cost, rather than a renamed planning paradigm,
+are the potential specific scientific capability to establish.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Ordered units, numerical validity and declared prices} (p.~\pageref{basis0}) and
+\emph{A bounded-buffer control with an explicit additive guarantee} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-floating-observations/README.md}{2026-12-14 floating observations} (run 49175940542).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{hd} U. Boker, K. Lehtinen. History Determinism vs. Good for Gameness
+in Quantitative Automata. FSTTCS2021,LIPIcs213,38:1--38:20.
+\url{https://doi.org/10.4230/LIPIcs.FSTTCS.2021.38}.
+Focused Introduction,definitions,Theorem21 statement and Section5 opening;
+full characterization proofs and reductions not audited.
+\bibitem{inspector} S.-T. Leung, J. Zahorjan. Improving the Performance of
+Runtime Parallelization. PPoPP1993,83--91.
+\url{https://doi.org/10.1145/155332.155341}. Focused revisedFebruary1993
+UW-CSE-92-10-05 Introduction1.1--1.3; algorithms/proofs/experiments not audited.
+\bibitem{companions} companions: Grouping Phase and Resource Stability;
+Finite-state Cost Analysis of Adaptive Numerical Packets; Common Numerical
+Actions, Small Witnesses and Source Views. Earlier blocked-DP/repair controls
+are reused, not newly invented here. Their finite gates do not execute(2)--(7).
+\end{thebibliography}
+\end{document}

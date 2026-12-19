@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Packed rounding: covariance defects and quality-contract slack}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Status and purpose.}
+This is a derivation, not a numerically executed theorem audit, a native
+converter validation, or a priority claim. The completed source-applicability
+run49628064629 did not test these new bounds. The question is whether paying
+for exact pair independence can change a useful admission decision compared
+with a stronger no-query bound for the actual stipulated joint law. Existing
+digital-net discrepancy, covariance propagation and rounding analysis are
+the starting apparatus, not claimed inventions. Earlier notes remain intact.
+
+\section{The finite word law and its discrepancy}\label{basis0}
+Let $S\geq0$ be an integer word width, $M=2^S$, and let $r_S(u)$ reverse
+exactly the $S$ bits of an integer $u\in\{0,\ldots,M-1\}$. A uniform word
+$U$ supplies a pair of events
+\[
+ Z_1=\mathbf1\{U\geq M-n\},\qquad
+ Z_2=\mathbf1\{r_S(U)\geq M-m\},\qquad 0\leq n,m\leq M.
+\]
+The integers $n,m$ are fixed before drawing $U$. Define
+\[
+ C_S(n,m)=\#\{u:0\leq u<n,\ r_S(u)<m\},\qquad
+ c_S(n,m)=\frac{C_S(n,m)}M-\frac{nm}{M^2}.
+\]
+Complementing every bit commutes with reversal. Hence the upper-threshold
+joint probability also equals $C_S(n,m)/M$, and
+$\operatorname{Cov}(Z_1,Z_2)=c_S(n,m)$. These points are the binary
+Hammersley construction. Their nonnegative local discrepancy is established
+prior work\cite{gnewuch,kritzer}; the following deliberately loose bound has
+a self-contained finite counting proof.
+
+\begin{proposition}[Uniform covariance envelope; analytical]
+For all stated integer thresholds,
+\begin{equation}
+              0\leq c_S(n,m)\leq d_S:=\frac{S}{2M}.
+              \label{eq:discrepancy}
+\end{equation}
+\end{proposition}
+\begin{proof}
+The width-zero law has $C_0(n,m)=nm$ and $c_0=0$ for $n,m\in\{0,1\}$.
+For $S\geq1$, put $H=M/2$ and $n=2a+b$, with $b\in\{0,1\}$.
+Even words have reversed value below $H$ and odd words above it. Counting
+these two classes gives
+\[
+ C_S(n,m)=
+ \begin{cases}
+ C_{S-1}(a+b,m),&m\leq H,\\
+ a+b+C_{S-1}(a,m-H),&m>H.
+ \end{cases}
+\]
+After subtracting the product of the marginal probabilities,
+\[
+ c_S(n,m)=
+ \begin{cases}
+ \tfrac12c_{S-1}(a+b,m)+bm/M^2,&m\leq H,\\
+ \tfrac12c_{S-1}(a,m-H)+b(M-m)/M^2,&m>H.
+ \end{cases}
+\]
+Each added term lies between zero and $1/(2M)$. The inductive child bound
+is $(S-1)/(2H)$; multiplying it by $1/2$ and adding $1/(2M)$ proves
+\eqref{eq:discrepancy}, including endpoint and constant events.
+\end{proof}
+
+For $S=16$, $M=65536$ and $d_S=1/8192$. This is an absolute covariance
+bound, not an independence statement or a relative-error bound for every
+observable. The QMC integration envelopes in\cite{gnewuch} require their
+integrand and endpoint assumptions. They are not invoked for an arbitrary
+signed neural quadratic loss here.
+
+\section{A receiving bound without a live independence observer}
+Condition on a finite current source $x\in\mathbb R^K$, its selected scale
+and format, a fixed decoded receiver $W\in\mathbb R^{N\times K}$, and the
+choice of pairing. All are selected before fresh random words. The source
+reference is the \emph{computed} normalized word vector if normalization
+was rounded. Clipping is excluded. Coordinate $i$ has adjacent decoded
+endpoints separated by $\Delta_i\geq0$, a sign $s_i\in\{-1,1\}$ when
+magnitude rounding is used, and exact-real upper probability $p_i\in[0,1]$.
+At an exact endpoint the error is zero and $\Delta_i$ may be set to zero.
+The implemented probability is $\widetilde p_i=n_i/M$ with
+$n_i=\lfloor Mp_i\rfloor$ (the endpoint $p_i=1$ is allowed).
+
+Let $e=\widehat x-x$ be encoding error, $\mu=\mathbb E e$ its conditional
+bias and $\eta=e-\mu$ its centered part. Then
+\[
+ |\mu_i|<\Delta_i/M\ \text{when }\Delta_i>0,\qquad
+ \operatorname{Var}(\eta_i)=\Delta_i^2\widetilde p_i(1-\widetilde p_i)
+ \leq\Delta_i^2/4.
+\]
+For $\Delta_i=0$ both quantities are zero. Within each native pair the
+two threshold words follow the preceding reversal law, so
+\[
+ |\operatorname{Cov}(\eta_i,\eta_j)|
+ \leq\Delta_i\Delta_j d_S.
+\]
+The signs can change the sign of error covariance. Crucially, words of
+\emph{different pairs are independent conditional on the fixed source and
+policy}. Uniform marginal PRNG words alone do not establish this premise.
+
+Write $w_i=W_{:,i}$ for column $i$, $g_i=\|w_i\|_2^2$, and let
+$\mathcal P$ be the set of disjoint native pairs (an unpaired coordinate
+can be completed by a constant dummy). Define a prepared layout descriptor
+\[
+ A_{\mathcal P}=\sum_{(i,j)\in\mathcal P}|\langle w_i,w_j\rangle|.
+\]
+With a sound scalar $G\geq\|W\|_F^2$ and a current valid upper gap
+$\Delta_*\geq\max_i\Delta_i$, the elementary inequality
+$2|\langle w_i,w_j\rangle|\leq g_i+g_j$ gives
+$A_{\mathcal P}\leq G/2$. Thus the classical mean-square identity yields
+\begin{align}
+ \mathbb E\|We\|_2^2
+ &=\|W\mu\|_2^2+\sum_i g_i\operatorname{Var}(\eta_i)
+       +2\sum_{(i,j)\in\mathcal P}\langle w_i,w_j\rangle
+                                  \operatorname{Cov}(\eta_i,\eta_j),\\
+ &\leq G\Delta_*^2\left(\frac14+\frac K{M^2}\right)
+                        +2d_S\Delta_*^2 A_{\mathcal P}\\
+ &\leq G\Delta_*^2\left(\frac14+d_S+\frac K{M^2}\right)
+       =:B_{\rm rev}.                                  \label{eq:bound}
+\end{align}
+Here $\|W\mu\|_2^2\leq G\|\mu\|_2^2\leq GK\Delta_*^2/M^2$ bounds
+finite drift. The covariance identity and norm bounds are established
+rounding/covariance apparatus\cite{croci,funk}. Exact centering would remove
+the drift term, but is not assumed by this comparator.
+
+The final bound needs neither current per-coordinate probability widths nor
+$K$ receiving-coefficient loads nor another GEMM. Preparing/loading $G$,
+validating $\Delta_*$, source conversion, randomness, scalar arithmetic and
+fallback still cost resources. Keeping the tighter $A_{\mathcal P}$ is an
+optional additional descriptor tied to the actual column pairing; its
+preparation and retention are paid. Permuting values requires the
+corresponding receiving-coordinate convention, not a free new geometry.
+
+\section{What a fixed quality budget can distinguish}\label{basis1}
+For a hypothetical independent-pair law with the \emph{same finite marginal
+counts and the same bias allowance}, the analogous coarse envelope is
+\[
+ B_{\rm ind}=G\Delta_*^2\left(\frac14+\frac K{M^2}\right).
+\]
+For a specified conditional expected-SSE budget $T$, these two sufficient
+certificates differ in admission only if
+\[
+                 B_{\rm ind}\leq T<B_{\rm rev}.
+\]
+If $G\Delta_*^2>0$, their relative allowance satisfies
+\[
+ \frac{B_{\rm rev}-B_{\rm ind}}{B_{\rm ind}}
+ =\frac{d_S}{1/4+K/M^2}\leq4d_S.
+\]
+For $S=16$ the last upper bound is $1/2048$. The zero-envelope case is exact
+zero encoding error and needs no ratio. This comparison does not price an
+alternative implementation, establish that every source admits an exact
+independence repair, or compare exact-centered rounding with biased
+rounding. Both certificates retain the same contract. In particular it
+does not bound relative \emph{actual} receiving error or task-quality loss.
+
+A conditional mean-square upper bound $B$ implies a Markov tail certificate
+only by explicitly paying $B/t$ for a positive squared-error threshold $t$;
+it is not a transferred tail law. If a nonlinear downstream observable or
+shared-seed cross-output tail is required, the stated quadratic calculation
+does not provide it. Expanded copies use the actual operator $WP$ for an
+expansion $P$, rather than falsely independent encoding errors per copy.
+
+\section{A small absolute defect can still double actual risk}
+Take one pair with $n=m=1$. Both events occur only for $U=M-1$, so
+$Z_1=Z_2$ and
+\[
+ c_S(1,1)=v:=\frac1M\left(1-\frac1M\right).
+\]
+For equal positive source gaps $\Delta$, exact probabilities $1/M$,
+and the receiving row $(1,1)$, shared-word MSE is $4\Delta^2v$ while
+independent-word MSE is $2\Delta^2v$. Their ratio is two for $M>1$.
+There is no contradiction: both are small relative to the coarse
+maximum-variance envelope, and the comparator uses that envelope.
+
+A BF16/E4 source instance at scale one is
+$(2^{-25},2^{-25},384,0)$, received by $(1,1,0,0)$, with the first two
+coordinates paired. The small coordinates have E4 gap $\Delta=2^{-9}$
+and $p=2^{-16}$. All four inputs are BF16-representable and the anchor
+supplies finite range coverage. Ordinary nearest rounding maps the small
+entries to zero, giving deterministic SSE $4\Delta^2/M^2$.
+The shared stochastic MSE is larger by $M-1$. This analytical instance is not
+an observed network layer; it prevents presenting stochastic acceptance
+as a benefit without a strong deterministic comparison.
+
+\section{Research implication and remaining boundary}
+The proposed late-scale bit guard remains a valid conditional candidate,
+but it should not be the automatic next implementation. For a coarse
+scalar mean-square budget the known joint mapping already gives a strong
+static defect allowance. A more useful research question is when paid
+current variance/geometry information changes a meaningful admissible
+action enough to justify observing it. This requires comparing the same
+quality contract against static slack, deterministic nearest rounding with
+sound error bounds, independent packed randomness, unchanged higher mode,
+and existing receiver-aware methods such as CoSR\cite{cosr} and product-aware
+rounding\cite{sao}. Pair-coupling optimization itself is already prior.
+
+The general distinction is between equality of an ideal implementation law
+and a bounded change of a specified receiving observable. That distinction
+is classical; this finite word-to-receiver calculation is a scoped client,
+not an established new universal apparatus. It gives a falsifiable reason
+to avoid one unnecessary observer. It does not settle the broader A/B/C/D
+programme, architecture/ISA/memory questions or dissertation direction.
+
+Actual native threshold formation, floating normalization/reconstruction,
+RHS conversion, accumulator arithmetic and seed conditioning remain
+separate obligations. A linear-transform/Winograd application must move
+the error coordinates through the actual transform and price its traffic.
+No device cycles, energy, task-quality gain or trained-layer prevalence
+was measured. No additional gate is justified merely by the existence of
+this analytical proof.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The finite word law and its discrepancy} (p.~\pageref{basis0}) and
+\emph{What a fixed quality budget can distinguish} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-packed-source-applicability.md}{2026-12-15 packed source applicability} (run 49628064629).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{gnewuch} M. Gnewuch, P. Kritzer, A. B. Owen, Z. Pan.
+Computable error bounds for quasi-Monte Carlo using points with non-negative
+local discrepancy. Information and Inference13(3),iaae021,2024.
+\url{https://arxiv.org/html/2309.04209v2}. Focused primary scope is recorded
+in the literature card; the integration theorem is not applied here.
+\bibitem{kritzer} P. Kritzer. On some remarkable properties of the
+two-dimensional Hammersley point set in base2. Journal de Th\'eorie des
+Nombres de Bordeaux18,203--221,2006.
+\url{https://www.numdam.org/item/10.5802/jtnb.540.pdf}. Previously reviewed
+generating matrices; exact sharp discrepancy proofs not re-audited here.
+\bibitem{croci} M. Croci et al. Stochastic rounding: implementation, error
+analysis and applications. Royal Society Open Science9,211631,2022.
+\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8905452/}.
+\bibitem{funk} C. Funk, B. Noack, U. D. Hanebeck. Conservative Quantization
+of Covariance Matrices with Applications to Decentralized Information Fusion.
+Sensors21(9),3059,2021.\url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8125543/}.
+Its covariance-matrix compression problem is distinct; only the previously
+reviewed conservative-PSD principle is invoked as established context.
+\bibitem{cosr} Y. Cai et al. CoSR: Memory-Efficient FP8 Training for Multitask
+Reinforcement Learning. arXiv2612.10972v1,2026. Sections3.2 and AppendixC.1--C.2,
+previously reviewed.\url{https://arxiv.org/html/2612.10972v1}.
+No new reading or pair-coupling optimum is claimed here.
+\bibitem{sao} P. Sao et al. Product-Aware Deterministic Rounding for
+Quantized Matrix Multiplication. arXiv2609.31641v1,2026.
+\url{https://arxiv.org/html/2609.31641v1}. Prior focused scope only.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,136 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Placement and causal precision credit for a finite residual join}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Three interfaces with the same completed output}\label{basis0}
+Let the matrix output be \(z\), with elementwise vector gate \(g\)
+and a shared skip vector \(s\). The wide reference is
+\(R(s+R(g\odot z))\), where \(R\) is the stated BF16 rounding.
+A finite carrier can cross a machine boundary before the gate,
+after the rounded gate product, or after the entire residual.
+Each representation produces the same output layout and is
+judged against the same finite reference. Its quantization error
+passes through a different suffix of the graph. The three
+placements need different arguments available at the sending
+and receiving ends. Moving a vector operation can relocate a
+skip dependency, whereas changing the codebook within one cut
+does not. This comparison assumes the gate vector is available
+at both sites and the raw projection has no extra consumer.
+
+Let \(P\) produce the projection and \(C\) consume the completed
+residual. A skip panel of size \(S\) is resident at one endpoint
+or at both. With a single copy at \(C\), doing the join at \(P\)
+necessarily moves \(S\) bytes backward, before any new residual
+message can be sent in the forward direction. With a single
+copy at \(P\), doing the join at \(C\) necessarily moves \(S\)
+bytes forward, separately from the projection or product.
+Copies at both sites make those transfers unnecessary and
+their population cost is outside that scenario. If the skip
+and raw projection have the same size, an exact carrier using
+the skip's home sends one panel in total. Relocating it cannot
+beat that total with a nonempty output message under this
+layout and no other consumers of the transferred input.
+This lower bound is independent of arithmetic latency.
+On a full-duplex fabric, compare each directional service
+constraint and the join dependencies before making a time claim.
+
+A simple local placement chooses the vector join at the skip's
+home for each panel. Choices between the pre-gate and
+post-product cuts at the same endpoint can still change
+the error bound, because the two quantizers' ranges and the
+sets of pending finite operators differ. If several panels
+share a precision budget, the cut of an earlier panel also
+determines which reference-energy lower bound can become
+available for later choices.
+
+\section{A placement and credit frontier}\label{basis1}
+Let \(o\) denote a legal option for panel \(j\). Associate with
+it a transported byte cost \(B_{jo}\), an observable reference
+energy credit \(L_{jo}\), and a certified squared error
+\(E_{jo}\), all evaluated at the matched output cut. For target
+relative tolerance \(1/k\) and a fixed ordered sequence of
+credit events, choosing the option changes the unspent
+credit by \(L_{jo}-k^2E_{jo}\). One must maintain
+nonnegative credit. In the byte-only problem a state with
+no fewer bytes and no more credit is dominated by another
+state at the same prefix. Keeping the undominated states
+gives an exact offline optimum for the fixed menu when
+future events depend only on the remaining prefix and the
+stated credit state. Arithmetic, storage, and placement
+transitions can require additional state once their time
+constraints are part of the problem. The diagnostic byte
+optimum therefore cannot rank implementations by latency.
+
+For a producer move requiring a remote skip, a projection
+returned at \(t_z\) must survive until at least
+\(\max(t_z,t_s+t_{\mathrm{hop}})\), where \(t_s\) is the
+first eligible remote-read time and \(t_{\mathrm{hop}}\)
+is the minimum transfer time. Absent recomputation or
+forwarding, the peak sum of such live raw panel intervals
+is a storage lower bound. Queue arbitration, packing and
+vector processing can increase lifetimes. Dually the
+consumer can retain an earlier projection message while
+waiting for its skip panel. Faster array issue can make
+either dependency more expensive in live values.
+
+\section{Credit without moving the late input}
+Keep the skip and the join at \(C\). Before data transmission,
+a remote upper norm and peak describe the skip; the sender
+has the early finite reference credit \(L_j\) already proved
+from those descriptors. When a panel was transmitted exactly
+and the receiver has applied both wide BF16 operations,
+the completed result is the wide reference. Its energy
+\(N_j\) can be accumulated at the receiver. An outward
+lower encoding \(N_j^-\le N_j\) permits the incremental message
+\[
+  \Delta_j=(N_j^--L_j)_+.
+\]
+At the sender, apply it only after the actual completion
+of the feedback transfer and at most once. The combined
+contribution \(L_j+\Delta_j=\max(L_j,N_j^-)\) is at most \(N_j\).
+This does not require the skip to return to the sender
+or the receiver to regenerate a wide panel. A low carrier
+can also provide feedback once a valid absolute error
+bound \(E_j\) is known at the sender. If the receiver
+reports a lower energy \(M_j^-\) of its completed
+candidate \(\widehat r_j\), then the true reference
+energy satisfies
+\[
+ N_j\ \ge\
+ \left(\sqrt{M_j^-}-\sqrt{E_j}\right)_+^2 .
+\]
+This follows from reverse triangle separation, because
+\(\|\widehat r_j-r_j\|_2^2\le E_j\). The receiver need
+not know \(E_j\) or the sender's previous credit; it only
+reports its own finite output energy. The sender credits
+the increase if positive. Charge each requested message,
+including ones that grant no new credit. The raw case
+uses the energy lower endpoint directly.
+
+The feedback is useful only before a still-open decision.
+A later sender decision at \(d\) can spend this increment
+only if receiver completion, statistic service and message
+service have all finished by \(d\). Traces can exhibit
+no value even for a large numeric increment. Conversely
+a raw action can both carry the current correct result
+and increase the future precision budget. Deliberately
+using a raw seed trades an immediate wider payload for a
+possible gain after the feedback delay. This makes adaptive
+precision placement a sequential control problem rather
+than an independent per-panel ranking. The structural
+conditions also apply when the sender is a convolution
+matrix pipeline and the frontier is placed before or
+after its vector reconstruction, with the appropriate
+state and traffic costs for transformed planes.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Three interfaces with the same completed output} (p.~\pageref{basis0}) and
+\emph{A placement and credit frontier} (p.~\pageref{basis1}).
+
+\end{document}

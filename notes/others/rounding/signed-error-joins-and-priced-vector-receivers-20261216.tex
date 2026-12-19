@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Signed error intervals at vector joins}
+\author{}
+\date{16 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\paragraph{Composition across a matrix--vector cut.}\label{basis0}
+Let the exact matrix or convolution producer yield $x_{ij}$ at
+coordinate $j$ of branch $i$. An alternative implementation has
+error $e_{ij}$. Suppose $x_{ij}$ lies in an interval $X_{ij}$
+and $e_{ij}$ in an interval $D_{ij}$. The widened source
+$X_{ij}+D_{ij}$ refers to the same realization as $X_{ij}$.
+At a scalar ReLU let $r(x)=\max(0,x)$.
+For $x\in[l,u]$ and $e\in[a,b]$,
+\[
+  \min(r(l+a)-r(l),r(u+a)-r(u))
+  \le r(x+e)-r(x)\le
+  \max(r(l+b)-r(l),r(u+b)-r(u)).
+\]
+These are exact bounds over the rectangular product. At fixed
+$x$, the signed difference is nondecreasing in $e$. At fixed
+$e\ge0$, it is nondecreasing in $x$, and for $e\le0$ it is
+nonincreasing in $x$. This gives the two endpoint choices
+without subtracting independent output ranges. A curve of
+allowed pairs $(x,e)$ can tighten the result further.
+
+An exact linear receiving join at coordinate $j$ has a
+reference $u_j=\sum_i c_i r(x_{ij})$ and signed error
+$d_j=\sum_i c_i(r(x_{ij}+e_{ij})-r(x_{ij}))$.
+For interval arithmetic, multiplication by a negative coefficient
+reverses the endpoints. Sum these signed error intervals before
+a further nonlinear map. Apply the same difference rule to
+$u_j,d_j$ if the join is followed by ReLU.
+A sound lower receiver scale is
+$L=\max(F,\max_j l_j)$ for $F>0$ and $l_j$ the lower endpoint
+for $u_j$. It does not exceed
+$A=\max(F,\max_j r(u_j))$. For this fixed contract, a cap on
+the propagated absolute error divided by $L$ implies the same
+cap with denominator $A$. Floor and per-branch caps can be
+defined separately.
+
+\begin{proposition}
+A radius-only summary cannot reproduce signed interval admission
+for all signed joins. If the context may add any fixed error
+and query a signed bound in either direction, equality of both
+endpoints is necessary and sufficient for exact contextual
+equivalence of scalar error intervals.
+\end{proposition}
+Intervals $[0,h]$ and $[-h,0]$ have the same radius for
+$h>0$. Adding a fixed error $-h$ gives radii $h$ and $2h$.
+A downstream ReLU in its always-active region preserves the
+counterexample. For exact equivalence with signed tests, ask
+if the maximum is at most an arbitrary threshold to recover
+the upper endpoint, and ask the same for the negated interval
+to recover the lower one. Identical endpoints give identical
+results under addition and fixed affine signed tests.
+This comparison assumes a rectangular interface. It does not
+imply exact joint error propagation through arbitrary fan-out.
+
+\
+\paragraph{When the final ReLU can tighten a symmetric-zero interval.}\label{basis1}
+If the joined signed interval is $[-m,p]$ for $m,p\ge0$, and
+$u$ is the upper preactivation endpoint, its largest possible
+post-ReLU magnitude over the rectangular product is
+\[
+  \max\{ (p-\max(0,-u))_+,\;\min(m,u_+)\},
+  \qquad v_+=\max(0,v).
+\]
+Both oriented radii are maximized at $u$ by the scalar difference
+rule. In particular, if $u\ge m$ both original radii remain, and
+if $u\ge0$ and $p\ge m$ the positive endpoint alone retains the
+original worst-case bound. Thus an additional ReLU in the graph
+does not by itself make the certificate tighter. Pre-activation
+bounds and the signed error direction determine the result.
+
+\paragraph{A stronger certificate using shared weight coefficients.}
+Suppose branch preactivations in the same output coordinate are
+$w^\top x_i$ and $w^\top(x_i+\delta_i)$, with the same unknown
+$w$ in a declared coefficient box. If both preactivations
+stay nonnegative over the box, their ReLU error is
+$w^\top\delta_i$. If both stay nonpositive, the error is zero.
+For branches $S$ certified active, a joined contribution is
+therefore exactly $w^\top\sum_{i\in S} c_i\delta_i$.
+Taking the support of the single combined coefficient vector
+is at least as tight as summing independent supports.
+Add the independently enclosed contributions of unresolved
+branches. For example, two active branches with identical
+$\delta_i$ and opposing coefficients cancel identically;
+their nontrivial independent error boxes usually do not.
+This statement uses exact pullbacks to a common coefficient
+layout. Changing weights between branches, using some
+unverified activation masks, or discarding shared layout
+information removes the premise. Aggregation requires
+access to the residuals and suitable joint scheduling, so its
+resource accounting is a separate question.
+
+paragraph{Resource question exposed by the graph.}
+Fix the same candidate hardware schedules and receiving threshold.
+The scalar sum of radii, maximum coordinate radius after the
+signed join, and post-ReLU bound yield nested admissible sets.
+Their optimum modeled producer times are nonincreasing under
+equal service. If a stricter abstraction costs $c$ fewer serial
+slots than the refined one, the difference between their
+uncharged optima is the exact break-even amount for a common
+serial tail. A probe that stalls producer resources requires
+separate live service analysis. Neither test quantifies energy
+without resource coefficients. In a region where every allowed
+pair of reference and changed preactivation stays inactive,
+zero error is certified for that receiver. Remove its coordinate
+state only if every other live consumer and later observation
+also permits the removal.
+
+The controlled comparison uses captured convolution inputs, a
+fixed path/precision menu, hardware implicit im2col and Winograd,
+and declared signed and unsigned vector joins. Bound arithmetic
+is exact on the archived lattice. This follows standard interval
+and piecewise-linear analysis. The empirical question is which
+additional state retains enough information to change a hardware
+decision within its service budget.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Composition across a matrix--vector cut} (p.~\pageref{basis0}) and
+\emph{When the final ReLU can tighten a symmetric-zero interval} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-conv-vector-join/README.md}{Related record on conv vector join}.
+The comparison evaluates the signed interval bound at a convolution and vector join.
+
+\end{document}

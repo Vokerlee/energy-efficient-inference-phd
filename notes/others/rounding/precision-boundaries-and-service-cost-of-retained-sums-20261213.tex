@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newcommand{\RN}{\operatorname{RN}}
+\title{Retained sums: precision boundaries, common scales and physical service}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and scope}
+All new statements below are analytical derivations, not new measured results,
+machine-checked proofs, established novelty or a selected dissertation topic.
+The earlier gate942d0010d/run49140907391 checked a specific FP32 graph and
+fixed examples; it did not test these precision alternatives, factored-scale
+circuits or hardware mappings.
+
+Reproducible binned accumulators, expansions, superaccumulators and finite-word
+implementation forms already supply relevant general principles\cite{ahrens,
+collange,feng}. The purpose is to remove misleading controls and isolate the
+part of a new proposal that might remain useful. More accurate arithmetic,
+more retained information and less physical work are separate requirements.
+
+\section{A precision threshold for the bounded cancellation example}\label{basis0}
+Use the fixed cap-at-one scaled E4M3 quantizer $Q$ with minimum positive
+quantum $q=2^{-17}$. It rounds to nearest, ties to even. Let $k,s\ge1$ be
+integers. There are $T=2^k+1$ source rows: $2^k$ rows have weight$1/2$ and
+value1; the final row has weight1 and value$\delta=2^{-s}$. These values are
+BF16 when their exponents lie in its representable range. The example uses
+$k=12,s=13$. One value column suffices; other columns can be treated separately.
+
+Let $P_r=\sum_iQ(2^{-r}w_i)v_i$ be the exact numerator and
+$D_r=\sum_iQ(2^{-r}w_i)$ its matched mass. Before attenuation,
+\[
+ P_0=2^{k-1}+2^{-s}.
+\]
+Arrange the balanced product tree as in the frozen counter: zero-pad to
+$2^{k+1}$ leaves, so all large contributions occupy its left half and the lone
+small contribution the right half. The final addition is therefore the one
+shown above. Assume binary arithmetic with$p_a\ge2$ significand bits, nearest
+even rounding, and enough exponent range that none of the relevant products,
+scalings or results underflow or overflow. This is not a statement about every
+summation tree or arbitrary neural data.
+
+\begin{proposition}
+The small term is lost in the initial addition for$p_a\le k+s-1$ and is
+preserved exactly at$p_a=k+s$. In the latter format the declared halving and
+signed correction circuit retains the final mean$2^{-s}$ exactly.
+\end{proposition}
+\begin{proof}
+The spacing at the normal number$2^{k-1}$ is$2^{k-p_a}$.
+The small term is below half that spacing for$p_a<k+s-1$ and exactly half
+for$p_a=k+s-1$. The power-of-two lower endpoint has an even trailing bit,
+so the tie also rounds down. At$p_a=k+s$ the small term is one full spacing,
+and the initial sum is exactly representable. All earlier tree nodes are
+powers of two or the isolated small term and are exact.
+
+Through request16, quantized coefficients halve exactly. At request17 the
+weight-$1/2$ rows vanish, but the weight-one row retains$q$. The nonzero
+correction sum is$-2^k$, also exact. Halving the saved two-term numerator and
+adding the cancelling power of two leaves$P_{17}=q2^{-s}$ exactly, under the
+stated exponent condition. Since$D_{17}=q$, the matched mean is$2^{-s}$.
+\end{proof}
+For$k=12,s=13$, the threshold is25 significand bits. FP64 is therefore an
+analytical control for this particular example, not proof of universal
+sufficiency, free implementation or native device support. A two-component
+initial sum can also preserve this tail; its formation and retention must be
+priced. The intermediate signed correction sums happen to be exact here.
+That fact must not be extrapolated to arbitrary signed-value inputs.
+
+\section{Internal precision is not exported precision}
+If an internal25-bit result is rounded to ordinary FP32 before it is retained,
+its extra bit is lost at that boundary. Increasing only the internal precision
+does not repair the example. Keeping an expansion until after the cancellation,
+or exporting a residual, is different from exporting one conventional word.
+This distinction is already familiar in reproducible accumulation\cite{ahrens,
+collange}; output conversion has its own error and information loss.
+
+It is also wrong to infer that an extra significand bit necessarily requires
+another output word. A32-bit custom format can exchange an exponent bit for a
+significand bit when an explicit range contract permits it. The finite example
+fits such a reduced exponent range. Its format conversion, validation and
+consumer support would be an ISA/arithmetic change, not existing IEEE FP32
+support. A multiword result is another option, with additional packets and
+storage. The current matrix interface returns128 FP32 scalars,512 bytes per
+output vector; neither alternative is free or currently native.
+
+Exact accumulation repairs arithmetic loss but does not make one weighted sum
+sufficient for arbitrary future coefficient changes. Algebraic query
+sufficiency must be checked separately. Conversely, a sufficient family of
+real sums can still fail when an intermediate native conversion loses bits.
+
+\section{Common scale: avoid confusing underflow with cancellation}
+The scaled book used in the example has$Q(w)=Q_{\rm raw}(w)/256$, where
+$Q_{\rm raw}$ is the finite positive E4M3 reconstruction book through256.
+For a matched normalized mean, the common factor cancels over the reals:
+\[
+ \frac{\sum_i Q(w_i)v_i}{\sum_i Q(w_i)}
+ =\frac{\sum_i Q_{\rm raw}(w_i)v_i}{\sum_i Q_{\rm raw}(w_i)}.
+\]
+Only one factor shared by every numerator and denominator term cancels;
+independent block scales cannot be cancelled term by term. This is a standard
+normalization identity, not a new algorithm. Applying the
+common scale before a native product or after normalization gives different
+rounding graphs.
+
+Consider one surviving coefficient$q$ and the smallest positive BF16 value
+$v=2^{-133}$. Pre-scaled FP32 multiplication forms$2^{-150}$, which rounds
+to zero in nearest-even gradual-underflow FP32. Its subsequent division by$q$
+returns zero although the exact mean is$2^{-133}$. A sound certificate can
+refuse; this is not a bug in the earlier positive bound.
+The raw coefficient is$2^{-9}$, so its native product is$2^{-142}$ and division
+by$2^{-9}$ recovers$2^{-133}$ exactly. This underflow counter is analytically
+distinct from losing a small term beside$2^{11}$: a common power-of-two scale
+does not restore significand bits discarded by that addition.
+
+For bounded BF16 values$|v_i|\le1$, raw E4M3 times BF16 products have at most12
+significant bits and lie on the lattice$2^{-142}\mathbb Z$. They therefore fit
+FP32 exactly, including their subnormal cases. There is no overflow in these
+products. Finite sums remain on the BF16 lattice before raw scaling; a
+power-of-two decoder scale no smaller than$2^{-9}$ preserves an exactly
+representable FP32 result provided no overflow occurs. Thus a positive
+power-of-two decoder can remove the \emph{product} underflow allowance under
+these explicit lattice/range conditions. Addition roundoff and final division
+remain. This is not a proof of arbitrary FMA/tensor-core behavior or the old
+compiled guard's admission of every tiny value.
+
+The raw coefficients are representable as BF16, but a BF16 value input does
+not imply a native mixed FP8-by-BF16 mode. Quantizing the second operand to
+FP8 would change the reference. For unnormalized GEMM outputs the scale must
+still be restored before a consumer requires physical tensor values. Counts,
+range checks and scale metadata must be charged rather than erased by the
+real identity.
+
+\section{Count work in the receiving interface}\label{basis1}
+Let a matrix product have$M$ source rows, reduction length$T$ and$N=128$
+output columns. Let$K=128$ be the native BF16 reduction width per issued
+vector, and assume for this \emph{comparison only} that formats, residency,
+reuse and pipeline conditions are the same. A dense product has
+$M\lceil T/K\rceil$ issued output-vector reductions at ideal utilization.
+Preparing$d$ feature sums for every row through the same dense primitive
+requires$dM\lceil T/K\rceil$ such issues. Directly preparing all$R$ requested
+responses requires$RM\lceil T/K\rceil$.
+
+Hence a dense25-feature or34-feature mapping has more issued preparation work
+than all18 direct responses in the same declared mapping. Zero/one
+coefficients can lower multiplier activity, but do not by themselves remove
+issues or input packets. This is an issue-count comparison, not a theorem
+that total energy is larger: formats, zero gating, source preparation and
+memory traffic may differ and require their own prices.
+
+Alternatively let$C_F=cMT$ be the actual number of input copy contributions
+for a sparse vector-accumulation path. Its worst-case bound may be$c\le5$,
+but$c$ must not be replaced by5 when comparing measured average work.
+Let$\rho_v$ be its contribution-vector rate and$\rho_a$ the dense array's
+output-vector issue rate in a common unit of time. Ignoring decode and all
+other overhead, beating direct preparation of all$R$ responses requires,
+for large$T$,
+\[
+ \frac{\rho_v}{\rho_a}>\frac{cK}{R}.
+\]
+For$K=128,R=18,c=5$, this ratio exceeds35. A single128-lane vector adder cannot
+be called cheap relative to128-by-128 matrix processing merely because each
+addition is simple. No such vector rate or spare ports are assumed to exist.
+FP32 feature-state reads/writes may dominate even if multiply energy is avoided.
+
+For a set$\mathcal Q$ of requested scales, a valid amortization condition is
+\[
+ C_{\rm prep}+\sum_{r\in\mathcal Q}C_{\rm decode}(r)
+ +C_{\rm guard}+C_{\rm spill}+C_{\rm fallback}
+ <\sum_{r\in\mathcal Q}C_{\rm fresh}(r).
+\]
+Every$C$ denotes a cost under the \emph{same} explicit interface prices and
+reference contract; none is a FLOP count silently interpreted as energy.
+Preparation cannot be treated as offline per-network calibration when it
+uses current activations. Caching all possible decoded responses is a strong
+control: it changes retained state and query cost while paying preparation.
+Binned/exact accumulation is another control, whose extra arithmetic is
+not free for compute-bound workloads\cite{collange}.
+
+\section{Input narrowing has a shape-dependent issue benefit}
+This is an analytical consequence of the declared interface, not a new measured
+performance model. For$A\in\mathbb R^{M\times L}$ and
+$B\in\mathbb R^{L\times N}$, assume dense direct mapping to128 output columns
+and reduction width$K$ per issued vector operation. Ignore startup, refill,
+non-matrix work and stalls for this issue-count comparison. Then
+\[
+ I_K(M,N,L)=M\left\lceil\frac N{128}\right\rceil
+                  \left\lceil\frac L K\right\rceil.
+\]
+A supported packed or segmented primitive could change the mapping; it must
+be declared, not inferred from spare reduction lanes. There is no$M=128$
+requirement in this formula. With BF16$K=128$ and FP8$K=256$, the issue-count
+improvement is$\lceil L/128\rceil/\lceil L/256\rceil$, not uniformly two.
+It is one when$0<L\le128$, two when$128<L\le256$, and3/2 when$256<L\le384$.
+These staircase values concern fixed native reductions and output width.
+They do not prevent lower multiplier or memory energy at unchanged issue count.
+
+For attention with$M$ queries, $T$ keys and head width$d$, the score product
+has$N=T,L=d$. If$d\le128$, switching its inputs from BF16 to FP8 removes no
+issues in this mapping. Placing two independent short dot products into the
+two halves of$K=256$ does not give two independent128-element output vectors:
+the ordinary primitive sums those halves. Block-diagonal packing into separate
+output columns can be legal, but still shares the same128 output positions.
+Segmented accumulators or additional return bandwidth would be ISA/interface
+changes, not a free precision benefit.
+
+The probability--value product instead has$N=d_v,L=T$, where$d_v$ is value
+width. Its reduction can benefit from$K=256$ when$T$ is long. For$d=d_v=128$
+and$T$ divisible by256, the two products together require
+\[
+ I_{\rm BF16}=2MT/128,\qquad
+ I_{\rm FP8}=MT/128+MT/256,\qquad
+ I_{\rm BF16}/I_{\rm FP8}=4/3.
+\]
+This is the ideal ratio of issued matrix work under the same mapping and
+service rate. It is not a universal bound on wall-clock speedup or energy:
+input traffic, reuse, pipeline overlap, softmax, latency, port scheduling and
+stalls can differ. The two products have distinct error sensitivities too.
+A classification based only on low-bit MAC throughput would miss this change
+in which stage benefits.
+
+Final output payload also has its own floor: each128-element FP32 output
+vector is512 bytes in the current interface. The full score product has
+$4MT$ bytes of final FP32 elements, whereas the probability--value product
+has$4Md_v$ bytes. These are logical interface payloads, not an assertion that
+HBM stores them all; fused schedules can consume them on chip. They also do
+not count unspecified intermediate partial-sum returns. Reducing the input
+format leaves this floor unchanged unless output representation/service is
+changed explicitly. Existing early narrow-score transfer and fused attention
+are mandatory comparators; input quantization is not the only permitted
+place to change an interface. No device energy constants or missing ports
+are assumed in this argument.
+
+\section{A stronger control when exact final codes are not the objective}
+This is an analytical comparison, not an implemented alternative.
+Let$w_i\ge0$, $W=\sum_iw_i>0$, and let$v_i\in\mathbb R^N$ be value rows.
+The real mean$\mu_0=\sum_iw_iv_i/W$ is unchanged by a common attenuation
+$\lambda>0$. A fresh matched-quantized mean instead uses
+\[
+ P_i=w_i/W,\qquad
+ Q_{\lambda,i}=Q(\lambda w_i)/D_\lambda,\qquad
+ D_\lambda=\sum_iQ(\lambda w_i)>0.
+\]
+Choose a normal region$\mathcal K_\lambda$ where positive relative coefficient
+bounds hold; let$\alpha_\lambda=P(\mathcal K_\lambda^c)$ and
+$\beta_\lambda=Q_\lambda(\mathcal K_\lambda^c)$.
+If the relative-coefficient span there is at most$\kappa$, the companion
+reference-contract note gives
+\[
+ \|\mu_\lambda-\mu_0\|
+ \le\mathcal E(\alpha_\lambda,\beta_\lambda,\kappa)
+       \operatorname{diam}\{v_i\}.
+\]
+The familiar weaker control uses
+$\tau+(1-\tau)(\sqrt\kappa-1)/(\sqrt\kappa+1)$ with
+$\tau=\max(\alpha_\lambda,\beta_\lambda)$; matched-mass and tail controls are
+already prior\cite{vc}. If this bound fits the permitted output tolerance,
+one accurate base mean can be sufficient for the queried output even though
+it cannot reproduce every final code. The exact-rank lower bound has not been
+contradicted: the demanded observable changed to a tolerance-qualified mean.
+
+A native base mean$\widehat\mu_0$ needs its own paid certificate
+$\|\widehat\mu_0-\mu_0\|\le\eta_0$. The total sufficient error is$\eta_0$
+plus the displayed transport term. Computing$\widehat\mu_0$ from unavailable
+FP32 operands through a BF16 interface is not free or bit-exact; input
+conversion and its error must also be charged. An exact common scale does
+not imply an exact native product, denominator or division. Near-zero mass,
+subnormal tails and intrinsic cancellation may make the test inconclusive.
+
+For fixed dyadic continuation classes, class counts can yield the future
+quantized mass without retaining a value vector per class. A source-class
+interval table can bound original normal/tail masses from those counts;
+exact original mass needs more than counts because source values within a
+class can differ. Alternatively one can maintain outward scalar source-mass
+intervals per class. These are PAID source statistics, not an additional
+value GEMM. Encoder comparisons, counters, intervals, count overflow, epoch
+validity and source reads must be included. Value extrema may be shared
+across query rows if their actual source/version is shared. No exact table,
+counts, cost estimate, native certificate or neural prevalence was executed
+for this proposal.
+
+The comparison is generative but not yet a new practical method: first ask
+whether a cheaper tolerance-qualified observable removes the need for the
+large retained state. If only constant-value cases pass, an exact constant
+value detector is a stronger trivial control. Value clustering/centering and
+mean restoration are established alternatives\cite{vc}. If strict output
+rounding or comparative controller decisions are required, the new tolerance
+must be tied to that claim; a task metric cannot be substituted silently.
+
+\section{Research implication}
+A representation can improve one axis while worsening another: retained
+states, source acquisition, input updates, scale updates, output decoding,
+precision and packet service. Positive realization and finite-word analysis
+already provide broad apparatus\cite{feng}. A new contribution must derive a
+useful restriction, new theorem or feasible synthesis with verified effects;
+listing these axes is insufficient. New model measurements are unjustified
+until one surviving mapping or unresolved correctness prediction needs them.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A precision threshold for the bounded cancellation example} (p.~\pageref{basis0}) and
+\emph{Count work in the receiving interface} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-13-positive-response/README.md}{2026-12-13 positive response} (run 49140907391).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{ahrens} W. Ahrens,J. Demmel,H. D. Nguyen. Algorithms for Efficient
+Reproducible Floating Point Summation. ACM TOMS46(3),Article22,2020.
+\url{https://willowahrens.net/assets/documents/ahrens_algorithms_2020.pdf}.
+Focused definitions, update, conversion-error statement; full proofs not reproduced.
+\bibitem{collange} C. Collange,D. Defour,S. Graillat,R. Iakymchuk.
+Numerical reproducibility for the parallel reduction on multi- and many-core
+architectures. Parallel Computing49,83--97,2015.
+\url{https://perso.lip6.fr/Stef.Graillat/papers/parco2015.pdf}.
+Focused expansions/superaccumulation/bandwidth scope; code and experiments not reproduced.
+\bibitem{feng} Y. Feng,P. Chevrel,T. Hilaire. A Practical Strategy of an
+Efficient and Sparse FWL Implementation of LTI Filters. ECC2009,1383--1388.
+\url{https://www.docmatic.fr/wp-content/papercite-data/pdf/feng09a.pdf}.
+Focused implementation-form and scaling definitions; construction not reproduced.
+\bibitem{vc} X. Li et al. VC-Attention: Value Smoothing and Softmax Casting
+for Low-bit Attention. arXiv2609.15810v2,30November2026.
+\url{https://arxiv.org/html/2609.15810v2}. AppendixC PropositionC.1 and tail
+control focused revisit; implementations and benchmarks not reproduced.
+\end{thebibliography}
+\end{document}

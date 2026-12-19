@@ -1,0 +1,443 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Exponent spans and accumulator width at a linear receiver}
+\author{}
+\date{17 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{The finest contiguous scale window}\label{basis0}
+Let $h_j$ be the minimum covering power-of-two exponent for packet $j$
+under a specified signed integer format and an admissible peak bound.
+Choose packet exponents $e_j\ge h_j$. A contiguous scale window with
+maximum difference $d\ge0$ requires $\max_j e_j-\min_j e_j\le d$.
+Let $H=\max_j h_j$. The unique componentwise least feasible exponents are
+\[
+       e_j^*=\max(h_j,H-d).
+\]
+Indeed every feasible allocation has maximum at least $H$ and minimum
+at least its maximum minus $d$. The displayed vector meets both
+constraints with maximum $H$. If an exponent is also required to be
+at least a producer offer $s$, replace $H-d$ by $\max(H-d,s)$.
+
+For nearest-even rounding without clipping, increasing one exponent
+over $e_j^*$ cannot improve any entry's absolute encoding error. The
+finer dyadic lattice includes the coarser one, and the input is inside
+the finite code range at the finer scale. A signed receiver can still
+prefer a coarser choice. For example, $(0.6,0.4)$ rounds to $(1,0)$
+at unit step and to $(0,0)$ at step two. Its difference is $0.2$ and
+the two post-rounding differences are $1$ and $0$. The window rule
+minimizes source rounding coordinatewise. Receiver-conditioned precision
+selection needs an error contract at the corresponding graph boundary.
+
+\section{Encoding exact headers and pricing the control}
+An independent header plan can use a fixed exponent field of width
+$w$ bits for each of $n$ packets. A delta format can preserve all
+headers by storing one base, two bits per packet for shifts 0, 1, 2
+or an escape, and a $w$-bit full header per escape. For $r$ escapes its
+payload is $w+2n+wr$ bits. To minimize $r$, maximize the number of
+headers in one contiguous three-level window. It suffices to try
+observed headers as the lower endpoint, because moving a window to
+its smallest covered header preserves all its already covered values.
+The relative benefit also depends on byte alignment, framing, and
+parser service. An ISA or compiled descriptor can declare a fixed
+encoding; changing encodings per tile may need a selector. No-escape
+windows of span one and three use one and two delta bits respectively.
+
+\section{A receiver certificate before the matrix product}
+Let integer partial $p_j$ have a known symmetric bound $B_j$ and
+physical value $2^{t_j}p_j$. The exponent $t_j$ includes the activation
+and weight exponents. A receiver node with integer coefficients $a_j$
+needs the partial $\sum_j a_j2^{t_j}p_j$. Align the nonzero terms to
+$t_*=\min_{a_j B_j\ne0}t_j$. In those units a sufficient accumulator
+bound is
+\[
+          K=\sum_j |a_j|\, B_j\, 2^{t_j-t_*}.
+\]
+The bound holds for every prefix of any accumulation order. A signed
+register of $1+\operatorname{bitlen} K$ bits suffices, taking
+$\operatorname{bitlen}0=0$. It is sharp for independently variable
+integer partials that attain both endpoints. Compiled weight norms can
+certify $B_j$ without running the matrix product: if each activation
+code fits $[-q_j,q_j]$, use $B_j=q_j\sum_k |w_{jk}|$. An observed
+code peak can refine $q_j$. Arbitrary weight exponents can increase
+the span of the combined shifts even when the activation window is
+tight. Guard the sum of exponents used by the receiver.
+
+One common exponent across a tile is convenient for shared registers.
+Aligning to the minimum within each fan-in can shrink intermediate
+registers. For separable Winograd inverse, apply the rule to each
+horizontal or vertical accumulation and its spatial outputs. A
+conservative bound for a complete output can be computed directly
+from its inverse coefficients. The exact observed peak of a flattened
+sum may differ from that of the scheduled inverse intermediates.
+
+Let the smallest aligned binary unit be representable and the rounded
+values finite. If every independently scaled partial, every inverse
+intermediate and the final value fit exactly into 24 binary32
+significand bits on their respective lattices, FP32 cuts introduce no
+rounding. The integer bound gives a sufficient test: $K<2^{24}$ for
+each such addition in its aligned units. Testing directly whether
+the actual value has at most 24 significant bits can admit larger
+integers with trailing zeros. With local integer alignment one can
+instead use sufficient signed width and round only when sending
+the spatial outputs. The two placements can differ when a remote
+inverse rounds intermediate additions even if every input packet
+dot fits exactly into FP32.
+
+\section{Paired resource boundary}
+For one $2\times2$ output region of the recorded 256-channel,
+stride-one $3\times3$ example, packed implicit im2col issues 36
+contractions and Winograd issues 16. The local variant can place
+the spatial sum or inverse before the 128-lane FP32 result interface,
+so both send four 512-byte vectors. If each contraction exits separately,
+the corresponding boundary counts are 36 and 16 FP32 vectors before
+the receiving spatial arithmetic. These are counts at a declared cut.
+An implementation needs local register storage, shifters, inverse or
+reduction throughput and credits to realize the local cut. Both paths
+need a feasible banked source allocation with the same downstream
+error tolerance. Faster issue alone is insufficient to establish a
+throughput or energy advantage for the complete hardware path.
+
+The matched experiment uses one power-of-two grid per synthetic filter
+representation, so the tested weight-scale offset is fixed across all
+packets. The formal bound also applies to per-packet weight exponents.
+The experiment isolates finite arithmetic and interface counts, with
+bank scheduling and actual device energy left as distinct measurements.
+
+\section{Several receiving supports and different weight scales}
+Suppose activation packet $j$ needs exponent at least $h_j$ and its
+weight exponent is $w_j$. The physical dot exponent $t_j$ then has
+lower bound $\ell_j=h_j+w_j$. If receiving support $S_m$ permits a
+physical exponent spread $d_m$, every pair $i,j\in S_m$ must satisfy
+$t_i\ge t_j-d_m$. Make a graph on the packets with a directed edge of
+length $d_m$ for each such pair in both directions. Parallel edges
+can be replaced by the shortest edge. With $\operatorname{dist}(j,i)$
+the shortest path length, and distance infinity for disconnected pairs,
+the componentwise least admissible physical exponents are
+\[
+t_i^*=\max_{j:\operatorname{dist}(j,i)<\infty}
+            \{\ell_j-\operatorname{dist}(j,i)\}.
+\]
+The zero-length path enforces each lower bound. Every path propagates
+the corresponding packet lower bound, so a feasible vector dominates
+the displayed one. The triangle inequality ensures that the displayed
+vector satisfies each directed edge inequality. If a legal activation
+format adds a maximum exponent $u_i$, feasibility is equivalent to
+$t_i^*\le u_i+w_i$ for all $i$. Use $e_i=t_i^*-w_i$ for the least
+activation scale. This is the usual shortest-path construction for
+difference constraints applied to the receiver's actual packet
+supports. A static inverse can compile the distances once. Its runtime
+scale selection then uses compares and integer exponent offsets.
+
+A common width bound gives one way to choose the support's spread.
+Let $K_m=\sum_{j\in S_m}|a_{mj}|B_j$ and let $b_m$ be the allowed
+signed accumulator width. If $K_m>0$ and
+$2^{d_m}K_m\le 2^{b_m-1}-1$, any scales meeting this support spread
+respect that width. The actual exponent-weighted width check can
+admit more cases. If two supports overlap, computing each window
+in isolation can give an infeasible shared result. For supports
+$\{1,2\}$ and $\{2,3\}$ of span one and lower bounds $(5,0,0)$,
+the least joint exponents are $(5,4,3)$ because the packet shared by
+the two supports propagates its lower bound to the third packet.
+
+In $F(2,3)$ each spatial output uses a $3\times3$ support in the
+16 transformed coordinates. Coordinates in opposite corners need
+not appear together in one support, although each shares a support
+with the central coordinates. Their direct spread can exceed $d$
+while satisfying all spatial fan-in bounds with the same $d$. It can
+be as large as $2d$ by the shortest path through a central coordinate.
+Thus a tile-common scale window is sufficient. A receiver-topology
+window can keep more of the individually fine scales at the same
+per-fan-in spread. Its tile-wide descriptor may need escapes, and its
+register schedule must price the fan-wise exponent minima.
+
+\section{Synthesize scales from a prescribed accumulator width}\label{basis1}
+The pairwise span is one sufficient route to a width bound. One
+can instead solve the declared weighted magnitude constraints directly.
+For a support $S_m$, output lane $r$ and packet $j$, let $b_{mrj}$
+be a compiled nonnegative bound on the magnitude contributed by the
+packet's integer dot, including the receiver coefficient. All output
+lanes in the support use the same exponent floor. At current lower
+bounds $\ell_j$ and candidate floor $f\ge\min_{j\in S_m}\ell_j$, define
+\[
+       U_m(f)=\max_r\sum_{j\in S_m} b_{mrj}\,2^{\max(0,\ell_j-f)}.
+\]
+The least scale vector with this floor is
+$t_j=\max(\ell_j,f)$ on the support. Its worst declared accumulator
+magnitude is $U_m(f)$. This function is nonincreasing. Given the signed
+limit $L_m=2^{B_m-1}-1$, binary search gives the least $f$ for which
+$U_m(f)\le L_m$. If the sum of unshifted bounds exceeds the limit, no
+shared-floor scale allocation satisfies the declared envelope on that
+support. This uses full activation code limits and compiled weight
+norms, so increasing an exponent cannot increase the assumed integer
+dot bounds.
+
+For multiple supports, repeatedly apply the single-support lift
+$\ell_j\leftarrow\max(\ell_j,f)$ to its participating packets. At every
+step the lift is componentwise necessary: any feasible vector above
+the previous lower bounds has a minimum exponent on the support at least
+$f$. No feasible vector is excluded. If all unshifted sums fit, the
+global maximum of the original lower bounds is a feasible common scale,
+so integer lifts are bounded. The process terminates at the least joint
+allocation meeting the stated envelope. This proof assumes independent
+integer-dot endpoints for the magnitude certificate and a shared exponent
+floor per support. It establishes a least representational scale under
+that model; the downstream error of the resulting choices still depends
+on how their signed residuals combine.
+
+\section{Paired bounds for irrevocable scale decisions}
+Fix the receiver constraints and write $C(\ell)$ for the least
+feasible exponent vector above covering requirements $\ell$ under
+either the span model or the declared width model. Wherever feasible,
+$C$ is increasing, extensive and idempotent. Increasing lower bounds
+shrinks the feasible set, and applying the solver again to its feasible
+output preserves that vector. A rising requirement can be incorporated
+incrementally from the previously solved vector:
+\[
+       C(C(\ell)\vee\ell')=C(\ell')\qquad (\ell'\ge\ell).
+\]
+Here $\vee$ is the coordinatewise maximum. All feasible extensions of
+$\ell'$ also extend $C(\ell)$, which establishes the equality.
+
+Now suppose a streaming source or compact observation only brackets the
+required scale vector, $\ell^-\le\ell\le\ell^+$. The monotone envelope
+obeys
+\[
+             C(\ell^-)\le C(\ell)\le C(\ell^+).
+\]
+At a packet where the endpoints agree, its least feasible scale is
+determined before the unread data resolve the true requirement. This
+certificate uses only the receiver graph and the covering intervals.
+It does not require the intervals to be independently attainable.
+If the domain is the whole interval box, evaluating its two endpoints
+also makes the equality test necessary for a common least scale at
+that packet.
+
+For already committed scales $p_j$ on a subset of packets, put those
+values into the lower bound and also treat them as upper bounds for
+the committed packets. Solve the least-scale problem under $\ell^+$
+and the committed lower bounds. If the result preserves every committed
+upper bound, all admitted uncaptured requirements have a feasible
+extension. If the exact upper endpoint is feasible input data and this
+test fails, that input cannot extend the commitments. This supplies a
+robust decision boundary in the same representation as the width
+constraints. Receiver-quality budgets and the cost of improving the
+covering intervals impose further constraints before such commitments
+are worthwhile.
+
+\section{Safe preview around a reserved exact path}
+Partition one operand packet into channel-word bundles. A source
+word supplies a lower and upper bound $[l_i,u_i]$ on its maximum
+absolute value in one bundle. For a transform coordinate with
+absolute coefficients $a_i$, a safe bracket of the maximum across
+lanes in that bundle is
+\[
+ \max\bigl(0,\max_i\{a_i l_i-\sum_{k\ne i}a_k u_k\}\bigr)
+ \quad\text{to}\quad \sum_k a_k u_k.
+\]
+The lower bound evaluates the lane at which word $i$ attains its
+maximum and subtracts the worst cancellation from other words. The
+upper bound follows by the triangle inequality. Taking maxima over
+bundles gives a packet bracket. A one-source gather is a special case.
+An exponent-only hint can furnish the word interval, and later exact
+transform results can replace it. The bracket costs scalar comparisons
+and additions at the word level instead of per-output products. It
+does not identify the lane realizing the lower bound across different
+packets. Hence it is a safe observation for the monotone scale solver,
+with no independence assumption on those observations.
+
+A controller with finite observation service can protect a reference
+schedule by reserving the solver interval needed for each connected
+component when its exact peaks become available. Evaluate speculative
+brackets only in gaps where the evaluation completes before the next
+reservation. When the bracket produces equal least-scale endpoints,
+the corresponding packet can commit immediately. Otherwise the reserved
+reference invocation remains available and settles the uncommitted
+packets. Agreement at speculative commitment and independence between
+reference components imply that all resulting exponents equal their
+full-information values. Every packet's scale deadline is bounded by
+the corresponding reserved reference completion. In a fixed-order
+data and packer calendar with starts formed by monotone maxima of data,
+scale, and prior completions, earlier certified scales cannot delay
+first or last issue. Buffer occupancy still depends on simultaneous
+lifetimes and requires its own bound. The reservations use declared
+data readiness; if bank or transform service changes those deadlines,
+the reference schedule must change accordingly.
+
+In the matched bank replay, let $d_a$ and $c_a$ be the data and strict
+scale ready times of packet $a$. The ordered one-packet-per-slot
+converter and issuer have conversion latency two. Packet $j$ issues at
+\[
+ i_j=2+\max_{a\le j}\{\max(d_a,c_a)+j-a\}.
+\]
+For a spatial output $k$ with packet support $S_k$, its earliest
+release after the sum or inverse is
+$1+v+\max_{j\in S_k}i_j$ with fixed epilogue latency $v$.
+A one-vector-per-slot port in fixed spatial order gives final
+completion at
+\[
+ o_K=\max_{k}\left\{K-k+v+3+
+             \max_{j\in S_k}\max_{a\le j}
+                         \bigl(\max(d_a,c_a)+j-a\bigr)\right\}.
+\]
+The form follows by expanding the two FIFO recurrences. For a proposed
+deadline $T$, each readiness time $d_a$ and $c_a$ must satisfy the
+minimum of $T-(K-k+v+3+j-a)$ over terms containing that packet. Those
+individual deadlines are also sufficient in the declared ordered
+model. They translate an observation improvement into possible useful
+output service. They also show why counting early commitments can
+misrepresent the effect: only the terms attaining the final maximum
+can constrain completion. Fixed raw input calendars, no result
+backpressure, and stable service order are prerequisites for this
+particular formula.
+
+\section{Shared activation scales for a trained matrix panel}
+Across output channels, an activation block can share an exponent
+$e_j$ while its weights use exponents $w_{rj}$ that depend on the
+receiving output channel $r$. Its physical exponent lower bound for
+one lane is then $e_j+w_{rj}$. Apply the exact declared width test from
+each lane in turn. Its least feasible floor $f_r$ forces the lift
+$e_j\leftarrow\max(e_j,f_r-w_{rj})$ on the participating blocks. The
+same monotone argument applies because any extension of the old lower
+bounds must extend the new one. With a legal finite interval of
+activation exponents, the process terminates at the least joint scale
+allocation or proves that none satisfies the specified envelope within
+those intervals. A single common upper activation exponent does not
+necessarily give a feasible witness when the weight exponents differ
+across both lanes and blocks. Test feasibility inside the interval
+instead of assuming such a witness.
+
+A separate immediate infeasibility check is the sum of unshifted
+integer dot bounds in each lane. If that sum exceeds the accumulator
+limit, every relative alignment still exceeds it under the declared
+independent magnitude envelope. Choosing new scale exponents while
+keeping the same full-code bounds cannot certify that lane. A distinct
+action can restrict some integer code limits and then solve again with
+those smaller bounds. Such an action can still use the same physical
+INT8 carrier. Its effect on rounding and receiver accuracy requires
+checking the chosen scales and the new admissible codes.
+
+Scale readiness and numerical admission are different conditions.
+For an original affine output $y$ on the chosen weight baseline, embed
+it as $u=(y,\sqrt{\epsilon})$. A perturbation to the top coordinates
+gives $u+(\delta,0)$. If $\|\delta\|^2\le E<\|u\|^2$, the sine of the
+worst possible angle is at most $\sqrt{E}/\|u\|$. The distance squared
+of the two corresponding unit vectors is at most
+$2(1-\sqrt{1-E/\|u\|^2})$. The distance in their projected output
+coordinates is no larger. Hence an absolute tolerance $1/k$ after
+the scaled RMSNorm is guaranteed by
+\[
+       4k^4 E\le (4k^2-1)L,
+       \qquad L\le\|y\|^2+\epsilon.
+\]
+A few measured output coordinates give the lower anchor $L$. A
+compiled spectral bound on the same weights and an upper bound on
+activation residual energy give $E$. Additional probes of the actual
+encoded errors can remove those coordinates from the spectral bound
+and include their errors exactly. Their service and the availability of
+a reference anchor still need pricing. A verified exponent chosen before
+the array reads its operands does not establish that the receiver
+tolerance has been certified at that time.
+
+\section{Two remaining products and a reused reference anchor}
+For two narrow blocks at one output lane, denote their positive
+integer dot bounds by $A_r,B_r$, their weight exponent difference
+by $\Delta_r=w_{r1}-w_{r0}$, and the shared activation exponent
+difference by $d=e_1-e_0$. With signed magnitude limit $M$, no
+difference can pass if $A_r+B_r>M$. Otherwise the allowed integer
+differences form the interval
+\[
+ -\left\lfloor\log_2\frac{M-B_r}{A_r}\right\rfloor-\Delta_r
+ \ \le d\le\
+  \left\lfloor\log_2\frac{M-A_r}{B_r}\right\rfloor-\Delta_r.
+\]
+For $d+\Delta_r\ge0$, align to the first product and bound
+$A_r+2^{d+\Delta_r}B_r$; for the opposite direction align to the
+second and bound $2^{-(d+\Delta_r)}A_r+B_r$. A maximum lower endpoint
+above the minimum upper endpoint certifies impossibility across
+lanes independently of any search limit on the exponents. A lower
+activation code cap changes the relevant dot bound and may restore
+compatibility. It adds a format action with its own rounding error.
+
+A useful wide prefix of the same matrix product can serve as the
+reference anchor instead of evaluating duplicate projections before
+the first matrix command. Write $y=p+W_T x_T$, where $p$ includes the
+exact prefix output and bias and $T$ indexes the remaining blocks.
+If $E_T$ is a certified upper bound on $\|W_T x_T\|^2$, then
+\[
+  \|y\|^2+\epsilon\ge(\|p\|-\sqrt{E_T})_+^2+\epsilon.
+\]
+Per-output signed weight intervals on the remaining terms give an
+alternative lower bound by translating each interval by $p_r$ and
+adding the minimum squared value over each translated interval.
+Either lower bound can certify the final scaled RMSNorm error with
+an independent bound on $W_T(q_T-x_T)$. The prefix products are
+useful network operations. That removes duplicate reference probe
+products, while the certificate must still wait for the anchor and
+needed tail evidence. Physical benefit depends on which wide issues
+remain, how tail packing overlaps them, and whether the complete
+row is limited by matrix issue or input readiness.
+
+\section{When reuse amortizes the causal gate}
+Consider one K256 activation block reused by $m$ output panels, each
+with the same number of output lanes. The first K128 half of the wide
+representation is available $h$ issue slots before the full block,
+whose release is at slot $r$. The array accepts one issue per slot.
+Wide execution issues two halves per panel in that order. Each panel
+with a first issue and no second issue holds one of $s\ge1$ partial
+result credits. A second issue returns its credit for the following
+slot. The completed-output sink has sufficient capacity for this
+model. Narrow execution issues one K256 packet per panel after its
+certified activation is ready at slot $r+g$, with $g\ge0$ including
+only the residual observer and packing delay after full input arrival.
+
+Before $r$, wide execution can issue exactly $\min(m,s,h)$ first
+halves if scheduled as early as possible. No different legal order
+can exceed that count. At and after $r$, pairing the outstanding
+halves first and then alternating the remaining first and second
+issues attains a contiguous schedule. Thus the earliest last issues
+are
+\[
+ T_{\rm wide}=r+2m-\min(m,s,h)-1,\qquad
+ T_{\rm narrow}=r+g+m-1.
+\]
+Narrow execution improves the last-issue time exactly when
+$g<m-\min(m,s,h)$. This exposes the joint effect of activation reuse,
+source lead time, and partial result capacity. For one panel with a
+fully used early-half slot, the right-analytical side is zero. Reducing the
+mathematical issue count then offers no timing benefit in this calendar.
+For enough panels sharing the same packet scale, the observer's
+residual latency can be amortized. That conclusion depends on the
+scales and quality decisions remaining valid for those receiving
+panels, and on the same assumption about output acceptance. If each
+panel needs a separately arriving quality decision, its release must
+enter the schedule. The closed form is a declared ideal service model;
+the learned benchmark tests one actual captured output panel.
+
+Sharing an activation encoding across those panels also intersects
+their feasible-exponent sets. If $C_r$ is the least-scale map for
+panel $r$, the vector of componentwise maxima of $C_r(\ell)$ is a
+necessary lower bound for a shared scale. It need not satisfy every
+panel's width constraints. Starting at $\ell$ and repeatedly applying
+all panel lifts makes each increase necessary for any common solution.
+With bounded legal exponents, the fixed point gives the least common
+encoding or proves incompatibility when an upper limit is breached.
+Consequently increasing reuse can reduce issue service per observed
+word and at the same time tighten the common scale constraints. A
+reuse experiment should report both effects and enforce the receiving
+error tolerance for each panel sharing the codes.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The finest contiguous scale window} (p.~\pageref{basis0}) and
+\emph{Synthesize scales from a prescribed accumulator width} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-conv-scale-window/README.md}{Related record on conv scale window}.
+The scale-window comparison uses captured sources and synthetic filters.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-conv-receiver-exponent-graph/README.md}{Related record on conv receiver exponent graph}.
+The receiver graph supplies an example of constraints on shared exponents.
+
+\end{document}

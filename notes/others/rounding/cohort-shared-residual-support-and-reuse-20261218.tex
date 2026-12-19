@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Shared residual coordinates, weight reuse and source lifetime}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{A new correction direction with a common layout}\label{basis0}
+Fix a matrix \(W\) used by several activation rows and let
+\(r_i=x_i-q_i\) be the source residual of row \(i\), with
+\(x_i\) its original values and \(q_i\) its current decoded values.
+All rows use the same selected source coordinates \(S\).
+The correction is a new array product \(W_{:,S}\tilde r_{i,S}\),
+where \(\tilde r_{i,S}\) is the encoded correction residual. The
+columns \(W_{:,S}\) can be packed once for the cohort. Their
+output direction can leave the span of the original packet
+products. Its usefulness depends on the receiver and the residual,
+so both exact-coordinate recovery and finite INT8 repair are
+evaluated in the replay. The model assumes a legal gather
+of weight columns into a new contraction packet and prices its
+payload as a separate transfer.
+
+\section{Two per-row objectives and a bracket on the discrete optimum}
+For two rows let \(a_{ij}\ge0\) be a source score assigned to
+repairing coordinate \(j\) in row \(i\). One choice is
+\(a_{ij}=\|W_{:,j}\|^2 r_{ij}^2/\|x_i\|^2\) for nonzero
+\(x_i\). The receiver coupling is absent from this surrogate.
+The score estimates importance before the array evaluates a repair.
+For a mask \(S\) of size \(m\), let
+\[
+ t_i(S)=\sum_{j\notin S}a_{ij},\qquad
+ V_m=\min_{|S|=m}\max(t_1(S),t_2(S)).
+\]
+The equal-weight scalar objective is minimized by taking the top
+\(m\) sums of both rows. It can leave one of the tails much larger.
+For any \(0\le p\le1\), a lower bound on \(V_m\) is
+\[
+ D(p)=\min_{|S|=m}\bigl(p\,t_1(S)+(1-p)t_2(S)\bigr).
+\]
+It is obtained by taking the top \(m\) scores
+\(p a_{1j}+(1-p)a_{2j}\). Every selected mask also gives an
+upper bound \(\max(t_1,t_2)\). The function \(D\) is concave
+as a lower envelope of affine functions. The difference
+\(t_1(S)-t_2(S)\) at an optimal weighted mask is a supergradient.
+Hence a sign search brackets a price maximizing the relaxed
+lower bound while retaining the best visited discrete mask.
+Ties can permit a better discrete mask than a deterministic
+top-\(m\) rule. The bracket measures that unresolved penalty;
+the relaxed optimum does not imply integral minimax optimality.
+Neither end of the bracket is a post-RMSNorm error bound.
+Scoring all weights with the same per-source residual norm
+and compiled operator norm gives a separate conservative
+receiver certificate, evaluated after the repaired output exists.
+
+\section{A necessary reuse condition for a byte saving}\label{basis1}
+Assume a physically dense K256 issue and let \(P\) be the total
+padded contraction width of its baseline packets. With \(m\)
+selected corrections, let \(h=\lceil m/256\rceil\) and
+\(H=256h\). Suppose INT4 and INT8 baseline source layouts have
+equal scale traffic. With a one-byte correction carrier and
+two bytes of scale for each correction packet, comparing a
+four-bit base plus repair against the eight-bit base saves
+\(\Delta=P/2-H-2h\) source bytes per row.
+Assume the original prepared weights cross the same boundary
+in both paths and each added packed repair weight, occupying
+\(w\) bytes, crosses it once over \(B\) rows. For \(N\) output
+lanes and two-byte indices, saving combined source and prepared
+weight traffic requires
+\[
+ B\,\Delta > HNw+2m.
+\]
+With \(\Delta\le0\) even unlimited reuse leaves no saving under
+these byte conventions. For positive \(\Delta\), the smallest
+admissible integer is
+\(\lfloor(HNw+2m)/\Delta\rfloor+1\).
+This model gives favorable common reuse and omits the original
+weight reads and writes needed to form the packed repair fragment
+if they cross additional physical boundaries. Different prices
+for source and weight bytes give a different inequality.
+Independent masks require independent packed layouts unless
+they agree or the accelerator supports a common union
+with explicit holes. Both corrected rows still issue the
+extra \(h\) packs per output panel.
+
+\section{A control with the original weight blocks}
+Restrict the repair support to a union of original contraction
+packets. Summing \(a_{ij}\) within each such packet gives exactly
+the same two-row objective at the packet level, since each
+selected packet costs one auxiliary issue per row and panel.
+The admissible mask family is smaller, but its correction uses
+the existing prepared weights in their existing order.
+Issuing the correction while that RHS fragment remains
+resident avoids the extra prepared transfer in the byte
+inequality. It still charges the expanded residual vector,
+an enabled-packet bitmask and the additional issue. It requires
+that the correction data and support decision are ready before
+weight eviction. The resulting weight lifetime is an
+additional service constraint.
+
+\section{The producer's source lifetime}
+An exactly shared support may depend on the last row in the
+cohort. Consider a setting where the future scores can force
+any one coordinate into the chosen mask and the earlier
+residual at that coordinate can vary among \(L\) values.
+If all \(K\) coordinates of the earlier row vary independently,
+any two distinct earlier residual vectors that map to the
+same retained state differ in some coordinate. Choose a future
+continuation that forces that coordinate into the mask for
+both histories. Returning its exact residual distinguishes the
+histories, a contradiction. Thus exact answers without rereads
+in this setting need at least \(K\log_2 L\) retained bits for
+that earlier row. Existing resident source values may provide
+this information. Finite code cells, admissible masks,
+inexact refinement, and rereads can change this argument.
+This is a qualitative difference between a common selection
+known at load time and one synthesized across a late cohort.
+Any proposed larger batch must justify how the input lifetime
+and the prepared repair weights fit in its service schedule.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A new correction direction with a common layout} (p.~\pageref{basis0}) and
+\emph{A necessary reuse condition for a byte saving} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-cohort-residual-support/README.md}{2026-12-18 cohort residual support}.
+\end{itemize}
+
+\end{document}

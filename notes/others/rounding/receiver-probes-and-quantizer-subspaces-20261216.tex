@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Scalar acquisition from within a quantization cell}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Preserving the encoded source and its moments}\label{basis0}
+Let $q\in\mathbb R^K$ be a decoded source vector, $W\in\mathbb R^{N\times K}$
+a fixed receiving matrix, and $z=Wq\ne0$ its decoded output. The
+controller has $q$, the scale headers, $\langle x,x\rangle$,
+$\langle x,q\rangle$ and $\langle q,q\rangle$. It can acquire scalar
+linear observations of the original source $x$. Keep the coordinates
+fixing the scale headers immutable. Require that the remaining
+coordinates of $q$ have a neighborhood which keeps the payload and
+headers fixed under the declared encoder. For example, with signed
+INT4 and scale one, fix an anchor of value seven and allow sufficiently
+small perturbations at all remaining coordinates of code one.
+Choose $S$ supported in those strictly interior coordinates and
+orthogonal to $q$. For $r\in S$ with $\|r\|_2=\delta$ small enough,
+$x=q+r$ has the same code, headers and scalar moments for every
+choice of $r$. Group or panel moments can be enforced by intersecting
+with the corresponding per-group orthogonality constraints and fixing
+per-group radii; the following proposition only uses a single sphere.
+
+Put $S_0=S\cap\ker(z^{\mathsf T}W)$. For $r\in S_0$ the difference
+$Wr$ is perpendicular to $z$. Take the clamp of the length normalizer
+below $\|z\|_2$, so both outputs are outside the clamp. For angle
+budget $0<\theta<\pi/2$, the cosine acceptance test on $z$ and
+$W(q+r)$ is equivalent to
+\[
+ \|Wr\|_2\leq \|z\|_2\tan\theta.
+\]
+
+\begin{proposition}[A scalar-probe obstruction on a common branch]
+Let an observer choose at most $k$ scalar linear probes adaptively.
+Fix the branch that returns the observations of $q$ while retaining
+the given radius-$\delta$ moments. Write $P$ for the matrix of probes
+on that branch. If $S_0\cap\ker W\cap\ker P$ contains a nonzero vector,
+and if $k<\dim S_0$ with
+\[
+ \delta\,\sigma_{k+1}(W|_{S_0})>\|z\|_2\tan\theta,
+\]
+there are two encoded-source-compatible inputs on this branch with
+opposite acceptance labels.
+\end{proposition}
+\begin{proof}
+Choose the passing residual of length $\delta$ in
+$S_0\cap\ker W\cap\ker P$. The subspace $S_0\cap\ker P$ has
+codimension at most $k$ in $S_0$. By the singular-value min--max
+principle, a unit vector in it attains receiving norm at least
+$\sigma_{k+1}(W|_{S_0})$. The corresponding length-$\delta$ residual
+fails. Both inputs produce zero innovations relative to $q$ in all
+queried scalars. At each step the controller therefore chooses the
+same next probe for both. The existence of the two residuals makes
+the declared branch feasible. Both also preserve the moments and the
+encoding by construction.
+\end{proof}
+
+Taking the leading $k$ right-singular directions of $W|_{S_0}$ would
+make the maximum residual norm on this common branch exactly
+$\delta\,\sigma_{k+1}(W|_{S_0})$. This is an optimistic information
+comparison based on classical singular-value approximation; those
+queries can require dense prepared descriptors and exact acquisition.
+If the common residual subspace lacks a kernel direction, a large
+maximum norm alone does not establish a mixed acceptance class.
+This argument applies to linear queries and a continuous quantizer
+cell. Native BF16 source legality needs finite witnesses. Nonlinear
+observers and a shared finite readout require separate analysis.
+
+\section{Conditioning on a few physical output rows}\label{basis1}
+Row queries acquire $W_i x$ for selected receiving rows $W_i$. In
+exact arithmetic the output Gram $WW^{\mathsf T}$ provides their
+projection coefficients. For the next row after orthogonal projection
+against earlier queries, let $v>0$ denote its variance (squared row
+norm). Let $a,b$ be its remaining inner products with $x,q$. The
+residual moments $X=\|x_\perp\|^2$, $Q=\|q_\perp\|^2$ and
+$J=\langle x_\perp,q_\perp\rangle$ update as
+\[
+ X\gets X-a^2/v,\qquad Q\gets Q-b^2/v,\qquad J\gets J-ab/v.
+\]
+The projected output centers are updated using the corresponding
+Gram columns. If $Q>0$, the additional already-emitted decoded product
+fixes one more direction, and the residual radius squared is
+$X-J^2/Q$. For $Q=0$ the decoded product has zero residual and adds
+no direction. A certificate can then require the entire remaining
+conditioned output set to lie in the receiver's acceptance cone.
+
+Picking rows that separate stored witnesses and selecting rows that
+certify the remaining uncertainty are different design objectives.
+One scalar can distinguish many finite saved pairs even when its
+kernel contains adverse residuals. The paid comparison counts $kK$
+products for row acquisition and accounts for prepared state, online
+projection and scalar receipt representation separately. A computed
+projection is not a native timing or energy result.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Preserving the encoded source and its moments} (p.~\pageref{basis0}) and
+\emph{Conditioning on a few physical output rows} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\title{Causal adjacent-level rounding: a local criterion and its terminal limitation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\paragraph{Purpose and scope.}
+Coordinating quantization errors can reduce the error of a receiving linear
+operation, rather than the error of its operands alone. Product-aware rounding
+is existing work~\cite{sao}. This note derives a scalar decision for a specified
+rank-one surrogate and explains why an irreversible prefix decision need not
+improve the completed sequence. The identities below use real arithmetic;
+finite-precision implementations require a separately specified operation graph
+and validation~\cite{goldberg}. No network-quality or hardware-energy guarantee
+is claimed.
+
+\paragraph{Objects and notation.}\label{basis0}
+Let $P\geq1$ be the number of coordinates processed in a fixed order.
+Coordinate $p\in\{1,\ldots,P\}$ has real source value $x_p$, positive current
+quantization step $s_p$, and adjacent admissible integer codes $q_p^-$ and
+$q_p^+$. Their reconstructed values are $s_pq_p^-$ and $s_pq_p^+$, and their
+errors relative to the source are
+\begin{equation}
+ e_p^- = s_pq_p^- - x_p,\qquad
+ e_p^+ = s_pq_p^+ - x_p,\qquad e_p^+\geq e_p^-.
+\end{equation}
+Clipping can make the two codes equal. The nearest code $q_p^0$ is chosen from
+the same admissible grid, with a declared tie rule. Its error is
+$e_p^0=s_pq_p^0-x_p$.
+
+Let $u_p$ be a fixed real direction coefficient, $d_p\geq0$ a fixed diagonal
+residual, and $h_p=u_p^2+d_p$ the total diagonal coefficient. For the complete
+error vector $e=(e_1,\ldots,e_P)^T$, consider the nonnegative surrogate
+\begin{equation}
+ J(e)=\left(\sum_{p=1}^{P}u_pe_p\right)^2
+       +\sum_{p=1}^{P}d_pe_p^2
+      =e^T\bigl(uu^T+\operatorname{diag}(d)\bigr)e.
+\end{equation}
+Here $u=(u_1,\ldots,u_P)^T$ and $d=(d_1,\ldots,d_P)^T$.
+This can represent the squared error of one receiving direction plus a diagonal
+penalty. An approximation of a larger receiving metric does not inherit its
+full-output guarantee automatically.
+
+\paragraph{An exact prefix criterion.}
+Before coordinate $p$, let
+\begin{equation}
+ v_{p-1}=\sum_{j<p}u_je_j,\qquad
+ c_{p-1}=\sum_{j<p}d_je_j^2.
+\end{equation}
+The prefix surrogate after choosing an error $e$ at coordinate $p$ is
+\begin{equation}
+ J_p(e)=(v_{p-1}+u_pe)^2+c_{p-1}+d_pe^2.
+\end{equation}
+Subtracting its two candidate values gives
+\begin{equation}
+ J_p(e_p^+)-J_p(e_p^-)
+ =(e_p^+-e_p^-)
+ \left[2u_pv_{p-1}+h_p(e_p^++e_p^-)\right].
+\end{equation}
+Consequently, for distinct reconstructed values a positive bracket selects the
+lower code, a negative bracket the upper code, and a zero bracket permits either.
+Choosing nearest in the last case avoids an unnecessary deviation. The state
+update is $v_p=v_{p-1}+u_pe_p$. If $u_p$ and $h_p$ are signed/nonnegative powers
+of two (or zero), their products can be expressed as exponent adjustments.
+The real-arithmetic criterion contains no per-candidate square. This algebra
+does not imply that a target implementation has zero conversion, alignment,
+state-access or coefficient-delivery cost.
+
+\paragraph{A terminal counterexample.}\label{basis1}
+Take a unit grid, $P=3$, zero diagonal residuals, and
+\begin{equation}
+ x=\left(\frac{49}{100},\frac{49}{100},\frac{509}{1000}\right),\qquad
+ u=\left(\frac12,\frac12,1\right),\qquad
+ h=\left(\frac14,\frac14,1\right).
+\end{equation}
+All coefficients meet the power-of-two restriction and $h_p\geq u_p^2$.
+Nearest rounding gives $q^0=(0,0,1)$, for which
+\begin{equation}
+ u^T(q^0-x)=\frac1{1000},\qquad J(q^0-x)=10^{-6}.
+\end{equation}
+The prefix rule first emits $0$, then $1$, leaving $v_2=1/100$.
+For the last coordinate its bracket is
+$2/100+(-509/1000+491/1000)=2/1000>0$, so it emits $0$.
+Thus its complete codes are $q^g=(0,1,0)$ and
+\begin{equation}
+ u^T(q^g-x)=-\frac{499}{1000},\qquad
+ J(q^g-x)=\frac{249001}{10^6}.
+\end{equation}
+The locally preferred second decision removes an error that the final nearest
+error would otherwise cancel. This example rejects a terminal-improvement
+claim for this particular greedy rule; it is not an impossibility theorem for
+all causal rounding methods.
+
+\paragraph{Selection versus immediate consumption.}
+A completed comparison can choose the smaller of $J(q^g-x)$ and $J(q^0-x)$,
+which guarantees no increase of this surrogate in real arithmetic. This requires
+that the final code sequence remain selectable: retained candidates, replay, or
+another explicitly costed mechanism is needed. Once a receiving computation
+irreversibly consumes emitted codes, a later proxy comparison alone cannot
+replace that consumed sequence. A guarantee for the surrogate also remains
+distinct from the actual receiving error and from the final network result.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Objects and notation} (p.~\pageref{basis0}) and
+\emph{A terminal counterexample} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{sao}
+P.~Sao et al.
+\emph{Product-Aware Deterministic Rounding for Quantized Matrix Multiplication}.
+arXiv:2609.31641v1, 2026.
+\url{https://arxiv.org/abs/2609.31641v1}.
+\bibitem{goldberg}
+D.~Goldberg.
+What Every Computer Scientist Should Know About Floating-Point Arithmetic.
+\emph{ACM Computing Surveys}, 23(1):5--48, 1991.
+\url{https://doi.org/10.1145/103162.103163}.
+\end{thebibliography}
+\end{document}
