@@ -157,6 +157,19 @@ staging separately on both routes.
 If both can already hold eight tiles, this batch-size argument provides
 no reason to expect faster execution.
 
+The [matched region frontier](https://github.com/Vokerlee/tensor-inference-experiments/blob/da3897f7ecd7a7a748c1e743dfa64f21399c0458/reports/statistics/2026-12-20-ltx-region-route-frontier/README.md)
+checks whether faster streamed calendars leave room for a useful early
+decision. At 36 KiB, complete-source waiting still leaves 2,969 model
+ticks across eight captured regions for each of calls 25 and 29. This
+requires holding a raw patch of at least 73,728 bytes and grants a free
+decision and immediate access to the retained values. Across 80 profiles
+the ideal choice never improves per-call worst observed completion. A
+fixed route with free fallback routing ties the immediate oracle when
+an always-admissible fallback is priced at direct INT8. This assumed
+price and the retained-patch floor delimit the architectural opportunity.
+The archive provides no matched wide implementation or independent
+validation of a position-aware plan.
+
 ### Transfer to a common GRN arena
 
 A [finite format decision](https://github.com/Vokerlee/tensor-inference-experiments/blob/e885900abc518327cb3b551ded07754d99c7d9a4/reports/statistics/2026-12-19-format-decision-deadline/README.md) supplies a shared-prefix
