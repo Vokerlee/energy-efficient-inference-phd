@@ -1,4 +1,4 @@
-SOURCES := $(wildcard *.tex)
+SOURCES := $(wildcard *.tex core/*.tex others/*/*.tex)
 PDFS := $(SOURCES:.tex=.pdf)
 
 .PHONY: all clean
@@ -6,10 +6,11 @@ PDFS := $(SOURCES:.tex=.pdf)
 all: $(PDFS)
 
 %.pdf: %.tex Makefile
+	mkdir -p build/$(@D)
 	latexmk -pdf -pdflatex='pdflatex %O %S' -no-shell-escape \
-		-interaction=nonstopmode -halt-on-error -file-line-error -outdir=build $<
+		-interaction=nonstopmode -halt-on-error -file-line-error -outdir=build/$(@D) $<
 	cp build/$@ $@
 
 clean:
-	latexmk -C -outdir=build $(SOURCES)
+	$(RM) -r build
 	$(RM) $(PDFS)

@@ -7,7 +7,15 @@ reasoning, evidence limits and references in one standalone LaTeX source.
 Related observations belong together; an individual measurement normally stays
 in its experiment report or model record.
 
-## Index
+## Core
+
+Read these notes in order. Each states its own model and proves its bounds.
+The resource being bounded changes from one question to the next.
+
+1. **[Work before storage](core/observation-work-and-bits.pdf)** · [LaTeX](core/observation-work-and-bits.tex)
+   How many independent nonlinear inputs must a controller inspect before it can store a shorter message? An annihilating direction bounds the number of scalar fields. A maximum reduction attains the bound.
+
+## Others
 
 | Note | What it explains | Files |
 |---|---|---|
@@ -31,7 +39,7 @@ Run from this directory with `latexmk` and `pdflatex` installed:
 ```sh
 make
 make activation-error-direction.pdf
-make systematic-and-random-error-propagation.pdf
+make core/observation-work-and-bits.pdf
 make clean
 ```
 

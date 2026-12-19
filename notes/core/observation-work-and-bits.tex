@@ -1,0 +1,361 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{The cost of forming a decision before a tensor disappears}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tensor can disappear before its downstream error tolerance is known.
+What must an accelerator compute while the tensor is still available?
+We bound the storage required when the encoder can use only a limited
+number of independent nonlinear inputs before writing scalar fields.
+A maximum reduction attains the bound. A two-step example shows why
+an optimal message at one boundary can be too expensive to update
+at the next.
+\end{abstract}
+
+\section{Work, storage and legality}
+Fix a deterministic tensor graph, its admissible input set, its legal
+execution order and a deadline. At each storage boundary the old state
+and a newly available block are replaced by a message. Inputs that will
+be read again must have a specified route and cost. A future $q$ denotes information supplied only after the boundary. Descendants of an already observed tensor
+are computable subject to a work budget. Treating every such descendant
+as an independent late input can overcharge memory.
+
+For a history $h$ and reachable future $q$, let $D(h,q)$ be the set
+of legal actions. For instance, accept a cheap execution when its loss
+is at most $\tau-\gamma$, reject above $\tau$, and allow either answer
+in between. This is a form of relaxed verification \cite{novak}.
+For a single boundary, call a pair incompatible if some common future
+requires disjoint answers. Binary decisions suffice below.
+Any unrestricted summary that distinguishes every incompatible pair
+suffices, since any pairwise intersecting family of nonempty subsets of
+two actions intersects. For more actions use the full intersection.
+In particular a fixed binary decision with known inputs and unlimited
+work costs at most one bit.
+
+Let $\mathcal C_t(w)$ be the permitted update functions at cost at most
+$w$ at boundary $t$. Include the cost of the terminal decision in its
+own class if restricted. A stream exists with the given budgets precisely
+when one can label reachable histories by messages $m_t(h)$ of the given
+widths, with legal final responses, such that each partial table
+\[
+ (m_{t-1}(h),x_t)\longmapsto m_t(h,x_t)
+\]
+is single-valued and extendible to a function in $\mathcal C_t(w_t)$.
+Necessity follows by reading the actual states. Conversely, composing
+the witnessing extensions reproduces each label by induction. This
+criterion separates consistency of the transitions from their cost.
+The consistency condition has precedents in closed covers for
+incompletely specified machines \cite{kam}. A generic table search
+does not by itself predict the budgets. We derive a bound directly
+from the geometry of the graph and a specified family of operations.
+
+\section{A class of pre-storage computations}
+Restrict the reachable source to an affine patch $x=x_0+Vz$ with
+$z\in[-1,1]^n$ and $V$ injective. For a lower bound it suffices to find
+one such patch compatible with the visible state. The encoder has
+affine operations and scalar nonlinear gates
+\[
+ g_i=\phi_i\left(a_i^\top z+\sum_{k<i}c_{ik}g_k+c_i\right).
+\]
+The functions are fixed and can be nonsmooth or discontinuous. A
+multivariate gate can instead read several affine arguments, counting
+all their direct input rows. The number $w$ bounds the rank of the
+stack of these direct rows $a_i^\top$. Paying one unit per scalar
+nonlinear gate gives such a bound. It also holds with reused rows and
+may then be loose. In particular $\max(u,v)=v+\mathrm{ReLU}(u-v)$
+costs one scalar gate. Affine maps, including arbitrary matrix products
+with fixed weights, are free in this lower-bound model. A product of
+two live activations is a multivariate gate. Charge separate inputs
+of a nonlinear reduction even if it is exposed as one instruction.
+
+The only stored data are fixed fields
+\[
+ Q_j\left(p_j^\top z+\sum_i d_{ji}g_i+e_j\right),\quad
+ 1\le j\le m .
+\]
+Each $Q_j$ partitions the real line into at most $2^{b_j}$ intervals,
+with a fixed label for each interval. Widths $b_j$ are positive
+integers with sum $B$. Fields are terminal, parallel and independently
+encoded. Internal comparisons with data-dependent routing must be
+charged as gates. Variable-length joint coding or an arbitrary lookup
+of the quantized tuple before storage is outside this model.
+The decoder sees the fields and $q$ and has unlimited computation.
+The rank counts independent nonlinear inputs. It does not measure
+latency, storage ports or transistor cost.
+
+\section{A geometric lower bound for arbitrary downstream graphs}
+Suppose every line through the origin of the patch contains $L\ge2$
+ordered source points that are pairwise incompatible. The witnessing
+future may differ for each pair. The points can lie on either half
+of the line. Set $d=n-w$ and assume $d\ge1$.
+\begin{theorem}
+Order the widths $b_1\ge\cdots\ge b_m$. Any correct encoder requires
+\[
+ m\ge d,\qquad
+ \sum_{j=d}^m (2^{b_j}-1)\ge L-1,\qquad
+ B\ge d\log_2(1+(L-1)/d).
+\]
+In particular $B\ge d$ and if at most $d$ fields are available,
+$B\ge d\lceil\log_2 L\rceil$.
+\end{theorem}
+\begin{proof}
+Choose a nonzero direction $v$ annihilated by all direct gate rows and
+the first $\min(m,d-1)$ direct field rows. There are at most $n-1$
+independent constraints. Along $z=tv$ every gate is constant by
+induction, as are the selected fields. Each other field quantizes an
+affine function of $t$. At most $2^{b_j}-1$ changes can occur along
+the ordered points. Distinguishing $L$ conflicting points needs at
+least $L-1$ changes. This proves the field count and the tail bound.
+For $j\ge d$, $b_j\le B/d$. The ratio $(2^x-1)/x$ increases for $x>0$
+by convexity. Summing over the tail therefore gives at most
+$d(2^{B/d}-1)$ changes. With $m=d$ the last field alone needs
+$\lceil\log_2 L\rceil$ bits.
+\end{proof}
+
+This bound only needs conflicting ordered points, so the maps after
+the cut may be arbitrary. It survives perturbations of a construction
+when the same witnesses still force opposite answers. For a patch
+of dimension larger than the rank of the residual seen downstream,
+one may instead select a smaller injective subspace. A missing witness
+on any line invalidates this particular proof.
+
+\paragraph{How to obtain the witnesses from a continuous graph.}
+Let a downstream scalar $f$ map the cube continuously into $[0,1]$.
+Suppose its range along every central line contains an interval of
+length at least $a>0$. Suppose every $q\in[0,1]$ is a legal late
+threshold, with forced acceptance for $f\le q-\Delta$ and rejection
+for $f>q$. Select levels separated by $2\Delta$ inside each interval.
+The intermediate value theorem gives source points in order by following
+a segment between the two extremes and taking successive first hits.
+Midpoint thresholds force incompatible answers. Thus one may take
+$L=1+\lfloor a/(2\Delta)\rfloor$. Conversely a free encoder stores
+the bin of $f$ in a grid of width $\Delta$ and accepts when the upper
+endpoint is at most $q$. Hence as $\Delta$ decreases, the unrestricted
+cost is $\log_2(1/\Delta)+O(1)$, while the restricted cost is at least
+$d\log_2(1/\Delta)-O_{a,d}(1)$.
+
+For example $f(z)=\|Az\|_2^2/C$ has this property for a full column
+rank matrix $A$ and $C=\max_{\|z\|_\infty\le1}\|Az\|_2^2$.
+One may take $a=\sigma_{\min}(A)^2/C$ by using directions of infinity
+norm one. Thus even a smooth scalar reduction after a matrix product
+can require many stored fields. For $w=0$ the lower bound is sharp
+to an additive constant at fixed dimension by uniformly gridding
+each input and using the Lipschitz bound for $f$ on the cube.
+Choose the grid so that the score error is at most $\Delta/3$ and
+accept when the estimate is at most $q-\Delta/2$.
+
+If the operational score is
+$F=\operatorname{sgn}(f-q)|f-q|^\alpha$ with $\alpha>0$,
+the band $[-\gamma,0]$ gives $\Delta=\gamma^{1/\alpha}$.
+The two logarithmic coefficients are then $1/\alpha$ and at least
+$d/\alpha$. The score scale must be fixed by the application.
+Reparametrizing an error with an unchanged numerical band changes
+the required decisions.
+
+\section{Sharpness for a nonlinear reduction}
+Let $z\in[-1,1]^n$, $s(z)=\max(0,z_1,\ldots,z_n)$.
+A late request specifies a threshold
+$q_j=(j+1/2)/(L-1)$ for $j=0,\ldots,L-2$.
+Accept if $s\le q_j-\gamma$, reject if $s>q_j$, where
+$0<\gamma\le 1/(2(L-1))$. All thresholds are possible. This can
+also arise from a fixed loss tolerance with a late scalar offset.
+For $L=2$ there is one fixed threshold and no unknown future.
+
+\begin{proposition}
+For $0\le w<n$ and at most $d=n-w$ fields the exact minimum is
+\[
+ B^*(w,L)=(n-w)\lceil\log_2 L\rceil .
+\]
+Unrestricted encoding requires exactly $\lceil\log_2 L\rceil$ bits.
+With any number of fields the leading term at fixed $n,w$ is
+$d\log_2 L+O_d(1)$. For the single fixed threshold the exact cost
+is $d$ bits even with arbitrarily many fields.
+\end{proposition}
+\begin{proof}
+Orient and scale any line so that $\|v\|_\infty=1$ and one entry
+is positive one. On $z=tv$, $0\le t\le1$, we have $s=t$. The $L$
+points $t=j/(L-1)$ are pairwise incompatible by the intervening
+thresholds. Apply the theorem. Even unrestricted coding has to
+separate those $L$ points.
+
+Partition the coordinates into $d$ nonempty groups. Compute each
+group's ordinary maximum using in total $\sum_G(|G|-1)=w$ scalar
+ReLU gates and affine maps. Store the number of thresholds strictly
+below each maximum. This takes $L$ levels per group, since all
+thresholds are positive. The largest stored index equals the number
+of thresholds strictly below $s$. Comparing with the requested index
+gives the exact threshold answer. With unlimited work compute the
+single maximum first.
+\end{proof}
+
+When $w\ge n-1$ one field already attains the unrestricted minimum.
+For continuously varying thresholds the same group construction with
+bins of width $\Delta$ attains the preceding $d$-coordinate lower
+bound up to an additive constant, since taking a maximum commutes with
+a common monotone quantizer.
+
+For $L=2^b$ and $b\ge d+2$, equality $B^*=db$ even holds without
+a cap on the number of fields. To see this suppose $B<db$ and put
+$t=b_d$, $k=b-t\ge1$. The tail bound and monotonicity of the change
+count per bit imply
+\[
+ B\ge (d-1)t+t\frac{2^b-1}{2^t-1}
+ \ge dt+t(2^k-1).
+\]
+Here $t(2^k-1)\ge k(b-2)$ since
+$t(2^k-1-k)\ge k(k-2)$ for $t\ge1$, using
+$2^k-1\ge k(k-1)$ for integers $k\ge1$ (by induction).
+Thus $B\ge dt+kd=db$, a contradiction.
+
+For $n=8$, $L=16$, and $w=0,3,7$ the respective optima under the
+stated field caps are $32,20,4$ bits. With the entire threshold fixed
+they become $8,5,1$. These figures are analytic and conditional on the
+chosen primitive set. A pre-existing maximum, a clipping flag at the
+relevant threshold or a free reduction in the memory path changes
+the observation problem.
+
+\paragraph{Finite inputs.}
+The line proof needs reachable points. On the fixed grid of multiples
+of $1/N$ in the cube, suppose the direct gate and field rows have
+integer entries of magnitude at most $H\ge1$ after rowwise rescaling.
+The same result holds if $N>2(L-1)D$ with
+$D=(n-1)!H^{n-1}$. Indeed the annihilating system has rank $r<n$.
+Take $r$ independent rows and an invertible $r$-column minor and append
+one further column. Signed minors give a nonzero integer kernel vector
+supported on these $r+1$ columns, bounded by $r!H^r$ by the determinant
+expansion. At rank zero take a coordinate vector. Orient this vector
+$u$ as above with $R=\|u\|_\infty$. Use grid points
+\[
+ z_j=\left\lfloor\frac{j N}{(L-1)R}\right\rfloor u/N .
+\]
+Each maximum falls short of its continuous target by less than
+$R/N<1/(2(L-1))$. The lower point is still forced to accept and the
+higher point to reject at their intervening threshold. The constructive
+encoder works on the grid as well. If the rows are coordinate selectors
+or pair differences, the homogeneous constraints only set coordinates
+to zero or identify them. A free component gives $R=1$. The factorial
+bound is otherwise only sufficient and can be very pessimistic.
+An arbitrary floating-point packet need not contain the required grid.
+
+\paragraph{Failure on a coarse grid.}
+For binary coordinates in $\{0,1\}^n$ the same maximum is the predicate
+$\sum_i z_i>0$. One affine sum and a one-bit interval field suffice for
+all the thresholds above. Replacing a discrete domain by a continuous
+cube without checking reachability can change the answer by a factor
+of $n$ even for one threshold.
+
+\section{Composition across a stream of blocks}
+Consider the maximum over $T$ successive blocks, block $t$ introducing
+$n_t\ge1$ independent coordinates in $[-1,1]$. At every boundary the
+new fields can use affine functions of the old field labels and the fresh
+block, with scalar gates as above. Old data are then unavailable.
+Field labels are numerical values. The requested threshold is supplied
+after the last storage boundary. Let $w_t<n_t$ count available scalar
+gates per update and put $d_t=n_t-w_t$.
+
+\begin{proposition}
+For one fixed threshold $q=1/2$ and $0<\gamma\le1/2$, the simultaneous
+optimum is $B_t=d_t$ bits for every $t$.
+\end{proposition}
+\begin{proof}
+Fix all earlier and later inputs to zero and vary the fresh block.
+The line argument forces $d_t$ bits since the earlier state is fixed
+and no future computation can split identical stored messages.
+Conversely reduce the fresh block to $d_t$ group maxima. For the first
+group maximum $a$ store the threshold test of
+$a+2\sum_j f_j$, where $f_j$ are the previous binary exceedance flags.
+The sum is zero initially. If any earlier flag was set, this expression
+is at least one. Otherwise it equals $a$. Store ordinary threshold tests
+for the remaining groups. A set flag persists and a new exceedance sets
+a flag. The final decoder takes their disjunction.
+\end{proof}
+The addition and thresholding are free only under the stated accounting.
+This argument uses two operations in a particular order. A scalar field
+at one cut becomes a usable nonlinear feature at the next cut.
+
+\begin{proposition}
+For four response levels the simultaneous peak can exceed the
+unrestricted minimum even with one fresh coordinate per step.
+Take two blocks of one scalar each, no internal gates, thresholds
+$1/6,1/2,5/6$ and $\gamma=1/24$. The unrestricted minimum peak
+is two bits. The restricted minimum peak is three bits.
+\end{proposition}
+\begin{proof}
+Unrestricted encoding keeps the largest of the four bin indices seen
+so far. The four separated values $0,1/3,2/3,1$ require distinct states
+when all other inputs vanish.
+
+Suppose two bits suffice at the second cut. With old input zero the
+new input $x$ must induce four distinct answers in order along the
+line. Two one-bit fields allow only two changes, so a single four-level
+field is necessary. Its affine coefficient of $x$ is nonzero. Rescale
+and orient its argument so the effective input at old value zero is $x$.
+There are three cuts along the line. Their order and answer labels
+are forced by the four separated values. For each threshold $q_j$ the
+corresponding cut lies in $[q_j-\gamma,q_j]$, since the two forced
+responses lie on opposite sides.
+
+Changing the old input to $1/3$ can only translate this argument to
+$x+s$, for some constant $s$, regardless of the previous encoding.
+At $x=0$ the first threshold must be rejected, requiring
+$s\ge1/6-\gamma$. At $x=5/6-\gamma$ the highest threshold must be
+accepted, requiring $s\le\gamma$. This is impossible.
+Three bits suffice by carrying one flag per threshold as in the
+preceding proof. With one additional ReLU at the second step, one
+may instead decode the old bin to the representative $j/3$ using
+a numerical bin label $j$, take its maximum with $x$, and encode
+the new bin using two bits.
+\end{proof}
+
+The obstruction concerns the cost of updating the retained state.
+Even an arbitrarily large first message cannot repair the two-bit
+second update under the restricted map. For a general operator $G$,
+an exact code $Q$ is reusable when $Q(G(x,y))$ is constant over all
+$x$ with a given $Q(x)$ at each $y$. This property supplies a transition
+table. Implementability of that table under the allowed operations is
+a separate requirement, as the four-level example shows.
+
+\section{Scope and comparison}
+Distributed functional scalar quantization already studies a maximum
+and allocates resolution for expected downstream error \cite{misra}.
+Depth and width costs for approximating a maximum have been studied for
+neural networks \cite{safran}. Our calculations fix legal decisions,
+the location of the storage boundary, the pre-storage nonlinear inputs
+and the scalar interface. They give conditional worst-case bounds.
+They establish neither historical priority nor a speedup.
+The line argument can also be applied to a norm on a unit ball by
+normalizing a direction in that norm. The matching grouping construction
+uses the maximum operation specifically.
+
+If the graph includes an already computed statistic, condition on it.
+If computing the response early is permitted for free, encode that
+response. If a hardware path jointly encodes words, processes multiple
+thresholds inside one paid instruction, rounds internal sums, or
+retains a source for rereading, specify that path separately. A scalar
+gate count cannot be read as a cycle count. For a concrete tensor graph
+both an actual reachable witness and an implementable upper bound are
+needed.
+
+\begin{thebibliography}{9}
+\bibitem{novak} E. Novak and H. Wo\'zniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification for continuous problems}.
+Journal of Complexity, 1992.
+\bibitem{kam} T. Kam, T. Villa, R. Brayton and A. Sangiovanni-Vincentelli.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-79.pdf}{A Fully Implicit Algorithm for Exact State Minimization}.
+UCB/ERL M93/79, Section 3, 1993.
+\bibitem{misra} V. Misra, V. K. Goyal and L. R. Varshney.
+\href{https://arxiv.org/abs/0811.3617}{Distributed Scalar Quantization for Computing}.
+IEEE Transactions on Information Theory, Example 4, 2011.
+\bibitem{safran} I. Safran, D. Reichman and P. Valiant.
+\href{https://arxiv.org/abs/2307.09212}{How Many Neurons Does it Take to Approximate the Maximum?}
+Preprint, Table 1, 2023.
+\end{thebibliography}
+\end{document}
