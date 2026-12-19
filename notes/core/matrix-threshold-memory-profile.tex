@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\title{A cut-by-cut memory formula for deciding the norm of a matrix result}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A streamed matrix product may be needed only to decide whether
+its norm exceeds a tolerance. We derive the leading storage cost as
+the permitted decision band narrows. The result depends on the directions
+in which future inputs can change a partial sum and on which points of
+the decision boundary they can reach. It gives a rule for comparing
+legal orders of input blocks.
+\end{abstract}
+
+\section{Problem}
+A fixed real matrix acts on a vector whose blocks arrive in a fixed
+order. Each block ranges independently over a compact convex set
+containing a neighborhood of the origin. At a cut write the result as
+$a+b=Ax+By$, where $x$ is the observed prefix and $y$ the unseen suffix.
+Write $P,Q$ for the attainable sets of $a,b$ and $U,V$ for their
+linear spans. Interiors of these sets are taken in their spans.
+The proof permits compact convex sets that are not symmetric.
+
+Fix a radius $\tau>0$. One answer is required at the end.
+Accept for $\|a+b\|_2\le\tau$, reject for $\|a+b\|_2>\tau+\gamma$,
+and allow either response otherwise, where $\gamma>0$.
+This is relaxed verification in the sense of a band of permitted
+answers \cite{novak}. The number of input blocks, matrix, order, sets
+and radius are fixed as $\gamma$ decreases. Every persistent decision
+bit counts, all updates are deterministic, with arbitrary arithmetic
+and no reread. The initial matrix and step index are public.
+Storage of a separately required output and the work of forming a
+summary are outside the model.
+
+Let $\Pi$ denote orthogonal projection onto $V$, and set
+\[
+ c=\Pi a,\qquad h=\|(I-\Pi)a\|_2,\qquad
+ r=\dim\Pi U=\rank(A^\top B),\qquad
+ e=[\dim U>r].
+\]
+Here $I$ is the identity and brackets denote an indicator. The rank identity follows by taking
+the kernel of $B^\top$ on $U$. The off-diagonal ranks of ordered
+matrices and their structured representations are classical
+\cite{pernet}. The question here is how many bits a binary decision
+needs even with nonlinear state encoders. In particular the energy
+of the orthogonal component is not given for free.
+
+\section{The coefficient at one cut}
+If the entire attainable output lies within radius $\tau$, every cut
+has coefficient zero. Otherwise define the following integer $k$ at
+each cut.
+\begin{enumerate}
+\item If $V=\{0\}$ put $k=0$.
+\item In all other cases start with $k=r+e$.
+\item When $\dim V=1$ and $r=e=1$, choose a unit vector on the line
+and identify $b,c$ with their signed scalar coordinates. For any
+$a\in P$ with $h<\tau$ define the two crossings
+\[
+ t_\pm(a)=-c\pm\sqrt{\tau^2-h^2}.
+\]
+Keep $k=2$ if for some such $a$ both crossings lie in the interior
+of $Q$. Otherwise replace $k$ by one.
+\end{enumerate}
+
+\begin{theorem}
+The minimum number of bits at the cut, even with access to the entire prefix
+there, is $k\log_2(1/\gamma)+O(1)$. One causal encoder attains this
+estimate at all cuts simultaneously. The constants can depend on the
+fixed problem, including the horizon and order. The statement describes
+the leading coefficient as $\gamma$ tends to zero.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound from reachable crossings.}
+There is nothing to show when $k=0$. Otherwise write
+$F(a,b)=\|a+b\|_2^2-\tau^2$.
+There are interior points $a_0,b_0$ with $F=0$ and $c_0+b_0\ne0$.
+Indeed choose interior points with sum norm strictly above $\tau$,
+avoid $c+b=0$ by perturbation in $V$, then scale both toward zero.
+When $e=1$ also ensure that $a_0$ has nonzero inner product with some
+vector of $U\cap V^\perp$ by an arbitrarily small perturbation before
+scaling. This is possible since the strict inequality is open.
+If two interior crossings on a line are required and available, choose
+the witnessing prefix instead. The condition on the two roots is open,
+so one may perturb into the interior and ensure the same nonzero
+inner product. These choices give a positive radius
+$\rho=\sqrt{\tau^2-h_0^2}$ in $V$.
+
+For fixed $a_0$ the attainable boundary includes a relatively open
+patch of the sphere in $V$ centered at $-c_0$ of radius $\rho$.
+At its points $b$ the derivatives on $U$ are the covectors
+\[
+ u\longmapsto 2\langle c_0+b,\Pi u\rangle+
+ 2\langle (I-\Pi)a_0,(I-\Pi)u\rangle .
+\]
+When $\dim V\ge2$ an open sphere patch affinely spans $V$.
+Indeed a proper hyperplane section cannot contain a relatively open
+patch of a positive-radius sphere in that dimension. Differences of
+the displayed rows therefore span $r$ directions, and the common
+term contributes one more exactly when $e=1$, by testing on
+$U\cap V^\perp$. On a line the same argument works if both points
+are visible. With just one crossing, one nonzero row suffices for
+the claimed lower bound. If $e=1$ it is nonzero on the kernel.
+If $e=0$ and $U\ne\{0\}$, then $U$ is a line and $a_0+b_0$
+could be orthogonal to it at a tangency in the prefix direction.
+In this last case choose the original strict exterior pair
+with $a+b$ also nonorthogonal to $U$ before the common scaling.
+This excludes another proper linear subspace.
+
+Choose $k$ independent rows and through the corresponding $b$ points
+take short lines in $V$ with nonzero derivatives along them.
+Each line stays inside the attainable suffix set near the crossing.
+The implicit function theorem gives $k$ root positions as functions
+of the prefix with independent derivatives. They contain an open
+$k$-dimensional box of values, by restricting to $k$ suitable prefix
+directions. Shrink the box until each line derivative has a fixed
+sign and is bounded away from zero in its neighborhood.
+Pack root positions on a grid of spacing $C\gamma$.
+Two distinct points differ on at least one line. The midpoint between
+the two crossings there is a common legal suffix forcing opposite
+responses by the mean value theorem, for a sufficiently large $C$,
+since the squared rejection margin is $2\tau\gamma+\gamma^2$.
+This gives at least a constant times $\gamma^{-k}$ distinct messages.
+
+\emph{Upper bound at ordinary cuts.}
+The identity
+\[
+ \|a+b\|_2=\sqrt{\|c+b\|_2^2+h^2}
+\]
+holds for all legal continuations. If $e=0$, store coordinates of $a$
+in $U$, which has dimension $r$. If $e=1$, store $c$ in $\Pi U$
+and the scalar $h$. In both cases two summaries at Euclidean distance
+$\delta$ predict norms within $\delta$ for every common suffix.
+Let $z$ be the next block contribution, so $z\in V$. Write $V'\subseteq V$
+for the remaining suffix span and $\Pi'$ for its orthogonal projection.
+If already storing $(c,h)$, update by
+\[
+ c'=\Pi'(c+z),\qquad
+ h'=\sqrt{h^2+\|(I-\Pi')(c+z)\|^2}.
+\]
+The previously hidden vector is perpendicular to $V$, so its squared
+length adds without a cross term. The update is nonexpansive in
+$(c,h)$ with joint Euclidean distance. Indeed, the change in $h'$
+is bounded by the norm of the changes of $h$ and the discarded
+projection together, and the retained projection accounts for exactly
+the remaining squared distance. Once $e=1$ it stays one, since
+$U\cap V^\perp$ can only grow. Before the switch use $a'=a+z$.
+Converting $a'$ to its projected part and its perpendicular length
+is also nonexpansive.
+
+Use orthonormal coordinates in the stored subspace and round with
+joint error at most $\delta=\gamma/(8m)$ per step, where $m$ is the
+fixed number of blocks. Every update maps the stored subspace into
+the next one even for rounded coordinates, since
+$\Pi'\Pi=\Pi'$ and $z$ is in the new prefix span.
+Induction bounds the state error by $m\delta=\gamma/8$.
+Every suffix norm estimate has at most this error. The bounded grid
+has $O(\gamma^{-k})$ cells at each ordinary cut.
+If $V=\{0\}$ one can decide immediately at radius $\tau+\gamma/2$
+and retain that flag.
+
+\emph{One visible endpoint.}
+At the first exceptional cut assigned $k=1$ instead of two, use
+$b$ on the suffix line and the intermediate radius
+$\tau'=\tau+\gamma/2$. No reachable prefix has two distinct interior
+crossings at $\tau'$. Otherwise scaling that prefix and the two
+suffix points by $\tau/\tau'$ would exhibit two at $\tau$.
+Nor can an isolated tangent point occur in the interior at $\tau'$.
+Scaling the prefix down slightly at fixed $\tau'$ would split it into
+two interior crossings. Hence the acceptance interval intersected
+with the legal suffix interval is empty, the whole interval, or a
+one-sided test on that interval, possibly just one endpoint.
+
+Rounding may produce an unreachable summary. Form the acceptance
+interval of the approximate norm at radius $\tau'$.
+If this interval is nonempty but touches neither endpoint of $Q$,
+reject for every continuation. To justify this rule, suppose some
+true suffix forced acceptance at $\tau$. The true acceptance interval
+at $\tau$ would then touch an endpoint of $Q$, since two interior
+crossings are excluded and an interior tangency can be split by
+slightly decreasing the prefix. At that endpoint the approximate
+norm is at most $\tau+\gamma/8$, a contradiction.
+Otherwise keep a constant tag for the case and direction and, for
+a one-sided test, its single endpoint.
+Subtract subsequent signed contributions from the endpoint as they
+arrive. Round the endpoint initially and after each subtraction to
+absolute error at most $\delta$ per step. The stored range is bounded
+for a fixed graph and the number of states is $O(1/\gamma)$.
+If the final sign changes under these roundings, the true suffix
+coordinate is within $m\delta$ of the crossing. Norm is 1-Lipschitz
+along the line. Including preceding ordinary roundings the error
+budget is less than $\gamma/2$, so both forced answers are respected.
+
+For completeness the remaining suffix span stays on the same line
+until it vanishes. While it is a line, $r=e=1$ persist because the
+prefix span only grows. Two interior crossings later would give two
+now by prepending the intervening contributions to both suffixes.
+The two interior points stay interior under the translation since
+the translated suffix interval is contained in the earlier one.
+Thus all subsequent nontrivial cuts in this case have coefficient
+one. Once the suffix vanishes use a single flag.
+\end{proof}
+
+\section{An explicit test and an order selection rule}
+For $Q=[-b_*,b_*]$ on the suffix line, two interior roots exist
+exactly when
+\[
+ \max_{a\in P,\ |c|\le b_*}
+    \left(h^2+(b_*-|c|)^2\right)>\tau^2 .
+\]
+Two interior roots immediately imply strict inequality. Conversely,
+if the maximizer has $h<\tau$ the inequality forces $|c|<b_*$
+and both crossings fit. If $h\ge\tau$, scale toward the origin
+until $h$ is just below $\tau$. The strict room at $h=\tau$ follows
+from $|c|<b_*$ there, including after scaling an original point with
+$|c|=b_*$ and $h>\tau$. The excluded equality case $|c|=b_*$ and
+$h=\tau$ could not have given strict inequality. For a polytope
+$P$, split at $c=0$ and clip to $|c|\le b_*$. The expression is
+convex on each piece, so some vertex of a clipped piece attains
+the maximum. This finite test need not be cheap for large polytopes.
+
+For example take $P=[-2,2]\times[-1,1]$ and $Q=[-1/4,1/4]\times\{0\}$.
+Then $r=e=1$ throughout. The maximum in the test is $17/16$.
+At $\tau=1/2$ the bit coefficient is two. At $\tau=3/2$ it is one.
+Both decisions are nonconstant. The rank, order, support and graph
+are unchanged. The radius alone selects the dimension of the state.
+
+Suppose a scheduler can permute independent source blocks subject to
+a precedence relation. For a completed set $S$, construct the
+matrices from $S$ and its complement and evaluate $k(S)$.
+For fixed finite instances, the smallest leading coefficient of peak
+storage over all legal orders satisfies
+\[
+ D(\varnothing)=0,\qquad
+ D(S)=\min_{i\text{ removable from }S}\max\{D(S\setminus\{i\}),k(S)\}.
+\]
+A removable block leaves a legal prefix. The recurrence follows by
+conditioning on the last block of a prefix. It is exact for the
+leading coefficient since there are finitely many orders and the
+per-cut bounds are simultaneously attainable. It may be exponential.
+When prices are additive and depend only on $S$ and the next block,
+one can additionally minimize price subject to a coefficient cap.
+The coefficient alone cannot resolve finite-band costs or decide
+between orders having different hidden constants.
+
+\section{Relation to exact scores and nonlinear receivers}
+Expanding the squared norm gives the cross term $2x^\top A^\top B y$.
+Knowing the exact prefix energy would remove one part of the task.
+Here the decoder receives no such energy and only needs the final
+predicate. The one-root case shows why a threshold can need less
+information than evaluating the entire quadratic score.
+The bit coefficient at a fixed horizon is distinct from a bound
+uniform in the number of streamed blocks. An additive constant may
+grow with that number.
+
+The theorem also applies to a monotone function of the Euclidean norm
+with a strictly positive finite derivative at the decision boundary.
+Its inverse maps a small decision band to one of comparable width.
+This includes the orthogonal residual and unit RMS normalization
+example. Use $g(v)=v/\sqrt{\|v\|_2^2/D+\epsilon}$ and compare
+$g(e+s)$ with $g(e)$ relative to $\|g(e+s)\|_2$. Here
+$e$ is fixed, $e\perp s$, $h_0=\|e\|_2>0$. With dimension $D$ and normalization
+constant $\epsilon\ge0$, the squared relative difference after
+normalization is
+\[
+ \frac{u+h_0^2(\sqrt{1+u/(h_0^2+D\epsilon)}-1)^2}{h_0^2+u},
+ \qquad u=\|s\|_2^2 .
+\]
+It is strictly increasing with positive derivative at $u>0$.
+This follows by differentiating each nonnegative term after division
+by the denominator. The orthogonality assumption cannot be dropped.
+If the full output is a positive multiple of the comparison and
+$\epsilon=0$, normalization gives exactly the same vector.
+
+\section{Limits}
+Finite alphabets cap the asymptote. Nonconvex or correlated inputs
+can remove crossing witnesses. If the suffix is generated from the
+prefix, a free choice of its direction requires justification.
+The projected updates require bases, projections and a scalar norm.
+Their arithmetic and basis storage can be costly.
+No result here prices arithmetic, proves a hardware gain or establishes
+historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{novak} E. Novak and H. Wo\'zniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification for continuous problems}.
+Journal of Complexity, 1992.
+\bibitem{pernet} C. Pernet and A. Storjohann.
+\href{https://doi.org/10.1016/j.jsc.2017.07.010}{Time and Space Efficient Generators for Quasiseparable Matrices}.
+Journal of Symbolic Computation, 2018.
+\end{thebibliography}
+\end{document}
