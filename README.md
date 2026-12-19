@@ -49,6 +49,8 @@ specific input schedule, decision and tolerance.
   For [one residual test after a sum of products](research/results.md#one-residual-test),
   the number of unfinished pairs determines how much extra information
   must survive as the tolerance shrinks.
+  A [larger terminal error allowance](research/results.md#parallel-counts)
+  can let two independent counts share one full counter.
   For [general quadratic interactions](research/results.md#quadratic-decisions),
   two orders can have the same rank at every cut and different leading
   memory costs. An extra scalar may survive even when no new edge crosses a cut.
