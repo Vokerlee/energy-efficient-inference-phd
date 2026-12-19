@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{What can the rest of a tensor graph distinguish?\\
+\large Local decision boundaries and a matching test for streaming memory}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller can discard a prefix distinction only if future inputs
+cannot turn it into opposite decisions. We give a lower bound from
+the motion of a finite set of decision boundaries. Each independent
+active direction costs a full counter, whereas distinguishable past
+parameters cost resolution set by the margin. A separate construction
+via translated counters gives a matching test. We apply both arguments
+to a matrix followed by a squared norm and to nonlinear, normalized
+outputs with different uses of the same inputs. A quadratic example
+identifies a limitation of any single regular local test.
+\end{abstract}
+
+\section{Setting and question}
+
+A fixed finite graph receives input groups in a specified order.
+Each group is the mean of $N$ vectors in $\{-1,0,1\}^{d_i}$, read
+once, one vector per step. Every combination of symbols is legal.
+An input may be used many times inside the graph, always with its
+original value. The final scalar score $F$ incorporates all such uses.
+Accept at $F\le-\gamma$, reject at $F\ge\gamma$, and allow either
+answer in between. Let $S$ be the minimum peak number of persistent
+states of a deterministic controller with public time and unrestricted
+transition work. Assume $1/N\le\gamma\le\gamma_0$ for a sufficiently
+small fixed $\gamma_0$ and write $Q=1/\gamma$.
+
+The compatibility requirement of \cite{graph} applies to any graph.
+We seek quantitative conditions on its composite response, without
+requiring linear operations at individual nodes. At one phase write
+$F(u,t,y)$, where $u$ denotes completed groups, $t$ the current mean
+and $y$ later means. The controller does not get to select $y$.
+All the variations used in a lower bound must be legal \emph{common}
+continuations. The word probe below denotes a choice in the proof.
+No extra observation or computation is granted to the controller.
+
+\section{A lower bound from a local family of decisions}
+
+Choose $r$ past scalar coordinates that vary in a box around an
+interior point $u_0$ of those coordinates. Fix all other past entries.
+Choose $k\ge1$ independent coordinate axes of the current group, with
+inclusion matrix $A$. At early cuts the active partial sum divided
+by $N$ will be $Aa$, where $a$ is near zero. In a probe, set the
+remaining contribution to a fixed interior vector $h$ and fix the
+later inputs except for a scalar $z$ in a later group. Thus the
+score for this probe is evaluated at $t=Aa+h$. Different probes can
+use different $h$, constants and choices of $z$.
+
+Assume that for each of finitely many probes the score is continuously
+differentiable near a zero at $(u_0,0,z_0)$ with $-1<z_0<1$ and
+nonzero derivative in $z$. The neighborhood includes the fixed
+entries being perturbed by rounding, with one-sided restriction at
+a cube face. The implicit function theorem supplies a local root
+$z=\rho_i(u,a)$ for probe $i$. Use the actual dependence through
+every branch in computing the derivative. Define the matrix of rows
+\[
+           J_i = D_{(u,a)}\rho_i
+               = -\,\frac{D_{(u,a)}F_i}{\partial_z F_i}
+                 \quad\text{at the chosen zero}.
+\]
+Only the selected $r+k$ coordinates are differentiated.
+A smooth parametrization of the past with $r$ parameters works as
+well if it supplies legal means locally and rounding is controlled.
+
+\begin{theorem}\label{lower}
+If $J$ has rank $r+k$, then $S=\Omega(N^k Q^r)$.
+It suffices to find one such phase and one fixed local family.
+\end{theorem}
+\begin{proof}
+Select an invertible square minor. On a sufficiently small box the
+root map in those rows has a Lipschitz inverse on its image. Indeed,
+integrate its derivative along a segment and bound its deviation from
+the fixed invertible matrix by half the least singular value.
+Shrink the box so each root stays in an interval where the derivative
+in $z$ has constant sign and magnitude bounded below for that probe.
+
+At early cuts all the $h$ values are available up to rounding by
+$1/N$ in each coordinate because the probes have positive slack in
+the current cube. The same holds for later fixed values. Round past
+parameters in the original mean coordinates and represent each by
+one fixed legal prefix. The resulting score perturbations near the
+roots are $O(1/N)$. Two ideal root values for one probe differing by
+more than $C\gamma$ force opposite decisions under one common
+continuation. Use the nearest legal $z$ to their midpoint. The
+derivative bound makes the ideal scores have opposite signs and
+magnitudes exceeding $\gamma$ plus the rounding allowance for a
+sufficiently large fixed $C$. Thus sharing a state implies a distance
+at most $C'\gamma$ in the selected past parameters and the active
+partial means. This implication also covers the rounding of the
+fixed parts of a chosen prefix. The two histories see identical
+remaining symbols.
+
+Choose a past grid in the box with spacing greater than $C'\gamma$.
+It supplies $\Omega(Q^r)$ mutually disjoint state families throughout
+the early interval. Within one family each state has width at most
+$b=C'\gamma N$ in each active integer count. A single cut would
+charge only the reciprocal margin per direction. The update
+requirement strengthens this to $N$.
+
+Choose $R=\lfloor cN\rfloor$ with $c>0$ small enough that the first
+$3R$ steps retain the above slack and active box. Use only zero or
+one in each selected coordinate, zero in the others. Reach each
+anchor $x\in\{0,\ldots,R\}^k$ in $R$ steps. Then use $R$ rounds of
+two steps with common increments from $\{0,1,2\}^k$. For clarity we
+give the moving-minimum count from \cite{counts,wang}. In the
+restricted family start each anchor in a state containing it.
+At round $i$, let the lag be $x+i\mathbf1$ minus the vector of
+state minima. Use increment two at each positive lag and one
+otherwise, applying it to every history in that state. Lag stays
+nonnegative. Each unit by which the successor minima fall below
+the translated minima adds at least one to total width. Initial
+total lag is at most initial total width. Hence each anchor has
+at most $kb$ round starts with any positive lag. Choose $\gamma_0$
+so $kb\le R/2$ for large $N$. At a fixed start, distinct anchors
+with zero lag require distinct states. Sum over anchors and the
+disjoint past families and average over the $R$ starts. This gives
+$\Omega(Q^r (R+1)^k)$ states at some cut.
+\end{proof}
+
+A grid of step $1/N$ need not supply probes to accuracy substantially
+better than $1/N$. The proof makes no such extrapolation. A later
+variable $z$ used by two branches is varied in both. If a legal
+continuation forces it to equal a past input, this probe is unavailable.
+
+\section{A sufficient description and a matching criterion}
+
+For an upper bound assume a continuous score on the full product.
+One may instead use a continuous surrogate that has the required
+sign and magnitude at least $c_0\gamma$ on forced decisions, for a
+fixed $c_0>0$. Use the same surrogate throughout the construction.
+For every phase suppose its response to all remaining inputs has
+the representation
+\[
+                  G(u,t,y)=D\big(b(u),\,\alpha(u)+P t,\,y\big).
+\]
+Here $P$ is a fixed integer matrix with $k$ rows after any fixed
+rescaling, $\alpha$ is bounded, and $b$ has a net of size $M(\eps)$
+at accuracy $\eps$. The decoder is uniformly Lipschitz in the first
+two arguments on the needed bounded domain, including small
+perturbations. A description with zero rows ignores the current
+group. Multiple descriptions on finitely many known cases can carry
+a constant-size case label.
+
+\begin{proposition}\label{upper}
+With these descriptions in all phases,
+$S=O(\max_i N^{k_i}M_i(\eta\gamma))$ for some fixed $\eta>0$.
+In particular $r_i$ bounded scalar entries of $b$ suffice for
+$M_i(\eps)=O(\eps^{-r_i})$. If the largest of the resulting terms
+has a matching family in Theorem~\ref{lower}, the order is exact.
+\end{proposition}
+\begin{proof}
+Retain a net index and initialize $k$ integer counters at
+$\operatorname{round}(LN\alpha)$. For a symbol $x$ add $LPx$ and
+decode by division by $LN$, where $L$ is a sufficiently large
+constant integer. The number of counter states is $O(N^k)$ because
+$P$ is fixed. With $1/L\le\eta$, offset rounding costs at most
+$\eta\gamma$ per coordinate. The net and counters therefore approximate
+the full remaining response to $O(\eta\gamma)$ uniformly in $y$.
+
+At a phase boundary restrict the decoded function to the observed
+group. Choose a feasible past whose remaining response is closest
+in supremum norm, as in \cite{offset}. Such a past exists by
+compactness and continuity. This at most doubles the current error
+before the next encoding adds $O(\eta\gamma)$. The number of phases
+is fixed. Choosing $\eta$ sufficiently small makes the final error
+less than $c_0\gamma$. All transitions are fixed functions of labels
+and new inputs. This construction may be expensive to synthesize.
+\end{proof}
+
+The lower and upper tests are asymmetric. One exposed patch forces
+states for the entire problem. A sufficient description must handle
+every legal past, including degenerate cases. The following examples
+use coordinate projections or the identity for $P$.
+
+\section{A matrix result with a shared input}
+
+Let $a$ be a vector and $B$ a fixed matrix of rank $k\ge1$. Stream
+a scalar mean $u$, then a vector mean $t$, then a scalar mean $z$.
+Use
+\[
+              F=\|au+Bt\|_2^2/C-z
+\]
+with a fixed $C>0$ making the first term at most $1/2$. Suppose
+$B$ has a factorization $B=LP$ with $P$ a fixed integer matrix of
+$k$ rows. Rational $B$ always admits one after rescaling a row basis.
+Let $a_\perp$ be the orthogonal projection of $a$ onto the complement
+of the column space of $B$. Then
+\[
+          S=\Theta\big(N^k Q^{\,\mathbf1_{\{a_\perp\ne0\}}}\big).
+\]
+For the upper bound write $a=Lw+a_\perp$. The square splits into
+$\|L(Pt+wu)\|^2+\|a_\perp\|^2u^2$. The first term absorbs the past as
+a shift. Only the second may need an additional scalar. The outer
+phases cost $O(N)$ states each, using an offset for the final comparison.
+
+For the lower bound select $k$ independent columns $B_0$. Vary $h$
+in the corresponding current coordinates. At $a_{\rm shift}=0$,
+the derivatives with respect to the active partial means are
+$2B_0^\top(au+B_0h)/C$. Differences over a small basis of $h$
+span $k$ dimensions. If $a_\perp\ne0$, take an interior $u\ne0$.
+Any derivative combination vanishing for all $h$ would give
+$w'=a\,\delta u+B_0\,\delta t$ orthogonal to the column space and
+to $au$. This forces $\delta u=0$ and then $\delta t=0$.
+If $a_\perp=0$, simply fix $u$. These probe roots are interior
+values of $z$. The shift notation here distinguishes the partial
+means from the fixed matrix column $a$.
+
+\section{Nonlinear receivers and the position of one coordinate}
+
+Fix $p\ge5$ and scalar means $x_1,\ldots,x_p$. Define the rescaled
+normalization examples
+\[
+ \mu=p^{-1}\sum_i x_i,\qquad
+ R_i=\frac{x_i}{\sqrt{1+\sum_j x_j^2}},\qquad
+ T_i=\frac{x_i-\mu}{\sqrt{1+\sum_j(x_j-\mu)^2}}.
+\]
+These are idealized RMS and centered normalizations with a positive
+stabilizer, fixed gains and no bias \cite{layer}. They are not a
+claim about any native implementation. For an independent last
+mean $z$, the exact state orders are
+\[
+\begin{array}{c|cc}
+  \text{score}& x_1\text{ first}& x_1\text{ last before }z\\\hline
+  R_1-z & \Theta(NQ^2)&\Theta(NQ)\\
+  T_1-z & \Theta(NQ^3)&\Theta(NQ^2)
+\end{array}
+\]
+All roots used below stay strictly inside the comparator range.
+
+\paragraph{Upper bounds.}
+The active mean uses one counter. Store the sum of squares of past
+coordinates, additionally their sum for the centered case, and the
+selected value $x_1$ if already known. When it comes last it is never
+stored separately. At the final comparator the output itself becomes
+a counter offset. The positive stabilizer makes these decoders uniformly
+Lipschitz near attainable statistics. Proposition~\ref{upper} applies.
+
+\paragraph{RMS case.}
+With $x_1$ first, vary $b=x_1$ and the past sum of squares $q$
+independently during the third phase. This is possible near an
+interior prefix with $x_2\ne0$. Let $w$ be the active partial mean,
+let $h$ vary over a small interval and put later coordinates at
+zero. Probe roots are $b/\sqrt{1+q+(w+h)^2}$. At $w=0$, a linear
+dependence of derivative columns would give for all $h$
+\[
+                2(1+q+h^2)\delta b-b(\delta q+2h\delta w)=0.
+\]
+Choose $b\ne0$. Comparing coefficients gives only the zero variation.
+With $x_1$ last, work during the second phase with one nonzero past
+coordinate, fixing the later $x_1$ to $1/2$. Only $q,w$ vary, and
+the same argument applies with constant numerator and its square
+added to the denominator. In these and the following rank arguments,
+if the rows from all probes span the required finite-dimensional
+space, a finite subset already spans it.
+
+\paragraph{Centered case.}
+With $x_1$ first, work during phase four. Vary $b=x_1$, the past sum
+$s$ and past sum of squares $q$. These are independent local parameters
+when $x_2\ne x_3$. Use one later coordinate $y$, setting the rest to
+zero. At $w=0$ the numerator and squared denominator are
+\[
+   U=b-(s+h+y)/p,\qquad V=1+q+h^2+y^2-(s+h+y)^2/p .
+\]
+A variation invisible at every probe gives the polynomial identity
+\[
+  2V\left(\delta b-\frac{\delta s+\delta w}{p}\right)
+   -U\left(\delta q+2h\delta w
+          -\frac{2(s+h+y)}p(\delta s+\delta w)\right)=0 .
+\]
+It holds on an open rectangle and therefore identically. On the
+line $U=0$, $V$ stays positive since these are real sums of centered
+squares even outside the input cube. Hence the first parenthesis
+vanishes. The second must vanish identically, giving successively
+$\delta s+\delta w=0$, $\delta w=0$, $\delta q=0$ and $\delta b=0$.
+For $x_1$ last, work during phase three with two distinct past inputs.
+Put $b=y=x_1$ as a later probe choice. Then $\delta b=0$ and the
+same identity holds with a different nonconstant affine $U$.
+The line argument forces all three remaining variations to vanish.
+
+\section{Changing the output contract}
+
+\paragraph{A fixed threshold without an independent comparator.}
+Take $R_1-1/2$ with $x_1$ first. The exact cost drops to $\Theta(NQ)$.
+If $x_1\le0$ the score is negative. Otherwise compare
+$3x_1^2-1-\sum_{i>1}x_i^2$ with zero. Its sign agrees with the
+original and its magnitude is bounded below by a constant times
+the original absolute score, by factoring the difference of squares.
+One can also use $3\max(x_1,0)^2-1-\sum_{i>1}x_i^2$ throughout.
+A single past scalar and the active counter suffice.
+For the lower bound work in phase two near $x_1=2/3$. Use $x_3$
+as the later root variable, with all others zero. Its positive root
+is $\sqrt{3x_1^2-1-(w+h)^2}$. At $w=0$, choosing $h=0$ and $1/4$
+gives interior roots, nonzero derivatives in $x_3$ and two independent
+rows for $x_1,w$. These are legal choices of network inputs.
+
+\paragraph{A comparison on a shared denominator.}
+For $R_1-R_2$ or $T_1-T_2$, the numerator is exactly $x_1-x_2$
+and the denominator is positive and bounded above and below.
+An integer difference counter suffices. During the earlier of the two
+selected phases the other coordinate gives a regular root equal to
+the current mean. Theorem~\ref{lower} gives $\Theta(N)$ states.
+Replacing one use of a common denominator by an independent variable
+would change this argument.
+
+\paragraph{Where local rank stops.}
+For $(a+xy)/4-z$ with $a,x,y,z$ in order, the $y$ phase has probe
+roots $(a+x(w+h))/4$. They depend on two parameters, the intercept
+and the slope. Any single regular patch detects at most one past
+dimension in addition to the active count. Yet \cite{quadratic}
+gives $\Theta(NQ(1+\log Q))$ states. Many scales near $x=0$ contribute
+disjoint families. A local rank can certify a matching lower bound
+only when combined with a global upper bound of that order.
+Neither a network's accuracy nor its hardware running time follows
+from this argument. No priority claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{graph}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6a1770cf28c01ae6956f30ec1a50510adfa894b0/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+\bibitem{counts}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6a1770cf28c01ae6956f30ec1a50510adfa894b0/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+\bibitem{offset}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6a1770cf28c01ae6956f30ec1a50510adfa894b0/notes/supporting/memory-of-future-responses.tex}{What can share the running counter?}
+\bibitem{quadratic}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/6a1770cf28c01ae6956f30ec1a50510adfa894b0/notes/core/quadratic-decisions-and-vanishing-slopes.tex}{How much memory does a quadratic decision require?}
+\bibitem{layer} J. L. Ba, J. R. Kiros and G. E. Hinton.
+\href{https://arxiv.org/abs/1607.06450}{Layer Normalization}, Section 3.
+Within-example centering and normalization.
+\end{thebibliography}
+\endgroup
+\end{document}
