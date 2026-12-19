@@ -28,13 +28,15 @@ Open the linked result for its precise hypotheses.
 | [Sufficiently many cyclic visits](#cyclic-reductions) | Joint decision rank $r$, largest projected group rank $h$, visits $m$ per group | $h\log N+(r-h)\log m$ |
 | [Integer sums and separating queries](#resolution-between-visits), $m\ge2$ | Joint and largest group span dimensions $r,h$, visit length $B=N/m$ | $r\log N-(r-h)\log(1+\gamma B)$ |
 | [One residual test](#one-residual-test) after scalar reductions | Largest packing $W$ of slopes and offsets perpendicular to them | $\log N+\log W$ |
+| [Quadratic score and one residual](#quadratic-decisions) | Phase exponent $s$ and zero-slope test $j$, $Q=1/\gamma$ | $\log N+s\log Q+j\log(1+\log Q)$ |
 
 The first three rows hold at sufficiently small **fixed** positive margin
 $\gamma$. In each, a finite family of continuous scores must have zero
 sets with empty relative interior. The fourth allows shrinking margins
 under uniform separation and regularity conditions. The fifth uses
 $1/N\le\gamma\le\gamma_0$, a function affine in each input separately
-and a slope norm bounded away from zero.
+and a slope norm bounded away from zero. The sixth allows squares and
+zero slopes under the same margin range and ternary input grid.
 
 **Where the answers agree**
 
@@ -499,3 +501,36 @@ have $W=1$. At fixed margin all these cases agree with the
 [conditional dimension bound](#conditional-order). This proof needs
 neither independent queries on past coordinates nor a cost model for
 transition logic. Its constants can grow with the number of groups.
+
+## Quadratic decisions
+
+[How much memory does a quadratic decision require?](../notes/core/quadratic-decisions-and-vanishing-slopes.pdf) · [Proof](../notes/core/quadratic-decisions-and-vanishing-slopes.tex)
+
+Consider $H-z$ with a fixed quadratic or lower-degree $H$ bounded in
+magnitude by $1/2$. Each input, including the independent final $z$,
+is the mean of a separate group of $N$ ternary symbols. At tolerance
+$1/N\le\gamma\le\gamma_0$, write $Q=1/\gamma$. Each phase contributes
+a pair $(s,j)$. Take the lexicographic maximum, including $(0,0)$ for
+the final comparison. Optimal peak states have order
+
+$$
+N Q^s (1+\log Q)^j .
+$$
+
+A square or interaction with a future input fixes a way to shift the
+current counter. Count independent affine coefficients remaining after
+that shift, plus one if the scalar offset still varies at fixed coefficients.
+With only a scalar slope, count the rank of the slope and the coefficients
+of future inputs. Here $j=1$ precisely when a nonconstant slope reaches
+zero, the zero slice retains the full remaining rank and an independent
+offset varies on that slice. Otherwise $j=0$. Each scale of small slopes
+can require a different set of states because the counter absorbs less
+offset as the slope decreases.
+
+For $H=(a+xt+ty)/6$ the orders $x,a,t,y$ and $x,t,a,y$ both have
+real cut ranks $1,1,1$. Their peak pairs are $(2,0)$ and $(1,1)$.
+Only the first must keep the independent offset $a$ while the effect of
+$t$ still depends on $y$. This distinction also separates the bit budget
+from [exact algebraic width](../literature/papers/2025-ramya-roabp-order.md).
+The proof gives a subset recurrence for choosing the order. It does
+not charge transitions or price the rearrangement of operands.
