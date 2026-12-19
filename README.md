@@ -18,8 +18,8 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-[Choose a memory bound](research/results.md#choosing-a-memory-bound) for a
-specific input schedule, decision and tolerance.
+[Derive a prediction from the output contract](research/foundations.md#from-an-output-contract-to-a-memory-prediction)
+or [choose a memory bound](research/results.md#choosing-a-memory-bound) for a specific schedule.
 
 - **Theory.** The [fifteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
