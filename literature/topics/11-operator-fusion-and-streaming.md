@@ -426,5 +426,6 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 [Layer normalization](../papers/2016-ba-layer-normalization.md): Gain, bias and native operation semantics matter when transferring ideal normalized-domain assumptions to finite errors.
 
 - [Wang](../papers/2024-wang-approximate-counting.md) tracks the growth of count uncertainty across successive stream updates.
+- [Ramya and Shastri](../papers/2025-ramya-roabp-order.md) relate exact algebraic width to the rank across a layout cut for a quadratic family. Counting finite states inside each reduction requires a separate argument.
 
 - [Bella et al.](../papers/2013-bella-nested-product.md) separate decomposition and application costs for structured matrices using short Householder transformations.
