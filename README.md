@@ -18,7 +18,7 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-- **Theory.** The [nine core notes](notes/README.md#core) follow one decision
+- **Theory.** The [ten core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
@@ -33,7 +33,8 @@ change saves cycles, frees memory or reduces energy use.
 - **Which output is required?** With [asymmetric branch updates](research/results.md#directed-margins),
   a joint summary can certify a threshold decision using less memory than
   separate summaries. Requiring the actual branch index removes this saving
-  in the two-branch family.
+  in the two-branch family. For several branches, [pairwise agreement](research/results.md#joint-compatibility)
+  can hide a conflict that prevents sharing a counter across the group.
 - **Application.** The [three accelerator comparisons](code/README.md)
   separate the value of a better decision, the cost of keeping data alive
   and the effect of a different layout. On the same ConvNeXt inputs, even

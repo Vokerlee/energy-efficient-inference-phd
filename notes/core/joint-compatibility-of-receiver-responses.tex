@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{Can a single streaming state serve several downstream responses?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller accumulates a scalar while waiting for the context of
+a later graph operation. For each possible branch we allow a constant
+shift of the accumulated value when comparing histories. The best
+shift for a pair of branches need not agree with the shifts needed
+by other pairs. We characterize simultaneous agreement by a directed
+cycle condition and convert it into bounds on memory over time.
+Two matrix families have identical optimal tolerances for every pair
+of rows. At that tolerance one family allows every row to share a
+counter, while the other requires a factor proportional to the row
+count in the number of states. We give explicit assumptions on the
+graph interface and the order of the data.
+\end{abstract}
+
+\section{An additive interface in a tensor graph}
+
+The input first identifies a key $i$ in a finite set $I$ and supplies
+an integer level $h_0\in[0,R]$. The key can identify a row of a matrix
+or an earlier branch. Next come $R$ increments, each in $\{0,1,2\}$,
+giving a final level $h$. Then a late context $w$ in a nonempty finite
+set $W$ arrives, followed by an integer residual $q\in[0,T]$. All
+combinations are legal. The integer response of the remaining graph
+is $F_i(w)\in[0,A]$, with $A\le R$ and $T=3R+A$. The final score is
+\[
+                        h+F_i(w)+q .
+\]
+The graph inside $F$ can contain matrix products, nonlinearities and
+joins. The restriction is how the level enters the observed score.
+For instance $F_i(w)=e_i^\top B e_w$ for a matrix $B$ and standard
+basis vectors $e_i,e_w$. A strictly increasing scalar function after
+the addition preserves the analysis with transformed thresholds.
+
+For an integer $0\le b\le R/4$ require acceptance up to $T$,
+rejection above $T+b$ and permit either answer in between. The controller
+must output only this decision. Its cost $S$ is the minimum peak number
+of persistent states over one-pass deterministic implementations.
+The step is public, and all input-dependent storage counts. Transition
+work, static tables and the logic evaluating $F$ are free in this model.
+The assumptions make it possible to isolate the cost of retaining
+a key. They do not model execution time.
+
+As in \cite{cuts,joint}, two histories sharing a state must agree
+within $b$ in their scores before $q$ on every common continuation.
+Otherwise choose $q=T$ minus the smaller score. Conversely, for fixed
+$w$, scores spanning at most $b$ permit acceptance exactly when the
+minimum plus $q$ does not exceed $T$. Common increments cancel in
+the difference. The question is whether a single encoding can apply
+these facts to many keys at once.
+
+\section{Simultaneous shifts}
+
+For a nonempty subset $J\subseteq I$ define the directed excess and
+the smallest real tolerance attainable by a shared choice of shifts
+\begin{align}
+ D_{ij}&=\max_{w\in W}\big(F_i(w)-F_j(w)\big),\\
+ \rho(J)&=\min_{a\in\mathbb R^J}\max_{i,j\in J}
+                    \big(D_{ij}+a_i-a_j\big).
+ \label{eq:radius}
+\end{align}
+An offset $a_i$ can be interpreted as a representative level under key
+$i$. The maximum includes $i=j$. Let $\mathcal C(J)$ denote the simple
+directed cycles on $J$, including loops, and let $|C|$ count edges.
+
+\begin{proposition}\label{pr:mean}
+The required tolerance is
+\[
+        \rho(J)=\max_{C\in\mathcal C(J)}
+                   \frac{1}{|C|}\sum_{(i,j)\in C}D_{ij}.
+\]
+Integer shifts require exactly $\lceil\rho(J)\rceil$ for integer responses.
+\end{proposition}
+\begin{proof}
+A tolerance $t$ requires $a_j\ge a_i+D_{ij}-t$. Adding around each
+cycle gives the lower bound. Conversely, at the maximum cycle mean
+there is no positive cycle with weights $D_{ij}-t$. Add a source with
+zero-weight arcs to all vertices. Maximum path weights from this source
+are finite since repeating a cycle cannot increase the weight. These
+weights satisfy every inequality. At the rounded-up value of $t$ they
+are integers. This is the classical potential argument for difference
+constraints \cite{cycles}. Here all period lengths are one.
+\end{proof}
+
+Maximizing contexts for different edges need not coincide. The same
+offsets must work on every context, so each edge imposes its own
+constraint. A cycle witnesses incompatibility of the offsets. It does
+not describe a single execution visiting all contexts.
+
+\paragraph{How far can pairwise tests miss?}
+For $r=|J|\ge2$ write
+\[
+ P(J)=\max_{i,j\in J}\frac{D_{ij}+D_{ji}}{2}.
+\]
+This is the largest optimum for a pair with real shifts. The sum
+$D_{ij}+D_{ji}$ is the range of $F_i-F_j$. Then
+\begin{equation}
+ P(J)\ \le\ \rho(J)\ \le\ 2(1-1/r) P(J).
+ \label{eq:pair}
+\end{equation}
+Two-cycles give the first bound. For a cycle on $m$ vertices pick one
+of its vertices $v$. Since $D_{ij}\le D_{iv}+D_{vj}$, summing over the
+cycle costs at most $2(m-1)P(J)$. Divide by $m\le r$ and use
+Proposition~\ref{pr:mean}. The second matrix family below attains
+the upper bound. The common context set is important for the triangle
+inequality.
+
+\section{From compatibility to persistent memory}
+
+Call $J$ compatible if $\rho(J)\le b$. Define $\tau$ to be the
+smallest number of compatible sets covering $I$. Define a second
+quantity by assigning nonnegative weights to the keys,
+\[
+ \nu=\max\left\{\sum_{i\in I}\lambda_i\ \middle|\
+    \lambda_i\ge0,\quad\sum_{i\in J}\lambda_i\le1
+         \text{ for every compatible }J\right\}.
+\]
+Every cover costs at least $\nu$ by summing these inequalities.
+The two quantities need not be assumed equal.
+
+\begin{theorem}\label{th:cover}
+For the stated input interface and $R\ge1$,
+\[
+ (1-2b/R)(R+1)\nu\ \le\ S\
+ \le\ \max\{\tau(3R+A+b+1),\,3R+A+1,\,2\}.
+\]
+\end{theorem}
+\begin{proof}
+At any boundary from initialization through accumulation, take one
+history for each key in a state. Their levels satisfy all shift
+inequalities. Indeed, use a common zero continuation of the increments,
+then each possible context and the separating residual. Thus keys in
+one state form a compatible set. Within one key, levels in the same
+state have span at most $b$.
+
+For completeness, fix a key $i$. At boundary $j$ let $[l,u]$ range
+over the smallest intervals containing levels in individual states
+for this key. For each integer $x\in[0,R]$ follow the potential
+\[
+        \max_{[l,u]}\left(u-l-\tfrac12|l-x-j|\right).
+\]
+It starts nonnegative and stays at most $b$. Translate a maximizing
+state's histories by $1+\operatorname{sign}(x+j-l)$. The distance
+to the next target decreases by one if nonzero. Any extra decrease
+of the successor minimum is paid for by increased width. Thus at
+most $2b$ of the first $R$ boundaries can lack a minimum $x+j$.
+Different anchors hitting at the same time require distinct states.
+This is the moving-minimum argument of \cite{joint,wang}. Summed over
+boundaries, each key needs at least $(R-2b)(R+1)$ state incidences.
+Weight by $\lambda_i$. Each state at each boundary contributes at
+most one, so $RS\ge(R-2b)(R+1)\nu$.
+
+For the upper bound, assign each key to one covering group containing
+it. Choose integer shifts in that group. Their span is at most $A+b$
+by the inequalities in both directions. Normalize the minimum to zero.
+Store the group and the current level minus its shift. Add each increment
+directly to this counter. The possible stored values are in
+$[-A-b,3R]$. Given group $J$, stored counter $z$ and context $w$,
+use the lower endpoint
+\[
+                       z+\min_{i\in J}(a_i+F_i(w)).
+\]
+All candidates lie within $b$ of this value, even if some keys in
+the group cannot yield this particular stored counter. Clamp the lower
+endpoint to $[0,T]$ and retain it until $q$ arrives. The actual score
+before $q$ is in that interval, so clamping preserves the guarantee.
+The decoder then uses the minimum test. This proves the claimed width.
+\end{proof}
+
+The lower bound allows arbitrary immediate recoding at each step.
+The upper bound uses a fixed group and a translated counter, potentially
+requiring a table of group responses. A gap between $\nu$ and $\tau$
+leaves the optimal cost open.
+
+\section{Identical pair costs, different memory orders}
+
+Let $I=W=\{0,\ldots,n-1\}$ with $n\ge3$, $R\ge8n$ and $A=2n$.
+Use the same inputs, residual, tolerance and schedule for two matrices
+\[
+       B^{(1)}_{iw}=n\mathbf1_{\{i=w\}},\qquad
+       B^{(2)}_{iw}=2\big((i-w)\bmod n\big),
+\]
+where the remainder lies in $\{0,\ldots,n-1\}$. In the first family
+both directed excesses are $n$ for every distinct pair. Every subset
+of size at least two has $\rho=n$ by the zero shifts and a two-cycle.
+
+For the second family let $d=(j-i)\bmod n$ for distinct keys.
+As the context varies the second row index advances the remainder
+by $d$ with or without a wrap. Thus
+\[
+           D_{ij}=2(n-d),\qquad D_{ji}=2d .
+\]
+Every pair again has optimum $n$, even for integer shifts. Yet a subset
+of size $r\ge2$ in cyclic order has successive positive advances summing
+to $n$, including its closing edge. Its cycle mean is
+$2n(1-1/r)$. By \eqref{eq:pair} this is exactly $\rho$ for the subset.
+In particular at $b=n$ every pair can share a shifted counter but
+no triple can share one state, even in an arbitrary encoder.
+
+More generally, for integer $n\le b<2n$ the largest compatible group
+size in the second family is
+\[
+          r_*=\min\left(n,\left\lfloor\frac{2n}{2n-b}\right\rfloor\right).
+\]
+Every subset up to that size works. Uniform weights $1/r_*$ give
+$\nu\ge n/r_*$ and grouping consecutive keys gives
+$\tau\le\lceil n/r_*\rceil$. Hence Theorem~\ref{th:cover} gives
+\[
+        S_1=\Theta(R),\qquad S_2=\Theta(Rn/r_*).
+\]
+At $b=n$ this is a factor of order $n$ in states, or $\log_2 n+O(1)$
+extra bits, although all pairwise optimal tolerances agree. The
+discrepancy is about choosing a single consistent set of shifts.
+For shifts already fixed, checking every pair is sufficient.
+
+\paragraph{A small witness.}
+For $n=3$ the second response matrix and its directed excesses are
+\[
+ B^{(2)}=\begin{pmatrix}0&4&2\\2&0&4\\4&2&0\end{pmatrix},\qquad
+ D=\begin{pmatrix}0&4&2\\2&0&4\\4&2&0\end{pmatrix}.
+\]
+At $b=3$ the three forward edges require
+$a_1\ge a_0+1$, $a_2\ge a_1+1$ and $a_0\ge a_2+1$.
+Each pair admits a shift difference of one in its required orientation.
+Taken together the inequalities would give $a_0\ge a_0+3$.
+
+\section{Scope and use}
+
+For a graph with a shared accumulated level and late context, the
+directed excesses give a test for retaining one translated counter for
+a group of branches. A feasible potential supplies actual shifts. A
+cycle exceeding the tolerance rules out occurrence of those keys together
+in any state under the stated continuation assumptions. This is stronger
+than just rejecting a particular construction.
+
+This conclusion depends on the available histories. If each key has
+a restricted set of reachable levels, feasible shifts may be impossible
+to realize as representative histories. If different keys admit different
+futures, the excess on an edge must be evaluated on common futures and
+the pair bound may fail. A nonlinear interaction involving $h$ inside
+the receiver can remove the common additive interface. Requiring an
+exact index after accumulation forbids merging distinct keys. Likewise
+the cost of reading a table or evaluating several responses can outweigh
+any storage advantage. The calculation is a worst-case memory result.
+The examples are analytic, with no inference about trained workloads,
+device time or publication priority.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{cuts} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/c6c28c37de883f1d067e1fe23006c63459a575fa/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+Common futures and compatible answers.
+\bibitem{joint} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/c6c28c37de883f1d067e1fe23006c63459a575fa/notes/core/joint-state-and-directed-margins.tex}{When a decision costs less memory than its branch index and data together}.
+Counting repeated key incidences and compensating shifts.
+\bibitem{cycles} K. Bringmann, T. D. Hansen and S. Krinninger.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2017.124}{Improved Algorithms for Computing the Cycle of Minimum Cost-to-Time Ratio in Directed Graphs}, 2017, Sections 2.2--2.3.
+Classical cycle and potential certificates, with sign reversed here.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals for additive counters.
+\end{thebibliography}
+\endgroup
+\end{document}
