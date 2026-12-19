@@ -1,0 +1,126 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Metadata admission into an all-wide ingress calendar}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Static reservations and dynamic admission}\label{basis0}
+Fix an ordered stream of hardware matrix argument packets
+and construct an all-wide schedule at the declared number
+of operand slots and result slots. Let $r_i$ be packet $i$'s
+raw publication time and $d_i$ its wide issue start.
+The source beat times are frozen. Index unused ingress
+tokens in time order. A metadata transfer can split
+across these tokens. It must finish early enough for the
+observer to publish its decision by $d_i$.
+
+Use $L$ round-robin staging slots for metadata. The slot for
+packet $i$ can receive data only after the previous packet
+assigned to it reaches its protected issue start $d_{i-L}$.
+For the first $L$ packets the slot is available at the time
+origin. Metadata can be prepared from static descriptors
+before the corresponding operand values arrive. An observer
+still waits for the raw payload and its initiation slot.
+The staging and in-flight observer bytes are reserved before
+the number of remaining raw slots is chosen.
+
+\section{Maximum complete transfers for equal lengths}
+On the compressed idle-token line, let metadata request $i$
+have release $a_i$, exclusive deadline $b_i$ and length $p$
+tokens. Consider the case in which both $a_i$ and $b_i$
+are nondecreasing. Remove requests whose raw publication
+alone already violates the observer deadline. Scan the
+remaining requests in order. When there are $p$ free
+idle tokens after the release and before the deadline,
+assign the earliest such tokens. Otherwise skip the request
+and preserve all free tokens.
+
+This maximizes the number of complete transfers. First, any
+feasible subset admits a schedule that serves its requests
+in index order. If a token of request $j$ precedes a token
+of request $i$ with $i<j$, exchange their assignments.
+The earlier token is after $a_j\ge a_i$ and the later token
+is before $b_i\le b_j$. Removing inversions puts every
+request into one consecutive segment of the compressed
+idle-token line. Left-shifting these segments gives the
+earliest finish for that subset in that order.
+
+For any feasible ordered subset, compare its $k$th request
+to the greedy $k$th request. By induction the previous greedy
+finish is no later. Therefore the next request of the
+feasible subset would be feasible if reached before the next
+greedy success. The greedy success has no larger index
+and, by monotone release times and equal lengths, no later
+finish. Hence it cannot run out of requests at a smaller
+cardinality. This proves an optimality statement about
+complete transfers. It does not imply a maximal count of
+numeric admissions because value-dependent success is
+unknown at reservation time. Nonuniform lengths,
+incomparable windows and descriptor reuse need additional
+reasoning.
+
+\section{Protected decision timing}\label{basis1}
+The observer has a declared latency and initiation interval.
+On the recorded stream, a packet may wait for the observer
+only when the decision can arrive by its protected wide
+start $d_i$. It then executes narrow if numerically admissible
+or wide if not. If the decision misses that opportunity,
+it issues wide at its ordinary start and never depends on
+the late observer. By induction, its ordinary start under
+the fixed raw publication is no later than $d_i$: all
+preceding issue and result release constraints are no later.
+Waiting to an observed time no later than $d_i$ preserves
+that property, and the remaining issue duration is at most
+the original wide duration. All issue completions and result
+releases are therefore no later than the protected wide
+baseline. The result holds even if no packet meets the
+numerical narrow condition. A stricter rule can use only
+observations that are ready at the earliest ordinary start;
+it can make different greedy choices.
+
+\section{Advancing raw packets around immutable metadata}
+The raw publication times need not remain fixed. Keep the
+metadata tokens immutable. When a raw packet is eligible
+from its frontend and its predecessor's raw release, choose
+the earliest contiguous raw beat sequence that does not
+overlap those tokens. The packet's baseline raw beat
+sequence is always one feasible placement: all its raw
+eligibility times are no later than their counterparts in
+the protected schedule, by the issue and release induction.
+No baseline raw token was assigned to metadata. The earliest
+placement therefore finishes no later than that baseline.
+This closes the induction for raw publication as well as
+issue completion. It does not imply a gain over the fixed
+raw calendar carrying the same observer, since either can
+make different causal precision choices.
+
+This guarantee keeps the number of operand slots fixed.
+At the same byte budget, the protected schedule might
+have fewer raw slots than a wide-only execution. In that case
+the latency comparison must also account for the original
+wide schedule with more slots. An idle token is not free
+if using it forces a live metadata reservation carrying
+those extra bytes.
+
+\section*{Scope}
+The replay uses compact preactivation certificates on
+matched im2col and Winograd packets with supplied output
+budgets. The numerical policy is causal in packet order.
+The published times describe an aggregate ingress port and
+a fixed shape calendar. Per-bank port conflicts, native
+metadata placement, and physical timing or energy are not
+inferred from the model.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Static reservations and dynamic admission} (p.~\pageref{basis0}) and
+\emph{Protected decision timing} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-banked-compact-observer/README.md}{2026-12-16 banked compact observer}.
+\end{itemize}
+
+\end{document}

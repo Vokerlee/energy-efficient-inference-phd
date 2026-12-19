@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Operand placement and the cost of speculative packing across a link}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\paragraph{Two positions for the same numerical operation.}\label{basis0}
+Let an operation consume a logical packet of \(n\) activation
+values. Its wide representation uses \(W\) bytes and its packed
+representation uses \(P\) bytes including scale metadata,
+with \(0<P<W\). A link can deliver at most \(B\) bytes per
+tick. Suppose the same packing function and scale produce the
+same arithmetic in both placements. If packing executes after
+the link, the packed issue cannot become ready until all \(W\)
+original bytes have arrived and conversion completes. If packing
+executes before the link, only \(P\) bytes need cross for a narrow
+issue. Its ready time still depends on source availability,
+conversion, scale limits, arbitration and quality admission.
+Placing the converter upstream changes the premise of a
+matched wide-packet arrival argument. It does not by itself
+establish a benefit in elapsed time.
+
+\paragraph{Exact fallback with a pre-delivered packed copy.}
+Consider a cohort of \(N\) homogeneous logical packets, each
+ultimately issued once. The receiver can use a packed packet
+already sent if the issue decision admits it. Otherwise the
+full wide packet must be sent to preserve exactly the wide
+mode. Assume wide and packed messages share the same link,
+every narrow-selected packet had one packed message sent,
+no selected narrow packet also receives a wide message,
+and no earlier data or residual reconstruction contributes
+to fallback. Let \(p\) be the observed fraction finally
+choosing the narrow mode, and \(q\) the fraction sent in packed
+form, so \(0\le p\le q\le1\). These fractions describe a fixed
+measured or hypothetical trace.
+
+\begin{proposition}
+Under these assumptions the byte difference from sending
+all packets wide is \(N(qP-pW)\). For \(q>0\), a reduction in
+bytes occurs exactly when the fraction of sent packed packets
+that are useful satisfies \(p/q>P/W\).
+\end{proposition}
+\begin{proof}
+The packed messages occupy \(NqP\) bytes and the wide messages
+occupy \(N(1-p)W\). Subtract \(NW\) and divide by \(NqW\).
+\end{proof}
+When a packed copy is sent for every packet before knowing the
+decision, \(q=1\). If the payload is half the wide size, more
+than half of those decisions must use the packed copies to
+reduce traffic. Scale fields increase the threshold. Additional
+guards, messages or retry traffic must be added explicitly.
+Sending both representations irrespective of the final decision
+has a different count.
+
+\paragraph{Traffic and fallback deadline are independent.}\label{basis1}
+Retaining the original at the source still leaves a round trip
+and a wide transfer on fallback. For a fixed policy and deadline,
+let \(D\) denote when the admission result is available, \(L\)
+the delay from fallback selection until the wide sender can
+enter the link, and \(F_W(r)\) the deterministic completion
+time of a wide message first eligible at time \(r\) in the
+chosen reservation calendar. Then a packed-first policy can
+meet the no-delay fallback deadline \(T_W\) only when
+\(F_W(D+L)\le T_W\) in that calendar. A successful byte
+inequality is insufficient for this time condition. Reservation
+may need to preserve link slots and data lifetimes. On the other
+analytical, if the guard is known near the producer before any send,
+only one final representation may cross the link, eliminating
+the rejected packed traffic at the cost of deferring or moving
+that observation.
+
+\paragraph{Application to lowered convolution.}
+If the logical packet is a common raw window and its rounding
+precedes both exact lowerings, the same early packed source may
+support implicit im2col and Winograd. If the packed operand is
+a transformed Winograd plane, the producer must already have
+performed the required transform and the numeric guard concerns
+different values. A packed message before the feed bottleneck
+and a packed message prepared after it implement different
+transport schedules even when their matrix numerics are
+identical. A useful comparison must retain the wide fallback
+contract and include the actual chosen boundary.
+
+\paragraph{Next falsification.}
+Use the same guarded GEMM or convolution trace twice, first
+with the converter after the constrained feed and then with
+it before the feed. Keep result writes and fallback deadlines
+explicit. Test three causal alternatives: speculative early
+packing, selection before transport, and full-width delivery
+throughout. Verify the byte count for each realized trace and
+separately check its reservation feasibility. The current
+cohort result motivates this comparison by showing that an
+instantaneous local converter cannot overcome the cold matched
+arrival policy. No distribution of late guard acceptance has
+yet been established for the accelerator workload.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two positions for the same numerical operation} (p.~\pageref{basis0}) and
+\emph{Traffic and fallback deadline are independent} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

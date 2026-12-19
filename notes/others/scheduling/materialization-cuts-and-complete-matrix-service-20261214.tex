@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Materialization cuts, source ingress and complete matrix service}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing results being extended}
+This piece is analytical, unexecuted. It is not part of any previous frozen numerical gate.
+The earlier packet-cost piece already gives the ABBAAB four-versus-six issue
+example, an extra-scan byte cancellation, and distinct per-packet versus final
+return contracts. The earlier cut-placement piece already gives a SERIALIZED
+scan floor\cite{packets,cut}. Those are not rediscovered here.
+
+The additional audit constructs a complete resident operand instance, includes
+strong BF16 reuse and direct selection controls, and distinguishes conserved
+raw-source traffic from native operand traffic under overlapped service.
+Bottleneck ceilings and boundary-specific intensity are ordinary Roofline
+foundations\cite{roof}; additive energy accounts also have established prior
+\cite{energy}. These calculations support the broader observation/synthesis
+research and do not establish a new roofline theory, practical optimization
+or chosen PhD topic.
+
+\section{One declared dense matrix instance}\label{basis0}
+Use$X\in\mathrm{BF16}^{M\times K}$ and$W\in\mathrm{BF16}^{K\times N}$,
+with$M=N=128$ and$K=768$. These are EXAMPLE dimensions, not a rule that$M$
+must equal128. Divide each source row into six128-value units with magnitude
+word$ABBAAB$, where
+\[
+        A=2^{-25},\qquad B=9/8,\qquad\varepsilon=2^{-26}.       \tag{1}
+\]
+Each scalar may independently have either sign; the source rows need not be
+identical or broadcast. Every entry of$W$ is an independently chosen sign
+$+1$ or$-1$. There is no all-ones weight shortcut or zero sparsity assumption.
+These are a constructed dense family, not a measured neural distribution.
+
+The local encoding requirement is coordinatewise absolute error at most
+$\varepsilon$, using covered nearest E4M3FN or E5M2 at a shared power-of-two
+scale per chosen source packet. Range/subnormal parameters are the standard
+ones\cite{fp8}. A homogeneous pair admits exact E4 encoding. A mixed pair
+fails E4: covering$9/8$ requires scale exponent at least$-8$, whose minimum
+quantum$2^{-17}$ loses the tiny source. Mixed pairs also fail E5: a normal
+three-bit significand approximates$9/8$ with error at least$1/8$; a subnormal
+or coarser scale cannot improve on its unbounded-exponent precision set.
+The source signs do not change these absolute-error statements.
+
+Consequently fixed pairs$(1,2),(3,4),(5,6)$ all fall back, while
+\[
+                      A\mid BB\mid AA\mid B                \tag{2}
+\]
+uses two BF16 and two FP8 packets. The existing earliest-valid-pair greedy
+obtains(2); a more elaborate optimizer is unnecessary at equal issue prices.
+A STATIC oracle choosing the favorable starts also obtains(2), so this single
+word proves no need for dynamic selection. An unrestricted static favorable
+schedule must not be presented as a weak baseline. Conversely a source word
+such as$AABBAA$ favors the other fixed phase. This establishes dependence on
+source placement, not a practical prevalence or energy result.
+
+Both arguments use the same format in a native packet: BF16$K_b=128,N_b=128$
+or FP8$K_b=256,N_b=128$. The FP8 weight submatrix has entries$\pm1$ exactly;
+there is no assumed mixed FP8-by-BF16 multiplication. Independent argument
+scales and their output rescaling are an EXPLICIT PROPOSED service obligation,
+not an assertion that the current ISA supplies those headers. Shifted K starts
+at multiples128 must be legal for FP8; a fixed256-start mask changes(2).
+
+Exact operand representation does not guarantee bit-identical native GEMM or
+final task quality: FP8 accumulation and changed partial-sum boundaries need
+separate arithmetic/propagation contracts. The following is a transport/service
+audit conditional on numerical admissibility, not such a task certificate.
+
+\section{Resident capacity and the strongest simple loading control}
+The complete BF16 matrices each occupy196608bytes. Together they require
+393216bytes, which sets the minimum shared argument capacity for simultaneous residency. The final FP32 result
+occupies65536bytes. Assume both capacities are available. Thus the BF16 baseline can retain both complete arguments,
+load each once from general memory, reuse each weight panel over all128rows,
+and keep the running output in place. No extra general-memory load or partial
+spill is forced by capacity in this example.
+
+Under(2), the mixed-format X payload is131072bytes and the corresponding
+mixed-format weight panels also total131072bytes. Retaining BOTH original
+BF16 matrices and BOTH encoded payloads simultaneously uses655360bytes before
+headers/control/scratch. This isolated footprint does not supply the necessary ports or a complete allocator. It also shows why the
+smaller encoded footprint alone proves no avoided spill here.
+
+For$J$ native row-vector issues, the fixed-byte LHS interface transports$256J$
+bytes. The baseline uses$J_0=6M=768$ and(2) uses$J_1=4M=512$. Each RHS native
+panel occupies32768bytes in either format; six versus four prepared panels
+need196608 versus131072bytes of panel payload, reused over source rows.
+RHS preload bandwidth and overlap are unknown, not inferred from the LHS port.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Declared quantity & BF16 baseline & Mixed plan(2)\\
+\midrule
+Original X bytes before downstream conversion &196608&196608\\
+Original W bytes if not already encoded &196608&196608\\
+Native LHS payload bytes &196608&131072\\
+Prepared RHS panel payload bytes &196608&131072\\
+Native row-vector issues &768&512\\
+Per-issue return bytes, IF every panel retires &393216&262144\\
+Final FP32 output bytes &65536&65536\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two return rows are different interfaces. If the device preserves an
+accumulator across K panels and returns only the final output, the variable
+per-panel return saving disappears. If each fixed-block product retires a
+128-FP32 vector, those512bytes per issue are real interface work but need not
+be written as separate tensors: streaming accumulation can avoid a spill.
+Neither form of accumulator continuation is inferred solely from FP32 output.
+
+\section{The raw-ingress floor under overlapped service}\label{basis1}
+Consider$Mn$ independent128-BF16 source units, with$m$ valid pairs per row.
+The same conversion-after-read placement must consume
+\[
+       D=256Mn\quad\hbox{raw bytes},\qquad J=M(n-m)
+                           \quad\hbox{native row-vector issues}. \tag{3}
+\]
+Here source values are already materialized as BF16, and no earlier encoded
+copy, compression, alias shortcut or receiver-insensitive source omission is
+supplied. Let$R>0$ be the sustainable RAW source-read bandwidth in bytes per
+cycle. This is NOT identified with the known256byte native LHS feeder.
+Normalize the array's ideal row-issue rate to one per cycle for this analysis.
+Any implementation under this access contract satisfies
+\[
+                      T\ge\max\{D/R,J\}.                   \tag{4}
+\]
+Encoder service, RHS, return service, dependencies and start/drain time can
+only add further constraints. Equation(4) is a lower bound, not an achievable
+schedule or a physical latency measurement. An ideal fully overlapped fluid
+model attains the maximum only if all required resources and buffers permit it.
+
+A necessary raw bandwidth to sustain the entire ideal array-side saving is
+\[
+                    R\ge\frac{D}{J}
+                          =\frac{256n}{n-m}.                \tag{5}
+\]
+The concrete$n=6,m=2$ example needs at least384raw bytes/cycle for its ideal
+512cycle issue phase. If CONDITIONALLY$R=256$, the raw-source floor is768cycles
+for both variants; the ideal overlapped two-resource models therefore tie.
+This does not prove equal real finite-job latency. With fully SERIALIZED load
+and issue phases instead, the same simplified costs are$768+768$ versus
+$768+512$, so there can still be a smaller benefit. Do not mix the max and sum
+models. Neither model includes unknown setup/RHS/return service by omission.
+
+If a producer has already emitted a valid encoded X BEFORE the charged memory
+boundary, the read demand can instead be$256J$ and this particular raw floor
+changes. Producer computation, source observation, coding and writes have
+moved; they have not disappeared. A shared array cannot hide an extra producer
+GEMM behind a consumer GEMM on that same array. Upstream throughput and serial
+layer work still constrain end-to-end benefit.
+
+\section{Paid observations, encoding and energy break-even}
+A complete capability observer can be merged while source words are read, but
+it does not itself produce the final FP8 codes. Knowing the scale after a
+packet is complete may require a raw scratch buffer, an exact continuation
+carrier, or a tentative code with a valid rollback/replay route. It is NOT
+sound to declare a separate full scan mandatory while denying equally fused
+load observation or tentative coding to the baseline.
+
+For this constructed family a trial scale chosen from the first nonzero value
+of a HOMOGENEOUS packet can be validated on the remaining values. That direct
+chosen-mode control needs neither the entire set of legal scales nor both
+format capabilities. On arbitrary inputs the procedure must certify every
+emitted code, and failed trials pay replay/storage or safe fallback; its costs
+cannot be extrapolated from this favorable family. Numerical success alone
+also does not mean coding and checking occupy free issue slots.
+
+Let$\Delta E_{\rm move}$ be the priced difference of transport and storage
+EVENTS across all named boundaries, including common-load cancellation.
+Let$\Delta E_{\rm arith}$ be baseline minus candidate native arithmetic energy,
+$E_{\rm extra}$ all new observation/coding/scale/header/setup/recovery energy,
+and$P_0\ge0$ a declared common background power. Then benefit requires
+\[
+ E_{\rm extra}<\Delta E_{\rm move}+\Delta E_{\rm arith}
+                                      +P_0(T_0-T_1).         \tag{6}
+\]
+All terms have energy units. The dense mathematical MAC count is unchanged;
+lower precision changes per-operation cost, which is not measured here.
+Use time-dependent$\int P_0(t)dt$ if constant background power is unjustified.
+Summing bytes from different SRAM/port levels with one coefficient is only a
+named hypothetical control, not a calibrated energy estimate.
+
+The old1737versus15442 optional precision-check count is not any term in(6)
+without a physical pricing model. Similarly, a QFlash wrapper's kernel-only
+latency path excludes its preceding range/quantization work\cite{qflash}; that
+scope distinction does not establish the performance of this proposed device.
+
+\section{Decision from this audit and the next scientific obligation}
+For this finite instance, complex packet optimization and whole-capability
+observation have NO demonstrated advantage over earliest valid pairing and
+direct chosen-mode tests. There is no capacity-induced source reload to save.
+The possible reduction of downstream native traffic is real within its
+contract, while raw upstream traffic is conserved for downstream conversion.
+This is a useful negative control, not evidence that quantization is useless.
+
+A richer case must demonstrate an actual need for late regrouping, multiple
+consumer views or recovery, together with a priced acquisition/encoding route.
+The previous canonical action observer then becomes one component, not the
+objective. The useful prediction is which materialization boundary must move
+or which retention/ISA service must change before a proposed saving is even
+attainable. This can be checked analytically before another neural-network
+campaign. No numeric run is justified merely to reproduce the table or(5).
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One declared dense matrix instance} (p.~\pageref{basis0}) and
+\emph{The raw-ingress floor under overlapped service} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{packets} companion note:
+\texttt{finite-\allowbreak{}state-\allowbreak{}cost-\allowbreak{}analysis-\allowbreak{}of-\allowbreak{}adaptive-\allowbreak{}numerical-\allowbreak{}packets-\allowbreak{}20261214.tex}.
+\bibitem{cut} companion note:
+\texttt{late-\allowbreak{}query-\allowbreak{}cut-\allowbreak{}placement-\allowbreak{}20261213.tex}.
+\bibitem{roof} S. Williams,A. Waterman,D. Patterson. Roofline: An Insightful
+Visual Performance Model for Multicore Architectures. CACM52(4),65--76,2009.
+\url{https://doi.org/10.1145/1498765.1498785}.
+Focused boundary definition and model formula refreshed14December; no reproduction.
+\bibitem{energy} M. Ghane et al. Power and Energy-efficiency Roofline Model
+for GPUs. arXiv1809.09206v1,2018.
+\url{https://arxiv.org/html/1809.09206v1}.
+SectionII/equations1--10 refreshed; hardware parameters not transferred.
+\bibitem{fp8} P. Micikevicius et al. FP8 Formats for Deep Learning.
+arXiv2209.05433v2. Existing focused Sections2--3/Table1 review, not rereproduced.
+\bibitem{qflash} S. Oh et al. QFlash. IJCAI2026.
+Pinned submitted source\texttt{46adca5a179f\allowbreak{}7a52ab701199\allowbreak{}16fe09870121\allowbreak{}be86},
+\texttt{qflash/kernel.py}, lines254--324 refreshed14December2026.
+\url{https://github.com/EfficientCompLab/qflash/blob/46adca5a179f7a52ab70119916fe09870121be86/qflash/kernel.py}.
+No code execution or claim about all paper timings.
+\end{thebibliography}
+\end{document}

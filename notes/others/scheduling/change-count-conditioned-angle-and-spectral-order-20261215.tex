@@ -1,0 +1,244 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\title{Changed-code counts, attainable error angles and conditioned receiving order}
+\author{}
+\date{15 December2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+All derivations here are analytical. No new numerical experiment, implementation,
+compilation or formal verification has run.  No scientific priority or hardware gain is
+established. The preceding fixed-pattern note is unchanged and separately scoped.
+
+The spectral comparison is classical: a squared-loss difference is the inner
+product of an error sum and difference, and the generalized Wielandt inequality
+controls its sign under a conditioned linear map\cite{lin}. The preceding
+floor-order note already derives the equivalent rank-two contrast eigenvalue
+calculation\cite{floor}. That matrix argument is not invented here. The question
+is the exact FINITE source extremum after observing how many adjacent-grid
+codes change, and whether it improves an honestly matched simple baseline.
+
+\section{Finite source, adjacent quantizers and the observation}\label{basis0}
+Fix integers $K\ge1$, $b,p$ with $3\le p\le b-2$, and define
+\[
+ \delta=2^{1-b},\qquad h=2^{b-p-1}\ge2,\qquad\Delta=2h\delta.
+\]
+Sources range independently over $\{1,1+\delta,\ldots,2-\delta\}^K$.
+Fine/coarse quantizers $Q_f,Q_c$ use nearest-even grids $\Delta\mathbb Z$ and
+$2\Delta\mathbb Z$, fixed scale, and endpoint two. There is no clipping,
+changing exponent binade or changing receiver weights.
+Let $H=\{i:Q_f(x_i)\ne Q_c(x_i)\}$, let $s=|H|$, and put $U=H^c$.
+The preceding note\cite{pattern} proves that $H$ is the set of odd fine-grid
+indices. Its count can be collected during conversion without another GEMM.
+This is a standard parity fact, not a new codec or free circuit.
+
+For $s>0$, write the source-unit residuals $a=(Q_f(x)-x)/\delta$ and
+$c=(Q_c(x)-x)/\delta$ as
+\[
+ a_i=-\kappa_i(h-t_i),\quad c_i=\kappa_i(h+t_i)\ (i\in H),
+ \qquad a_j=c_j=z_j\ (j\in U),                             \tag{1}
+\]
+where $\kappa_i\in\{-1,1\}$, $t_i\in\{1,\ldots,h\}$ and
+$z_j\in\{-h,\ldots,h\}$. All combinations are attainable within the stated
+finite source class, including the coarse nearest-even convention at $t_i=h$;
+the explicit centers are supplied in the preceding note. Source signs are
+positive; $\kappa_i$ denotes rounding direction, not source sign.
+Put
+\[
+ T=\sum_{i\in H}t_i>0,\qquad Z=\sum_{j\in U}z_j^2,
+ \qquad d=\|c\|^2-\|a\|^2=4hT.                            \tag{2}
+\]
+All norms in this piece are Euclidean unless marked otherwise.
+
+\section{The classical matrix threshold for one error pair}
+Let $V\in\mathbb R^{N\times K}$, $N\ge K$, have full column rank, and let
+$G=V^TV$. For a condition bound $q\ge1$, consider ALL such receivers with
+$\kappa_2(V)\le q$, where $\kappa_2$ is the largest divided by the smallest
+singular value. The comparison is $\|Va\|^2\le\|Vc\|^2$ in decoded-real
+arithmetic, not a claim about a rounded native reference or final network task.
+Define
+\[
+ B=\|a\|^2\|c\|^2-(a^Tc)^2\ge0,
+ \qquad R=\sqrt{1+4B/d^2}\ge1.                              \tag{3}
+\]
+The matrix $cc^T-aa^T$ has two possibly nonzero eigenvalues
+$d(1+R)/2$ and $d(1-R)/2$. Normalizing the minimum eigenvalue of G to one,
+the smallest contrast over spectra in $[1,q^2]$ is therefore
+\[
+ \frac d2\{(1+R)+q^2(1-R)\}.                              \tag{4}
+\]
+Assign the larger eigenvalue of G to the negative contrast direction to attain
+this bound. Thus, for $R>1$, universal order for this one error pair holds iff
+\[
+                    q\le\sqrt{\frac{R+1}{R-1}}.              \tag{5}
+\]
+For $R=1$ the contrast is positive semidefinite and no conditioning restriction
+is needed. These are standard spectral/Wielandt facts, not a new inequality.
+Rectangular full-column-rank receivers use the SPD Gram; a rank-deficient
+receiver cannot be inserted by discarding its zero singular values.
+
+\section{An exact extremum after observing the number of changed codes}\label{basis1}
+The wedge identity and (1)--(2) give
+\[
+ B=4h^2\left(s\sum_{i\in H}t_i^2-T^2+sZ\right),\qquad
+ R^2=\frac{s(\sum_{i\in H}t_i^2+Z)}{T^2}.                  \tag{6}
+\]
+The unchanged residuals are a forcing term even though their codes agree.
+Their maximum $Z=(K-s)h^2$ is attainable at fine midpoint sources.
+
+\begin{proposition}[analytical; exact finite-source angular extremum]
+For $1\le s\le K$, the maximum $R^2$ over all actual sources with this count is
+\[
+ R_*^2=\max_{0\le j\le s,\ j\in\mathbb Z}
+ \frac{s\{s+j(h^2-1)+(K-s)h^2\}}{\{s+j(h-1)\}^2}.           \tag{7}
+\]
+It suffices to check floor and ceiling, clamped to $[0,s]$, of
+\[
+                 j_*=\frac{s}{h+1}
+                      -\frac{2(K-s)h^2}{h^2-1}.              \tag{8}
+\]
+\end{proposition}
+\begin{proof}
+First maximize Z. Holding all other $t$ fixed, the remaining ratio has form
+$(A+t^2)/(D+t)^2$ with nonnegative constants A,D. If $s>1$, D is positive and
+its derivative has the sign of $Dt-A$, so its maximum on $[1,h]$ occurs at
+an endpoint. For $s=1$, D=0 and the ratio is $1+A/t^2$, likewise maximized
+at an endpoint (constant if A=0). Replacing coordinates one by one supplies
+an endpoint maximizer with $j$ coordinates h and $s-j$ coordinates one,
+which proves(7). Differentiating that rational function of j gives the unique
+interior peak at(8); outside the interval it is monotone. The two nearest
+integers or a clamped endpoint therefore suffice. All these endpoints and
+unchanged residuals are actual finite source values by(1).
+\end{proof}
+
+\begin{theorem}[analytical; sharp for the receiver family, not a fixed known V]
+For $s>0$ and $R_*>1$, every full-column-rank real receiver with
+$\kappa_2(V)\le q$ has fine-no-worse loss on EVERY source with exactly s changed
+codes iff
+\[
+                         q\le q_*:=\sqrt{\frac{R_*+1}{R_*-1}}. \tag{9}
+\]
+If $R_*=1$, use $q_*=+\infty$. At $s=0$ the two reconstructions are identical.
+\end{theorem}
+\begin{proof}
+Apply(4)--(5) and the attained maximum(7). Above the threshold, choose its
+attaining finite source and $G=I+(q^2-1)P_-$, where $P_-$ is the negative
+contrast-eigenspace projector. Its SPD square root is a real square receiver;
+zero output rows may be appended for N>K. This produces a strict reversal.
+Equality in(9) allows a tie. The sharp receiver may require irrational entries;
+sharpness in a finite BF16/FP8 weight alphabet is NOT established.
+\end{proof}
+
+If $s(h-1)\le2(K-s)h^2$, then $j_*\le0$ and(7) reduces exactly to
+\[
+                          R_*^2=1+\frac{(K-s)h^2}{s}.         \tag{10}
+\]
+For $s=K$, the continuous endpoint-mixture bound gives
+$R_*\le(h+1)/(2\sqrt h)$; equality holds when $h+1$ divides K.
+This follows either by maximizing(7) over real j or by the classical
+bounded-support moment/chord argument\cite{variance}. Thus the corresponding
+receiver threshold is at least $(\sqrt h+1)/(\sqrt h-1)$, with the finite-count
+rounding in(7) resolving exact attainability. The moment inequality is prior;
+no stochastic source model or distributional guarantee is introduced.
+
+\section{A strong simple baseline: the improvement can be negligible}
+An observer using separate spectral norm bounds already proves the order if
+$q\le\|c\|/\|a\|$; a zero fine residual is safe separately.
+Over the SAME count-conditioned finite source class, its uniform threshold is
+\[
+ q_{\rm norm}^2=
+ \frac{s(h+1)^2+(K-s)h^2}{s(h-1)^2+(K-s)h^2}.                \tag{11}
+\]
+Indeed $\|c\|^2/\|a\|^2=1+4hT/(\sum_{H}(h-t_i)^2+Z)$.
+Increasing a $t_i$ increases its numerator and decreases its denominator;
+increasing Z decreases the ratio. Its attained minimum therefore has every
+$t_i=1$ and maximal Z. This is an existing two-norm baseline with an explicit
+finite specialization, not a proposed new controller.
+
+At $K=256,s=128,h=8$, (10)--(11) give the EXACT values
+\[
+ q_*^2=\frac{33+\sqrt{65}}{32},\qquad
+ q_{\rm norm}^2=\frac{145}{113},\qquad
+ q_*^2-q_{\rm norm}^2=\frac{2}{113(113\sqrt{65}+911)}
+                                                    <\frac1{100000}. \tag{12}
+\]
+The strict positivity follows from $113^2\,65-911^2=64$; using
+$113\sqrt{65}>911$ proves the displayed upper bound. Since both thresholds
+exceed one, $q_*-q_{\rm norm}<1/200000$.
+A complicated angular implementation is not justified by this half-changed
+slice: the matched simpler norm baseline nearly saturates the sharp guarantee.
+This is NOT a statement that real networks have half their codes changed.
+
+When $K=s$ is divisible by $h+1$, instead
+\[
+ q_*=(\sqrt h+1)/(\sqrt h-1),\qquad
+ q_{\rm norm}=(h+1)/(h-1),                                  \tag{13}
+\]
+so the source-promise-dependent improvement can be material. Its occurrence
+in trained networks, total selection cost and actual value remain unmeasured.
+An available pointwise norm or angular summary gives more information than
+this count-only interface and is a required stronger control in any experiment.
+
+\section{Implementation scope, physical interfaces and research decision}
+Condition (9) is relative to a family described only by a conservative condition
+bound, not an exact decision for each fixed V. Failing it proves a receiver
+exists with a reversal, not that the current receiver fails. The preceding
+full-Gram sign criterion remains the stronger fixed-receiver characterization.
+An approximate singular value is not a certified positive minimum. Weight
+preparation, metadata precision/versioning and operator partitioning are paid;
+no activation calibration is assumed to supply a missing proof.
+
+A runtime lookup is possible in principle: for a fixed K,h and a VALID condition
+upper bound, prepare safe bits for counts0,...,K, then index by s. At K256 this
+uses257logical bits, or33bytes when packed, plus count and operator metadata.
+There is no need to evaluate square roots each cycle. Equivalently compare
+$\chi^2R_*^2\le1$ with $\chi=(q^2-1)/(q^2+1)$ using outward/exact arithmetic.
+LUT synthesis, finite safety and physical service are NOT implemented or free.
+Prepared rank/support tables already exist in the research; a lookup is not
+new ISA or a demonstrated energy result.
+
+For N128/K256 ONE physical output panel is rank-deficient. This finite-condition
+family applies to a full-column-rank full operator, possibly several N128
+panels; it must not be used by ignoring the panel's zero singular values.
+The precision p is a significand-grid parameter, not storage width. E4/E5
+byte formats supply the b8/p4/p3 single-binade example; this theorem does not
+establish a direct BF16-to-FP8 energy advantage or a new native INT/FP4 mode.
+Both quantizers use the SAME weights; changing weight formats or native
+reduction adds separate arithmetic obligations.
+
+This is supporting finite numerical/observation theory, not a chosen PhD topic
+or a new matrix apparatus. The half-change negative baseline prevents opening
+a gate merely because(9) is sharper. Do not start a model-frequency sweep or
+repeat small angle checks. Before implementation, a useful client must beat
+matched pointwise norm/conditional/row controls after charging its acquisition
+and complete service. If that distinction is absent, keep the theorem and
+pursue the independent comparative-model-fidelity branch.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Finite source, adjacent quantizers and the observation} (p.~\pageref{basis0}) and
+\emph{An exact extremum after observing the number of changed codes} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{pattern} analytical companion:
+\texttt{midpoint-\allowbreak{}patterns-\allowbreak{}conditional-\allowbreak{}order-\allowbreak{}and-\allowbreak{}count-\allowbreak{}information-\allowbreak{}20261215.tex}.
+Finite source realization/parity and fixed-receiver criteria; no published proof.
+\bibitem{floor} analytical companion:
+\texttt{sharp-\allowbreak{}conditioning-\allowbreak{}and-\allowbreak{}rank-\allowbreak{}boundaries-\allowbreak{}for-\allowbreak{}floor-\allowbreak{}order-\allowbreak{}20261215.tex}.
+Classical rank-two extremization, not evidence for the new source-count maximum.
+\bibitem{lin} M. Lin and G. Sinnamon. The Generalized Wielandt Inequality in
+Inner Product Spaces. arXiv:1201.6294,2012.
+\url{https://www.math.uwo.ca/faculty/sinnamon/pdf/wielandt.pdf}.
+Existing focused Theorem3.1/equality and(3.2) review; no new matrix inequality.
+\bibitem{variance} R. Bhatia and C. Davis. A Better Bound on the Variance.
+Amer. Math. Monthly107(4),353--357,2000.
+\url{https://doi.org/10.1080/00029890.2000.12005203}.
+Existing bibliographic/secondary scalar review only. Original full text remains
+unavailable in this turn; the elementary moment specialization is derived here.
+\end{thebibliography}
+\end{document}

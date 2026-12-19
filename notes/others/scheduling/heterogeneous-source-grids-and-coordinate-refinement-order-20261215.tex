@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\title{Heterogeneous source grids and the granularity of universally safe precision refinement}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and question}
+This is a NEW analytical derivation AFTER the native-fidelity gate49429730535.
+No numerical run, independent proof checker, compilation or publication
+has checked this piece. Earlier uniform-grid gates do not validate its
+heterogeneous pair lemma or subset theorem.  Scientific priority is unresolved.
+
+The uniform nearest-even order and its coordinate-binade scaling are
+preserved in the companion source-resolution and nested-grid notes. Here
+fine precision may differ by coordinate, and only a chosen subset changes.
+The question is whether independent safe refinement steps can realize every
+universally safe joint refinement. Quadratic metrics, diagonal dominance,
+coordinate descent and coupled decisions are prior; a counterexample to
+local-to-global inference alone is not a new scientific apparatus.
+
+\section{Sources, reconstructions and the comparison}\label{basis0}
+Fix integers $N,K\ge1$ and a fixed decoded receiver
+$V\in\mathbb R^{N\times K}$ with Gram matrix $G=V^TV$.
+Coordinate $i$ has source precision $b_i\ge4$, fixed binade exponent
+$e_i\in\mathbb Z$, source unit $d_i=2^{e_i+1-b_i}$, and alphabet
+\[
+ \mathcal X_i=2^{e_i}\{1,1+2^{1-b_i},\ldots,2-2^{1-b_i}\}.
+\]
+Coordinates range independently: $x\in\prod_i\mathcal X_i$.
+Choose fine precisions $3\le p_i\le b_i-1$ and put
+\[
+ \Delta_i=2^{e_i+1-p_i},\qquad
+ h_i=\Delta_i/(2d_i)=2^{b_i-p_i-1}\in\mathbb Z_{\ge1}.
+                                                        \tag{1}
+\]
+The fine rule $Q_i$ is scalar nearest-even rounding to
+$\Delta_i\mathbb Z$, with no clipping, FTZ or reconstruction rounding.
+Let $S\subseteq\{1,\ldots,K\}$ be the coordinates allowed to coarsen.
+An admitted coarse vector $z$ has $z_i\in2\Delta_i\mathbb Z$ for $i\in S$
+and $z_j=Q_j(x_j)$ for $j\notin S$. The coordinates in $S$ can be selected
+jointly without a local-window restriction. Define
+\[
+ E_f(x)=\|V(Q(x)-x)\|_2^2,\qquad E_c(x,z)=\|V(z-x)\|_2^2.
+                                                        \tag{2}
+\]
+These are exact decoded-value losses, not native reduction or task losses.
+The source and lattice premises are essential, including fixed exponents.
+
+\section{A heterogeneous integer pair lemma}
+For source-unit residuals $r_i=(Q_i(x_i)-x_i)/d_i$ and
+$s_i=(z_i-x_i)/d_i$, nearest-even implies
+\[
+ |r_i|\le h_i,\quad s_i=r_i+2h_i k_i,\quad k_i\in\mathbb Z,
+ \quad k_i\text{ odd}\Longrightarrow |r_i|\le h_i-1.
+                                                        \tag{3}
+\]
+Outside $S$, $k_i=0$. Define $D_i=s_i^2-r_i^2$ and
+$C_{ij}=s_i s_j-r_i r_j$.
+\begin{lemma}[analytical]
+For any integer $h_i,h_j\ge1$ and pairs satisfying (3),
+\[
+ D_i\ge0,\qquad 2|C_{ij}|\le h_jD_i+h_iD_j.             \tag{4}
+\]
+If $k_j=0$, the stronger bound $2|C_{ij}|\le h_jD_i$ holds.
+\end{lemma}
+\begin{proof}
+For a single coordinate, $D_i=4h_i k_i(h_i k_i+r_i)$.
+For nonzero $k_i$, (3) gives
+$D_i\ge4h_i|k_i|$: if $|k_i|=1$ use the odd-index exclusion;
+if $|k_i|\ge2$ use $h_i|k_i|-|r_i|\ge h_i\ge1$.
+This proves nonnegativity and the stronger assertion when $k_j=0$.
+
+For the full pair let $a=k_i$, $b=k_j$, and let $\epsilon(a)$ be one
+when $a$ is odd and zero otherwise. Divide
+$h_jD_i+h_iD_j+2C_{ij}$ by $4h_i h_j$ and minimize its linear residual
+terms over the intervals permitted by (3). The resulting lower bound is
+\[
+ P=h_i a^2+h_j b^2+2ab
+ -(1-\epsilon(a)/h_i)|h_i a+b|
+ -(1-\epsilon(b)/h_j)|h_j b+a|.                           \tag{5}
+\]
+Negating the second residual and $b$ handles the other sign of $C_{ij}$.
+
+First suppose $h_i=h_j=1$. Put $t=a+b$. Then
+$P=t^2-(2-\epsilon(a)-\epsilon(b))|t|$.
+If $t$ is odd, the coefficient of $|t|$ is one.
+If $t$ is nonzero even, $|t|\ge2$ and that coefficient is at most two.
+Thus $P\ge0$, also for $t=0$.
+
+Otherwise exchange the coordinates, if needed, so $h_j\ge2$.
+Drop the nonnegative parity corrections in (5), calling the result $Q$.
+The triangle inequality and integer nonnegativity give
+\[
+ Q\ge Q_{1,2}+(h_i-1)(a^2-|a|)+(h_j-2)(b^2-|b|),
+ \quad Q_{1,2}=a^2+2b^2+2ab-|a+b|-|a+2b|.               \tag{6}
+\]
+With $t=a+b$, $Q_{1,2}=t^2+b^2-|t|-|t+b|$.
+For $|t|=0$ or $|t|\ge2$, the bound
+$t^2-2|t|+b^2-|b|$ is nonnegative.
+For $|t|=1$ and $|b|\ge2$ it is also nonnegative.
+For the remaining six signed cases, direct substitution leaves only
+$(a,b)=(\pm1,0),(0,\pm1)$ negative, with value $-1$.
+For these four unit vectors, (5)'s corresponding parity correction is
+exactly one and $P=0$. All other integer pairs have $Q\ge0$.
+This proves (4). The use of integer shifts and integer $h_i$ cannot be
+replaced silently by continuous residuals or arbitrary rational scales.
+\end{proof}
+
+\section{Exact subset criterion}\label{basis1}
+\begin{theorem}[analytical]
+Under (1)--(3), $E_f(x)\le E_c(x,z)$ for every source $x$ and admitted
+coarse vector $z$ if and only if
+\[
+ d_iG_{ii}\ \ge\ \frac12\sum_{j\ne i}\Delta_j|G_{ij}|
+                  \qquad\text{for every }i\in S.         \tag{7}
+\]
+The same condition is exact if each coarsening is fixed nearest-even
+binary rounding at any $2\le q_i<p_i$ on coordinates in $S$.
+\end{theorem}
+\begin{proof}
+Put $H=\operatorname{diag}(d_i)G\operatorname{diag}(d_i)$.
+The loss contrast is $\sum_i H_{ii}D_i+2\sum_{i<j}H_{ij}C_{ij}$.
+Pairs wholly outside $S$ vanish. For pairs in $S$, apply (4);
+for pairs with one endpoint outside $S$, use its stronger last assertion.
+The result is at least
+\[
+ \sum_{i\in S}D_i\left(H_{ii}-\sum_{j\ne i}h_j|H_{ij}|\right).
+                                                        \tag{8}
+\]
+Condition (7) is exactly nonnegativity of these coefficients, by (1).
+
+If row $i\in S$ fails, choose the actual source values
+\[
+ x_i=2^{e_i}+(h_i+1)d_i,\qquad
+ x_j=\tfrac32 2^{e_j}-h_jd_j\operatorname{sign}(G_{ij})
+ \quad(j\ne i),                                         \tag{9}
+\]
+where $\operatorname{sign}(0)=0$.
+Fine residuals are $h_i-1$ at $i$ and
+$h_j\operatorname{sign}(G_{ij})$ elsewhere, in their own source units.
+For every chosen nearest coarse precision $q_i<p_i$, coordinate $i$
+rounds to $2^{e_i}$; at every other coordinate $j\in S$, any
+$2\le q_j<p_j$ rounds to $3\cdot2^{e_j}/2$.
+Fine output has that same value at $j\notin S$.
+The centers have even fine indices because $p_j\ge3$.
+Thus only residual $i$ changes, to $-(h_i+1)$, and the contrast is
+\[
+ 4h_i d_i\left(d_iG_{ii}-\sum_{j\ne i}h_jd_j|G_{ij}|\right)<0.
+                                                        \tag{10}
+\]
+All values in (9) lie in their declared alphabets. This proves necessity
+already for each fixed nearest coarsening, and sufficiency follows from
+its inclusion in the larger admitted lattice. Empty $S$ is vacuous.
+\end{proof}
+
+\section{Joint safe refinement need not have a safe coordinate path}
+Take $K=2$, $N=1$, $V=[1\;1]$, $b_1=b_2=5$, $e_1=e_2=0$.
+Coarse precision three on both coordinates has step $1/4$; fine precision
+four has step $1/8$, with $d_1=d_2=1/16$.
+Joint refinement from $(3,3)$ to $(4,4)$ satisfies (7) at equality,
+so it cannot increase loss on ANY source in the declared Cartesian alphabet.
+But refining either coordinate alone leaves the other's step $1/4$:
+(7) fails since $1/16<1/8$. No first universally safe coordinate step exists.
+
+An explicit analytical witness for refining the first coordinate alone is
+\[
+ x=(9/8,11/8),\quad Vx=5/2,\qquad
+ E_{(3,3)}=0,\quad E_{(4,3)}=1/64,\quad E_{(4,4)}=0.
+                                                        \tag{11}
+\]
+Swapping the source coordinates defeats the other first step.
+This does not say both single steps fail on the SAME source, or that a
+current-input controller with extra observations cannot find a good path.
+It concerns a source-uniform guarantee. The displayed dyadics would sum
+exactly in a declared standard FP32 implementation, but no such native
+execution was performed in this piece.
+
+This obstruction is not restricted to a singular Gram matrix. Replacing
+the receiver by the full-rank BF16-representable matrix
+$V=\left[\begin{smallmatrix}1&1\\0&1/2\end{smallmatrix}\right]$
+gives $G=\left[\begin{smallmatrix}1&1\\1&5/4\end{smallmatrix}\right]$.
+The joint criterion still holds, while both possible first-coordinate
+criteria fail. At the source in (11), the three displayed losses become
+$1/256,5/256,0$. At the swapped source, the losses for $(3,3),(3,4),(4,4)$
+are $1/256,4/256,0$. These additional exact fractions are also analytical and
+unexecuted; they are not prevalence or energy evidence.
+
+Define the margin $m_i(p)=d_iG_{ii}-\frac12\sum_{j\ne i}\Delta_j(p_j)|G_{ij}|$.
+Within the stated nonidentity fine-precision range, $m_i$ does not depend
+on $p_i$ and is nondecreasing when other coordinates' precisions increase.
+For comparison with a particular coarse configuration, the relevant margin
+is evaluated at the FINE endpoint, not the current coarse endpoint.
+The exact theorem can therefore construct the universally safe refinement
+edges for a finite mixed-precision catalog from cached Gram data and declared
+source units. Safe joint edges cannot in general be replaced by safe
+one-coordinate paths, as (11) demonstrates.
+
+This is a candidate generative consequence, not another independent cone
+theorem or a proved new algorithm. Group-wise execution may require joint
+actions even when arithmetic losses are represented by a simple quadratic.
+Relation to existing coupled coordinate optimization must be checked.
+
+\section{Paid observations, native premises and research value}
+Preparing $G$ costs up to $O(NK^2)$ decoded arithmetic and $O(K^2)$ storage
+for a dense receiver. Each uncached row test costs $O(K)$ scalar work.
+An input-independent certificate needs no receiving GEMM, but obtaining
+the current $b_i,e_i,p_i$, validating the source promise, loading metadata
+and invalidating it after a weight change are all paid. Runtime-varying
+receivers cannot inherit free static preparation. Exact coefficients,
+not an unbounded-precision free hardware oracle, are assumed in (7).
+Conservative finite bounds can certify sufficiency; failure of a rounded
+bound does not supply the exact counterexample (9).
+
+A fixed binade promise is restrictive for real activations; saturation,
+dynamic scaling, sign mixtures, source dependence and native accumulation
+change the problem. The earlier native-reference gate proves why the same
+Gram need not settle native admission. Existing exactness guards or sound
+native loss bounds must be separately paid and justified. No arbitrary
+per-coordinate bit width is supplied by the actual matrix interface.
+Its BF16/FP8 modes, group scales and vector service constrain usable edges.
+No observed network prevalence, speedup or energy gain follows here.
+
+The scientific discriminator is whether the heterogeneous exact law and
+the obstruction to sequential safe refinement survive scrutiny, differ
+from established rounding results, and yield a useful restricted synthesis
+with lower paid decision work. It is not the number of grids enumerated.
+Before any code/run, freeze a protocol testing genuinely unequal $h_i$,
+partial subsets, both directions, failing-row attainers, joint-path witness
+and expected source/native-scope failures. No such protocol or job exists yet.
+
+\section{Literature and comparison boundaries}
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Sources, reconstructions and the comparison} (p.~\pageref{basis0}) and
+\emph{Exact subset criterion} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-native-gram-fidelity.md}{2026-12-15 native gram fidelity} (run 49429730535).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{hubner} R. H\"ubner and A. Sch\"obel. When is rounding allowed in
+integer nonlinear optimization? EJOR237(2),404--410,2014.
+\url{https://doi.org/10.1016/j.ejor.2014.01.059}.
+Publisher abstract/highlights only; full proof access remains unresolved.
+Its integer-optimum/adjacent-rounding quantifiers differ from (7), without
+establishing novelty for this piece.
+\bibitem{mv} D. Micciancio and P. Voulgaris. A Deterministic Single
+Exponential Time Algorithm for Most Lattice Problems Based on Voronoi Cell
+Computations. SIAM J. Computing42(3),1364--1391,2013.
+\url{https://eccc.weizmann.ac.il/report/2010/014/revision/1/download/}.
+Focused full-preprint Section1.1 and Section3, Observation3.1 proof and
+Theorem3.2 statement; algorithm proofs not audited. Classical CVP geometry,
+not an attribution of (4), (7) or (11) to that source.
+\bibitem{visionmx} E. D. Cohen et al. VisionMX. arXiv2610.03218v1,2026.
+\url{https://arxiv.org/html/2610.03218v1}.
+Refreshed Theorem4.1 and AppendixC.1--C.2 proofs/CorollaryC.1 on15December.
+Its factor-two Hessian condition supports candidate-window optimization;
+scaled Hessians must be rechecked. This is not a universal fine-versus-coarse
+order theorem, and the shared tools are not new here.
+\bibitem{barker} G. P. Barker and D. Carlson. Cones of diagonally dominant
+matrices. Pacific J. Mathematics57(1),15--32,1975.
+\url{https://msp.org/pjm/1975/57-1/pjm-v57-n1-p03-s.pdf}.
+Existing cone geometry. The present pair proof and source attainers require
+their own scrutiny; no new general diagonal-cone framework is claimed.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Scoping a paid observation across sequential deadline domains}
+\author{}
+\date{}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section*{Separate workload boundaries from deadline boundaries}\label{basis0}
+
+Consider a sequence of drained workload segments under a
+common uncertain hardware regime \(s\). A segment's
+reference time \(B_i\) is its fastest whole-result
+schedule. Its fastest time with known regime and
+eligible lifetime choices is \(O_i(s)\le B_i\).
+This gives a nonnegative pointwise headroom
+\(h_i(s)=B_i-O_i(s)\).
+The sequential drain assumption makes the times additive
+and independent of the earlier segment's transient
+memory state. A one-time observation costs \(q\ge0\)
+in time that cannot overlap any segment. It may affect
+the schedules of subsequent segments if the regime
+is stable. Which deadlines the system must meet is
+part of the control contract.
+
+If perfect regime information is obtained before the
+first segment, the final deadline can be met in every
+regime if and only if
+\[
+  q\le\min_s\sum_i h_i(s).
+\]
+Using every prefix deadline instead gives
+\[
+  q\le\min_s\min_{k\ge1}\sum_{i=1}^{k} h_i(s)
+    =\min_s h_1(s).
+\]
+For necessity use the pointwise optimal times. They also
+provide sufficiency by running their corresponding
+schedules. The simplification uses nonnegative headroom
+in each segment.
+
+If there is a greatest possible price scenario \(s_{\rm max}\)
+and every legal schedule's time is monotone in the prices,
+the optimum of each segment is also monotone. Thus the
+pooled final budget is \(\sum_i h_i(s_{\rm max})\).
+In particular, repeating segments that all have zero
+headroom in that scenario cannot pay even a very small
+positive observation cost. If scenarios are incomparable,
+individual worst cases can instead differ by segment.
+For example \(h_1=(0,2)\) and \(h_2=(2,0)\) give
+zero worst headroom separately and two units when pooled.
+
+\section*{After the first deadline}\label{basis1}
+
+For two segments, consider delaying the query until
+the first one has completed. Before the query, fix one
+schedule \(x\) for the first segment with time \(L_s(x)\)
+in each regime. If the first deadline is required,
+the condition is \(L_s(x)\le B_1\) for all \(s\), without
+charging the deferred query to that prefix. With perfect
+information after the query, a charge \(q\) is feasible
+provided
+\[
+  q\le\min_s\bigl(B_1+B_2-L_s(x)-O_2(s)\bigr).
+\]
+Maximize this bound over first-stage schedules meeting
+the required first deadline. Deferral can lose the
+benefit of choosing the first schedule using the report,
+and it can avoid putting an acquisition expense in a
+tight first prefix.
+
+In the serial monotone case with greatest regime and
+a constant deadline, this yields a sharper safety
+statement. Choose a first schedule that is optimal at
+\(s_{\rm max}\), and likewise a second schedule optimal
+there. They have no greater time in any other regime.
+This fixed pair achieves the entire pooled headroom
+budget even with the first deadline if the query occurs
+after it. No report can expand that budget because its
+cost must fit at \(s_{\rm max}\) itself. The query's
+value comes from being able to choose a better
+continuation in the less expensive regimes, rather
+than enlarging the worst-case safety margin.
+
+\section*{Finite-bit continuation and exact certification}
+
+For an upfront report, fix two schedules per report
+cell \(Z\). With times \(L_s\) and \(R_s\) and final
+regret target \(\delta\), the query can cost up to the
+smallest of these margins over \(s\in Z\):
+\[
+ \begin{split}
+ &B_1+B_2-L_s-R_s,\\
+ &B_1-L_s \quad\text{if the first deadline applies},\\
+ &O_1(s)+O_2(s)+\delta-L_s-R_s .
+ \end{split}
+\]
+The cost is common across cells. Maximize the margin
+within each cell and take the minimum over cells.
+For a deferred report, fix \(L_s=L_s(x)\) for all
+cells, enforce its prefix deadline before the query,
+and leave the first-prefix term out of the paid
+margin. Optimize the consequent minimum over \(x\).
+These choices can change which lowerings are preferred
+in a regime. They preserve the same numerical
+requirements on every receiver.
+
+The audited convolution workload has 312 ordered distinct
+sessions and 96 repeated controls~\cite{scope}.
+At one unit of query cost, the flag is safe in 20 distinct
+sessions under the aggregate deadline, but in only 14 when
+the query precedes the first deadline. Deferral is safe
+in all 20 and strictly improves regret in 14 of them.
+Changing the order to put a cohort with headroom first
+restores the upfront opportunity in the same six tight
+prefix controls when reordering is permitted. These are
+deadline and service results for drained scenarios, not a
+claim that the underlying neural graph permits reordering.
+
+The additive completion bounds are valid at explicit
+drain points. Two segments whose result states, cached
+weights or issue work overlap need a boundary state
+and a transition cost rather than addition of isolated
+times. If the regime can change between segments, a
+single report may no longer cover the paths used after
+it. This is a distinction between the lifetime of an
+observation, the scope of its safety deadline and the
+set of work that can use it.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Separate workload boundaries from deadline boundaries} (p.~\pageref{basis0}) and
+\emph{After the first deadline} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-conv-lifetime-information-budget/README.md}{2026-12-16 conv lifetime information budget} (run 49745287167).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-conv-scope-of-observation/README.md}{2026-12-16 conv scope of observation} (run 49746485904).
+\end{itemize}
+
+\begin{thebibliography}{2}
+\bibitem{menu} Information budgets for convolution schedule menus,
+hosted verification.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49745287167}.
+\bibitem{scope} Convolution observation scope, hosted
+independent verification.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49746485904}.
+\end{thebibliography}
+
+\end{document}

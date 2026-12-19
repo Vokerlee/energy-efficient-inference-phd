@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\RNE}{RNE}
+\title{Endpoint tie coherence changes the class of precision-order-preserving receivers}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, antecedents and the question}
+All statements here are analytical, unexecuted. No new protocol/source/job is frozen. General rounding,
+Gram geometry and product-aware quantization are prior\cite{higham,sao}.
+Consistent tie priorities on nested alphabets are ordinary deterministic
+selection, not a new rounding algorithm. The possible content is a precise
+change in a finite-source receiving-order class; priority is unresolved.
+
+The older finite-source precision-order note characterizes two
+binary significand grids by a source-resolution-dependent diagonal-dominance
+condition. The source--scale congruence note studies a different nested
+two-step/coarse-oracle contract. Neither is silently applied below: the
+present code bounds are1 and3, the actual maximum must be attained, and
+the source and reconstructed operands are BF16. The previous native residual
+note proves source-error domination by the endpoint mode, not domination
+after a receiving matrix. We examine this gap.
+
+\section{A finite native contract with an actual maximum}\label{basis0}
+Let $\mathcal F$ be finite numerical BF16 with gradual subnormals, and fix
+$A=3/2$. For integer $K\ge3$ let
+\[
+ \mathcal X=\{x\in(\mathcal F\cap[0,A])^K:\max_i x_i=A\}.
+\]
+Coordinates are independent except for the actual-maximum requirement.
+Define the two- and three-bit signed-range modes on nonnegative values by
+\[
+ T_2(x)=A\RNE(x/A),\qquad
+ T_3(x)=\frac A3\RNE(3x/A).                              \tag{1}
+\]
+Here $\RNE$ is exact-real nearest-integer rounding, ties to an even integer;
+the signed code bounds are1 and3. The possible reconstructions are
+$\{0,A\}$ and $\{0,1/2,1,A\}$, all exactly BF16. An additional correctly
+rounded BF16 reconstruction therefore changes none of them. FP32 division
+or an approximate reciprocal is a different codec unless it is proved to
+produce these same codes. No clipping, FTZ or unsupported native INT compute
+is assumed. The pointwise operators also act componentwise on vectors.
+
+For a fixed receiver $V\in\mathbb R^{N\times K}$ with integer $N\ge1$, put
+$G=V^TV$, $e_b=T_b(x)-x$ and
+\[
+ E_b(x)=\|Ve_b\|_2^2=e_b^TG e_b\quad(b=2,3).             \tag{2}
+\]
+These are real squared errors of decoded operands, not a task metric or
+an unspecified device's accumulated arithmetic.
+
+\begin{theorem}[analytical; endpoint RNE has only diagonal universal receivers]
+Under (1)--(2), $E_3(x)\le E_2(x)$ for every $x\in\mathcal X$ if and only
+if $G$ is diagonal, equivalently the columns of $V$ are pairwise orthogonal.
+Zero columns are allowed.
+\end{theorem}
+\begin{proof}
+If $G$ is diagonal, its entries are nonnegative. Every endpoint reconstruction
+is also in the finer codebook, so each scalar squared error cannot increase;
+the weighted sum (2) also cannot increase.
+
+Conversely suppose $G_{ij}\ne0$ for distinct coordinates $i,j$. Set
+$x_i=5/4$. If $G_{ij}>0$ put $x_j=1/8$; if $G_{ij}<0$ put $x_j=11/8$.
+Set every other coordinate to $A$. All source values are positive BF16.
+Since $K\ge3$, at least one remaining coordinate attains the stated maximum.
+At coordinate $i$ the exact normalized fine input is $5/2$, so RNE chooses
+code2, not3. Thus
+\[
+ (e_{2,i},e_{3,i})=(1/4,-1/4).
+\]
+At coordinate $j$ the two errors agree and equal $-1/8$ for $G_{ij}>0$,
+or $1/8$ for $G_{ij}<0$. Every other error is zero. The squared diagonal
+terms therefore cancel exactly, whereas the cross term gives
+\[
+                       E_3(x)-E_2(x)=|G_{ij}|/8>0.        \tag{3}
+\]
+This violates the required order.
+\end{proof}
+
+The maximum constraint is substantive: with $K=2$ one coordinate always has
+zero error, so off-diagonal coupling alone cannot cause a reversal on this
+domain. The theorem's $K\ge3$ must not be dropped. It also does not say that
+most neural inputs lie on these ties. It establishes an all-input limitation,
+not prevalence, typical loss or a reason to reject adaptive quantization.
+
+\section{An exact-arithmetic matrix example rather than a reduction artifact}
+For any dense sign receiver $V\in\{-1,1\}^{128\times256}$, all256 columns
+are nonzero and cannot be pairwise orthogonal in128 dimensions. Some pair
+therefore satisfies (3). For its constructed source, all source values are
+multiples of $1/8$ with magnitude at most $3/2$. Reference and both candidate
+matrix products have exact products and partial sums on that same grid.
+Every partial sum has magnitude at most384, so at most12 significant binary
+bits suffice. Under standard FP32 arithmetic, all partial sums and products
+are exact for ANY reduction tree, including a split into two128-term panels
+and an exact FP32 join. Thus this witness survives ordinary finite matrix
+execution; it does not depend on summation-order discrepancies. Its reported
+loss in (3) remains an analytic real norm, not a newly measured FP32 norm.
+
+These dimensions are an example, not a rule that $M$ equals128 or that the
+whole operator has128 output columns. A physical N128 output panel need
+not have the full operator's Gram matrix. Panel losses can compensate when
+panels are combined, as the older panel-scope note already explains. Custom
+device arithmetic remains a separate contract. No matrix products beyond
+the ordinary compared computations are proposed for runtime observation.
+
+\section{A changed tie rule restores a nontrivial finite-source class}\label{basis1}
+Define $\widehat T_3$ to use the same four nearest codepoints, but at
+$x=1/4$ choose0 and at $x=5/4$ choose$A$. These are the coarser endpoint
+owners. At $x=3/4$ retain the original nearest-even choice1; every other
+source also keeps its original nearest codepoint. Only the upper endpoint
+tie actually changes (1). Extend to negative inputs by symmetry if required;
+the theorem here stays on the declared nonnegative domain.
+
+Put $s=T_2(x)-x$, $r=\widehat T_3(x)-x$ for one scalar input. Then
+\[
+ |s|\le3/4,\qquad |r|\le1/4,\qquad s^2-r^2\ge0.        \tag{4}
+\]
+If the reconstructed codes differ, the improvement is STRICT, with
+\[
+                         s^2-r^2\ge1/512.               \tag{5}
+\]
+To see (5), codes differ only in $1/4<x<5/4$. Below $3/4$ the improvement
+is $x-1/4$, whose first positive BF16 value is at
+$x=1/4+1/512$. Above $3/4$ it is $5/4-x$, whose last BF16 source below
+$5/4$ is $5/4-1/128$. At $3/4$ the improvement is $1/2$. Both endpoint
+ties now have identical codes and zero improvement. These are exact finite
+source gaps, not continuous-input or probabilistic assumptions.
+
+There is a sharp pair bound, improving an initially obtained loose charging
+constant. For one scalar define $a=s-r$, $t=(s+r)/2$ and $D=s^2-r^2=2at$.
+An unchanged code has $a=0$, $D=0$, $|t|\le1/4$. A changed code has
+$|a|=1/2$, except at $x=3/4$, where $a=-1$, $t=-1/4$ and $D=1/2$.
+For two independent scalar sources, put
+$C_{ij}=s_i s_j-r_i r_j=a_i t_j+t_i a_j$. Then
+\[
+                   2|C_{ij}|\le128(D_i+D_j).             \tag{6}
+\]
+If neither code changes, both sides vanish. If just one changes with
+$|a|=1/2$, the left side is at most $1/4$, while its positive $D$ is at
+least $1/512$. The exceptional $|a|=1$ case instead gives a ratio at most1.
+If both change, $1/2\le|a_i|,|a_j|\le1$ and $a,t$ have the same sign, so
+\[
+ |C_{ij}|\le\frac{|a_i|}{2|a_j|}D_j
+                  +\frac{|a_j|}{2|a_i|}D_i\le D_i+D_j.
+\]
+Thus (6) holds in every case. The one-changed case with $D=1/512$ and common
+residual magnitude $1/4$ attains the coefficient128.
+
+\begin{theorem}[analytical; exact coupled class with coherent endpoint ties]
+For the SAME actual-maximum source domain and receiver, the modified fine
+mode preserves receiving order for every source if and only if
+\[
+ G_{ii}\ge128\sum_{j\notin\{i,a\}}|G_{ij}|
+           \quad\text{for every }a\text{ and every }i\ne a. \tag{7}
+\]
+Equivalently, for each $i$,
+\[
+ G_{ii}\ge128\left(\sum_{j\ne i}|G_{ij}|
+                         -\min_{a\ne i}|G_{ia}|\right).    \tag{8}
+\]
+The deleted coordinate $a$ is an actual-maximum anchor, not a removable
+hardware lane. A stronger ordinary128-diagonal-dominance condition suffices
+but is not necessary on this actual-maximum domain.
+\end{theorem}
+\begin{proof}
+For sufficiency choose any coordinate $a$ attaining $x_a=A$. Both errors there
+are zero. Restrict to the other coordinates. Expanding their quadratic form,
+applying (6) to every off-diagonal pair and collecting its endpoints gives
+\[
+ s^TGs-r^TGr\ge\sum_{i\ne a}
+ \left(G_{ii}-128\sum_{j\notin\{i,a\}}|G_{ij}|\right)D_i\ge0.
+\]
+For necessity, suppose a row of (7) fails for some $a\ne i$. Set $x_a=A$
+and $x_i=1/4+1/512=129/512$. At the changed coordinate,
+$s_i=-129/512$, $r_i=127/512$, $D_i=1/512$ and $a_i=-1/2$.
+For each remaining $j$, choose $x_j=5/4$ if $G_{ij}\ge0$ and $x_j=1/4$
+otherwise. These are unchanged-code ties with common error
+$\operatorname{sign}(G_{ij})/4$ when $G_{ij}\ne0$. All other $D_j$ vanish.
+The exact contrast is
+\[
+ s^TGs-r^TGr=\frac1{512}
+       \left(G_{ii}-128\sum_{j\notin\{i,a\}}|G_{ij}|\right)<0. \tag{9}
+\]
+The source is BF16 and its actual maximum is $A$. This proves necessity.
+Maximizing the excluded-coordinate row sum over $a$ gives (8).
+\end{proof}
+
+For a concrete nonorthogonal receiver take
+\[
+ V=\begin{bmatrix}1&2^{-10}&0\\0&1&0\\0&0&1\end{bmatrix}.
+\]
+Its off-diagonal Gram magnitude is $2^{-10}$ in the first two rows, and
+their diagonal entries are1 and $1+2^{-20}$. Condition (7) holds since
+$128\,2^{-10}=1/8<1$. The modified mode therefore preserves receiving order
+for ALL sources in the finite domain. The original RNE mode fails on
+$x=(5/4,1/8,A)$ by the exact amount $2^{-13}$ from (3). This establishes
+a qualitative class change, not merely a different scalar error at a tie.
+No numerical run has tested this witness or universal characterization.
+The universal sufficient statement uses real products of native operands.
+It is NOT a certificate that all FP32-accumulated outputs preserve the order
+for every BF16 source. Only the displayed bounded arithmetic families above
+have the separate exact-accumulation argument.
+
+\section{Source precision and the role of the maximum anchor}
+The coherent-tie proof extends to binary source precision $p\ge3$ whenever
+the format includes the normal interval $[1/8,3/2]$. The least changed-source
+gap above $1/4$ is $\eta_p=2^{-(p+1)}$; the gap below $5/4$ is
+$2^{1-p}=4\eta_p$. Replace128 in (6)--(9) by $2^{p-1}$, and use the
+attainer $x_i=1/4+\eta_p$. The exceptional two-changed bound needs only2,
+so remains valid. This is an analytical precision-parameter family, not a theorem
+about arbitrary exponent restrictions, output rounding or clipping. The
+original-RNE diagonal theorem also extends when $p\ge4$ and all of its
+displayed source values are admitted. It must not be extended to $p=3$
+without checking that $11/8$ belongs to the source alphabet.
+
+For continuous sources the modified rule still fails with any off-diagonal
+coupling: choose $x_i=5/4-\varepsilon$, the common residual of magnitude
+$1/8$ at another coordinate with adverse sign, and a separate anchor$A$.
+For sufficiently small $\varepsilon>0$, the contrast is
+$\varepsilon G_{ii}-|G_{ij}|/8<0$. Such arbitrarily small positive
+$\varepsilon$ is precisely what the finite alphabet excludes. Coherent
+ties alone do not repair the continuous-source obstruction.
+
+If the header$A$ is only an externally fixed upper range and need NOT be
+attained, there is no anchor to delete. The exact coherent-tie criterion is
+then ordinary diagonal dominance with coefficient128 (or $2^{p-1}$ in the
+precision family): the same proof and attainer use every other coordinate.
+Thus declaring a live actual maximum changes the exact receiver class even
+when the numerical range and quantizer formulas appear identical. For $K=2$
+with an actual maximum, (7) has empty row sums and every receiver satisfies
+the order, as expected from the single potentially nonzero error coordinate.
+
+For $K\ge3$, coherent ties still cannot provide this universal order for
+an arbitrary wide reduction receiver. Write $S_i=\sum_{j\ne i}|G_{ij}|$.
+The smallest of $K-1$ nonnegative off-diagonal magnitudes is at most
+$S_i/(K-1)$. Thus (8) implies
+\[
+              G_{ii}\ge128\frac{K-2}{K-1}S_i\ge64S_i.
+\]
+If all receiver columns are nonzero, every $G_{ii}>0$ and $G$ is strictly
+diagonally dominant, hence positive definite. Therefore $K\le N$ is still
+necessary. The precision family has the same implication since
+$2^{p-1}(K-2)/(K-1)\ge2$ for $p\ge3$. The changed tie rule enlarges the
+class to include some nonorthogonal receivers; it does NOT overcome the
+rank obstruction at a dense128-output/256-input panel. A whole operator
+can have more outputs, so a panel's rank alone is not a whole-layer theorem.
+
+\section{What is and is not generated by this comparison}
+The coarse and fine codebooks, bit counts, source precision, receiver and
+range are fixed. Changing one tie owner removes a zero-improvement sign flip
+and restores a nonempty coupled receiver class. Neither nominal precision,
+per-element error magnitude nor a Gram condition considered without the
+attainable error relation determines this change. The article's distinction
+between magnitude and propagated direction is directly relevant here.
+
+The mechanism is not inherently restricted to these two codebooks. An attained
+pair with equal coarse/fine squared error but opposite residual signs can
+make an arbitrarily small off-diagonal coupling decisive when an independently
+attainable common residual has either sign. Actual-maximum anchors and finite
+source membership must be included before applying that argument. Conversely,
+a finite positive improvement gap on every changed coordinate supplies a
+coupling neighborhood through a justified pair bound, as (5)--(7)
+illustrate. The earlier finite-source/parity proofs already use related
+pair charging; this is a specialization to endpoint-containing range grids.
+
+With continuous sources, points can approach a changed-code boundary so
+the positive gap (5) disappears even after coherent ties. Thus finite source
+precision and tie coherence play distinct roles. The explicit continuous
+attainer above supplies that conclusion rather than a formal substitution
+of zero for the source gap. The sharp finite coefficient is a structural
+classification, not a measured frequency or a whole-system optimization.
+
+Existing nearest-selection priorities and rounding geometry must not be
+rebranded as a new framework. The Huebner/Schobel2014 prior remains accessible
+only at abstract/highlights level in the current record; this turn's primary
+retrieval attempts did not obtain its proofs. Therefore no absence-of-overlap
+or established priority claim follows. Product-aware optimization is a
+different fixed-source problem, not an automatic proof of this universal
+classification, but must remain a strong relevant prior\cite{sao,hubner}.
+
+An implementation would have to specify and validate the changed codec,
+including rounding-cell ownership, carrier labels and the observer. The old
+RNE sum-code decoder and its frozen hosted evidence do NOT automatically
+verify the modified rule. General monotonicity of each scalar code still
+gives a finite chain-capacity bound, not an unchanged label table or free
+native service. No per-network calibration, new full GEMM, energy saving,
+neural-quality gain or complete dissertation concept has been established.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A finite native contract with an actual maximum} (p.~\pageref{basis0}) and
+\emph{A changed tie rule restores a nontrivial finite-source class} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms,
+second edition. SIAM,2002. Existing scoped rounding reference; no attribution
+of (3)--(9) to that book. Earlier publisher excerpts and ASNA02 lecture only.
+\bibitem{sao} P. Sao et al. Product-Aware Deterministic Rounding for Quantized
+Matrix Multiplication. arXiv2609.31641v1,2026. Existing focused primary review;
+fixed-grid product-aware endpoint optimization, not reproduced here.
+\url{https://arxiv.org/html/2609.31641v1}.
+\bibitem{hubner} R. H\"ubner and A. Sch\"obel. When is rounding allowed in
+integer nonlinear optimization? EJOR237(2),404--410,2014.
+\url{https://doi.org/10.1016/j.ejor.2014.01.059}.
+Existing publisher abstract/highlights reading ONLY; full theorem/proof
+comparison remains unavailable. Level-set rounding is existing apparatus.
+\end{thebibliography}
+\end{document}

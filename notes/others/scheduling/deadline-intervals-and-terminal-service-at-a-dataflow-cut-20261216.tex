@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Deadline intervals and terminal service at a dataflow cut}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed representation and resource contract}\label{basis0}
+Consider a finite task DAG with integer releases and durations. Each task
+occupies one exclusive service port continuously during its execution.
+The representation fixes data objects, their byte costs, and their
+allocation and release rules. An object can be published at an external
+time or at the start or end of a task. It is released after the last of
+its required readers finishes. An alternative encoding, sharing plan or
+spill creates a different contract and needs its own graph and costs.
+We seek a lower bound on the peak number of live bytes among schedules
+finishing by a specified deadline $H$.
+
+Ignoring port conflicts gives earliest and latest times for task events.
+For one object, write $[a,b]$ for possible birth times, $[c,d]$ for
+possible death times, and $l\ge0$ for a lower bound on its lifetime. A
+precedence path from the birth event to a required reader's finish supplies
+one such lifetime bound. For externally published objects use the earliest
+possible last-reader finish. Genuine lifetimes satisfy these independent
+bounds even when the relaxation describes unavailable combinations.
+
+\section{Interval occupancy}
+\begin{proposition}
+For a real interval $[u,v)$, the minimum overlap over
+$b_0\in[a,b]$, $e\in[c,d]$ and $e-b_0\ge l$ is the smaller overlap
+obtained at births $a$ and $\min(b,d-l)$, using death
+$\max(c,b_0+l)$ at each birth. Assume the relaxation is feasible.
+\end{proposition}
+\begin{proof}
+For a fixed birth, the earliest possible death minimizes overlap. For
+$b_0\le u$ the overlap is nondecreasing in $b_0$, because the earliest
+death is nondecreasing and the left edge of the overlap remains $u$.
+For $b_0\ge u$, the overlap is the positive part of
+$\min(v-b_0,\max(c-b_0,l))$, a nonincreasing function of $b_0$.
+Taking the feasible interval endpoints suffices.
+\end{proof}
+
+Multiply the overlap by the object's bytes. Sum the minima over objects
+and divide by $v-u$ to obtain a peak-byte lower bound. Individual minima
+need not occur in the same execution. This is safe because each actual
+lifetime uses at least its independently necessary overlap. For one
+port, apply the same formula to its jobs with fixed durations and unit
+weight. If total unavoidable service exceeds $v-u$, the deadline is
+impossible on that port. This is the ordinary interval-demand idea with
+an explicit adjacent lifetime calculation. Any subset of tested intervals
+provides a valid, potentially weaker bound.
+
+\section{Terminal service gives a different cut restriction}
+At time $t$ let $B(t)$ be the objects guaranteed born by $t$. Assign each
+of them one required reader $j$ as a release witness. Releasing the
+object by $t$ requires that reader to finish by $t$. Combine all assigned
+object sizes on the same reader. A reader of duration $p_j$ and earliest
+start $r_j$ uses its last service slot no earlier than $r_j+p_j-1$.
+On an exclusive port these last slots are distinct. Discarding all other
+work gives a relaxation of the maximum bytes that can be retired.
+
+\begin{proposition}
+With one exclusive port, nonnegative per-reader weights, known release
+times for the last slots, and common cutoff $t$, assign the heaviest
+released unused reader at each successive slot. This maximizes weight
+under the last-slot relaxation.
+\end{proposition}
+\begin{proof}
+Take the first slot where an optimal assignment differs. If the greedy
+reader appears later in the optimal assignment, swap it with the current
+reader. A reader already eligible now is eligible later. If the greedy
+reader was absent, replace the current one and keep at least the same
+weight. A previously idle slot can likewise be filled. Repetition produces
+the greedy assignment without lowering weight.
+\end{proof}
+
+Sum these maximal retired weights over ports and subtract them from the
+bytes of $B(t)$. The result is a necessary lower bound on live bytes at
+$t$. It can exceed the sum of individually unavoidable lifetimes. Two
+8-byte operands released at zero need separate one-tick operations on
+one matrix port. A third 12-byte operand arrives at time one and needs
+one vector tick. Individual windows and the area relaxation give a
+16-byte lower bound in this example. At time one the matrix port has
+retired at most one 8-byte operand; hence at least 20 bytes are live.
+Exact scheduling achieves 20. The assignment of readers can be chosen
+independently for each object as long as every chosen reader is necessary.
+The current implementation uses the latest earliest completion as the
+witness; optimizing the assignment itself is a further problem.
+
+This bound tests a prescribed representation. Rank-based lower bounds
+for an arbitrary compatible representation require a separate continuous
+or finite information contract. Comparing the exact projected dimensions
+with implemented padded accumulators can indicate a worthwhile redesign,
+but the dimension does not itself specify bytes per state coordinate.
+
+\section{The opposite service cut forces early materialization}\label{basis1}
+A port can also force an object to be present because deferring its
+producer would leave too much work after the cut. For a discrete cut just
+before slot $t+1$, consider objects whose birth is the start of a task and
+whose earliest death is strictly later than $t$. Separate those guaranteed
+born by $t$ from those with a birth window containing later times. For each
+optional birth on port $p$, associate a disjoint set of its descendants
+served on $p$, including the birth itself when available. Deferring the
+birth past $t$ necessarily moves all this work past $t$. Discard overlaps
+between the assigned sets. For each task, independent interval demand
+already reserves a minimum amount of service in $[t+1,H)$. Attribute only
+the remainder of the assigned tasks to the deferred-birth decision, to
+avoid counting this work twice.
+
+The resulting cost of deferring each birth is nonnegative. For each port,
+the total cost of deferred births must fit in the unreserved service over
+$[t+1,H)$. A 0/1 knapsack gives an upper bound on the bytes of optional
+objects that can be absent by deferral. It ignores other port dependencies,
+so it relaxes the real schedule. Subtract this upper bound from all optional
+bytes. Add the independently lower-bounded live bytes of guaranteed births,
+since the two object sets are disjoint. This derives a second load-dependent
+state bound from the same deadline, now accounting for allocations as well
+as retirement. Nonpreemptive sequencing, exact completion times and cross-port
+contingencies can still raise the true minimum.
+
+A small witness has two 8-byte accumulators with matrix births and late
+vector consumers. Two other matrix jobs occupy slots four and five under
+deadline six. Thus both accumulators must begin before slot four. A 12-byte
+vector input is live only in slot three and overlaps both accumulators.
+The interval and retirement bounds give 16 bytes. The forced-launch cut
+and the exact schedule give 28. This is a fixed-representation result;
+a different object encoding or placement changes the graph and can avoid
+that particular obligation.
+
+\section{Exact short-graph control and use}
+At each integer time, enumerate every allowed one-job dispatch or idle on
+each free port. Carry the completed job set, remaining execution times on
+busy ports and lowest peak already paid. With identical time and progress,
+the future permitted dispatches and memory obligations are identical,
+so retaining only the smallest peak gives an exact state domination rule.
+This does not require the work-conserving property, which can fail for
+buffer minimization. A three-task control has a 14-byte earliest-dispatch
+peak and a 9-byte optimal peak at the same finish time. Deferring the
+allocation until a later short reader frees its input realizes the saving.
+
+For larger graphs, a failed necessary test rules out the tested deadline
+and capacity. A passing test leaves the candidate unresolved until a
+concrete schedule fits. This distinction supports planning a graph change
+without mistaking a lower bound for an achieved schedule. The experiment
+uses one delayed affine graph and short fragments with a delayed integer
+precision certificate. The latter preserve archived im2col and Winograd
+format patterns and instantiate a local post-preparation fragment. They
+are not whole-convolution timing measurements or new numerical admissions.
+
+The bounded constructive control retains a limited set of partial schedules
+for selected undecided expansion cases. It uses the memory cap during
+dispatch and includes idle choices. A recovered schedule is verified directly
+from its start times and allocation intervals. The beam cannot replace exact
+search or tighten a necessary bound when it fails. Its purpose is to test
+whether an apparent capacity barrier of a previous list calendar persists
+under another policy with the same graph and representation.
+
+\section{Exact temporal flow in the one-reader uniform case}
+The same storage inequality gives an exact polynomial subproblem if each
+object is one word, born at a fixed time, and has exactly one unit retirement
+operation with a fixed set of eligible completion slots. Multiple exclusive
+ports can be represented by separate slot nodes. All retirements are
+mandatory. For integer capacity $C$ in words, apply the storage constraint
+\[
+        D(t)\ge \max(0,R(t)-C)
+\]
+at each event, where $R(t)$ and $D(t)$ count births and completions through
+that event. Connect each object to its legal contract-compatible slot nodes,
+with the applicable service capacities. Feed all selected slots into a
+chronological chain; the arc after time $t$ carries exactly $D(t)$ units.
+Impose the displayed lower bound on that arc. This is a feasible integral
+flow problem with arc lower bounds. A satisfying flow identifies all unit
+retirements and ensures the capacity at every checked event. Any valid
+schedule gives such a flow by sending one unit per object. This checks an
+entire time history instead of maximizing release independently at each cut.
+The dual form, with freely selected delivery times and fixed retirements,
+uses upper bounds on cumulative deliveries as in the earlier banked source
+study. Heterogeneous object sizes, multiple necessary readers, or producer
+births that depend on the scheduled operation require additional modeling.
+This exact case is analytical and not benchmarked in the present replay.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed representation and resource contract} (p.~\pageref{basis0}) and
+\emph{The opposite service cut forces early materialization} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-live-cut-bounds/README.md}{Related record on live cut bounds}.
+The comparison binds delayed affine tasks and short convolution fragments to explicit lifetimes.
+
+\end{document}

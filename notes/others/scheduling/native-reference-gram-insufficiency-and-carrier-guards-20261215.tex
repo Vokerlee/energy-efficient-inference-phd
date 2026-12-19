@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Reference choice, Gram insufficiency and guarded exact linear models}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and scope}
+This piece is analytical, unexecuted. No existing gate executes the
+counterexample below or a runtime guard based on this piece. General
+floating-point/reproducibility facts are established\cite{higham,ahrens}.
+The candidate research question is whether inexpensive current-tensor
+metadata can select a sound analysis/simulation abstraction before GEMM.
+It is not a claim that exact accumulation or exponent bounds are new.
+
+\section{Prior reductions must not be counted as new matrix apparatus}\label{basis0}
+The original Barker--Carlson Theorem2 describes the diagonal-cone dual and
+its star generators\cite{barker}. The conic geometry in the companion
+floor-contrast note is therefore existing geometry under linear scaling.
+For real error magnitudes $u,v$, let $a=v+u$, $d=v-u$. Then
+\[
+ \|Wv\|_2^2-\|Wu\|_2^2=(Wa)^T(Wd).                    \tag{1}
+\]
+If $B=\|u\|_2^2\|v\|_2^2-(u^Tv)^2$ and
+$\eta=\|v\|_2^2-\|u\|_2^2>0$, their initial vector angle $\theta$ obeys
+\[
+ \cos\theta=\frac{\eta}{\sqrt{\eta^2+4B}}.              \tag{2}
+\]
+Lin--Sinnamon Theorem3.1 bounds the transformed half-angle tangent by
+$\kappa_2(W)\tan(\theta/2)$\cite{lin}. Preserving a nonnegative inner
+product in(1) thus gives the classical matrix threshold
+$\kappa_2(W)\le\cot(\theta/2)$. The finite-floor specialization's remaining
+content is its attainable-angle extremum, not a new spectral inequality.
+For a full-column-rank rectangular $W$, apply the square theorem to the
+positive square root of $W^TW$; rank-deficient cases need separate premises.
+The source was already reviewed on11December; the latest focused reading
+refreshes it rather than introducing a new prior.
+
+\section{Two different error contracts}
+Fix a stored real matrix $W\in\mathbb R^{N\times K}$ and a stored source
+$x\in\mathbb R^K$. Let $Q$ be a declared source quantizer. Write $Wx$ for
+the exact real product of decoded stored values. Let $F_W^\pi(x)$ instead
+mean the implementation with standard binary32 nearest-even rounding of
+separate products and additions in declared reduction order $\pi$.
+There is no overflow, underflow, clipping or flush-to-zero in the example.
+Define
+\begin{align}
+ E_W^{\mathrm{lin}}(x,Q)&=\|W(Q(x)-x)\|_2^2,            \tag{3}\\
+ E_W^{\mathrm{nat}}(x,Q)&=\|F_W^\pi(Q(x))-F_W^\pi(x)\|_2^2, \tag{4}\\
+ E_W^{\mathrm{dec}}(x,Q)&=\|F_W^\pi(Q(x))-Wx\|_2^2.     \tag{5}
+\end{align}
+Equation(3) isolates exact decoded quantization error; (4) compares with the
+same native implementation on the original input; (5) compares with the
+exact decoded product. They are different questions. In particular $Q(x)=x$
+makes(4) zero without making(5) zero. The simulator article's distinction
+between an operation's arithmetic deviation and its propagated effect is
+relevant background, not a replacement for specifying these references.
+
+\section{A small exact witness requiring native information beyond a Gram matrix}\label{basis1}
+Let
+\[
+ W_0=\operatorname{diag}(2^{26},1,1,1),\qquad
+ U=\frac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\
+                         1&1&-1&-1\\1&-1&-1&1\end{pmatrix},
+ \qquad W_1=UW_0.                                    \tag{6}
+\]
+All stored coefficients are exactly BF16-representable. $U^TU=I$ gives the
+same exact Gram matrix $G=W_0^TW_0=W_1^TW_1$. Take the positive BF16 source
+$x=(1,5/4,1,1)^T$ and let $Q$ floor to step $1/2$, so $Q(x)=\mathbf1_4$.
+Then both exact linear errors in(3) equal $1/16$.
+
+Consider forward and reverse sequential reductions separately. For $W_0$
+the single nonzero product per row is exact, so $E_{W_0}^{\mathrm{nat}}=1/16$.
+For $W_1$ the first product in each row is $2^{25}$. Its next representable
+binary32 neighbor is $2^{25}+4$ and previous neighbor is $2^{25}-2$.
+In forward order, every later term has magnitude at most $5/8$ and rounds
+away when added individually. In reverse order, the exact subtotal of small
+terms lies between $-5/8$ and $13/8$, strictly inside the rounding cell
+$(-1,2)$ around $2^{25}$. Thus for BOTH declared orders
+\[
+ F_{W_1}^\pi(x)=F_{W_1}^\pi(Q(x))=2^{25}\mathbf1_4,
+ \qquad E_{W_1}^{\mathrm{nat}}=0.                       \tag{7}
+\]
+Other reassociations are NOT claimed: a partial combination of negative
+small terms can cross the lower rounding-cell boundary.
+
+At absolute budget $1/32$, (4) rejects $W_0$ and accepts $W_1$, although
+$(G,x,Q)$ is identical. Hence those data alone cannot determine native-
+reference admission over this receiver class. This is not a lower bound
+for every observer: full matrix structure or additional arithmetic metadata
+may distinguish the implementations.
+
+The exact decoded reference for $W_1$ is
+$2^{25}\mathbf1_4+(13,-5,-3,-5)^T/8$. Consequently
+\[
+                 E_{W_1}^{\mathrm{dec}}=57/16,           \tag{8}
+\]
+for both $Q$ and the exact-operand reconstruction. A zero native-relative
+change can therefore coexist with nonzero decoded-reference error. This
+is not an accuracy or prevalence claim for a trained neural network.
+
+To fit a128-wide argument, append an identity block of size124 to each
+receiver and append124 source ones; the same errors remain. Those extra
+rows are exact. Output dimensions or a BF16 tile limit do not remove the
+example. The large coefficient span is an adversarial control, not a
+measured typical weight distribution. If comparing two implementations of
+the same exact operator is desired, appending $U^T$ to the second path
+restores $W_0$ in real arithmetic; native execution need not restore the
+lost small components. This is an analytical rewrite witness, NOT a proposal
+to insert extra matrix multiplications into an accelerator.
+
+\section{A sufficient guard for using the exact linear abstraction}
+Suppose nonzero stored coefficients have at most $b_w$ binary significand
+bits and binade exponents in $[e_w^-,e_w^+]$, and nonzero source or candidate
+reconstruction values have at most $b_x$ bits and exponents in
+$[e_x^-,e_x^+]$. Sign is unrestricted. A binade exponent $e$ means
+$2^e\le|z|<2^{e+1}$. Let $n\le K$ bound the number of nonzero products
+in each row and set
+\[
+ D=(e_w^+-e_w^-)+(e_x^+-e_x^-),\quad
+ h=2^{e_w^-+e_x^--(b_w-1)-(b_x-1)},\quad
+ B=n(2^{b_w}-1)(2^{b_x}-1)2^D.                         \tag{9}
+\]
+Every product is an integer multiple of $h$, and every partial sum has
+absolute integer-unit magnitude at most $B$, including arbitrary signs.
+If
+\[
+             B<2^{24},\qquad 2^{-126}\le h\le2^{104},  \tag{10}
+\]
+all products and all partial sums are exact normal binary32 values or zero.
+Thus the declared standard product/reduction equals the decoded real product
+for that source, in any order. An all-zero product row is exact directly and requires no exponent certificate.
+If(10) covers both $x$ and $Q(x)$, then
+(3),(4),(5) agree. This is a conservative analytical sufficient condition, not
+an exact characterization. Its failure means unresolved, not incorrect.
+The generic dyadic-carrier principle is existing numerical analysis.
+
+For $n=128$, $b_w=b_x=8$, combined exponent span $D\le1$ suffices for the
+integer-width test, provided the range test for $h$ also holds. This is a
+mathematical BF16/FP32 example, not native conformance. Zero products may be
+excluded through a valid structural mask, but an observed approximate zero
+or predicted sparsity is not a certificate. An im2col validity mask could
+supply a smaller $n$ without another GEMM; its actual semantics and costs
+must first be specified. Similarly, scale changes, source reconstruction
+and weight-version changes invalidate stale metadata.
+
+\section{A research direction and falsification boundary}
+The possible methodological step is to choose a trustworthy analysis model
+online: a cheap current-tensor guard permits an exact linear certificate;
+otherwise the policy uses a separately justified native model, bounded
+uncertainty or fallback. This does not yet solve receiving-budget admission,
+precision selection or its energy benefit. Metadata acquisition, static
+weight preparation, storage, invalidation and fallback must all be paid.
+A reference choice must be fixed before deciding what fallback is safe.
+
+Next test the analytical witness under exact BF16 words and independently modeled
+FP32 reductions, including the two different references and guarded/unguarded
+claims. Include tight cases where the guard fails but arithmetic is exact,
+so a conservative certificate is not advertised as necessary. Do not execute
+another broad model sweep or call classical carrier bounds a new theorem.
+No code/protocol/source freeze/run exists for this piece yet.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Prior reductions must not be counted as new matrix apparatus} (p.~\pageref{basis0}) and
+\emph{A small exact witness requiring native information beyond a Gram matrix} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical Algorithms.
+Secondedition,SIAM,2002. Existing numerical-arithmetic background.
+\bibitem{ahrens} W. Ahrens, J. Demmel, H. D. Nguyen. Algorithms for Efficient Reproducible
+Floating Point Summation. ACM TOMS46(3),Article22,2020. Existing focused review;
+not a claim to have reproduced the implementation here.
+\bibitem{barker} G. P. Barker, D. Carlson. Cones of diagonally dominant
+matrices. Pacific J. Math.57(1),15--32,1975. FocusedSection4/Theorem2.
+\url{https://doi.org/10.2140/pjm.1975.57.15}.
+\bibitem{lin} M. Lin, G. Sinnamon. The Generalized Wielandt Inequality in
+Inner Product Spaces. arXiv1201.6294,2012. FocusedTheorem3.1/eq(3.2).
+\url{https://www.math.uwo.ca/faculty/sinnamon/pdf/wielandt.pdf}.
+\end{thebibliography}
+\end{document}

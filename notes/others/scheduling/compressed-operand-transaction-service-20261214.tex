@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\title{Compressed operand residency, transaction geometry and complete BF16 service}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the existing apparatus}
+All formulas and examples below are analytical, unexecuted.
+No existing
+numerical gate verifies this address model. Memory compaction, split accesses,
+metadata caches, line coalescing and switching-aware compression are established
+prior\cite{flat,lcp,toggle}. The modular-address count below is elementary,
+not a new general memory theory. Its role is to reject an invalid inference
+from native byte width to energy or to required bank service.
+
+\section{One full path and a deliberately restricted comparison}\label{basis0}
+Consider a uniformly encoded source region. Each original source group has
+$B=128$ BF16 values and therefore $2B=256$ source bytes. Every group admits a
+valid one-byte-per-value encoded state; initial refusals and mixed raw blocks
+require another layout model. A proposed complete path is
+\[
+ \begin{gathered}\text{producer}\longrightarrow\text{general memory}
+ \longrightarrow\text{decoder / view buffer}
+ \\\longrightarrow\text{BF16 im2col / argument memory}
+ \longrightarrow\text{matrix unit}.\end{gathered}                         \tag{1}
+\]
+Decoding occurs BEFORE the BF16 view buffer in this case. Consequently the
+subsequent buffer width, bank ports, matrix input type and native issue count
+are unchanged. The cache's approximation must satisfy its declared original
+source-error bound; that is not a network-output or arithmetic-equivalence
+certificate. Another path feeding FP8 directly can change matrix service,
+but is a different comparison with additional format/grouping obligations.
+
+Assume shared argument storage and separate result storage. Its LHS service is256bytes per
+native issue, with BF16K128 or FP8K256, N128 and128FP32 returned values.
+There is no general M128 rule. None of those facts determines the general
+memory's transaction unit, read/write port count or switching energy.
+The following $Q=256$-byte example is CONDITIONAL, not that missing interface
+specification. Scalar decoding and output retirement require separate rates.
+
+\section{An exact address-phase count}
+Let $Q,S,L$ be positive integer byte counts. Transactions transfer aligned
+$Q$-byte units. Consecutive records begin at $a_j=jS$, $j\ge0$, and one query
+reads the contiguous interval of length $L$ starting at $a_j+\delta$, for
+integer byte offset $\delta\ge0$. There is NO retained transaction data across
+queries, prefetch, coalescing or finer access. Within one query, each intersected
+transaction is read once. Define
+\[
+ g=\gcd(S,Q),\; P=Q/g,\; r_0=\delta\bmod g.
+\]
+An average over a complete phase period of record indices is also the expected
+cost of uniformly sampled phases under these explicit cold-query assumptions.
+
+\begin{proposition}[analytical phase law]
+The mean number of read transactions per query is
+\[
+ \overline R(Q,S,L,\delta)
+  =1+\frac{g}{Q}\left\lfloor\frac{L-1+r_0}{g}\right\rfloor. \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+The starting residues modulo $Q$ are a permutation of
+$r_0,r_0+g,\ldots,r_0+(P-1)g$. A start at residue $r$ intersects
+$1+\lfloor(r+L-1)/Q\rfloor$ transactions. Put $A=L-1+r_0$.
+Summing $\lfloor(A+kg)/Q\rfloor$ for $k=0,\ldots,P-1$ gives
+$\lfloor A/g\rfloor$: write $A=qQ+t$, $0\le t<Q$, and count the
+$\lfloor t/g\rfloor$ terms that cross the next boundary.
+Divide by $P$ and add one.
+\end{proof}
+
+For coalesced reads of $n\ge1$ consecutive COMPLETE records, substitute
+$L=nS$, $\delta=0$, keeping query starts $jS$ across the full original phase
+period. Because $g\mid S$,
+\[
+ \overline R_n=1+\frac{nS-g}{Q},\quad
+ \overline R_n/n=\frac S Q+\frac{Q-g}{Qn}.                 \tag{3}
+\]
+Nonoverlapping query clusters starting only at $jnS$ have a DIFFERENT phase
+period with $\gcd(nS,Q)$; do not silently reuse(3). A finite trace omitting
+phases or allowing inter-query cache reuse also has a different count.
+
+\section{Two inline bytes can cancel an apparent traffic benefit}
+Suppose an encoded record has $B=128$ value bytes and an illustrative $h=2$
+inline header bytes, so $S=130$. This is NOT a measured or implemented total
+header size; frame, format, tolerance and identity may require additional
+storage or context. Let $Q=256$, hence $g=2$. Reading the whole record gives
+\[
+ \overline R=3/2,
+\]
+whereas the raw256-byte aligned BF16 record requires one transaction. Reading
+only the128-byte payload starting after the two-byte header gives
+$\overline R=191/128$; that assumes the necessary header is already available
+through a separately paid valid metadata path.
+
+A producer writing $N$ packed records as ONE continuous stream requires
+$\lceil NS/Q\rceil$ transactions, approaching $65/128$ per record. The raw
+producer requires one per record. With one cold independent full-record read
+per source group, the combined write/read count approaches
+\[
+ \frac{65}{128}+\frac32=\frac{257}{128}>2.                \tag{4}
+\]
+Payload-only reads with headers already valid instead give exactly two in
+this limit, BEFORE paying the extra metadata and codec work. Residency is
+nearly halved, but this particular complete transaction account does not fall.
+For exactly128records, a complete phase period, the producer writes65
+transactions and cold whole-record reads consume192, totaling257 against
+raw128writes plus128reads. Thus this instance needs no asymptotic rounding
+argument or capacity-induced spill. This is not a claim that a real im2col feeder has cold independent accesses.
+
+Coalescing changes the conclusion. For whole records at starts across all
+phases, the read count is below the raw $n$ transactions iff
+\[
+                    n>\frac{Q-g}{Q-S}=\frac{127}{63}.      \tag{5}
+\]
+Thus three adjacent records suffice in THIS model, while two do not.
+A conventional line buffer, sequential prefetch, aligned fixed slots or
+separate payload/metadata arrays can already remove the unfavorable split
+pattern. They are mandatory strong controls, not new optimizations claimed
+here. Their buffering, metadata residency and actual request coverage must be
+included. A logical convolution-window reuse factor is not its physical miss
+count; an existing line cache may already consume each source line just once.
+
+\section{A complete parametric priced comparison}\label{basis1}
+For the path(1), keep the same number of downstream BF16 view-buffer accesses
+and matrix issues. Let $q\ge0$ be the number of physical cold full-record
+visits per group with the complete phase distribution. It is NOT the number
+of logical im2col copies. Let $w,r>0$ be energy prices per full producer write
+and consumer read transaction, respectively. Let $e(q)\ge0$ include all extra
+per-group source observation, buffering, encoding, decoding, metadata, routing
+and recovery energy. These are a DECLARED constant-price model, not measured
+SRAM or wire coefficients. Downstream common service is priced independently
+of data values in this model; real switching can violate that simplification.
+
+Ignoring only the vanishing producer final-transaction boundary per group,
+the cache is cheaper than raw BF16 only if
+\[
+ (Q-S)w>q(S-g)r+Qe(q).                                    \tag{6}
+\]
+This follows by subtracting raw cost $w+qr$ from cache cost
+$(S/Q)w+q[1+(S-g)/Q]r+e(q)$. The finite-$N$ account replaces $NS/Q$ by
+$\lceil NS/Q\rceil$, which cannot help the cache. With $S=130,Q=256,g=2$,
+$q\ge1$ and $w=r$, even zero codec cost fails(6). With other prices or
+coalescing, a different region is possible; no favorable unknown prices are
+selected to assert a device gain.
+
+A service-time comparison must additionally include write/read ports, decoder
+throughput and dependency order. A shared read/write port adds its demands;
+independent ports can overlap subject to buffers. The same array cannot hide
+an extra producer GEMM behind a consumer GEMM on that array. Decoding before
+a BF16 im2col buffer does not double bank reads per cycle. FP32 returns may be
+per issue or accumulated across K panels; do not count both contracts as one.
+No capacity spill or general-memory reload is implied merely by either source
+fitting, or not fitting, a symbolic byte budget.
+
+\section{What remains scientifically discriminating}
+An ordinary fixed FP8 codec that already meets the same local error and only
+serves BF16 consumers can use the same path and layout. Universal retargeting
+alone supplies no additional BF16-cache traffic saving over that control.
+The specific possible advantage is serving genuinely late different numerical
+actions without source replay or a new error reserve. It must survive equally
+fused ordinary compression/decode, fixed slots, separated metadata, per-query
+direct encoding and tentative/rollback controls. Reduction reordering or
+noncontiguous packing must also be allowed whenever the execution contract
+allows them, with RHS and changed summation costs.
+
+The new scalar structural-witness companion\cite{witness} addresses some
+copied-view predicate information; it does not change(2) or price the required
+service. Finite source range remains a separate ambiguity in that construction;
+its subsequent power-exception extension is a different retained state. Conversely
+better packing does not repair missing numerical information. These are
+independent obligations on one realizable plan, not evidence that combining
+known terms is a new apparatus.
+
+Useful next evidence is an actual request/coalescing contract or an exact
+analytical plan region distinguishing these controls. No scalar/model sweep
+is needed merely to confirm the displayed modular arithmetic. Native quality,
+final network error and total energy require their own verification. Fewer
+bytes or transactions also do not alone prove reduced switching\cite{toggle}.
+
+\section{Power exceptions: information sufficiency is not addressing cost}
+This section is a subsequent analytical refinement, not a new experiment
+or an optimal rank data structure. The finite-native-cache reference at source
+\texttt{7caa3f6d0bd3\allowbreak{}7d2edab489a1\allowbreak{}5319765bd1d1\allowbreak{}0247} verified finite predicates,
+not the physical service model below. Its logical repeated prefix inspections
+must not be treated as an inherent price of exact exception addressing.
+Known rank/select structures are a relevant control\cite{rank}.
+
+Let $N\geq1$ be the number of source values in one retained block, $P$ the
+number of nonzero power witnesses, $F\geq0$ the byte count for all required
+frame, tolerance, binding and other headers, and $I\geq0$ the separately charged
+index bytes. Raw BF16 source payload is $2N$ bytes. Native witness payload with
+one byte per exceptional original value occupies $N+P$ bytes. Before allocation
+padding, the complete retained byte count $S$ obeys
+\[
+ S=N+P+F+I<2N\quad\Longleftrightarrow\; P+F+I<N.          \tag{7}
+\]
+All quantities refer to the SAME source block and retention lifetime. A cache
+slot or alignment rule can make physical allocation exceed $S$. The byte
+inequality is not a transaction, latency, throughput or energy inequality.
+
+For clarity, one ordinary index control stores the $N$ power flags as a bitmap
+and a prefix-count checkpoint for each group of $B\geq1$ flags. Let
+$w=\lceil\log_2(N+1)\rceil$ be the counter width in bits. A deliberately simple,
+nonoptimal byte-padded directory has
+\[
+ I_B=\left\lceil\frac{N}{8}\right\rceil+
+      \left\lceil\frac{N}{B}\right\rceil
+      \left\lceil\frac{w}{8}\right\rceil.                  \tag{8}
+\]
+Here the first checkpoint is stored even though its value is zero; removing
+that redundancy is allowed for strong controls. Addressing one exception uses
+its block checkpoint and a popcount over the preceding bitmap portion in that
+block. Checkpoint construction, flag writes, reads, popcount width, ports and
+physical allocation are additional costs, not free consequences of(8).
+For the CONDITIONAL example $N=128$, $B=64$, the displayed directory is18bytes.
+With $P=64$, $N+P+I_B=210$ bytes before $F$ and padding; with $P=128$, it is274.
+These are analytical layout examples, not measured activation statistics or device
+costs. Storing no directory and batching requests in source-index order is
+another control; sorting/scatter buffers and flag reuse must also be charged.
+
+Let $U$ be the set of byte addresses actually needed by a query in a declared
+flat address space, and $Q\geq1$ the physical transaction width in bytes.
+In a cold, fully coalesced, no-eviction model, its distinct line count is
+\[
+ \mathcal L_Q(U)=\left|\left\{\left\lfloor a/Q\right\rfloor:
+                                    a\in U\right\}\right|. \tag{9}
+\]
+Payload, exception and directory addresses belong in $U$, with repeated address
+uses represented once under this within-query reuse assumption. Separate banks,
+eviction, scheduling and cross-query reuse require their own contracts.
+The reference's sum of logical prefix inspections is not(9); inspection flags
+may already be decoded by a full view or require additional prefix fetches for
+a sparse gather. Conversely, a single side byte can require a separate physical
+transaction even when its byte count is small. Actual addresses and $Q$ have
+not been measured by the finite-predicate gate.
+
+Let $\mathcal T$ be a fixed sequence of requested views/actions for the same
+source epoch and tolerance. Let $A_c$ denote all one-time acquisition, coding,
+write and directory-construction costs for representation $c$. Let $R_{c,t}$
+denote the complete priced read/address/decision/conversion service of request
+$t\in\mathcal T$, including its temporary storage and any policy failure path.
+Let $O_t$ be the identical target-output service when the compared plans emit
+that same action. Then a candidate wins over a matched raw source route only if
+\[
+ A_{\rm witness}+\sum_{t\in\mathcal T}R_{{\rm witness},t}
+ < A_{\rm raw}+\sum_{t\in\mathcal T}R_{{\rm raw},t}.         \tag{10}
+\]
+The common $\sum_tO_t$ cancels in this restricted comparison; it is still real
+work and must not disappear from total system cost. Different actions, errors,
+layouts or schedules require comparing their output service explicitly. Prices
+and source availability must be matched, not selected after observing a win.
+The raw and lossless-FP8 controls are allowed efficient direct numerical
+predicates, rather than a deliberately expensive enumerated oracle.
+
+A numerically lossless FP8 source route, when it exists, needs no power
+exceptions and can recover all source-dependent predicates. It is an essential
+control; another source family may not admit it. Ordinary approximate FP8 with
+residual/cell metadata, fixed slots and fused conversions are also controls.
+Thus exact future predicates are a capability result, not a proof of dominance.
+A useful subsequent experiment needs a particular request/availability contract
+for which(7)--(10) and the old complete-transaction laws leave an advantage.
+No format sweep is required merely to establish these elementary comparisons.
+
+\section{Exact-source controls and the diversity thresholds they impose}
+The subsequent lossless-source gate at source
+\texttt{6cf9387af276\allowbreak{}86c3577fc9ad\allowbreak{}fb2374176cc7\allowbreak{}49bc}, run49215915500,
+job151406207848, verifies word-exact raw/prefix/palette frames and every matched
+finite query on27source caches,112views and2751queries. All23comparable
+witness frames are larger than the selected exact-source frame on THESE
+constructed inputs. For example D is25versus198bytes and G is43versus198;
+repeated constant sources use6exactbytes versus134witnessbytes. These include
+mode/length/method headers, but exclude common descriptors and allocation.
+This is an executed byte comparison, NOT physical throughput or energy.
+The simple codecs are classical controls, not C-Pack or BDI reproductions.
+
+The following general threshold calculation is analytical, not an additional run.
+For this section let$N$ be source length, $D$ the number of DISTINCT raw BF16
+words, $b$ their common-prefix residual width in bits, and$P$ the number of
+nonzero-power witness exceptions. Write$w_D=\lceil\log_2D\rceil$, with$w_1=0$.
+For the declared wire headers, complete frame sizes in bytes are
+\[
+\begin{aligned}
+ S_{\rm raw}&=3+2N,\\
+ S_{\rm prefix}&=6+\lceil Nb/8\rceil,\\
+ S_{\rm palette}&=5+2D+\lceil Nw_D/8\rceil,\\
+ S_{\rm witness}&=6+N+P.\end{aligned}                       \tag{11}
+\]
+The three exact options retain every original word, whereas the witness
+retains its fixed-budget capability. None of the byte functions includes
+actual allocation, ports, decoding throughput or source-dependent descriptors.
+The palette beats the witness on bytes precisely when
+\[
+       2D+\lceil Nw_D/8\rceil<N+P+1.                       \tag{12}
+\]
+For$N=128$, EVERY$D\le24$ beats the witness even at$P=0$: the largest left
+side is$48+80=128<129$. This is a necessary baseline check, not a prediction
+that neural blocks have at most24distinct words. The prefix comparison is
+\[
+       \lceil Nb/8\rceil<N+P.                              \tag{13}
+\]
+For$N=128$, $b\le7$ wins for every$P$; $b=8$ ties at$P=0$ and wins at$P>0$.
+The raw control itself is strictly smaller when$P>N-3$ and ties at$P=N-3$.
+Thus power frequency alone is insufficient to identify a useful storage region.
+Distinct-word count and bit correlation also matter, independently of numerical
+admissibility. Passing all three inequalities in the opposite direction would
+still not establish an optimum against other lossless or approximate codecs.
+
+A signed-prefix scheme that separates sign bits before sharing a magnitude
+prefix is another KNOWN strong control; it is not implemented by this frozen
+three-mode gate. Nor are optimal segmented palettes, dictionary residency or
+codec selection by actual service price tested. They must not be excluded by
+calling arbitrary source words incomparable to a native operand.
+
+The new late-budget counter in the boundary companion shows why future query
+scope is a separate axis: exact source frames still distinguish two sources
+whose fixed-budget native witnesses coincide. Conversely, an exact-source
+route must pay its target conversion; native consumption can change its price.
+Repeated source fixtures cannot establish practical native storage gain merely
+by failing to fit a numerically lossless FP8 FORMAT. Lossless word coding is a
+different baseline and is already useful here.
+
+A justified future measurement would assess$(D,b,P)$ at a declared source cut,
+with the tolerance acquisition timeline and fixed view family, only AFTER a
+priced service question survives these controls. Model shape or arithmetic
+eligibility statistics alone do not supply those source correlations. No new
+model download or scalar sweep is justified solely by the present thresholds.
+The broader apparatus must preserve this distinction rather than force one
+particular carrier to win.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One full path and a deliberately restricted comparison} (p.~\pageref{basis0}) and
+\emph{A complete parametric priced comparison} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-scalar-witnesses/README.md}{2026-12-14 scalar witnesses} (run 49206861403).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-finite-native-cache/README.md}{2026-12-14 finite native cache} (run 49212299071).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-lossless-source-cache/README.md}{2026-12-14 lossless source cache} (run 49215915500).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{flat} A. Eldst\aa l-Ahrens, A. Arelakis, I. Sourdis. FlatPack:
+Flexible Compaction of Compressed Memory. PACT2022,96--108.
+DOI10.1145/3559009.3569653. Focused primary introduction, Sections2.4--2.5/3.13;
+full algorithms and evaluation not audited or reproduced.
+\bibitem{lcp} G. Pekhimenko et al. Linearly Compressed Pages. MICRO2013.
+Existing focused memory-layout and metadata review retained.
+\bibitem{toggle} G. Pekhimenko et al. A Case for Toggle-Aware Compression
+for GPU Systems. HPCA2016,188--200. DOI10.1109/HPCA.2016.7446064.
+Focused primary alignment/control/metadata reading; no hardware reproduction.
+\bibitem{witness} analytical companion:
+\texttt{precision-\allowbreak{}grid-\allowbreak{}witnesses-\allowbreak{}in-\allowbreak{}native-\allowbreak{}carriers-\allowbreak{}20261214.tex}.
+Structural reference checked at source2a7412ad1/run49206861403;
+general proofs remain analytical. Subsequent finite range extension source7caa3f6d0
+/run49212299071 has a separate original-source finite-codebook audit.
+\bibitem{rank} R. Ben Basat, S. Jo, S. R. Satti, S. Ugare.
+Approximate Query Processing over Static Sets and Sliding Windows.
+ISAAC2018,54:1--54:12. DOI10.4230/LIPIcs.ISAAC.2018.54.
+Existing focused rank/query representation review; the elementary byte-padded
+control in(8) is not attributed to their specific construction.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Shadow controller intervals with certified data joins and paid causal replay}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the question left by the completed pilot}
+The fixed real-operand semantic-join pilot now passed an independent hosted
+integer audit: weighted source bounds certify data plus complete controller
+updates in121/128INT4 panels and31/128INT8 panels; all raw BF16 boxes fail.
+It is not a closed-loop neural trajectory, speedup or novelty result.
+All actual encoded-output and controller discrepancies in that sample arezero.
+Adverse tests establish why the two partial contracts need not suffice.
+
+The following algorithmic candidate is analytical and unexecuted. Interval abstract
+interpretation, replay, state checkpoints, relational cost reasoning and
+correct rerounding are existing apparatus\cite{relcost,rumba,rlibm,volkov}.
+The elementary induction/charging argument below is not claimed as new general
+theory. A useful specialization still needs a quantitative advantage and a
+focused comparison against existing conditional-replay and verification work.
+New focused primary readings of lazy exact DAG evaluation\cite{lazy} and
+effect-aware quality monitoring\cite{effects} make those baselines concrete.
+Native-rounding reference functors may instantiate a generic lazy framework;
+finite arithmetic by itself does not establish missing generic expressiveness.
+
+\section{An explicit mixed invariant}\label{basis0}
+Let$t=1,\ldots,T$ index a finite declared stream of regions. Each region
+has numerical input$x_t$, a specified reference matrix arithmetic graph
+$G^H_{q_{t-1}}$, and a fast graph. The superscripts$H,L$ label reference
+and candidate simulation. The retained controller is a BF16 scalar$s_t^m$
+and mode$q_t^m\in\{0,1\}$ for$m\in\{H,L\}$. A concrete initial checkpoint
+supplies identical input, state and mode. Mode-dependent arithmetic graphs,
+weights, attributes and source versions must be explicit.
+
+At every committed boundary maintain:
+\begin{enumerate}
+\item every numerical input to the next region matches its reference;
+\item the preceding reference mode is known and equals the candidate mode;
+\item the unknown reference statistic satisfies$s_{t-1}^H\in I_{t-1}$,
+where$I_{t-1}=[\ell_{t-1},u_{t-1}]$ is a finite native BF16 interval;
+\item the earlier input/effect records needed for exact causal recovery are
+retained or their required reference observations are already exact.
+\end{enumerate}
+Unlike a complete-state join, this invariant permits$s_{t-1}^H\ne s_{t-1}^L$.
+It does not assume numerical inputs stay common after an uncertified exit.
+All raw fanouts, deferred source queries, scheduling-induced arithmetic changes
+and resource effects relevant to the claim must be included in the interface.
+
+\section{A sufficient interval transition}
+Let$A_t^H$ be the declared BF16 output absolute maximum of region$t$. Paid
+source bounds and the candidate yield$A_t^H\in[a_t,b_t]$. The bound applies
+to the specified reference graph under the already known$q_{t-1}^H$; no
+unexecuted alternate-format arithmetic is silently equated to it.
+For this first candidate use the native monotone update
+\[
+ F(s,A)=Q_{16}\!\left(\operatorname{RN32}
+       (\operatorname{RN32}(s/2)+\operatorname{RN32}(A/2))\right),
+\]
+where$Q_{16}$ denotes BF16 nearest-even conversion. Its finite nonnegative
+domain and no-overflow condition are explicit. A custom device update requires
+its own proved monotonicity and arithmetic model. Then
+\[
+ J_t=[F(\ell_{t-1},a_t),F(u_{t-1},b_t)]
+ \quad\text{contains }s_t^H.
+\]
+Let$H(q,s)$ be two-threshold hysteresis with$\theta_-<\theta_+$: it returnsone
+for$s\ge\theta_+$, zero for$s\le\theta_-$, and the preceding$q$ otherwise.
+For fixed$q$, this map is monotone. If both endpoints of$J_t$ yield the
+same mode$q_t^*$, and that mode equals the candidate's actual$q_t^L$, the
+reference mode is certified even when its statistic remains uncertain.
+
+Separately certify the entire encoded data/scale tuple for the active
+encoding selected by$q_t^*$. Call that predicate$D_t$. It must use the
+reference order of BF16 conversion and encoding. If reference and candidate
+have the same selected mode, the same code/header tuple gives the same
+finite reconstructed exit values for all declared consumers.
+
+\begin{proposition}[Ordinary inductive sufficient condition]
+If the entry invariant holds, the interval-mode test passes, $D_t$ holds,
+and all other escaping effects match, then committing the candidate data
+and mode with$I_t=J_t$ preserves the mixed invariant.
+\end{proposition}
+\begin{proof}
+The reference producer uses a known graph and matching actual operands.
+Its maximum lies in the paid enclosure. Monotonicity gives the statistic
+and mode inclusions. The independent data predicate gives matching exit
+values; therefore the next numerical source is common as a consequence,
+not teacher forcing. Retaining the required recovery records establishes
+the final clause. This is standard interval/relational reasoning.
+\end{proof}
+
+The same statement applies to a DAG only when every live outgoing edge and
+state effect is covered; a convenient matrix chain does not remove fanout.
+If the two modes select different precisions, one must not assume their
+reconstructed values coincide. In a128-element arbitrary dense panel,
+cross-precision value agreement may be rare. No such prevalence is claimed.
+This first construction instead continues only while the current mode is
+certified, deferring uncertainty about its retained scalar state.
+
+\section{Adversarial audit of the actual scope}
+\paragraph{Causal order.}
+In this specification the producer uses the preceding$q_{t-1}$, then the
+observer updates$q_t$, then the current output is encoded for later consumers.
+If hardware selects the current producer format from its input statistics,
+the regions must be reindexed or split accordingly. A decision cannot consume
+an unavailable future producer result without an explicit speculative/replay
+semantics and its cost.
+
+\paragraph{Hidden statistic uses.}
+The unknown$s$ may affect subsequent computation only through the certified
+interface. If it sets a linear scale$\Delta=s/7$, states$3/2$ and$193/128$
+give different scales despite identical modezero. For inputone both may give
+codefive, but their reconstructed values differ. Such an encoding requires a
+scale/data certificate over the entire interval, not just equality of mode.
+Likewise, if$s$ changes input quantization, clipping or the reference GEMM
+graph, the maximum enclosure must cover that dependency. The notation
+$G^H_q$ is insufficient for a graph that actually also reads$s$.
+
+\paragraph{Observer format and every live consumer.}
+A BF16 maximum after conversion is a different observation from an FP32
+maximum of raw accumulators. The correct observer type and order must be
+enclosed. A raw-value DAG fanout bypasses the encoded-data cut and must remain
+live or be certified separately. Declaring a controller state/output boundary
+is an existing effect-monitoring technique\cite{effects}, not a new abstraction
+invented here.
+
+\paragraph{Immutable recovery sources.}
+A pointer plus a version identifier or checksum does not reconstruct an old
+tensor after its storage is overwritten. A receipt must own retained bytes
+or point to an explicitly recoverable immutable version. Weight versions,
+attributes and any permitted random state are part of that requirement.
+The first method is deterministic; stochastic rounding would require a
+defined coupling and retained random choices, not an informal reuse claim.
+
+\paragraph{The scored resource is an observation too.}
+Identical modes and encoded data need not imply identical register bit
+transitions or hidden intermediate activity. An exact declared score must
+depend only on the certified interface. A score that also reads$s$ or raw
+partial sums needs its own bound or restoration. No exact physical energy
+follows merely from the mixed invariant.
+
+\paragraph{Shared DAG ancestry.}\label{basis1}
+Certifying an encoded value does not make its entire producer history dead
+if an unresolved controller update still depends on that producer's maximum.
+Reference-counted DAG retention/pruning is already a core lazy-exact mechanism
+\cite{lazy}. Structurally, a source may be discarded only when all remaining
+declared query paths from it are cut by exact retained values or justified
+sufficient summaries. A bypassing path may be semantically irrelevant, but
+ordinary structural liveness alone does not prove that stronger claim.
+
+\section{What must happen at an unresolved mode}
+An exact current maximum need not resolve an uncertain previous statistic.
+Nor does making current candidate arithmetic more accurate restore an old
+mode history. Before committing an unresolved mode or data exit, recover
+the actual reference from the last exact controller checkpoint$j_0$.
+
+For every committed step$i\in(j_0,t)$ the mode used by its producer was
+already certified and its actual input$x_i$ matched the reference. Retain
+either its exact maximum$A_i^H$ or a versioned input receipt sufficient to
+recompute that maximum with the declared reference graph. Replay the scalar
+updates from the exact checkpoint, recomputing only unknown observations.
+Past neural outputs need not be propagated again: their stored joined inputs
+are already exact for the reference. However, acquiring and retaining those
+inputs, weights/attribute versions and receipts is paid work.
+
+At the current unresolved step, a full reference region is always a valid
+fallback if its matching input is available. It supplies both output and
+maximum. After causal recovery, commit the actual reference controller and
+data and start a new exact checkpoint. A partial maximum-query implementation
+would need an additional verified query algorithm and complete costs; the
+basic proposal does not claim that query is free or cheap.
+
+If some required input was discarded, this guarantee is unavailable without
+an explicitly paid reconstruction from another retained checkpoint. A future
+sampled value cannot replace the missing reference source by assumption.
+
+\section{A bounded-memory policy and a modest charging bound}
+Let$B>0$ be a user-chosen byte budget including all retained data, scalar
+receipts, indices and version metadata. A full reference maximum can be
+recovered by executing its reference region, at paid cost$h_i\ge0$.
+Let$l_i,o_i$ denote candidate and observation/certificate costs, and let$M$
+include retention/re-read/lookup/metadata and checkpoint/replay-scalar costs.
+All prices have one declared resource meaning; they are not automatically
+hardware energy or elapsed time.
+
+Use the simple policy that restores the complete unresolved segment and
+starts an exact controller checkpoint whenever a gate fails or the next
+receipt would exceed$B$. An exact singleton$J_t$ with known mode also supplies
+a new controller checkpoint and can release its past recovery receipts,
+provided no other declared consumer needs them. A known current maximum
+alone does not provide that checkpoint. Sequences of known maxima still
+need their scalar transition receipts unless their composition is retained
+in another explicitly priced representation.
+
+Under full-segment recovery with reference work reused within a recovery,
+an unresolved receipt is recomputed at mostonce: the subsequent exact
+checkpoint retires that segment. Thus the elementary accounting bound is
+\[
+ C_{\rm sim}\le\sum_{i=1}^{T}(l_i+o_i)
+                 +\sum_{i\in\mathcal R}h_i+M,
+ \qquad\mathcal R\subseteq\{1,\ldots,T\}.
+\]
+Here$\mathcal R$ is the set of regions actually reference-recomputed,
+including an unresolved current full-data fallback. This is ordinary
+charging/checkpoint accounting, not an amortized acceleration theorem.
+The worst case adds candidate and observation overhead to essentially all
+reference work. Repeated overlapping partial repairs or absent checkpoints
+do not inherit the at-most-once statement. Finite$B$ bounds retention only
+if oversized individual inputs have an immediate feasible reference path.
+
+\section{A legitimate matrix stream with arbitrarily delayed mode divergence}
+This new witness is analytical and unexecuted. Let$M=1$, $K=N=128$ throughout,
+initial state$s_0^H=s_0^L=1$ and modes$q_0^H=q_0^L=0$. Fix thresholds
+$\theta_-=1/2$, $\theta_+=2$. Modezero stores a POTINT4 output; modeone stores
+a POTINT8 output under the earlier declared encoding. These are proposed
+representations, not existing target-chip native modes. All later GEMMs read
+the actual reconstructed tensor. The modes do not silently change the
+weights or the specified sum graph used by each simulation.
+In this witness the matrix operands themselves remain BF16: the mode controls
+an output storage representation. A logical packed-output charge refers to
+the declared encoded interface, not the array's fixed128FP32-scalar result
+interface or its256-byte BF16 argument vector. Additional traffic, decoding,
+buffering and hardware implementation remain outside that illustrative score.
+
+For the first region use all-one BF16 weights. The only nonzero BF16 source
+coordinates, indexed fromzero, are
+\[
+ x_0=8,\quad x_1=2^{-22},\quad x_4=-8,\quad
+ x_5=2,\quad x_6=2^{-7}.
+\]
+The ordered FP32 reference loses$x_1$ when adding it to eight, then cancels
+the large terms before adding the last two values. Its output in every column
+is$r=2+2^{-7}$. In the four interleaved candidate chains, chainzero cancels
+$x_0+x_4$, chainone sums$x_1+x_5=2+2^{-22}$ exactly, and chaintwo contains
+$x_6$. The specified chain merge gives$c=r+2^{-22}$ exactly. All products
+are normal FP32 and exact; no FMA or overflow is used.
+
+The reference lies at the BF16 midpoint with even lower neighbourtwo:
+\[
+ Q_{16}(r)=2,\qquad Q_{16}(c)=2+2^{-6}.
+\]
+After the native controller update from stateone, the statistics are
+$s_1^H=3/2$ and$s_1^L=3/2+2^{-7}=193/128$. Both modes remainzero.
+Both INT4 encodings have step$1/2$, codefour and reconstructiontwo.
+Thus actual numerical exits agree, while the reference/candidate statistics
+can be represented by the non-singleton shadow interval
+$I_1=[192/128,193/128]$.
+
+This example also admits the declared cheap weighted source allowance;
+no large cancelling term or free tight oracle is needed. Here every prepared
+coefficient$\beta_k$ equalsone. The exact weighted absolute sum is
+$18+2^{-7}+2^{-22}$. Its outward native tree sum is less than19.
+Let$u=2^{-24}$ and$\gamma_d=du/(1-du)$. For one physical part the declared
+reference/candidate depths are129and37. Each upward native coefficient is
+less than$130u$ and$38u$, respectively, so their upward sum is less than$169u$.
+Including its final outward multiplication, the resulting radius$\eta$ satisfies
+\[
+ 2^{-22}<\eta<170\cdot19u<2^{-12}.
+\]
+The lower inequality also follows from the actual source sum and gamma
+coefficients. The candidate-centred interval$c\pm\eta$ therefore crosses
+only the BF16 midpoint between two and$2+2^{-6}$: its converted endpoints
+are exactly those two values. Its complete INT4 data/header predicate passes,
+its complete controller-statistic predicate fails, and its mode-only
+predicate passes. This is an analytical prediction for the implemented bound,
+not an executed additional case of the real-operand pilot. Metadata/source
+acquisition and interval checks still have their declared costs. No neural
+prevalence or practical acceleration follows.
+
+An earlier analytical variant used$2^{25},-2^{25}$ instead of$8,-8$. It yields
+the same reference/candidate outputs, but its source absolute sum is about
+$2^{26}$ and its cheap norm allowance is unhelpfully wide. It was never
+executed. Replacing the unnecessarily large cancelling pair by eight is
+essential to the present input-specific cheap-bound prediction. More generally
+these powers-of-two pairs can leave the actual two-tree discrepancy unchanged
+while changing this allowance drastically. This is the familiar cancellation/
+conditioning limitation of absolute-sum bounds, not a new norm theorem.
+
+Map the actual reconstructed constant vector two to$z=193/128$ using dense
+BF16 weights$193/32768$ and no bias. Every product and partial sum is exact
+FP32. POTINT4 rounds$z$ to$3/2$. For any desired further number of steps,
+use dense weights$1/128$ with BF16 bias$1/128$ per output: the actual input
+$3/2$ maps to$193/128$ and is again encoded as$3/2$. The two controller
+statistics remain distinct fixed native values:
+\[
+ F(192/128,193/128)=192/128,\qquad
+ F(193/128,193/128)=193/128.
+\]
+The first average is a midpoint and rounds to the even lower statistic.
+For these later positive products and the declared small bias, classical
+outward depth bounds stay far below the BF16 half-cell width, so the common
+maximum can itself be certified exactly without recovering the old state.
+The bias addition requires its explicit extra rounding depth; the bias-free
+pilot's constants must not be copied silently. This is an analytical
+consequence for the stream, not a measured controller trace.
+Both modes arezero throughout this arbitrarily long prefix. There is no
+assumed common producer: the equal encoded tensor supplies each next input.
+
+Now use dense BF16 weights$53/4096$ on that actual input$3/2$. The common
+output maximum is exactly$A_*=159/64=2.484375$. The next statistics are
+\[
+ F(192/128,A_*)=255/128<2,\qquad
+ F(193/128,A_*)=Q_{16}(511/256)=2.
+\]
+Consequently the reference mode stayszero and the candidate becomesone.
+Even an exact current maximum$A_*$ cannot identify which previous native
+state was retained. A rule that discards unresolved history after a fixed
+number of agreeing source observations or modes is therefore unsound for
+this class. This is native-state distinguishability, consistent with the
+existing automaton/reset-word perspective\cite{volkov}.
+
+If the mode divergence is incorrectly committed, the INT4 reference uses
+step$1/2$, codefive; the INT8 candidate uses step$1/32$, codeeighty because
+$A_*32=79.5$ ties toeighty. Both reconstruct$5/2$, although their encoding
+metadata and widths differ. Dense weights$1/256$ with bias$1/4$ next produce
+$3/2$ exactly. The reference preconversion statistic is$447/256$, a midpoint
+rounding to$7/4$; the candidate statistic is$7/4$ already. Hence their
+statistics coalesce, but the modes remainzero/one in the deadband. Subsequent
+dense$1/128$ identity-value maps keep actual outputs$3/2$ under both formats
+and preserve unequal modes indefinitely. A declared nonzero mode-dependent
+resource gap therefore gives growing score drift after an arbitrarily delayed
+first divergence. A physical implementation might have no such gap after
+alignment; no hardware-energy significance is asserted.
+
+The shadow-mode algorithm would stop before committing the probe: the image
+of its retained interval admits both modes. Proper causal recovery distinguishes
+the old states. Repeated inputs without output feedback are not used in this
+example; every numerical continuation follows the actual encoded predecessor.
+This supplies the FIRST legitimate stream analytically. Numerical replay,
+adversarial audit and the method's relation to prior recovery apparatus remain
+open; do not rebuild the first witness or claim it was executed in the earlier
+independent-panel pilot.
+
+\section{An alternative continuation that eliminates a reference query}
+At the end of the same prefix, the actual encoded input is$3/2$ and
+$I=[192/128,193/128]$. Instead of the probe, choose a dense$1/128$ matrix
+with no bias. The exact output and maximum are$192/128$. Then
+\[
+ F(192/128,192/128)=192/128,\qquad
+ F(193/128,192/128)=192/128.
+\]
+The second average is the midpoint between an even and odd BF16 neighbour
+and rounds downward. The shadow interval becomes an exact singleton, the
+mode remainszero, and the encoded data join holds. The initial unknown
+maximum no longer has a live path to any declared future controller query.
+Its recovery receipt can be released without a reference query, subject to
+the other-consumer and cost conditions above.
+
+Thus the baseline demanding the complete-state endpoint certificate would
+query the first maximum immediately,
+while a deferred-state policy can avoid that query on this continuation.
+On the earlier probe continuation, both policies eventually query the initial
+unknown maximum: deferral alone does not reduce their total reference work.
+This is a comparison with that declared baseline, not a reference-query
+lower bound against all possible symbolic or structure-exploiting methods.
+These are two branches of one constructed program, not a general practical
+acceleration guarantee. Finite retention budgets may force earlier recovery;
+metadata and storage costs can outweigh the avoided computation. Generic
+lazy exact evaluation can also discard computations whose results cease to
+be demanded; this observation does not establish a new universal lazy scheme.
+
+\section{Obstructions and the actual next scientific action}
+The earlier rounded-EMA construction has three distinct BF16 fixed states
+under one constant observation. Hence no universal finite warm-up period
+can be assumed to collapse$I_t$. Exact data joins may also fail; the completed
+pilot gives only31/128INT8 joint certificates for one cheap bound. High
+mode-only coverage does not supply complete future state. These are reasons
+to retain a cap and explicit fallback, not to promise indefinite free speedup.
+
+Before a new numerical campaign, adversarially audit this invariant against
+branch-dependent matrix arithmetic, DAG fanout, unknown current encoding,
+receipt eviction, controller synchronization and source-version changes.
+Then compare the conditional replay opportunity with existing checkpoint,
+abstract-interpretation and quality-recovery apparatus. The potential domain
+contribution would need a useful priced construction or predictive boundary
+for numerical architecture comparison. Generic intervals, confluence,
+state recovery and conjunctions are not new by themselves.
+
+\section{Subsequent bounded verification and a backward-analysis limitation}
+The earlier unexecuted labels above describe the analytical-derivation checkpoint.
+A subsequent literal instance was executed at source
+\texttt{68400aa55043\allowbreak{}159b185758de\allowbreak{}80b8de2c54f1\allowbreak{}4275}, hosted run49045014497.
+All432stages of two branches and six actual-feedback histories passed an
+independent integer audit. Twelve new controls and sixteen regression controls
+passed. Eager recovery queries the initial source in both branches; deferred
+recovery queries it once at the later probe and never in the coalescent branch.
+The latter retains419receiptbytes, reaching481encodedbytes including state.
+The probe branch saves no total reference query. Complete evidence is retained
+in the experiment repository's2026-12-13-shadow-controller-stream report.
+This verifies the specified instance, not the general induction, practical
+speed, hardware energy, neural prevalence or novelty. This note remains
+The next observations are analytical only. Backward propagation of a required
+predicate is classical weakest-precondition reasoning~\cite{wp}; it does
+not itself supply an inexpensive observation procedure.
+Let$\mathcal A$ be a finite ordered native scalar alphabet and
+$[a,b]_{\mathcal A}=\{x\in\mathcal A:a\le x\le b\}$, with$a,b\in\mathcal A$.
+An unknown earlier reference observation is$z\in[a,b]_{\mathcal A}$.
+Let$G:\mathcal A\to\mathcal S$ be a deterministic monotone composition
+of the declared finite controller updates with known other observations;
+$\mathcal S$ is an ordered finite state set. Its arithmetic, tie convention
+and possible failure states are fixed; no real-valued inverse substitutes
+for native rounding. A required upper-threshold predicate is
+$P(z)=\mathbf1\{G(z)\ge\tau\}$, where$\tau\in\mathcal S$ is fixed.
+\begin{proposition}[No additional coverage from scalar pullback alone]
+$P$ is constant over$[a,b]_{\mathcal A}$ if and only if$P(a)=P(b)$.
+An exact backward preimage therefore certifies exactly the same such intervals
+as native forward endpoint evaluation, with the same available information.
+\end{proposition}
+\begin{proof}
+Monotonicity gives$G(a)\le G(z)\le G(b)$. Equal endpoint labels imply
+all intervening labels coincide. Conversely, both endpoints belong to the
+domain, so unequal labels exclude constancy. The lower-threshold case is
+identical with reversed inequalities. An exact preimage merely represents
+the same predicate differently.
+\end{proof}
+This does not compare the computational cost of two representations, cover
+correlated multiple unknowns, or exclude cheaper predicate-specific source
+queries. It excludes a claimed coverage improvement from renaming this
+one-scalar endpoint test as backward recovery. The existing shared-threshold
+comparative note already handles exact step-function score ranges; that
+baseline must not be rediscovered as a new method.
+
+\paragraph{A state join does not repay past resource differences.}
+For a declared finite execution define$C_t=\sum_{j=1}^t c(q_j)$, where
+$q_j$ is its committed mode and$c$ its specified nonnegative action price.
+Two histories can have identical current numerical/controller states but
+unequal$C_t$. Appending the same deterministic continuation then adds the
+same future cost, preserving that difference. This follows directly by
+splitting the finite sum; it is ordinary accounting, not a new theorem.
+For the probe witness, once statistics have coalesced at1.75 but modes still
+differ, append two zero-maximum observations. Native states become0.875,
+then0.4375; the second resets both modes tozero. All values are exact dyadics.
+The earlier positive-price mode disagreement remains in the accumulated score.
+This zero-extension is analytical/unexecuted and does not change the frozen36-step
+experiment. Zero-packet prices need not differ: the already incurred nonzero
+probe contribution suffices. A comparison-only abstraction must retain its
+cost relation or sound bounds even after a state checkpoint can forget its
+numerical ancestry. Existing relational cost apparatus remains a baseline.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{An explicit mixed invariant} (p.~\pageref{basis0}) and
+\emph{Shared DAG ancestry} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-13-shadow-controller-stream/README.md}{2026-12-13 shadow controller stream} (run 49045014497).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{relcost} E. \c{C}i\c{c}ek et al. Relational Cost Analysis. POPL2017.
+Earlier focused introduction/Section3.3--3.4 prose reading; full proof system
+not audited. \url{https://www.cs.cmu.edu/~janh/papers/CicekBGGH17.pdf}.
+\bibitem{rumba} D. S. Khudia et al. Rumba. ISCA2015.
+Focused introduction/Sections2.2,3.1/Figure4 inspected; later extraction
+failed, algorithms and performance not reproduced.
+\url{https://doi.org/10.1145/2749469.2750371}.
+\bibitem{rlibm} J. P. Lim and S. Nagarakatte. RLIBM-32.
+arXiv:2104.04043v1,2021. Introduction/Sections3.1--3.2/Algorithms1--2 inspected;
+later synthesis and performance not audited.
+\url{https://arxiv.org/html/2104.04043v1}.
+\bibitem{volkov} M. V. Volkov. Synchronization of finite automata.
+Russian Mathematical Surveys77(5),2022. Primary Sections1.1--1.2/reset-word
+definition/Lemma1.1 inspected; later algorithms not audited.
+\url{https://doi.org/10.4213/rm10005e}.
+\bibitem{lazy} S. Pion and A. Fabri. A Generic Lazy Evaluation Scheme for
+Exact Geometric Computations. arXiv:cs/0608063v1,2006. Primary introduction,
+Section2.3 and Sections3.1--4 inspected, including caching, pruning and
+coarse primitive nodes; benchmarks/current CGAL implementation not audited.
+\url{https://arxiv.org/html/cs/0608063v1}.
+\bibitem{effects} M. Ringenburg et al. Monitoring and Debugging the Quality
+of Results in Approximate Programs. ASPLOS2015. Primary abstract,
+Sections5.1,5.3,6.1--6.2 inspected; monitor algorithms/evaluation not reproduced.
+\url{https://doi.org/10.1145/2694344.2694365}.
+\bibitem{wp} E. W. Dijkstra. Guarded Commands, Nondeterminacy and Formal
+Derivation of Programs. Communications of the ACM18(8),1975,453--457.
+Primary introduction/Section3.1/assignment and sequencing examples inspected;
+later loop derivations not audited.
+\url{https://doi.org/10.1145/360933.360975}.
+\end{thebibliography}
+\end{document}
