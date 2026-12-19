@@ -19,3 +19,22 @@ fixed bit width by a ceiling of the binary logarithm.
 Reading scope was the preprint abstract, the problem and model in Section 1
 and the outline for binary counting in Section 2.2. The full multicounter
 proof and the proceedings version were not audited.
+
+## Parallel inputs and terminal accuracy
+
+The [preprint](https://arxiv.org/pdf/2406.12149) defines the layered
+program and parallel input contract in Definitions 3.1 and 3.4.
+Each step supplies a binary vector. The terminal vertex must report
+one real estimate per coordinate. At additive error $n/3$, Theorem
+5.1 gives a lower bound with exponent proportional to the number of
+coordinates. Open Problem 5.7 asks whether the full exponent is
+necessary, explicitly discussing fixed dimension. The two claims are
+different. An upper bound below the proposed exponent can coexist
+with the theorem.
+
+The distinction for streaming a tensor is whether a controller can
+ignore some positions and retain only a rounded partial count. That
+depends on the allowed error and on whether the output is due at the
+end or after every prefix. The added reading covers the definitions,
+Theorem 1.7 and the discussion of Open Problem 5.7 in the preprint.
+It makes no claim about later resolutions or the conference text.
