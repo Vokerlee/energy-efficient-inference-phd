@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Can a precision decision be made in time and still be executed?\\
+\large A deadline and fallback law for a streamed error budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller choosing a quantized computation has two obligations.
+Its action must be legal before the last opportunity to change precision.
+On rejection the information needed by the wide path must still exist.
+For a streamed additive error budget we derive an exact change of
+margin at the deadline and a state bound indexed by the required
+fallback value. On the same matrix example, the decision alone,
+recovery of the exact output, and replay of the original operand
+have different memory laws. The same examples exhibit decisions
+that no amount of storage can bring forward.
+\end{abstract}
+
+\section{Which action is owed?}
+
+A primary stream $x$ is followed by $N$ symbols $z_i\in\{-1,0,1\}$.
+All combinations are legal. Let $H(x)\in[-1/4,1/4]$ and
+\[
+             F=H(x)-N^{-1}\sum_{i=1}^N z_i .
+\]
+Require the narrow action at $F\le-\gamma$ and the wide action at
+$F\ge\gamma$, allowing either in between. The fixed gap is symmetric
+about the comparison level. This is a promise to exploit sufficiently
+safe cases. If wide is always allowed, a constant wide policy is
+feasible and admission coverage is a separate objective \cite{coverage}.
+
+After exactly $T$ of the $z_i$ the action becomes irrevocable. If
+wide is chosen the controller must also be able to supply a specified
+value $P(x)$ at that cut. The range of $P$ has finite size $M$.
+Constants model a decision alone. Other choices include a reference
+output or a recoverable operand. There is no reread, speculative
+external output or free copy of the primary stream. All storage
+surviving a step counts. The remaining stream affects legality but
+cannot revise the action. Its own execution and storage are outside
+the controller cost. Time is public and the deterministic transitions
+have unrestricted work.
+
+At a cut where the controller may still wait, the compatibility test
+in \cite{graph} requires a common answer \emph{for each} common future.
+At commitment it needs \emph{one} answer valid for all remaining
+futures of all histories in the state. This changes the order of
+the quantifiers. Activity in later layers cannot repair a missed
+deadline \cite{timing}.
+
+\section{How far can commitment move?}
+
+Write $\rho=(N-T)/N$, $s_T=N^{-1}\sum_{i\le T}z_i$ and
+$\delta=\gamma-\rho$. The reference denominator remains $N$.
+
+\begin{proposition}\label{deadline}
+At a visible history, narrow is mandatory if $H-s_T\le-\delta$,
+and wide is mandatory if $H-s_T\ge\delta$. If both are mandatory,
+no controller can satisfy the original contract. For $\delta>0$
+these are exactly the obligations of a terminal test with margin
+$\delta$ at time $T$. If zero is attainable for $H$ and $\rho\ge\gamma$,
+the problem is infeasible even with the whole history available.
+\end{proposition}
+\begin{proof}
+The smallest and largest possible final scores are $H-s_T-\rho$
+and $H-s_T+\rho$. Both are attained by constant unseen suffixes.
+A forced answer at either endpoint binds the early controller.
+If neither endpoint forces an answer, every completion permits
+either. At $H=s_T=0$ and $\rho\ge\gamma$ the two endpoints force
+opposite actions, including at equality.
+\end{proof}
+
+This exact subtraction uses independent attainable endpoints.
+For a correlated residual one must take extrema over its legal
+conditional support. An outer bound alone gives a sufficient
+restriction and cannot certify infeasibility.
+
+\section{Why fallback can multiply the number of states}
+
+Assume $0<\delta\le\gamma\le 1/256$ for simplicity. Define $U$ on
+the primary stream alone. It is the least peak width of an encoder
+whose last label determines $P(x)$ and admits a common legal action
+for each possible \emph{visible} sum $Ns_T$ in Proposition~\ref{deadline}.
+This definition counts the process of reaching the label. It allows
+a different action for each visible sum. The following result separates
+that input cost from the cost of processing the budget.
+
+\begin{theorem}\label{payload}
+The optimal peak number of states through commitment is
+\[
+                           S=\Theta(\max\{U,NM\})
+\]
+with absolute constants for sufficiently large $N$.
+\end{theorem}
+\begin{proof}
+Any controller restricted to its primary phase must meet the definition
+of $U$. In particular the all-negative visible continuation forces
+wide for every $x$, so its last primary label determines $P$.
+More generally, during the first $N/4$ budget steps all remaining
+visible symbols can be set to $-1$ to force wide. Indeed the resulting
+$s_T$ is at most $1/2-T/N$ and $H\ge-1/4$. Thus different payloads
+must still have disjoint states throughout that interval.
+
+Fix one primary history per payload. At an early cut take two visible
+integer partial sums in the same state for this history. A common
+suffix up to $T$ can move their normalized midpoint to $H$ within
+$1/(2N)$. The needed displacement is at most $1/2$, and the remaining
+visible length exceeds $N/2$. Consequently their integer difference
+is at most $b=2N\delta+1$, since a larger gap forces opposite answers.
+These bounds hold even though only one of the actions owes a payload.
+
+For each payload let $R=\lfloor N/12\rfloor$. Initialize sums
+$0,\ldots,R$ in $R$ steps and take $R$ two-symbol rounds with
+increments $0,1,2$. They end within the early interval.
+The moving-minimum count of \cite{finite,wang} gives at least
+$(R+1)(R-b)$ state and round incidences per payload. Briefly, for
+each anchor $x$ follow a state with minimum $l$ and lag $x+i-l$
+at round $i$, starting with a state containing $x$. Use increment
+two at positive lag and one at zero. Each drop below the translated
+minimum increases width by at least the drop. Initial lag is bounded
+by initial width, so at most $b$ rounds have positive lag. At zero
+lag distinct anchors require different state minima. Since $b<R/2$
+for large $N$, disjointness and averaging yield $\Omega(NM)$.
+
+Conversely, from a last primary label retain its payload and one
+integer threshold. For that label, the union of visible integer sums
+forcing wide over its histories is a lower interval, and the union
+forcing narrow an upper interval. They are disjoint by definition.
+Use the largest forced-wide sum as threshold, or $-T-1$ if none
+exists. Subtract visible symbols from this threshold and choose
+wide if the result is nonnegative. This leaves $O(N)$ possible
+threshold states for each payload. The recoding can take place on
+the last primary transition, with no second stored copy. This proves
+the upper bound.
+\end{proof}
+
+\section{One matrix, three different output obligations}
+
+Read a scalar mean $u$ then a vector mean $t$ of dimension $d$, each
+from $N$ independent ternary steps, before the budget stream. Fix
+a rational matrix $B$ of rank $k\ge1$ and rational column $a$.
+Set
+\[
+ Y=au+Bt,\qquad H=\|Y\|_2^2/C,\qquad
+ e=\mathbf1_{\{a\notin\operatorname{col}B\}},
+ \qquad Q=\min(N,1/\delta).
+\]
+Choose fixed $C>0$ so $0\le H\le1/4$. Zero is attainable. For
+$0<\delta\le\gamma\le\gamma_0$ with sufficiently small fixed
+$\gamma_0$, the following are optimal peak state orders.
+\[
+\begin{array}{ll}
+ \text{Return just the action} & \Theta(N^k Q^e)\\
+ \text{Return the exact primary output on wide} & \Theta(N^{k+e+1})\\
+ \text{Return the original primary symbols on wide}
+              & \Theta(N\,3^{(1+d)N})
+\end{array}
+\]
+
+\paragraph{Decision only.}
+For $\delta\ge1/N$ apply the matrix proof in \cite{probes}.
+The $k$ active directions can use an integer basis of the row
+space after rational rescaling. The component of $au$ in the column
+space of $B$ shifts their counters. If present, the squared length
+of the orthogonal component needs $O(Q)$ levels. In the lower bound,
+all comparison roots lie in $[0,1/4]$, within the visible range
+$[-T/N,T/N]$. The common sum placing a midpoint is attainable to
+within $1/(2N)$, exactly as with a full budget stream. The response
+derivatives in $k$ independent column directions, and in $u$ if
+$e=1$, have full rank at a suitable interior patch. Thus the same
+proof works at the reduced margin. The budget phase needs only the
+threshold counter.
+
+For $0<\delta<1/N$, the lower bound at margin $1/N$ on the same
+visible inputs still applies by monotonicity of the obligations.
+For the upper bound count $Y$ exactly and form the integer cutoff
+for its comparison. Each partial $Y$ lies on a fixed rational
+lattice scaled by $1/N$ in a bounded set of dimension $k+e$.
+This takes $O(N^{k+e})$ states. The threshold uses $O(N)$ states.
+
+\paragraph{Exact primary output.}
+Taking $P=Y$, the lattice upper bound also applies to the primary
+encoder for $U$. Selecting $k+e$ independent columns of $[a\ B]$
+and varying their means separately gives $\Omega(N^{k+e})$ distinct
+outputs, hence $M=\Theta(N^{k+e})$. Theorem~\ref{payload} gives
+the stated order. Keeping every primary symbol instead gives
+$M=3^{(1+d)N}$ because the full product is legal. Storing the word
+also attains $U\le M$, proving the last row.
+
+\paragraph{Relation to quantization.}
+These inputs can arise inside one quantization cell. Take a fixed
+integer base for each primary activation and add $1/4$ times its
+ternary symbol. Rounding to the nearest integer always yields the
+same base. A linear layer with repeated columns $4a/(N\sqrt C)$
+and $4B/(N\sqrt C)$ gives true minus rounded output $Y/\sqrt C$.
+The known base output permits exact primary recovery from $Y$.
+In a separate branch, at each step use two coordinates with
+$1-z_i$ of them perturbed by $1/4$, the others unchanged. With
+gain $4/\sqrt N$ their total squared discrepancy is $1-N^{-1}\sum_i z_i$.
+Concatenating the branches gives squared discrepancy $1+F$.
+The symmetric rule thus compares the narrow output with the wide
+reference at levels $1-\gamma$ and $1+\gamma$. The fallback may
+select the wide execution of both branches. The memory table charges
+only what the primary operand and the decision require. It grants
+the rest of the system its own execution resources.
+
+\paragraph{A restriction with architectural consequences.}
+Computing $Y$ exactly can itself amount to doing the reference
+product. Even a small sufficient label may be too costly to obtain
+before issue. The last row prescribes the entire operand in its
+original order, a stronger interface than returning the product.
+The exponential state count is a linear bit count in the number of
+symbols. External replay, earlier output retirement, a new observation
+port or an approximate fallback changes the contract. These rows
+are alternatives under stated obligations, not a measured penalty
+for a specific accelerator.
+
+\section{A finite control for the deadline}
+
+Take $N=1024$, $\gamma=1/512$ and a primary word giving zero.
+With two unseen budget symbols, the same observed zeros allow final
+scores $-1/512$ and $1/512$. Commitment is impossible. With one
+unseen symbol the effective margin is $1/1024$ and a full-history
+threshold rule is feasible for every input. This check uses only
+the endpoint proposition. The large-$N$ state bounds need their own
+hypotheses. With a wide action always permitted, the same two
+completions force abstention from the narrow action at that prefix
+under strict safety, rather than infeasibility of the entire policy.
+No hardware speed, priority or empirical quality claim is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{graph}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5c3f8ad7936f508e08f30bca602e1a28cfdb9/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+\bibitem{timing}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5c3f8ad7936f508e08f30bca602e1a28cfdb9/notes/supporting/late-choice-and-layout-information.tex}{What can a late precision decision recover?}
+\bibitem{coverage}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5c3f8ad7936f508e08f30bca602e1a28cfdb9/notes/supporting/safe-admission-coverage.tex}{How much safe low-precision work survives a memory limit?}
+\bibitem{probes}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5c3f8ad7936f508e08f30bca602e1a28cfdb9/notes/core/decision-boundaries-and-streaming-memory.tex}{What can the rest of a tensor graph distinguish?}
+\bibitem{finite}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/44b5c3f8ad7936f508e08f30bca602e1a28cfdb9/notes/supporting/finite-memory-bounds-for-open-products.tex}{Finite bounds for unfinished products}.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+\end{thebibliography}
+\endgroup
+\end{document}

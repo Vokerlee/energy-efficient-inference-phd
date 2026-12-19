@@ -10,6 +10,12 @@ and the last for what changed.
 
 ## Matrix decisions
 
+[Commitment and fallback](results.md#commitment-and-fallback) distinguishes
+feasibility at a deadline, the cost of the decision and the cost of
+retaining its wide alternative. The independent budget stream in that
+proof is a constructed case. The ConvNeXt capture below tests a different
+receiver and does not verify that theorem.
+
 [Safe coverage](../notes/supporting/safe-admission-coverage.pdf) asks how
 often the cheaper action can be certified. [Decision timing](../notes/supporting/late-choice-and-layout-information.pdf)
 separates that choice from the earlier storage decision.

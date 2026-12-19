@@ -625,3 +625,43 @@ This contract is also equivalent to supporting any terminal coordinate
 and threshold with the strict conventions in the proof. A fixed nonlinear
 test may expose fewer distinctions. The known horizon and size of the
 tolerances are essential to the schedule.
+
+## Commitment and fallback
+
+[Can a precision decision be made in time and still be executed?](../notes/core/precision-commitment-and-fallback-memory.pdf) · [Proof](../notes/core/precision-commitment-and-fallback-memory.tex)
+
+For a late decision, each continuation may have its own legal answer.
+At commitment one action must work for all remaining continuations.
+Suppose the score is $H(x)-\sum_i z_i/N$, with $|H|\le1/4$ and
+independent ternary symbols $z_i$. At margin $\gamma$ both sufficiently
+safe admissions and sufficiently unsafe rejections are mandatory.
+If a fraction $\rho$ of the symbols is still unseen, the effective
+margin at commitment is exactly $\gamma-\rho$. When $H=0$ is attainable,
+$\rho\ge\gamma$ makes the contract impossible even with all past data.
+At $N=1024$ and $\gamma=1/512$ this separates two missing symbols from
+one. Allowing unconditional wide fallback changes impossibility into
+a loss of opportunities to admit the narrow path.
+
+For small positive effective margin, suppose rejection requires one
+of $M$ distinct payloads from the primary input without rereading it.
+If $U$ is the peak state count needed to prepare a sufficient primary
+label, optimal peak state over both streams is $\Theta(\max\{U,NM\})$.
+A possible rejection keeps payloads distinct while the budget itself
+requires a running counter.
+
+For a matrix error $Y=au+Bt$ use $H=\|Y\|^2/C$ scaled into $[0,1/4]$,
+fixed rational coefficients, rank $k\ge1$ of $B$ and $e=1$ if $a$ is
+outside its column space, zero otherwise. Scalar $u$ and $d$-vector $t$
+come from separate groups of $N$ ternary steps. Put
+$Q=\min(N,1/(\gamma-\rho))$. The proof realizes this comparison as a
+squared error test on a pair of quantized branches.
+
+| Output required on rejection | Optimal peak states |
+|---|---|
+| Action alone | $\Theta(N^k Q^e)$ |
+| Exact primary product | $\Theta(N^{k+e+1})$ |
+| Every original primary symbol | $\Theta(N\,3^{(1+d)N})$ |
+
+The last row is linear in input length when measured in bits. The
+middle row may involve computing a reference product. These are three
+different execution requirements. They confer no measured speedup.

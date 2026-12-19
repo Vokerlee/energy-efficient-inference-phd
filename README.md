@@ -21,7 +21,11 @@ change saves cycles, frees memory or reduces energy use.
 [Derive a prediction from the output contract](research/foundations.md#from-an-output-contract-to-a-memory-prediction)
 or [choose a memory bound](research/results.md#choosing-a-memory-bound) for a specific schedule.
 
-- **Theory.** The [fifteen core notes](notes/README.md#core) follow one decision
+**Before using a memory bound**, check the [commitment deadline and wide path](research/results.md#commitment-and-fallback).
+An action may be impossible even with the whole observed prefix. A controller
+that can decide may still lack the data needed to execute the wide path.
+
+- **Theory.** The [sixteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
