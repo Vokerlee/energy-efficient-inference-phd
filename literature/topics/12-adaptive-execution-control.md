@@ -1108,3 +1108,7 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`wozniakowski1992verification`](../papers/1992-wozniakowski-verification.md): Verification and reconstruction can require different information.
 - [`novak1992relaxed`](../papers/1992-novak-relaxed-verification.md): Relaxed worst-case verification allows an indifference region and distinguishes adaptive observations.
+
+- [Kam et al.](../papers/1993-kam-exact-state-minimization.md) explain compatibility and closure under input transitions when several responses are legal.
+- [Misra et al.](../papers/2011-misra-functional-scalar-quantization.md) give a distributional baseline for scalar encoding before a maximum reduction.
+- [Safran et al.](../papers/2023-safran-maximum.md) relate the cost of evaluating a maximum to network architecture and approximation accuracy.
