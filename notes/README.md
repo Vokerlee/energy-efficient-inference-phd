@@ -5,6 +5,12 @@
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
+For the shortest route through the memory results, read steps 1, 12 and 13
+below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
+for the schedule and output test. If accuracy varies, distinguish
+[late queries on a sum](supporting/resolution-and-return-frequency.pdf)
+from [one final residual](supporting/memory-of-future-responses.pdf).
+
 ## Core
 
 **What must an accelerator remember to decide whether a cheaper computation
