@@ -57,6 +57,8 @@ proposals distinct. A search alone cannot establish priority.
 
 ## Paper index
 
+[All papers by year and linked reviews](catalogue/README.md) · [Cross-cutting methods](related.md)
+
 - [Earlier annotations and citation keys](annotations.md) retain the complete previous index.
 - [Shared bibliography](references.bib) contains citation entries where available.
 - [Review files](papers/) hold one canonical card per source. Reuse it across topics.
@@ -65,3 +67,4 @@ For each new source, link its card from a relevant topic and explain the
 specific assumption, result or limit it changes. Cross-cutting comparisons
 can also appear in [related methods](related.md). Keep the original reading
 scope visible when extending a review.
+Run `python3 literature/catalogue.py` from the repository root and include the updated index.
