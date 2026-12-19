@@ -185,6 +185,16 @@ but a small near-core context can make fewer RHS programs worth more
 feedback under serialized service. A physical plan must account for
 shared bank ports and overlap before attributing any finish-time gain.
 
+The [shared-port calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/1aaa7eaad1a93b82aadd82572eba749043a6fa6c/reports/statistics/2026-12-20-residual-k-service-calendar/README.md)
+checks three frozen SANA layouts at the same end boundary. With a 32 B/tick
+shared DMA, K windows finish in 1,117,890 model ticks versus 1,791,224 for
+the fastest scheduled alternative. Complete K provides the first full row
+earlier. At 256 B/tick, complete K leads on both measures, and its feasible
+finish is earlier than the windowed graph's critical-path bound. This
+distinguishes a consumer that depends on one early row from a consumer
+that awaits all rows. Both conclusions depend on the modeled ports and
+a single near-core context.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
