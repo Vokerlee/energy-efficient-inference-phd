@@ -23,7 +23,6 @@ Report links point to specific cases and comparisons. A related measurement alon
 | [How much joint state does a single test of an accumulated vector require?](vector-accumulation-decision.pdf) | [TeX](vector-accumulation-decision.tex) | Proof · bibliography |
 | [How much of a partial matrix result must survive to measure cancellation?](cancellation-at-a-stream-cut.pdf) | [TeX](cancellation-at-a-stream-cut.tex) | Proof |
 | [How much safe low-precision work survives a memory limit?](safe-admission-coverage.pdf) | [TeX](safe-admission-coverage.tex) | Proof |
-| [Memory for a downstream decision across successive cuts of a tensor graph](decision-memory-across-cuts.pdf) | [TeX](decision-memory-across-cuts.tex) | Proof |
 | [Numerical feasibility and whole-panel retention](dual-budget-and-spill.pdf) | [TeX](dual-budget-and-spill.tex) | Analysis |
 | [Reference intervals after a finite gated receiver](finite-gated-receiver-intervals.pdf) | [TeX](finite-gated-receiver-intervals.tex) | Analysis · [record 1](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-finite-gate-intervals/README.md) |
 | [Resource prices for screening late-consumer decisions](priced-observation-and-retention.pdf) | [TeX](priced-observation-and-retention.tex) | Analysis |
