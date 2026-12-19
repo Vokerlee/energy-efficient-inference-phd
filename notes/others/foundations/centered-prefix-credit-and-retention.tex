@@ -1,0 +1,94 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Early numerical credit and late values for centered normalization}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Exactly what the prefix certifies}\label{basis0}
+Let $y\in\mathbb R^n$ be the finite reference output at a producer
+boundary, and $P=I-\mathbf1\mathbf1^\top/n$.
+For seen coordinates $J$ with $|J|=m>0$, denote their mean by $\mu_J$.
+Then
+\[
+ L(J)=\sum_{i\in J}(y_i-\mu_J)^2
+     =\min_c\sum_{i\in J}(y_i-c)^2
+     \le \min_c\sum_i(y_i-c)^2=\|Py\|^2.
+\]
+The lower bound increases as observations arrive. With the missing
+coordinates unrestricted it is tight: set all to $\mu_J$.
+A partial raw squared norm is not safe for this purpose.
+A constant nonzero vector has positive partial raw norm and zero
+centered norm. The bound can be computed using a count and two
+moment sums, or a separately certified finite variance recurrence.
+It couples the channels through their shared mean, so evidence from
+one high-energy panel depends on the panel's internal variance.
+If two independent blocks are observed, their within-block variances
+are supplemented by the standard between-means term.
+The raw and centered credit can therefore rank the same panels
+in different orders.
+
+\section{Admission at a common normalized output}\label{basis1}
+For $u=Py\ne0$, write $v=P(y+e)$. If $\|e\|\le r\|u\|$ with
+$r<1$, then $v$ lies in a radius-$r\|u\|$ ball about $u$.
+The largest angle from the reference direction has sine $r$.
+This follows by projecting $u$ onto the ray containing $v$.
+Therefore
+\[
+ \left\|\frac{u}{\|u\|}-\frac{v}{\|v\|}\right\|^2
+ \le 2(1-\sqrt{1-r^2}).
+\]
+Equality can occur for a tangent ray in a centered subspace of
+dimension at least two. To meet tolerance $\tau\in(0,1)$, it
+suffices to certify $\|e\|^2\le(\tau^2-\tau^4/4)L(J)$.
+The tests here add sufficient squared residual allowances across
+disjoint finite producer panels. Absolute tolerance applies to the
+unit-length normalized vector with no learned affine map or
+epsilon. Regularized or finite normalization needs a different
+roundoff and scale contract. If the reference has zero centered
+norm, a zero-error fallback is required with an explicit convention
+for that case. The replay verifies the final squared-angle inequality
+with integer inner products.
+
+\section{Why the moment state cannot supply the output}
+Assume the consumer starts after the last source arrival and
+there is no backing copy, reread or recomputation.
+Consider an exact centered-normalized output with a future suffix
+containing two distinct fixed coordinates. If two full inputs
+produce exactly the same normalized result, then
+$y'=\alpha y+\beta\mathbf1$ for some $\alpha>0$ and real $\beta$.
+The two distinct common suffix values force $\alpha=1$ and
+$\beta=0$. Hence the prefix must be recoverable from the retained
+state even when all its normalization statistics are known.
+For $m$ independently chosen prefix values each from an alphabet
+of size $A$, this requires at least $m\log_2 A$ bits at the cut.
+This is a finite counting lower bound for exact recovery. It does
+not apply to approximate output or a path that permits previously
+written output to serve as another retained state. It separates the
+small state sufficient to grant numerical credit from the much larger
+state sometimes necessary to produce late values.
+
+A rearrangement that accumulates sufficient centered energy earlier
+may still improve format decisions. It cannot remove the obligation
+to preserve a recoverable representation until the mixing receiver
+is ready. Where the next operation is diagonal, outputs may instead
+be drained as each panel finishes. Capacity and throughput estimates
+must account for this difference.
+The mathematical normalization commutes with a common permutation of
+the channels. A specific finite reduction schedule need not commute.
+Reordering the issue may require buffering the original accumulation
+order, exact or reproducible statistics, or an explicit bound on the
+changed arithmetic. Treat each of those as part of the transfer cost.
+A cutoff based on the completed packed row misses transient occupancy:
+while encoding in place it includes the old raw panel, and with an
+out-of-place encoder it includes both the raw panel and its newly
+allocated destination. This peak cannot be computed by summing
+compressed payload alone.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exactly what the prefix certifies} (p.~\pageref{basis0}) and
+\emph{Admission at a common normalized output} (p.~\pageref{basis1}).
+
+\end{document}

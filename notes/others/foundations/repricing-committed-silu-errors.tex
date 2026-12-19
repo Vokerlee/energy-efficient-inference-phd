@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Updating bounds for committed activation panels}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+Let the original RMS scale be $s=\sqrt{n/(\epsilon n+\|x\|^2)}$.
+A partial sum of squares lower bounds the positive denominator.
+The same original scale is used for the reference and reconstruction.
+In one lane let $x_i,q_i$ be original and reconstructed numerators,
+$g_i,b_i$ the fixed affine parameters and $f$ the SiLU function.
+The squared output deviation is bounded by
+\[
+ s^2 w_i \ell_i(E)^2,\qquad
+ w_i=g_i^2(x_i-q_i)^2,quad E=\epsilon n+\|x\|^2 ,
+\]
+where $\ell_i(E)$ bounds the magnitude of the derivative between the
+two affine arguments. An upper argument is $b_i+s\max(g_i x_i,g_i q_i)$.
+Suppose the derivative thresholds used by the receiver depend only
+on upper arguments. Use the globally valid bound when an upper argument
+is above the largest threshold. For positive
+$u_i=\max(g_i x_i,g_i q_i)$, a threshold $a>b_i$
+becomes valid when $E\ge n u_i^2/(a-b_i)^2$.
+For $u_i\le0$, the constant upper bound $b_i$ is valid for all
+scales. This ignores possible improvement available from knowing a
+positive lower bound on $s$. Keeping that improvement requires a
+separate validity interval or resolving the lower bound early.
+
+With finite nested slope levels $\ell_0\ge \ell_1\ge\cdots$
+the charge for a committed panel equals the global initial charge
+minus cumulative reductions $w_i(\ell_{j-1}^2-\ell_j^2)$
+whose thresholds have been reached. Sorting and storing all
+thresholds gives the exact certificate for these upper bounds.
+An implementation may round each threshold upward to a shared fixed
+grid, rounding positive reductions downward if they are represented
+in a finite format. Then the accumulated reduction is a lower bound
+on the exactly available reduction. The original charge is rounded
+upward. A threshold beyond the grid can be discarded. This construction
+preserves the error guarantee and never needs the discarded numerators.
+Its loss of tightness is exactly the reductions at thresholds between
+the actual energy and their rounded thresholds, plus coefficient rounding.
+It does not permit a new reconstruction of an already committed panel.
+
+The update can reprice earlier panels when later panels make more RMS
+energy observable. It can therefore improve later decisions while the
+previous experiment's delayed raw panel occupied a full input slot.
+The matched baseline holds the original charge of each panel forever.
+Credit updates should be compared both with that baseline and with a
+reference that can re-evaluate all lane bounds. When the total bound
+fits with the original charge, no extra state is needed. When
+nearly all relevant thresholds coincide or have already passed,
+the summary collapses to a small number of counters.
+If balanced energy buckets need wide counters with arbitrary exponents,
+their capacity, time to form and matching scale metadata can eliminate
+the apparent saving. The exact dyadic evaluation of a captured row
+only supplies an arithmetic reference for this architecture question.
+
+This observation uses the same local derivative proof as the archived
+LTX prefix certificate. The comparison concerns a causal accounting change for committed
+representations. Generalization to another receiver requires a separate check. Non-monotone changes to gain, shift, reference
+normalization or receiver would invalidate its fixed-threshold model.
+
+\section*{Basis of the conclusions}
+The mean value theorem bounds each lane error. Monotonicity of the
+partial sum of squares determines when a tighter derivative bound applies.
+The linked record tests a finite implementation of this accounting rule.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-ltx-repriced-retention/README.md}{2026-12-18 ltx repriced retention}.
+\end{itemize}
+
+\end{document}

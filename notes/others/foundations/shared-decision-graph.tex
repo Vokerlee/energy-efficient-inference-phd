@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\relu}{\operatorname{ReLU}}
+\title{What must survive quantization for a decision after a graph join?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The object being encoded}\label{basis0}
+At a cut, condition on all information already available to the decision
+maker, including packed values, scales, side information and any visible
+branch outputs. Let $S$ be the remaining possible originals. An encoder
+sees the original before it disappears. A later request $q$ specifies the
+continuation, including the receiver, a loss and a tolerance. For every
+$s\in S$ and every possible $q$, let $d_q(s)$ be the required answer.
+For example, the answer can be a bit indicating whether a specified
+low-precision execution meets the tolerance relative to a wide execution.
+A rejection can trigger a paid reread of the original. This reread is
+unavailable before the decision. Assume finite sets, full joint support
+and unrestricted deterministic fixed-length encoding. Counting bits
+places no bound on the cost of obtaining them.
+
+Put $D(s)=(d_q(s))_q$. The minimum number of extra bits for every answer
+to be exact is $\lceil\log_2 |D(S)|\rceil$. Different answer vectors
+must be separated, and their indices suffice. With several visible codes
+use the largest conditional requirement for a fixed-size field.
+Exactness here includes accepting every eligible narrow action.
+Safety alone permits rejecting everything.
+
+For two branches, late selection of either branch and reporting both
+flags require the same joint signature $(D_1,D_2)$. A single flag for
+simultaneous legality only requires the signature of conjunctions over
+the allowed requests. Complementary flags at a tied request give a
+constant conjunction. If either branch can be made unconditionally
+legal while the other is queried, the conjunctions recover both signatures.
+A tolerance after a join defines a new signature. The two sets of
+individual decisions suffice for it exactly when the new signature is
+constant on each joint class. A memory budget alone cannot restore
+information already discarded by two separate encoders.
+
+\section{A composition law for arbitrary receivers}
+Let $S=\F^n$. Addition in this space means exclusive OR. In an activation
+example the coordinates encode signs. Each local request family $e$
+reads $P_e z$, where $z\in S$ and $P_e$ selects $k_e$ coordinates.
+Let $h_e\colon\F^{k_e}\to\mathcal A_e$ be the answer after the entire
+remaining computation. Its period space is
+\[
+ H_e=\{u: h_e(t+u)=h_e(t)\ \text{for every }t\in\F^{k_e}\}.
+\]
+This is a linear subspace by closure under addition. Form $R_e$ with
+rows a basis of $H_e^\perp$ over $\F$. Stack the matrices $R_e P_e$
+to obtain $R$. These operations refer to the symmetry of the final
+answer. The graph computing the answer can include nonlinear operations,
+reductions and arbitrary finite arithmetic.
+
+\begin{theorem}
+If each family admits every late request $h_e(P_e z+a)$ for
+$a\in\F^{k_e}$, the exact number of retained bits is $r=\rank_{\F}R$
+even for arbitrary encoders. With only a subset of those requests,
+including $a=0$ for every family, $r$ remains the minimum for linear
+binary summaries and an upper bound for unrestricted summaries.
+\end{theorem}
+\begin{proof}
+Two sources with difference $v$ give identical answers to all translations
+exactly when $P_e v\in H_e$ for every $e$. Indeed the translated argument
+can visit every local input. Thus the classes are cosets of $\ker R$ and
+there are $2^r$ of them. Storing the products of a row basis with $z$
+labels the classes. These labels still suffice if requests are removed.
+For any sufficient linear summary $Tz$, a difference $v\in\ker T$
+must preserve every untranslated answer at every source. Each coordinate
+projection is onto, so $P_e v\in H_e$ and $\ker T\subseteq\ker R$.
+\end{proof}
+
+For two families of separately requested decisions let $U_1,U_2$
+be their lifted row spaces. Under the theorem's full request assumption,
+separate optimal encoders cost $\dim U_1+\dim U_2$ bits. Sharing saves
+exactly $\dim(U_1\cap U_2)$ bits. The first summary alone suffices if
+$U_2\subseteq U_1$. With an already visible linear field $Tz$ the
+additional cost is $\rank [T^{\mathsf T}\ R^{\mathsf T}]^{\mathsf T}
+-\rank T$ on any nonempty fiber under full requests. This follows by
+restricting the differences to $\ker T$. At a second cut a new field
+$R'z$ can be recovered from $Rz$ alone exactly if its row space is
+contained in that of $R$. A missing row has a witness in $\ker R$ on
+which the row is nonzero. Any newly visible data must enter this test.
+
+\paragraph{Why the request assumption matters.}
+For a single two-bit AND with no translations, its two possible answers
+cost one bit. Its period space is zero, so a linear summary costs two.
+Counting hypothetical sign choices as real late requests can overstate
+the architectural lower bound. If a single fixed whole-network decision
+is the only request, one unrestricted bit always suffices and computing
+it may require the whole network.
+
+\section{A finite activation example with the same two matrix branches}
+Take $n=128$ or a positive multiple of 128, $s_i=(-1)^{z_i}$ and
+$\delta=1/64$. Use one BF16 pair per sign,
+\[
+ x_{2i-1}=1+\delta s_i,\qquad x_{2i}=1-\delta s_i.
+\]
+With the smallest covering power-of-two scale per 256 consecutive
+entries and nearest E4M3FN, the scale is $2^{-8}$ since
+$448/512<1+\delta<448/256$. Around one the neighboring decoded values
+are $1-1/16$ and $1+1/8$. Every entry therefore decodes to one.
+The packet histograms and residual norms are fixed. Half the difference
+of each pair recovers $\delta s_i$ in wide arithmetic and zero in
+the narrow execution.
+
+Let $G$ be a simple undirected graph on the $n$ indices. For an edge
+$ij$ the two matrix branches return
+$u=\sigma\delta s_i$ and $v=\eta\delta s_j$, with independent late signs
+$\sigma,\eta\in\{-1,1\}$. These can be fixed rows with both signs present
+and a later choice of rows. The low-precision outputs are both zero.
+Use a common exact anchor coordinate and the relative Euclidean loss
+$\|y-\widehat y\|_2/\|y\|_2$ at the specified receiver. The anchor
+can come from a pair average. Use exact real receiver arithmetic and
+any fixed tolerance satisfying
+\[
+ \frac{\delta}{\sqrt{1+\delta^2}}<\tau<
+ \frac{2\delta}{\sqrt{1+4\delta^2}}.
+\]
+For example $\tau=3\delta/2$ lies strictly inside. This interval
+separates the constructed cases and carries no task-quality claim.
+
+\begin{proposition}
+Let $c$ count connected components of $G$, including isolated vertices,
+and let $m$ count nonisolated vertices. The exact bit costs are
+\[
+\begin{array}{lc}
+ \text{Receiver or requested decision} & \text{Extra bits}\\ \hline
+ (1,u)\text{ or }(1,v)\text{, both flags, or their conjunction} &0\\
+ (1,u+v) & n-c\\
+ \mathrm{RMSNorm}_{\epsilon}((1,u+v)) & n-c\\
+ (1,\relu(u+v)) & m
+\end{array}
+\]
+Here RMS normalization has unit gain, zero bias and $\epsilon\ge0$.
+\end{proposition}
+\begin{proof}
+Each separate loss is below tolerance. After addition the second
+coordinate is either zero or has magnitude $2\delta$. Only cancellation
+passes. RMS normalization divides a vector $y$ by
+$\sqrt{\|y\|_2^2/2+\epsilon}$. Cancellation remains exact. Otherwise
+the relative error in the second coordinate alone is
+$2\delta/\sqrt{1+4\delta^2}$, so rejection persists.
+Both decisions depend on the pair parity $z_i+z_j$ over $\F$.
+Their joint kernel consists of one free simultaneous flip per connected
+component. Storing edge parities on a spanning forest attains $n-c$
+bits, with path XOR giving any requested parity.
+
+After ReLU, rejection occurs exactly when both signed contributions
+are positive. The four choices of signs isolate each of the four local
+patterns in turn. The local period space is zero. Every incident
+coordinate must be known, and storing those $m$ signs suffices.
+\end{proof}
+
+On a perfect matching of 128 vertices the same narrow packet thus needs
+0, 64 or 128 additional bits, depending on the receiver. On a connected
+graph the middle value becomes 127. For a parity decision, independent
+absolute branch errors carry no information about cancellation. Conversely
+two branches returning $u+v$ and $u-v$ each require a parity, while
+their sum $2u$ makes the anchored decision constant. With the same
+two branches, taking the average instead makes that constant decision
+safe. This illustrates both directions of failure of a branchwise rule.
+
+\paragraph{Removing late sign choices.}\label{basis1}
+Fix $\sigma=\eta=1$ and allow only the edge to be chosen late.
+After ReLU the rejected edges are exactly the edges induced by the
+positive vertices. Their endpoints recover the positive vertices with
+at least one positive neighbor. Conversely every vertex subset inducing
+no isolated vertex occurs as such a set of endpoints, including the
+empty set. Hence the number of distinct signatures equals the number
+of these subsets. On a matching with $n/2$ edges there are $2^{n/2}$
+signatures, so ReLU and addition each require $n/2$ unrestricted bits.
+On the complete graph there are $2^n-n$ signatures, since only singleton
+sets are excluded. This still requires $n$ bits for $n\ge3$. Thus the
+extra cost of ReLU depends on which outputs can be requested together.
+
+\paragraph{Computing the summary.}
+For two active signs the four local outcomes determine the period space
+directly. A constant costs nothing, a one-coordinate predicate needs
+one coordinate, a parity needs an edge, and a predicate isolating one
+pattern needs both coordinates under full translations. This exhausts
+binary two-input predicates by counting their accepting patterns.
+For many pairs use the parity forest with one absolute bit in each
+component containing a required coordinate. The absolute bit fixes the
+common flip. This also handles mixtures of receiver types. For instance,
+two disjoint matchings $12,34$ and $23,41$ share one bit because their
+union is a cycle. The construction avoids enumerating global sources.
+It does not guarantee a one-cycle decoder. Directly storing signs,
+selecting a shallow tree, and duplicating bits trade decoding depth
+against storage and ports.
+
+\section{Certificates for a whole vector}
+A receiver can evaluate a whole output even when only two source signs
+matter. For a matrix $W$ acting on $x$, let
+$a_i=\delta(W_{:,2i-1}-W_{:,2i})$. Write $y_0=W\widehat x$ plus
+any common bias. The wide vector is $y_0+\sum_i a_i s_i$.
+For parallel branches added before a nonlinearity use the sum of
+their effective matrices, accounting for all shared source coordinates
+before bounding the remainder. For a concatenation use stacked matrices.
+This distinction preserves cross terms at the correct point.
+
+As an example let two columns $a_i,a_j$ be active, both orthogonal
+to a nonzero $y_0$. With the identity receiver and $0<\tau<1$, acceptance
+for the whole vector reduces to
+\[
+ \|a_i\|^2+\|a_j\|^2+2s_i s_j\langle a_i,a_j\rangle
+ \ \le\ \frac{\tau^2}{1-\tau^2}\|y_0\|^2.
+\]
+The two possible left sides determine whether a parity matters.
+In particular, orthogonal contributions never require a parity for
+this test. Dense output coordinates are permitted. With a general
+vector map $g$ and a fixed narrow result $\widehat y$, evaluate the
+following margin on the four retained sign patterns,
+\[
+ M(p)=\|g(p)-\widehat y\|_2-\tau\|g(p)\|_2,\qquad
+ p=y_0+a_i s_i+a_j s_j .
+\]
+Assume nonzero wide outputs. If the remaining columns have
+$\rho=\sum_{k\ne i,j}\|a_k\|_2$, a Lipschitz bound $L$ on the relevant
+balls gives
+\[
+ |M(p+e)-M(p)|\le (1+\tau)L\rho,\qquad \|e\|_2\le\rho,
+\]
+by the reverse triangle inequality. If every absolute margin exceeds
+the right side, the four answers are exact throughout the sign cube.
+One may include a certified wide output error $d$ and a narrow output
+error $\widehat d$ by adding $(1+\tau)d+\widehat d$ to the bound.
+ReLU permits $L=1$ even across zero. For unit RMS normalization in
+dimension $D$ with $\epsilon>0$, $L=1/\sqrt{\epsilon}$ suffices since
+the tangential and radial derivatives have magnitudes
+$(\|p\|^2/D+\epsilon)^{-1/2}$ and
+$\epsilon(\|p\|^2/D+\epsilon)^{-3/2}$, respectively.
+A lower norm bound on each ball can improve this estimate.
+For a nonlinear join take $p$ in the concatenated branch space and
+include the join in $g$. If the certificate fails, the true required
+state is unresolved. A dense graph may have no useful small support.
+
+\section{How much of the opportunity survives fewer bits?}
+For the addition or RMS example suppose $z$ is uniform and independent
+of a uniform requested edge and uniform signs. Half the requests are
+eligible at every source. Let $C_b$ be the highest fraction of eligible
+requests admitted with no unsafe admissions and at most $b$ retained
+bits. Let $G$ have at least one edge. For integer $0\le b\le n-c$,
+\[
+ C_b=\begin{cases}
+ b/|E| & G\text{ a forest},\\[2pt]
+ b(b+1)/(n(n-1)) & G\text{ complete}.
+ \end{cases}
+\]
+Above these ranges full coverage is achievable. These are bounds for
+arbitrary encoders, even though parity summaries attain them.
+
+\begin{proof}
+For a message class $B$ of sources let $E_B$ be the edges whose parities
+are fixed throughout $B$. Each such edge permits all its eligible signs.
+For a varying parity every sign request fails somewhere in $B$.
+Thus optimal conditional coverage is $|E_B|/|E|$. Let $k_B$ be the
+rank of the fixed edge constraints. Then $|B|\le2^{n-k_B}$, whence
+\[
+ \mathbb E_B 2^{k_B}=\sum_B |B|2^{k_B-n}\le 2^b
+\]
+under the induced message probabilities. For a forest $|E_B|=k_B$,
+so concavity of the logarithm bounds the mean by $b$.
+Storing any $b$ forest edges attains it.
+
+On a complete graph the fixed edges form disjoint cliques by transitivity.
+If their sizes are $k_j+1$, then $\sum_j k_j=k_B$ and
+$|E_B|=\sum_j k_j(k_j+1)/2\le k_B(k_B+1)/2$.
+The piecewise linear interpolation through
+$(2^k,k(k+1)/2)$ is increasing and concave since successive slopes
+$(k+1)/2^k$ do not increase. Jensen's inequality bounds the mean fixed
+edge count by $b(b+1)/2$. Store a tree on $b+1$ vertices to attain it.
+\end{proof}
+
+A tree and a complete graph both need $n-1$ bits for full coverage.
+At $b=1$ the tree retains $n/2$ times the eligible fraction retained by
+the complete graph. The claim concerns a fraction under the stated
+distribution. It makes no comparison of total workload or timing.
+
+\paragraph{Failure under one-sided requests.}
+On a triangle let only equality be eligible for each edge, with uniform
+sources and edges. A one-bit flag distinguishing the two all-equal
+sources admits every edge on those sources. It covers half the eligible
+pairs, exceeding the balanced-polarity value $1/3$. Thus a change in
+the late request distribution can change the best encoder. Reusing the
+balanced formula on a trace with one fixed sign choice is unjustified.
+
+\section{Scope for accelerator design}
+The rank applies to signatures of legal decisions for a specified action
+menu. A summary sufficient for admission need not reconstruct a wide
+output. In the example the signs themselves reconstruct every original,
+so direct lossless packing or a cheap correction is a particularly strong
+competitor. The example alone establishes no advantage in storage, cycles
+or energy for an adaptive path. Any practical test must first identify
+which requests can actually follow the same visible packet, whether the
+receiver leaves a stable decision margin and how much the fallback costs.
+A static request known before packing, a visible full operand or a
+different action menu can remove the claimed benefit. Rank computations
+and the small-support certificate give predictions under explicit
+conditions. No claim of historical priority is made.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The object being encoded} (p.~\pageref{basis0}) and
+\emph{Removing late sign choices} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

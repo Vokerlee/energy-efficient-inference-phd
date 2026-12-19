@@ -1,0 +1,426 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Memory for a downstream decision across successive cuts of a tensor graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Graph, schedule and decision}\label{basis0}
+Fix a finite directed acyclic graph and an order of observation.
+A finite unrolling covers recurrent execution. A node is a deterministic
+map of its parents, with arbitrary tensor arity and shared outputs.
+This includes matrix products, convolutions, reductions, elementwise
+maps, attention, normalization, residuals, routing and discrete maps.
+Coupled executions may share operands. All uses of one source must
+receive the same value wherever the graph specifies sharing.
+
+External blocks $x_1,\ldots,x_T$ become available successively.
+At cut $t<T$, write $h=(x_1,\ldots,x_t)$ for the history and
+$q=(x_{t+1},\ldots,x_T)$ for the future. Initially use product support.
+An available static model is free. Any data-dependent state crossing
+a cut counts, including retained codes, side channels and control bits.
+One can condition the whole problem on permanently visible data.
+A copy that expires midway must be accounted for at its actual cuts.
+The model permits arbitrary deterministic computation at each step.
+It measures persistent information for a decision, excluding workspace
+inside an update and the cost of executing the chosen action.
+Replaying a forgotten block before the decision is disallowed.
+
+For the specified narrow and reference executions let $L$ be their loss
+at the chosen output, $\tau$ a fixed tolerance and $F=L-\tau$.
+For $\gamma>0$ the required decision is
+\[
+ F\le-\gamma\ \Longrightarrow\ \text{accept},\qquad
+ F>0\ \Longrightarrow\ \text{reject}.
+\]
+In the intervening band either response is legal. Thus $\gamma$
+specifies how much of the safe opportunity may be relinquished near
+the boundary. The safety tolerance stays fixed. All guarantees below
+are worst-case over reachable data. The terminal response is binary.
+No averaging over inputs or independence in probability is needed.
+
+\section{An exact test for composability}
+Let $\mathcal P_t$ be a partition of histories at cut $t$. Call a
+class compatible if for every common future the sets of legal responses
+over the class have nonempty intersection. For binary responses this
+excludes a forced acceptance and a forced rejection for the same future.
+
+\begin{proposition}
+A stream with at most $M_t$ states at cut $t$ exists exactly when
+there are compatible partitions with at most $M_t$ classes such that
+for every next block $x$ and $t<T-1$,
+\[
+ h\sim_{\mathcal P_t}h'
+ \quad\Longrightarrow\quad
+ (h,x)\sim_{\mathcal P_{t+1}}(h',x).
+\]
+\end{proposition}
+\begin{proof}
+A deterministic stream partitions histories by its state. Equal states
+have equal successors for identical input. Conversely this implication
+makes the next class a function of the previous class and the new block.
+At the last step use any response in the common intersection.
+\end{proof}
+
+For correlated inputs keep only reachable prefixes. For a class $B$ and
+a future $q$, intersect the response sets only over histories $h\in B$
+with reachable $(h,q)$. For an appended block $x$ require a common
+successor only over histories in $B$ that admit $x$. The proof above
+still applies. In particular two histories admitting disjoint futures
+need not be distinguished. If the task is to produce a vector of flags,
+use sets of legal vectors and their full intersections. Pairwise
+compatibility may then be insufficient.
+
+Under product support, if every input has a unique required answer,
+partition histories by
+their entire vector of future answers. Distinct vectors must be separated.
+Appending the same block restricts both vectors to identical suffixes,
+so these minimum partitions are attainable simultaneously. With a
+tolerance band a locally valid merge may destroy that property.
+
+\section{An unbounded gap with only two cuts}
+Fix $k\ge3$, $0<\gamma<\tau$ and $\tau+\gamma/2<1$.
+First observe a tensor $z\in[0,1]^k$, then an index $i\in\{1,\ldots,k\}$,
+then an ordered pair $(a,b)$ of distinct indices. All combinations are
+possible. Write $[P]$ for the indicator of a statement $P$. Use
+\[
+ L=\tau-\frac{\gamma}{2}
+   -\frac{\gamma}{2}[i=a](1-z_i)
+   +\gamma[i=b]z_i .
+\]
+This is a fixed loss instance for the specified band. A one-hot vector
+$e_i$ gives $z_i=e_i^\top z$ and $[i=a]=e_i^\top e_a$. Matrix products,
+elementwise products and additions implement this function. As a scalar
+relative loss it is realized by reference output one and alternative
+output $1-L$. This is an existence example about two implementations,
+without any assertion that a particular quantizer induces this loss.
+
+A forced acceptance occurs just when $i=a$ and $z_i=0$. A forced
+rejection occurs just when $i=b$ and $z_i>1/2$. If the first cut is
+studied alone, forgetting all of $z$ is legal since one can later accept
+exactly when $i=a$. If the second cut is studied alone with full history
+available, the bit $[z_i=0]$ suffices as the answer. One state there is
+impossible since for fixed $(a,b)$ both forced outcomes occur.
+
+\begin{theorem}
+Let the second cut allow $M$ states. The least possible number of bits
+at the first cut in a single pass is
+\[
+ b_1^*(M)=
+ \begin{cases}
+  +\infty & M=1,\\
+  k-M+2 & 2\le M<k,\\
+  0 & M\ge k .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Restrict to binary $z$ for the lower bound. If a second state can occur
+at both bit values for the same index $i$, it is exclusive to that
+index. Indeed, any other index $j$ in that state has some bit value.
+For value one use $(a,b)=(i,j)$, and for value zero use $(j,i)$.
+Both choices give incompatible forced answers.
+
+Let $d$ count indices with such a state. These consume at least $d$
+distinct states. When $M<k$ some index has no such state. Its two bit
+values require two further states, hence $d\le M-2$. For every index
+without such a state, the first message must determine its bit.
+Otherwise appending that index would create a common second state
+for both values. The binary cube therefore needs at least $2^{k-d}$
+first messages.
+
+For the matching upper bound, designate $M-2$ indices. Keep the bit
+$[z_j=0]$ for each remaining index $j$. When $i$ arrives send its own
+dedicated state if designated and later accept just when $i=a$.
+Otherwise send one of two states indicating the stored bit and use
+it as the answer. This also handles the continuous cube. For $M\ge k$
+simply send $i$ and forget $z$.
+\end{proof}
+
+Consequently one bit at the second cut forces $k$ bits at the first,
+whereas zero bits at the first force $\lceil\log_2 k\rceil$ bits at
+the second. Even the minimum peak diverges with $k$ although the
+isolated peak is one bit. In fact for a peak of $b$ bits with $2^b<k$
+one needs $b+2^b\ge k+2$. The mechanism is the choice between remembering
+an address and remembering the contents that might later be addressed.
+A known index, a free retained copy or a reread changes this conclusion.
+
+\section{A sufficient regularity condition for simultaneous compression}\label{basis1}
+We now hold $F$ fixed and decrease $\gamma$. The following result uses
+continuous blocks in finite-dimensional compact boxes with interior.
+A discrete choice can also index finitely many smooth future families.
+The rank condition concerns the boundary of the decision on the
+reachable graph. It does not require invertibility of any graph node.
+
+At a cut and a history $h$, consider covectors of the past
+\[
+ \mathcal N(h)=\operatorname{span}
+ \{D_h F(h,q): F(h,q)=0\}.
+\]
+Each derivative holds the future fixed. Its evaluation through a graph
+uses the chain rule, adding all contributions from a shared source
+before computing ranks. For example, at a sum the two branch derivatives
+add. At an elementwise product $u\odot v$ the differential is
+$v\odot du+u\odot dv$. Nonlinear reductions and normalization use
+their full derivatives. An exactly repeated term subtracted from itself
+contributes zero. Counting separate branch ranks can miss this cancellation.
+
+Use the following hypotheses at each cut $t$.
+\begin{enumerate}
+\item $F$ is twice continuously differentiable in a neighborhood of the
+product of the history and future boxes. At every zero there, some
+continuous future derivative is nonzero.
+\item In a neighborhood of each history, use an open extension of the
+future box and all its zero contexts in the definition of $\mathcal N$.
+Its dimension is locally constant and at most $r_t$ there.
+\item At one interior history, $r_t$ independent covectors are attained
+at interior, actually allowed future contexts. This last condition is
+only needed for the lower bound.
+\end{enumerate}
+The extension avoids treating an endpoint as an available two-sided
+crossing. It must not be used to manufacture a lower bound. If a
+separate finite mode is present, take the span over the available modes.
+
+\begin{theorem}
+Under these hypotheses, for sufficiently small $\gamma$ every correct
+stream uses at least
+$r_t\log_2(1/\gamma)-O(1)$ bits at cut $t$. A single stream attains
+\[
+ b_t\le r_t\log_2(1/\gamma)+O(1)
+ \qquad\text{at every cut simultaneously}.
+\]
+The constants may depend on the fixed graph, regions, observation order,
+units of the score and horizon. They are independent of $\gamma$.
+\end{theorem}
+
+\begin{proof}
+\emph{Coordinates from the graph.}
+Fix a history and choose $r$ independent covectors spanning its local
+space. For each corresponding future fix all coordinates except one
+scalar $s_j$ with nonzero derivative. By the implicit function theorem
+the equation $F=0$ on this line has a local root $s_j=u_j(h)$ with
+\[
+ D u_j(h)=-D_h F(h,q_j(h))/\partial_{s_j}F(h,q_j(h)).
+\]
+These rows stay independent in a small neighborhood and span all
+boundary covectors there by the rank hypothesis. Complete $u$ to smooth
+local coordinates $(u,v)$ by adding coordinate projections. For $r=0$
+take $v=h$. Use a smaller closed rectangular coordinate box inside
+each chart. Finitely many such boxes cover the compact history domain.
+
+\emph{Lower bound at a cut.}
+Use the chart at the interior witness, where all selected lines are
+legal. On small intervals around their roots the derivatives along the
+lines have fixed respective signs and magnitudes at least $m>0$.
+Hold $v$ fixed and pack a positive-size $u$ box with a grid of spacing
+$4\gamma/m$. Two grid points differ on some coordinate. On its line
+take the midpoint of the two roots as a single common future. By the
+mean value theorem the scores have opposite signs and magnitude at
+least $2\gamma$. The states must differ. The grid contains at least
+$c\gamma^{-r_t}$ points for a fixed $c>0$. The zero-rank lower bound
+is immediate.
+
+\emph{Control of the score away from its zeros.}
+Write $f(u,v,q)$ for $F$ in one chart. At every zero, $D_v f=0$
+because the chosen covectors span all boundary covectors.
+On the compact chart and true future box there is a uniform constant
+$C$ with
+\[
+ \|D_v f\|\le C |f|.
+\]
+Indeed near a zero one may replace a future coordinate by $w=f$ using
+the implicit function theorem. In these coordinates the function
+$D_v f$ (original derivative at fixed future) vanishes at $w=0$ and
+has bounded first derivative on a smaller box. The mean value theorem
+gives the bound there. Compactness supplies finitely many boxes and
+the complement has $|f|$ bounded away from zero.
+Integrating on a straight segment in $v$ at fixed $u,q$ shows that
+the score changes by a positive multiplicative factor between $1/K$
+and $K$, with $K=\exp(C\,\mathrm{diam}(V))$ on the $v$ box $V$.
+A zero remains zero by the same differential inequality.
+
+\emph{One compression step.}
+Store the chart index and a grid cell of $u$ of diameter at most $d$.
+Choose one actual history in each occupied cell as representative.
+For any history and its representative, first vary $v$ at fixed $u$
+and then $u$ at fixed new $v$ inside the rectangular chart.
+Bounded $D_u f$ gives, uniformly over the future,
+\[
+ F(h',q)=\alpha F(h,q)+e,\qquad
+ K^{-1}\le\alpha\le K,\quad |e|\le B d .
+\]
+Here $\alpha,e$ may depend on the pair and future. Take common
+$K,B\ge1$ across the finitely many cuts and charts. The number of
+messages at cut $t$ is at most a constant times $d^{-r_t}$.
+
+\emph{One pass.}
+After the next observation append it to the representative indexed by
+the current message and compress this extended history. Product support
+makes the extended history admissible. Reconstruction here specifies a
+mathematical state transition and requires no access to the true past.
+After $p=T-1$ compressions the score $\widetilde F$ evaluated with the
+last block satisfies
+\[
+ \widetilde F=A F+E,\qquad
+ K^{-p}\le A\le K^p,\qquad
+ |E|\le B d\sum_{j=0}^{p-1}K^j .
+\]
+Choose $d$ proportional to $\gamma$ so that $|E|\le\gamma/(4K^p)$.
+Accept precisely if $\widetilde F\le-\gamma/(2K^p)$.
+A positive true score cannot pass and a score at most $-\gamma$ must
+pass. Taking binary logarithms proves simultaneous achievability.
+\end{proof}
+
+The multiplicative control matters. Two histories can have exactly
+the same admissible futures while one is arbitrarily close to rejection.
+A fresh additive approximation after every cut can then discard a
+required acceptance. The argument bounds that effect over a fixed
+horizon. It gives no depth-independent constant or inexpensive encoder.
+The representatives and transitions could be prohibitively expensive.
+
+\paragraph{Bounds for restricted support.}
+A stream designed for a product superset remains correct on any
+reachable subset on which the scores agree. This may give a loose
+upper bound. For the lower bound it suffices to find a patch of
+reachable histories together with common reachable future intervals
+around the selected crossings. The packing proof needs only those
+intervals. When the two bounds agree the leading term survives
+correlation. Replacing a single deterministic future by a full box
+without such witnesses can create a spurious lower bound.
+
+\section{A nonlinear example with a fixed tolerance and varying resolution}
+Suppose a matrix branch gives $x\in\R^D$. A wide execution adds a
+correction $y$ to a later residual $q$, whereas a cheap execution
+returns $q$. This also describes a comparison of two outputs whose
+shared narrow part is in $q$, provided the stated support is reachable.
+Take a $p$-dimensional subspace $U$ of late residuals, $1\le p<D$,
+and let $P$ denote orthogonal projection onto $U$. For $0<\tau<1$ use
+\[
+ F=\frac{\|y\|}{\|q+y\|}-\tau,\quad
+ a=Py,\quad v=\|y\|^2,\quad \lambda=\tau^{-2}-1 .
+\]
+Assume the denominator is bounded away from zero. The narrow path
+is safe exactly when
+\[
+ \|q\|^2+2\langle q,a\rangle-\lambda v\ge0 .
+\]
+Thus a vector in $U$ and one scalar suffice for arbitrary correction
+directions. For a known matrix $x=Wh$, only variation attainable through
+$W$ counts. On a regular patch where the legal boundary points span
+$U$ affinely, the boundary rank equals
+$\rank D_h(a,v)$. Indeed at equality the score derivative is a nonzero
+multiple of $2q^\top D_h a-\lambda D_h v$, and affine spanning isolates
+each row. This is a whole-vector loss with a fixed threshold.
+
+\begin{proposition}
+Use unit-gain RMS normalization
+$y=x/\sqrt{\|x\|^2/D+\epsilon}$ with $0\le\epsilon\le\epsilon_0$.
+Let the input domain be compact with norm bounded above and away from
+zero and with a component outside $U$ bounded away from zero.
+Assume it contains all
+\[
+ x=r(\theta+\sqrt{1-\|\theta\|^2}\,e),\qquad
+ r_0\le r\le r_1,\quad \theta\in U,\quad\|\theta\|\le c<1,
+\]
+where $0<r_0<r_1$, $c>0$ and $e$ is a fixed unit vector perpendicular
+to $U$. Let the late residuals include a closed ball in $U$ large
+enough to contain every crossing below in its interior, and restrict
+them to a compact set. Then the optimal single-cut bit count is
+\[
+ b^*(\gamma,\epsilon)=
+ p\log_2(1/\gamma)+\log_2(1+\epsilon/\gamma)+O(1)
+ \qquad(\gamma\downarrow0).
+\]
+The additive constant is uniform in $\epsilon$ over the stated range,
+with all other parameters fixed. Inputs and losses use fixed numerical
+units. The normalization parameter is assumed known to both parties.
+\end{proposition}
+\begin{proof}
+The squared norm is $v(r)=Dr^2/(r^2+D\epsilon)$. Its range has
+width at most a constant times $\epsilon$ over the whole domain,
+and on the displayed interval the width is
+\[
+ v(r_1)-v(r_0)=
+ \frac{D^2\epsilon(r_1^2-r_0^2)}
+ {(r_1^2+D\epsilon)(r_0^2+D\epsilon)}.
+\]
+This is at least a positive constant times $\epsilon$ uniformly.
+Also $a=\sqrt{v(r)}\,\theta$ on the displayed subset. Hence $(a,v)$
+contains a product of a fixed positive-radius $p$-ball and this interval.
+For the upper bound grid the bounded $a$ coordinates and this scalar
+over its full range with spacing a sufficiently small multiple of
+$\gamma$. The score is uniformly Lipschitz in $(a,v)$ on these inputs
+because $v$ and $\|q+y\|^2=\|q\|^2+2\langle q,a\rangle+v$ stay
+uniformly positive. A representative per occupied cell gives an error
+below $\gamma/3$. Accepting below $-\gamma/2$ suffices. The cell count
+is at most a constant times $\gamma^{-p}(1+\epsilon/\gamma)$.
+
+For the converse, choose orthonormal axes of $U$. On axis $j$ the
+two crossing positions solve $t^2+2a_jt-\lambda v=0$, so
+\[
+ t_j^\pm=-a_j\pm\sqrt{a_j^2+\lambda v},\quad
+ a_j=-(t_j^++t_j^-)/2,\quad v=-t_j^+t_j^-/\lambda .
+\]
+The inverse relations are uniformly Lipschitz on the bounded root set.
+Two parameter points separated by $C\gamma$ therefore have two
+corresponding roots separated by at least $c_1 C\gamma$ for some
+$c_1>0$. Take the midpoint on that axis. Both roots have the same
+sign and the other root of each quadratic is on the opposite side
+of zero, uniformly separated from it. The two quadratics at the
+midpoint thus have opposite signs and magnitudes at least $c_2 C\gamma$.
+Rationalizing $F$ shows that its magnitude is the magnitude of the
+quadratic times
+$\tau^2/(\|q+y\|(\|y\|+\tau\|q+y\|))$, uniformly bounded below
+as a factor. Choosing $C$ large forces incompatible decisions.
+Packing the product region at this spacing proves the matching lower
+bound, including the case of a zero-width scalar interval.
+\end{proof}
+
+At $\epsilon=0$ the radial coordinate disappears. For fixed positive
+$\epsilon$ it eventually costs one additional coordinate as resolution
+increases. At finite resolution the crossover depends also on the
+scale of $x$ and on the reachable residuals. In particular a common
+approximation to $v$ with worst error $\Delta$ suffices if the score
+change is less than $\gamma/2$ uniformly, for example when a valid
+Lipschitz constant in $v$ times $\Delta$ is below $\gamma/2$.
+The asymptotic formula by itself gives no exact bit threshold for a device.
+
+\section{Limits and falsification}
+\begin{itemize}
+\item A finite tensor alphabet bounds the total bits by the input
+description. A finite list of late requests also bounds a single
+binary signature by the list length. A continuous asymptote cannot
+be extrapolated beyond either saturation point.
+\item Regular crossing is essential. On $[-1,1]^2$ take
+$F(h,q)=(h-q)^3$. Every boundary derivative vanishes, yet the bit cost
+is $\tfrac13\log_2(1/\gamma)+O(1)$. Two inputs at distance greater
+than $\gamma^{1/3}$ can be separated by one future, while cells of
+width at most $\gamma^{1/3}$ contain no forced conflict. The same
+zero set with score $h-q$ has coefficient one. This is why the
+score scale and tolerance band must have operational meaning.
+\item Fixed ReLU masks and fixed routes permit a smooth local analysis.
+At kinks, ties, finite rounding or changes in rank the general partition
+criterion still applies. Smooth results require a separate justification.
+The worst legal continuation can differ from a typical one.
+\item A schedule fixes when information is observable. A deterministic
+downstream activation computable from a fully known input is not a
+free independent future. If arbitrary computation is allowed and there
+is only one fixed continuation, the final decision itself takes one bit.
+A bound for a graph with a different observation order, restricted work,
+or correlated continuations requires checking those assumptions again.
+\end{itemize}
+These derivations establish conditional statements for the stated model.
+Historical priority and the cost of obtaining the summaries are open.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Graph, schedule and decision} (p.~\pageref{basis0}) and
+\emph{A sufficient regularity condition for simultaneous compression} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

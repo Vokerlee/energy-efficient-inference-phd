@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Allocation regret under a common prefix error budget}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\section{Two different restrictions}\label{basis0}
+Consider panels $i=1,\ldots,n$ with a common downstream reference.
+For each action $a$ let $b_i(a)$ be bytes and $e_i(a)$ the squared
+error measured on that panel. Assume their supports in the
+receiver are disjoint, or assume an explicitly additive upper
+bound. Let $B_j$ be the cumulative allowed error earned by prefix
+$j$. An exact reference choice has zero error. There are three
+comparisons:
+\begin{enumerate}
+\item minimize bytes under $\sum_{i\le n}e_i\le B_n$ with
+knowledge of all input data;
+\item minimize bytes with full input knowledge and
+$\sum_{i\le j}e_i\le B_j$ for every $j$;
+\item execute the same prefix constraint by making irrevocable
+decisions using only data through $j$.
+\end{enumerate}
+The second optimum cannot beat the first. The third cannot beat the
+second on any one input, when all are measured by the same costs.
+The first difference measures the extra prefix feasibility
+restriction. The second difference contains both ignorance of
+future panels and imperfections of the chosen online policy.
+
+In the first two problems, a map from cumulative byte cost to
+the smallest reachable accumulated error is sufficient. Keep
+only the least error at each byte count. Subsequent choices add
+identical byte and error increments regardless of how the state
+was reached. The smaller error remains feasible whenever the
+larger one would. Filter at every prefix to compute the second
+optimum. This follows by induction. No rounding of the data or
+tolerance is required if the charges have a common integer grid.
+If actions change future availability, lifetime, or model state,
+that dominance needs more state than cost and error.
+
+\section{An unavoidable lack of future information}
+Two panels have the same known budget $B>0$ from the start.
+For the first panel a narrow representation uses exactly $B$
+and saves $s>0$ bytes. The exact action saves none. The second
+panel is either of type L, with no useful narrow choice, or of
+type H, with a choice using exactly $B$ and saving $t>s$ bytes.
+The first panel and all early observations are identical.
+Source expiry prevents changing its action later.
+
+An optimal full-information prefix schedule saves $s$ for L
+and $t$ for H. Committing to the first narrow action loses
+$t-s$ on H. Keeping the first exact loses $s$ on L.
+The deterministic minimax excess payload is therefore
+$\min(s,t-s)$. If randomization is allowed, and all actions
+still obey the budget, choose narrow with probability $s/t$.
+The worst expected excess is $s(t-s)/t$, obtained by equating
+the expected losses on L and H. This impossibility remains
+when every individual numerical error is known at arrival and
+there is no uncertainty about the normalization or total error
+budget. One bit distinguishing H and L before source expiry
+annuls it. The bit's practical value depends on how it can be
+obtained and whether its deadline can be met.
+
+\section{A causal ranking rule}\label{basis1}
+Use exact or certified available error to enforce the prefix test.
+It is then safe to rank only the feasible choices by bytes plus a
+nonnegative price for error. A prediction of the final budget can
+set the price scale without authorizing spending unearned credit.
+A low error price approaches immediate byte saving. A high price
+keeps more slack available later. Neither is uniformly superior
+by the two-panel construction. A learned price is credible only
+when evaluated on complete withheld calls and against both exact
+prefix and exact final-only controls. Hardware costing must charge
+reference observation, timing and retained recovery separately.
+\section{Order can remove a prefix restriction}
+Fix a menu assignment satisfying the final budget. Write
+$c_i=B_i-B_{i-1}-e_i$ for the credit of a panel, including
+its selected format cost in numerical error units only.
+If the panel order is unconstrained and the receiving outputs
+are independent across panels, a feasible prefix order always
+exists. Deliver all panels with $c_i\ge0$ first. The balance
+increases in that interval, then decreases monotonically to
+a nonnegative final value. This is a feasibility construction
+with full information. It does not show that the credit sign is
+known when arranging matrix issues.
+
+For a declared schedule with precedence restrictions, let an
+ideal be a set of panels closed under dependencies. Reachability
+of a prefix is a property of the ideal when credits are fixed.
+At each reached ideal $J$ add any available panel $i$ for which
+$\sum_{k\in J\cup\{i\}}c_k\ge0$. This characterizes feasible
+linear extensions exactly. Per ideal the balance is independent of
+its internal order. To track liveness and resources, refine the state
+to include outstanding bank storage and ready times.
+A rule that always consumes the biggest currently feasible credit
+can fail: with initially available credits $-2,-3$ and starting
+balance 3, the $-3$ panel might unlock a credit $+5$, while the
+$-2$ panel unlocks nothing. Selecting $-2$ first leaves balance 1
+with no possible next step. The other first choice works.
+
+At an independent gate-and-add cut, permuting whole output panels
+and restoring their addresses preserves local reference and error.
+It can change weight reuse, scheduling, transfer overlap and
+live state. A realistic policy would predict an order from available
+gate and tensor metadata, with a conservative prefix guard.
+An oracle order from known exact per-panel errors gives a scope
+check. Apply this argument only if the schedule can reorder the
+actual producer or buffer the resulting panels within the declared
+budget. No change in order should be treated as free.
+\section{Early reference credit without the whole output}
+Consider a matrix projection with fixed weights $W$, source $x$,
+bias $b$, and receiving output $y=s+G(Wx+b)$ for a diagonal gate $G$.
+For any known nonzero direction $r$,
+\[
+  \|y\|_2^2\ge
+  \frac{|r^\top s+(W^\top Gr)^\top x+(Gr)^\top b|^2}{\|r\|_2^2}.
+\]
+If $G$ has nonzero entries on the support of a fixed vector $u$,
+take $r_i=u_i/G_{ii}$ on that support and zero elsewhere.
+The weight-side vector then becomes $W^\top u$, independent of the
+current gate, and can be prepared with fixed weights. This avoids
+forming a new dense projection of the weights at every request.
+Small gate magnitudes can make the denominator large, undermining
+the bound. Direction selection must use available gate information,
+and the skip projection, reciprocals, bias and source dot products
+have costs. For orthogonal directions one can sum the separate
+bounds, including in disjoint groups. For arbitrary directions
+one must account for their Gram matrix.
+
+For a declared finite receiver, construct a rigorous allowance
+$\delta$ on the magnitude of the projection of all rounding errors.
+The lower bound uses $\max(0,|r^\top y|-\delta)^2/\|r\|_2^2$.
+A prepared coefficient that has itself rounded needs another error
+term. A singleton direction can be evaluated by carrying out
+the exact corresponding lane's arithmetic early. It is an important
+baseline because this can avoid an unobserved rounding bound.
+There is no claim that any of these estimates captures enough
+of the true norm. The early-norm control only motivates measuring
+that fraction before further architectural work.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two different restrictions} (p.~\pageref{basis0}) and
+\emph{A causal ranking rule} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-prefix-allocation/README.md}{2026-12-18 sana prefix allocation}.
+\end{itemize}
+
+\end{document}

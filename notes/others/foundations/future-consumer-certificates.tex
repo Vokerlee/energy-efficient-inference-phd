@@ -1,0 +1,161 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\title{Certificates for a future consumer of a matrix operand}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\section{Cost of uncertainty in a decision}\label{basis0}
+Suppose two permitted actions have losses $L_1(x,u),L_2(x,u)$, where
+$x$ is past data and $u$ is a request that may arrive later.
+After observing state $z$, let $[l,h]$ be the hull of the possible
+differences $L_1-L_2$ for the given request. The worst excess loss of
+action 1 is $\max(h,0)$ and of action 2 is $\max(-l,0)$.
+Hence the minimax deterministic choice uses the sign of the interval
+midpoint and its excess is $\max(0,(h-l)/2-|h+l|/2)$.
+This follows directly by subtracting the smaller loss.
+If a whole interval already favors one action, refining the estimate
+cannot improve the decision under the worst-case criterion.
+A device may additionally require every surviving action to satisfy
+an absolute tolerance. One needs a bound for that separate test.
+
+For linear output maps with a common error $Ax$ and two candidate
+errors $b_1,b_2$, the difference only needs the statistic
+$x^\top A^\top(b_1-b_2)$ once the offsets are known.
+A nominal future contrast $d_0$ and a perturbation
+$d-d_0$ of norm at most $\rho$ suffice for an approximation to this
+statistic: retain $x^\top d_0$ and a bound $R$ on $\|x\|_2$.
+The unknown signed term in the loss gap has magnitude at most
+$2R\rho$. If the perturbation lies in a known subspace $S$ and
+$P_Sx$ is already available, use it for the correction. If the
+perturbation is any vector in the radius-$\rho$ ball of $S$,
+the interval conditional on the actual $x$ has exact half-width
+$2\rho\|P_Sx\|_2$. This gives a sufficient bound at storage time
+when only an upper bound on the latter norm is retained.
+For a given late $d$, uncertainty about $d$ disappears but deleted
+components of $x$ cannot generally be recovered. The two sources of
+uncertainty enter at different times.
+
+\section{Backward query on a retained activation}
+Let $X\in\mathbb R^{m\times k}$ be an activation, $E$ the error of
+its retained reconstruction, and $G\in\mathbb R^{m\times n}$ the
+incoming gradient. Reuse an exact forward path and compress the
+saved copy. The weight-gradient deviation is $E^\top G$.
+Suppose $G=G_0+D$, with $\|D\|_F\le\rho$ and $P_SD=D$.
+If $E^\top G_0=0$ then
+\[
+ \sup_D \|E^\top(G_0+D)\|_F=\rho\|P_SE\|_2 .
+\]
+The upper bound follows from spectral norm submultiplicativity.
+The matching lower bound uses the dominant left singular vector
+of $P_SE$ as one column of $D$ scaled by $\rho$. In general,
+the upper bound increases by $\|E^\top G_0\|_F$.
+Setting $S=\mathbb R^m$ shows why a small uncertainty norm alone
+does not justify unchecked compression. The admissible residual
+must also have small spectral norm. Conversely a receiver with
+uncertainty confined to $S$ is insensitive to residuals supported
+in $S^\perp$ if the nominal term is zero.
+
+A possible encoding when $G_0$ has columns in a known space with
+orthonormal basis $Q$ is to retain $Q^\top X$ and compress the
+orthogonal component. Evaluate implementation cost before forming
+dense projections. A coordinate or group-supported $Q$ gives a
+direct exact save for those rows. The compression of other rows
+can use a Frobenius bound in place of the spectral norm.
+For an independent direct forward path, this choice adds no
+forward error. When both paths use $X+E$, the changed gradient
+$G+F$ gives the exact difference
+\[
+ E^\top G+X^\top F+E^\top F.
+\]
+The second term can dominate even when the certificate for $E^\top G$
+is exact. For scalar $W=X=1$, loss $Y^2/2$ and scalar change $E=e$,
+the actual gradient change is $2e+e^2$ while the fixed-incoming
+term is $e$. This distinction is essential before claiming
+training applicability.
+
+\section{A cheaply computed storage rule}\label{basis1}
+Partition activation rows into disjoint equal-sized groups indexed by $j$.
+Assume the early graph permits retaining either the exact group or a
+cheaper approximation. Let $r_j$ be the observed Frobenius norm of the
+approximation residual in group $j$ and let $g_j$ bound the future gradient
+Frobenius norm in those rows. Choose the largest $r_jg_j$ values for exact
+retention. For a fixed number of exact groups, this minimizes the certified
+upper bound $\sum_{j\,\mathrm{compressed}}r_jg_j$ by exchange.
+The bound is from the triangle inequality and need not be tight when
+different groups have incompatible worst cases or cancel.
+If the budget within the certificate fails, retain more groups or use
+the exact representation. Scales, retained group IDs and buffers for
+as-yet undecided groups count toward cost. If the gradients are dense
+and the bounds effectively uniform, ordinary residual ordering is
+the correct comparison. A complete contiguous compression policy can
+outperform an exact group policy at the same memory budget.
+
+For an exact late request on one of several independent coordinate
+groups and no reconstruction source, all reachable groups must remain
+recoverable before reveal. For a fixed decoded early state, if group
+$j$ has $N_j$ independent possibilities and can be requested, an exact
+code needs at least $\log_2\prod_j N_j$ bits. One injective code for all
+possibilities attains the ceiling. Correlations can reduce this
+count. Known request support or exact surviving side information
+can therefore eliminate retention even when a particular realized
+request reads the same bytes. This special case applies after
+matching the requested arithmetic, including dequantization or
+reconstruction, to the common reference.
+
+\section{A pre-execution certificate for an RMS receiver}
+For $y\in\mathbb R^n$ define $R_\epsilon(y)=
+\sqrt n\,y/\sqrt{\|y\|_2^2+n\epsilon}$ with $\epsilon\ge0$.
+Suppose observables available before execution yield
+$\|y\|_2\ge L>0$ for the reference and $\|e\|_2\le\eta$
+for the candidate error, with $\eta<\sqrt{L^2+n\epsilon}$.
+The following bound uses neither the exact candidate nor its dot
+product with the reference:
+\[
+ \frac{\|R_\epsilon(y+e)-R_\epsilon(y)\|_2}
+      {\|R_\epsilon(y)\|_2}
+ \le
+ \sqrt{1+\frac{n\epsilon}{L^2}}
+ \sqrt{2\left(1-\sqrt{1-\frac{\eta^2}{L^2+n\epsilon}}\right)} .
+\]
+To derive it, lift $y$ to $(y,\sqrt{n\epsilon})$. RMS is the
+first $n$ coordinates of the normalized lifted vector, multiplied
+by $\sqrt n$. The lifted error still has length at most $\eta$.
+The angle to any point in that error ball is no greater than the
+tangent-cone angle with sine $\eta/\sqrt{\|y\|_2^2+n\epsilon}$.
+Taking the chord distance, then dropping the last coordinate,
+bounds the numerator. The relative factor comes from dividing by
+the norm of the reference after dropping that coordinate. Both
+factors decrease with the true reference norm, so its lower bound
+$L$ suffices. For $\epsilon=0$ and $n\ge2$ the bound is sharp
+at the tangent point. For positive $\epsilon$ the projection
+can make it conservative.
+
+Consequently, a reusable pre-GEMM observer can aim at two
+quantities: an absolute error envelope in the direction of the
+actual receiving weights, and a nonzero reference energy lower
+bound. A scale, maximum or scalar residual norm alone does not
+supply the second quantity. For a region made of independent
+RMS vectors, any common per-vector relative certificate also
+certifies the region's relative RMS. The costs of obtaining $L$
+and $\eta$ and of preserving still-unresolved operands enter the
+execution contract separately.
+
+These arguments are elementary consequences of loss differences,
+norm duality and finite distinguishability. Their use here is to
+define comparable storage and execution policies. No population
+gradient model or physical speedup is assumed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Cost of uncertainty in a decision} (p.~\pageref{basis0}) and
+\emph{A cheaply computed storage rule} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-future-consumer-admission/README.md}{2026-12-18 future consumer admission}.
+\end{itemize}
+
+\end{document}

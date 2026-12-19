@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Early reference credit by observing lanes or reordering panels}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+Let the reference receiver produce disjoint output panels $y_i$.
+The receiver uses one common relative squared error allowance.
+If panel $i$ has been produced and $e_i=\|y_i\|^2$ is known,
+it contributes $e_i$ to the verified lower bound on
+$\sum_i\|y_i\|^2$. If exact output lanes of any pending panel
+were evaluated earlier, their contributions can be counted too.
+For $J$ complete panels and early lane sets $L_i$, the
+credit is
+\[
+ C(J)=\sum_{i\in J} e_i+
+       \sum_{i\notin J}\sum_{\ell\in L_i} |(y_i)_\ell|^2.
+\]
+Adding panel $i$ increases $C$ by the contribution of its
+previously unseen lanes. Thus the credit is nondecreasing and
+never exceeds the full reference energy. Adding all early
+contributions permanently would double-count them as the main
+path reaches each panel. The ledger needs the same finite output
+semantics for early and ordinary evaluation. A merely approximate
+early result gives a valid contribution only if accompanied by a
+lower-bound certificate.
+
+An alternative is to reorder the same complete panels so that
+early decisions have more verified credit. This is feasible at the
+mathematical level for a diagonal gate and per-lane skip, preserving
+panel identities, original addresses, within-panel arithmetic and
+the receiver norm. A fixed gate known at the start gives one sort
+key $\sum_{\ell\in i} g_\ell^2$. For zero-mean equal-variance
+producer lanes independent of a fixed skip, the expected ideal-real
+energy of a panel is $\|s_i\|^2+\sigma^2\sum_{\ell\in i}g_\ell^2$.
+This explains the proposed ordering under explicit assumptions.
+It is not a guarantee of reference energy. For two scalar gates
+$(2,1)$, producer values $(0,1)$ and zero skip, the larger gate
+has the smaller energy. Cancellation with the skip introduces
+a second reason to measure actual available credit. The rule
+changes readiness only. A conservative certificate still tests
+the earned credit at encoding.
+
+The architectural comparison starts at the same matrix operands
+and ends after placing all panels into their original logical
+output locations. Include any skip synchronization and penalties
+for changing weight residency, coordinate tags and DMA order.
+If no matching skip is available, a reordered matrix output may
+consume a raw slot while waiting. A scattered early-lane method
+may require another N128 issue on a fixed-width fabric; unless
+the partial computation is recovered or reused, mathematical lane
+counts are not issued MAC counts. Reordering takes no extra matrix
+products only when the producer's panel schedule is selectable.
+A reduced payload at a given cut can help capacity without
+improving final completion time when the observer or the VPU
+is the bottleneck.
+\section{Fixed priority as a control}\label{basis0}
+A dynamic permutation can appear effective when one panel has consistently
+large energy and happens to be emitted last. Compare full sorting with
+moving that panel to the front, then retaining the original relative
+order. A prefix credit comparison should preserve its release semantics.
+Moving a panel with actual increased available credit enables some
+previously impossible narrow choices. Improving credit at an early
+cut does not imply dominance of the eventual greedy solution. Earlier
+choices can consume credit that would have saved more in later panels.
+Thus compare total bytes with a common downstream tolerance and include
+reverse or predetermined order as a non-adaptive control.
+A shared order across rows can preserve vector-shaped loads and
+matrix reuse more readily than row-dependent orders.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed priority as a control} (p.~\pageref{basis0}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-early-credit-sources/README.md}{2026-12-18 sana early credit sources}.
+\end{itemize}
+
+\end{document}

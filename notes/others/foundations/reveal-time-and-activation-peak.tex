@@ -1,0 +1,72 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{The peak cost of waiting for an activation statistic}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Memory immediately before a decision}\label{basis0}
+Suppose $n$ equal-size raw panels of $b$ bytes arrive in order.
+A panel is committed once, after arrival, to a representation of
+$c_i\leq b$ bytes. The only consumers begin after the last arrival.
+There are no releases or refetches while scanning this row.
+The memory model counts all raw panels waiting for a decision, all
+committed representations and the arriving panel. It assumes
+in-place encoding and counts service separately.
+
+Just before encoding actions at arrival $t$, let $J_t$ contain
+only panels already committed before that arrival. The live cost is
+\[
+ M_t=tb-\sum_{i\in J_t}(b-c_i).
+\]
+Every encoding reduces or preserves occupancy. Thus the exact
+peak in this model is $\max_t M_t$. Full deferral reaches $nb$
+even when the final representation is very small. If the arrival
+cannot be stalled without preventing the statistic from arriving,
+a reserved scratch or a larger budget is needed to break that
+dependency. The formula can use variable raw sizes by replacing
+$tb$ with the corresponding cumulative bytes.
+
+Compare an immediate policy to a delayed one at the same cap $C$.
+The delayed policy fits exactly if at every cut its committed
+savings already reach $tb-C$. A lower eventual payload alone
+cannot imply this. Encoders writing out of place must also test
+the transient source-plus-destination footprint. At the same
+arrival schedule, it is enough to add the new destination during
+each encoding and release the old raw panel only after that write.
+If buffers are banked or different rows overlap, include those
+resources in the timing model.
+
+\section{The range of the result}\label{basis1}
+The monotonicity of future information holds for best achievable
+decision quality at a fixed state and action menu. It does not
+imply that executing a fixed greedy selector with a changed
+observation time improves even its final storage. Greedy early
+choices consume the shared error budget. With two groups, budget
+10 and two modes, suppose the first compact option costs 9 error
+units early and 6 late, while the second costs 5. If the first can
+fit early and the method already chooses it, waiting does not
+create room for the second. More strongly, suppose the first
+compact option costs 11 early and 6 late, the second costs 5
+and its compression saves more bytes than compressing the first.
+Greedy waiting selects the first compact option and forces the
+second wide. With the less informative bound it leaves the first
+wide and can compress the second. Keeping both alternatives alive
+can avoid this effect but adds a cost or needs a different policy.
+
+A feasible content-dependent delay policy can use a certified
+surplus in a bank, and should be compared with the best immediate
+policy at the same memory and deadline. To justify a new hardware
+path, show an interval of capacities that it can serve and that
+the baseline cannot, or a confirmed reduction in completion time
+after charging buffer access and rearrangement. A reduction in
+payload without either change remains a storage or traffic result
+at the particular boundary where the footprint is observed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Memory immediately before a decision} (p.~\pageref{basis0}) and
+\emph{The range of the result} (p.~\pageref{basis1}).
+
+\end{document}

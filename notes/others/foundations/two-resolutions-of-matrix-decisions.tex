@@ -1,0 +1,281 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Two precision scales for a decision on a discrete matrix product}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Two kinds of retained data}\label{basis0}
+At a cut let the final vector be $Ax+By$. The earlier and later inputs
+are integer vectors divided by $N\ge2$, with magnitudes bounded by
+fixed constants. All combinations from their respective ranges are
+legal. Matrices and dimensions are fixed. The output is one flag with
+forced acceptance at $F=\|Ax+By\|_2^2\le a$ and forced rejection at
+$F>a+g$, $0\le g\le1$. The band is in squared norm units.
+A deterministic encoder observes $x$ and retains a fixed-width message.
+A decoder sees this message and $y$. There is no reread. Arithmetic
+is exact and unrestricted. All bounds count states, with bits obtained
+by taking the ceiling of the binary logarithm.
+
+Write
+\[
+ H=A^\top B,\quad r=\rank H,\quad
+ e=[\rank A>r],\qquad
+ F=\alpha+2x^\top H y+\|By\|_2^2,\quad
+ \alpha=\|Ax\|_2^2.
+\]
+Let $L_1=1+\min(N,1/g)$ and $L_2=1+\min(N^2,1/g)$, with $1/0$
+interpreted as infinity.
+
+\begin{proposition}
+For fixed rational $A,B$, the minimum number of messages at this cut
+is $O(L_1^r L_2^e)$. The estimate also holds for arbitrary reachable
+subsets of the stated input domain.
+\end{proposition}
+\begin{proof}
+Choose $r$ independent coordinates of $H^\top x$. They determine
+the full vector by a fixed linear map. Each selected coordinate has
+$O(N)$ possible values by a common denominator for the rational
+coefficients. The quadratic scalar $\alpha$ has $O(N^2)$ possible
+values on its bounded interval. When $e=0$, the inclusion
+$\ker A\subseteq\ker H^\top$ is equality by dimension. Hence $Ax$
+and $\alpha$ can be recovered from the linear coordinates.
+For $g>0$ the score as a function of the selected quantities has
+a uniform Lipschitz bound on their bounded domain, uniformly over $y$.
+Encode each quantity exactly or with grid spacing a sufficiently
+small fixed multiple of $g$, whichever uses fewer levels.
+The resulting score error can be made at most $g/3$. Accept at
+estimated score at most $a+g/2$. For $g=0$ use the exact levels.
+\end{proof}
+This is an upper bound. A real projection can have many more levels
+with irrational weights. Even for rational weights, a particular
+finite input set or suffix may leave most energy levels indistinguishable.
+
+\section{An elementary grid fact}
+We use Lagrange's four-square theorem. For clarity, the following
+short descent gives the precise grid implication without a distribution
+assumption. Every nonnegative integer $m$ is a sum of four integer
+squares, each entry of magnitude at most $\sqrt m$.
+
+\begin{proof}
+Write a tuple as $(s,u)$ with $u\in\Z^3$, with squared length
+$D(s,u)=s^2+\|u\|^2$. Multiplication
+$(s,u)(t,v)=(st-u\cdot v,sv+tu+u\times v)$ preserves the product
+of squared lengths by the dot and cross product identities.
+Conjugation negates $u$, so $z\bar z=(D(z),0)$.
+It therefore suffices to represent the primes. Two is immediate.
+For an odd prime $p$, the two sets of residues $i^2$ and $-1-j^2$
+with $0\le i,j\le(p-1)/2$ each have $(p+1)/2$ values and intersect.
+Hence $1+i^2+j^2$ represents a positive multiple of $p$ below $p^2$.
+Choose the smallest positive $k$ with $D(z)=kp$, so $k<p$.
+If $k$ is even, pair entries of equal parity and replace each pair
+by its half-sum and half-difference. This halves $k$, a contradiction.
+If $k>1$ is odd, take $v$ congruent to $z$ entrywise modulo $k$ with
+entries of magnitude at most $(k-1)/2$. Then $D(v)=k\ell<k^2$ and
+$\ell>0$, since $k^2$ cannot divide $kp$ for $1<k<p$.
+All entries of $z\bar v$ are divisible by $k$ since modulo $k$
+this product agrees with $z\bar z$. The integer tuple
+$z\bar v/k$ has squared length $p\ell$, contradicting minimality.
+Thus $k=1$. Zero and one have immediate representations.
+\end{proof}
+
+\section{Exact scalar state count with orthogonal blocks}
+For $x,y\in\{-N,\ldots,N\}^4$ consider the unscaled integer score
+$S=\|x\|^2+\|y\|^2$. Put $A_0=N^2$ and $0\le G\le N^2$ integer.
+Force acceptance at $S\le A_0$ and rejection above $A_0+G$.
+Then the exact number of messages between these two blocks is
+\[
+ M^*=\left\lfloor\frac{N^2}{G+1}\right\rfloor+2 .
+\]
+Indeed every prefix energy from zero to $N^2$ is attainable.
+Use all multiples of $G+1$ up to $N^2$ and the additional energy
+$4N^2$. For any pair the smaller value $u$ can be completed by
+a common suffix of energy $N^2-u$, forcing opposite answers.
+Conversely group the energies starting at zero into bins of $G+1$
+consecutive integers through the last bin starting at or below $N^2$.
+Send one additional label for the rest, which force rejection.
+Within a bin no suffix can force opposite answers.
+At $N=128$ and $G=0$, this gives 16386 messages or 15 bits, even
+though the retained statistic is only one scalar and $H=0$.
+
+\section{A family attaining both scales together}\label{basis1}
+Let $r\ge1$ be fixed. Take integer vectors $x,y\in[-N,N]^r$,
+$u\in[-N,N]^4$ and $v\in[-2N,2N]^4$. The prefix is $(x,u)$ and
+the suffix is $(y,v)$. The matrix result and unscaled squared score are
+\[
+ z=N^{-1}(x+y,u,v),\qquad
+ S=\|x+y\|_2^2+\|u\|_2^2+\|v\|_2^2.
+\]
+Use the forced thresholds $S\le 2N^2$ and $S>2N^2+G$, where $G$
+is as above. In normalized squared norm units $g=G/N^2$.
+The shared directions have rank $r$, and $e=1$.
+
+\begin{theorem}
+For this single decision the minimum number of messages is
+$\Theta_r(L_1^r L_2)$, even for joint nonlinear encoding.
+\end{theorem}
+\begin{proof}
+The upper bound follows from the proposition. For the converse restrict
+each coordinate of $x$ to integers from zero to
+$\lfloor N/(4\sqrt r)\rfloor$ at spacing
+$1+\lfloor G/(2N)\rfloor$. This gives at least a constant times
+$L_1$ levels per axis for fixed $r$. Independently choose $\|u\|^2$
+at multiples of $G+1$ through $\lfloor N^2/4\rfloor$. The grid fact
+gives at least a constant times $L_2$ energy levels.
+
+For two such prefixes set $\alpha=\|x\|^2+\|u\|^2$ and similarly
+$\alpha'$. If $x\ne x'$, choose $y=\pm N e_i$ with $x_i\ne x_i'$,
+using the sign giving the larger absolute difference. Then
+\[
+ |\alpha-\alpha'+2\langle x-x',y\rangle|
+ \ge2N|x_i-x_i'|>G .
+\]
+If $x=x'$ but the energies differ, take $y=0$. In either case
+the two scores before adding $\|v\|^2$ are between zero and
+$(5N/4)^2+N^2/4<2N^2$. Pick a common $v$ of energy exactly
+$2N^2$ minus the smaller score. The grid fact permits this value
+within the prescribed range. The two completed inputs force opposite
+answers. All selected prefixes therefore need different labels.
+\end{proof}
+
+\section{What the comparison predicts}
+For fixed dimension and $0\le g\le1$ the bit count in the last example
+is, up to a bounded additive term,
+\[
+ r\min(\log_2 N,\log_2(1/g))+
+ \min(2\log_2 N,\log_2(1/g)).
+\]
+Above the input grid step the leading coefficient in $\log_2(1/g)$
+is $r+1$. Between $1/N$ and $1/N^2$, only the quadratic term continues
+to require finer storage. Below $1/N^2$ the score grid is resolved.
+A uniform allocation of the input bit width to every statistic can
+therefore be insufficient even for a binary decision.
+
+\section{A uniform comparison with the continuous coefficient}
+Here assume a fixed finite stream of independent full coordinate grids
+in $[-1,1]$ of mesh $1/N$ and fixed rational matrices. Fixed rational
+rescalings of the input boxes can be absorbed in the matrices.
+Let $a>0$ be fixed and write $\tau=\sqrt a$.
+Let $k$ be the coefficient for the continuous cube in the companion
+derivation \emph{A cut-by-cut memory formula for deciding the norm
+of a matrix result} (\texttt{matrix-threshold-memory-profile.tex}).
+For precision, its rule is as
+follows. Write $U=\mathrm{im}(A)$, $V=\mathrm{im}(B)$ and $p=\dim U-r$.
+If the continuous decision is constant for small positive bands or
+$V=0$, take $k=0$. Otherwise take $k=r+[p>0]$, with one exception.
+When $V$ is a line and $r=1,p>0$, set $k=1$ unless some reachable
+prefix has two distinct threshold intersections in the interior
+of the continuous suffix interval. The intersections are taken at
+radius $\tau$. The continuous lower bound uses $k$ independent
+interior crossings. The upper bound stores linear coordinates and
+possibly a perpendicular norm, or one moving threshold in the
+exceptional case.
+
+\begin{theorem}
+For each fixed cut there is a constant $c>0$ with $M\ge c L_1^k$.
+There is a single causal encoder at all cuts with
+\[
+ M\le C L_1^k
+ \begin{cases}
+ L_2/L_1 & k>0,\quad p\ge2,\quad \dim V\ge2,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+Constants depend on the fixed problem. In particular a quadratic
+statistic cannot by itself force the second resolution if either
+the hidden prefix dimension or the suffix dimension is at most one.
+The preceding family attains the upper envelope with four independent
+hidden coordinates and a suffix supplying four additional directions.
+\end{theorem}
+\begin{proof}
+For the lower bound use the interior grid of crossing positions
+in the continuous proof, now with separation $C_0(g+1/N)$.
+Choose prefix and separating suffix preimages inside their boxes.
+Rounding any input to the grid changes the squared score by at most
+$C_1/N$ uniformly, since the maps are fixed and the boxes bounded.
+The continuous midpoint witnesses have opposite score signs relative
+to $a$, with magnitude at least $C_2 C_0(g+1/N)$ for a fixed
+$C_2>0$. Choose $C_0$ large enough to retain both forced answers
+after rounding. The same rounded suffix is used for both rounded
+prefixes. This gives $\Omega(L_1^k)$ distinguishable points when
+$g+1/N$ is small. A smaller constant suffices in the remaining
+bounded regime.
+
+For $g\ge1/N$ restrict the continuous one-pass encoder to the grid.
+The norm band $\sqrt{a+g}-\sqrt a$ is comparable to $g$ on this range
+since $a$ is fixed and positive. For smaller $g$, use exact linear
+coordinates of $H^\top x$ and retain the prefix energy to precision
+$O(g)$ or exactly, whichever is cheaper. If $p=0$ the linear coordinates
+determine $Ax$. If $p=1$, encode $Ax$ exactly in $O(N^{r+1})$ states
+by taking $\dim U$ independent output coordinates. Each has $O(N)$
+levels by rationality. The value of $p$ cannot decrease as blocks
+arrive, since $U$ grows and $V$ shrinks and $p=\dim(U\cap V^\perp)$.
+Thus no reconstruction of $Ax$ from a previously discarded direction
+is needed.
+
+For $p\ge2$ write $b=Cu+B'y'$ with new block $u$. The update of the
+energy uses only
+\[
+ \alpha'=\alpha+2\langle C^\top Ax,u\rangle+\|Cu\|^2 .
+\]
+The two parts $C^\top Ax$ and $(B')^\top Ax$ are recovered exactly
+from $H^\top x$. Add $(B')^\top Cu$ to the latter for the next exact
+linear coordinates. If $g>0$ and $1/g<N^2$, round energy with error
+at most $g/(8m)$ after each step of the fixed $m$-block stream.
+The additive errors total at most $g/8$. Otherwise store energy exactly
+with its bounded denominator. There are $O(L_2)$ levels either way.
+All threshold comparisons can now use squared radius $a+g/2$.
+
+On reaching a one-dimensional suffix, the cross term remains exact.
+If the accumulated scalar error is $\xi$, comparing against $a+g/2$
+is equivalent to using the true score at squared radius
+$a+g/2-\xi\ge a$. This identity only proves correctness. Computing
+$\xi$ is unnecessary. From the first line suffix onward switch to
+the interval of accepting suffix values for the approximate score
+at squared radius $a+g/2$. A fixed rational basis
+on the line gives $O(N)$ reachable values. Intersecting them with an
+interval gives $O(N^2)$ possible sets. If $r=0$ the interval is centered
+at zero, and if $p=0$ there are only $O(N)$ possible prefixes in the
+output image. In the exceptional one-crossing case the answer set is
+one-sided, empty or full even at the slightly larger radius. Indeed
+two interior crossings there would scale to two at $\tau$ on the
+continuous cube, and an interior tangency can first be split by
+slightly reducing the prefix. All these cases take $O(N)$ states.
+After each new block restrict the answer set to the suffix values
+shifted by the newly observed contribution. This keeps the same
+effective threshold and requires no additional rounding.
+If no suffix remains, one response bit suffices. The claimed upper
+bound follows in all cases.
+\end{proof}
+
+\paragraph{A constructive choice of storage.}
+Store the prefix result directly while the hidden dimension is at
+most one, then retain only its visible linear part and its energy.
+At a scalar suffix switch to an interval on the attainable suffix
+alphabet. This prescription concerns the small-band regime. The
+coefficient test controls the other regime. Implementations must
+compare these encodings at finite precision, including the cost of
+forming the linear measurements and updating the interval endpoints.
+
+\paragraph{Scope.}
+For a fixed matrix and known input grid an implementable design still
+needs the cost of the quadratic statistic, the attainable suffix levels
+and an error bound for its arithmetic. The construction permits an
+orthogonal suffix to place a smaller score exactly at threshold.
+It makes no assertion that arbitrary neural networks supply that suffix.
+The two scales are an attained bound in this family, not a universal
+lower bound or a priority claim.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two kinds of retained data} (p.~\pageref{basis0}) and
+\emph{A family attaining both scales together} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

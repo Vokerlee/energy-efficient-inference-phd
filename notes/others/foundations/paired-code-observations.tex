@@ -1,0 +1,143 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Comparing ambiguity under alternative convolution representations}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Refining the observation for a fixed decision}\label{basis0}
+
+Let $x\in\mathcal X$ be an input admitted by the same physical
+convolution, including its initial padding and shared source
+overlaps. Let $c_d(x)$ be its decoded representation under
+implicit im2col and $c_w(x)$ under Winograd. Include scales
+and layout in each observation. For one given original input
+$x_0$, the associated sets of possible raw inputs are
+\[
+ \mathcal X_d(x_0)=\{x:c_d(x)=c_d(x_0)\},\qquad
+ \mathcal X_w(x_0)=\{x:c_w(x)=c_w(x_0)\}.
+\]
+Observing both representations restricts the possible inputs
+to $\mathcal X_{dw}(x_0)=\mathcal X_d(x_0)\cap\mathcal X_w(x_0)$.
+For a fixed receiver and fixed numerical action, let $f(x)$
+be the signed error relative to a common reference. Its
+ambiguity on a set $S$ is
+\[
+ W_f(S)=\sup_{x\in S} f(x)-\inf_{x\in S} f(x).
+\]
+Set inclusion gives
+\[
+ W_f(\mathcal X_{dw})\leq
+ \min\{W_f(\mathcal X_d),W_f(\mathcal X_w)\}.
+\]
+A comparison using different actions can change $f$.
+The same numerical observer also depends on the time each
+representation becomes available. Joint refinement has no
+causal effect before both representations can be observed.
+
+\section{Resampling the witness can reverse an apparent ordering}
+
+Finite witnesses illustrate ambiguity without enumerating all
+physically possible tensors. For each policy one can pair
+channels within their equal-code classes and independently swap
+paired trajectories. When the observed representation changes,
+rebuilding pairs changes the witness family itself. The narrower
+true observation set and the narrower sampled family are different
+claims.
+
+Consider four source values
+\[
+ x=(1/8,\ 9/16,\ 3/16,\ 11/16),\quad
+ a=(0,0,1,1).
+\]
+The reference is the scalar $y=a^\top x$. For the common
+conservative action use step-two rounding, giving a zero
+candidate. If this low code is the only observation, every
+source here lies in the same code class. Pair adjacent addresses
+$(1,2)$ and $(3,4)$. Their exchanges preserve $y$, so the sampled
+error width is zero.
+
+Also observe a step-$1/2$ rounding. The joint classes are now
+$\{1,3\}$ and $\{2,4\}$. Pair the two addresses within each
+class. The same candidate can have a different reference.
+The two disjoint swaps change it by $-1/16$ and $-1/8$,
+respectively, so the sampled error width is $3/16$. The exact
+ambiguity still cannot increase on adding the fine observation.
+The wider sampled interval comes from choosing new swaps.
+
+The example uses nearest rounding, with no ties at the
+chosen points. It holds the candidate action and reference map
+fixed when the observation is refined.
+
+\section{A comparison contract for finite probes}\label{basis1}
+
+For a matched comparison of ambiguity, freeze the initial
+set of possible perturbations and the scalar readout before
+changing the observer. Filter that same set by each policy's
+constraints. This preserves the expected ordering when one
+policy observes a strict refinement of another. Rebuilding
+a larger witness family under each implementation can be
+appropriate when looking for counterexamples, provided the
+resulting widths are described as conditional on their families.
+
+If the question is implementation selection, report which
+physical quantities are known at the commitment time of each
+candidate. A joint-code witness can refute the claim that
+either encoded representation is sufficient for a common
+numerical decision. Computing both representations to resolve
+ambiguity has a cost, and that observation may complete only
+after the action it was intended to choose.
+
+\section{Residual magnitudes need not determine admission}
+Consider a single three-coordinate row encoded by signed INT8
+nearest rounding with scale $1/127$ and no saturation beyond
+the represented maximum. Let $u=1/512$ and use the exact weight
+matrix
+\[
+  W=\begin{bmatrix}1&0\\0&0\\0&8\end{bmatrix},\qquad
+  x_A=(1,u,0),\quad x_B=(1,0,u).
+\]
+Both inputs determine the same scale from their common maximum.
+Both produce integer codes $(127,0,0)$. Their multisets of raw
+values and of residuals relative to the reconstructed input also
+coincide. In particular any permutation-invariant collection of
+raw or residual moments, even an exact histogram, cannot
+distinguish them when appended to the scale and the full code.
+
+The candidate output before RMS normalization is $(1,0)$ in both
+cases. The references are $(1,0)$ and $(1,8u)$. Let RMS
+normalization divide a two-component output $y$ by
+$\sqrt{\|y\|_2^2/2+\epsilon}$ for a fixed $\epsilon\ge0$.
+The relative discrepancy for $x_A$ is zero. For $x_B$ the candidate's
+second normalized component is still zero, so that component alone
+gives a relative Euclidean discrepancy of at least
+\[
+  \frac{8u}{\sqrt{1+(8u)^2}}>1/128 .
+\]
+Thus a deterministic sound gate at tolerance $1/128$ must reject
+the shared observation. This example holds for exact multiply
+and the stated finite input code. It shows an information
+obstruction for the specified summary family, independent of
+its price. Receiver-aligned observations or a retained addressed
+residual can distinguish the pair. This construct does not
+assert that the same collision occurs in a captured LTX layer.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Refining the observation for a fixed decision} (p.~\pageref{basis0}) and
+\emph{A comparison contract for finite probes} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-overlap-address-deadline}{2026-12-18 overlap address deadline}.
+\end{itemize}
+
+\begin{thebibliography}{1}
+\bibitem{audit}
+Tensor Inference Experiments,
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-18-overlap-address-deadline}
+     {Address observations and equal-code convolution families}.
+\end{thebibliography}
+\end{document}

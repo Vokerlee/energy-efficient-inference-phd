@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Conservative candidate admission with two finite roundings}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+Let the reference lane be $y=\operatorname{RN}(s+\operatorname{RN}(gz))$,
+with known skip $s$, gate $g$, and original producer value $z$.
+Choose a narrow reconstruction $q$ of $z$. Its unrounded product
+$gq$ belongs to $[m-r,m+r]$. The floating-point format and its
+round-to-nearest contract are fixed, including subnormal behavior.
+Let $R(t)$ bound absolute rounding error for every argument of
+magnitude at most $t$. For BF16 within its finite non-overflowing
+domain, an upper bound is half the largest local spacing selected by
+the exponent and the subnormal floor. On an integer calculation
+lattice it is rounded outward.
+
+Then the error relative to the already available reference lane is
+bounded by
+\[
+ |\operatorname{RN}(s+\operatorname{RN}(gq))-y|
+ \le |m+s-y|+r+r_1+r_2,
+ \quad
+ r_1=R(|m|+r),\quad
+ r_2=R(|m+s|+r+r_1).
+\]
+The intermediate rounded product differs from some point of the
+enclosed interval by at most $r_1$. Its sum with the skip therefore
+lies within $r+r_1$ of $m+s$. Apply the second rounding allowance
+and the triangle inequality. If both $gq$ and its uncertainty are
+available, choosing $m=gq$ and $r=0$ gives a tighter bound than using
+$m=gz$ and the symmetric bound $r\geq|g(q-z)|$. The latter choice
+can use a codebook's largest gap and the gate magnitude without
+requiring actual candidate error. The monotonicity of $R$ proves the
+ordering of these two bounds.
+
+For a disjoint panel, sum these squared bounds. A relative accuracy
+test can use the sum of squares of known reference lanes as a lower
+bound on the denominator of the whole graph. The reference itself
+is finite here. If the skip is not ready, the controller either
+waits or uses a separate interval for it. Substituting a real
+surrogate in the denominator does not preserve the finite guarantee.
+Neither test proves bitwise identity in general. Counting signed
+zero, floating exceptions, overflow or flush-to-zero requires the
+actual device's declared semantics.
+
+The bound avoids replaying both candidate roundings. It still needs
+the reference lane and either a radius or a product displacement
+per candidate. Vector arithmetic, exponent observation, memory
+service and exact fallback are not free. Panel reordering can improve
+early reference credit while holding this same numerical contract
+fixed. Changes in format cost require a matched scheduling experiment
+to infer completion time. Captured receiver results and modeled
+receiver arithmetic are distinct sources of evidence.
+
+\section*{Basis of the conclusions}
+The triangle inequality separates product displacement from the two
+rounding errors. The last bound uses the already computed reference lane
+and the specified rounding envelope for each operation.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-finite-order/README.md}{2026-12-18 sana finite order}.
+\end{itemize}
+
+\end{document}

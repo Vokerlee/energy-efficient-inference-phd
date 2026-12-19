@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{What can a late precision decision recover?}
+\author{}
+\date{}
+\setlength{\emergencystretch}{3em}
+\usepackage{url}
+\begin{document}
+\maketitle
+
+\section{Two decisions on one finite workload}\label{basis0}
+Let $x$ range over a finite set of scenarios with probabilities $p_x>0$
+summing to one. A scenario specifies an input, a later request and all
+relevant service conditions. A scenario may represent an entire batch
+if rows share scheduling constraints. The available early observation is
+$u(x)$ and the later observation $v(x)$ includes $u(x)$. A layout $l$
+denotes a preparation strategy, including any arithmetic already committed
+before the later observation. A continuation $a$ is an executable rule
+given that state. It may read retained data at a charged cost. Set
+$c_x(l,a)=+\infty$ when the result violates the receiver tolerance, when
+the state cannot support the requested output, or when the peak exceeds
+the common capacity. Otherwise use the completion time including
+preparation, overlap, dispatch and fallback, from a common origin.
+Assume finite menus and at least one universally feasible pair.
+For comparisons of information alone, supply the observations to all
+policies at identical times and costs. Let $E$ denote expectation.
+
+Define the time for a fixed choice given the early information as
+\[
+ F=E_u\min_{l,a} E[c_x(l,a)\mid u].
+\]
+The following benchmarks differ in the information available at
+the two decisions:
+\begin{align*}
+ D &= E_u\min_l E_{v\mid u}\min_a E[c_x(l,a)\mid v],\\
+ R &= E_u\min_l E_{x\mid u}\min_a c_x(l,a),\\
+ O &= E_x\min_{l,a} c_x(l,a).
+\end{align*}
+Here $D$ permits the late choice to use only the actual observation,
+$R$ discloses the scenario after preparation, and $O$ discloses it
+before preparation. Each later benchmark can copy the earlier one's
+choices, so
+\[
+ O\le R\le D\le F,\qquad
+ F-O=(F-D)+(D-R)+(R-O).
+\]
+The terms measure usable adaptation, remaining loss from partial
+observation, and loss from early commitment. The first term is a
+gross opportunity. A design that pays to acquire $v$ must be
+compared again against the best fixed control without that charge.
+
+For each early observation $u$, define $L_x$ as the set of layouts
+attaining $\min_{l,a} c_x(l,a)$. Then $R=O$ exactly when
+$\bigcap_{x:u(x)=u} L_x$ is nonempty for every $u$ of positive
+probability. Indeed the excess cost of each layout over the
+scenario optimum is nonnegative, so its conditional mean vanishes
+exactly when every term vanishes. For a fixed early layout, the same
+argument on each late observation class gives the analogous
+intersection test for its continuations. These tests require
+indistinguishable scenarios to share an implementable rule, not
+identical operand bytes.
+
+\section{A reversal and a limit}
+Take two equiprobable requests with no early information. A specialized
+layout for either request costs one tick on a match and nine on a miss,
+including reconstruction. A common reversible layout costs three ticks
+on either request. Suppose each layout uses one automatic continuation.
+Then $F=D=R=3$ while $O=1$. Perfect late observations save nothing,
+even though an oracle choosing the layout beforehand saves two ticks.
+In contrast, with only the common layout and two continuations costing
+$(1,9)$ and $(9,1)$ across the requests, full late disclosure gives
+$F=5$ and $D=R=O=1$. Equal per-scenario best times do not identify
+the source of the opportunity.
+
+\section{A test for an already executed matrix prefix}\label{basis1}
+For a committed partial sum $z$, let $s$ be the exact remaining
+contribution and $e$ the change caused by a narrow suffix. Include
+bias and any known skip in $z$. With the same exact prefix in both
+routes, the squared relative error before any nonlinear receiver is
+$\|e\|^2/\|z+s\|^2$ for a nonzero reference. If only $\|s\|=b$ and
+$\|e\|\le d$ are known and the two unknowns vary independently,
+the worst relative error is $d/|\|z\|-b|$ when the denominator is
+positive. Reverse triangle inequality gives the bound and an
+oppositely directed suffix attains it. With $b=\|z\|>0$ the reference
+can vanish and requires a separate zero-output contract. In dimension
+at least two a nonzero reference can also approach zero continuously.
+
+An extra lower bound $\langle z,s\rangle\ge h$ gives the certificate
+\[
+ d^2\le \tau^2(\|z\|^2+b^2+2h)
+\]
+for relative tolerance $\tau$ and positive lower denominator.
+For an actual quantizer, $e$ and $s$ share an input, so independent
+extrema give only a relaxation. For a nonlinear receiver the formula
+must be replaced by its own finite error test. A narrow prefix already
+committed against a wide reference contributes its own error and may
+make a wide suffix insufficient. A proof of impossibility on actual
+operands needs a reachable pair under the same observations and a
+common feasible execution contract.
+
+\section{Port utilization and the position of packet boundaries}
+Assume the port supplies $B$ bytes per tick and the matrix unit
+takes at most one issue per tick. The operands and dependent weights
+are ready, and there is no other load on the port. Consider $m$
+narrow packets with $s$ consecutive bytes each, with $s\ge B$.
+If a streaming reader can transfer across packet boundaries and hold
+one partial packet alongside the next issue, packet $i$ cannot be
+complete before tick $\lceil is/B\rceil$. Reading the byte stream
+at full rate attains this bound. Successive readiness ticks differ
+by at least one, so issue capacity alone adds no delay to the last
+packet. This argument assumes byte ownership can be tracked across
+the boundary and that every completed packet is consumed by the
+end of its ready tick. Under those assumptions a beat which completes
+one packet can leave only part of its successor.
+
+With a packet-scoped reader that discards unused beat capacity,
+packet $i$ cannot complete before tick $i\lceil s/B\rceil$.
+The two lower bounds differ for $m=3$, $B=256$ and $s=259$.
+A streaming reader completes at tick four and a packet-scoped
+reader at tick six. If the payload is 256 bytes and the scale
+has a separate ready path, completion is at tick three, with the
+scale capacity and access charged separately. Raw BF16 needs six
+K128 issues for the same K768 row. In this example a zero timing
+gap for inline scales is conditional on packet-scoped transfer.
+Line alignment, arbitration and encoded escapes can alter the
+streaming assumption. None of these bounds includes a late
+admissibility test, preparation or a common downstream delay.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two decisions on one finite workload} (p.~\pageref{basis0}) and
+\emph{A test for an already executed matrix prefix} (p.~\pageref{basis1}).
+
+\end{document}

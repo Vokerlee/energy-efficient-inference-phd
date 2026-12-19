@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Which past errors can change a future matrix decision?}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Fixed work or storage budget}\label{basis0}
+Suppose a completed part of a computation contributes error $Ax$ at a
+common output. The unknown prefix residual $x\in\mathbb R^p$ satisfies
+$\|x\|_2\le R$. A later request $y$ supplies candidate contributions
+$b_i(y)$ in the same output space and known costs $c_i(y)$ in loss units.
+At a fixed payload the costs can all be zero. Minimize
+\[
+ L_i=\|Ax+b_i(y)\|_2^2+c_i(y).
+\]
+Only differences matter for ranking. With $d_{ij}=A^\top(b_i-b_j)$,
+\[
+ L_i-L_j=2x^\top d_{ij}+\|b_i\|_2^2-\|b_j\|_2^2+c_i-c_j.
+\]
+The prefix energy cancels. Its direction can still matter. In particular,
+a large shared contribution cannot simply be dropped before squaring.
+A hard absolute error limit additionally requires a comparison with the
+limit. It cannot be certified by ranking alone.
+
+\section{Information for comparison}
+Suppose exact fixed observations $Mx$ include all credited existing state,
+and $P$ projects onto their row space. The decoder recovers $v=Px$.
+The conditional range of the gap is centered at its value for $v$ and has
+exact half-width
+\[
+ h_{ij}=2\sqrt{R^2-\|v\|_2^2}\,\|(I-P)d_{ij}\|_2 .
+\]
+Indeed the unknown part ranges over the corresponding ball in $\ker M$.
+Alignment with the projected direction attains each endpoint. Candidate
+$i$ minimizes loss throughout this fiber precisely if every upper endpoint
+against $j$ is nonpositive. Distinct worst competitors may use different
+inputs. The least worst-case excess loss of a deterministic choice equals
+\[
+ \min_i\max_j\{L_i(v)-L_j(v)+h_{ij}\},
+\]
+including $j=i$. This follows by interchanging a finite maximum with
+the supremum for a fixed choice and then minimizing over choices.
+Thus the same formula gives the cost of the missing observations.
+It need not be paid if every relevant comparison already has enough margin.
+
+\begin{proposition}
+If the prefix must be retained before the request and all gap values
+must be exact for all $x$ in a positive-radius ball, the minimum additional
+number of fixed real linear observations beyond $Ux$ is
+\[
+ \dim\operatorname{span}\{(I-P_U)d_{ij}(y):i,j,y\},
+\]
+where $P_U$ projects onto the row space of $U$.
+\end{proposition}
+\begin{proof}
+A basis of that span suffices. For necessity, any missing direction
+gives a comparison with positive half-width at $v=0$.
+\end{proof}
+For preserving only optimal decisions this count can overestimate the need.
+For two candidates with equal offsets and $d_{12}\ne0$, missing that
+direction produces opposite strict preferences at antipodal prefixes.
+
+\section{An exact price of postponing the choice}\label{basis1}
+Let $b_\pm(y)=\pm By$, $\|y\|_2\le S$, with equal costs.
+Set $H=A^\top B$. Given $Ux$ and $d$ additional fixed linear observations
+before $y$ is revealed, the smallest worst-case excess squared error is
+\[
+ 4RS\,\sigma_{d+1}((I-P_U)H).
+\]
+To see this, the gap is $4x^\top Hy$. Choosing the sign preferred at
+$Px$ incurs at most $4RS\|(I-P)H\|_2$ in excess loss.
+A leading singular pair of the omitted map gives two opposite prefixes
+in the kernel and a common suffix attaining the bound for any deterministic
+rule. Truncating the projected map gives the best $d$ extra observations.
+Conversely any $d$ observations miss a direction among its first $d+1$
+positive left singular directions whenever that many exist. Singular
+values are padded with zeros. If $y$ is known early, a single observation
+along $Hy$ suffices for zero excess, possibly none if already available.
+This separates the price of late information from the cost of computing
+the measurement. It does not assert that physical quantizers have symmetric
+alternatives or that dense observation is cheap.
+
+\section{Practical interpretation and failure modes}
+For a tiled matrix product, $A$ maps errors of already fixed blocks.
+The difference $b_i-b_j$ comes only from blocks whose precision differs.
+At a common linear suffix one can precompute selected entries of the
+cross Gram matrices. This avoids a runtime reference GEMM. Diagonal
+energies and sparse cross terms are heuristics unless an omitted-term
+bound is supplied. Under a fixed payload the best comparison is against
+the best allocation without these signed terms. If an earlier block can
+still change, include its change in the candidate contribution or move
+the cut. If the receiver changes its activation mask, finite deviations
+need not share $A$. Re-evaluate the exact outputs.
+A continuous ball enlarges finite quantizer cells. Its guarantees can
+remain sufficient while its lower bounds no longer apply.
+These are conditional derivations. No claim of priority, measured
+throughput, or bits per real measurement is made.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed work or storage budget} (p.~\pageref{basis0}) and
+\emph{An exact price of postponing the choice} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

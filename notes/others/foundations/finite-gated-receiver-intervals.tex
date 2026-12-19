@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Reference intervals after a finite gated receiver}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+Let the receiver on lane $i$ be
+\[
+ F_i(z)=\operatorname{RN}\bigl(s_i+
+               \operatorname{RN}(g_i z)\bigr).
+\]
+Both roundings use a declared ordered floating-point format,
+round to nearest with ties to even. Consider finite inputs and
+intermediates, with a fixed skip $s_i$ and gate $g_i$.
+Around the reconstruction $q_i$, suppose the original $z_i$ is
+known to belong to an interval $[l_i,h_i]$.
+For a covering deterministic quantizer the cell can be intersected
+with available range and input-lattice constraints. For a finite
+set, endpoints denote the least and greatest reachable input.
+For an enclosure, rounded endpoints are chosen outward with
+directed arithmetic or by a verified integer calculation.
+
+Since the rounding map is monotone in numeric order,
+write $[a_i,b_i]$ for the interval obtained by applying $F_i$
+at both endpoints and sorting the two results. This is the exact
+enclosing interval if the input endpoints are feasible.
+With the candidate output $c_i=F_i(q_i)$, define
+\[
+ d_i=\max(|c_i-a_i|,|c_i-b_i|),\qquad
+ m_i=\operatorname{dist}(0,[a_i,b_i]).
+\]
+Then $\sum d_i^2\le\varepsilon^2\sum m_i^2$ suffices for a
+relative-error certificate. Require a positive denominator lower
+bound, or handle the all-zero reference explicitly.
+If $a_i=b_i$, the lane's numerical reference is exactly known.
+In particular, when both equal $c_i$, its contribution to output
+error is zero even if there is nonzero input quantization error.
+These statements concern numeric equality. Signed zero, NaN,
+overflow, flush-to-zero and fused arithmetic need explicit
+handling for the claimed contract.
+
+For independent lanes there is also a sharp threshold test.
+For each fixed $\varepsilon$, maximize
+$(c_i-y)^2-\varepsilon^2 y^2$ over the attainable reference outputs.
+If $0\le\varepsilon\le1$, the function is convex in $y$, so
+the maximum is attained at one of the achievable endpoints.
+Then the sum of those maxima determines whether the error is at
+most the tolerance for every allowed reference, subject to the
+nonzero denominator contract. For coupled lanes the sum is still
+an upper bound. This can strictly improve using the largest numerator
+and smallest denominator separately, because both need not occur at
+the same input. It applies to a diagonal affine receiver with
+monotone rounding. A mixing operation or a variable skip need
+a new bound. In particular treating copies of one activation
+as independent can make the estimate unnecessarily pessimistic.
+
+The LTX repricing experiment held all earlier format choices fixed.
+It tested updating a real SiLU upper bound, which scarcely changed
+later choices. The present construction instead checks the declared
+finite receiver, where rounding introduces both constant regions
+and discontinuities. It offers an independent mechanism to test on
+the archived SANA gate-and-add cut, with the original finite reference
+and original immediate policy as the baseline. Two extra vector
+evaluations per lane may cost too much. An endpoint oracle should
+therefore be compared with the cheapest existing charge before
+designing a hardware path or proposing a grouped endpoint approximation.
+\section{What can be kept from the source}\label{basis0}
+Let $q_i$ be decoded from the stored code and scale. For a group $S$
+of source lanes touched before deletion, capture outer endpoints
+of the signed residuals $z_i-q_i$. If the half-gap bound for the
+codebook is $R$, choose a positive grid step $\Delta$
+with $127\Delta\ge R$. Store the floor of the smallest residual
+over $\Delta$ and the ceiling of the largest over $\Delta$ as two
+signed bytes. Recover a tighter enclosure by intersecting the code cell
+with $q_i+\Delta[m_S,M_S]$ for each lane. The step can be reconstructed
+from the scale and codebook. A dyadic step permits shifts, at the price
+of wider intervals. Candidate-dependent summaries are computed before
+throwing away the source. They need no skip values until the interval
+is evaluated. The summary describes which reference outputs remain
+possible; it supplies no exact correction for a rejected code.
+With multiple candidate encoders, separately pay for the reductions
+in each candidate tested. If the certificate is only consumed after
+deletion, prove that the declared fallback survives until then.
+
+\section{Promises available before the decision}\label{basis1}
+A narrow code and its scale suffice to reconstruct the interval on
+the stated lattice. Observing the skip later permits verifying the
+candidate then. It cannot retroactively make an irrevocable narrow
+choice safe. Until the skip arrives, the producer must either use an
+early guarantee, reserve a recoverable representation, or provision
+recomputation. An exact fallback whose input has already expired is
+outside the action set.
+
+For a serialized vector engine sustaining $v$ lane operations per
+tick, explicitly evaluating the two endpoints of a length-$N$ panel
+requires $4N$ multiply or add operations, excluding interval
+construction, comparison and reduction, when neither endpoint is
+reused. If this work serializes with a transfer on a critical path
+and the effective transfer rate is $B$ bytes per tick, saving $S$
+bytes recovers only $S/B$ streaming ticks in the long-run throughput
+model. Counting only the four arithmetic passes already requires
+$v>4NB/S$ for an improvement by this route. This is a crossover
+for that serialized accounting, not an architectural measurement.
+Parallel endpoint lanes, overlapping work or purpose-built range
+tests can change the accounting. A coarse certificate remains
+preferable where a sharper bound leaves the chosen format unchanged.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{What can be kept from the source} (p.~\pageref{basis0}) and
+\emph{Promises available before the decision} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-sana-finite-gate-intervals/README.md}{2026-12-18 sana finite gate intervals}.
+\end{itemize}
+
+\end{document}

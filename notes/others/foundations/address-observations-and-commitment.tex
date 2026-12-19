@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Address observations and commitment deadlines for quantized operands}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Residual uncertainty within the same encoded state}\label{basis0}
+
+Fix a low-precision output $\widehat y$ and a scalar readout
+$R$ of it, with a matching readout of the wide reference
+$y(x)$. Consider a finite family of valid inputs indexed by
+independent switches $u_i\in\{0,1\}$, $1\leq i\leq m$.
+Every input in the family produces the same observed encoded
+state and the same $\widehat y$. Assume that the signed error
+has the form
+\[
+  R(\widehat y-y(x(u)))=e_0+\sum_{i=1}^{m}\delta_i u_i.
+\]
+Here $e_0$ is the signed error at the all-zero assignment and
+$\delta_i$ is the effect of switch $i$ on the signed error.
+For a fixed linear readout of a convolution, disjoint
+swaps of raw channel trajectories with equal signatures
+across the relevant quantizers give this family. The sign of
+$\delta_i$ depends on the receiver weights and the address
+of both trajectories.
+
+Before reading any switch, the minimum and maximum possible
+errors are $e_0+\sum_i\min(0,\delta_i)$ and
+$e_0+\sum_i\max(0,\delta_i)$. A read of one distinguishing
+address for switch $i$ identifies its orientation, assuming
+both alternatives are known. Condition on a set $Q$ of
+resolved switches. The width of the exact enclosing interval
+remaining in this family is
+\[
+  W(Q)=\sum_{i\notin Q}|\delta_i|.
+\]
+Every endpoint is realized by a valid switch assignment.
+The midpoint achieves minimax absolute prediction error
+$W(Q)/2$. The width is independent of which orientations
+are observed. Decisions at a given numerical tolerance
+also depend on where the interval lies.
+
+\section{What can be observed before an irrevocable action}\label{basis1}
+
+Let $A_i$ be the set of phases at which an address distinguishing
+switch $i$ is available with no reread. Let $c_t$ be the service
+capacity in phase $t$, and $d$ the commitment deadline. An address
+reading schedule assigns each queried switch to one phase in
+$A_i\cap\{0,\ldots,d\}$. A phase can serve at most $c_t$
+queries, and at most $B$ queries are permitted overall. One
+query per switch suffices for this family. The lowest possible
+width among these schedules is
+\[
+ W_{d,B}=\sum_i|\delta_i|-
+ \max_Q\left\{\sum_{i\in Q}|\delta_i|:
+        Q\text{ is schedulable by }d,\quad |Q|\leq B\right\}.
+\]
+This expression prices the information and its time of availability
+separately. A switch with no available phase before $d$ contributes
+its full width even when $B$ and all $c_t$ are unbounded.
+
+For this schedule the feasible sets are the independent sets
+of a transversal matroid: replace each phase by $c_t$ matching
+slots. Matchable sets are hereditary. Given smaller and larger
+matchable sets with respective matchings, their symmetric difference
+has an alternating path that augments the smaller matching with
+a switch of the larger set. Flipping the path preserves all switches
+of the smaller set. Thus the exchange property holds. Truncating
+to at most $B$ remains a matroid. Greedy choice by decreasing
+$|\delta_i|$, testing each insertion by an augmenting path,
+maximizes removed width~\cite{edmonds}. Counting only the number of available
+addresses cannot reproduce this optimum with uneven switch weights.
+
+An ideal retained store removes the per-phase capacity limit and
+makes any address observed by $d$ repeatedly accessible. This gives
+the optimistic top-$B$ benchmark over eligible switches. A fixed
+schedule precompiled solely from receiver weights gives another
+benchmark. It may read addresses on which the switch alternatives
+happen to agree. The gap quantifies how much an oracle gains by
+knowing the family, switch effects and distinguishing addresses.
+
+\section{A consequence for static address priority}
+A read priority based on absolute receiver coefficients ignores a
+simple invariance. Within one equal-code class, permuting raw
+trajectories preserves their sum. Adding the same trajectory
+coefficient to all addresses of the class leaves every swap
+effect unchanged. It can nonetheless make every absolute
+coefficient in that class arbitrarily large.
+
+For example, consider two independent classes of two scalar
+addresses each. Let the receiver coefficients be $(M,M)$ and
+$(1,-1)$ with $M>1$. Any swap in the first class has zero effect.
+A swap of unequal values in the second class changes the output.
+One address selected by absolute coefficient always comes from
+the first class and leaves the full uncertainty. Choosing
+one from the second class removes it. Subtracting the class
+mean avoids this failure when the class is available at the
+selection time. It does not reveal the magnitude of the raw
+difference. Before the new code classes are known, one can
+only center within groups whose membership is already known,
+or use an explicitly tested approximation.
+
+On the matched 4-bit temporal Winograd samples at 16 reads
+per frame, the static raw schedule removed 8.0\% of the width
+in the median. The family-informed assignment removed 63.9\%.
+With transformed-plane addresses the corresponding oracle
+removed 54.7\%~\cite{deadline}. The releases used captured
+frames and transform dependencies, with no simulation of
+device ports, transform latency or energy.
+
+\section{Information and inference scope}
+
+The optimum is conditional on the specified finite family. In an
+actual inference run the addresses of meaningful collision classes
+or their trajectory alternatives may themselves depend on late
+codes. The optimum grants that information before scheduling and is
+therefore an upper bound on the ambiguity removal obtainable by
+this kind of address observation. A single observed scalar might
+instead be a weighted aggregate spanning many switches. That is a
+different physical observation, with its own operation and data costs.
+
+Widths from different quantizers refer to their respective constructed
+families. The direct im2col, temporal Winograd and paired-code
+families share original source and filter and use the same readout.
+Different partitions can produce different disjoint pairs, so a
+comparison of widths is an empirical comparison of those families.
+The linear interval does not transfer directly to a receiver containing
+RMSNorm, an activation, or a more general nonlinear join.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Residual uncertainty within the same encoded state} (p.~\pageref{basis0}) and
+\emph{What can be observed before an irrevocable action} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-overlap-rounding-support}{2026-12-18 overlap rounding support}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-overlap-address-deadline}{2026-12-18 overlap address deadline}.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{edmonds}
+J.~Edmonds, \href{https://doi.org/10.1007/BF01584082}{\emph{Matroids and the greedy algorithm}},
+Mathematical Programming, 1, 127--136, 1971.
+\bibitem{wan}
+Tensor Inference Experiments,
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-18-overlap-rounding-support}
+     {Code-determined overlap error and ambiguous source error}.
+\bibitem{deadline}
+Tensor Inference Experiments,
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/master/reports/statistics/2026-12-18-overlap-address-deadline}
+     {Address observations and equal-code convolution families}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Reversible quantized packets for a decision made after reuse}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Preserve raw fallback by storing a correction}\label{basis0}
+Let $x$ contain $n$ finite BF16 values. Store a low-precision packet
+$q$ with shared header $s$. For each lane let $\widetilde x_i$ denote
+the BF16 value nearest to decoding $q_i$ with $s$, using a fixed tie
+rule. Give the ordered finite BF16 values consecutive ordinals
+$\operatorname{ord}(x)$, identifying the two zeros if the arithmetic
+contract makes them equivalent. A reversible state consists of
+$(q,s)$ and
+\[
+  d_i=\operatorname{ord}(x_i)-\operatorname{ord}(\widetilde x_i).
+\]
+Recovering the original ordinal by integer addition then inverting
+the ordering recovers $x_i$ exactly. A raw consumer can restore
+the wide value; a consumer that accepts $q$ discards the correction.
+Preserving signed zero or nonfinite payloads requires an explicit
+code for those cases.
+
+With one E4M3 byte per lane, $H$ bytes of headers and
+$\lceil n/8\rceil$ bitmap bytes, let $m$ exceptional lanes be kept
+as BF16 and the remaining $n-m$ use $w$ signed correction bits.
+The resulting packet needs
+\[
+ n+H+\left\lceil n/8\right\rceil+
+ \left\lceil(n-m)w/8\right\rceil+2m
+\]
+bytes. Choose $w$ per packet and use raw storage when its representation
+is smaller. For a finite normal block power-of-two scaling preserves
+binade spacing. When the neighbors used for nearest E4M3 rounding
+lie in one ordinary normal binade, their spacing is sixteen BF16
+steps. A value within the nearest-rounding cell then needs no more
+than eight ordinal steps to the decoded prediction. At boundaries,
+below the scaled normal range or near saturation, use the actual
+ordinal distances and the exception path instead of assuming
+that bound globally.
+
+The ordered finite BF16 set used here has a direct bit-field
+implementation. Interpret the lower fifteen bits of a finite BF16
+word as an unsigned magnitude $m$. The centered ordinal is $m$
+for positive words and $-m$ for negative words. Dropping signed
+zero is deliberate. Under this convention no search over a table
+of BF16 values is needed to invert the ordinal: take the absolute
+value and restore the sign. The predictor still needs to convert a
+scaled E4M3 number to the BF16 ordinal, with an explicit convention
+for underflow, overflow and ties. This conversion and the exception
+path are part of the decoding price. It is not necessary to use
+the binary-search implementation of an offline verification replay.
+
+\section{What the representation changes at the cut}\label{basis1}
+When a later mode can reuse exactly the saved low-precision packet,
+the correction permits deferring the wide-versus-compact choice
+without retaining both a separate raw packet and the full prepared
+packet. The representation changes a lifetime and fallback
+constraint. It does not improve the code's numerical error or
+guarantee that a second format can be prepared from the low packet.
+A new transform or a new scale may need the recovered source.
+
+The memory test must include the transient raw and encoded records
+during conversion and the restoration workspace during late issue.
+The work test must include deriving predictions, packing residuals,
+exception handling and restoration along with any avoided reads or
+transforms. A scalar frame threshold based only on low packet bytes
+cannot show that reversible storage helps either criterion. With
+predefined temporal stencils, exact reuse may be valuable even when
+there is no uncertainty about which next output the graph computes.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Preserve raw fallback by storing a correction} (p.~\pageref{basis0}) and
+\emph{What the representation changes at the cut} (p.~\pageref{basis1}).
+
+\end{document}

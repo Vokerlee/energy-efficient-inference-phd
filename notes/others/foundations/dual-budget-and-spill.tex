@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Numerical feasibility and whole-panel retention}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Two budgets, one transition}\label{basis0}
+Panel $j$ arrives with $w_j$ raw bytes. Option $a$ stores $b_j(a)$
+bytes and charges $e_j(a)$ to a verified error budget $T_j$.
+For out-of-place conversion its encoded destination and the raw
+source coexist. Denote the extra destination size by $s_j(a)$,
+with $s_j(a)=0$ when the exact raw record is reused.
+If $m$ bytes remain live from earlier panels, local feasibility
+requires $m+w_j+s_j(a)\le C$ and cumulative charge after this
+choice must not exceed $T_j$. A lower bound on $T_j$ that becomes
+tight only after the row is complete cannot justify spending the
+difference early. A reservation for a future unknown wide
+fallback cannot be assumed free.
+
+\section{Exact transfer accounting in a finite model}
+Suppose every completed record must stay available until a late
+consumer. Any chosen record can be moved once to independent
+backing storage and read once later. There are no earlier reads,
+no changes of representation, no extra copying scratch for the
+move, and no backing-bandwidth constraint in this feasibility
+model. Given a fixed set of records to move, moving each as soon
+as it is created can only lower occupancy during subsequent
+transitions. Moving earlier keeps the same traffic and cannot
+invalidate a pre-move encoding transition. Hence an optimum over
+fixed orders and menus can be found with immediate spill
+decisions. Use state $(m,h)$, the live local and externally
+written bytes, and keep only the least cumulative error at each
+state. Downstream transition costs depend on that state and
+the next option, so a larger error at the same state cannot
+improve feasibility. Total transfer is twice the final $h$.
+At a fixed order this gives a lower bound against all legal
+online policies in the same model.
+
+Once a bandwidth or a completion deadline is imposed, moving a
+record immediately can delay other work. Additional constraints
+include port conflicts, a guaranteed spill slot and re-entry
+space for a spilled record. If the late reader may consume
+local records first with already known global statistics and
+addressable outputs, those reads can free a slot for re-entry.
+If its first required record is external, a machine with no
+free slot must reserve one before filling the local phase or
+supply an independent path. These conditions matter even when the
+first-phase transfer bound is zero on most observed inputs.
+
+\section{Indistinguishable prefixes can force spill}
+Consider a fixed order of three panels, capacity 20 bytes, and
+an error allowance of one unit at every step. The first panel
+has a raw mode of size 8 and an encoded mode of size 4 with
+charge 1. Its destination is out of place. Both modes are
+initially feasible. The suffix is hidden at that choice.
+In one continuation the next two panels each have only a raw
+mode of size 8. Compression of the first panel is necessary
+and sufficient for a no-spill schedule. In the other
+continuation the second panel of 8 bytes can be encoded in
+2 bytes, also with charge 1, and the third panel has only a
+raw mode of size 10. Compression of the second panel is now
+necessary and sufficient. With the raw first panel the
+second encoding peak is $8+8+2=18$ and the third peak is
+$8+2+10=20$. If the first compressed, providing the raw
+second panel and the third needs $4+8+10=22$. The shared
+error allowance prevents encoding both panels.
+Every deterministic causal choice fails to avoid spill on
+one of the two continuations, although each admits a
+no-spill schedule. Under a uniform choice of continuation
+independent of the policy's random seed, even randomized
+selection has failure probability at least one half.
+This lower bound assumes an irreversible first choice with
+no saved source for revision. A prediction or software hint
+can help only to the extent that it distinguishes such
+continuations or enables a reversible choice within the
+same resource budget.
+
+\section{Exact refill headroom for a fixed read order}\label{basis1}
+Let $L_0$ be the bytes still live locally at the end of the
+first pass. Suppose the consumer may retire a local record as
+soon as it reads it, fetches an external record immediately
+before reading it, and needs $r_i$ extra bytes for its read
+step $i$. For example, $r_i$ includes the incoming encoded
+record if fetched and the decoder scratch used while its
+source is still live. The receiver writes output outside this
+arena. Let $F_i$ be the sum of initially local record sizes
+retired before step $i$. No fetched record remains after its
+step. The minimum main arena capacity for the read phase is
+\[
+  C_{\rm read} =
+  L_0 + \max\bigl(\{0\}\cup\{r_i-F_i : i\text{ is a read step}\}\bigr).
+\]
+At each step the unretired local records and the step's extra
+space must coexist. This proves necessity. Fetching just before
+use and retiring the record just after use attains each listed
+occupancy, which proves sufficiency without a timing constraint.
+A common arena for the complete operation requires capacity at
+least the maximum of the first-pass peak and $C_{\rm read}$.
+In particular, when all final normalization statistics are
+available and output writes can use arbitrary indices, reading
+local records first leaves the arena empty for the external
+records. If local steps use zero scratch, the exact capacity for
+this phase is then the maximum of $L_0$ and the largest external
+read requirement. A fixed canonical read order can require
+greater capacity even with identical transfer bytes.
+
+\section{Exact benefit of reordering the refill}
+Assume one constant scratch allocation $s$ per read step, and
+allow indexed output using already finalized statistics. Let $B$
+be the largest external record size, with $B=0$ if no record
+is external. The smallest possible read peak over permutations is
+\[
+ C_{\rm read}^{*}=s+\max(L_0,B)
+\]
+for a nonempty row. The first step needs at least $L_0+s$,
+and reading the largest external record needs at least $B+s$.
+Reading all local records first attains the larger lower
+bound: the live local occupancy only decreases in the first
+part and is zero for every external read.
+
+For fixed placement, every full read order performs the same
+multiset of transfers. In a serialized additive model with
+size-dependent per-packet service independent of address and
+order, all permutations therefore take the same number of
+ticks. Reordering reduces traffic and serialized service only
+if it changes placement or suppresses work such as extra spill.
+Parallel issue, bank conflicts and downstream order constraints
+can change time with the same placement. If the downstream
+consumer is itself a finite-order reduction, arbitrary input
+order is legal only with indexed reassembly, a compatible
+reduction order or a separate numerical equivalence argument.
+
+\section{What equal memory does not imply}
+Wider records can be infeasible locally but permit small
+arithmetic error. A greedy minimum-payload choice can consume
+error allowance early and later force a wide record. Feasibility
+and the optimal spill count need not rank panel orders in
+the same direction as total encoded bytes. A numerical
+claim should retain the reference and an explicit fallback.
+Any guarantee on hardware completion needs a declared allocation
+and transfer order covering the original input, all retained
+records and their later restoration. A trace of legal writes
+alone supplies no such guarantee.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two budgets, one transition} (p.~\pageref{basis0}) and
+\emph{Exact refill headroom for a fixed read order} (p.~\pageref{basis1}).
+
+\end{document}
