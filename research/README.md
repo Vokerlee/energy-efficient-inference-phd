@@ -49,6 +49,7 @@ alone cannot establish a timing gain.
 | When constants still allow an order comparison | [Finite separation](results.md#finite-product-bounds) → [direct proof and rounding rules](../notes/supporting/finite-memory-bounds-for-open-products.pdf) |
 | When two orders with the same cut ranks have different costs | [Quadratic decisions](results.md#quadratic-decisions) → [zero slopes and optimal ordering](../notes/core/quadratic-decisions-and-vanishing-slopes.pdf) |
 | How to prove a memory cost for a new graph | [Motion of a decision boundary](results.md#moving-decision-boundaries) → [matrix norm, RMS and centered normalization](../notes/core/decision-boundaries-and-streaming-memory.pdf) |
+| Can the controller still act on that answer? | [Commitment and fallback](results.md#commitment-and-fallback) → [late layout and accuracy](applications.md#matrix-decisions) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
