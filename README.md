@@ -18,11 +18,14 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-- **Theory.** The [six core notes](notes/README.md#core) follow one decision
+- **Theory.** The [seven core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
   as many bits as maintaining both decisions separately, up to a constant.
+- **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
+  the best early hint changes when LayerNorm removes the common part
+  of two channels. The same matrix feeds both comparisons.
 - **Application.** The [three accelerator comparisons](code/README.md)
   separate the value of a better decision, the cost of keeping data alive
   and the effect of a different layout. On the same ConvNeXt inputs, even

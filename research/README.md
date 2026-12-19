@@ -16,9 +16,11 @@ flowchart TD
     M -->|vary order and receiver| O["Peak states for a matrix family"]
     M -->|fix an update rule| R["Rounding of retained coordinates"]
     R -->|optimize over all encoders for this pair| J["Joint state and late panel choice"]
+    G -->|shared sums and public choices| H["Receiver and hint timing"]
     W -.-> C["Compare feasible schedules"]
     O -.-> C
     J -.-> C
+    H -.-> C
     C --> A["Check output, lifetime, capacity and time"]
 ```
 
@@ -32,11 +34,12 @@ account for. No timing result follows from a state bound alone.
 | Why a one-bit answer may be expensive | [Observation work](results.md#observation) → [early eligibility](applications.md#matrix-decisions) |
 | Why the same matrix product can need different storage | [Threshold geometry](results.md#matrix-memory) → [order and receiver](results.md#order) → [panel order](applications.md#panel-order) |
 | How much a late choice can cost | [Fixed update](results.md#roundoff) → [optimal joint encoding](results.md#optimal-memory) → [shared activation comparison](applications.md#shared-activations) |
+| Which hint to send before the choice | [Receiver and timing](results.md#public-hints) → [four-panel comparison](applications.md#panel-hints) |
 | Where the argument stops | [Counterexamples and controls](limitations.md) → [three quantitative comparisons](../code/README.md) |
 | What earlier work already supplies | [Foundations and closest approaches](../literature/README.md) → [paper records](../literature/README.md#paper-index) |
 
 The [notes](../notes/README.md) contain derivations and sources. The
-[experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/59a405c542a0fe1e84baae9c5f744ad33a86d74b/reports/comparisons.md)
+[experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/comparisons.md)
 connects related tests. The [manuscript](../publications/gemm-simulator-accuracy/README.md)
 studies numerical differences in simulation. Agreement on that workload
 alone cannot certify a new precision choice.
