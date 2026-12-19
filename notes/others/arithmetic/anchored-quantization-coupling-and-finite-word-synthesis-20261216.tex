@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Coupling finite rounding decisions with several protected products}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{Design question}\label{basis0}
+The earlier result used midpoint rounding and gave an exact graph compiler
+for one protected product. A five-vertex counterexample ruled out compiling
+arbitrarily many products independently. This piece gives an exact reduction
+for a larger class. The number of variables grows with the number of vertices
+that cover the protected products, rather than exponentially in every
+rounding event. It also removes the midpoint assumption and gives an exact
+fixed-word compiler when one vertex covers all products. The proof uses
+established Bernoulli coupling and graph optimization tools. This is a new
+derivation within the programme, with priority and physical performance
+unestablished.
+
+\section{Rounding and quality contracts}
+Fix source values, their adjacent reconstructed levels and the receiving
+maps before drawing rounding words. Let $B_i\in\{0,1\}$ encode the upper
+level at event $i$. Its marginal probability $p_i$ is prescribed, possibly
+already rounded to a finite threshold lattice. Its numerical error has
+the form $v_i+u_i B_i$ for fixed vectors $v_i,u_i$. For a scalar activation,
+$u_i$ is the signed level gap and $v_i$ is the error at the lower endpoint.
+The conditional mean error is $v_i+p_i u_i$, and vanishes when the prescribed
+probability is exact stochastic rounding. A finite probability need not
+give that mean. Different events may serve different coordinate spans.
+
+For any pair, write $d_{ij}=\Pr(B_i\ne B_j)$ and
+$q_{ij}=\mathbb E[B_iB_j]=(p_i+p_j-d_{ij})/2$.
+With fixed marginals, an expected squared norm of an affine combination
+of these errors has a constant term and a linear combination of the
+$d_{ij}$. A bilinear product likewise has, for one event per operand, a
+fixed marginal contribution and a coefficient multiplying $q_{ij}$.
+For example, the covariance contribution is
+$\mathcal B(u_i,u_j)(q_{ij}-p_ip_j)$ for the bilinear map $\mathcal B$.
+A requirement on total bias must also include the fixed mean terms.
+These distinctions matter for finite words. Preserving scalar marginals
+does not preserve product bias.
+
+We consider a specified set of protected pairs whose overlaps must lie in
+given intervals. Other edges have upper bounds on disagreements or
+nonnegative costs on disagreements. Complementing a bit exchanges its
+levels and replaces $p_i$ by $1-p_i$. Such complements may be chosen
+before the optimization to make all required nonnegative disagreement
+terms coherent on the part of the graph where that is necessary. A cut
+condition on absolute biases is unchanged by complements when it refers
+to absolute covariance, but the overlap target and marginal constants
+must always be converted to the chosen bit convention.
+
+\section{Exact reduction using a vertex cover}
+Let $A$ be a set of $r$ anchor events containing at least one endpoint of
+every protected pair. Let $s$ range over the $2^r$ binary anchor patterns.
+All objectives or constraints on anchor-incident pairs can use their
+actual overlaps, with either sign. Among other pairs assume constraints
+and objective terms are monotone nondecreasing in their disagreement
+probabilities, after any chosen complements.
+
+\begin{proposition}[Simultaneous dominance outside the anchor set]
+From any joint law of the bits there is another law with the same
+single-event marginals, the same full anchor law, and the same joint law
+of the anchors with each individual nonanchor. The new law does not
+increase any disagreement between nonanchors. Hence in the declared
+optimization class it suffices to search these new laws.
+\end{proposition}
+\begin{proof}
+Write $\pi_s=\Pr(B_A=s)$ and $m_{is}=\Pr(B_i=1,B_A=s)$ for nonanchors $i$.
+For each fixed $s$ and nonanchors $i,j$, the contribution to disagreement
+has the lower bound
+\[
+ \Pr(B_i\ne B_j,B_A=s)\geq |m_{is}-m_{js}|.
+\]
+This follows by subtracting the two disjoint opposite-outcome masses.
+Partition one uniform interval $[0,1)$ into consecutive segments of
+lengths $\pi_s$. The segment determines the anchors exactly. Inside
+segment $s$ set every nonanchor bit $i$ to one precisely on the initial
+portion of length $m_{is}$. This realizes all original anchor and
+anchor-to-single-event probabilities simultaneously. The initial portions
+are nested within each segment, so each nonanchor pair attains the lower
+bound in every segment. Summing proves the claim. Zero-length segments
+require no conditional probabilities or division.
+\end{proof}
+
+There is an exact optimization formulation. Use unknowns $\pi_s$ and
+$m_{is}$ subject to
+\[
+ \sum_s\pi_s=1,\quad 0\leq m_{is}\leq\pi_s,\quad
+ \sum_s m_{is}=p_i,\quad \sum_s s_a\pi_s=p_a\quad(a\in A).
+\]
+The overlap of anchor $a$ and nonanchor $i$ is $\sum_s s_a m_{is}$.
+Two anchors use $\sum_s s_a s_b\pi_s$. The minimum possible nonanchor
+disagreement for these variables is $\sum_s|m_{is}-m_{js}|$. Introduce
+upper envelopes for the absolute values and apply the edge bounds,
+protected overlap intervals and nonnegative objective weights. This is a
+linear program of size $O(2^r(|V|+|E|))$ for individual edge budgets and a
+linear weighted objective, counting term occurrences. Additional affine
+output SSE bounds with nonnegative nonanchor coefficients can be
+included in the same form. An arbitrary negative coefficient on a
+nonanchor disagreement breaks dominance. For it, include an endpoint
+among the anchors or change the coherent bit convention.
+
+The program keeps the entire feasible region for these upper budgets and
+preserves the optimal value. Indeed every feasible original law can be
+replaced by the constructed law with no worse effect, and every feasible
+program point constructs a law satisfying those budgets. The $2^r$
+dependence is useful only when the protected and incompatible interactions
+have a small cover. Taking every vertex as an anchor recovers the full
+configuration-law problem. This proof asserts no polynomial algorithm for
+arbitrary protection graphs. In particular it does not contradict the
+previous five-vertex obstruction, which rules out treating its pairs
+as independent feasibility problems.
+
+\section{Composition across a tree of regions}
+The anchor count can be local rather than global. Suppose the events and
+their pair terms are assigned to a tree of regions. Each required pair
+appears together in at least one region, and the regions that contain
+any given event form a connected subtree. Charge each term to one region
+that contains it. For each region, include in its local anchor set every
+event it shares with a neighbor, as well as a cover of its protected
+pairs and any remaining incompatible edges. Within the region the same
+nonanchor monotonicity condition applies. On every tree edge require the
+two regions to give exactly the same joint distribution on their shared
+events. This equality is linear in their anchor-pattern probabilities.
+
+The resulting regional linear programs with separator equalities give an
+exact joint optimization for the declared graph and additive objective.
+For necessity, restrict any global law to each region and apply the
+anchored dominance construction locally. Because the shared events were
+anchors, their separator distributions stay unchanged. All assigned
+upper budgets and the cost can only improve as before. For sufficiency,
+sample the root region, then sample each child region from its local law
+conditional on the already sampled shared events. The same separator
+law makes the resulting child marginal equal to its specified local law.
+The connected-subtree property ensures that every previously sampled
+event in a child region is present in its parent separator. No event is
+assigned contradictory values. Conditional laws at zero-probability
+separator values are immaterial.
+
+This is the standard probability gluing argument on a tree, combined
+with the local dominance result rather than full enumeration of
+configurations of every event in a region. A region can contain many
+nonanchor events with dense favorable cost and still have few anchors.
+The total exponential dependence in the linear program is on the
+local anchor counts. A cyclic region arrangement without the
+connected-subtree property cannot substitute pairwise consistency for
+global consistency. Nor does exact real-probability gluing guarantee
+an inexpensive implementation with fixed-width words. Conditional
+probabilities may have odd denominators even when all local masses
+are dyadic. For example, conditioning masses $1/4$ and $1/2$ on their
+common event of mass $3/4$ gives conditional probabilities $1/3,2/3$.
+Producing those conditionals as draws with fixed-length fresh words is
+impossible without changing the law. This says nothing against a
+different global finite realization that coordinates the draws.
+
+\section{Exact finite-word feasibility for one anchor}\label{basis1}
+Suppose all protected pairs touch a single anchor $a$. Let one uniform
+word have $M=2^S$ equally likely values. Require all prescribed marginal
+counts $P_i=Mp_i$ to be integers. Write $n_i=M m_{i,1}$, the integer
+overlap count with anchor $a$. Counts in segment $B_a=0$ are then
+$P_i-n_i$. For each nonanchor,
+\[
+ \max(0,P_i+P_a-M)\leq n_i\leq\min(P_i,P_a).
+\]
+Multiply each protected overlap interval by $M$, take the ceiling of its
+lower bound and floor of its upper bound, and intersect with the displayed
+interval. If some interval is empty, the stipulated uniform-word law does
+not exist. Arbitrary additional anchor-incident linear bounds can also be
+included as intervals on their corresponding counts.
+
+A nonanchor edge with disagreement upper bound $c_{ij}$ requires
+\[
+ |n_i-n_j|+|P_i-P_j-(n_i-n_j)|\leq C_{ij},
+ \qquad C_{ij}=\lfloor M c_{ij}\rfloor.
+\]
+The left side is the exact number of disagreements in the constructed law.
+Using $|x|+|y-x|=\max(|y|,|2x-y|)$, reject when
+$|P_i-P_j|>C_{ij}$. Otherwise the edge is equivalent to the integer
+difference constraints
+\[
+ \left\lceil\frac{P_i-P_j-C_{ij}}{2}\right\rceil
+ \leq n_i-n_j\leq
+ \left\lfloor\frac{P_i-P_j+C_{ij}}{2}\right\rfloor.
+\]
+Together with the per-vertex intervals these give a graph of difference
+constraints. Use a zero-potential node for the intervals, and represent
+$n_v\leq n_u+b$ by an edge $u\to v$ of weight $b$.
+A negative directed cycle is infeasible by adding its constraints.
+Otherwise shortest-path potentials from a super-source satisfy every edge,
+and their differences relative to the zero-potential node are integers.
+
+This decision is exact over \emph{all} laws implemented by an equally
+likely $M$-word sample. Any such law supplies integer anchors and overlap
+counts with the required inequalities. A feasible count solution can
+divide the $M$ words into the two anchor segments and use their integer
+initial portions to attain the specified disagreements. No division in
+the deployed threshold comparisons is necessary. Prepared integer counts
+still have to be computed or supplied before drawing the word. Several
+anchors give a corresponding finite integer program with segment sizes
+and lengths as counts. Arbitrarily rounding a real solution need not
+preserve its constraints.
+
+\paragraph{An exact native resolution barrier.}
+Consider two BF16 values $8+1/16$ in E4M3FN adjacent cells decoded as
+$8,9$ under the actual-maximum power-of-two scale $1/32$. The normalized
+source is $258$ and the endpoints are $256$ and $288$. Exact unbiased
+scalar rounding uses $p_a=p_i=1/16$, so four bits suffice for each
+marginal. To make the decoded product unbiased, the overlap must
+be $p_a p_i=1/256$. A uniform $2^S$-word generator needs $S\geq8$
+for this exact overlap, regardless of its coupling. With $S=4$ the best
+possible absolute product bias is $1/256$ in squared source units:
+choose disjoint upper events to get overlap zero, nearer to the target
+than $1/16$. This is an analytical example under exact decoded products.
+The extra bits measure a required probability resolution, not the
+number of additional bits per activation or a throughput cost.
+
+\section{An online case with no overlap solve}
+An important strong control is already enough when every protected product
+joins the anchor to a leaf, each product needs zero covariance, and all
+leaf-only edges prefer small disagreements in a coherent convention.
+Use one random word for the anchor and a distinct independent word shared
+by all leaves. Each leaf compares that word to its own current fractional
+position. Then every protected pair is independent, and every leaf pair
+attains $|p_i-p_j|$, its absolute lower bound regardless of the other
+constraints. This familiar common-threshold construction therefore
+achieves the optimum for all such edge budgets at once. There is no reason
+to run a difference-constraint solver for this case. The general
+construction has a role, for example, when admissible anchor products
+have different overlap intervals, some anchor-incident contrasts also
+require cancellation, or the total finite word budget is fixed.
+
+An exact analytical check uses the same FP8 scale and BF16 inputs
+$8+1/4,8+1/16,8+3/16$ for the anchor and two leaves, respectively.
+For exact marginals the anchor can use two independent bits and the
+common leaf threshold uses four. Both protected product biases vanish.
+The two leaf errors have identical unit code spacing. Their difference
+has expected square $54/256$ under independent rounding, from their two
+variances $15/256$ and $39/256$. Shared leaf thresholds give covariance
+$1/16-3/256=13/256$, hence expected square $28/256$.
+This witnesses the native arithmetic contract with unequal fractions.
+The useful observation is the limit on necessary synthesis, not a
+priority claim for broadcasting common thresholds. No device experiment
+is attached to this example.
+
+\section{Price the alternative executions}
+The reductions determine when one coupling law across declared encoding
+events can achieve simultaneous quality contracts. A physical alias still
+requires the two events to emit identical codes. Equal bits alone are
+insufficient if the adjacent levels, sources or scale differ. If they
+match, zero disagreement represents required code reuse, and unequal
+marginals then immediately rule it out. Contrast budgets can distinguish
+ordinary independent stochastic rounding, fully shared rounding, and the
+constructed intermediate law. The Bernoulli coupling itself is not a new
+source of energy savings. A converter must price determining $p_i$,
+preparing counts or checking a sufficient cost-effective schedule,
+distributing the common segment, feeding comparators and retaining or
+rematerializing actual codes. Except at certain special midpoint
+constructions, a precomputed threshold bank cannot silently replace the
+current input-dependent fractions. If phases, probabilities or coefficients
+are chosen after revelations from the seed, use the actual conditional
+distribution. Hardware timing, energy, nonlinear graph behavior and
+network task accuracy remain outside the analytical equivalences.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Design question} (p.~\pageref{basis0}) and
+\emph{Exact finite-word feasibility for one anchor} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

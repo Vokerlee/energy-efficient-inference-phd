@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{Certified reference scales from partial convolution observations}
+\author{}
+\date{16 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\paragraph{Receiver contract.}\label{basis0}
+For tile $i$, let $z_i$ be the exact reference preactivation in
+spatial coordinates. Let $A_i=\max(F,\lVert z_i\rVert_\infty)$
+for a fixed floor $F>0$. Action $a$ chooses a hardware lowering
+and precision and has a certified absolute post-ReLU error
+$E_i(a)$ in the infinity norm. Write $e_i(a)$ for the signed
+post-ReLU output error. A common receiver may require
+$\lVert\sum_i q_i e_i(a_i)/A_i\rVert_\infty\le\epsilon$,
+where $q_i\ge0$ are fixed receiver coefficients.
+The experiment uses equal weights and a separate per-tile cap.
+
+\begin{proposition}
+If the observer encloses each reference coordinate in a real
+interval $[l_{ij},u_{ij}]$, then
+\[
+ L_i=\max\bigl(F,\max_j\{l_{ij},-u_{ij},0\}\bigr)\le A_i .
+\]
+The sufficient receiver test is
+$\sum_i q_i E_i(a_i)/L_i\le\epsilon$.
+\end{proposition}
+Each coordinate magnitude is bounded below by the distance
+of its interval to zero. The test follows by positivity and
+the triangle inequality. It is valid for both convolution
+lowerings whenever they have the same exact spatial reference
+and error bounds at the same receiving node. It makes no
+assumption about the signs of the errors. The same derivation
+applies to a GEMM producer of a vector-receiver graph.
+The normalization is part of the mathematical contract.
+The hardware can compare bounds without computing that division.
+
+\paragraph{Common observations before the lowering choice.}\label{basis1}
+Within a group of incoming scalars $x_k$, let $S=\sum_k x_k$
+and $B=\sum_k|x_k|$. Suppose the fixed coefficients $w_k$
+for an output lie in a known interval $[a,b]$. With integer
+twice-dot units, its contribution is enclosed by
+\[
+ (a+b)S-(b-a)B\;\le\;2\sum_k x_k w_k\;\le\;(a+b)S+(b-a)B .
+\]
+Indeed $2w_k=a+b+r_k$ with $|r_k|\le b-a$. These endpoints
+can also be computed from the positive and negative sums.
+Add the intervals across groups and spatial taps. At a selected
+site, an exact tap panel replaces one interval by a singleton.
+Every refinement intersects or shrinks the reference enclosure,
+so $L_i$ is nondecreasing. An order based only on the coarse
+boxes and previously observed values is causal. Reading complete
+reference amplitudes is unnecessary for the conservative test.
+
+The moments alone can force a weak certificate. With coefficients
+$(-1,1)$, the inputs $(1,1)$ and $(0,2)$ have $S=B=2$, while
+the exact dot is respectively $0$ and $2$. A positive lower
+bound on the dot magnitude cannot be inferred from these moments
+over both inputs. More output panels or tighter static coefficient
+groups can change the certificate and require separate pricing.
+
+\paragraph{Observation and service.}
+For fixed start state $s$, let $T(s,a)$ be the declared schedule
+time for an admissible sequence $a$ of hardware actions. An
+observer changes the start conditions of each observed tile.
+It can use the shared array, which may delay earlier or later
+dependent service through live resource state. The free-
+observation optimum isolates the value of the tightened constraint.
+Pricing the same observation can make this gain vanish.
+For a fixed observer and nested bounds, the free optimum is
+nonincreasing as the intervals shrink, since previous choices
+remain feasible. Optima with changing service prices need
+not have this order. A strict improvement requires a newly
+admitted schedule whose actual completion time under the
+observation price is lower than the no-observation optimum.
+A comparison of issued matrix products alone cannot decide
+this inequality.
+
+The archived replay uses 32-lane signed and absolute sums and
+probes one site's 256-lane tap panels in a predetermined order.
+One panel uses two K128 issues in the declared service model.
+This prices the probe on the same matrix resource and gates
+the first lowering-dependent stage. It assumes warm probe
+coefficients and no intermediate result traffic or reuse.
+In a physical design, accumulator ranges, transfer, input
+port conflicts, exact execution and receiver implementation
+must be checked. The coefficient interval argument is classical
+interval arithmetic. The research question is whether its
+observation can pay for admission in a matched service graph
+for multiple available hardware actions.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Receiver contract} (p.~\pageref{basis0}) and
+\emph{Common observations before the lowering choice} (p.~\pageref{basis1}).
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-conv-observed-scale-service/README.md}{Related record on conv observed scale service}.
+The timed cases compare partial reference scales under fixed aggregate and per-tile budgets.
+
+\end{document}

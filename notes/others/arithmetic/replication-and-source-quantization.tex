@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb{R}}
+\title{Source quantization, replicated values and Winograd zero coefficients}
+\author{}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} Working note; elementary conditional identities and a
+constructed counterexample. No novelty, network-quality or energy claim.
+
+\section{A specified quantizer and producer}\label{basis0}
+Let $X\in\R^{H\times W\times C}$ be a finite tensor, where $H$, $W$ and $C$
+are positive integers. Its nearest-neighbor expansion $U_2X$ is defined by
+\begin{equation}
+ (U_2X)_{2i+r,\,2j+s,\,c}=X_{i,\,j,\,c},
+ \quad r,\,s\in\{0,\,1\},\quad 0\leq i<H,\quad 0\leq j<W,\quad 0\leq c<C.
+\end{equation}
+Thus each source value has four equal spatial copies. Fix a partition of the
+channels into groups. Let $Q_{g,o}$ partition spatial coordinates into square
+cells of integer side $g\geq1$ and origin $(o,\,o)$, with the same channel
+groups. Values outside the finite tensor are zero. For each resulting cell
+$S$, define a symmetric eight-bit reconstructed-value quantizer by
+\begin{equation}
+ a_S=\max_{z\in S}|z|,\qquad
+ e_S=\begin{cases}\lceil\log_2(a_S/127)\rceil,&a_S>0,\\0,&a_S=0,\end{cases}
+ \qquad q_S(z)=2^{e_S}\operatorname{round}_{\mathrm{even}}(z/2^{e_S}).
+\end{equation}
+Here $z$ is one tensor value, $a_S$ is the cell range, $e_S$ is its scale
+exponent, and rounding selects the nearest integer with ties to even. The
+scale covers all cell values, so clipping is unnecessary in this exact-real
+model. $Q_{g,o}$ applies $q_S$ to each value in its own cell.
+
+\begin{proposition}[Aligned cells preserve replication]
+If $g$ and $o$ are even integers, with $g>0$, then
+\begin{equation}
+ Q_{g,o}(U_2X)=U_2\bigl(Q_{g/2,\,o/2}(X)\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Every expanded cell consists of complete replicated blocks. Its multiset of
+values is the corresponding original cell with each value repeated four times.
+Repetition leaves the maximum unchanged. Both quantizers therefore use the
+same scale and apply the same scalar rounding to every copy. Zero padding
+preserves this correspondence at boundaries.
+\end{proof}
+The statement is a sufficient layout condition, not a necessary condition for
+accidental equality on a particular tensor. It also explains a known
+quantization-before-expansion baseline; it is not a new filtering algorithm.
+
+\section{Consequence for a fixed Winograd transform}
+For $F(2,3)$, write the input transform from~\cite{lavin2016} as
+\begin{equation}
+ T=B^{\mathsf T}=\begin{bmatrix}
+ 1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1
+ \end{bmatrix}.
+\end{equation}
+A stride-two output tile with one-cell convolution padding starts at spatial
+coordinate $2i-1$. Its middle input positions are $2i$ and $2i+1$, which are
+copies of the same source value. Thus a one-dimensional window has the form
+$d=(a,\,b,\,b,\,c)^{\mathsf T}$ and $(Td)_2=0$, using zero-based indices.
+
+For a $4\times4$ two-dimensional input tile $D$ from a replicated tensor,
+the middle rows and middle columns are equal. Consequently the transformed
+tile $V=TD T^{\mathsf T}$ satisfies
+\begin{equation}
+ V_{2,j}=0,\qquad V_{i,2}=0,\qquad i,\,j\in\{0,\,1,\,2,\,3\}.
+\end{equation}
+At least seven of sixteen coefficients are zero: one row and one column,
+counting their intersection once. The aligned quantizer preserves these
+relations independently in every channel. Subsequent transformations must
+preserve equal operands and map zero to zero for this conclusion to persist.
+
+\section{A shifted-cell counterexample}\label{basis1}
+Consider the one-dimensional repeated sequence
+$(a,\,a,\,b,\,b,\,c,\,c)$ at positions $0$ through $5$, with
+$a=100$, $b=9/8$ and $c=1/32$. Use cells of length two, the scalar rule above,
+and zero padding. Origin zero gives cells $(a,\,a)$, $(b,\,b)$ and $(c,\,c)$;
+all six values are represented exactly.
+
+Origin $-1$ instead puts positions $1,\,2$ in one cell and $3,\,4$ in another.
+Their ranges are $100$ and $9/8$, hence their scales are $1$ and $1/64$.
+The formerly equal middle values in the window at positions $1$ through $4$
+become
+\begin{equation}
+ \widehat d_1=\operatorname{round}_{\mathrm{even}}(9/8)=1,\qquad
+ \widehat d_2=\frac1{64}\operatorname{round}_{\mathrm{even}}(72)=\frac98,
+ \qquad (T\widehat d)_2=\widehat d_2-\widehat d_1=\frac18\ne0.
+\end{equation}
+A smaller number of window/cell intersections can therefore coexist with a
+loss of algebraically zero coefficients. Exact integer scale reconciliation
+cannot recover equality already destroyed by source quantization.
+
+\section{Limits and use}
+These are properties of the stated representation and transform. They do not
+establish how often the counterexample occurs in trained networks. Seven zero
+coefficients do not imply a $7/16$ reduction in total energy: hardware must
+actually elide or gate corresponding work, while retaining legal memory,
+transform and accumulation schedules. Metadata caching, producer buffering,
+bank conflicts and quantization error must be evaluated together. A wider
+working format avoids some later alignment rounding, but cannot reverse the
+source rounding in the counterexample.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A specified quantizer and producer} (p.~\pageref{basis0}) and
+\emph{A shifted-cell counterexample} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{1}
+\bibitem{lavin2016} A.~Lavin and S.~Gray. Fast Algorithms for Convolutional
+Neural Networks. CVPR, pp.~4013--4021, 2016. Section~4.1, equations~(7)--(8).
+\url{https://www.cv-foundation.org/openaccess/content_cvpr_2016/papers/Lavin_Fast_Algorithms_for_CVPR_2016_paper.pdf}.
+\end{thebibliography}
+\end{document}

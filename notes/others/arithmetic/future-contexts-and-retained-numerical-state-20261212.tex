@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Future contexts and retained numerical state}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\paragraph{Status and scientific role.}
+Functional compression already characterizes information needed for
+downstream functions~\cite{doshi}; optimal recovery already studies what
+prescribed information permits~\cite{foucart}. The elementary finite-state
+and interval arguments below specialize those principles to two declared
+numerical contracts. They are supporting derivations, not established new
+general theorems, measured energy savings or a selected dissertation topic.
+Their purpose is to identify which continuation assumptions a representation
+must expose before a controller or schedule can be synthesized.
+
+\section{Exact answers to future quantized differences}\label{basis0}
+Let $\mathcal D\subset\mathbb R^n$ be a nonempty finite source set, $n\ge1$,
+and let $L:\mathbb R^n\to\mathbb R^m$ be a fixed real linear map, $m\ge1$.
+Let $q:\mathbb R^m\to\mathcal V$ be a deterministic map with a distinguished
+output $v_0\in\mathcal V$ such that
+\[
+ q(z)=v_0\quad\Longleftrightarrow\quad z=0.
+ \tag{1}
+\]
+An encoder retains $c(x)$ before a future context $y$ is known. Every
+pair $(x,y)\in\mathcal D\times\mathcal D$ is admissible. A decoder receives
+only $c(x)$ and the uncompressed context $y$ and must return
+\[
+ F(x,y)=q\bigl(L(x-y)\bigr)
+ \tag{2}
+\]
+exactly for every pair. No original-source reread, producer recomputation
+or other uncharged source-dependent metadata is available. If a fixed
+metadata value $o$ is supplied, use its conditional source set
+$\mathcal D_o\subseteq\mathcal D$ and count every other retained bit.
+Arithmetic in (2) is exact real arithmetic on finite source values; this
+definition is not an implicit specification of a GPU reduction kernel.
+
+\begin{proposition}[The necessary retained image]
+Two sources can have the same encoded state if and only if they have the
+same image under $L$. Consequently the smallest unrestricted fixed-width
+state supporting (2) has
+\[
+ \left\lceil\log_2|L(\mathcal D)|\right\rceil
+ \tag{3}
+\]
+bits. The same statement with $\mathcal D_o$ holds conditioned on $o$,
+provided the required contexts still include every $y=x$ in that set.
+\end{proposition}
+\begin{proof}
+If $Lx=Lx'$, then $L(x-y)=L(x'-y)$ for every context, so their outputs
+are identical. Conversely, if $Lx\ne Lx'$, choose the common context
+$y=x$. The first output is $v_0$, while the second is not, by (1).
+The two sources therefore need distinct codes. Storing an index of the
+distinct images attains the information count, with an unrestricted
+decoder computing or looking up (2).
+\end{proof}
+The upper construction is an information result. Computing $Lx$, storing
+its index and decoding it can be expensive; (3) does not supply a cheap
+encoder or legal physical schedule. With $L=I_n$, the encoding must be
+lossless on the admitted source set even if the eventual output is low-bit.
+With a noninjective $L$, its image rather than the whole source is needed.
+This is an elementary distinguishability argument, not a new coding theorem.
+
+\paragraph{A dependency can remove this requirement.}
+If the admitted pairs instead satisfy $y=x$, the output in (2) is always
+$v_0$ and no source-dependent state is needed for that one task. Both
+operands can have the same marginal source set as in the full-product
+model, but the joint context relation is different. Treating the two
+branches of a shared-origin DAG as independent can therefore create a
+spurious storage requirement. Conversely, observed correlation alone does
+not establish the exact relation $y=x$. This is a simple relational
+example, not a new result about arbitrary neural skip connections.
+
+\paragraph{An ordinary dynamic integer quantizer satisfies (1).}
+For integer $B\ge1$, define
+\[
+ q_B(z)=
+ \begin{cases}
+ 0,&\|z\|_\infty=0,\\
+ \operatorname{RNE}\!\left(Bz/\|z\|_\infty\right),&\|z\|_\infty>0,
+ \end{cases}
+ \tag{4}
+\]
+where RNE acts componentwise and resolves half ties to the even integer.
+The input coordinates are finite and operations in (4) are real operations
+followed by integer rounding. A coordinate attaining the maximum magnitude
+is mapped to $+B$ or $-B$, so the output is zero if and only if the input
+is zero. A signed $b$-bit symmetric code can use $B=2^{b-1}-1$, $b\ge2$.
+Thus (3) applies even to a family with two-bit final codes.
+
+The decoder is not supplied the true difference's maximum for free. That
+maximum is part of the task. Supplying it as additional source-dependent
+side information changes the state model and must be charged. Approximate
+reciprocals, overflow, FTZ and a concrete scale format require a separate
+check of property (1); a dtype name alone does not establish it.
+
+\section{A finite BF16 example and an explicit normal-valued collision}
+Let $D$ be all nonnegative finite BF16 values in $[0,1]$, including zero.
+Their ordered nonnegative bit patterns run from hexadecimal
+$\mathtt{0000}$ through $\mathtt{3f80}$. Thus
+\[
+ |D|=\mathtt{3f80}+1=16257,
+ \qquad \lceil\log_2|D|\rceil=14.
+ \tag{5}
+\]
+For a block $\mathcal D=D^{n-1}\times\{1\}$ with $n\ge2$, a fixed
+anchor gives every source maximum one. The context may be any block in
+the same set. With $L=I_n$, retaining only (2) for the future dynamic
+quantizer (4) needs at least
+\[
+ \left\lceil (n-1)\log_2 16257\right\rceil
+ \tag{6}
+\]
+data-dependent payload bits even when the maximum is supplied for free.
+The anchor is not an additional free copy of the other coordinates.
+
+For contrast, the previously studied carrier supports a restricted family
+of future scalar quantizers with scales $s\ge1/127$, without this mixing
+context. Consider two sources differing only in one coordinate:
+$x_j=2^{-12}$ and $x'_j=2^{-11}$; both have the same anchor one.
+Each value is below $1/254$, so every admitted scalar query at that
+coordinate returns zero. Choose the later context $y=x$. The two
+difference tensors are zero and $2^{-12}$ at that coordinate, respectively,
+with all other entries zero. Equation (4) returns the zero vector and a
+vector with code $B$ at coordinate $j$. The restricted scalar-query carrier
+cannot answer both from the same retained state. All numbers used here
+are normal BF16 values; the example does not rely on subnormal behavior.
+
+This compares two explicitly different continuation families. It does not
+say that an existing carrier promised the second family, or that lossy
+quantization is unusable for a task-level approximate contract. It explains
+why an encoding valid for gather and requantization needs another contract
+before use by a later add/subtract consumer.
+
+For $L=I_n$, replacing subtraction by correctly rounded BF16 subtraction
+on the stated bounded source set still distinguishes equality from
+inequality under gradual underflow: a nonzero exact difference is an
+integer multiple of the minimum BF16 subnormal and cannot round to zero.
+There is no overflow on these differences. Property (1) must still be
+checked for the subsequent implemented quantizer. Arbitrary finite matrix
+arithmetic is not linear, so its continuation classes cannot be identified
+with $L(\mathcal D)$ without a separate argument.
+
+\section{A complete Winograd input-transform witness}\label{basis1}
+The F(2,3) input transform of Lavin and Gray~\cite{lavin} is
+\[
+ T=\begin{pmatrix}
+ 1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1
+ \end{pmatrix}.
+\]
+Set $\delta=2^{-12}$ and take the normal BF16 source vectors
+\[
+ d_\pm=(1,0,\pm\delta,1/2)^T.
+\]
+Their maximum is one and their only differing coordinates are both in
+the restricted carrier's zero class. The complete transformed vectors are
+\[
+ Td_\pm=(1\mp\delta,\ \pm\delta,\ \pm\delta,\ -1/2)^T.
+ \tag{10}
+\]
+Every addition in this expression is exact in binary32. Dynamic signed
+INT8 quantization of each full transformed vector, using its own maximum,
+gives code $-64$ at the last coordinate for $d_+$ and $-63$ for $d_-$.
+In exact arithmetic the magnitudes are $63.5/(1-\delta)$ and
+$63.5/(1+\delta)$, on opposite sides of the rounding boundary $63.5$.
+
+This distinction also survives the specified finite sequence
+$s=\operatorname{RN}_{32}(\|Td_\pm\|_\infty/127)$ followed by
+$\operatorname{RNE}(\operatorname{RN}_{32}((-1/2)/s))$.
+Indeed let $v=2^{-24}$ be the binary32 unit roundoff. All relevant
+values are normal. The positive division result lies within
+\[
+ 63.5\frac{1-v}{(1\mp\delta)(1+v)}
+ \ \le\ t_\pm\ \le\
+ 63.5\frac{1+v}{(1\mp\delta)(1-v)}.
+ \tag{11}
+\]
+For $d_+$ the lower endpoint exceeds $63.5$ because
+$\delta(1+v)>2v$; for $d_-$ the upper endpoint is below $63.5$
+because $\delta(1-v)>2v$. The entire intervals lie in $(63.5,64)$
+and $(63,63.5)$, respectively, so their integer rounding is as stated.
+These are analytical bounds on a declared IEEE-style calculation, not executed
+test results or a specification of the target device.
+
+The witness embeds in the COMPLETE two-dimensional input transform.
+Let $e_0=(1,0,0,0)^T$ and use a $4\times4$ input tile
+$D_\pm=d_\pm e_0^T$. Since $e_0^TT^T=e_0^T$,
+\[
+ TD_\pm T^T=(Td_\pm)e_0^T.
+ \tag{12}
+\]
+Thus only the first output column is nonzero; its maximum and integer
+code distinction are unchanged. This does not isolate a single transform
+row while ignoring the other outputs that determine the scale.
+
+If the additions in (10) instead round to BF16, both $1-\delta$ and
+$1+\delta$ round to one. The other small transformed coordinates remain
+below the INT8 half-step, and the two quantized transformed tiles coincide.
+The exact common last code depends on the specified scale/division
+arithmetic, but is the same in both cases. This demonstrates dependence
+on intermediate arithmetic; it does not establish compatibility of the
+carrier for every BF16 transform input.
+
+This is a constructed continuation counterexample, not a neural error
+frequency, convolution-output error or energy result. A bounded hosted
+test of complete transforms, finite scale/division and the intermediate-
+precision control was therefore performed subsequently, with the scope below.
+
+\paragraph{Subsequent executed check.}
+Hosted run48984275599, job150664035497, source
+\texttt{74ffa7db\allowbreak{}9bd0723d\allowbreak{}84e6a055\allowbreak{}4319630c\allowbreak{}d78ee1a3} verified the complete
+fixed family:114 cases,57 byte-identical source pairs,456 exact
+transformed-output readbacks and seven tests. An independent rational
+oracle used literal matrix products, exact binary rounding and separate
+byte decoding. Main-case codes were $-63,-64$ for FP32 and $-64,-64$
+for BF16. At the central boundary, FP32 distinguishes the pairs for
+$k=8,\ldots,23$ and ceases to do so for $k=24,25,26$; the lower-neighbor
+control at $k=8$ distinguishes even with BF16. All controls and the first
+failed test-fixture log are retained. The initial producer and independent
+replay passed; its failure was an unrounded corruption fixture, corrected
+before the successful full run. Public experiment report:
+\nolinkurl{2026-12-12-contextual-winograd.md}. This verifies the constructed
+arithmetic/codec instance, not a population claim, final convolution error,
+energy improvement or new general theorem.
+
+\section{An exact scalar result for a mixed error budget}
+Let $D\subset\mathbb R$ be finite and nonempty. The future context set
+$Y\subseteq\mathbb R$ contains $D$. Suppose a code cell is a nonempty
+subset $C\subseteq D$ with minimum $l$ and maximum $u$. Its diameter is
+$\Delta=u-l\ge0$. The exact reference for context $y$ is $x-y$.
+A decoder knows the cell and $y$, and may return any real value $h_C(y)$.
+For fixed $a\ge0$ and $0\le r<1$, require
+\[
+ |h_C(y)-(x-y)|\le a+r|x-y|
+ \quad\text{for all }x\in C,\ y\in Y.
+ \tag{7}
+\]
+The absolute floor $a$ and relative factor $r$ define this contract,
+including the zero-reference case. They are not a measured network
+accuracy tolerance. All decoder operations are exact in this baseline.
+
+\begin{proposition}[A sharp diameter condition]
+A decoder satisfying (7) exists if and only if
+\[
+ (1-r)\Delta\le2a.
+ \tag{8}
+\]
+\end{proposition}
+\begin{proof}
+For fixed $y$, every reference value $z=x-y$ admits the interval
+$[z-a-r|z|,z+a+r|z|]$ of acceptable answers. The functions
+$z-r|z|$ and $z+r|z|$ are increasing for $0\le r<1$.
+The intersection over the cell is therefore nonempty precisely when
+\[
+ u-y-a-r|u-y|\ \le\ l-y+a+r|l-y|,
+ \tag{9}
+\]
+or $\Delta\le2a+r(|u-y|+|l-y|)$. Necessity of (8) follows by
+choosing $y=l\in D\subseteq Y$. For sufficiency, the triangle inequality
+gives $|u-y|+|l-y|\ge\Delta$ for every real $y$. Thus (8) implies
+(9) for every context. For example, the midpoint between the two sides
+of (9) is a valid decoder value.
+\end{proof}
+With $a=0$, every cell is a singleton: a relative-only all-context
+contract requires exact retained source distinctions. With a positive
+absolute floor the permitted cell diameter is $2a/(1-r)$. Thus the
+choice of quality contract changes the amount of sufficient state.
+If zero references are excluded, this theorem's contract changes; its
+necessity argument cannot be silently reused. A lower bound against all
+neural policies does not follow from either scalar contract.
+
+\paragraph{A constructive finite-source encoding.}
+When $a>0$, set $d=2a/(1-r)$. Starting with the smallest unassigned
+source value, put it and all remaining values within distance $d$ into
+one cell, then repeat. This uses the minimum possible number of cells
+satisfying (8). Indeed any cell containing the smallest remaining value
+can extend no farther than that value plus $d$; assigning every point
+through that endpoint to the same cell cannot increase any other cell's
+diameter. Induction proves optimality. Store a cell index and make its
+endpoints available to the decoder. Prepared endpoint tables, comparison
+work, packing and finite conservative evaluation all have physical costs.
+This is classical interval covering, not a newly invented optimization
+principle. More general vector or coupled continuation sets need their
+own analysis and do not inherit this scalar greedy algorithm.
+
+\paragraph{A context-dependent answer can outperform a fixed source value.}
+If the implementation must first reconstruct one value $\widehat x_C$
+independent of $y$ and then subtract $y$, its error is
+$|\widehat x_C-x|$. Choosing the admitted context $y=x$ in (7) requires
+$|\widehat x_C-x|\le a$ for every $x\in C$. Such a reconstruction exists
+if and only if $\Delta\le2a$. In comparison, direct context-dependent
+decoding admits $\Delta\le2a/(1-r)$. Thus a supported future computation
+need not factor through one universally reconstructed source tensor.
+Decoder-side function recovery is already a source-coding concept
+\cite{doshi,charpenay}; this is a specialized interval construction.
+
+For a finite dyadic witness take $a=1/64$, $r=1/16$ and
+$C=\{0,17/512\}$. Then $(1-r)\Delta=255/8192\le256/8192=2a$,
+whereas $\Delta>2a$. The context-dependent decoder works for all real
+contexts; no fixed reconstructed source value works under the same
+contract. These constants are not measured activations or task tolerances.
+The diameter advantage is only the factor $1/(1-r)$: for a small allowed
+relative factor it is small. A format-width boundary or another concrete
+cost effect would be needed before expecting a useful physical gain.
+
+The direct decoder uses endpoint arithmetic, two absolute values and a
+constant multiply in this real model. Finite conservative evaluation,
+endpoint delivery and packing must be paid. Its output serves the declared
+consumer; it cannot be exposed as a single unchanged decoded tensor to
+arbitrary other consumers. Reuse/versioning and final network error need
+separate contracts. No codec or neural experiment has been run here.
+
+\section{Implications for the research programme}
+The same physical source may need different retained information depending
+on the admitted future operations, contexts and quality definition. Exact
+low-bit answers can require a lossless retained image when future contexts
+can cancel one source but distinguish another. A nonzero absolute error
+floor can restore a nontrivial encoding interval in the scalar approximate
+problem. These consequences are computable for the declared classes.
+
+A useful continuation-aware apparatus would have to derive these contracts
+for more than one case, compose them through legal operations, synthesize
+admissible representations or policies and account for their acquisition
+and service cost. Merely naming a contextual equivalence or inserting it
+into a generic partial-observation game is insufficient novelty.
+Runtime context restrictions or ISA hints may reduce the required family,
+but must be valid at the decision point. A real network may allow only
+correlated pairs $(x,y)$, not all of $\mathcal D\times\mathcal D$; then the
+distinguishability argument must use the actual admissible pairs.
+
+The complete Winograd witness above concerns the DECLARED transform and
+scale arithmetic; it is not a classification of all Winograd variants.
+A chosen subtraction row is not automatically an isolated transform
+output. Gather, mixing, decoded VPU values and matrix-unit codes require
+their own contracts. The executed check covers only the declared finite
+Winograd/codec family. Other constructions in this note remain analytical;
+no new neural result or hardware measurement is claimed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Exact answers to future quantized differences} (p.~\pageref{basis0}) and
+\emph{A complete Winograd input-transform witness} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-contextual-winograd.md}{2026-12-12 contextual winograd} (run 48984275599).
+\end{itemize}
+
+\begin{thebibliography}{5}
+\bibitem{doshi} V. Doshi, D. Shah, M. Medard, M. Effros.
+Functional Compression Through Graph Coloring. IEEE TIT56(8),3901--3917,2010.
+Existing primary review: SectionsI--III, Definition2 and Theorem7;
+source-coding/characteristic-graph principles, not proofs re-audited here.
+\url{https://www.mit.edu/~medard/2010papers/funccomp.pdf}.
+\bibitem{foucart} S. Foucart, C. Liao. Radius of information for two
+intersected centered hyperellipsoids and implications in optimal recovery
+from inaccurate data. Journal of Complexity83,101841,2024.
+Existing primary review: Introduction and Section2; general recovery
+background, not a claimed source of the specialized formulas above.
+\url{https://doi.org/10.1016/j.jco.2024.101841}.
+\bibitem{higham} N. J. Higham. Accuracy and Stability of Numerical
+Algorithms. Second edition, SIAM,2002. Numerical-conditioning background;
+no new passage audited in this derivation.
+\url{https://doi.org/10.1137/1.9780898718027}.
+\bibitem{charpenay} N. Charpenay, M. Le Treust, A. Roumy.
+Side Information Design in Zero-Error Coding for Computing.
+Entropy26(4),338,2024. Focused Introduction and Section2 definitions;
+rate/side-information apparatus, not the source of the scalar formulas.
+\url{https://doi.org/10.3390/e26040338}.
+\bibitem{lavin} A. Lavin, S. Gray. Fast Algorithms for Convolutional
+Neural Networks. CVPR2016. Inspected arXiv1509.09308v2, Section4.1,
+equations5--8; transform equations refreshed for this witness.
+\url{https://arxiv.org/pdf/1509.09308v2}.
+\end{thebibliography}
+\end{document}

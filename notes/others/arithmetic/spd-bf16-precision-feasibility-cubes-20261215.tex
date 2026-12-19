@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Dense SPD BF16 matrices realize every precision pattern at a fixed relative tolerance}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the stronger question}
+This piece is analytical, derived after the earlier cube gate49415767971. It is
+outside all executed gates at derivation. No scientific priority is established.
+The earlier dense rank-one-plus-diagonal note removes singularity but does
+not supply a small condition-number bound. This stronger construction also
+removes reliance on zero references and on an arbitrary absolute budget.
+Generic low-rank identities and coding bounds remain prior; the candidate
+content is an exact finite-quantizer realization with these restrictions.
+
+\section{One fixed matrix and a positive source family}\label{basis0}
+Let $n=128$, choose any catalog $2\le p_1<\cdots<p_L=7$, $1\le L\le6$,
+and put $c=2^{-7}=1/128$, $a_j=2^{p_j-7}$ and $\epsilon_j=2^{-p_j}$.
+The vector $v\in\mathbb R^n$ has block $j$
+\[
+        (a_j/2,a_j/2,-a_j/2,-a_j/2).                      \tag{1}
+\]
+Padding has equal numbers of $+2c$ and $-2c$, so $\mathbf1_n^Tv=0$.
+Define the receiving matrix and its Gram matrix by
+\[
+ W=I_n+64vv^T,\qquad
+ G=W^TW=I_n+A vv^T,\qquad A=128+4096\|v\|_2^2.            \tag{2}
+\]
+Every off-diagonal entry is nonzero and every diagonal is positive.
+The eigenvalues of $W$ are one on $v^\perp$ and $1+64\|v\|_2^2$ along $v$.
+In particular $W$ is symmetric positive definite and full rank. Since
+\[
+ 1\le\|v\|_2^2=\sum_j a_j^2+4(n-4L)c^2
+       <\frac43+\frac1{32}=\frac{131}{96},               \tag{3}
+\]
+its spectral condition number obeys
+\[
+          \kappa_2(W)=1+64\|v\|_2^2<\frac{265}{3}<89.     \tag{4}
+\]
+These identities follow directly from the displayed eigenvectors; they are
+not claimed as new matrix analysis.
+
+For $\sigma\in\{0,1\}^L$, let $\sigma_{L+1}=0$ and
+$z_j=\sigma_{j+1}-\sigma_j$. Source block $j$ has two entries
+$1+\epsilon_j$ and two entries one. Pulse positions are $(0,1)$ for
+$z_j=1$, $(2,3)$ for $z_j=-1$, and $(0,2)$ for $z_j=0$. Padding values are
+one. Every source is positive, BF16 representable and has the SAME complete
+histogram. Let $Q_p$ be scalar nearest-even or positive truncation to
+spacing $2^{1-p}$ without clipping. Both rules agree on these inputs.
+Let $e_i=Q_{p_i}(x)-x$, $E_i=\|We_i\|_2^2$ and $R=\|Wx\|_2^2$.
+
+\begin{theorem}[analytical; no numerical execution at derivation]
+For every pattern and every catalog mode,
+\[
+ S_i=2\sum_{j=i}^L\epsilon_j^2,\qquad
+ E_i=S_i+A c^2\sigma_i,\qquad
+ R=\|x\|_2^2+A c^2\sigma_1.                             \tag{5}
+\]
+Both a fixed absolute budget $E_i\le1/4$ and a fixed relative norm budget
+$\sqrt{E_i/R}\le1/24$ accept mode $i$ if and only if $\sigma_i=0$.
+Thus every feasibility subset occurs under the SAME dense SPD matrix,
+unchanged source/error histograms and an ordered coarsest reconstruction of
+all ones, for BOTH stated rounding rules.
+\end{theorem}
+\begin{proof}
+The same rounding intervals as the earlier four-coordinate construction give
+$\|e_i\|_2^2=S_i$ and $v^Te_i=-c\sum_{j=i}^Lz_j=c\sigma_i$.
+Also $v^Tx=c\sum_jz_j=-c\sigma_1$ because the baseline dot product is zero.
+Apply (2) to these quadratic forms and use $\sigma_i^2=\sigma_i$ to obtain (5).
+Since $S_i<1/6$ and
+\[
+      A c^2\ge(128+4096)c^2=33/128>1/4,                  \tag{6}
+\]
+the absolute-budget result follows.
+
+Every source satisfies
+\[
+ 128\le\|x\|_2^2=128+4\sum_j\epsilon_j+2\sum_j\epsilon_j^2
+              <781/6,\qquad 128\le R<131.               \tag{7}
+\]
+The last bound uses $Ac^2<67/192$, from (3). For $\sigma_i=0$,
+$E_i/R<1/768<1/576$. For $\sigma_i=1$,
+$E_i/R>33/(128\cdot131)>1/576$. This proves the relative claim.
+The histograms are unchanged because each block always has two identical
+pulses; coarse rounding maps every source coordinate to one.
+\end{proof}
+
+The reference is never zero. In fact
+$Wx=x-64c\sigma_1v=x-(\sigma_1/2)v$, so every reference coordinate is at
+least $3/4$. The relative criterion is a FULL-vector norm criterion, not the
+per-output error-count rule of Kameleo\cite{kameleo}. No measured failure
+of that accelerator or its workloads is inferred.
+
+\section{BF16 weights and exact standard FP32 accumulation}\label{basis1}
+Every $v_i$ is a signed power of two, with $2c\le|v_i|\le1/2$.
+Off-diagonal entries $64v_i v_j$ are signed powers of two. Diagonal corrections
+$64v_i^2$ range over powers of two between $1/64$ and sixteen; each
+$1+64v_i^2$ is exactly BF16 representable. Thus the entire DENSE SPD matrix
+and every positive source use exact BF16 words.
+
+Each weight is a multiple of $1/64$; source values are multiples of $1/128$.
+All products and partial sums therefore lie on the $2^{-13}$ grid.
+For any row, using $\sum_j|v_j|<4+128(2c)=6$, we have
+\[
+ \sum_j|W_{ij}x_j|\le\frac54\left(1+64|v_i|\sum_j|v_j|\right)
+                         <\frac54\cdot193<242.          \tag{8}
+\]
+Integer magnitudes in $2^{-13}$ units are below
+$242\cdot8192<2^{21}$, so standard binary32 products, separate sums or fused
+additions are exact in ANY reduction order. All values are normal or zero.
+This is an analytical arithmetic argument, not a physical-device conformance test;
+a future finite gate must verify actual BF16 matrix words and direct results.
+
+\section{Information and interpretation limits}
+The previous orientation/parity decoder transfers: the first two source
+coordinates of a block are equal exactly when $z_j\ne0$. All late feasibility
+queries can therefore be answered from $L$ bits for THIS promised family;
+a query known before acquisition needs one final suffix-XOR bit and the
+necessary source reads. Generic Index and functional-coding principles are
+prior\cite{roughgarden,charpenay}. The $L$-bit message is also lossless over
+the family and does not demonstrate compression below source information.
+
+The result would show that full pattern complexity can survive dense weights,
+positive inputs, symmetry, full rank, bounded condition number and relative
+accuracy requirements. It is still a constructed worst case, not a frequency
+estimate for trained networks or a practical energy optimization. The common
+weight matrix has strong known structure; arbitrary inputs are not promised
+to admit its cheap parity controller. Distinguish representable precision
+changes from native execution modes and real transaction/observation costs.
+Scientific novelty needs a focused prior comparison beyond terminology.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One fixed matrix and a positive source family} (p.~\pageref{basis0}) and
+\emph{BF16 weights and exact standard FP32 accumulation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-precision-feasibility-cube.md}{2026-12-15 precision feasibility cube} (run 49415767971).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{kameleo} R. Geens et al. Kameleo: In-Situ Activation-Precision Selection
+for Bit-Serial LLM Accelerators. arXiv2611.25971v1,2026.
+\url{https://arxiv.org/html/2611.25971v1}. Focused search/prefix/metric passages;
+experiments not reproduced. Its error-count metric differs from (5).
+\bibitem{roughgarden} T. Roughgarden. Communication Complexity (for Algorithm
+Designers), Lecture2,2015. \url{https://theory.stanford.edu/~tim/w15/l/l2.pdf}.
+Existing deterministic counting/Index method; randomized proof not used.
+\bibitem{charpenay} N. Charpenay, M. Le Treust, A. Roumy. Side Information
+Design in Zero-Error Coding for Computing. Entropy26(4),338,2024.
+\url{https://www.mdpi.com/1099-4300/26/4/338}. Focused definitions only;
+main rate proofs/algorithms not audited. None of these citations attributes
+(1)--(8) to that work or establishes novelty of the construction.
+\end{thebibliography}
+\end{document}

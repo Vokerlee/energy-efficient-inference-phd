@@ -1,0 +1,311 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RN}{\operatorname{RN}}
+\title{Future rescaling and minimal retained numerical state}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, question and established apparatus}
+All new statements below are analytical derivations, not executed results or an
+established novelty claim.
+No kernel, network, timing
+or energy benefit is established. The full scientific-apparatus PhD programme
+remains broader than this example.
+
+Functional coding and complete abstractions already express preservation of
+future functions~\cite{giacobazzi}. Multi-resolution quantization already
+studies exact coarse-after-fine reconstruction~\cite{li}. Round-to-odd with
+sufficient intermediate precision/range already preserves subsequent standard
+rounding~\cite{boldo,saiki}. Merely defining equivalence classes or using two
+extra significand bits is not a new scientific apparatus. The more concrete
+question here is the exact retained-state requirement and an attaining
+implementation for an explicit family of finite numerical continuations.
+
+Softermax uses integer maxima and base-two renormalization~\cite{softermax}.
+BAPS also uses integral-power rescaling in an adaptive low-precision attention
+workflow~\cite{baps}. These make the restricted continuation family meaningful;
+neither source by itself proves the carrier below, its novelty or a drop-in
+replacement of those complete numerical algorithms. Their fine-tuning, formats,
+accumulator state and other approximations differ from the following contract.
+
+\section{Numerical contract and what must be retained}\label{basis0}
+Let$\beta=2^{-18}$ and$q_*=2\beta=2^{-17}$. Define$\mathcal C$ to be the121
+nonnegative E4M3 code values with raw positive bit patterns0through120, divided
+by256. Equivalently, it contains zero, the subnormal multiples$jq_*$ for
+$j=1,\ldots,7$, normal significands$8,\ldots,15$ over successive binades,
+and the top value1. This is a fixed codebook, including clipping above its
+maximum. Let$Q$ round a nonnegative real to its nearest member of$\mathcal C$,
+with half ties owned by the even raw code. Thus$Q(z)=0$ iff$0\leq z\leq\beta$.
+
+For$H\in\{1,2\}$, let$D_{16}(H)$ and$D_{32}(H)$ be the nonnegative finite
+BF16 and FP32 values in$[0,H]$, respectively; signed zeros are identified.
+An encoder sees$w$ and retains$c(w)$ BEFORE the rescaling request is known.
+The decoder receives only the code, known$H$, fixed codebook and the request.
+No free source-dependent metadata, reread or recomputation is available.
+The requested output is the final code of
+\[
+ F_a(w)=Q\bigl(\RN_{32}(a w)\bigr).                    \tag{1}
+\]
+All multiplication and rounding semantics are explicit. This task does not
+preserve$w$, its unquantized sum, exception flags, or an entire online attention
+state. It is not a real-number approximation objective.
+
+The first request family is$a=2^{-r}$ for integers$r\geq0$. Because$w\leq H$,
+all$r\geq18+\log_2H$ give outputzero. It therefore suffices to retain the finite
+menu$r=0,\ldots,18+\log_2H$, including its all-zero last request. The second
+family is every represented FP32$a\in[0,1]$. The tight second result below is
+for BF16 sources only; no tight arbitrary-factor FP32-source result is claimed.
+
+For dyadic$a$, (1) equals$Q(2^{-r}w)$ on both source alphabets. Whenever the
+exact product is at least$\beta$, its FP32 scaling is exact, with no overflow
+and no lost significand bits. A product at most$\beta$ remains at most$\beta$
+after monotone FP32 rounding because$\beta$ is representable, so both versions
+returnzero. This also covers underflow of very small source values.
+
+\section{All future dyadic thresholds and their endpoint ownership}
+The positive midpoints of$\mathcal C$ can be written as
+\[
+ \ell\beta\quad(\ell=1,3,\ldots,15),\qquad
+ \ell2^s\beta\quad(\ell=17,19,\ldots,31;\ s=0,\ldots,13).
+                                                               \tag{2}
+\]
+Under request$r$, their source preimages are multiplied by$2^r$. Their union
+strictly below$H$ is exactly the following set$\mathcal T_H$:
+\[
+ \{j\beta:1\leq j\leq15\}\ \cup\
+ \{M2^{e-4}:M=16,\ldots,31;\ e=-14,\ldots,\log_2H-1\}.
+                                                               \tag{3}
+\]
+These are the positive points of a five-significand-bit floating grid with
+quantum$\beta$, excluding$H$ itself. They are NOT the original FP8 codebook.
+
+To check (3), write any threshold uniquely as$\ell2^s\beta$ with$\ell$odd.
+In (2), every odd$\ell\leq31$ occurs; arbitrary nonnegative$r$ supplies all
+larger exponents until the threshold reaches$H$. Conversely this never produces
+an odd significand greater than31. Every normal point in (3) and every listed
+subnormal point has exactly that form. The only possible threshold exactly$H$
+has odd part1, with its tie assigned to the lower outputzero, so it does not
+separate any two admitted source values and is excluded.
+
+All requests that place a transition at the same source point have the SAME
+tie ownership. If its odd part is$\ell$, the lower target significand has parity
+$((\ell-1)/2)\bmod2$. Equality therefore belongs to the lower source interval
+when$\ell\equiv1\pmod4$, and to the upper interval when$\ell\equiv3\pmod4$.
+Coincident transitions cannot create an additional singleton equality class.
+This check is essential; common thresholds alone would not prove the count.
+
+Set$N_H=16(15+\log_2H)$ and write the sorted thresholds as
+$0<t_1<\cdots<t_{N_H-1}<H$, with$t_0=0,t_{N_H}=H$.
+There are$15+16(14+\log_2H)=N_H-1$thresholds. For finite source sets containing
+points on both sides, the ordinary common-refinement argument gives exactly
+$N_H$distinct future-output signatures. This is a functional-coding fact,
+not a newly invented lower-bound principle.
+
+\begin{proposition}[Attaining dyadic carrier and fixed-width minimum]
+For either$D_{16}(H)$ or$D_{32}(H)$, exactly$N_1=240$or$N_2=256$retained states
+are necessary and sufficient for all dyadic requests in (1). Both require
+exactly8bits per independently encoded scalar in the worst case.
+\end{proposition}
+\begin{proof}
+Encode the index$j\in\{0,\ldots,N_H-1\}$of the interval between consecutive
+thresholds, assigning equality as described above. Decode it to
+\[
+ y_j={t_j+t_{j+1}\over2}.                              \tag{4}
+\]
+No requested quantizer transition lies inside that interval; all coincident
+ties agree. Consequently$F_{2^{-r}}(y_j)=F_{2^{-r}}(w)$for every request.
+The$y_j$have at most six significand bits and are at least$2^{-19}$, hence fit
+BF16 exactly. All$N_H$representatives belong to each source alphabet. Any two
+intervals have a requested transition between them, so their representatives
+have different output signatures. An encoding must distinguish them. The
+ordinary fixed-width bound$\lceil\log_2N_H\rceil=8$and the construction match.
+\end{proof}
+This is a fixed-width scalar statement; a block information bound is instead
+$\lceil n\log_2N_H\rceil$ for $n$ independent coordinates and a common future
+query family with the necessary distinguishability. Physical block packing,
+ports and decoder costs are separate. No block-optimal implementation is claimed.
+
+\paragraph{Cheap possible encoder, still analytical.}
+For$w<\beta$, emit0. Otherwise find the lower point of the grid (3). Below
+$2^{-14}$its ordinal is$j=\lfloor w/\beta\rfloor$. For a normal grid binade
+$e=\lfloor\log_2w\rfloor\geq-14$, truncate the significand to five bits,
+$M=\lfloor w/2^{e-4}\rfloor$, and use$j=16(e+14)+M$.
+At a critical value itself, decrement$j$iff equality belongs to the lower
+interval. Cap at$N_H-1$at the domain endpoint$H$, without a second decrement.
+Exponent/significand extraction and discarded-bit checks implement this using
+integer operations on source words; this is not a measured hardware price.
+The tie bit follows from$\ell=M/(M\mathbin{\&}(-M))$, or the subnormal ordinal,
+using$\ell\bmod4$. A512-byte table can decode all256possible codes to BF16
+representatives. For the finite request menus, scaling (4) in BF16 stays normal
+and exact (minimum product at least$2^{-38}$); then apply the fixed quantizer.
+The$H=2$variant requires the explicit clipping of$Q$above1; it is not an
+unmodified full-range E4M3 cast and does not establish a HiF8/BAPS implementation.
+
+\section{Closure under repeated updates, not only one final query}\label{basis1}
+Let$S_r(w)=\RN_{32}(2^{-r}w)$and let$c$be the minimal interval encoder above.
+For any nonnegative integers$r,s$, the following observation identity holds:
+\[
+ Q(S_r(S_s(w)))=Q(S_{r+s}(w)).                         \tag{8}
+\]
+Above the first quantizer boundary all relevant FP32 dyadic products are
+normal and exact. Once a product is at most$\beta$, every subsequent
+attenuation remains in the all-zero observational class. Hence intermediate
+underflow cannot invalidate (8) even though$S_rS_s$need not equal$S_{r+s}$as
+raw FP32 values in the tiny underflow region.
+
+The future-observation equivalence is therefore stable under every$S_s$.
+Define the finite update map on retained codes by
+\[
+ T_s(j)=c(S_s(y_j)).                                  \tag{9}
+\]
+It is well-defined independently of the representative, and
+\[
+ c(S_s(w))=T_s(c(w)),\qquad
+ T_r(T_s(j))=T_{r+s}(j),\qquad T_0(j)=j.               \tag{10}
+\]
+This is the ordinary coarsest observation-preserving stable quotient, an
+established complete-abstraction/automata idea, not a new semigroup principle.
+The proposed additional result is its explicit native numerical state count
+and attaining encoding for this class. Repeated updates can be executed on
+the8-bit retained state without original-weight recovery, provided the target
+remains exactly (1) and the permitted updates remain dyadic attenuations.
+
+For$H=2$, a table with256states and20capped requests has5120one-byte entries;
+$T_s$maps every code tozero for$s\geq19$. This is a possible finite integer
+implementation, not a silicon/latency measurement. Rewriting a whole vector
+on each update still costs reads/writes. Since the requests compose additively,
+a shared group can instead retain its original codes and a capped accumulated
+integer exponent until the final query. Newly appended groups with different
+normalization origins need their own metadata. Such exponent/lazy-frame
+bookkeeping is not newly invented here.
+
+Crucially (10)does not update an already computed$PV$accumulator as if all
+past weights were freshly quantized under the new global maximum. A byte-state
+update and a closed update of the matrix-product output are different contracts.
+The latter needs its own sufficient statistic, arithmetic proof and paid work.
+No free extra matrix multiplication or uncompressed$V$access is hidden in (9).
+
+\section{A native arbitrary-factor boundary: twelve bits for BF16 sources}
+Consider$D_{16}(H)$with the full represented FP32 factor family in (1). Every
+source$w\leq\beta$has the all-zero signature by monotonicity of multiplication
+and rounding. Every two distinct sources above$\beta$have different signatures.
+
+For such$x<x'$, define the real number$a_0=2\beta/(x+x')$and choose the legal
+factor$a=\RN_{32}(a_0)$. Both$a_0$and$a$are normal and lie in$(0,1]$.
+Let$d=(x'-x)/(x+x')$. Distinct positive normal BF16 inputs satisfy
+\[
+ d\geq{1\over511}.                                    \tag{5}
+\]
+This is tight at adjacent significands255and256 across a binade boundary.
+All exact products used here are at least$2^{-38}$, so their FP32 roundings
+have relative allowance$u=2^{-24}$. Since
+\[
+ (1-1/511)(1+u)^2<1,\qquad(1+1/511)(1-u)^2>1,
+\]
+we obtain
+\[
+ \RN_{32}(a x)<\beta<\RN_{32}(a x').                    \tag{6}
+\]
+The final quantizer returnszero and a positive code, respectively. A source
+above$\beta$is distinguished from the zero class by$a=1$. Thus every nonzero
+retained class above$\beta$is a singleton even though final results are low-bit.
+
+The nonnegative BF16 bit patterns of$\beta$,1and2are hexadecimal
+$\mathtt{3680},\mathtt{3f80},\mathtt{4000}$. Hence the number of signatures is
+\[
+ K_1=1+(\mathtt{3f80}-\mathtt{3680})=2305,\qquad
+ K_2=1+(\mathtt{4000}-\mathtt{3680})=2433.              \tag{7}
+\]
+A12-bit attaining carrier emits0for magnitudes at most$\mathtt{3680}$,
+and otherwise emits the magnitude word minus$\mathtt{3680}$. Nonzero codes
+recover their BF16 source exactly; zero needs no source distinction for any
+legal factor. Therefore$\lceil\log_2K_H\rceil=12$bits is the exact fixed-width
+scalar minimum for this native contract.
+
+Equations(5)--(6)do NOTclaim singleton separation for all FP32 sources with FP32
+factors/products: their adjacent spacing can be comparable to the rounding
+allowance. A separate exact-real-factor/product model would distinguish every
+FP32 value above$\beta$, with$1+18\cdot2^{23}$classes at$H=1$, but that is NOT
+the native arbitrary-factor theorem and must not be transferred silently.
+
+\section{What the comparison means and what it does not}
+The source precision, final codebook and range can be identical while the
+allowed future factor family changes the exact retained-state requirement
+from8to12bits. This is a quantitative restricted numerical example of existing
+future-function/complete-abstraction principles. It is not established priority
+for a new general apparatus. The intended additional content is a tight native
+classification plus an attaining simple carrier, to be falsified independently.
+
+Round-to-odd remains a strong existing upper-bound construction: a sufficiently
+wide/ranged carrier preserves all subsequent standard roundings~\cite{boldo,saiki}.
+It is not a minimal-state theorem for only this restricted future function menu.
+Counting all positive six-bit-significand values with quantum$2^{-19}$through
+$H=1$or2would give481or513states, respectively; this is one ordinary direct
+carrier representation, not a lower bound for optimized round-to-odd encodings.
+OddDot already supplies a correctly rounded dot-product reference~\cite{odddot};
+rounding each operation to odd is not by itself that reference algorithm.
+
+The 8-bit decoder restores requested final codes, not original weights or raw
+normalization mass. With the SAME value inputs and deterministic downstream
+arithmetic, equal final probability codes preserve the subsequent matched-mass
+numerator/denominator computation. A raw-weight denominator, running state,
+non-dyadic exponential rescaling, mixed source/codec epochs or different GEMM
+arithmetic requires a separate contract. The previous compiled-observer example
+already demonstrates why the two denominators cannot be conflated.
+
+Nor does this retain enough information to update a previously accumulated
+quantized PV output when its old weights should all be requantized. Deferred
+final requantization and repeated online rounding/rescaling are different
+algorithms. Storage of the carrier, access to $V$ and matrix recomputation must
+be charged. The carrier alone proves neither FlashAttention equivalence nor
+an online memory-optimal attention kernel.
+
+Softermax and BAPS motivate dyadic normalization but already own that mechanism.
+They do not supply our target E4M3 clipping semantics by implication. BAPS's
+approximate current maximum can allow positive shifted scores, so an assumed
+$[0,1]$weight bound is not automatic. Its reduced-precision output bandwidth
+requires a hardware interface change; our current128FP32/512-byte return port
+is unchanged. Storage bits are not decoded BF16 LHS width, device cycles or energy.
+A photonic integer input also needs a valid final integer/scale decoder, not
+merely this byte code. No network download, performance benchmark or new source
+protocol has yet validated this note. A small frozen full finite-source and
+critical-boundary check is justified before any use or broader claim.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Numerical contract and what must be retained} (p.~\pageref{basis0}) and
+\emph{Closure under repeated updates, not only one final query} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{giacobazzi} R. Giacobazzi,F. Ranzato,F. Scozzari. Making Abstract
+Interpretations Complete. JACM47(2),2000. Focused prior Intro1.1--1.4/Sec5.1;
+general construction proofs not audited.
+\bibitem{li} C. T. Li. Asymptotically Scale-invariant Multi-resolution
+Quantization, arXiv2006.01949v1. Prior focused Definitions1--2/Prop7/Theorem8;
+remaining constructions not audited.
+\bibitem{boldo} S. Boldo,G. Melquiond. Emulation of FMA and correctly-rounded
+sums: proved algorithms using rounding to odd. IEEE TC57(4),2008.
+\url{https://guillaume.melquiond.fr/doc/08-tc.pdf}. SecIII.A--C/Theorem3 refreshed;
+precision and quantum conditions, later algorithms not audited.
+\bibitem{saiki} B. Saiki et al. When Double Rounding is Correct,
+arXiv2610.09005v2. \url{https://arxiv.org/html/2610.09005v2}.
+Focused Sec5.1--5.2/rnd-RTO-RNE and prior inference reading; no Lean rebuild.
+\bibitem{odddot} S. Park et al. OddDot, arXiv2612.14038v1.
+\url{https://arxiv.org/html/2612.14038v1}. Focused Theorem15 and assumptions;
+QuickInfer not included in the stated mechanized variant, proofs not rebuilt.
+\bibitem{softermax} J. R. Stevens et al. Softermax, DAC2021.
+\url{https://arxiv.org/html/2103.09301v1}. Focused III.A--C/IV normalization;
+RTL, timing/energy and finetuning not reproduced.
+\bibitem{baps} Z. Ye et al. BAPS, arXiv2602.02071v1.
+\url{https://arxiv.org/html/2602.02071v1}. Focused3.1--3.4/Alg1/setup;
+code, HiF8 implementation and reported outcomes not reproduced.
+\end{thebibliography}
+\end{document}

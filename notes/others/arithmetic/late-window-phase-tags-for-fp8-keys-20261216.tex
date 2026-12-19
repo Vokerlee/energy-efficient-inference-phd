@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{How much source phase must survive a late key-rounding decision?}
+\author{}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\section{The interface}\label{basis0}
+The preceding mixed-binade result gave an exact observer for one budget
+and separated admission from code generation. Its single critical
+phase mask does not answer which code to emit for each key. We now
+keep each lower FP8 code and ask how many tags are required to issue
+an admissible code after a common error window is selected. This is
+precisely a deferred action interface: the consumer need not recover
+the original BF16 source, nor reproduce a particular optimum tie choice.
+The comparator is either ordinary BF16 retention or a lower code plus
+the full fractional index. No numerical experiment or measured
+hardware gain is part of this derivation.
+
+Fix a source-unit span budget $B>0$. For a lower code with a known
+numeric successor gap $\Delta>0$, write $l$ for the distance from that
+code to the source, so $0\leq l<\Delta$. At $l=0$ only the lower
+code is legal. For $l>0$ the two errors are $-l$ and $\Delta-l$.
+The state retained by a key consists of its lower code and a tag.
+Lower codes and successors are ordered numerically, with positive
+scales. The successor gap is recovered using the lower code and the
+owned scale. Exact terminal codes lacking a successor, zero handling
+and unsupported cells require explicit cases.
+
+The producer's separate admission observer may select a crossing
+window $[-a,B-a]$, $a\in[0,B]$, or a same-side rule such as
+all lower or all upper, with exact inputs unchanged. In a crossing
+window a nonexact source may choose lower iff $a\geq l$ and upper
+iff $a\leq l+B-\Delta$. The late decoder receives $a$ and needs to
+succeed only for phases for which at least one choice is legal at that
+$a$. There is no promise to serve an invalid window.
+
+\section{Exact minimum tag alphabet for one code cell}
+For phases in one cell, two phases conflict if there is a window
+admissible for both at which the permitted choices have empty
+intersection. This is the binary-action case of the established
+compatibility formulation for source coding under a distortion
+constraint~\cite{basu}. For each fixed window the available actions are subsets
+of a two-element set. All phases in a tag can share a decoder if
+and only if no pair in that tag conflicts. In fact if the common
+intersection is empty among nonempty subsets, some subset must
+require lower alone and another upper alone. Invalid phases at that
+window are irrelevant to that query. The same-side all-upper mode
+additionally distinguishes exact from nonexact phases whenever it can
+be requested without another source-dependent observation.
+
+\begin{proposition}[Threshold grouping at the critical gap]
+If $B<\Delta\leq2B$, let $h=\Delta-B>0$. On a complete regular phase
+alphabet $l_i=i\Delta/L$ for $i=0,\ldots,L-1$, the exact minimum
+number of tags for the crossing-window interface is
+\[
+ T_{\rm cross}=\left\lceil\frac{L}{\lceil Lh/\Delta\rceil}\right\rceil .
+\]
+For crossing plus independently requested all-upper issuance the
+exact minimum is
+$1+\lceil(L-1)/\lceil Lh/\Delta\rceil\rceil$.
+\end{proposition}
+\begin{proof}
+For phases $l_1<l_2$, a conflicting window must require lower at
+$l_1$ and upper at $l_2$. Their feasible offsets producing this conflict
+form $[l_1,l_2-h]$. The reversed conflict is impossible. The interval
+is contained in $[0,B]$ whenever nonempty because $0\leq l_1$ and
+$l_2-h<B$. The same condition applies when $l_1=0$, since zero has
+the lower choice in every crossing window. Thus a tag must contain
+phases whose diameter is strictly less than $h$. A tag can contain
+at most $\lceil Lh/\Delta\rceil$ of these equally spaced phases.
+Grouping consecutive phases in batches of that size attains the
+bound. For a group use lower iff $a$ is at least the group's smallest
+phase. If this condition holds but the actual phase were upper-only,
+then $a\leq l-h<l_{\min}$, contradiction. Below the threshold there
+is no possible lower choice. If all-upper can be requested
+independently, phase zero must be kept separate. The same grouping
+on the remaining consecutive phases is optimal.
+\end{proof}
+
+If the interface restricts $a$ to multiples of a quantum $q>0$,
+and the phases and $h$ are also multiples of $q$, the critical
+gap count is unchanged. The nonempty conflict interval has an
+included endpoint on that lattice.
+
+The claim about all-upper is for an interface in which it can be
+requested on any phase. A particular whole-cache admission rule may
+never request all-upper for some sources. Its true tag optimum can
+then be smaller. The lower bound is over prescribed future queries,
+not every implementation of the original attention budget.
+
+\begin{proposition}[Fine gaps and the binary bound]
+If $0<\Delta\leq B$, put $w=B-\Delta$. Two positive phases
+$l_1<l_2$ conflict exactly when $l_2-l_1>w$. The exact phase
+conflicts with every nonexact phase. On the regular alphabet the
+minimum crossing tag count is
+\[
+ 1+\left\lceil\frac{L-1}{
+          \min(L-1,\lfloor Lw/\Delta\rfloor+1)}\right\rceil
+ \qquad(L\geq2).
+\]
+In particular $\Delta\leq B/2$ needs only the exact/nonexact bit.
+\end{proposition}
+\begin{proof}
+For positive phases, a conflicting window requires
+$a>l_1+w$ and $a<l_2$. This open interval lies within $[0,B]$
+when nonempty. For phase zero and positive $l$, the window $a=0$
+forces upper for the positive phase and lower for zero. Thus a
+nonexact tag group needs diameter at most $w$, a closed inequality.
+The largest number of consecutive positive phases satisfying that
+condition is the denominator of the formula. Grouping by that size
+attains the count. One decoder compares with the largest phase in
+the group: at or above it lower is legal for every member;
+below it upper is legal whenever the actual query is valid, because
+$l_{\max}\leq l_{\min}+w$. Phase zero always stays at the lower code.
+\end{proof}
+
+\begin{proposition}[Fine gaps with a quantized window offset]
+Suppose $a$ is restricted to multiples of $q>0$ and all the
+phases, $B$ and $\Delta$ belong to this lattice. For two positive
+phases the conflict condition becomes $l_2-l_1\geq w+2q$.
+The minimum tag count is the same formula as above with $w+q$
+in place of $w$ in the denominator. The exact phase still needs
+its own tag.
+\end{proposition}
+\begin{proof}
+The first lattice point strictly above $l_1+w$ is $l_1+w+q$.
+It lies strictly below $l_2$ exactly for the stated condition.
+Thus a group can have diameter at most $w+q$. Below the group's
+largest phase, a lattice offset satisfies $a\leq l_{\max}-q$,
+which ensures the upper action is legal. The counting lower
+bound and consecutive construction use this enlarged diameter.
+\end{proof}
+
+For example, with $B=\Delta=16q$ and $L=16$, the continuous
+interface needs 16 tags and the lattice interface needs nine.
+This reduction comes from the legal offset set and does not
+depend on the probability of observing a particular phase.
+
+\begin{proposition}[Arbitrary menus of representable window offsets]
+Fix a finite ordered phase alphabet in one code cell with $\Delta\leq2B$
+and a nonempty menu $A\subseteq[0,B]$ of permitted offsets. In the
+critical regime, two phases $l_i<l_j$ conflict exactly when
+$A\cap[l_i,l_j-h]\ne\varnothing$. In the fine regime, two positive
+phases conflict exactly when $A\cap(l_i+w,l_j)\ne\varnothing$.
+For fine gaps phase zero conflicts with a positive phase $l$ exactly
+when some $a\in A$ satisfies $a<l$. An independently requested
+all-upper mode adds every edge incident to phase zero. The minimum
+number of tags in each of these interfaces is obtained by repeatedly
+taking the longest conflict-free prefix of the remaining phases.
+The first members of the returned groups form a clique of that size.
+\end{proposition}
+\begin{proof}
+The critical and fine formulas follow by intersecting the earlier
+conflict windows with $A$. At an exact source the only action is lower,
+and for a fine gap a phase $l>a$ can only use upper. The formulas imply
+that if endpoints $l_i<l_j$ conflict, then every wider pair containing
+them conflicts. For a wider fine-gap pair starting at exact phase zero,
+any witnessing offset remains strictly below the right phase and
+forces upper there. The added all-upper edges preserve this property.
+Consequently a consecutive block is conflict-free iff its two extremes
+are nonconflicting. If the greedy procedure ends a group at $l_j$, its
+first phase conflicts with the first phase of the next group. Widening
+this pair to any later first phase gives a conflict. The first phases
+therefore require distinct tags in any scheme, and the constructed
+groups attain the bound. A group can use the minimum-phase cutoff in
+the critical case and the maximum-phase cutoff in the fine case. In
+the fine case a common allowed offset below the maximum could not
+force lower for a smaller group member, by conflict freedom. If the
+group includes phase zero, there is no permitted offset below its
+maximum. Same-side all-upper uses the separate exact tag.
+\end{proof}
+
+This gives a count and a matching certificate for a sparse or
+nonuniform offset encoding and an irregular phase alphabet. It is a
+per-menu guarantee. Restricting the menu may also destroy whole-scope
+admission; the per-cell saving alone is insufficient to change the
+observer's output protocol. The menu must be known to both producer
+and decoder before the source is discarded.
+
+\begin{proposition}[A forced window menu can require nearly the full tag alphabet]
+Use a regular BF16/E4 source, fixed scale $1/16$ and budget $B=7/8$.
+Consider scopes with one critical cell at lower code value $8$ and
+gap $1$, and two coarse values in the cell with lower code value
+$16$ and gap $2$. There is a family of such scopes such that any
+observer that admits every feasible scope must output each of six
+distinct window offsets. A decoder for the critical value that
+sees only the common offset, its lower code and its tag needs at
+least seven tags, and seven suffice on this family.
+\end{proposition}
+\begin{proof}
+For each $t\in\{1/8,2/8,\ldots,6/8\}$ place the two coarse
+sources at phases $t$ and $2-(B-t)$. The shared scale makes the
+code values in both cells regular E4 values, and all listed
+phases lie on the appropriate BF16 lattice. As $2>2B$, in any
+crossing solution the first coarse source must round down and
+the second must round up. The two errors are $-t$ and $B-t$,
+so the only possible crossing offset is $a=t$. Both same-side
+choices already give the coarse pair error span $2-B>B$, and
+thus cannot be used. The family contains every choice of critical
+phase that admits this pinned window, paired with these same
+two coarse sources.
+
+In the critical cell $h=1/8$. The seven phases
+$0,2/8,3/8,\ldots,7/8$ form a clique under the forced menu.
+For two positive phases, choose $t$ equal to the smaller phase;
+the difference is at least $h$. For a pair starting at zero,
+choose $t=1/8$. Both phases in each pair occur in feasible
+scopes with the same coarse values and reported offset. Thus
+the other two values cannot help an offset-only decoder distinguish
+them implicitly. For the upper bound, index all critical phases
+by $j=16l$. The group $j\in\{0,1,2,3\}$ and the six groups
+$\{4,5\},\{6,7\},\ldots,\{14,15\}$ are conflict-free.
+They give a valid seven-tag decoder by the preceding proposition.
+\end{proof}
+
+An unconstrained dense window menu requires eight crossing tags for
+the same critical cell and budget. A global validity requirement can
+therefore preserve most of the local state lower bound even when the
+observer may choose any feasible offset. A sharper decoder interface
+may supply additional scope information, but that information then
+belongs in the storage or communication budget. This is a separate
+analytical witness, outside the fixed-cell hosted experiment.
+
+For coarse gaps $\Delta>2B$ there is at most one endpoint that can
+ever fit a crossing window. Record exact, forced lower or forced
+upper. A phase with neither endpoint possible disables the mixed
+branch in the observer and can share either nonexact tag, because
+its tag will only be queried by the same-side branches. Two bits
+suffice for all these cases, including exact unchanged in an
+all-upper branch. Knowing that the full window passed does not
+give the sign for a coarse key whose source has been discarded.
+
+On the regular phase grid with spacing $s=\Delta/L$, the exact
+minimum coarse crossing alphabet has one tag if $B<s$ and two
+otherwise. In the first case no nonexact phase can use the upper
+error. In the second, the phase at $l=\Delta-s$ needs upper in
+a window beginning at zero extent parameter $a=0$, conflicting
+with exact phase zero. For crossing plus all-upper, phase zero
+always needs a separate tag. Two nonexact phases conflict
+if a lower-only and an upper-only query can both be valid at the
+same $a$. The smallest distances of the two opposite residuals
+from zero are both $s$, so this is possible exactly when
+$B\geq2s$. The full coarse alphabet therefore has two tags
+when $B<2s$ and three when $B\geq2s$. For $s\leq B<2s$,
+the legal nonexact upper windows have $a\leq B-s<s$, while
+legal lower windows have $a\geq s$. One decoder with a
+switch at $a=s$ serves all of them.
+
+\section{Finite verification}\label{basis1}
+The fixed integer-offset protocol was evaluated in a hosted CPU job
+with an independent endpoint checker and exhaustive conflict-coloring
+minimality checks. The first run rejected the continuous grouping at
+$B=\Delta=16q$. The corrected run checked 250 cases, 311234 admissible
+phase/window queries, 80 BF16 words, and three invalid-carrier controls.
+Both runs are preserved in the experiment repository. The finite check
+covers the regular alphabets and specified dense integer menus. The
+arbitrary-menu proposition is a subsequent analytical extension.
+
+\section{What can be materialized before the window arrives?}
+For dyadic spacings, at most two nonzero gap classes belong to
+$(B/2,2B]$. Thus only those classes ever require the more detailed
+tag grouping. All finer gaps can be handled with a one-bit tag.
+If the interface has already committed to the mixed branch, a
+coarse key can be stored in its only possible final code and no
+per-key tag is needed to reconstruct it. If the branch is still
+undecided, committing that sole mixed-branch representation can
+break all-lower or all-upper, so retain the two-bit tag until the
+branch is known.
+
+For the mixed branch the fine binary rule has a useful implementation
+form. If $a<B/2$, choose upper for every nonexact key with
+$\Delta\leq B/2$. Otherwise choose lower for all of them. In the first
+case $\Delta-l\leq B/2<B-a$ and in the second $l\leq B/2\leq a$.
+The fine rule thus has a common direction bit from the window and an
+exact-value guard from the carrier. It does not need a compare of
+each fractional index against $a$.
+
+As a concrete regular-E4 example take $L=16$, gap one and $B=5/8$.
+At this critical gap, $h=3/8$ admits six adjacent phases per tag.
+Crossing alone needs exactly three tags, and retaining the
+all-upper option needs four. Both fit two bits per key.
+When $B=15/16$, $h=1/16$ and all 16 phases are distinguishable by
+some permitted query pair. Here a four-bit phase is indeed required
+for this interface. Conversely, when the gap is $1/4$ at $B=5/8$,
+all nonexact phases share a single fine tag. These are analytical
+counts for the stipulated full phase alphabet.
+
+\section{Architecture boundary}
+For regular BF16-to-E4 normal cells, take a lower FP8 byte as the
+base. A simple variable-width body retains $8n+n_f+2n_c+w_m n_m$
+logical bits if each of $n_f,n_c,n_m$ keys is assigned to the fine,
+coarse or middle class and $w_m$ is a uniform allocated middle
+tag width at most four. Here $n=n_f+n_c+n_m$; the exact cases are
+charged in their assigned class. The narrower body reduces traffic
+relative to a fixed 12-bit phase carrier only after paying stream
+position tracking, packet offsets, alignment, gap classification,
+decoding and bank access. The observer separately needs the extrema
+and critical mask. Neither a shared cutoff nor the ability to infer
+tag width from the code and scale provides random access into a
+variable-length stream for free. A fixed per-packet class or
+per-cohort layout may instead use explicit offsets and simpler
+ports, with its own padding.
+
+The proof applies to a known budget and a shared future error window
+in the exact decoded contract. Extending to several different future
+budgets, per-query visible sets, subnormal phase alphabets, or a request
+to recover the original BF16 word changes the interface and can
+increase the required retained state. These are precise bounds on
+deferred issuance, rather than a universal KV compression result.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The interface} (p.~\pageref{basis0}) and
+\emph{Finite verification} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\noindent\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-late-window-phase-tags/README.md}{Related record on late window phase tags}.
+The finite test fixes the source cell and the decoder interface before revealing the window.
+
+\begin{thebibliography}{1}
+\bibitem{basu} S. Basu, D. Seo and L. R. Varshney.
+Hypergraph-Based Source Codes for Function Computation Under Maximal
+Distortion. IEEE JSAIT 3(4), 824--838, 2022.
+\url{https://arxiv.org/pdf/2204.02586v2}.
+\end{thebibliography}
+
+\end{document}

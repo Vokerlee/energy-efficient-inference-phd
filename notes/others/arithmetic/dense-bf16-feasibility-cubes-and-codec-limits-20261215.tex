@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Dense full-rank BF16 feasibility cubes and the limits of the parity codec}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Post-gate status and two necessary qualifications}
+This piece is analytical, derived AFTER run49415767971 and its complete public
+readback. It is OUTSIDE that gate and every earlier executed gate.
+The earlier frozen cube note and its source hashes must remain unchanged.
+Scientific priority is not established.
+
+First, the executed construction used identical receiving rows and zero
+weights. Its finite evidence alone does not establish a dense full-rank
+result. The construction below addresses that limitation analytically.
+Second, the earlier $L$-bit message is LOSSLESS over its promised source
+family: the pattern determines every source orientation. It does not show
+compression below the family's source information. The genuine timing
+separation is one known query versus every possible late query. Index and
+functional-coding principles remain prior\cite{roughgarden,charpenay}; this
+clarification prevents an incorrect stronger interpretation of the codec.
+
+\section{A fixed dense matrix with no zero weights}\label{basis0}
+Choose any nonempty catalog $2\le p_1<\cdots<p_L\le7$, so $1\le L\le6$.
+Set $n=128$, $c=2^{-p_L}$, $a_j=2^{p_j-p_L}$ and
+$\epsilon_j=2^{-p_j}$. Define a vector $v\in\mathbb R^n$. Its block $j$
+has four entries
+\[
+        (a_j/2,\ a_j/2,\ -a_j/2,\ -a_j/2).              \tag{1}
+\]
+The remaining $n-4L$ entries consist of equal numbers of $+c$ and $-c$.
+This is possible since $n-4L$ is even. All $v_i$ are nonzero and the counts
+of positive and negative entries are equal. Define
+\[
+ d_i=|v_i|/128,\quad D=\operatorname{diag}(d_1,\ldots,d_n),
+ \qquad W=\mathbf1_n v^T+D.                             \tag{2}
+\]
+Here $\mathbf1_n$ is the all-one column vector, and $W\in\mathbb R^{n\times n}$
+is the fixed receiving matrix. Off-diagonal entries are $v_j$; a diagonal
+entry is $v_i+|v_i|/128$, which is nonzero. Thus EVERY matrix entry is nonzero.
+The determinant lemma gives
+\[
+ \det W=\det D\left(1+v^TD^{-1}\mathbf1_n\right)
+       =\det D\left(1+128\sum_i\operatorname{sign}(v_i)\right)
+       =\det D>0.                                      \tag{3}
+\]
+Consequently the matrix is full rank. This is an application of an established
+rank-one determinant identity, not a new general matrix theorem.
+
+\section{One common positive source histogram, every feasibility pattern}
+Given $\sigma\in\{0,1\}^L$, set $\sigma_{L+1}=0$ and
+$z_j=\sigma_{j+1}-\sigma_j$. Every four-coordinate source block contains
+TWO values $1+\epsilon_j$ and TWO values one. Put the two larger values at
+positions $(0,1)$ for $z_j=1$, at $(2,3)$ for $z_j=-1$, and at $(0,2)$
+for $z_j=0$. All remaining coordinates equal one. Thus sources are dense,
+positive and have the same complete histogram for every pattern.
+
+Let $Q_{p_i}$ be nearest-even rounding or truncation toward zero with spacing
+$2^{1-p_i}$ and no clipping. Both rules agree on these inputs. At mode $i$,
+blocks $j\ge i$ have two residual entries $-\epsilon_j$; all other residuals
+are zero. The source-error histogram and source SSE therefore remain fixed
+across patterns for each mode, and the ordered coarsest reconstruction is
+$\mathbf1_n$. Put $e_i=Q_{p_i}(x)-x$ and $m_i=2(L-i+1)$.
+
+\begin{theorem}[analytical; no numerical execution]
+For every pattern, both rounding rules and every catalog mode,
+\[
+ \|We_i\|_2^2
+  =c^2\left[\left(n-\frac{m_i}{128}\right)\sigma_i
+                         +\frac{m_i}{65536}\right].      \tag{4}
+\]
+At the common budget $\tau=nc^2/2$, the mode is feasible if and only if
+$\sigma_i=0$. Hence all feasibility subsets occur under one DENSE FULL-RANK
+matrix and one positive source histogram, with no zero source values or
+zero matrix entries.
+\end{theorem}
+\begin{proof}
+The rank-one part telescopes exactly as in the earlier cube:
+$v^Te_i=-c\sum_{j=i}^Lz_j=c\sigma_i$. A pulsed coordinate in block $j$
+has $d_k\epsilon_j=(a_j/256)\epsilon_j=c/256$. Hence $De_i$ has exactly
+$m_i$ nonzero entries, all $-c/256$. Therefore
+\[
+ We_i=c\sigma_i\mathbf1_n+De_i,
+ \quad \mathbf1_n^TDe_i=-m_i c/256,
+ \quad \|De_i\|_2^2=m_i c^2/65536.                       \tag{5}
+\]
+Expanding the squared norm and using $\sigma_i^2=\sigma_i$ proves (4).
+Since $m_i\le2L\le12\le n/2$, the zero-pattern value is below $nc^2/2$,
+and the one-pattern value is above it. This proves the feasibility claim.
+\end{proof}
+
+The per-output relative error flags of the old rank-one construction are
+NOT asserted to transfer unchanged: (2) also changes the reference vector.
+The dense extension concerns the stated absolute squared receiving budget.
+Likewise the old small INT4-compatible example does not imply that the
+perturbed diagonal weights share its INT4 codebook. The present matrix is
+BF16, not claimed as a native four-bit-weight construction.
+
+\section{Exact finite-word carriers and reduction order}\label{basis1}
+All source values are BF16 representable. Each $v_i$ is a signed power of
+two. A positive diagonal is $(1+1/128)|v_i|$; a negative diagonal is
+$-(1-1/128)|v_i|$. Both are exactly BF16 representable, as are all off-diagonal
+weights. Their exponent range is normal for the stated catalogs.
+
+Every product is a multiple of $c/256$. Indeed a pulsed off-diagonal product
+is $\pm(a_j/2+c/2)$, and its diagonal correction is
+$a_j/256+c/256$; nonpulsed and padding products have the same unit property.
+Also
+\[
+ \sum_j a_j<2,\quad
+ \sum_k|v_k x_k|=2\sum_j a_j+(n-4L)c+Lc<38,
+ \qquad d_i|x_i|<1/128.                                 \tag{6}
+\]
+Thus the sum of absolute products in any row of $W$ is below forty. Since
+$c/256\ge2^{-15}$, every product and every partial sum has integer magnitude
+less than $40\cdot2^{15}<2^{21}$ in this unit. Standard binary32 products,
+separate sums and fused additions are therefore exact in ANY reduction
+order; all values are normal or zero. This is an analytical representability
+argument, not an executed dense-array or non-IEEE native-unit test.
+
+\section{What the constructive observer retains}
+In this four-coordinate family, the transition bit
+$h_j=\mathbf1\{z_j\ne0\}=\sigma_j\mathbin\oplus\sigma_{j+1}$ can be obtained
+by testing whether the first two source values of the block are equal.
+They are equal for the two same-sign pulse orientations and unequal for the
+mixed-sign orientation. The same prefix/suffix XOR logic therefore supplies
+all late answers with $L$ data-dependent bits, or one early-known answer
+with one final bit, given the family promise and the appropriate reads.
+No extra matrix multiplication is needed for THIS restricted decoder.
+
+This is not a general neural observer. It relies on known weights, exact
+block promises and a specific error budget; validation/preparation, schedule,
+physical reads and retention must be priced. Its $L$-bit late message also
+encodes the source losslessly over the family. It must not be used as evidence
+that query-specific compression always reduces the source's information.
+
+\section{Research implication and next falsification}
+The candidate general lesson is that arbitrary precision feasibility is not
+necessarily an artifact of rank deficiency, zero weights or zero activations.
+It remains a worst-case construction, not a measured frequency in trained
+models or a practical optimization. The obvious next question is whether the
+exact dense construction and its finite-word claims survive independent
+verification under a NEW protocol, rather than enlarging the already-passed
+rank-one cube. The directed-rounding Gram condition is a separate analytical
+ordered-class result, not validated by either construction.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A fixed dense matrix with no zero weights} (p.~\pageref{basis0}) and
+\emph{Exact finite-word carriers and reduction order} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-precision-feasibility-cube.md}{2026-12-15 precision feasibility cube} (run 49415767971).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{roughgarden} T. Roughgarden. Communication Complexity (for Algorithm
+Designers), Lecture2,2015. \url{https://theory.stanford.edu/~tim/w15/l/l2.pdf}.
+Existing deterministic counting/Index method; not a new information theorem.
+\bibitem{charpenay} N. Charpenay, M. Le Treust, A. Roumy. Side Information
+Design in Zero-Error Coding for Computing. Entropy26(4),338,2024.
+\url{https://www.mdpi.com/1099-4300/26/4/338}. Focused definitions only;
+main rate proofs/algorithms not audited. This is an existing coding framework,
+not the source of the new analytical numerical construction (1)--(6).
+\end{thebibliography}
+\end{document}

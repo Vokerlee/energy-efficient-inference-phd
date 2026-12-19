@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Scale realizability and context-sensitive format choice}
+\author{}
+\date{14 December2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and question}
+All new deductions and examples here are analytical, unimplemented, unexecuted.
+Old successful finite/cache gates do not verify these statements. Preserve
+all old data, negative source-codec controls and query-language restrictions.
+This piece refines the companion format-choice proof\cite{choice}; it is not
+a new general theory of interval feasibility or compiler correctness.
+
+A format selector answers whether \emph{some} scale works. A consumer may also
+restrict the scale, the interpretation of its decoded values and the placement
+of rounding. Which of these restrictions can be imposed after discarding the
+original source without invalidating the selector's information contract?
+
+\section{Header legality and defined decoded values are different}\label{basis0}
+Use the fixed tolerance $\varepsilon>0$, finite BF16 sources $x_i$, canonical
+witnesses $y_i$, precision requirement $P$, and common safe dyadic grid
+$q=2^t>\varepsilon$ defined in\cite{choice}. A nonzero witness has an odd integer
+significand and a power-of-two grid. A view selects coordinates at the same
+source epoch and tolerance. For target precision $p$, least exponent $g$ and
+maximum unscaled magnitude $B$, its mathematical book is
+\[
+ V=\mathcal P_p\cap 2^g\mathbb Z\cap[-B,B],\quad
+ u=t-g.                                                     \tag{1}
+\]
+Here $\mathcal P_p$ contains dyadic values of significand length at most $p$,
+and $a$ denotes the integer exponent multiplying the entire book by $2^a$.
+E4 uses $(p,g,B)=(4,-9,448)$; E5 uses $(3,-16,57344)$.
+
+OCP specifies E8M0 exponents $-127\le a\le127$, and leaves decoded magnitudes
+above the finite Float32 maximum implementation-defined\cite{ocp}. Thus a
+legal header does not by itself establish the intended finite decoded value.
+A proposed 128-element, wider-exponent frame is not concrete MXFP8 block32.
+
+\begin{proposition}[Conditional E8M0 transfer]
+Assume every retained canonical $y_i$ is within the finite FP32 domain and the
+canonical cache itself has a legal encoding. For either E4 or E5, use
+\[
+ a_* = \min(t-g,127).                                       \tag{2}
+\]
+Under the companion's fixed-budget, exact-dyadic, gradual-underflow format
+model, its side-free format-existence test remains complete after imposing
+the E8M0 exponent alphabet. This is not a statement about a native MAC unit.
+\end{proposition}
+\begin{proof}
+The BF16 source grid and witness construction give $t\ge-133$ and
+$|y_i|\le2^{128}$. Thus $t-g\ge-124$ for E4 and $\ge-117$ for E5:
+the lower E8M0 bound cannot bind. If $u\le127$, (2) is the companion's coarsest
+scale and its boundary-gap argument applies. If $u>127$, (2) still meets the
+grid condition, while $B2^{127}>2^{128}\ge|y_i|$ meets the range condition.
+The precision condition is unchanged. Every accepted output equals its
+canonical witness and is in the assumed finite FP32 domain. Mathematical
+infeasibility implies infeasibility in the restricted book. An all-zero view
+instead emits zero using any legal scale, for example $a=-127$.
+\end{proof}
+
+\paragraph{Why the finite-domain premise matters.}
+Set $v=2^{120}$ and $\varepsilon=8v$. The BF16 sources $x_L=248v$ and
+$x_R=255v$ have raw words 0x7f78 and 0x7f7f. Both canonical witnesses are
+$y=256v=2^{128}$, outside finite FP32. Therefore neither symbolic cache is an
+admissible defined-value MX carrier. Nevertheless, the largest finite-FP32
+four-significant-bit value is $z=240v$, representable in E4 at $a=120$.
+Its errors are $8v$ and $15v$: the left source still has a legal direct E4
+encoding at the budget, while the right does not. No smaller positive E4
+value can improve the right error. E5 has largest admissible value $224v$,
+so neither source passes there. Rejecting this canonical carrier must not be
+reported as proof that the original source has no encoding. Direct source
+encoding and raw/lossless fallback remain mandatory controls.
+
+\section{An optional consumer constraint destroys format-mask sufficiency}
+Consider BF16 worlds with parents $(8,3)$ and $(8,5)$ and tolerance
+$\varepsilon=1$. Both have canonical values $(8,4)$; an E5 parent at $a=18$
+stores the same element bytes $(2,1)$. Their parent maxima also agree.
+Select the second coordinate. The extra I4/I8 critical bit plane from
+\cite{choice} agrees in both worlds: the relevant critical magnitudes are
+$8q_\varepsilon$ and $128q_\varepsilon$, where $q_\varepsilon=2$, and the
+selected magnitude is4. Both worlds admit E4 and E5 with unrestricted scales.
+
+Fix a common RHS value1 with E4 scale exponent $b=0$. Now introduce an
+\emph{optional} consumer interface requiring $a+b=\kappa=-7$: partial products
+are accumulated under that common normalization without a separate rescale.
+This is a hypothetical interface, not a fact about our chip, OCP or RISC-V.
+At $a=-7$, the E4 cap is $448\,2^{-7}=3.5$. The witness-based clipped output
+3.5 has source errors0.5 and1.5, respectively. A direct-source nearest encoder
+can even emit3 exactly in the left world, but no finite target value lies
+within1 of the right source5. Thus identical retained values and critical
+bits give different joint-constraint answers. The format-only observer is
+insufficient for this enlarged observation language.
+
+Without the coupled constraint, scale $a=-6$ represents4, so both worlds pass.
+If the consumer permits rescaling before accumulation at $\kappa=-7$, the
+raw partial sum needs a factor $2^{a+b-\kappa}=2$. The lost feasibility can
+therefore be recovered by a different execution path; price its vector work,
+buffers, rounding and range. Do not treat either refusal or free rescaling
+as a universal hardware fact. The specified chip returns128 FP32 values
+(512 bytes); whether this rescale occurs per partial or only at final output
+is a separate interface question.
+
+\paragraph{Established interval baseline.}
+If admissible integer exponent sets are intervals
+$I_A=[l_A,u_A]$ and $I_B=[l_B,u_B]$, the constraint $a+b=\kappa$ is feasible iff
+\[
+ l_A+l_B\le\kappa\le u_A+u_B,\quad
+ a\in I_A\cap[\kappa-u_B,\kappa-l_B].                       \tag{3}
+\]
+This is elementary interval arithmetic, not a new optimizer. A Boolean format
+mask discards interval boundaries. Exact-source controls and the previous
+all-scale observer retain more information and must remain comparators.
+
+\section{A real execution interface and an avoidable scale overflow}\label{basis1}
+The pinned RISC-V IME draft uses an internal sum of E8M0 exponents before the
+next required rounding; grouping/reduction behavior also needs its disclosed
+parameters\cite{riscv}. It does not impose the optional fixed-$\kappa$
+constraint above. This is an existing semantic contract, not our algorithm.
+
+an analytical normal-value example isolates its consequence. Let one nonzero lane
+have E4 private elements $P_A=P_B=1/2$ (code0x30) and E8M0 exponents
+$a=b=64$ (code0xbf), with zero padding to a full block and zero accumulator.
+The decoded inputs are both $2^{63}$ and finite FP32. The raw product is1/4.
+Applying the combined exponent128 to that product yields $2^{126}$, a finite
+exact FP32 value. A model that first computes the scale product in FP32
+instead obtains infinity and then an infinite result. No input subnormal,
+FTZ premise, cancellation or long accumulation is needed for this difference.
+An exponent-pair/scalbn-style reference is a required simple control; the
+example has not been run and does not establish a bug in any existing code.
+
+Vinayakumar already studies finite-precision scale-placement equivalence and
+cheap guarded rewrites\cite{placement}. Those guarantees use their stated
+binary32 program and format assumptions; importing them to a different
+accumulator needs a fresh argument. Generic guarded scale hoisting is prior.
+
+\section{Fixed-group scale invariance and a zero-input-error obstruction}
+\begin{proposition}[A restricted scale-factorization invariant]
+Fix finite decoded operands $A_k,B_k$, their zero signs, the ordered partition
+of the scalar reduction coordinates into groups $\mathcal G_j$, the initial
+accumulator $C_0$, the partial-sum rounding operator $R$, and the final-add
+rounding operator $F$. Assume exact raw products and exact reduction inside
+each group, followed by exact internal exponent application before $R$.
+Any two legal scale/private-element factorizations of these SAME decoded
+operands produce the same accumulator bits and exception flags under this
+contract. No arithmetic occurs outside the specified active positions.
+\end{proposition}
+\begin{proof}
+For each group $j$, let its operand scales be $2^{a_j}$ and $2^{b_j}$ and its
+private elements $P_{A,k},P_{B,k}$. Exact internal scaling gives
+\[
+ S_j=2^{a_j+b_j}\sum_{k\in\mathcal G_j}P_{A,k}P_{B,k}
+     =\sum_{k\in\mathcal G_j}A_kB_k.                         \tag{5}
+\]
+This value, including exact-zero sign under the fixed addition convention,
+is independent of factorization. The recurrence
+\[
+ C_{j+1}=F\bigl(C_j+R(S_j)\bigr)                             \tag{6}
+\]
+therefore sees the same inputs to every required rounding operation in both
+executions. Induction gives identical results and the same accrued flags.
+For a no-partial-rounding contract, replace $R$ by identity. No claim is made
+for an undisclosed non-exact internal reduction, changed groups or FTZ.
+\end{proof}
+This is a scoped consequence of the execution model, not a new floating-point
+invariance theorem. It provides a positive control for the earlier optional
+consumer counterexample: an exact internal-exponent consumer need not impose
+that extra common-scale constraint. It says nothing about switching energy
+or whether factorization-dependent hardware prices are constant.
+
+\paragraph{Precision changes can change groups even at zero operand error.}
+Use the already known arithmetic pattern from the four-execution
+note, now map it to a declared matrix grouping rather than inventing a chip
+measurement. The scalar decoded operands are
+\[
+ A=(1,2^{-24},-2^{-24},0),\; B=(1,1,1,1),\; C_0=0.     \tag{7}
+\]
+All entries are exact BF16. They are also exact E5 values with operand scales
+$a=-10$ and $b=0$: A's private bytes are $(\mathtt{64},\mathtt{04},
+\mathtt{84},\mathtt{00})$ and B's are all $\mathtt{3c}$.
+The nonzero private E5 values are $1024$ and $\pm2^{-14}$, all normal.
+The decoded nonzero inputs are also normal BF16 and FP32. Therefore this
+example does not depend on preserving nonzero subnormal inputs.
+
+Consider the draft's allowed disclosed choice $G=1$, exact reduction
+$psm=0$, partial rounding $rnd=frm$, nearest-even FP32, and $VLEN=512$.
+BF16 uses widening factor $W=2$ and $KLEN=2$; E5 uses $W=4$ and $KLEN=1$.
+Both cover four scalar K positions; select the same first scalar output and
+pad the remaining tile coordinates with zeros. Tile geometries differ and
+are not assumed identical. With microscaling, the four E5 positions lie
+inside one shortened scale block, so they are not split by a block boundary.
+This describes permissible disclosed semantics, not an available processor.
+
+BF16's first group computes $1+2^{-24}$, which rounds to1 with the inexact
+flag; its second group contributes $-2^{-24}$. The final result is
+$1-2^{-24}$ (FP32 bits $\mathtt{3f7fffff}$). E5's one four-scalar exact group
+has sum1, giving $\mathtt{3f800000}$ without that inexact flag. The operands
+have zero representation error in both executions. The difference comes
+from the grouping and rounding interface alone. If both executions instead
+use the same four-scalar partition, (5)--(6) gives equality; for example the
+BF16 disclosure could use $G=2$ while E5 uses $G=1$.
+
+This adapts an old analytical witness, not a new experiment or a new accumulation
+phenomenon. It refutes deriving bitwise receiver equivalence solely from
+zero input quantization error. A precision ladder's ordering of input errors
+need not order final errors when its reduction topology also changes.
+An application must either preserve the partition or explicitly model this
+arithmetic correction. No CUDA time, device-energy or network-quality claim.
+
+\section{Scientific consequence and next discriminating question}
+The following implications must be checked separately:
+\[
+\begin{gathered}\text{source approximation}\ \Longrightarrow?\
+\text{representable carrier}\\\ \Longrightarrow?\
+\text{jointly legal action}\ \Longrightarrow?\
+\text{specified received arithmetic}.\end{gathered}                       \tag{4}
+\]
+The examples refute unconditional implications. They do not establish that
+this separation is a new apparatus: functional compression, contextual
+observations, interval feasibility and numerical refinement are priors.
+
+Next examine whether a \emph{real, priced} consumer admits a weaker sufficient
+observer than all specified-scale queries. For unconstrained internal-exponent
+accumulation, the coarsest-format result may survive. For a common-scale
+consumer, interval endpoints may be necessary. An implementation comparison
+must include direct original-source encoding, exact palette/prefix/raw frames,
+full range information, endpoint summaries, conversion and accumulation service.
+Do not launch another passing codec grid or infer energy from software time.
+If the distinction only appears after inventing an unwanted constraint or
+arbitrary prices, retain the negative result and return to claim-relative
+simulation fidelity rather than promoting it to the PhD topic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Header legality and defined decoded values are different} (p.~\pageref{basis0}) and
+\emph{A real execution interface and an avoidable scale overflow} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{choice} companion note:
+\texttt{coarsest-\allowbreak{}format-\allowbreak{}choice-\allowbreak{}and-\allowbreak{}critical-\allowbreak{}range-\allowbreak{}bits-\allowbreak{}20261214.tex}.
+\bibitem{ocp} Open Compute Project. OCP Microscaling Formats (MX)
+Specification v1.0, September2023. Sections5.1 and5.4.1.
+\url{https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/}
+\bibitem{riscv} RISC-V Integrated Matrix Extension, draft snapshot20261206,
+commit\texttt{afef16dd2abb\allowbreak{}41fdc182effc\allowbreak{}93afb88b5083\allowbreak{}b15d}, source
+\texttt{src/unpriv/integrated-matrix.adoc}, anchors
+\texttt{integrated-matrix-scale-formats} and
+\texttt{accumulation-and-rounding-model}. Draft, not ratified hardware.
+\url{https://github.com/riscv/integrated-matrix-extension/tree/afef16dd2abb41fdc182effc93afb88b5083b15d}
+\bibitem{placement} S. Vinayakumar. Deciding Scale Placement in MXFP4 Dot
+Products with Integer Arithmetic. arXiv:2610.29445v1,2026. Focused primary
+reading Sections2--4,6.1--6.3 and8; no reproduction or mechanized-proof audit.
+\url{https://arxiv.org/html/2610.29445v1}
+\end{thebibliography}
+\end{document}

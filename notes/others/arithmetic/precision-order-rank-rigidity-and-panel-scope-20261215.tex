@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title{Receiver rank, exceptional precision orders and output-panel scope}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and the exact question}
+All derivations here are analytical, unexecuted.
+No existing finite
+experiment verifies the general statements in this piece. The matrix arguments
+are classical consequences of diagonal dominance and graph-based null-space
+analysis\cite{barker,chen}; they are NOT a new matrix theory. The quantization
+application is conditional on the earlier analytical parity theorem\cite{parity},
+whose finite checks are not a proof of its full generality. Scientific priority,
+neural prevalence, target conformance and energy gains are not established.
+
+The preceding floor-order note already derives a strict-diagonal-dominance
+rank obstruction for truncation with independently variable source signs. The
+preceding universal-precision-order note already characterizes a nearest-even
+catalog using a Gram row profile. This piece connects that criterion to an
+explicit classification of its singular boundary and a guarded native example.
+It does not rediscover that increasing precision can worsen receiving error.
+
+\section{Definitions and the inherited numerical criterion}\label{basis0}
+Let $V\in\mathbb R^{N\times K}$, where $N,K$ are positive integers. Its column
+$v_i\in\mathbb R^N$ is the receiving weight vector for source coordinate $i$.
+Initially assume all columns are nonzero. Put
+\[
+ G=V^TV,\qquad d=\operatorname{rank}(V)=\operatorname{rank}(G),\qquad
+ S_i=\sum_{j\ne i}|G_{ij}|.                                      \tag{1}
+\]
+Here $G$ is the decoded-real Gram matrix and $S_i$ is its off-diagonal absolute
+row sum. These are mathematical descriptors, not free runtime statistics.
+
+For integers $b\ge4$ and $3\le p<b$, let
+\[
+ \delta=2^{1-b},\qquad
+ \mathcal X_b=\{1,1+\delta,\ldots,2-\delta\},\qquad
+ h=2^{b-p-1}.                                                   \tag{2}
+\]
+The $K$ source coordinates vary INDEPENDENTLY over $\mathcal X_b$.
+For $2\le q<p$, $Q_q$ and $Q_p$ denote coordinatewise nearest-even rounding
+to the fixed grids $2^{1-q}\mathbb Z$ and $2^{1-p}\mathbb Z$, respectively;
+the endpoint two is allowed. No clipping, exponent rescaling, subnormal
+transition or weight quantization is included. Define the receiving loss
+\[
+ E_r(x)=\|V(Q_r(x)-x)\|_2^2,\qquad r\in\{q,p\}.                 \tag{3}
+\]
+The earlier parity theorem states, under exactly this contract,
+\[
+ E_p(x)\le E_q(x)\ \hbox{for every }x\in\mathcal X_b^K
+ \quad\Longleftrightarrow\quad
+                  G_{ii}\ge hS_i\quad\hbox{for every }i.          \tag{4}
+\]
+The SAME criterion applies to every $q<p$ in this catalog. Equation(4), not
+a generic claim about arbitrary quantizers, is the premise below.
+
+\section{A classical graph proof of the singular boundary}
+Suppose first $G_{ii}\ge S_i$ and put $a_i=G_{ii}-S_i\ge0$.
+Let $e_i$ be the $i$th coordinate basis vector of $\mathbb R^K$.
+For each pair $i<j$ with $G_{ij}\ne0$, set $s_{ij}=\operatorname{sign}(G_{ij})$.
+Direct expansion gives the standard positive-semidefinite decomposition
+\[
+ G=\sum_i a_i e_i e_i^T+
+ \sum_{\substack{i<j\\G_{ij}\ne0}}
+ |G_{ij}|(e_i+s_{ij}e_j)(e_i+s_{ij}e_j)^T.                       \tag{5}
+\]
+Use a graph with one vertex per coordinate and an edge for every nonzero
+$G_{ij}$. By(5), $u\in\ker G$ exactly when
+\[
+ a_i>0\Longrightarrow u_i=0,\qquad
+            u_i=-s_{ij}u_j\quad\hbox{on every edge}.              \tag{6}
+\]
+On a connected component, choosing one coordinate determines all others
+through(6). A component therefore contributes at most one null direction.
+It contributes one exactly when all its $a_i$ vanish and every cycle has
+product $\prod(-s_{ij})=1$. Otherwise its null space is zero. This is the
+signed-graph specialization of established null-space theory\cite{chen}.
+A singleton has $a_i=G_{ii}>0$, because $v_i\ne0$, so it is nonsingular.
+Consequently every singular component consumes at least two coordinates.
+
+\begin{proposition}[analytical application of classical rank structure]
+For a diagonally dominant Gram matrix with no zero diagonal,
+\[
+                         d\ge\lceil K/2\rceil.                  \tag{7}
+\]
+If $K=2N$ and $V$ has $N$ rows, diagonal dominance holds if and only if,
+after permuting columns, there are $N$ pairwise orthogonal nonzero vectors
+$u_1,\ldots,u_N\in\mathbb R^N$ and signs $\sigma_i\in\{-1,1\}$ such that
+\[
+                 V=[u_1,\sigma_1u_1,\ldots,u_N,\sigma_Nu_N].     \tag{8}
+\]
+\end{proposition}
+\begin{proof}
+If there are $c$ singular components, (6) gives $d=K-c$ and $c\le\lfloor K/2\rfloor$,
+proving(7). With $K=2N$, the rank upper bound $d\le N$ forces exactly $N$
+singular components of size two and no other components. For one pair,
+(5)--(6) imply $G_{ii}=G_{jj}=|G_{ij}|>0$. Thus the two columns have equal
+norm and attain equality in Cauchy--Schwarz: $v_j=\pm v_i$. Distinct components
+have zero cross inner products. This gives(8). Conversely(8) has one Gram
+block $\|u_i\|^2\left[\begin{smallmatrix}1&\sigma_i\\\sigma_i&1\end{smallmatrix}\right]$
+per pair, which is diagonally dominant.
+\end{proof}
+
+\begin{corollary}[analytical, conditional on(4)]
+If $p\le b-2$, universal fine-no-worse receiving loss requires $d=K$, hence
+$N\ge K$. If $p=b-1$, it requires $N\ge\lceil K/2\rceil$; at $K=2N$,
+it holds exactly for the exceptional column structure(8).
+\end{corollary}
+\begin{proof}
+For $h>1$, (4) makes every row strictly diagonally dominant: if $S_i>0$,
+$G_{ii}\ge hS_i>S_i$, while $S_i=0$ has $G_{ii}>0$. Such $G$ is positive
+definite, hence rank $K$. For $h=1$, apply(7)--(8).
+\end{proof}
+
+The rank requirement is a restriction on a UNIVERSAL order over the Cartesian
+source domain. It says neither that a particular activation violates the order
+nor that low precision is unusable. It does not bound the probability or size
+of a reversal on trained-network activations. If some columns vanish, restrict
+to the nonzero columns and replace $K$ by their count; the other coordinates
+cannot affect(3). A source promise coupling coordinates changes the premise.
+
+An orthogonal output rotation does not change $G$. No invertible diagonal
+source reparameterization can cure the $h>1$ rank obstruction: it preserves
+rank and the number of nonzero columns. At $K=2N$, such rescaling could equalize
+lengths within an existing collinear pair, but cannot create collinearity or
+orthogonality where neither exists. The source/grid contract must also be
+transformed; these observations are not a claim about a calibrated method.
+
+\section{A native-compatible family with an explicit reversal}\label{basis1}
+This section gives a guarded realization of a consequence, NOT a new run.
+Let $V\in\{-1,1\}^{128\times256}$. All weights are exact BF16 and exact in
+both E4M3FN and E5M2. All columns are nonzero and $d\le128<256$.
+Singularity implies some $i$ has $S_i\ge G_{ii}$; otherwise strict diagonal
+dominance would make $G$ nonsingular. Here $G_{ii}=128$.
+
+Take $b=8$, $\delta=1/128$, $p=4$, $q=3$, and $h=8$. In the binade $[1,2)$,
+these fixed-scale fine and coarse grids are respectively E4M3 and E5M2.
+Use the earlier attaining source, now with the specified receiver:
+\[
+ x_i=137/128,\qquad
+ x_j=3/2-\operatorname{sign}(G_{ij})/16\quad(j\ne i),             \tag{9}
+\]
+where $\operatorname{sign}(0)=0$. Every coordinate is BF16. Fine rounding
+returns $9/8$ at $i$, and coarse rounding returns one. Both return $3/2$
+at other coordinates; at the two fine midpoint values the fine index of
+$3/2$ is even. The inherited contrast identity gives
+\[
+ E_4(x)-E_3(x)=4h\delta^2(hS_i-G_{ii})
+                         \ge 7/4>0.                            \tag{10}
+\]
+This is an absolute decoded-output SSE difference for a constructed input,
+not a relative network-quality claim.
+
+All original and reconstructed input values lie in $[1,2]$ on the $1/128$
+grid. Multiplication by a sign is exact. Every partial sum of at most256
+terms, in ANY parenthesization, has magnitude at most512 and is on this
+same grid. Its integer numerator therefore has magnitude at most65536,
+well within binary32's exact integer range. IEEE-style binary32 additions
+and FMAs consequently reproduce these real dot products exactly, without
+underflow or overflow. This also covers splitting into two K128 chunks and
+adding their exact partial results. The derived reversal therefore need
+not be caused by accumulator rounding or different reduction trees.
+
+This realization assumes the declared exact multiplication/FP32 accumulation
+semantics; target conformance is not measured. E4 and E5 are byte formats,
+not native INT4 modes. No change of array width, speed or energy follows from
+(10). The model's BF16 K128 and FP8 K256/N128 interfaces remain
+unchanged assumptions; M is unrestricted. A hypothetical $p=7$ case is not
+an asserted hardware mode.
+
+\section{Why output-panel scope changes the scientific claim}
+A physical N128 output panel need not be the whole operator. For instance,
+consider the exact-real orthogonal matrix
+\[
+ V_{\rm full}=\frac1{\sqrt2}
+ \begin{bmatrix}I_{128}&I_{128}\\ I_{128}&-I_{128}\end{bmatrix}.   \tag{11}
+\]
+Its full Gram is $I_{256}$, so fine source reconstruction is universally
+no worse in receiving SSE under(4). Each 128-row panel alone has256 active
+columns and singular Gram; it fails(4) for $h>1$. Errors in different output
+panels contribute nonnegative losses whose DIFFERENCES can compensate when
+summed. A panel-specific comparison is therefore a different claim from the
+full-output comparison. Equation(11) is a decoded-real example, not an assertion
+that $1/\sqrt2$ is exactly representable in BF16 or that actual weights have
+this structure. Replacing the scale by one gives finite native weights and
+full Gram $2I$ with the same comparison, when exact accumulation is guarded.
+
+The earlier notes already warn that N128 is not the whole-layer rank. The
+additional classification above makes the exceptional panel boundary explicit.
+It does not justify applying a panel impossibility statement to a full layer,
+or using the theorem as a prohibition on input-dependent precision selection.
+
+\section{Research value, limits and a next falsification}
+The useful restricted consequence is a structural test for when binary search
+or elimination based ONLY on a universal finer-is-better premise lacks a
+valid source/receiver justification. It can guide which extra source promises,
+output aggregation or actual-input evidence must be supplied. The graph
+classification and standard matrix decomposition are existing apparatus, and
+this application has not established priority or a complete dissertation apparatus.
+
+Do not start a dedicated toy sweep to verify the elementary pair/rank argument.
+Before new numerical work, check the exact(4) proof and its nearest-even,
+endpoint, finite-binade and independent-source premises against the strongest
+rounding/lattice prior. A useful next theoretical question is whether a
+SPECIFIED cheaply available source promise weakens the universal criterion
+while preserving a paid native-service conclusion. Compare with old Gram,
+moment, conditional-guard and observer controls; do not manufacture a gain by
+charging the baseline for complete reconstruction but giving the method free
+Gram statistics or source-dependent preparation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Definitions and the inherited numerical criterion} (p.~\pageref{basis0}) and
+\emph{A native-compatible family with an explicit reversal} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{parity} companion note, \texttt{nested-grid-parity-and-coarse-choice-20261215.tex},
+and \texttt{universal-precision-order-and-search-structure-20261215.tex}.
+analytical criterion with separately scoped finite evidence; not published or a formal proof.
+\bibitem{barker} G. P. Barker and D. Carlson. Cones of diagonally dominant matrices.
+Pacific J. Math.57(1),15--32,1975. \url{https://doi.org/10.2140/pjm.1975.57.15}.
+Existing cone/decomposition baseline, previously focused review.
+\bibitem{chen} D. Chen and S. Toledo. Combinatorial characterization of the null spaces
+of symmetric H-matrices. Linear Algebra Appl.392,71--90,2004.
+\url{https://www.cs.tau.ac.il/~stoledo/Bib/Pubs/null-spaces.pdf}.
+Focused Sections1--2, Section4 Theorem4.1/Lemmas4.2--4.4 and their local proofs;
+Section3 proof dependencies only partly inspected. Later algorithms/experiments not audited.
+\end{thebibliography}
+\end{document}

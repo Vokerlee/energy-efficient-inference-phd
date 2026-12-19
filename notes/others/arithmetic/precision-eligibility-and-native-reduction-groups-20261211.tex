@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Precision eligibility, native reduction groups and paid execution}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status.} Unimplemented, untested
+for publication. Precision-dependent memory access and scheduling are already
+explicit in Bit Fusion~\cite{bitfusion}; prepared channel layouts with live
+ratio changes exist in FlexiQ~\cite{flexiq}. The following elementary counts
+and probability bounds describe a specific target interface. They establish
+neither a new general packing theorem nor measured neural or energy benefit.
+
+\section{The interface and the counted object}\label{basis0}
+Use the declared native interface: BF16 reduction width128, FP8 width256,
+128 output coordinates,256 LHS bytes per issued vector and128 FP32 output
+scalars. The logical M dimension streams source rows; it is not forced to128.
+For a full N128 panel, either mode's dense weight-panel capacity is
+\[
+ 128\cdot128\cdot2
+ =256\cdot128\cdot1
+ =32768\text{ bytes}.
+\]
+Capacity does not mean that every issue reloads these bytes. Weight residency,
+broadcast, masks, padding, programming and bank organization determine actual
+transactions. The128 FP32 output scalars correspond to512B at that interface;
+whether each partial is written to result memory or combined elsewhere is
+another explicit architectural choice. Narrower inputs do not narrow those
+scalars automatically.
+
+For an illustrative logical GEMM with M rows, reduction K and N output
+columns, a dense full-slot schedule has
+\[
+ P=\lceil N/128\rceil,\quad
+ Q_{16}=\lceil K/128\rceil,\quad Q_8=\lceil K/256\rceil,
+ \qquad J_b=MPQ_b.
+\]
+Here $J_b$ counts native issued row products, not chip cycles, energy or
+unique SRAM reads. Full vector-service capacities are $256J_b$ LHS bytes
+and $512J_b$ returned bytes if each issued product uses the stated interfaces.
+Final logical output size is instead $4MN$ bytes before other formats.
+Tail masks or retained accumulators can change transactions; a physical
+implementation must not price all these different quantities as the same
+traffic. Integer modes require an additional architecture contract.
+
+\section{A restricted adjacent-pair controller}
+\noindent\textbf{Relation to the existing experiments.}
+The paired-precision implementation scores a complete current K256 slice
+directly, after encoding that slice. It does not construct its decision
+from separate half predicates. The controller below is a restricted
+alternative; its marginal-eligibility examples cannot be interpreted as
+measurements or defects of the earlier joint selector. The row-based
+partitioning concerns M rows and preserves each row's K order.
+
+Fix one streamed source row and one N128 output panel. Its logical reduction
+contains $2B$ complete128-coordinate halves, with $B\geq1$. Pair adjacent
+halves without changing K order. For half $i\in\{1,\ldots,2B\}$, let
+$E_i\in\{0,1\}$ denote eligibility under a declared current-input numerical
+test. Assume, for THIS construction, that when both halves pass, their
+representation, scaling, weights, arithmetic and joint error contract permit
+one native K256 FP8 product.
+
+This compatibility assumption is substantive. If two half-error bounds are
+$e_1,e_2\geq0$, combining them may need an additional bound $\nu\geq0$
+for changed scaling, encoding or concatenated finite arithmetic. A sufficient
+joint absolute test is $e_1+e_2+\nu\leq\eta$ for a declared tolerance
+$\eta\geq0$. Separate acceptable half products alone do not prove this test.
+If compatibility fails, the conjunction below is not a valid quality rule.
+A direct joint test may also accept cases rejected by separate half tests;
+no limitation on that broader controller is claimed.
+For several pairs, allocated local error budgets still need a valid
+composition to the whole product; marginal pass probabilities do not supply
+that composition. Reusing one encoded activation across several N panels
+likewise requires compatible consumer contracts or paid additional encodings.
+
+Under the stated assumption, use one FP8 issue for a pair only when both
+halves pass. Otherwise retain two BF16 issues. Mixed BF16 plus a half-filled
+FP8 issue is a possible alternative with the same issue count in this simple
+interface model; it can still change useful payload or circuit activity.
+The pair issue count is exactly
+\[
+ J_j=2-E_{2j-1}E_{2j},\qquad
+ J=2B-A,\quad A=\sum_{j=1}^BE_{2j-1}E_{2j}.
+\]
+Thus the reduction from the all-BF16 issue count is A, rather than one half
+of the total number of eligible halves in every arrangement.
+
+\section{Marginal eligibility does not determine physical savings}\label{basis1}
+For one pair, under any declared workload distribution, define
+\[
+ p_1=\Pr(E_1=1),\quad p_2=\Pr(E_2=1),\quad
+ a=\Pr(E_1=E_2=1).
+\]
+The classical intersection bounds give
+\[
+ \max\{0,p_1+p_2-1\}\leq a\leq\min\{p_1,p_2\},\qquad
+ \mathbb E J_1=2-a.
+\]
+They follow from inclusion--exclusion and containment, without independence.
+If both marginal probabilities equal $p$, independence gives $a=p^2$;
+otherwise that substitution is unjustified. analytical $p=1/2$ permits a ranging
+from0 to1/2. The corresponding saved issue fraction $a/2$ ranges from0 to1/4;
+independence would give1/8. These are probability-model examples, not neural
+frequencies or target-energy fractions.
+
+Likewise two deterministic eight-half arrangements, grouped into adjacent
+pairs, can have identical50\% eligibility but different issue counts:
+\[
+ (1,1\mid1,1\mid0,0\mid0,0):\ J=6,
+ \qquad
+ (1,0\mid1,0\mid1,0\mid1,0):\ J=8.
+\]
+The actual joint distribution, scale compatibility and physical cohort must
+therefore accompany the fraction of independently passing candidates.
+If the merged pair uses a scale determined by both halves, a first-half
+test may not be ready before the second half arrives. Early rejection or
+short-circuit observation cannot assume that unavailable scale, nor credit
+savings for statistics already computed by the producer. Predicted scales,
+buffering and requantization are distinct paid alternatives.
+
+\section{What a free packing oracle would overstate}
+Suppose r of the $2B$ halves are eligible, and grant an unrestricted K
+permutation that preserves each half's codes, numerical eligibility and pair
+compatibility. The best ideal packing uses
+\[
+ J_{\rm oracle}=(2B-r)+\lceil r/2\rceil
+              =2B-\lfloor r/2\rfloor
+\]
+issues: two low halves per FP8 issue and one issue for each remaining half.
+The adjacent controller's packing opportunity is
+$\lfloor r/2\rfloor-A\geq0$. This count is an oracle under its premises,
+not an online algorithm or a guarantee after re-encoding a new scale group.
+
+K permutations must move matching source and weight coordinates. They can
+change the finite summation order and invalidate an unchanged-reference claim.
+Current-row permutations can differ across M rows, disrupting stationary
+weight reuse. Gathering, row identities, scale reconciliation, buffering,
+metadata and reloads are real costs. This is distinct from merely reordering
+M rows while preserving each row's K reduction. Packing halves from different
+logical outputs into one dot product is not valid without a different block
+mapping: the K256 issue sums its two halves into the SAME128 outputs.
+
+\section{Cost and the concrete research implication}
+For fixed compatible pairs, let $S$ be a set of halves established eligible
+and let $f(S)$ count pairs fully contained in $S$. The marginal gain from
+adding half $i$ is zero when its partner is absent and one when its partner
+is present. Thus $f$ has the classical increasing-marginal-return
+(supermodular) property. This is about the restricted physical reward,
+not a monotonicity theorem for actual quantization error.
+If each eligibility observation costs $c>0$ and requires its partner's test
+before a low pair can be committed, acquiring one test then stopping has
+cost without a precision reward. Acquiring both can nevertheless be useful.
+One-step information value can therefore miss a profitable joint action.
+Costly and nonmyopic computation selection is already metareasoning prior
+art~\cite{hay}; this native-pair example is not a new general decision theorem.
+
+Let $C_H>0$ be the complete cost of one BF16 half issue, $C_L\geq0$ one
+compatible FP8 pair issue, and $C_O\geq0$ all additional observer, conversion,
+retention and mode-change costs for a pair. With fixed costs, the expected
+cost is
+\[
+ C_{\rm pair}=aC_L+(1-a)2C_H+C_O.
+\]
+It beats the same all-BF16 pair exactly when
+$a(2C_H-C_L)>C_O$. Already resident weights and retained partials can
+change these costs; do not replace them with a primitive ratio or CUDA time.
+Compare a feasible homogeneous FP8 mode and prepared fixed mixed layouts too.
+If a current bit-width decision changes scale groups or observers, its
+quality and cost must be reevaluated as one action.
+
+The useful question is not only whether cheap observations predict local
+error, but whether they select compatible groups that produce actual paid
+execution savings. A future discriminating record would retain half and
+joint decisions, numerical allowances, scale identities, adjacent pair counts,
+fixed/repacked controls and all service/state costs. It must distinguish
+numerical opportunity, grouping loss and observer overhead. A fixed cohort
+can be a legitimate design choice; this note imposes no universal grouping
+or deterministic all-network contract. No new prototype/model campaign is
+queued before the existing support validation and old-array diagnostic.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The interface and the counted object} (p.~\pageref{basis0}) and
+\emph{Marginal eligibility does not determine physical savings} (p.~\pageref{basis1}).
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-23-paired-precision.md}{paired precision}.
+
+Related implementation record: \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-11-24-controller-replay.md}{controller replay}.
+
+\begin{thebibliography}{9}
+\bibitem{bitfusion} H. Sharma et al. Bit Fusion: Bit-Level Dynamically
+Composable Architecture for Accelerating Deep Neural Networks. ISCA2018,
+arXiv:1712.01507v2. Refreshed III-C,IV-A/B,V-A,V-B1/B2; no hardware reproduction.
+\url{https://arxiv.org/html/1712.01507v2}.
+\bibitem{flexiq} J. Kim et al. FlexiQ: Adaptive Mixed-Precision Quantization
+for Latency/Accuracy Trade-Offs in Deep Neural Networks. EuroSys2026,
+arXiv:2510.02822v1; existing focused Sections3--5,7,8.3,8.9.
+\url{https://arxiv.org/html/2510.02822v1}.
+\bibitem{batching} M. Lam, Z. Yedidia, C. Banbury, V. J. Reddi.
+Quantized Neural Network Inference with Precision Batching.
+arXiv:2003.00822v1,2020; existing focused Sections3.3--3.5,4.1--4.3.
+\url{https://arxiv.org/html/2003.00822v1}.
+\bibitem{hay} N. Hay, S. Russell, D. Tolpin, S. E. Shimony.
+Selecting Computations: Theory and Applications. UAI2012,344--353;
+existing focused Section2,Definitions1--3,Theorems4--5.
+\url{https://people.eecs.berkeley.edu/~russell/papers/uai12-meta.pdf}.
+\end{thebibliography}
+\end{document}

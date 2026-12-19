@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Scale intervals, preparation transitions and output restoration}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and established foundations}
+All derivations and numerical constructions below are analytical, unimplemented,
+unexecuted.
+No earlier gate verifies this controller or its guarantees. The general
+apparatus already exists: feasible-set chasing\cite{chase,nested}, metrical
+task systems\cite{tasks}, rent-or-buy\cite{rental} and contraction gauges
+\cite{gauge}. Their algorithms or names are not claimed as our novelty.
+The useful target is a compact numerical-to-execution reduction with paid
+observations and a realizable native reference, not a new generic MTS theory.
+
+\section{One numerical interval admits different execution metrics}\label{basis0}
+Let $\mathcal A=\{0,\ldots,q-1\}$ be an ordered finite menu of scale
+exponents, $q\geq2$, with initial exponent $r_0\in\mathcal A$.
+At time t an observed nonempty interval $I_t\subseteq\mathcal A$ gives
+the exponents permitted by a declared numerical contract. An online action
+cannot see future intervals. Hard service requires $r_t\in I_t$.
+
+Two distinct transition models are
+\[
+ d_{\rm line}(a,b)=\lambda|a-b|,\qquad
+ d_{\rm flat}(a,b)=\mu\mathbf1\{a\ne b\},                 \tag{1}
+\]
+where $\lambda,\mu>0$ are symbolic costs. A flat full-frame programming
+charge is not absolute exponent distance. Actual preparation can be more
+complicated than either model. Common execution costs, observation, code
+emission and metadata have not disappeared from the system ledger.
+
+For line cost, the nearest projection $p_t=\operatorname{proj}_{I_t}p_{t-1}$
+is prefix-optimal, an existing one-dimensional chasing result. A direct
+proof sets $C_t=\sum_{i\leq t}|p_i-p_{i-1}|$: the minimum path cost
+ending at $x\in I_t$ is $C_t+|x-p_t|$. The induction uses the triangle
+inequality and the fact that $p_{t-1}$ itself is a permitted previous end
+state. Thus future knowledge cannot improve the prefix minimum $C_t$.
+This guarantee does not apply to a flat switch bill.
+
+For example, start at zero and request $I_t=[t,m]$, $t=1,\ldots,m$.
+Projection pays m flat switches; hindsight moves to m once. This is a
+setup-only ratio, not a chip-energy ratio. Adding common per-row work changes
+the total ratio. With a single request $[1,m]$, projection instead minimizes
+line movement; choosing its median can overpay for that metric.
+
+\section{A hard-interval median baseline and its actual bound}
+Maintain the intersection J of requests since the current phase began.
+Intersect J with each new request; when the intersection is empty, begin a
+new phase with that request. Keep the current point while it lies in J.
+Otherwise move to the lower median of J. This is a standard interval/phase
+construction, not an asserted new general online algorithm.
+
+\begin{proposition}
+Let P be the number of phases and $K_q=1+\lfloor\log_2q\rfloor$.
+The median policy makes at most $K_qP$ moves. If OPT denotes the least
+number of flat switches from the same initial state, then
+\[
+             \mathrm{ALG}\leq K_q(\mathrm{OPT}+1).          \tag{2}
+\]
+\end{proposition}
+\begin{proof}
+After selecting a median, a later nonempty intersection that excludes it
+has at most half as many candidates as the intersection at that selection.
+Hence there are at most $K_q$ moves per phase, including its initial move.
+At a phase boundary, the new interval is disjoint from some interval in
+the preceding phase: intervals have the pairwise-intersection property.
+Every offline path must move between those two requests. Consecutive such
+time windows have disjoint movement indices, so OPT is at least $P-1$.
+\end{proof}
+For $q=2^h$, nested halves excluding the current online point force h
+switches, while hindsight can select the final point once. This is the
+classical logarithmic interval obstruction, not a new lower-bound theory.
+The additive term in (2) matters, including when OPT is zero. Costs of
+learning J and producing the operands still need to be paid.
+
+\section{Every interval in a small menu has an exact native realization}
+Fix E4M3FN with normal powers $2^{-6},\ldots,2^8$, operand FTZ, FP32
+nearest-even products/additions and an illustrative K256/N128 interface.
+Choose $q\leq15$ and a fixed BF16 RHS $W_0$ with entries $\pm2^{-6}$.
+For each resident state $r\in\mathcal A$, prepare $W_r=2^rW_0$.
+All these RHS values remain normal and exact in E4.
+
+For any requested interval $[j,k]\subseteq\mathcal A$, form a source row
+containing BOTH values
+\[
+                  x_H=2^{j+8},\qquad x_L=2^{k-6}.          \tag{3}
+\]
+Other entries repeat one of those values. These are normal BF16 powers.
+After scaling by $2^{-a}$, every source entry is normal exact E4 if and
+only if $a\in[j,k]$. The largest source enforces $a\geq j$ and the
+smallest enforces $a\leq k$. If the two values coincide, their native
+normal range still gives the full appropriate interval.
+
+At action $a=r\in I_t$, the native matrix product already equals the
+original $xW_0$. Full RHS frames are 32 KiB. Fifteen prepared frames take
+480 KiB before headers/staging;
+this is not a proof of programming bandwidth or complete-network residency.
+Initial/unused preparation is paid, and one active RHS state is assumed.
+
+All exact reference products have a common quantum $2^{k-12}$. Their two
+magnitudes differ by at most $2^{14}$. Any signed partial-sum numerator
+over 256 entries is at most $256\cdot2^{14}=2^{22}$.
+Thus all partials are exact FP32, independently of summation order. Native
+products are within $2^{-12}$ and $2^{16}$; exponent range is ample.
+Two BF16 K128 partials and their FP32 merge provide the same reference.
+RHS signs may use a fixed full-rank Hadamard column family; the construction
+is an arithmetic realizability witness, not a learned-network benchmark or
+a lower bound against all specialized arithmetic.
+
+For $q=15$, the nested request sequence $[t,14]$, $t=1,\ldots,14$,
+has projection/median/hindsight switch counts 14/4/1 with lower medians.
+These are analytical predictions, not executed results or energy measurements.
+
+\section{The mandatory strong control changes the problem}\label{basis1}
+The hard-switch model omits a legal alternative. Keep ANY prepared RHS
+$W_r$ resident, choose $a\in I_t$, compute with $2^{-a}x$ and $W_r$,
+and multiply the returned vector by $2^{a-r}$. This restores $xW_0$.
+The same integer partial-sum bound proves exactness for this particular
+family; all encoded operands remain normal and the final FP32 word agrees.
+For arbitrary real networks, finite scaling, quantization and accumulation
+require another proof. Product-preserving gauges alone do not provide it.
+
+Let $\delta\geq0$ be the incremental output-rescaling price. If $r\in I_t$,
+choose $a=r$ and avoid it; otherwise pay $\delta$. State-dependent service is
+\[
+                 f_t(r)=\delta\mathbf1\{r\notin I_t\}.     \tag{4}
+\]
+The matrix scale decision is now soft service plus preparation transitions,
+an ordinary metrical task instance. An exact finite offline recurrence is
+\[
+ F_t(r)=f_t(r)+\min\{F_{t-1}(r),\ \mu+\min_bF_{t-1}(b)\}, \tag{5}
+\]
+with $F_0(r_0)=0$ and all other initial costs infinite. An O(q) update uses
+one minimum and q additions/comparisons. This is an offline oracle recurrence,
+not an online algorithm merely because its state update processes prefixes.
+An online controller cannot retrospectively choose its earlier state.
+
+If rescaling is already fused or represented by an accepted output header,
+$\delta$ may be zero INCREMENTALLY and the switching opportunity can vanish.
+If prepared-bank selection requires no reprogramming, $\mu$ can be zero
+instead. Neither positive price may be inferred from its name. Matrix
+execution, source scanning and encoding costs are common only under a proved
+matched schedule; altered overlap can prevent scalar cancellation.
+
+\section{One useful online specialization and a composition counterexample}
+Suppose one nonempty interval I remains fixed for an unknown number T of
+requests, the initial resident r is outside I, and all other per-row costs
+are identical. Hindsight incremental cost is $\min(T\delta,\mu)$.
+For positive prices, rent output rescaling until the next rental would make
+the accumulated bill at least $\mu$, then install a legal RHS once.
+The pre-purchase bill is below $\mu$, so total cost is below $2\mu$ after
+purchase; before purchase it equals the optimal rental bill. This is the
+classical deterministic two-competitive ski-rental rule\cite{rental}.
+It requires no fitted future-input distribution or extra GEMM.
+
+This local guarantee does NOT compose automatically over changing intervals.
+For singleton-length episodes $I_t=[t,m]$, $r_0=0$, $\delta=\mu$, a
+policy that installs the closest legal state is optimal in EACH episode
+from its own entry state, yet pays m times the global hindsight bill.
+Hindsight installs m at the start. Different policies leave different prepared
+states. A composition proof must compare entry/exit capabilities, charge a
+reset/bridge, or use a true coupled online analysis. An actual mandatory
+weight-version replacement can create a common boundary, but that event and
+its costs must be established, not invented to make the theorem compose.
+
+\section{A separate state-information consequence: analytical, outside the first gate}
+An interval-valued numerical query does not make an exact cost-history query
+interval-valued. Consider a fresh weight version with no resident bank: the
+first preparation costs $\mu$ for any state. Take $T\geq1$ singleton
+requests $I_t=\{j_t\}$ and positive prices with $T\delta<\mu$.
+Let $n_c$ be the number of requests with $j_t=c$, so $\sum_cn_c=T$.
+The hindsight cost conditioned on ending in state c is exactly
+\[
+                  F_T(c)=\mu+\delta(T-n_c).                 \tag{6}
+\]
+Indeed preparing c once attains it; any path with an extra preparation costs
+at least $2\mu>\mu+T\delta$ and cannot improve it. All these singleton
+requests have the native construction above.
+
+A summary that must answer EVERY exact state-conditioned query $F_T(c)$
+therefore distinguishes every histogram. The exact number of possible
+histograms is $\binom{T+q-1}{q-1}$, requiring at least
+$\lceil\log_2\binom{T+q-1}{q-1}\rceil$ bits. Retaining the histogram is
+a sufficient representation; combinatorial indexing attains the state count
+without implying cheap updates/decoding. This is elementary counting and
+state-query distinguishability, not new generic information theory.
+An arbitrary-precision real is not a fixed-size counterexample to the bit
+bound. Conversely, this is NOT a lower bound for only the current best action,
+one scalar minimum, approximate regret or every possible controller. With a
+fixed resident anchor or long sequences permitting profitable switches,
+(6) is not the cost recurrence; those premises must not be dropped.
+This additional theory is not included in the already written first-gate
+protocol and must not be presented as verified by its eventual result.
+
+\section{Scientific content and the next falsification}
+The constructive bridge is: derive exact allowed native intervals, distinguish
+numerical scale from persistent preparation state, include a legal output
+restoration route, and then choose an online comparison model whose costs and
+end states match the interface. The general theories already express these
+steps. A new contribution must be the compact numerical reduction, useful
+policy/synthesis law and paid implementation across classes, not renaming
+chasing, ski rental or MTS.
+
+A bounded first check should compare all four controls on matched full native
+word references: nearest projection, median phases, unchanged RHS plus output
+restoration, and the soft-service offline oracle. Check zero-price cases and
+the invalid composition claim. Do not select a policy using future source
+intervals or an unearned cost model. Synthetic setup units do not estimate
+hardware energy; model inference is premature until a useful priced region
+and actual observation/preparation service survive.
+
+The task-sequence comparator also has a boundary: in an approximate neural
+trajectory, a different precision policy can create different later tensors.
+Competitive regret on the chosen realized interval stream is not automatically
+a comparison of both policies' own network trajectories. The article and
+retained relational simulation work supply that separate obligation.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{One numerical interval admits different execution metrics} (p.~\pageref{basis0}) and
+\emph{The mandatory strong control changes the problem} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{chase} J. Friedman and N. Linial. On convex body chasing.
+DCG 9, 293--321, 1993. \url{https://doi.org/10.1007/BF02189324}.
+Focused introduction and p.295 footnote; main planar proofs not audited.
+\bibitem{nested} N. Bansal et al. Nested Convex Bodies are Chaseable.
+SODA 2018, 1253--1260. \url{https://doi.org/10.1137/1.9781611975031.81}.
+Focused introduction/background and bounded-instance opening; main proofs
+not audited. Historical open statements are not current field limits.
+\bibitem{tasks} A. Borodin, N. Linial and M. E. Saks. An Optimal On-Line
+Algorithm for Metrical Task System. JACM 39(4), 745--763, 1992.
+\url{https://doi.org/10.1145/146585.146588}.
+Focused abstract/introduction/definitions; main bounds not audited.
+\bibitem{rental} H. Zhang and V. Conitzer. Combinatorial Ski Rental and
+Online Bipartite Matching. EC 2020, 879--910.
+\url{https://doi.org/10.1145/3391403.3399470}.
+Earlier focused review retained; current full-PDF refresh inaccessible.
+General combinatorial results require their own premises.
+\bibitem{gauge} P. Sao et al. Contraction-Gauge Preconditioning for
+Quantized Matrix Multiplication. arXiv2607.18745v1, 2026.
+Existing focused review retained; no reproduction or new proof audit.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\F}{\mathrm F}
+\title{A finite dither law for an integer observation bank}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\paragraph{Status and purpose.}
+Classical subtractive dithering and moment bounds are NOT new contributions.
+Fixed-operator randomized trace/norm estimation is established~\cite{avron}.
+WitCert already co-designs a controlled dither quantizer with a cheap runtime
+certificate~\cite{witcert}; Wannamaker discusses analog versus digital laws
+and endpoint conventions~\cite{wannamaker}. The present extension
+asks whether an integer \emph{observer}, with the served products unchanged,
+can be analyzed through its own joint random law instead of adding a worst-case
+coefficient-error norm. It follows the negative deterministic-INT8 observer
+experiment, run48894602954. No practical gain, novelty, finite-device proof or
+selected PhD topic is claimed.
+
+\paragraph{Fixed objects.}\label{basis0}
+Let $X,Q\in\mathbb R^{m\times K}$ be the source and its fixed nearest-grid
+candidate, $D=Q-X$, and let $D_8\in\mathbb R^{m\times K}$ be a fixed integer-grid
+approximation to $D$. Let $W\in\mathbb R^{N\times K}$ be the unchanged prepared
+weight matrix. All these objects are fixed before the current bank coins.
+There are $s=63$ independent sign columns $r_j\in\{-1,1\}^N$.
+Within a reduction block $g$ of at most256 coordinates, write
+$W_{ni}=2^{w_g}c_{ni}$ with integer $c_{ni}$.
+The exact coefficient is $C_{ij}=\sum_n c_{ni}r_{nj}$ and
+$V_{ij}=2^{w_g}C_{ij}$ for $i\in g$.
+
+Select a power-of-two $b_g=2^{t_g}$ \emph{before} $r_j$, using
+$L_g=\max_{i\in g}\sum_n|c_{ni}|$, with
+\[
+ L_g\le126b_g,\qquad t_g\le8,\qquad \tau_g=2^{w_g}b_g.
+\]
+A scale chosen from the realized $C$ is NOT covered below. If no such scale
+exists, reject this design without resampling. Under the declared bound,
+$a_{ij}=C_{ij}/b_g$ lies on the $1/256$ lattice and $|a_{ij}|\le126$.
+For independent exact uniform integer coins
+$u_{ij}\in\{-128,\ldots,127\}$, independent also of all signs, set
+\[
+ q_{ij}=\left\lfloor a_{ij}+\frac{u_{ij}}{256}+\frac12\right\rfloor,
+ \qquad
+ \widetilde V_{ij}=\tau_g\left(q_{ij}-\frac{u_{ij}}{256}-\frac1{512}\right).
+\]
+This is the specified half-up rule, NOT unspecified nearest-even rounding.
+The containing range gives $q_{ij}\in[-126,126]$ without saturation.
+
+\begin{proposition}[Finite conditional error law]
+Conditioned on the complete sign bank, the errors
+$\eta_{ij}=\widetilde V_{ij}-V_{ij}$ are independent and uniform on
+\[
+ \frac{\tau_g}{512}\{-255,-253,\ldots,253,255\}.
+\]
+Their conditional distribution does not depend on the sign bank. Consequently
+$\eta$ is independent of the signs in this ideal finite-coin model, has zero
+mean and variance
+\[
+ \sigma_i^2=\tau_g^2\frac{256^2-1}{12\cdot256^2},\quad i\in g.
+\]
+\end{proposition}
+\begin{proof}
+Put $z=256a_{ij}\in\mathbb Z$. Reducing $z+u_{ij}+128$ modulo256 permutes
+all256 residues as $u_{ij}$ ranges over its support. The normalized rounding
+error before centering is $1/2-h/256$ for these residues $h$.
+Subtracting $1/512$ centers the resulting odd grid. The product distribution
+is the same for every conditioned sign realization. The variance is that of
+a uniform integer on256 consecutive values, divided by$256^2$ and scaled
+by$\tau_g^2$. No continuous-uniform approximation is used.
+\end{proof}
+
+\paragraph{An enlarged mean can still bound the desired error.}
+For each direction let $Z_j=D_8\widetilde V_{:,j}$ and $U_j=\|Z_j\|_2^2$.
+Define $\mu=\|D_8W^T\|_\F^2$ and
+\[
+ \nu=\mathbb E U_j=\mu+\sum_{i=1}^{K}\sigma_i^2\|D_{8,:,i}\|_2^2\ge\mu.
+\]
+The normalized dither entries are independent, centered, unit-variance and
+have fourth moment at most3; signs have fourth moment1. For a matrix $A$
+and such an independent vector $z$, with columns $A_i$,
+\[
+ \mathbb E\|Az\|_2^4
+ =\|A\|_\F^4+2\|AA^T\|_\F^2
+  +\sum_i(\mathbb E z_i^4-3)\|A_i\|_2^4
+ \le3\|A\|_\F^4.
+\]
+Apply this to $A=[D_8W^T,\ D_8\operatorname{diag}(\sigma_i)]$.
+Thus $\mathbb E U_j^2\le3\nu^2$. An elementary Hermite-interpolation
+majorant, followed by the same fixed-count Chernoff calibration as the
+existing generic gate, controls the lower tail of
+$\sum_j U_j$ relative to$\nu$. Since $\mu\le\nu$, the same event also
+bounds$\mu$. This is a conservative surrogate, not an unbiased estimate of
+$\mu$: added noise can cause false refusals. Merely unbiased stochastic
+rounding does not establish this independent additive-noise model.
+
+For completeness, when $\nu>0$ and $\theta>0$, set $f(x)=e^{-\theta x}$
+and $a=3\nu$. The quadratic agreeing with$f$ at0 and$a$ and with$f'$ at$a$
+majorizes$f$ on$x\ge0$: the Hermite remainder has the sign of
+$f'''(\xi)x(x-a)^2$, hence is nonpositive. Its quadratic coefficient is
+$[1-e^{-\theta a}(1+\theta a)]/a^2\ge0$.
+Using $\mathbb EU=\nu$ and $\mathbb EU^2\le3\nu^2$ therefore gives
+\[
+ \mathbb E e^{-\theta U}\le\frac23+\frac13e^{-3\theta\nu}.
+\]
+The case$\nu=0$ has$U=0$ almost surely. Zubkov~\cite{zubkov} is a general
+moment/Laplace comparator; the particular polynomial above is derived here,
+not attributed to an unmatched theorem in that paper.
+
+\paragraph{Bridge and native arithmetic remain necessary.}
+A target bound for $DW^T$ still adds
+\[
+ \|(D-D_8)W^T\|_\F
+ \le\sum_g\|D_g-D_{8,g}\|_\F\|W_g\|_\F.
+\]
+A nearest residual grid of step$\Delta/128$ has coordinate error at most
+$\Delta/256$; primary row/block steps therefore supply an explicit bound.
+The unchanged receiving-kernel errors must also be added. Finite observation
+arithmetic, reduction and outward scalar controls require their own radius.
+None is absorbed silently into the probabilistic statement.
+
+\paragraph{A hardware packing question, not a free operation.}
+One K256/N128 panel can contain the63 columns of$q$,63 columns of$u$ and one
+column of ones: $2s+1=127\le128$. With common block scale$\tau_g$, denote the
+three emitted products by$O_q,O_u,O_1$. The intended observation is
+\[
+ O_q-2^{-8}O_u-2^{-9}O_1\mathbf1_s^T.
+\]
+All128 physical FP32 returns remain paid; no egress reduction is claimed.
+The dither operand includes$-128$, unsupported by the old restricted-code
+helper and requiring a separately specified full-signed8 observer path.
+For residual codes of magnitude at most64, a K256 integer partial has
+absolute sum at most$256\cdot64\cdot128=2^{21}$, so INT32 and FP32 conversion
+can be exact before scaling. Merges and final subtractions still round.
+Fresh dither generation, three bank sections, conversion, control, RHS
+programming, buffer lifetimes and fallback are paid. Existing preparation
+orientation/pool conditions remain; a seeded PRNG is not exact iid by fiat.
+
+\paragraph{Prespecified finite check (now executed below).}\label{basis1}
+The gate exhausts the256 phase residues and256 dither values, including negative
+ties, saturation headroom and the$-128$ code, and independently audits the exact
+joint law and moment expansion on a tiny complete sign domain. Only then
+consider a frozen-capture opportunity test, with scales from weight L1 bounds,
+all old controls and no seed/budget fitting. Compare prior moment/observer
+work and WitCert before claiming any narrow novelty. This mechanism is not
+already validated merely because the deterministic observer passed word tests.
+
+\paragraph{Executed finite gate, not a practical result.}
+Run48898339690 succeeded at
+\texttt{5113aa34ed8f\allowbreak{}06cfaeca20ae\allowbreak{}8114662ac9ee\allowbreak{}5d70}:
+23 tests,393216 translated scalar cells,1024 complete tiny joint states and
+574 native FP32 words independently checked. The scalar alphabet has65536
+distinct phase/dither pairs. A prior test failure exposed a NumPy exponent
+leaking into Fraction internals; it was fixed and both logs are retained.
+No source/weight model download, neural inference, energy measurement or
+native RNG validation occurred.
+
+For weight rows$(1,2,1)$ and$(-2,1,1)$, source row$(1,-3,5)$ is in the
+nullspace. With a four-valued dither and step4, its target energy is0 but
+the observer's exact mean energy is$175/4$ and every enumerated observation
+has energy at least$1/4$. Thus a correct enlarged-mean certificate can still
+refuse a harmless computation. These are constructed exact witnesses, not
+an operational neural failure rate.
+
+\paragraph{Required simpler comparator before a capture test.}
+The existing exact-prepared-coefficients note ALREADY gives balanced base256
+digits. It is not a new identity: write
+\[
+ C=C_0+256C_1,\qquad C_0,C_1\in[-128,127]\cap\mathbb Z.
+\]
+For63 directions, two digit blocks occupy126 of128 N columns. The proposed
+full-signed8 K256 observer can apply these digits to the same fixed$D_8$ in
+one panel, then assemble$O_0+256O_1$. This preserves prepared coefficients
+exactly, needs no extra dither and still requires the$D-D_8$ bridge. The
+previous BF16 direct observer used exact digits with a different source/core
+format; do not silently claim its cost already validates this new path.
+
+Let $J=\lceil K/256\rceil$, binary32 unit roundoff $u_{32}=2^{-24}$ and
+$\gamma_t=tu_{32}/(1-tu_{32})$ for $tu_{32}<1$.
+If native per-component merge depth is$J$ and scales remain exact/normal,
+define an upper prepared component bound
+\[
+ S\ge\sum_g\|D_{8,g}\|_\F
+       \bigl(\|B_{0,g}\|_\F+256\|B_{1,g}\|_\F\bigr),
+\]
+where$B_{h,g}$ are the digit matrices including their fixed weight scale.
+Then the standard merge-plus-one-add allowance is
+\[
+ \rho_{\rm two}\ge\bigl[\gamma_J+\gamma_1(1+\gamma_J)\bigr]S.
+\]
+For dither, the analogous sufficient bound uses
+$\|B_{q,g}\|_\F+2^{-8}\|B_{u,g}\|_\F+
+2^{-9}\sqrt{s}\|B_{1,g}\|_2$ and$\gamma_2$ for the final two subtractions.
+All descriptors, rounding and encoding remain paid. This componentwise
+bound can avoid multiplying every low-digit error by256 through a single
+full-bank transformation norm. No executed two-digit result is claimed yet.
+
+The exact two-digit path is a required strong baseline for the next unchanged
+capture test. A larger mean alone does not prove stochastic dominance of
+the exact and dithered observations. The latter must earn any extra RNG,
+metadata or law complexity through the actual admission/cost comparison.
+
+\paragraph{Equal panel price is not equal energy.}
+For fixed probe count$s$, one code plane and two code planes have the same
+N128 issue count whenever$2s\le128$. Coefficient precision reduction then
+does not reduce this panel count or its full padded physical return/program
+control. It can still change active MACs, zero gating, toggling, encoding and
+statistic work. These are separate cost components. In particular two exact
+planes and the127-column dither construction must be compared before claiming
+that the latter's additional random law buys hardware savings.
+
+Likewise an issue index above1 is not an energy impossibility result. If a
+baseline has$B>0$ high issues, define$h=H/B$ and$l=L/B$ from the policy's
+high/low issue counts$H,L$, and let$x$ contain its other operation/traffic
+counts divided by$B$. Its relative energy under a specified linear accounting model is
+$h+e_l l+p\cdot x$, where$e_l$ is low-issue energy relative to one high issue
+and$p$ lists the corresponding nonnegative normalized prices. The surface
+$e_l l+p\cdot x=1-h$ is a break-even condition, not a measured energy law.
+Differing precision, padding and dataflow can change all these prices. Native
+word validity, latency, energy and final neural accuracy are distinct claims.
+Do not prune an energy hypothesis solely because equal-price issue accounting
+or a serialized uniform-lane timing scenario loses. A componentwise-dominated
+implementation, or one losing under an explicitly justified energy range,
+is a stronger reason to park it. This is a methodological correction, not a
+new physical theorem or permission to fit prices after seeing outcomes.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Fixed objects} (p.~\pageref{basis0}) and
+\emph{Prespecified finite check (now executed below)} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-low-precision-observer.md}{2026-12-12 low precision observer} (run 48894602954).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-finite-dither-observer.md}{2026-12-12 finite dither observer} (run 48898339690).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{avron} H. Avron, S. Toledo. Randomized algorithms for estimating
+the trace of an implicit symmetric positive semi-definite matrix.
+Journal of the ACM58(2),Article8,2011.
+\url{https://doi.org/10.1145/1944345.1944349}.
+\bibitem{wannamaker} R. A. Wannamaker et al. A Theory of Nonsubtractive Dither.
+IEEE TSP48(2),499--516,2000. Canonical focused reading on11December;
+author copy unavailable in the12December refresh. Analog results are not
+silently cited as proof of the finite proposition above.
+\url{https://doi.org/10.1109/78.823976}.
+\bibitem{witcert} F. Wei et al. WitCert: Sound Runtime Risk Observability
+and Gating for KV-Cache Quantization. arXiv2607.28699v3,2026;
+focusedSections4.2,6.2.3,6.3.6.
+\url{https://arxiv.org/html/2607.28699v3}.
+\bibitem{zubkov} A. M. Zubkov. Two-sided inequalities for Laplace transforms.
+Theory of Probability and its Applications43(4),676--681,1999;
+Russian original43(4),767--773,1998.
+\url{https://doi.org/10.1137/S0040585X97977197}.
+\end{thebibliography}
+\end{document}

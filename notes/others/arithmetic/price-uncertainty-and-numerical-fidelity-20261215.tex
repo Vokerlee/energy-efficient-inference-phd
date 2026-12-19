@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Price uncertainty and numerical fidelity in accelerator comparisons}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status and purpose}
+This is an analytical baseline, not a new experiment, an energy measurement,
+an established novelty claim or a selected dissertation topic. General identifiability, linear estimation
+and robust optimization are established mathematics. Decision-directed
+measurement allocation also has an existing baseline~\cite{fiez}; instruction
+energy modeling has an accelerator-specific baseline~\cite{wang}. Neither is
+reintroduced here. The question is what remains to be established when numerical
+semantics affect the ACTIVITY being priced, rather than only the accuracy of
+a fixed coefficient estimate. No algorithm from either source was implemented.
+
+\section{Two uncertainties and a declared model}\label{basis0}
+Fix one external input $x$ and two execution policies $A,B$ on one declared
+architecture. A policy includes its adaptive control and the native arithmetic
+semantics being compared. Let $d\ge1$ be the number of energy features and let
+$c_A,c_B\in\R_{\ge0}^d$ be their actual reference activity vectors. Coordinates
+may count different kinds of events and consequently have different physical
+units. A finite source stream or fixed input cohort can replace $x$ if the
+scope is held the same for both policies.
+
+Assume a justified additive model
+\[
+ E_j=c_j^\top\theta+\xi_j,\qquad j\in\{A,B\},
+ \quad \theta\in\R_{\ge0}^d,\quad |\xi_A-\xi_B|\le\beta,
+ \qquad \beta\ge0.
+\]
+Here $E_j$ is energy over that scope, $\theta_i$ is energy per unit of feature
+$i$, and $\xi_j$ is the remaining model discrepancy. A finite bound $\beta$
+is an ASSUMPTION requiring evidence, not supplied by an instruction count.
+Background power times execution duration must either be included as an
+appropriately priced feature, separately bounded, or proved to cancel.
+Overlapped latency is not generally this additive energy model.
+
+Put $v=c_A-c_B$. Negative $E_A-E_B$ means $A$ uses less energy. Let
+$\mathcal D\subset\R^d$ be a nonempty enclosure for the true $v$, obtained
+from an explicitly justified numerical-fidelity analysis. Its acquisition is
+paid. Uncertainty about a reference branch or activation can change $v$ even
+when host execution is deterministic. A cheap trajectory does not supply the
+reference trajectory's activity. Common source and state dependencies should
+be retained; independently boxing two policies may enlarge $\mathcal D$.
+
+Let $m\ge1$ calibration observations have known feature rows
+$h_i^\top$, forming $H\in\R^{m\times d}$. Write $y\in\R^m$ for their
+observed energies and $\varepsilon_i\ge0$ for valid error bounds. A price set is
+\[
+ \Theta=\{\theta\in\R_{\ge0}^d:
+       |h_i^\top\theta-y_i|\le\varepsilon_i,\ 1\le i\le m\}.
+\]
+Assume $\Theta$ is nonempty and contains the true prices. Every row must
+correspond to an available calibration experiment or valid prior constraint.
+Simulator-dependent errors in $H$ cannot silently be treated as response
+noise. Operand-dependent switching can invalidate one shared price vector;
+its effect needs features, restrictions or an explicit discrepancy allowance.
+
+\section{Classical contrast identifiability, with its exact scope}
+For this section only, calibration is exact: $H\theta=y$. Suppose its
+nonnegative solution set contains a strictly positive $\theta_0$. The
+activity contrast $v$ is known exactly and is fixed before inference.
+
+\begin{proposition}[Standard linear identifiability specialized to a contrast]
+The scalar $v^\top\theta$ is the same for every nonnegative solution of
+$H\theta=y$ if and only if $v\in\operatorname{row}(H)$.
+\end{proposition}
+\begin{proof}
+If $H^\top a=v$ for some $a\in\R^m$, then $v^\top\theta=a^\top y$.
+Conversely, if $v$ is not in the row space, orthogonal decomposition supplies
+$u\in\ker H$ with $v^\top u\ne0$. Since $\theta_0$ is strictly positive,
+both $\theta_0+t u$ and $\theta_0-t u$ remain nonnegative for sufficiently
+small $t>0$. They give the same calibration but distinct contrasts.
+\end{proof}
+The interior premise matters: positivity or other prior constraints can
+identify a contrast at a boundary even without the row-space condition.
+Failure to identify its VALUE does not imply failure to identify its SIGN.
+For instance a known positive price can give a strict sign without fixing
+the price's value. This proposition is not a hardness result or a new
+observability theorem.
+
+For bounded calibration errors, any coefficients $a$ with $H^\top a=v$
+give the deterministic certificate
+\[
+ |v^\top\theta-a^\top y|
+ \le \sum_{i=1}^m |a_i|\varepsilon_i.
+\]
+Minimizing this upper bound is an existing linear optimization problem.
+It need not be the tightest certificate after positivity, other prior bounds
+or error correlations are included. Repetition only reduces an error term
+when its statistical or deterministic model justifies that reduction;
+a fixed systematic discrepancy is not removed by repeated identical runs.
+
+\section{A real interface identity and a conditional reduction}
+Within ONE fixed native mode of the known interface, let $I$ count issued
+LHS vectors and let $L$ count bytes issued at that LHS boundary. The interface
+gives $L=256I$. This identity does not describe source-memory bytes read,
+RHS service, internal switching, result retirement, or full execution time.
+For example converting a BF16 source to FP8 can still require reading its
+original BF16 data before issuing the narrower representation.
+
+In a restricted energy component with two disjointly defined prices,
+\[
+       E_{\rm component}=\theta_I I+\theta_L L
+                  =I(\theta_I+256\theta_L),
+\]
+all legal calibration rows for these two features lie on a line. The two
+prices are not separately identifiable from those rows, yet the combined
+price suffices for ALL programs in this restricted component model. This is
+an elementary consequence of the interface identity, not a measured energy
+relation or a new calibration algorithm. Prices must not double-count the
+same activity.
+
+BF16 and FP8 need not have the same combined price despite equal issued
+bytes. Mode-specific events need separate prices or a justified relation.
+Omitted energy components must cancel or be bounded before this component
+comparison can imply a whole-device result. No RHS rate, M128 constraint,
+partial-result protocol, native INT4 mode or energy coefficient is inferred.
+
+\section{A joint certificate and why either refinement can be insufficient}\label{basis1}
+For the general uncertainty sets above, define extended-real bounds
+\[
+ U=\sup_{v\in\mathcal D,\,\theta\in\Theta}v^\top\theta+\beta,
+ \qquad
+ L=\inf_{v\in\mathcal D,\,\theta\in\Theta}v^\top\theta-\beta.
+\]
+Then $U<0$ certifies $A$ is cheaper and $L>0$ certifies $B$ is cheaper.
+These are ordinary robust bounds. The Cartesian product is a relaxation
+if price and activity uncertainty are coupled. The suprema can be infinite;
+writing them supplies neither a finite bound nor an inexpensive solver.
+
+For an illustrative independent enclosure
+$\mathcal D=v_0+[-r_1,r_1]\times\cdots\times[-r_d,r_d]$, with
+$r_i\ge0$ and $\theta\ge0$, the inner extrema are exactly
+\[
+ \sup_{v\in\mathcal D}v^\top\theta=(v_0+r)^\top\theta,
+ \quad
+ \inf_{v\in\mathcal D}v^\top\theta=(v_0-r)^\top\theta.
+\]
+They need not be attainable by real reference activity when the box is only
+an enclosure. Numerical-fidelity refinement shrinks $\mathcal D$;
+calibration refinement shrinks $\Theta$. Both can tighten a cost comparison,
+but there is no general substitution of one for the other.
+
+As analytical abstract controls, exact $v=(1,-1)$ with calibration
+$\theta_1+\theta_2=3$, $\theta_i>0$, permits opposite cost rankings.
+Conversely exact prices $\theta=(2,1)$ and possible activity contrasts
+$\mathcal D=\{(1,-1),(-1,1)\}$ also permit opposite rankings. Thus a perfect
+numerical trajectory does not universally remove calibration uncertainty,
+and perfect calibration does not universally remove trajectory uncertainty.
+With $\theta=(1,1)$ the latter two activity states instead have the same
+zero contrast. Trace recovery would then solve a stronger problem than this
+cost claim requires. These are mathematical examples with positive prices,
+not claimed reachable accelerator traces or performed measurements.
+
+\section{Scientific assessment and the next discriminating obligation}
+The baseline links concepts C and D without conflating host cost, target
+activity and target energy. It does NOT establish a new unified scientific
+apparatus: its present general ingredients are classical. It also does not
+justify a calibration campaign on hardware we have not measured.
+
+A substantive next result would need an operationally useful class in which
+legal calibration actions and source-dependent numerical activity jointly
+admit a new tight bound, a cheaper same-claim verification procedure, or a
+constructive rule beyond the existing methods under the SAME access and
+cost assumptions. Fixed known linear features alone return to an existing
+experimental-design problem. Unmodeled feature variation must first be
+bounded or exposed; calling it random noise is not a solution.
+
+Before code, specify one actual claim from an existing prototype, its valid
+activity enclosure, legal source access, and which price directions can be
+measured or bounded without RTL work. If those are missing, retain this as a
+model-validity component and pursue the other B/C/D candidates. Do not select
+a whole PhD, launch a neural sweep, or add another toy numerical gate merely
+because these elementary examples have opposite rankings.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two uncertainties and a declared model} (p.~\pageref{basis0}) and
+\emph{A joint certificate and why either refinement can be insufficient} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{fiez} T. Fiez, L. Jain, K. G. Jamieson, L. Ratliff.
+Sequential Experimental Design for Transductive Linear Bandits.
+NeurIPS32,2019. Focused Sections1--3; proofs not reproduced.
+\url{https://proceedings.neurips.cc/paper/2019/hash/8ba6c657b03fc7c8dd4dff8e45defcd2-Abstract.html}.
+\bibitem{wang} J. Wang. Improving Energy Efficiency of Machine Learning
+Software with an Instruction-Level Dynamic Energy Model for DNN Accelerators.
+Berkeley technical report UCB/EECS-2025-124,2025.
+Focused Sections3.1--3.2 and4.1; no independent energy reproduction.
+\url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2025/EECS-2025-124.html}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,135 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{Zero preservation, exact continuation and retained matrix state}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{A finite lower bound on the prefix error}\label{basis0}
+Consider the 255 signed INT8 codes \(-127,\ldots,127\),
+with a fixed common scale. Encode each value into a four-bit
+prefix and a four-bit suffix, recover the original value
+exactly from the two fields, and let the prefix alone decode
+to a scalar representative. Suppose the prefix for input zero
+decodes to zero. Then the largest absolute prefix error is
+at least 15 code units.
+
+To prove the bound, assume the error is strictly smaller than 15.
+The zero prefix cannot represent any of the 113 integers
+from \(-127\) to \(-15\), or any of the 113 integers from
+15 to 127. No other prefix centre can represent an integer
+from both of those sets, since they are at least 30 apart.
+Exact reconstruction with four suffix bits allows at most
+16 integers per prefix. Each side therefore needs at least
+eight nonzero prefixes. Including the zero prefix gives
+at least seventeen states.
+
+The bound is attainable. Carry the sign and the three high
+magnitude bits in the prefix field. The low magnitude bits
+are the suffix. Decode either signed zero prefix to zero.
+For a nonzero high magnitude \(h\) use the signed centre
+\(16h+8\). The default prefix misses at most 8 units there
+and at most 15 units for the two zero prefixes. A sign-magnitude
+prefix without centering also preserves zero and attains
+15 units. Its first array can use the small signed magnitude
+times a per-packet scale. A centered prefix needs a lane-wise
+expansion when the high magnitude is nonzero.
+
+Alternatively split \(q=16 h+\ell\), where \(h=\lfloor q/16\rfloor\)
+and \(\ell\) is the unsigned low nibble. Decode the prefix
+as \(16h+8\) and its continuation as \(\ell-8\).
+The worst prefix error drops to 8, and a code of zero
+has prefix representative 8. For one packet with weight
+matrix \(W\) this prefix product can be computed as
+\(16Wh+8W\mathbf1\). The second term is a static sum
+of each packet's weight rows, multiplied by the applicable
+activation and weight scales. This is a fixed offset
+per packet, distinct from a norm bound or an affine correction
+learned from model outputs. Both digits can be transported
+in four bits in the three constructions. The signed
+expansions that feed an array can require a wider internal
+encoding or the described offset operation. Transport size
+does not determine the issue width.
+
+\paragraph{Changing the split.}
+For a \(b\)-bit prefix and an \(8-b\)-bit suffix, write
+\(m=2^{8-b}\). The same counting argument yields a minimum
+worst prefix error of \(m-1\) if zero must be represented exactly.
+If the radius were at most \(m-2\), the \(129-m\) inputs on
+each side outside that radius need \(2^{b-1}\) distinct prefix
+states on that side. A further state is required for zero.
+With fractional prefix centres the next possible improvement
+below \(m-1\) still excludes all inputs of magnitude \(m-1\)
+and higher, and the same count applies.
+Sign-magnitude truncation and its centered nonzero cells again
+achieve this limit. A midrise prefix has radius \(m/2\) and
+represents zero as \(m/2\). At the source boundary a K256
+packet carries \(32b\) prefix bytes and \(32(8-b)\) suffix bytes
+before framing. Widening the prefix spends more bytes before
+the decision and reduces the worst geometric error. It changes
+neither the direct wide payload nor the number of array
+packets under a fixed K256 issue geometry.
+
+\section{The exact boundary for reusing a product}\label{basis1}
+For each K256 packet \(i\), let \(H_i\) and \(L_i\) be
+the integer products of the two decoded digits with the
+same prepared integer weights. Then \(H_i+L_i\) is bitwise
+equal as an integer to the single INT8 product, when the
+accumulator represents the sum. The two products can occur
+at separate times. Each corrected packet must be combined
+in the exact integer domain before applying its unchanged
+scale and entering the same ordered outer reduction.
+With that condition, the final finite FP32 result matches
+the stated direct INT8 arithmetic. Adding a separately
+rounded prefix vector to a separately rounded suffix vector
+changes the reduction tree and need not recover the same words.
+
+If extension can be requested for any packet after the prefix,
+one sufficient representation is to retain one N128 INT32
+partial per packet until its precision is committed. In the
+audited GEMM case three K256 partials occupy \(3\cdot512\) B
+per row, plus any output or temporary state. For a convolution
+with separate spatial or temporal reductions and more packets,
+this reservation may become large enough to reduce the
+weight reuse batch. A different sufficient statistic could
+retain a wide common-exponent accumulator, but that does not
+in general give the same serial FP32 reduction. Its coefficient
+width and numerical contract require their own proof.
+
+For K256 and symmetric integer magnitudes at most 127 on both
+operands, the absolute integer fragment sum is bounded by
+\(256\cdot127^2=4{,}129{,}024\), so a signed 23-bit state
+is sufficient before scaling. A 24-bit packing could reduce
+the storage reservation relative to retaining INT32 words
+if the packing and unpacking meet the ports and deadlines.
+The replay keeps INT32 words and leaves that change unpriced.
+
+\section{Traffic saved by continuation}
+If \(P\) is the number of K256 packets and the scale fields
+are shared, the complete two-field representation uses
+the same operand bytes as direct INT8. At a late fallback,
+already delivered prefixes need not be transmitted again.
+If the array requires separate full issues for the two
+digits, full continuation uses two issues per original packet.
+Therefore direct INT8 still has an array-service advantage
+when a late fallback is unavoidable for all rows, even
+when cumulative operand bytes are almost equal. Partial
+continuation can save input service if the resulting stage
+meets the shared receiver target. Protocol framing, the
+retained accumulator budget and any observation gap must
+be included when comparing the actual schedules.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A finite lower bound on the prefix error} (p.~\pageref{basis0}) and
+\emph{The exact boundary for reusing a product} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-reusable-int8-prefix/README.md}{2026-12-18 reusable int8 prefix}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-centered-prefix/README.md}{2026-12-18 centered prefix}.
+\end{itemize}
+
+\end{document}

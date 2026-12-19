@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\DeclareMathOperator{\RNE}{RNE}
+\title{Late precision budgets: conversion state with exact distortion profiles}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status, existing apparatus and the execution client}
+All derivations and byte counts in this note are analytical, unexecuted.
+The preceding nine-bit conversion gate does NOT verify this profile algorithm.
+Exact accumulation is prior\cite{neal,collange}; rate--distortion allocation
+and integrating decisions with coding are prior\cite{yu}. The potential
+useful content is a specific sufficient state, an explicit finite-source
+width bound and a paid execution client, not those general concepts.
+Scientific priority and practical gain are UNESTABLISHED.
+
+Consider one matrix invocation whose source rows are partitioned into known
+blocks. A controller chooses a width per block subject to a TOTAL source
+error budget over the invocation. The quality constraint may be fixed, but
+statistics of later blocks arrive after earlier blocks. An exact global
+allocation can therefore need to retain earlier conversion options until
+the last profile arrives. No network calibration is assumed. The actual
+allocation solver remains paid; this note supplies observations, not a new
+knapsack or heap algorithm. Direct early decisions, raw buffering and known
+nested coding are strong controls. Whether global allocation saves enough
+to justify deferred state remains an open empirical/cost question.
+
+\section{Declared reference and why code IDs alone fail}\label{basis0}
+Let a block have $n\ge1$ finite BF16 values $x_i$, known layout/count and
+positive ACTUAL maximum $A$. Signed zeros are identified. All-zero blocks
+have a separate bypass. For $b\in\{2,\ldots,8\}$ define
+\[
+ q_b=2^{b-1}-1,\quad Q_{b,i}=\RNE(q_bx_i/A),\quad
+ \widehat x_{b,i}=(A/q_b)Q_{b,i},\quad
+ E_b=\sum_{i=1}^{n}(x_i-\widehat x_{b,i})^2,\quad
+ S=\sum_{i=1}^{n}x_i^2.                                      \tag{1}
+\]
+All normalization, reconstruction and error arithmetic in (1) is EXACT REAL.
+These are source errors, not receiving-product or task errors. Native scale
+rounding, dequantization and accumulation are separate contracts.
+The companion \texttt{monotone-\allowbreak{}code-\allowbreak{}menus-\allowbreak{}and-\allowbreak{}native-\allowbreak{}retention-\allowbreak{}20261215.tex}
+gives two blocks with identical conversion IDs but different exact $E_7$.
+Thus those IDs alone cannot decide every later error threshold. This does
+not imply raw-source retention is always necessary: a block profile can be
+sufficient for this particular decision family.
+
+\section{One common tail, seven bounded bulk counters}
+Every positive finite BF16 number, including a subnormal, has a normalized
+form
+\[
+ A=2^e A_0,\qquad A_0=m/128,\quad128\le m\le255,
+ \qquad -133\le e\le127.
+\]
+Some $(e,m)$ pairs are absent in the subnormal range. Retain the original
+16-bit maximum word. Split coordinates into
+\[
+ H=\{i:|x_i|\ge2^{e-8}\},\qquad T=\{1,\ldots,n\}\setminus H.
+\]
+For $i\in T$, $|q_bx_i/A|<127/256<1/2$, so EVERY $Q_{b,i}=0$.
+Their squared error is common to all widths. For $i\in H$ write
+\[
+ u=2^{e-15},\quad X_i=x_i/u\in\mathbb Z,\quad
+ P=A/u=256m<2^{16},\quad |X_i|\le P.
+\]
+This integer representation follows from the at-most-eight-bit BF16
+significand over the admitted eight-binade bulk. Define nonnegative integers
+\[
+ J_b=\sum_{i\in H}(q_bX_i-PQ_{b,i})^2,\qquad
+ J_S=\sum_{i\in H}X_i^2,\qquad
+ J_T=2^{266}\sum_{i\in T}x_i^2.                             \tag{2}
+\]
+The last is integral because every finite BF16 value is an integer multiple
+of $2^{-133}$. Exact later answers are
+\[
+ E_b=2^{2e-30}\frac{J_b}{q_b^2}+2^{-266}J_T,\qquad
+ S=2^{2e-30}J_S+2^{-266}J_T.                                \tag{3}
+\]
+Only one wide tail counter is needed. It is not seven copies of a universal
+energy accumulator. $J_S$ can be omitted for absolute-error-only queries;
+relative budgets $E_b\le\rho^2 S$ need it or equivalent information.
+
+Let $N\ge n$ be the declared count bound and $B=\lceil\log_2N\rceil$.
+Nearest rounding gives $|q_bX_i-PQ_{b,i}|\le P/2<2^{15}$. Therefore
+\[
+ J_b<2^{B+30},\qquad J_S<2^{B+32}.                          \tag{4}
+\]
+Each tail square is below $2^{2e-16}$, hence
+\[
+ J_T<2^{2e+250+B}.                                         \tag{5}
+\]
+If $e\le-125$, every nonzero BF16 value is at least the tail threshold,
+so $J_T=0$. Otherwise $w_T=\max\{0,2e+250+B\}$ unsigned bits suffice;
+a zero-width field means the known constant zero. All bounds hold at every
+prefix AFTER the final maximum is known. They do not prove a one-pass
+unknown-maximum encoder or cheap wide addition.
+
+\section{A constructive retained state and its logical size}
+Store each earlier nine-bit ideal-menu class ID, the maximum word, the seven
+$J_b$ counters, the tail counter and, for relative queries, $J_S$. The late
+decoder receives no original source. IDs return every $Q_{b,i}$; (3) returns
+all exact source-SSE decisions, with any later tolerance. An arbitrary
+post-source finite allocation using ONLY these profiles can be reproduced
+with the same tie rules and solver. Original source identities and other
+controller observations are not preserved.
+
+With known $n=N$, bit-packed fields and no additional alignment, absolute-
+budget size is
+\[
+ L_{\rm abs}=9N+16+7(B+30)+w_T,\qquad
+ L_{\rm rel}=L_{\rm abs}+B+32.                              \tag{6}
+\]
+These include the maximum but exclude layout metadata COMMON to raw and
+compressed blocks. Tables/working scratch/transport headers remain paid.
+Worst finite-BF16 exponent is $e=127$. The analytical upper counts are
+\[
+\begin{array}{c|rrr|r}
+N&\lceil L_{\rm abs}/8\rceil&\lceil L_{\rm rel}/8\rceil
+ &\text{raw BF16 bytes}&\text{tail bits at }e=127\\\hline
+256&388&393&512&512\\
+128&243&248&256&511\\
+64&170&174&128&510
+\end{array}
+\]
+At $e=0$, the corresponding absolute/relative counts are356/361 bytes
+for256 values and211/216 bytes for128. Small blocks can LOSE even on logical
+storage; alignment and transactions can erase a small positive difference.
+No fixed M128 constraint or native nine-bit operand is assumed.
+
+\section{Profile acquisition removes the old encoder's extra classifier}\label{basis1}
+The profile pass already evaluates every $Q_{b,i}$. Hence encode the joint
+conversion state directly by
+\[
+ I_i=\sum_{b=2}^{8}(Q_{b,i}+q_b)=247+\sum_{b=2}^{8}Q_{b,i}.
+                                                               \tag{8}
+\]
+All seven codes are nondecreasing functions of the SAME normalized source.
+Equal sums imply equal complete tuples by the companion chain lemma.
+Thus $I_i\in\{0,\ldots,494\}$ is a sufficient nine-bit ID. Empty sums are
+rejected by a decoder table. This is a different labelling from the earlier
+465-region IDs, although it preserves the same ideal answers.
+
+A static source-independent table has495 potential rows of seven signed
+code bytes. A row with an explicit one-byte valid flag occupies eight bytes,
+so this declared logical layout takes3960 bytes. This is an analytical allocation,
+not measured ROM area or port service. Build it from the exact ideal boundary
+family and reject inconsistent duplicate sums. The encoder adds six integer
+codes and the247 offset per value. It needs no extra source normalization or
+boundary search BEYOND the seven casts already paid by profile acquisition.
+The code-only encoder's local classifier is still a valid different tradeoff
+when no full profile is requested. Table preparation, profile code evaluation,
+packing and reads remain paid. The original source-independent monotone coding
+argument is classical; this fusion is a candidate cost consequence, not a
+new information-theory principle.
+
+\section{Acquisition and strong alternatives}
+After acquiring $A$, one source pass can encode each ID and update its
+profile. Bulk normalization uses shifts and native fields. At each bulk
+value, ALL seven codes are read, and seven $J_b$ updates need the residual
+squares. $q_bX_i$ is a shift-minus-value; $PQ_{b,i}=256mQ_{b,i}$ still needs
+an integer product or a declared lookup. Residual magnitude is below $2^{15}$;
+squaring has a30-bit output. Relative profiles add one source square.
+For a tail source in raw form $x=k2^v$, $|k|\le255$, $v\ge-133$,
+update $J_T$ by $k^2$ shifted left $2v+266$ bits. Wide alignment/addition
+and reduction ports are not free. BF16 subnormal words use their explicit
+trailing integer and $v=-133$.
+
+The completed code-only encoder did NOT perform these profile updates.
+Its work ledger cannot be reused as a cost measurement for this proposal.
+Alternative cross-moment factorizations, per-bin accumulators, approximate
+interval profiles, direct seven-mode scans and early maximum/error bounds
+must be compared. Existing FP8 scale-independent/intrinsic-error observers
+solve a different, often cheaper query and are mandatory controls.
+
+The source must survive until its maximum is final. Encoding an option
+before that deadline needs another causal mechanism. A header can change
+under merging blocks; the stored profiles cannot be blindly merged as if
+all maxima/scales were shared. Non-common setup, reads/writes, final output
+packing, live occupancy and controller latency decide practical value.
+
+\section{Why the client can require a genuinely late decision}
+A concrete analytical online indistinguishability witness uses only permitted
+widths2 and3, known block lengths128 and256, bit cost $c_j(b)=n_jb$ and
+total absolute budget4. The first block is $(6,2,0,\ldots,0)$ of length128.
+Its errors are $E_2=4$, $E_3=0$. The unknown second block of length256 is
+either the same two nonzero values (case A), or $(6,0,\ldots,0)$ (case B).
+In case A, only one of the two blocks may use the cheap error4 mode. Spending
+128 extra bits on the FIRST block is cheaper than spending256 on the second;
+the unique optimum makes the first block fine. In case B the second block
+already has zero error at both widths, and the unique optimum leaves the
+first block coarse. These errors follow directly from the BF16 values and
+$q_2=1,q_3=3$; they have not been numerically executed here.
+
+A deterministic irreversible first-block choice cannot attain both optima
+without later information. This is a classical online-adversary argument
+realized in the declared quantizer, not a new general lower bound or typical
+network claim. It establishes a legitimate late-choice contract, not a measured
+benefit of storing its profiles or solving the global allocation. Immediate
+conservative selection can remain safe while sacrificing that exact optimum;
+raw source buffering also attains both and is the necessary strong control.
+
+\section{A global budget does not justify precision monotonicity}
+For blocks $j$ and chosen widths $b_j$, a legitimate query is
+\[
+ \min\sum_j c_j(b_j)\quad\text{subject to}\quad
+ \sum_j E_{j,b_j}\le\beta
+ \quad\text{or}\quad
+ \sum_j E_{j,b_j}\le\rho^2\sum_j S_j.                       \tag{7}
+\]
+$c_j$ is a DECLARED cost; physical service need not be additive. Infeasibility
+is an allowed outcome. A BF16 fallback is NOT retained by this state and
+must not be silently offered after source discard.
+
+Higher width need not reduce (1): the BF16 block $(63,1)$ has maximum63,
+$E_7=0$ and $E_8=1/127^2$. Thus eight bits are dominated by seven for this
+block under increasing bit cost. Existing rate--distortion convex-hull and
+allocation methods already handle candidate tradeoffs\cite{yu}; neither
+this witness nor a new heap makes that apparatus novel. A greedy monotone
+width ladder cannot be assumed correct. Even convex-hull/Lagrange choices
+do not automatically solve a discrete hard-budget problem exactly.
+
+For a fixed receiving matrix $W$ and source error matrix $D$, the classical
+bound $\|DW^T\|_F\le\|D\|_F\|W\|_2$ supplies a sufficient local output
+budget from (7). It can be conservative and is an EXISTING strong control.
+It does not justify independent cross-K receiver losses, another trajectory
+or a whole-network accuracy guarantee. Assumed BF16/FP8 modes do
+not provide native INT2--INT8 arithmetic by implication. This piece is a
+supporting construction for the broader observation/retention inquiry,
+not a finished hardware method or the selected dissertation concept.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Declared reference and why code IDs alone fail} (p.~\pageref{basis0}) and
+\emph{Profile acquisition removes the old encoder's extra classifier} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{neal} R. M. Neal. Fast Exact Summation Using Small and Large
+Superaccumulators. arXiv:1505.05571v1,2015.
+\url{https://arxiv.org/abs/1505.05571v1}.
+Existing accumulator machinery; does not establish this BF16 profile.
+\bibitem{collange} C. Collange et al. Numerical reproducibility for the
+parallel reduction on multi- and many-core architectures. Parallel
+Computing49,83--97,2015. Existing exact-reduction machinery.
+\bibitem{yu} W. Yu, F. Sun and J. E. Fritts. Efficient Rate Control for
+JPEG-2000. IEEE TCSVT16(5),577--589,2006.
+\url{https://cs.slu.edu/~fritts/papers/rate_ctrl_tcsvt2006.pdf}.
+Existing postcompression and integrated rate-control comparison.
+\end{thebibliography}
+\end{document}

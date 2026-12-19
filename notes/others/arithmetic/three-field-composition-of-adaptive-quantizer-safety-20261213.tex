@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Three-field composition of adaptive quantizer safety}
+\author{}
+\date{13 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status and the missing composition obligation}
+This general analytical argument follows the completed finite-source campaign
+5e8f0b537/run49079612339 and was not tested in that earlier run. A LATER
+independent campaign at\texttt{02aca485\allowbreak{}3d1ae050\allowbreak{}c7bd4f5b\allowbreak{}f7eae910\allowbreak{}7a6e69bb},
+run49081724267, passed72 atoms/648 pairs/72 triples, all5128 source-state
+evaluations and the component/alias/type controls. Finite checks do not execute
+the general proof. The new acquisition analysis below remains analytical and outside
+that frozen run. The finite-source
+counterfamily shows that source format can destroy a common adverse realization.
+Here we ask a different question: can local universal packet safety still have
+a compact EXACT composition rule, even when exact global resource extrema do not?
+The distinction prevents a failed global theorem from discarding useful local
+structure. The generic theory of complete abstractions is established\cite{giacobazzi};
+neither that apparatus nor correlation-sensitive verification\cite{debbas,qeb}
+is being renamed as a new theory. Priority of this particular arithmetic
+specialization is unresolved.
+
+\section{Typed numerical query and uncertainty sets}\label{basis0}
+Fix positive integer code bounds$q_+,q_-$ and tolerance$\varepsilon>0$.
+All statements use this SAME query type. For vector$Y$, let
+\[
+ a(Y)=\left\lceil\log_2\max_i\left\{\frac{(y_i)_+}{q_+},
+                                      \frac{(-y_i)_+}{q_-}\right\}\right\rceil,
+ \qquad (x)_+=\max\{x,0\}.
+\]
+Set$a(0)=-\infty$ and reconstruct zero separately. Otherwise round to the
+nearest lattice$2^{a(Y)}\mathbb Z$, with even ties, using codes$-q_-,\ldots,q_+$.
+The covering rule prevents clipping. Exponents are unbounded; this is not
+an arbitrary fixed-range device arithmetic contract.
+Let$E(Y)$ be maximum absolute encoding error.
+
+For scalar$x$, let its first failing lattice exponent be
+\[
+ b(x)=\min\{k\in\mathbb Z:\operatorname{dist}(x,2^k\mathbb Z)>\varepsilon\},
+\]
+or$+\infty$ if none exists. The positive tolerance bounds any finite$b(x)$
+below, and sufficiently coarse grids fail whenever$|x|>\varepsilon$.
+For vector$Y$, set$b(Y)=\min_i b(y_i)$.
+Nested binary grids give the EXACT predicate
+\[
+ E(Y)>\varepsilon\quad\Longleftrightarrow\quad a(Y)\ge b(Y). \tag{1}
+\]
+All-zero vectors are safe under the stated infinities.
+
+An uncertainty atom is a nonempty bounded set$\mathcal U$ of vectors of fixed
+length. Its coordinates may be correlated, discrete, continuous, or repeated
+aliases. Define the descriptor
+\[
+ c(\mathcal U)=\max_{Y\in\mathcal U}a(Y),\quad
+ b(\mathcal U)=\min_{Y\in\mathcal U}b(Y),\quad
+ h(\mathcal U)=\mathbf1\{\exists Y\in\mathcal U:E(Y)>\varepsilon\}. \tag{2}
+\]
+The integer-level extrema exist when finite; zero and never-failing cases use
+$-\infty,+\infty$. The third field retains whether an anchor and a failing
+coordinate are jointly realizable INSIDE the atom. Marginal extrema alone
+can combine incompatible alternatives.
+
+\section{Exact composition across independent atoms}
+Independence here means Cartesian factorization of admissible SETS, not
+probabilistic independence. Two disjoint atoms combine as
+\[
+ \mathcal U\otimes\mathcal V
+ =\{Y\mathbin\Vert Z:Y\in\mathcal U,Z\in\mathcal V\},
+\]
+where$\Vert$ concatenates vectors. No relation between their source choices
+may be silently imposed or removed.
+
+\begin{proposition}[General analytical law; prescribed finite checks passed]
+For descriptors$(c_U,b_U,h_U)$ and$(c_V,b_V,h_V)$ of the same query type,
+the EXACT descriptor of their Cartesian concatenation is
+\[
+ \boxed{\left(\max(c_U,c_V),\ \min(b_U,b_V),\
+ h_U\lor h_V\lor[c_U\ge b_V]\lor[c_V\ge b_U]\right).} \tag{3}
+\]
+No odd-code-bound, interval-connectedness or finite-source-format premise is
+needed. Within-atom correlations remain represented by$h$.
+\end{proposition}
+
+Covering exponents combine by maximum and first-failure levels by minimum,
+giving the first two fields. Any already unsafe child stays unsafe after
+concatenation because its covering scale can only coarsen.
+If$c_U\ge b_V$, independently choose a$U$ source attaining$c_U$ and a$V$
+source attaining$b_V$. The union scale is at least$c_U$, so a coordinate
+from$V$ fails by(1). The other cross term is symmetric.
+
+Conversely, suppose a concatenation fails but both child realizations are
+safe. Its failing coordinate belongs to one child, say$V$. Its failure level
+exceeds that child's own scale, so the scale increase must come from$U$.
+Thus$c_U\ge b_V$. The symmetric alternative covers a failing coordinate
+from$U$. There are no remaining cases, proving the third field.
+
+The rule is associative and commutative: expansion over atoms gives the OR
+of all internal$h_i$ and all cross comparisons$c_i\ge b_j$, $i\ne j$.
+The empty or all-zero atom has descriptor$(-\infty,+\infty,0)$ and is an identity.
+Equal descriptors therefore give equal safety answers after ANY independent
+context of this same type. This is query-relative contextual completeness,
+not an information-optimal representation for every numerical question.
+
+\section{The three components encode different information}
+These witnesses, now included in the independent finite check, use
+$q_+=q_-=127$, $\varepsilon=3/8$ and
+$J=\{63.25,63.5,63.75\}$, all BF16 values. Let$V$ be the one-coordinate
+atom taking values in$J$. Its descriptor is$(0,0,0)$.
+
+\paragraph{Possible cover level is needed.}
+The fixed atom$M=(63.5)$ has descriptor$(-1,0,0)$.
+Appending the fixed atom$(1/2)$ makes$V$ possibly unsafe but leaves$M$ safe.
+Thus the common$b,h$ pair does not replace$c$.
+
+\paragraph{Possible failing level is needed.}\label{basis1}
+The fixed atom$P=(63.75)$ has descriptor$(0,7,0)$.
+Appending$(64)$ makes$V$ possibly unsafe but leaves$P$ safe.
+Thus the common$c,h$ pair does not replace$b$.
+
+\paragraph{Internal realizability is needed.}
+Two INDEPENDENT copies of$V$ admit$(63.5,63.75)$, which chooses step1 and
+has error$1/2$. Their descriptor is$(0,0,1)$.
+Two LOCKED copies, taking only$(z,z)$ for$z\in J$, always remain safe and
+have descriptor$(0,0,0)$. Their marginal$c,b$ values are identical.
+The difference is not generic statistical noise; it is a different admissible
+source relation. The product merge is not idempotent and must not be used
+for aliased copies as if they were independent observations.
+
+These examples show componentwise necessity within this descriptor family,
+not a bit-optimality theorem over all possible encodings.
+
+\section{Relation to architecture and the broader apparatus}
+The internal-relation example matters for reused activation values, including
+overlapping convolution gathers. An im2col buffer can expose the same stored
+source more than once. Its copies are aliases, not fresh independent choices.
+One may keep a correlated atom or a paid relation-aware representation;
+arbitrary gather support does not follow from a whole-block descriptor.
+
+The descriptor has two extended integers and one Boolean per declared query
+type. Formula(3) uses comparisons, extrema and Boolean operations, with no
+extra GEMM. This is a logical operation count, not a hardware timing estimate.
+Computing the atom fields can still be expensive. A direct quantize/error
+baseline and source-availability/retention costs remain necessary comparisons.
+It is not a cheap hardware implementation merely because the merge is short.
+
+For an actual fixed source, $h=[c\ge b]$ and the third field is redundant;
+the ordinary fixed-tolerance maximum/safe-scale observer is already a strong
+baseline. The extra Boolean becomes meaningful for uncertain correlated atoms.
+Changing$\varepsilon$, the codebook or clipping semantics changes the query
+type and generally requires new observations. The separate late-tolerance
+profile construction cannot be silently replaced by this fixed-query triple.
+
+Exact local safety does NOT prove exact worst adaptive resource cost.
+The verified finite-source counterfamily retains that global gap. A common
+adverse realization is one sufficient bridge; otherwise overlapping actions
+need joint choice information. This separation is the intended scientific
+use: state precisely which numerical abstraction composes for which observable.
+No final PhD theory, established novelty, native ISA or neural quality claim
+follows from this analytical specialization.
+
+\section{Later analytical acquisition baseline, not part of the frozen run}
+The unknown-source descriptor is primarily an analysis object. For an actual
+known source point, its extra$h$ is redundant. A practical runtime proposal
+must beat that stronger baseline, not only an unnecessarily wide uncertainty
+description. The old fixed-tolerance maximum/safe-exponent state is already
+available; the following is an explicit cost construction, not a novelty claim.
+
+Let a nonzero binary source magnitude be$x=m2^e$, where$m$ is an integer with
+at most$p$ bits. Let$\tau=\varepsilon2^{-e}$ be a mathematical comparison
+threshold. If$x\le\varepsilon$, its first-failure level is infinite. Otherwise
+define, for integer$j\ge0$,
+\[
+ R_j=\begin{cases}
+ 0,&j=0,\\
+ \min\{m\bmod2^j,\ 2^j-(m\bmod2^j)\},&1\le j\le p,\\
+ m,&j=p+1.
+ \end{cases}
+\]
+Then$\operatorname{dist}(x,2^{e+j}\mathbb Z)=R_j2^e$.
+The sequence is nondecreasing by nested grids, $R_0=0$ and
+$R_{p+1}=m>\tau$. Binary search finds the first$j$ with$R_j>\tau$ using
+at most$\lceil\log_2(p+1)\rceil$ residual comparisons, after the magnitude
+test. Thus the bound is4 for$p=8$ or11 and5 for$p=24$, independent of the
+source exponent span. This is an analytical bound, not a new measured kernel.
+
+For bounded binary source and tolerance formats, comparison of$R_j2^e$ with
+the tolerance can use significands and exponents; no arbitrary-precision
+division by$2^e$ is being proposed in hardware. A shift/mask, complement/min
+and comparison supply a residual query. Exact metadata must not flush small
+residuals to zero. Overflow, subnormal handling and the tolerance encoding
+must be declared before a native implementation claim.
+
+Streaming an actual source block can retain maximum positive magnitude$P$,
+maximum negative magnitude$N$ and the minimum first-failure level$B$.
+For any later code bounds at the SAME announced tolerance,
+\[
+ a(q_+,q_-)=\left\lceil\log_2\max(P/q_+,N/q_-)\right\rceil,
+ \qquad \text{safe}\ \Longleftrightarrow\ a(q_+,q_-)<B.
+\]
+The zero block is separate. For symmetric codebooks one absolute maximum
+suffices. This is the known fixed-tolerance observer expressed operationally;
+it does not replace the earlier late-tolerance error profile. It cannot emit
+source codes without reading the values, and whole-block support does not
+provide arbitrary gather answers.
+
+Generic inline range/bit-width monitoring is prior\cite{padaki,dpred}.
+The relevant comparison is a fused direct quantize/error path, early rejection,
+tentative encoded buffering and the actual memory transaction size. The
+four/five scalar comparisons can be more costly than one known-format check.
+An apparent advantage needs repeated queries, avoided rereads or another paid
+capability. Pipeline throughput, lanes, buffer lifetime and memory area are
+not inferred from a logarithmic comparison count. No additional full GEMM is
+needed by this baseline, but that alone does not establish a hardware gain.
+
+\section{Actual next research obligation}
+The prescribed finite atom/product gate is complete; do not extend its toy
+domain or rerun it as the next contribution. Investigate atom acquisition
+and a concrete paid B/C use, using the existing evidence and strong baselines.
+Separate the known-source runtime path from uncertainty-aware simulation/model
+validation. An efficient closure over supplied atoms is not a cheap way to
+obtain those atoms. General proof review and focused priority comparison remain
+necessary, without inventing novelty through terminology.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Typed numerical query and uncertainty sets} (p.~\pageref{basis0}) and
+\emph{Possible failing level is needed} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-finite-source-composition.md}{2026-12-13 finite source composition} (run 49079612339).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-quantizer-safety-composition.md}{2026-12-13 quantizer safety composition} (run 49081724267).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{giacobazzi} R. Giacobazzi, F. Ranzato, F. Scozzari.
+Making Abstract Interpretations Complete. JACM47(2),361--416,2000.
+\href{https://doi.org/10.1145/333979.333989}{DOI}.
+Introduction1.1--1.4 and Section5.1 definitions/Theorem5.3 statement reviewed;
+general construction proofs unaudited.
+\bibitem{debbas} R. Debbas, E. Goubault, S. Putot.
+Zonotopic Analysis of Quantization Error in Neural Networks.
+\url{https://arxiv.org/html/2611.24648v1},2026.
+Focused definitions/transformer statements/shared-input discussion reviewed;
+full proofs/code/experiments unaudited.
+\bibitem{qeb} Y. Zhang, F. Song, J. Sun.
+QEBVerif: Quantization Error Bound Verification of Neural Networks. CAV2023.
+\href{https://doi.org/10.1007/978-3-031-37703-7_20}{DOI}.
+Focused modeled semantics/reachability overview reviewed; solver not reproduced.
+\bibitem{padaki} G. Padaki et al. Zero overhead block floating point
+implementation in CPUs. Technical disclosure US8788549B2,2014.
+\url{https://patents.google.com/patent/US8788549B2/en}.
+Focused technical description previously reviewed; no legal interpretation
+or hardware performance reproduction.
+\bibitem{dpred} A. Delm\'as Lascorz et al. DPRed: Making Typical Activation
+and Weight Values Matter in Deep Learning Computing.
+\url{https://arxiv.org/abs/1804.06732v3},2018.
+Focused detector/container/decode sections previously reviewed; unreproduced.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\title{Finite-state cost analysis of adaptive numerical packets}
+\author{}
+\date{14 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, question and established apparatus}
+General derivations below are analytical and Gates before14December do not test this
+construction. Weighted
+automata, residual-weight determinization and semiring path evaluation are
+established~\cite{mohri97,mohri02,almagor}. This is a restricted construction
+linking numerical eligibility summaries to exact resource questions; priority
+for that application is unestablished. It is not a new general automata theory.
+
+The earlier finite-source note gave native-domain families where no common
+adverse source exists: every realized source admits a cheap partition, yet no
+single cheap partition works for every source. Failure of that minimax shortcut
+does NOT imply that the exact worst adaptive cost requires source enumeration.
+The present construction identifies a tractable parameterized subcase.
+
+\paragraph{Dated finite verification,14December2026.}
+Frozen source6cb2722fe, run49175940542/\allowbreak{}job151277381353 independently checks1366
+source words under two declared packet-price models, including all four-letter
+words of lengths1--5 and ABBAAB/DDDDDD. The oracle enumerates complete small
+plans without importing the residual machine. All stored prefix values and
+eligibility answers agree; ABBAAB unit-price4 versus fixed-pair6 is confirmed.
+This verifies the stored finite cases, not the general state bound, arbitrary
+source languages/aliases, a causal emitter, native command legality or energy.
+The later full-service transport discussion is OUTSIDE this frozen gate.
+
+\section{Typed numerical source labels}\label{basis0}
+There are ordered logical units $X_1,\ldots,X_n$. A unit can be a vector of
+128 source values, not necessarily one scalar. Each admitted unit has an exact
+finite label $\gamma_i\in\Gamma_i$, derived from current-value statistics.
+Initially assume the source set is a Cartesian product of the admitted UNIT
+sets. Arbitrary correlations WITHIN a unit are allowed if $\Gamma_i$ is its
+exact image. Continuous hulls cannot replace native finite images silently.
+
+For fixed tolerance $\varepsilon$, least-covering power-of-two scales and a
+finite floating-format menu, the companion piece supplies labels
+\[
+ \gamma_i=(\{c_{m,i}\}_m,b_i,\{r_{p,i}\}_p),\qquad
+ c_{m,i}=a_m(X_i)+g_m,
+\]
+where $b_i$ is the first failing dyadic-grid exponent and $r_{p,i}$ flags
+unbounded-exponent significand error above $\varepsilon$. Whole-block merge
+takes maximum $c_m$, minimum $b$ and OR of the flags. A block admits format
+$m$ exactly when its corresponding flag is zero and $c_m<b$.
+All-zero units use $c_m=-\infty,b=+\infty,r_p=0$ in this ideal eligibility
+calculus; the physical zero-header convention remains typed separately.
+Uniform integer-grid formats are a simpler special case without the $r_p$
+flags. These are local input-representation predicates, not network guarantees.
+
+The numerical property needed below is HEREDITY: restricting a valid packet
+to a nonempty contiguous subpacket leaves the same mode valid at the same
+price. Fresh least-covering POT scales satisfy this local maximum-error
+property for the uniform and finite floating codebooks proved in the companion
+pieces. Arbitrary fresh absmax scales and relative-error normalizations need
+not. A mode with size-dependent prices or obligatory full-size cohorts also
+does not automatically have the required same-price restriction property.
+
+\section{A bounded-span additive service model}
+Mode $m$ may cover any nonempty contiguous packet of at most $L_m$ units when
+its numerical predicate is true. Its price $c_m$ is a fixed nonnegative
+INTEGER. There is also an always-valid one-unit fallback of positive integer
+price $w$. Set $L=\max(1,\max_m L_m)$. A plan partitions the source stream
+into such packets; there are no overlaps or omitted units. Its cost is the
+sum of packet prices. No free data-dependent bank, transfer or preparation
+cost is hidden in these integers.
+
+Let $D_i$ be the optimal cost for prefix $1,\ldots,i$, with $D_0=0$.
+For a fixed realized label word, ordinary optimal partitioning gives
+\[
+ D_{i+1}=\min\left\{D_i+w,
+   \min_{\substack{m,\ 1\le\ell\le\min(L_m,i+1)\\
+                    \text{suffix of length }\ell\text{ valid in }m}}
+            (D_{i+1-\ell}+c_m)\right\}.                 \tag{1}
+\]
+This Bellman recurrence is established dynamic programming, not a novelty
+claim. Eligibility can be computed by merging the last at most $L$ labels.
+
+\begin{proposition}[Bounded increments; analytical]
+Under the stated same-price heredity and fallback assumptions,
+$0\le D_{i+1}-D_i\le w$ for every realized source.
+\end{proposition}
+\begin{proof}
+Truncate an optimal plan for prefix $i+1$ to prefix $i$. If its last packet
+had length greater than one, its restriction is valid in the same mode and
+at the same price. If it had length one, discard that packet; its price is
+nonnegative. Thus $D_i\le D_{i+1}$. Appending the always-valid fallback to an
+optimal prefix-$i$ plan proves $D_{i+1}\le D_i+w$.
+\end{proof}
+
+\section{Finite optimal-value transducer}
+Retain the last at most $L-1$ numerical unit labels and the last at most
+$L-1$ increments $\delta_i=D_i-D_{i-1}\in\{0,\ldots,w\}$. This determines
+the relative prefix costs
+\[
+ r_{i,j}=D_{i-j}-D_i,\quad 0\le j\le\min(i,L-1),\qquad
+ r_{i,0}=0,\quad -jw\le r_{i,j}\le0.                       \tag{2}
+\]
+Given the next label, the deterministic output increment is
+\[
+ \delta_{i+1}=\min\left\{w,
+     \min_{\text{valid }(m,\ell)}(c_m+r_{i,\ell-1})\right\}.
+                                                               \tag{3}
+\]
+The proposition ensures that this minimum is nonnegative. Update relative
+costs by $r_{i+1,j}=r_{i,j-1}-\delta_{i+1}$ and drop expired history. Updating
+the numerical window is also deterministic. The sum of emitted increments
+is exactly the optimal plan cost for EVERY source prefix.
+
+For a common finite alphabet $\Gamma\supseteq\cup_i\Gamma_i$, a crude bound
+on the number of control states is
+\[
+ |S|\le(w+1)^{L-1}\sum_{\ell=0}^{L-1}|\Gamma|^\ell.          \tag{4}
+\]
+The bound is sufficient, not minimal; many raw states are unreachable.
+Alternative suffix summaries may shrink it. The accumulated score $D_i$ is
+an UNBOUNDED weighted counter when stream length is unbounded; finite control
+does not claim a finite-width hardware score for all lengths.
+
+This explicit bounded-residual construction is a numerical application of
+existing weighted determinization. General weighted automata need not admit
+a deterministic equivalent~\cite{mohri97,almagor}; neither bounded residuals
+nor a small realization follow merely from saying that a problem has a finite
+source alphabet. General decidability also does not give a useful small model.
+
+\section{Exact worst source after optimal planning}\label{basis1}
+Let $T(s,\gamma)$ and $\delta(s,\gamma)$ denote the deterministic transition
+and output above. On the layered state graph, initialize $V_0(s_0)=0$ and
+other values to $-\infty$. Then
+\[
+ V_{i+1}(s')=
+ \max_{\substack{s,\ \gamma\in\Gamma_{i+1}\\T(s,\gamma)=s'}}
+           \{V_i(s)+\delta(s,\gamma)\}.                    \tag{5}
+\]
+The exact answer is $\max_s V_n(s)=\max_X\min_{\pi}\operatorname{cost}(\pi,X)$.
+The inner minimum was ALREADY resolved by the deterministic value transducer;
+(5) does not illegally exchange source maximum and plan minimum. No common
+adverse source is required. Replacing max by min computes the best-source
+optimal cost. This is ordinary max-plus/min-plus acyclic path evaluation on a
+constructed finite graph~\cite{mohri02}.
+
+Given a transition table, time is $O(n|S|\max_i|\Gamma_i|)$ and value memory
+is $O(|S|)$. Building each transition by direct suffix checks adds at most a
+factor proportional to $L$ times the menu size. Source-witness backpointers
+cost additional storage, or can be recomputed. The construction avoids
+enumerating $\prod_i|\Gamma_i|$, but (4) can still make it impractical.
+
+For aliases/dependencies across units, take a product with a SUPPLIED exact
+finite automaton generating the feasible label language. Constructing that
+automaton can be expensive. Declaring independent im2col windows or enforcing
+only equality of their summary labels does not encode arbitrary shared tensor
+values. Provenance feasibility is a separate obligation, not a free side input.
+
+\section{Optimal value, greedy planning and causal emission differ}
+When every packet including fallback has price one, longest valid prefix is
+an optimal partition: if an optimal first packet is shorter, move the first
+boundary rightward and truncate the crossed packet; heredity cannot increase
+the number of remaining packets. This is an established exchange argument,
+not a new scheduler. It can still need paid bounded lookahead and retention.
+
+Nonuniform prices invalidate that longest-prefix rule even when ALL packets
+are numerically valid. For six units, a length-at-most-four mode costing3,
+a length-at-most-three mode costing2 and a one-unit fallback costing1 give
+longest-first cost5 (four plus two units) versus two triples costing4. Both
+long modes are cheaper than fallback at their full lengths. Equations(1)--(5)
+still work; they output the optimal VALUE, not necessarily the irrevocable
+optimal packet decisions online. Past packet boundaries may have to change
+when more input arrives. A physical emitter needs a buffer/commit contract.
+
+Fixed rational prices can be multiplied by a common denominator to reach the
+integer model, potentially making $w$ and the state bound enormous. For
+arbitrary real prices, bounded intervals alone do not prove a finite set of
+residual values; the present finite-state proof cannot simply be reused.
+Variable packet costs,
+nonlocal resource contention and mode-switch costs require an extended model.
+
+\section{Connection to native geometry and the wider research}
+The example array uses  BF16 $K128/N128$ and FP8 $K256/N128$,256 LHS bytes and128
+FP32 returns. Logical128-value units might give fallback capacity1 and FP8
+capacity2 at unit issue price. This is only a NUMERICAL ISSUE-count model
+unless RHS preparation/scales, accumulated partial sums, cohort compatibility,
+ports and source-version costs are discharged. It is not native energy/time.
+No native INT4/INT8 mode is invented. For this two-capacity case $L=2,w=1$,
+the generic raw bound becomes $2(1+|\Gamma|)$, before reachability reduction.
+
+For exactly that two-capacity, unit-price model, let $v_i$ say whether units
+$i-1,i$ admit at least one pair mode. Then
+\[
+ \delta_i=\begin{cases}1-\delta_{i-1},&v_i=1,\\1,&v_i=0,\end{cases}
+ \qquad \delta_1=1.                                      \tag{6}
+\]
+This is the familiar maximum-matching problem on the path of eligible edges;
+it is not new matching theory. Only one cost-state bit plus the last numerical
+unit label is required. This strong simplification should replace an oversized
+generic optimizer in this particular native-issue model.
+
+an analytical representation example connects the eligibility to finite FP8 formats.
+Let each128-value unit be constant, with types $A=2^{-25}$ and $B=9/8$, and
+take $\varepsilon=2^{-26}$. Allow both E4M3FN and E5M2 with fresh least-covering
+POT scales. $AA$ and $BB$ are exact in E4. For a mixed pair, E4 rounds the
+small value to zero (error$2^{-25}$), while E5 loses the fourth significant
+bit of$9/8$ (error$1/8$). Thus neither FP8 format admits $AB$ or $BA$, although
+each unit is safe by itself. On sequence $ABBAAB$, fixed adjacent pairs all
+fail and need six fallback issues; adaptive $A|BB|AA|B$ uses four. This is a
+constructed LOCAL eligibility/count witness, not a measured model, new packing
+algorithm, native speedup or task-quality result. A legal shifted K-start,
+RHS scale/cohort compatibility and partial-sum behavior remain necessary.
+One cannot assume these to obtain a physical4-versus6 result.
+
+The previous finite BF16 triple example with $q127,\varepsilon3/8$ retains
+its meaning: realized optimum2 versus robust fixed optimum3, amplified over
+separated triples to2m versus3m. That result was already proved and partly
+gated; this note supplies a possible general exact-analysis construction, not
+new measurements of the same toy family. It must not be used to claim a new
+practical optimization from an invented packet price.
+
+The scientific possibility is a constructive interface: derive observations
+from representation semantics, determine which future numerical questions
+they answer, then derive an exact resource-value analyzer under explicit
+service and source-language assumptions. Numerical summary state, optimizer
+state, actual source storage and emitted operand state remain distinct. A
+level-4 contribution would need this interface to predict or synthesize useful
+systems beyond the already-known frameworks, with paid acquisition and clear
+limits. This note does not by itself establish that contribution or its novelty.
+
+\section*{Later analytical service extension, outside frozen source6cb2722fe}
+The tested value machine prices actions AFTER observations exist. A constant
+observation cost per unit leaves the minimizing partition unchanged but can
+make the entire adaptive method worse than an unobserved baseline. This is
+ordinary cost-of-information reasoning, not a new general principle. The
+construction must keep that baseline as a separate legal execution.
+
+For one output panel, let $n$ be the number of logical128-value BF16 units and
+$p$ the number of disjoint units-pairs executed in FP8. Then the packet count
+is $n-p$, with $p\le\lfloor n/2\rfloor$. Under a DECLARED service in which
+every packet moves256 LHS bytes and returns512 FP32 bytes, let $C_P$ be the
+price of that complete packet service, $C_O$ an additional observation-read
+price PER SOURCE UNIT and $C_X\ge0$ all conversion/header/buffer overheads.
+Only when the two modes really have the same priced packet service may one
+write
+\[
+ E_{\rm base}=nC_P,
+ \qquad E_{\rm adapt}=(n-p)C_P+nC_O+C_X,
+ \qquad E_{\rm base}-E_{\rm adapt}=pC_P-nC_O-C_X.           \tag{7}
+\]
+These are declared additive prices, NOT measured energy or latency. Weight
+traffic, mode-dependent MAC energy, port differences and common terms must be
+added explicitly if present. A positive logical issue saving alone is not a
+positive value for the complete observation-plus-execution method.
+
+As a deliberately EQUAL-byte-price control, take $C_P=256+512=768$ and an
+extra full BF16 observation read $C_O=256$, ignoring all other overheads.
+Strict routed-byte saving requires $p/n>1/3$. The tested $ABBAAB$ example has
+$n=6,p=2$: its4-versus6 issue advantage becomes EXACTLY ZERO byte advantage
+after that scan (4608 versus4608), before conversion writes or headers. Even
+perfect pairing saves at most one sixth of baseline bytes with this scan,
+versus one half when observation is genuinely fused at no extra read.
+Different memory tiers have different energy per byte, so this control is not
+an own-chip energy estimate or an assertion that fusion is free.
+
+If partial accumulators are retained and only the final result is returned,
+the512-byte term is common instead. In the equal-price example the per-packet
+variable service is only256; an extra256-byte scan per unit cannot be repaid
+by at most $n/2$ pair savings. Producer fusion/reuse or a different service is
+then necessary for routed-byte benefit. These are TWO different return
+contracts; the per-packet return assumption cannot be borrowed silently.
+Native timing also depends on overlap, pipeline rate and bank service. The
+older13December cut-placement note already proves a SERIALIZED observer-scan
+latency floor; (7) is a priced transport application, not its rediscovery.
+
+The new proposed three-byte observer in the floating companion changes query
+state, not source acquisition. Its byte reduction cannot by itself solve the
+scan floor. Fused acquisition still needs enough value retention until its
+scale is known, parallel lane reductions, valid source epochs and legal RHS/
+partial-sum behavior. No code, gate or measurement covers (7) or this service
+extension; frozen6cb2722fe checks logical packet values only.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Typed numerical source labels} (p.~\pageref{basis0}) and
+\emph{Exact worst source after optimal planning} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-14-floating-observations/README.md}{2026-12-14 floating observations} (run 49175940542).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{mohri97} M. Mohri. Finite-State Transducers in Language and Speech
+Processing. Computational Linguistics23(2),269--311,1997.
+\url{https://aclanthology.org/J97-2003/}.
+Corrected author PDF Sections3.2--3.3, algorithm and Theorem10 focused reading;
+not the complete characterization/minimization proofs.
+\bibitem{mohri02} M. Mohri. Semiring Frameworks and Algorithms for
+Shortest-Distance Problems. Journal of Automata, Languages and
+Combinatorics7(3),321--350,2002. \url{https://doi.org/10.25596/jalc-2002-321}.
+Focused definitions, Section4/Corollary2/4.1 and opening5.1; general cyclic
+proofs and implementation not independently audited.
+\bibitem{almagor} S. Almagor, G. Arbel, S. Sheinvald. Determinization of
+Min-Plus Weighted Automata is Decidable. SODA2026,247--257.
+\url{https://doi.org/10.1137/1.9781611978971.11}.
+Focused Introduction and Section2 definitions of arXiv2503.23826v1 ONLY;
+137-page preprint's full proof and proceedings full text not audited.
+\bibitem{numerical} companion note pieces,13--14December2026:
+Quantization Restriction and Acceptance Contracts; Three-field Composition
+of Adaptive Quantizer Safety; Finite-source Gaps and Resource Composition;
+Finite Floating Codebooks and Shared Quantization-error Observations.
+Their individual old gates do not execute the present construction.
+\end{thebibliography}
+\end{document}

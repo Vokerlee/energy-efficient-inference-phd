@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\RN}{RN}
+\DeclareMathOperator{\clip}{clip}
+\title{Future quantization menus, retained bits and linear relocation}
+\author{}
+\date{12 December 2026}
+\setlength{\emergencystretch}{3em}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Purpose, prior results and the question being changed}\label{basis0}
+The older \nolinkurl{quantization-query-compatible-storage.tex} proves
+an11-bit BF16 scalar carrier and a matching worst-case scalar information
+bound for all real containing scales. Its INT8-plus-one-bit collision uses
+both a dyadic and a non-dyadic future scale. That result must not be extended
+to a smaller power-of-two menu without a separate argument. Its counting
+principle, retained-rounding-information idea and future-query formalism
+are not newly discovered here. Correct rerounding and alternate RN encodings
+are established priors\cite{saiki,kornerup}; conversion relocation is already
+a compiler optimization\cite{zac}, and early convolution quantization is
+established\cite{microqonv}.
+
+This draft gives results for explicit changed contracts. The scalar
+continuation/update implementation now has the complete finite check below;
+the other structural/retention theorems remain analytical. No novel general apparatus,
+native9-bit mode, device timing, energy,
+neural quality, formal mechanization or established novelty is claimed.
+It concerns exact integer query codes. It does not reconstruct the original
+activation or preserve arbitrary VPU uses. All retained metadata and query
+service remain paid. The proposed carrier is not a new inference engine.
+
+\section{A one-bit continuation for a restricted dyadic menu}
+Let $\RN$ round a real number to the nearest integer, with midpoint ties
+to even. Let $\Delta>0$ be a fixed initial step and let $L\ge1$ be an integer
+code limit. The source value is real and satisfies $|x|\le L\Delta$.
+There is no clipping in the initial code
+\[
+ n=\RN(x/\Delta),\qquad -L\le n\le L,
+ \qquad \rho=x/\Delta-n\in[-1/2,1/2].
+\]
+The future query menu is
+\[
+ Q_{h,B}(x)=\clip_{[-B,B]}\RN(x/(2^h\Delta)),
+ \qquad h\in\{0,1,\ldots\},\quad B\in\{1,2,\ldots\}.
+\]
+Here $h$ selects a non-finer dyadic step and $B$ a later clipping limit.
+Queries use exact real scaling and integer rounding; finite division,
+overflow, scale encoding and exception behavior are separate contracts.
+
+For $n\ne0$, let $k=\nu_2(|n|)$ be the number of trailing zero bits of its
+integer magnitude, set $h_*=k+1$, and put $a=\lfloor n/2^{h_*}\rfloor$.
+Define the retained bit
+\[
+ b=\begin{cases}
+ 1,&\rho>0,\ \text{or }\rho=0\text{ and }a\text{ is odd},\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+For $n=0$, use $b=0$ without evaluating$\nu_2(0)$. The bit records which
+side of the sole relevant coarse midpoint contains the source, including
+the required midpoint ownership. It is not simply a sign bit if$\rho=0$.
+
+\begin{theorem}[Exact non-finer dyadic queries]
+The pair $(n,b)$ determines every$Q_{h,B}(x)$ in the displayed menu.
+For$h=0$ return the clipped$n$. For$h\ge1$ and$n\ne0$, if$h=h_*$ return
+the clipped$a+b$. Otherwise return the clipped$\RN(n/2^h)$.
+For$n=0$ return zero at every$h$.
+\end{theorem}
+\begin{proof}
+The original normalized value$t=x/\Delta$ lies in the fine cell
+$[n-1/2,n+1/2]$, with endpoint ownership given by nearest-even rounding.
+For$h\ge1$ the coarse midpoint locations in$t$ are
+$(2j+1)2^{h-1}$, where$j$ is an integer. They are integers separated by
+at least2. Such a location intersects this fine cell only if it equals$n$;
+its distance from any different integer is at least1. For$n\ne0$, equality
+holds for exactly one$h$, namely$h_*$. For$n=0$ it never holds. Thus all
+other coarse queries are constant on the entire fine cell and equal to the
+query at$n$. At$h_*$ the two possible coarse codes are$a$ and$a+1$.
+Their midpoint is$n$; the sign of$\rho$ selects the side and at$\rho=0$
+nearest-even selects$a+1$ exactly when$a$ is odd. Clipping is a deterministic
+postprocessing and cannot invalidate the conclusion. Negative$n$ use the
+same midpoint argument and the mathematical floor in$a$.
+\end{proof}
+
+For signed symmetric INT8, $L=127$ and$n$ fits8bits. One additional bit
+therefore suffices for this future-query menu. It does not preserve a finer
+future step, a shifted grid, an arbitrary real scale or the original$x$.
+Formation needs the original rounding direction/equality information during
+encoding; it cannot generally be recovered later from$n$ alone. The code
+is not identified with the canonical RN encoding of\cite{kornerup}, whose
+tie rule explicitly differs from IEEE ties-to-even. Retained rounding bits
+are prior art; the specific all-query contract requires the proof above.
+
+\begin{proposition}[Nine fixed scalar bits are necessary in one BF16 domain]
+Let$\Delta=1$, let the known block maximum be$A=127$, and admit finite BF16
+values$|x|\le A$. Every exact independently encoded scalar representation
+for all the preceding queries needs at least9fixed bits in the worst case.
+Together with the carrier, this gives a matching scalar9-bit bound.
+\end{proposition}
+\begin{proof}
+For each integer$n\in\{1,\ldots,63\}$ choose$x_n^\pm=n\pm1/4$;
+for$n=64$ choose$63.5$ and$64.5$. These are all BF16: the first family has
+at most8 significant binary bits, and the last two values are also exact
+BF16. Each pair has initial nearest-even code$n$, including both ties at
+the even code64. The coarse query$h=\nu_2(n)+1$, with$B=127$, distinguishes
+the two sides of its midpoint. Values from different$n$ are distinguished
+by$h=0$, $B=127$. Their negatives give the same number of further classes,
+and zero is another class. This supplies$2\cdot64\cdot2+1=257$
+distinguishable query signatures, more than an8-bit code can represent.
+A block anchor127 can fix the same maximum metadata for every construction.
+This is a fixed-scalar lower bound; it does not prove9bits per value are
+necessary for optimal joint or variable-length block coding.
+\end{proof}
+
+For example,32independently packed9-bit codes and one16-bit maximum header
+use304logical bits, or38bytes, versus64bytes of raw BF16. The initial
+containing power-of-two step can be derived from this header only under the
+declared fixed encoder rule; otherwise retain its exponent separately.
+These are logical representation counts, not SRAM transaction, bank, port,
+decode, ISA or energy savings. Non-finer future steps are a genuine
+restriction. An arbitrary subset of a producer group can require a smaller
+step even if its later code width is lower. The old11-bit carrier and all
+earlier counterexamples remain valid under their larger query menus.
+
+\subsection{Unclipped sequential recoding, and why clipping changes it}
+An answer to a query is not automatically a replacement carrier. Nevertheless,
+unclipped recoding can preserve the restricted menu compositionally. Let
+$h\ge0$, let $m=\RN(x/(2^h\Delta))$ be obtained by the decoder, and replace
+the retained step by$\Delta'=2^h\Delta$. The word$m$ must be retained without
+clipping and fit its declared new storage width. If$m=0$, set$b'=0$.
+Otherwise use
+\[
+ b'=\begin{cases}
+ b,& n=2^h m,\\
+ 1,& n>2^h m,\\
+ 0,& n<2^h m.
+ \end{cases}
+\]
+Then $(m,b')$ has exactly the original carrier contract for every subsequent
+step$2^j\Delta'$, $j\ge0$. This update uses only retained integer data and
+the chosen step change. If$n\ne2^h m$, the sign of
+$x/\Delta-2^h m=n-2^h m+\rho$ is fixed by its nonzero integer part, whose
+magnitude is at least1. If$n=2^h m\ne0$, its sign is the sign of$\rho$;
+the new critical future scale and its midpoint parity are exactly the old
+critical scale, so the existing$b$ already has the required meaning.
+The zero case is immediate. This proves closure under this particular
+unclipped recoding operation; it does not permit a later return to a finer
+menu that has already been discarded.
+
+Clipping can destroy that closure. Sources$3,7,15$ with initial step1 all
+give clipped code1 at step2 and limit$B=1$. Later unclipped queries at steps8
+and16 give the distinct pairs$(0,0)$, $(1,0)$ and$(2,1)$, respectively.
+The clipped code1 plus one bit cannot distinguish all three. Every source
+is BF16 and lies in the same bound127; a shared anchor can fix the block
+header. Thus the original carrier may \emph{answer} arbitrary clipped
+queries, but replacing it by a clipped answer plus one bit cannot in general
+preserve the original source's non-finer dyadic queries. If the semantic
+reference changes to the already clipped value, that is a different contract.
+
+\section{An exact condition for later current-range groups}
+The preceding scalar decoder receives its future step as a query parameter.
+It does not automatically supply the range statistic that chooses that step.
+This distinction admits an exact condition for the specified block codec.
+
+Let$V=\{1,\ldots,d\}$ index a stored BF16 tensor and let$\mathcal P$ be a
+partition of$V$ into nonempty producer blocks. For each block$g$ retain the
+exact BF16 maximum$A_g=\max_{i\in g}|x_i|$, its initial containing POTINT8
+step$\Delta_g$, and every scalar pair$(n_i,b_i)$. A zero block has a special
+zero convention and needs no nonzero scale. For a nonempty future subset
+$C\subseteq V$, define its original-source current range
+\[
+ A_C=\max_{i\in C}|x_i|,\qquad
+ \Delta_C=\min\{2^e:127\cdot2^e\ge A_C\}
+\]
+for INT8, or replace127by7for INT4. The consumer must return exactly the
+direct original-source codes on$C$ with this minimal containing step;
+all-zero$C$ returns allzero codes. This is a complete code-preservation
+contract, not just permission to use a larger conservative scale.
+
+\begin{theorem}[Whole-block condition for this codec]
+For all BF16 tensors, these later codes can be determined from the specified
+block state alone if and only if$C$ is a union of whole producer blocks.
+The claim is for this fixed codec/interface, not all equal-size representations.
+\end{theorem}
+\begin{proof}
+If$C$ is such a union, obtain$A_C$ by maximizing its block headers. Since
+$A_C\ge A_g$ for every participating$g$ and the later code limit is at most
+127, the containing step$\Delta_C$ is at least$\Delta_g$. Both are powers
+of two, so their ratio is$2^{h_g}$ for an integer$h_g\ge0$. The scalar
+decoder returns the exact direct codes at this query. Zero blocks are trivial.
+
+Otherwise choose a producer block$g$ with one coordinate inside$C$ and one
+outside it. Put anchor127at the outside coordinate; put either0or$3/8$ at
+the inside coordinate; set every other coordinate to zero. Both tensors
+have the same headers, producer step1, anchor code127, zero-code payloads
+and their canonical continuation bits. The entire retained state agrees.
+The first consumer has allzero source and codes. The second consumer has
+maximum$3/8$: its INT8 step is$2^{-8}$ and payload code96; its INT4 step
+is$2^{-4}$ and payload code6. All values and relevant scaling are BF16/FP32
+exact. Hence a complete decoder of the common retained state cannot return
+both correct answers. The argument works even if the decoder may read every
+retained word for free; it is information loss, not a query-time lower bound.
+\end{proof}
+
+This result does not forbid an altered quantizer using a conservative parent
+range. That changes the required codes and requires its own accuracy study.
+It also does not imply a finer query is forbidden in general: a retained
+original value or a richer representation can answer it. The theorem names
+exactly when this particular9-bit-plus-max interface suffices for arbitrary
+input values and this direct current-range reference.
+
+For several declared consumer subsets$\mathcal C$, the coarsest valid
+producer partition is the membership partition
+\[
+ i\sim j\quad\Longleftrightarrow\quad
+ \text{for every }C\in\mathcal C,\ (i\in C\Longleftrightarrow j\in C).
+\]
+These are ordinary set-system atoms, not a newly invented partition lattice.
+The numerical theorem above supplies their necessity/sufficiency for this
+codec. With a producer-block capacity$B_0\ge1$, unrestricted grouping and
+the fixed format9bits per value plus16bits per block header, the minimum
+header count is
+\[
+ H_{\min}=\sum_{a\text{ an atom}}\left\lceil |a|/B_0\right\rceil,
+ \qquad \text{logical storage}=9d+16H_{\min}\text{ bits}.
+\]
+Every producer block must lie inside one atom and have size at most$B_0$;
+partitioning each atom into full blocks and a tail attains the bound. If
+producer blocks must be contiguous in a fixed memory order, replace atoms
+in the sum by their maximal contiguous runs. Header count and logical
+storage are optimal only within THIS fixed-format/blocking model. Variable
+codes, shared headers, entropy coding, different retained statistics and
+source-dependent exceptional cases are not lower-bounded here.
+
+Relative to raw BF16, this logical format saves bits only if$16H_{\min}<7d$.
+For aligned32-entry blocks this gives9.5logical bits per value including
+headers; if the declared consumer subsets distinguish every coordinate,
+the atoms are singletons and the same format needs25bits per value. For
+example, all contiguous prefixes give singleton atoms. This predicts a
+representation failure under changed consumers, not a physical-energy ratio.
+
+In convolution, copying repeated source coordinates does not change a
+maximum, but future groups must be checked on the actual source coordinates.
+Packing128 reduction entries in spatial-first/channel-inner order may group
+whole32-channel producer blocks; another ordering or a tail may cut them.
+This is a conditional layout example, not an audited implementation for all
+convolutions or an assertion that changing order is free. Weight reordering,
+bank ports, repeated reads, layout maps, tail masks and scale service remain
+paid. Winograd adds mixing queries and so requires the separate analysis below.
+No offline activation calibration is needed for the theorem; consumer structure
+and a permitted future menu are semantic inputs rather than fitted statistics.
+
+\section{Which linear transforms commute with componentwise quantization?}\label{basis1}
+For a real matrix$S\in\mathbb R^{m\times d}$, use componentwise$\RN$
+and consider the universal real-input identity
+\[
+ \RN(Sz)=S\RN(z)\qquad\text{for every }z\in\mathbb R^d.
+\]
+The positive integers$m,d$ are output/input coordinate counts. Arithmetic
+inside this statement is exact real arithmetic except for the explicit
+nearest-integer operators; finite-source domains can change the result.
+
+\begin{theorem}[Universal linear commutation]
+The identity holds if and only if every row of$S$ is zero or has exactly
+one nonzero entry, equal to$1$ or$-1$.
+\end{theorem}
+\begin{proof}
+For every integer input$z$, the left side is integer and the right side is
+$Sz$. Taking standard basis inputs proves every entry of$S$ is integer.
+Suppose a row has absolute coefficient sum$s\ge2$. Set the input on its
+nonzero coordinates to$3/(4s)$ times the respective coefficient signs, and
+to zero elsewhere. Every coordinate has magnitude below$1/2$, so$\RN(z)=0$,
+but that row of$Sz$ is$3/4$ and rounds to1. This is a contradiction.
+Thus each integer row has absolute sum at most1. Conversely zero, copying
+and sign reversal commute with the sign-symmetric nearest-even rule.
+Different rows may copy the same coordinate.
+\end{proof}
+
+Let$D_{\rm in},D_{\rm out}$ be diagonal matrices of positive input and output
+steps, respectively, and define$Q_D(x)=D\RN(D^{-1}x)$. For a linear
+transform$T\in\mathbb R^{m\times d}$, the identity
+\[
+ Q_{D_{\rm out}}(Tx)=TQ_{D_{\rm in}}(x)\quad\text{for every }x
+\]
+is equivalent to the theorem with$S=D_{\rm out}^{-1}TD_{\rm in}$.
+Thus only matched scaled coordinate selections/sign changes/zeros qualify.
+This directly covers the ideal copying/padding structure of im2col with
+matching scales. It does not cover an arbitrary independently chosen scale
+per alias, clipping, zero-point changes or a genuine mixing transform.
+Zac\cite{zac} already uses commuting conversions; this theorem is a scoped
+characterization of one quantizer, not a new generic compiler principle.
+
+\section{Code-only adapters are a weaker demand than linear commutation}
+One must not infer that a failed linear identity forbids every decoder.
+For example, with a single input coordinate, $\RN(x/5)$ is determined by
+$\RN(x)$ although $(1/5)\RN(x)$ is not generally an integer. The distinction
+can be characterized on the same unrestricted real-input domain.
+
+\begin{theorem}[Universal code factorization]
+There exists a function$H:\mathbb Z^d\to\mathbb Z^m$ such that
+$\RN(Sz)=H(\RN(z))$ for every real$z$ if and only if every row of$S$ is
+zero or has one nonzero entry of the form
+\[
+ \pm\frac1{4r+1},\qquad r\in\{0,1,\ldots\}.
+\]
+This is a statement about arbitrary code-only decoding, not its cost.
+\end{theorem}
+\begin{proof}
+A row with two nonzero coefficients has an oblique output midpoint
+hyperplane$s^Tz=1/2$. Choose a point on it with no coordinate half-integral.
+Such a point exists: this hyperplane is not any coordinate hyperplane, and
+the countable union of its intersections with coordinate half-integral
+hyperplanes has measure zero within it. A sufficiently small displacement
+to either side stays in one open input rounding cell but changes the output
+integer. Hence factorization fails.
+
+For one nonzero coefficient$a>0$, every output midpoint
+$(j+1/2)/a$ must be a fine midpoint in$\mathbb Z+1/2$; otherwise it cuts
+the interior of a fine cell. Consecutive midpoint spacing implies$1/a$
+is an integer$u$, and the first midpoint$u/2$ implies$u$ is odd. At that
+first midpoint the desired output chooses0. The input nearest-even rule
+chooses the lower fine integer$(u-1)/2$ exactly when this integer is even;
+otherwise it chooses the fine cell whose interior requires output1, which
+is a contradiction. Thus$u\equiv1\pmod4$ is necessary.
+
+Conversely, when$u=4r+1$, all coarse boundaries coincide with fine boundaries.
+At the$j$th coarse midpoint the lower fine integer is
+$uj+(u-1)/2$, with the same parity as$j$. The two tie rules therefore
+select the same side at every midpoint. No fine cell has a crossing in its
+interior, and$H(n)=\RN(n/u)$ supplies the decoder on that coordinate.
+Sign symmetry covers$a<0$, and rows can be decoded independently.
+\end{proof}
+
+If every entry of normalized$S$ is dyadic, the only nonzero reciprocal of
+this form that is dyadic is$1$. Thus in that restricted coefficient class,
+even allowing an arbitrary code-only adapter adds no universal real-input
+linear transforms beyond the previous selection theorem. Arbitrary
+finite-BF16 source subsets, approximate answers or extra retained bits may
+escape this conclusion. A dense transform cannot be declared impossible
+on a finite domain merely from this unrestricted-real theorem.
+The odd-grid/tie argument is a specialized partition/refinement calculation;
+general correct-double-rounding theory is already prior\cite{saiki}.
+
+\section{A finite BF16 failure of composing the dyadic carrier with mixing}
+Take a32-entry producer group with anchor8 and symmetric INT4 code limit7,
+or anchor128 and symmetric INT8 code limit127. Both current-range
+power-of-two encoders choose step2. Compare source payloads$(0,0)$ and
+$(3/4,3/4)$, with identical anchor and other zeros. Both have fine codes
+$(0,0)$ and continuation bits$(0,0)$; all anchor/header information agrees.
+All scalar non-finer dyadic queries consequently agree. Yet the linear
+form$T(x)=x_1+x_2$ followed by quantization with output step2 gives integer
+codes0 and1, respectively. All numbers and the two-term sum are exactly
+BF16/FP32. These four anchor fixtures are now included in the hosted replay
+described below. The separate producer-block cut criterion was not replayed.
+
+It is a failure of closure under an added mixing consumer, not a
+contradiction of the9-bit theorem or a lower bound for every9-bit encoding.
+The receiving form is a standard addition, not a proposed extra GEMM.
+This is relevant to im2col versus Winograd: copying with inherited grids
+preserves the query contract, whereas transform-domain quantization adds
+different queries. Whole-convolution/native equivalence does not follow
+even in the copying case: accumulation and reconstruction remain separate.
+Deleting the original source is justified only after every live consumer's
+query family, subset regrouping, metadata and fallback have been accounted for.
+
+\section{Cheap additional contexts can require the complete BF16 value}
+The preceding failure is not specific to one mixing example. Consider a
+different, explicitly richer future menu on a finite BF16 scalar$z$ with
+$|z|\le127$, the SAME source bound as the9-bit lower certificate and the
+older11-bit contract. A query supplies a BF16 center$c$ with$|c|\le127$ and evaluates
+\[
+ v=\operatorname{RN}_{32}(z-c),\qquad
+ J_c(z)=\begin{cases}
+ 0,&v=0,\\
+ \RN(v/\Delta_v),&v\ne0,
+ \end{cases}
+\]
+where$\Delta_v$ is the least power of two satisfying
+$127\Delta_v\ge|v|$. The source is promoted exactly to binary32 before
+subtraction. All subtraction results are finite in this domain. Use correctly
+rounded binary32 with gradual underflow; no FTZ/DAZ or custom arithmetic
+is assumed. Scaling by$\Delta_v$ is exact in this declared range. This is
+scalar centering and current-range quantization, not an additional GEMM.
+It is a family of permitted contexts, not a claim that one deployed network
+actually issues all such queries.
+
+\begin{proposition}[Full numerical BF16 information for this richer menu]
+To answer all these$J_c$ queries exactly on BF16 values in$[-127,127]$,
+with signed zeros identified, a fixed scalar carrier needs16bits in the
+worst case, even if a common producer-block maximum is separately known.
+\end{proposition}
+\begin{proof}
+The query$c=0$ distinguishes different signs and distinguishes zero from
+any nonzero source: the containing step gives$|v|/\Delta_v\in[63.5,127]$,
+so the integer code is nonzero and has the source sign. For two distinct
+sources of the same sign choose$c$ equal to the first. Its result iszero.
+The other exact difference is finite, of magnitude at most127
+and at least$2^{-133}$. Binary32 nearest rounding therefore
+leaves it finite and nonzero. For the entire query domain, differences have
+magnitude at most254 and the containing-step exponent is between
+$-139$ and1, so the scale is binary32 representable under gradual
+underflow; the normalized magnitude is again at least63.5. Thus this query
+has a nonzero code on the second source. There is no subtraction overflow
+anywhere in this restricted query domain.
+
+All numerical BF16 values in this domain are pairwise distinguishable.
+The nonnegative BF16 bit pattern of127 is$\mathtt{42fe}=17150$; hence
+there are$2\cdot17150+1=34301$ numerical values in$[-127,127]$ after
+identifying signed zeros. Since$2^{15}<34301<2^{16}$, at least16fixed bits are required. Storing the
+original BF16 word, with a chosen zero convention, attains the bound.
+A fixed anchor127 can make producer
+maximum metadata identical for every compared source.
+\end{proof}
+
+For the full finite BF16 domain the analogous count is65279. The same
+pairwise argument uses$c=0$ or same-sign centering, with step exponents
+between$-139$ and122, avoiding overflowing opposite-sign queries. That
+extension is not needed for the stronger comparison above with a COMMON
+source bound127 and common producer header.
+
+This is the older future-context/query-equivalence principle instantiated
+with an actual finite-arithmetic centering query, not a new information
+theorem. The menu includes a zero-test/equality capability; its lossless
+requirement is therefore unsurprising once the context is explicit. It
+does not prove16bits are necessary for the narrower dyadic menu, for a
+fixed network, for arbitrary lossy-error allowances or on FTZ arithmetic.
+The producer header is not a substitute for missing per-coordinate values.
+
+The contrast is between explicit contracts:9fixed scalar bits suffice for
+all non-finer dyadic queries,11bits suffice for the earlier arbitrary
+containing real-scale family, and this centering menu requires16bits.
+These are not competing codec measurements on one identical task. They
+show why deleting a tensor after compressing it requires a consumer/query
+contract, even when the later operations are cheap vector operations.
+
+The potential research contribution must be a useful quantitative synthesis
+or composition law for declared execution classes. Query-equivalence
+partitions, correct rerounding, commuting compiler conversions, retained
+rounding bits and generic complete abstractions are existing apparatuses.
+These particular analytical characterizations and carrier bounds do not alone
+establish a new general theory or a final PhD direction.
+
+\section{Executed finite continuation and update check}
+Hosted run49024770580 at source
+\texttt{8cebbe44\allowbreak{}c816ca77\allowbreak{}05fe3ff7\allowbreak{}586e397e\allowbreak{}1e89fedb} passed11tests and an
+independent exact-Fraction audit of all65533canonical signed normalized
+ratios,589797unclipped queries,1769391clipped queries and2948985further
+queries after unclipped recoding. All agree with direct original-source
+queries; ordinary double rounding differs on768source/level pairs.
+The257-source BF16 lower certificate and the arbitrary-scale, clipped
+overwrite and four mixing fixtures are retained in full. The canonical
+family is a finite SUPERSET of BF16/current-POT normalizations, not an
+activation distribution. Of its values,63489already round tozero.
+
+All source identifiers, initial states, h0--8output integers and update
+states are archived in the full33-byte-row binary table. Clipped and later
+query arrays regenerate from retained integers; they are not duplicated.
+The exact table/capsule, complete log, source hashes and immutable tag
+are public experiment evidence. No numerical code ran locally and no
+models, weights, neural inputs or receiving GEMMs were acquired/computed.
+The prototype stores fields separately; physical9-bit packing and service
+are not implemented. This check does not verify the universal real-input
+linear classifications, richer centering menu, whole-block partition law
+or the later consumer-range/header construction. Their proofs and scientific
+novelty need their own assessment.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose, prior results and the question being changed} (p.~\pageref{basis0}) and
+\emph{Which linear transforms commute with componentwise quantization?} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-12-dyadic-continuation.md}{2026-12-12 dyadic continuation} (run 49024770580).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{kornerup} P. Kornerup, J.-M. Muller, A. Panhaleux.
+Floating-Point Arithmetic on Round-to-Nearest Representations.
+arXiv:1201.3914v1,2012. Sections2--3 already reviewed and refreshed here;
+their tie-rule distinction is explicit. \url{https://arxiv.org/pdf/1201.3914v1}.
+\bibitem{saiki} B. Saiki, B. Zorn, C. Richey, Z. Tatlock.
+When Double Rounding is Correct. arXiv:2610.09005v2,2026.
+Existing focused review Sections5.1--5.2,6--7/AppendixA mapping; not a new
+complete proof audit. \url{https://arxiv.org/abs/2610.09005v2}.
+\bibitem{zac} Q. Xiao, Y. Liang. Zac: Towards Automatic Optimization and
+Deployment of Quantized Deep Neural Networks on Embedded Devices. ICCAD2019.
+Existing focused review Sections2--3/4.1.
+\url{https://ceca.pku.edu.cn/docs/20200420154909979394.pdf}.
+\bibitem{microqonv} R. Facq, S. Ben Ali, O. Sentieys. MicroQonv: Reshaping
+Convolution Tensors for Efficient Microscaling in Training and Inference.
+arXiv:2609.28358v1,2026. Existing review; not a newly reproduced result.
+\url{https://arxiv.org/abs/2609.28358v1}.
+\end{thebibliography}
+\end{document}

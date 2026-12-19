@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Partial Gram rows for a realized quantization-loss contrast}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\section{Status and the proposed client}
+Quadratic reconstruction objectives, coordinate updates and prepared matrix
+information are established\cite{gptq}. The identities and norm bounds below
+are elementary. The possible application is a paid runtime precision
+admission cascade, not a new quadratic theory or established PhD contribution.
+No implementation, numerical job, neural prevalence or energy gain is claimed.
+The earlier sparse-correlation note instead studies quadratic majorants for
+one residual. Its uniform-relative lower bound does not automatically apply
+to the signed, potentially abstaining contrast considered here.
+
+\section{Actual source and declared loss}\label{basis0}
+Fix positive integers $K,N$, a matrix $V\in\mathbb R^{N\times K}$ and a source
+$x\in\mathbb R^K$. No full-rank assumption is made. Two declared encoders
+produce decoded vectors $q_f,q_c$ from this SAME source. Scale, clipping and
+format choices must be specified; no adjacent-grid or binade premise is needed
+for the following algebra. Put
+\[
+ a=q_f-x,\quad c=q_c-x,\quad d=c-a=q_c-q_f,\quad u=c+a,
+ \quad G=V^TV.
+\]
+The decoded-real receiving losses are $\ell_f=\|Va\|_2^2$ and
+$\ell_c=\|Vc\|_2^2$. Their contrast is
+\[
+ D=\ell_c-\ell_f=d^TGu.
+\]
+Let $H=\{i:d_i\ne0\}$ and $s=|H|$. Coordinates outside $H$ can still have
+nonzero $u_j$ and affect $D$ through crossing Gram terms. Equality of the two
+codes there does not eliminate their influence. Source comparisons must use
+decoded values, rather than compare unrelated format bit patterns.
+
+\section{A finite prepared certificate and interval refinement}
+For each coordinate $i$ prepare a set $S_i\subseteq\{1,\ldots,K\}$, stored
+coefficients $B_{ij}$ for $j\in S_i$, and zeros elsewhere. The matrix $B$ need
+not be symmetric or positive semidefinite. Prepare nonnegative upper bounds
+\[
+ \rho_i\ \ge\ \sum_{j=1}^K|G_{ij}-B_{ij}|.
+\]
+Rounding of STORED selected coefficients is included in $\rho_i$; keeping
+only omitted magnitudes is invalid if retained coefficients are approximate.
+The descriptor belongs to one immutable weight version. Its construction may
+be expensive and is not activation calibration or free setup.
+
+With $U=\|u\|_\infty$, compute
+\[
+ z=\sum_{i\in H}d_i\sum_{j\in S_i}B_{ij}u_j,
+ \qquad R=U\sum_{i\in H}|d_i|\rho_i.
+\]
+The triangle inequality gives $|D-z|\le R$. In actual finite execution,
+evaluate a sound outward interval $[z_-,z_+]$ and an upper bound $R_+$;
+then $D\in[z_--R_+,z_++R_+]$. Residual subtraction, source bounds and
+intermediate range conditions are part of this evaluation, not exact host
+arithmetic by assumption.
+
+For a declared allowance $\eta$, admit the coarse choice only if the upper
+endpoint is at most $\eta$. A lower endpoint above $\eta$ rules out that
+choice under this comparison. Otherwise retain the fine baseline, abstain,
+or acquire more coefficients. If several descriptor levels give individually
+sound intervals, intersect them. Merely adding more approximate coefficients
+does not guarantee narrower intervals without accounting for their errors.
+
+Choosing coefficients by magnitude is a baseline heuristic, not an optimal
+selection theorem. Stronger source-dependent tail bounds are possible but
+must pay their statistics and gathers. At $s=0$, both reconstructions are
+identical and the exact contrast is zero without a Gram query.
+
+\section{Native arithmetic is a separate bridge}\label{basis1}
+Let $L_m$ be the squared difference of actual native outputs for mode
+$m\in\{f,c\}$ against one declared native reference output. Suppose a valid
+primitive analysis establishes vectors $\xi_m$ with
+\[
+ Y_m-Y_H=V(q_m-x)+\xi_m,\qquad \|\xi_m\|_2\le\nu_m,
+ \quad \|V(q_m-x)\|_2\le A_m.
+\]
+Here $Y_m,Y_H\in\mathbb R^N$ are decoded actual output words;
+$A_m,\nu_m\ge0$ are paid sound bounds, including reference arithmetic and
+range admission. Then
+\[
+ |L_m-\ell_m|\le2A_m\nu_m+\nu_m^2,
+\]
+so inflate the contrast interval by
+$2A_c\nu_c+\nu_c^2+2A_f\nu_f+\nu_f^2$ on both sides. A mere real Gram
+does not certify native accumulation, changed weights or a full network.
+If the fine loss is already certified at most $\tau_f^2$, and the inflated
+upper contrast is at most $\tau_c^2-\tau_f^2$, then $L_c\le\tau_c^2$.
+Without such a baseline guarantee, relative improvement supplies no absolute
+quality budget. Network task accuracy requires another explicit bridge.
+
+\section{Paid work and strong alternatives}
+If each row stores at most $\lambda$ coefficients, the literal online
+coefficient work is proportional to $s\lambda$, plus a source pass, tail
+products, outward arithmetic and gathers of $u$. Keeping $K$ residual-sum
+values or rereading the source is necessary for arbitrary $S_i$. A small
+final decision bit is not cheap acquisition. At $K=256$, eight-bit indices,
+binary32 stored coefficients and one binary32 radius per row give a logical
+payload $256(5\lambda+4)$ bytes, before alignment/version/scale headers.
+This is11264bytes at $\lambda=8$, not an implemented port or SRAM allocation.
+
+The full Gram needs order $K^2$ storage and generally expensive preparation.
+Its raw binary32 payload at $K=256$ is262144bytes, while a BF16 weight panel
+with $N=128$ has65536bytes. Fewer arithmetic operations do not ensure less
+traffic. Actual memory paths, bank conflicts and retention are paid.
+
+For comparison, directly computing $Vu$ and sparse $Vd$ needs order
+$N(K+s)$ products and gives the decoded-real contrast. Dense evaluation of
+both residuals costs order $2NK$. Exact structured simulation, source-only
+norm/majorant bounds, direct trial encoding and existing sparse-correlation
+controls must also be compared on the SAME admission claim. A sparse Gram
+descriptor may share the structure that already makes exact evaluation cheap.
+The bound side deserves the same optimization as the exact reference.
+
+Flat off-diagonal row mass can make $\rho_i$ large despite a few selected
+entries. If many codes differ, the live work also grows. Neither a favorable
+tail nor small $s$ is established for trained activations. For BF16-identity
+fine encoding, $a=0$ and coarse loss is nonnegative; admitting against zero
+allowance then requires zero error. A nonzero external budget is essential
+for a useful general coarse choice in that common setting.
+
+\section{Research decision}
+This is a concrete candidate contract, not yet a justified numerical campaign.
+Before implementation identify a nontrivial source/receiver class in existing
+evidence where the full paid cascade can outperform the strongest direct and
+bound controls. Current stored adjoint Grams are not automatically forward
+input Grams. Assumed BF16/FP8 dimensions do not imply arbitrary
+mixed or sub-byte modes. No extra dense online matrix multiply is proposed,
+but scalar/gather work must remain materially cheaper than the computation
+being avoided. Existing general quadratic machinery is prior; runtime use
+alone does not establish mathematical novelty.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Actual source and declared loss} (p.~\pageref{basis0}) and
+\emph{Native arithmetic is a separate bridge} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{gptq} E. Frantar, S. Ashkboos, T. Hoefler, D. Alistarh.
+GPTQ: Accurate Post-Training Quantization for Generative Pre-trained
+Transformers. ICLR2023. \url{https://arxiv.org/html/2210.17323v2}.
+Existing primary Section4 review refreshed; calibration-input inverse-Hessian
+weight compensation is distinct from the present fixed-weight activation Gram.
+No implementation or experimental reproduction.
+\end{thebibliography}
+\end{document}

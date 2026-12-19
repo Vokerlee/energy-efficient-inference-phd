@@ -1,0 +1,418 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Exact local quantizer envelopes on full finite-precision word intervals}
+\author{}
+\date{13 December 2026}
+\usepackage{xurl}
+\begin{document}
+\sloppy
+\maketitle
+
+\section{Status, purpose and source contract}
+This analytical follow-through was derived AFTER source02aca4853/run49081724267.
+The prescribed finite algorithm/source-domain cases have now passed at
+source401399\allowbreak{}79d57770\allowbreak{}03b2e24f\allowbreak{}c39d0110\allowbreak{}266fa2c5\allowbreak{}3a, run49087325805/\allowbreak{}job150995761366:
+eight semantic tests,9,472scalar intervals,43,984pairs,24triples and an
+independent integer oracle. General proofs remain analytical. The later quantitative
+composition section below was derived AFTER this run and is UNEXECUTED.
+Its purpose is an explicit acquisition
+algorithm for a structured uncertain source, rather than the earlier expensive
+enumerator for arbitrary atoms. It is not a priority, hardware-energy or
+neural-quality result. General verification and complete abstractions are
+existing apparatus\cite{giacobazzi,qeb}; our question is a particular exact
+numerical operation under a declared source representation.
+
+Fix an integer significand precision$p\ge2$ and the normalized binary alphabet
+\[
+ D_p=\{0\}\cup\{\pm m2^e: m,e\in\mathbb Z,
+                            2^{p-1}\le m<2^p\}.
+\]
+Exponents are unbounded in this mathematical model. Each source coordinate
+admits EVERY word in$J_i=[l_i,u_i]\cap D_p$, where$l_i,u_i\in D_p$ and
+$l_i\le u_i$. The whole source set is the Cartesian product
+$\mathcal U=\prod_{i=1}^{n}J_i$, $n\ge1$. Endpoints are already the admitted
+native words, not untrimmed real error-bound endpoints. Exponent-range limits,
+subnormal rules, FTZ, non-Cartesian correlations and arbitrary subsets need
+separate treatment; this is not yet a full IEEE-format algorithm.
+The contract is numeric; it preserves neither signed-zero distinctions,
+exception flags nor NaN behaviour.
+
+Fix an ODD positive integer code bound$q$ with bit length$r$, and assume
+$p\ge r+1$. For any nonzero vector$Y$, let
+$a(Y)=\lceil\log_2(\|Y\|_\infty/q)\rceil$. Its reconstructed coordinates
+are nearest-even multiples of$2^{a(Y)}$; clipping and scale exceptions are
+excluded. Write
+\[
+ E_q(Y)=\max_i\operatorname{dist}(y_i,2^{a(Y)}\mathbb Z).
+\]
+The zero vector has errorzero. This is maximum SOURCE encoding error, not
+receiving-product error or final task quality.
+The companion note \emph{Existential safe scales and the quantifiers
+of format selection} defines the safe-level capability used below. The earlier
+finite-source resource counterfamily and three-field composition remain
+separate completed finite evidence; none is relabelled as a test of this note.
+
+\section{A representable-peak fixed-grid primitive}\label{basis0}
+Let$s>0$ be a power of two and let$I=[L,U]$ have endpoints in$D_p$ and lie
+inside$[-qs,qs]$. Define the maximum fixed-grid distance on admitted words by
+\[
+ D_s(I)=\max_{x\in I\cap D_p}\operatorname{dist}(x,s\mathbb Z).
+\]
+If$I$ contains a midpoint$(m+1/2)s$, its odd numerator has magnitude at most
+$2q-1$, hence at most$r+1\le p$ significant bits. It is an admitted word.
+Otherwise the real distance function has no interior maximum above the two
+endpoint distances. Therefore
+\[
+ D_s(I)=\begin{cases}
+ s/2,&\exists m\in\mathbb Z:\ L\le(m+1/2)s\le U,\\
+ \max\{\operatorname{dist}(L,s\mathbb Z),
+         \operatorname{dist}(U,s\mathbb Z)\},&\text{otherwise}.
+ \end{cases}                                                     \tag{1}
+\]
+One candidate midpoint is
+$s(\lceil L/s-1/2\rceil+1/2)$; testing it against$U$ is sufficient.
+This costs bounded shifts/rounding and comparisons in a suitable finite-word
+implementation, not a scan of all source words. The exact widths, source
+exponent admission and rounding implementation still need validation.
+
+\section{Why only the coarsest admitted level matters for one scalar}
+Let$I\cap D_p$ contain a nonzero value and let
+$C=\lceil\log_2(\max(|L|,|U|)/q)\rceil$, $s=2^C$.
+The scalar words whose actual covering exponent is$C$ are those with
+$|x|>\theta$, where$\theta=qs/2$. Suppose$I$ also contains a word with lower
+covering exponent. On a side whose endpoint forces$C$, the full word interval
+then contains the first admitted word beyond$\theta$ in magnitude.
+As$q$ is odd with$r$ bits, that word is
+\[
+ \theta+g,\qquad g=s2^{r-p-1}\le s/4.
+\]
+Its error at level$C$ is$s/2-g\ge s/4$. EVERY word with actual exponent at
+most$C-1$ has error at most$s/4$ by the half-step bound. Thus
+\[
+ \max_{x\in I\cap D_p} E_q((x))
+ =\max_{x\in I\cap D_p,\ |x|>\theta}
+                         \operatorname{dist}(x,s\mathbb Z).       \tag{2}
+\]
+If there were no lower-level words, (2) is immediate. The high-level set is
+nonempty by definition of$C$. Its positive and negative pieces are ordinary
+native-endpoint intervals after replacing the strict boundary by
+$\pm(\theta+g)$. Equation(1) evaluates at most two such pieces.
+This argument explicitly uses the complete word interval, odd$q$, and
+$p\ge r+1$. It is not valid for a sparse arbitrary atom.
+
+\section{At most one coordinate needs the restricted scalar query}
+For each coordinate let$M_i=\max(|l_i|,|u_i|)$, and put
+$M=\max_iM_i>0$, $C=\lceil\log_2(M/q)\rceil$, $s=2^C$ and$\theta=qs/2$.
+Call a coordinate an ANCHOR if$M_i>\theta$: it can itself force exponent$C$.
+There is at least one anchor. This name is a local definition, not an ISA mode.
+
+\begin{proposition}[Exact product-box worst error; analytical/unexecuted]
+If at least two distinct coordinates are anchors, then
+\[
+ \max_{Y\in\mathcal U}E_q(Y)=\max_i D_s([l_i,u_i]).             \tag{3}
+\]
+If there is a unique anchor$j$, let
+\[
+ A_j=\max_{x\in J_j,\ |x|>\theta}\operatorname{dist}(x,s\mathbb Z).
+\]
+Then
+\[
+ \max_{Y\in\mathcal U}E_q(Y)
+    =\max\{A_j,\max_{i\ne j}D_s([l_i,u_i])\},                 \tag{4}
+\]
+where the maximum over an empty set iszero.
+\end{proposition}
+For(3), fix a coordinate attaining the largest distance and choose ANOTHER
+anchor's word to force exponent$C$. Cartesian independence makes these
+choices coexist. Every other source has exponent at most$C$, giving the
+matching upper bound by nesting. For(4), any non-anchor coordinate's largest
+distance can coexist with a high word in$j$. The restricted anchor error is
+attained by some high word. If$j$ instead takes a lower word, its own scalar
+error is at most$A_j$ by(2); every other coordinate's actual-grid error is
+at most its fixed-grid distance maximum. This gives both bounds.
+
+One first pass needs only the largest and second-largest$M_i$ and an index
+of a largest value. The second-largest value decides whether more than one
+anchor exists. One subsequent pass evaluates(1), with the unique-anchor
+restriction when needed. The algorithm is$O(n)$ interval queries and constant
+many retained endpoint/index fields apart from the supplied source intervals.
+No source enumeration, reference GEMM, whole error profile or first-failure
+binary search is required for this ONE$q$ query. These are operation-model
+costs, not measured cycles or minimum bit complexity.
+
+\section{The finite-source witness is recovered, not erased}
+For$p=8$, $q=127$, take the single source interval
+$[63.25,63.75]\cap D_8=\{63.25,63.5,63.75\}$.
+Here$C=0$, $s=1$, $\theta=63.5$, $g=0.25$ and there is only one anchor.
+Its restricted high set is$\{63.75\}$; (4) gives worst error$0.25$.
+The real interval hull has worst error$0.5$. This reproduces the earlier
+finite source/real relaxation difference analytically, without calling that
+older experiment an execution of this NEW algorithm.
+
+For TWO independent copies of the same word interval, (3) instead gives
+worst error$0.5$: choose63.5 in one coordinate and63.75 in the other.
+Locked copies$(z,z)$ retain the single-coordinate error$0.25$. They are not
+Cartesian-independent copies. Repeated im2col aliases with exactly identical
+values can be deduplicated if the alias map is supplied and valid; that map
+is paid metadata. Arbitrary correlations cannot be removed by deduplication.
+
+There are simple analytical controls against dropping the premises. At$p=3,q=5$,
+the full word interval$[1.75,3]\cap D_3$ contains1.75 with actual error$0.25$,
+whereas its coarsest-level set consists only of3 and has errorzero. Here
+$p=r$, so(2) fails without the precision margin. For the peak primitive,
+$p=2,q=3,s=1,I=[2,3]$ has only the words2 and3: its real midpoint2.5 is not
+admitted, and the true fixed-grid maximum iszero instead of$0.5$.
+
+With EVEN$q=2,p=5$, interval$[1.5,2.125]\cap D_5$ has coarsest exponent1
+and high set$\{2.125\}$, whose error is$0.125$; the lower-level word1.5
+has error$0.5$. Oddness cannot be dropped. Finally the sparse atom
+$\{63.25,64\}$ at$p=8,q=127$ has coarsest high word64 with zero error,
+but its lower word63.25 has error$0.25$. The missing intermediate words
+invalidate(2). All these controls are newly derived, NOT executed results.
+
+\section{Existential safety has a different finite-source boundary}\label{basis1}
+There is a further analytical fact requiring only that$q$ have at most$p$ bits;
+oddness and the stronger$p\ge r+1$ premise are not needed in this paragraph.
+For one native-endpoint interval$I$ at a fixed grid$s=2^k$, its covered part
+$I\cap[-qs,qs]$ has native endpoints because$\pm qs\in D_p$.
+If it contains a grid point, that point has integer code magnitude at most$q$
+and is native too. Otherwise its minimum real grid-distance is attained at
+a native endpoint. Thus a real covered/error-safe witness can always be
+replaced by a native word. Coordinate independence gives
+\[
+ S_q\!\left(\prod_i([l_i,u_i]\cap D_p)\right)
+      =S_q\!\left(\prod_i[l_i,u_i]\right),                     \tag{5}
+\]
+where$S_q$ is the existential safe-level capability from the companion note.
+It is consequently an integer interval for this structured finite source.
+
+The TRIMMED endpoints matter. For a real radius around127.5 that admits only
+the native BF16 word127.5, the native hull is the point127.5; replacing it
+with the untrimmed radius repeats the known source-format false relaxation.
+An arbitrary discrete atom such as$\{1,2^{16}\}$ is not a full word interval,
+so its previously derived disjoint capability set is not contradicted.
+Nor does(5) restore exact global resource extrema for overlapping actions;
+their witnesses must still share the SAME source across the complete plan.
+
+\section{Extension to finite native source values with gradual subnormals}
+This further analytical derivation concerns a SOURCE alphabet only, not a complete
+hardware quantizer or IEEE instruction semantics. Let$F(p,e_{\min},e_{\max})$
+contain numericzero, all finite normal binary values with$p$ significand bits
+and unbiased binade exponents$e_{\min},\ldots,e_{\max}$, and all gradual
+subnormals. Its minimum positive value is
+\[
+ \Delta=2^{e_{\min}-p+1},\qquad
+ F_{\max}=(2-2^{1-p})2^{e_{\max}}.
+\]
+NaNs, infinities, observable zero signs, flags and FTZ remain excluded.
+Each admitted set is now$J_i=[l_i,u_i]\cap F$, with$l_i,u_i\in F$ and full
+Cartesian independence. Real outer bounds must first be trimmed inward to
+admitted source words; an empty coordinate set is rejected rather than filled
+with an invented value. The ideal dyadic scale/header and reconstruction in
+this note still use unbounded exponents and real arithmetic.
+
+For odd$q$ with$r$ bits and$p\ge r+1$, equations(3)--(4) continue to hold
+with the following exact source-domain modifications.
+
+First, if$s\le\Delta$, every source word is already an integer multiple of
+$s$. Every finer actual grid is exact too, so the complete worst error iszero.
+No midpoint test on the real hull is valid in place of this source fact.
+If$s\ge2\Delta$, every relevant midpoint in a native-endpoint interval is
+both an integer multiple of$\Delta$ and has at most$r+1\le p$ significant
+bits. If it lies between the finite endpoints it cannot exceed$F_{\max}$.
+Thus it belongs to$F$, and the fixed-grid primitive(1) is exact again.
+
+Second, the restricted high anchor interval begins at the actual native
+successor of$\theta=qs/2$. For$s=2\Delta$, all lower actual grids have step
+at most$\Delta$ and are EXACT on every source word. They contribute zero,
+so coarsest-level dominance needs no$s/4$ witness. For$s\ge4\Delta$,
+$\theta$ is an admitted finite word: its significand fits, it is an integer
+multiple of$\Delta$, and the existing anchor proves$\theta<F_{\max}$.
+The successor gap is
+\[
+ g_F=\max\{\Delta,s2^{r-p-1}\}\le s/4.                         \tag{6}
+\]
+The high word$\theta+g_F$ therefore supplies the same dominating error
+$s/2-g_F\ge s/4$ whenever the interval also contains a lower-level word.
+The earlier proof of(2) applies with this native successor. These three
+regimes exhaust power-of-two$s$ relative to power-of-two$\Delta$.
+Signs are handled by reflection and the admitted high set is split into at
+most two native-endpoint pieces. Existing finite endpoints prevent an
+unadmitted upper-exponent successor from being requested.
+
+The existential equality(5) also extends to this gradual-subnormal alphabet
+for$q$ with at most$p$ bits. If$s\ge\Delta$, any code endpoint or covered
+grid point INSIDE the finite source range is representable; intersection
+with source endpoints discards any code boundary beyond$F_{\max}$.
+If$s<\Delta$, every native source value is a grid point. A nonempty real
+covered interval contains its closest-to-zero native endpoint, orzero if
+it crosseszero; this is an exact covered native witness. Applying this
+coordinatewise proves the fixed-level equality without pretending that
+all fine real grid points are native.
+
+For BF16 take$p=8,e_{\min}=-126,e_{\max}=127$, hence$\Delta=2^{-133}$.
+For binary32 take$p=24$ with the same normal exponent bounds, hence
+$\Delta=2^{-149}$. This derivation does not establish a native implementation
+of its comparisons, scale exponent range, decoded-result overflow behaviour
+or throughput. It does not cover an FTZ source alphabet, whose gap must be
+modelled separately, or an unspecified FP8 variant. Test normal/subnormal
+transitions, zero and top source words explicitly before advertising source-
+format support. All extension statements remain analytical/unexecuted.
+
+\section{Later analytical quantitative composition: not part of the finite run}
+This NEW follow-through was derived AFTER source40139979/run49087325805.
+The executed two-reduction code does NOT implement this summary algebra.
+Its point is to distinguish a short sufficient representation from the paid
+schedule that acquires it, not to launch another automatic profile grid.
+
+For any nonempty bounded source atom$\mathcal A$, at fixed$q$, define
+\[
+ C_A=\max_{Y\in\mathcal A}a(Y),\qquad
+ W_A=\sup_{Y\in\mathcal A}E_q(Y),\qquad
+ F_A(k)=\sup_{Y\in\mathcal A}\max_i
+                         \operatorname{dist}(y_i,2^k\mathbb Z).
+\]
+For the all-zero atom set$C_A=-\infty,W_A=0,F_A(k)=0$.
+Cartesian-independent concatenation obeys the general functional identity
+\[
+ \begin{split}
+ C_{A\otimes B}&=\max(C_A,C_B),\\
+ F_{A\otimes B}(k)&=\max(F_A(k),F_B(k)),\\
+ W_{A\otimes B}&=\max\{W_A,W_B,F_A(C_B),F_B(C_A)\}.             \end{split}\tag{7}
+\]
+Define$F(-\infty)=0$. To see the upper bound for$W$, a joint covering
+exponent is one of the two actual component levels. A component's own error
+is bounded by its$W$; error imposed by the other component's level is bounded
+by its fixed-grid profile at the other component's maximum level. For the
+lower bound, joining an arbitrary other source cannot reduce a component's
+own grid error. To realize a cross term, choose the other atom at its maximum
+covering level and approach the first atom's profile supremum independently;
+an even coarser actual union level can only increase distance. This proves(7).
+It is the quantitative lifting of the earlier threshold-level merge rule,
+not an unrelated new general theory. An arbitrary function$F_A$ is not a
+constant-size descriptor, and its preparation is not free.
+
+Now use the SAME finite gradual-subnormal format in all atoms, odd$q$, and
+$p\ge r+1$. Suppose every EXACT coordinate projection of an atom is a full
+native-word interval. Internal correlations are permitted, PROVIDED its
+actual$W_A$ has been obtained by a justified paid method. Then
+\[
+ F_A(k)\le W_A\quad\hbox{for every }k<C_A.                    \tag{8}
+\]
+For$2^{C_A}\le2\Delta$ all these finer grids are exact on the common source
+alphabet. Otherwise, if an anchor projection contains lower-level words,
+its native successor beyond the midpoint is realized by some admitted source
+and gives$W_A\ge2^{C_A-2}$; every finer fixed grid has at most that half-step
+error. If an anchor projection has ONLY high-level words, all sources have
+actual exponent$C_A$, so$W_A=F_A(C_A)$ and grid nesting proves(8).
+This uses the actual projection interval, not a mere external enclosure.
+Arbitrary sparse atoms and mixed source quanta do not inherit(8) without
+another argument. The earlier precision/parity failures remain relevant.
+
+Let$M_A=\sup_{Y\in\mathcal A}\|Y\|_\infty>0$ and
+$U_A=\lceil\log_2(2M_A)\rceil$. At$k\ge U_A$, $F_A(k)=M_A$.
+Consequently retain only
+\[
+ (C_A,M_A,W_A,\ F_A(C_A),\ldots,F_A(U_A-1)).                  \tag{9}
+\]
+There are at most$\lceil\log_2(2q)\rceil$ profile values: at most4forq7,
+8forq127. When(7) requests a level below a component's$C$, (8) shows that
+the corresponding cross term is already dominated by its$W$ and may be
+omitted. All other queries are supplied by the stored profile or its saturated
+value$M$. The merged coarse profile is pointwise maximum at levels at least
+the NEW$C$, so the truncated family is closed. Source format and$q$ are type
+premises, not silently changeable parameters. A later tolerance may be compared
+against$W$ without rereading sources; a changed code bound needs another state.
+
+For independent scalar word intervals, the executed single-format algorithm
+supplies local$W$; (1) with the source-quantum branch supplies coarse-profile
+values. Thus one can acquire a candidate bounded summary in one source-interval
+pass by paying up to4or8profile queries per interval and repeated bounded merges.
+Alternatively the executed direct algorithm uses two logical reductions and
+fewer grid queries. Neither schedule dominates without interval-read, retained-
+state, query, lane and commit costs. The Python prototype's input normalization
+is additional O(n) materialization, not constant physical workspace.
+
+The$W$ field is not redundant for uncertain atoms: the BF16 three-word interval
+and its Cartesian square have the same maximum and fixed-grid profile, but
+different adaptive worst errors0.25and0.5. Locked copies require their correlated
+atom's real$W$, not product merging. The resulting local envelopes still do
+not determine worst global planning costs across overlapping source queries.
+General mergeable summaries and complete abstractions are prior apparatus;
+the new analytical content is this specific truncation premise and costed source
+class. No priority, numerical execution or practical speedup is asserted.
+
+\section{Use, cost and falsification obligations}
+The proposed use is a reference-observation query in model validation: source
+intervals are already valid, and one wants to certify or reject a local
+quantization action without enumerating reference outputs. They must come
+from an explicitly paid bound/preparation path, not another accurate GEMM
+hidden as preprocessing. The existing source-only native-bound construction
+is a candidate provider, not a measured inexpensive solution. Its complete
+software-cost negatives and conditional arithmetic assumptions remain valid.
+
+For ordinary known runtime inputs, the direct tentative encoder remains the
+strong baseline; this uncertainty routine is unnecessary. For one real-box
+query, the companion real fixed-grid envelope is also a mandatory control.
+The new finite routine is useful only where that cheaper relaxation leaves
+an unresolved decision that finite admissibility actually resolves.
+
+The frozen finite falsification has now passed all its admitted source products,
+real-hull, unique, multiple-anchor, sign, subnormal, alias and premise controls. Complete
+tables and5,946literal point tuples are retained. The API rejects the declared
+unsupported cases; it does not infer a source relation. The independently
+retained first campaign is not a proof over all native words or confirmation
+of priority. Native-source support here still leaves the ideal quantizer's
+scale/decode contract distinct from a physical IEEE instruction.
+
+Primary comparisons now additionally include hardware interval BFP scaling
+and bit-level codec error composition\cite{intervalalu,zfperror}. Neither a
+hardware observer nor generic bitwise error analysis can be claimed new.
+The exact inspected models differ from the least-covering nearest-even source
+query; that difference alone does not establish a publishable contribution.
+Next price one useful uncertain-reference query with a valid source provider,
+rather than expanding the completed verification grid.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A representable-peak fixed-grid primitive} (p.~\pageref{basis0}) and
+\emph{Existential safety has a different finite-source boundary} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-quantizer-safety-composition.md}{2026-12-13 quantizer safety composition} (run 49081724267).
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-word-interval-envelopes.md}{2026-12-13 word interval envelopes} (run 49087325805).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{giacobazzi} R. Giacobazzi, F. Ranzato, F. Scozzari.
+Making Abstract Interpretations Complete. JACM47(2),361--416,2000.
+\url{https://doi.org/10.1145/333979.333989}.
+General completeness apparatus is prior; construction proofs not audited here.
+\bibitem{qeb} Y. Zhang, F. Song, J. Sun.
+QEBVerif: Quantization Error Bound Verification of Neural Networks. CAV2023.
+\url{https://arxiv.org/abs/2212.02781}.
+Discrete-source difference verification is prior. Existing focused reading
+scopes are retained; no solver execution or completeness-proof audit here.
+\bibitem{zonotope} R. Debbas, E. Goubault, S. Putot.
+Zonotopic Analysis of Quantization Error in Neural Networks.
+arXiv2611.24648v1,2026. \url{https://arxiv.org/html/2611.24648v1}.
+Fixed configurations, round-clamp abstractions and shared-input comparisons
+are prior; the inspected model is not a live least-covering dyadic selector.
+No conclusion that the present special construction is novel follows merely
+from that distinction.
+\bibitem{intervalalu} S. Hattangady, W. Edmonson, W. Alexander.
+Block Floating Point Interval ALU for Digital Signal Processing.
+Reliable Computing15,69--80,2011.
+\url{https://www.reliable-computing.org/reliable-computing-15-pp-069-080.pdf}.
+Sections3--4.4 mechanism and rounding/scaling inspected; circuit/performance
+not reproduced.
+\bibitem{zfperror} J. Diffenderfer, A. Fox, J. Hittinger, G. Sanders, P. Lindstrom.
+Error Analysis of ZFP Compression for Floating-Point Data.
+SIAM J. Scientific Computing41(3),A1867--A1898,2019.
+\url{https://arxiv.org/html/1805.00546v3}.
+Sections4.2/Proposition9,4.9 and Section5/Theorem18 inspected;
+supporting bit-space/transform proofs and code not fully audited.
+\end{thebibliography}
+\end{document}
