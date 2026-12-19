@@ -113,8 +113,14 @@ The [independent calendar replay](https://github.com/Vokerlee/tensor-inference-e
 reproduces 29,356 model ticks with a 28 KiB reservation and 178 ticks of
 minimum reuse slack. A [separate queue](https://github.com/Vokerlee/tensor-inference-experiments/blob/e1b0d55f1181a067decc6462cf8df430d98b9ba2/reports/statistics/2026-12-19-last-read-static-controls/README.md) needs seven pairs
 and 35 KiB of total result storage on that same calendar. The comparison
-holds the calendar fixed. It leaves revised schedules and physical bank
-and port service open. Count receiver staging separately on both routes.
+holds the calendar fixed. When the [bank-service replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2c673451c8ce49faddde54c08b1c9bf75827e8f4/reports/statistics/2026-12-19-ltx-pair-bank-service/README.md)
+permits stalling, a four-pair queue fits in 32 KiB and takes 29,468
+modeled ticks versus 29,356 with aliasing at 28 KiB. With slower
+shared ports the tested queue and alias schedules can tie. The
+aliased placement's gain over the retimed queue is mostly capacity.
+The bank model accounts for the two working vectors and leaves
+other traffic under the original assumptions. Count receiver
+staging separately on both routes.
 If both can already hold eight tiles, this batch-size argument provides
 no reason to expect faster execution.
 
