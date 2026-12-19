@@ -93,6 +93,17 @@ give two distinct checks.
 | Can the input wait? | [LTX decision timing](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-decision-source-cut/README.md) → [input observations](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-ltx-before-gemm-observers/README.md) | A later choice can cross a capacity limit. Across held operators each tested score family also admits an invalid Winograd region. |
 | What was lost when the input was encoded? | [Overlapping windows](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-convolution-overlap/README.md) → [equal codes](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-rounding-support/README.md) → [access deadlines](https://github.com/Vokerlee/tensor-inference-experiments/blob/fce18e301d525ca8f1d4e6e0c40f247200aaf871/reports/statistics/2026-12-18-overlap-address-deadline/README.md) | The Wan sequence studies ambiguity and access to original addresses. [Paired observations](../notes/supporting/paired-code-observations.pdf) explains why both representations must refer to the same decision. |
 
+The [Wan last-reader calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b55a487cc0b40f868fb1ab5cd72ddb32f588549/reports/statistics/2026-12-20-wan-window-reader-calendar/README.md)
+uses the two overlapping temporal tiles. The first frame has one
+reader in either lowering. Direct convolution can process its first
+contribution before the next frame is ready. The Winograd plane needs
+a third-frame operand, imposing a 14,848 B raw-history floor at
+intake. At 12 KiB, 32 B/tick reads and a 640-tick intake pitch, an exact
+static direct calendar needs 6,656 B and ends in 3,510 model ticks.
+Winograd requires backing or a change to the source contract.
+The early-release rule depends on the other inputs of the final
+reader, as well as that reader's identity and issue resources.
+
 ### In-place inverse
 
 The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
