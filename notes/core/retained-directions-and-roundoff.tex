@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The precision of retained directions in a streamed matrix decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a streaming accumulator stores the part of a partial product
+that can still interact with later inputs, together with the energy
+of its orthogonal complement. We derive an exact error identity for this
+update. Two families with identical singular values at every cross block
+require different rounding steps because the retained directions have
+different alignments across time.
+\end{abstract}
+
+\section{Fixed operation and representation}
+Use the Euclidean norm throughout. Let $y=\sum_{i=1}^T a_i x_i$ with fixed real columns $a_i$, streamed
+scalars $x_i$ and $\|x\|_2\le1$. The machine must accept at
+$\|y\|_2\le1/2$ and reject at $\|y\|_2>1/2+\gamma$.
+A public position and the matrix are available throughout.
+At cut $t$ let $U_t$ be the span of columns through $t$ and $V_t$
+the span of the remaining columns. Write $P_t$ for projection onto
+$V_t$ and $Q_t$ for an orthonormal basis matrix of $P_t U_t$.
+Its column count $r_t$ is the rank of $A_t^\top B_t$, where $A_t$ contains the first $t$
+columns and $B_t$ the rest. Indeed $B_t^\top$ annihilates $V_t^\perp$
+and is injective on $V_t$. Such ranks and structured generators have prior treatments
+\cite{pernet,bella}.
+
+For the prefix $p_t=\sum_{i\le t}a_ix_i$ retain the coordinates of
+$P_t p_t$ in $Q_t$ and the squared length of $(I-P_t)p_t$.
+On receiving $a_{t+1}x_{t+1}$, add it to the retained projection.
+Project onto $V_{t+1}$, add the squared length of the newly discarded
+part to the energy and round the retained coordinates to the nearest
+multiple of $\Delta$. All other arithmetic, including energy, is exact
+in the main comparison. No earlier labels, flags or coefficients
+depending on the input are retained. The final decoder can be arbitrary.
+
+\section{Short updates and exact propagation of local error}
+The dimension of $V_t$ drops by at most one per scalar.
+If it drops, let $f$ be a unit vector in $V_t$ perpendicular to
+$V_{t+1}$. In the old basis apply a Householder reflection taking
+$Q_t^\top f$ to $\rho e_1$, $\rho=\|Q_t^\top f\|_2$.
+Skip the reflection if the vector vanishes. All rotated basis vectors
+except possibly the first already lie in $V_{t+1}$. The first projects
+orthogonally to the others with length $\sqrt{1-\rho^2}$. Omit it
+if that length is zero. Complete the next basis by the orthogonal
+remainder of $P_{t+1}a_{t+1}$ if necessary. If the dimension does not
+drop, only this last extension is needed. A zero-dimensional old basis
+just starts with the new contribution. Thus with precomputed factors
+the update costs $O(1+r_t+r_{t+1})$ scalar operations and coefficients.
+Offline basis construction, the cost of reductions and finite accuracy
+of the factors require separate accounting.
+
+Let $e_t$ denote the actual rounded coordinates minus their unrounded
+update from the already rounded previous state. The final accumulated
+energy equals
+\[
+ \left\|y+\sum_{t<T}Q_t e_t\right\|_2^2.
+\]
+Indeed adding $Q_t e_t$ to the conceptual prefix changes only its
+visible projection. Later additions are perpendicular to every
+previously discarded component. Induction therefore gives the identity
+without linearizing a nonlinear map or assuming independent errors.
+A direction discarded at time $t$ is orthogonal to every later
+$Q_j$ since $V_j\subseteq V_t$ for $j>t$.
+For local bounds $\|e_t\|\le b_t$ the sharp worst-case norm of the
+perturbation over the product of those balls is
+\[
+ B=\max_{\|v\|=1}\sum_{t<T} b_t\|Q_t^\top v\| .
+\]
+This follows by maximizing a linear functional over each ball and
+then over the testing direction. The product bound need not be
+attainable by actual rounding. If energy arithmetic also adds scalar
+errors with total absolute bound $Z$, a sufficient separating condition
+at acceptance and rejection radii $a<b$ is
+$(b-a-2B)(a+b)>2Z$. The upper passing energy $(a+B)^2+Z$ is then
+below the lower failing energy $(b-B)^2-Z$.
+
+\section{Two matrices with matching cross spectra}
+Fix $T\ge6$ and $\epsilon=1/16$. For $c=0$ or $c=1-1/T$, form
+a symmetric Gram matrix with unit diagonal and
+\[
+ G_{ij}=\epsilon u_i c^{j-i-1}v_j \quad (i<j),\qquad
+ u_1=v_T=1,\quad u_i=v_j=\sqrt{1-c^2}
+ \quad(i>1,\ j<T),
+\]
+where $0^0=1$. At every interior cut the upper right block is the
+outer product of $(u_i c^{t-i})_{i\le t}$ and
+$(v_j c^{j-t-1})_{j>t}$ times $\epsilon$. Each vector has norm one
+by telescoping. For $c=0$ the off-diagonal part has row sums at most
+$2\epsilon$. In the other case the strict upper triangle has squared
+Frobenius norm $\epsilon^2\sum_{i<T}u_i^2\le3\epsilon^2$.
+Thus both Gram matrices have spectrum in $[1/2,3/2]$. Choose columns
+$a_i$ with this Gram matrix. All columns have norm one and every
+cross block has rank one with the same singular value $\epsilon$.
+
+Let $p_t^*$ be the unique vector in $V_t$ whose inner products with
+the remaining columns form the right factor above without $\epsilon$.
+By the spectral bounds $\sqrt{2/3}\le L_t=\|p_t^*\|\le\sqrt2$.
+Set $q_t=p_t^*/L_t$. Then $Q_t=q_t$ and
+\[
+ P_t a_t=\beta_t q_t,\quad \beta_t=\epsilon u_t L_t,
+ \qquad \langle q_i,q_j\rangle=c^{j-i}L_j/L_i\quad(i<j<T).
+\]
+Indeed $P_j p_i^*=c^{j-i}p_j^*$ by restriction of the prescribed
+inner products to the shorter suffix. Taking the inner product with
+$q_j$ gives the last identity. For $c=0$ the directions are orthogonal.
+For $c=1-1/T$ all pairwise inner products are at least $1/(4\sqrt3)$.
+
+\begin{theorem}
+For this representation and sufficiently small $\gamma>0$, the largest
+uniform nearest-rounding step allowing a correct decoder is of order
+$\gamma/\sqrt T$ at $c=0$ and $\gamma/T$ at $c=1-1/T$, up to absolute
+constants. These are bounds on a specific update, not on all encoders.
+\end{theorem}
+\begin{proof}
+The energy identity gives sufficient steps by bounding the norm error
+by $\sqrt{T-1}\,\Delta/2$ or $(T-1)\Delta/2$, respectively,
+and comparing the estimated norm with $1/2+\gamma/2$.
+
+For the second case let $h=\min(\Delta,1/(64T))$.
+Take two prefixes with entries $\pm h/(4\beta_t)$ for $t<T$,
+one with all positive signs and the other with all negative signs.
+Since $\beta_t\ge1/(20\sqrt T)$, their input norms are at most
+$5/64$ and their output prefixes $\pm p$ have length less than $1/8$.
+At each step the incoming rounded coordinate is zero, so the new
+coordinate before rounding is $\pm h/4$. It rounds to zero. Opposite signs give the same
+discarded energy. Choose the same last scalar $z$ with
+$\|za_T-p\|=1/2$, so $3/8\le z\le5/8$ and both inputs are legal.
+Writing $p=\sum_{t<T} a_t h/(4\beta_t)$ and using
+$\langle a_t,a_T\rangle=\beta_t\langle q_t,a_T\rangle$, we have
+$\langle q_t,a_T\rangle=c^{T-t-1}/L_t\ge1/(4\sqrt2)$ and hence
+\[
+ \langle p,a_T\rangle\ge (T-1)h/(16\sqrt2).
+\]
+The two squared norms differ by $4z\langle p,a_T\rangle$ and the sum
+of the norms is at most $5/4$. The norm gap is at least an absolute
+constant times $Th$. The identical states therefore force the stated
+upper limit on $\Delta$ for small $\gamma$.
+
+For $c=0$ let $m=\lfloor T/3\rfloor$ and repeat triples
+$(\pm u,v,0)$, padding with zeros. Set
+$u=\min(\Delta,1/(16\sqrt m))$. We have
+$\beta_t\le\epsilon\sqrt2<1/2$. At the first scalar of each triple
+the retained coordinate rounds to zero. At the second it is identical
+in both histories, and the third flushes it since consecutive directions
+are orthogonal. Discarded energies agree, as the first update in each
+triple sees opposite signs with zero incoming coordinate and the other
+updates are identical. In exact arithmetic only neighbors interact.
+The squared norms are $m(u^2+v^2\pm2\epsilon uv)$.
+Choose $v=\epsilon u+\sqrt{1/(4m)-(1-\epsilon^2)u^2}$. The smaller norm
+is $1/2$, $v$ is between $0.4/\sqrt m$ and $0.6/\sqrt m$, and the
+inputs obey the unit bound. The norm gap is at least a constant times
+$\sqrt m\,u$. Equal states force the remaining upper limit.
+\end{proof}
+
+At a common fixed field range covering the states at the sufficient
+steps, the resulting difference in precision is
+$\tfrac12\log_2 T+O(1)$ bits. A constant range suffices because the
+true prefix norm is bounded by $\sqrt{3/2}$ and the same perturbation
+bounds apply at every prefix. The comparison allows no saturation,
+free extra metadata, stochastic error budget or input reread.
+It is a constructed separation and makes no claim of historical priority.
+\begin{thebibliography}{9}
+\bibitem{pernet} C. Pernet and A. Storjohann.
+\href{https://doi.org/10.1016/j.jsc.2017.07.010}{Time and Space Efficient Generators for Quasiseparable Matrices}.
+Journal of Symbolic Computation, 2018.
+\bibitem{bella} T. Bella, V. Olshevsky and M. Stewart.
+\href{https://doi.org/10.1137/12086354X}{Nested Product Decomposition of Quasiseparable Matrices}.
+SIAM Journal on Matrix Analysis and Applications, 2013.
+\end{thebibliography}
+\end{document}
