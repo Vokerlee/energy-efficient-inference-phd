@@ -200,6 +200,15 @@ The dependency on available producer and vector service transfers to a
 graph with a global nonlinear statistic. The realized local gain is
 under one percent and does not establish a hardware benefit.
 
+The [GRN service-floor audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/9dcfc2c76217f927ed7e2f0452c1fff7f8e83308/reports/statistics/2026-12-20-grn-root-service-bound/README.md)
+checks this decision before scheduling the tail. Preparation and
+projection must fit between the last activation and the reciprocal.
+The single normalization scratch serializes the remaining row work.
+These two conditions predict all 324 tested tail finishes. The tested
+prefix plans cannot beat raw by rescheduling only after the actual
+denominator time with the same admitted rows. An alternative prefix
+that advances that denominator would change the comparison.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
@@ -276,6 +285,16 @@ accounts for 2,359,296 bytes, which identifies the scale a fused
 layout would have to address. The bound assumes the chosen backing
 and projection tiling. It leaves the score contraction and any
 reduced-traffic alternatives open.
+
+The [equal-retention replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d7e610435b4f3bdb39bbc4a1c224a4bbead5e156/reports/statistics/2026-12-20-sana-retained-qkv/README.md)
+lets all layouts keep normalized rows in the result arena and move
+their rereads to the result port. The best timed complete-K
+variant at 32 B/tick moves 10,381,824 bytes off DMA. Its minimum
+DMA floor over the tested reservations, 2,891,024 ticks, still
+exceeds the feasible 2,863,851-tick K-window calendar after both
+layouts receive the same scheduling and retention options. This
+rules out a reversal from overlap at the tested inventory.
+Another layout could change the inventory or the operand cut.
 
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
