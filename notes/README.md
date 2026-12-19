@@ -34,6 +34,7 @@ Supporting notes are grouped by the question they address. The four Core notes a
 | [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 30 |
 | [Decisions and continuation](others/decisions/README.md) | Which later decisions can still be implemented? | 19 |
 | [Precision and numerical feasibility](others/precision/README.md) | When does one numerical choice dominate another? | 29 |
+| [Scheduling and service](others/scheduling/README.md) | When does a feasible operation fit the schedule? | 17 |
 
 ### Earlier notes and methodology
 

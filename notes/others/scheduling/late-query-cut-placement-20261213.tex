@@ -1,0 +1,179 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,booktabs}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{Late numerical decisions: cut placement, retained operands and matrix service}
+\author{}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\section{Status, purpose and prior}
+This piece contains analytical derivations and a proposed observer, not new executed
+code, device measurements or established scientific priority. The earlier finite carrier and positive
+response gates are unchanged; they do not implement this histogram, schedule
+or native mean certificate.
+
+Functional compression, retention/recomputation and positive realization
+already provide relevant general apparatus\cite{carrier,positive,checkmate}.
+Normalized ratio/variation bounds and convex endpoint extremizers are existing
+mathematics\cite{vc,binette}. The aim is to distinguish meaningful execution
+choices and price a possible source observer. A new diagram of existing
+concepts, or an ordinary histogram, is not a new scientific apparatus.
+
+\section{The same future query at two cuts}\label{basis0}
+Let$M,T,N$ be positive integers. A fixed source has coefficient rows
+$w_{ai}\in[0,1]$, $a=1,\ldots,M$, $i=1,\ldots,T$, and value rows
+$v_i\in\R^N$. Let$Q$ be the cap-at-one scaled E4M3 quantizer: precision4,
+minimum quantum$q=2^{-17}$, gradual subnormals, nearest-even rounding.
+The nonzero subnormals are$jq$ for$j=1,\ldots,7$; normal values are
+$jq2^k$ for$j=8,\ldots,15$, $k=0,\ldots,13$, followed by endpoint1.
+After preparation, one query$r\in\{0,\ldots,17\}$ requests
+\[
+ P_a(r)=\sum_iQ(2^{-r}w_{ai})v_i,\qquad
+ D_a(r)=\sum_iQ(2^{-r}w_{ai}),\qquad
+ \mu_a(r)=P_a(r)/D_a(r),
+\]
+when$D_a(r)>0$. Zero mass requires an explicit fallback. The query family,
+required mean tolerance and native arithmetic graph must be declared.
+
+\paragraph{Operand-side retention.}
+The prior carrier construction\cite{carrier} uses240 future classes on$[0,1]$,
+so one byte per coefficient suffices for this dyadic family. The byte is an
+ordinal, not a native FP8 multiplier operand. Once$r$ is known, decode the
+corresponding$Q(2^{-r}w)$ as BF16, which represents this entire fixed book
+exactly. A BF16 product with the original BF16 values then receives the same
+operands as a fresh query. Bitwise equality also requires the same reduction,
+rounding and conversion graph. There is no assumed mixed FP8-by-BF16 mode.
+
+This route retains$MT$ coefficient bytes and must also retain or reacquire
+$V$. It performs one requested matrix product rather than preparing every
+possible answer. Encoding, storage writes, future reads, decoding, source
+versions and value retention are paid. The original source cannot be discarded
+before the encoder has consumed it.
+
+\paragraph{Aggregate-side retention.}\label{basis1}
+An exact-real linear response scheme retains$d$ value-feature rows for each
+query row, plus matching mass and implementation metadata. The complete H1
+response family has rank18; a native FP32 state payload is$4dMN$ bytes, but
+real sufficiency does not prove that those words reproduce every fresh native
+answer. Its rounding, tolerance guard and refusal path remain necessary.
+Preparing$d$ features through the same dense matrix primitive uses$d$ times
+the product's issue count. A sparse vector update is another service with
+another rate; it is not implicitly a free substitute.
+
+If$V$ must remain available, the operand route's bare retained payload is
+$MT+2TN$ bytes for BF16 values. It is smaller than the aggregate payload only
+when
+\[
+ T(M+2N)<4dMN.
+\]
+If$V$ is already independently retained for a valid consumer, only$MT$ may be
+incremental, but that ownership/lifetime premise must be stated. If it has
+been evicted, the operand route pays reacquisition. Counts, tables, epochs,
+scratch and partial sums are excluded from these bare payloads.
+
+For$M=112,T=4096,N=128$, the operand carrier occupies458752 bytes and BF16
+values1048576 bytes, totaling1507328 before scratch/metadata.  An18-state FP32 value payload is
+1032192 bytes; a25-state payload is1433600 bytes, with separate metadata.
+These are analytical byte accounts, not an actual buffer allocation or free space
+claim. Assume separate argument and result storage backed by general memory. Tiling/refill from it is another legal option with paid traffic.
+No fixed$M=128$ rule or unspecified RHS port is assumed.
+
+\begin{proposition}[A limited useful dominance test]
+Let$F$ be the cost of the same requested dense matrix product and let$E_{\rm pre}$
+include all additional operand-route work. Let$E_{\rm post}$ include all
+additional aggregate-route work, excluding its$d$ dense preparation products.
+Under the same additive service prices and one late query, the operand route
+is cheaper whenever
+\[
+ E_{\rm pre}-E_{\rm post}<(d-1)F.
+\]
+\end{proposition}
+\begin{proof}
+The two costs are$F+E_{\rm pre}$ and$dF+E_{\rm post}$. Subtract them.
+\end{proof}
+This elementary test is not a universal optimality theorem. It fails to settle
+independent-resource overlap, repeated queries, severe operand-lifetime
+constraints, a genuinely cheaper sparse preparation primitive or different
+quality requirements. On the same shared array, preparation products cannot
+be hidden behind other products on that array merely by calling them online.
+A minimum real state dimension alone does not establish a good production
+schedule. Full-response caches and a factored-scale alternative are mandatory
+strong controls, not artificially weak FP8-storage comparisons.
+
+\section{A separate observation pass can consume the whole saving}
+Let the same dense BF16 product have$P_N=\lceil N/128\rceil$ output panels.
+Its ideal issue count is
+\[
+ F=M P_N\lceil T/128\rceil.
+\]
+Suppose an observer makes a separate serialized source scan, accepting$S$
+coefficients per cycle, so its scan takes at least
+$C_{\rm scan}=M\lceil T/S\rceil$ cycles. Assume the baseline and candidate
+array issue service rates agree, and suppose an ideal skip mechanism removes
+fraction$f\in[0,1]$ of the original issues. Let$C_0$ be explicitly common
+latency: compare a baseline$F+C_0$ with a candidate taking at least
+$C_{\rm scan}+(1-f)F+C_0+G$, where$G\ge0$ is additional query, dispatch,
+buffering and control latency. Different stalls or noncommon work require
+another comparison rather than silently using this model.
+A necessary condition for latency improvement is
+\[
+ C_{\rm scan}+G<fF.
+\]
+For$S=128$ and$N\le128$, the scan alone equals$F$, so improvement is impossible
+in this model even if every issue is removed. More generally, for aligned
+large$T$ it needs$f>128/(S P_N)+G/F$. A smaller input/output dtype does not
+make this preceding scan disappear. This is a cycle/service consequence under
+its explicit serialization assumptions, not an energy lower bound or a claim
+about every possible pipeline.
+
+A useful design must instead fuse observation with a producer, use a faster
+independent observation service, exploit prior valid metadata, amortize the
+scan over output panels or repeated consumers, or accept a different permitted
+contract. Producer-side fusion pays logic and may delay when the precision
+decision becomes available; it can also require the operand carrier discussed
+above. If source values already reside in memory, that fusion cannot be
+assumed retroactively. A proposed 128-lane histogram with a deep pipeline can
+have full throughput while still adding startup and counter feedback latency;
+those are separate parameters.
+
+Underfilled im2col/window vectors may provide observation slack or known
+inactive lanes, but their actual issuance, bank schedule and remaining useful
+coefficients must be specified. This observation does not make a normalized
+weighted-mean error formula automatically apply to arbitrary convolution.
+Bank organization and per-bank access limits are model parameters. No new im2col/Winograd optimization is claimed.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The same future query at two cuts} (p.~\pageref{basis0}) and
+\emph{Aggregate-side retention} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-13-future-rescale.md}{2026-12-13 future rescale} (run 49130348871).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{carrier} companion note: Future rescaling and minimal retained state,
+13December2026. Finite source gate9bc4f888a/run49130348871; later general proofs
+analytical. This piece does not replay or extend its numerical coverage.
+\bibitem{positive} L. Benvenuti,L. Farina. Minimal positive realizations:
+a survey of recent results and open problems. Kybernetika39(2),217--228,2003.
+\url{https://dml.cz/bitstream/handle/10338.dmlcz/135523/Kybernetika_39-2003-2_11.pdf}.
+Focused realization and compatibility definitions; full proof audit not repeated.
+\bibitem{checkmate} P. Jain et al. Checkmate: Breaking the Memory Wall with
+Optimal Tensor Rematerialization. MLSys2020.
+\url{https://proceedings.mlsys.org/paper_files/paper/2020/file/0b816ae8f06f8dd3543dc3d9ef196cab-Paper.pdf}.
+Existing retention/rematerialization comparator from the earlier review;
+no full proof or implementation audit in this piece.
+\bibitem{vc} X. Li et al. VC-Attention: Value Smoothing and Softmax Casting
+for Low-bit Attention. arXiv2609.15810v2.
+\url{https://arxiv.org/html/2609.15810v2}. AppendixC relative ratios and
+conditional tail bounds; no benchmark reproduction.
+\bibitem{binette} O. Binette. A Note on Reverse Pinsker Inequalities.
+IEEE Transactions on Information Theory,2019. doi10.1109/TIT.2019.2896192.
+\url{https://arxiv.org/html/1805.05135v2}. Lemma4,Corollaries2/5 endpoint method.
+\end{thebibliography}
+\end{document}

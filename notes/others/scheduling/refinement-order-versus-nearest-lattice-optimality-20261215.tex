@@ -1,0 +1,128 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Refinement order versus nearest-lattice optimality}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and the exact comparison question}
+This is a new analytical example, not executed or compiled, and not covered by the
+earlier frozen numerical gates.
+Its purpose is to make the distinction between two requirements explicit,
+not to establish priority for a rounding theorem. Closest-vector geometry and
+strong rounding are established apparatus. The full H\"ubner dissertation was
+NOT retrieved: only indexed primary excerpts, including its definition of
+strong rounding, were accessible~\cite{hubner}. They cannot establish that the
+source does not contain another relevant theorem.
+
+\section{Definitions and a one-way implication}\label{basis0}
+Fix a source set $X\subset\mathbb R^K$, a receiver
+$W\in\mathbb R^{N\times K}$, and two coordinate lattices $\Lambda_c\subset\Lambda_f$.
+Let $Q_f:X\to\Lambda_f$ and $Q_c:X\to\Lambda_c$ be the declared nearest-even
+coordinate quantizers. All norms below are Euclidean, and products are exact
+real arithmetic on the decoded values. Compare the properties
+\begin{align*}
+ \text{(A)}\quad&
+ \|W(Q_f(x)-x)\|_2^2\le\|W(z-x)\|_2^2
+           &&\text{for all }x\in X,\ z\in\Lambda_f,\\
+ \text{(O)}\quad&
+ \|W(Q_f(x)-x)\|_2^2\le\|W(Q_c(x)-x)\|_2^2
+           &&\text{for all }x\in X.
+\end{align*}
+Property(A) requires the specified coordinate rounding to solve the full
+receiving-metric closest-lattice problem. Property(O) compares only two
+specified algorithms. Since $Q_c(x)\in\Lambda_f$, (A) implies(O).
+This implication is elementary. The converse below fails even for an
+invertible receiver and exactly represented finite binary sources.
+
+\section{A finite binary counterexample to the converse}\label{basis1}
+Set $K=N=2$, let the source unit be $d=1/16$, and define
+\[
+ X=\{16d,17d,\ldots,31d\}^2,\qquad
+ \Lambda_f=(4d\mathbb Z)^2,\qquad
+ \Lambda_c=(8d\mathbb Z)^2,
+ \qquad
+ W=\begin{pmatrix}2&1\\0&2\end{pmatrix}.
+\]
+The source alphabet has five binary significand bits on $[1,2)$.
+On this interval, $Q_f$ and $Q_c$ are ordinary three-bit and two-bit
+significand nearest-even quantizers, respectively. Their rounded endpoint2
+is admitted. The full lattices define the separate optimality question;
+the competing point used below is itself inside the normal source binade.
+
+The receiver Gram matrix is
+\[
+ G=W^\top W=\begin{pmatrix}4&2\\2&5\end{pmatrix}.
+\]
+The previously derived finite-source refinement law uses
+$h=2^{b-p-1}$ for source precision$b$ and fine precision$p$.
+For$b=5,p=3$, $h=2$, and the criterion
+\[
+                 G_{ii}\ge h\sum_{j\ne i}|G_{ij}|
+\]
+holds: its two inequalities are$4\ge4$ and$5\ge4$. Hence(O) holds
+on the entire declared$X$. This invokes the existing analytical law recorded in
+\texttt{source-\allowbreak{}resolution-\allowbreak{}and-\allowbreak{}universal-\allowbreak{}precision-\allowbreak{}order-\allowbreak{}20261215.tex};
+it is not a new independent proof or an executed enumeration of this matrix.
+That law's fixed-binade, nonidentity fine-format and nearest-even assumptions
+are all met. No native device behavior is inferred from its output dtype.
+
+Now take$x=(18,21)^\top d$. Nearest-even rounding gives
+\[
+ Q_f(x)=(16,20)^\top d,\qquad
+ Q_c(x)=(16,24)^\top d.
+\]
+The first fine coordinate is a tie: the fine-grid indices are4 and5, and
+nearest-even chooses4. Let$z=(20,20)^\top d\in\Lambda_f$ instead.
+The three receiving residuals and squared losses are
+\begin{align*}
+ W(Q_f(x)-x)&=(-5,-2)^\top d,&
+      \|W(Q_f(x)-x)\|_2^2&=29/256,\\
+ W(Q_c(x)-x)&=(-1,6)^\top d,&
+      \|W(Q_c(x)-x)\|_2^2&=37/256,\\
+ W(z-x)&=(3,-2)^\top d,&
+      \|W(z-x)\|_2^2&=13/256.
+\end{align*}
+Thus(A) is false although(O) holds universally on$X$. The point$z$ need
+not be the global closest point; its smaller loss already disproves(A).
+It is not a possible coarse-grid value because20 is not divisible by8.
+Changing the tie convention changes the declared algorithms and must be
+analyzed separately. This example does not establish a tie-free separation.
+
+For the associated integer optimization problem, write$z=k/4$ with
+$k\in\mathbb Z^2$ and set$f_x(k)=\|W(k/4-x)\|_2^2$. Its unique continuous
+minimizer is$4x=(4.5,5.25)^\top$ because$W$ is invertible. Coordinate
+nearest-even rounding selects$(4,5)^\top$;$(5,5)^\top$ has smaller objective.
+This makes the connection to strong rounding explicit for the declared tie
+rule without claiming an audit of every theorem in the prior dissertation.
+
+\section{Interpretation and research boundary}
+Optimality among all fine-grid choices is a sufficient route to a refinement
+comparison, but it can be unnecessarily strong. The exclusion of odd fine-grid
+indices from a coarser nested lattice matters at ties. This is a concrete
+comparison of quantifiers and feasible choices, not a discovery of lattice
+geometry, a useful online controller, a hardware energy saving or a complete
+novelty argument. Finite receiving arithmetic, format-dependent weights and
+physical action groups remain separate obligations.
+
+The next literature question is whether the specific restricted ordering
+criterion is already present in prior lattice/rounding work, not whether all
+nearest-rounding geometry is new. The inaccessible full source remains an
+explicit gap. Another tiny numerical gate is not needed merely to check these
+analytical fractions; a later verification must have a larger unresolved purpose.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Definitions and a one-way implication} (p.~\pageref{basis0}) and
+\emph{A finite binary counterexample to the converse} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{hubner} R. H\"ubner. A Level Set Approach to Integer Nonlinear
+Optimization. G\"ottingen doctoral dissertation,2013.
+Indexed primary excerpts only; full proofs not audited.
+\url{https://hdl.handle.net/11858/00-1735-0000-0001-BC5B-2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Finite numerical boundaries and paired multilevel observables}
+\author{}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\section{Purpose and prior apparatus}\label{basis0}
+Multilevel estimators, adaptive threshold refinement, coupled four-way error
+analysis and adaptive computational accuracy already exist
+\cite{prob,round,mpml,disc}. The elementary derivations below are supporting
+controls, not a new Monte Carlo method, convergence theory or hardware result.
+They identify premises that must be established before applying that apparatus
+to finite-arithmetic adaptive simulation. No experiment was executed for this
+note. No neural-network prevalence or energy saving has been measured here.
+
+\section{The observable and its legitimate executions}
+Let $X$ contain the complete initial workload, parameters, initial machine
+state and any declared random seed. Its probability law is specified by the
+research claim. It may be the uniform law on a fixed finite captured input
+set; that does not make it the deployment population. Conditional on $X$,
+executions here are deterministic. Native nearest rounding is not assigned
+an invented noise distribution.
+
+Let $p\in\{A,B\}$ denote two policies. A model index $\ell$ specifies the
+complete numerical semantics, including conversions, accumulation, guards
+and persistent state. Write $C_p^{\ell}(X)$ for a finite nonnegative additive
+score along policy $p$'s OWN trajectory in model $\ell$. The score units and
+weights are fixed across models. A score may count specified memory or
+matrix-service actions; identifying it with physical energy requires an
+independent validated model. Later activations are not forced to agree after
+different earlier decisions. Define
+\[
+ D_{\ell}=C_A^{\ell}-C_B^{\ell},\qquad
+ D_H=C_A^H-C_B^H,\qquad R=D_H-D_0,
+\]
+where $H$ is the declared expensive reference and $0$ a cheap model.
+The present statistical claim is the mean $\mu=\mathbb E[D_H]$, assuming
+finite second moments. It differs from preserving the winner on every input,
+from a winner probability, and from neural task-quality preservation.
+
+For a finite hierarchy whose last level is EXACTLY this reference,
+$D_L=D_H$, the classical identity is
+\[
+ \mu=\mathbb E[D_0]+\sum_{\ell=1}^{L}
+          \mathbb E[D_{\ell}-D_{\ell-1}].
+\]
+No boundary-density assumption is required for this finite algebraic identity.
+Efficiency requires cheap, sufficiently low-variance corrections with correct
+marginal laws. Adjacent models should be coupled using the same workload;
+this does not authorize replacing an expensive trajectory by local reference
+operations evaluated only on cheap states. Existing continuation/value
+equivalence theory already distinguishes these claims\cite{ve,pve}.
+
+\section{A priced two-level baseline}
+For independent sample groups let $n_0,n_1$ be positive sample counts and
+\[
+ \widehat\mu=\frac1{n_0}\sum_{i=1}^{n_0}D_0(X_i)
+      +\frac1{n_1}\sum_{j=1}^{n_1}R(Z_j),
+\]
+where $X_i,Z_j$ have the declared law and each correction uses its legitimate
+coupled pair. Set $V_0=\operatorname{Var}(D_0)$,
+$V_1=\operatorname{Var}(R)$, and let $c_0,c_1>0$ be expected acquisition
+costs per term. In particular $c_1$ includes both required evaluations,
+state reconstruction and synchronization; a cached cheap result can be
+credited only when that cache is actually available and paid for.
+Then the variance is $V_0/n_0+V_1/n_1$. Ignoring integer counts, setup and
+variance-estimation costs, the standard allocation gives minimum work
+\[
+ W_{\rm two}=\varepsilon^{-2}
+           (\sqrt{V_0c_0}+\sqrt{V_1c_1})^2
+\]
+for variance tolerance $\varepsilon^2>0$. This follows from Cauchy--Schwarz
+and is classical, not a proposed contribution. Direct reference averaging
+has corresponding idealized work
+$W_H=\varepsilon^{-2}V_Hc_H$, where
+$V_H=\operatorname{Var}(D_H)$ and $c_H$ is a full reference-pair cost.
+A small correction alone does not establish $W_{\rm two}<W_H$.
+Zero estimated variance from finitely many observations is not proof that
+a correction vanishes. Mean-square accuracy also differs from a guaranteed
+sign when $\mu$ is arbitrarily close to zero.
+
+\section{Value convergence with a missing boundary correction}\label{basis1}
+Let $E$ be an event of probability $\rho$, $0<\rho<1$. Define random variables
+$g=0$ on $E$ and $g=1$ elsewhere, and let
+$g_{\ell}=g-2^{-\ell}$ for integers $\ell\ge1$.
+For the convention $H_{\ge}(z)=\mathbf1\{z\ge0\}$,
+\[
+ \|g_{\ell}-g\|_{\infty}=2^{-\ell},\qquad
+ H_{\ge}(g)=1,\qquad H_{\ge}(g_{\ell})=1-\mathbf1_E.
+\]
+Thus all consecutive indicator corrections are zero, while their bias against
+the target is $-\rho$. With uncertainty scale one and approximation exponent
+two, normalized approximation errors are bounded in every finite moment.
+However no uniform constant $K$ can satisfy
+$\mathbb P(|g_{\ell}|<x)\le Kx$ for every sufficiently small $x$ and all
+$\ell$: take $x=2^{1-\ell}$ and let $\ell$ increase. This is precisely a
+missing premise, not a counterexample to a theorem that assumes it.
+
+The infinite sequence is a mathematical example, not an infinite hierarchy
+inside one fixed native format. Its first twenty levels use exactly
+representable normal binary32 nonzero values, together with zero, but no
+implementation producing them has been claimed. An exact final indicator
+level restores the finite telescoping identity; its terminal correction is
+$\mathbf1_E$, with mean $\rho$ and variance $\rho(1-\rho)$, and must be paid.
+This example does not imply failure of all finite-format multilevel methods.
+
+\section{Paired cancellation and the tie stratum}
+Individual indicator bias does not imply paired bias. With costs
+$C_A(z)=H_{\ge}(z)$ and $C_B(z)=1+H_{\ge}(z)$, the difference is identically
+$-1$ on both models above, even though each individual indicator is wrong on
+$E$. This is ordinary common-bias cancellation.
+
+Now keep $C_A(z)=H_{\ge}(z)$ but set
+$C_B(z)=H_{>}(z)=\mathbf1\{z>0\}$. Both have unit jumps and identical
+left/right limits at zero. Nevertheless their difference is
+\[
+ D(z)=\mathbf1\{z=0\}.
+\]
+For the same $g,g_{\ell}$, $D(g)=\mathbf1_E$ but $D(g_{\ell})=0$.
+Cancelling the off-boundary jumps does not cancel the tie value.
+The strict predicate can equivalently be implemented using the non-strict
+test $-z\ge0$ and interchanged zero/one branch costs. Signed-zero and NaN
+behavior would require additional semantics; the present inputs are ordinary
+real zero and finite values. This is an elementary point-mass counterexample,
+not evidence that any measured controller uses this pair of rules.
+
+\section{An exact finite-grid variance control}
+Let $M,d,e$ be integers with $M\ge1$, $d,e\ge0$ and $d+e\le M$.
+Let $J$ be uniform on $\{0,\ldots,M-1\}$. Define reference costs
+\[
+ C_A^H(J)=\mathbf1\{J\ge e\},\qquad
+ C_B^H(J)=\mathbf1\{J\ge e+d\},
+\]
+and cheap costs by replacing $J$ with $J+e$ in BOTH predicates.
+The reference difference is the indicator of the integer interval
+$[e,e+d)$; the cheap difference is the indicator of $[0,d)$.
+Consequently their correction $R$ has
+\[
+ \mathbb E[R]=0,\qquad
+ \operatorname{Var}(R)=\frac{2\min(d,e)}{M}.
+\]
+Indeed the two intervals have equal size $d$ and overlap of size
+$\max(d-e,0)$; their symmetric difference has size $2\min(d,e)$,
+and $R^2$ is its indicator. Each individual policy correction is a signed
+indicator of $e$ grid points. When $d=0$ those corrections agree and cancel
+exactly; for $0<d<e$ their common part cancels.
+This compares correction VARIANCE, not mean bias: the paired mean is zero
+throughout this example. The uniform law and common shift are explicit
+premises, not properties inferred for a trained network or native GEMM.
+
+\section{What can be transferred, and what remains missing}
+For a restricted scalar guard-coordinate model, suppose a paired cost
+function $D(z)$ is Lipschitz on each of finitely many open intervals separated
+by thresholds $\tau_j$, with finite one-sided limits. Write its ordinary jump
+as $a_j=D(\tau_j+)-D(\tau_j-)$ and its tie excess relative to the right limit
+as $b_j=D(\tau_j)-D(\tau_j+)$. Then
+\[
+ D(z)=h(z)+\sum_j a_jH_{\ge}(z-\tau_j)
+              +\sum_j b_j\mathbf1\{z=\tau_j\},
+\]
+where $h$ is continuous and globally Lipschitz if the interval constants have
+a common finite bound. Subtracting these terms proves the representation.
+For two coupled coordinates $Z,Z'$ it separates smooth displacement,
+threshold crossings and exact-tie changes. Individual-policy jump subtraction
+must use FULL continuation costs, not just immediate branch costs.
+
+This is classical piecewise-function bookkeeping. A finite native code table
+alone does not specify a unique continuous extension or these jumps; the
+actual guarded program and admitted source family must supply that model.
+Higher-dimensional and stateful controllers are not reduced to this scalar
+case by assertion. A union bound over crossings may lose the cancellation
+in the finite-grid control above.
+
+The useful next question is whether an actual restricted matrix-policy class
+admits a cheaply acquired, sound description of the PAIRED correction,
+including tie strata, divergent-state continuation and acquisition work.
+Existing multilevel, relational-cost and value-equivalence methods are the
+baselines. Merely adding finite ties to a generic estimator, or executing
+these elementary examples, would not establish a dissertation contribution.
+There is no new numerical protocol, job or engine change justified by this
+note alone. Earlier article/error-transport work remains available for smooth
+state envelopes; it does not supply missing boundary laws.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Purpose and prior apparatus} (p.~\pageref{basis0}) and
+\emph{Value convergence with a missing boundary correction} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{9}
+\bibitem{prob} A.-L. Haji-Ali, J. Spence, A. L. Teckentrup.
+Adaptive Multilevel Monte Carlo for Probabilities.
+SIAM J. Numer. Anal. 60(4):2125--2149, 2022.
+\url{https://doi.org/10.1137/21M1447064}.
+Selected repository-manuscript assumptions and Algorithm3.1 inspected;
+complete proof/reproduction limits are in the canonical literature card.
+\bibitem{round} M. B. Giles, O. Sheridan-Methven.
+Rounding Error Using Low Precision Approximate Random Variables.
+SIAM J. Sci. Comput. 46(4):B502--B526, 2024.
+\url{https://doi.org/10.1137/23M1552814}.
+Selected accepted-manuscript model and two-/four-way results inspected.
+\bibitem{mpml} J. Mart\'{i}nek, E. Carson, R. Scheichl.
+Exploiting Inexact Computations in Multilevel Monte Carlo and Other Sampling
+Methods. SIAM J. Sci. Comput. 48(2):B141--B164, 2026.
+\url{https://doi.org/10.1137/25M1742795}.
+Selected preprint v2 analysis/adaptation inspected; published bytes not compared.
+\bibitem{disc} M. B. Giles. MLMC techniques for discontinuous functions.
+arXiv:2301.02882v2, 2023.
+\url{https://arxiv.org/html/2301.02882v2}.
+Selected introduction, smoothing, conditional-expectation and adaptation read.
+\bibitem{ve} C. Grimm, A. Barreto, S. Singh, D. Silver.
+The Value Equivalence Principle for Model-Based Reinforcement Learning.
+NeurIPS2020. Previously reviewed selected primary sections; no new proof audit.
+\bibitem{pve} C. Grimm, A. Barreto, G. Farquhar, D. Silver, S. Singh.
+Proper Value Equivalence. NeurIPS2021.
+Previously reviewed selected primary sections; no new proof audit.
+\end{thebibliography}
+\end{document}

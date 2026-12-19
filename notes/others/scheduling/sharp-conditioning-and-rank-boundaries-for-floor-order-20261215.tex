@@ -1,0 +1,175 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{Conditioning and rank boundaries for universal floor-precision order}
+\author{}
+\date{15 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{Status and prior boundary}
+This piece was derived AFTER run49423635471 and its complete publication
+readback. That run does NOT verify the sharp conditioning threshold or rank
+corollary below. This piece is analytical, unexecuted;
+No scientific priority is
+established. It is an additional analytical direction, not a final topic.
+
+Spectral extremization, diagonal dominance and conditioning/angle inequalities
+are existing apparatus\cite{newman,ahmadi}. In particular the matrix-only
+part may already follow from classical diagonal-dominance thresholds or
+Wielandt-type inequalities. A Lin--Sinnamon2012 generalized Wielandt paper
+was found as a primary indexed lead; its theorem has not yet been audited.
+Do not claim a new matrix inequality. Potential content is an exact finite-
+quantizer specialization and consequences under stated source/architecture
+contracts. Full prior equivalence remains open.
+
+\section{Numerical contract}\label{basis0}
+Fix integers $K\ge2$, $b\ge4$ and $2\le q<p\le b-1$. Source coordinates are
+independent values from $\{1,1+\delta,\ldots,2-\delta\}$ with
+$\delta=2^{1-b}$. Quantization is coordinatewise floor with fixed step
+$\Delta_r=2^{1-r}$, no clipping or exponent change. Write
+\[
+ A=\Delta_p/\delta=2^{b-p},\quad R=A-1,\quad
+ \gamma=2R/A,\quad H=\sqrt{1+(K-1)\gamma^2}.             \tag{1}
+\]
+All receiving products initially use exact decoded values. Fine/coarse error
+magnitudes in units of $\delta$ are $u$ and $v=u+At$, where
+$0\le u_i\le R$ and $t_i$ are nonnegative integers. The source contract
+allows the explicit choices used below for every $q<p$.
+Let $W\in\mathbb R^{N\times K}$, $N\ge K$, have full column rank and
+condition number $\kappa_2(W)$ equal to largest divided by smallest singular
+value. Put $G=W^TW$. The receiving-loss contrast is
+\[
+ E_q-E_p=\delta^2\operatorname{tr}(GD),\qquad
+ D=vv^T-uu^T.                                         \tag{2}
+\]
+
+\section{Exact spectral extremization for a fixed pair}
+Let $d=\|v\|_2^2-\|u\|_2^2$ and
+$B=\|u\|_2^2\|v\|_2^2-(u^Tv)^2$. If $t=0$, $D=0$. Otherwise $d>0$,
+$B\ge0$, and the two possibly nonzero eigenvalues of $D$ are
+\[
+ \lambda_\pm=\frac{d\pm\sqrt{d^2+4B}}2.                \tag{3}
+\]
+For metrics whose eigenvalues lie in $[1,c^2]$, with $c\ge1$, the minimum
+of $\operatorname{tr}(GD)$ is $\lambda_++c^2\lambda_-$: assign eigenvalue
+one to the positive eigendirection and $c^2$ to the negative one. This can
+also be proved directly by bounding the two spectral quadratic forms;
+no unproved optimization algorithm is needed. If $B>0$, nonnegativity for
+all those metrics is equivalent to
+\[
+        c^2\le\frac{\sqrt{1+4B/d^2}+1}{\sqrt{1+4B/d^2}-1}. \tag{4}
+\]
+If $B=0$ the contrast is positive semidefinite and no finite conditioning
+restriction is necessary for that pair.
+
+\section{Worst attainable pair over the finite source alphabet}\label{basis1}
+\begin{proposition}[analytical]
+For this finite floor contract,
+\[
+             \max_{u,\,t\ne0}\frac{B}{d^2}
+                         =\frac{(K-1)R^2}{A^2}.        \tag{5}
+\]
+\end{proposition}
+\begin{proof}
+Put $z=u/R$, $s=\|t\|_2^2$ and $a=z^Tt\ge0$. Since $t$ is integer,
+$s$ is a positive integer. Expanding gives
+\[
+ \frac{B}{d^2}
+ =\frac{R^2(s\|z\|_2^2-a^2)}{(As+2Ra)^2}.             \tag{6}
+\]
+If $s=1$, $t$ is a coordinate basis vector, so the numerator in parentheses
+is at most $K-1$ and the denominator is at least $A^2$.
+If $s\ge2$, use $\|z\|_2^2\le K$, $a\ge0$ and
+$Ks\le(K-1)s^2$ for $K\ge2$. The same bound follows. It is attained at
+$t=e_i$ and $u_i=0$, $u_j=R$ for every $j\ne i$. These are actual source
+values $x_i=1+A\delta$, $x_j=1+R\delta$. All coarser quantizers return
+one at $i$, and both quantizers return one elsewhere, so the SAMEattainer
+works for every declared coarser $q$.
+\end{proof}
+
+\begin{theorem}[analytical, matrix weights allowed to be real]
+Every full-column-rank receiver with $\kappa_2(W)\le c$ universally satisfies
+$E_p\le E_q$ on the declared source alphabet if and only if
+\[
+                    c\le c_*:=\sqrt{\frac{H+1}{H-1}}.   \tag{7}
+\]
+The threshold is independent of the skipped coarse gap.
+\end{theorem}
+\begin{proof}
+Rescale $G$ so its smallest eigenvalue is one; this does not change contrast
+signs. Equations(3)--(6) establish sufficiency. For $c>c_*$ use the attaining
+source in(5). Let $P_-$ be its contrast matrix's orthogonal projector onto
+the one-dimensional negative eigenspace. Then
+$G=I+(c^2-1)P_-$ has condition ratio $c^2$, and the SPD square-root receiver
+$W=I+(c-1)P_-$ has condition number $c$ and negative contrast. This proves
+sharpness over real weights. Those weights may be irrational; sharpness for
+BF16 weights, native reductions or a particular accelerator is NOT proved.
+Equality in(7) permits a tie and therefore still satisfies fine-no-worse.
+\end{proof}
+
+For $K=1$, all contrasts are nonnegative scalars and the universal order is
+unrestricted by this argument. Exact-operand precision $p=b$ separately
+has zero reconstruction error. These cases are not obtained by blindly
+substituting into a formula with zero denominator.
+
+\section{A rank obstruction with arbitrary source signs}
+Now allow every independent source-sign pattern, with magnitudes as above,
+and use truncation toward zero. The companion analytical criterion requires
+\[
+ G_{ii}\ge\gamma\sum_{j\ne i}|G_{ij}|\quad\hbox{for all }i. \tag{8}
+\]
+If $p\le b-2$, then $\gamma>1$. If every receiving column is nonzero,
+$G_{ii}>0$. Equation(8) then gives strict ordinary diagonal dominance in
+all rows: a row with a nonzero off-diagonal sum is strict by $\gamma>1$,
+and a row with zero sum is strict by its positive diagonal. Hence $G$ is
+nonsingular. Thus an $N\times K$ receiver with $K>N$ and no zero column
+cannot satisfy this universal all-sign order at those precisions.
+This is a direct corollary of existing diagonal-dominance nonsingularity,
+not a new rank theorem.
+
+At $p=b-1$, $\gamma=1$ allows weak dominance and singular exceptions; the
+strict proof must not be used. For positive-only sources, (8) is also the
+wrong premise: only negative correlations enter, so a positive rank-one
+receiver can remain ordered. A rank obstruction to a universal order does
+NOT prohibit current-input adaptation, distributional accuracy, conservative
+fallback or useful methods with a restricted source promise.
+
+This matters when relating the mathematics to a 256-input/128-output
+operation, but neither a low-bit significand parameter $p$ nor the source
+alphabet above automatically equals a native FP8/BF16 mode. A precise format,
+scale, sign, rounding and accumulation mapping is still required. No runtime
+extra GEMM, energy saving or trained-network prevalence is inferred.
+
+\section{Next discriminating obligations}
+Check the derivation against matrix-conditioning/Wielandt priors first.
+Then, if substantively useful, formulate one bounded falsification of the
+spectral threshold including equality, both sides and finite-weight-carrier
+limits. Existing gates verify neither (5) nor(7). Do not enlarge old pattern
+counts or silently treat a source-domain worst case as a frequency estimate.
+The broader apparatus and before-GEMM observation problem remain unfinished.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Numerical contract} (p.~\pageref{basis0}) and
+\emph{Worst attainable pair over the finite source alphabet} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-15-directed-precision-order.md}{2026-12-15 directed precision order} (run 49423635471).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{newman} M. Newman. Kantorovich's Inequality. NIST J. Research64B,
+33--34, commonly dated1960; scan masthead1959 discrepancy retained.
+\url{https://nvlpubs.nist.gov/nistpubs/jres/64B/jresv64Bn1p33_A1b.pdf}.
+Existing focused two-page review; spectral inequalities are prior.
+\bibitem{ahmadi} A. A. Ahmadi, A. Majumdar. DSOS and SDSOS Optimization.
+SIAM J. Applied Algebra and Geometry3(2),193--230,2019.
+\url{https://doi.org/10.1137/18M118935X}.
+Focused diagonal-cone definitions/generator discussion, not all later proofs.
+\end{thebibliography}
+\end{document}

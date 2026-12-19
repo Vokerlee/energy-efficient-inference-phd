@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Size certificates for admitting one early panel write}
+\author{}
+\date{}
+
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section*{Memory contract}\label{basis0}
+
+Consider a serial consumer DAG sharing result memory of capacity
+\(C\). Consumers pin complete allocations through the last read.
+Independent missing writes may wait until their first reader.
+Initially allocation \(j\) holds \(s_j\) bytes and may require
+at most \(r_j\) more bytes before any consumer can read it.
+All remaining upper bounds may be attained together. The
+prior last-use analysis gives each legal order an exact
+worst-width payload profile with delayed writes~\cite{lastuse}.
+Consumer outputs, scratch, reevaluation and spills are outside
+that profile.
+
+We consider pre-writing a single panel into allocation \(j\).
+The currently budgeted upper width of this panel is
+\(h\le r_j\). After writing \(w\in[0,h]\) bytes, the
+stored and remaining fields of allocation \(j\) become
+\(s_j+w\) and \(r_j-h\). The action can be taken when a size
+certificate is available. The certificate is a claim about
+the panel's current width, with no change to the widths of
+future panels. An encoding must separately satisfy all
+numerical requirements of its eventual readers.
+
+\section*{An exact pre-write size threshold}
+
+For a fixed consumer order \(\pi\), let \(P_\pi\) be the largest
+original payload over the initial state and edges before the
+first reader of \(j\). Let \(Q_\pi\) be the largest original
+payload at any consumer from the first through the last reader
+of \(j\), inclusive. Let \(T_\pi\) be the largest original
+payload afterwards, or zero if there is no such consumer.
+An edge denotes resident bytes including the next consumer's
+new inputs before it releases anything. With the proposed
+pre-write, the exact worst peak for this order is
+\[
+  \max\{P_\pi+w,\ Q_\pi-h+w,\ T_\pi\}.
+\]
+Before the first reader, the only effect is an additional
+persistent \(w\) bytes. Between the first and last readers,
+the original profile already includes the full \(h\) bound
+for this panel. There the bound is replaced by \(w\). After
+the last reader the allocation has no live bytes and the
+profile agrees with the original.
+
+\begin{proposition}
+For fixed capacity \(C\), there is a threshold \(\tau\)
+such that the proposed write is safe if and only if \(w\le\tau\).
+If no completion order can admit even zero bytes, set
+\(\tau=-1\) for integral byte sizes. Otherwise
+\[
+  \tau=
+  \min\left\{h,\,
+     C-\min_{\pi:T_\pi\le C}\max(P_\pi,Q_\pi-h)\right\}.
+\]
+\end{proposition}
+\begin{proof}
+For each order with \(T_\pi\le C\), the two other profile
+terms bound \(w\) by \(C-\max(P_\pi,Q_\pi-h)\).
+Order feasibility therefore defines an initial interval of
+sizes. The union of these intervals is itself an initial
+interval, with the largest endpoint attained by the order
+minimizing the maximum in the expression. If there are no
+orders satisfying the tail constraint, or all endpoints
+are negative, the interval is empty.
+\end{proof}
+
+Compute the minimum by a bottleneck dynamic program over
+precedence-closed sets of completed consumers. Initialize at
+current occupancy. Before the first reader use the original
+edge cost. For edges in the reader interval subtract \(h\).
+After the last reader discard edges over \(C\) and use weight
+zero for the other edges. These weights depend only on the
+completed set and the next consumer. This single optimization
+computes the threshold without re-solving for separate encoded
+widths. It needs all the dependencies and size bounds included
+in the declared cut. The general solver is an analytical
+reference, with the number of prefix states depending on
+the width and structure of the consumer DAG.
+
+For a fixed budget and proposed write, one bit certifying
+\(w\le\tau\) is enough to authorize storage. It does not
+provide the encoder's format, actual length, or a method
+to obtain the bit. If the placement has \(s=\sum_j s_j\)
+bytes already occupied, and a scratch panel of \(b\) bytes
+coexists with the copied result until the end of the commit,
+then the threshold is further bounded by \(C-s-b\).
+The same scratch need not remain charged after the copy
+releases it. In-place ownership transfer would have a
+different transition.
+
+\section*{Minimal size metadata across buffer states}\label{basis1}
+
+A bit computed against a particular threshold presumes that
+the encoder knows the current threshold. If it emits metadata
+earlier, let \(D\) be its finite set of possible sizes and
+\(\mathcal T\) the set of thresholds the controller can
+subsequently apply, including any scratch constraint. Define
+two sizes in \(D\) to be equivalent when they give the same
+truth value for \(w\le t\) for every \(t\in\mathcal T\).
+This equivalence partitions \(D\) into contiguous classes.
+A sound and complete fixed-width admission metadata field
+must distinguish any two classes: otherwise a separating
+threshold gives the same controller input for a safe and
+an unsafe write. Conversely, a field identifying the class
+suffices to answer all thresholds in \(\mathcal T\).
+The minimal fixed-width field thus has
+\(\lceil\log_2(\text{number of classes})\rceil\) bits.
+For lengths \(65,129,256\) bytes, two bits are needed if the
+threshold family separates both adjacent pairs. A single
+fixed threshold needs one bit when it separates at least one
+pair. This is a result about encoding the admission decision.
+It neither computes the encoded size nor charges the
+hardware work needed to discover the class.
+
+\section*{Fixed FIFO release permits a prefix reduction}
+
+Suppose there is one consumer per row allocation and the
+rows release in order \(0,\ldots,n-1\). With stored bytes \(s_i\)
+and remaining bounds \(r_i\), the safety inequalities are
+\(L_k\le C\) for \(L_k=r_k+\sum_{j\ge k}s_j\).
+If the current state is safe and a panel belongs to row \(i\),
+the only possibly tighter cuts are \(k<i\): they gain \(w\)
+and have not reached row \(i\). At \(k=i\) the change is
+\(w-h\le0\), and cuts after \(i\) are unaffected. Hence
+\[
+  \tau_i=\min\{h,\ C-\max_{0\le k<i}L_k\},
+\]
+with maximum over the empty set equal to minus infinity.
+A FIFO implementation can maintain the older-prefix
+maximum and total stored bytes through an associative pair.
+For a contiguous segment \(A\), let \(s_A\) be its stored
+total and let \(m_A\) be the maximum of \(r_k\) minus stored
+bytes preceding \(k\) within that segment. Concatenation gives
+\[
+  (s_A,m_A)\otimes(s_B,m_B)
+  =(s_A+s_B,\ \max\{m_A,m_B-s_A\}).
+\]
+This follows by splitting candidate indices between the
+two segments and yields a prefix reduction in terms of
+integer sums and maxima. This functional description leaves
+representation, update latency and circuit cost to validation.
+
+For simultaneous writes to distinct rows \(i\) in a set \(J\),
+replace each FIFO cut by
+\[
+  L_k+\sum_{\substack{i\in J\\i\ge k}}w_i
+       -\mathbf 1_{k\in J}h_k\ \le C,
+\]
+where \(h_k\) is the removed worst-case width at row \(k\)
+if it writes. Testing rows individually under the old state
+can overspend a shared older cut. For example take
+\(C=8\), \(s_i=0\) for three rows and remaining bounds
+\((5,3,3)\). A three-byte write to either younger row alone
+leaves exactly eight bytes needed at row zero's cut. Committing
+both leaves eleven bytes needed there.
+
+This separates a numerically admissible representation from
+the observation required to commit it and the resource
+constraints on doing so. The same derivation can compare
+implicit im2col operands and Winograd coordinates once their
+required readers and available staging are identified.
+Mixed precision selection driven by this constraint would
+need a feasible numerical menu and a paid estimate of the
+observation and encoding cost.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Memory contract} (p.~\pageref{basis0}) and
+\emph{Minimal size metadata across buffer states} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-receiver-last-use-capacity/README.md}{2026-12-16 receiver last use capacity} (run 49738471359).
+\end{itemize}
+
+\begin{thebibliography}{1}
+\bibitem{lastuse} Last-use capacity at a tensor fan-out,
+hosted verification.
+\url{https://github.com/Vokerlee/tensor-inference-experiments/actions/runs/49738471359}.
+\end{thebibliography}
+
+\end{document}

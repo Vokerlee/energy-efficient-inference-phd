@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,booktabs,hyperref}
+\title{Grouping channel reductions before Winograd reconstruction}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Consider the same interior \(2\times2\) output tile of a dense
+unit-stride \(3\times3\) convolution on both hardware paths. Use
+\(C\) input channels and one panel of 128 output channels. The
+array has reduction width \(K\), with 256~B per full input issue
+and 512~B per FP32 output vector. Packed implicit im2col uses
+\(I_D=4\lceil9C/K\rceil\) issues. The spatial \(F(2,3)\)
+realization executes \(I_W=16n\) issues for \(n=\lceil C/K\rceil\).
+All 16 coordinate reductions have the same \(n\) channel
+fragments. Assume dense packing on the direct path and separate
+matrix issues for Winograd coordinates.
+
+Let \(P_s\) be the \(4\times4\) table of 128-lane vectors from
+channel fragment \(s\), for \(1\leq s\leq n\). The inverse
+reconstruction \(L(P)=A^{\mathsf T} P A\) maps the 16 vectors to
+four spatial vectors. For a partition of the fragments into \(g\)
+nonempty groups \(G_1,\ldots,G_g\), exact linear arithmetic gives
+\[
+  L\left(\sum_{s=1}^{n} P_s\right)
+  = \sum_{h=1}^{g} L\left(\sum_{s\in G_h} P_s\right).
+\]
+Groups can be contiguous in channel order. Group-local inverse
+stages have a hardware precedent. In NVDLA's Winograd mode the
+per-channel partial sums are sent through the inverse stages
+before their four spatial vectors reach the accumulator~\cite{nvdla}.
+The matrix geometry assumed here is independent of that design.
+
+\section*{Traffic at a specified boundary}\label{basis0}
+
+Suppose direct im2col retains its reduction fragments on the
+producer side and transfers four spatial vectors. Compare two
+Winograd layouts. One transfers all 16 fully accumulated
+coordinate vectors and reconstructs on the receiver side. The
+other reconstructs each group on the producer side and transfers
+\(4g\) spatial vectors to a receiver that accumulates over
+groups. The latter saves \(512(16-4g)\) result bytes relative
+to the external inverse. With \(g=4\) the volumes tie. If both
+layouts share a link for LHS input and result traffic, the
+difference between grouped Winograd and packed im2col is
+\[
+   B_W^{(g)}-B_D=256(I_W-I_D)+2048(g-1).
+\]
+It is negative exactly when \(I_D-I_W>8(g-1)\).
+This counts crossings at the declared boundary. It assumes
+each returned vector crosses once, with sufficient local service
+and capacity for the reductions on the indicated side.
+
+For BF16 with \(K=128,C=256\), \(I_D=72,I_W=32,n=2\).
+The three Winograd configurations send 16, four or eight vectors
+for external inverse, all-channel local inverse, or two fragment
+inverses, respectively. Their input-plus-result interface volumes
+are 16384, 10240 and 12288~B. The direct volume is 20480~B.
+At \(C=64\) and \(K=128\), only \(g=1\) is possible. There the
+same count yields 6144~B for local inverse, 12288~B for
+external inverse and 7168~B for direct.
+
+\section*{The activity and numerical costs of relocation}\label{basis1}
+
+For a separable \(F(2,3)\) implementation using 24
+128-lane vector additions per inverse, the grouped design
+charges \(16(n-g)\) coordinate additions between fragments of
+the same group, \(24g\) reconstruction additions and \(4(g-1)\)
+spatial additions. The sum is \(16n+12g-4\). Relative to one
+inverse this schedule moves accumulation toward the spatial
+domain and adds \(12(g-1)\) vector additions. These are counts
+for the stated unfused evaluation. Physical resource use depends
+on where the matrix unit accumulates, the rates of input and
+inverse transforms, inner traffic and the order in which the
+groups become available. Local reconstruction and a final
+spatial consumer may contend for a vector unit. Memory banking
+also determines whether either lowering can approach its issue
+rate using the same sixteen source positions. Charge weight
+layout, residency and transfers separately.
+
+Relocation is exact over the reals. Let \(Q\) be a rounding
+operation on emitted vectors. In finite precision, \(Q\) applied
+to the early spatial returns can change the input to the
+receiving vector graph. For a simple E2M1 example take two
+coordinate fragments whose inverses each contribute \(1/4\)
+to one spatial component. At unit scale with ties to even,
+\(Q(1/4)=0\), while \(Q(1/2)=1/2\). Early rounding and exact
+accumulation produce zero at this component, while the
+single late rounding gives \(1/2\). A bias of \(-1/4\)
+followed by ReLU yields \(0\) and \(1/4\), respectively.
+This is an arithmetic witness about intermediate precision.
+The interface byte counts use FP32 output vectors. They do
+not assume this E2M1 rounding is used in the hardware on
+that interface.
+
+A matched comparison checks both numerical paths at the same
+downstream DAG node, with the same weights, spatial regions
+and receiving side inputs. The counted-resource ranking is
+conditional on the local inverse placement and its arithmetic.
+The assumed FP32 interface alone specifies neither the rounding
+of internal partials nor the scalar operations of the vector
+consumer.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Traffic at a specified boundary} (p.~\pageref{basis0}) and
+\emph{The activity and numerical costs of relocation} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{1}
+\bibitem{nvdla} NVIDIA. NVDLA Unit Description, Winograd
+Convolution. \url{https://nvdla.org/hw/v1/ias/unit_description#winograd-convolution}.
+\end{thebibliography}
+
+\end{document}
