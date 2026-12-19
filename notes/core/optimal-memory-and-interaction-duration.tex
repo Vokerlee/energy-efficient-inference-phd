@@ -1,0 +1,607 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\title{How long a partial product matters\\
+\large Optimal memory for two streamed matrix decisions with identical cross spectra}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller sees one input coordinate at a time and must decide whether
+the Euclidean norm of a matrix product crosses a threshold. We compare
+two families with unit columns and identical singular values of the
+past--future Gram block at every cut. With a decision margin $\gamma$
+and stream length $T$, the optimal peak numbers of persistent states
+are of orders $T/\gamma^2$ and $T^2/\gamma^2$. The lower bounds allow
+arbitrary joint deterministic encoding. The upper bounds include the
+energy accumulator and admit finite dyadic updates. A moving target
+in the proof separates the cost of a long-lived interaction from that
+of a coordinate used only once more. When a single late bit chooses
+which of these two products to test on the same input, even a joint
+encoder needs the product of the two state counts up to constant factors.
+\end{abstract}
+
+\section{Question and result}
+
+Let $A$ have $T$ real columns, and write $G=A^\top A$.
+For any real input $x$ with $\|x\|_2\le1$, read $x_1,\ldots,x_T$ once
+in order. Accept if $\|Ax\|_2\le1/2$ and reject if
+$\|Ax\|_2>1/2+\gamma$. Either answer is legal in the intervening band.
+This is a form of relaxed verification \cite{novak}. The controller
+knows the matrix, the time index and the margin. It can use an arbitrary
+deterministic update. Everything depending on the input that survives
+between successive scalars counts, including flags, scale indices and
+partial energies. No reread is available. The sole required output is
+one decision. Write $M$ for the least possible peak number of states
+over the cuts. A fixed register requires $\lceil\log_2 M\rceil$ bits.
+Temporary arithmetic within an update is accounted for separately.
+
+Use the pair from \cite{retained}. Set $\eps=1/16$, put $G_{ii}=1$ and
+for $i<j$ set
+\[
+ G_{ij}=G_{ji}=\eps u_i c^{j-i-1}v_j,\qquad
+ u_1=v_T=1.
+\]
+For $1<i<T$ set $u_i=v_i=\sqrt{1-c^2}$, and use $0^0=1$.
+We call $c=0$ the adjacent case and $c=1-1/T$ the persistent case.
+At cut $t$ the cross block is $\eps$ times the outer product of
+$(u_i c^{t-i})_{i\le t}$ and $(v_j c^{j-t-1})_{j>t}$. The squared
+entries in each factor sum to one by telescoping. Hence each nonempty
+cross block has rank one and singular value $\eps$. Both Gram matrices
+have spectrum in $[1/2,3/2]$. In the adjacent case the off-diagonal
+absolute row sums are at most $2\eps$. In the persistent case the
+squared Frobenius norm of the strict upper triangle is
+$\eps^2\sum_{i<T}u_i^2\le3\eps^2$. Thus real factors $A$ exist.
+
+\begin{theorem}\label{th:main}
+For absolute constants $T_0$ and $\gamma_0>0$, simultaneously for
+$T\ge T_0$ and $0<\gamma\le\gamma_0$,
+\[
+ M_{\rm adjacent}=\Theta(T/\gamma^2),\qquad
+ M_{\rm persistent}=\Theta(T^2/\gamma^2).
+\]
+The bounds hold uniformly, with no restriction on $T\gamma$.
+\end{theorem}
+
+The earlier fixed-update comparison \cite{retained} used exact energy
+and a uniform grid on one retained direction. Here the two optima
+differ by $\log_2 T+O(1)$ bits with the entire persistent state charged.
+This is a difference of logarithms of state counts. It gives no
+proportional reduction in hardware area or latency.
+
+\section{Two finite upper bounds}
+
+Let $E_t=x_{1:t}^\top G_{1:t,1:t}x_{1:t}$, with $E_0=0$.
+Choose a dyadic $\delta$ between $\gamma/2048$ and $\gamma/1024$.
+Use a dyadic $r$ in $[1/\sqrt T,2/\sqrt T)$ and round each incoming
+$x_t$ to the nearest multiple of $\delta r$, obtaining $z_t$.
+Then $\|z-x\|_2\le\delta$ and replacing $x$ by $z$ changes the final
+energy by at most $4\delta$, by the spectral bound.
+All error bounds below are for sufficiently small $\gamma$.
+
+\subsection{Adjacent interactions}
+
+The exact update on $z$ adds $z_t^2+2\eps z_{t-1}z_t$, with $z_0=0$.
+Choose $s_t$ as the smallest member of $r,2r,4r,\ldots$ at least
+$|z_t|$. Store the scale index together with
+\[
+ \widehat z_t=\operatorname{round}_{\delta s_t}(z_t),\qquad
+ \widehat E_t=\operatorname{round}_{\delta s_t^2}
+  \big(\widehat E_{t-1}+z_t^2+2\eps\widehat z_{t-1}z_t\big),
+\]
+where $\operatorname{round}_h$ denotes nearest rounding to $h\mathbb Z$
+with a fixed tie rule. Both initial registers are zero. Since
+$\sum_t s_t^2\le Tr^2+4\|z\|_2^2\le 10$, the total absolute update
+error is bounded by
+\[
+ \tfrac{\delta}{2}\sum_t s_t^2+
+ \eps\delta\sum_{t<T}s_t |z_{t+1}| \le 6\delta
+\]
+by Cauchy--Schwarz. This also bounds each prefix error.
+The stored energy stays in a fixed bounded interval. At scale $s$
+there are $O(1/\delta)$ possible stored coordinates and
+$O(1/(\delta s^2))$ energy values. Summing over scale indices gives
+\[
+ O\left(\delta^{-2}\sum_{j\ge0}(2^jr)^{-2}\right)
+   =O(T/\gamma^2).
+\]
+This count includes the scale. For a concrete packing let $j$ be the index of the selected scale.
+Encode $j$ by $j$ ones followed by a zero. The signed coordinate
+index needs $\log_2(1/\delta)+O(1)$ bits. The signed energy index
+needs $\log_2(1/(\delta r^2))-2j+O(1)$ bits, with a uniform additive
+constant since $s_t$ is bounded. The index prefix therefore fits
+within the maximum joint width, up to a constant.
+
+\subsection{Persistent interactions}
+
+Define $a_i=u_i c^{T-1-i}$ for $i<T$, $a_T=0$, $b_1=0$ and
+$b_j=\eps v_j c^{j-T}$ for $j>1$. Then $G_{ij}=a_i b_j$ for $i<j$.
+The exact summaries on the original input satisfy
+\begin{equation}\label{eq:update}
+ S_t=S_{t-1}+a_t x_t,\qquad
+ E_t=E_{t-1}+x_t^2+2b_t x_t S_{t-1},\qquad S_0=0 .
+\end{equation}
+We have $\|a\|_2=1$ and $\|b\|_2\le4\eps$ since $c^T\ge1/4$.
+Round the public coefficients to step $\delta r$, writing them as
+$\widehat a,\widehat b$, with respective Euclidean errors at most
+$\delta$. Use \eqref{eq:update} with these coefficients and $z$, with
+each new register rounded to step $\delta r^2$. For the exact summaries
+$S_t(z),E_t(z)$ on $z$ the uniform first-register error is at most
+$\delta\|z\|_2+T\delta r^2/2\le4\delta$. Thus
+$|\widehat S_t|\le2$. The second-register error is at most
+\[
+ T\delta r^2/2+
+ 2\|z\|_2\big(2\|\widehat b-b\|_2+4\delta\|b\|_2\big)
+ \le 10\delta .
+\]
+Each register has bounded range and $O(T/\gamma)$ levels.
+Both constructions may compare the final estimate with
+$1/4+(\gamma+\gamma^2)/2$, since the squared threshold gap is
+$\gamma+\gamma^2$.
+
+After input conversion, a constant number of dyadic additions,
+multiplications, shifts and rounding operations on
+$O(\log(T/\gamma))$-bit words per scalar suffices for the arithmetic.
+Exact transient products need a constant multiple of this width.
+The persistent case uses two prepared public coefficients per step.
+The adjacent case requires scale detection and a variable field layout.
+Packing, coefficient delivery and input conversion require resources.
+The state counts impose no claim on the rate of these operations.
+
+\section{A lower-bound argument for moving targets}
+
+We give details because a packing at a single cut misses the dependence
+on $T$. Counting by state intervals has precedents in deterministic
+approximate counting \cite{wang}. The construction below follows the
+uncertainty of a state near each possible target over many cuts.
+
+Restrict inputs to a family on which all prefixes used below have
+Euclidean norm at most $1/10$. For each reachable machine state take
+the coordinatewise bounding box of the true summaries of its restricted
+histories. Use suprema and infima, which need not be attained together.
+For a box $B$ write $m(B)$ for its center and $W(B)$ for the sum of
+its side lengths. If $B\subseteq B'$ then
+\begin{equation}\label{eq:box}
+ W(B')-W(B)\ge 2\|m(B')-m(B)\|_1 .
+\end{equation}
+This holds on each coordinate interval and hence on their sum.
+
+A block boundary $j$ has a public drift vector $d_j$. For an anchor
+$p$ define the potential
+\[
+ F_j(p)=\max_B\{W(B)-\|m(B)-p-d_j\|_1\}.
+\]
+It is a maximum over the nonempty state boxes at that boundary, so it
+is continuous even for arbitrary state partitions. Whenever $p$ itself
+is reachable initially and $d_0=0$, $F_0(p)\ge0$. If all the side sums
+are $O(\gamma)$, then $F_j(p)\le O(\gamma)$ throughout.
+
+\begin{lemma}\label{lem:area}
+For a uniform point $P$ of a rectangle of area $V$ and a set $D$ of
+at most $M$ centers in the plane,
+\[
+ \mathbb E\min\{h,\dist_1(P,D)\}\ \ge\
+ C\min\{h,\sqrt{V/M}\}
+\]
+for an absolute $C>0$ and any $h>0$.
+\end{lemma}
+\begin{proof}
+Squares of radius $\sqrt{V/(8M)}$ in the maximum norm around the
+centers cover at most half the area. Outside them the asserted
+distance is at least this radius.
+\end{proof}
+
+We use $R=\lfloor T/4096\rfloor$ blocks following two initial scalars.
+Each block costs at most $10/T$ in squared input norm and leaves room
+for zeros and a final scalar. The initial squared norm is at most
+$1/250$. These choices ensure the prefix restriction above. Constants
+are deliberately conservative. All extensions used for a state are
+common inputs to every history in that state.
+
+\section{Persistent case: a plane of relevant summaries}
+
+Use the summaries $(S,E)$ of \eqref{eq:update} and the anchor rectangle
+\[
+ \mathcal P=[-1/1000,1/1000]\times[1/1000,1/500].
+\]
+It is reachable after two inputs. The first linear form has coefficient
+norm at least $a_1\ge1/4$. The shortest input realizing a prescribed
+$S$ has norm at most $1/250$, hence energy below $1/1000$.
+Vary along its orthogonal direction in the two-input plane until the
+energy reaches the desired value. The lower spectral bound ensures
+squared input norm at most $1/250$.
+
+At any block boundary one can append zeros and a final scalar $z$.
+The final squared norm is $E+z^2+2\eps zS$. For either chosen sign
+there is a root with $0.4\le |z|\le0.6$ giving energy $1/4$,
+since $0\le E\le0.015$ and $|S|\le0.1$. Given two histories in
+one state, take the smaller energy and choose the sign so the change
+in the cross term reinforces the change in energy. They share the
+answer, so
+\[
+ |E'-E|+0.8\eps |S'-S|\le \gamma+\gamma^2 .
+\]
+Thus every box has $W(B)\le C_0\gamma$ for an absolute $C_0$.
+
+\subsection{Local control of both coordinates}
+
+A block consists of two consecutive interior inputs $w/\sqrt T$,
+$w\in\R^2$, $\|w\|_2\le2$. Let $\alpha,\beta$ denote the corresponding
+pairs of $a,b$ coefficients multiplied by $\sqrt T$, and let $H$
+be the two-column principal Gram block. The increment is
+\[
+ T^{-1}\big(\alpha^\top w,\ w^\top H w+2 S\beta^\top w\big).
+\]
+We have $\|\alpha\|_2\ge1/4$ and $\|\beta\|_2\le1/2$ by the explicit
+coefficients. At the center of any current box, every increment
+$(h_1,1+h_2)/T$ with $|h_i|\le1/16$ is attainable. Indeed the shortest
+solution of $\alpha^\top w=h_1$ has norm at most $1/4$, giving second
+component before division by $T$ at most
+$3/32+1/40<15/16$. Extend along the perpendicular direction to norm
+two. The second component is then at least $2-1/5>17/16$.
+Continuity gives the desired block.
+
+Using that same block for the whole state translates the first summary
+exactly. In the second, the deviation from a translation is bounded
+by $C_1\gamma/T$, since only $S$ enters the shear term. Consequently
+the box of the actual image has center and side sum within
+$O(\gamma/T)$ of those of the translated box. This uses only bounds on
+coordinate extrema, without requiring the box corners to be attainable.
+
+\subsection{Growth at each block}
+
+Take $d_j=(0,j/T)$ and fix $p\in\mathcal P$. Choose a maximizing
+state in $F_j(p)$. After the drift translate its center toward
+$p+d_{j+1}$ by up to $h=1/(16T)$ in the one-norm. If it was farther
+than $h$ from $p+d_j$, the potential gains at least
+$h-O(\gamma/T)$ by \eqref{eq:box}. Otherwise aim exactly at the target.
+The full successor box contains the actual image box. By \eqref{eq:box}
+its extra width pays twice the displacement of its center, while the
+potential subtracts that displacement only once. Writing $D_{j+1}$
+for the set of successor centers, in both cases
+\[
+ F_{j+1}(p)-F_j(p)\ge
+ \min\{h,\dist_1(p+d_{j+1},D_{j+1})\}-C_2\gamma/T .
+\]
+Average over the rectangle and use Lemma~\ref{lem:area}. Summing the
+$R$ inequalities and using the upper bound on the final potential gives
+\[
+ C_3\gamma\ge C_4 T\min\{1/T,1/\sqrt M\}.
+\]
+For sufficiently small absolute $\gamma$ this forces
+$M=\Omega(T^2/\gamma^2)$.
+
+\section{Adjacent case: a transient second coordinate}
+
+At block boundaries the last input is zero, so the sole true summary
+needed there is $E$. Use anchors $p\in[1/1000,1/500]$, reached by
+$(\sqrt p,0)$. A common final scalar completing the smaller energy
+to $1/4$ shows that the range of $E$ in one state has width at most
+$\gamma+\gamma^2$. Use drift $d_j=5j/T$.
+
+For the next argument the allowed family includes independent choices
+of the sixth input in the range specified below. A targeted block uses
+\[
+ \left(\sqrt{(2-v^2+a)/T},\ 0,\ v/\sqrt T,
+ \sigma/\sqrt T,\ 0,\ \sqrt{(2-2\eps\sigma v)/T},\ 0\right),
+\]
+where $|a|\le1/2$, $|v|\le1$, $\sigma\in\{-1,1\}$. The block
+has squared input norm below $10/T$. It adds $(5+a)/T$ to the
+energy. At the cut after the third input the two possible next
+interactions depend on the pair
+\[
+ J_\pm= E+(2+a)/T\ \pm 2\eps v/T ,
+\]
+where $E$ was the energy before this block. For each intermediate
+machine state let $c_+,c_-$ be the midpoints of the two ranges over
+all restricted histories there. These midpoints need not occur in the
+same history.
+
+Take a maximizing state in $F_j(p)$ with energy interval of center
+$m$ and width $W$. If $|m-p-d_j|>1/(2T)$, choose $a$ to move the
+center toward the anchor by $1/(2T)$ after drift. The block is an
+exact translation, giving at least that gain by \eqref{eq:box}.
+Otherwise set $a=T(p+d_j-m)$ and use any $v\in[-1,1]$.
+At the intermediate cut, the ranges in the reached state contain
+intervals of width $W$ centered at
+\[
+ q_\pm=p+d_j+2/T\ \pm 2\eps v/T.
+\]
+Choose the sign $\sigma$ maximizing $|c_\sigma-q_\sigma|$.
+The range of $J_\sigma$ has width at least
+$W+2|c_\sigma-q_\sigma|$. Append the same remaining four inputs
+to every history of that intermediate state, using the original
+target $v$ for the sixth scalar. This continuation is legal even for
+histories that used a different third input. Allow the sixth scalar
+independently in $[\sqrt{(2-2\eps)/T},\sqrt{(2+2\eps)/T}]$ in the
+restricted family. The squared norm bound still holds. The continuation
+adds a common constant to $J_\sigma$, and the targeted interval is
+now centered at $p+d_{j+1}$. By \eqref{eq:box} the successor gains
+at least $|c_\sigma-q_\sigma|$ in potential relative to $F_j(p)$.
+
+In the coordinates $( (q_++q_-)/2,(q_+-q_-)/2 )$ the maximum
+distance of the pair equals the one-norm distance after this change
+of coordinates. Uniform independent $p,v$ give a rectangle of area
+$4\eps/(1000T)$. The intermediate states give at most $M$ centers.
+The two cases above thus yield, by Lemma~\ref{lem:area} with
+$h=1/(2T)$ and summation over blocks,
+\[
+ C_5\gamma\ge C_6 T\min\{1/T,1/\sqrt{TM}\}.
+\]
+The potential depends only on $p$, so averaging also over $v$ does
+not change the telescoping sum. This proves $M=\Omega(T/\gamma^2)$
+and finishes Theorem~\ref{th:main}.
+
+\section{A late choice of output panel}
+
+Consider one stacked product $(A_0 x,A_1 x)$, with the adjacent and
+persistent matrices of Theorem~\ref{th:main} respectively. A single
+external bit $i$ specifies which panel's norm to test. Both requests
+are possible for every input. An early request is public before the
+stream begins. A late request arrives only after the last input.
+All intermediate computation and encoding can be shared.
+
+\begin{theorem}\label{th:late}
+Under the same input and decision conventions, for sufficiently large
+$T$ and sufficiently small positive $\gamma$,
+\[
+ M_{\rm early}=\Theta(T^2/\gamma^2),\qquad
+ M_{\rm late}=\Theta(T^3/\gamma^4).
+\]
+Thus one late request bit can cost $\log_2 T+2\log_2(1/\gamma)+O(1)$
+extra persistent bits. The two panels use exactly the same input.
+\end{theorem}
+
+For early selection the harder panel gives the lower bound and
+the two separate controllers give the upper bound. Running them
+together gives the late upper bound. We prove that joint encoding
+cannot improve its order here. Separate lower bounds alone only
+imply their maximum.
+
+\subsection{Reachable summaries and common controls}
+
+Write $U$ for the adjacent energy and $(S,E)$ for the persistent
+summaries. At boundaries ending with input zero use $P=(S,E,U)$.
+Appending zeros and one final scalar bounds each width by $O(\gamma)$,
+since either panel can be requested. There is an initial anchor box
+of fixed positive volume after five scalars ending in zero. In fact set
+$x_2=x_5=0$ and vary $x_1,x_3,x_4$ near $(0,1/32,0)$. As $T$ tends to
+infinity the persistent energy on these scalars converges to the sum
+of squares and $S$ to $e^{-1}x_1$. The derivative rows at the center
+converge to
+\[
+ (e^{-1},0,0),\qquad (0,1/16,0),\qquad (0,1/16,\eps/16).
+\]
+Thus the image contains a fixed box around $(0,1/1024,1/1024)$ with
+initial squared input norm at most $1/250$.
+
+A control consists of five interior inputs
+$(w_1,w_2,w_3,w_4,0)/\sqrt T$, with $\|w\|_2\le2$, starting after a zero.
+At a specified center $S=s$ the change in $P$, multiplied by $T$, is
+\begin{equation}\label{eq:control}
+ \big(\alpha^\top w,\ w^\top H w+2s\beta^\top w,\ w^\top H_0 w\big).
+\end{equation}
+Here $\alpha,\beta,H$ are as in the two-input control, now for four
+successive positions, and $H_0$ is the adjacent principal block.
+For $|s|\le1/5$ the image contains a fixed neighborhood of
+$b=(0,1,1)$, uniformly in the interior location for all large $T$.
+
+Indeed, along any sequence with starting index divided by $T$ tending
+to $\lambda\in[0,1]$ we have
+\[
+ \alpha\longrightarrow\sqrt2 e^{\lambda-1}{\bf1},\qquad
+ \beta\longrightarrow\eps\sqrt2 e^{1-\lambda}{\bf1},\qquad H\longrightarrow I .
+\]
+At $w_*=(1,0,-1,0)/\sqrt2$ each limit map gives $b$. Its derivative
+has independent rows because $\mathbf{1},w_*,H_0w_*$ are independent:
+$H_0 w_*-w_*$ is a nonzero multiple of the fourth coordinate vector.
+Both full-rank arguments are uniform. At any limit of the parameters
+choose an invertible square minor, freeze the other variables and apply
+the inverse function theorem with the coefficients as parameters.
+A sequence of shrinking image radii would contradict this common
+neighborhood on a convergent subsequence. The limiting parameters
+range over a compact set.
+
+\subsection{A fourth observation inside each block}
+
+Use $R$ blocks, each comprising a control, the three inputs
+$(v,\sigma\eta,0)/\sqrt T$ and a second control. Both controls may
+range freely within the norm bound. The sign $\sigma$ may be either
+sign, the scalar $v$ varies in $[-\eta,\eta]$, and $\eta>0$ is a
+sufficiently small fixed constant. Each block consumes at most
+$(8+2\eta^2)/T$ squared input norm. Use drift $d_j=2jb/T$.
+The anchor $p$ now ranges over the fixed three-dimensional box.
+
+At the cut immediately after $v/\sqrt T$, use the four summaries
+\[
+ S_*,\ E_*,\ J_\pm=U_*\pm2\eps\eta v/T ,
+\]
+where $U_*$ includes the square of the most recent scalar.
+Appending $\sigma\eta/\sqrt T$ and then zero produces adjacent energy
+$J_\sigma+\eta^2/T$. Subsequent controls add to this energy
+independently of the earlier history. The intermediate widths of
+$S_*,E_*$ are $O(\gamma)$ by the persistent final-scalar test with an
+all-zero intervening suffix. For $J_\pm$ use the chosen sign followed
+by zeros and the adjacent final-scalar test. These are valid
+continuations of the original problem even if subsequent blocks in
+the construction are omitted.
+
+Let $B$ maximize $F_j(p)$ and put $m=m(B)$. Starting at this formal
+center, we can achieve
+\[
+ (S_*,E_*,U_*)=m+(b+a)/T,\qquad
+ P_{\rm end}=m+(2b+a)/T
+\]
+for any $\|a\|_1\le\rho$, any allowed $v$ and either sign, for a
+sufficiently small fixed $\rho>0$. To reach the intermediate target,
+invert the single $v$ update at that target by subtracting its known
+$S$ increment first and then its energy increments. The required change
+of the first control from $b$ in scaled units is at most
+$\rho+O(\eta)$. After the sign and zero the second control must supply
+$b+O(\eta)$ in scaled units. The uniform image neighborhood proves
+both assertions for small enough $\rho,\eta$. The first control is
+independent of the sign.
+
+For fixed controls and middle inputs the first and third coordinates
+at a block boundary translate exactly. The second translates with an
+additional shear in $S$ of size $O(1/T)$ in its coefficient, by
+\eqref{eq:update}. The same statement holds on either part of a block
+using $J_\sigma$ for the adjacent coordinate when continuing from the
+intermediate cut. On each relevant state the resulting perturbation
+of interval endpoints is therefore $O(\gamma/T)$ relative to translation
+at a center within $O(\gamma)$ of its $S$ range.
+
+\subsection{Counting simultaneous distinctions}
+
+If $\|m-p-d_j\|_1>\rho/T$, move the center toward its target by
+$\rho/T$ after drift. This gains at least $\rho/T-O(\gamma/T)$
+in potential. Otherwise choose $a=T(p+d_j-m)$.
+Put $q=p+d_j+b/T$ and $l=2\eps\eta v/T$.
+For the reached intermediate state the four target midpoints are
+\[
+ q_S,\quad q_E,\quad q_U+l,\quad q_U-l .
+\]
+Let $D_S,D_E,D_+,D_-$ denote the absolute differences between the
+actual intermediate range midpoints and these targets. Choose the
+sign with larger $D_\sigma$. The widths in $S_*,E_*,J_\sigma$ are at
+least the respective starting widths plus $2D_S,2D_E,2D_\sigma$,
+up to $O(\gamma/T)$. Indeed each interval contains the corresponding
+translated starting range up to the shear error, so \eqref{eq:box}
+applies in one dimension. The second half of the block carries these
+widths into the successor with at most $O(\gamma/T)$ loss. Its inputs
+are fixed for all histories of the reached intermediate state,
+including histories with other values of $v$.
+
+The full successor box also contains the image of the original
+maximizing state, centered within $O(\gamma/T)$ of $p+d_{j+1}$ with
+width sum $W(B)+O(\gamma/T)$. Thus \eqref{eq:box} bounds the successor
+center penalty by half the width gain plus $O(\gamma/T)$.
+The potential gain is at least
+\[
+ D_S+D_E+\max(D_+,D_-)-O(\gamma/T).
+\]
+This is the one-norm distance to the chosen intermediate center after
+replacing the last two components by their half-sum and half-difference,
+up to the stated error. Uniform independent $p,v$ make $(q,l)$ uniform
+on a four-dimensional box of volume $\Theta(1/T)$. The same covering
+proof as Lemma~\ref{lem:area}, using four-dimensional cubes, now yields
+\[
+ C_7\gamma\ge C_8 T\min\{1/T,(TM)^{-1/4}\}.
+\]
+It follows that $M=\Omega(T^3/\gamma^4)$ for small enough $\gamma$,
+as required.
+
+\subsection{How early does the choice need to arrive?}
+
+Let $M(k)$ be the minimum peak when the selector is released immediately
+after the first $k$ inputs, at a publicly known cut. For $1\le k\le T$,
+\begin{equation}\label{eq:delay}
+ \Omega(T^2/\gamma^2)\ \le\ M(k)\ \le\
+ O\left(T^2/\gamma^2+k^3/\gamma^4\right).
+\end{equation}
+The lower bound follows by revealing the bit at the start instead.
+For the upper bound operate both summaries over the prefix with the
+scale parameter $r$ in $[1/\sqrt{k},2/\sqrt{k})$ and keep the original
+matrix coefficients for length $T$. Then switch to the full-length
+$r$ on new inputs and keep only the requested computation. The product
+of prefix state counts is $O(k^3/\gamma^4)$ since the coefficient norm
+bounds remain valid on a prefix. At the switch the chosen fields can
+be used directly by the next update. There is no need to re-encode
+the prefix into the new scale before that update.
+
+For clarity, let $r_t$ be the resulting piecewise constant parameter.
+Then $\sum_t r_t^2\le8$. Rounding inputs and coefficients at step
+$\delta r_t$ gives Euclidean errors at most $\sqrt2\delta$ for each
+sequence. The adjacent scales now obey
+$\sum_t s_t^2\le8+4\|z\|_2^2\le14$, including the last prefix scale
+used across the switch. Rounding either persistent register at step
+$\delta r_t^2$ contributes at most $4\delta$ in total. Substituting
+these bounds in the two update estimates gives final squared error
+below $40\delta$ in either case. The post-selection register count
+is at most $O(T^2/\gamma^2)$. This proves \eqref{eq:delay}.
+
+Consequently $k^3\le T^2\gamma^2$ suffices for the early peak order.
+At the other extreme, for every fixed $\theta>0$ with $\theta\le1$,
+$k\ge\theta T$ implies $M(k)=\Theta_\theta(T^3/\gamma^4)$ for sufficiently
+large $T$ and sufficiently small $\gamma$ depending on $\theta$.
+Use only $\min(R,\lfloor(k-6)/13\rfloor)$ full blocks of the late
+lower bound. Every counted cut precedes release. Each common final
+test can still choose the same selector for both histories. The
+number of blocks remains proportional to $T$, so the covering argument
+is unchanged up to constants. These are sufficient regimes. They
+leave the transition at intermediate delays open.
+
+\paragraph{When the extra cost disappears.}
+If the second panel is an orthogonal rotation of the first, the tests
+coincide for every input. A late bit then costs no extra state.
+If inputs are restricted to $\{0,-1,1\}$ with the same unit-ball promise,
+there can be at most one nonzero entry. Both panels have unit columns,
+so for $\gamma<1/2$ two states suffice and are necessary to remember
+whether a nonzero has appeared. These counterexamples rule out estimating
+the cost from the number of consumers or request bits alone.
+
+\paragraph{Transfer through a nonlinear operation.}
+An isometric embedding of both panels into the orthogonal complement
+of a fixed unit vector $e$ preserves all Gram matrices. For the selected
+embedded result $y$, compare normalizing $e+y$ with normalizing $e$,
+using $g(z)=z/\sqrt{\|z\|_2^2+\lambda}$ with $\lambda\ge0$. This includes
+unit-gain RMS normalization up to a common factor. Relative to the
+normalized baseline $g(e)$ the squared discrepancy is
+\[
+ D(u)=1+\frac{(1+\lambda)(1+u)}{1+\lambda+u}
+       -2\sqrt{\frac{1+\lambda}{1+\lambda+u}},\qquad u=\|y\|_2^2 .
+\]
+The derivative is
+$(1+\lambda)\lambda/(1+\lambda+u)^2+
+\sqrt{1+\lambda}/(1+\lambda+u)^{3/2}>0$.
+Using the two transformed thresholds $D(1/4)$ and
+$D((1/2+\gamma)^2)$ therefore gives exactly the same decisions.
+This transfer requires the orthogonality condition. It makes no
+assumption that a learned residual will have this property.
+
+\section{Interpretation and scope}
+
+A useful design question is whether increasing the range of one live
+coordinate permits coarser storage of another. Here a large recent
+input consumes more of a bounded input energy budget. The adjacent
+update spends more absolute energy error on that step. Its second
+coordinate only needs to survive until the next interaction. The
+persistent case admits independent changes of two summaries throughout
+a region of fixed area. Even unrestricted joint encoders must preserve
+both over many updates.
+
+The lower bounds use a shared final query and a continuous set of
+legal histories. Restricting the input alphabet, allowing rereads,
+changing the receiver or tolerating a probability of failure changes
+the problem. The theorem does not establish a saving on a trained
+matrix. A hardware comparison would additionally require equal input
+conversion, field addressing, coefficient access and throughput. The
+constants in the asymptotic bounds do not specify a break-even size.
+
+\paragraph{Basis of the argument.}
+The matrix pair and the earlier fixed-grid analysis are from
+\cite{retained}. The streaming decision model and related order
+examples are in \cite{graph,order}. The argument here changes the
+optimization to joint state count and derives both the variable-scale
+construction and the moving-target lower bounds. The stated scope
+concerns these derivations. Historical priority remains open.
+
+\begin{thebibliography}{9}
+\bibitem{novak} E. Novak and H. Wo\'zniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification
+for continuous problems}. Journal of Complexity, 1992.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for
+Deterministic Approximate Counting}. SODA, 2025.
+\bibitem{retained} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fdbec3c0afa9e52101936daa1ff677724ccde762/notes/core/retained-directions-and-roundoff.tex}{The precision of retained directions in a streamed matrix decision}.
+\bibitem{graph} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fdbec3c0afa9e52101936daa1ff677724ccde762/notes/core/decision-memory-across-cuts.tex}{Memory for a downstream decision across successive cuts of a tensor graph}.
+\bibitem{order} \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/fdbec3c0afa9e52101936daa1ff677724ccde762/notes/core/matrix-order-and-vector-receiver.tex}{The same matrix spectrum, different streaming memory, and the role of the receiving vector operation}.
+\end{thebibliography}
+\end{document}

@@ -18,10 +18,11 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-- **Theory.** The [five core notes](notes/README.md#core) follow one decision
-  through a tensor graph. For a family of matrix products, changing the
-  input order can change the memory needed for the same final test.
-  The downstream operation determines which partial errors still matter.
+- **Theory.** The [six core notes](notes/README.md#core) follow one decision
+  through a tensor graph. The order of inputs and the receiving operation
+  affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
+  learning which output matters only after releasing the input can require
+  as many bits as maintaining both decisions separately, up to a constant.
 - **Application.** The [three accelerator comparisons](code/README.md)
   separate the value of a better decision, the cost of keeping data alive
   and the effect of a different layout. On the same ConvNeXt inputs, even
