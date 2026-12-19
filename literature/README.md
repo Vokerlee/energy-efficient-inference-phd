@@ -1761,3 +1761,5 @@ Frame-subcollection foundation: [Fickus–Mixon](papers/2012-fickus-erasure-robu
 - [Safran et al.](papers/2023-safran-maximum.md) relate the cost of evaluating a maximum to network architecture and approximation accuracy.
 
 - [Wang](papers/2024-wang-approximate-counting.md) uses layered states and count intervals to bound deterministic streaming memory.
+
+- [Bella et al.](papers/2013-bella-nested-product.md) describe nested Householder factors for structured matrix operations.
