@@ -18,7 +18,7 @@ change saves cycles, frees memory or reduces energy use.
 
 ## Current findings
 
-- **Theory.** The [twelve core notes](notes/README.md#core) follow one decision
+- **Theory.** The [thirteen core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require
@@ -34,6 +34,8 @@ change saves cycles, frees memory or reduces energy use.
   the same answer using independent coordinate intervals can require two.
   A contrast interval recovers the first bound. With [cyclic input groups](research/results.md#cyclic-reductions),
   the number of visits can change the leading cost at fixed input volume.
+  For a fixed number of [complete reductions](research/results.md#conditional-order),
+  conditional dimensions also give a rule for choosing their order.
 - **Which bit helps?** In a [finite four-panel test](research/applications.md#panel-hints),
   the best early hint changes when LayerNorm removes the common part
   of two channels. The same matrix feeds both comparisons.
