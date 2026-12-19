@@ -1,0 +1,333 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\cA}{\mathcal A}
+\setlength{\emergencystretch}{2em}
+\title{How often must a reduction return to the same group?\\
+\large A memory law for cyclic input orders}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller processes several groups of vector contributions. Each
+group receives $N$ updates in $m$ visits of equal length. For a fixed
+small decision margin and sufficiently many visits, the optimal peak
+number of states is of order $N^h m^{r-h}$. Here $r$ counts the
+directions needed for the joint decision and $h$ is the largest
+dimension contributed by a single group after projection. The lower
+bound permits arbitrary recoding between inputs. A gated sum shows
+why a minimum number of visits matters. With just one visit the cost
+can also depend on which group arrives first.
+\end{abstract}
+
+\section{The same inputs under different schedules}
+
+There are $p$ fixed groups with finite vector alphabets
+$\cA_i\subset\R^d$. For each $i$ there are $N=mB$ symbols
+$a_{i,t}\in\cA_i$. All combinations are possible. In each of $m$
+cycles, visit the groups in a fixed order. A visit supplies $B$
+successive symbols of that group, one per step. No symbol is read
+twice. Changing $m$ permutes the same inputs while retaining their
+order within each group. The receiver sees
+\[
+  x=\frac1N\sum_{i=1}^p\sum_{t=1}^N a_{i,t},\qquad
+  P_i=\operatorname{conv}\cA_i,\qquad P=P_1+\cdots+P_p .
+\]
+The sum of sets contains all sums of one member from each set. As an
+example, a matrix can have several repeated column blocks, each applied
+to a distinct finite input alphabet. Each symbol can contribute to
+multiple outputs.
+
+After the last symbol, a query $q$ from a fixed finite set requires
+acceptance if $F_q(x)\le-\gamma$ and rejection if $F_q(x)\ge\gamma$.
+Either answer is allowed in between. The scores are continuous on
+$P$ with zero sets of empty relative interior. Every query is legal.
+Only this binary answer is required. A deterministic controller has
+a public clock and unrestricted transition work. Let $S(N,m)$ be
+its least possible peak number of states across all individual steps,
+including the interior of a visit.
+
+\paragraph{Two dimensions.}
+Use the decision directions of \cite{directions}. In
+$V=\spn(P-P)$ let $K$ consist of directions along which no chord of
+$P$ has strictly opposite scores under a common query. This is a linear
+subspace. Take a linear map $L$ on $V$ with kernel $K$ and image
+$\R^r$, evaluating it on points relative to a fixed origin. Define
+\[
+   V_i=\spn(P_i-P_i),\qquad h_i=\dim L(V_i),\qquad h=\max_i h_i.
+\]
+Then $r$ is the dimension of the sum of the projected spaces.
+In particular $h\le r\le\sum_i h_i$. The raw ranks alone do not
+determine these dimensions.
+
+\begin{theorem}\label{th:main}
+For some fixed $m_0$ and all sufficiently small fixed $\gamma>0$,
+uniformly for $m\mid N$ and $m\ge m_0$,
+\[
+ S(N,m)=\Theta_\gamma(N^h m^{r-h}).
+\]
+The upper bound holds for every $m\ge1$. The constants may depend on
+the fixed alphabets, scores and order. The optimal number of fixed bits
+in the stated range is $h\log_2 N+(r-h)\log_2 m+O_\gamma(1)$.
+\end{theorem}
+
+For example, if the number of cycles grows as $N^\beta$ with
+$0<\beta\le1$, the coefficient of $\log_2 N$ is $h+\beta(r-h)$.
+This distinguishes updates inside a visit from information that must
+survive between visits. Grouped and fully interleaved orders in
+\cite{order} concern a different input and tolerance model. Here
+the finite alphabets, mean and positive margin remain fixed as the
+number of visits varies.
+
+\section{An encoding at two resolutions}
+
+Ignore constant translations by subtracting a fixed symbol from each
+group's alphabet and restoring its contribution at the decoder.
+The images under $L$ of the two forced sets of each query are disjoint
+and compact. If there are queries with both sets nonempty, their
+minimum separation is positive. We can therefore allow a sufficiently
+small fixed error in the projected mean. If no query has two forced
+sets a constant controller suffices.
+
+Store the sum of all completed visits in the global $r$ coordinates
+rounded after each visit to a grid of step $\eta B$. During a visit
+to group $i$, accumulate its projected contributions in a fixed basis
+of $L(V_i)$, rounding each contribution to a grid of step $\eta$.
+The partial local counters each have $O_\eta(B)$ values. At the end
+of the visit transform the local sum into global coordinates, add it
+to the completed total and round the latter. The global counters
+each have $O_\eta(m)$ values.
+
+The local rounding errors across $pN$ inputs have total norm at most
+$C\eta N$ for a constant depending on the bases and groups. Global
+rounding adds at most $C'\eta Bpm=O(\eta N)$. After division by $N$
+choose $\eta$ small enough that no decoded point can approximate
+opposite forced sets under one query. This uses
+$O_\gamma(m^r B^h)=O_\gamma(N^h m^{r-h})$ states. The controller does
+not need to compute a new approximation of the individual inputs
+after their visit.
+
+\section{Lower bound at the scale of a visit}
+
+\subsection{Reachable directions early in the stream}
+
+Assume $r>0$, as otherwise one state suffices. Choose one group with
+rank $h$. Select $h$ symbol differences from it whose images under $L$
+are independent. Complete these to $r$ independent images using symbol
+differences from the other groups. Let the original differences be
+$w_1,\ldots,w_r$, with the first $h$ from the chosen group.
+Their span $W$ is complementary to $K$.
+
+We use the short-chord argument of \cite{directions}. There are
+constants $d_0,\alpha>0$ with the following property. For any fixed
+$0<\delta<d_0$, take sufficiently small margins and large $N$. At
+a cut where at most $\alpha N$ symbols of each group have arrived,
+two prefix sums divided by $N$ differing by $d\in W$ with
+$\delta\le\|d\|\le d_0$ cannot share a state.
+
+Here is why the argument still works with unequal progress in the
+groups. Each unit direction in $W$ admits an interior chord with
+strictly opposite signs. Subdivide such a chord into small steps in a
+nearby direction. A small common displacement avoids the zero set at
+all step endpoints, so some adjacent pair has strictly opposite signs.
+A finite cover of directions supplies a common upper step size and
+positive distance from the relative boundary. On the compact annulus
+of displacements, continuity gives a uniform positive score gap and
+a uniform permissible perturbation of the witnessing midpoint.
+The distance from the boundary can be chosen before $\delta$.
+
+Write $f_i$ for the fraction already read in group $i$ and $u_i\in P_i$
+for the midpoint of the two prefix means in that group, arbitrary if
+$f_i=0$. If $p_*$ is a desired interior midpoint, the point
+\[
+              v=\frac{p_*-\alpha\sum_i u_i}{1-\alpha}
+\]
+lies in $P$ for small enough $\alpha$, by the uniform distance from
+the boundary. Write $v=\sum_i v_i$ with $v_i\in P_i$. The remaining
+part of group $i$ can supply a mean approximating
+\[
+          \frac{(\alpha-f_i)u_i+(1-\alpha)v_i}{1-f_i}\in P_i .
+\]
+Rounding convex weights to legal symbol counts gives total midpoint
+error $O(1/N)$. Use the same suffix in both histories. It realizes
+the opposite forced answers without changing their displacement.
+This proves the property and permits $\alpha$ independent of $\delta$.
+
+\subsection{A restricted set of legal paths}
+
+Use $G=2rp$ cycles per epoch. Reserve $2r$ consecutive cycles for
+each group, starting with the chosen group of rank $h$. The public
+order within each cycle stays unchanged. All unneeded positions have
+fixed symbols. For each of the $r$ selected differences use two
+positions of its group to realize increments 0, 1 or 2 in a count
+multiplying that difference, relative to a fixed contribution.
+This follows by choosing zero, one or two of the two symbols to be
+the second member of the difference pair.
+
+In the reserved cycles for group $i$ there are $2rB$ positions of
+that group. Use them in chronological order for $B$ successive moves.
+Each move increments all selected counts of that group independently
+by 0, 1 or 2, using at most $2r$ positions. Other counts remain fixed.
+A move can cross a visit boundary. The intermediate symbols remain
+part of the legal stream and only the states at the move boundaries
+are used in the lower bound. Groups without selected differences
+contribute fixed symbols.
+
+Put $J=\lfloor c m\rfloor$ and $H=JB$, with $c>0$ small enough that
+$2Gc\le\alpha$ and $3c\sum_i\|w_i\|\le d_0$. Choose $m_0$ so
+$J\ge cm/2$ for $m\ge m_0$. In particular $cN/2\le H\le cN$.
+During $J$ initial epochs use only increments 0 and 1 to attain every
+integer vector of counts in $[0,H]^r$. Then follow $J$ more epochs
+using the full move set. At any boundary after initialization all
+sums are a fixed vector plus a combination of the selected differences
+with coefficients in $[0,3H]$.
+
+With $\kappa>0$ such that $\|\sum_i z_iw_i\|\ge\kappa\|z\|_\infty$,
+the early separation property applies using
+$\delta=\kappa c/(8r)$. Therefore, at each of these boundaries, every
+state has coordinate widths at most
+\[
+                          b=H/(4r)
+\]
+among the count vectors of its restricted histories. Indeed, any larger
+width gives displacement above $\delta$ and at most $d_0$ after division
+by $N$.
+
+\subsection{Following a target while other groups wait}
+
+The following counting step uses the time between updates of a
+coordinate. For each integer anchor $x\in[0,H]^r$ start in a state
+containing $x$ at the end of initialization. Let $a$ be the vector of
+minimum counts in that state, $w$ the sum of its coordinate widths,
+and $t_i$ the number of moves involving coordinate $i$ since initialization.
+Define the nonnegative lag $\ell_i=x_i+t_i-a_i$. Initially
+$\sum_i\ell_i\le w$. On each move choose increment 2 for an active
+coordinate with positive lag, 1 for an active coordinate with zero lag,
+and zero for every inactive coordinate. Apply this same allowed input
+to all histories currently in the state.
+
+If the translated minima are lowered by $e_i\ge0$ on taking the full
+successor state, then
+\[
+ \ell'_i=\ell_i-\mathbf1_{\{i\ {\rm active},\ \ell_i>0\}}+e_i,
+ \qquad
+ w'\ge w+\sum_i e_i .
+\]
+These relations also hold through fixed positions with no active
+coordinate. Thus the lag stays nonnegative. Summing the relations shows
+that the total number of active coordinate visits with positive lag
+along this path is at most the final total width $rb=H/4$.
+This refines the moving-minimum argument in \cite{directions,wang}.
+
+Consider only the $H$ move starts in the chosen group of rank $h$.
+At most $H/4$ have a positive lag in any of its active coordinates.
+If an inactive coordinate has lag greater than $B$ at one of these
+starts, then all its $B$ later moves in that same epoch have positive
+lag. Before its own group starts the lag cannot decrease. Hence at
+most $H/(4B)$ epochs have this problem, costing at most $H/4$ further
+starts. At least $H/2$ starts per anchor therefore have zero active
+lag and inactive lags in $[0,B]$.
+
+At such a start the clock and state minima determine the $h$ active
+anchor entries exactly. Each of the remaining entries has at most
+$B+1$ possible values. Double counting these starts gives
+\[
+        S(N,m)\ \ge\ \frac{(H+1)^r}{2(B+1)^{r-h}}
+              =\Omega(N^h m^{r-h}).
+\]
+Only the allowed input choices and the widths of entire states enter
+the proof. No specific counter representation or rounding scheme is
+assumed. This completes Theorem~\ref{th:main}.
+
+\section{Why the first return can matter}
+
+Take a scalar group with symbols in $\{-1,0,1\}$ and a vector group
+with symbols in $\{-1,0,1\}^d$, $d\ge2$. Let their means be $x$ and
+$y$. A single fixed test uses
+\[
+           F(x,y)=\sum_{j=1}^d x^{j-1}y_j .
+\]
+This polynomial combines a scalar gate with linear combinations of
+a vector. The order of the terms and the receiver do not change
+across the following cases. For sufficiently small fixed $\gamma$,
+\[
+\begin{array}{lll}
+ \text{scalar first, one cycle}    &&\Theta_\gamma(N),\\
+ \text{vector first, one cycle}    &&\Theta_\gamma(N^d),\\
+ \text{scalar first, }2\le m\le N,\ m\mid N
+                                   &&\Theta_\gamma(N^d m).
+\end{array}
+\]
+
+\paragraph{Decision directions.}
+At an interior zero a nonzero directional derivative gives a
+sign-changing chord. At $y=0$ the derivatives in $y$ are
+$(1,x,\ldots,x^{d-1})$. At $d$ distinct interior values of $x$
+they span all vector coordinates by polynomial interpolation.
+At $x=0$, $y_2=1/2$ and all other $y_j=0$, the derivative in $x$
+is $1/2$. Thus no nonzero direction is invisible. Here $r=d+1$ and
+$h=d$. Theorem~\ref{th:main} proves the last line for $m\ge m_0$.
+
+\paragraph{A completed gate.}
+For a single cycle with the scalar group first, count its sum exactly,
+then retain a fixed-accuracy approximation to $x$. Uniform continuity
+on the compact domain allows an error in the score below $\gamma/3$
+from this replacement. During the vector group accumulate only the
+corresponding scalar projection, rounding each projected symbol to
+a sufficiently fine fixed grid so that the mean changes by less than
+$\gamma/3$. The peak is $O_\gamma(N)$ states. Fixing every future
+vector to the second basis vector reduces the score to $x$.
+The one-dimensional sign test of \cite{directions} gives the lower bound.
+
+\paragraph{An unfinished gate.}
+For vector first and one cycle, the vector must support $d$ possible
+later gate values in $(-1/2,1/2)$. For scalar first and
+$2\le m<m_0$, fix all scalars of the first cycle to zero. Leave the
+later scalar visits free and set all subsequent vector symbols to zero.
+Their remaining scalar budget is at least half the total, so the same
+$d$ gate values can be approximated to $O(1/N)$. In both cases the
+first vector visit of length $B=N/m$ must answer $d$ possible linear
+tests of its mean. Their directions span $\R^d$. The score is scaled by
+$1/m$, bounded below by $1/m_0$. Concretely, if a test on the first
+vector mean has magnitude at least $2m_0\gamma$, then the rounded
+gate leaves the final score on its forced side for large $N$.
+The finite-query result of \cite{directions} therefore requires
+$\Omega_\gamma(B^d)$ states, choosing $\gamma$ sufficiently small
+for this fixed $m_0$. This is $\Omega_\gamma(N^d m)$ for bounded $m$.
+The upper bound already holds for every $m$. In particular, with two
+cycles the later scalar symbols can still change which linear direction
+matters. This explains the different exponents at one and two cycles.
+
+\paragraph{Scope.}
+The joint direction count does not by itself specify the cost of a
+schedule. The proof uses repeated visits of equal length, independent
+legal symbol sequences and a known order. A schedule with a bounded
+number of visits can reveal a gate before a high-dimensional group
+begins. In that case the projected dimension conditional on the gate
+can be smaller. The example uses a constructed polynomial and is
+not a measurement of a trained network. The bound concerns state
+between scalar or vector inputs. It does not include reshuffling
+the inputs, transition work or communication. No device performance
+or publication priority follows.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{directions}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/03c476f102cedc6004fb90337af9522f250f4dd0/notes/core/shared-inputs-and-decision-directions.tex}{What must survive a shared matrix input?}
+Decision directions, short sign-changing chords and the finite-alphabet theorem.
+\bibitem{order}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/03c476f102cedc6004fb90337af9522f250f4dd0/notes/core/matrix-order-and-vector-receiver.tex}{The same matrix spectrum, different streaming memory, and the role of the receiving vector operation}.
+Endpoint schedules for continuous inputs and unnormalized sums.
+\bibitem{wang} Y. Wang.
+\href{https://doi.org/10.1137/1.9781611978322.66}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}, 2025.
+Uncertainty intervals for streaming counters.
+\end{thebibliography}
+\endgroup
+\end{document}

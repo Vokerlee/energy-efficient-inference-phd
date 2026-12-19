@@ -328,3 +328,29 @@ accumulated, the tested curved boundary gives coefficient two on the
 square and one when both rows read the same input. Each row has the
 same marginal range in both examples. The plateaus, horizons and
 changing margins outside the theorem require separate analysis.
+
+## Cyclic reductions
+
+[How often must a reduction return to the same group?](../notes/supporting/memory-under-cyclic-reductions.pdf) · [Proof](../notes/supporting/memory-under-cyclic-reductions.tex)
+
+Let each group supply $N$ symbols over $m$ visits, with $N/m$ consecutive
+fresh symbols per visit. Keep the [decision directions](#decision-directions)
+of the total of the group means. Their joint rank is $r$. Project the
+variation of each group onto those directions and take the largest
+resulting rank $h$. For a sufficiently small fixed positive margin and
+sufficiently many cycles the optimal state cost is
+
+$$
+h\log_2 N+(r-h)\log_2 m+O(1)\quad\text{bits}.
+$$
+
+An encoder can use a coarse total across visits and a finer accumulator
+for the active group. The lower bound charges uncertainty accumulated
+while each group waits for its next update. It allows arbitrary recoding.
+
+With one visit, order can change the exponent. For a scalar gate $x$
+and a $d$-component vector $y$, test the sign of a polynomial in $x$
+whose coefficients are $y$. Reading the complete gate first takes
+$\Theta(N)$ states. Reading the vector first or splitting both groups
+over two cycles takes $\Theta(N^d)$ for fixed $d\ge2$. The same
+inputs and output test apply throughout.
