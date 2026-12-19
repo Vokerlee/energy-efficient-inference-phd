@@ -29,6 +29,7 @@ Open the linked result for its precise hypotheses.
 | [Integer sums and separating queries](#resolution-between-visits), $m\ge2$ | Joint and largest group span dimensions $r,h$, visit length $B=N/m$ | $r\log N-(r-h)\log(1+\gamma B)$ |
 | [One residual test](#one-residual-test) after scalar reductions | Largest packing $W$ of slopes and offsets perpendicular to them | $\log N+\log W$ |
 | [Quadratic score and one residual](#quadratic-decisions) | Phase exponent $s$ and zero-slope test $j$, $Q=1/\gamma$ | $\log N+s\log Q+j\log(1+\log Q)$ |
+| [Nonlinear graph with matching bounds](#moving-decision-boundaries) | $k$ active directions and $r$ past parameters exposed at the peak phase | $k\log N+r\log Q$ |
 
 The first three rows hold at sufficiently small **fixed** positive margin
 $\gamma$. In each, a finite family of continuous scores must have zero
@@ -37,6 +38,9 @@ under uniform separation and regularity conditions. The fifth uses
 $1/N\le\gamma\le\gamma_0$, a function affine in each input separately
 and a slope norm bounded away from zero. The sixth allows squares and
 zero slopes under the same margin range and ternary input grid.
+The final row uses the same range and a fixed number of ternary vector
+groups. It requires both a local lower bound and a matching description
+on all legal inputs.
 
 **Where the answers agree**
 
@@ -534,3 +538,43 @@ $t$ still depends on $y$. This distinction also separates the bit budget
 from [exact algebraic width](../literature/papers/2025-ramya-roabp-order.md).
 The proof gives a subset recurrence for choosing the order. It does
 not charge transitions or price the rearrangement of operands.
+
+## Moving decision boundaries
+
+[What can the rest of a tensor graph distinguish?](../notes/core/decision-boundaries-and-streaming-memory.pdf) · [Proof](../notes/core/decision-boundaries-and-streaming-memory.tex)
+
+Choose a phase and vary the remaining inputs in ways available to both
+histories. Each such choice may expose a threshold in a later scalar.
+If those thresholds move independently with $r$ past parameters and
+$k$ active partial sums on one regular patch, the controller needs at
+least order $N^k Q^r$ states, $Q=1/\gamma$. Each independent past
+parameter needs resolution proportional to the margin. Active sums
+must survive repeated updates, which can require full counters.
+
+For an upper bound find a representation of each remaining response
+by a bounded summary and a shift of fixed lattice counters. One patch
+suffices for the lower bound. The representation must cover the whole
+domain. When these tests match, they give the optimal order. Cases
+where [many scales contribute](#quadratic-decisions) need a separate proof.
+
+For $\|au+Bt\|^2/C-z$ read scalar $u$, vector $t$ and scalar $z$ in
+that order. Scale the square into $[0,1/2]$. For rational $B$ of rank
+$k\ge1$ the cost is $\Theta(N^k)$ states if $a$ lies in its column
+space and $\Theta(N^k Q)$ otherwise. Only the squared length of the
+orthogonal component must survive separately.
+
+For the idealized normalizations in the proof, take at least five
+scalar groups. An independent comparison input comes last where used.
+All entries are tight asymptotic orders of peak states.
+
+| Required decision | Selected coordinate first | Selected coordinate last before comparator |
+|---|---|---|
+| RMS normalized coordinate versus independent input | $NQ^2$ | $NQ$ |
+| Centered normalized coordinate versus independent input | $NQ^3$ | $NQ^2$ |
+| Compare two coordinates sharing either denominator | $N$ | $N$ |
+
+With the selected coordinate first, replacing the independent input
+in the RMS example by the constant $1/2$ gives $\Theta(NQ)$ states.
+Every probe in that proof uses a remaining network input. These are
+bounds for the stated decisions on ideal arithmetic. They give no
+measured bit allocation or cycle count on a trained network.
