@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\spn}{\operatorname{span}}
+\setlength{\emergencystretch}{2em}
+\title{Which reduction should be completed first?\\
+\large Conditional decision dimensions for a fixed number of phases}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A tensor graph consumes the means of several input groups. A controller
+reads one complete group at a time and must make a threshold decision
+after the last group. We derive the optimal leading bit cost from the
+linear directions still relevant during each group, conditional on
+earlier groups. The proof constructs a finite sequence of summaries
+despite possible zeros of the score at representatives of the past.
+The conditional dimensions cannot increase when more groups are
+known. An exchange argument then gives an order minimizing the leading
+memory cost. The number of groups and the decision margin stay fixed.
+\end{abstract}
+
+\section{Model and result}
+
+For each of a fixed number of groups $j$, let $P_j$ be the convex hull
+of a finite alphabet $\cA_j$ in a finite-dimensional real vector space.
+A group consists of $N_j$ symbols and supplies their empirical mean
+$x_j\in P_j$. Every combination of symbols in and across groups is
+legal. During a phase the controller reads every symbol of one group,
+once, in order. Let $\pi$ denote a fixed order of the groups.
+The only output is a decision for a query $q$ from a fixed finite set
+supplied after all phases. The real scores $F_q$ are continuous on
+the product of the $P_j$ and have zero sets of empty relative interior.
+Accept at $F_q\le-\gamma$, reject at $F_q\ge\gamma$ and allow either
+answer between. The margin $\gamma>0$ is fixed. The deterministic
+controller has a public step number. All persistent state counts,
+including any information retained about completed groups. We exclude
+transition work, static descriptions and the cost of changing input order.
+
+\paragraph{Conditional dimension.}
+For a set $A$ of completed groups, temporarily fix their exact means
+at $p\in\prod_{i\in A}P_i$. Call $p$ regular if the remaining scores
+each have zero sets of empty relative interior on the remaining product.
+When $j\notin A$, write the remaining variables as $(x,y)$ with
+$x=x_j$ and $y$ all later groups. Let $K_j(p)$ consist of directions
+$v\in V_j=\spn(P_j-P_j)$ such that no two points of $P_j$ differing
+by a multiple of $v$ give strictly opposite signs for any common $y,q$.
+Set
+\[
+  r_j(A)=\max_{p\ \mathrm{regular}}
+                   \big(\dim V_j-\dim K_j(p)\big),\qquad
+  C(\pi)=\max_{j} N_j^{\,r_j(A_j(\pi))},
+\]
+where $A_j(\pi)$ is the set before $j$ in $\pi$.
+The maximum is over a nonempty set and the possible ranks are integers.
+Regularity concerns all remaining variables together. A single fixed
+value of $y$ may make the score identically zero.
+
+\begin{theorem}\label{th:main}
+For every sufficiently small fixed $\gamma>0$, as all $N_j$ tend to
+infinity, the optimal peak number of states satisfies
+\[
+              S(\pi)=\Theta_\gamma(C(\pi)).
+\]
+The constants are independent of the ratios of the lengths. For equal
+lengths $N$, the optimal bit count is
+$\max_j r_j(A_j(\pi))\log_2 N+O_\gamma(1)$.
+For $A\subseteq B$ and $j\notin B$ one has $r_j(B)\le r_j(A)$.
+Among freely permutable groups, repeatedly choosing an available $j$
+minimizing $N_j^{r_j(A)}$ minimizes $C(\pi)$.
+\end{theorem}
+
+The conditional definition uses actual means to state the geometric
+quantity. The controller in the upper bound will retain only finitely
+many representatives of the past, independent of all stream lengths.
+
+\section{Regular sections and the lower bound}
+
+\paragraph{Two elementary facts.}
+Regular prefixes are dense. For each query and each member of a
+countable basis of nonempty relatively open sets of the remaining
+product, consider prefixes having at least one nonzero score in that
+open set. This set of prefixes is open by continuity and dense by
+the empty-interior hypothesis on the full product. The countable
+intersection is dense. Indeed, inside any relatively open starting
+set choose successively smaller nonempty relative closed balls, each
+inside the preceding relative interior and the next open dense set.
+Compactness gives a point in all balls. The same argument applies after
+any regular prefix.
+
+For each regular $p$, $K_j(p)$ is a linear subspace. Apply the
+invisible-direction lemma of \cite{directions} to the product of
+the remaining domains and intersect its subspace with directions
+supported on $x$ alone. The common later variables may be perturbed
+together in that lemma. They remain identical at the two endpoints.
+
+\paragraph{Finite witnesses.}
+Fix a regular prefix attaining $r=r_j(A)$. Suppose $r>0$.
+Choose $r$ symbol differences from $\cA_j$ independent modulo $K_j(p)$
+and let $W$ be their span. Every direction of its unit sphere has a
+chord with strictly opposite signs for some query and some common
+later variables. The short-chord argument of \cite{directions} gives
+uniform positive constants $d_0$ and depth inside $P_j$. For each
+fixed $0<\delta<d_0$, every displacement $d\in W$ with
+$\delta\le\|d\|\le d_0$ is witnessed by opposite scores at that
+depth. The query and later means may depend on $d$.
+
+For clarity, subdivide an interior sign-changing chord into sufficiently
+short equal steps in a nearby direction. A small common translation of
+all vertices and the later means avoids zeros by regularity on the
+joint remaining product. An adjacent pair has opposite signs. A
+finite cover of the unit sphere first gives the depth and $d_0$.
+Then compactness of the annulus and continuity give a uniform positive
+score gap and uniform perturbation tolerance, possibly depending on
+$\delta$. Only finitely many queries and choices of later means are
+needed on this annulus.
+
+Fix common prefix streams approximating $p$ by rounding convex weights
+to symbol counts. Approximate each required later mean in the same
+way. All errors tend to zero independently of the relative phase
+lengths. At an early cut inside group $j$, the rest of that group can
+place the midpoint of two partial means at the desired witness up to
+$O(1/N_j)$. Indeed for fraction $f$ consumed and midpoint $u$ of
+the prefix means, a remaining mean $(v-fu)/(1-f)$ lies in $P_j$
+when the target $v$ has the stated depth and $f$ is sufficiently
+small. A common suffix preserves the displacement. Therefore two
+partial sums divided by $N_j$ differing by a vector in the annulus
+must have different states for sufficiently small fixed $\gamma$.
+
+The moving-minimum lower bound of \cite{directions} now applies within
+this phase. In detail, use pairs of alternatives for the $r$ symbol
+differences in successive fixed-length rounds. Choose $H=\lfloor cN_j\rfloor$
+for a sufficiently small fixed $c>0$. After $H$ rounds every count
+in $\{0,\ldots,H\}^r$ is reachable. The next $H$ pairs of rounds
+allow translations in $\{0,1,2\}^r$. The cuts remain early enough and
+the displacements have norm at most $d_0$. Independence of the
+differences gives a fixed lower bound $\delta>0$ on displacement
+whenever counts differ by more than $H/(4r)$ in any coordinate.
+Choose $c$ before $\delta$. Each state's count widths are thus at
+most $H/(4r)$. The moving-minimum lemma \cite{moving} gives at
+least $(H+1)^r/2$ states at some cut. Take the maximum over phases.
+There are only finitely many phase orders, so a common sufficiently
+small margin exists. This proves the lower bound.
+
+\section{Why approximate past data suffice}
+
+A summary that preserves the sign of a strict comparison only where
+both representatives are nonzero may fail when a future input makes
+one representative zero. For example, take
+\[
+                   F(x,y,z)=(x-z)^2(y-1/2)
+\]
+on the unit cube. The sign never reverses with $x$ alone. Replacing
+$x$ by a fixed value and using the resulting numerical score literally
+would erase the comparison in $y$ when $z$ equals that value. We
+describe a way to retain the decision through such zeros.
+
+\paragraph{Open sign regions.}
+At a regular prefix $p$ let $U_+$ and $U_-$ denote the strict positive
+and negative sets of a remaining score on $X\times Y$, with $X=P_j$.
+Use relative closures to define
+\[
+          C_+=(X\times Y)\setminus\overline{U_-},\qquad
+          C_-=(X\times Y)\setminus\overline{U_+}.
+\]
+These open sets contain the corresponding strict sets and are
+disjoint because the zero set has empty interior. They assign a sign
+to a zero with a neighborhood admitting only that sign. Zeros at
+which both signs accumulate remain unassigned.
+
+Let $L$ be a linear map of rank $\dim V_j-\dim K_j(p)$ with kernel
+$K_j(p)$ on differences. Use an arbitrary affine origin. Put
+$\Pi(x,y)=(Lx,y)$.
+\begin{lemma}\label{lem:sign}
+Each $C_\pm$ contains the entire fiber of $\Pi$ through any of its
+points.
+\end{lemma}
+\begin{proof}
+First, $L:X\to L(X)$ is open in the relative topologies. To see
+this, take $x\in X$ and $u=Lx$. In the polytope $L(X)$ every feasible
+unit direction from $u$ can be followed for at least some fixed
+positive distance depending on $u$. Active inequalities remain
+satisfied along a feasible ray, and the finitely many inactive
+inequalities have positive slack. Lift a point at this distance to
+$X$ and interpolate with $x$. This gives preimages tending to $x$
+for all nearby image points. The constant-image case is immediate.
+Thus $\Pi$ is open.
+
+The images of $U_+$ and $U_-$ are disjoint by the definition of $K_j(p)$.
+Since $U_+$ is dense in $C_+$, continuity implies that $\Pi(U_+)$
+is dense in $\Pi(C_+)$. The open set $\Pi(U_-)$ cannot intersect
+$\Pi(C_+)$. Hence $\Pi^{-1}(\Pi(C_+))$ is an open neighborhood of
+every point in it disjoint from $U_-$. It lies inside $C_+$.
+The same reasoning applies to $C_-$.
+\end{proof}
+
+\paragraph{Finite representatives for a phase.}
+At a given controller node, use a regular prefix representative $p$
+and compact sets of remaining tuples for each query and required sign
+contained in the corresponding $C_\pm$. Initially these compact sets
+are the forced sets at margin $\gamma$, with the empty prefix.
+Project each compact set by $\Pi$. By Lemma~\ref{lem:sign} its image
+is inside the open image of the corresponding $C_\pm$. Compactness
+and the finite query set give a common positive radius such that
+moving $Lx$ by less than that radius, with $y$ unchanged and the
+new projection attainable, preserves membership in the open region.
+Empty sets need no constraint.
+
+Choose finitely many means $x'$ with regular extended prefixes $(p,x')$
+whose images give a net of mesh less than one quarter of this radius.
+Density supplies such a net. During the phase accumulate $Lx$ to
+accuracy better than one quarter of the radius by rounding each
+projected symbol on a sufficiently fine fixed grid and adding integer
+indices. After dividing by $N_j$, choose the nearest net point.
+The true and chosen projections differ by less than the radius.
+This takes $O_\gamma(N_j^{r_j(A)})$ states with constants depending
+on this node.
+
+For each representative $x'$ take all tuples in the current compact
+requirements with $Lx$ within three quarters of the radius of $Lx'$,
+using a closed ball. Project these tuples onto $y$ to obtain compact
+requirements for the next node. They cover every history sent there.
+By the choice of radius and the fiber lemma, each resulting $y$
+satisfies $(x',y)\in C_\pm$. Restricting its open neighborhood to
+the slice $x'$ shows that $y$ belongs to the corresponding open sign
+region of the new score. The extended prefix is regular, so its two
+regions remain disjoint. This proves the invariant.
+
+The number of phases is fixed. Each node has a finite net independent
+of the stream lengths, so the entire tree has fixed size. Only a
+node index and the current phase counters need be retained. At a
+leaf the compact requirements of opposite signs cannot intersect.
+Choose the answer specified by the nonempty set for each query,
+arbitrarily if both are empty. This proves the upper bound. The
+argument is existential and gives no small universal bound on the
+number of representatives as the tolerance decreases.
+
+\section{Choosing the order}
+
+\paragraph{Monotonicity.}
+Let $A\subseteq B$ and $j\notin B$. Fix a regular prefix $p_B$.
+Its restriction to $A$ might fail to be regular. Approximate that
+restriction by regular prefixes $p_A^{(n)}$. Every corresponding
+invisible subspace contains a subspace of dimension
+$k=\dim V_j-r_j(A)$. Take a subsequence of their orthogonal projectors
+converging to a rank-$k$ orthogonal projector. Such a subsequence
+exists because these matrices are bounded and the equations for
+symmetry, idempotence and trace $k$ are closed.
+
+Every direction in the limit subspace is invisible at $p_B$. Otherwise
+there is an opposite-sign chord with that direction. Contract the
+chord slightly toward a common interior point of $P_j$ to put both
+endpoints in the relative interior. Approximate the direction by its
+projections onto the converging subspaces. Perturb one endpoint
+accordingly and replace the prefix on $A$ by $p_A^{(n)}$, keeping the
+coordinates in $B\setminus A$ and all other later values fixed. For
+large $n$ the chord is legal and still changes sign. This contradicts
+invisibility at the approximating prefix. Thus $r_j(B)\le r_j(A)$
+after taking the maximum over regular $p_B$.
+
+\paragraph{Exchange argument.}
+At a completed set $A$, choose a remaining group $g$ of least
+$N_g^{r_g(A)}$. In an optimal remaining order move $g$ to the front.
+Its new cost is no larger than the original first cost. Every group
+it passes gains an additional completed group and cannot increase
+its cost by monotonicity. All later sets of completed groups stay the
+same. Repeating this argument proves optimality for $C(\pi)$.
+This establishes the leading memory order. Exact finite field widths,
+input traffic and evaluation of the ranks are separate issues.
+
+\paragraph{Computing the rank for affine dependence.}
+Suppose for fixed prefix the scores are affine in the current group,
+$F_q(p,x,y)=a_q(y)^\top x+c_q(y)$. Use only the contexts where the
+score takes both strict signs on $P_j$. Then the rank at this prefix
+equals the dimension spanned by the corresponding forms $a_q(y)$
+restricted to $V_j$. A direction killed by all such forms cannot
+change a sign. Conversely, an affine function with both signs has an
+interior zero relative to $P_j$. Any direction on which its form
+is nonzero supplies a short opposite-sign chord at that zero.
+A query with no crossing need not contribute a direction.
+
+\section{A check against cyclic schedules}
+
+Consider the fixed score from \cite{cyclic},
+\[
+         F(x,y)=\sum_{j=1}^{d}x^{j-1}y_j,
+           \qquad x\in[-1,1],\quad y\in[-1,1]^d,\quad d\ge2.
+\]
+Use ternary symbols for the scalar and full ternary vectors for the
+second group. If $y$ comes first, its rank is $d$ since $d$ distinct
+later scalar values give independent forms. If $x$ comes first, its
+rank is one and the conditional rank of $y$ is one. With equal lengths
+the optimal peak therefore changes from order $N^d$ to order $N$.
+
+A fixed number $m$ of visits can also be represented by splitting each
+group into $m$ separate phases of length $N/m$ and averaging the
+$m$ means with equal weights. For scalar first and any fixed $m\ge2$,
+set the first scalar mean to zero. This is a regular prefix since the
+coefficient of the first component of the first vector mean is $1/m$.
+Later scalar phases can still choose $d$ distinct total gate values,
+with later vectors fixed to zero. The first vector phase therefore has
+rank $d$. This agrees with the fixed-$m$ regime of \cite{cyclic}.
+The constants in the present theorem need not remain bounded as $m$
+increases. The growing-cycle result requires its own argument.
+
+\paragraph{Limits.}
+The proof assumes a product of legal phase inputs. A common activation
+used by several rows must be represented jointly within its group.
+Splitting repeated uses into independent groups can give invalid
+witnesses. The greedy rule covers freely permutable groups with no
+extra charge for changing the order. The proof does not choose a
+partition of the input, minimize the number of phases or account for
+the cost of obtaining a conditional basis. Fixed positive margins,
+continuity and empty interior of the zero sets are substantive
+assumptions. No timing measurement or publication priority is claimed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{directions}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/777aa4c6506073770f4c3953b2c1761c4a38b1bd/notes/core/shared-inputs-and-decision-directions.tex}{What must survive a shared matrix input?}
+Invisible directions and finite-alphabet separation by common continuations.
+\bibitem{moving}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/777aa4c6506073770f4c3953b2c1761c4a38b1bd/notes/core/activation-dependent-routing.tex}{When a direction removed by normalization still costs memory}.
+Lower bound for an interval of independent count translations.
+\bibitem{cyclic}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/777aa4c6506073770f4c3953b2c1761c4a38b1bd/notes/supporting/memory-under-cyclic-reductions.tex}{How often must a reduction return to the same group?}
+Cyclic schedules, a polynomial gate and the growing number of visits.
+\end{thebibliography}
+\endgroup
+\end{document}

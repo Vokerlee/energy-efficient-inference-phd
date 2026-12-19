@@ -14,7 +14,7 @@ Consider an activation that is about to leave a buffer. The accelerator
 could keep a short summary, use a lower precision for a matrix product,
 or preserve more data until it knows how the result will be used. A later
 sum can cancel an error, and a normalization can change its effect.
-The twelve notes below follow that decision from the graph to the bits
+The thirteen notes below follow that decision from the graph to the bits
 in a streaming accumulator.
 
 | Read in order | What the argument establishes |
@@ -31,6 +31,7 @@ in a streaming accumulator.
 | 10. [Joint compatibility of downstream responses](core/joint-compatibility-of-receiver-responses.pdf) · [TeX](core/joint-compatibility-of-receiver-responses.tex) | For a common accumulated level and late context, derive a cycle test for using one set of shifts. Equal pairwise tolerances can conceal different memory orders. |
 | 11. [A nonlinear receiver after a reduction](core/monotone-receivers-and-streaming-memory.pdf) · [TeX](core/monotone-receivers-and-streaming-memory.tex) | Use the shape of the conflicting endpoint pairs to bound memory and construct updates. For a ReLU test, one bit at every isolated cut can coexist with a logarithmic streaming cost. |
 | 12. [Shared inputs and decision directions](core/shared-inputs-and-decision-directions.pdf) · [TeX](core/shared-inputs-and-decision-directions.tex) | For repeated finite vector inputs, derive the leading bit cost from sign-changing chords. Compare the actual decision with a certificate using a menu of linear intervals. |
+| 13. [Conditional dimensions and input order](core/conditional-dimensions-and-input-order.pdf) · [TeX](core/conditional-dimensions-and-input-order.tex) | When groups arrive one at a time, prove which directions survive after earlier groups are known. Use this dimension to order freely permutable phases. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -44,6 +45,9 @@ Step 11 puts the sum inside a monotone function and distinguishes
 compatibility at one cut from a summary that survives every update.
 Step 12 allows several coordinates to accumulate together and studies
 which linear combinations a restricted certificate must preserve.
+Step 13 conditions those directions on earlier reductions. Compare
+[cyclic schedules](supporting/memory-under-cyclic-reductions.pdf) when the
+number of visits grows with the input length.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

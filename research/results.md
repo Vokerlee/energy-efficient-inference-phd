@@ -354,3 +354,37 @@ whose coefficients are $y$. Reading the complete gate first takes
 $\Theta(N)$ states. Reading the vector first or splitting both groups
 over two cycles takes $\Theta(N^d)$ for fixed $d\ge2$. The same
 inputs and output test apply throughout.
+
+## Conditional order
+
+[Which reduction should be completed first?](../notes/core/conditional-dimensions-and-input-order.pdf) · [Proof](../notes/core/conditional-dimensions-and-input-order.tex)
+
+For a fixed number of groups, let $N_j$ be the length of group $j$.
+Each group supplies a mean of symbols from a finite alphabet. All
+combinations are legal. A continuous score of these means determines
+the answer at a sufficiently small fixed positive margin. Every zero
+set must have empty relative interior.
+
+After the groups in $A$ have arrived, fix their means and compute the
+[decision dimension](#decision-directions) of the current group $j$,
+allowing all later means and queries as common continuations. Let
+$r_j(A)$ be the largest such rank over prefixes on which the remaining
+zero sets have empty relative interior. As all lengths grow, the optimal
+peak cost for order $\pi$ is
+
+$$
+\max_j r_j(A_j(\pi))\log_2 N_j+O(1)\quad\text{bits},
+$$
+
+where $A_j(\pi)$ is the set completed before $j$. The upper bound
+requires only a finite set of representatives of earlier means at
+fixed tolerance. A careless representative can turn a forced sign
+into a zero, as in $(x-z)^2(y-1/2)$ when the stored value of $x$
+equals the later $z$. The proof preserves open regions where the
+opposite sign cannot occur.
+
+More completed groups cannot increase the conditional rank. For freely
+permutable groups, choosing a remaining group of least current
+$r_j(A)\log_2 N_j$ minimizes the displayed leading term. The constants
+can depend on the margin and number of groups. A growing number of
+visits needs the [cyclic argument](#cyclic-reductions).
