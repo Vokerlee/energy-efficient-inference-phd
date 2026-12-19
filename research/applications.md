@@ -109,10 +109,39 @@ It predicts at most 29,356 ticks through normalization at pitch one,
 one tick per matrix issue and four per returned vector. The archived
 32 KiB stream takes 41,720 ticks and direct im2col takes 40,112.
 
-This prediction still needs a bank and port check against the best static
-assignment and independently sized handoff queue. Count receiver staging
-separately on both routes. If both can already hold eight tiles, this
-batch-size argument provides no reason to expect faster execution.
+The [independent calendar replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b40cfa373d5c61c9c7d519847c385676c817894/reports/statistics/2026-12-19-inverse-pair-reuse/README.md)
+reproduces 29,356 model ticks with a 28 KiB reservation and 178 ticks of
+minimum reuse slack. A [separate queue](https://github.com/Vokerlee/tensor-inference-experiments/blob/e1b0d55f1181a067decc6462cf8df430d98b9ba2/reports/statistics/2026-12-19-last-read-static-controls/README.md) needs seven pairs
+and 35 KiB of total result storage on that same calendar. The comparison
+holds the calendar fixed. It leaves revised schedules and physical bank
+and port service open. Count receiver staging separately on both routes.
+If both can already hold eight tiles, this batch-size argument provides
+no reason to expect faster execution.
+
+### Transfer to a common GRN arena
+
+A [finite format decision](https://github.com/Vokerlee/tensor-inference-experiments/blob/e885900abc518327cb3b551ded07754d99c7d9a4/reports/statistics/2026-12-19-format-decision-deadline/README.md) supplies a shared-prefix
+counterexample to causal admission and a reversible layout baseline.
+Full eligible-set knowledge does not remove a lost operand or pay for
+observing it. In the five-row synthetic comparison, a late oracle can
+retain most of the benefit of the early oracle with an appropriate fixed
+layout. A priced observer can lose to fixed BF16 at the smaller capacity.
+
+In the [GRN/FC2 transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/5526dfe20feebb5a14921cac6433ac92191a60f8/reports/statistics/2026-12-19-grn-common-arena/README.md), the compiled decision counts simultaneous
+source, temporary projection, destination and output storage. The former
+40 KiB record-quota completions require 41 KiB of total live state.
+At 48 KiB the best tested static calendar ties event-by-event memory
+admission in six cases. A frozen policy selected on block 0 matches the
+best tested static choices on two archived blocks. This supports
+compiler scheduling with a complete memory budget within the tested menu.
+It provides no gain to attribute to a new controller.
+
+For the LTX comparison against the archived direct route, the modeled
+local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
+service assumptions, a 10% end-to-end reduction would require this cut to
+occupy at least 37.3% of the original critical-path time, with the remaining
+time fixed. The critical-path share and physical port schedule are open.
+
 
 ## Panel order
 
