@@ -149,6 +149,28 @@ occupy at least 37.3% of the original critical-path time, with the remaining
 time fixed. The critical-path share and physical port schedule are open.
 
 
+### Transfer to a skip-add residual
+
+The [SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd64dc91c12fa5696480ab03b1dcef7629e86daa/reports/statistics/2026-12-20-sana-residual-bank-last-read/README.md) traces a skip through
+pre-GLUMBConv normalization and a rounded gate and add after projection.
+The skip address is reusable after the add reads it. With two single-port
+banks and downstream output reads, the best tested static alias and
+separate layouts both finish in 32 modeled ticks. The charged storage
+subtotal falls from 10,240 to 5,632 B with aliasing. Both layouts fail
+the faster arrival stream with a two-word projection queue on one bank.
+Relative to Winograd, this transfers the liveness rule to a residual
+reader at equal BF16 outputs. The capacity saving is contingent on
+skip storage and bank mapping, and the calendar starts after skip
+preparation. It does not give a new runtime selector.
+
+The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
+control. Pooling fourth-word exceptions ties fixed per-panel tail
+placement with known eligibility in the original LTX cases.
+Staggering changes backing traffic under a smaller pool while peak
+fast capacity stays the same. Exact decode permits a layout choice.
+The dependency and bank schedule determine whether it changes the
+required capacity or the completion boundary.
+
 ## From a local precision budget to a task receiver
 
 The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
