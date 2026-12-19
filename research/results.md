@@ -156,3 +156,33 @@ direction, and restricting the residual can remove the distinguishing
 continuations. The [finite example](applications.md#panel-hints) resolves a
 rank tie by counting exact answers. The quadratic-energy families in the
 [preceding result](#optimal-memory) require their own analysis.
+
+## Activation-dependent routing
+
+[Which comparisons survive normalization?](../notes/core/activation-dependent-routing.pdf) · [Proof](../notes/core/activation-dependent-routing.tex)
+
+Replace the [public choice](#public-hints) by a comparison inside the graph.
+After $k$ blocks the largest of $p$ contrast sums wins, with a secondary
+sum breaking ties. LayerNorm removes the common shift from the numerical
+output. Its role in selection survives if tied contrasts can drift apart.
+
+Draw an edge between branches whose subsequent increments can differ by
+more than the decision band $b$. With full independent prefix support and
+a late residual that can expose the threshold, retaining all contrast sums
+and only within-group secondary differences works exactly when no edge
+crosses groups. A spanning forest supplies the needed comparisons.
+
+For fixed $p$, binary contrast updates, ternary secondary updates, at most
+$k$ further blocks and $0\le b\le\lfloor k/10\rfloor/(4p)$, suppose each
+edge can separate in either direction. If there are $c$ connected components,
+the optimal deterministic peak state takes
+
+$$
+(2p-c)\log_2 k+O_p(1)\quad\text{bits}.
+$$
+
+The lower bound counts distinguishable differences and the cost of updating
+a common sum in each component over time. It covers arbitrary joint encoders.
+For one-sided differences, using only two-way edges gives a lower bound
+and using all edges gives an upper bound. The [finite tests](applications.md#activation-routing)
+separate the cost of producing a hint from the cost of using it.
