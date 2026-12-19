@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{How much of a partial matrix result must survive to measure cancellation?}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{A mixed graph at a stream boundary}\label{basis0}
+Choose a reference and an output at which to measure error.
+For a fixed linear error map, write the output deviation as
+$Ax+By$, where $x\in\mathbb R^p$ contains the error sources already
+consumed, $y\in\mathbb R^q$ the sources still to come,
+and $A,B$ have the same number of output rows.
+Assume independent closed balls $\|x\|_2\le R$ and $\|y\|_2\le S$,
+with $R,S>0$. The target is the scalar squared Euclidean error
+\[
+ f(x,y)=\|Ax+By\|_2^2
+       =\|Ax\|_2^2+\|By\|_2^2+2x^\top H y,
+ \qquad H=A^\top B.
+\]
+The cross term can reinforce or cancel deviations. The question is
+how much information about the past it requires after the source expires.
+The formulation measures error. It does not reconstruct the output.
+
+\section{Exact minimax value in a restricted observation class}
+Assume the decoder receives the exact scalar $\|Ax\|_2^2$ and $d$
+fixed real linear observations $Mx$ of the prefix. It later sees $y$.
+The observation matrix may depend on $A,B$ but not on the input.
+Allow any decoder $D$. Denote the singular values of $H$ by
+$\sigma_1\ge\sigma_2\ge\cdots$, padded by zeros.
+\begin{theorem}
+The smallest worst-case absolute error in estimating $f$ is
+\[
+ \inf_{M,D}\sup_{x,y}
+ \left|D(\|Ax\|_2^2,Mx,y)-f(x,y)\right|
+ =2RS\,\sigma_{d+1}(H).
+\]
+\end{theorem}
+\begin{proof}
+Store projections of $x$ on the first $d$ left singular vectors.
+Replace $H$ in the cross term by its corresponding truncated expansion.
+The omitted operator has norm $\sigma_{d+1}$, proving the upper bound.
+For the lower bound assume $\sigma_{d+1}>0$. The span of the first
+$d+1$ left singular vectors contains a unit vector $h$ in $\ker M$.
+Then $\|H^\top h\|_2\ge\sigma_{d+1}$.
+The prefixes $Rh$ and $-Rh$ have the same observations and energy.
+Use the same suffix $y=S H^\top h/\|H^\top h\|_2$.
+The two correct answers differ by $4RS\|H^\top h\|_2$.
+Any common estimate misses at least one by half this difference.
+\end{proof}
+Exact evaluation in this class needs $\operatorname{rank}H$ linear
+observations in addition to the energy. For a fixed $M$, the same argument
+gives the exact error $2RS\|(I-P)H\|_2$, with $P$ the orthogonal
+projector onto the row space of $M$. The decoder uses the recoverable $Px$.
+This permits testing a cheap prescribed observation without an SVD in
+the data path. Even an exact energy may be expensive or unavailable.
+The lower bound still applies if the energy is removed. The upper bound
+requires accounting for it. If the measured scalar has additive error
+at most $\delta$, the upper bound increases by at most $\delta$.
+An estimate with error $\eta$ resolves compulsory decisions below $a$
+and above $b$ when $b-a>2\eta$. The converse for threshold decisions
+does not follow.
+
+\section{Credit for existing state}
+Suppose the exact linear data $Ux$ remain accessible at the cut
+in addition to prefix energy. Let $P_U$ project onto the row space
+of $U$. With $d$ additional linear observations the optimum becomes
+\[
+ 2RS\,\sigma_{d+1}((I-P_U)H).
+\]
+Indeed $Ux$ determines $P_Ux$ and hence its contribution to the cross
+term. Apply the truncated construction to the remainder. For the lower
+bound, all positive left singular directions of $(I-P_U)H$ belong to
+$\ker U$. The same antipodal construction therefore preserves $Ux$,
+and $H^\top h=H^\top(I-P_U)h$ there.
+In particular $U=A$ removes the entire need for extra directions.
+An approximate product accumulator is not automatically $Ax$, which
+is the accumulated error relative to a reference. If the stored state
+is rounded, shared with another task, inaccessible, or expires too
+early, this credit requires a new argument. Reconstruction of $P_Ux$
+can also be expensive. This is an information bound.
+
+\section{What changes with execution order and the receiver}\label{basis1}
+For the same full map $T$, split its columns at each delivery boundary
+into $A$ and $B$. The matrix $H$ is the corresponding off-diagonal
+block of $T^\top T$. For a fixed downstream linear operation $V$ it
+becomes $A^\top V^\top VB$. A weighted output metric is included by
+the same construction. For one activation row with error $e$ and
+weight blocks $W_P,W_F$ formed by partitioning the reduction axis of
+$W$, the column output error is $W_P^\top e_P+W_F^\top e_F$.
+Thus $H=W_P W_F^\top$. For a linear suffix $V$ the product becomes
+$W_P V^\top V W_F^\top$. Account for a shared perturbation once
+before splitting columns. Treating copies as independent changes the ball.
+Orthogonal output images need no retained direction. For $A=B=I_n$
+all $n$ singular values equal one. The two regimes can have identical
+individual operator norms. A nonzero cross term measures interaction
+in either sign, not just cancellation.
+
+\section{A finite-bit separation with fixed tolerance}
+Take a row of $2n$ signs, split into $u,v\in\{-1,1\}^n$,
+and the fixed matrix obtained by stacking $I_n$ over $-I_n$.
+The product is $(u-v)^\top$ in row notation. Its normalized squared
+norm is $D=\|u-v\|_2^2/(4n)$, the fraction of unequal pairs.
+Require acceptance for $D\le1/8$ and rejection for $D\ge1/4$.
+Use deterministic one-pass processing, no rereads, and public positions.
+The final answer is one bit.
+
+In paired order, keep the first sign of the current pair and count
+mismatches. This uses at most $1+\lceil\log_2(n+1)\rceil$ bits.
+In split order, first read all of $u$. Greedily choose sign vectors
+and remove all words within Hamming distance $\lceil n/4\rceil-1$
+of each choice. Each removed ball has size at most
+$\sum_{j\le n/4}\binom nj\le2^{n h(1/4)}$, where
+$h(t)=-t\log_2 t-(1-t)\log_2(1-t)$.
+Indeed in the expansion of $(t+1-t)^n$ each term's weight
+$t^j(1-t)^{n-j}$ for $j\le nt$ is at least $2^{-nh(t)}$ at $t=1/4$.
+At least $2^{n(1-h(1/4))}$ choices survive as a code. Two different
+codewords cannot share a state after the first half. Complete both
+with $v$ equal to the first codeword. One gives zero and the other
+at least $1/4$. Hence peak state requires at least
+$n(1-h(1/4))$ bits even for arbitrary nonlinear deterministic encoders.
+The paired schedule also reduces the maximum cross rank from $n$ to one.
+The sign example can use a dense orthogonal rotation of the output
+without changing $D$, provided the goal remains the scalar norm.
+This argument uses classical one-way distinguishability and packing.
+A randomized test with failure probability, external partial sums, or
+a second pass changes the problem. Counting only extra observer memory
+would be invalid when an existing accumulator already retains $u$.
+
+\section{From one cut to an executable method}
+With exact real arithmetic and no approximation, a nested update exists.
+Let $a_i$ be column $i$ of $T$, $p_t=\sum_{i\le t}a_i x_i$ and
+$F_t=\mathrm{span}\{a_i:i>t\}$. Store $\|p_t\|_2^2$ and
+$r_t=P_{F_t}p_t$, where $P$ denotes orthogonal projection.
+The set of possible $r_t$ lies in the image of the prefix span
+projected onto $F_t$, of dimension $\operatorname{rank}(A^\top B)$
+since the discarded part is exactly the kernel of $B^\top$ there.
+For $a=a_{t+1}$ and $z=x_{t+1}$ update
+\[
+ \|p_{t+1}\|_2^2=\|p_t\|_2^2+2z a^\top r_t+z^2\|a\|_2^2,
+ \qquad r_{t+1}=P_{F_{t+1}}(r_t+az).
+\]
+This follows from $a\in F_t$ and $F_{t+1}\subseteq F_t$.
+It provides a dimension construction. Dense basis transitions, transient
+scratch, stored coefficients, quantized state, and issue deadlines
+still cost resources. Independently truncated cut optima need not chain.
+
+\section{Scope and prior questions}
+The proof uses elementary singular-value approximation and an antipodal
+pair. Related structures to check before claiming novelty include
+quasiseparable matrices (the maximum exact cross rank is the
+quasiseparable order of the symmetric Gram matrix, see
+\href{https://arxiv.org/abs/1701.00396}{Pernet and Storjohann}),
+sequential realization, graph layout, streaming
+communication, and relaxed verification. For a nonlinear receiver the
+identities apply only to a declared linearization. If the true vector
+has the form $z+r$ with $\|z\|_2\le L$ and $\|r\|_2\le\rho$,
+the squared-norm discrepancy is at most $2L\rho+\rho^2$.
+This gives a sufficient error allowance only. The experiments must
+test whether attainable low-bit residuals fill enough of the assumed
+domain and whether any reduction survives the existing data path.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A mixed graph at a stream boundary} (p.~\pageref{basis0}) and
+\emph{What changes with execution order and the receiver} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

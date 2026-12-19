@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\title{When local decision summaries compose and when reduction order costs memory}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{What is counted}\label{basis0}
+A deterministic processor receives one block at a time. At each cut,
+all data-dependent information available later must fit in the state.
+A fixed schedule and the step number are public. The processor has no
+reread, no separate output scratch space and no random coins. A state
+is counted by its number of possible labels $M$, costing
+$\lceil\log_2 M\rceil$ fixed bits. Intermediate calculations inside
+a transition are unrestricted. A local minimum permits inspection of the
+whole history once at the cut. In one pass the next label must instead
+be a function of the last label and the new block. A common future
+forcing different answers certifies that two histories cannot have
+the same label. The target is a decision, not reconstruction.
+The indifference band follows the relaxed verification setting
+\cite{novak}. Closure under transitions is a classical issue in
+partially specified machines \cite{kam}.
+
+\section{Ordered tests and a constructive one-bit guarantee}
+For a scalar $s$, a finite nonempty family of tests specifies intervals
+$[a_j,b_j]$ with $a_j\le b_j$. Test $j$ forces acceptance at
+$s\le a_j$ and rejection at $s>b_j$. The active test becomes known
+later. Assume a common real input interval containing all endpoints
+and some larger value. A threshold $p\in[a_j,b_j]$ suffices for test
+$j$ by accepting at $s\le p$.
+
+\begin{proposition}
+If the minimum number of points hitting all the test intervals is $k$,
+the minimum number of labels for arbitrary encoding is $k+1$.
+\end{proposition}
+\begin{proof}
+Sort by right endpoint. Pick the first right endpoint, remove the
+intervals containing it and repeat. The intervals triggering picks
+are pairwise disjoint, since the next remaining left endpoint must
+exceed the last pick. Thus the number of picks is both necessary and
+sufficient. Retain the number of picked thresholds below $s$. This
+has $k+1$ values. Conversely for the $k$ disjoint witness intervals
+in order take their left endpoints and one point beyond the last
+right endpoint. Every two of these $k+1$ values force opposite answers
+on some test.
+\end{proof}
+
+Now let a public tree progressively identify the final test. Each node
+has a subset of its parent's tests. The public node must be known to
+the decoder and updater, or its storage must be charged separately.
+The value $s$ can be updated by minimum or maximum with fresh data.
+For each remaining test a neutral continuation preserving $s$ must be
+available, and every node must allow all the scalar witnesses above.
+For example start with an arbitrary scalar and allow neutral extrema
+at all later updates, independently of the test. The local minimum at
+a node remains $k+1$ because threshold comparisons propagate through
+both operations.
+
+\begin{theorem}
+There is a single causal encoding with at most $2k+1$ labels at every
+node, hence at most one extra bit over its isolated optimum. The bound
+on extra bits is tight.
+\end{theorem}
+\begin{proof}
+Use an optimal hitting set at the root. At a child compute a local
+optimal hitting set. For each of its points take the nearest retained
+parent point on each side, including equality, whenever present.
+Every child interval contains a local point and some retained parent
+point. The nearest point on the corresponding side therefore still
+lies inside. At most $2k$ parent points survive, regardless of depth.
+The old bin identifies the comparisons with these points. For a maximum
+the updated comparison $[s>p]$ is the disjunction of the two comparisons,
+and for a minimum it is their conjunction. The updated bin is therefore
+computable from the old bin and the new data. The local lower bound
+follows by neutral continuations.
+
+For tightness, take intervals $[j,j+1]$ for $j=0,1,2,3,5$ on $[0,7]$.
+The root optimum is four labels, witnessed by $0,1.5,4.5,6.5$.
+With four labels $2.5$ must share the label of $1.5$ since it conflicts
+with each other witness. Reveal that only $j=1,2$ remain, with an
+identity update. The two intervals meet at 2, so the local optimum
+is two labels. The label containing $1.5,2.5$ must reject test 1
+and accept test 2. Thus it can merge with neither the label of zero
+nor that of $4.5$, which also conflict with each other. The child
+requires at least three labels under the optimal root budget.
+\end{proof}
+
+\paragraph{Which updates preserve every threshold?}
+For a nondecreasing scalar map $g$ of a closed interval into itself,
+suppose every comparison $[g(s)>p]$ is either constant in $s$ or the
+same comparison $[s>p]$. Then $g$ is a clamp
+$g(s)=\min(u,\max(\ell,s))$, where $\ell,u$ are its endpoint values.
+For $\ell\le p<u$ the two endpoint answers differ, forcing the original
+comparison. Outside this range monotonicity fixes the answer. These
+comparisons determine the clamp exactly. Conversely any such clamp
+has the property. This characterizes the stated comparison interface.
+It does not exclude other encodings or a known change of coordinates.
+
+\section{An exact obstruction for an additive join}
+Let $x,y$ arrive in order, independently ranging over
+$\{0,\ldots,K\}$, $K\ge4$. For $s=x+y$ a late test
+$j\in\{0,\ldots,K-1\}$ requires acceptance at $s\le j$ and rejection
+at $s>j+K$. Two totals conflict exactly when their distance exceeds
+$K$. Indeed, choose the smaller total as $j$ in that case.
+Let $M_1,M_2$ count labels after $x$ and after $y$.
+The separate minima are one and two. With $x$ forgotten, the range
+at any fixed $y$ has diameter $K$. With both inputs known, two bins
+of diameter $K$ cover the full range.
+
+\begin{proposition}
+The minimum $M_2$ as a function of the allowed $M_1$ is
+\[
+ M_2^*(M_1)=
+ \begin{cases}
+ K+1 & M_1=1,\\
+ 3 & 2\le M_1<\lceil(K+1)/2\rceil,\\
+ 2 & M_1\ge\lceil(K+1)/2\rceil .
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+If $M_1=1$, the possible totals for each $y$ fill $[y,y+K]$ on
+the integer grid. Two distinct shifts cannot share a label. Sending
+$y$ attains the bound. If $M_2=2$, the two labels covering totals
+zero and $2K$ must differ. A label for zero cannot include a total
+above $K$, and the other cannot include a total below $K$.
+Any first class containing $a,b$ with $a+2\le b$ would, at
+$y=K-a-1$, straddle this boundary strictly. Hence the first classes
+contain at most two values each. Grouping adjacent pairs suffices
+since no translated pair can straddle the boundary strictly.
+
+Finally put $h=\lfloor K/2\rfloor$ and split the first input into
+$[0,h]$ and $[h+1,K]$. For every $y$ the translated class fits
+inside one of $[0,K]$, $[h,h+K]$ and $[K,2K]$. For the first class,
+if $y+h>K$ then $y> K-h\ge h$ and $y+h\le K+h$.
+For the second, if $y+h+1<K$ then $y\le h$ and $y+K\le h+K$.
+Send an enclosing interval index.
+\end{proof}
+Thus one extra bit early can remove an arbitrarily large penalty
+later. This example alone does not force an unbounded excess in the
+optimal peak. That stronger statement needs a longer stream.
+
+\section{A fixed final threshold over a signed accumulation}\label{basis1}
+Let $T\ge8$ and $N\ge4$ be multiples of four. Each input $x_t$
+is an arbitrary integer in $[-N,N]$. Let $S_t=\sum_{j=1}^t x_j$.
+For a fixed integer $0\le G\le N/4$, accept if $S_T\le-G$ and
+reject if $S_T>0$. The tolerance and threshold are known at the start.
+Let $W$ be the minimum possible peak number of labels across all cuts.
+Write $W_{\rm iso}$ for the maximum of the isolated minima.
+\begin{theorem}
+Up to absolute constant factors,
+\[
+ W_{\rm iso}=\Theta\!\left(\frac{TN}{G+1}\right),\qquad
+ W=\Theta\!\left(\frac{T^2N}{G+T}\right).
+\]
+In particular the excess in peak fixed bits is
+$\log_2\min(T,G+1)+O(1)$.
+\end{theorem}
+\begin{proof}
+Any suffix of length $s$ can realize every integer in $[-sN,sN]$.
+At a cut $t\le T/2$, two sums $a<b$ in $[0,TN/4]$ with
+$b-a>G$ conflict since a suffix totaling $-G-a$ is available.
+At $t=T/4$ this gives the isolated lower bound by spacing sums by
+$G+1$. Grouping consecutive sums into bins of $G+1$ values works at
+every isolated cut, since a common suffix preserves distances.
+
+For the causal lower bound put $R=T/4$, $H=N/2$. Consider $J=R$
+disjoint intervals of lower endpoints
+$I_j=[jN,jN+H]$ for $0\le j<J$. Their separation exceeds $G$.
+For $R<t\le 2R$, let $m_{tj}$ count states attainable with sums
+in $I_j$. States counted for two distinct intervals at one time would
+conflict, so $\sum_j m_{tj}\le W$.
+
+For each $j$ start at $t=R$ with two copies of a history of sum $jN$.
+At every step maintain two histories in one state, with lower sum
+$a\in I_j$ and gap $g$. Their gap cannot exceed $G$ by the suffix
+argument, which only needs the lower endpoint in $I_j$.
+At the next step every $a'\in I_j$ is reachable by adding $a'-a$
+to both histories. These increments are legal. Among the $H+1$
+choices two lower endpoints sharing a successor state can be taken
+at distance at least $(H+1)/m_{tj}-1$, allowing the same choice
+twice. Take the lower history of the smaller shift and the upper
+history of the larger one. Their gap increases by this distance and
+their state agrees. Consequently
+\[
+ (H+1)\sum_{t=R+1}^{2R}\frac1{m_{tj}}\le G+R .
+\]
+Sum over $j$ and use $\sum_j 1/m_{tj}\ge J^2/W$ at each time.
+It follows that $W\ge (H+1)RJ/(G+R)$.
+
+For the upper bound put $h=1+\lfloor G/T\rfloor$ and maintain the
+integer sum $A_t=\sum_{i\le t}\lfloor x_i/h\rfloor$.
+Then $0\le S_T-hA_T\le T(h-1)\le G$ even for negative inputs.
+Accept when $hA_T\le-G$. A forced acceptance passes and a positive
+sum fails. At most $2T\lceil N/h\rceil+1$ labels are used.
+This matches the lower bound up to constants. Taking the ratio of
+the two bounds and rounding binary logarithms proves the bit statement.
+\end{proof}
+
+\paragraph{A prediction about grouping products.}
+If a dot product has $T$ freely selectable signed integer contributions
+in $[-N,N]$, grouping $b$ consecutive terms with exact internal addition
+gives $T/b$ independent blocks spanning all integers in $[-bN,bN]$.
+For $b$ dividing $T$ with $T/b$ a multiple of four at least eight,
+the state count at block boundaries is therefore
+\[
+ W_b=\Theta\!\left(\frac{TN}{1+bG/T}\right).
+\]
+This conclusion requires no extra visible accumulator crossing the
+boundary. It predicts little change when $bG\ll T$ and fewer states
+when $bG\gg T$. The calculation excludes the internal adder width,
+latency, storage of live operands and cost of obtaining a block.
+It is an interface result. A linear layer with freely selectable
+integer inputs and unit weights realizes the support. A specific
+quantization residual, a shared convolution window or a signed
+cancellation pattern requires its own reachability proof.
+
+\section{Contraction and an active nonlinear path}
+Let $T\ge2$, $s_0=0$ and $s_t=f_t(s_{t-1})+x_t$ with independent
+choices $x_t\in[-1,1]$. Assume $f_t(0)=0$ and
+\[
+ \lambda(v-u)\le f_t(v)-f_t(u)\le\Lambda(v-u)
+ \quad (u<v),\qquad 1/2\le\lambda\le\Lambda\le1.
+\]
+The maps need no derivatives. The final decision forces acceptance at
+$s_T\le-\eta$ and rejection at $s_T>0$ with $0<\eta\le1/16$.
+Define $H(a)=\min(T,1/(1-a))$, with $H(1)=T$.
+
+\begin{theorem}
+For absolute positive constants $c,C$, the minimum peak state count
+satisfies
+\[
+ cH(\lambda)^2/\eta\le W\le C H(\Lambda)^2/\eta .
+\]
+The isolated peak lies between $c H(\lambda)/\eta$ and
+$C H(\Lambda)/\eta$, possibly with different constants.
+For a fixed multiplier $f_t(s)=a s$ this gives matching orders.
+\end{theorem}
+\begin{proof}
+Put $H_+=H(\Lambda)$. All true states lie in $[-H_+,H_+]$ by the
+geometric series. Round each updated estimate to the nearest grid
+multiple of $\eta/(2H_+)$, using enough grid points for an extra unit
+on either side. The total error is at most $\eta/4$ by summing
+the attenuated rounding errors. Accept below $-\eta/2$. This gives
+the stated upper bound. An isolated state may use spacing $\eta/2$
+since common future inputs cannot enlarge distances.
+
+For the converse let $H_-=H(\lambda)$. When $H_-<8$, set all but the
+last two inputs to zero and vary $s_{T-1}$ in $[0,1/2]$. For any
+two values $a<b$ at distance greater than $2\eta$, the last input
+$-\eta-f_T(a)$ separates them. This gives both bounds up to constants.
+
+Otherwise put $R=\lfloor H_-/4\rfloor$ and use the last $3R$ updates,
+with zero inputs before them. Since $\lambda^{2R}\ge1/2$, the first
+$R$ updates can reach the entire interval $[0,R/8]$, by continuity
+between constant zero and constant one inputs. Take intervals
+$I_j=[j,j+1/8]$ for nonnegative integers $j$ with $j+1/8\le R/8$.
+Their number $J$ is at least $R/8$.
+During the next $R$ updates, a lower endpoint $a\in[0,R/8]$ can be
+sent to $-\eta$ at the final time by a common suffix of length
+$\ell\in[R,2R]$. Indeed, zero inputs end nonnegative. Constant minus
+one inputs end at most $a-\sum_{k=0}^{\ell-1}\lambda^k\le R/8-R/2$
+by comparison with the zero-input trajectory. Interpolate between
+these two suffixes. A larger state at distance greater than $2\eta$
+then ends positive. Thus the gap within one message with this lower
+endpoint is at most $2\eta$. This also proves the isolated lower
+bound by packing the reachable interval.
+
+For a pair of histories in one state with lower endpoint $a\in I_j$
+and gap $g$, choose any next lower endpoint $a'\in I_j$ by setting
+$x=a'-f_t(a)$. Its absolute value is at most
+$1/8+(1-\lambda)R/8<1$. The upper endpoint stays at least $\lambda g$
+above the lower one. If $m_{tj}$ labels can occur with lower input
+values in $I_j$ at this next cut, use $m_{tj}+1$ equally spaced
+targets in $I_j$. Two share a label. Combining the lower and upper
+histories increases the guaranteed gap to at least
+$\lambda g+1/(8m_{tj})$. Starting from zero gap and iterating for
+$R$ updates gives $\sum_t 1/m_{tj}\le32\eta$ since
+$\lambda^R\ge1/2$. The separated intervals have disjoint labels,
+so summing over $j$ gives $W\ge RJ/(32\eta)$.
+\end{proof}
+
+\paragraph{ReLU counterexample to inferring contraction from clipping.}
+For $f_t(s)=\max(0,s)$ the global lower slope is zero. Nevertheless
+the same $\Theta(T^2/\eta)$ state count as for addition holds.
+The upper bound uses only the unit Lipschitz bound and $f_t(0)=0$.
+In the lower bound maintain the same nonnegative endpoints in the
+middle $R=\lfloor T/4\rfloor$ steps. For a suffix of length $\ell$
+from $a\in[0,R/8]$, choose the first $\ell-1$ inputs equal to
+$-a/(\ell-1)$ and the last input $-\eta$. The lower trajectory
+reaches zero just before the last update, and the larger trajectory
+preserves the full gap. This works for $T\ge8$. The two-input proof
+handles smaller $T$. A particular trace may reset repeatedly. The
+existence of a reachable active path controls this worst-case result.
+
+\paragraph{One common comparison.}
+Over the same real inputs and fixed test, a running maximum needs one
+flag at every cut, since exceeding zero once guarantees final rejection
+and otherwise acceptance is legal. Start that maximum at the lower
+endpoint of the input range. Both forced outcomes are reachable.
+In contrast, an additive path can repeatedly translate a whole
+uncertainty interval across nearby values without shrinking it.
+A strictly contractive path with fixed upper slope below one caps
+the required precision as depth grows. These are deterministic
+worst-case conclusions for one decision and a fixed observation order.
+
+\section{Scope and related work}
+Counting via layers of deterministic read-once branching programs and
+interval uncertainty is established. Wang \cite{wang} analyzes frequency
+estimation and uses interval labels and a potential for binary counting.
+The argument above counts attainable labels for a fixed final threshold
+on signed increments and follows pairs inside separated subintervals.
+Neither this choice of argument nor an analogy with accumulation establishes
+priority. The deterministic model, step-dependent transitions, range of
+increments, reachability of a separating suffix and the terminal test
+are material assumptions. Traces sampled from a distribution cannot
+certify these worst-case hypotheses. Exact sums retained elsewhere,
+a different observation order, probabilistic errors or correlated
+data may change the result. Resource costs inside updates must be priced
+separately before discussing any implementation benefit.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{What is counted} (p.~\pageref{basis0}) and
+\emph{A fixed final threshold over a signed accumulation} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{novak} E. Novak and H. Wo\'zniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification for continuous problems}.
+Journal of Complexity, 1992.
+\bibitem{kam} T. Kam, T. Villa, R. Brayton and A. Sangiovanni-Vincentelli.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-79.pdf}{A Fully Implicit Algorithm for Exact State Minimization}.
+UCB/ERL M93/79, Section 3, 1993.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Preprint, Sections 1 and 2.2, 2024.
+\end{thebibliography}
+\end{document}

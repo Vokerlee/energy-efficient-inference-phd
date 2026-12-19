@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{What a fixed activation code and a forward result determine}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Same receiving matrix versus a different late query}\label{basis0}
+Write an original activation as $x\in\mathbb R^k$, its decoded
+stored code as $\hat x$, and its error as $e=\hat x-x$. Suppose
+the exact forward result $y=Ax+b$ is available with known $A,b$.
+Then for this receiving matrix
+\[
+  Ae=A\hat x+b-y.
+\]
+There is no information ambiguity about $Ae$ when $(\hat x,y)$
+is retained, in the declared arithmetic. Evaluating it can still
+cost a candidate-equivalent matrix product. A witness that varies
+the residual while keeping the reference $y$ and a scalar norm
+fixed may change the decoded code. It therefore refutes the
+summary-based observer, not necessarily every observer with
+access to the full code. In finite arithmetic the identity
+needs consistent evaluation and rounding conventions:
+subtracting two rounded outputs is not the same operation as
+applying a matrix to their unrounded operand difference.
+
+For a different late matrix $U$, $Ue$ need not be determined.
+Suppose $\hat x$ is fixed and $x$ belongs to an open region of its
+quantizer cell, with header held fixed. Record exact linear
+observations $Mx$, including any available forward result
+after subtracting bias. Existing linear measurements of $e$
+can be included because $\hat x$ is fixed. For an input in
+the relative interior of the cell's allowed affine space,
+there is an exact characterization:
+$Ue$ is fixed by the observations throughout that cell if
+$U$ annihilates the kernel of $M$ restricted to the cell's
+tangent space. Sufficiency follows by taking the difference
+of any two admissible inputs. For necessity, a direction in
+that kernel that changes $Ue$ can be scaled by an arbitrarily
+small amount to stay inside the open region. It changes the
+query without changing the observed code or measurements.
+
+The minimum number of additional real linear observations for
+exact recovery on this region is the rank of the restriction
+of $U$ to the remaining tangent directions. A basis of that
+restricted row space supplies the observations. With fewer
+measurements, some direction changing the query necessarily
+remains in their joint kernel. For multiple possible late
+queries use the span of their restricted row spaces. This is
+a real-valued local statement. Finite BF16 codes can remove
+arbitrarily small perturbations, and a dynamic header can
+add constraints on the region. Neither fact is accounted for
+by quoting the unrestricted rank alone.
+
+\section{An exact scalar interval in the cell}\label{basis1}
+For a scalar late read $u^\top e$ the endpoints minimize and
+maximize a linear function over the fixed quantizer box
+intersected with $M x=z$. Measured dynamic headers may require
+an additional equality and inequality conditions. An observer
+that must decide at the earlier cut can use this interval to
+refute or certify a tolerance only if it can compute the
+interval within the allotted work. Its existence does not
+grant a free linear-programming solver. A row-space test spotlights
+the cases where late information is fundamentally missing; a
+cell bound measures the amount of missing information at a
+specified numerical tolerance.
+
+The two situations suggest different controls. For the same
+matrix, compare computing a new candidate response against
+reusing work from the already required GEMM at equal precision
+and storage. For a different late matrix, compare retaining
+additional directions with recomputing the original source.
+The first comparison cannot establish sufficiency of the
+retained state for the second query.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Same receiving matrix versus a different late query} (p.~\pageref{basis0}) and
+\emph{An exact scalar interval in the cell} (p.~\pageref{basis1}).
+
+\end{document}

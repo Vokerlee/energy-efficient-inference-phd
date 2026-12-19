@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Deciding matrix error under late requests and ordered delivery}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\section{The object to minimize}\label{basis0}
+At a cut in a computation let $p$ be the consumed prefix and $u$ a
+legal continuation, including late requests. Let $D(p,u)$ be the set
+of permitted actions. A set of prefixes can have one retained state
+at this cut exactly when, for every $u$, the intersection of $D(p,u)$
+over members admitting $u$ is nonempty. This assumes unrestricted
+encoding and decoding at this cut and no extra side information.
+Necessity follows from identical state and continuation. Sufficiency
+follows by selecting a common answer for each continuation.
+The minimum fixed bits at one cut are the ceiling of the binary log
+of the minimum number of such sets covering all prefixes.
+A cover can be made disjoint by assigning each prefix to one set.
+Different cutwise optima need not be recursively implementable.
+For a stream, states merged at one cut must also produce identical
+next states on any common next symbol. Charge all data-dependent memory,
+including saved outputs usable as scratch space. Forbid rereads here.
+A graph can supply $D$ by testing numerical error at a downstream
+consumer, with cost or latency constraints on admissible actions.
+If a wide fallback is always acceptable there is a constant answer.
+We therefore require accepting sufficiently good cases as well as
+rejecting bad ones. Relaxed verification itself is classical
+\cite{woz,novak}. The arguments below are direct derivations, with
+no priority claim.
+
+\section{A known linear receiver}
+Fix a real linear map $T$ on a finite Euclidean input space. Its
+singular values are $s_1\geq\cdots\geq s_d\geq0$, including zeros
+for the nullspace. The unknown residual $x$ has $\|x\|_2\le R$.
+Accept if $\|Tx\|_2\le a$, reject if $\|Tx\|_2\ge b$, with
+$0\le a<b\le Rs_1$. Either answer is allowed in between.
+Measurements are fixed exact real linear functionals of $x$.
+\begin{proposition}
+The least number of measurements is the number of $s_i$ satisfying
+\[
+ s_i^2\geq \lambda,\qquad
+ \lambda=\frac{b^2-a^2}{R^2-a^2/s_1^2}.
+\]
+\end{proposition}
+\begin{proof}
+Measure these right singular coordinates. Write $v$ for the measured
+projection and $t$ for the largest omitted singular value (zero if
+none). Reject if $\|Tv\|_2>a$. Otherwise the squared answer is at most
+\[
+ \|Tv\|_2^2+t^2(R^2-\|v\|_2^2)
+ \le a^2+t^2(R^2-a^2/s_1^2)< b^2.
+\]
+For fewer measurements their kernel contains a unit $h$ in the span
+of the counted directions. Put $x_0=(a/s_1)v_1$ for a leading right
+singular vector $v_1$. Choose the sign of $h$ so
+$c=\langle x_0,h\rangle\ge0$, and $z>0$ with $\|x_0+zh\|_2=R$.
+Set $w=\|Th\|_2^2\ge\lambda$. Then
+\[
+ \|T(x_0+zh)\|_2^2=a^2+w(R^2-\|x_0\|_2^2)
+       +2zc(s_1^2-w)\ge b^2 .
+\]
+The two inputs have identical measurements but require opposite answers.
+\end{proof}
+For $T(E)=EW$ with Frobenius norms, each singular value of the
+right multiplication on a row repeats once per row. An exact shared
+linear suffix can be absorbed into $T$. For a differentiable suffix
+with a certified uniform remainder of norm at most $\eta$, use
+$a+\eta,b-\eta$ for a sufficient test if they remain ordered and in
+range. This does not transfer the lower bound. The count is for
+nonadaptive real measurements, not bits, projection cost, adaptive
+probes or a discrete quantizer cell. A nonlinear observer could compute
+the answer directly if work were free.
+
+\section{A late matrix consumer}\label{basis1}
+Let $E$ have $q$ rows and $k$ columns. A consumer revealed after the
+stream requests row $i$, as in $E^\top e_i$ for a coordinate gradient
+$e_i$. Write $z_i=\sum_j E_{ij}^2$. Fix an integer $B\ge 1$ and
+an integer gap $1\le g\le B$. Promise $\sum_i z_i\le 2B$.
+For the requested row accept if $z_i\le B-g$ and reject if $z_i\ge B$.
+Assume $k\ge 2B$ and entries in $\{0,1\}$. This is a finite
+worst-case model. No independence or natural occurrence is claimed.
+\begin{proposition}
+The exact minimum number of distinct final messages before the request is
+$M=1+q+\binom q2$. If the row is known before encoding, two suffice
+and are necessary.
+\end{proposition}
+\begin{proof}
+Record the set of rows reaching $B$. At most two do. Every set of size
+at most two is realized by rows with $B$ ones and zero rows elsewhere.
+Two different sets disagree on a compulsory decision for a common query.
+\end{proof}
+
+\section{Same inputs, different peak memory}
+A schedule first delivers $B$ entries of every row, then the remaining
+entries. The position and schedule are public. The consumer sees no
+output until the end. Consider deterministic one-pass processing.
+\begin{proposition}
+At the intermediate cut the number of distinguishable states is at least
+\[
+ N=\binom{q+\lfloor B/g\rfloor}{q}.
+\]
+For contiguous complete rows, $M(B+1)$ states suffice throughout.
+\end{proposition}
+\begin{proof}
+Construct prefixes with row counts $g n_i$, $n_i$ nonnegative integers
+with $\sum_i n_i\le\lfloor B/g\rfloor$. Counting these tuples by
+adding a slack coordinate gives $N$. For two different tuples choose
+a differing row $j$ and let $h$ be its larger prefix count. Append
+$B-h$ ones in that row only and request $j$. Both completions obey
+the total budget. One row reaches $B$, the other reaches at most
+$B-g$. Every pair therefore requires distinct intermediate states.
+In contiguous order keep the finished set of heavy rows and one
+counter capped at $B$. Reset the counter at each public row boundary.
+\end{proof}
+With $g=1$ and $B=q$, $N=\binom{2q}{q}\ge 2^q$ by the product
+formula. The split order requires at least $q$ bits while the
+contiguous order uses $O(\log q)$ bits. The final message alone
+also needs only $O(\log q)$ bits. For $q=B=128$ the exact final
+count is 8257 (14 bits), and $8257\cdot129=1065153$ fits in
+21 bits. The split lower bound is at least 128 bits.
+This example holds the gap fixed in integer units. For $g$ a fixed
+fraction of $B$ the lower bound only grows logarithmically in $q$.
+It does not prove linear growth in that regime.
+
+\section{Limits and predictions}
+These bounds separate deciding, encoding and acquiring a decision.
+They do not retain the data needed to repair a rejected product.
+If the source must be transposed or buffered to provide the contiguous
+order, include its live storage, traffic and schedule. A reorder is
+not free. A fixed side packet, correlated requests, finite ranges,
+randomized failure or a second pass can change the bounds.
+A physical test should count active partial groups and actual reachable
+continuations, compare equal-quality schedules at equal bank budgets,
+and test whether the memory difference crosses a capacity boundary.
+Projecting to coordinate requests is a controlled example of a matrix
+consumer, not a population model of training gradients.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{The object to minimize} (p.~\pageref{basis0}) and
+\emph{A late matrix consumer} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{2}
+\bibitem{woz} H. Woźniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90011-Y}{Complexity of verification and computation for IBC problems}.
+Journal of Complexity 8, 93--123, 1992.
+\bibitem{novak} E. Novak and H. Woźniakowski.
+\href{https://doi.org/10.1016/0885-064X(92)90012-Z}{Relaxed verification for continuous problems}.
+Journal of Complexity 8, 124--152, 1992.
+\end{thebibliography}
+\end{document}

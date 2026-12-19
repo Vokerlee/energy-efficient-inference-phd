@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\R}{\mathbb R}
+\title{How much joint state does a single test of an accumulated vector require?}
+\author{}
+\date{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+
+\section{A single fixed output decision}\label{basis0}
+Let $T\ge8$ and $N\ge4$ be multiples of four, $d\ge1$ an integer,
+and $G$ an integer in $[0,N/4]$. Each of $T$ external blocks contributes
+an arbitrary vector $x_t\in\{-N,\ldots,N\}^d$, with every combination
+reachable. Write $s_t=\sum_{i=1}^t x_i$ and put $A=N/4$. The decoder
+has to accept when $\|s_T\|\le A$, reject when $\|s_T\|>A+G$ and may
+choose either answer otherwise. The norm is fixed before the first
+input and is either the maximum norm or the Euclidean norm. There is
+one output bit and no late choice of coordinate or threshold.
+
+A deterministic one-pass machine has arbitrary transitions and a public
+step number. All data-dependent information carried to the next step
+counts. No past blocks can be inspected again. Write $W$ for the least
+possible peak number of states, and $W_{\rm iso}$ for the largest
+single-cut minimum where one may freshly encode the entire history
+and examine the whole remaining input at decoding. The distinction
+parallels the difference between state compatibility and transition
+closure \cite{kam}. Counting by layers and following uncertainty
+over time also occurs in approximate counting \cite{wang}.
+
+\begin{theorem}
+For either norm, at fixed dimension $d$,
+\[
+ W_{\rm iso}^{1/d}=\Theta_d\!\left(\frac{TN}{G+1}\right),\qquad
+ W^{1/d}=\Theta_d\!\left(\frac{T^2N}{G+T}\right).
+\]
+For the maximum norm the constants in these two root bounds are
+absolute. The peak excess in fixed bits is
+$d\log_2\min(T,G+1)+O_d(1)$. Joint encoding of the coordinates is
+allowed in both minima.
+\end{theorem}
+
+\begin{proof}
+Put $R=T/4$ and $H=N/2$. For $R\le t\le2R$, suppose a state contains
+a reachable vector $z\in[0,RN]^d$ and another reachable vector $z'$.
+They must satisfy $\|z'-z\|_\infty\le G$. Otherwise choose a coordinate
+$i$ exceeding this distance and sign $\sigma$ of its difference.
+The remaining $T-t$ inputs can sum to $\sigma A e_i-z$, since each
+coordinate of the target has magnitude at most $RN+A\le (T-t)N$.
+This common suffix puts the first final vector exactly at norm $A$
+and the other strictly above $A+G$ in coordinate $i$ alone.
+The decoder still applies the fixed whole-vector test. The suffix is
+a witness among legal inputs. It is not a request for a coordinate.
+
+At time $R$ all integer vectors in $[0,RN]^d$ are reachable. A product
+grid of spacing $G+1$ gives the isolated lower bound. For the upper
+bound partition all coordinates of the partial sum into bins of integer
+length $1+\lfloor G/c_d\rfloor$, where $c_d=1$ for maximum norm and
+$c_d=\sqrt d$ for Euclidean norm. Two members differ by norm at most
+$G$ even after any common suffix. Hence no bin contains incompatible
+histories. This proves the isolated estimate.
+
+For the causal lower bound take disjoint cubes
+\[
+ I_j=jN+[0,H]^d,\qquad j\in\{0,\ldots,R-1\}^d .
+\]
+Retain only even indices in every coordinate, so $J=\lceil R/2\rceil^d$
+cubes remain. At time $R<t\le2R$ let $m_{tj}$ count labels attained in
+$I_j+[0,G]^d$, with addition of sets understood coordinatewise.
+The enlarged cubes are separated by more than $G$ even at $G=N/4$.
+They lie in $[0,RN]^d$. The common suffix argument gives
+$\sum_j m_{tj}\le W$.
+
+For each such cube separately start at time $R$ with a singleton
+history of sum $jN$. Maintain a finite family $S$ of reachable vectors
+represented by the same state, with coordinatewise minima $a\in I_j$
+and widths $w_i=\max_{z\in S} z_i-a_i\le G$.
+The vector $a$ need not be reachable. For any grid point $a'\in I_j$,
+translate the whole family by the legal fresh input $a'-a$.
+The translated family goes to one state, since the incoming state
+and input agree for all its histories. Every member is in the enlarged
+cube. Among the $(H+1)^d$ shifts, a collection $E$ of at least
+$(H+1)^d/m_{tj}$ target points gives the same successor label.
+
+Take the union of the translated families over $E$. Its minima stay in
+$I_j$ and its widths equal $w_i+u_i$, where $u_i$ are the coordinate
+widths of $E$. All widths remain at most $G$ by the suffix argument.
+Since $|E|\le\prod_i(1+u_i)$, the arithmetic-geometric mean inequality
+gives
+\[
+ \sum_i u_i\ge d\left((H+1)m_{tj}^{-1/d}-1\right).
+\]
+After $R$ such updates the total width cannot exceed $dG$, so
+\[
+ (H+1)\sum_{t=R+1}^{2R}m_{tj}^{-1/d}\le G+R.
+\]
+Sum over the $J$ cubes and apply convexity of $x^{-1/d}$ at each
+time to get
+\[
+ W^{1/d}\ge\frac{(H+1)R J^{1/d}}{G+R}.
+\]
+This argument never assumes separable messages, independent rounding
+errors or a reachable product of the coordinate extrema.
+
+For the upper bound put $h=1+\lfloor G/(2c_d T)\rfloor$.
+Accumulate the integer vector $\sum_{t}\lfloor x_t/h\rfloor$ with
+componentwise floor, and scale by $h$ at the end. Its error has norm
+at most $c_d T(h-1)\le G/2$. Accept when the resulting norm is at most
+$A+G/2$. There are at most $(2T\lceil N/h\rceil+1)^d$ states.
+The estimates follow, including the case $G=0$.
+\end{proof}
+
+\section{Matrix contributions and reachability}
+The full-product hypothesis is sufficient. The lower bound only needs
+the reachability, translation and common-suffix steps in its proof.
+For example a matrix block $B_t$ acting on an independent input block
+may provide all the required vectors without its input coordinates
+being constrained to a single grid. If the reachable contributions
+contain a common integer box in $d$ output directions, fixing all
+other directions to zero gives the same lower bound in those directions
+for the corresponding norm. A scalar bias test on a known coordinate
+would not justify charging all $d$ directions.
+
+For a concrete matrix example let the input blocks $X_t$ be arbitrary
+integer rows of length $d$ in the stated box, and let $P_t$ be known
+signed permutation matrices. Then $\sum_t X_tP_t$ is one row of a
+matrix product with a vertically stacked right operand. The box is
+unchanged. If all rows instead contribute multiples of a single fixed
+unit vector, an integer scalar state suffices under the corresponding
+one-dimensional input assumption. Ambient output width alone cannot
+give the exponent. Dense real weights and correlated errors require
+new support arguments.
+
+\paragraph{Why the observation order is part of the result.}
+Present the same $Td$ signed integers by columns of a $T$ by $d$
+array, finishing each coordinate before starting the next. For the
+maximum norm, run a scalar threshold decision for each coordinate
+and keep an extra flag for any prior rejection. This is safe because
+if the vector norm is at most $A$, every coordinate must pass, and
+above $A+G$ at least one must fail. Earlier rejection inside the band
+is allowed. The scalar upper bound now suffices up to a constant
+factor in states. Fixing all other coordinates to zero gives the
+matching scalar lower bound. Thus
+\[
+ \log_2 W_{\rm by\ row}-\log_2 W_{\rm by\ column}
+ =(d-1)\log_2\!\left(\frac{T^2 N}{G+T}\right)+O_d(1).
+\]
+This comparison assumes each order can be supplied directly and the
+step is public. Reordering an already presented stream requires its
+own buffer. The calculation does not grant a free transpose.
+
+\section{An exact order-dependent formula without an indifference band}\label{basis1}
+Let $G=0$ and use maximum norm. Allow any fixed ordering of the entries
+and arbitrary batches with storage only between batches. At a cut write
+$p_i$ for the number of entries consumed in coordinate $i$ and
+$r_i=T-p_i$ for the number left. Define
+\[
+ m_i=\begin{cases}
+  1 & r_i=0,\\
+  2\min(p_iN,r_iN+A)+1 & r_i>0,
+ \end{cases}
+ \qquad
+ D=\left[\exists i:\ p_iN>r_iN+A\right].
+\]
+Here brackets denote an indicator.
+\begin{proposition}
+The exact number of states required at this cut is
+$D+\prod_i m_i$. These optima are simultaneously attainable at every
+cut of the fixed ordering.
+\end{proposition}
+\begin{proof}
+For partial sum $z_i$ the set of acceptable future sums in coordinate
+$i$ is the integer interval
+\[
+ J_i(z_i)=[-r_iN,r_iN]\cap[-A-z_i,A-z_i].
+\]
+For $r_i>0$ the first interval is longer than the second. Every
+nonempty intersection identifies $z_i$ uniquely, since at least
+one endpoint of the second interval is visible and the direction
+of clipping is determined. Counting the sums with nonempty
+intersection gives $m_i$. When $r_i=0$ all passing values have the
+same singleton continuation. The set of passing future tuples is
+the product of the intervals, since every tuple is realizable.
+Two nonempty products are equal only when their projections agree.
+An empty set of feasible choices, meaning that some coordinate
+has no acceptable completion, contributes one rejecting state exactly
+when $D=1$. Distinct future answer sets require distinct labels.
+After a new batch, equal answer sets restricted to that batch stay
+equal, giving a well-defined transition between their indices.
+\end{proof}
+
+For example $T=8$, $N=4$, $A=1$ and four coordinates give $33^4$
+states at the middle of row order, requiring 21 bits. In column order
+the maximum is 34 states, requiring six bits. A group of two coordinates
+finished together needs $33^2+1$ states at peak, requiring eleven bits.
+The extra state is reachable after a completed group has failed.
+These are exact state counts under the given assumptions, independent
+of the choice of binary representation.
+
+\begin{theorem}
+Require every public step to deliver one new contribution to each
+of exactly $w$ distinct coordinates. If $w$ divides $d$, the minimum
+peak state count over all such schedules for $G=0$ and maximum norm is
+\[
+ (TN+1)^w+[d>w].
+\]
+Completing disjoint groups of $w$ coordinates in succession attains it.
+\end{theorem}
+\begin{proof}
+Consider the cut exactly $T/2$ steps before completion. Then
+$0\le r_i\le T/2$ and $\sum_i r_i=wT/2$. For every coordinate
+$m_i\ge 1+2Nr_i$, including the completed ones. Concavity gives
+\[
+ \log(1+2Nr_i)\ge (2r_i/T)\log(1+NT)
+\]
+by the chord between zero and $T/2$. The product is at least
+$(1+NT)^w$. If $d>w$, some $r_i<T/2$ and $p_iN>r_iN+A$, so the
+extra rejecting state is necessary.
+
+Within a fixed group only its $w$ coordinates contribute factors
+larger than one. Each factor is at most $1+NT$, attaining the maximum
+halfway through its group. For $d>w$ a previously completed failing
+group supplies the extra state at that cut in the last group.
+For $d=w$ the only cuts with $D=1$ are past halfway, where the integer
+product is strictly below $(1+NT)^w$. This proves attainability.
+\end{proof}
+
+In particular, at a fixed state budget choose the largest divisor
+$w$ satisfying the displayed count if minimizing the number $dT/w$
+of delivery steps within this class of schedules. This counts delivery
+steps under fixed service conditions. The result gives no lower bound
+for an interface that accepts multiple increments to one coordinate
+per step, allows stalls to mix groups, or fuses the final decision
+into an upstream computation.
+
+\section{A positive band and arbitrary interleaving}
+Keep the fixed-rate interface and maximum norm, but allow $0\le G\le N/4$.
+Let $W_*$ minimize peak states over schedules. A local count is no
+longer enough for a lower bound of the right order. Nevertheless,
+for $w$ dividing $d$,
+\[
+ W_*^{1/w}=\Theta_w\!\left(\frac{T^2N}{G+T}\right).
+\]
+The constants may depend on the delivery width $w$ and are independent
+of the total number of outputs $d$. Disjoint groups attain the order.
+This statement does not assert exact optimality at positive $G$.
+
+\begin{proof}
+For the upper bound apply the vector algorithm within each group of
+$w$ coordinates and retain a rejection flag from completed groups.
+The maximum norm enforces the conjunction of the group tests with
+the same band.
+
+For the converse inspect the first $t=T/2$ steps and let $p_i$ count
+their contributions to coordinate $i$. There are at least $t$ future
+contributions per coordinate. Call a coordinate frequent if
+$p_i>t/(4w)$. At most $4w^2$ are frequent.
+
+If infrequent coordinates jointly receive at least $t/2$ contributions,
+form a grid in each partial range $[0,p_iN]$ with spacing $G+1$.
+Two grid vectors differ by more than $G$ somewhere. Choose the vector
+smaller in that coordinate and complete it to $A$ there and zero
+elsewhere. This suffix is legal and separates the two answers. Hence
+with $c=N/(2(G+1))$ the number of labels is at least
+$\prod_{i\text{ infrequent}}(1+cp_i)$, since each factor is at most
+$1+\lfloor p_iN/(G+1)\rfloor$. The chord bound for the logarithm on
+$[0,t/(4w)]$ gives at least $(1+ct/(4w))^{2w}$ labels.
+After taking the $w$-th root this suffices, since $N\ge4G$, $N\ge4$
+imply $(G+1)^2\le N(G+T)$.
+
+Otherwise at least $t/2$ steps use frequent coordinates exclusively.
+Only $\binom{4w^2}{w}$ subsets are possible, so a fixed subset of
+$w$ coordinates receives at least $t/(2\binom{4w^2}{w})$ common steps.
+For sufficiently large $T$ relative to $w$, retain a multiple of four
+of these steps of length $T'=\Omega_w(T)$, $T'\ge8$. Set every other
+contribution to zero. A deterministic machine on this restriction gives
+a width-no-larger machine on the shorter stream by composing the
+fixed intervening transitions. The vector lower bound in dimension
+$w$ gives the result. For bounded $T$ relative to $w$, the first
+step alone admits the preceding grid argument on its $w$ coordinates,
+and the lost factor is bounded in terms of $w$.
+\end{proof}
+
+The subset extraction is deliberately conservative. Its constants
+give no numerical guarantee at realistic large widths and short
+reductions. The exact zero-band result and the grouped upper bound
+are more informative in that regime.
+
+\paragraph{A synthesis rule for a restricted scheduling problem.}
+For a finite set of legal transitions $p\to p'$ with nonnegative
+additive prices, let $C(p)$ be the displayed state count. If legality,
+price and remaining work depend only on $p$, delete states with
+$C(p)>2^B$ for a budget of $B$ bits and minimize the sum of prices
+along paths from zero to completion. The state theorem proves both
+necessity and sufficiency of this filter for decision storage.
+Each step increases at least one count, so dynamic programming in
+order of total progress is exact. This explicit search can be large.
+When physical costs depend on live panels, their identity must enter
+the scheduling state and their bytes must enter the budget. An arbitrary
+state decoder may be costly. This construction optimizes only the
+specified additive prices with unrestricted decision transitions.
+
+\paragraph{A more general product rule.}
+The counting proof also applies to independent components with a final
+conjunction of exact tests. Each $m_i$ counts distinct nonempty local
+sets of accepting continuations. All combinations of local histories
+and continuations must be reachable, and $D$ marks the reachability of
+an unsatisfiable local test. Shared activations can violate the product
+assumption. If all $d$ streams are identical and read synchronously,
+their conjunction is one test. Raising its count to power $d$ would
+overstate the required memory.
+
+\section{Limitations}
+This theorem concerns the decision alone. Retaining full outputs or a
+paid fallback can dominate the state. The bounds are worst-case with
+adversarial legal continuations. A single observed path, a restricted
+code cell or a real convolution layout need not realize the construction.
+For Euclidean norm the constants may depend on $d$. No claim about
+a measured speedup, typical distributions or historical priority follows.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A single fixed output decision} (p.~\pageref{basis0}) and
+\emph{An exact order-dependent formula without an indifference band} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{kam} T. Kam, T. Villa, R. Brayton and A. Sangiovanni-Vincentelli.
+\href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1993/Archive/ERL-93-79.pdf}{A Fully Implicit Algorithm for Exact State Minimization}.
+UCB/ERL M93/79, Section 3, 1993.
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for Deterministic Approximate Counting}.
+Preprint, Sections 1 and 2.2, 2024.
+\end{thebibliography}
+\end{document}

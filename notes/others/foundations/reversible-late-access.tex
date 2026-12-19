@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\title{Reversible retention with direct access to a late narrow operand}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+Let \(\mathcal X\) be a finite set of possible original operand
+packets, \(Q:\mathcal X\to\mathcal C\) the narrow representation
+used by a later matrix multiplication, and \(C=Q(X)\) the narrow
+packet including its scale. A consumer chooses between \(X\)
+and \(C\) after the producer has released its copy of \(X\).
+Assume either request can occur for every \(X\in\mathcal X\).
+A retention record \((C,R)\) makes \(C\) directly addressable.
+Exact recovery for the wide request requires that \(R\)
+distinguish the originals in the preimage
+\(\mathcal X_c=\{x:Q(x)=c\}\).
+If the residual field has a fixed length conditional on
+\(c\), its minimum length is
+\[
+  b(c)=\left\lceil \log_2 |\mathcal X_c|\right\rceil.
+\]
+Necessity follows from injectivity within each preimage.
+Sufficiency follows by indexing its elements, without a
+bound on the implementation cost of computing the index.
+For a globally fixed residual width take \(\max_c b(c)\).
+Signed zeros count as distinct originals when the wide
+contract requires bitwise recovery.
+
+A reversible prefix alone imposes no capacity advantage.
+A late wide consumer reads both fields; a narrow consumer
+can read just the prefix. A competing reversible code can
+instead store a different representation \(B(X)\), recover
+\(X\), then compute \(Q(X)\). An information bound on
+\(R\) cannot select between these layouts. The decision
+also depends on how quickly the consumer can decode or
+regenerate the requested fields.
+
+For a fixed trace and feasible capacity, let \(E_A,E_B\)
+be the costs of creating records in layouts \(A=(C,R)\)
+and \(B\), respectively. Let \(W_i,N_i\) be the per-read
+costs for layout \(i\in\{A,B\}\) in wide and narrow mode,
+including reads and computation in a common cost unit.
+If there are \(n_w\) wide reads and \(n_n\) narrow reads of
+the same retained packet and these costs are additive,
+layout \(A\) wins exactly when
+\[
+ n_n(N_B-N_A)>
+ E_A-E_B+n_w(W_A-W_B).
+\]
+This identity also applies to sums of distinct packet
+costs. Choosing a layout before the consumer makes its
+decision requires a forecast or a bound on the right
+resource tradeoff. An average-frequency analysis cannot
+certify a hard storage limit. When packing and matrix
+execution overlap, replace the additive comparison with
+the critical path of the shared resources and the packet
+dependencies.
+
+If each packet must remain until its last consumer, a
+capacity check must include the live records, concurrent
+source and destination during conversion, and the scratch
+needed when a consumer starts. Summing final record sizes
+cannot certify that conversion itself is feasible. A
+consumer-specific representation can therefore be more
+useful even when its total stored bytes are larger, and a
+smaller record can fail to improve the peak.
+
+\paragraph{Availability of the scale.}\label{basis0}
+Suppose \(Q\) chooses its scale from the largest absolute input
+value and rounds every lane using this scale. If an exact alternative
+record retains the scale alongside its payload, a fused decoder can
+emit narrow lanes from a single pass in lane order. This needs one
+lane's decoded representation at a time in the absence of a minimum
+GEMM issue width. A full BF16 packet temporary then measures an
+implementation choice. If the scale is withheld and there is no
+independent bound certifying it, two inputs that share a prefix can
+still need different narrow symbols for that prefix. An exact decoder
+cannot emit those symbols before it observes enough of the suffix to
+distinguish the scales. It must keep information about the prefix,
+read it again, or receive metadata that certifies the scale.
+
+For example, consider the power-of-two covering scale for E4M3FN.
+If the prefix contains \(448\), one packet completes with values
+within \([-448,448]\) and another completes with the value \(896\).
+The covering scales are respectively \(1\) and \(2\). The stored
+symbol for the first lane is respectively the code for \(448\) and
+for \(224\), even though the decoded real value of that lane remains
+\(448\) in both cases. The later matrix multiplier needs the symbol
+and shared scale. This obstruction also holds for a compressed source
+if the layout metadata seen so far fails to distinguish the two
+scale cases.
+
+A test of direct narrow access must therefore give the control the
+same option to store that scale while the source is available. The
+remaining costs are aligned bytes that actually reach the read port,
+fused decode and encode throughput, issue width, and dependencies
+between the producer and the first late GEMM.
+
+\paragraph{Readiness under a shared port.}
+For a packet with \(n\) ordered lanes, let \(D_j\) be the set
+of memory lines needed to decode lane \(j\), including
+metadata. If each line is read once and the port can deliver
+\(b\) lines per cycle, then the earliest time that the first
+\(j\) lanes can all have received their inputs is
+\[
+  t_j=\left\lceil
+    \frac{|D_1\cup\cdots\cup D_j|}{b}
+  \right\rceil .
+\]
+This is simultaneously attainable for every \(j\) in the model
+where addresses are known and the port can fetch lines in any
+order. Rank each line by the first lane that uses it and fetch
+in this order. The lines needed by the first \(j\) lanes then
+form a prefix. A fixed ascending address order instead sets
+\(t_j\) by the address of the last needed line in that prefix
+of lanes. Metadata-dependent addressing and bank conflicts
+can delay either schedule.
+
+If the fused vector stage serves at most \(L\) lanes per cycle
+and has one cycle of latency, the last output lane is ready at
+\[
+  T=1+\max_{1\leq j\leq n}
+       \left(t_j+\left\lfloor\frac{n-j}{L}\right\rfloor\right).
+\]
+Indeed, lane \(j\) cannot finish before \(t_j+1\), and lane
+\(j+L\) must follow it by at least one cycle. The greedy
+in-order schedule reaches both constraints. This formula
+assumes a free vector stage at the start of the packet.
+When the direct prefix route finishes before both the incoming
+operands and the scheduled GEMM slot are ready, its earlier
+output does not imply an earlier issue. With both layouts ready
+before that slot, they issue together.
+
+\paragraph{Admission on the same critical path.}\label{basis1}
+Let \(r\) be the common ready time of other prerequisites for
+the first GEMM. Measure \(T_A\) and \(T_B\) from the instant
+the request becomes relevant. If the admission decision is
+available only after \(h\) cycles, and speculative work cannot
+start before the decision, the first issue with layout \(A\)
+is at \(\max(r,h+T_A)\). Against layout \(B\) with its mode
+already determined, it occurs earlier exactly when
+\[
+  r<T_B \quad\text{and}\quad h<T_B-T_A .
+\]
+If admission and operand access can overlap independently,
+replace \(h+T_A\) by \(\max(h,T_A)\). When an undecided
+consumer must still be able to request the wide route,
+speculative access must also charge any simultaneously live
+narrow staging and exact retained state. These conditions
+separate a supportable admission rule from a performance
+benefit of applying it.
+
+\paragraph{Preparation and precision in a common arena.}
+For a source packet or row \(x\), let \(A(x)\subseteq\{w,n\}\)
+be the modes meeting the receiving tolerance, with
+\(w\in A(x)\). Let \(W(x)\) be the time for the fixed wide
+route measured from the late request. A reversible layout
+\(\ell\) is feasible only if its peak \(M_\ell(x)\) fits the
+common arena through both preparation and the proposed access.
+Let \(P_\ell(x)\) be preparation service, \(H\) the available
+time before the request, and \(T_{\ell,m}(x)\) the service
+from a ready representation to issue in mode \(m\).
+If preparation must end before access can start, a free
+decision oracle has time
+\[
+  U(x)=\min\!\left(
+    W(x),\
+    \min_{\substack{\ell,m:\ M_\ell(x)\le M,\\m\in A(x)}}
+      \left[(P_\ell(x)-H)_++T_{\ell,m}(x)\right]
+  \right).
+\]
+Among choices in this menu no observer can improve on
+\(U(x)\) when its costs are additional and cannot unlock a
+different physical schedule. With optimistic service times
+the same expression gives a lower bound. If \(U(x)=W(x)\),
+a better certificate cannot create a timing advantage under
+these assumptions. When \(U(x)<W(x)\), the deficit of a given
+observer may arise from the cost of obtaining observations
+or from its inability to certify a useful mode. Price
+those separately by retaining the certified choices and
+setting the observation cost to zero in a diagnostic run.
+
+If the test consumes \(S\) cycles and needs the prepared
+record, the exposed service is bounded below by
+\((P_\ell+S-H)_+\). If it can read the original while packing
+uses independent resources, the favorable estimate is
+\((\max(P_\ell,S)-H)_+\). A resource conflict or early
+deletion of the original invalidates that latter estimate.
+The numerical tolerance enters only through \(A(x)\) and
+the conservative sets observable to the actual test.
+
+The same argument applies when a consumer asks for a
+specific transformed operand instead of a low-precision
+one. The necessary condition is a deterministic map
+\(Q\) and a later choice between the map and its exact
+input. If the wide consumer actually observes a function
+of the original, its equivalence classes may replace the
+bitwise originals in the counting bound.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Availability of the scale} (p.~\pageref{basis0}) and
+\emph{Admission on the same critical path} (p.~\pageref{basis1}).
+
+\end{document}

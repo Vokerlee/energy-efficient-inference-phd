@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Weight-aligned pilots for an RMS admission decision}
+\author{}
+\date{18 December 2026}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+
+\section{Two quantities available before the wide product}\label{basis0}
+For a matrix $A\in\mathbb R^{n\times k}$, source $x$, bias $b$,
+and reconstruction error $e$, the reference is $y=Ax+b$
+and the pre-normalization error is $Ae$. Let $B$ contain a
+selected set of rows of $A$ and $C$ the complementary rows.
+Direct pilots give $L^2=\|Bx+b_B\|_2^2\le\|y\|_2^2$ and
+$p=Be$. If $\|e\|_2\le R$ and $\rho^2\ge\|C\|_2^2$, then
+\[
+  \|Ae\|_2^2\le \|p\|_2^2+\rho^2R^2.
+\]
+The pilot and remaining terms are disjoint output coordinates.
+The minimum of this bound and an independent whole-matrix
+spectral bound is also valid. A sufficient condition for
+relative discrepancy at most $1/d$, $d\ge1$, after the RMS
+map with any nonnegative $\epsilon$, is
+\[
+  4d^4\bigl(\|p\|_2^2+\rho^2R^2\bigr)
+  \le (4d^2-1)L^2,\qquad L>0.
+\]
+Indeed the upper bound on the error-to-reference ratio before
+normalization is $\sqrt{1/d^2-1/(4d^4)}$. The chord bound
+on the normalized lifted vectors gives the desired inequality.
+The factor from positive epsilon cancels in the leading term
+and can only increase the angular denominator.
+
+\section{The same observations can imply a tighter bound}
+The measured residual gives the minimum-norm feasible source
+$e_0=B^+p$, where $B^+$ is the Moore--Penrose inverse. The
+remaining source lies in the kernel of $B$ and has norm at most
+$\sqrt{R^2-\|e_0\|_2^2}$. Let $P_B=B^+B$ be the orthogonal
+projection onto the row space of $B$. Therefore
+\[
+  \|Ae\|_2^2\le \|p\|_2^2+
+   \left(\|Ce_0\|_2+\|C(I-P_B)\|_2
+   \sqrt{R^2-\|e_0\|_2^2}\right)^2 .
+\]
+Combining both bounds preserves safety. If the rows of $B$
+are independent, let $G=BB^\top$ and $H=BC^\top CB^\top$.
+Then $\|e_0\|_2^2=p^\top G^{-1}p$ and
+$\|Ce_0\|_2^2=p^\top G^{-1}HG^{-1}p$. These two small forms
+can be prepared with the weights. Runtime evaluation takes
+no extra output-wide projection. The residual operator can be
+bounded by a row-sum bound on
+$CC^\top-CB^\top G^{-1}BC^\top$.
+For $A=\operatorname{diag}(4,1)$, $B=(4,0)$ and $p=4$, the
+simple tail bound with $R=1$ allows one spurious squared
+error unit in the second coordinate. The tightened bound
+eliminates it because the permitted source ball is tangent
+to the observed affine constraint.
+
+\section{A lower witness for insufficiency of the pilots}\label{basis1}
+The conditional envelope is an upper bound and its rejection
+does not by itself prove insufficient information. Let $v$ be
+any nonzero vector in $\ker B$, and let $r$ be the exact observed
+error norm. For $r\ge\|B^+p\|$, set
+\[
+ e_\pm=B^+p\pm
+       \sqrt{\frac{r^2-\|B^+p\|^2}{\|v\|^2}}\,v.
+\]
+Both residuals have the original norm $r$, the same pilot $p$,
+and are compared to the same fixed reference $y$. One vector
+that can be prepared from the weights is
+$v=(I-P_B)C^\top z$, with $z$ chosen by powers of the projected
+tail Gram matrix. Only $A e_\pm$ is needed for the receiver
+test. Its pilot part stays fixed and the two tail parts are
+available from the Gram matrices without materializing either
+full input vector.
+
+If at least one of these residuals violates the tolerance
+while the actual error passes, the retained summary cannot
+admit the row with a uniform guarantee on that relaxed sphere.
+This conclusion remains valid even when the exact reference
+vector is disclosed to the selector. It does not impose
+quantizer-cell constraints: the alternative error may not
+be a reachable deterministic rounding error of the original
+source. A certificate using per-coordinate cell constraints
+or more retained data has a different information domain.
+
+\section{Separate angular error once the reference is available}
+Lift a reference output to $w=(y,\sqrt{n\epsilon})$ and its
+error to $h=(Ae,0)$. Write $r=\|w\|_2$,
+$a=w^\top h/r$ and $z=\|h-aw/r\|_2$. If an observation
+certifies $a\ge a_0$ and $z\le z_0$, with $r+a_0>0$,
+the relative discrepancy at the RMS receiver is bounded by
+\[
+ \sqrt{1+\frac{n\epsilon}{\|y\|_2^2}}
+ \sqrt{2\left(1-\frac{r+a_0}
+ {\sqrt{(r+a_0)^2+z_0^2}}\right)} .
+\]
+The signed parallel component changes the denominator of the
+angular tangent, while the orthogonal component sets its
+numerator. Applying the monotone chord formula and dropping
+the extra coordinate gives the result. In particular at
+zero epsilon a large non-reversing parallel component
+does not by itself create output error. This differs from
+paying the entire absolute pre-normalization error.
+When the exact reference arrives only after the mandatory
+GEMM, measuring such direction can support a subsequent
+retention choice, but it does not retroactively choose
+the arithmetic of the completed GEMM.
+
+The angular operator norm can be screened offline without
+forming a new large square matrix product for each reference.
+Let $D$ map the measurement kernel to the unmeasured output
+coordinates, $G=DD^\top$, $t$ be the reference on those
+coordinates, and $Y=\|w\|_2^2$. The compression of the lifted
+orthogonal projector to these coordinates is
+$M=I-tt^\top/Y$. The squared angular norm is the largest
+eigenvalue of $GM$. Thus the minimum of
+$\|G\|_2$, $\|GM\|_\infty$ and
+$\sqrt{\|(GM)^2\|_\infty}$ upper-bounds it.
+For $u=Gt$ and $v=G^2t$, the expensive matrix square has the
+identity
+\[
+  (GM)^2=G^2-\frac{v t^\top+uu^\top}{Y}
+            +\frac{(t^\top u)u t^\top}{Y^2}.
+\]
+This permits an exact row-sum enclosure from a fixed Gram
+square and two reference-dependent matrix-vector products.
+A lower witness can instead use powers of $MG$ in the
+unmeasured output coordinate space before lifting back to
+the input kernel. It remains a witness for the relaxed
+sphere, with no assertion about reachability in a quantizer
+cell.
+
+For example, the scalar $y^\top A e$ enters both bounds,
+as it equals $w^\top h$. Directly forming $A^\top y$ solely to
+obtain it can cost another dense operation. A meaningful
+comparison must charge that cost or derive a bound using
+information already emitted by the mandatory computation,
+with a common live-memory budget. The lack of a failure
+along the dominant unnormalized tail direction is reason to
+test a reference-dependent direction. It does not show
+that a cheaper sufficient observation exists.
+
+These are real or exact-arithmetic certificates. Pilot rounding
+and rounding of the precomputed small forms need explicit
+outward margins before deployment. The number of pilots prices
+additional dense dot terms and weight reads. The bounds for a late
+fallback must also price the state retained while these quantities
+become available. A perfect after-the-fact error measurement has
+a different observation horizon.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two quantities available before the wide product} (p.~\pageref{basis0}) and
+\emph{A lower witness for insufficiency of the pilots} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-weight-aligned-pilot-cut/README.md}{2026-12-18 weight aligned pilot cut}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-rms-conditional-pilot-cut/README.md}{2026-12-18 rms conditional pilot cut}.
+\end{itemize}
+
+\end{document}

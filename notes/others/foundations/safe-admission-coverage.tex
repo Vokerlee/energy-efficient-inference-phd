@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\title{How much safe low-precision work survives a memory limit?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Decision at a single cut}\label{basis0}
+Fix everything already visible at a cut, including the activation code
+and its scale. Let $s$ index the remaining possible originals and $q$
+a request revealed later. Start with finite sets $S,Q$ and full support
+$S\times Q$. For each $s$, let $A_s\subseteq Q$ contain the requests
+for which a specified narrow action meets the receiver tolerance.
+The wide action is always legal. Count extra information about $s$
+available at decision time, including any summaries accessible to the
+selector. A deterministic encoder can leave at most $M$ messages, where
+$M=2^b$ for a fixed budget of $b$ bits. Request $q$ is unavailable to
+this encoder. A decision to use wide arithmetic can trigger a paid
+refetch or recomputation from a separate source. If that source could
+be inspected before deciding, it would change the observation model.
+
+Let $w_{sq}\ge0$ be a weight on the benefit of admitting $(s,q)$,
+with $w_{sq}=0$ outside $A_s$. For example, take the probability of
+an input times the positive work saved by a narrow execution.
+A safe policy rejects every inadmissible pair and may also reject
+admissible pairs. Its coverage is the admitted weight divided by
+$W=\sum_{s,q}w_{sq}>0$. This is a gross opportunity. Metadata,
+encoding, execution, and fallback service still need to be priced.
+
+\begin{proposition}
+For unrestricted encoding and decoding at this cut, optimal coverage is
+\[
+ C_M=\frac1W\max_{\mathcal P:\,|\mathcal P|\le M}
+ \sum_{B\in\mathcal P}\sum_{s\in B}
+ \sum_{q\in\bigcap_{t\in B}A_t}w_{sq},
+\]
+where $\mathcal P$ ranges over partitions of $S$.
+\end{proposition}
+\begin{proof}
+A message identifies one block $B$ of possible sources. Safety requires
+a common admitted request to belong to every $A_t$ in the block.
+Accepting the whole intersection maximizes the nonnegative weight.
+Conversely a block index and its intersection implement that rule.
+\end{proof}
+This finite characterization is a starting point for analysis. Searching
+partitions or learning a table from the evaluation rows gives no cheap
+implementable observer. If some pairs are impossible, remove their
+constraints explicitly before taking intersections. Observing only one
+request per source in a trace cannot identify this counterfactual table.
+
+\section{Two consumers of the same low-precision code}
+Let $n$ be a power of two, $n\ge128$, and let $S=Q$ be $N\ge2$ sign
+vectors of length $n$ satisfying $|s^\top q|/n\le1/2$ for distinct
+members. For example, take the $n$ orthogonal rows obtained by starting
+with $[1]$ and iterating the block construction
+$\left[\begin{smallmatrix}H&H\\H&-H\end{smallmatrix}\right]$.
+Set $\delta=1/64$. The original has pairs of BF16 entries
+\[
+ x_{2i-1}=1+\delta s_i,\qquad x_{2i}=1-\delta s_i
+ \quad (1\le i\le n).
+\]
+Each pair contains the same two representable values. Under nearest
+E4M3FN with the smallest covering power-of-two scale per 256 entries,
+the scale is $2^{-8}$ since $448/512<1+\delta<448/256$.
+The decoded value for every lane is one. Its adjacent representable
+values are $1-1/16$ and $1+1/8$, so both inputs are strictly inside
+the same rounding cell. All packets share their histograms, maxima
+and residual energies. The known pair sums are exact in both routes.
+Let $P$ take half of each pair difference. Thus $Px=\delta s$ and
+$P\hat x=0$ for the decoded input $\hat x$. A selector seeing $Px$
+would already have access to $s$. We place the cut before this product.
+Use exact real receiver arithmetic and a common relative Euclidean
+tolerance $\tau=1/96$. The fixed tolerance is a witness to an open
+separation interval, not a task-quality recommendation.
+
+\paragraph{Residual addition followed by RMS normalization.}
+The received output is $f(q+Px)$ with
+$f(y)=y/\sqrt{\|y\|^2/n+\epsilon}$, $0\le\epsilon\le1/4$.
+Use the relative error with the full-precision result as denominator.
+When $s=q$ the error is
+\[
+ 1-\sqrt{\frac{1+\epsilon/(1+\delta)^2}{1+\epsilon}}
+ \le \frac{2\delta\epsilon}{1+\epsilon}<\tau .
+\]
+This follows from $1-\sqrt{1-t}\le t$ and
+$1-(1+\delta)^{-2}\le 2\delta$. When $s\ne q$, project the difference
+of the outputs onto the orthogonal complement of $q$. The narrow
+output vanishes there. The relative error is at least
+\[
+ \frac{\delta\sqrt{1-(s^\top q/n)^2}}{1+\delta}
+ \ge \frac{\sqrt{3}}{130}>\tau .
+\]
+Hence $A_s=\{s\}$. The request can be the value of a late residual
+branch. The topology is known throughout.
+
+\paragraph{A common activation with a second matrix consumer.}
+One consumer reads pair sums, exactly preserved by the code. A second
+reads $1+q^\top Px/n$, a scalar affine output. Its narrow value is one.
+For $s=q$ the relative error is $1/65>\tau$. Otherwise the error
+is at most $\delta/(2-\delta)=1/127<\tau$. Thus
+$A_s=Q\setminus\{s\}$. This second query can also be expressed as a
+matrix product with a later vector. It is an imposed query family.
+Both proofs hold for any tolerance strictly between $1/127$ and
+$\sqrt{3}/130$ under the stated assumptions.
+
+\section{Equal exact requirements, opposite partial benefits}\label{basis1}
+Take uniform weight on each admissible pair within each graph.
+For the first receiver only singleton blocks can admit any pair.
+For $1\le M<N$ the maximum is $M-1$ singletons and one remaining
+block. For the second receiver each block $B$ loses $|B|(|B|-1)$
+admissible pairs. A partition into balanced blocks minimizes this loss
+because transferring one element from a block at least two larger
+than another strictly reduces the sum of squared sizes. Consequently
+\[
+ C_M^{\rm add}=\frac{M-1}{N},\qquad
+ C_M^{\rm query}=\frac{N^2-\sum_{j=1}^M b_j^2}{N(N-1)}
+ \quad(1\le M<N),
+\]
+where $b_j$ are the balanced sizes summing to $N$.
+Both have $C_M=1$ for $M\ge N$. In both cases perfect coverage
+requires $\lceil\log_2 N\rceil$ bits. If $q$ is known before encoding,
+one bit suffices for either decision, given free computation.
+For $N=128$ and one bit before the request, optimal coverage is
+$1/128$ versus $64/127$. A balanced partition is available from a
+single nonconstant sign coordinate of the orthogonal construction.
+The singleton construction can require a comparison with an entire
+vector. Equal storage can entail very different observation costs.
+
+These are rates conditional on admissibility. For uniform independent
+$s,q$, the first graph has only $1/N$ admissible mass and the second
+has $(N-1)/N$. To isolate the conditional effect at equal incidence,
+give each graph half its probability uniformly on the diagonal and
+half uniformly off the diagonal. Both then have admissible mass $1/2$
+under the very same joint distribution. With unit benefit per safe
+admission, their gross savings per request are $C_M/2$.
+
+\section{A matched single-coefficient test}
+The preceding pair changes two operations at once. The following
+control keeps the graph, inputs, request distribution, absolute
+coefficients, and admissibility rate fixed. Let $n=N=2^k\ge128$.
+Index the orthogonal sign rows by $u\in\{0,1\}^k$ and columns by
+$v\in\{0,1\}^k$. Use $s(u)_v=(-1)^{u^\top v}$ with exponent modulo two.
+The request $q=s(w)$ uses the same convention. For distinct $u,w$,
+pairing columns differing at one position where $u,w$ disagree
+proves orthogonality. Write $\rho=q^\top s(u)/n$, which is one
+for $u=w$ and zero otherwise.
+
+Append one packet containing 128 copies of the fixed pair
+$(1+\delta,1-\delta)$. Let $d_1,d_2$ be half differences of the
+first two pairs in that packet. Both are $\delta$ in the reference
+and zero in the narrow route. For a known sign $\sigma\in\{-1,1\}$
+the common graph computes
+\[
+ y_\sigma=1+q^\top Px/n-d_1/2+\sigma d_2/2,
+ \qquad \hat y_\sigma=1 .
+\]
+Here $P$ reads the first $n$ pairs. Only one coefficient on a
+difference changes sign. Equivalently a channel gain changes after
+the common linear map. The two effective coefficients on the original
+last affected pair reverse sign together. The absolute coefficients
+and the norm of the resulting scalar linear map agree. The two anchors
+are separate input data and undergo the same quantization as all
+other pairs. The statement concerns the specified narrow operation.
+A compiler that knows a constant anchor value and corrects its error
+creates an additional action and must be considered in practical tests.
+
+For positive sign, the relative error is zero off the diagonal and
+$1/65$ on it. For negative sign it is zero on the diagonal and
+$1/63$ off it. Hence the two coverage curves above hold for this
+single graph at every $0<\tau<1/65$. To eliminate the constant-anchor
+shortcut one can also multiply both anchor differences by an input
+sign $r\in\{-1,1\}$, and simultaneously multiply all $s(u)$ by
+$r$ before forming the input pairs. Then the entire deviation from
+one is multiplied by $r$. The zero set and the separation interval
+are unchanged. Supply $r$ to neither the selector nor the code.
+Each $u$ now has two originals with the same set of admissible requests.
+A common message per $u$ is still optimal for this distribution if $r$
+is independent of $(u,w)$. Indeed for fixed decoder rules, either
+sign may use the better safe message for $u$, which achieves at
+least the average of their two contributions. This extension still
+allows an inexpensive anchor-specific repair if the compiler may
+alter the candidate. Test that control explicitly.
+
+\paragraph{Which one-bit observations are implementable?}
+Return to fixed positive anchors. Restrict observers to recording
+the signs of $b$ specified source pair differences from the first
+$n$ pairs. The chosen column indices form a binary matrix of rank
+$j\le b$. Every nonempty message class has exactly $2^{k-j}$
+members, since observations are a linear system over binary indices.
+For $b<k$ the diagonal-only receiver has zero safe coverage with
+any such observer. The off-diagonal receiver attains
+\[
+ \frac{N-N/2^b}{N-1}
+\]
+by choosing $b$ independent columns. This attains the unrestricted
+$b$-bit bound in that receiver. Monitoring more copies of a dependent
+coordinate can give no improvement. With the variable sign extension
+one may take a ratio of each selected sign to an anchor sign, charging
+the anchor read. This restores the same parity observations.
+A dense observer testing one whole row can isolate a single index
+with one stored bit, at a different acquisition cost.
+
+\paragraph{Prediction beyond the constructed family.}
+In an arbitrary finite admissibility table, let a permitted cheap
+probe $j$ have result $p_j(s)$. For a desired safe admission $(s,q)$
+define the family of sets
+\[
+ H_t(s)=\{j:p_j(t)\ne p_j(s)\},\qquad t\text{ with }q\notin A_t .
+\]
+A fixed subset of probes can certify this pair from its readings
+exactly when it intersects every $H_t(s)$. Necessity follows from an
+indistinguishable violating source. Sufficiency follows by admitting
+when all compatible sources pass. An empty set witnesses impossibility
+for the entire probe library. When only pairs in a prescribed support
+are possible, include only $t$ for which $(t,q)$ is possible.
+Thus the cost of certifying one target is a weighted hitting-set
+problem for additive probe prices. To maximize covered weight for
+many targets under a common budget, a target contributes only when
+all of its sets are hit. Two probes can each give zero coverage and
+together give positive coverage, as in the two-bit parity construction
+with diagonal-only admission. A greedy single-probe gain need not
+reveal that opportunity. Computing all violating alternatives online
+would defeat the intended purpose. The research question is whether
+the graph can supply sparse witnesses or sufficient tests cheaply
+without materializing this table. The construction and combinatorial
+reduction are preliminary derivations, with novelty unassessed.
+
+\section{What would falsify a practical extension}
+The construction proves a difference between two families of artificial
+receivers. A native graph can correlate the request with the input,
+retain a separating accumulator, use a different rounding path, or
+make the fallback too expensive. Changing the graph also changes the
+operator, so this example alone cannot attribute the difference to
+RMS normalization. Freeze a common input and request set, vary the
+consumer while preserving legal pairs, then test whether the sizes
+and intersections of its admission sets predict the gain of a
+computable observer at a specified bit cost. Include the strongest
+fixed choice and a controller that can read the original for a price.
+A sparse archive can refute safety by one reachable collision, while
+a positive claim needs a defined family or independent test.
+No priority claim is made for the partition identity or the example.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Decision at a single cut} (p.~\pageref{basis0}) and
+\emph{Equal exact requirements, opposite partial benefits} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\title{Resource prices for screening late-consumer decisions}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Capacity shortfall and a best-case observation}\label{basis0}
+Let $n$ immutable records reach a shared barrier. The exact
+fallback for record $i$ occupies $b_i$ bytes. A certified choice
+occupies $b_i-d_i$ bytes with $d_i\ge0$, at an additional
+pre-barrier cost. Let $C$ be the arena size, let $s$ be required
+workspace, and define the shortfall
+$D=\max(0,\sum_i b_i+s-C)$. Assume that workspace and compressed
+records fit during preparation, that no backing is permitted,
+and that certification of one row does not change the choices
+available to another. At least the smallest $k$ with
+$\sum_{j=1}^k d_{(j)}\ge D$ rows must be compressed, where
+$d_{(1)}\ge \cdots\ge d_{(n)}$. The bound is attained in this
+capacity-only problem by choosing those $k$ rows. A real observer
+has to identify such choices before their information is destroyed.
+Making the oracle know $d_i$ for free gives a lower bound on
+attempts and cannot justify the cost or availability of that
+observation. If even the total admissible saving is below $D$,
+no observer meets this capacity under the same menu.
+
+\section{Resource-weighted certificates}
+Let $\mathcal A$ be the set of feasible plans after granting the
+oracle all admissible modes and exact knowledge of the future.
+For each phase $t$ and resource $j$, let $r_{tj}(a)$ denote work
+expressed as service time under plan $a$. Phases are separated
+by barriers, and each resource has unit normalized service rate.
+For every plan the elapsed time $T(a)$ is at least
+$\sum_t\max_j r_{tj}(a)$. For any nonnegative weights
+$\lambda_{tj}$ with $\sum_j\lambda_{tj}=1$ for each phase,
+\[
+  \min_{a\in\mathcal A}T(a)
+  \;\ge\;
+  \min_{a\in\mathcal A}\sum_t\sum_j\lambda_{tj}r_{tj}(a).
+\]
+When work is additive over records, the right side is a
+scalar optimization with the same capacity and precision
+constraints as the placement problem. The maximum over weights
+can be stronger than separately minimizing each resource and
+taking the maximum: different plans may attain the separate
+minima. The cost of evaluating observations and dispatch may
+be omitted from this optimistic bound, provided the compared
+implementation cannot use an action missing from $\mathcal A$.
+If the resulting lower bound exceeds the time of a feasible
+fixed route, no information-gathering rule can reverse the
+comparison without changing the action or service model.
+
+Weighting also has a limitation. Take two feasible plans and
+one phase with work vectors $(0,2)$ and $(2,0)$ on two
+resources. The best weighted lower bound is $1$, while each
+individual plan costs at least $2$. The midpoint corresponds
+to averaging across plans and does not establish that one input
+can meet a time or memory constraint. Costing an entire cohort
+requires retaining this distinction.
+
+\section{Observation and a feasible alternative}\label{basis1}
+For serialized service, when the scalar optimum itself is
+attainable by the fixed route, perfect knowledge alone cannot
+improve that objective. This says nothing about a new mode
+that fuses projection and packing or a different deadline.
+When backing is unavailable, the fixed route may instead be
+infeasible. A minimum-work plan with zero backing then answers
+a different scientific question. It quantifies how much extra
+preparation makes a given arena usable rather than treating a
+smaller transferred payload as a timing result.
+
+\section{Exact information value for two modes with nested admission}
+Fix a geometry, deadline cut and pool quota. Suppose the
+two legal schedules have input-independent costs $t_A$ and $t_B$.
+Every sample for which $B$ meets the receiving tolerance also
+admits $A$. Let $n_b$ count the samples admitting both and
+$n_a$ count the samples admitting only $A$. All remaining
+samples use a common fallback of cost $F\ge \max(t_A,t_B)$.
+Give a fixed-mode comparator the ability to invoke the
+fallback immediately on ineligible samples. If $B$ is no faster
+than $A$, committing to $A$ attains the pointwise oracle. If
+$t_B<t_A$, the oracle's improvement over the best fixed mode
+under this contract is exactly
+\[
+  \min\bigl(n_b(t_A-t_B),\ n_a(F-t_A)\bigr).
+\]
+Indeed, fixing $A$ loses its speed difference on the both-admitted
+samples. Fixing $B$ loses the fallback premium on the samples
+only admitting $A$. Common fallback cases cancel. Thus different
+numerical admission patterns only create dynamic value when
+there is also a resource-driven speed advantage for the
+stricter mode. This needs to hold inside the same configuration;
+changing the pool quota or geometry can instead select a new
+fixed schedule.
+
+This is a budget before obtaining any observations. If
+a complete-source decision requires keeping $R$ input bytes
+and shifts a frozen computation by $d$ ticks, it is only
+actionable for that schedule if the retained source fits
+through the transition and the net gain still exceeds the
+decision and waiting work. The complete-source storage statement
+assumes exact recoverability of the original source without
+backing or recomputation; a sufficient partial observation or
+a common preparatory representation can have a different cost.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Capacity shortfall and a best-case observation} (p.~\pageref{basis0}) and
+\emph{Observation and a feasible alternative} (p.~\pageref{basis1}).
+
+\end{document}

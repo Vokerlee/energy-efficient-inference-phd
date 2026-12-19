@@ -1,0 +1,182 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Signed sketches of accumulated matrix-product error}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{proposition}{Proposition}
+\title{Signed sketches of accumulated matrix-product error}
+\author{}
+\date{15 November 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Status:} established linear algebra and stochastic-estimation
+identities, with a constructed adaptive-selection counterexample.
+No new estimator, hardware implementation, or task-quality guarantee is claimed.
+
+\section{Context, operands, and error being measured}
+Consider one matrix-output tile with $M\geq1$ rows and $N\geq1$ columns.
+Its reduction is partitioned into $G\geq1$ ordered blocks of lengths $k_g\geq1$,
+where $g\in\{1,\ldots,G\}$ indexes a block. All these dimensions are integers.
+Write its real-arithmetic reference result as
+\begin{equation}
+ Y=\sum_{g=1}^G X_g W_g,\qquad
+ X_g\in\R^{M\times k_g},\quad W_g\in\R^{k_g\times N}.
+ \label{sk:reference}
+\end{equation}
+Here $\R$ is the real-number field, $X_g$ contains activation operands, and
+$W_g$ contains the other operands. Let $\widehat X_g$ be the corresponding
+approximate activation block, and $E_g=\widehat X_g-X_g$ its local residual.
+The same $W_g$ is used in both products. The introduced output perturbation
+through block $t\in\{0,\ldots,G\}$ is
+\begin{equation}
+ D_t=\sum_{g=1}^t E_g W_g\in\R^{M\times N},\qquad D_0=0.
+ \label{sk:error}
+\end{equation}
+An empty sum is zero. This error is relative to the \emph{incoming} operands;
+it excludes preceding-network error and additional multiplication/accumulation
+rounding. Bias, if present, is identical and cancels. Superscript $T$ denotes
+transpose; $\norm{A}_F^2=\sum_{i,j}A_{ij}^2$ is squared Frobenius norm and
+$\tr(A)$ is the diagonal sum of a square matrix $A$.
+
+\section{A signed streaming identity}\label{basis0}
+Choose a probe count $r\geq1$ and a matrix
+$S\in\{-1,+1\}^{N\times r}$. Keep $S$ fixed across the $G$ reduction blocks.
+The compressed state has only $M\times r$ entries:
+\begin{equation}
+ U_g=W_g S\in\R^{k_g\times r},\qquad
+ P_g=E_g U_g\in\R^{M\times r},\qquad
+ Z_0=0,\quad Z_t=Z_{t-1}+P_t.
+ \label{sk:state}
+\end{equation}
+Here $U_g$ is a projected operand, $P_g$ a signed perturbation increment,
+and $Z_t$ the accumulated projected perturbation.
+\begin{proposition}[Exact compressed state]
+For every realized sequence of residuals, including choices depending on $S$,
+$Z_t=D_t S$ in real arithmetic.
+\end{proposition}
+\begin{proof}
+Associativity and distributivity give
+$Z_t=\sum_{g=1}^t E_g(W_gS)=(\sum_{g=1}^t E_gW_g)S=D_tS$.
+\end{proof}
+In particular,
+\begin{equation}
+ \norm{Z_t}_F^2=\sum_{g=1}^t\norm{P_g}_F^2
+ +2\sum_{1\leq g<h\leq t}\tr(P_g^TP_h).
+ \label{sk:cross}
+\end{equation}
+The index $h$ denotes a second reduction block. Summing unsigned block energies
+would discard the cross terms. Projected-product identities have precedents
+in neural-operator verification~\cite[Section 3.2]{tramer2019slalom}; the
+identity above is elementary algebra, not a new projection method.
+
+\section{Norm estimation needs an independence statement}
+Now suppose all entries of $S$ are independent random signs with equal
+probabilities. Expectations in this section average over these algorithmic
+probes, not over a presumed quantization-noise distribution.
+For a fixed matrix $D\in\R^{M\times N}$ independent of $S$, define
+$q_S(D)=\norm{DS}_F^2/r$. Since $\E[SS^T]=rI_N$, where $I_N$ is the
+$N\times N$ identity,
+\begin{equation}
+ \E_S q_S(D)=\frac1r\tr(D\E[SS^T]D^T)=\norm{D}_F^2.
+ \label{sk:unbiased}
+\end{equation}
+This is the standard Girard--Hutchinson trace identity applied to $D^TD$;
+see~\cite[Section 1.1]{meyer2021hutchplusplus}.
+It assumes no independence, zero mean, or isotropy of the entries of $D$.
+However, if residual choices use $Z_t$, then $D_t$ depends on $S$ and
+\eqref{sk:unbiased} cannot simply be asserted for the resulting $D_t$.
+Adaptive-input sketch limitations are established
+in~\cite[Introduction and Section 1.1]{hardt2012adaptivesketches}.
+
+\paragraph{A two-candidate counterexample.}\label{basis1}
+Set $M=r=1$, $N=2$, and $S=(s_1,s_2)^T$, with independent uniform signs
+$s_1,s_2$. Consider two fixed row-error candidates
+$d_+=(1,1)$ and $d_-=(1,-1)$. Each has squared norm $2$.
+Select whichever candidate has smaller $q_S$ and call it $d(S)$.
+If $s_1=s_2$, choose $d_-$; otherwise choose $d_+$. Then
+$d(S)S=0$ in every case, so
+\begin{equation}
+ q_S(d(S))=0,\qquad \norm{d(S)}_2^2=2.
+ \label{sk:adaptive}
+\end{equation}
+The vector norm $\norm{d}_2$ is its Euclidean norm. This constructed selection
+example does not prove that any particular precision controller fails on
+trained networks; it disproves automatic transfer of the fixed-input identity.
+
+\section{Independent probes assess the selected error}
+Let $\mathcal F$ denote the information fixing the incoming operands, primary
+probes $S$, and all residual choices. Draw an independent audit matrix
+$T\in\{-1,+1\}^{N\times r_a}$ with $r_a\geq1$ independent uniform-sign
+columns, where $r_a$ is the audit probe count. No audit value may influence
+the choices included in $\mathcal F$. Maintain
+$A_0=0$ and $A_t=A_{t-1}+E_t(W_tT)$, so $A_t=D_tT$.
+Conditional on $\mathcal F$, $D_t$ is fixed and
+\begin{equation}
+ \E_T\left[\frac{\norm{A_t}_F^2}{r_a}\,\middle|\,\mathcal F\right]
+ =\norm{D_t}_F^2.
+ \label{sk:audit}
+\end{equation}
+For clarity, all entries of $T$ are independent of one another and of
+$\mathcal F$, not only its columns.
+Writing $B=D_t^TD_t\in\R^{N\times N}$, the conditional variance is
+\begin{equation}
+ \Var_T\left(\frac{\norm{A_t}_F^2}{r_a}\,\middle|\,\mathcal F\right)
+ =\frac{2}{r_a}\sum_{i\ne j}B_{ij}^2
+ \leq\frac{2}{r_a}\norm{D_t}_F^4.
+ \label{sk:variance}
+\end{equation}
+Here $i,j\in\{1,\ldots,N\}$ index output columns, $B_{ij}$ is an entry of
+$B$, and $\Var$ denotes variance over audit randomness. To verify the equality,
+one audit column $v$ gives $v^TBv=\tr B+2\sum_{i<j}B_{ij}v_iv_j$;
+the distinct sign-pair products have zero covariance. Average $r_a$ independent
+columns. The inequality uses $\sum_{i\ne j}B_{ij}^2\leq\norm{B}_F^2
+\leq(\tr B)^2$, since $B$ is positive semidefinite.
+
+An unbiased audit is not a samplewise upper bound. Small $r_a$ can give large
+uncertainty; repeated testing, audit-dependent retries, or reusing a seed for
+future audit-influenced inputs requires renewed analysis. Finite-precision
+projection arithmetic adds another error source. Forming $W_gS$ and $W_gT$
+also consumes operand access, arithmetic and storage; streaming notation does
+not make these operations free. No statement here bounds final task loss.
+
+\section{Relation to the other notes and provenance}
+\href{activation-error-direction.pdf}{\emph{Activation-error direction and
+matrix-output error}} explains deterministic cross terms before projection.
+\href{systematic-and-random-error-propagation.pdf}{\emph{Systematic and random
+components of propagated error}} distinguishes error means and covariances.
+The present expectation instead concerns deliberately randomized observations
+of a realized error matrix. Equations~\eqref{sk:state}--\eqref{sk:variance}
+are the displayed derivations and constructed example here, using standard
+linear/trace algebra and the cited fixed-input estimator. They do not establish
+a novel control policy or an adaptive guarantee.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{A signed streaming identity} (p.~\pageref{basis0}) and
+\emph{A two-candidate counterexample} (p.~\pageref{basis1}).
+The proofs apply under the stated hypotheses.
+
+\begin{thebibliography}{9}
+\bibitem{tramer2019slalom}
+F.~Tram\`er and D.~Boneh.
+Slalom: Fast, verifiable and private execution of neural networks in trusted
+hardware. \emph{ICLR}, 2019. Section 3.2;
+\href{https://arxiv.org/abs/1806.03287v2}{arXiv:1806.03287v2}.
+\bibitem{meyer2021hutchplusplus}
+R.~A. Meyer, C.~Musco, C.~Musco, and D.~P. Woodruff.
+Hutch++: Optimal stochastic trace estimation.
+\emph{SOSA}, pp.~142--155, 2021. Section 1.1;
+\href{https://doi.org/10.1137/1.9781611976496.16}{doi:10.1137/1.9781611976496.16}.
+\bibitem{hardt2012adaptivesketches}
+M.~Hardt and D.~P. Woodruff.
+How robust are linear sketches to adaptive inputs?
+\href{https://arxiv.org/abs/1211.1056v1}{arXiv:1211.1056v1}, submitted 2012.
+Introduction and Section 1.1; downloaded PDF internally dated 29 October 2018.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A capacity bound for canonical release after a shared reduction}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Which permutations preserve the arithmetic?}\label{basis0}
+Let $X\in\mathbb{R}^{M\times K}$ contain $M$ spatial rows, each
+with $K$ channels. A complete observation supplies a shared descriptor
+$z$. Once $z$ is fixed, each row can be transformed as
+$h_i=H(X_{i,:},z)$ and multiplied by a common matrix
+$W\in\mathbb{R}^{K\times N}$. Suppose the finite implementation of
+the row transform and matrix issue has independent per-row state and a
+fixed channel accumulation order. Then any permutation of the spatial
+row issue order gives the same indexed outputs. No permutation of
+the channel accumulation order is required. This argument also applies
+to a row-indexed mixture of implementations once their choices are
+fixed, even when the choices have different arithmetic. In ConvNeXt V2,
+the completed GRN statistics supply $z$ and the pointwise FC2 supplies
+$W$ \cite{grn,fc2}. Reordering the earlier reduction for obtaining $z$ requires its
+own arithmetic argument.
+
+Indexed output needs a sink whose addresses are independent of issue
+order, or buffering until the next consumer's release conditions hold.
+If the next operator mixes spatial positions, a row permutation does
+not change mathematical neighborhoods provided the producer writes to
+the original positions. It can change the times those neighborhoods
+become available. A FIFO alone does not provide indexed output.
+
+\section{When canonical release nearly attains maximum locality}\label{basis1}
+Before a late read, each whole row record of size $b_i>0$ bytes
+is local or in backing storage. Let $C$ be the arena size, let $s$
+be a common constant workspace, and denote $L=C-s$. Assume $b_i\le L$
+for every $i$. Once read, a record is retired. A spilled record is fetched
+once into the arena and every local row is already present at the cut.
+The record sizes are committed at placement time. There is no
+recomputation or shared data across records and the initial packing
+phase can realize the selected subset.
+Let $m$ be the total local bytes whose read steps follow the current
+step. Canonical readout requires $m+b_i\le L$ for both choices.
+If $i$ is local, its bytes are counted as resident at this step.
+If $i$ is cold, they are counted as a transient refill. A dynamic
+program scanning backwards can track $m$, adding $b_i$ for a local
+choice and keeping $m$ for a cold choice. It maximizes final $m$.
+A stable partition into local and cold records can instead optimize
+one knapsack capacity $L$.
+
+There is a causal static-order alternative. Retain the longest
+canonical prefix of rows that fits $L$, and place the suffix in
+backing. The prefix retires before any refill, so this policy is
+feasible. Let $P$ be its local bytes. If some row must spill, maximality
+of the prefix gives $0\le L-P<b_j$ for the first excluded row $j$.
+Even unrestricted indexed reads cannot retain more than $L$. Therefore
+their best possible reduction in roundtrip traffic relative to the
+prefix policy is strictly less than $2b_j$, and is zero if all rows fit.
+This is a per-cohort byte bound, independent of cohort length.
+It concerns the same representation and a decision made before
+local placements become irreversible. It does not bound recovery from
+arbitrary existing placement or additional penalties from compiler
+banking, a fixed spill layout or timing.
+
+\section{One route can be impossible at a deadline despite fewer bytes}
+If a resource must provide total work $w$ in a profile with one unit
+of capacity per tick, the route requires at least $w$ ticks. The maximum
+over resources lower bounds any overlap schedule under that work
+accounting. A legal serialized baseline supplies an upper bound on its
+optimal runtime. When an adaptive resource-work floor exceeds that
+baseline upper bound, changing only issue order or overlap cannot make
+the adaptive route faster. Reducing the work on the limiting resource,
+changing admissible representations, or reducing the set of early
+attempts can invalidate the bound and gives a concrete test for a new
+route. Common additive readiness latency can be omitted from this
+comparison only if it is added in the same way to both bounds.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Which permutations preserve the arithmetic?} (p.~\pageref{basis0}) and
+\emph{When canonical release nearly attains maximum locality} (p.~\pageref{basis1}).
+
+\begin{thebibliography}{2}
+\bibitem{grn} timm 1.0.22, \href{https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/layers/grn.py}{GlobalResponseNorm implementation}.
+\bibitem{fc2} timm 1.0.22, \href{https://github.com/huggingface/pytorch-image-models/blob/v1.0.22/timm/layers/mlp.py}{GlobalResponseNormMlp implementation}.
+\end{thebibliography}
+\end{document}

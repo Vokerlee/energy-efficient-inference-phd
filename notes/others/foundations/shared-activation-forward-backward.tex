@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\title{What can be discarded from an activation shared by two matrix products?}
+\author{}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+
+\section{Two consumers of one representation}\label{basis0}
+Consider a bias-free linear map $Y=XW$, with activation
+$X\in\mathbb R^{m\times k}$, weights $W\in\mathbb R^{k\times n}$
+and positive integer dimensions. For a scalar loss $L$, write
+$G=\partial L/\partial Y\in\mathbb R^{m\times n}$.
+The weight gradient is $X^\top G$, since
+$dL=\mathrm{tr}(G^\top X\,dW)$ at fixed $X$.
+Suppose both products read the same reconstruction $X+E$.
+We isolate the direct effect of the reconstruction error $E$
+at fixed $W$ and fixed incoming $G$, in real arithmetic.
+The two deviations are $EW$ and $E^\top G$.
+If compression occurs only after the forward product, omit the first
+constraint. Saved activation compression already has direct precedents
+such as ActNN~\cite{actnn}. We make no priority claim.
+
+\section{Exact joint invisibility}
+Let $P$ project orthogonally onto the column space of $W$ of dimension $r$.
+Let $U\subseteq\mathbb R^m$ be the span of all columns of all
+allowed late gradients, $s=\dim U$, and $Q$ its orthogonal projector.
+The allowed family is fixed for this comparison.
+An error is invisible to both products for every allowed gradient exactly when
+\[
+ E=(I_m-Q)E(I_k-P).
+\]
+Indeed $EW=0$ is equivalent to $EP=0$, and $E^\top G=0$
+for the whole family is equivalent to $QE=0$. Choosing bases
+adapted to the two subspaces leaves $(m-s)(k-r)$ independent
+real entries. Hence the joint linear map has rank
+$mk-(m-s)(k-r)=mr+s(k-r)$.
+Relative to observing $XW$ alone, the late requirement adds
+$s(k-r)$ real dimensions. For two nested request families, enlarging
+the span by $d$ dimensions adds $d(k-r)$. A full row rank $W$
+already precludes nonzero exactly invisible errors.
+These are real dimensions, not stored bits or a practical codec.
+
+\section{Finite errors and a test of the idealization}
+Allow every $G$ with $QG=G$ and $\|G\|_F\leq b$ for $b\geq0$.
+Then
+\[
+ \sup_G\|E^\top G\|_F=b\|QE\|_2 ,
+\]
+where $\|\cdot\|_2$ is the spectral norm.
+Submultiplicativity gives the upper bound. For nonzero $QE$,
+put $b$ times its leading left singular vector in one column of $G$
+and zeros elsewhere. For $QE=0$ all responses vanish.
+For a restricted reachable family the expression is only an upper bound.
+For example $m=k=2$, $n=1$, $W=(1,0)^\top$, and
+$E$ with only entry $E_{22}=1$ give zero forward error. The two
+unit requests $(1,0)^\top$ and $(0,1)^\top$ yield gradient errors
+of norms zero and one, respectively. If only the first request can
+occur, using the full unit ball gives an unnecessarily strict bound.
+
+\section{Budget for a shared approximate linear representation}
+Let $\|X\|_F\le R$ and suppose an encoder stores $d$ real linear
+measurements before the late request. Take the combined loss to be
+the sum of squared forward error and $\lambda$ times squared error
+in the weight gradient, for $\lambda\ge0$. At an error $E$ the
+worst loss over the above gradient ball is
+\[
+ J(E)=\|EW\|_F^2+\lambda b^2\|QE\|_2^2.
+\]
+Let $q=\min(s,k)$. If $q>0$, define quadratic losses
+\[
+ J_-(E)=\|EW\|_F^2+\frac{\lambda b^2}{q}\|QE\|_F^2,\qquad
+ J_+(E)=\|EW\|_F^2+\lambda b^2\|QE\|_F^2.
+\]
+Then $J_-\le J\le J_+$ by the singular values of $QE$.
+For $s=0$ use just the forward term. For a nonnegative coefficient
+$c$ in place of the second term's coefficient, the quadratic
+operator has eigenvalues
+\[
+ \sigma_j(W)^2+c\,\mathbf{1}_{i\le s},
+ \qquad 1\le i\le m,\quad 1\le j\le k .
+\]
+Here the squared singular values of $W$ are padded to length $k$,
+and the spatial basis diagonalizes $Q$. This follows by testing
+the rank-one products of those two bases.
+
+Write $\mu_{d+1}^{-}$ and $\mu_{d+1}^{+}$ for the
+$(d+1)$-st largest eigenvalues of the two operators, or zero when
+$d\ge mk$. The minimum worst shared loss over such observation
+schemes lies between $R^2\mu_{d+1}^{-}$ and $R^2\mu_{d+1}^{+}$.
+For the upper bound, observe and reconstruct the leading $d$
+eigenmodes of $J_+$. For the lower bound, any $d$ measurements
+have a null direction in the leading $d+1$ eigenspace of $J_-$.
+Inputs $+X$ and $-X$ of norm $R$ along this direction have
+identical observations. Choose one common late gradient attaining
+the spectral response of $QX$. The two true outputs
+$(XW,\sqrt{\lambda}X^\top G)$ are opposite, so any shared
+estimate has squared error at least $J(X)$ on one of them.
+The bound is therefore valid even if the late decoder depends
+on $G$. For $q=1$ the two losses coincide and give the exact
+minimax value. At zero loss the number of positive eigenvalues
+recovers the exact joint dimension above.
+
+The dimensions $d$ count real measurements, not fixed-point
+storage or cycles. The two spectral bounds can differ when a
+large-rank residual spreads its energy across many receiver
+directions. A test of finite formats should compare the exact
+spectral error to the quadratic surrogate at equal physical
+state budget, with separate control for any forward-induced
+change in the actual incoming gradient.
+
+\section{Grouped exact retention need not improve a realized gradient}\label{basis1}
+For a fixed realized late gradient, let $E_J$ and $G_J$ be
+the source error and gradient rows of group $J$, and put
+$Z_J=E_J^\top G_J$. The gradient error after exact retention
+of groups $S$ is $D_S=\sum_{J\notin S}Z_J$. Changing group
+$H\notin S$ to exact alters the squared error by
+\[
+  \|D_{S\cup\{H\}}\|_F^2-\|D_S\|_F^2
+  =\|Z_H\|_F^2-2\langle D_S,Z_H\rangle_F.
+\]
+The sign depends on the other groups. Two scalar groups with
+opposite unit contributions cancel. Retaining either one exactly
+then changes zero error into unit error. Therefore a software
+oracle at a fixed storage ceiling should optimize over subsets
+of at most the allowed size. Comparing only sets of maximal
+size can discard valid optima. In contrast, the triangle-inequality
+certificate decreases when replacing a group by an exact one; that
+certificate and the realized objective are different quantities.
+
+For a finite family of late queries, the group Gram matrix
+computes all subset objectives. Its row-level contribution is
+\[
+ \langle e_i g_i^\top,e_j g_j^\top\rangle_F
+ = (e_i^\top e_j)(g_i^\top g_j),
+\]
+where $e_i$ and $g_i$ are column vectors representing the two rows.
+The same identity applies term by term when the candidate
+also changes the incoming gradient. This allows an exact offline
+control without materializing another output-wide gradient matrix
+for each subset. It does not imply a cheap causal implementation:
+the relevant $g_i^\top g_j$ may be unavailable when the source
+must be discarded. For a known nonnegative weighted quadratic
+loss the forward result gives $g_i$ up to the late row mask, but
+that is an explicit controlled query model, not a general
+property of training graphs.
+
+\section{Few early bits may select a feasible storage action}
+Let $\mathcal Q$ be a finite family of late queries and $\mathcal A(C)$
+the storage actions feasible under the same arena capacity $C$ and
+deadline. For each action $a$ define the set $S_a\subseteq\mathcal Q$
+on which its error is below a common tolerance. Suppose the side
+message can be any deterministic function of the actual query and
+arrives before the first irreversible storage decision. The minimum
+number of distinct messages is the minimum set-cover size
+\[
+  N_C = \min\left\{ |T|: T\subseteq\mathcal A(C),\
+                           \bigcup_{a\in T}S_a=\mathcal Q \right\}.
+\]
+If this number is finite, a fixed-length message needs
+$\lceil\log_2N_C\rceil$ bits. Necessity follows because the chosen
+action for each possible message must cover every corresponding
+query. For sufficiency, assign a query to any action of a minimum
+cover that contains it. Overlapping safety sets cause no problem.
+This is generally different from sending the query's full identity.
+An infeasible query yields no cover regardless of message width.
+
+The sender must actually know that message before commitment.
+For a specified cheap hint, every class of queries that shares
+its value must be contained in the safety set of one feasible action.
+For a message released later, the actions in the cover must also
+share every irreversible prefix decision made before the message.
+Retaining the original source or supplying an equivalent reversible
+state can preserve additional choices, with its own peak and work.
+The storage cost of a late hint can be stated explicitly for
+a fixed cover. Let $S_a$ denote the groups stored raw for cover
+action $a$. Group $i$ needs $h_i$ bytes if raw and $b_i$ bytes
+if compact, with $h_i\ge b_i$. Suppose the first $j$ groups
+arrive before the hint and compact records cannot be promoted,
+refetched or recomputed. The minimum committed prefix size
+that preserves every action of this cover is
+\[
+  \sum_{i\le j} b_i+
+  \sum_{i\le j,\ i\in\bigcup_a S_a}(h_i-b_i).
+\]
+Each group requested raw by any possible action must remain
+raw. Storing this union and encoding every other group
+attains the bound for the settled prefix. The peak additionally
+includes the current source, its simultaneous destination
+when encoding out of place, and the moment of demotion.
+Therefore the best early cover can differ from the best
+late cover: minimizing the number of messages need not
+minimize the union, even if each individual action fits.
+In the uniform-group out-of-place model, this peak can be
+computed exactly for a fixed action cover and reveal boundary.
+Arrival of a kept raw group allocates $h$ bytes. Arrival of a
+group that will be compact allocates $h+b$ at its maximum and
+leaves $b$ bytes resident. At disclosure, each unnecessary raw
+prefix group briefly allocates $b$ bytes before freeing $h$.
+With no overlap or deadline between these transitions, performing
+all such demotions immediately minimizes maximum capacity.
+Their first allocation has the largest transient, and every
+demotion reduces the live byte count by $h-b$. Keeping an
+unnecessary group past that point cannot reduce any future
+allocation. Processing suffix groups with the selected
+placement now gives the least peak for this fixed cover.
+Minimizing over safe covers gives an exact memory frontier
+for this declared stage order.
+
+Holding the entire raw source is a general upper bound on
+reservation, rather than a necessary strategy for a known
+finite cover.
+
+When the hint arrives after the last group, a useful fixed
+control is to keep the union of the cover actions permanently.
+Before disclosure the two routes have the same committed
+representation and ingress peak. If the union meets every
+query's tolerance, a streamed read of the fixed union needs no
+demotions and cannot increase the ingress peak. If additionally
+raw read service is no greater than the combined compact read
+and conversion service, the fixed union dominates the delayed
+choice in serialized service for this model. Materialized
+readout can differ because of its additional live workspace.
+This reasoning requires verifying the union's numerical
+admissibility. Taking a superset of exact groups is safe for a
+monotone error certificate, but need not be safe for realized
+errors when cancellation is possible. It also does not imply
+dominance when the bit arrives early enough to avoid holding
+the union or when retaining raw data creates additional
+movement later in the graph.
+
+The cover result concerns a fixed set of source rows and admissible
+queries. A reusable message class needs validation under new data,
+and a hint inferred from the already completed forward result has
+a stricter information contract than the ideal oracle above.
+
+\section{Transfer of a hint policy across cohorts}
+Suppose the same hint function is used on several cohorts $c$.
+For hint value $b$, let $F_{c,b}$ be the placements that pass all
+cohort-$c$ queries with that value. A frozen codebook has to choose
+one placement in $\bigcap_c F_{c,b}$ for each $b$. After choosing
+these actions, it must also satisfy the common-prefix peak for
+their union at the stated reveal boundary. It is insufficient
+that each cohort separately has a feasible codebook. The maximum
+of the individual cohort-optimal peaks is a lower bound on
+the best simultaneous peak, since an individually optimal
+placement may change with the cohort. A single fixed placement
+is the special case with only one hint value.
+A held-cohort oracle can identify the opportunity for
+data-dependent placement, but its result cannot be attributed
+to the hint unless the information for selecting that codebook
+was also available before irreversible storage.
+
+\section{Where a useful research result would have to go further}
+If the forward change also changes $G$ by $D$, the exact gradient
+difference becomes $E^\top G+X^\top D+E^\top D$.
+A post-forward cache and a shared lossy representation need distinct
+controls. An observed low-dimensional gradient span need not contain
+future gradients. Test it on unseen requests, include the cost of
+retaining its description, and compare with recomputation and separate
+representations. The projection above is an analytical tool. Applying
+a dense projection may cost as much as the original product.
+No claim follows about optimization trajectories or convergence.
+
+\section*{Basis of the conclusions}
+The analytical argument uses \emph{Two consumers of one representation} (p.~\pageref{basis0}) and
+\emph{Grouped exact retention need not improve a realized gradient} (p.~\pageref{basis1}).
+Related checks are linked below. Each record applies only
+to the configurations and checks described in each record.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-18-shared-activation-late-gradient/README.md}{2026-12-18 shared activation late gradient}.
+\end{itemize}
+
+\begin{thebibliography}{1}
+\bibitem{actnn} J. Chen et al.
+\href{https://proceedings.mlr.press/v139/chen21z.html}{ActNN}.
+ICML, 2021. Background on saved activations. The elementary
+linear algebra above is derived here.
+\end{thebibliography}
+\end{document}

@@ -23,6 +23,14 @@ The resource being bounded changes from one question to the next.
 
 ## Others
 
+Supporting notes are grouped by the question they address. The four Core notes above form the main argument.
+
+| Topic | Question | Notes |
+|---|---|---:|
+| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 29 |
+
+### Earlier notes and methodology
+
 | Note | What it explains | Files |
 |---|---|---|
 | Scaling granularity, range and quantization resolution | Integer resolution versus floating exponent range; conditional binary-scale FP8 rounding invariance, its boundary cases and the separate cost of scale groups inside physical reductions. | [PDF](scaling-range-and-resolution.pdf) · [LaTeX](scaling-range-and-resolution.tex) |
