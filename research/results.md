@@ -275,3 +275,28 @@ the optimum is $\log_2 N+O(1)$ bits. Exact blocks of $B$ terms reduce
 the boundary cost to $\log_2(N/B)+O(1)$ bits for $B$ dividing $N$.
 This excludes the block adder. For several keys the note gives an exact
 interval update test. The area bound applies to the single-count case.
+
+## Normalization context
+
+[When does learning the normalization context earlier save memory?](../notes/supporting/context-timing-and-normalized-reductions.pdf) · [Proof](../notes/supporting/context-timing-and-normalized-reductions.tex)
+
+Keep the binary reduction and [monotone test](#monotone-receivers).
+A public parameter is available either throughout the stream or only
+at the final query. With $m$ parameters, the largest possible ratio of
+late to early peak state counts is of order $\min(m,1+\log N)$.
+The late controller must handle the union of the conflict regions.
+Rectangles spanning different scales attain the bound.
+
+For a single nonnegative coordinate of RMSNorm, absorb the other
+coordinates and the stabilizer into a positive side norm $z$.
+After a fixed rescaling the score for total $s$ is
+$s/\sqrt{s^2+z^2}$. The threshold remains late in both cases.
+For any set of legal side norms and any common ambiguity band, two
+rectangles cover the union of conflicts with area bounded by a constant
+times the largest individual area. Consequently early disclosure saves
+at most a constant number of bits in the worst case.
+
+The range of legal inputs can matter much more. At fixed score tolerance
+strictly between zero and one and $0<z\le Z$, both state counts are
+$\Theta(1+\min(N,Z))$, with constants depending on the tolerance.
+This is a storage bound for a single coordinate in real arithmetic.

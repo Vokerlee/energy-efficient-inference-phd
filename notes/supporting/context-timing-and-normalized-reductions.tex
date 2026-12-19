@@ -1,0 +1,286 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\early}{S_{\mathrm{early}}}
+\newcommand{\late}{S_{\mathrm{late}}}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{2em}
+\title{When does learning the normalization context earlier save memory?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller accumulates a binary dot product before a monotone test.
+Giving the controller a public parameter at the beginning instead of
+the end can save order $\log_2\log N$ bits for a length-$N$ stream.
+We derive a sharp worst-case bound and then give a sufficient geometric
+condition for the saving to stay bounded. A single nonnegative coordinate
+of RMS normalization satisfies this condition for every nonempty set
+of legal positive side norms, even with a tolerance varying with $N$.
+The range of legal side norms can still change the order of storage.
+\end{abstract}
+
+\section{Separate the timing of information from its range}
+
+A row of $N\ge1$ ones multiplies an arbitrary binary input, giving
+a total $s$. A downstream operation has parameter $z$ in a nonempty
+set $\mathcal Z$. For each $z$ and late query $q$, low totals force
+acceptance, high totals force rejection and the rest permit either
+answer. The two forced regions are disjoint initial and final segments.
+All streams are legal for every parameter and query. The query set may
+depend on $z$.
+
+In the early experiment $z$ is visible throughout, including at the
+decoder, without consuming controller state. In the late experiment $z$
+arrives with $q$ after the last input. In both cases $q$ is late.
+Write $\early$ and $\late$ for the minimum peak state counts of
+deterministic one-pass controllers. The step number is public.
+The cost excludes combinational logic, parameter delivery and the
+answer wire. Early access is an optimistic bound on a real hint.
+
+\paragraph{The reduction to a grid.}
+For each $z$ let $D_z$ consist of nonnegative integer pairs $(x,y)$
+for which some common query forces acceptance at total $x$ and
+rejection at total $N-y$. The set is downward closed in
+$\Delta_N=\{(x,y)\in\Z_{\ge0}^2:x+y<N\}$. In particular, if
+acceptance is forced at $F_z(s)\le q$ and rejection at $F_z(s)>q+b$
+for nondecreasing $F_z$, $b\ge0$ and all real thresholds $q$, then
+\[
+             D_z=\{(x,y)\in\Delta_N:F_z(N-y)-F_z(x)>b\}.
+\]
+It suffices to allow all attainable scores as thresholds.
+
+Write $S(D)$ for the optimal width for a conflict region $D$. We use
+the single-count theorem in \cite{grid}. For any finite downward
+closed $E$, let $c(E)$ count the minimal points of its complement
+in the nonnegative grid. Then
+\begin{align*}
+ P(D)&=\min_{D\subseteq E\subseteq\Delta_N,\ E\ {\rm downward\ closed}}
+                  \max\{c(E),|E|/N\},\\
+ P(D)&\le S(D)\le18P(D),\\
+ \early&=\max_z S(D_z),\qquad \late=S\left(\bigcup_z D_z\right).
+\end{align*}
+The last line follows because an early controller can choose a
+different transition system for each $z$, while a late one must cover
+every common-query conflict. Only finitely many distinct regions occur
+even for infinite $\mathcal Z$.
+
+\section{A sharp general timing bound}
+
+\begin{lemma}\label{lem:rectangle}
+A rectangle of $X$ columns and $Y$ rows anchored at the origin,
+clipped to $\Delta_N$, has at most $2+4XY/N$ corners in its complement
+for $1\le X,Y\le N$. For a union of downward closed regions, the
+corner count is at most the sum of their counts.
+\end{lemma}
+\begin{proof}
+Without clipping the count is two. If clipping removes a point then
+$\max(X,Y)>N/2$. The number of corners is at most $1+\min(X,Y)$
+by counting distinct positive row or column lengths. This gives
+the stated bound. Row lengths of a union are pointwise maxima, so
+each positive length occurs in some constituent.
+\end{proof}
+
+\begin{theorem}\label{th:timing}
+For $m$ possible parameters,
+\[
+  1\le\frac{\late}{\early}
+        \le O\big(\min\{m,1+\log_2 N\}\big).
+\]
+The logarithmic bound also holds for arbitrary parameter sets.
+The order is attainable for every $m\ge1$ as $N$ grows.
+\end{theorem}
+\begin{proof}
+Taking the union of the $m$ individual optimal covers gives the linear
+bound by Lemma~\ref{lem:rectangle}. For the other bound, assume the
+union of conflicts is nonempty and put
+\[
+ K=\max_{(x,y)\in\cup_z D_z}(x+1)(y+1).
+\]
+A witnessing region contains its entire predecessor rectangle, so
+$\early\ge\max(1,K/N)$. Use one-based column indices $u=x+1$.
+For each nonempty range $a\le u<2a$, where $a$ runs over powers of
+two, cover its conflicts by a rectangle at the origin of width
+$\min(N,2a-1)$ and height equal to the largest column height in the
+range. The rectangle has area at most $2K$. Clip to $\Delta_N$.
+The union covers all conflicts, and each rectangle costs
+$O(1+K/N)$ in both area divided by $N$ and corner count.
+
+For sharpness let $N\ge8$, $r=\min(m,\lfloor\log_2 N\rfloor-1)$.
+For $i=1,\ldots,r$ use rectangles of width $2^i$ and height
+$\lfloor N/2^i\rfloor$. They lie in $\Delta_N$ and have area at most
+$N$. Such a rectangle of size $X$ by $Y$ is realized by forcing
+acceptance at $s<X$ and rejection at $s>N-Y$. Equivalently, use the
+same score $s$ with parameter-dependent thresholds. Extra parameters
+can repeat a test. Early width is bounded. The last half of the columns
+of each rectangle contributes at least $N/4$ cells disjoint from the
+corresponding contributions of the others. Therefore $\late\ge r/4$.
+\end{proof}
+
+\paragraph{A sufficient condition for bounded benefit.}
+If the union lies in a fixed number of origin rectangles, each of area
+at most a fixed multiple of $\max_z|D_z|$, clipping the rectangles
+and applying the lemma gives $\late=O(\early)$. This condition uses
+the shapes reachable by the particular receiver. It is independent of
+the number of possible parameters.
+
+\section{One coordinate of RMS normalization}
+
+Let $d\ge2$ and let a real vector have first coordinate $s$ and remaining
+coordinates $v$. With stabilizer $\varepsilon\ge0$, unit gain and
+division of the normalized coordinate by $\sqrt d$, its score is
+\[
+ F_z(s)=\frac{s}{\sqrt{s^2+z^2}},\qquad
+ z=\sqrt{\|v\|_2^2+d\varepsilon}>0 .
+\]
+This follows by expanding the mean square \cite{normalization}. The
+public parameter is the side norm $z$. Even early disclosure does not
+reveal the full denominator, which depends on the unknown sum. We
+study the late threshold test above with $0\le b<1$. For $b\ge1$
+there are no conflicts. Define
+\[
+ A_*=\max_{z\in\mathcal Z}|D_z|.
+\]
+
+\begin{theorem}\label{th:rms}
+Uniformly over $N$, $b$ and every nonempty $\mathcal Z\subset(0,\infty)$,
+\[
+      \early=\Theta(1+A_*/N),\qquad
+      \late=\Theta(1+A_*/N).
+\]
+In particular, making the side norm public early saves at most a
+constant number of bits in this worst-case model.
+\end{theorem}
+
+\subsection{How much of a bounding rectangle is necessary?}
+
+Discard parameters with $F_z(N)\le b$, which have empty regions.
+For a remaining $z$ set $p(t)=t/\sqrt{1-t^2}$ for $0\le t<1$, and
+\[
+ \alpha_z=z\,p(F_z(N)-b),\qquad
+ \beta_z=N-z\,p(b),\qquad
+ X_z=\lceil\alpha_z\rceil,\quad Y_z=\lceil\beta_z\rceil .
+\]
+Solving $F_z(s)=t$ gives $s=z\,p(t)$. Testing the two axes shows
+that the smallest origin rectangle containing $D_z$ has width $X_z$
+and height $Y_z$. Strict inequalities explain the ceilings, including
+integer intercepts.
+
+\begin{lemma}\label{lem:density}
+For every nonempty region $|D_z|\ge X_zY_z/256$.
+\end{lemma}
+\begin{proof}
+Write $\alpha=\alpha_z$, $\beta=\beta_z$, $F=F_z$ and $c=1/16$.
+At the intercepts $F(\alpha)=F(N)-b=F(N)-F(N-\beta)$.
+It suffices to show
+\[
+          F(N)-F(N-c\beta)<F(\alpha)-F(c\alpha).
+\]
+If $\alpha\le z$, concavity bounds the left side by $cF(\alpha)$.
+Also $F(c\alpha)\le c\sqrt2\,F(\alpha)$, which proves the strict
+inequality. If $\alpha>z$, use the decreasing derivative
+$F'(s)=z^2/(s^2+z^2)^{3/2}$. Then
+\begin{align*}
+ F(N)-F(N-c\beta)&\le\frac{c}{(1-c)^3}\frac{z^2}{N^2},\\
+ F(\alpha)-F(c\alpha)&\ge
+    (1-c)\alpha F'(\alpha)
+    \ge\frac{1-c}{2^{3/2}}\frac{z^2}{N^2}.
+\end{align*}
+The second coefficient is larger. Thus every integer point with
+$0\le x\le c\alpha$, $0\le y\le c\beta$ is a conflict. The numbers
+of such coordinates are at least $X_z/16$ and $Y_z/16$, since
+$\lfloor u/16\rfloor+1\ge\lceil u\rceil/16$ for $u>0$.
+\end{proof}
+
+\subsection{Two rectangles cover all possible side norms}
+
+Split the nonempty regions according to $\beta_z\ge N/2$ or
+$\beta_z<N/2$. In the first class, choose the largest integer width
+$X_z$ and use the full height $N$. The resulting rectangle has
+area at most $512A_*$ by Lemma~\ref{lem:density} for that same $z$.
+
+The second class exists only for $b>0$. Every member satisfies
+\[
+           N/(2p(b))<z<N/p(b).
+\]
+Choose $z_1$ attaining the largest integer height and $z_2$ attaining
+the largest integer width in this class. If $z_1\le z_2$, then
+$p(F_{z_1}(N)-b)\ge p(F_{z_2}(N)-b)$ and $z_1>z_2/2$.
+Hence $X_{z_2}\le2X_{z_1}$. If $z_1>z_2$, monotonicity of $\beta_z$
+gives $Y_{z_2}=Y_{z_1}$. In both cases the rectangle with these two
+largest dimensions has area at most $512A_*$. Omit empty classes.
+The sufficient condition now proves Theorem~\ref{th:rms}, since the
+lower bound is $\max(1,A_*/N)$ and the two rectangles give a matching
+upper bound in order.
+
+\section{Which parameter ranges change the order?}
+
+\paragraph{Unrestricted positive side norms.}
+For $0<u<v$, write $r=v/u$ and $a=r^{2/3}$. Differentiating
+$F_z(v)-F_z(u)$ in $z^2$ gives the unique maximum at
+$z^2=u^2a(a+1)$, since the derivative has the sign of
+$u/(u^2+z^2)^{3/2}-v/(v^2+z^2)^{3/2}$.
+Substitution gives
+\[
+  \max_{z>0}(F_z(v)-F_z(u))=\frac{a-1}{\sqrt{a^2+a+1}} .
+\]
+This increases strictly from zero to one as $a$ increases from one
+to infinity. Let $a_b\ge1$ solve $(a_b-1)/\sqrt{a_b^2+a_b+1}=b$
+and let $\theta_b=a_b^{-3/2}$. The union of conflicts is exactly
+\[
+         x<\theta_b(N-y),\qquad (x,y)\in\Delta_N .
+\]
+For $x=0$ the supremum is one and a finite $z$ exceeds the tolerance.
+The area is between $\theta_b N(N+1)/2$ and that value plus $N$,
+by summing the row widths. A counter saturating at
+$\lceil\theta_b N\rceil$ suffices, since no two totals at or above
+that limit can conflict. The area lower bound and Theorem~\ref{th:rms}
+give $\early,\late=\Theta(1+N\theta_b)$.
+
+As $b$ approaches one, rationalizing the difference between
+$\sqrt{a_b^2+a_b+1}$ and $a_b-1$ gives $1-b=\Theta(1/a_b)$.
+Thus the state count scales as $1+N(1-b)^{3/2}$ up to constant factors
+in this regime. This statement concerns an increasing ambiguity band.
+It does not describe the high-accuracy limit $b\to0$.
+
+\paragraph{An upper bound on the side norm.}
+Fix $0<b<1$ and let $\mathcal Z=(0,Z]$. For every legal $z$,
+$\alpha_z\le Zp(1-b)$, so a saturated counter of width
+$O_b(1+\min(N,Z))$ suffices. For a lower bound take
+\[
+ t=(1+b)/2,\qquad z_0=\min\{Z,N/(2p(t))\}.
+\]
+Then $F_{z_0}(N/2)\ge t$. For $x<z_0p(t-b)$ and $y\le N/2$
+the gap exceeds $b$. This rectangle gives
+$\Omega_b(1+\min(N,Z))$ states, including the trivial one-state
+lower bound. Therefore a fixed cap and a cap proportional to $N$
+can produce bounded and linear state counts respectively. This is
+a change of legal inputs. It cannot be attributed to earlier delivery
+of the very same parameter.
+
+\paragraph{Interpretation.}
+For this single-coordinate decision, even an ideal early side channel
+cannot remove a growing number of bits from the worst-case controller.
+This leaves open constant savings, average storage and changes of
+latency. The proof assumes a nonnegative binary reduction and a common
+side norm for every compared pair. Joint norm tests, signed inner
+products with restricted suffixes, correlated vector coordinates,
+finite rounding and task-level outputs require a new conflict analysis.
+No performance measurement or claim of publication priority is made.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{grid}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/802ddf7754acf3aebbfccd73f1d5eb072ddc8c1a/notes/core/monotone-receivers-and-streaming-memory.tex}{How a nonlinear receiver determines memory during a reduction}.
+Conflict regions, the area lower bound and the constructive covering theorem.
+\bibitem{normalization}
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/802ddf7754acf3aebbfccd73f1d5eb072ddc8c1a/notes/supporting/normalization-metric-information-20261211.tex}{Normalization error: sufficient metric records and consumer scope}.
+Real normalization and the need to specify which output is observed.
+\end{thebibliography}
+\endgroup
+\end{document}
