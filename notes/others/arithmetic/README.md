@@ -1,6 +1,6 @@
 # Representation and arithmetic
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **What can the operand format represent exactly?**
 

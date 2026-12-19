@@ -1,6 +1,6 @@
 # Observations and encodings
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **What can a controller know before it commits to an operation?**
 

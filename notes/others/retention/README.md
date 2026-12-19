@@ -1,6 +1,6 @@
 # Retention and capacity
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **What occupies the storage while a decision is pending?**
 

@@ -1,11 +1,7 @@
 # Research notes
 
-Independent pieces of theory, comparison principles, research methodology and
-grouped observations about neural workloads, for reuse in research and
-publications. Each note keeps its context, assumptions, definitions, supporting
-reasoning, evidence limits and references in one standalone LaTeX source.
-Related observations belong together; an individual measurement normally stays
-in its experiment report or model record.
+Read [Core](#core) for the main argument. Use [Supporting](#supporting)
+to revisit one assumption. Consult [Others](#others) for a specific case.
 
 ## Core
 
@@ -41,59 +37,29 @@ Open one group when a specific assumption or design choice changes.
 - [When can a precision choice be delayed?](supporting/README.md#precision-and-storage)
 - [Does a theoretical difference affect the hardware decision?](supporting/README.md#hardware-comparisons)
 
+The [supporting index](supporting/README.md) lists four notes per question
+and explains when each is useful.
+
 ## Others
 
-| Topic | Question | Notes |
-|---|---|---:|
-| [Decision memory in tensor graphs](others/foundations/README.md) | What information must survive the loss of an input? | 18 |
-| [Representation and arithmetic](others/arithmetic/README.md) | What can the operand format represent exactly? | 32 |
-| [Rounding and error propagation](others/rounding/README.md) | Which error components can reinforce or cancel? | 43 |
-| [Convolution and matrix algorithms](others/convolution/README.md) | How does the lowering affect what must be carried through the matrix operation? | 13 |
-| [Observations and encodings](others/observation/README.md) | What can a controller know before it commits to an operation? | 29 |
-| [Decisions and continuation](others/decisions/README.md) | Which later decisions can still be implemented? | 19 |
-| [Precision and numerical feasibility](others/precision/README.md) | When does one numerical choice dominate another? | 29 |
-| [Scheduling and service](others/scheduling/README.md) | When does a feasible operation fit the schedule? | 17 |
-| [Retention and capacity](others/retention/README.md) | What occupies the storage while a decision is pending? | 31 |
-| [Attention, normalization and nonlinear operations](others/receivers/README.md) | Which features of the downstream operation determine a safe error bound? | 22 |
+The [reference catalogue](others/README.md) groups specialized analyses,
+counterexamples and workload studies by topic. Each topic links to the
+sources, PDFs and available evidence.
 
-### Earlier notes and methodology
+## Build and reuse
 
-| Note | What it explains | Files |
-|---|---|---|
-| A controlled search process for inference optimizations | Evidence gates, stronger baselines and arithmetic controls; observation-to-decision reasoning, negative outcomes and reopening conditions; combined contributions and evaluation of the search method itself. | [PDF](optimization-search-methodology.pdf) · [LaTeX](optimization-search-methodology.tex) |
-| Generative inference: workload scope and optimization relevance | Pinned SANA/LTX whole-request profiles, decoder versus denoiser relevance, temporal causality and chunking, and shared activation consumers; exact evidence boundaries. | [PDF](generative-workload-scope.pdf) · [LaTeX](generative-workload-scope.tex) |
-
-
-Notes distinguish established theory, conditional reasoning, measured properties
-of specific configurations and proposed methodology. An identity, reflection or
-small experiment does not establish a new algorithm, general model behavior,
-preserved task quality or energy savings. Check the evidence scope before reuse.
-
-## Build
-
-Run from this directory with `latexmk` and `pdflatex` installed:
+From this directory, use Make with latexmk and pdflatex.
 
 ```sh
-make
+make core/decision-memory-across-cuts.pdf
 make supporting/activation-error-direction.pdf
-make core/observation-work-and-bits.pdf
-make clean
+make others/methodology/generative-workload-scope.pdf
 ```
 
-PDFs are written beside their sources. Auxiliary files stay in `build/`.
-`make clean` removes generated PDFs as well as auxiliary files; run `make`
-again to regenerate them. Published sources and their compiled PDFs are tracked.
+Run `make` to build all notes. `make clean` removes the generated PDFs and
+the temporary files under `build/`. Run `make` again to restore the PDFs.
 
-## Reuse
-
-Use the source linked in the index to reuse a derivation, methodological rule or
-grouped observation together with its definitions and assumptions. Retain the
-citations supporting reused results and
-distinguish them from the note's own derivations and examples. Each source embeds
-its bibliography so it can compile independently. Update this index when adding
-a note; describe its precise content so related results can be found quickly.
-
-Keep raw statistics and model-specific reproduction details in the experiment
-repository. Private goals, plans and unapproved architecture details stay outside
-published notes. The notes support the search for useful dissertation results;
-maintaining them is not a substitute for that search.
+Keep each derivation with its assumptions, citations and scope. Link measurements
+to the exact report used. Place a new note in Core only when the main argument
+depends on it. Use Supporting for reusable results that change a design choice
+or a bound across cases. Use Others for narrower cases and workload records.

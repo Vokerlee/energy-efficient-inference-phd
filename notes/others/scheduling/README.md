@@ -1,6 +1,6 @@
 # Scheduling and service
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **When does a feasible operation fit the schedule?**
 

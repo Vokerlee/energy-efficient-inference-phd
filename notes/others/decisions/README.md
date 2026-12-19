@@ -1,6 +1,6 @@
 # Decisions and continuation
 
-[Core and other topics](../../README.md)
+[Specialized references](../README.md) · [Reading guide](../../README.md)
 
 **Which later decisions can still be implemented?**
 
