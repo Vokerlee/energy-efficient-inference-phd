@@ -80,6 +80,20 @@ release tick rules out 32 ticks even with disjoint allocation in
 these cases. The next reader's own service deadline can therefore
 change which exact address plan is useful.
 
+The [paired SANA reader-calendar comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/537bdcd36a9a3aed7dcce98b337cff4cfe160025/reports/statistics/2026-12-21-sana-reader-calendar-commitment/README.md)
+keeps the added reader's identity fixed and changes its ready tick.
+The finite command search separates per-history deadline feasibility
+from the ability to share an address map and prefix. Eleven of twelve
+paired contracts fail in at least one history even with advance
+knowledge and separate layouts. For the remaining pair, a fixed
+capture and service at tick 23 satisfies both reader windows and
+finishes the cohort at tick 32 within 5,888 B. A zero- or one-tick
+notification opens no additional pair. Together with the undisclosed
+reader experiment, this isolates a case in which an early identity
+hint changes feasibility and a ready-time variation which a fixed
+reservation already handles. The ready cycles are controlled model
+inputs.
+
 The [residual-conditioned retention test](https://github.com/Vokerlee/tensor-inference-experiments/blob/4f461c26e618c7b83e4d66c267454b6fa0be41ce/reports/statistics/2026-12-20-residual-conditioned-retention/README.md)
 encodes an exact correction to the new residual instead of saving
 the original skip alone. It reduces aligned bytes relative to the
