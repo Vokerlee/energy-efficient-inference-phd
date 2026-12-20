@@ -587,6 +587,19 @@ This specifies an empirically viable one-beat representation
 for the tested slice. The next block and final image
 quality remain open to measurement.
 
+The [mixed-panel format comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/dbbcf65bd934f76a248c9fa58269b75eb6366c76/reports/statistics/2026-12-20-sana-feedback-format-menu/README.md)
+exhausts the K8/K16 FP16 and INT8 panel assignments. A fixed
+layout selected on the first 16 archived rows uses INT8 in eight
+of nine panels at each save and meets both local error tests on
+all 64 rows. At the modeled first-tile deadline, it completes Q/K
+export in 2,758,267 ticks versus 2,843,208 for fixed FP16. With
+combined scale and format metadata, a row oracle saves another
+54 KiB of feedback reservation. Its paid schedule takes
+2,764,063 ticks and its free-flag control takes 2,748,191.
+A smaller SRAM budget can therefore change which comparison to
+make. A time advantage at the tested budget requires a cheaper
+causal flag or other savings elsewhere in the graph.
+
 The [early SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c0df63603f34aea0d0da9ae499c0cc4541dd2aef/reports/statistics/2026-12-20-sana-fc2-early-residual/README.md)
 folds the skip into the saved projection at K8 or K16.
 Unlike the two live Wan operands, the skip and projection
