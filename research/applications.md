@@ -636,6 +636,17 @@ at the start of the competing job suffices to retain the tighter
 per-phase deadlines for both lowerings. The tested advance
 notices add no benefit to these targets.
 
+The [Wan deferred-write replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d4f4ce3391d600a18d7bde6c8bbfaf0bf5e05ee9/reports/statistics/2026-12-20-wan-launch-overwrite/README.md)
+assigns the extra result word to a raw source address after its
+last reader. It saves 512 B in the three launch-limited cases
+and preserves the 256 B/tick port profile's first and final
+deadlines. The concrete write starts 12 ticks after the last
+read in direct convolution and 42 ticks after it in Winograd.
+With narrower feedback the same capacity saving holds against
+the wider arena at matched bandwidth. Both schedules finish
+later. The four compulsory intake failures remain even with
+deferred allocation.
+
 The [one-state Wan replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b904da044fe78ff053eec692a7b5744a2183772b/reports/statistics/2026-12-20-wan-inverse-shared-state/README.md)
 changes that representation. Seeding the late plane with the
 inverse prefix and accumulating its signed contributions needs
