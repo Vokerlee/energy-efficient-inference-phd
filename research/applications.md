@@ -748,6 +748,19 @@ that deadline. This transfers the ConvNeXt capture-lifetime idea
 to repeated matrix readers while the distinct BF16 residual
 remains live for its later skip.
 
+The [SDXL neighbor migration](https://github.com/Vokerlee/tensor-inference-experiments/blob/875cfed67b00286d214b8a026aa426ff4b994a69/reports/statistics/2026-12-20-sdxl-neighbor-range-migration/README.md)
+transfers the idea of releasing only an intersecting range to a
+different owner and consumer. When the conflicting reader is late,
+a staged copy of 128 KiB of the neighboring shortcut opens the
+resident Conv2 checkpoint. It charges 256 KiB of backing motion
+against 1 MiB for spilling and restoring the whole checkpoint.
+The frozen entry rule saves 9,296 modeled ticks at 128 B/tick
+for both producer counts. Serving the ready neighbor first recovers
+960 of the 1,376 ticks lost on that output, at a cost of 32 ticks
+to the whole cut. At 32 B/tick with four producers the same
+priority costs 35,348 ticks. This keeps both output deadlines and
+the shared transfer path in the criterion for placement.
+
 The [QKV boundary exchange](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8f8f1df58300a8546d066c967fc91b0e52d8d02/reports/statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
 uses the remaining 32 KiB as a rolling exchange between activation
 and weight records. A paired edge schedule interleaves two exact K
