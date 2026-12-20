@@ -1398,6 +1398,21 @@ dominate. These results isolate format, placement and receiver
 as distinct conditions for using one beat. The archive does
 not verify SANA's half-width feedback.
 
+The [sparse exact-lane comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/a805a1652a6e7060d3105bd741161b312daecf2b/reports/statistics/2026-12-20-feedback-exact-lanes/README.md)
+fits a 127 B feedback record on the 96-active-lane ConvNeXt
+cut by excluding four FP32 values when choosing the INT8 scale.
+All 96 held rows pass the inherited 1/128 BF16 receiver
+threshold. Uniform INT8 passes 47. At 1/256 the same mixed
+record passes 56 while a fixed full-beat BF16/FP16 choice
+can cover the archive. Neither early guard can certify
+the tested prefix even when given its input group maxima.
+The full-width Wan graph has room only for a lower base
+precision under the same half-slot cap. Its tested
+INT4-plus-exact-lane records fail the combined local contract.
+These comparisons identify an empirical ConvNeXt capacity
+opportunity. They leave its safe admission and physical
+half-slot service open.
+
 The [mixed-feedback and lane-layout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0d1a3f141f1793f10f0119b9904fcdfb60498724/reports/statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
 permits a separate static format pair per ConvNeXt block. At the
 stricter 1/256 contract, the strongest static choices put both
