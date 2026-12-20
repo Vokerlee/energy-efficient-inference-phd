@@ -1143,6 +1143,19 @@ to the whole cut. At 32 B/tick with four producers the same
 priority costs 35,348 ticks. This keeps both output deadlines and
 the shared transfer path in the criterion for placement.
 
+The [split SDXL checkpoint comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/69d865568bf12be2d87a0e22398380ceab00bed7/reports/statistics/2026-12-20-sdxl-checkpoint-range-spill/README.md)
+leaves the BF16 neighbor in place and diverts two 64 KiB FP32
+batches at the producer. This reduces the checkpoint's backing
+round trip from 1 MiB to 256 KiB and fits alongside the full
+neighbor in the 2 MiB result arena. At the archived ready-half
+deadline of 60,497 ticks, the split finishes 4,528 model ticks
+before paid neighbor migration with matched port reservation.
+At the tighter 52,513-tick deadline, reserving each port until
+the ready half's last use lets both routes deliver that half at
+tick 6,160. Neighbor migration then leads by 864 ticks at equal
+targeted backing volume. This distinguishes physical feasibility
+from a deadline-dependent ranking of two exact placements.
+
 The [QKV boundary exchange](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8f8f1df58300a8546d066c967fc91b0e52d8d02/reports/statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
 uses the remaining 32 KiB as a rolling exchange between activation
 and weight records. A paired edge schedule interleaves two exact K
