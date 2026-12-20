@@ -513,6 +513,17 @@ dominate. These results isolate format, placement and receiver
 as distinct conditions for using one beat. The archive does
 not verify SANA's half-width feedback.
 
+The [bounded SANA FC2 replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cf5aae4ff6049e6e5d818daeffd41ef3b19bf8c3/reports/statistics/2026-12-20-sana-fc2-feedback-precision/README.md)
+adds evidence at the scheduled K8/K16 boundary. It verifies
+two native projection tensors against their archived hashes.
+On 64 sampled rows, FP16 feedback has maximum relative
+error 0.0695% after residual addition and 0.0693% after
+a centered-normalization diagnostic. Both are below
+the 1/256 local budget. BF16 also passes that budget.
+This specifies an empirically viable one-beat representation
+for the tested slice. The next block and final image
+quality remain open to measurement.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
