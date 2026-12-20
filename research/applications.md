@@ -474,6 +474,18 @@ distinguishes a consumer that depends on one early row from a consumer
 that awaits all rows. Both conclusions depend on the modeled ports and
 a single near-core context.
 
+The [feedback resource sensitivity replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d48877ce9dd0a9c2c19dd9e502561c75aaef6bc/reports/statistics/2026-12-20-sana-feedback-resource-sensitivity/README.md)
+separates the capacity of retained partials from their
+transfer service. At 1.5 MiB and 32 B/tick DMA, a nine-context
+FP32 overflow per full cohort lets an eight-block plan move
+from 341 to 342 rows, reducing the cohort count from four
+to three. It saves 184,049 ticks over the same K order at
+341 rows. Paid narrow storage has a faster realized full-layer
+schedule, but it gives up early row delivery. The exact-overflow
+lower bound still overlaps the narrow schedule. This identifies
+a precise static capacity boundary and an exact alternative,
+with the numerical viability of narrow feedback left open.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
