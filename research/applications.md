@@ -1457,6 +1457,17 @@ raw skip and row-zero QKV must meet the backed deadlines.
 The comparison transfers the endpoint method and bounds the
 value of the same architectural feature on a different graph.
 
+A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
+keeps each native order and inserts the same background request at
+different phases. A 256-tick request can change the best ConvNeXt
+placement. With a reserved grant, the phase-aware reference saves
+77 ticks in total over five controls, while exact packing matches its
+worst completion. An early request-arrival bit has zero gain with
+reservation. On SANA, reserving the background grant saves up to
+5,811 ticks on the backed route. Placement still favors backing in
+every tested phase. This separates the value of arbitration from
+the value of knowing which representation to place before execution.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
