@@ -771,6 +771,21 @@ that margin. Giving the guard either the exact receiver scale
 or its exact error on its own still ties static. This identifies
 a joint information deficit at the tested service rates.
 
+
+The [cache-phase holdout](https://github.com/Vokerlee/tensor-inference-experiments/blob/362b39767adda1a0f55d2cde86e07955769afe3a/reports/statistics/2026-12-20-wan-cache-phase-formats/README.md)
+identifies a pre-dispatch descriptor that distinguishes the
+original same-site pair. The cached depth is one frame in one
+call and two in the other. Across 36 additional sites from
+the same calls, a common fixed mask always meets the slower
+of the two per-input optimum times, under both tested
+contracts. A compiled depth table fits the decision window
+and increases held violations relative to the table that
+ignores depth. The paid oracle still reduces summed calendar
+times by 101 and 105 ticks across 72 cases. Conditioning on
+compiler-visible state therefore changes the interpretation
+of the original split. It does not provide a reliable
+substitute for the missing numerical information.
+
 The [wide-accumulator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
 exports all 128 signed FP32 sums of a completed prefix in the second
 temporal output. At the same calendar and with the same refusal,
