@@ -1434,6 +1434,17 @@ with enough service after contention. Its lead at 256 B/tick
 tolerates up to 3,987 ticks of additional serialized work in the
 same order. This quantifies a condition to check on a device.
 
+The [addressed bidirectional replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/064e4640d565ed539b258e70666b4d8559f3d136/reports/statistics/2026-12-20-gradient-addressed-bridge/README.md)
+audits the addresses and holds both SRAM endpoints during each move.
+At 256 B/tick result service, the resident exact BF16 plan first
+beats the stronger 8,868-tick packing control at an effective
+10 B/tick transfer width in the tested integer range. At 16 and
+64 B/tick it completes at 7,664 and 6,478 model ticks. At 8 B/tick
+it advances the first gradient by 115 ticks and delays the final
+gradient by 530. The 32 B/tick result port alone excludes a final
+win. This gives a concrete endpoint and service contract with
+a different decision for first and final output deadlines.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
