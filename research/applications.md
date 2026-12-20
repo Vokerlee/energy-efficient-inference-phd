@@ -714,6 +714,20 @@ best fixed plan. The result ties the capacity opportunity to the
 prefix's last read and bounds its timing value under the priced
 record service.
 
+The [GRN output-deadline guard](https://github.com/Vokerlee/tensor-inference-experiments/blob/1e5a4dc0d81b2f922eae11d2850b36b905a41880/reports/statistics/2026-12-20-grn-guarded-port-window/README.md)
+checks a fixed compact recipe when a known burst already occupies
+the shared record port. The reciprocal is an internal readiness
+event. A failed certificate skips the compact write, retains the
+raw prefix and uses the context switch already paid by projection.
+At a 23-tick burst the tested rejection traces preserve both raw
+output deadlines, while the successful compact recipe finishes
+14 ticks earlier. At 24 ticks an observed rejection misses both
+by one tick. The joint test uses the same service and the actual
+working arena, with 256 B more storage than the raw plan. It
+demonstrates an output-based guard for the fixed dispatch under
+an imposed contention profile, with no measured frequency of
+that contention or advantage from choosing among multiple formats.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
