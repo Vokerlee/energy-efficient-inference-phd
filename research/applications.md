@@ -477,6 +477,17 @@ tail region takes 743/863 at 32 B/tick of tail read service and
 decision under both layouts. The second reader is a controlled
 delivery contract, with no native backward or QK timing.
 
+The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
+keeps the original 1/64 signed P/V allowance on 48 archived rows.
+Requiring only each window's exact original mass adds 672 B to the
+causal plan's 74,400 B. Known exact support on even blocks raises
+traffic to 116,520 B, below the 135,168 B wide control. A late
+choice between even and odd support requires both sets at the
+delivery cut. With literal exact payloads on one link and no
+subsequent reread, the best shared or per-row strategy then
+ties wide. This is a format exclusion for a transport objective,
+under explicitly constructed sibling contracts.
+
 The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
 certificate for the archived probability and value operands using a
 16-bit outward interval state. A [comparison of exact optima](https://github.com/Vokerlee/tensor-inference-experiments/blob/129f78d91b6f7aad314627f33877309f687cfff8/reports/statistics/2026-12-20-attention-mass-oracles/README.md)
