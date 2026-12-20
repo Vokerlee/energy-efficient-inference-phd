@@ -600,6 +600,16 @@ A smaller SRAM budget can therefore change which comparison to
 make. A time advantage at the tested budget requires a cheaper
 causal flag or other savings elsewhere in the graph.
 
+The [restricted-SRAM replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/083fff2487d1f5c24a544b61b3aee14af714e81e/reports/statistics/2026-12-20-sana-feedback-capacity-choice/README.md)
+adds smaller static tiles, packed feedback backing and one
+shared scale line per panel. At 640 KiB the oracle avoids
+131,072 B of feedback backing traffic. The compact static
+plan comes within 278 ticks of the oracle through Q/K export.
+At 656 KiB the static plan no longer spills and finishes
+earlier. Removing the first-tile deadline favors the static
+schedule at every tested capacity. The extra room can change
+backing traffic without creating a substantial export gain.
+
 The [early SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c0df63603f34aea0d0da9ae499c0cc4541dd2aef/reports/statistics/2026-12-20-sana-fc2-early-residual/README.md)
 folds the skip into the saved projection at K8 or K16.
 Unlike the two live Wan operands, the skip and projection
