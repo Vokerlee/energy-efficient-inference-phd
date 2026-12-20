@@ -1702,6 +1702,22 @@ wide-DMA SANA control. The evidence supports the addressed bridge
 with fixed grants in the tested ConvNeXt regime and leaves synchronized
 reservation without a demonstrated benefit on these graphs.
 
+The [matched service comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/979c0f8333399c017f2ae3bbbc0a2545754f2eb7/reports/statistics/2026-12-20-bridge-dma-tradeoff/README.md)
+gives the same 16 B/tick increment to the existing backing DMA
+instead of adding the bridge. With staggered clients on both SRAM
+ports, the reselected ConvNeXt backing plan finishes at 7,473
+instead of 8,683 worst-phase ticks and advances the first
+gradient in every tested phase. This prices SRAM contention
+and assumes the foreground gets the declared DMA service.
+The corresponding SANA improvement is below 0.4%, and the
+16 B/tick bridge fails its early output requirements. In two
+SDXL shortcut maps the 2 MiB local budget crosses a spatial
+GroupNorm fence. A relaxed zero-cost local move loses to wider
+DMA in the sampled serial tile schedules. The phase service
+floor leaves the global ordering question open. A bridge
+proposal therefore needs a concrete reason why backing
+service cannot be increased during the consumer's window.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
