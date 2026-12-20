@@ -524,6 +524,19 @@ This specifies an empirically viable one-beat representation
 for the tested slice. The next block and final image
 quality remain open to measurement.
 
+The [exception-budget replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed5f4cb8afb7c628957b93612fcf20bb5bd3ae16/reports/statistics/2026-12-20-sana-feedback-exception-budget/README.md)
+prices tags and a range check on the 512-row plan. The
+local quota fits 1,511 wide contexts out of 4,608, at the
+cost of the retained normalized prefix. At that tested
+point the paid alternative meets a 900,000-tick first-tile
+deadline and finishes earlier than the exact schedule.
+For global overflow, the same 64 exceptions cost 262,144 B
+whether consecutive or distributed. They finish in 2,676,569
+or 2,925,183 model ticks, respectively. Only the consecutive
+placement beats the exact 2,821,080-tick witness. These
+are known placements in a static schedule. A runtime policy
+must supply the grouping or pay to change the dependencies.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
