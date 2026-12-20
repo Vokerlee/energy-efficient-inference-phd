@@ -904,6 +904,20 @@ faster ingress. Retained raw with wide direct is the passing faster
 static choice at both paid profiles. This distinguishes numerical
 action ambiguity from an achievable architectural advantage.
 
+The [Wan E4M3 pre-issue replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c4e17f5571b5ed7ef6b08d2a122aa50a698d7033/reports/statistics/2026-12-20-wan-fp8-precision-frontier/README.md)
+checks 542 precision masks on paired normalized outputs and
+their temporal difference at a common decoded weight bank.
+At warm weights the oracle has 18 of 24 joint-contract wins
+with free format work. Charging only preparation leaves a
+margin, while charging serialized rescale alone removes it.
+At cold weights 22 of 24 oracle wins disappear when the
+wide path gets the same compact transfer with free expansion.
+A separate check against the original W8 reference finds a
+jointly admissible E4M3-weight route in only nine pairs.
+The replay bounds the value of an activation selector under
+these physical and numerical contracts and isolates partial
+scaling and coefficient delivery as prior design decisions.
+
 The [same-site Wan comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2a298c789f60e5a710822e0ba56da69346b23128/reports/statistics/2026-12-20-wan-observer-value/README.md)
 fixes the layer, temporal index and spatial position across two
 captured inputs. At a local limit of 1/256 both inputs can meet
