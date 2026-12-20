@@ -1434,6 +1434,19 @@ at most 42 bits on the tested pair. This identifies a concrete
 finalizer service contract for the modeled P/V choice. It does
 not verify the clock cost of satisfying that contract.
 
+The [held-head finalizer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/252888368f8fe8e2fa54a00b6ae008e9a4823948/reports/statistics/2026-12-20-attention-finalizer-transfer/README.md)
+freezes the timing and arithmetic across five further heads.
+On two of them every captured pair admits the fast static
+recipe. On the other three no pair admits the proposed fast
+recipe. All 11 refused held rows already fail the original
+numerical certificate, while their measured matched P/V
+replacement errors are at most 46.5% of the budget. The
+finalizer therefore preserves the finite decisions, but the
+protected choice has a demonstrated time advantage only on the
+design head. Further evidence would need a more informative
+receiving certificate together with a static baseline granted
+the same numerical information.
+
 The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
 keeps the original 1/64 signed P/V allowance on 48 archived rows.
 Requiring only each window's exact original mass adds 672 B to the
