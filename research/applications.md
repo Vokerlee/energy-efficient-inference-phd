@@ -661,6 +661,21 @@ advantage over the equally chunked append-only schedule.
 The outcome depends on the issue granularity and retirement
 contract, as well as which numerical readers are still live.
 
+The [SANA first-K128 replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3844609c5fe9b6ab7721f519882f9795c54e3e22/reports/statistics/2026-12-20-sana-qkv-prefix-issue/README.md)
+builds an issue window from the actual LayerNorm-to-QKV
+graph and declared port work. The group remains resident
+for operand reuse while each matrix program consumes only
+its required weight block. At the same arithmetic and
+traffic, the best exact phased export shortens from
+2,821,080 to 2,780,107 modeled ticks. Holding the full
+group barrier after fragmenting DMA loses that gain.
+The fenced route certifies 2,177 ticks at the first
+program boundary and observes 1,152 with concurrent
+result reads. Subdividing 32 KiB transfers into 4 KiB
+commands adds service without exposing a smaller
+numerical consumer unit. Here the compiler can select
+the ready prefix from declared dependencies.
+
 
 
 
