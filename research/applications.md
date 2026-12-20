@@ -530,6 +530,20 @@ prefix plans cannot beat raw by rescheduling only after the actual
 denominator time with the same admitted rows. An alternative prefix
 that advances that denominator would change the comparison.
 
+The [fixed-format GRN tail comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/4b57187eb7132fbecb4b964063555662b32405a6/reports/statistics/2026-12-20-grn-fixed-format-tail/README.md)
+checks whether faster certification or advance format information
+changes this service limit. Testing one format instead of six
+releases 25 modeled vector ticks inside the 73-tick interval.
+It still cannot complete a second compact attempt. The stronger
+pre-certified wide schedule reaches 4,014 ticks when it fits.
+At the tighter arena or priced switch, one fixed BF16+INT8
+attempt matches the mixed oracle at 4,030 across three blocks.
+The block-0 INT8+INT8 tie fails its certificate on the held
+blocks. The wider tied record preserves the same peak and timing
+on block 0 and transfers retrospectively across the three blocks.
+This separates the portability of a format contract from its
+one-case byte count.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
