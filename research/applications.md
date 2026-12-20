@@ -506,6 +506,21 @@ pending writes and all last readers in the same reservation.
 The new bound is specific to continuous intake within a batch,
 full-stripe single-port access, and the original transform interface.
 
+The [consumer-group forwarding replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1ec3cd667717c2a580ea37f622baf842b07e7dbe/reports/statistics/2026-12-20-consumer-group-forwarding/README.md)
+sends each LTX stripe to its single transform group. It bypasses
+both the raw ring and the input queue. At seven patches even
+free capture leaves 1,492,992 B of raw stripes queued for the
+serial preparer, beyond the 1.25 MiB argument cap before encoded
+storage. A charged two-patch schedule beats concurrent copy by
+312 ticks at 256 pixels and 1.25 MiB, while missing both original
+deadlines. Leasing the group through preparation adds one group
+slot and removes one equally large destination. On the related
+Wan graph, only six of 18 source portions have a single reader.
+In Winograd, 4,608 B of those eligible portions can still be
+waiting for another input of their own consumer. The cases
+distinguish eligibility to forward a stripe from the storage
+occupied before the receiving operation consumes it.
+
 A [nonstallable LTX replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9a54f3256263481b7daa234c38e6b402dcea26a3/reports/statistics/2026-12-20-ltx-nonstallable-source/README.md)
 fixes producer arrivals and compares read orders on the same banks.
 Giving the first complete K256 operand an additional deadline advances
