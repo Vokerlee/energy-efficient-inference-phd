@@ -830,6 +830,18 @@ identifies placement of the released storage as the source of
 most of the measured benefit and exposes a limit of the single
 repair pass.
 
+The [retention address forecast](https://github.com/Vokerlee/tensor-inference-experiments/blob/e17fe35d9a2d09d58aef584528f54e86f4013ebc/reports/statistics/2026-12-20-retention-address-forecast/README.md)
+counts saved transfers from the lifetime of a physical result
+slot. Around the first SANA QKV boundary, an extra slot serves
+two rows below the boundary and one above it. The forecast
+matches the traffic of all nine new calendars. None meets
+both inherited deadlines. On two archived SDXL shapes, a shared
+DMA write and restore exactly replace the displaced spill and
+reload traffic in 144 matched layouts. Completion can move in
+either direction at that fixed DMA volume. These controls
+support screening placements by lifetime and per-port service,
+with a deadline witness required before cutting capacity.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
