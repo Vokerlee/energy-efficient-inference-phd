@@ -244,6 +244,17 @@ every cohort. The trace establishes the dependencies and dimensions.
 The floor comparison leaves full-layer scheduling and an achievable
 completion time open.
 
+The [shared SDXL calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/03f1dbdef060abdfcb36094d7c2b8e01cda33a48/reports/statistics/2026-12-20-sdxl-shortcut-layer-calendar/README.md)
+schedules both main convolutions and the shortcut on the same matrix
+array. The added reader removes 8,192 ticks of argument-port work from
+the winning narrow-DMA plans, while both persistent storage budgets
+give the same completion as the shared-port control. The best
+tested static placement saves up to 2.37% on the modeled tile against
+late-only projection. This closes the isolated shortcut's port
+argument on this task graph. It gives a compiler choice contingent on
+backing bandwidth and persistent capacity, with whole-layer impact
+bounded by the normalization barrier and the active working set.
+
 The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
 extends that comparison to the full 1,024-row SANA geometry and charges
 RHS reloads and row assembly. At 2 MiB of result memory both resident
