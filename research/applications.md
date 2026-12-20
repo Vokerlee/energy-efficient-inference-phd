@@ -1140,6 +1140,18 @@ write-plus-read path. The result separates the availability
 of a computable early bound from its ability to support an
 early placement gain.
 
+The [signed LTX prefix replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b4f54300d536d3108a6d06f26f66b27a56a3b7da/reports/statistics/2026-12-20-ltx-skip-prefix-interval/README.md)
+uses the partial accumulator and a scalar bound on the unread
+suffix. Under the original full-row budget, with 30 untested
+panels kept exact, the half-K signed interval admits one INT8
+panel in each of 16 rows at the tighter tolerance. Its symmetric
+cap admits none. The selected mask is the same in both capture
+families and matches the strongest fixed and exact-error
+controls. Late conversion reduces the selected payload by 96 B
+after the decision but increases single-read traffic by 320 B.
+The tighter certificate gives no demonstrated advantage over
+the fixed mask on this cut.
+
 The [SDXL projected-shortcut comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 uses a different fan-out. The source feeds GroupNorm and a 1×1 convolution
 whose half-width BF16 result feeds the add. When the original is already
