@@ -2293,6 +2293,18 @@ The architectural condition is therefore a bound on competing
 service during the actual output windows, coupled to the native
 transfer width and the graph's first and final deadlines.
 
+
+The [resumable-grant transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/e1244e99455b6069e14da94e4adbf66bca79eb68/reports/statistics/2026-12-20-gradient-bounded-grants/README.md)
+compares all legal grant positions at fixed native resource
+orders on both ConvNeXt GRN captures. At 16 B/tick, two equal
+pieces preserve both gradient outputs when the request arrives
+before the first retained-operand read. The best uninterrupted
+placement adds 12 modeled ticks to both outputs. The two
+variants use the same arena. The other 11 settings per capture
+tie or favor the uninterrupted grant. This transfers the role
+of an intervening native read to a different graph. The storage
+benefit from the Wan intake does not carry over to this cut.
+
 The [two-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c283dc5ed4d7621f967fd43cd1bf314e833c8b0f/reports/statistics/2026-12-20-dual-sram-grants/README.md)
 adds recurring argument-port clients at matched service and deadlines.
 With staggered 138-tick requests on ConvNeXt, fixed independent
