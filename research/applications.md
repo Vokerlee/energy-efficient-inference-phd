@@ -1048,6 +1048,18 @@ advantage requires bidirectional local addressing and enough
 result service. The wide-port schedule can reuse the existing
 result service without a second independently arbitrated port.
 
+The [paired insertion audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/0b5819a8f916c2d951d4548aa686b9e0cbde6229/reports/statistics/2026-12-20-transfer-insertion-windows/README.md)
+keeps the existing staging dependencies and transfers a single-move
+longest-path check between ConvNeXt and SDXL. Retiming nearby tasks
+hides both 32-tick transfers for the first ConvNeXt packet at the
+8,094-tick boundary. At the same horizon, frozen timestamps leave
+no qualifying gap. The exact local pair enumeration agrees with
+both sequential choices on the archived pairs. In a separate
+barrier-free graph, sequential moves leave the 40-tick schedule
+unchanged and joint insertion takes 38 ticks. This bounds the
+scope of the scheduling choice even when every move preserves
+the operand and its storage contract.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
