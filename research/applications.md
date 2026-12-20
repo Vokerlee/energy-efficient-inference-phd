@@ -1001,6 +1001,21 @@ the aligned halo reads anew per tile. The comparison inherits
 preavailable GroupNorm1 statistics, aggregate DMA and RHS
 service, one working tile and the assumed finite arithmetic.
 
+The [normalization word comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/0fe0922adbcf4273b2e3edb3b5b77112cd8a15d1/reports/statistics/2026-12-20-normalization-state-words/README.md)
+checks the arithmetic assumption independently of the placement.
+In the controlled SDXL-shaped GroupNorm test, saved FP32 statistics
+reproduce every gathered BF16 operand when the source group and
+rounding points are unchanged. Some changes to evaluation order
+alter operands while leaving a later rounded contraction unchanged
+on the tested receiver. For native LTX, a saved FP32 inverse RMS
+and the original BF16 boundaries reproduce all 327,680 captured
+SiLU words. Removing the rounding after RMSNorm changes 58,799
+words. Fusing the affine multiply and add changes 86,803. This
+supports a finite-arithmetic admission contract tied to the
+producer, statistics and actual consumer. The numeric SDXL test
+uses fixtures and the native result belongs to LTX, so native
+SDXL word equivalence remains unverified.
+
 The [barrier allocation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/178eaa31b6d306e1da0775d03a3674ce7e5c52fe/reports/statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 allocates one persistent budget across the audited tile phases.
 At 32 MiB, the best fixed heterogeneous plan for the K256/N128
