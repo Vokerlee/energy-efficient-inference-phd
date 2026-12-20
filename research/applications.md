@@ -2445,6 +2445,19 @@ Open overlap goes faster but misses the original first-QKV
 deadline. The forced retained route loses at wide DMA. The
 composed cut ends before the attention output projection.
 
+The [projection and skip replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa694d39b3f1c9e18c22acf31630857713969bc5/reports/statistics/2026-12-20-sana-attention-output/README.md)
+extends that cut under a conservative single matrix context.
+At narrow DMA the fenced output projection retains the upstream
+placement advantage, with final residual output at 4,083,199
+rather than 4,265,855 modeled ticks. Starting K128 blocks from
+partial head groups can deliver the first projected tile earlier,
+but retaining and reloading FP32 state and loading the output
+weights twice cost final time at that rate. At wide DMA the
+same strategy benefits the backed plan under the original
+QKV deadline, while the first complete quotient arrives
+2,944 ticks later than with the projection fence. The first
+quotient and first projected tile are distinct output contracts.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
