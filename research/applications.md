@@ -883,6 +883,17 @@ The numerical fixture checks equality on an exactly shared BF16 and
 E4M3 alphabet under the stipulated FP32 order. A regrouping
 counterexample changes the result even with exactly shared operands.
 
+The [simultaneous-port deadline check](https://github.com/Vokerlee/tensor-inference-experiments/blob/293f723316d4f543f6bf16c7106b6f53362316cb/reports/statistics/2026-12-20-deadline-port-cores/README.md)
+extends the graph deadline test with partial compulsory work,
+contiguous occupancy and concurrent port needs. It preserves all
+17 witnessed pairs. The simpler chain and contained-work tests
+already exclude all 242 rejected pairs out of 840 on SDXL and SANA.
+The extra checks distinguish two constructed lock conflicts, but
+add no exclusions to these two archive families. The full refined
+screen takes 2.19–6.20 times the host CPU cost of the compared
+dispatch policies. Reserve these refinements for cases with
+tight fixed windows that can preclude a continuous common slot.
+
 The [bounded SDXL row-cohort study](https://github.com/Vokerlee/tensor-inference-experiments/blob/d744af1040439913e911094ad4ad622e8603ca8c/reports/statistics/2026-12-20-sdxl-row-cohort/README.md)
 compares early Conv2 work with a waiting schedule that can also
 emit small spatial cohorts. In the 2 MiB tail at DMA 32 B/tick,
