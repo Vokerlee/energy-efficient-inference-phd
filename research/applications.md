@@ -1786,6 +1786,21 @@ retain groups with no late reader. Permitting dense support removes
 this worst-case saving. The archive verifies the conditional
 retention requirements and does not provide a native support signal.
 
+The [row-projection comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f8a9f99a3ed419dc15df31d603f2ba5c3bd97709/reports/statistics/2026-12-20-gradient-projection-retention/README.md)
+tests whether the two-template contract offers a smaller representation
+for the same late matrix reader. The dimension of the request span alone does not determine the rank
+of the individual requests.
+Both templates have rank 48 on the archived cohorts. Under the
+58,584 B activation limit the tested FP32 projection fits at rank 16
+and fails all 16 held queries after either final rounding. The
+55,440 B static stripe layout passes all 16 checks. Even an optimal
+rank-16 reconstruction of the normalized pair of pre-round
+responses exceeds the common tolerance in every held cohort.
+The reduced K dimension would still occupy one K128 group. The
+result rules out this representation for the compared loss family.
+It leaves the separate case of an early-known low-rank row space or
+a timely disclosed sparse support.
+
 The [reversible retention comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/60efa12120b6338249b5bcaa8f75f03781f27b70/reports/statistics/2026-12-20-gradient-reversible-retention/README.md)
 preserves the full BF16 operand of the arbitrary late reader.
 Repacking in late-panel slabs lowers settled storage to 56,608 B
