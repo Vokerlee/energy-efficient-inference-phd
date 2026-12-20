@@ -326,6 +326,18 @@ producer writes 224 ticks earlier, with the same full copy time.
 The rule uses only known source windows and identifies a static
 choice. The results are tests on one block at two resolutions.
 
+A [nonstallable LTX replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9a54f3256263481b7daa234c38e6b402dcea26a3/reports/statistics/2026-12-20-ltx-nonstallable-source/README.md)
+fixes producer arrivals and compares read orders on the same banks.
+Giving the first complete K256 operand an additional deadline advances
+its preparation by 280 modeled ticks. The minimum 352 concurrent
+stripe reads preserve the pair time achieved with 431. Two resolutions
+and both RHS-service profiles gain 560–4,480 pair ticks against the
+old order on that hardware. The advantage over a stallable static
+plan stays below 0.16%. At cold 256-resolution, the pair's total
+argument reservation is the same with a 512-row or an 864-row ring.
+This separates the reader deadline, the amount of concurrent bank
+work and the downstream reservation when comparing hardware variants.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
