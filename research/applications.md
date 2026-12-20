@@ -1845,6 +1845,17 @@ These comparisons identify an empirical ConvNeXt capacity
 opportunity. They leave its safe admission and physical
 half-slot service open.
 
+The [paired half-beat feedback replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/78a6c9bfcab61aaa1794ad38baf6f80594566a53/reports/statistics/2026-12-20-grn-half-beat-feedback/README.md)
+models two adjacent records sharing a 256 B transaction at the same
+96-lane context boundary. Packing pairs cuts feedback service bytes in
+half, but the aliased single-context reservation remains set by the
+final FP32 output. Exact complete K is faster at 32 B/tick DMA even
+with zero feedback transport. At 256 B/tick the zero-transport control
+only ties it, and every charged split misses the protected first
+context. On this graph the physical packing result does not provide a
+benefit against the complete-K static route. The looser held numerical
+sample only authorizes the scope of the hypothetical format.
+
 The [mixed-feedback and lane-layout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0d1a3f141f1793f10f0119b9904fcdfb60498724/reports/statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
 permits a separate static format pair per ConvNeXt block. At the
 stricter 1/256 contract, the strongest static choices put both
