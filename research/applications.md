@@ -268,6 +268,22 @@ issue, cold weight and vector-work inventories distinguish a
 credible local decoder application from its as-yet unknown
 end-to-end timing impact.
 
+The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
+prices two SFC46 convolutions, their intervening vector path, residual
+storage and cold RHS prefetch together. A 1,024-channel temporal tap
+contains complete K256 blocks with independent source transforms
+and scales. Pausing after each tap allows the first complete block
+to reach preparation 205 modeled ticks earlier than letting the
+full burst proceed with four-group reads. At 256 with cold weights,
+the tap-paced pair takes 841,360 ticks, against 842,180 with
+concurrent reads and 843,718 with a deeper ring. The stronger
+ordinary static schedule also wins with the free-RHS control.
+The decision therefore depends on which first operand the matrix
+consumes and whether the producer can pause. The architecture
+conclusion is specific to the fixed tap mapping and modeled
+transform service. The comparison includes no device or decoder
+timing.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
