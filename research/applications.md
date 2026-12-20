@@ -138,6 +138,18 @@ cut at the same footprint and time. This locates an information
 gap for that pre-write score without a remaining service penalty
 in the tested calendar.
 
+The [LTX panel certificate replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6c82222478bb41e9303af36985337d9d78488fe8/reports/statistics/2026-12-20-ltx-panel-error-certificate/README.md)
+holds the format menu, capacities and schedule fixed. At 1,664 B
+the held cuts have 38 and 16 exact feasible masks. A weights-only
+bound using all pair overlaps certifies zero even before output
+rounding. The independent sum of actual panel response norms
+already passes the same pre-round limit for all candidates.
+The BF16 cast removes 358 and 363 otherwise passing masks. The
+test separates the price of discarding response direction from
+finite rounding at the receiver. Neither weights-only grouping
+nor measured cancellation supplies a deployable choice in these
+cuts.
+
 The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
 permits coalescing while keeping the same 256-byte transactions
 and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
