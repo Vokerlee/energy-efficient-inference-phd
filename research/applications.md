@@ -113,6 +113,18 @@ enlarged fixed plan at 1,664 B takes 388 ticks. This gives a
 capacity target for a causal policy and makes the extra information
 that the offline witness uses an explicit open requirement.
 
+The [pre-write LTX observer](https://github.com/Vokerlee/tensor-inference-experiments/blob/11f817bd042c8f2e901de6c615e59c3f9cbdb3bc/reports/statistics/2026-12-20-ltx-causal-mask-observer/README.md)
+uses only the current panel's rounding error, with or without a
+compiled multiplier based on outgoing convolution weights. The
+weighted policy stays within 1,504 B and 393 model ticks but
+violates the receiver allowance on six and four of 128 sites
+in the two held cuts. Granting free observation or fitting the
+threshold retrospectively leaves these violations. The same
+seven-mask menu admits an offline witness on the convolution
+cut at the same footprint and time. This locates an information
+gap for that pre-write score without a remaining service penalty
+in the tested calendar.
+
 The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
 permits coalescing while keeping the same 256-byte transactions
 and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
