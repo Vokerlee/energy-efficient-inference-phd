@@ -573,6 +573,20 @@ contrasts with Wan, where the observed packed lengths can change
 which extents and command deadlines fit. A predictor of elapsed
 time alone does not establish a reason to provision a selector.
 
+The [SDXL result-slot comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/32dcf13c42ebca921d5cd06e26f5889bb3847712/reports/statistics/2026-12-20-sdxl-result-slot-credit/README.md)
+instead gates a conflicting address interval on a neighboring
+shortcut stripe's last read. A controlled release change at
+128 B/tick moves the optimum from two resident checkpoints
+to a spill or a single checkpoint. A bounded causal wait
+improves the two-producer early and near fixtures by 6,000
+and 2,160 modeled ticks against a common static strategy,
+but a late timeout incurs 12,048 extra ticks. It loses
+on the equally weighted fixture mix. The read-completion
+event secures the address handoff. Its absence reveals no
+upper bound on the wait, so a safe allocator can still be
+a poor dispatch policy. The cost of the committed prefix
+also restricts the available fallback.
+
 
 
 
