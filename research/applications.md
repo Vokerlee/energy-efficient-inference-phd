@@ -488,6 +488,17 @@ subsequent reread, the best shared or per-row strategy then
 ties wide. This is a format exclusion for a transport objective,
 under explicitly constructed sibling contracts.
 
+The [deferred exact replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1116358627c93c7d5df26c2833d02b0795b50e70/reports/statistics/2026-12-20-attention-deferred-exact/README.md)
+allows a single late reread over the same transport link. Even
+with optimistic packing, a one-tick request requires at least
+12 retained 256-byte blocks and eight ticks of lead for a strict
+transport win. The previously selected masks give no wins
+at that request price. A new exhaustive query-0 selection attains
+one tick of lead over wide on four of twelve rows. Six of twelve
+eligible held rows pass the certificate and keep that margin with
+the frozen choices. This bounds the price of an alternative
+to moving the union of possible exact reads before disclosure.
+
 The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
 certificate for the archived probability and value operands using a
 16-bit outward interval state. A [comparison of exact optima](https://github.com/Vokerlee/tensor-inference-experiments/blob/129f78d91b6f7aad314627f33877309f687cfff8/reports/statistics/2026-12-20-attention-mass-oracles/README.md)
