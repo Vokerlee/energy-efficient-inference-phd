@@ -1519,6 +1519,22 @@ reservation. On SANA, reserving the background grant saves up to
 every tested phase. This separates the value of arbitration from
 the value of knowing which representation to place before execution.
 
+The [repeated-grant replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f0443b02650808278185bd95b05dc1f8cd1d8e72/reports/statistics/2026-12-20-result-port-burst-contract/README.md)
+applies a single arbitration policy across a declared envelope of eight
+nonpreemptive requests. At 10 B/tick, ConvNeXt retention tolerates a
+129-tick isolated blockage at its tightest transfer. Eight requests of
+34 ticks per 1,108-tick period are enough to reverse the worst sampled
+completion, from a 130-tick unloaded lead to a 17-tick disadvantage.
+At 16 B/tick, with 138-tick requests, it meets the first-gradient
+deadline and beats packing by at least 545 ticks in every matched
+phase. An allowance that charges all background work released before
+each deadline certifies the two uncontended deadlines for that
+profile under request priority. Retention in the independent wide-DMA
+SANA cut fails its first QKV deadline even without background work.
+The architectural condition is therefore a bound on competing
+service during the actual output windows, coupled to the native
+transfer width and the graph's first and final deadlines.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
