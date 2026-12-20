@@ -346,6 +346,21 @@ with declared partial GroupNorm readiness. It leaves the
 frequency of such overlap on the full map and a native
 comparison of the K orders open.
 
+The [two-output prefix window](https://github.com/Vokerlee/tensor-inference-experiments/blob/24130ad61e3605ef84071aeb76c4c49b283d23cc/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md)
+fits two exact FP32 continuations in 1,966,080 B using ordered
+compaction of each final BF16 output into retired addresses.
+With two producer tiles and 32 B/tick, the second prefix
+removes 32,768 ticks after the spatial dependency clears and
+adds 33,696 ticks before it. At 128 and 256 B/tick the pair
+wins the same comparison. On the full map, a 32 MiB shortcut
+reservation leaves at most 68 of 256 consumer tiles with
+one resident N128 checkpoint, even if the entire local result
+arena is offered to that state. This is a capacity ceiling.
+In the archived GRN control, the reciprocal depends on
+all channel norms, and the same exact independent-prefix
+rule cannot expose FC2 inputs.
+
+
 
 
 
