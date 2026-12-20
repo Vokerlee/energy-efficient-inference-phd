@@ -671,6 +671,16 @@ late panel's preparation finishes later. The gain concerns the
 downstream schedule at equal quality. It is distinct from SANA's
 saved backing write.
 
+A [matched order control](https://github.com/Vokerlee/tensor-inference-experiments/blob/5dfb5ff3a5abc9dd5de1cc9043d6aec712c6fa13/reports/statistics/2026-12-20-sdxl-resource-order/README.md)
+crosses fusion and chunked storage with both shortcut orders. Moving
+the shortcut first in the chunked route advances the first output by
+10,632 ticks. With that order, fusion adds 768 ticks of improvement.
+With Conv2 first, fusion delays first output by 10,818 ticks. Making the
+intermediate transfers free in the original order leaves first output
+unchanged. The actual fused dependencies also form a cycle with the old
+resource orders. A route-selection model therefore needs to evaluate the
+placement together with the feasible order across the residual join.
+
 
 The [paid SDXL prefix calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c14d331899c784d139cd1022eb15aff0b8b41dbf/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-calendar/README.md)
 schedules two remaining producer tiles and a selected consumer
