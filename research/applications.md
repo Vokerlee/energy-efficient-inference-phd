@@ -908,6 +908,19 @@ output, the producer fence, the final result and temporary
 FP32 storage. They concern a finite tail and one K contract,
 with no multiplication of the advantage across the spatial map.
 
+The [SDXL receiver composition](https://github.com/Vokerlee/tensor-inference-experiments/blob/d85ee30b4e5802beb4d6fc7366d3d03d837c39e9/reports/statistics/2026-12-20-sdxl-cohort-composition/README.md)
+extends that tail with a charged vector activation and a separate
+BF16 projection case. The latter can wait and batch the full tile
+to load each weight block once. The best deadline-preserving early
+source schedules still advance both consumers by 7,420–17,152
+modeled ticks in three of four profiles, with equal peak within
+each selected pair. At 1 MiB and 128 B/tick, the admissible earlier
+first output delays the final output. The strongest matrix
+throughput control uses whole-tile batching in all four profiles.
+These results support static scheduling of the early exact
+prefix on a wider composed graph. They concern controlled
+successors of the SDXL tile, with no native latency measurement.
+
 The [normalized-row replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9725288970153514b1bb09911c8f72250a07f758/reports/statistics/2026-12-20-glu-normalized-receiver/README.md)
 places the gated residual and a declared row LayerNorm after the
 halo calendar. On the frozen recompute route, early panel processing
