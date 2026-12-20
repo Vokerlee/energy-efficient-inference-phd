@@ -2325,6 +2325,21 @@ has genuine input-dependent support but generally changes the
 dense operand contract. Full query coverage, normalization
 availability and the QK/PV matrix-service conflict remain open.
 
+The [shared-matrix zero-release replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/49101a5b9b1862dcb256d0b14ee1f20bf6b8b7ec/reports/statistics/2026-12-20-attention-shared-zero-release/README.md)
+prices QK, the full normalization barrier, P/V consumption and
+identical argument staging. On paced V landing with one shared
+read/write port, V reads cannot interrupt the source. When QK
+overlaps landing, an exact zero flag can retire the unused value
+storage during that waiting interval. At two argument slots the
+six sampled 512-pixel heads need 66,562–133,378 B in the value arena
+against 264,448 B for the fixed route and finish earlier. Elastic
+production removes the capacity benefit, and delaying QK until
+after landing removes it even when skipping zero products reduces
+service. This distinguishes a forced storage interval from the
+availability of an exact absence signal. The placement depends on
+controlled source phases and four sampled readers, with no measured
+native scheduling guarantee.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
