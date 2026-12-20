@@ -1533,6 +1533,22 @@ tick 6,160. Neighbor migration then leads by 864 ticks at equal
 targeted backing volume. This distinguishes physical feasibility
 from a deadline-dependent ranking of two exact placements.
 
+
+The [late checkpoint destination replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ceba2deb5ae7c523344b9133017eced6f0bac09d/reports/statistics/2026-12-20-sdxl-late-tail-binding/README.md)
+checks the last-reader credit only before the two conflicting
+returns. Earlier convolution work and the physical overlap
+range are identical across the branches. Moving independent
+producer preparation into the common prefix removes up to
+30,464 modeled ticks compared with fencing every later
+command. At the 6,160-tick neighboring deadline and 128 B/tick,
+the hoisted resident branch improves the best established
+schedule by 240 or 159 ticks in the two early fixtures.
+Near or late credits incur 2,129 or 2,353 additional ticks
+under the same deadline. The legal late-binding mechanism
+reduces the cost of waiting for information, while the
+forced common checkpoint still loses to stronger static
+placement in those fixtures.
+
 The [QKV boundary exchange](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8f8f1df58300a8546d066c967fc91b0e52d8d02/reports/statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
 uses the remaining 32 KiB as a rolling exchange between activation
 and weight records. A paired edge schedule interleaves two exact K
