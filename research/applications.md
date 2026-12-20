@@ -2530,6 +2530,17 @@ inventory miss the contract. The surviving case for the
 converter depends on DMA service or traffic budget during
 the feedback lifetime as well as receiver accuracy.
 
+The [cross-attention query prefetch replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/90be3111c9864a1e851348fe64e682bc04a2e7f4/reports/statistics/2026-12-20-sana-cross-q-prefetch/README.md)
+checks that opportunity against the next operator's weight
+traffic. Both wide-DMA routes prefetch five K128 blocks into
+the same disjoint argument slot at the same earliest and
+latest feasible times, with every original completion
+unchanged. A 160 KiB indivisible request needs 640 contiguous
+ticks on both ports, while neither trace has more than 320
+consecutive common idle ticks. The result supports exact
+backing for this client with tiled prefetch, despite its
+larger DMA inventory.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
