@@ -2395,6 +2395,19 @@ the backed control still wins. The useful change is a placement
 after the last reader of the producer scratch. A reservation
 throughout the producer phase would hide most of that space.
 
+The [repeated-request replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/13905502baeee90f0086c88b199386c5ea0ef54a/reports/statistics/2026-12-20-sana-post-fence-bursts/README.md)
+chooses the same tiles from their known access counts before
+exposing the request phase. At 256 B/tick the placement keeps
+both deadlines and saves at least 130,048 ticks against the
+matched backed schedule at the largest tested burst size.
+At 64 B/tick eight 44,609-tick requests produce a first-output
+miss of 2,688 ticks in one sampled phase, even though final
+export is earlier than the paired backed schedule in every
+phase. An isolated request of that size fits the 46,464-tick
+margin. This is a distinction between selecting a payload from
+known reuse and admitting that placement under a repeated
+service and output-deadline contract.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
