@@ -645,6 +645,22 @@ tested assumptions. Its choice diverges from a plan selected
 for first-consumer readiness. At 32 B/tick the residue route
 does not improve the tested mixed controls.
 
+The [producer-lease comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/1bd6e348a15911eae82b9cbb57f6d16899f86a1f/reports/statistics/2026-12-20-ltx-producer-lease/README.md)
+bounds how long an admitted producer may hold its staging
+address. In the one-exact-panel LTX cut, a declared 16-tick
+lease lets the other narrow panels bypass local capture and
+leaves room for an exact BF16 panel. This gives a 47-tick
+modeled gain over the common fixed representation with the
+same lease options. Without a lease, the charged selector
+loses to that same fixed representation. A matched
+independent ConvNeXt control locates the longest capture
+behind a nonpreemptive weight transaction. Splitting the
+weight stage shortens the worst verified capture from 135
+to 33 ticks with one ingress slot and preserves a finish
+advantage over the equally chunked append-only schedule.
+The outcome depends on the issue granularity and retirement
+contract, as well as which numerical readers are still live.
+
 
 
 
