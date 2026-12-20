@@ -197,6 +197,21 @@ the first differing intake. This supplies a target for conservative
 dispatch and a counterexample to treating the first-frame bound
 as a certificate for later frames.
 
+The [two-frame check](https://github.com/Vokerlee/tensor-inference-experiments/blob/c2842ae88f52cf3f33c699788c9139ada2bed678/reports/statistics/2026-12-20-wan-second-frame-guard/README.md)
+compiles both recipes against the same landing addresses. Splitting
+the 18 observation ticks across two arrivals preserves 4,592 ticks.
+Charging all 18 after the second arrival misses the next intake.
+This follows from the required service for both packs on that
+interval. The first changed suffix is detected using the second
+observation. A suffix with both observed frames unchanged still
+causes a 102-tick optimistic recovery penalty. Address reallocation
+gives a 4,600-tick certificate conditional on explicit bounds for
+the future packed extents. At the raw-size corner for unobserved
+frames the logical search yields 5,154 ticks, and physical placement
+of that witness remains unresolved. The implementable decision
+depends on port slack and bounds on live storage in addition to
+availability of an observation.
+
 The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
 checks whether finer producer landing can free an input before the
 whole frame arrives. With paced intake and 128 B/tick local reads,
