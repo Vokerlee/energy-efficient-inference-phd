@@ -751,6 +751,18 @@ decoder panel slot, at additional transfer cost. These are
 capacity and numerical conditions at one residual cut, before
 any whole-graph quality or completion guarantee.
 
+The [SANA partial-result replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b4ed64ec4743ae9ac972ed0e25386b1e3a1b3f3b/reports/statistics/2026-12-20-sana-skip-prefix-window/README.md)
+uses an existing prefix at K2,048. After the last LHS load
+the unchanged schedule leaves at least 1,280 ticks until the first
+skip read. The prefix plus the remaining input norm certifies no
+narrow skip on either tested block. An offline exact absolute
+suffix bound can admit some, and the actual late receiver admits
+all 64 sampled rows. Both FP32 and FP16 feedback give the same
+counts. Even an admitted change keeps the original raw backing
+allocation until the prefix decision and adds a rewrite to the
+backing traffic. The comparison separates observation time,
+numerical coverage and the value of the released storage.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
