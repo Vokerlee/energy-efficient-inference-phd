@@ -277,6 +277,20 @@ It tests prunability at matched arithmetic and fixed deadlines.
 Physical address feasibility and an implementable suffix observer
 are separate requirements.
 
+The [common physical prefix replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8727d48c5a2dda9a12a888541f0f3ede5e8cbdb4/reports/statistics/2026-12-20-wan-common-physical-prefix/README.md)
+checks concrete addresses on a representative pair of continuations
+for each common logical state. At 12 KiB, all 19 tested states
+have an addressed pair and the optimum common fixed mode loses
+at most two ticks against the two independent goals. At 16 KiB
+the three-frame pair has two physical witnesses meeting 4,592
+and 4,868 ticks. The best common fixed mode takes 4,868 on both
+inputs. The witnesses require optimistic suffix disclosure.
+For the two-frame pair at 16 KiB the selected paths disagree
+on the first intake after that disclosure, so those paths
+require knowing which continuation applies before the frame
+is placed. A physical prefix alone establishes neither the
+service cost nor the arrival time of an implementable observer.
+
 The [staged fourth-frame replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7bc9dd3f2237fe54570a0103972cad07e061b9a9/reports/statistics/2026-12-20-wan-staged-admission/README.md)
 tests whether the mandatory-backing bound motivates a different
 intake design. With the same paced producer, gradual allocation
