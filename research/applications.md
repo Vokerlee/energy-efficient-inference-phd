@@ -2382,6 +2382,19 @@ raw skip and row-zero QKV must meet the backed deadlines.
 The comparison transfers the endpoint method and bounds the
 value of the same architectural feature on a different graph.
 
+The [post-fence SANA placement replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7c5db1a08f440c9041a0ff24b21a98de763accf8/reports/statistics/2026-12-20-sana-post-fence-placement/README.md)
+uses result addresses released after the backed normalization
+prefix. Those addresses hold six exact QKV input tiles while
+the repeated weight groups consume them. At DMA 32 B/tick and
+a 256 B/tick move link, the final export moves from 2,855,035
+to 2,676,091 modeled ticks with the same peak memory and the
+same raw skip deadline. The first complete row-zero projection
+also arrives earlier. Serializing the fill and reducing the
+move link to 64 B/tick leaves a 68,352-tick gain. At wide DMA
+the backed control still wins. The useful change is a placement
+after the last reader of the producer scratch. A reservation
+throughout the producer phase would hide most of that space.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
