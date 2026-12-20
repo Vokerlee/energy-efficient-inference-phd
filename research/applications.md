@@ -748,6 +748,19 @@ that deadline. This transfers the ConvNeXt capture-lifetime idea
 to repeated matrix readers while the distinct BF16 residual
 remains live for its later skip.
 
+The [QKV boundary exchange](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8f8f1df58300a8546d066c967fc91b0e52d8d02/reports/statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
+uses the remaining 32 KiB as a rolling exchange between activation
+and weight records. A paired edge schedule interleaves two exact K
+reductions. Each weight or activation range is reassigned only after
+its last read, keeping the six-panel width. At narrow service the
+address-remapped schedule saves 7,159 model ticks against the
+single-tile control, and the explicit copies save 3,063. Both meet
+its row-zero deadline. At wide service both lose 5,889 ticks and
+miss that deadline. The exchange avoids a 294,912 B activation
+reload at the cost of 4 MiB of FP32 feedback traffic. It provides
+a finite witness for time-varying residency and also a counterexample
+to choosing it on capacity alone.
+
 
 
 
