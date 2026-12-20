@@ -254,6 +254,20 @@ storage the banking alternative needs. The replay models admissible
 service with explicit groups and readiness and leaves the cost of
 their interconnect and whole-layer placement to implementation.
 
+The [full LTX decoder bank transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/23c7b35b11af63162c89e749844a73f30c3f330c/reports/statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
+checks the same service premise across 45 convolutions and 20
+residual blocks. Full-width ingress occupies all eight modeled
+single-port groups, so the Wan gather queue has no read credit
+during the burst. Eleven calls with 1,024 input channels must
+evacuate 88 KiB per patch before overwrite or increase ring depth.
+A deadline witness needs concurrent read service from up to
+four of the eight groups in a tick. The actual spatial path
+fits 512-channel patches because it reads three input frames,
+whereas the paired-frame fixture reads four. Adjacent-layer
+issue, cold weight and vector-work inventories distinguish a
+credible local decoder application from its as-yet unknown
+end-to-end timing impact.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
