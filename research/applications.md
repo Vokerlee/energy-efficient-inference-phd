@@ -1661,6 +1661,20 @@ advantage over the equally chunked append-only schedule.
 The outcome depends on the issue granularity and retirement
 contract, as well as which numerical readers are still live.
 
+The [LTX disclosed-reader frontier](https://github.com/Vokerlee/tensor-inference-experiments/blob/c2e8ece3449f28b353e81cf9d3a6412706e48348/reports/statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md)
+places the one-versus-six exact reader disclosure after three
+published panels. Both histories keep the same issued prefix
+and the original early E4M3 codes. On the branch with one
+exact reader, dropping two suffix remainders lowers the local
+capacity needed for a four-endpoint deadline target from
+1,696 to 1,536 B. The fixed search at that target includes
+three issue priorities, a discovery-equivalent fence without
+changing placement, and optional lease refusal. The fastest
+all-reader FIFO plan remains static. This extends the compiler
+comparison to a capacity benefit at matched receiver deadlines.
+The disclosure is a controlled fixture and its timely
+availability in native execution remains an open condition.
+
 The [SANA first-K128 replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3844609c5fe9b6ab7721f519882f9795c54e3e22/reports/statistics/2026-12-20-sana-qkv-prefix-issue/README.md)
 builds an issue window from the actual LayerNorm-to-QKV
 graph and declared port work. The group remains resident
