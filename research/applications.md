@@ -291,6 +291,20 @@ require knowing which continuation applies before the frame
 is placed. A physical prefix alone establishes neither the
 service cost nor the arrival time of an implementable observer.
 
+The [paid after-intake replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/234170d5f8dcc4886ae87b37c094a5fda187e3ac/reports/statistics/2026-12-20-wan-after-intake/README.md)
+requires one common addressed landing and pays the observation
+before the two traces diverge. At 16 KiB with two common frames,
+the sole state that can beat the fixed-mode lower bound still
+requires different raw and backed landings. An observation after
+either landing therefore arrives too late. In the case with
+three common frames, a common raw landing leaves a verified
+18-tick observation window and preserves both the 4,592- and
+4,868-tick targets. The existing exponent summary distinguishes
+the two differing captured frames at its fixed threshold. This
+supports the chosen binary branch for that pair. Applying it
+to other inputs requires a bound on the remaining representations
+or a fully paid fallback when they differ from the selected recipe.
+
 The [staged fourth-frame replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7bc9dd3f2237fe54570a0103972cad07e061b9a9/reports/statistics/2026-12-20-wan-staged-admission/README.md)
 tests whether the mandatory-backing bound motivates a different
 intake design. With the same paced producer, gradual allocation
