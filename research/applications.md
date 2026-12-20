@@ -763,6 +763,18 @@ allocation until the prefix decision and adds a rewrite to the
 backing traffic. The comparison separates observation time,
 numerical coverage and the value of the released storage.
 
+The [joint SANA format replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/695284cdaf1c40ef23e43fa87f19c601f26884e6/reports/statistics/2026-12-20-sana-joint-skip-feedback/README.md)
+permits feedback and skip errors to meet a shared BF16 residual
+and normalization contract. In the exact search menu the shared
+criterion allows 62 compact skips instead of 52 under a flexible
+split at the existing feedback width. Full INT8 feedback is legal
+on 54 rows under both criteria. The held block still selects the
+previous static eight-panel layout and raw skip. Keeping the same
+feedback choices, a late skip rewrite adds 51,885 model ticks and
+does not remove the original peak backing allocation. The numerical
+gain is therefore a narrower settled value. A deployable gain
+requires a way to prepare that representation upstream.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
