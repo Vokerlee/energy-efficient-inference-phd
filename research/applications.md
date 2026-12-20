@@ -600,6 +600,18 @@ can reuse every skip row's backing address for its outgoing
 raw residual. Earlier release adds temporary free capacity
 only when another value can use it in the interval.
 
+The [physical placement replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/dd588081c2a830a9908e68d7a4c9c23e566a876e/reports/statistics/2026-12-20-feedback-slot-addressing/README.md)
+separates allocation from access granularity. For a fixed Wan
+trace, packing two FP16 states per line and releasing half a line
+after the last read make the paired layout feasible at 12 KiB.
+The search finds contiguous input addresses, and replay at those
+addresses takes 3,554 ticks with sector access and 3,558 with
+whole-line access through the same shared port. In SANA, aligning
+the allocation by subgroup avoids preservation reads and retains
+the capacity gain with whole-line access. These comparisons assume
+known lifetimes and exception placement. They bound the benefit of
+sector access for these schedules.
+
 The [exception-budget replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed5f4cb8afb7c628957b93612fcf20bb5bd3ae16/reports/statistics/2026-12-20-sana-feedback-exception-budget/README.md)
 prices tags and a range check on the 512-row plan. The
 local quota fits 1,511 wide contexts out of 4,608, at the
