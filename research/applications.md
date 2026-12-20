@@ -856,6 +856,20 @@ rows can be reused. They leave the realized service and downstream
 calendar open. The 8×8 shape has no useful boundary in its single
 selected stripe.
 
+The [direct halo return replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/07837861472fcceea85e79bd5d9cd8844b75d6d8/reports/statistics/2026-12-20-glu-halo-ports/README.md)
+keeps the same named ARG budget and charges the existing argument
+bank for the write. It removes 3,072 intermediate RES write beats
+and 3,072 copy-read beats. Compared with recompute, direct return
+saves 28,132–63,436 modeled ticks at final delivery across the four
+bank scenarios. At one ARG bank and two RES banks it delays the
+first stripe delivery by 1,536 ticks. If that first deadline is
+binding, the recompute control is preferred at that port profile.
+With two banks per tier, direct return meets the same first
+deadline and saves 32,740 final ticks. The separately priced
+full-plane RAW skeleton has faster final service and later first
+generation at the final output panel. This tradeoff concerns
+the frozen schedules, bank model and declared receiver.
+
 ### Transfer to a skip-add residual
 
 The [SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd64dc91c12fa5696480ab03b1dcef7629e86daa/reports/statistics/2026-12-20-sana-residual-bank-last-read/README.md) traces a skip through
