@@ -870,6 +870,20 @@ full-plane RAW skeleton has faster final service and later first
 generation at the final output panel. This tradeoff concerns
 the frozen schedules, bank model and declared receiver.
 
+The [bounded SDXL row-cohort study](https://github.com/Vokerlee/tensor-inference-experiments/blob/d744af1040439913e911094ad4ad622e8603ca8c/reports/statistics/2026-12-20-sdxl-row-cohort/README.md)
+compares early Conv2 work with a waiting schedule that can also
+emit small spatial cohorts. In the 2 MiB tail at DMA 32 B/tick,
+a 512-row FP32 prefix plus a common late suffix preserves the
+producer statistics deadline and advances both outputs by
+11,000 modeled ticks. The full prefix finishes sooner but
+delays the statistics by 7,760 ticks. At 1 MiB and 128 B/tick,
+the apparent final gain with a backed 512-row prefix also
+misses that deadline. At 256 B/tick the backed prefix passes.
+These results require distinct checks for the useful first
+output, the producer fence, the final result and temporary
+FP32 storage. They concern a finite tail and one K contract,
+with no multiplication of the advantage across the spatial map.
+
 The [normalized-row replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9725288970153514b1bb09911c8f72250a07f758/reports/statistics/2026-12-20-glu-normalized-receiver/README.md)
 places the gated residual and a declared row LayerNorm after the
 halo calendar. On the frozen recompute route, early panel processing
