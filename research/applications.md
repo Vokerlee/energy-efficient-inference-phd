@@ -206,6 +206,19 @@ independent affine and convolution deadlines. This leaves a
 clear choice for architecture work: change the states carried
 to the late reader or fund the extra persistent storage.
 
+The [one-state Wan replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b904da044fe78ff053eec692a7b5744a2183772b/reports/statistics/2026-12-20-wan-inverse-shared-state/README.md)
+changes that representation. Seeding the late plane with the
+inverse prefix and accumulating its signed contributions needs
+one FP32 state. It matches the original ordered inverse
+bit for bit on the captured quantized inputs. Two FP16 states
+also fit after pricing their conversions. At 12 KiB the
+merged path takes 3,548 ticks and the paired path 3,554,
+against 3,532 for direct at the same intake. Only five of the
+twelve INT8-input windows meet both wide-direct quality
+limits for any tested Winograd representation. The storage
+benefit applies when retaining the Winograd route is itself
+admissible and useful.
+
 The [shared-line replay across matrix readers](https://github.com/Vokerlee/tensor-inference-experiments/blob/87cd6f31346dc4c3c2934b7baa9a392f57b85ba8/reports/statistics/2026-12-20-wan-shared-line-readers/README.md)
 transfers the LTX exact-line placement to the two overlapping
 temporal windows. Raw direct matches the best packed time at
