@@ -1005,6 +1005,20 @@ demonstrates an output-based guard for the fixed dispatch under
 an imposed contention profile, with no measured frequency of
 that contention or advantage from choosing among multiple formats.
 
+The [GRN late-reader replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/738843fe1dc0137fcc865f828c0ab6ee84d4e848/reports/statistics/2026-12-20-grn-late-reader/README.md)
+adds an independent consumer of the original BF16 head after
+the first FC2 output. A late port reservation alone keeps the
+tested protected schedules eligible. With the original head
+resident, compact acceptance instead needs 49,920 B, and an
+observed rejection can keep the first output but miss the
+final deadline by three ticks. Paying for an early exact
+512 B copy to backing preserves the side reader and restores
+both paths at the original 49,408 B local cap. The accepted
+route saves 14 model ticks, with both rejection deadlines
+equal to the raw control. This demonstrates that last-reader
+ownership and remaining service constrain separate parts of
+the same dispatch decision.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
