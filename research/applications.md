@@ -488,6 +488,24 @@ the modeled cold-weight pair with stallable ingress and the
 original independent argument service. It does not establish
 the same tradeoff under a fixed producer cadence.
 
+The [priced ingress for direct capture](https://github.com/Vokerlee/tensor-inference-experiments/blob/bdbebe7fdfdfed4f72625acd8ef1a95138dd13e7/reports/statistics/2026-12-20-ltx-nonstallable-ingress/README.md)
+keeps the continuous 256 B/tick burst within each batch and counts
+bank operations, a separate FIFO, and both output deadlines. At
+seven patches the 288-row ring needs at least 737,280 B of FIFO.
+The whole argument floor is 1,900,896 B. A deeper 512-row ring
+lowers the FIFO floor and raises the argument floor. At 1.25 MiB
+the best priced direct witness on the 256 record uses two patches
+per batch and finishes in 849,048 ticks, 240 ahead of the best
+same-budget concurrent copy witness. It misses the original
+two deadlines by 3,844 and 7,688 ticks. The comparison covers
+both archived resolutions and also tests a slower cadence.
+The measured advantage from displaced raw copies stays small when
+incoming stripes have to wait for the same banks. Together with
+the [Wan capture result](https://github.com/Vokerlee/tensor-inference-experiments/blob/565e9b9db2ef1b30956be643d398928c78451e4a/reports/statistics/2026-12-20-wan-last-capture-release/README.md) this motivates checking
+pending writes and all last readers in the same reservation.
+The new bound is specific to continuous intake within a batch,
+full-stripe single-port access, and the original transform interface.
+
 A [nonstallable LTX replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9a54f3256263481b7daa234c38e6b402dcea26a3/reports/statistics/2026-12-20-ltx-nonstallable-source/README.md)
 fixes producer arrivals and compares read orders on the same banks.
 Giving the first complete K256 operand an additional deadline advances
