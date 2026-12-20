@@ -1718,6 +1718,19 @@ known zero prefix and keep the raw live feedback. A jointly addressed
 layout, different accumulator or different receiver would require
 its own comparison and could change that decision.
 
+The [full-panel ConvNeXt replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b1c8639679ad9f71b43ca48285192552ac7ea7e/reports/statistics/2026-12-20-convnext-full-panel-feedback/README.md)
+prices three archived K256 groups with exact and narrow feedback.
+At DMA 32 B/tick, the first-context deadline of 9,216 ticks
+and final completion at 372,224 ticks need 132,096 B for
+separate FP32 feedback and result storage, or 100,352 B for
+paid FP16. Exact FP32 needs 66,560 B when the final reload
+retires its address before the result return. This retains both
+deadlines. Without the early deadline, exact complete K finishes
+at 372,096 ticks and needs no feedback. A case for narrow state
+requires a dependency or interface that prevents this reuse.
+The comparison covers one captured projection panel and a
+modeled eight-bit operand path.
+
 The [sparse exact-lane comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/a805a1652a6e7060d3105bd741161b312daecf2b/reports/statistics/2026-12-20-feedback-exact-lanes/README.md)
 fits a 127 B feedback record on the 96-active-lane ConvNeXt
 cut by excluding four FP32 values when choosing the INT8 scale.
