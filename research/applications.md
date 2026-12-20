@@ -499,6 +499,20 @@ this exact plan wins the tested menu. The paid narrow plan has
 the best later finish with more time for the first tile.
 It remains a resource counterfactual until its accuracy is tested.
 
+The [repeated-feedback precision replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d49f2cc948ee06f26f478662276cd8a46bf3e797/reports/statistics/2026-12-20-grn-fc2-feedback-precision/README.md)
+tests the numerical side of a one-beat representation on two
+archived contractions. FP16 passes the 1/128 local receiver
+budget across the tested ConvNeXt FC2 and long-K Wan schedules.
+At the stricter ConvNeXt BF16-output budget, FP16 can still fail.
+The tested causal guard admits no narrowed word under the
+finite BF16 contract. In Wan, moving two INT8 writes later
+raises temporal-contrast failures from zero to eight out
+of twelve, even though their induced errors exhibit more
+relative cancellation. Their larger individual perturbations
+dominate. These results isolate format, placement and receiver
+as distinct conditions for using one beat. The archive does
+not verify SANA's half-width feedback.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
