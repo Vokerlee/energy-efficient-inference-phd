@@ -56,6 +56,20 @@ conditional on destination capacity, source identity before capture,
 and service on the critical path. The extra SANA reader is a
 controlled change and the ConvNeXt result is a calendar.
 
+The [residual-conditioned retention test](https://github.com/Vokerlee/tensor-inference-experiments/blob/4f461c26e618c7b83e4d66c267454b6fa0be41ce/reports/statistics/2026-12-20-residual-conditioned-retention/README.md)
+encodes an exact correction to the new residual instead of saving
+the original skip alone. It reduces aligned bytes relative to the
+standalone reversible codec on both SANA and LTX. In the archived
+SANA prefix, the three possible originals still need 576–672 B
+even with the residual available and separately aligned correction
+records. The 512 B staging limit is already exceeded before
+charging pending output. Subtracting the update gives smaller
+records only if that exact update already has a live allocation.
+The resulting optimistic staging peak is 704–800 B. Charging the
+update brings back the independent codec as the cheaper choice.
+The evidence distinguishes improved compression from a change in
+the feasible memory allocation at the actual graph cut.
+
 ### A quantitative rejection test
 
 The [operator 25 fold](#convolution) admits four of eight regions with
