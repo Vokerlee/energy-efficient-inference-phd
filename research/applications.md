@@ -531,6 +531,21 @@ The underlying change is a full additional weight pass in each
 convolution. The byte threshold is specific to the modeled layout
 and needs physical allocation rounding.
 
+The [exact ingress storage replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9e0001c84394a9178d298c2ddbe0ba4e2dfa28f5/reports/statistics/2026-12-20-ltx-exact-ingress-fifo/README.md)
+checks that boundary at the same 1.25 MiB. Omitting whole stripes
+known to be zero from their coordinates restores the two-batch
+calendar, from 3,998,516 to 2,917,000 modeled ticks, without
+changing the BF16 input words. The circular reservation is
+576,672 B with separate read and write service, a descriptor
+lane and one tick each for encoding and decoding. At three ticks
+in each direction the padded allocation exceeds the budget by
+32 B. Exact exponent packets leave more capacity on the two
+archived operands but only save a further 1,040 ticks. The
+practical design decision is to prioritize geometry and the
+weight-reuse boundary before investing in a data-dependent
+codec. The result establishes a local service-model application
+for this convolution pair.
+
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
 storage and cold RHS prefetch together. A 1,024-channel temporal tap
