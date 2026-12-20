@@ -332,6 +332,21 @@ control checks exact interruption in the same arithmetic order
 and gives a counterexample to assuming that a change of K order
 preserves the finite result.
 
+The [paid SDXL prefix calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c14d331899c784d139cd1022eb15aff0b8b41dbf/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-calendar/README.md)
+schedules two remaining producer tiles and a selected consumer
+tile on the same matrix. Within the channel-outer order, nine
+early K128 blocks and a 512 KiB FP32 continuation shorten the
+modeled cut by 3.50–5.27% relative to the strongest tested early
+preparation controls, with equal resource service totals.
+Restricting the same order to one block substantially reduces
+that gain. The spatial-outer order's one-block path ties at
+128 and 256 B/tick and saves 1,024 ticks at 32 B/tick. This
+supports a static ordering and placement choice for the tail
+with declared partial GroupNorm readiness. It leaves the
+frequency of such overlap on the full map and a native
+comparison of the K orders open.
+
+
 
 
 The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
