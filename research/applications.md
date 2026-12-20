@@ -775,6 +775,20 @@ does not remove the original peak backing allocation. The numerical
 gain is therefore a narrower settled value. A deployable gain
 requires a way to prepare that representation upstream.
 
+The [graph route screen](https://github.com/Vokerlee/tensor-inference-experiments/blob/cdee819cf1966009115482e46267ff140d650688/reports/statistics/2026-12-20-graph-route-screen/README.md)
+uses a legal static schedule and lower bounds on unavoidable
+service and live bytes. In the Wan comparison it finds all five
+exact improvements from an independent source-read port, rejects
+six alternatives and abstains once. Five of the rejections use
+a result-service refinement evaluated retrospectively on the
+same grid. At 14 KiB, the continuous Winograd case proves a
+capacity benefit as well as an attainable 3,394-tick calendar.
+The separate GRN, LTX and SANA controls distinguish insufficient
+service, information that arrives after its dependent decision,
+and an initial backing peak that late rewriting cannot undo.
+These controls do not certify every numerical format or compare
+direct convolution with Winograd under one error contract.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
