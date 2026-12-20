@@ -1266,6 +1266,19 @@ decoder panel slot, at additional transfer cost. These are
 capacity and numerical conditions at one residual cut, before
 any whole-graph quality or completion guarantee.
 
+The [early SANA projection-omission replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/e6a36e3fd2d5762334d236df6f31d0c4e165178c/reports/statistics/2026-12-20-sana-early-projection-omission/README.md)
+checks whether the available timestep gate allows an entire
+N128 result panel to be elided before projection. None of the
+896 sampled rows permits zero fill of a full panel, even with
+the actual future projection. The smallest measured omission
+error is 1.352% of the skip norm, above the 1/128 budget.
+A fixed mean projection substitute trained on the earlier
+call also leaves every held panel needed under the declared
+budget. The result excludes this whole-panel action even
+with ideal information. The distinct attention witness
+required an exactly absent contribution; early modulation
+alone does not supply that condition in this SANA cut.
+
 The [exact lease across the SANA residual join](https://github.com/Vokerlee/tensor-inference-experiments/blob/a3ed671d85d39dfd94fcacb4dd2719bf0bd72591/reports/statistics/2026-12-20-sana-skip-compact-lease/README.md)
 compares a synthetic two-bank lease through the first residual-row
 write. Encoding only the skip opens the lease at join start on all
