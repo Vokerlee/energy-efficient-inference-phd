@@ -571,6 +571,18 @@ leaves five passes. The equality of the modeled result reservation
 and its capacity makes staging and allocation granularity part of
 the design condition.
 
+The [physical result layout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/666f1c1f757287dd28e2c6a4a104ba509c89c010/reports/statistics/2026-12-20-ltx-physical-result-layout/README.md)
+uses each retired transform-domain patch as the output range of
+the next inverse patch. With 4 KiB aligned regions and a separate
+4 KiB result queue it retains the full residual and still uses
+four cold passes per convolution. The pair finishes in 3,265,684
+model ticks, against 3,269,044 for aligned four-pass residual
+relocation and 3,516,124 for the aligned raw control. The address
+audit leaves 140 KiB in result SRAM and 3.5 KiB in the argument
+arena. Reuse alone with raw ingress still requires five passes.
+The witness assumes the declared patch barrier and fixed
+separate FIFO read and write service.
+
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
 storage and cold RHS prefetch together. A 1,024-channel temporal tap
