@@ -305,6 +305,20 @@ argument on this task graph. It gives a compiler choice contingent on
 backing bandwidth and persistent capacity, with whole-layer impact
 bounded by the normalization barrier and the active working set.
 
+The [barrier allocation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/178eaa31b6d306e1da0775d03a3674ce7e5c52fe/reports/statistics/2026-12-20-sdxl-barrier-allocation/README.md)
+allocates one persistent budget across the audited tile phases.
+At 32 MiB, the best fixed heterogeneous plan for the K256/N128
+cut retains 256 projected rows in half the cohorts. It saves
+3.13% modeled ticks over the best late-only candidate. The
+additional shortcut reader gives no advantage at the same
+capacity on either cut. Against the optimal tested placement
+with no persistent reservation, a serialized extra bridge at
+32 B/tick would erase the storage benefit. The complete model
+replicates interior tiles and uses one working slot per phase. It
+provides a storage allocation and a service threshold to check
+against a physical device.
+
+
 The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
 extends that comparison to the full 1,024-row SANA geometry and charges
 RHS reloads and row assembly. At 2 MiB of result memory both resident
