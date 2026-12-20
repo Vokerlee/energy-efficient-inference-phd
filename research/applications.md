@@ -2340,6 +2340,21 @@ availability of an exact absence signal. The placement depends on
 controlled source phases and four sampled readers, with no measured
 native scheduling guarantee.
 
+The [paid value-projection replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/efdfc175b154a659af9991f03dd61b2fda498dfc/reports/statistics/2026-12-20-attention-paid-value-source/README.md)
+makes V output depend on the modeled QKV projection. Packed
+K/V then completes before the first exact zero flag, so the
+flag no longer lowers the packed storage peak. With split
+projection and a 33,794 B local K/V limit, the fastest tested
+fixed route takes 68,008 ticks without backing. The guarded
+late route projects 128–512 of the 1,029 value rows and
+takes 38,824–51,251 ticks under the same limit. The unconstrained
+packed route is faster at 295,936 B. Adding a sibling that
+requires exact original V restores all projection work and
+raises the split peak to 264,450 B. This moves the useful
+decision from retiring produced values to avoiding a
+producer for which no reader remains. The four-query
+scope and modeled issue prices limit the application.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
