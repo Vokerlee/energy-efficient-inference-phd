@@ -459,6 +459,20 @@ replicates interior tiles and uses one working slot per phase. It
 provides a storage allocation and a service threshold to check
 against a physical device.
 
+The [shared DMA replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2f04807617ca5721495e244d7b298cd7826d58d9/reports/statistics/2026-12-20-sdxl-shared-bridge-window/README.md)
+charges the retained shortcut's two global trips. Under the
+original transfer granularity, the pooled allocation still
+reduces modeled time. When the same port can dispatch 32 KiB
+bursts for all backing transfers, both cuts select zero
+persistent reservation from the tested layouts. Changing only
+the projected reload window still changes individual tile
+times. In the K512/N256 pair retaining all projected rows,
+starting its read at the spatial fence saves 15,664 ticks
+over waiting for Conv2, even though it delays a main weight
+fetch. The two-phase service floor cannot decide these
+comparisons. This makes the competing DMA schedule part of the
+test for a practical retention benefit.
+
 The [GroupNorm dependency audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd68858a9cbdc09f6ae7bb3833395784d73c95e1/reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
 uses the 32-group shape trace and two declared K orders. On the
 256-channel input to Conv2, the first complete producer N128
