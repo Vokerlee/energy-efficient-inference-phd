@@ -879,6 +879,18 @@ contract. The calendar uses an inherited direct INT8 cost. A hardware
 selector needs a physically attainable advantage under its actual
 retention and fallback policy.
 
+The [paid endpoint-path replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/271070a96d324ccbfbed185f456de2858180d83f/reports/statistics/2026-12-20-wan-endpoint-paid-paths/README.md)
+compares actual modeled K256 and K128 issue counts, vector format
+service and live normalized outputs at a second contrast reader.
+With raw retained, the oracle's nine-tick opportunity under free
+format work disappears once the serial calendar charges that work.
+The endpoint-only timing ambiguity survives in one controlled contrast
+region. The backed exact fallback needs a separate prefix schedule.
+It meets the slower ingress and misses the first deadline at the
+faster ingress. Retained raw with wide direct is the passing faster
+static choice at both paid profiles. This distinguishes numerical
+action ambiguity from an achievable architectural advantage.
+
 The [same-site Wan comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2a298c789f60e5a710822e0ba56da69346b23128/reports/statistics/2026-12-20-wan-observer-value/README.md)
 fixes the layer, temporal index and spatial position across two
 captured inputs. At a local limit of 1/256 both inputs can meet
