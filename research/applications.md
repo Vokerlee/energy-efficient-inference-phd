@@ -1090,6 +1090,19 @@ an input-routing change in the narrow-DMA cut before considering
 an additional arithmetic unit. It retains the same numerical
 reconstruction contract and leaves concrete bank timing open.
 
+The [addressed SANA feeder replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e99eff9257e45d93c9c33a1b0bc7ba2e5f6ab8c/reports/statistics/2026-12-20-sana-qkv-feeder-banks/README.md)
+prices contention among exact LHS reads, weight programming, DMA
+and the two staging slots. Both routes that store the original
+operand in the addressed scratch lose to direct normalized storage.
+A DMA-to-vector stream that writes only the final LHS tile saves
+17,751 modeled ticks at 32 B/tick and 2 MiB of result storage,
+while meeting the raw-export and first-QKV deadlines. The saving
+holds with unified banks and with a separate RHS bank domain.
+At 256 B/tick, the same stream finishes 6,428 ticks later than
+matched static storage. This identifies the bypass path and its
+bank reservation as architectural requirements instead of
+crediting a reduction in live bytes alone.
+
 The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
 uses the same SANA geometry at the next product. Each head occupies
 K32/N33 including its quotient denominator. Splitting a head across
