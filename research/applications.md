@@ -816,6 +816,20 @@ scheduled alternatives. This motivates retaining a feasible
 witness across readiness changes and reopening only the
 resource order implicated by the dependency or timing gap.
 
+The [selective order repair](https://github.com/Vokerlee/tensor-inference-experiments/blob/13f33151378e7ccfc2e083210a78a348076cab50/reports/statistics/2026-12-20-route-order-repair/README.md)
+chooses the resource order to reopen from the graph. In SANA
+it selects DMA and recovers 24,716 of the residual 34,816 ticks
+without using the target order. It also recovers a legal
+schedule on all 228 SDXL layouts with the added dependency.
+The separate validated INT8 format reduces final time by
+only 170 ticks with matched lifetime placement, against 84,941
+when the released capacity stores another 220 normalized rows.
+The inherited order misses the early raw deadline by 118 ticks,
+and the selective repair does not close it. The comparison
+identifies placement of the released storage as the source of
+most of the measured benefit and exposes a limit of the single
+repair pass.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
