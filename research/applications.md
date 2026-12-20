@@ -969,6 +969,23 @@ argument on this task graph. It gives a compiler choice contingent on
 backing bandwidth and persistent capacity, with whole-layer impact
 bounded by the normalization barrier and the active working set.
 
+The [shared-source GroupNorm replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3a9e0814ea9ea5e9721e51f2af86f6d395956d88/reports/statistics/2026-12-20-sdxl-groupnorm-shared-source/README.md)
+checks raw ownership on the same tile. GroupNorm1 can use the
+source that the shortcut still needs. GroupNorm2 receives the
+Conv1 output at a different address. With the original spatial
+statistics already available, reconstructing normalized LHS
+batches repeatedly raises the vector service charge. Separate
+vector and argument service hides that work on these calendars.
+The fused route reaches 537,697 ticks against 553,360 for the
+best archived static at 128 B/tick DMA and 512 KiB persistent
+shortcut capacity. The staged variant also improves that case.
+Locking both ports through reconstruction reverses the choice
+at 128 KiB and leaves a smaller gain at 512 KiB. This makes the
+source identity and service overlap explicit admission conditions.
+The shape trace has no native values or statistics publication times.
+The result is a modeled interior-tile comparison under the declared
+arithmetic and aggregate input access, with whole-layer impact open.
+
 The [barrier allocation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/178eaa31b6d306e1da0775d03a3674ce7e5c52fe/reports/statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 allocates one persistent budget across the audited tile phases.
 At 32 MiB, the best fixed heterogeneous plan for the K256/N128
