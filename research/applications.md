@@ -530,6 +530,19 @@ storage the banking alternative needs. The replay models admissible
 service with explicit groups and readiness and leaves the cost of
 their interconnect and whole-layer placement to implementation.
 
+The [Wan write-combining replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39565d847e44a87bc0c84aeacb6ec8b472d656bf/reports/statistics/2026-12-21-wan-write-coalescing/README.md)
+sends two or four successive ingress words to distinct banks on their
+last arrival tick. They preserve the original source publication date
+and allow full-width reads on the vacated ticks. Continuous direct
+reaches both previous queue deadlines in 6,720 B instead of 6,784 B.
+Continuous Winograd reaches them in 14,464 B instead of 14,592 B.
+Four-word Winograd combining reaches the same total duration as
+independent reads while its first output remains 18 modeled ticks
+later. The result identifies when a compiler can preserve the
+deliverable with input staging and existing single-port banks. It
+assumes concurrent delivery to those banks and leaves the cost of
+that write path and independent graph validation open.
+
 The [fixed-ingress shared-bank cutoff](https://github.com/Vokerlee/tensor-inference-experiments/blob/f89cf0d5855f49accbfb5e333884a9693daf1085/reports/statistics/2026-12-20-wan-shared-port-cutoff/README.md)
 compares the paid queue with a compiler allowed to pause and resume
 shared-bank reads at each beat with free progress state. At 14.25 KiB
