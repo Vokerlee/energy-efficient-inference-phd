@@ -986,6 +986,21 @@ The shape trace has no native values or statistics publication times.
 The result is a modeled interior-tile comparison under the declared
 arithmetic and aggregate input access, with whole-layer impact open.
 
+The [banked reconstruction comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/696e47ba69139a8db5cb18da159b6bc69016b052/reports/statistics/2026-12-20-sdxl-banked-reconstruction/README.md)
+charges identical addressed gathers to the raw and normalized
+operands. At narrow DMA the fused route beats the recompiled
+static plan, while staged and coupled-port variants lose.
+At 128 B/tick DMA and 512 KiB, the fused route advances Conv1
+and the final tile, but reaches the spatial fence 14,165 ticks
+later. Checking both endpoints without the fence would select
+a route that breaks the required schedule. The conservative
+serial composition of 256 interior tiles at 32 MiB persistent
+shortcut capacity preserves the last Conv1 and first output
+deadlines and reduces modeled final time by 0.71%. It charges
+the aligned halo reads anew per tile. The comparison inherits
+preavailable GroupNorm1 statistics, aggregate DMA and RHS
+service, one working tile and the assumed finite arithmetic.
+
 The [barrier allocation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/178eaa31b6d306e1da0775d03a3674ce7e5c52fe/reports/statistics/2026-12-20-sdxl-barrier-allocation/README.md)
 allocates one persistent budget across the audited tile phases.
 At 32 MiB, the best fixed heterogeneous plan for the K256/N128
