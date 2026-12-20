@@ -1794,6 +1794,21 @@ gradient by 530. The 32 B/tick result port alone excludes a final
 win. This gives a concrete endpoint and service contract with
 a different decision for first and final output deadlines.
 
+The [held gradient placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f9f7ec4ee4a91ee00b86a54d9a8f4a9d7eb4c84/reports/statistics/2026-12-20-graph-choice-port-transfer/README.md)
+writes the choice as a check of quality availability, named
+memory budgets and a site's output deadlines. Orders taken
+from two other result-port rates give an exact packing witness
+at the held 64 B/tick rate. It matches the strongest newly
+scheduled static control on both inputs at 11,841 model ticks.
+Minimizing issued command bytes instead selects a direct
+storage move that delays both the forward result and the first
+gradient. Minimizing the first-gradient time happens to give
+the same packing choice on these cases. The same guard rejects
+a known P/V plan with late refusal or late disclosure. The
+ConvNeXt result verifies a transferred exact decision on the
+given reader graph and supplies no gain over a fresh static
+search on the held profile.
+
 The [coupled SANA endpoint replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5475925b5754f2414a2256b992870dbcd1caf57b/reports/statistics/2026-12-20-sana-qkv-coupled-transfer/README.md)
 applies this reservation to exact BF16 QKV with a separate
 raw skip. At wide DMA and a wide bridge, backing finishes in
