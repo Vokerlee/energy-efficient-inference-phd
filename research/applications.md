@@ -574,6 +574,20 @@ on the post-statistic producer providing feature order. It ties
 representation capacity to the early matrix traversal and the
 backing rate needed to justify it.
 
+The [shared result-port comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/aa4f5dbc7c27504fd4d2dfa855692e35e74aa72f/reports/statistics/2026-12-20-gradient-result-port/README.md)
+checks whether 15 KiB of spare result SRAM can hold the displaced
+raw packets. With direct moves and 256 B/tick of aggregate result
+service, the raw plan takes 6,872 ticks against 10,860 for packing.
+At 32 B/tick, the raw result-port workload alone takes 21,696
+ticks, above the feasible 21,632 for packing. The DMA-backed
+raw control takes 21,804 there and wins at 16 B/tick. The
+absolute capacity fits in each case. Its addressability and
+service cost govern the feasible choice. The direct-move route
+requires an activation-to-result and a result-to-argument path
+with enough service after contention. Its lead at 256 B/tick
+tolerates up to 3,987 ticks of additional serialized work in the
+same order. This quantifies a condition to check on a device.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
