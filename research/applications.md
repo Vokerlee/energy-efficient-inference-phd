@@ -104,6 +104,20 @@ Winograd requires backing or a change to the source contract.
 The early-release rule depends on the other inputs of the final
 reader, as well as that reader's identity and issue resources.
 
+The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
+checks whether finer producer landing can free an input before the
+whole frame arrives. With paced intake and 128 B/tick local reads,
+it changes the exact raw capacity floor from 6,656 to 4,096 B for
+direct convolution and from 15,872 to 12,800 B for Winograd. Those
+calendars charge the extra FP32 transfers. A continuous raw burst
+has no gap on the serial service and gives neither reduction.
+The 12 KiB Winograd case stays infeasible even with free feedback.
+At 16 KiB, the earlier continuous burst finishes before either paced
+path when its producer is available. The ConvNeXt retention result
+therefore transfers as a conditional liveness criterion. A smaller
+landing helps when both a complete matching operand and service
+for its last reader are available before the next admission.
+
 The [reader-arbitration replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7b6fcd23db37eb7bc561041eb940d56dde77ba8d/reports/statistics/2026-12-20-ready-release-arbitration/README.md)
 separates consumer notification from bypassing a blocked command.
 In a constructed handoff, the last-reader rule fits both histories
