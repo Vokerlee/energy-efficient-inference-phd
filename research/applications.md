@@ -319,6 +319,20 @@ reader at equal BF16 outputs. The capacity saving is contingent on
 skip storage and bank mapping, and the calendar starts after skip
 preparation. It does not give a new runtime selector.
 
+The [finite skip continuation replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b05291f95a5a4ef563293fd941cc1c11adf1a931/reports/statistics/2026-12-20-sana-skip-continuation-budget/README.md)
+keeps the first normalization and matrix path exact. At the
+remaining rounded add, every sampled row retains BF16 under
+the unrestricted finite continuation and the tested budgets.
+A future-aware oracle compresses all 128 rows. A public
+addend cap of 16 covers 65 of the recorded rows, allowing 34
+of those to compress at the 1/128 source-norm budget if the
+cap is guaranteed in advance. No capped result reduces the
+ideal write-plus-read bytes on a single path. Reversible
+storage instead saves 128–224 B per row after the extra
+decoder panel slot, at additional transfer cost. These are
+capacity and numerical conditions at one residual cut, before
+any whole-graph quality or completion guarantee.
+
 The [SDXL projected-shortcut comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 uses a different fan-out. The source feeds GroupNorm and a 1×1 convolution
 whose half-width BF16 result feeds the add. When the original is already
