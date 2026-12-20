@@ -194,6 +194,21 @@ cut at the same footprint and time. This locates an information
 gap for that pre-write score without a remaining service penalty
 in the tested calendar.
 
+
+The [static stencil-table replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/65d3541d1a1140c5f345a98126684cbf49249bdb/reports/statistics/2026-12-20-ltx-stencil-precision-table/README.md)
+uses 18 classes of outgoing tap sets to choose precision before
+activation arrival. At 256, fitting on the full field gives
+a 1,504 B and 392-tick fixed-length table for both receivers,
+including the table and lookup. This is cheaper than the
+previously archived per-site witness. The same geometry
+classes appear at 128 and 256, so the 128 table can be used
+unchanged. Fixed lengths transfer the 1,504 B peak and the 392
+ticks but leave four and three convolution tolerance failures
+on the two held cuts. The result identifies a static alternative
+when representative field data are available. It separates
+predictable geometry and representation size from numerical
+generalization through the next matrix receiver.
+
 The [LTX panel certificate replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6c82222478bb41e9303af36985337d9d78488fe8/reports/statistics/2026-12-20-ltx-panel-error-certificate/README.md)
 holds the format menu, capacities and schedule fixed. At 1,664 B
 the held cuts have 38 and 16 exact feasible masks. A weights-only
