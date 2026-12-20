@@ -587,6 +587,19 @@ This specifies an empirically viable one-beat representation
 for the tested slice. The next block and final image
 quality remain open to measurement.
 
+The [early SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c0df63603f34aea0d0da9ae499c0cc4541dd2aef/reports/statistics/2026-12-20-sana-fc2-early-residual/README.md)
+folds the skip into the saved projection at K8 or K16.
+Unlike the two live Wan operands, the skip and projection
+here occupy separate memory pools. Combining them consumes
+the same skip traffic, preserves the result reservation and
+adds vector service. The K16 FP16 variant misses the 1/256
+residual limit on one of 64 rows. Fixed FP16 passes it and
+finishes in 2,843,208 ticks versus 2,863,420 at the
+900,000-tick first-tile deadline. Even the original layout
+can reuse every skip row's backing address for its outgoing
+raw residual. Earlier release adds temporary free capacity
+only when another value can use it in the interval.
+
 The [exception-budget replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed5f4cb8afb7c628957b93612fcf20bb5bd3ae16/reports/statistics/2026-12-20-sana-feedback-exception-budget/README.md)
 prices tags and a range check on the 512-row plan. The
 local quota fits 1,511 wide contexts out of 4,608, at the
