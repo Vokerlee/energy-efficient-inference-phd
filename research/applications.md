@@ -209,6 +209,19 @@ when representative field data are available. It separates
 predictable geometry and representation size from numerical
 generalization through the next matrix receiver.
 
+The [late exact panel repair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b9273b518a3a6107dc310bc51456d27966ea191/reports/statistics/2026-12-20-ltx-late-panel-repair/README.md)
+freezes those transferred masks and grants the repair procedure
+advance knowledge of failed outputs. On both cuts at least two
+narrowed panels must be restored to touch every failing output.
+Restoring all implicated panels recovers the captured contract.
+A dedicated one-panel shadow already requires 1,760 B against a
+1,504 B target and a 1,664 B passing static control. A full-panel
+external retrieve needs at least 512 B of reads, or 16 link
+service ticks at 32 B/tick, before checking availability, writes
+and overlap. This separates available format masks from the cost
+of retaining data for a late correction. The two cuts do not
+supply independent activation captures.
+
 The [LTX panel certificate replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6c82222478bb41e9303af36985337d9d78488fe8/reports/statistics/2026-12-20-ltx-panel-error-certificate/README.md)
 holds the format menu, capacities and schedule fixed. At 1,664 B
 the held cuts have 38 and 16 exact feasible masks. A weights-only
