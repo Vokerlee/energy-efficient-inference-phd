@@ -193,6 +193,19 @@ already feasible exact final time. This supports a compiler
 screen ahead of schedule construction, with separate
 capacity and deadline failure witnesses.
 
+The [retained-value separator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/e8f750fc0c9556ee791a1d3cf5311639236c360d/reports/statistics/2026-12-20-wan-launch-liveness/README.md)
+closes the Wan split gap at a single intake. After forced
+source reads, two FP32 vectors must still cross paths to the
+unfinished inverse, even if those paths have already advanced
+to different operations. Accounting for that state raises the
+screen to 12,800 B, the exact capacity of the witnessed plan.
+Neither ignoring launch capacity nor granting free feedback
+makes 12 KiB feasible. The same separator on explicit objects
+raises the earlier storage lower bound for 113 of 352
+independent affine and convolution deadlines. This leaves a
+clear choice for architecture work: change the states carried
+to the late reader or fund the extra persistent storage.
+
 The [shared-line replay across matrix readers](https://github.com/Vokerlee/tensor-inference-experiments/blob/87cd6f31346dc4c3c2934b7baa9a392f57b85ba8/reports/statistics/2026-12-20-wan-shared-line-readers/README.md)
 transfers the LTX exact-line placement to the two overlapping
 temporal windows. Raw direct matches the best packed time at
