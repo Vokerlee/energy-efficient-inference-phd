@@ -376,6 +376,21 @@ of values in the same address range when their lifetimes
 permit it. More flexible selection of raw slots does not
 improve the fixed-pool comparison.
 
+The [final physical capture in Wan](https://github.com/Vokerlee/tensor-inference-experiments/blob/565e9b9db2ef1b30956be643d398928c78451e4a/reports/statistics/2026-12-20-wan-last-capture-release/README.md)
+checks whether moving a source's last read ahead of dispatch
+completion reduces the live reservation. The first captured
+Winograd portion in the counterexample has two other readers.
+A different paced portion retires before the next write, and
+the modeled 12.5 KiB reservation and both deadlines still tie
+the original. Under continuous writes the 14.25 KiB stripe
+feed matches the original 3,394-tick finish after relaxing
+the first output by one tick. Charging a full input burst
+makes the tested caps infeasible, and the uncharged diagnostic
+does not reach 14 KiB. This bounds the direct-capture transfer:
+shorter lifetimes at individual reads may leave the maximum
+live set unchanged when the remaining readers and operand
+staging are counted.
+
 The [ingress and read-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/984808b5cc4e97ece765f7133640c8f9a99f42de/reports/statistics/2026-12-20-wan-port-readiness/README.md)
 keeps the continuous producer and enables overlap of the activation read
 with ingress. Overlap of arithmetic and result service alone leaves both
