@@ -1717,6 +1717,21 @@ reduces the cost of waiting for information, while the
 forced common checkpoint still loses to stronger static
 placement in those fixtures.
 
+The [dedicated SDXL reader credit](https://github.com/Vokerlee/tensor-inference-experiments/blob/72e6438d4763a1f81d63f351bf15aa8b1acea5e7/reports/statistics/2026-12-20-sdxl-reader-credit-delivery/README.md)
+uses the mandatory last-read completion as one registered bit
+at the exact checkpoint destination fork. The one-tick control
+and ideal delivery give the same total times in the matched
+two-tail comparison. Early credit avoids 256 KiB of backing
+and gains 1,248–1,280 ticks against the common static plan.
+Withholding the same signal through the fork eliminates those gains.
+If the read has yet to complete, even ideal delivery leaves costs
+of 560–752 ticks relative to static. Fixed destinations with the
+same prefix enter the static comparison. The common static plan
+retains lower worst-case regret. This extends the observation
+test from a numerical P/V certificate to exact address placement
+and isolates an earlier schedule commitment from the cost of
+transmitting the observation.
+
 The [SDXL slice reuse replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef6d74e803f263974431c50ab811b350754ef5f5/reports/statistics/2026-12-20-sdxl-checkpoint-slice-reuse/README.md)
 transfers the physical last-read check to two 64 KiB Conv2 returns.
 At DMA 128 B/tick, the first neighboring slice can retire
