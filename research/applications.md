@@ -240,6 +240,18 @@ contract. The calendar uses an inherited direct INT8 cost. A hardware
 selector needs a physically attainable advantage under its actual
 retention and fallback policy.
 
+The [same-site Wan comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2a298c789f60e5a710822e0ba56da69346b23128/reports/statistics/2026-12-20-wan-observer-value/README.md)
+fixes the layer, temporal index and spatial position across two
+captured inputs. At a local limit of 1/256 both inputs can meet
+117 ticks, using incompatible suffix masks. The fastest common
+mask takes 119 ticks per input. Under all three local and
+imposed readout requirements at 1/32, site specialization
+takes 2,858 summed ticks while an oracle on the paid observer
+calendar takes 2,816. The implemented guards retain none of
+that margin. Giving the guard either the exact receiver scale
+or its exact error on its own still ties static. This identifies
+a joint information deficit at the tested service rates.
+
 ### In-place inverse
 
 The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
