@@ -1445,6 +1445,18 @@ gradient by 530. The 32 B/tick result port alone excludes a final
 win. This gives a concrete endpoint and service contract with
 a different decision for first and final output deadlines.
 
+The [coupled SANA endpoint replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5475925b5754f2414a2256b992870dbcd1caf57b/reports/statistics/2026-12-20-sana-qkv-coupled-transfer/README.md)
+applies this reservation to exact BF16 QKV with a separate
+raw skip. At wide DMA and a wide bridge, backing finishes in
+1,243,549 model ticks against 1,249,373 for the best retained
+route. Holding upstream order and quota fixed yields equal
+normalization-ready times, followed by a 5,587-tick penalty
+for the retained route. With narrow DMA and a wide bridge
+the 7,417-tick final gain falls to 3,393 ticks when both the
+raw skip and row-zero QKV must meet the backed deadlines.
+The comparison transfers the endpoint method and bounds the
+value of the same architectural feature on a different graph.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
