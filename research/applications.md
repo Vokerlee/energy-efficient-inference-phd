@@ -1732,6 +1732,20 @@ layouts receive the same scheduling and retention options. This
 rules out a reversal from overlap at the tested inventory.
 Another layout could change the inventory or the operand cut.
 
+The [repeated QKV codec replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/65c7efd497fc4cd5c8b8af38149fc1433377083b/reports/statistics/2026-12-20-sana-repeated-qkv-codec/README.md)
+uses bit-exact 1,792 B fixture records in place of 2,304 B
+raw rows, paying one encode and each still-required decode.
+After retiming raw placement, the narrow streaming case
+saves 83,929 modeled ticks, with 20,375 left under half-row
+raw fallback. At wide DMA the dynamic fallback loses to raw
+with the same set of resident rows. A fixed alternating
+format mask gains 13,472 ticks there with a larger reservation
+inside the same 2 MiB limit. This separates format choice
+from placement and removes a proposed benefit of dynamic
+selection on these schedules. The codec service rates and
+normalized rows are a fixture, with physical sharing and
+native next-block values still open.
+
 The [LayerNorm-state replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/462c4253723600bf11ec347e06d9182dcaeae5f4/reports/statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
 keeps the original residual for its later skip reader and saves
 the mandatory LayerNorm statistics to reconstruct the normalized rows
