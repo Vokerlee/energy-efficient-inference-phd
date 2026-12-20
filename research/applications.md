@@ -339,6 +339,18 @@ cast changes finite results even at unit mass. Its projection weights
 are controlled fixtures. See [TransformerLens](../literature/papers/2022-nanda-transformerlens-value-bias.md)
 for the checkpoint-constant predecessor.
 
+The [late denominator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/7764d7376825568866d5660549b4b8904901018e/reports/statistics/2026-12-20-sana-late-denominator/README.md)
+checks whether moving the decision after the narrow GEMM buys enough new
+information to justify retaining exact inputs. The late denominator plus
+numerator peak accepts 95 of 96 held outlier queries against 78 of 96
+for the early bound. The modeled two-cut calendar can beat static BF16
+for that family with already-backed inputs and an unpriced gate.
+Mixed heads lose even under oracle selection with the scheduled separate
+retry. A fresh exact shadow raises the modeled floor to 560,345 ticks
+against 541,328 for BF16. In archived P/V, the coded-row sum already
+provides the denominator at encoding, showing that the dependency itself
+determines whether late observation adds evidence.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
