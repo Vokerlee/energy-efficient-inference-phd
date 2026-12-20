@@ -486,6 +486,19 @@ lower bound still overlaps the narrow schedule. This identifies
 a precise static capacity boundary and an exact alternative,
 with the numerical viability of narrow feedback left open.
 
+The [shared cohort-to-QKV replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/85dfc7524a18fcb3a137f97e8fbfd31ca8691e46/reports/statistics/2026-12-20-sana-cohort-qkv-release/README.md)
+carries the exact 341-to-342-row comparison through the next
+SANA LayerNorm and QKV. The paired change saves 199,739 model
+ticks to final Q/K export. An exact 256-row plan still finishes
+earlier than the 342-row plan after giving the downstream
+receiver its own storage within the same quota. With an early
+tile, reusing the addresses of its 128 normalized rows saves
+48,256 further ticks on the exact 256-row plan without delaying
+its first tile. At 650,000- and 800,000-tick first-tile deadlines,
+this exact plan wins the tested menu. The paid narrow plan has
+the best later finish with more time for the first tile.
+It remains a resource counterfactual until its accuracy is tested.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
