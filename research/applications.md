@@ -101,6 +101,18 @@ is checked against the native capture and has a measurable native
 rounding discrepancy. This is a joint capacity and accuracy
 counterexample for the tested mask family and model contract.
 
+The [position-dependent LTX replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/96c469ace26b4ba9e60ba606792cb62a17a73782/reports/statistics/2026-12-20-ltx-spatial-precision-masks/README.md)
+checks whether known coordinates recover 1,536 B while each
+activation keeps the same representation for all overlapping
+windows. Separate temporal masks recover this point on the
+256-resolution convolution cut. The tested coordinate partitions
+leave the residual cut infeasible. A full-field offline selector
+produces a verified per-site witness at 1,536 B and 394 modeled
+ticks on both cuts, including the mask line and its service. An
+enlarged fixed plan at 1,664 B takes 388 ticks. This gives a
+capacity target for a causal policy and makes the extra information
+that the offline witness uses an explicit open requirement.
+
 The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
 permits coalescing while keeping the same 256-byte transactions
 and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
