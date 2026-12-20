@@ -605,9 +605,21 @@ four cold passes per convolution. The pair finishes in 3,265,684
 model ticks, against 3,269,044 for aligned four-pass residual
 relocation and 3,516,124 for the aligned raw control. The address
 audit leaves 140 KiB in result SRAM and 3.5 KiB in the argument
-arena. Reuse alone with raw ingress still requires five passes.
-The witness assumes the declared patch barrier and fixed
+arena. With separate arenas the raw input still requires five
+passes. The witness assumes the declared patch barrier and fixed
 separate FIFO read and write service.
+
+The [result-memory lease for raw ingress](https://github.com/Vokerlee/tensor-inference-experiments/blob/980814c14f176272c4790182bce13eb796f3637c/reports/statistics/2026-12-20-ltx-result-fifo-lease/README.md)
+assigns the extra FIFO stripes to an inverse destination that
+is empty during ingress, then drains the lease before its first
+write. Both 2 MiB budgets still apply. The verified plane-major
+calendar preserves four raw passes per convolution and finishes
+the pair in 3,372,784 ticks. The faster K-major order hits a
+result-port conflict under the same assignment. The existing
+geometric FIFO remains the stronger protected static route. The
+experiment uses an actual input-buffer client and identifies both
+its port needs and the address-release interval. It leaves the
+routing cost between SRAMs as an implementation condition.
 
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
