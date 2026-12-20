@@ -870,6 +870,19 @@ full-plane RAW skeleton has faster final service and later first
 generation at the final output panel. This tradeoff concerns
 the frozen schedules, bank model and declared receiver.
 
+The [SDXL K-packet comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/de31abcf658638346b6c459e6f29418656b5f1cb/reports/statistics/2026-12-20-sdxl-format-granularity/README.md)
+changes the physical format while fixing the logical reduction order.
+For channel-outer lowering, nine ready K128 parts form four full
+K256 packets and leave a half-packet. For spatial-outer lowering,
+one ready K128 part cannot issue as a full K256 packet. Paying
+a padded tile or a BF16 seam restores an early action but does not
+beat the tested uniform control at the protected first and final
+deadlines. The conditional mixed-format frontier at 128 B/tick
+comes from post-fence dispatch and disappears with inline packing.
+The numerical fixture checks equality on an exactly shared BF16 and
+E4M3 alphabet under the stipulated FP32 order. A regrouping
+counterexample changes the result even with exactly shared operands.
+
 The [bounded SDXL row-cohort study](https://github.com/Vokerlee/tensor-inference-experiments/blob/d744af1040439913e911094ad4ad622e8603ca8c/reports/statistics/2026-12-20-sdxl-row-cohort/README.md)
 compares early Conv2 work with a waiting schedule that can also
 emit small spatial cohorts. In the 2 MiB tail at DMA 32 B/tick,
