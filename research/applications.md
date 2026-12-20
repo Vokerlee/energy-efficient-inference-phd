@@ -104,6 +104,19 @@ Winograd requires backing or a change to the source contract.
 The early-release rule depends on the other inputs of the final
 reader, as well as that reader's identity and issue resources.
 
+The [reader-arbitration replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7b6fcd23db37eb7bc561041eb940d56dde77ba8d/reports/statistics/2026-12-20-ready-release-arbitration/README.md)
+separates consumer notification from bypassing a blocked command.
+In a constructed handoff, the last-reader rule fits both histories
+in two slots when the notification arrives before matrix issue.
+If the notification is hidden, the history-specific feasible first
+actions are disjoint, and the same two-slot calendar cannot be
+selected causally for both. In the archived Wan direct-convolution
+graph with delayed vector readouts, one fixed bypass priority
+attains all seven matched oracle times at the common minimum of
+7,168 bytes for each tested profile. The runtime rule has no
+remaining timing or capacity gain there. Arrival perturbations
+and service are modeled.
+
 The [endpoint projection audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/7920bb53d043374e32fe7c74ff981948542ab1da/reports/statistics/2026-12-20-wan-endpoint-projection/README.md)
 tests a different way to release that first frame. Exact endpoint
 differences replace one Winograd plane on a common lattice and agree in
