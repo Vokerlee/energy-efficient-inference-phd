@@ -305,6 +305,21 @@ supports the chosen binary branch for that pair. Applying it
 to other inputs requires a bound on the remaining representations
 or a fully paid fallback when they differ from the selected recipe.
 
+The [frozen-recipe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d913797c5fa9a0ca7c20f3ed4ca006f2a9eb24aa/reports/statistics/2026-12-20-wan-fixed-late-recipes/README.md)
+removes uncertainty in the last two frames from this comparison.
+Neither recipe packs those frames, so increasing their sizes to
+the raw ceiling preserves both finishes. The actual constraint
+is earlier: a conservative 3,104 B bound on the fourth packed
+frame exceeds the fast branch's feasible extent. On three dense
+captures the common program rejects before the fourth observation,
+at the second pack. Switching to no-new-pack execution there
+has a 5,224-tick logical lower bound against 5,180–5,194 for the
+common static modes. The verified evacuation costs 7,589 ticks.
+Two held compressible captures retain the 4,592-tick gain.
+The evidence supports a conditional fast recipe and identifies
+the earlier extent guarantee it needs to participate in a
+protected policy.
+
 The [staged fourth-frame replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7bc9dd3f2237fe54570a0103972cad07e061b9a9/reports/statistics/2026-12-20-wan-staged-admission/README.md)
 tests whether the mandatory-backing bound motivates a different
 intake design. With the same paced producer, gradual allocation
