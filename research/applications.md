@@ -1080,6 +1080,21 @@ demonstrates an output-based guard for the fixed dispatch under
 an imposed contention profile, with no measured frequency of
 that contention or advantage from choosing among multiple formats.
 
+The [cross-graph admission replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6ca493a8434bfd490f3cb04892042b182b23ba9c/reports/statistics/2026-12-20-graph-admission-transfer/README.md)
+uses P/V observation and SDXL refusal as controls and predicts
+GRN rejection time from the issue calendar and the root interval.
+One INT8+INT8 recipe yields both acceptance and rejection on
+different archived blocks. Its guard sees only the declared service
+prices and capacity. The priced state and refusal conditions
+exclude 32 of 36 configurations. Both held rejection blocks follow
+the predicted first and final output times, including the new
+root-rate profiles. At 23 ticks of carry-in the accepted case saves
+14 modeled ticks while the two rejections preserve the raw deadlines.
+At zero carry-in a pre-reciprocal BF16+INT8 plan already matches
+acceptance and is faster than rejection. The screen identifies
+infeasible attempts before replay. The remaining cases still need
+comparison against static placement and format alternatives.
+
 The [GRN late-reader replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/738843fe1dc0137fcc865f828c0ab6ee84d4e848/reports/statistics/2026-12-20-grn-late-reader/README.md)
 adds an independent consumer of the original BF16 head after
 the first FC2 output. A late port reservation alone keeps the
