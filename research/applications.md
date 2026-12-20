@@ -413,6 +413,20 @@ required capacity or the completion boundary.
 
 ## From a local precision budget to a task receiver
 
+The [protected convolution join](https://github.com/Vokerlee/tensor-inference-experiments/blob/74d920a8484ea1a7126894ba2ff241e12ae92a56/reports/statistics/2026-12-20-conv-protected-vector-join/README.md)
+prices the same nonlinear receiver as the signed-interval replay.
+One exact initial tile, a resident input limit and a fixed
+accumulator charge constrain the remaining choice. In the paired
+LTX-256 sum control at the light observer price, the same early
+boundary completes in 519 and 535 model slots, against 540 for
+the strongest common static physical sequence. The scalar bound
+under the same schedule gives 543 and 541. The models also
+charge two input rereads. A literal traversal of both operand
+views removes all tested advantages despite headroom in the
+numerical oracle. A separate join reservation admits Winograd
+again and strengthens the static comparison. This result uses a
+controlled receiver and a modeled observer price.
+
 The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
 certificate for the archived probability and value operands using a
 16-bit outward interval state. A [comparison of exact optima](https://github.com/Vokerlee/tensor-inference-experiments/blob/129f78d91b6f7aad314627f33877309f687cfff8/reports/statistics/2026-12-20-attention-mass-oracles/README.md)
