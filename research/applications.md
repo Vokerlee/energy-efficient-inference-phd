@@ -212,6 +212,21 @@ of that witness remains unresolved. The implementable decision
 depends on port slack and bounds on live storage in addition to
 availability of an observation.
 
+The [Wan common-prefix work bound](https://github.com/Vokerlee/tensor-inference-experiments/blob/4aac262d902043a19515238e1ad5d9e5876719dd/reports/statistics/2026-12-20-wan-prefix-work-bound/README.md)
+checks which early states can sustain both ideal suffix deadlines.
+On the three-equal-frame pair at 12 KiB, total work admits 97 of
+135 shared states. If the next mandatory raw landing cannot fit,
+the remaining reads of that frame must pay backing service. This
+cuts the count to 34 and preserves all 14 states with exact logical
+continuations. At 16 KiB the same check cuts 19 to 11, including
+all 3 exact logical witnesses. Intake windows alone gave the same
+counts as total work. The result transfers the early screening
+decision from attention packet identities to lossless frame
+placement, with distinct model-specific necessary conditions.
+It tests prunability at matched arithmetic and fixed deadlines.
+Physical address feasibility and an implementable suffix observer
+are separate requirements.
+
 The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
 checks whether finer producer landing can free an input before the
 whole frame arrives. With paced intake and 128 B/tick local reads,
