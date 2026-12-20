@@ -318,6 +318,21 @@ replicates interior tiles and uses one working slot per phase. It
 provides a storage allocation and a service threshold to check
 against a physical device.
 
+The [GroupNorm dependency audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd68858a9cbdc09f6ae7bb3833395784d73c95e1/reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
+uses the 32-group shape trace and two declared K orders. On the
+256-channel input to Conv2, the first complete producer N128
+panel enables either nine consecutive K128 panels or one.
+The 128-channel cut has a single producer panel. At a 32 MiB
+shortcut reservation, a full-map early N128 output panel would
+need 128 MiB of FP32 continuation and at least 191 MiB of additional
+backing traffic in the same inventory model. This rules out
+a resident map-wide continuation under that capacity. The
+shared-DMA floor leaves the timing comparison open. A finite
+control checks exact interruption in the same arithmetic order
+and gives a counterexample to assuming that a change of K order
+preserves the finite result.
+
+
 
 The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
 extends that comparison to the full 1,024-row SANA geometry and charges
