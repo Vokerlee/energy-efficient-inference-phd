@@ -2577,6 +2577,17 @@ consecutive common idle ticks. The result supports exact
 backing for this client with tiled prefetch, despite its
 larger DMA inventory.
 
+The [joint port window under retiming](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d3b66a76d0cbb3bbd52bb5beeac281a050c9bf9/reports/statistics/2026-12-20-sana-joint-prefetch-window/README.md)
+extends the preflight from one recorded timeline to all start times
+at the verified resource orders. Intersections of earliest and latest
+starts, checked against cross-port dependencies, agree with exhaustive
+enumeration on 140 small graphs. The indivisible SANA request still
+has no admissible joint gap at those orders. With free orders, the
+best tested list controls miss three deadlines by 576 ticks and the
+necessary bounds remain inconclusive. Keep tiled prefetch in the
+compiler when it preserves these port orders. A general claim about
+reordering would require a stronger feasibility result.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
