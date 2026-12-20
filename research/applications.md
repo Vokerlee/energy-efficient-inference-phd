@@ -637,6 +637,20 @@ frozen static replay resolve 53. Seven tight targets still
 require exact scheduling. The late case exceeds a time
 bound even though the retained-value floor stays unchanged.
 
+
+The [resumable-grant experiment](https://github.com/Vokerlee/tensor-inference-experiments/blob/4368f1b92a43f1f50ae4003a42b2dafc8e6c9542/reports/statistics/2026-12-20-wan-bounded-grants/README.md)
+gives the compiler the same known service window and optimizes
+the order jointly with native dispatches. For temporal Winograd,
+splitting one request across a mandatory intake restores the
+original 12,800 B at both output deadlines, against 14,336 B
+with the best contiguous grant. It retains that benefit through
+eight setup ticks per 24 payload ticks. Direct convolution and
+a request that can finish after the final receiver gain no
+capacity. A resumable transfer is a concrete design option
+when the graph needs the live addresses released around the
+intake. The modeled win assumes ready weights and one serial
+service timeline, with no price for storing paused transfer state.
+
 The [Wan intake and phase-information audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/eb77278fae00fdfa974400d8939d2a65499e4627/reports/statistics/2026-12-20-wan-intake-information/README.md)
 separates the seven tight failures. Four fail at one compulsory
 intake even with free feedback and unconstrained launch storage.
