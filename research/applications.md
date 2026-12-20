@@ -1407,6 +1407,20 @@ scale or redesigned moment computation as a requirement for the
 protected schedule. The replay does not establish a hardware
 observer at that rate.
 
+The [one-pass scale-envelope replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/4daa59d02bb5ae3cfe400c3278e685b1be6f453f/reports/statistics/2026-12-20-attention-scale-envelope/README.md)
+uses the public probability cap of one while the actual packet
+maximum is unresolved. A decoded normal value at the cap scale
+has the same residual at the remaining finer scales. Other lanes
+contribute an interval to the signed moments. The resulting bound
+on the distinct accepted row is 97.92% of its budget, against
+97.59% with the final scale. Outward rounding to a 30 B set of
+counters preserves both accept and refuse outcomes. The independent
+head already fails the known-scale certificate and also refuses
+under the one-pass bound. The numerical result removes the second
+scale-dependent pass from the gate's dependency graph. Achievable
+64-lane service, accumulator turnover and at most two final ticks
+still need an implementation account.
+
 The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
 keeps the original 1/64 signed P/V allowance on 48 archived rows.
 Requiring only each window's exact original mass adds 672 B to the
