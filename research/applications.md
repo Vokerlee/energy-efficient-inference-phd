@@ -734,6 +734,20 @@ commands adds service without exposing a smaller
 numerical consumer unit. Here the compiler can select
 the ready prefix from declared dependencies.
 
+The [QKV argument lease replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6dcd9063fa44c47cf784af9ce2630719113e3963/reports/statistics/2026-12-20-sana-qkv-lease-reuse/README.md)
+retains the last exact BF16 argument at its existing address
+and reverses the next group's traversal. One 128-row tile
+leaves room for six RHS panels, avoiding four of the original
+40 reads. Adding a second tile reduces RHS residence to five
+panels. It gains ten hits but still needs 38 reads against
+36 with one tile. The unchanged-capacity single-tile schedule
+saves 17,660 narrow-profile ticks and 4,100 wide-profile ticks
+relative to the fastest reload control, meeting its row-zero
+deadline in both cases. The strongest two-tile candidates miss
+that deadline. This transfers the ConvNeXt capture-lifetime idea
+to repeated matrix readers while the distinct BF16 residual
+remains live for its later skip.
+
 
 
 
