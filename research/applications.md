@@ -666,6 +666,22 @@ when the graph needs the live addresses released around the
 intake. The modeled win assumes ready weights and one serial
 service timeline, with no price for storing paused transfer state.
 
+
+The [matched gather and grant replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+uses one write lane for foreground ingress and competing
+writes. All variants allow later arithmetic to overlap a
+write after the source reads finish. With paced Winograd this
+lets one contiguous grant preserve the 12,800 B witness and
+both deadlines. The earlier serial model forbids that overlap.
+With an uninterrupted request, two gather beats still keep
+continuous Winograd at 3,394 ticks and a 14,592 B peak. One
+gather beat keeps paced direct at 3,532 ticks and 4,224 B,
+against 5,632 B for the shared full-conflict witness. Splitting
+the grant adds no timing or capacity benefit in these four
+comparisons. The results constrain when an SRAM proposal
+needs bank-level overlap and when compute already hides a
+competing write.
+
 The [Wan intake and phase-information audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/eb77278fae00fdfa974400d8939d2a65499e4627/reports/statistics/2026-12-20-wan-intake-information/README.md)
 separates the seven tight failures. Four fail at one compulsory
 intake even with free feedback and unconstrained launch storage.
