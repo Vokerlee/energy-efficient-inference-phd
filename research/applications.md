@@ -227,6 +227,21 @@ It tests prunability at matched arithmetic and fixed deadlines.
 Physical address feasibility and an implementable suffix observer
 are separate requirements.
 
+The [staged fourth-frame replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7bc9dd3f2237fe54570a0103972cad07e061b9a9/reports/statistics/2026-12-20-wan-staged-admission/README.md)
+tests whether the mandatory-backing bound motivates a different
+intake design. With the same paced producer, gradual allocation
+saves 3,072 B at the first portion in the winning 16 KiB
+schedule. The shared-peak, backing traffic and both final times
+stay unchanged. A continuous burst finishes 138 ticks sooner
+on both suffixes. At 12 KiB, the three intake policies have the
+same best common logical finish pair, 3,445 and 3,450 ticks.
+The winning common plan already clears space for the fourth
+frame by spilling an older frame. The 80-tick gaps cannot
+execute the remaining whole-plane reads whose minimum modeled
+duration is 90 ticks. Reduced admission occupancy here gives
+no scheduling gain without an eligible reader that can retire
+its operand in time.
+
 The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
 checks whether finer producer landing can free an input before the
 whole frame arrives. With paced intake and 128 B/tick local reads,
