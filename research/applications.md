@@ -1392,6 +1392,21 @@ to its own static common recipe. Both late readers still need
 their unchanged probability rows. This distinguishes value before
 layout commitment from value after paying for disclosure.
 
+The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
+checks every certified accepting partition pair against the
+fastest refusal routes in the finite archived menu. In the unified
+and split arenas, the sole useful pair requires a decision by
+tick 36 and attains 608/741 or 609/742 ticks. The final probabilities
+arrive at tick 33. At 64 values per tick, granting each packet's
+scale ahead of ingress moves the lane-service bound to tick 34.
+Waiting for the observed packet maximum moves it to tick 41
+even before final arithmetic. The archived moment certificate
+still distinguishes the pair using a conservative source mass
+derived from the arriving BF16 values. This isolates an earlier
+scale or redesigned moment computation as a requirement for the
+protected schedule. The replay does not establish a hardware
+observer at that rate.
+
 The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
 keeps the original 1/64 signed P/V allowance on 48 archived rows.
 Requiring only each window's exact original mass adds 672 B to the
