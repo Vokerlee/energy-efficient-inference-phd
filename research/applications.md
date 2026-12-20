@@ -1279,6 +1279,21 @@ loses to the raw backing control. The result requires a shared
 reader order and a bounded live assembly. Other inputs can
 require an overflow path.
 
+The [argument handoff replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9553248537252ea245636c712a04c5ac63f8679/reports/statistics/2026-12-20-gradient-argument-handoff/README.md)
+moves exact retention to the moment the FC2 argument copy is
+available and explicitly retains that argument through all its
+readers. On both captures with wide result service and two
+FC2 slots, the original source read finishes the cut in 8,282
+model ticks when it waits for issue and 8,192 after capture.
+Rerouting exact bytes through the occupied argument slot gives
+8,120 ticks after issue and 7,712 after capture, including
+the extra argument reads and writes and the relay slot. Early
+release and port reassignment contribute jointly. At 32 B/tick
+result service the best static packed or backing control ties
+the early relay. The different forward completion times account
+for the whole gain; the exact gradient continuation is unchanged.
+The proposed route needs physical access to the staged argument.
+
 The [explicit transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2aeb5f6cfcdb5a3a0b6ae5ca64a0dad7ef108722/reports/statistics/2026-12-20-gradient-spill-transport/README.md)
 prices both directions, including shared global DMA, local
 transfer, result-port access and bounded staging. At 256 B/tick
