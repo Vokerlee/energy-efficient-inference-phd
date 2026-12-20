@@ -56,6 +56,17 @@ conditional on destination capacity, source identity before capture,
 and service on the critical path. The extra SANA reader is a
 controlled change and the ConvNeXt result is a calendar.
 
+The [SANA bank-local reassignment replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1a0494a55f73baf9c1a8d5a26b6bf9a495dbdb92/reports/statistics/2026-12-20-sana-reusable-address-pool/README.md)
+keeps the original skip for a late reader and writes the new
+residual to a different free word on the same bank. At 5,632 B
+it attains 32 ticks for the last panel, using an address released
+by a previous drain. With a one-tick allowance for the added read
+it retains one such case. Capture instead wins on an earlier
+panel under that same tighter deadline. Requiring service on the
+release tick rules out 32 ticks even with disjoint allocation in
+these cases. The next reader's own service deadline can therefore
+change which exact address plan is useful.
+
 The [residual-conditioned retention test](https://github.com/Vokerlee/tensor-inference-experiments/blob/4f461c26e618c7b83e4d66c267454b6fa0be41ce/reports/statistics/2026-12-20-residual-conditioned-retention/README.md)
 encodes an exact correction to the new residual instead of saving
 the original skip alone. It reduces aligned bytes relative to the
