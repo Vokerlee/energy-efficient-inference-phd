@@ -2192,6 +2192,19 @@ matched static storage. This identifies the bypass path and its
 bank reservation as architectural requirements instead of
 crediting a reduction in live bytes alone.
 
+The [SANA write-posting test](https://github.com/Vokerlee/tensor-inference-experiments/blob/8c92a8c4aad9de2b6b3c6ce0965f14bb2d57bede/reports/statistics/2026-12-21-sana-posted-operand-writes/README.md)
+transfers the [write-side staging comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/39565d847e44a87bc0c84aeacb6ec8b472d656bf/reports/statistics/2026-12-21-wan-write-coalescing/README.md)
+to an independent LayerNorm/QKV graph. The original separate-bank
+calendars at DMA 32 B/tick can use one bank set and 4,064 B of posted
+write payload while keeping their reader dates. Adjacent write bundles
+do not reproduce that schedule. At 256 B/tick, 202 RHS commands per
+tested separated-bank calendar cannot commit by their original
+deadlines after the banks are merged, even with unlimited posting
+capacity. This comparison separates capacity for queued writes from
+service before their publication deadlines. It is a test of the
+archived command calendar, with RTL cost and global retiming outside
+the model.
+
 The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
 uses the same SANA geometry at the next product. Each head occupies
 K32/N33 including its quotient denominator. Splitting a head across
