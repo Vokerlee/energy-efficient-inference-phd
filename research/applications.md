@@ -56,6 +56,19 @@ conditional on destination capacity, source identity before capture,
 and service on the critical path. The extra SANA reader is a
 controlled change and the ConvNeXt result is a calendar.
 
+The [undisclosed SANA reader replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/33d0f88b143f7dfaa0c54163775b1863a6f316e3/reports/statistics/2026-12-20-sana-late-reader-prefix/README.md)
+compares common prefixes with individually known late readers at
+the same release tick. The individually known cases need up to 34
+ticks at 5,632 B under the original row deadlines. No common prefix
+for all three requests reaches disclosure under that budget. A bit
+that separates panel 0 from panels 8 or 17 restores the 34-tick
+contract on one fixed bank layout when it arrives by tick nine.
+The exact request arrives at tick 23. This matches the oracle's
+worst completion while preserving both original row deadlines and
+all BF16 values. It gives a deadline for the hint within the
+controlled branch fixture. The real source of such a hint remains
+open.
+
 The [SANA bank-local reassignment replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1a0494a55f73baf9c1a8d5a26b6bf9a495dbdb92/reports/statistics/2026-12-20-sana-reusable-address-pool/README.md)
 keeps the original skip for a late reader and writes the new
 residual to a different free word on the same bank. At 5,632 B
