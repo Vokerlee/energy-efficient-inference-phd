@@ -1535,6 +1535,20 @@ The architectural condition is therefore a bound on competing
 service during the actual output windows, coupled to the native
 transfer width and the graph's first and final deadlines.
 
+The [two-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c283dc5ed4d7621f967fd43cd1bf314e833c8b0f/reports/statistics/2026-12-20-dual-sram-grants/README.md)
+adds recurring argument-port clients at matched service and deadlines.
+With staggered 138-tick requests on ConvNeXt, fixed independent
+reservations finish at 8,683 model ticks and beat exact packing by at
+least 1,167 ticks at every sampled phase. A paired grant reduces the
+union of background occupancy from 1,184 to 1,104 ticks, while its
+worst completion rises to 9,119. Availability has to cover the
+windows in which a dependent operation can issue. Aggregate joint
+availability alone does not rank the fixed schedules. The exact
+resident route still fails the early-output requirements on the
+wide-DMA SANA control. The evidence supports the addressed bridge
+with fixed grants in the tested ConvNeXt regime and leaves synchronized
+reservation without a demonstrated benefit on these graphs.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
