@@ -744,6 +744,19 @@ staging separately on both routes.
 If both can already hold eight tiles, this batch-size argument provides
 no reason to expect faster execution.
 
+The [shared-region consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/bcfd4d78b8727c51d64dc8ac2c0f035e2aa03278/reports/statistics/2026-12-20-ltx-composed-reservation/README.md)
+adds a controlled two-site residual reader to the same banked
+inverse. Under the shared 32 KiB envelope, a retimed four-pair
+FIFO can lend addresses between handoffs. At 32 B/tick the queue
+streams two halves while aliasing fits the whole strip. Across
+16 matched profiles, first add relative to normalization and
+extra completion time match between placements. With the add
+on the normalization pipeline, seven remaining normalizations
+dominate its first result in both designs. Thus the extra
+address headroom changes grouping without adding a completion
+advantage in this composed calendar. The 112-tick advantage
+on split ports was already present in the inverse-only replay.
+
 The [matched region frontier](https://github.com/Vokerlee/tensor-inference-experiments/blob/da3897f7ecd7a7a748c1e743dfa64f21399c0458/reports/statistics/2026-12-20-ltx-region-route-frontier/README.md)
 checks whether faster streamed calendars leave room for a useful early
 decision. At 36 KiB, complete-source waiting still leaves 2,969 model
