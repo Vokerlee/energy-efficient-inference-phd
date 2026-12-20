@@ -504,6 +504,19 @@ retain groups with no late reader. Permitting dense support removes
 this worst-case saving. The archive verifies the conditional
 retention requirements and does not provide a native support signal.
 
+The [reversible retention comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/60efa12120b6338249b5bcaa8f75f03781f27b70/reports/statistics/2026-12-20-gradient-reversible-retention/README.md)
+preserves the full BF16 operand of the arbitrary late reader.
+Repacking in late-panel slabs lowers settled storage to 56,608 B
+on the primary capture. The best tested live peak with the optimistic
+fused gather is 59,621 B, above the 58,584 B arena. The arrival of the
+next exact source group and its conversion destination are decisive.
+A second captured ConvNeXt block with a derived GRN activation shows
+the same limitation. The least-cost exact static backing control
+retains 55,296 B locally and uses 6,336 modeled activation-service
+ticks under the stated rates. Both modeled fused slabs cost more.
+This locates the possible design change at the producer's landing
+and last-read boundary.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
