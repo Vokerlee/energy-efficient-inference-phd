@@ -2205,6 +2205,20 @@ service before their publication deadlines. It is a test of the
 archived command calendar, with RTL cost and global retiming outside
 the model.
 
+The [wide-DMA RHS prefetch replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/66a9ccbe339272b6f3e9dd40635edf44076577f3/reports/statistics/2026-12-21-sana-rhs-early-prefetch/README.md)
+permits earlier weight production after the preceding address owner
+retires. For the faster frozen separate-bank calendar, the first two
+RHS publications need 256 full-width write ticks and the merged
+bank set offers 130 before their common deadline. Free beat-level
+scheduling and immediately available addresses do not close this
+prefix. Giving all 54 first-address blocks outside the QKV phase
+leaves a 114-tick deficit in a later address-reuse window. One
+feasible optimistic relocation after that prefill reserves 5,308,416 B
+for weights, exceeding the entire 2 MiB argument allocation. This
+distinguishes inability to meet the early service window from
+inability to hold later overlapping weight instances. Retiming the
+reader commands remains outside this fixed-calendar comparison.
+
 The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
 uses the same SANA geometry at the next product. Each head occupies
 K32/N33 including its quotient denominator. Splitting a head across
