@@ -1166,6 +1166,20 @@ tail region takes 743/863 at 32 B/tick of tail read service and
 decision under both layouts. The second reader is a controlled
 delivery contract, with no native backward or QK timing.
 
+The [certified static P/V fallback comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f12ee674d38a6b0afa3972224bc3a330ac1b4f4e/reports/statistics/2026-12-20-attention-static-guards/README.md)
+allows the compiler to choose separate certified partitions for
+each row. For case 21 a static recipe shared across two same-head
+pairs completes in 741 modeled ticks in the unified arena, matching
+the previous protected acceptance. The other pair can be specialized
+to 608 ticks if its certified choice is available before scheduling.
+With a common prefix and a paid full-probability scan, the earliest
+refusal compatible with strictly faster acceptance is 835 ticks,
+with acceptance at 702. The equal-capacity split arena has the
+same 94-tick refusal cost and 39-tick accepted saving relative
+to its own static common recipe. Both late readers still need
+their unchanged probability rows. This distinguishes value before
+layout commitment from value after paying for disclosure.
+
 The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
 keeps the original 1/64 signed P/V allowance on 48 archived rows.
 Requiring only each window's exact original mass adds 672 B to the
