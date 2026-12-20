@@ -226,6 +226,21 @@ therefore transfers as a conditional liveness criterion. A smaller
 landing helps when both a complete matching operand and service
 for its last reader are available before the next admission.
 
+The [ingress and read-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/984808b5cc4e97ece765f7133640c8f9a99f42de/reports/statistics/2026-12-20-wan-port-readiness/README.md)
+keeps the continuous producer and enables overlap of the activation read
+with ingress. Overlap of arithmetic and result service alone leaves both
+full-frame and partial schedules unchanged. With independent read access and
+partial dispatch the direct model improves from 3,408 to 3,372 ticks, and
+Winograd from 3,458 to 3,394. The exact Winograd arena floor changes from
+15.5 to 14 KiB. Direct keeps a 6.5 KiB floor. With paced ingress, the
+independent read port adds no benefit in the tested budget. This transfers
+the first-K128 finding from weight readiness in SANA to activation
+readiness in two convolution mappings, with a different required operand
+and a distinct limiting resource. A bank or port proposal needs both a
+matching predecessor prefix and read service before the next admission.
+Physical bank placement and the cost of supporting concurrent access
+remain open.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
