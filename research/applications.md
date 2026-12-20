@@ -62,6 +62,19 @@ all individual intakes can require incompatible progress
 histories. Requiring monotonic completed prefixes across cuts
 detects that conflict without specifying exact operation starts.
 
+The [SiLU physical-format comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/51b86c0b1672a5ac3f6473b16d6900a153ef8ecc/reports/statistics/2026-12-20-ltx-silu-order-format/README.md)
+uses BF16 convolution rows, three declared affine receivers, and
+the same absolute receiver budget as the earlier numerical test.
+At 1,536 B and a 32-tick arrival gap, a causal rule reserving room
+for the raw suffix admits 253 of 320 rows for the entire family.
+The exact layouts need at least 1,760 B even after all conversions.
+At an eight-tick gap, service alone forces at least 1,728 B for
+the observed narrow route. A wider transfer transaction also
+eliminates the packet advantage. This isolates a useful capacity
+condition and an input timing exclusion before a more expensive
+numerical decision. The arrivals and affine family are controlled
+inputs and do not give native timing.
+
 ### What would connect a bound to a device decision?
 
 For one fixed operation and downstream output, specify the original
