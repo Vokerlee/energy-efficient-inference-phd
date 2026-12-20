@@ -615,6 +615,17 @@ independent affine and convolution deadlines. This leaves a
 clear choice for architecture work: change the states carried
 to the late reader or fund the extra persistent storage.
 
+The [Wan competing-service replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/03b343e6b4b5656577e39c78f0deadc8ae297683/reports/statistics/2026-12-20-wan-intake-competitor/README.md)
+holds input times fixed and moves a 48-tick reservation.
+Before the critical intake it raises the exact capacity at
+unchanged deadlines from 4,096 to 5,632 B for split direct
+and from 12,800 to 14,336 B for split Winograd. The same
+reservation after the final input instead adds 48 ticks to
+completion. Across 60 queries, the necessary tests and a
+frozen static replay resolve 53. Seven tight targets still
+require exact scheduling. The late case exceeds a time
+bound even though the retained-value floor stays unchanged.
+
 The [one-state Wan replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b904da044fe78ff053eec692a7b5744a2183772b/reports/statistics/2026-12-20-wan-inverse-shared-state/README.md)
 changes that representation. Seeding the late plane with the
 inverse prefix and accumulating its signed contributions needs
