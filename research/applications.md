@@ -75,6 +75,19 @@ condition and an input timing exclusion before a more expensive
 numerical decision. The arrivals and affine family are controlled
 inputs and do not give native timing.
 
+The [native SiLU holdout](https://github.com/Vokerlee/tensor-inference-experiments/blob/16bd7b1bb1ba8a09b754563f40bf8fe45825d80a/reports/statistics/2026-12-20-ltx-native-silu-order/README.md)
+replays two decoder cuts with original timestep-zero modulation.
+One follows a convolution and the other a residual sum. The
+BF16 reference matches 327,680 captured values. At 1,536 B the
+frozen adaptive rule admits 308 of 320 rows and exact fits none.
+A fixed E4M3 mask with wide first and last panels fits all 320
+at 390 model ticks per row. The same mask selected at lower
+resolution covers both higher-resolution cuts on the same clip.
+Static low precision therefore explains the tested capacity
+opportunity. A case for runtime observation requires variation
+that defeats a fixed policy under the same error and service
+requirements.
+
 The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
 permits coalescing while keeping the same 256-byte transactions
 and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
