@@ -612,6 +612,19 @@ the capacity gain with whole-line access. These comparisons assume
 known lifetimes and exception placement. They bound the benefit of
 sector access for these schedules.
 
+The [bounded wide-reserve replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c206a065cd6bcbe34a85e0f8ef0c8f047b4fdbcb/reports/statistics/2026-12-20-bounded-wide-reserve/README.md)
+fixes group reservations before the SANA width flags arrive.
+With at most 40 wide records in each 128-context group, issuing
+the padded shared-port schedule meets the first tile at tick
+884,596 and finishes Q/K export at 2,977,000. The matched exact
+plan finishes at 3,020,680 under the same deadline. A cluster of
+41 in one group violates the reservation even when the total
+would fit across groups. The same study uses forced exact BF16
+escapes on ConvNeXt. One carry byte repairs a line-assembly
+obstruction, and the total retained bytes still limit the burst
+to two across the captures. The SANA comparison needs a
+numerically valid flag supplied in time.
+
 The [exception-budget replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed5f4cb8afb7c628957b93612fcf20bb5bd3ae16/reports/statistics/2026-12-20-sana-feedback-exception-budget/README.md)
 prices tags and a range check on the 512-row plan. The
 local quota fits 1,511 wide contexts out of 4,608, at the
