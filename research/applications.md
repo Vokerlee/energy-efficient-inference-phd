@@ -517,6 +517,20 @@ ticks under the stated rates. Both modeled fused slabs cost more.
 This locates the possible design change at the producer's landing
 and last-read boundary.
 
+The [streamed producer comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed213aeb59508aa3838d1e3df08ceca5618b30d8/reports/statistics/2026-12-20-gradient-streamed-landing/README.md)
+changes that boundary. One K128 slice of two rows can retire after
+the exact early read while an eight-row slab remains open. K-major
+retains the per-row reduction order and charges 245,760 B of FP32
+feedback in separate result SRAM. It programs six early RHS blocks
+instead of the 144 of row-major traversal. The packed exact layout
+peaks at 57,664 B without backing. It reaches 10,860 model ticks
+against 12,268 for the best tested exact raw spill at 4 B/tick, with
+the same two-slot ingress allowance. At 8 B/tick and above the raw
+control is faster. This is a feasible modeled dataflow conditional
+on the post-statistic producer providing feature order. It ties
+representation capacity to the early matrix traversal and the
+backing rate needed to justify it.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
