@@ -1075,6 +1075,21 @@ price along that path are separate requirements. The numerical
 check uses controlled affine parameters. The calendars cover the K/Q/V
 projections and the same rearrangement suffix through Q and K.
 
+The [finite LayerNorm-to-QKV feeder](https://github.com/Vokerlee/tensor-inference-experiments/blob/a9bb7ffb002f2b20a5ecc1105309564fd3289fd0/reports/statistics/2026-12-20-sana-qkv-feeder-threshold/README.md)
+prices two bounded staging slots and each normalized argument write.
+The same optional pointwise engine serves the storage comparison.
+At 32 B/tick DMA and 2 MiB of result storage, regeneration at 128
+elements/tick finishes at 2,749,691 modeled ticks versus 2,800,358
+for the strongest archived storage route, within both reader-availability
+deadlines. Keeping the routing and moving all arithmetic back to
+the shared vector resource gives 2,757,215 ticks. At the smaller arena,
+restoring the avoided normalized write erases the timing benefit
+over matched storage. At 256 B/tick, matched storage remains faster
+even with a 256-element/tick reconstruction engine. This supports
+an input-routing change in the narrow-DMA cut before considering
+an additional arithmetic unit. It retains the same numerical
+reconstruction contract and leaves concrete bank timing open.
+
 The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
 uses the same SANA geometry at the next product. Each head occupies
 K32/N33 including its quotient denominator. Splitting a head across
