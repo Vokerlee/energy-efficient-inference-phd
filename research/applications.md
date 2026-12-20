@@ -314,6 +314,18 @@ conclusion is specific to the fixed tap mapping and modeled
 transform service. The comparison includes no device or decoder
 timing.
 
+The [LTX bank-window selection replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c25bac50da740f71e714230678d7c118c293c9fb/reports/statistics/2026-12-20-ltx-bank-window-choice/README.md)
+uses the first required K256 operand and the upcoming overwrite
+deadlines to choose a shorter static pause. A 72-tick pause provides
+enough slots for the first group considered alone. Before the
+next write deadline, at least 73 stripes require the same 72
+slots. A 144-tick pause avoids that conflict and matches all
+four best pair times previously obtained with a 288-tick pause
+at the same arithmetic and bank resources. It finishes the
+producer writes 224 ticks earlier, with the same full copy time.
+The rule uses only known source windows and identifies a static
+choice. The results are tests on one block at two resolutions.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
