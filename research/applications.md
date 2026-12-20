@@ -1746,6 +1746,20 @@ selection on these schedules. The codec service rates and
 normalized rows are a fixture, with physical sharing and
 native next-block values still open.
 
+
+The [shared argument-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/e7df96c5c2c7dfdcd3c0d117ce992bac65d9d077/reports/statistics/2026-12-20-sana-coupled-codec/README.md)
+addresses the decoded rows and charges the same argument port
+as RHS loads and matrix reads. At 32 B/tick, the 128-slot producer
+queue preserves both first-tile and raw-skip deadlines and saves
+86,938 modeled ticks against contiguous raw BF16. The two-slot
+queue misses the raw-skip deadline. At 256 B/tick the mixed-format
+schedule gains before normalization completes. With grouped DMA
+there is no QKV-phase gain, and with contiguous transfers it is
+slower after that boundary. Selection therefore needs the external
+reader deadline and a phase-local service comparison as well as a
+capacity check. The replay uses fixture codec costs and BF16 input
+records, pending physical codec and bank validation.
+
 The [LayerNorm-state replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/462c4253723600bf11ec347e06d9182dcaeae5f4/reports/statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
 keeps the original residual for its later skip reader and saves
 the mandatory LayerNorm statistics to reconstruct the normalized rows
