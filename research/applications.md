@@ -348,6 +348,21 @@ layouts receive the same scheduling and retention options. This
 rules out a reversal from overlap at the tested inventory.
 Another layout could change the inventory or the operand cut.
 
+The [LayerNorm-state replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/462c4253723600bf11ec347e06d9182dcaeae5f4/reports/statistics/2026-12-20-sana-qkv-stat-rematerialization/README.md)
+keeps the original residual for its later skip reader and saves
+the mandatory LayerNorm statistics to reconstruct the normalized rows
+for QKV. Eight bytes per row suffice for bitwise reconstruction in the
+declared arithmetic on twelve captured residual rows. In the complete
+calendar, the prior family is faster at every tested peak result
+capacity when the reconstruction pays shared vector service. The best
+fused calendars take 2,926,138 and 1,283,808 ticks at 32 and 256 B/tick,
+against 2,863,851 and 1,252,590 for the prior family. The control with
+free reconstruction reverses both comparisons. Availability of a
+sufficient representation, a feasible delivery path and the service
+price along that path are separate requirements. The numerical
+check uses controlled affine parameters. The calendars cover the K/Q/V
+projections and the same rearrangement suffix through Q and K.
+
 The [linear-attention head replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f52eab5073f2bb4df3e6c229476cbe715dd688d0/reports/statistics/2026-12-20-sana-linear-heads/README.md)
 uses the same SANA geometry at the next product. Each head occupies
 K32/N33 including its quotient denominator. Splitting a head across
