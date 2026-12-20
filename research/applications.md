@@ -1398,6 +1398,19 @@ dominate. These results isolate format, placement and receiver
 as distinct conditions for using one beat. The archive does
 not verify SANA's half-width feedback.
 
+The [exact FP32 feedback test](https://github.com/Vokerlee/tensor-inference-experiments/blob/911d03598ef4efce1a1dcd28c67f33a31e0c9952/reports/statistics/2026-12-20-fp32-feedback-transport/README.md)
+keeps the original words and charges a 256 B transaction per separately
+addressed record. Exponent frames, exact dyadic grids, and a frozen
+constant-bit mask all require two beats on the 192 held ConvNeXt
+and the 90 geometrically live held Wan records. The remaining six Wan
+records encode in one beat on a dyadic grid, but all six are known
+positive-zero prefixes under the static padding, tap-order and finite
+arithmetic contract. The layout can initialize those sums without a data
+transfer. For this interface and these exact receivers, compile the
+known zero prefix and keep the raw live feedback. A jointly addressed
+layout, different accumulator or different receiver would require
+its own comparison and could change that decision.
+
 The [sparse exact-lane comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/a805a1652a6e7060d3105bd741161b312daecf2b/reports/statistics/2026-12-20-feedback-exact-lanes/README.md)
 fits a 127 B feedback record on the 96-active-lane ConvNeXt
 cut by excluding four FP32 values when choosing the INT8 scale.
