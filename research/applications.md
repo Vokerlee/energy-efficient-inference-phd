@@ -459,6 +459,20 @@ producer writes 224 ticks earlier, with the same full copy time.
 The rule uses only known source windows and identifies a static
 choice. The results are tests on one block at two resolutions.
 
+The [direct LTX ring capture](https://github.com/Vokerlee/tensor-inference-experiments/blob/6af2989f75017b753dd5b824d0878bdeebcff76d/reports/statistics/2026-12-20-ltx-direct-ring-capture/README.md)
+sends a complete K256 group from the existing banks to a
+charged preparer buffer. The compiled pauses keep raw source
+addresses until that read and remove the copied intermediate
+array. With 1.25 MiB of configured argument space the 256
+record retains the 7 + 1 patch batches and meets both output
+deadlines of the best 2 MiB static plan. The 128 record misses
+its original final deadline by 42 ticks at that cap, and meets
+it at 1.75 MiB. On the bigger pair, the copy work removed is
+3.375 MiB in each direction. This gives a capacity tradeoff for
+the modeled cold-weight pair with stallable ingress and the
+original independent argument service. It does not establish
+the same tradeoff under a fixed producer cadence.
+
 A [nonstallable LTX replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9a54f3256263481b7daa234c38e6b402dcea26a3/reports/statistics/2026-12-20-ltx-nonstallable-source/README.md)
 fixes producer arrivals and compares read orders on the same banks.
 Giving the first complete K256 operand an additional deadline advances
