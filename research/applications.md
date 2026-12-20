@@ -476,6 +476,20 @@ each frozen policy satisfies every query on only one of eight held cohorts
 per loss. All cohorts share a capture. A native training trace would be a
 different test.
 
+The [static stripe comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/1eb0dde56018c42bf6b2a22dae5f69b61216c153/reports/statistics/2026-12-20-gradient-stripe-retention/README.md)
+broadens the compiler's menu after the exact forward read. It can
+preserve a K256 feature stripe even when neighboring stripes in the
+same rows are encoded. A common static layout matches the repriced
+one-bit policy at 55,440 B and 6,084 serialized activation ticks. The
+best whole-row control uses 58,488 B and 5,838 ticks. Forcing both
+readers to consume the late reconstruction violates the exact FC2
+contract. The minimum-capacity layout fitted only on the first cohort
+still passes 80 of 112 held queries. This separates three requirements
+in the same graph: preserve the first consumer, find the action
+granularity for later storage, and establish what the unknown reader
+will tolerate. The common layout is selected with hindsight over
+the acquired cohorts.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
