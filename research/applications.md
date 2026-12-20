@@ -2355,6 +2355,18 @@ decision from retiring produced values to avoiding a
 producer for which no reader remains. The four-query
 scope and modeled issue prices limit the application.
 
+The [query-cohort reuse replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5866a564d216269b2154acb5033aa1c7a369201b/reports/statistics/2026-12-20-attention-cohort-value-reuse/README.md)
+splits the four sampled queries into two ordered groups.
+Reusing only the first group's support changes a later exact
+product in 40 of 864 orders. In the 512 first-block cases,
+a two-panel 65,536 B reservation can avoid repeating projection
+for every sampled split. In later blocks at the same cap,
+768–896 rows must be projected again even with the support
+intersection known retrospectively, under this fixed cohort
+order. The missing coverage of the full head still limits
+native application. The comparison isolates storage and
+repeated producer work from any claimed matrix finish time.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
