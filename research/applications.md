@@ -490,6 +490,19 @@ storage the banking alternative needs. The replay models admissible
 service with explicit groups and readiness and leaves the cost of
 their interconnect and whole-layer placement to implementation.
 
+The [fixed-ingress shared-bank cutoff](https://github.com/Vokerlee/tensor-inference-experiments/blob/f89cf0d5855f49accbfb5e333884a9693daf1085/reports/statistics/2026-12-20-wan-shared-port-cutoff/README.md)
+compares the paid queue with a compiler allowed to pause and resume
+shared-bank reads at each beat with free progress state. At 14.25 KiB
+and 3,394 ticks, the Winograd route still cannot make its first
+contraction on the shared bank. Its earliest required portion becomes
+ready during continuous writes. By the time the port is available,
+fixed write reservations and the first output need at least 15 KiB.
+The 256 B striped queue preserves the same capacity and deadline.
+The direct shared-bank control meets its own 6.5 KiB and 3,408-tick
+contract. This distinguishes release during mandatory service from
+simple ability to resume a transfer on the same bank. The numerical
+reference is fixed separately for each lowering.
+
 The [bank conflict placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7d2a911223c1931f7169fea97abbf15fc913e9b/reports/statistics/2026-12-20-wan-conflict-placement/README.md)
 uses read/write overlap to construct address conflicts for
 the frozen independent-port calendars. A triangle among the
