@@ -2311,6 +2311,20 @@ service and descriptor availability on the same prefix. The replay
 rejects this implementation at the fixed layout. A producer-side
 descriptor or a smaller menu requires its own causal and resource check.
 
+The [attention reader-support replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fefea0260a65be8898048de4dfa38010146bd914/reports/statistics/2026-12-20-attention-rank-reader-retention/README.md)
+checks all 144 DINOv3 head cases from one image at two resolutions.
+Panel-sized exact zero supports appear only in the first block
+on the four observed queries per head. At 512 the conditional
+retention peak falls from 263,424 B to 98,304–163,840 B when
+normalized P is available at the priced publication cadence.
+Ideal eager dense placement instead uses 66,560 B, including
+four accumulator vectors, under the same arrival and scan
+conventions. This separates exact absence of a reader from
+the value of retaining data for later. The sparse top-k control
+has genuine input-dependent support but generally changes the
+dense operand contract. Full query coverage, normalization
+availability and the QK/PV matrix-service conflict remain open.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
