@@ -52,6 +52,19 @@ on the same fixture. The archived 12 KiB Winograd case
 illustrates a remaining limit: the first compulsory frame fits,
 while later scheduled releases make that candidate infeasible.
 
+The [GRN capacity transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/306d38d67f467ed3cc9e7c6cf94651f42cfdfab6/reports/statistics/2026-12-20-grn-relative-capacity/README.md)
+uses the same task-relative check on a raw GRN/FC2 route with a
+shared reciprocal and one normalized-row lease. The first
+normalization requires 48,384 B of raw inputs and a 768 B
+destination. With 24 ticks of slack the absolute bound drops to
+48,384 B while the relative bound stays at 49,152 B. The guarded
+raw dispatcher completes at 49,152 B and stalls at 49,151 B
+after admitting all inputs. At 48,960 B this excludes raw while
+three archived early-projection traces fit in the slower-ingress
+profile. The extra 768 B requires the fixed first-issue dependency.
+Dropping that edge from the relaxed graph leaves the 48,384 B
+lower bound and makes the extra exclusion unavailable.
+
 The [compulsory-intake bound](https://github.com/Vokerlee/tensor-inference-experiments/blob/e23c12bbce16bcad296be3f8eb4eb75e5c58cfc2/reports/statistics/2026-12-20-ingress-release-screen/README.md)
 tightens the Winograd comparison using compulsory arrivals and
 reader completion under a relaxed service budget. At 128 B/tick
