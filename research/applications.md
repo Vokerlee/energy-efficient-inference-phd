@@ -2408,6 +2408,18 @@ margin. This is a distinction between selecting a payload from
 known reuse and admitting that placement under a repeated
 service and output-deadline contract.
 
+The [post-fence packet replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fc0ec95f8167f1b708172a8ad1bf14825bbb8c62/reports/statistics/2026-12-20-sana-post-fence-codec/README.md)
+prices a nine-tick per-row codec with bounded staging and
+the original background start limit. At 64 B/tick, the
+pipelined codec protects both outputs in all eight phases
+for the packed fixture and for a raw fallback on every
+eighth row. A fully raw tile still fits the same reservation,
+but the entirely raw workload misses the first deadline by
+13,238 ticks in one sampled phase. A sequential decoder also
+loses protection. The result isolates a timing condition for
+using the exact representation. Admission cannot rely on its
+worst-case storage bound alone.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
