@@ -167,6 +167,18 @@ Winograd requires backing or a change to the source contract.
 The early-release rule depends on the other inputs of the final
 reader, as well as that reader's identity and issue resources.
 
+The [joint Wan frame placement replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1a6785248fcb979da6cd31b4eb286ce6ff315fa4/reports/statistics/2026-12-20-wan-joint-frame-window/README.md)
+gives each candidate layout its best legal reader order.
+On three more compressible spans, at 16 KiB, a connected
+three-frame change reduces modeled time from 5,146–5,148 to
+4,592 ticks. Single-frame and paired changes leave the slower
+schedule in place. The useful triple has both kinds of links:
+one pair shares a reader and another shares an intake at which
+both remain live. A contiguous address assignment fits the
+faster route at the same capacity. The layout uses the captured
+packed sizes. The time at which those sizes can be observed
+remains a separate test.
+
 The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
 checks whether finer producer landing can free an input before the
 whole frame arrives. With paced intake and 128 B/tick local reads,
