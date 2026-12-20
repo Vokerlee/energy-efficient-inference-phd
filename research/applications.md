@@ -1655,6 +1655,21 @@ This limits the application to a narrow probability link and
 a time objective that tolerates the paid fallback. The supported
 strongest static calibration uses one capture per query site.
 
+The [exact late-query state comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/cecf5a3db3ce2d093043dd38d10f7f63857578b6/reports/statistics/2026-12-20-attention-late-summary-state/README.md)
+separates uncertainty about which sum is requested from
+uncertainty about which original values must be delivered.
+Two aligned parity sums occupy 32 B on all archived heads.
+An arbitrary block mass needs 64 or 160 B. Adding a reader
+of exact even blocks raises the late reservation to 800 or
+2,336 B. Direct destination placement meets both modeled
+deadlines on all heads. The paid persistent-copy comparison
+misses at least one deadline on every head. Constructed swaps
+on seven heads preserve the selected P/V allowance, the
+narrow codes and the exact summary while changing original
+elements. The representation is sufficient for the declared
+sums and insufficient for literal recovery. These are known
+consumer contracts and isolated archived row calendars.
+
 The [deferred exact replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1116358627c93c7d5df26c2833d02b0795b50e70/reports/statistics/2026-12-20-attention-deferred-exact/README.md)
 allows a single late reread over the same transport link. Even
 with optimistic packing, a one-tick request requires at least
