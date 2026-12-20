@@ -2350,6 +2350,20 @@ SANA remains far outside the reach of this single-resource screen.
 The evidence supports a conservative compilation filter with a
 scheduler fallback.
 
+The [multi-reader deadline transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d43e9a81276eb784757818f97c3d7fb7404a3b5/reports/statistics/2026-12-20-graph-port-deadlines/README.md)
+checks port demand before dispatch and compares against a feasible
+raw witness. On held-out ConvNeXt service rates it preserves the
+faster packed candidate at 24 B/tick, rejects packing at 96 B/tick
+and leaves 48 B/tick to the stronger mandatory-work bound. That
+bound puts packing at or above 15,317 ticks versus 15,072 for
+raw result SRAM. With separate SANA raw residual and first-tile
+deadlines, the independent windows exclude none of the 12 tested
+layouts. The realized schedules attain both deadlines and a faster
+finish in six cases. These results establish a useful role for the
+filter and a concrete limit to selection before accounting for
+cross-port scheduling and queue ownership.
+
+
 The [whole-line gradient replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ad7ecb085f117aae668d9302f6005523ec3499d9/reports/statistics/2026-12-20-gradient-line-ownership/README.md)
 transfers the SANA and Wan [granularity comparison](#representation-and-access)
 to separate exact forward and late gradient readers. At fixed
