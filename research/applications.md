@@ -230,6 +230,20 @@ reader at equal BF16 outputs. The capacity saving is contingent on
 skip storage and bank mapping, and the calendar starts after skip
 preparation. It does not give a new runtime selector.
 
+The [SDXL projected-shortcut comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
+uses a different fan-out. The source feeds GroupNorm and a 1×1 convolution
+whose half-width BF16 result feeds the add. When the original is already
+backed, spilling the projected result costs the same bytes as rereading
+the raw input. Holding the projected result can avoid both transfers and
+changes the retention choice on narrow DMA. The comparison exhausts
+static partitions by row count and exposes cases where adding a read
+port lowers the per-cohort service floor beyond that partitioning.
+Neither full projected map fits the 64 MiB memory, and the intervening
+spatial normalization prevents recycling the same retained budget for
+every cohort. The trace establishes the dependencies and dimensions.
+The floor comparison leaves full-layer scheduling and an achievable
+completion time open.
+
 The [whole-layer dataflow check](https://github.com/Vokerlee/tensor-inference-experiments/blob/ff54084139ade10fcb1caf200f6a4209354ed972/reports/statistics/2026-12-20-residual-layer-placement/README.md)
 extends that comparison to the full 1,024-row SANA geometry and charges
 RHS reloads and row assembly. At 2 MiB of result memory both resident
