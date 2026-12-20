@@ -430,3 +430,8 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [Ramya and Shastri](../papers/2025-ramya-roabp-order.md) relate exact algebraic width to the rank across a layout cut for a quadratic family. Counting finite states inside each reduction requires a separate argument.
 
 - [Bella et al.](../papers/2013-bella-nested-product.md) separate decomposition and application costs for structured matrices using short Householder transformations.
+
+[TransformerLens value-bias folding](../papers/2022-nanda-transformerlens-value-bias.md)
+is the unit-mass checkpoint precedent for moving a value-space constant
+through the output projection. An activation-dependent center instead
+needs a live contraction and a mass-aware residual.
