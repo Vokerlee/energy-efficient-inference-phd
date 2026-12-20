@@ -2242,6 +2242,18 @@ This provides a positive witness for a prefix that protects
 refusal at a paid cost to acceptance. Its observed gain is
 under one percent of this archived cut.
 
+The [fallback-first P/V transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/50a074407f573597ed734df3626618f9a0cf8a52/reports/statistics/2026-12-20-attention-fallback-prefetch-transfer/README.md)
+freezes the strongest certified common prefix and holds the 130-tick
+decision time on three additional heads. The calibration recipe
+fails certification for all six held pairs. Locally certified
+alternatives still beat the incumbent on three pairs in both layouts
+when granted as a recipe-selection ceiling. Two improvements are
+133–134 ticks and the third is 12, at the same refusal deadline.
+The incumbent prefetch occupies the link until tick 161, leaving 31
+more ticks for the decision within these witness prefixes. This
+transfers the schedule rule while leaving timely local recipe
+certification and selection open.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
