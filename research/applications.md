@@ -1677,6 +1677,19 @@ required capacity or the completion boundary.
 
 ## From a local precision budget to a task receiver
 
+The [priced rank-selector replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/74f7d1b28456d6321de1ef65c0d92dbfb5ccc14a/reports/statistics/2026-12-20-topk-packet-service/README.md)
+adds an eager packet policy to the exact streaming control at equal
+selection and ingress capacity. When the source can stall, the tight
+split-port profile favors deferred selection on 265/300 classifier
+rows and 58/100 independent gallery queries. No deferred row sustains
+that profile's backpressure-free two-tick source cadence. At a 24-tick
+cadence it finishes earlier on 51/300 classifier rows and 10/100
+gallery queries when stalls are allowed. The bounded fallback also
+adds delay on the flat-cell fixture at the same exact answer and
+selection capacity. The packet experiment explains when moving FP32
+comparisons off the arrival path changes time and when it only adds
+work after the final score. Its rates are declared scenario parameters.
+
 The [exact ranking replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa19defc79cf659a633aa4bf36d87b4aa613e353/reports/statistics/2026-12-20-topk-feedback/README.md)
 tests score order and delivery of the original FP32 values. When a
 separate branch already needs an INT8 score stream, unequal monotone
