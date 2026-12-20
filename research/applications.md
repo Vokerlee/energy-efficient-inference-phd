@@ -168,6 +168,18 @@ therefore transfers as a conditional liveness criterion. A smaller
 landing helps when both a complete matching operand and service
 for its last reader are available before the next admission.
 
+The [shared-line replay across matrix readers](https://github.com/Vokerlee/tensor-inference-experiments/blob/87cd6f31346dc4c3c2934b7baa9a392f57b85ba8/reports/statistics/2026-12-20-wan-shared-line-readers/README.md)
+transfers the LTX exact-line placement to the two overlapping
+temporal windows. Raw direct matches the best packed time at
+lower peak capacity. At 12 KiB, the exact static backing plan
+fits Winograd in all six histories. No tested packed layout
+fits on the modeled serial service, even with paced packet
+admission and no full raw landing allocation. Compression
+reduces stored bytes, but a common line still waits for each
+reader and packing shares the admission service. The result
+sets a boundary for this placement rule on this graph and
+port model.
+
 The [reader-arbitration replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7b6fcd23db37eb7bc561041eb940d56dde77ba8d/reports/statistics/2026-12-20-ready-release-arbitration/README.md)
 separates consumer notification from bypassing a blocked command.
 In a constructed handoff, the last-reader rule fits both histories
