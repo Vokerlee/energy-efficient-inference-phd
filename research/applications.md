@@ -2518,6 +2518,18 @@ capacity opportunity dependent on conversion placement and
 accuracy through this output GEMM. The upstream FC2 arithmetic
 test supplies no numerical authorization for that projection.
 
+The [port-side converter and exact backing replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d117812272ab75f5060081502d9c42381bfba0f3/reports/statistics/2026-12-20-sana-output-port-codec/README.md)
+extends the static comparison at the same cap and deadlines.
+A converter holding the result port for both conversion and
+transfer needs 177 KiB and meets all five times at wide DMA.
+Keeping five panels local and spilling the four remaining
+FP32 panels in an alternating layout also meets all five
+times at 176.5 KiB. The exact witness pays 2 MiB of backing
+traffic. Two contiguous spill placements with the same byte
+inventory miss the contract. The surviving case for the
+converter depends on DMA service or traffic budget during
+the feedback lifetime as well as receiver accuracy.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
