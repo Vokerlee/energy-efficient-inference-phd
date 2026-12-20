@@ -1090,6 +1090,18 @@ screen takes 2.19–6.20 times the host CPU cost of the compared
 dispatch policies. Reserve these refinements for cases with
 tight fixed windows that can preclude a continuous common slot.
 
+The [address and port preflight](https://github.com/Vokerlee/tensor-inference-experiments/blob/2f054961b718908d8cf8acf408c23d0484d30091/reports/statistics/2026-12-20-lease-port-preflight/README.md)
+checks a four-pass LTX capacity threshold and a separate
+SDXL shortcut reader. Checking every contained release and
+deadline window still leaves all 40 SDXL task graphs open.
+Adding FIFO to the critical priority recovers four witnessed
+calibration improvements. The held four-tail profile has
+no improvement in its recorded menu and remains unresolved
+by the bounds. Dropping the physical last-reader edges
+produces premature writes in eight placements per profile.
+Legal ownership, an impossibility bound and a verified
+winning schedule are separate checks in these cases.
+
 The [bounded SDXL row-cohort study](https://github.com/Vokerlee/tensor-inference-experiments/blob/d744af1040439913e911094ad4ad622e8603ca8c/reports/statistics/2026-12-20-sdxl-row-cohort/README.md)
 compares early Conv2 work with a waiting schedule that can also
 emit small spatial cohorts. In the 2 MiB tail at DMA 32 B/tick,
