@@ -743,6 +743,21 @@ with enough service after contention. Its lead at 256 B/tick
 tolerates up to 3,987 ticks of additional serialized work in the
 same order. This quantifies a condition to check on a device.
 
+The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
+uses an achievable upper bound and compulsory service lower
+bounds to screen placement choices. In the ConvNeXt calibration
+it certifies the raw result-SRAM choice at 128 and 256 B/tick.
+On the separate SANA LayerNorm-to-QKV graph, local retention
+beats the best backing witness by up to 30,279 ticks with
+narrow DMA and reserves 2,095,360 B of 2 MiB. Backing is faster
+in every wide-DMA profile and uses 333,312 B. The certificate
+abstains in all six SANA profiles, even after charging
+compulsory work inside precedence windows. In two wide-DMA
+profiles the gap in the bound is 158 ticks. These comparisons
+use exact data placement, priced serial moves and unchanged
+FP32 returns. Verify the assumed direct address paths before
+using the model to size an accelerator.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
