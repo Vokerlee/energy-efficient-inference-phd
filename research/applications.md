@@ -75,6 +75,20 @@ condition and an input timing exclusion before a more expensive
 numerical decision. The arrivals and affine family are controlled
 inputs and do not give native timing.
 
+The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
+permits coalescing while keeping the same 256-byte transactions
+and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
+all 320 rows fit with a destination line that also assembles
+records. A separate 256 B assembler gives eight causal
+admissions and changes feasibility on two of four exhaustively
+searched rows. The other two have a better exact schedule than
+the separate-assembler rule finds. Exact coalesced packets
+require 1,792 B before transient storage. With faster ingress,
+even optimal merging of the first two converted records cannot
+fit the stated arena. The design decision concerns whether
+the line can be written and kept in the same reservation,
+with a separate cost for the numerical checks.
+
 ### What would connect a bound to a device decision?
 
 For one fixed operation and downstream output, specify the original
