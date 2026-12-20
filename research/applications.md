@@ -724,6 +724,17 @@ subsequent reread, the best shared or per-row strategy then
 ties wide. This is a format exclusion for a transport objective,
 under explicitly constructed sibling contracts.
 
+The [paid mass-reader calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/e50162a24b8b8a56eb7b3e93b6824dd480b6da9a/reports/statistics/2026-12-20-attention-mass-calendar/README.md)
+adds QK, normalization, finite window slots, shared transport and
+P/V issue. At 32 B/tick with two slots, static masks fitted to
+realized P/V errors take 2,940 summed model ticks. A scalar
+observer with a per-head bypass takes 2,934. The six-tick gain
+comes from one head, with one query three ticks slower.
+At 256 B/tick the signed oracle ties wide on every row.
+This limits the application to a narrow probability link and
+a time objective that tolerates the paid fallback. The supported
+strongest static calibration uses one capture per query site.
+
 The [deferred exact replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1116358627c93c7d5df26c2833d02b0795b50e70/reports/statistics/2026-12-20-attention-deferred-exact/README.md)
 allows a single late reread over the same transport link. Even
 with optimistic packing, a one-tick request requires at least
