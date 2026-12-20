@@ -587,6 +587,20 @@ upper bound on the wait, so a safe allocator can still be
 a poor dispatch policy. The cost of the committed prefix
 also restricts the available fallback.
 
+The [protected release comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/39333b29a41e1dcbf2043fca25d3348abba689f7/reports/statistics/2026-12-20-result-release-contract/README.md)
+checks a constructive time promise from admitted descriptors
+and reserved port order. An SDXL shortcut's ready last read
+has a 2,048-tick bound. The earlier normalization root leaves
+a much longer command closure and misses the same reserve
+window even under protection. ConvNeXt's encoded lengths
+tighten the retirement bound but two sampled packets still
+exceed a 16-tick ingress interval in both captured blocks.
+The reservation can advance a slot's release while leaving
+whole-graph completion unchanged or increasing it. The
+availability of a deadline contract therefore depends on
+the actual ownership boundary, and meeting that deadline
+has a separate cost to the rest of the graph.
+
 
 
 
