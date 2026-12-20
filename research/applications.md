@@ -2434,6 +2434,17 @@ loses protection. The result isolates a timing condition for
 using the exact representation. Admission cannot rely on its
 worst-case storage bound alone.
 
+The [composed SANA attention replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8f7d67a17a9e64e73f9a94a502d93f016d64b470/reports/statistics/2026-12-20-sana-attention-consumer/README.md)
+feeds QKV tiles into head-wise global K/V reduction, query
+projections and the quotient on the same machine model. At
+narrow DMA the selected placement completes final attention
+output at 3,342,260 rather than 3,525,812 ticks while preserving
+the original first-QKV and raw skip deadlines. The first
+three-head result can arrive before the full QKV export.
+Open overlap goes faster but misses the original first-QKV
+deadline. The forced retained route loses at wide DMA. The
+composed cut ends before the attention output projection.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
