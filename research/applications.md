@@ -658,6 +658,20 @@ control checks exact interruption in the same arithmetic order
 and gives a counterexample to assuming that a change of K order
 preserves the finite result.
 
+The [group-ready SDXL halo replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/983a13ef30ee746e79ee00ae566d79e265cb604d/reports/statistics/2026-12-20-sdxl-groupnorm-stream/README.md)
+checks whether the SANA stream applies when normalization statistics
+have a spatial scope. The shortcut reads the original block input.
+Conv2 receives the Conv1 output through GroupNorm and SiLU, so the
+shortcut's raw representation cannot replace its own source. At
+32 B/tick, with addressed halo reads, fusing transpose and GroupNorm
+preparation advances the first output by 11,400 ticks and the final
+output by 57 ticks versus matched chunked storage. Both move the
+same backing data. The first output gains even though the first
+late panel's preparation finishes later. The gain concerns the
+downstream schedule at equal quality. It is distinct from SANA's
+saved backing write.
+
+
 The [paid SDXL prefix calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c14d331899c784d139cd1022eb15aff0b8b41dbf/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-calendar/README.md)
 schedules two remaining producer tiles and a selected consumer
 tile on the same matrix. Within the channel-outer order, nine
