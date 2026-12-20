@@ -2254,6 +2254,19 @@ more ticks for the decision within these witness prefixes. This
 transfers the schedule rule while leaving timely local recipe
 certification and selection open.
 
+The [runtime certification replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5bde1e243a952f6663e051ac515963143154853a/reports/statistics/2026-12-20-attention-runtime-certificate/README.md)
+builds the faster recipe menu from the frozen prefix and schedule alone.
+With archived V descriptors available at the gate, the compact one-pass
+P certificate preserves the conditional 873-to-739-tick gain on one
+of the two held positive pairs. Its 24-bit counters refuse the other.
+Sharing repeated interval moments still gives a choice at tick 231
+and needs 150 B against tick 161 and 44 B of source slack. The
+mandatory value reads also omit 773 rows needed for the descriptors on
+the positive cases. This separates numerical acceptance, observation
+service and descriptor availability on the same prefix. The replay
+rejects this implementation at the fixed layout. A producer-side
+descriptor or a smaller menu requires its own causal and resource check.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
