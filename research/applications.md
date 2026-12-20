@@ -1214,6 +1214,19 @@ decoder panel slot, at additional transfer cost. These are
 capacity and numerical conditions at one residual cut, before
 any whole-graph quality or completion guarantee.
 
+The [exact lease across the SANA residual join](https://github.com/Vokerlee/tensor-inference-experiments/blob/a3ed671d85d39dfd94fcacb4dd2719bf0bd72591/reports/statistics/2026-12-20-sana-skip-compact-lease/README.md)
+compares a synthetic two-bank lease through the first residual-row
+write. Encoding only the skip opens the lease at join start on all
+448 cohorts. Restoring raw output consumes that space, and no tested
+cohort has a legal byte schedule at the 32-tick deadline, even when
+its ordered events are retimed with ideal fused decode. Encoding both
+edges preserves the bitwise reference. Uniform 224 B slots fit all
+captured panels, support the declared lease at actual addresses and
+remove the fragmentation of variable first fit. The placement depends
+on the record-size contract, prior compaction service and ideal codec
+service within the already scheduled read and write ticks. The capture
+therefore supports an address design conditional on those resources.
+
 The [SANA partial-result replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b4ed64ec4743ae9ac972ed0e25386b1e3a1b3f3b/reports/statistics/2026-12-20-sana-skip-prefix-window/README.md)
 uses an existing prefix at K2,048. After the last LHS load
 the unchanged schedule leaves at least 1,280 ticks until the first
