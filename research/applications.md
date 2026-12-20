@@ -333,6 +333,19 @@ decoder panel slot, at additional transfer cost. These are
 capacity and numerical conditions at one residual cut, before
 any whole-graph quality or completion guarantee.
 
+The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
+uses captured attention and feed-forward inputs with an
+archived fixed-W8 reference projection. Outward input norms
+and static weight bounds certify a saving of 64 B after
+metadata on two of 32 rows at the 1/128 source-norm budget.
+A peak measured after projection saves capacity on every row,
+with a median of 1,824 B. Refining the early statistic to
+K groups adds no benefit. None of the early, late or
+future-aware choices reduces transfer bytes on the single
+write-plus-read path. The result separates the availability
+of a computable early bound from its ability to support an
+early placement gain.
+
 The [SDXL projected-shortcut comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 uses a different fan-out. The source feeds GroupNorm and a 1×1 convolution
 whose half-width BF16 result feeds the add. When the original is already
