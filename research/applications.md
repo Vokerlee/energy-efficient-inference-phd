@@ -2505,6 +2505,19 @@ QKV deadline, while the first complete quotient arrives
 2,944 ticks later than with the projection fence. The first
 quotient and first projected tile are distinct output contracts.
 
+The [output feedback lease replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/536a9e4f8e2554163d441507edc0225c43b1e240/reports/statistics/2026-12-20-sana-output-feedback-lease/README.md)
+transfers last-read reuse from one ConvNeXt state to nine
+overlapping SANA panel states. The exact workspace drops from
+336 to 304 KiB with no timing change. At wide DMA and a 192 KiB
+early-projection quota, exact early subsets do not meet all
+the original output deadlines in the tested menu. A free
+half-width record on the unchanged exact port orders meets
+them in 176 KiB. Paying one shared vector tick per row per
+conversion misses the deadline. The comparison identifies a
+capacity opportunity dependent on conversion placement and
+accuracy through this output GEMM. The upstream FC2 arithmetic
+test supplies no numerical authorization for that projection.
+
 A [phase-controlled result-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0c3e6933a7e36f4a4ced33fea2ab366acaa21035/reports/statistics/2026-12-20-result-port-arrival-phase/README.md)
 keeps each native order and inserts the same background request at
 different phases. A 256-tick request can change the best ConvNeXt
