@@ -490,6 +490,20 @@ granularity for later storage, and establish what the unknown reader
 will tolerate. The common layout is selected with hindsight over
 the acquired cohorts.
 
+The [receiver-family certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/82cbb39a2a9165021c93562c8ed7d472ca4031bc/reports/statistics/2026-12-20-gradient-receiver-certificate/README.md)
+checks the same tolerances for whole sets of late requests. The
+55,440 B layout passes all scalar mixtures of the two loss templates
+on every specified support in the acquired cohorts. Arbitrary
+coefficients within an undisclosed support require all 36 stripes
+exact in each held cohort, with a durable lower bound of 73,728 B
+for this BF16/INT8 menu. Four-row principal submatrices certify the
+obstruction independently of a hardware schedule. If the receiver
+announces one of the six sparse supports before group 10 lands, a
+separate exact placement can meet the 58,584 B arena by ceasing to
+retain groups with no late reader. Permitting dense support removes
+this worst-case saving. The archive verifies the conditional
+retention requirements and does not provide a native support signal.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
