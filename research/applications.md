@@ -39,6 +39,19 @@ This calculation excludes a full separate serial read on that call.
 It does not exclude fused observation. The invalid choices on other
 calls are a separate accuracy problem.
 
+The [deadline screen](https://github.com/Vokerlee/tensor-inference-experiments/blob/1bc895f9238d1b99611b774557e9e21064de06ee/reports/statistics/2026-12-20-graph-deadline-screen/README.md)
+uses precedence windows, compulsory live bytes and mandatory
+port work to rule out candidates before scheduling. Exact
+enumeration of a separate fork fixture finds 56 infeasible
+configurations. The frozen rule excludes 52 and preserves all
+16 feasible cases. In the four unresolved infeasible cases,
+two operands must coexist at the start of the multiply even
+though absolute time windows fail to force that overlap. A
+task-relative capacity test catches those four in a follow-up
+on the same fixture. The archived 12 KiB Winograd case
+illustrates a remaining limit: the first compulsory frame fits,
+while later scheduled releases make that candidate infeasible.
+
 ### What would connect a bound to a device decision?
 
 For one fixed operation and downstream output, specify the original
