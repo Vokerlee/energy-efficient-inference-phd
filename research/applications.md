@@ -2269,6 +2269,19 @@ of 400 classifier and gallery cases. The result uses packet-local
 observations as the main decision input. It leaves the implementation
 cost of the coarse path and comparison between score producers open.
 
+The [gallery producer admission test](https://github.com/Vokerlee/tensor-inference-experiments/blob/6d8525e85724a0c908cd87db1df4e96a7c8e379a/reports/statistics/2026-12-21-gallery-topk-panel-admission/README.md)
+uses the task's original exact ranking and ordered class vote. A
+live cutoff derived from completed panels and the remaining dot-product
+bound cancels 105 of 4,800 N128 issues under the best tested fixed
+gallery order. Charging the observation removes the gain for all
+queries. Even giving the final cutoff in advance and packing surviving
+16-column strips for free saves at most 56 modeled ticks on a query,
+while the partial-score scan alone needs 59 at the stated rate.
+The result distinguishes a native receiver signal that establishes
+which output is needed from the early proof required to avoid issuing
+that output's competitors. It applies to a single-query dense engine
+and the tested bounds and service rates.
+
 The [exact ranking replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa19defc79cf659a633aa4bf36d87b4aa613e353/reports/statistics/2026-12-20-topk-feedback/README.md)
 tests score order and delivery of the original FP32 values. When a
 separate branch already needs an INT8 score stream, unequal monotone
