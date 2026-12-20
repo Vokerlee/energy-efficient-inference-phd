@@ -180,6 +180,18 @@ reader and packing shares the admission service. The result
 sets a boundary for this placement rule on this graph and
 port model.
 
+The [Wan feedback-readout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3eb1cd8c1a7f9f3d50630bad92a286457e4ad526/reports/statistics/2026-12-20-wan-feedback-readout-bound/README.md)
+uses an already scheduled FP32 partial as an early observation.
+Neither the row-norm nor the componentwise suffix bound admits
+narrow feedback on a captured case covered by its declared cap.
+The future-aware oracle finds BF16 acceptable at both tested
+boundaries. On the fixed calendar an earlier narrow word
+changes no completion time and a later one saves at most one
+tick even with free conversion. The peak stays at 4,096 B.
+Here the window that hides suffix information and the fixed
+intake limiting throughput each independently block the tested
+optimization.
+
 The [reader-arbitration replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7b6fcd23db37eb7bc561041eb940d56dde77ba8d/reports/statistics/2026-12-20-ready-release-arbitration/README.md)
 separates consumer notification from bypassing a blocked command.
 In a constructed handoff, the last-reader rule fits both histories
