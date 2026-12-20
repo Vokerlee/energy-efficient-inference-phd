@@ -1718,6 +1718,19 @@ floor leaves the global ordering question open. A bridge
 proposal therefore needs a concrete reason why backing
 service cannot be increased during the consumer's window.
 
+The [shared DMA follow-up](https://github.com/Vokerlee/tensor-inference-experiments/blob/7d8e27ab8e7f7670dd6bbd0d201413d807f95476/reports/statistics/2026-12-20-bridge-dma-contention/README.md)
+charges identical DMA packet bytes, release times and deadlines at
+both link widths. At the original first-gradient contract the
+wider-DMA plan still finishes earlier in every tested phase. With
+4,096-byte competing packets and a common first-gradient limit of
+5,774 ticks, the best backed plan changes to a suffix allocation.
+It meets the first limit and finishes at a worst-phase 8,704 ticks,
+against 8,683 for the bridge. At 3,072 bytes the same deadline leaves
+wider DMA faster. The 21-tick reversal changes the ranking in the
+finite menu and requires both constraints. The deadline was chosen
+from the bridge witness. No external consumer or implementation cost
+has been measured to establish a reason for buying the bridge.
+
 The [result SRAM route certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e27e96715e152b7fdc907850590132dc9efc115/reports/statistics/2026-12-20-result-sram-route-certificate/README.md)
 uses an achievable upper bound and compulsory service lower
 bounds to screen placement choices. In the ConvNeXt calibration
