@@ -556,6 +556,17 @@ on block 0 and transfers retrospectively across the three blocks.
 This separates the portability of a format contract from its
 one-case byte count.
 
+The [aligned GRN record control](https://github.com/Vokerlee/tensor-inference-experiments/blob/e4e567f84733d573ac93be52d44df9298533a2ac/reports/statistics/2026-12-20-grn-aligned-tail/README.md)
+charges the common record port. Two wide actions require at least
+84 modeled ticks with no switch, exceeding the 73-tick window even
+at the larger storage budget. A fixed BF16+INT8 action retains a
+16–24 tick gain over raw on the shared port. In-place replacement
+saves 512 B relative to the same action with a separate destination
+and requires 256 B above the raw route. The mixed menu matches the
+best fixed plan. The result ties the capacity opportunity to the
+prefix's last read and bounds its timing value under the priced
+record service.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
