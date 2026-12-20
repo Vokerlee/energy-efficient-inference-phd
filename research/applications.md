@@ -631,6 +631,20 @@ exact late reader can still distinguish them. Release
 of the raw range requires a contract covering each
 remaining consumer of its numerical information.
 
+The [reversible LTX layer comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/0e11d42fc01360f32acb977ae2d3195b27d2a0d5/reports/statistics/2026-12-20-ltx-reversible-format-layers/README.md)
+keeps the early E4M3 codes and holds enough information to
+restore the original BF16 bits. It verifies both readers on
+1,920 narrow panels. At 4 B/tick, for one potential exact
+panel under tight local capacity, backing only the residue
+reduces modeled completion by 64.35 ticks relative to the
+mixed exact control. The separate aligned layer occupies
+the same number of bytes as BF16, so the win comes from
+which bytes use the slow port. With six exact panels a
+mixed local/backed exact plan is faster end to end under the
+tested assumptions. Its choice diverges from a plan selected
+for first-consumer readiness. At 32 B/tick the residue route
+does not improve the tested mixed controls.
+
 
 
 
