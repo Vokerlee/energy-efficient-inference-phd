@@ -652,6 +652,21 @@ reader at equal BF16 outputs. The capacity saving is contingent on
 skip storage and bank mapping, and the calendar starts after skip
 preparation. It does not give a new runtime selector.
 
+The [logical-capacity and address replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ee7938fdb1d3ac8fb6af658975a2e5717482248d/reports/statistics/2026-12-20-sana-relative-capacity/README.md)
+gives the same 19-word compulsory bound for both layouts. The
+first read holds all 18 skips and a projection. At the first
+downstream read of a row the relative graph guarantees nine
+completed outputs. The two-bank schedules can achieve their
+best completion at 19 logical words, while one bank at fast
+intake needs 27 and a deeper projection queue. At the same
+two-bank stripe, a static output address can reuse the preceding
+skip slot on its bank. The checked calendar is still 32 ticks
+and the modeled subtotal is 6,144 B, between same-panel alias
+at 5,632 B and full separate ranges at 10,240 B. Thus the
+logical bound screens capacity, and the static address choice
+can realize a much smaller reservation without changing bank
+service or numerical precision.
+
 The [finite skip continuation replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b05291f95a5a4ef563293fd941cc1c11adf1a931/reports/statistics/2026-12-20-sana-skip-continuation-budget/README.md)
 keeps the first normalization and matrix path exact. At the
 remaining rounded add, every sampled row retains BF16 under
