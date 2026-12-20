@@ -789,6 +789,19 @@ and an initial backing peak that late rewriting cannot undo.
 These controls do not certify every numerical format or compare
 direct convolution with Winograd under one error contract.
 
+The [two-deadline SANA transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/805858987556af6f02f91379bec591dec5b26199/reports/statistics/2026-12-20-sana-qkv-route-screen/README.md)
+freezes the resource screen before verifying its decisions. A
+reserved first K128 issue gives a legal witness at both the
+first QKV and raw-skip deadlines. The strongest verified
+prefix schedule finishes 80,282 model ticks sooner than the
+fixed menu. Compulsory work still leaves the ranking unresolved:
+even after charging complete phase barriers, the fixed lower
+bound lies 78,461 ticks below the forecast prefix witness.
+Lifting only the raw-skip deadline leaves both exact winners
+unchanged. This limits the current selection rule to cases
+where the bounds separate, while preserving a constructive
+prefix schedule for this graph.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
