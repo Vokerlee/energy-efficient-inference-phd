@@ -2369,6 +2369,18 @@ gradient by 530. The 32 B/tick result port alone excludes a final
 win. This gives a concrete endpoint and service contract with
 a different decision for first and final output deadlines.
 
+The [paired FC2 backward replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/eed52fe6aec1471e6e37299ce659106ee89cceb3/reports/statistics/2026-12-20-convnext-dual-backward/README.md)
+adds the input gradient as a second consumer of the same upstream
+gradient. With one matrix context, a change from weight to input
+gradient and back pays another dense programming command. At
+256 B/tick result service and 16 B/tick move, the addressed plan
+completes both gradients in 10,686 rather than 12,152 ticks while
+preserving forward finish and both first-gradient deadlines.
+The two captured activation inputs give the same selected times.
+At 32 B/tick result service, backing edges out packing and the
+addressed bridge loses. The paired calendar covers this FC2 cut
+and leaves the latency of the other training stages open.
+
 The [held gradient placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f9f7ec4ee4a91ee00b86a54d9a8f4a9d7eb4c84/reports/statistics/2026-12-20-graph-choice-port-transfer/README.md)
 writes the choice as a check of quality availability, named
 memory budgets and a site's output deadlines. Orders taken
