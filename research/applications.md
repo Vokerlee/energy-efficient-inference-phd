@@ -241,6 +241,19 @@ matching predecessor prefix and read service before the next admission.
 Physical bank placement and the cost of supporting concurrent access
 remain open.
 
+The [striped single-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/3166c2a886f1651ccb6497ab15289afa547fddbb/reports/statistics/2026-12-20-wan-striped-ingress/README.md)
+constructs the overlapping service with four single-port groups and
+a charged gather queue. Direct reaches the 3,372-tick independent-read
+finish with 128 B of queue. Winograd requires 256 B to reach 3,394
+ticks and fit in 14.25 KiB including that queue. A 128 B queue
+improves Winograd latency but increases the minimum capacity
+relative to the full-conflict control. The separate read path
+retains a feasibility advantage at 14 KiB. For this calendar, the
+synchronization granularity and burst pattern determine how much
+storage the banking alternative needs. The replay models admissible
+service with explicit groups and readiness and leaves the cost of
+their interconnect and whole-layer placement to implementation.
+
 The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
 uses that retirement obligation to constrain shared-port work.
 It recovers the 6,656 B and 4,096 B exact minimum capacities
