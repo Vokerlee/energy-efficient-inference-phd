@@ -2381,6 +2381,18 @@ At 32 B/tick result service, backing edges out packing and the
 addressed bridge loses. The paired calendar covers this FC2 cut
 and leaves the latency of the other training stages open.
 
+The [overlapping-cohort replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7a822a90904090fc57c1ac7e83f9ad79cd5f249/reports/statistics/2026-12-20-convnext-overlapping-retention/README.md)
+makes both activation lifetimes cross the same backward fence.
+Even the two packed representations need 113,216 B before
+scratch in a 58,584 B activation arena. With DMA at 4 B/tick
+and wide results, moving raw overflow to the result arena
+takes 27,844 modeled ticks against 50,726 for the best tested
+backing route with packed overflow. With narrow results, the
+winning split keeps the later backward cohort packed locally.
+At DMA 16 B/tick the backed raw route wins both result profiles.
+The scope is two captured cohorts under a controlled pair of
+release times.
+
 The [held gradient placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f9f7ec4ee4a91ee00b86a54d9a8f4a9d7eb4c84/reports/statistics/2026-12-20-graph-choice-port-transfer/README.md)
 writes the choice as a check of quality availability, named
 memory budgets and a site's output deadlines. Orders taken
