@@ -88,6 +88,19 @@ opportunity. A case for runtime observation requires variation
 that defeats a fixed policy under the same error and service
 requirements.
 
+The [connected LTX convolution replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/bae4b15fb05838a0e93d08a773b0816e7d0db22e/reports/statistics/2026-12-20-ltx-silu-conv-precision-transfer/README.md)
+checks that mask after the next N128 projection, with all source
+sites and their actual overlapping windows. Passing the SiLU
+contract no longer determines admissibility. At 1,536 B, all
+16,384 fixed masks fail the joint contract on each 256-resolution
+cut, including the relative convolution allowance of 1/256.
+Retrospective fixed masks can recover feasibility at 1,600 and
+1,632 B respectively. Different fixed masks pass at 128 and
+still miss some held rows. The FP64-reduced convolution reference
+is checked against the native capture and has a measurable native
+rounding discrepancy. This is a joint capacity and accuracy
+counterexample for the tested mask family and model contract.
+
 The [shared-line replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/39ab02dd4a64dfadcbedd46e161d6edddb8cf3c1/reports/statistics/2026-12-20-ltx-silu-coalesced-lines/README.md)
 permits coalescing while keeping the same 256-byte transactions
 and nonlinear tolerance. At 1,536 B and a 32-tick arrival gap,
