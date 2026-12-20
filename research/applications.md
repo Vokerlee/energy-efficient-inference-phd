@@ -1629,6 +1629,18 @@ reduces the cost of waiting for information, while the
 forced common checkpoint still loses to stronger static
 placement in those fixtures.
 
+The [SDXL slice reuse replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef6d74e803f263974431c50ab811b350754ef5f5/reports/statistics/2026-12-20-sdxl-checkpoint-slice-reuse/README.md)
+transfers the physical last-read check to two 64 KiB Conv2 returns.
+At DMA 128 B/tick, the first neighboring slice can retire
+3,080 ticks before the second in the tested late schedules.
+A separate exact dependency moves one return ahead of
+the remaining reader and saves 256 ticks over the coarse
+gate. Spilling only one slice halves that checkpoint's
+backing traffic, while the established exact migration
+still finishes earlier under the same ready-half deadline.
+The result distinguishes an earlier valid address from a
+change in the best complete schedule.
+
 The [QKV boundary exchange](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8f8f1df58300a8546d066c967fc91b0e52d8d02/reports/statistics/2026-12-20-sana-qkv-boundary-exchange/README.md)
 uses the remaining 32 KiB as a rolling exchange between activation
 and weight records. A paired edge schedule interleaves two exact K
