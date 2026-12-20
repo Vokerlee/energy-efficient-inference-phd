@@ -1522,6 +1522,20 @@ to its own static common recipe. Both late readers still need
 their unchanged probability rows. This distinguishes value before
 layout commitment from value after paying for disclosure.
 
+The [P/V prefetch follow-up](https://github.com/Vokerlee/tensor-inference-experiments/blob/928792883e3908239776a556aa8a419a5a53627c/reports/statistics/2026-12-20-attention-common-panel-prefetch/README.md)
+allows one independently timed value-panel transfer on the
+existing link and charges the same action to every static
+recipe. Prefetching a later panel used by both continuations
+does not protect the fastest refusal. Instead the compiler
+starts the incumbent's next BF16 panel while the full scan
+runs. Its data are discarded on acceptance. Refusal reproduces
+the incumbent schedule, and acceptance ends five ticks earlier
+in both arenas, at 733/738 and 734/739 ticks respectively.
+Both exact late readers retain the same source reservation.
+This provides a positive witness for a prefix that protects
+refusal at a paid cost to acceptance. Its observed gain is
+under one percent of this archived cut.
+
 The [P/V ingress deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f189a912bfbf1d4ec8fb0358a19f7583c1e9a98a/reports/statistics/2026-12-20-attention-ingress-deadline/README.md)
 checks every certified accepting partition pair against the
 fastest refusal routes in the finite archived menu. In the unified
