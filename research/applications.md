@@ -870,6 +870,22 @@ full-plane RAW skeleton has faster final service and later first
 generation at the final output panel. This tradeoff concerns
 the frozen schedules, bank model and declared receiver.
 
+The [normalized-row replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9725288970153514b1bb09911c8f72250a07f758/reports/statistics/2026-12-20-glu-normalized-receiver/README.md)
+places the gated residual and a declared row LayerNorm after the
+halo calendar. On the frozen recompute route, early panel processing
+advances the first residual by 11,528 modeled ticks, while delaying
+the first complete normalized row by 14,040 relative to priority for
+the first complete row. Direct carry still misses the best first-row
+deadline by 1,536 ticks on one ARG bank; it meets it on two banks
+and saves 32,740 final ticks under the same first-row policy.
+The independent SDXL GroupNorm trace has a spatial group fence.
+For 256 channels the first globally available N128 producer panel
+enables either nine ordered K128 tiles or one, depending on lowering
+order. First-result availability follows the required support of
+the next operation. The SANA values check the native residual
+operands and equality under the declared reduction order, with
+no native LayerNorm timing or kernel-equivalence claim.
+
 ### Transfer to a skip-add residual
 
 The [SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd64dc91c12fa5696480ab03b1dcef7629e86daa/reports/statistics/2026-12-20-sana-residual-bank-last-read/README.md) traces a skip through
