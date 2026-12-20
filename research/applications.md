@@ -779,6 +779,19 @@ dominate. These results isolate format, placement and receiver
 as distinct conditions for using one beat. The archive does
 not verify SANA's half-width feedback.
 
+The [mixed-feedback and lane-layout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0d1a3f141f1793f10f0119b9904fcdfb60498724/reports/statistics/2026-12-20-feedback-lane-metadata-frontier/README.md)
+permits a separate static format pair per ConvNeXt block. At the
+stricter 1/256 contract, the strongest static choices put both
+saves into one beat per save for all 192 archived rows. An
+inline tag on the full padded output restricts the future-aware
+oracle to 25 rows at that same capacity. Storing only the
+96 active lanes lets the tag fit on all rows, with no transfer
+gain over the static route. The existing causal guard remains
+wide. The upper bound on adaptive value therefore comes from
+the paid transaction granularity and the availability of
+block identity, even when the sampled format choices differ
+across blocks.
+
 The [bounded SANA FC2 replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cf5aae4ff6049e6e5d818daeffd41ef3b19bf8c3/reports/statistics/2026-12-20-sana-fc2-feedback-precision/README.md)
 adds evidence at the scheduled K8/K16 boundary. It verifies
 two native projection tensors against their archived hashes.
