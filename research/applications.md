@@ -758,6 +758,20 @@ use exact data placement, priced serial moves and unchanged
 FP32 returns. Verify the assumed direct address paths before
 using the model to size an accelerator.
 
+The [explicit transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2aeb5f6cfcdb5a3a0b6ae5ca64a0dad7ef108722/reports/statistics/2026-12-20-gradient-spill-transport/README.md)
+prices both directions, including shared global DMA, local
+transfer, result-port access and bounded staging. At 256 B/tick
+result service and 4 B/tick global DMA, the bidirectional path
+at 16 B/tick takes 8,094 ticks even when its moves serialize
+with result work. Exact packing takes 10,860. Routing both
+directions through global memory takes 20,020, and making
+just one direction direct gives no win over packing. At
+32 B/tick result service, packing remains faster than the
+best local path in the narrow-DMA profile. Thus the modeled
+advantage requires bidirectional local addressing and enough
+result service. The wide-port schedule can reuse the existing
+result service without a second independently arbitrated port.
+
 The [checkpoint and restore comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3cd5f07cdd4ff6e9cd253ab00d21898771c1858a/reports/statistics/2026-12-20-grn-checkpoint-recompute/README.md)
 prices the actual FC1 shape and the following global normalization.
 Keeping the normalized GRN statistic avoids a full-spatial reduction.
