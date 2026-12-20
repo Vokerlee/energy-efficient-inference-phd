@@ -557,6 +557,20 @@ difference falls to 0.17%. The geometry rule can be reused
 across these two stencil layouts, but what matters for timing
 is which memory reservation bounds the reusable cohort.
 
+The [joint placement replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2920defe09642b2cee51fa71819956698df98cd8/reports/statistics/2026-12-20-ltx-ingress-result-cut/README.md)
+compares both limits at the same two 2 MiB arenas. At least
+12 patches must fit together to attain four passes. Even with
+a free result allocation, the descriptor-based FIFO leaves
+the argument arena 4,192 B short. Regenerating padding decisions
+from counters removes the descriptor allocation. Relocating
+213,248 B of the BF16 residual to backing pays 3,332 modeled
+transfer ticks and releases the required result capacity.
+Together the changes yield four passes per layer and 3,268,660
+ticks, against 3,514,304 for the raw plan. Each change alone
+leaves five passes. The equality of the modeled result reservation
+and its capacity makes staging and allocation granularity part of
+the design condition.
+
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
 storage and cold RHS prefetch together. A 1,024-channel temporal tap
