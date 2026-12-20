@@ -617,6 +617,20 @@ With two ingress slots the previous schedule remains better.
 The handoff is useful when the released range enables a
 different action before its critical service window closes.
 
+The [LTX format handoff](https://github.com/Vokerlee/tensor-inference-experiments/blob/3be5fd4114121f16e0d6298784eb4f2523c0a4a8/reports/statistics/2026-12-20-ltx-inplace-format-handoff/README.md)
+links that address choice to quantized arithmetic. An
+in-place BF16-to-E4M3 conversion reproduces the validated
+fixed mask's codes on 320 native receiver inputs. At 24
+and 32 ticks between arrivals, an ingress statistic lets
+both in-place and disjoint destinations fit in 1,536 B.
+A local rescan adds service and can defeat the aligned
+address plan even when the live-byte bound fits. In each
+cohort, two distinct BF16 arrangements have the same
+E4M3 code sequence and exact input sum of squares. An
+exact late reader can still distinguish them. Release
+of the raw range requires a contract covering each
+remaining consumer of its numerical information.
+
 
 
 
