@@ -626,6 +626,16 @@ frozen static replay resolve 53. Seven tight targets still
 require exact scheduling. The late case exceeds a time
 bound even though the retained-value floor stays unchanged.
 
+The [Wan intake and phase-information audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/eb77278fae00fdfa974400d8939d2a65499e4627/reports/statistics/2026-12-20-wan-intake-information/README.md)
+separates the seven tight failures. Four fail at one compulsory
+intake even with free feedback and unconstrained launch storage.
+The remaining three need an extra 512 B during a launch, with
+charged feedback unchanged. At the verified common capacities,
+one fixed-time schedule meets the common deadlines. A signal
+at the start of the competing job suffices to retain the tighter
+per-phase deadlines for both lowerings. The tested advance
+notices add no benefit to these targets.
+
 The [one-state Wan replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/b904da044fe78ff053eec692a7b5744a2183772b/reports/statistics/2026-12-20-wan-inverse-shared-state/README.md)
 changes that representation. Seeding the late plane with the
 inverse prefix and accumulating its signed contributions needs
