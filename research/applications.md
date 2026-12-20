@@ -1677,6 +1677,21 @@ required capacity or the completion boundary.
 
 ## From a local precision budget to a task receiver
 
+The [exact ranking replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa19defc79cf659a633aa4bf36d87b4aa613e353/reports/statistics/2026-12-20-topk-feedback/README.md)
+tests score order and delivery of the original FP32 values. When a
+separate branch already needs an INT8 score stream, unequal monotone
+codes determine pairwise order. Exact values still resolve positions in
+a common cell. For the controlled late queries over two supports,
+a bounded deferred selector uses 3,394 FP32 comparisons across 300
+archived ConvNeXt rows, compared with 26,022 for the code-first exact
+streaming heap. Both match the required outputs and fit a 256 B slot.
+The exact streaming heap needs 60 B of selection state; the deferred
+selector can use the full slot. On the flat-cell stress, an unbounded
+selector needs 6,010 B. The bounded one rebuilds the exact heaps before
+exceeding its allocation. These are comparison and storage counts.
+A speed benefit requires a priced early comparison service, a distinct
+coarse stream and enough time after the last result packet for refinement.
+
 The [protected convolution join](https://github.com/Vokerlee/tensor-inference-experiments/blob/74d920a8484ea1a7126894ba2ff241e12ae92a56/reports/statistics/2026-12-20-conv-protected-vector-join/README.md)
 prices the same nonlinear receiver as the signed-interval replay.
 One exact initial tile, a resident input limit and a fixed
