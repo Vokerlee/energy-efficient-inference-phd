@@ -560,6 +560,19 @@ In the archived GRN control, the reciprocal depends on
 all channel norms, and the same exact independent-prefix
 rule cannot expose FC2 inputs.
 
+The [SDXL queue-observation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/e5db8bce4657f458a9728a96498ba81137a04440/reports/statistics/2026-12-20-sdxl-prefix-queue-observation/README.md)
+injects a shared 512 KiB DMA request at three graph phases. One
+fixed placement and priority per geometry match the best placement
+for every tested release, even though elapsed time changes.
+At 32 B/tick a single checkpoint remains best. At 128 B/tick the
+two-checkpoint compact plan remains best. An audited shared-prefix
+fork charges 16 observer ticks and exposes the pending near-fence
+request before dispatch. The same continuation wins with either
+observation, within the fork's restricted alternatives. This
+contrasts with Wan, where the observed packed lengths can change
+which extents and command deadlines fit. A predictor of elapsed
+time alone does not establish a reason to provision a selector.
+
 
 
 
