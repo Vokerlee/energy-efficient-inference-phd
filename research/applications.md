@@ -2161,6 +2161,18 @@ selection capacity. The packet experiment explains when moving FP32
 comparisons off the arrival path changes time and when it only adds
 work after the final score. Its rates are declared scenario parameters.
 
+The [global top-five cutoff replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7773129f077c4e2e456637f0631faf5de984b00d/reports/statistics/2026-12-20-topk-global-cutoff/README.md)
+removes the artificial parity requests. With one global comparator,
+exact comparisons at the current coarse cutoff preserve the original
+ranking and FP32 bits. At the fixed paced profile, the charged
+causal cutoff restores ingress pace beyond either eager comparator on
+23 archived classifier rows. It keeps pace on 299 of 300, while the
+existing bounded selector covers all 300. A free hint of the final
+coarse cutoff changes the optimistic policy's completion on only two
+of 400 classifier and gallery cases. The result uses packet-local
+observations as the main decision input. It leaves the implementation
+cost of the coarse path and comparison between score producers open.
+
 The [exact ranking replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa19defc79cf659a633aa4bf36d87b4aa613e353/reports/statistics/2026-12-20-topk-feedback/README.md)
 tests score order and delivery of the original FP32 values. When a
 separate branch already needs an INT8 score stream, unequal monotone
