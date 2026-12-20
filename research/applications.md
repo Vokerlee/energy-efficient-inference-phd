@@ -496,6 +496,20 @@ that margin. Giving the guard either the exact receiver scale
 or its exact error on its own still ties static. This identifies
 a joint information deficit at the tested service rates.
 
+The [wide-accumulator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
+exports all 128 signed FP32 sums of a completed prefix in the second
+temporal output. At the same calendar and with the same refusal,
+substituting this state did not change any compared receiver bound or
+chosen mask. For the three-way contract the best static takes 2,858
+summed ticks. The final-error oracle with static bypass takes 2,816
+without the extra prefix and 2,850 at the latest tested export. The
+first number isolates the unresolved information at the original gate.
+The second shows how waiting for the extra state removes feasible
+actions. The practical choice under the tested certificate is the
+fixed mask. Another use of the accumulator would need a certificate
+that can constrain the error of the unresolved suffix while some
+profitable formats remain issuable.
+
 ### In-place inverse
 
 The [streamed LTX inverse](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md)
