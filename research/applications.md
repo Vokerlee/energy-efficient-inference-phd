@@ -546,6 +546,17 @@ weight-reuse boundary before investing in a data-dependent
 codec. The result establishes a local service-model application
 for this convolution pair.
 
+The [first upsampling block replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/993721b3c74596bbcfb9fb9c8a108b6b340129fc/reports/statistics/2026-12-20-ltx-ingress-geometry-transfer/README.md)
+applies the same rule to a 16 × 16 spatial grid with interior
+patches and searches all contiguous raster batch partitions in
+the fixed direct-capture family. At 1.25 MiB, the plan changes
+from eight to seven cold passes per convolution and takes
+4,039,296 instead of 4,295,552 ticks. At 2 MiB, both plans need
+five passes because of the separate result arena. The time
+difference falls to 0.17%. The geometry rule can be reused
+across these two stencil layouts, but what matters for timing
+is which memory reservation bounds the reusable cohort.
+
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
 storage and cold RHS prefetch together. A 1,024-channel temporal tap
