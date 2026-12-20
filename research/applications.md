@@ -296,6 +296,18 @@ already feasible exact final time. This supports a compiler
 screen ahead of schedule construction, with separate
 capacity and deadline failure witnesses.
 
+The [joint deadline and physical-prefix replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/1d7271ee07eb2de61b87c8e07ab559eaa85dd783/reports/statistics/2026-12-20-contract-address-windows/README.md)
+checks whether coupling changes the preliminary compiler decision.
+Propagating last-reader dependencies into port windows adds no
+exclusions on the archived SANA and SDXL cuts. On one attention
+P/V case the common prefix excludes 18 of 22 candidates, versus
+3 with separate checks. Some early preparations must complete
+to protect the fallback deadline, yet the two branches require
+different physical packets before the paid observation. A second
+P/V case adds no exclusions. This identifies where a compiler can
+skip constructing a candidate schedule and where it still needs
+the scheduler.
+
 The [retained-value separator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/e8f750fc0c9556ee791a1d3cf5311639236c360d/reports/statistics/2026-12-20-wan-launch-liveness/README.md)
 closes the Wan split gap at a single intake. After forced
 source reads, two FP32 vectors must still cross paths to the
