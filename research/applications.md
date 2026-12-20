@@ -1209,6 +1209,19 @@ use exact data placement, priced serial moves and unchanged
 FP32 returns. Verify the assumed direct address paths before
 using the model to size an accelerator.
 
+The [mandatory-work route replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2c1985107c02e696a14d1c99e4afa3828c8eabaa/reports/statistics/2026-12-20-result-sram-mandatory-work/README.md)
+keeps the same feasible finishes and separates anchor sampling from
+work forced before and after each reader. Complete release windows
+certify DMA in two wide-DMA SANA profiles. On both ConvNeXt captures
+they certify resident raw placement at 64 B/tick. Counting distinct
+ancestor and successor work additionally certifies DMA raw at
+16 B/tick. At 32 B/tick the resident placement is ruled out, but
+DMA and packing still need direct comparison. The rule certifies
+10 of 16 profiles against 4 for the archived baselines. Narrow-DMA
+SANA remains far outside the reach of this single-resource screen.
+The evidence supports a conservative compilation filter with a
+scheduler fallback.
+
 The [whole-line gradient replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ad7ecb085f117aae668d9302f6005523ec3499d9/reports/statistics/2026-12-20-gradient-line-ownership/README.md)
 transfers the SANA and Wan [granularity comparison](#representation-and-access)
 to separate exact forward and late gradient readers. At fixed
