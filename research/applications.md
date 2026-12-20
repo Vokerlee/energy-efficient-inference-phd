@@ -842,6 +842,20 @@ occupy at least 37.3% of the original critical-path time, with the remaining
 time fixed. The critical-path share and physical port schedule are open.
 
 
+The [exact GLUMBConv halo layout](https://github.com/Vokerlee/tensor-inference-experiments/blob/7337ddcf6f5d6f67d0bb37257907a05ed046c5c3/reports/statistics/2026-12-20-glu-halo-layout/README.md)
+applies a last-reader rule to expansion values consumed by adjacent
+depthwise stripes. At the 32×32 shape and the same 2 MiB budgets,
+partial carry reduces matrix input issues from 678,528 to 664,704
+with the same three stripes and more RHS traffic. Full carry reaches
+626,688 issues but needs four stripes. Its named general-memory
+traffic exceeds the strong finite exact materialization. At 128 B/tick
+for DMA, partial carry beats recompute by 2,048 serial-service ticks
+with a 512 B/tick argument route. With the route at 256 B/tick it
+loses by 2,560 ticks. The address and lifetime checks establish which
+rows can be reused. They leave the realized service and downstream
+calendar open. The 8×8 shape has no useful boundary in its single
+selected stripe.
+
 ### Transfer to a skip-add residual
 
 The [SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/cd64dc91c12fa5696480ab03b1dcef7629e86daa/reports/statistics/2026-12-20-sana-residual-bank-last-read/README.md) traces a skip through
