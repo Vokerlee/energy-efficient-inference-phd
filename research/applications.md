@@ -41,6 +41,21 @@ These tests make the evidence and reservation prerequisites
 explicit. They add no demonstrated speedup over the earlier
 fully verified witnesses.
 
+The [shared original capture comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/1e6bcf85346f9e06bd35aff9237e7f61abdb0738/reports/statistics/2026-12-20-shared-original-capture/README.md)
+uses the compulsory original read to save a value for a later reader.
+With the panel declared in advance, four of six SANA cases recover
+32 ticks and 5,632 B without a separate SRAM read. When one of
+three panels can be named only after those addresses are overwritten,
+raw snapshots alone require 768 B against the 512 B staging queue.
+The ConvNeXt transfer keeps the exact gradient operand while
+tapping the FC2 argument stream. A charged latch removes 15,360 B
+of argument rereads and advances the wide-result case by 96 model
+ticks. At narrow result service the fastest route ties the paid
+reread even after removing more bytes. This makes the benefit
+conditional on destination capacity, source identity before capture,
+and service on the critical path. The extra SANA reader is a
+controlled change and the ConvNeXt result is a calendar.
+
 ### A quantitative rejection test
 
 The [operator 25 fold](#convolution) admits four of eight regions with
