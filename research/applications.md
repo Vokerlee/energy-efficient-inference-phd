@@ -52,6 +52,16 @@ on the same fixture. The archived 12 KiB Winograd case
 illustrates a remaining limit: the first compulsory frame fits,
 while later scheduled releases make that candidate infeasible.
 
+The [compulsory-intake bound](https://github.com/Vokerlee/tensor-inference-experiments/blob/e23c12bbce16bcad296be3f8eb4eb75e5c58cfc2/reports/statistics/2026-12-20-ingress-release-screen/README.md)
+tightens the Winograd comparison using compulsory arrivals and
+reader completion under a relaxed service budget. At 128 B/tick
+for reads and staggered intake, any schedule needs at least
+12,800 B at tick 2,048. The archived feasible peak matches this
+bound. A separate exact fork case shows that feasible states at
+all individual intakes can require incompatible progress
+histories. Requiring monotonic completed prefixes across cuts
+detects that conflict without specifying exact operation starts.
+
 ### What would connect a bound to a device decision?
 
 For one fixed operation and downstream output, specify the original
