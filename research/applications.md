@@ -537,6 +537,17 @@ placement beats the exact 2,821,080-tick witness. These
 are known placements in a static schedule. A runtime policy
 must supply the grouping or pay to change the dependencies.
 
+The [bounded packet replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ca6331253b4e9dab1a915489de5e8149a2527fea/reports/statistics/2026-12-20-sana-feedback-fifo/README.md)
+uses only tags revealed at each save and keeps both GEMM and
+consumer order. At 64 distributed exceptions, 48 KiB of staging
+takes final export to 2,671,165 model ticks with the result-port
+copies charged. At 256 and 512 exceptions a 96 KiB design still
+beats exact. Local fallback finishes earlier at all three counts,
+both without an early-tile deadline and at 900,000 ticks. With
+the tested arena, that comparison favors local fallback. A DMA
+queue remains relevant if a capacity or service constraint makes
+local fallback unavailable while still permitting packet staging.
+
 The [ordered-consumer replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/859c6d5c5c75a61182a22c1b4eb04ecaca906c17/reports/statistics/2026-12-20-sana-ordered-consumer/README.md)
 checks all original row-completion streams beyond that cut. At
 32 B/tick, complete K wins from 1,615 consumer ticks per row in the
