@@ -404,6 +404,19 @@ storage the banking alternative needs. The replay models admissible
 service with explicit groups and readiness and leaves the cost of
 their interconnect and whole-layer placement to implementation.
 
+The [bank conflict placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7d2a911223c1931f7169fea97abbf15fc913e9b/reports/statistics/2026-12-20-wan-conflict-placement/README.md)
+uses read/write overlap to construct address conflicts for
+the frozen independent-port calendars. A triangle among the
+three portions of one frame rules out two static domains for
+the continuous 3,394-tick Winograd calendar. Three domains
+preserve that timing with 14.5 KiB, the exact floor when input
+and workspace reservations are separate for this calendar.
+The four-group striped gather already reaches the same time
+at 14.25 KiB by sharing the arena. This narrows the architecture
+choice to the cost of the bank routing and workspace sharing.
+The triangle does not constrain a different dispatch order or
+word-level placement.
+
 The [full LTX decoder bank transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/23c7b35b11af63162c89e749844a73f30c3f330c/reports/statistics/2026-12-20-ltx-decoder-bank-transfer/README.md)
 checks the same service premise across 45 convolutions and 20
 residual blocks. Full-width ingress occupies all eight modeled
