@@ -176,8 +176,26 @@ schedule in place. The useful triple has both kinds of links:
 one pair shares a reader and another shares an intake at which
 both remain live. A contiguous address assignment fits the
 faster route at the same capacity. The layout uses the captured
-packed sizes. The time at which those sizes can be observed
-remains a separate test.
+packed sizes.
+
+The [Wan observation-deadline replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ac4f699c75ccb29f74ca25e38ff6e6ba95a03b4f/reports/statistics/2026-12-20-wan-frame-observation-deadline/README.md)
+checks when the choice must be made. A first-frame exponent-range
+bound dispatches one of two compiled command sequences with fixed
+addresses. Four held spans from the same archive setup reach the
+per-span reference finish with 18 modeled observer ticks.
+At 16 KiB, the three more compressible spans finish at 4,592
+ticks versus 5,146–5,148 for the best common fixed placement,
+which is allowed optimal per-span retiming. In the 16 KiB model
+the first pack can wait until the second full frame, preserving
+the faster schedule. The same wait defeats the selected 12 KiB
+placement. A controlled suffix substitution at identical first
+observation causes the chosen 16 KiB command sequence to fail.
+Even immediate disclosure of the remaining sizes at failure
+leaves a 372-tick logical recovery penalty. An earlier shared
+state preserves both logical finishes when granted the suffix at
+the first differing intake. This supplies a target for conservative
+dispatch and a counterexample to treating the first-frame bound
+as a certificate for later frames.
 
 The [subframe replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
 checks whether finer producer landing can free an input before the
