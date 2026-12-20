@@ -517,6 +517,20 @@ issue, cold weight and vector-work inventories distinguish a
 credible local decoder application from its as-yet unknown
 end-to-end timing impact.
 
+
+The [LTX bridge and cold-weight replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/d2bbb34fe97a646378f8df1c4ebf04c00005bca3/reports/statistics/2026-12-20-ltx-bridge-rhs-prefetch/README.md)
+checks shared and separate RHS prefetch during the paid
+normalization bridge. Neither option improves any of the tested
+calendars, even with source transform arithmetic free. Changing
+argument capacity instead crosses a cold-weight reuse boundary.
+For continuous 256-pixel ingress at 256 B/tick, the
+1,543,040-byte layout supports two batches per convolution and
+finishes in 2,917,000 ticks. Just below that reservation the
+checked static menu needs three batches and 3,993,056 ticks.
+The underlying change is a full additional weight pass in each
+convolution. The byte threshold is specific to the modeled layout
+and needs physical allocation rounding.
+
 The [connected spatial pair replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/be85bbbb9695b00e5299abeca4799a54a2f26ada/reports/statistics/2026-12-20-ltx-spatial-pair-service/README.md)
 prices two SFC46 convolutions, their intervening vector path, residual
 storage and cold RHS prefetch together. A 1,024-channel temporal tap
