@@ -802,6 +802,20 @@ unchanged. This limits the current selection rule to cases
 where the bounds separate, while preserving a constructive
 prefix schedule for this graph.
 
+The [resource-order transfer](https://github.com/Vokerlee/tensor-inference-experiments/blob/7cba7ce1ed0de151a2425035b6f0526f1f6921d5/reports/statistics/2026-12-20-route-order-transfer/README.md)
+constructs a prefix schedule by retaining the original port
+orders. It recovers 45,466 of the 80,282 SANA model ticks while
+matching the best first QKV and raw-skip outputs. Substituting
+only the independently scheduled DMA order reproduces the
+remaining improvement in the matched trace. On SDXL, adding a
+Conv2 predecessor for the shortcut reload makes all 684 early
+port orders cyclic. Removing that predecessor preserves the
+old orders and leaves a useful fallback. In four layouts the
+inherited witness is 232 or 256 ticks faster than the newly
+scheduled alternatives. This motivates retaining a feasible
+witness across readiness changes and reopening only the
+resource order implicated by the dependency or timing gap.
+
 The [LTX precursor-bound replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/affcf73ab0365e57e62481977acddb1a177633a4/reports/statistics/2026-12-20-ltx-skip-precursor-bound/README.md)
 uses captured attention and feed-forward inputs with an
 archived fixed-W8 reference projection. Outward input norms
