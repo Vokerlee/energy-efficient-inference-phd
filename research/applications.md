@@ -970,6 +970,20 @@ use exact data placement, priced serial moves and unchanged
 FP32 returns. Verify the assumed direct address paths before
 using the model to size an accelerator.
 
+The [whole-line gradient replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ad7ecb085f117aae668d9302f6005523ec3499d9/reports/statistics/2026-12-20-gradient-line-ownership/README.md)
+transfers the SANA and Wan [granularity comparison](#representation-and-access)
+to separate exact forward and late gradient readers. At fixed
+512 B transactions, per-panel padding makes the packed route
+too large for the 58,584 B activation arena. When both readers
+use the same K-major order, a single stream carries the tail
+across panel boundaries. Reusing the tail line for assembly
+fits two ingress slots at 58,368 B and finishes in
+10,977–11,009 ticks through the gradient on the tested inputs.
+Separate assembly storage permits only one ingress slot and
+loses to the raw backing control. The result requires a shared
+reader order and a bounded live assembly. Other inputs can
+require an overflow path.
+
 The [explicit transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2aeb5f6cfcdb5a3a0b6ae5ca64a0dad7ef108722/reports/statistics/2026-12-20-gradient-spill-transport/README.md)
 prices both directions, including shared global DMA, local
 transfer, result-port access and bounded staging. At 256 B/tick
