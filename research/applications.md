@@ -1421,6 +1421,19 @@ scale-dependent pass from the gate's dependency graph. Achievable
 64-lane service, accumulator turnover and at most two final ticks
 still need an implementation account.
 
+The [packet finalization replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8bd18c57b528605036d6dff7ff6adcd5205f3c92/reports/statistics/2026-12-20-attention-finalization/README.md)
+uses an outward-rounded square comparison against the remaining
+budget after the earlier packets. This preserves the accepted pair
+and the two refusals. Grouping the last two roots with fixed weights
+loses the accepted certificate. Charging packet turnover and early
+root payloads gives a 44 B and tick-36 witness when both rows have
+one-tick preparation and simultaneous comparison, and the closing
+counters can be read directly as the next packet starts. With a
+snapshot it needs 48 B. The accepted normalized comparison consumes
+at most 42 bits on the tested pair. This identifies a concrete
+finalizer service contract for the modeled P/V choice. It does
+not verify the clock cost of satisfying that contract.
+
 The [paired receiver transport replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/6707d363675c78b4c9c5c4852eb0877ba1a5f5e8/reports/statistics/2026-12-20-attention-receiver-contract/README.md)
 keeps the original 1/64 signed P/V allowance on 48 archived rows.
 Requiring only each window's exact original mass adds 672 B to the
