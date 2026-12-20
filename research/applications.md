@@ -325,6 +325,20 @@ consumer still takes 116,414 ticks versus 109,840 for BF16,
 before any fallback. This locates an accuracy benefit without
 an established speed benefit for the tested interface.
 
+The [output-bias replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/0dd966dd531de3ff2be41b1daf20e2e58d7c0ab5/reports/statistics/2026-12-20-sana-projection-bias/README.md)
+extends that cut through the SANA output projection. An RHS-resident
+prepass computes the dynamic center contribution with no second
+backing weight load. At narrow DMA it adds 72 model ticks to the
+projection while increasing on-array programming. The preapproved
+centered route conditionally finishes both cuts in 531,579 ticks
+against 541,328 for BF16. The forwarded accuracy guard moves that
+total to 547,974 ticks before any fallback. The mixed replay requires
+the same center in both width choices and a query-dependent epsilon
+term. The archived normalized P/V control confirms that crossing the
+cast changes finite results even at unit mass. Its projection weights
+are controlled fixtures. See [TransformerLens](../literature/papers/2022-nanda-transformerlens-value-bias.md)
+for the checkpoint-constant predecessor.
+
 The [FP32 accumulator comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d7690de5b0a0bc2b7a909cbc3e4887db8e96f22/reports/statistics/2026-12-20-pooled-accumulator-tail/README.md) supplies the complementary
 control. Pooling fourth-word exceptions ties fixed per-panel tail
 placement with known eligibility in the original LTX cases.
