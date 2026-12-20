@@ -2393,6 +2393,16 @@ At DMA 16 B/tick the backed raw route wins both result profiles.
 The scope is two captured cohorts under a controlled pair of
 release times.
 
+The [commitment replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f012c3c8adfb58ca78c5857f1d763de971316494/reports/statistics/2026-12-20-convnext-order-commitment/README.md)
+requires one placement to work before the backward order is known.
+It preserves the 27,844-tick wide-port result for both release
+orders. The committed hybrid at narrow result service and slow
+DMA finishes in 58,135 ticks against 60,521 for backing, with
+all individual forward and gradient deadlines preserved.
+Knowing the release order can save only another 179 ticks in
+the tested menu. This bounds the observed value of early order
+information for these resources and two cohorts.
+
 The [held gradient placement check](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f9f7ec4ee4a91ee00b86a54d9a8f4a9d7eb4c84/reports/statistics/2026-12-20-graph-choice-port-transfer/README.md)
 writes the choice as a check of quality availability, named
 memory budgets and a site's output deadlines. Orders taken
