@@ -25,6 +25,22 @@ The measured inputs below do not establish that budget model for a network.
 | A memory advantage transfers | In the [shared activation comparison](#shared-activations) each frozen policy passes all queries in one of eight held cohorts per loss. | Test a frozen rule on independent inputs. Per-cohort optimization gives a ceiling. |
 | Faster packet reads mean faster inference | The [access comparison](#representation-and-access) starts with prepared packets. | Include production, overlap, fallback and retirement in a common timeline. |
 
+The [route evidence binding replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/ae4b1c3b5001f05e64f0945c03b472103a6dffd4/reports/statistics/2026-12-20-route-evidence-binding/README.md)
+checks the prerequisites of the earlier selector. The tested
+native LTX word match requires the correct source and rounding
+recipe. SDXL fixture evidence cannot authorize a native route,
+even when the modeled calendar fits. In the archived P/V prefix,
+a 32 B record fits the capacity, but an occupied preparation
+link delivers it at tick 162 for a decision due at 161.
+An independent one-beat delivery preserves the 734/739
+accept/refusal pair. The SANA control adds a read of the old
+skip, rather than of its replacement at the same address.
+After reoptimizing the tested bank layouts, the extra reader
+removes the previous simultaneous 5,632 B and 32-tick result.
+These tests make the evidence and reservation prerequisites
+explicit. They add no demonstrated speedup over the earlier
+fully verified witnesses.
+
 ### A quantitative rejection test
 
 The [operator 25 fold](#convolution) admits four of eight regions with
