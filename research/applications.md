@@ -601,6 +601,22 @@ availability of a deadline contract therefore depends on
 the actual ownership boundary, and meeting that deadline
 has a separate cost to the rest of the graph.
 
+The [range handoff comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/d3dba24359b834980a0790fa2776ca7af793c60b/reports/statistics/2026-12-20-range-ownership-handoff/README.md)
+changes what can be released. In SDXL at 128 B/tick, reading
+only the conflicting 128 KiB of a neighboring stripe permits
+two resident panels while the disjoint half stays live. With
+that half ready first, keeping the panels saves 9,200 modeled
+ticks versus the best whole-slot placement on either tested
+tail, with the same paid vector staging. The causal selector
+wins when the conflict retires early and loses on late
+retirement. In ConvNeXt, both captures benefit from earlier
+raw ownership transfer with one ingress slot and a paid
+encoder copy. Splitting the transfer into halves saves another
+138 ticks versus returning the whole slot after both copies.
+With two ingress slots the previous schedule remains better.
+The handoff is useful when the released range enables a
+different action before its critical service window closes.
+
 
 
 
