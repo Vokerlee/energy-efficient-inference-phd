@@ -306,6 +306,21 @@ therefore transfers as a conditional liveness criterion. A smaller
 landing helps when both a complete matching operand and service
 for its last reader are available before the next admission.
 
+The [concrete-address replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9e007de655121e06b6edb611ba39c9431492dd77/reports/statistics/2026-12-20-wan-subframe-addresses/README.md)
+checks that the minimum logical calendars can allocate contiguous
+raw portions and ordered intermediate results. At paced intake
+with split dispatch, direct convolution needs one source slot.
+For Winograd a six-slot cyclic layout encounters an intake at
+tick 1,280 before the previous source's required reader can
+finish at tick 1,361 or later. A seven-slot ring matches the
+best compile-assigned raw slots, at 13,312 B under fixed
+separate pools. Sharing the raw and result space realizes
+12,800 B at the same 3,554-tick completion. In the tested
+lowerings the benefit comes from placing different classes
+of values in the same address range when their lifetimes
+permit it. More flexible selection of raw slots does not
+improve the fixed-pool comparison.
+
 The [ingress and read-port replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/984808b5cc4e97ece765f7133640c8f9a99f42de/reports/statistics/2026-12-20-wan-port-readiness/README.md)
 keeps the continuous producer and enables overlap of the activation read
 with ingress. Overlap of arithmetic and result service alone leaves both
