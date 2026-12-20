@@ -181,6 +181,18 @@ therefore transfers as a conditional liveness criterion. A smaller
 landing helps when both a complete matching operand and service
 for its last reader are available before the next admission.
 
+The [compulsory graph-cut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/8d855815c1dd6749fad4539c6ff24c573d03edac/reports/statistics/2026-12-20-compulsory-graph-cuts/README.md)
+uses that retirement obligation to constrain shared-port work.
+It recovers the 6,656 B and 4,096 B exact minimum capacities
+for the paced direct routes. With paced Winograd portions it
+gives 12,288 B against a 12,800 B feasible minimum, leaving
+the 12 KiB decision to the scheduler. The same port rule
+with a demanded QKV output excludes 9 of 10 SANA candidates
+at the 650,000-tick first-tile deadline working against an
+already feasible exact final time. This supports a compiler
+screen ahead of schedule construction, with separate
+capacity and deadline failure witnesses.
+
 The [shared-line replay across matrix readers](https://github.com/Vokerlee/tensor-inference-experiments/blob/87cd6f31346dc4c3c2934b7baa9a392f57b85ba8/reports/statistics/2026-12-20-wan-shared-line-readers/README.md)
 transfers the LTX exact-line placement to the two overlapping
 temporal windows. Raw direct matches the best packed time at
