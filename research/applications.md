@@ -442,6 +442,18 @@ numerical oracle. A separate join reservation admits Winograd
 again and strengthens the static comparison. This result uses a
 controlled receiver and a modeled observer price.
 
+The [exact second-reader replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/914843eb23fa83bfbce6569fb5f3e0303f22c976/reports/statistics/2026-12-20-attention-late-reader/README.md)
+uses two archived P/V path pairs and a controlled mandatory read of
+the original BF16 probability rows after both returns. At 4 KiB
+the first common preparation must release an unpinned row.
+Pinning both makes even the fixed routes infeasible. A shared
+4,160 B arena restores the protected 741/862-tick path in the
+compatible pair. The equal-budget split into 4 KiB and a 64 B
+tail region takes 743/863 at 32 B/tick of tail read service and
+781/889 at 4 B/tick. The incompatible pair still needs an earlier
+decision under both layouts. The second reader is a controlled
+delivery contract, with no native backward or QK timing.
+
 The [seen-mass comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b7ab4c200200eec90e51b9e7caf592dde9362f21/reports/statistics/2026-12-20-attention-prefix-mass/README.md) builds a causal
 certificate for the archived probability and value operands using a
 16-bit outward interval state. A [comparison of exact optima](https://github.com/Vokerlee/tensor-inference-experiments/blob/129f78d91b6f7aad314627f33877309f687cfff8/reports/statistics/2026-12-20-attention-mass-oracles/README.md)
