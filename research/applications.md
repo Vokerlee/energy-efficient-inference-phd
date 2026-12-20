@@ -918,6 +918,17 @@ The replay bounds the value of an activation selector under
 these physical and numerical contracts and isolates partial
 scaling and coefficient delivery as prior design decisions.
 
+The [Wan exact-weight correction audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/bdff64bbd36adea110caea796327438a82eb6c85/reports/statistics/2026-12-21-wan-w8-correction-groups/README.md)
+applies a weight-only check before selecting the narrow route. Across
+three layers all 162 K128 halves require correction to preserve the W8
+coefficients, even with arbitrary separate scales per half-column.
+With one K256 issue and two dense correction issues per fragment the
+hybrid needs 81 issue units per layer, versus 54 for the fixed wide
+path. This count grants free format work and transfers. A compiler can
+exclude this hybrid from the exact-weight menu when serial dense
+matrix service is binding. A route with different issue granularity or
+an approximate receiver contract has different admissibility conditions.
+
 The [same-site Wan comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/2a298c789f60e5a710822e0ba56da69346b23128/reports/statistics/2026-12-20-wan-observer-value/README.md)
 fixes the layer, temporal index and spatial position across two
 captured inputs. At a local limit of 1/256 both inputs can meet
