@@ -1544,3 +1544,119 @@ integer vector implementation: next to the
 wide value or under a proved conversion
 contract, with no new wide wire transaction
 introduced solely for the code.
+
+## Several key centers in one physical attention tile
+
+A center segment in the
+[residue producer](COMPOSITION.md#writing-narrow-keys-before-a-tile-center-is-available)
+need not be a separate matrix issue. Keep the
+original key column order and pack multiple
+segments into the same (N)-column tile. On entry,
+decode a column's residue in the center that its
+segment header names. The QK array sees a normal
+dense operand of centered key values. It executes
+one full contraction across the tile, since each
+output column is an independent dot product.
+Centers do not have to be equal for this issue.
+
+For query row $i$ and key column $j$ in segment
+$t(j)$, let $L'_{ij}$ be the centered score
+including any matched fixed logit bias.
+Compute the $s$ scalar offsets
+$\beta_{it}=q_i^\top c_t/\sqrt d$ and restore
+$L'_{ij}+\beta_{i,t(j)}$ in the existing row
+epilogue before forming attention probabilities.
+For finite integer scores, this restores the
+same pre-softmax inputs whenever the original
+dot and the split integer sums are all exact in
+their representation and rescale occurs at the
+same declared point. Thereafter one common
+softmax row and one PV contraction can use the
+same full key tile. If the epilogue instead makes
+an independent softmax per segment, it must
+preserve relative maxima and row masses using the
+[online merge correction](COMPOSITION.md#correcting-tile-local-key-centers-at-the-online-merge).
+Applying local normalization and concatenating
+the results violates the reader contract.
+
+**A placed inventory.** Consider a full tile
+of 128 key columns and 128 channels, with
+centers constant on four channel groups. Suppose
+every column passed the INT4 admissibility check
+and all headers can share one aligned allocation.
+Retain 8,192 B of residues. Store one 16 B center
+and a one-byte run endpoint per segment, so the
+metadata take $32\lceil17s/32\rceil$ B when
+aligned to 32 B. Even with $s=128$, the payload
+and headers total 10,368 B, versus 16,384 B
+for the exact INT8 key payload. This comparison
+charges all segment headers and assumes
+no extra copy of the input. It guarantees
+fewer operand bytes on a packed storage path,
+not fewer bytes on every internal wire.
+If the matrix engine consumes BF16 or FP8,
+reconstruct the exact small residuals into the
+supported type before issue and charge that
+local port at the expanded width. No INT4
+matrix throughput is assumed for the
+128-column device example.
+
+During one tile, the loader must perform
+16,384 small residue-to-residual subtractions
+or fuse them into unpacking. The query producer
+can compute four channel sums once per query
+and reuse them across key tiles; this costs
+124 additions per query when not already
+available. Each row then needs at most
+$4s$ scalar multiply-add terms for corrections
+and 128 lane additions to form corrected
+scores before the already counted softmax.
+This is no additional QK or PV matrix issue.
+If the vector unit has no spare lane-add
+throughput, that stage can erase a timing
+advantage even while the packed key traffic
+falls.
+
+**A deadline check for the scalar path.**
+Let $a_i$ be the time when the headers and
+query summaries for row $i$ are physically
+available, and $d_i$ the last safe handoff
+to its epilogue. Fix row order, assume a
+dedicated correction path of $\omega$ terms
+per tick, and budget
+$c_i=\lceil4s_i/\omega\rceil$ ticks for
+the $s_i$ relevant segments. Its earliest
+row completion obeys
+$F_i=\max(F_{i-1},a_i)+c_i$.
+The path meets its uniform interface contract
+exactly when $F_i\le d_i$ for all rows, with
+table liveness and publication accounted for.
+If rows arrive with period $P$ and their
+summaries are available at least $c$ ticks
+before handoff, $c\le P$ supports a
+just-in-time serial correction schedule with
+one active table and one handoff table.
+For illustration, with four terms per tick,
+a period of eight ticks and that lookahead,
+up to eight segment centers fit without
+adding row stalls. With more centers the
+extra scalar work is compulsory for this
+implementation, independently of array
+occupancy. A globally valid center, a small
+rank of relative centers, or a more capable
+epilogue can improve that control.
+
+The resulting device choice is conditional.
+If the strongest fixed center already fits
+the exact same low-bit operands, segmentation
+adds headers and scalar work without reducing
+key storage. If some tokens are wide, the
+common narrow contraction requires another
+paid route for them. If the hardware can
+only issue or correct one center at a time,
+separate padded matrix tiles can erase the
+gain. The useful interface exposes segment
+tags to a common matrix input and to the
+epilogue, with a timed metadata and service
+contract. These are constructive costs and
+conditions, not a measured kernel advantage.
