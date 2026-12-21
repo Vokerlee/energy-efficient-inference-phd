@@ -719,3 +719,80 @@ schedule assumes the producer can emit in that order without a
 second materialized tensor, and observes different results
 depending on backing service. These are precisely the additional
 obligations needed before using a credit as an SRAM reduction.
+
+### Peak during a change of representation
+
+A smaller representation at the end of a read does not by itself
+give a smaller allocation throughout the change. Suppose the last
+consumer of raw $x$ has finished. The remaining graph can be served
+from the exact real projection $Sx$ and its other inputs. A converter
+consumes the $n$ raw words once in prescribed order, discarding each
+after reading it. No output depending on it may leave the converter
+for free. Assume freely assigned equal-width storage units, separately
+reserved operand latches, arbitrary real linear updates and all real
+input vectors. Let $w_x$ be the physical width of a raw word and
+$w_s$ that of a coordinate of the projected state, in the same units.
+After consuming $j$ words put
+$$
+r_j=\operatorname{rank} S_{:,1:j}.
+$$
+
+In this linear representation model at least $r_j$ state scalars
+are needed at cut $j$. For any fixed unread suffix, the processed
+prefix can vary over an $r_j$-dimensional output space. A state
+with fewer linear coordinates merges prefixes with different
+future required outputs. The raw suffix is independent and
+its fixed layout still occupies $(n-j)w_x$. Hence the mandatory
+storage profile, measured at cut boundaries, is
+$$
+M_j=(n-j)w_x+r_jw_s.
+$$
+This bound holds when unread raw addresses are reserved explicitly.
+It does not cover plans that encode or consume the unread suffix
+earlier, or that keep the projected contribution as a non-linear
+finite code.
+
+There is a matching representation at every cut. Choose the first
+independent columns of $S$ in the given read order as a basis.
+A new independent column appends a state coordinate equal to the
+just-read raw scalar. For a dependent column, update the existing
+coordinates by adding that scalar times the column's precomputed
+coefficients in the prior basis. Linear dependence guarantees
+that later basis columns have zero coefficients in this update.
+The converter never needs more than $r_j$ coordinates at the cut.
+Reserve the read latch and enough port and arithmetic service for
+each update before overwriting or reclaiming the input. This
+constructs an allocation in the pool of equal-width storage units
+when a wider coordinate can use any compatible set of units.
+Packing, contiguous bank placement, intermediate update storage and
+the final physical basis transform have additional costs. Finite
+arithmetic equivalence is a separate condition. Rewriting a
+floating-point reduction in another basis can change the answer.
+
+The maximum extra space above the original raw allocation at
+these cuts is
+$\max_j(r_jw_s-jw_x)$, including $j=0$. Thus final rank alone
+cannot predict whether the change fits. For instance let the
+projection add two independent pairs and let the projected coordinate
+width be twice the raw width. Reading the first word of each pair
+before the second gives prefix ranks $1,2,2,2$ and needs two raw
+word widths of extra space. Reading each pair consecutively gives
+$1,1,2,2$ and needs only one word width of extra space. Both
+end at the same size. This example preserves each pair's order
+and is exact for nonnegative small integers with a sufficiently
+wide accumulator. An imposed producer or matrix issue order may
+exclude the lower-peak alternative.
+
+**Connection to the archive.** The [GRN projection service](https://github.com/Vokerlee/tensor-inference-experiments/blob/e3e28f34bc60835875f3a2959b30b15c1f4d6812/reports/statistics/2026-12-18-grn-retention-service/README.md)
+holds the raw input through certification and charges pair scratch,
+early matrix issues and the late merge. The [common-arena replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5526dfe20feebb5a14921cac6433ac92191a60f8/reports/statistics/2026-12-19-grn-common-arena/README.md)
+shows when a smaller head representation releases space early
+enough to matter. The rank profile above provides a lower bound
+for a different, explicitly streamed linear converter. It does
+not certify the archived nonlinear normalization or its finite
+arithmetic. To justify a new accelerator path, identify a
+small structured projection with cheap column updates, prove its
+receiver equivalence and compare transition peaks. For a dense
+basis, applying a column can touch every retained coordinate;
+the operation count, coefficient traffic and state writes can
+erase the capacity or timing advantage.
