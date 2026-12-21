@@ -1052,6 +1052,7 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 
 - [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Congruence and quotient theory already describe operation-compatible observers; valid action emission is an additional specification.
 
+- [`baccelli1992synchronization`](../papers/1992-baccelli-synchronization-linearity.md): The established max-plus input/output model replaces fixed synchronized regions by boundary timing operators. Tensor-value preservation, release skew and shared resource orders constrain accelerator substitutions separately.
 - [`dewilde1998timevarying`](../papers/1998-dewilde-time-varying-systems.md): For a fixed ordered linear computation, the past-to-future Hankel rank gives the minimum real state dimension. A finite input alphabet and resource-constrained updates need separate bounds.
 - [`carlsson2010zigzag`](../papers/2010-carlsson-de-silva-zigzag-persistence.md): Interval decomposition provides compatible bases for a prescribed chain of linear state spaces and adjacent intersections. Physical read, write and arithmetic service remain additional constraints.
 - [`petreczky2013switchedrealization`](../papers/2013-petreczky-discrete-switched-realization.md): Known switched-state observability precedes mode-history reductions; available branch categories and finite retained bits require separate proofs.

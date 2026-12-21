@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-014](history/V1.md#v1-014). Generalize capability substitution across graph cuts at matched deadlines.
-- **Known.** A safe LHS split makes direct convolution meet both deadlines without a local inverse. The argument and result interfaces can substitute under the same output contract.
-- **Next.** Derive which graph and resource conditions permit such substitution beyond the convolution fixture.
-- **Stop.** A feasible split does not establish that the producer and link can serve it on a given device.
+- **Focus V1** · [V1-015](history/V1.md#v1-015). Bring the timing substitution test together with a finite receiver contract.
+- **Known.** Boundary path delays decide exact worst lateness under bounded input skew. Hidden resource crossings can reverse an isolated timing comparison.
+- **Next.** Use an archived mixed graph to test both the numeric and timing conditions on one proposed substitution.
+- **Stop.** A speed comparison at one release vector cannot certify the route under a different producer.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-014) | A tight operand-release bound and schedule show a result-side feature can be eliminated by an argument-side capability. | State the general substitution criterion and its limits for mixed tensor graphs. |
+| [V1 · Contribution](history/V1.md#v1-015) | For fixed service orders, boundary timing substitution has an exact test over correlated releases and an explicit failure witness. | Tie relative lateness and guaranteed final quality together on an archived mixed graph. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
