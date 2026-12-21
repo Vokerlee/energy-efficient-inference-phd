@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V5** · [V5-004](history/V5.md#v5-004). State exactly when earlier format disclosure changes a physical checkpoint.
-- **Known.** A timely descriptor permits three retained-record writes for two rows. An unresolved assignment needs four even if only one row will be wide.
-- **Next.** Compare this joint result with the strongest compiler and interface defaults, and identify what a complete claim can defend.
-- **Stop.** A payload reduction is insufficient if the descriptor, source retention or fallback consumes the same constrained slots.
+- **Focus V1** · [V1-004](history/V1.md#v1-004). Minimize early control information for a feasible exact checkpoint.
+- **Known.** For nested receiver modes the minimum descriptor is the covering number of wide-row assignments by feasible layouts. Pairwise compatibility alone can undercount it.
+- **Next.** Decide whether a useful descriptor can be produced from observations the compiler or device actually gets before the write.
+- **Stop.** A compact code for a mode assignment has no benefit if its producer receives the required facts after the deadline.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
+| [V1 · Contribution](history/V1.md#v1-004) | The early-mode descriptor and checkpoint size form an exact combinatorial tradeoff in a nested family. | Show control facts become available in time on a representative device. |
 | [V2 · Unity](history/V2.md#v2-044) | Late operand congruence can halve the exact record at unchanged extrema. | Identify which real interfaces can supply and exploit the format guarantee. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
