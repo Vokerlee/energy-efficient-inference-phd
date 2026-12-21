@@ -5653,3 +5653,176 @@ three under either read order.
 This comparison holds at the
 same absolute error tolerance
 for the two approximate routes.
+
+## Exact discrete recovery from overlapping interval sums
+
+The [continuous minimax formula](#exact-minimax-loss-from-due-time-linear-summaries)
+uses a convex source box. Discrete
+codes can in principle make the
+continuous ambiguity unattainable.
+An exact extension holds for
+unweighted interval sums in a
+common order of the sources.
+
+Let the independent integer
+sources \(x_1,\ldots,x_n\)
+range over \([a_i,b_i]\)
+and let \(w_i=b_i-a_i\).
+By the decision, the reader
+observes exact sums on a set
+of intervals \([l,r]\) of
+source indices. A timely
+raw coordinate is a length-one
+interval. The target is
+\(y=\sum_i\alpha_i x_i\)
+with integer coefficients.
+For two histories sharing all
+observations, let \(d_i\)
+be their difference. Any
+integer vector satisfying
+\[
+  -w_i\le d_i\le w_i,\qquad
+  \sum_{i=l}^{r}d_i=0
+       \quad\text{on each observed interval}
+\]
+is attained by some such
+pair. Choose their coordinates
+to be \(a_i+\max(d_i,0)\)
+and \(a_i+\max(-d_i,0)\).
+Thus the largest diameter of
+any observation fiber is
+exactly the maximum of
+\(\sum_i\alpha_i d_i\)
+over those integer constraints.
+For an unrestricted integer
+reconstruction the minimum
+worst absolute error is
+the ceiling of half this
+diameter. A midpoint of the
+minimum and maximum target in
+each fiber achieves it with
+integer rounding, and a
+maximizing pair proves
+necessity.
+
+**Exact relaxation and construction.**
+Write \(p_i=\sum_{k=1}^{i}d_k\)
+and set \(p_0=0\). Each
+observed interval identifies
+\(p_r=p_{l-1}\). Contract these
+identifications and any
+zero-width step. Between
+neighboring prefix indices
+keep the bound
+\[
+       |p_i-p_{i-1}|\le w_i .
+\]
+The contracted graph is
+connected to the anchored
+vertex. Its polytope of real
+potentials is nonempty and
+bounded. At any vertex of
+the polytope the edges
+whose bounds are equalities
+connect every potential to
+the anchor. Otherwise a
+component of tight edges
+could shift both up and
+down by a small amount
+without violating any bound,
+contradicting extremality.
+Along tight edges, differences
+are integers. Hence every
+vertex is integral, so the
+linear maximization has an
+attainable discrete optimizer
+despite dropping integrality.
+The objective on prefixes
+has coefficient
+\(\alpha_i-\alpha_{i+1}\)
+at an interior prefix,
+\(-\alpha_1\) at the initial
+prefix, and \(\alpha_n\)
+at the final prefix.
+Sum coefficients when merging
+vertices. Alternatively,
+LP duality makes the optimum
+a min-cost flow. Each
+undirected step supplies two
+arcs of cost \(w_i\) per
+unit, and each vertex's net
+inflow is its summed
+objective coefficient.
+
+**Zero-error test.** A constant
+target on every fiber is
+equivalent to zero summed
+objective coefficient at
+each nonanchored contracted
+vertex. Sufficiency follows
+from the objective above.
+For necessity, set the
+potential of a vertex with
+nonzero coefficient to one
+and all others to zero.
+Every remaining positive
+width is at least one, so
+this is a legal integer
+difference. It gives a
+witness with identical
+observations and different
+target. The argument does
+not require the same
+pair to maximize every
+reader's error.
+
+For a simple case take
+\(x_i\in\{0,1,2\}\) for
+three sources, with target
+\(x_3\). Observing
+\(x_1+x_2\) alone leaves its
+diameter two. Observing
+\(x_1+x_2+x_3\) alone also
+leaves diameter two, since
+a change of two in \(x_3\)
+can be exchanged with
+\(x_1\). Together they
+determine \(x_3\) exactly
+by subtraction. Selecting
+summary records by their
+individual reduction in
+worst error would miss
+this pair. If both sums
+are already available,
+subtraction replaces a raw
+read only when both records
+reach their consumer and
+the subtraction fits its
+deadline. If they share
+a single memory port, their
+joint service must be priced.
+The existing
+[bank-slot test](ARCHITECTURE.md#pricing-correction-reads-against-a-fixed-deadline)
+for independent word widths
+does not account for that
+joint information.
+
+For arbitrary weighted
+observations, the discrete
+relaxation can be strict.
+The observation
+\(2x_1+x_2\) on
+\(x_1,x_2\in\{0,1\}\)
+reveals both inputs, yet
+the continuous difference
+\((1/2,-1)\) respects
+the box and has zero
+observed difference. With
+target \(x_2\), the real
+diameter is one and the
+discrete diameter is zero.
+An inexact stored sum,
+dependent source codes or a
+different lattice also requires
+an explicit check before using
+the attained bound.
