@@ -3341,3 +3341,111 @@ unnecessary service. Also, centers
 must be known before residual encoding
 or there must be a charged buffer or
 replay to form the residuals.
+
+## Writing narrow keys before a tile center is available
+
+Consider a stream of integer coordinates in one
+known lattice unit. A segment will be used with
+one center $c$ and signed residuals in $[-R,R]$,
+where $R\ge1$. The last coordinate determines
+the segment extrema $l,u$. A center exists exactly
+when $u-l\le2R$, in which case every integer
+$c\in[u-R,l+R]$ is legal.
+
+Even a promise that every finished segment has
+width at most $2R$ need not allow a center to be
+chosen at the first key. If the first value is $a$,
+continuations attaining $a-2R$ and $a+2R$ are
+separately admissible. Their legal center sets
+are the singletons $a-R$ and $a+R$. Thus a
+causal writer committed to an ordinary centered
+residual cannot assign it with the same fixed
+center in both continuations. Waiting to choose the
+center does not require waiting to write a narrow
+reversible record.
+
+**Residue landing.** Pick an integer modulus
+$M\ge2R+1$ and write $r_i=x_i\bmod M$ as each
+item arrives. At segment closure publish one
+legal center. At read time recover the ordinary
+residual as the unique representative of
+$r_i-c\pmod M$ in $[-R,R]$. The promised
+diameter guarantees existence and no two
+integers in the interval can differ by $M$.
+For INT4, choosing $M=16$ and $R=7$ means
+writing the low four bits and applying a
+four-bit subtraction and signed interpretation after
+the center is visible. This is reversible
+transport of an admitted input, not a wraparound
+of the intended matrix dot product.
+The low codes give only a storage format
+until the corresponding center is published.
+The [relative-center correction](#correcting-tile-local-key-centers-at-the-online-merge)
+still restores the logit offset across segments.
+
+For a symbolwise irrevocable writer with no
+prefix-dependent side record other than the
+final extrema, $2R+1$ labels are necessary.
+Take all $2R+1$ possible first values inside
+one interval of width $2R$, and append the same
+two endpoints in every history. They have
+identical final extrema and different first
+values, so their early labels must differ.
+If the diameter bound fails, late extrema
+alone cannot in general restore residues.
+For example, with $M=16$ and endpoints 0
+and 16, an earlier 0 and an earlier 16 can
+leave the identical label and final extrema.
+A fallback that discovers the violation
+after losing the original values therefore
+cannot recover the prematurely written
+wide segment.
+
+**Certification by admission instead of prediction.**
+When a whole planned segment has no proven
+diameter bound, handle complete incoming tokens
+before irrevocable write. For each channel group,
+test whether the updated extrema remain within
+$2R$, and close the previous segment before
+admitting a token that would violate the rule.
+The previous residue records remain exact and
+their center is now publishable. If the token
+itself has too wide a group, it must take a
+different representation instead of starting
+an invalid narrow segment. A producer with
+token extrema available can do this with a
+bounded write latch; otherwise budget a raw
+token so the check can complete before its
+writes. This needs neither a full raw segment
+nor reconstruction from a failed segment.
+For tokens that are individually narrowable,
+longest feasible prefixes give the minimum
+number of contiguous narrow segments, also
+with a maximum length constraint. Any first
+segment of any other partition is no longer
+than the greedy one; replacing it by the
+greedy prefix only truncates or removes later
+segments, preserving their validity. Apply the
+same argument to the remaining suffix.
+
+The count guarantee does not optimize the
+physical schedule. Different segment centers
+need separate softmax mass corrections, and
+a matrix mode that pads each short segment
+to a whole N tile can erase the storage and
+service advantage. At 128 channels, the
+pre-check latch can hold one 128 B INT8 token.
+A one-segment, 128-token producer then writes
+8,192 B of residues instead of retaining a
+16,384 B raw tile just to compute a late
+center. Both routes require metadata and
+consumer access. The residue route charges
+one narrow subtraction before forming GEMM
+operands and the center-dependent merge.
+It does not establish a faster schedule
+against a valid fixed center, an exact
+online pack already present, or a hardware
+path without nibble packing. The distinction
+is recovery of a late interpretation of an
+early word, with an explicit admission rule
+at the physical write.
