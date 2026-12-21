@@ -372,3 +372,94 @@ may occupy a 16-bit slot unless lanes can be packed
 without consuming the saved service. Readout, packing,
 metadata, fallback and additional consumers belong in
 the same physical witness as the width reduction.
+
+### A format guarantee can replace a narrow late range
+
+For the floor quantizer with step $s$, take a finite late
+support $Z\subset\mathbb Z$ and define its set of residues
+$R=\{z\bmod s:z\in Z\}$. A large interval containing $Z$
+may give a loose bound on the number of records. For the
+unclipped quantizer $Q(u)=\lfloor u/s\rfloor$, an edge
+between $x$ and $x+1$ is distinguishable precisely when
+$x\equiv -1-r\pmod{s}$ for some $r\in R$. This follows
+by translating the periodic threshold set by each admissible
+$z$. For $x\in[0,ns-1]\cap\mathbb Z$ the exact label count is
+$$
+n|R|+1-\boldsymbol{1}\{0\in R\}.
+$$
+Each residue class appears $n$ times in $[0,ns-1]$; the
+candidate edge at $ns-1$ is excluded, and would have
+qualified exactly when $0\in R$. With saturation, use
+only shifted thresholds in the unclipped region. The
+subtracted or merged outer classes are accounted for by
+the same edge-union rule.
+
+When $0\in R$, split $x=ks+r_x$ with $0\le r_x<s$.
+Each nonsaturated bin is partitioned at the residues
+$s-r$ for nonzero $r\in R$. The ordinal of its residue
+class, together with $k$, is enough to reconstruct the
+carry after the actual $z$ arrives. The decoder compares the
+class to the boundary for the now-known $z\bmod s$.
+For general $R$ this can require a lookup or comparisons.
+A cheaper important case is a congruence guarantee
+$z\in r_0+g\mathbb Z$ for a known divisor $g$ of $s$.
+Absorb the known offset $r_0$ into $x$ and retain
+$\lfloor(x+r_0)/g\rfloor$. For $z=r_0+gv$,
+$$
+\left\lfloor\frac{x+z}{s}\right\rfloor
+ =\left\lfloor
+     \frac{\lfloor(x+r_0)/g\rfloor+v}{s/g}
+   \right\rfloor .
+$$
+The discarded residue is nonnegative and smaller than
+$g$, so it cannot change the final floor after the integer
+addition. The identity also holds for negative $x+r_0$
+and $v$, using mathematical floor. Subsequent code
+saturation preserves the equality. With $g$ a power of
+two, a floor right shift and an offset implement this
+reduction. Its range and any offset arithmetic still have
+to fit their declared physical fields.
+
+**Same extrema, different minimum memory.** For the
+previous 16-bit intermediate and saturating 8-bit floor
+quantizer, take $s=256$. If $z\in\{0,256,\ldots,65280\}$,
+the high byte alone suffices. The optimum is exactly eight
+bits because $z=0$ alone can yield all 256 distinct output
+codes. If $z$ instead fills the interval $[0,65280]$,
+the last threshold alone distinguishes every adjacent
+edge from 0 to 65,279. Values above it are already
+saturated for all $z$. The optimum is then 65,281
+labels, or sixteen bits. The two supports have the same
+minimum and maximum. At 128 independent lanes, an
+8-bit field instead of a 16-bit field changes a fixed
+record from 256 B to 128 B before tags or framing.
+The result holds only for the specified receiver and
+guaranteed support.
+
+A matrix-to-vector interface can sometimes establish
+the congruence without scanning value ranges. In a common
+integer unit, write the late contribution as
+$z=r_0+\sum_i m_i a_i w_i$, where the centered activation
+and weight codes $a_i,w_i$ are integers and each $m_i$
+converts its product to the integer unit of the receiver.
+Then $g=\gcd(s,m_1,\ldots,m_k)$ divides every term.
+The format and metadata can certify $g$ before late
+values arrive, even when their magnitude is large. Bias
+or zero-point terms must be included in the conversion
+or the known offset. Intermediate rounding and rescaling
+need their own congruence proof. If the multiplier
+information is not known before writing, the compressed
+record cannot be assumed safe.
+
+The nominal step is insufficient for
+round-to-nearest with ties to even. For example let
+$Q(u)=\operatorname{roundEven}(u/2)$. At $z=0$, inputs
+$x=0$ and $x=1$ both give code zero. At $z=2$ they give
+one and two, even though both late operands are
+multiples of the nominal step. A shift by one step can
+change the parity used in a tie. Translation by two
+steps preserves that parity for the unsaturated quantizer.
+A comparable guarantee must use its actual period,
+include the relevant tie information, or establish that
+no tie is reachable. Alignment of scales does not by
+itself justify dropping the residue.

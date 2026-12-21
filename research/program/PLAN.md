@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-043](history/V2.md#v2-043). Use the exact finite receiver and the available late range to decide whether to retain a partial accumulator.
-- **Known.** Shifted thresholds give the exact label count for monotone late quantization. A simple 8-bit code plus residue tag attains the count on a regular domain.
-- **Next.** Determine whether a matrix-vector path can provide a useful bound before eviction and price the resulting representation.
-- **Stop.** Small final output width does not certify a narrow early record when late operands remain uncertain.
+- **Focus V2** · [V2-044](history/V2.md#v2-044). Use format invariants available at the cut to protect exact downstream quantization.
+- **Known.** Equal late extrema can require eight or sixteen bits of retained state. Scale congruence can protect an exact floor result without a range pass.
+- **Next.** Make the admission and fallback decision for a physically priced matrix-to-vector interface.
+- **Stop.** A nominal scale does not preserve ties or other rounding decisions without an appropriate residue guarantee.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
-| [V2 · Unity](history/V2.md#v2-043) | A known late range and nonlinear receiver determine a sharp finite early-record cost. | Certify visibility and packing for representative mixed graphs. |
+| [V2 · Unity](history/V2.md#v2-044) | Late operand congruence can halve the exact record at unchanged extrema. | Identify which real interfaces can supply and exploit the format guarantee. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-003) | Cold fills and context residency separate regimes with different accumulator and throughput requirements. | Compare with real programmed-context service and late-output constraints. |
