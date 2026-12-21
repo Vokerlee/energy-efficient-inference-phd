@@ -1,5 +1,7 @@
 # From a theoretical bound to an accelerator decision
 
+[Dissertation map](../research/program/README.md) · [Findings and limits](../research/program/SYNTHESIS.md)
+
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
 A reduction in stored bits matters when it changes the execution schedule
