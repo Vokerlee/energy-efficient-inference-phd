@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-139](history/V2.md#v2-139). Bound the moment precision needed by a streaming normalizer with live block scales.
-- **Known.** Aligning block moments can avoid per-lane widening on the reduction path. LayerNorm mean error has a separate contribution from its denominator error.
-- **Next.** Derive a bounded-width moment policy at a practical exponent anchor, retaining enough recovery state and comparing against an existing shift-and-reduce schedule.
-- **Stop.** A design that claims capacity from avoiding expanded values must beat an existing fused integer normalization with the same finite receiver and output deadlines.
+- **Focus V2** · [V2-140](history/V2.md#v2-140). Distinguish the width of streaming moment state from the ability of that state to certify normalization.
+- **Known.** Growing-anchor interval rebasing has a telescoping physical-width bound. At spread eight the illustrative two-moment implementation costs two more bits than exact accumulation.
+- **Next.** Determine whether a common centering origin improves the full LayerNorm certificate within the same online access and state budget.
+- **Stop.** Require a strict change in the acceptance or service comparison, with the origin's availability and surviving numerators charged.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-139) | A nonlinear normalizer can consume aligned block moments rather than widened lanes. Its actual mean and variance errors impose separate acceptance constraints. | Price a bounded-width grouped moment path and recovery against an existing fused integer normalizer. |
+| [V2 · Unity](history/V2.md#v2-140) | Streaming intervals bound moment rounding with bounded state. Exact accumulation can still be cheaper, and rectangular intervals can lose their variance floor. | Test a common centering origin under the same access and recovery constraints. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

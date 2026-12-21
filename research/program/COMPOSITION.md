@@ -7512,3 +7512,54 @@ requires propagation through \(nQ-S^2\), or certified
 within-block variance and between-block mean terms.
 An RMS energy cutoff substituted into that cancellation
 would miss the second term of the relative error.
+
+## Certifying normalization from streamed moment intervals
+
+The [bounded streaming moment accumulator](FORMAT.md#bounded-moment-state-with-a-growing-exponent-anchor)
+returns a physical first-moment interval \([S_L,S_H]\)
+and second-moment interval \([Q_L,Q_H]\).
+For RMSNorm the exact mean square belongs to
+\([Q_L/n,Q_H/n]\), with the original input numerator
+unchanged. Using its lower endpoint as the approximate
+denominator statistic, the
+[separate denominator test](#separate-allowances-for-mean-and-variance)
+reduces to
+\[
+           (Q_H-Q_L)/n
+              \le (Q_L/n+\epsilon)\,\tau(2+\tau)
+\]
+for relative tolerance \(\tau\), provided the
+candidate denominator is positive. This condition is sharp
+over the supplied interval when the upper endpoint can be
+attained. Using it after the row is read is useful only if
+the narrow numerators and the chosen output path can still
+meet the publication deadline.
+
+For LayerNorm take
+\([\mu_L,\mu_H]=[S_L/n,S_H/n]\).
+Let \(m_2\) and \(M_2\) be the minimum and maximum
+squares on this interval, using minimum zero when it
+straddles zero. A conservative variance interval is
+\[
+       V_L=\max(0,Q_L/n-M_2),\qquad
+       V_H=\max(0,Q_H/n-m_2).
+\]
+The rectangular moment enclosure may include impossible
+combinations and can consequently lose useful information near
+a constant row. Choose any valid candidate \(\widehat\mu\),
+\(\widehat V\), and bound their errors by the maximum
+distance to their respective interval endpoints. If \(V_L>0\),
+insert those distances into the separate mean and variance
+certificate. If \(V_L=0\), the relative test based on this
+interval alone cannot use a positive denominator floor.
+One can retain a suitably centered summary or explicitly
+recover a tighter mean and centered variance from the codes.
+A relative contract with an exact-zero reference needs its
+own observable zero semantics.
+
+These tests do not implicitly rescale or approximate the
+published lane numerators. Add errors from their scale
+conversion, approximate reciprocal square root, affine gains
+and later layers separately. The interval passed to the test
+must describe the chosen finite arithmetic and actual
+reference, not solely the exact real formula.

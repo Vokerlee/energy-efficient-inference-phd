@@ -4235,3 +4235,41 @@ remains available in time. A variant with retained narrow
 codes may recover moments by reread; price every such pass.
 These requirements distinguish a feasible integer route
 from an algebraic cancellation of scales.
+
+## Price the exponent anchor before narrowing moment registers
+
+The [bounded anchor recurrence](FORMAT.md#bounded-moment-state-with-a-growing-exponent-anchor)
+provides a one-pass first-stage reduction when only the
+current maximum scale is known. Its width counter changes
+on a block's discarded bits and on an anchor increase.
+Contrast three routes:
+
+- Read the final exponent anchor ahead of the codes and
+  accumulate on a fixed grid. This removes the rebase term
+  but can introduce an early metadata read or a wait before
+  the first contributing block.
+- Stream the anchor with the two bounded moments and
+  certify the result by their final intervals. This saves
+  expanded lane storage only relative to a control that
+  would actually materialize it. An already fused integer
+  normalizer can keep narrow codes too.
+- Accumulate exact aligned moments from the known exponent
+  spread, or retain local summaries and combine them
+  exactly once the final anchor is visible. This pays the
+  actual exact width or summary lifetime and removes the
+  need to recover from an ambiguous interval.
+
+The proposed RMSNorm path requires just the positive
+second-moment interval. For LayerNorm the mean and
+variance enclosures of the
+[streamed certificate](COMPOSITION.md#certifying-normalization-from-streamed-moment-intervals)
+need their own budget, and the final variance subtraction
+may still need a wide scalar datapath. The example
+fraction widths narrow the running registers but can
+increase total state at modest exponent spread once both
+width counters are included. Before choosing it, compare
+the tested fraction widths, exponent metadata timing,
+second-pass reader and exact layout. If certification
+fails after the first pass, permit recomputation only if
+the original codes or sufficient local summaries are still
+present and their reads meet the same output deadline.
