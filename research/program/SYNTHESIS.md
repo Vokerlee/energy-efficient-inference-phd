@@ -51,9 +51,9 @@ Its [cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changin
 shows why preloading weight bytes and making them selectable on each
 issue are distinct capabilities.
 The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
-gives an exact case where adding one early slot changes the
-minimum retained state. Per-edge readiness does not give that
-prediction when the edges compete for a physical receive port.
+and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
+show how competing edges fill a service window. An earlier slot or
+one exact shared update can change feasibility.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
