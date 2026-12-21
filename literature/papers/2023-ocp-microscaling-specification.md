@@ -29,3 +29,17 @@ A legal scale header therefore does not guarantee a defined finite decoded value
 E8M0 exponents span −127 through 127 (§5.4.1). MXINT8 elements include an implicit
 factor $2^{-6}$ (§5.3.4); an unscaled logical integer book needs an explicit frame
 translation before claiming MXINT8 compatibility.
+
+## Finite element support and receiver phases, refreshed 2026-12-21
+
+The [OCP MX v1.1 specification](https://www.opencompute.org/documents/ocp-microxcaling-mx-specification-v1-1-0/)
+uses the name UE8M0 for its unsigned exponent scale. The
+concrete formats specify normal and subnormal values for
+E2M1, E4M3 and E5M2. Their minimum positive subnormal
+magnitudes are respectively $2^{-1}$, $2^{-9}$ and $2^{-16}$.
+The [phase certificate](../../research/program/FORMAT.md#late-receiver-phases-from-mx-element-encodings)
+uses these finite encodings in a common integer unit.
+It requires a finite scale, excludes nonfinite element
+codes, and concerns the exact value of a decoded element.
+A dot product, arbitrary scale selection, or an intermediate
+rounded path needs a separate support argument.
