@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-117](history/V2.md#v2-117). Determine how the structured phase result scales with rounding step and which reader tolerances can eliminate its tag.
-- **Known.** The exact scaled integer F(2,3) basis reduces the separately rounded reference to one necessary phase bit per lane and a single-corner correction.
-- **Next.** Derive the reachable paired kernels for additional practical dyadic steps, then compare phase transport and a tolerance-certified untagged route under the same return constraints.
-- **Stop.** A wider family claim requires reachable witness residues or an explicit bound. A modeled timing window does not establish a hardware tap.
+- **Focus V2** · [V2-118](history/V2.md#v2-118). Compare transporting phase with performing the matched separate rounding inside the paired issue.
+- **Known.** At step four exactly six side bits suffice and are needed for fixed unrounded observations. Distributed tags fit existing words, but require observation and later decode.
+- **Next.** Derive a seam rounding rule using the existing accumulator and the minimum local tie state. Compare feedback logic, egress correction and phase transport at the same precision and deadlines.
+- **Stop.** A cheaper alphabet or one return slot per pair does not establish a cycle gain without the readiness of the feedback or egress stage.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-117) | A bilinear transform restricts the phase a fused return loses, and the correction has structured spatial support. | Establish how much of the restriction survives a changed rounding step or downstream tolerance. |
+| [V2 · Unity](history/V2.md#v2-118) | The exact step-four reference needs six bits beyond the unchanged paired returns, and those bits fit the same words. | Check whether changing the published form can remove phase transport at lower service cost. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
