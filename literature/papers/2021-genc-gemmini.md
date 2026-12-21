@@ -19,3 +19,14 @@ An architectural reference for general execution abstractions and eventual valid
 ## Limits and transfer conditions
 
 Using its methodology does not require building or modifying RTL now. Selected generator configurations do not define every systolic implementation.
+
+## ISA follow-up
+
+The [pinned Gemmini ISA](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+and [controller description](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#rob)
+specify common accumulator addressing for partial and completed
+results and command dependency handling. A fixed split between
+feedback and final outputs is therefore too weak as a generic
+software baseline. This focused documentation check does not
+establish actual last-capture latency, read-after-reload timing,
+or arithmetic equivalence to the studied quantized ConvNeXt route.
