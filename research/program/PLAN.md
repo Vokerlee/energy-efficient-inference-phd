@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-071](history/V2.md#v2-071). Compare partial inverse state at the same finite precision and physical service.
-- **Known.** Exact scaled integer transforms fit three 32-bit continuation vectors in the example, but original INT4 operands can require byte-width transformed planes.
-- **Next.** Identify when the narrower continuation and earlier output compensate for transform-width and publication costs against a compiled direct route.
-- **Stop.** Scalar multiplication ratios, equal byte widths and transform rank each omit a cost required for a hardware timing claim.
+- **Focus V2** · [V2-072](history/V2.md#v2-072). Determine whether a two-deadline architecture point survives staged direct computation.
+- **Known.** A direct corner with a Winograd tail can add a feasible point only with enough early slack and paid direct feedback. Free direct continuation rules it out in the example.
+- **Next.** Seek an existing backed or shared-port reader with a bounded exposed continuation cost, or close the proposed hybrid application at its stated boundary.
+- **Stop.** A hybrid cannot claim a deadline gain against a direct reference that does not use its available early taps.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-071) | Finite width and delivery can reverse what follows from rank or scalar operation counts separately. | Check one matched deadline and full-resource decision using an existing physical calendar. |
+| [V2 · Unity](history/V2.md#v2-072) | A two-deadline hybrid is feasible only for a particular cost region once static direct continuation is admitted. | Establish actual direct-feedback and hybrid overhead at a relevant spatial cut. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
