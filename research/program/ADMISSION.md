@@ -86,3 +86,68 @@ certificate never admits a narrow row at that tolerance.
 Both are local numerical contracts, not task-level inference
 guarantees. They distinguish a potentially useful observation
 window from a mode where a particular detector has nothing to win.
+
+## Keep the trial private until the result is accepted
+
+An argument-resident window eliminates the fresh backing write only
+if the original operands and their address lease survive through
+all required retries. Its own output traffic can still exceed the
+result-port budget. Distinguish two contracts. A speculative path
+may write the narrow output and later overwrite repaired heads, or
+it may retain the trial in a charged working region and publish the
+reference-compatible result once. Keeping the trial private changes
+when its output can be emitted and what remains live. It does not
+remove the need for the narrow return or the wide repair return.
+
+The [archived narrow profile](https://github.com/Vokerlee/tensor-inference-experiments/blob/3ab8e4654f477ae185f7fd7fc132d3d1c64a2e3d/reports/statistics/2026-12-20-sana-centered-score/result.json)
+at rates 32, 128 and 256 B/tick charges 59,968 result-port ticks
+before retries. It contains 2,359,296 B of ordinary output writes.
+With the folded projection fixed at 431,560 serial ticks and a
+541,328-tick BF16 comparator, at most 109,768 result-port ticks can
+be spent before projection. If the route keeps the base ledger
+and then overwrites each repaired head, let $P$ be the number of
+physical repair packet rows and $F$ the number of repaired heads.
+Each repair packet row returns 512 B and each repaired head writes
+64 B, so the common result port imposes the necessary inequality
+$$
+4P+\lceil F/2\rceil\le49{,}800 .
+$$
+Separate writes can cost more than this ideal grouping. This bound
+grants all prior repair operands already resident and ignores
+detector, issue, alignment and vector costs.
+
+The archived balanced layout with the denominator-and-peak guard
+repairs all 36 heads at 1,024 token positions, namely $F=36{,}864$.
+The fixed-triple repair uses $P=12{,}288$ packets. Its extra return
+work is 49,152 ticks and rewriting the corrected output costs at
+least 18,432 more. The serialized projection and result traffic
+alone take at least 559,112 ticks, exceeding the comparator by
+17,784 ticks. The result is a new lower-bound check on replaying
+that traffic under the resident-window hypothesis. It does not
+use the separate-phase retry time to exclude every resident schedule.
+
+If the final writes replace the provisional writes instead, and
+the implementation stores the chosen output once with identical
+payload and grouping costs, this isolated result-port floor
+becomes 540,680 ticks. It leaves 648 ticks of headroom on this
+resource, before any extra result work. This is a necessary
+test, not a calendar: the query state, narrow trial, metadata,
+pending result, final write and any wide retry state have to fit
+together. The existing window estimates count those capacities
+only within their declared model. Moving publication later can
+miss an early consumer deadline, and any extra port service
+or uncharged working representation must be included.
+
+**Architecture discriminator.** An implementation that can consume
+and replace a private trial before committing its output can avoid
+the duplicate writes. If the identical schedule can be obtained by
+the compiler with the existing buffer and dependency commands, it
+sets the static baseline. A hardware commit mechanism is useful
+only if it permits that same single publication without introducing
+a capacity or deadline violation. Test it against an earlier
+certificate, narrower fixed execution on the eligible subset, and
+a BF16 escape before issuing a trial. An all-fallback domain should
+not be used to claim a benefit from adaptive output accuracy: here
+it is a stress case for the physical contract. The model still
+needs a smaller-fallback workload with a placed, profitable calendar
+to motivate the design.
