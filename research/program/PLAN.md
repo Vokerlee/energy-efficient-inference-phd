@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-030](history/V2.md#v2-030). Test when a graph-derived exact format guarantee changes which lowering can use the fixed transport.
-- **Known.** Ranges and congruences compose on exact affine stages. On a declared odd lattice, one Winograd axis can use exact INT8 while two axes cannot use a single eight-bit affine code on the entire domain.
-- **Next.** Check a realistic producer contract and compare its valid lowerings at matched receiver accuracy, service and total residency.
-- **Stop.** A conditional transport proof establishes neither end-to-end equivalence nor a resource win without the charged complete path.
+- **Focus V2** · [V2-031](history/V2.md#v2-031). Evaluate a certified checkpoint width against exact physical address reuse.
+- **Known.** Two symmetric K256 blocks at one exponent fit signed24. A one-bit spread can force a 25-bit aligned result even when exact FP32 is still possible.
+- **Next.** Establish which scale information is known before reservation and whether a certified narrower checkpoint can beat the strong alias control under multiple contexts.
+- **Stop.** Captured lack of overflows does not justify removing fallback. Any improvement must preserve the staged arithmetic and charge codec and buffer transitions.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-030) | Some exact formats follow from graph structure before a runtime observation. | Show a useful case under a matched physical and numerical contract. |
+| [V2 · Unity](history/V2.md#v2-031) | A bound on producer arithmetic can eliminate an escape check for a declared checkpoint. | Determine whether exact narrower storage improves on aliasing. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
