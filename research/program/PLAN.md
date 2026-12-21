@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-074](history/V2.md#v2-074). Determine whether a physical device can exploit pooled assembly at the next issue boundary.
-- **Known.** Latest feasible reads minimize resident words pointwise. Whole-packet reservation adds a distinct limit despite equal traffic and resident words.
-- **Next.** Price a shared word pool and a slot-based control at equal issue, port and publication rules.
-- **Stop.** A logical word-pool witness cannot be used as evidence for a hardware queue that reserves full packets.
+- **Focus V2** · [V2-075](history/V2.md#v2-075). Check whether a storage-saving placement also feeds each matrix issue at the required rate.
+- **Known.** A pooled copy layout is a simultaneous bank assignment problem. Small individual reads can still require replication or more banks.
+- **Next.** Connect the bank assignment to one actual source reservation and write/return rate before selecting an architecture mechanism.
+- **Stop.** A faster matrix clock and a smaller word pool cannot establish higher end-to-end rate with unpriced input, output or replica writes.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-074) | Fixed bank windows and numerical consumption determine pooled words; packet reservation adds another exact feasibility condition. | Verify a device choice under the actual queue accounting. |
+| [V2 · Unity](history/V2.md#v2-075) | The same legal source record can fit storage while failing simultaneous bank placement or sustained physical service. | Find a trace-grounded dominance comparison with matched port and write budgets. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

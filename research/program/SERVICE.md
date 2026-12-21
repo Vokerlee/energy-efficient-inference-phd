@@ -2265,3 +2265,94 @@ reservation test applies directly when
 dispatch times, bank assignment or available
 slots depend on the very staging choices
 being optimized.
+
+## When a smaller assembly pool can issue a full argument
+
+A byte-capacity witness for
+[pooled assembly](#exactly-pricing-word-pool-and-whole-packet-assembly)
+does not establish the rate at which an assembled
+argument can leave the pool. At a fixed issue
+cycle, let \(P\) be the distinct resident words
+the array must read in parallel. Suppose every
+word is stored once at a fixed bank, and every
+bank supplies one word in that cycle. Make a
+conflict graph on resident words, with an edge
+between two words that occur in a common issue
+set. In the absence of other bank users, a
+single-copy placement serves every declared
+issue in one cycle exactly when the placements
+properly color that graph. For a known issue
+that coincides with mandatory writes, also
+exclude the unavailable banks from the
+placements serving that issue. If concurrency
+includes multiple packets, their joint reads
+determine the set; count repeated requests
+separately where the device cannot broadcast.
+
+Three issue sets \(\{a,b\},\{b,c\},\{a,c\}\)
+have width two and only three retained words.
+Nevertheless no two-bank single-copy placement
+can produce all three arguments in one cycle.
+The three words have pairwise conflicting read
+requirements. A third bank suffices, as does a
+second copy of one word: put \(b\) and \(c\) in
+different banks and make \(a\) available on both.
+That extra write and retained word are part
+of the comparison. A move or compaction before
+a later issue has its own readiness and bank
+service costs.
+
+With a prescribed set of copies, an individual
+argument has a simple exact check. Match the
+requested words to eligible banks containing
+their copies, with one slot per available
+bank read port. Every subset of requests must
+have at least as many eligible slots as requests.
+This follows from bipartite matching and is also
+sufficient for that issue. It does not select the
+copies or schedule their writes. Bank assignment,
+copy placement and the previously derived
+read-window checks must therefore be solved on
+the same physical layout. It is unsafe to take
+the minimum resident bytes from one assignment
+and the peak issue rate from another.
+
+For a proposed faster matrix engine, let \(\lambda\)
+be completed logical arguments per producer tick
+under a declared periodic schedule. A necessary
+rate bound is
+\[
+  \lambda\le
+  \min\left(
+    \min_{b:n_b>0}\mu_b/n_b,\,
+    P_{\rm in}/p_{\rm in},\,
+    P_{\rm out}/p_{\rm out}
+  \right).
+\]
+Here \(\mu_b\) is the bank's available word
+service per tick, \(n_b\) its mean word service
+per argument including charged copies when
+they use that port, \(P_{\rm in},P_{\rm out}\)
+are interface byte rates, and \(p_{\rm in},p_{\rm out}\)
+are bytes per logical argument on those interfaces.
+Omit a term when its argument traffic is zero.
+Distinct clock domains are expressed in the same
+time units. Use the actual number of returned
+vectors after local accumulation or inverse
+transforms. A 128-element FP32 output vector
+has 512 B, irrespective of how small the input
+operands are. None of these average rates
+guarantees individual issue deadlines.
+
+The
+[Wan gather comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+fixes segmented source bank service rather than
+offering an arbitrary pool-to-array crossbar.
+Its faster configurations rely on parking
+partial arguments while other banks are busy.
+It does not establish a feasible placement,
+mapping bandwidth or broadcast facility for a
+pooled replacement. A compiler can first try the
+conflict test for a fixed declared issue set
+before proposing replication, another port,
+or an engine with a higher raw clock.
