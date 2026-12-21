@@ -1410,3 +1410,75 @@ instance, an item is one preserved option, not an
 unpriced summary of its data. A late observation that
 arrives after its route's last useful service slot
 cannot be substituted for an early hint.
+
+### A short route hint can require more input observations
+
+In the homogeneous two-route example, let $n$ source
+flags be independent binary inputs and set the
+scenario residuals to $(n-k,k)$, where $k$ is their
+sum. A probe reads one flag, potentially chosen
+after observing other flags. The hint is produced
+after at most $q$ probes, can take at most $H$ values,
+and must name an early assignment. There are $b$
+deferred items out of $n$. The exact frontier is
+$$
+q\ge n-b,\qquad
+H\ge\left\lceil\frac{q+1}{b-n+q+1}\right\rceil,
+\qquad 0\le q,b\le n.
+$$
+This distinguishes the number of input observations
+from the bits ultimately delivered to the dispatcher.
+
+To see necessity, pad any adaptive probe tree that
+stops early to one with exactly $q$ distinct probes
+on every branch, keeping its original hint. With
+independent flags, for every observed count $s$ from
+zero to $q$ there is some leaf at that count. At
+such a leaf the true total ranges over every
+integer in $[s,s+n-q]$. As shown above, any one
+early assignment covers a consecutive interval of
+$b+1$ possible totals. It can therefore cover at
+most $b-n+q+1$ distinct starting counts $s$.
+Covering all $q+1$ starts proves the formula,
+including the impossibility when $n-q>b$.
+
+For sufficiency, read any fixed $q$ flags and use
+their observed count. Feasible assignment intervals
+start at every integer between 0 and $n-b$ and
+have length $b$ in endpoint difference. Each such
+interval covers a block of $b-n+q+1$ starting
+counts, with the first block starting at zero
+and the last ending at $q$. Cover the admissible
+counts with as many complete blocks as possible,
+anchoring the final block at $q$ if needed.
+Return the corresponding early assignment. Thus
+adaptive choice of which flag to probe cannot
+improve this worst-case frontier. If the flags have
+structural dependence, a restricted scenario set,
+or an already-produced aggregate, the possible
+count sets at a leaf change and this proof does
+not impose the independent-flag bound.
+
+For $n=6$ and $b=3$, a one-bit hint needs five
+probes in the worst case. Three probes require
+four hint values, and four probes require three.
+If only four probe slots fit before commitment,
+one can keep the three staged items and reserve a
+two-bit interface, or keep the one-bit interface
+and stage a fourth item. A verified aggregate produced
+by the source in time could instead deliver the
+one-bit threshold directly. Its acquisition still
+needs the flags to become available, a reduction
+and delivery service. The alternative saves traffic
+at the decision interface, but its production deadline
+is independent of the bit width.
+
+To apply this comparison, reserve the final hint
+transmission and dispatch before measuring the
+available probe window. Charge the probes against
+their real banks, time of release and shared ports.
+If a local producer aggregates flags, replace the
+individual probe count by its actual resource and
+release certificate. A forecast that sometimes
+guesses correctly substitutes neither for those
+probes nor for a physically reserved deferred item.
