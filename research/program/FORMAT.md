@@ -684,3 +684,116 @@ GEMM result or a multi-branch join needs a composed
 support or another proved invariant. The floor result
 also cannot replace the actual tie rule of a hardware
 requantizer.
+
+### A matrix accumulator needs a different phase certificate
+
+Use a common integer unit in which a late dot product
+before rounding is
+$$
+z=\sum_g 2^{e_g}\sum_j w_{gj}a_{gj}.
+$$
+Here $g$ indexes scaling blocks, $e_g\ge0$ is their
+combined scale shift, and $a_{gj},w_{gj}$ are integer
+element codes in their respective finest element
+units. The weights are fixed. Let $\nu_2(w)$ count
+trailing zero bits of the magnitude of a nonzero
+integer $w$, and put $\nu_2(0)=+\infty$. Store or
+derive the weight statistic
+$$
+t_g=\min_j\nu_2(w_{gj}).
+$$
+Every late result is divisible by $2^h$ for
+$h=\min_g(e_g+t_g)$. With unseen activation scales,
+replace $e_g$ by any certified lower bound available
+before the earlier operand must be written. A known
+bias can be carried as an offset; an unknown additive
+term needs its own guarantee. All-zero blocks can be
+excluded from the minimum by a known zero flag.
+
+For exact accumulation and independently reachable
+activation codes containing zero and one, the largest
+guaranteed common dyadic divisor is exactly $2^h$ for
+the fixed exponents. Every term is divisible by it.
+For the converse, set all activation codes to zero
+except one whose coefficient attains the minimum.
+The resulting integer has trailing-zero count $h$.
+This shows the distinction between a certificate
+calculated from weights and scales and a prediction
+about which values inference happens to produce.
+The proof of tightness uses reachable independent
+codes under the given scale metadata. If scale
+selection constrains the activation support, the
+lower guarantee still holds but its converse must be
+checked on that support.
+
+**One fixed MXFP4 dot can already fill a residue set.**
+In the finest E2M1 element unit $1/2$, the integer
+code values include 0, 1 and 12. In one 32-term
+block with a common product shift of zero, fix 21
+weights at code 12 and eleven at code 1. Restrict
+activation codes to zero and one. For each integer
+$0\le r\le255$, set $\lfloor r/12\rfloor$ of the
+first activation codes to one and $r\bmod12$ of
+the last codes to one. The exact dot gives $r$.
+This uses one fixed weight block and one scale pair,
+so a large union over scale choices is not necessary
+to realize all phases modulo 256. Scaling the same
+construction by $2^h$ with $0\le h\le8$ fills the
+entire allowed multiple-of-$2^h$ subgroup of residues
+modulo 256. Thus the divisibility certificate can be
+sharp even for the full receiver phase set.
+
+**Rounding and exact kernel semantics.** If the
+numerical reference is the existing binary floating
+accumulation, preservation of a dyadic lattice is
+weaker than exact evaluation of the real dot. An
+in-range value on a lattice $2^h\mathbb Z$ rounds
+to another point of that lattice in a binary format
+with the ordinary normal and subnormal grids.
+Indeed, a value already represented is unchanged.
+Otherwise consider the two representable neighbors
+at the rounding interval. Their spacing is a power
+of two, and both are multiples of that spacing.
+If the spacing is no wider than $2^h$, no point of
+$2^h\mathbb Z$ lies in its interior. If the spacing
+is wider, both endpoints already lie in
+$2^h\mathbb Z$. The argument includes rounding near
+zero and at a change of binade. It excludes overflow
+and conversion rules with unrelated saturation
+endpoints or dynamic rescaling. This closure can be
+applied after each ordinary floating add or fused
+product and add whose exact input to rounding is
+on the common lattice. It does not imply equality
+between different reduction orders or equality with
+the unrounded sum.
+
+A separate sufficient exactness check for an FP32
+accumulation is that every product and partial sum
+in the integer lattice has magnitude at most
+$2^{24}$ in lattice units and that the scaled
+values have no overflow and any subnormal values are exactly
+representable. For example, an
+absolute sum bound in those units can be computed
+by summing the magnitude bounds of all terms in
+advance. It certifies any order covered by that
+bound. A block algorithm that first rounds partials
+in another scale or uses a non-binary coefficient
+needs a fresh lattice check, even if its final
+error is empirically small.
+
+At a floor receiver with step 256, a guaranteed
+$h=4$ and zero offset leave just sixteen possible
+late phases. A 16-bit early integer spanning 256
+receiver periods can then use exactly twelve
+record bits when the support fills those phases.
+The per-lane record uses a simple right shift in
+the common integer unit. Across 128 lanes, twelve
+packed bits per value give 192 B instead of
+256 B before framing. The early controller can
+compute the certificate from weight metadata and
+available scale bounds. It still pays to deliver
+those facts and to pack or decode the field.
+With a 16-bit-only slot layout the same certificate
+has no guaranteed capacity benefit. If the late
+receiver uses ties to even, the congruence must
+also protect its tie case as established above.
