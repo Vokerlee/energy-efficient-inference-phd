@@ -4587,3 +4587,92 @@ does not reproduce that schedule. It explains
 what may change when those charged release
 rules open different early data windows without
 changing total payload.
+
+## Partial Winograd publication and its continuation state
+
+The \(F(2\times2,3\times3)\) basis given by
+[Lavin and Gray, equations 7–8](../../literature/papers/2016-lavin-fast-convolution.md)
+uses rows of \(B^{\mathsf T}\) with input forms
+\(d_0-d_2,\ d_1+d_2,\ d_2-d_1,\ d_1-d_3\).
+Write \(m_{pq}\) for the corresponding two-dimensional
+product after its complete channel reduction.
+The two inverse rows have supports
+\(I_0=\{0,1,2\}\) and \(I_1=\{1,2,3\}\).
+Output \((a,b)\) reads exactly the plane positions
+\(I_a\times I_b\) in this lowering for generic
+nonzero transformed filters. A subset of output
+positions needs the union of its plane supports.
+The first corner can therefore issue its nine
+planes when the corresponding spatial \(3\times3\)
+window is ready, without waiting for the fourth
+row or column. The first output row needs twelve
+planes. The full tile needs sixteen. A hardware
+barrier at all sixteen planes is a scheduling and
+visibility choice for this graph.
+
+If the first corner has been emitted and the
+first nine planes are the only completed ones,
+eight of them still contribute to later outputs.
+They can instead be reduced to the three partial
+inverse outputs of the unfinished positions.
+The corresponding linear map has rank three.
+For the three remaining outputs in row order,
+positions \((0,1)\) and \((1,0)\) isolate the first
+and second rows from the third; position \((1,1)\)
+then establishes a nonzero third row. The early
+corner does not lower that residual rank, since
+it alone reads \((0,0)\). After publishing the
+first output row with exactly its twelve planes
+computed, eight planes remain live under direct
+retention, but two independent partial inverse
+outputs suffice. The two bottom rows distinguish
+positions \((1,0)\) and \((1,3)\), and the earlier
+outputs cannot replace them. The rank statements
+are minimum state dimensions for linear
+continuations on independent plane variables,
+without replay. They hold for exact arithmetic.
+Possible filter zeros or restricted plane domains
+can reduce requirements. Bit-exact rounded
+implementations must validate the changed
+inverse summation order; word width and range
+growth need separate accounting.
+
+This supplies a comparison for a fixed-height
+matrix issue. Suppose the reduction has \(C\)
+input channels, the array accepts \(K\) per
+fixed-cost issue, transformed planes cannot
+share their issue, and both plans use matched
+output batches. A Winograd corner requires
+\(9\lceil C/K\rceil\) issue fragments while the
+direct corner requires \(\lceil9C/K\rceil\).
+The former is never smaller in this model,
+even though Winograd can reuse planes to finish
+the full tile. If all four direct corners need
+separate matched batches, the full comparison is
+\(16\lceil C/K\rceil\) against
+\(4\lceil9C/K\rceil\). At \(K=128,C=32\) these
+conditional counts are 16 against 12; at
+\(K=128,C=64\) they are 16 against 20. A direct
+first corner with transformed execution of the
+other three uses nine direct tap products and
+fifteen distinct transformed planes per input
+channel, before adding transform cost. It avoids
+the early transform path but gives up sharing.
+Other routes that pack planes, batch different
+spatial rows, or charge a variable-length
+fragment have a different count.
+
+An architecture can therefore expose early
+spatial outputs without fusing or discarding
+the entire transform route. It needs distinct
+plane release, bounded staging for the partial
+inverse outputs, and a matched numerical
+contract. The
+[Wan terminal-tail audit](SERVICE.md#the-terminal-reader-sets-the-paid-crossover-in-wan)
+covers a temporal convolution with distinct
+frame arrivals and a mandatory inverse/receiver
+tail. It does not evaluate these spatial counts.
+It illustrates the remaining physical question:
+publication only helps when the new partial
+output is on a contested reader path, and the
+tail does not restore the eliminated service.
