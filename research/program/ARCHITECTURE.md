@@ -1233,3 +1233,109 @@ obligation by reconstruction, a new control must
 first exhibit that obligation and demonstrate
 the same-source, gain, rounding and lifetime
 conditions at its actual deadline.
+
+## Replaying the SDXL shortcut source from before resize
+
+The [literal SDXL shape trace](https://github.com/Vokerlee/tensor-inference-experiments/blob/86d3e9738bfc31257944299401db8767662bc5d9/reports/statistics/2026-12-01-decoder-source-consumers/README.md)
+identifies a specific replay alternative to the
+[late shortcut fetch](#independent-transfer-check-at-an-sdxl-residual-barrier).
+The source of the K512/N256 shortcut at event 110 is
+the output of event 102, a dense 3×3 convolution after
+nearest-neighbor upsampling at event 101. Events 132
+and 131 play the same roles for the K256/N128 shortcut
+at event 140. The shortcut reads the original
+convolution output, independently of the main path
+through GroupNorm and SiLU. Replaying a main-path
+normalized activation cannot fulfill that raw read.
+
+The alternative keeps the pre-resize BF16 source
+accessible and regenerates the high-resolution raw
+tile only for the late shortcut. For exact output it
+must use the same padding, BF16 inputs and weights,
+matrix reduction order, bias and output rounding as
+the original producer. Its high-resolution BF16
+output then feeds the unchanged ordered 1×1 projection,
+and the unchanged main branch meets the same residual
+addition. This is a sufficient deterministic arithmetic
+contract, not an observed numerical comparison.
+One cannot replace the two convolutions by a fused
+weight product and drop the intermediate BF16 rounding
+under this contract.
+
+Consider an aligned interior 32×32 tile. Including
+the 3×3 neighborhood, the high-resolution read range
+in each axis is from $2a-1$ through $2a+32$ for some
+low-resolution coordinate $a$. Nearest-neighbor
+upsampling maps it to 18 consecutive low-resolution
+coordinates. With $C$ channels, the late raw fetch
+is $2C\cdot32^2$ bytes and replay needs at least the
+$2C\cdot18^2$-byte low-resolution patch if it is
+fetched as a whole. In the ideal patch transfer
+model this saves $1{,}400C$ activation bytes.
+The new producer work uses
+$32^2\lceil9C/128\rceil\lceil C/128\rceil$ matrix
+issue rows on the archived BF16 engine. The common
+projection and its output traffic are unchanged.
+
+| Channels in raw source | Matrix issues added per tile | Activation bytes saved per tile | Saved DMA service at 32 B/tick, before weights or seed writes |
+|---:|---:|---:|---:|
+| 512 | 147,456 | 716,800 | 22,400 |
+| 256 | 36,864 | 358,400 | 11,200 |
+
+Replay thus cannot beat the raw fetch in a serialized
+slot comparison, even with no charge for replaying
+the weights. Overlap might change the conclusion.
+The archived one-working-tile model does not measure
+the idle matrix window in a modified replay calendar,
+so these unequal service demands alone do not rule
+out a faster joint schedule.
+
+**A capacity limit on amortizing cold replay weights.**
+Consider a cold cohort of $g$ whole tiles, with no
+persistent replay weights or new weight compression.
+Assume each producer panel is fetched once per cohort
+and served across all $g$ tiles before the next panel.
+Even granting ideal contiguous seed reads and no
+replay spills, DMA volume can strictly improve only
+if $g(1{,}400C)>W$, where $W$ is the replay filter
+traffic for the cohort. There are 144 or 36 panels,
+respectively, of 32,768 B. This needs at least seven
+whole tiles at C512 or four at C256. With the
+existing whole-tile partial-sum organization, the
+first panel of an N128 group creates
+$32^2\cdot128\cdot4=512$ KiB of live FP32 state per
+tile. All $g$ partials coexist before the next K
+panel. The 2 MiB result arena gives $g\le4$, even
+before scratch, so no such cold C512 replay reduces
+DMA traffic. At C256 the possible saving requires
+the entire result arena for those partials during
+the common retention interval.
+
+If a fresh low-resolution seed write is necessary,
+its ideal map-wide cost per high-resolution interior
+tile is $2C\cdot16^2$ bytes, counting each seed
+element only once. The threshold then requires at
+least eleven or six whole tiles, excluding both
+cases in the same organization. If the seed instead
+stays resident across the barrier, its entire map
+occupies 64 MiB or 128 MiB at the two cuts. The first
+uses the full global quota by itself, and the second
+cannot use that route with a 64 MiB quota. This
+comparison preserves the archive's initially
+produced high-resolution backing source used by the
+common main-path schedule. Fusing away that backing
+write is a different schedule and must service the
+normalization readers.
+
+This analysis identifies when advancing the checkpoint
+to an earlier graph cut trades backing reads for
+matrix service and live partial sums. The exclusion
+holds for cold replay with whole-tile, weight-first
+reuse, not for finer row cohorts, independently
+warm weights, shared halo fetches, or another valid
+replay mapping. Exact arithmetic alone does not rank
+these cases. The
+[shared DMA calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/2f04807617ca5721495e244d7b298cd7826d58d9/reports/statistics/2026-12-20-sdxl-shared-bridge-window/README.md)
+also shows why a new route would still require an
+arrival and completion certificate on both shared
+resources before claiming a latency advantage.
