@@ -56,6 +56,9 @@ def evidence_hits(terms):
         if row.startswith('| [') and matches(terms, row):
             report = row.split('](')[0].removeprefix('| [')
             sources = re.findall(r'\]\(\.\./(notes/[^)]+\.tex)\)', row)
+            page = re.search(r'/reports/guide/topics/([a-z0-9-]+/[a-z0-9-]+\.md)\)', row)
+            if page:
+                report += f' → reports/guide/topics/{page[1]}'
             yield f'{report}\n  ' + '\n  '.join(sources[:3])
 
 

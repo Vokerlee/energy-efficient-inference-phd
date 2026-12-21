@@ -52,9 +52,15 @@ also verify the pinned objects used by the notes and applications.
 python3 research/evidence.py --check --verify-with code/tensor-inference-experiments
 ```
 
-When a cited report belongs to a new date, refresh the `CATALOGUE`
-revision in `research/evidence.py` to a commit that includes its day page.
-Keep the original citations pinned to their evidence revisions.
+For a new report citation, use an experiment checkout containing the
+published guide. Advance `CATALOGUE` in `research/evidence.py` if needed
+to cover both the day page and the thematic collection. Run
+`python3 research/evidence.py --verify-with code/tensor-inference-experiments`
+and include both generated files, `research/report-routes.tsv` and
+`research/evidence.md`. The table stores only the membership needed for
+offline navigation checks. Verification with Git reads the collections
+again and checks the cited objects. Keep original citations pinned to
+their evidence revisions.
 
 The navigation check covers note placement and pairs, indexes, selected
 local links and catalogue freshness. Review the reasoning and the scope

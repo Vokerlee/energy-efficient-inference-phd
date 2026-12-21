@@ -12,7 +12,7 @@ EXPERIMENTS = "https://github.com/Vokerlee/tensor-inference-experiments/"
 REFERENCE = re.compile(
     re.escape(EXPERIMENTS) + r"(blob|tree)/([^/]+)/([^}\s)#]+)"
 )
-CATALOGUE = "27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e"
+CATALOGUE = "9d057be3314d8341e3ee5a36bed8dfc1911574c1"
 ARCHIVE = "abd13bb60fe1faee67c86fadc3cce93d54a09823"
 LEGACY = {
     "convolution-lowering-feed-retirement-and-receiver-20261216",
@@ -54,6 +54,65 @@ def day_page(path):
         return "blob", CATALOGUE, f"reports/catalogue/{match.group(1)}.md"
 
 
+def report_key(path):
+    match = re.match(r"reports/(?:statistics/)?[0-9]{4}-[0-9]{2}-[0-9]{2}[^/]*", path)
+    return match[0] if match else None
+
+
+def collection_paths(repo, keys):
+    """Read the actual membership at the pinned revision without loading data."""
+    rows = subprocess.check_output(
+        ["git", "-C", str(repo), "grep", "-E", r"^\| P[1-4] ", CATALOGUE,
+         "--", "reports/guide/topics/"], text=True,
+    )
+    paths = {}
+    for row in rows.splitlines():
+        _, page, fields = row.split(":", 2)
+        link = re.search(r"\]\(\.\./\.\./\.\./([^)]+)\)", fields)
+        if not link:
+            raise SystemExit(f"Unrecognized collection row in {page}")
+        key = report_key("reports/" + link[1])
+        if key in keys:
+            if key in paths:
+                raise SystemExit(f"Duplicate report in collections: {key}")
+            paths[key] = page.removeprefix("reports/guide/topics/")
+    if missing := keys - paths.keys():
+        raise SystemExit(f"Missing reports at {CATALOGUE}: {sorted(missing)}")
+    return paths
+
+
+def routes_for(repo, keys, check):
+    """Keep offline checks independent of a recursive clone."""
+    cache = HERE / "report-routes.tsv"
+    if repo:
+        paths = collection_paths(repo, keys)
+    else:
+        paths = dict(row.split("\t") for row in cache.read_text().splitlines()[1:])
+        if keys - paths.keys():
+            raise SystemExit("Refresh report routes with --verify-with and an experiment checkout")
+    rows = [f"# {CATALOGUE}"]
+    for key in sorted(keys):
+        if not re.fullmatch(r"[a-z0-9-]+/[a-z0-9-]+\.md", paths[key]):
+            raise SystemExit(f"Invalid collection page: {paths[key]}")
+        rows.append(f"{key}\t{paths[key]}")
+    content = "\n".join(rows) + "\n"
+    if check or not repo:
+        if cache.read_text() != content:
+            raise SystemExit("Refresh report-routes.tsv using --verify-with")
+    else:
+        cache.write_text(content)
+    return paths
+
+
+def navigation(path, routes):
+    if key := report_key(path):
+        page = routes[key]
+        topic = page.split("/")[0]
+        yield topic, ("blob", CATALOGUE, f"reports/guide/topics/{topic}.md")
+        yield "Collection", ("blob", CATALOGUE, f"reports/guide/topics/{page}")
+        yield "Day links", day_page(path)
+
+
 def verify(repo, targets):
     objects = [f"{revision}:{path}" for _, revision, path in sorted(targets)]
     result = subprocess.run(
@@ -65,7 +124,7 @@ def verify(repo, targets):
             raise SystemExit(f"Missing or wrong object in experiment history: {target}")
 
 
-def render(repo):
+def render(repo, check):
     citations = defaultdict(set)
     titles = note_titles()
     for source in titles:
@@ -82,9 +141,16 @@ def render(repo):
             for _, _, path in REFERENCE.findall(line):
                 comparisons[path.removesuffix("/README.md")].add(section)
 
+    keys = {key for _, _, path in citations if (key := report_key(path))}
+    routes = routes_for(repo, keys, check)
     if repo:
-        days = {day_page(path) for _, _, path in citations}
-        verify(repo, set(citations) | set(references(guide)) | (days - {None}))
+        targets = set(citations) | set(references(guide))
+        for page in (HERE / "program").rglob("*.md"):
+            targets.update(references(page))
+        for _, _, path in citations:
+            targets.update(target for _, target in navigation(path, routes))
+        verify(repo, targets)
+        print(f"Verified {len(targets)} experiment objects and {len(keys)} report routes")
 
     lines = [
         "# From experiment records to notes", "",
@@ -95,6 +161,8 @@ def render(repo):
         "inputs, a comparison or a counterexample. Read the source for its role. "
         "The last column links the application guide by matching path, possibly "
         "at another revision. Its comparisons can include reports outside the notes.", "",
+        "For a report, open its **topic** for the group finding and limits, "
+        "or **Collection** for the neighboring records and their priority. "
         "Open **Day links** and find the identifier in the first column to see "
         "which reports link to that record and which records it links to. "
         f"This navigation uses the catalogue at `{CATALOGUE[:8]}`. "
@@ -117,9 +185,8 @@ def render(repo):
             previous = group
         url = EXPERIMENTS + "/".join(record)
         record_link = f"[{target_label(path)}]({url})"
-        day = day_page(path)
-        if day:
-            record_link += f" · [Day links]({EXPERIMENTS}{'/'.join(day)})"
+        for label, target in navigation(path, routes):
+            record_link += f" · [{label}]({EXPERIMENTS}{'/'.join(target)})"
         notes = [
             f"[{titles[s]}](../{s.with_suffix('.pdf')}) · [TeX](../{s})"
             for s in sorted(citations[record])
@@ -138,7 +205,7 @@ def main():
     parser.add_argument("--verify-with", type=Path, help="Local experiment Git checkout with history")
     args = parser.parse_args()
     page = HERE / "evidence.md"
-    text = render(args.verify_with)
+    text = render(args.verify_with, args.check)
     if args.check:
         if not page.exists() or page.read_text(encoding="utf-8") != text:
             raise SystemExit("Run python3 research/evidence.py and include evidence.md")

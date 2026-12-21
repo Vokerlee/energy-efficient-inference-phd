@@ -4,6 +4,12 @@
 
 [Research map](../research/README.md) · [Claims and limits](../research/limitations.md) · [Related experiments](../research/applications.md) · [Look up a report](../research/evidence.md)
 
+To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/README.md),
+search its title in the [citation index](../research/evidence.md).
+The topic gives the shared conclusion and limit. The collection lists
+related cases. The report itself opens at the evidence revision.
+From the repository root, try `python3 research/navigate.py --evidence winograd`.
+
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
