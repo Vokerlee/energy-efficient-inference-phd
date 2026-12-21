@@ -31,10 +31,14 @@ after another legal lowering changes the last read.
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test. [Resource comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/resources.md)
 cover transformations, vector work and simultaneous storage. The
-[GRN case](history/V2.md#v2-001) explains why this qualification matters.
+[result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
+shows an exact savings witness at matched deadlines. The
+[Wan queue example](history/V2.md#v2-011) shows how a reduction at
+one end of a link can create an equally large reservation at the other.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
-bypass or conditioning the claim on a fixed order. This is the [current gap](history/V2.md#v2-002).
+bypass or conditioning the claim on a fixed order. The proposed interface
+needs a [comparison to compiler-only placement](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 ## Family
 
