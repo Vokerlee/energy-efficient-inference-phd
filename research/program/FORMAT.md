@@ -3121,3 +3121,72 @@ coarser dyadic step and the diameter excludes a finer
 one. Exact admission in such a case needs an early
 producer guarantee, retained information for replay,
 a separately tagged segment, or a wider code.
+
+## Merge exact BF16 frame evidence in the producer pass
+
+For a nonempty finite numeric block \(S\), write \(m_S\)
+and \(M_S\) for its extrema and let
+\(g_S=\min_{x\in S}\nu_2(x-m_S)\), with
+\(\nu_2(0)=+\infty\). For a nonzero dyadic number
+\(\nu_2\) is the exponent after extracting its odd
+integer significand. The value \(2^{g_S}\) is the
+coarsest step in the
+[frame test](#exact-dyadic-residual-coding-before-irreversible-publication)
+for a nonconstant block. Two nonempty summaries combine as
+\[
+  \left(\min(m_S,m_T),\ \max(M_S,M_T),\
+      \min\{g_S,g_T,\nu_2(m_S-m_T)\}\right).
+\]
+To see this, each within-block difference and the
+difference between the two representatives must be a
+multiple of any legal step. Conversely all differences
+in the union can be expressed as signed sums of those
+terms. The extrema and exponent therefore match a
+direct summary of the union. This also proves
+associativity, with an empty-block identity handled
+separately. A singleton initializes both extrema to its
+value and the exponent to \(+\infty\).
+
+No accumulator spanning the full BF16 exponent range
+is needed for that merge. Express each finite nonzero
+BF16 value as \(s\,2^e\) with an odd signed integer
+\(s\), \(|s|\le255\). If two such values have different
+exponents, the valuation of their difference is the
+smaller exponent because the smaller-exponent term is
+odd in that unit and the other is even. When their
+exponents coincide, subtract the two signed odd
+significands, test for zero and count trailing zeros
+of the magnitude of the difference. Comparing with a
+zero value uses the exponent of the nonzero term.
+The difference of two significands is at most 510
+in magnitude, requiring ten signed bits.
+For finite BF16, the valuation of any nonzero
+difference is in \([-133,128]\), using the smallest
+subnormal unit and the bound \(|x-y|<2^{129}\).
+A nine-bit field can also encode \(+\infty\).
+Thus the running numeric summary for a known
+nonempty group is 41 bits: two BF16 extrema and
+the valuation. Add initialization or exception state
+if needed. The count excludes datapath temporaries
+and the chosen output header.
+
+The final diameter test for a 255-step code can
+also avoid a full-width fixed-point subtract. For
+two nonzero distinct extrema with canonical exponents
+\(e,f\), any candidate \(j\le g_S\) must satisfy
+\(j\le\min(e,f)\) if \(e\ne f\). If
+\(|e-f|\ge9\), the larger exponent's term has
+magnitude at least 512 units of \(2^{\min(e,f)}\)
+and the other at most 255. Their difference in
+magnitude is at least 257, which rejects this frame
+for either sign pattern. If \(|e-f|\le8\), align
+only those two significands and subtract. The exact
+difference magnitude is at most 65,535 in the finer
+of their units. Compare the resulting at-most-16-bit
+magnitude times its step with \(255\cdot2^j\)
+by their leading exponents and significands. Equal
+or zero extrema use the direct constant or
+one-term test. This gives a finite bound on the
+arithmetic in the admission decision; it does not
+prove that the post-admission subtract, origin
+encoding and publication meet a given hardware cycle.
