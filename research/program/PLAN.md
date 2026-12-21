@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-004](history/V1.md#v1-004). Minimize early control information for a feasible exact checkpoint.
-- **Known.** For nested receiver modes the minimum descriptor is the covering number of wide-row assignments by feasible layouts. Pairwise compatibility alone can undercount it.
-- **Next.** Decide whether a useful descriptor can be produced from observations the compiler or device actually gets before the write.
-- **Stop.** A compact code for a mode assignment has no benefit if its producer receives the required facts after the deadline.
+- **Focus V1** · [V1-005](history/V1.md#v1-005). Distinguish the descriptor alphabet from the cost of obtaining it.
+- **Known.** Minimum observation count and minimum layout count need not compose. The seven-row example separates adaptive probes, fixed probes and full-mask control at the same payload.
+- **Next.** Assess when a grouped format declaration can replace these observations at a real producer boundary.
+- **Stop.** A compact descriptor does not imply a cheap or timely controller.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-004) | The early-mode descriptor and checkpoint size form an exact combinatorial tradeoff in a nested family. | Show control facts become available in time on a representative device. |
+| [V1 · Contribution](history/V1.md#v1-005) | Exact observation, descriptor and payload limits need not have a common optimum. | Price available metadata paths at a practical matrix result boundary. |
 | [V2 · Unity](history/V2.md#v2-044) | Late operand congruence can halve the exact record at unchanged extrema. | Identify which real interfaces can supply and exploit the format guarantee. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
