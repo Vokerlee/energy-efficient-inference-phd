@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-006](history/V1.md#v1-006). Derive which receiver fact changes the smallest feasible physical checkpoint and when it must arrive.
-- **Known.** A matched exact case separates thirteen from fourteen payload writes. Making the receiver known at the writer may still be too late to choose useful operand metadata.
-- **Next.** Search for a representative documented boundary where these same information and service timelines can be independently verified or refuted.
-- **Stop.** A control bit is a device contribution only if compiler scheduling cannot supply the fact at the same paid deadline.
+- **Focus V3** · [V3-005](history/V3.md#v3-005). Separate a compiler-known fused receiver from a genuinely late receiver.
+- **Known.** The documented NVDLA convolution-to-SDP control avoids the proposed unknown-receiver checkpoint. Its pre-join rounding creates a distinct finite-precision issue.
+- **Next.** Seek an actual independent graph with an unavoidable release and a downstream dependency unknown at that event.
+- **Stop.** A programmed scale, slow side input or buffered stream alone does not establish a need for dynamic receiver metadata.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-006) | Receiver selection can change both which operand information must arrive and the feasible checkpoint size. | Validate that timing and cost at an independent device boundary. |
 | [V2 · Unity](history/V2.md#v2-048) | Receiver uncertainty can strictly increase optimum state even with the same early operand metadata budget. | Establish when layout and coding service make the gap relevant on a device. |
-| [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
+| [V3 · Prediction](history/V3.md#v3-005) | The documented static NVDLA fusion excludes the late-selection premise while preserving a numerical checkpoint. | Establish a real late dependency at a forced release. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-005) | Existing narrow read suffices on a certified subset. A specialized label handles a larger exact domain. | Identify a boundary where compiler-only placement loses the matched deadline. |
 

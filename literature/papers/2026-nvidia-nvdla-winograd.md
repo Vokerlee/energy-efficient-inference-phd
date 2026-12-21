@@ -117,3 +117,25 @@ all subsequent K updates when evaluating such a bypass. This focused refresh
 does not establish autonomous precision selection, new full-model accuracy
 or physical energy savings. The primary source remains the documented
 `nvdlav1` release and its configuration-specific accumulator.
+
+## Convolution to SDP control, refreshed 2026-12-21
+
+The [register programming model](https://nvdla.org/hw/v1/hwarch.html#ping-pong-synchronization-mechanism)
+allows software to configure each register group before setting its
+enable field. Enabled groups do not accept changes until completion.
+In [online elementwise processing](https://nvdla.org/hw/v1/ias/unit_description.html#element-wise-layer),
+SDP can consume the convolution output directly while fetching the
+second operand from memory. The CACC output is already rounded
+and clipped to 32 bits and passes through delivery SRAM. Thus
+software-controlled fusion avoids a compulsory memory checkpoint
+between these stages while preserving a real buffering and
+arithmetic boundary. The documentation provides no data-dependent
+receiver choice within one enabled group.
+
+The [documented tie rule](https://nvdla.org/hw/v1/ias/precision.html)
+matters when comparing against rounding the joined output.
+The [control comparison](../../research/program/ARCHITECTURE.md#nvdla-fusion-as-a-static-control) distinguishes the early operation
+choice, availability of its second operand, and loss of
+information at the CACC formatter. It is an architectural
+control and an analytic arithmetic check, not a performance
+measurement of NVDLA.

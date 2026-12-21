@@ -1065,3 +1065,79 @@ control to fit the calendar and must charge the cost
 of advancing the selection. Earlier visibility is
 not an architectural improvement when its cost
 consumes the saved slot.
+
+## NVDLA fusion as a static control
+
+The [NVDLA v1 convolution and SDP path](../../literature/papers/2026-nvidia-nvdla-winograd.md#convolution-to-sdp-control-refreshed-2026-12-21)
+tests whether the early receiver selection model fits an
+existing accelerator. In the documented online elementwise
+mode, SDP takes one operand directly from convolution
+and a second operand from memory. Software can configure
+the receiving operation before enabling its register group.
+A group remains fixed while enabled. The ordinary compiled
+convolution-to-SDP join therefore offers an explicit static
+control with no compulsory intermediate memory checkpoint
+between those stages. A slow second operand can still
+delay the operation. Internal delivery SRAM and credit
+service remain in the path.
+
+This control excludes the premise of an unresolved
+receiver selection for the fused static layer. It does
+not remove the prior CACC conversion. For integer
+convolution the CACC sums can be wider than 32 bits,
+and the delivery path stores already rounded and
+saturated 32-bit results. The
+[precision specification](https://nvdla.org/hw/v1/ias/precision.html)
+defines shift rounding with ties away from zero. Even
+a late contribution aligned to the shift scale does
+not in general license moving that rounding across the
+join. For example, take a quantum of four, earlier
+values two and three, and a common later contribution
+of minus four in the original integer unit. Rounding
+the earlier values after division by four gives code one
+on both. A late decoder with just that code cannot
+distinguish them. Rounding the exact sums divided by
+four instead gives minus one and zero. These small
+values avoid saturation. This is a counterexample to
+arithmetic equivalence with a *different* reference,
+the wide addition followed by rounding; it is not an
+error in the specified NVDLA computation.
+
+If both pre- and post-add scaled values stay in range,
+the shift quantum is $s$, and the late contribution
+is $sm$ for integer $m$, early rounding followed by
+integer addition differs from late rounding only on
+halfway inputs crossing the origin under this rounding
+rule. Non-halfway inputs translate without changing
+their fractional part relative to a boundary. A
+halfway input can switch tie direction when its sign
+changes. The difference in that case is one code unit
+before common saturation. Thus a local exact contract
+can use early rounding when it excludes such ties or
+sign crossings. If it admits this difference, propagation
+to the final receiver still needs a bound.
+
+The [midpoint label](#a-specialized-ties-to-even-record)
+also supports the half-away mode on the exact integer
+domain. Given an odd label and lower integer part $u$
+after the late increment, choose $u+1$ when $u\ge0$
+and $u$ otherwise. This replaces the parity check used
+for ties to even. For an even label the late increment
+alone still suffices before clipping. A future selection
+between these two rounding modes can share the same
+label. A single already-rounded code can fail for
+either mode under its respective unresolved late
+obligations.
+
+The documentation control therefore rejects adding
+dynamic receiver metadata for this ordinary fused static
+path. It does leave a well-defined separate proposal:
+choose a representation at or before the documented
+CACC conversion when a real downstream acceptance
+contract cannot be met by the existing programmed
+truncation and the compiler cannot retain precision
+through another legal mapping. Evaluating that proposal
+requires the actual accumulator support, downstream
+eligibility, delivery-buffer costs and a matching
+static control. This rejection does not supply an
+independent cycle estimate for the new path.
