@@ -2524,3 +2524,89 @@ This attaches an architectural consequence to
 a causality assumption without assuming that
 particular convolution mappings or the actual
 accelerator realize these mode shapes.
+
+## How much early route information a common layout needs
+
+Fix a physical resource budget and exclude relocation
+after materialization for this comparison. For each
+potential route \(m\), let \(\mathcal L_m\) be
+its set of valid initial layouts at the matched
+numerical contract, reader deadlines and port
+budget. A set of modes may share one early
+message exactly when its layout sets have
+nonempty intersection. Treat the minimally
+incompatible subsets as hyperedges on the mode
+set \(\mathcal M\). If the encoder knows the
+route before those layouts are written, the
+minimum number of distinct early messages is
+the chromatic number of this hypergraph
+in the convention that no hyperedge may
+be monochromatic. Each message selects one
+layout for all modes assigned that message.
+Conversely, color classes admit a shared layout,
+so choosing it for the class constructs the
+abstract code. A singleton incompatibility
+means the resource budget fails for that
+route even with full knowledge. The bit
+width is the ceiling of the base-two logarithm
+of this minimum, excluding the service of
+computing, exposing and acting on the message.
+
+If the early producer observes \(o\) rather
+than the route, define \(M(o)\) to be all
+modes compatible with that observation. An
+incompatible \(M(o)\) makes even an unbounded
+message computed from \(o\) insufficient.
+Otherwise apply the same coloring test to
+observation classes, making a subset of
+classes incompatible if their union of modes
+has no common layout. Thus a small abstract
+mode message is useful only when the hardware
+can actually distinguish the required classes
+before writing.
+
+For read-bank assignment with two
+single-read banks, group \(S\) is compatible
+when the union of its conflict graphs is
+bipartite. Compatibility has no universal
+small-subset witness. For each desired
+minimal incompatible group of size at least
+two, take a disjoint odd cycle with at
+least that many edges, and distribute the
+cycle edges among the modes of that group,
+using every mode at least once. Each edge
+stands for a two-word synchronous issue
+requirement. Selecting all modes of the
+group includes the entire cycle. Omitting
+any one removes at least one edge and
+leaves paths. Disjoint gadgets then realize
+exactly the chosen forbidden groups.
+In particular, checking every pair can pass
+while three modes are incompatible; longer
+odd cycles can make every proper subset
+pass. If every pair of modes is incompatible,
+each mode needs a distinct early layout
+message despite individual feasibility on
+two banks. This construction establishes
+a limit on tests using only the number
+of routes, common storage size, or pairwise
+comparisons. It does not assert such
+worst-case families occur in convolution.
+
+The [Wan phase-notice test](https://github.com/Vokerlee/tensor-inference-experiments/blob/eb77278fae00fdfa974400d8939d2a65499e4627/reports/statistics/2026-12-20-wan-intake-information/README.md)
+provides the relevant negative control.
+The notification names the phase of
+competing service, not a new layout or
+arithmetic route. At the shared verified
+capacity a fixed schedule reaches the
+common worst deadline for each lowering.
+A notice at the competing job's start
+helps retain separate per-world targets,
+without changing stored address layout.
+Those data do not establish incompatible
+bank assignments or a gain from disclosing
+a route before materialization. A shared
+layout candidate has to be rejected by
+a read-set or service incompatibility
+before the added mode metadata gets any
+credit.
