@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Where to discard precision in a gated tensor graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine emits activations. One branch keeps each value and another
+reduces a group to a mean, applies a nonlinear function, then scales every
+value in that group. Can both branches read the same low-precision codes?
+Only the final products have an error tolerance. We derive separate costs
+for retaining an answer, computing it online and allocating physical memory.
+
+\section{One output test for competing implementations}
+There are $k$ groups of $N=n+1$ activations. For group $j$ the reference is
+\[
+  \mu_j=N^{-1}\sum_{i=0}^n x_{ij},\qquad
+  y_{ij}=x_{ij}g(\mu_j),\qquad 0<a\le g\le 1 .
+\]
+The input grid on $[0,A]$ has fixed resolution, with integer maximum
+$A\ge1$. Every tensor on the grid is admitted. Production starts with
+position zero of all groups. The remaining positions arrive in batches
+of at most $p$ groups, with at least one full batch. A batch supplies
+one value from each of its groups per round for $n$ rounds. Batches do
+not overlap. A row scan of a matrix gives $p=k$ for column groups.
+
+At each arrival a deterministic encoder commits one integer
+$q_{ij}\in\{0,\ldots,A\}$. After the stream a decoder reads those codes
+and any retained information and produces
+\[
+   \hat y_{ij}=q_{ij}h_j,\qquad
+   \max_{i,j}|\hat y_{ij}-y_{ij}|\le\epsilon .
+\]
+The shared multiplier $h_j$ can depend arbitrarily on the entire record.
+It can include a common scale. There is no separate constraint on a mean,
+code or gate. A different offset or scale per element, another source pass
+or revising a committed code changes this interface.
+
+Let $D$ be the number of bits retained in addition to the codes at the
+handoff. Let $S$ be peak data-dependent state beyond already committed
+codes, including side writes and scratch in future slots. The public
+program and time are free. All state available at the handoff counts
+towards $D$. Final products are due only after the handoff.
+
+\newpage
+\section{When a small activation must disappear from the codes}
+Take a positive grid value $\eta$. Consider inputs with $x_{0j}=A$
+and all other values either $0$ or $\eta$. Suppose that
+\begin{align}
+  a-\epsilon/A &> \eta+\epsilon, \label{zero}\\
+  g(v)-g(u)&\ge l(v-u)\quad
+     (A/N\le u<v\le (A+n\eta)/N),\label{gain}\\
+  A l \eta\, n/N &>3\epsilon .\label{separate}
+\end{align}
+Here $l>0$ is a lower slope on the reachable interval only.
+Condition~\eqref{zero} makes the smallest nonzero reconstruction too
+large at every small position. Conditions~\eqref{gain}--\eqref{separate}
+make the same positions consequential at the large one.
+
+\begin{theorem}
+Fix the grid, $A,g,\eta,\epsilon$ with $\epsilon>1/2$. Suppose
+\eqref{zero}--\eqref{separate} hold and $n\ge3p$. With exact reference
+arithmetic and unrestricted transition work, the optimal bit costs are
+\[
+     D_*=\Theta(k),\qquad S_*=\Theta(k+p\log_2 n).
+\]
+One implementation attains both orders. In particular a code-only
+implementation fails even with arbitrary causal rounding.
+\end{theorem}
+\begin{proof}[Lower bounds]
+The initial codes are fixed throughout the chosen input family. Accuracy
+at position zero forces $q_{0j}h_j\ge Aa-\epsilon>0$. Since $q_{0j}\le A$,
+we have $h_j\ge a-\epsilon/A$. Any positive code at a later position would
+violate \eqref{zero}. Thus the \emph{entire} code tensor is constant.
+Neither random access to those codes nor additional computation on them
+can recover a varying answer.
+
+Let $c_j$ count the $\eta$ values in group $j$. Two counts compatible
+with the same final record must satisfy
+\[
+ A l\eta\, |c_j-c'_j|/N\le 2\epsilon .
+\]
+In particular $0$ and $n$ require different records independently in
+every group. There are at least $2^k$ records, so $D\ge k$.
+Moreover the midpoint of the extreme compatible counts estimates each
+count with error at most $\epsilon N/(A l\eta)<n/3$.
+\end{proof}
+
+\newpage
+\section{The cost of computing the record}
+\begin{proof}[Streaming lower bound and construction]
+Vary only one full batch. Fix every other input in the preceding family.
+Each of the $n$ rounds now supplies $p$ independent bits. Collapsing the
+work of one round into one transition gives a deterministic layered
+program of width at most $2^S$. The already committed codes are fixed at
+each boundary. Any fixed suffix can be simulated from the last state.
+The midpoint argument therefore solves parallel counting to additive
+error $n/3$ in every coordinate. Wang's Theorem~5.1~\cite{wang} gives
+width $n^{\Omega(p)}$ for $n\ge3p$. Together with $S\ge D\ge k$
+this proves the claimed lower order.
+
+For every admitted tensor write nearest integers. Retain the $k$ initial
+inputs until their batches start and accumulate exact grid sums for the
+$p$ active groups. At completion round $g(\mu_j)$ to a grid in $[0,1]$
+of spacing at most $2(\epsilon-1/2)/A$, including the endpoints.
+This leaves a constant number of bits per completed group. Since $q\le A$,
+\[
+   |xg-qh|\le |x-q|g+q|g-h|\le 1/2+(\epsilon-1/2).
+\]
+Each active counter uses $O(\log n)$ bits at fixed input resolution.
+This gives both upper bounds. The abstract transition may evaluate the
+gate exactly. A finite implementation must charge its arithmetic error.
+\end{proof}
+
+\paragraph{Interpretation.}
+For a fixed write format, sharing a large group scale cannot recover
+information that the product constraint forces out of every code.
+A small descriptor per group suffices, but interleaving many groups can
+make the cost of producing it grow with reduction length. A compiler can
+lower $p$ only when the producer supports that ordering at the required
+rate. The initial common prefix prevents later groups from encoding
+earlier results in their first codes. The proof makes no such assertion
+for arbitrary reordering or delayed publication.
+
+\paragraph{A regime where early extraction is unnecessary.}
+If the oscillation of $g$ on the whole input range is at most
+$2(\epsilon-1/2)/A$, choose its range midpoint for every $h_j$.
+The same inequality proves that nearest rounding alone is sufficient.
+Sensitivity on the reachable input set matters.
+
+\newpage
+\section{How to avoid a separate counter array}
+Consider a fixed-width result memory with $w=\lceil\log_2(A+1)\rceil$
+bits per code. Future slots can be used as scratch until their writes are
+due. Assume an $L$-Lipschitz gate and grid spacing $1/M$.
+An exact counter in input grid units needs at most
+\[
+   C=\lceil\log_2(AMN+1)\rceil
+\]
+bits. Choose an integer $r$ with $1\le r\le n$ and $rw\ge C$.
+Place a group's counter in its final $r$ code slots. Update it through
+position $n-r$. The unseen sum lies in $[0,rA]$. Replace that sum by
+$rA/2$, evaluate the gate and store the result with absolute error at
+most $\delta$ relative to this evaluation. Release the counter before
+the last $r$ positions arrive. Keep writing nearest codes to the end.
+
+This placement is safe at the same final tolerance if
+\[
+   \boxed{\quad \frac12 + A\left(\delta+\frac{LrA}{2N}\right)
+                 \le\epsilon,\qquad rw\ge C .\quad}
+\]
+Indeed the unknown suffix changes the mean from its midpoint prediction
+by at most $rA/(2N)$. The product inequality on the preceding page
+applies. At fixed positive slack $\epsilon-1/2-A\delta$ the first
+condition allows $r$ proportional to $N$, whereas the second needs
+only $O(\log N)$ positions. The construction works for sufficiently
+long groups. Failure of the test does not exclude other placements.
+
+\paragraph{The distinction between working bits and allocated bits.}
+The counter still counts in $S$. On hardware supporting the stated alias,
+a result array and final descriptor slots can hold all persistent data,
+apart from local arithmetic registers. Initial values can be placed in
+their groups' future slots too. Counter initialization, updates and
+release must fit the actual memory schedule. In particular the scratch
+cannot overlap DMA, prefetched data or a committed code that remains live.
+A read-only destination or a producer with no update port defeats this
+implementation.
+
+\paragraph{A tighter release test.}
+For a monotone gate use the midpoint of its two possible endpoint
+values instead. Replace $LrA/(2N)$ by half their difference. A saturated
+gate can release a counter early. This test needs a paid comparison or a
+statically known bound. The fixed release above needs no runtime test.
+
+\newpage
+\section{A finite design check and its strongest alternatives}
+Use $A=15$, $M=8$, $\eta=1/8$, $\epsilon=9/16$ and the piecewise
+linear gate $g(u)=3/4+\min(u,1/4)$. All inputs in $[0,15]$ on the
+eighth grid are legal. For $n\ge128$ the count family lies in the
+unit-slope region, since $(15+n/8)/(n+1)\le1/4$. We have
+\[
+  3/4-\epsilon/15>1/8+\epsilon,\qquad
+  (15/8)n/(n+1)>3\epsilon .
+\]
+Thus even the best causal four-bit write without a side record fails.
+The tolerance is chosen to demonstrate a nonempty regime. It is not a
+measured task tolerance.
+
+For $N=16384$, four four-bit slots suffice for a saturated counter.
+Instead of retaining the unrestricted sum, clip the running sum in grid
+units at $MN/4=32768$. Nonnegative inputs make clipping exact for this
+gate, including when adding a predicted suffix. This takes 16 bits.
+Use $r=4$ and a seven-bit descriptor selecting one of the 65 gate values
+from $3/4$ to $1$ in steps of $1/256$. Then
+\[
+  1/2+15\left(1/512+60/32768\right)<9/16 .
+\]
+Here the second placement condition uses the smaller proven counter
+width. This is a storage construction for exact products. Final product
+rounding must fit the remaining margin.
+
+\paragraph{Capacity and service.}
+For $k$ groups the fixed result payload is $4kN$ bits plus $7k$ descriptor
+bits. A straight seven-bit copy uses $7kN$ bits and permits an exact later
+reduction. A separate local accumulator bank can accumulate the same
+descriptor without the scratch traffic. With one read and one write of a
+16-bit scratch counter per interior update, the aliased path adds 32 bits
+of array traffic to a four-bit code write. At $v$ updates per cycle, a
+direct implementation needs $16v$ read bits and $20v$ write bits per
+cycle before alignment, descriptor writes or bank conflicts. This can
+make the local bank preferable even when capacity is scarce.
+The consumer also needs the codes and gate values. Charging its reads,
+gate evaluation, multiplier, reordering and any replay is necessary for
+a speed or energy comparison.
+
+\newpage
+\section{What transfers to a mixed graph?}
+The operative test is whether some variations are forced out of the
+direct representation while a later operation still distinguishes them.
+In this example, a large product constrains the reconstruction scale.
+This forces small activations to zero. The same small activations
+collectively change that large product through a reduction. The bound
+uses only the final errors and survives any choice of shared multiplier.
+
+A matrix product or a convolution can supply the groups. The lower bound
+requires that the indicated variations be reachable from the producer.
+It does not follow from a tensor shape. The proof applies to a larger
+graph if its final quality test forces the product tolerance on this
+family. For example, a downstream linear map $W$ with
+$\|Wz\|_\infty\ge c\|z\|_\infty$ on all relevant errors, $c>0$, transfers
+an output tolerance $c\epsilon$ back to the product. A map that removes
+those errors can invalidate the argument entirely.
+
+\paragraph{Relationship to earlier results.}
+The \href{state-for-shared-reductions.pdf}{shared-reductions result}
+allows bounded tiles at constant mean tolerance when the receiver tests
+only reductions. A direct product constrains the available rounding
+actions here. The difference is in what the graph demands of the same
+codes. The \href{matrix-order-and-vector-receiver.pdf}{matrix-order result}
+studies the role of interleaving for a different output decision. We
+use Wang's parallel counting lower bound directly and supply the reduction
+from the product test, along with a physical placement condition.
+
+Coordinate Attention~\cite{hou} illustrates the simultaneous use of means
+and a direct activation. It has two directional gates and channel mixing.
+The scalar gate above is a restricted graph class. No conclusion about a
+trained instance follows without a justified input family, downstream
+test and execution schedule.
+
+\paragraph{Scope of the design.}
+A writable result store permits an exchange between unused capacity and
+update service. A local reduction unit, a different schedule, a richer
+codebook or a fused implementation can change the best choice. Costs
+above refer to logical bits and transactions in the specified paths.
+They do not rank physical devices.
+
+\begin{thebibliography}{9}\small
+\bibitem{wang} Y. Wang.
+\href{https://arxiv.org/abs/2406.12149}{Tight Streaming Lower Bounds for
+Deterministic Approximate Counting}, 2024 preprint, Theorem~5.1.
+\bibitem{hou} Q. Hou, D. Zhou and J. Feng.
+\href{https://arxiv.org/abs/2103.02907}{Coordinate Attention for Efficient
+Mobile Network Design}, CVPR 2021, Sec.~3.2.
+\end{thebibliography}
+\end{document}

@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Coordinated writes](derivations/graph-to-precision-design.md) can require memory even after optimizing order. [Shared reductions](../results.md#state-for-shared-reductions) give matching state bounds under a sum contract. A fixed mean tolerance or a different graph cut can remove that scaling.
-- **Next.** Decide whether a final output actually forces that shared-write contract. Compare extracting descriptors before the write with a shared quantized copy, including the direct activation path and the cost of each legal schedule.
-- **Stop.** Close the application if the final test admits ordinary rounding or early extraction dominates. Retain the state law. No further packet variants or benchmark sweeps.
+- **Known.** [Shared sums](../results.md#state-for-shared-reductions) and [gated products](../results.md#precision-before-a-gate) distinguish which information is needed, how much state produces it and when that state requires separate capacity.
+- **Next.** Decide whether a legal producer and downstream task preserve a distinction that the narrow codes lose. Compare retaining a descriptor with eliminating the cut through fusion or rescheduling. Include actual array service if claiming a device benefit.
+- **Stop.** A flat or insensitive downstream response, unreachable input variation or a dominating legal schedule closes that application. Do not extend the scalar example with more tolerances or sizes.
 
 ## Questions for the defense
 

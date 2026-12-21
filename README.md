@@ -20,6 +20,9 @@ the information needed before a write.
 [Shared reductions](notes/core/state-for-shared-reductions.pdf) show how
 the graph and the permitted production order determine the quantizer's
 working memory.
+[Placement in a gated graph](notes/core/precision-placement-for-gated-tensors.pdf)
+derives a reason to extract information before narrowing and shows when
+unwritten output slots can hold the working state.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

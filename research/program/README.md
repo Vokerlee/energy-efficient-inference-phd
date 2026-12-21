@@ -31,6 +31,9 @@ different decoder instead.
 where the working state follows from the reader graph even after optimizing
 production order. The result changes when the compiler moves a reduction
 before the shared write.
+[Precision before a gate](../results.md#precision-before-a-gate) derives
+the need for a separate record from the product error alone. It distinguishes
+record length, working state and extra capacity after placing the state.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.
