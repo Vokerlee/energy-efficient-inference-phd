@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Program construction and design](derivations/graph-to-precision-design.md) connect receiver tests to joint precision choices. The information required can change when a compiler or device changes the action available at the write.
-- **Next.** Assess the scope of the design argument as a whole. Identify a meaningful class with justified receiver tests and distinguishable costs for changing the decoder, decision time or storage. Include compiler-only recovery.
-- **Stop.** No additional packet variants or measurements without a domain-level decision that could change. A graph with binary operations need not have pairwise output obligations.
+- **Known.** [Coordinated writes](derivations/graph-to-precision-design.md) can require memory even after optimizing order. [Shared reductions](../results.md#state-for-shared-reductions) give matching state bounds under a sum contract. A fixed mean tolerance or a different graph cut can remove that scaling.
+- **Next.** Decide whether a final output actually forces that shared-write contract. Compare extracting descriptors before the write with a shared quantized copy, including the direct activation path and the cost of each legal schedule.
+- **Stop.** Close the application if the final test admits ordinary rounding or early extraction dominates. Retain the state law. No further packet variants or benchmark sweeps.
 
 ## Questions for the defense
 

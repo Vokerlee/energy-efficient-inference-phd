@@ -1100,3 +1100,16 @@ precedents on both the mathematical and neural implementation sides.
 A live activation experiment using existing nonuniform hardware codebooks
 must establish its feasible rounding choices and price both local feedback
 state and any operand reordering.
+
+## Several reductions reading the same codes
+
+[Coordinate Attention](../papers/2021-hou-coordinate-attention.md)
+provides a concrete graph with two directional reductions and a direct
+path. [Two-dimensional sigma-delta quantization](../papers/2020-lyu-sigma-delta-images.md)
+supplies a causal construction for the reductions.
+[Two-way rounding](../papers/1995-knuth-two-way-rounding.md) gives an
+offline comparison with different rounding constraints. The
+[streaming state bound](../../notes/core/state-for-shared-reductions.tex)
+asks how much memory any fixed production order requires when the same
+codes must preserve several sums. Computing descriptors before the write
+changes the interface and must be compared separately.

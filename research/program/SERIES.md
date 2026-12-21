@@ -103,19 +103,18 @@ alternatives and needs a specific unresolved service comparison.
 
 **Status.** active
 
-**Conclusion.** The cost of one device includes the largest individual
-requirement and a possible excess due to incompatible allocations. For two
-independently priced integer resources, pairwise plans at B yield a common
-device by adding at most the largest internal gap in the witnessed splits.
-Interval feasibility at the largest pair optimum makes that optimum exact.
-With implication constraints and opposing resource demands, one can also
-generate programs from individual prerequisites. Their joint peak bounds
-the cost gap. Under mandatory precision masks, visibility at the last safe
-write and alignment of width groups can be complementary. For pairwise output tests,
-rejected mode combinations generate dependencies and alternatives.
-Reachability gives the least causal wide policy in the implication case.
+**Conclusion.** A common device can cost more than the hardest graph.
+For two integer resources, pairwise budgets suffice with slack bounded
+by the largest internal gap in the witnessed splits. Intervals need
+no slack. Prerequisite closures generate programs for opposing demands.
+Visibility at the write and group width can be complementary. Rejected
+pairs can impose implications whose closure gives the least causal
+fallback policy. For shared axis sums the reader graph forces working
+memory across all fixed production orders. Tiled feedback matches its
+scaling under a sum contract. A fixed mean tolerance allows bounded tiles.
 
-**Basis.** [Receiver constraints](history/V2.md#v2-162),
+**Basis.** [Shared sums](history/V2.md#v2-163),
+[receiver constraints](history/V2.md#v2-162),
 [program construction and design](derivations/graph-to-precision-design.md),
 [family cost and proof](../../notes/core/price-of-generality.tex),
 [application scope](derivations/price-of-generality.md),
@@ -134,5 +133,5 @@ closed choice. Neither excludes unmodeled alternatives. A safe mask alone
 cannot prove that every retained wide position is necessary. The earlier representative-set bound assumes known curves.
 Used archives remain development evidence.
 
-**Reopen when.** A justified receiver obligation and information source
-distinguish a hardware intervention from layout, early use or replay.
+**Reopen when.** Final quality and a legal alternative such as computing
+descriptors before the write distinguish device choices at equal cost.
