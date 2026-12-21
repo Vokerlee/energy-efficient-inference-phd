@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-012](history/V1.md#v1-012). Test whether the write-port criterion survives an archived matrix-to-vector schedule.
-- **Known.** Prescribed linear state spaces admit a common basis sequence attaining all logical write minima. A reversible layout can remove a second write port when the transform and its inverse fit.
-- **Next.** Match producer, reader and retirement windows in an existing path and price both layouts.
-- **Stop.** A logical rewrite saving is insufficient if it shifts the bottleneck to arithmetic, forwarding or bank service.
+- **Focus V1** · [V1-013](history/V1.md#v1-013). Determine which matrix publication guarantees survive when operand staging changes.
+- **Known.** Phased returns admit a 140/234 first/last local schedule. Retimed direct is tight at 138/258 under the common batching contract.
+- **Next.** Check the release interface and test whether finer direct operand preparation changes the choice at matched service.
+- **Stop.** A modeled per-vector publication rule requires an independent physical path and arithmetic service.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-012) | Interval bases attain all logical write minima for prescribed states. A reversible layout can remove a port under explicit service conditions. | Establish whether the paid conditions hold on an archived path. |
+| [V1 · Contribution](history/V1.md#v1-013) | Publication granularity and two receiver deadlines can force a different convolution route at common exactness. | Determine whether finer operand preparation or a restricted release interface changes the result. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
