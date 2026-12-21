@@ -4336,3 +4336,38 @@ im2col to Winograd can change the price and point of
 correction, with the same represented border obligation
 under exact arithmetic. Include border windows in any
 decision to no longer carry absolute activation values.
+
+## Early correction service can remove a register boundary
+
+In the [staggered correction example](SERVICE.md#the-remaining-reader-response-determines-live-correction-state),
+an architecture with a nine-bit correction record can
+meet the exact contract if the early reader uses a legal
+publication slot and the addition at the second arrival
+fits the admission stage. It fails on the order with
+an arrival before either publication, regardless of how
+its nine bits are encoded. These are cuts between
+separate events. Fusing publication into arrival, writing
+to a readable external buffer, or delaying the second
+arrival so that the early reader gets its slot changes
+the cut and needs a new service comparison.
+
+For example, declare abstract slots 0 through 3, with
+\(a\) supplied in slot 0, \(b\) in slot 2, and both
+readers due by the end of slot 3. Reserve slot 2 for
+arrival, with neither reader able to publish there.
+Suppose slot 1 is
+available on the early reader's output path in one
+configuration. Use it for \(a\) and serve \(a+b\) in
+slot 3. In a second configuration the early path is
+blocked in slot 1 by required work and can serve
+\(a\) in slot 3. With independent reader paths in
+slot 3, or two ordered publication subslots there,
+both still meet the declared deadlines if sixteen bits
+survive the earlier arrival. The comparison prices the
+early path reservation versus a seven-bit difference
+in the information needed at the constrained cut. It
+does not assign a physical latency or account for
+intermediate adder wires as register bits. If an
+existing schedule can release the early response at
+the same memory cost, require that schedule as the
+static control before proposing a new port.

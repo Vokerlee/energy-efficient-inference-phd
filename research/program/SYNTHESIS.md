@@ -42,23 +42,23 @@ itself imply earlier output. A storage lower bound for one order can fail
 after another legal lowering changes the last read.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
-gives the ordering test. [Resource comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/resources.md)
-cover transformations, vector work and simultaneous storage. The
+gives the ordering test and the
 [result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
-shows an exact savings witness at matched deadlines. The
-[Wan queue example](history/V2.md#v2-011) shows how a reduction at
-one end of a link can create an equally large reservation at the other.
-The [local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
-changes the feasible tile period under a matched exact-output contract.
-Its [cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
-shows why preloading weight bytes and making them selectable on each
-issue are distinct capabilities.
+gives a savings witness at matched deadlines.
+The [Wan queue](history/V2.md#v2-011) can move a reservation
+between ends of a link. The
+[local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
+changes the feasible tile period. Its
+[cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
+separates resident weights from weights selectable on issue.
 The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
 and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
-show how competing edges fill a service window. An earlier slot or
-one exact shared update can change feasibility. The
+show how competing edges fill a service window. The
 [K-packet test](SERVICE.md#when-processing-k-packets-early-shortens-the-late-path)
-subtracts padding and unhidden work from early issue savings.
+charges padding and unhidden work. The
+[remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
+derives exact logical state at each cut and shows when an
+early publication lowers the peak.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
