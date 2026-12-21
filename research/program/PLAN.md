@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-099](history/V2.md#v2-099). Bound the error of moving the quantizer from the discrete input domain and actual reader.
-- **Known.** A visible non-basis rounding jump prevents exact transfer across a linear transform. Two reachable inputs with the same early codes can witness the obstruction even after a nonlinear reader.
-- **Next.** Establish matched upper and lower bounds on a bounded graph class and derive when an early shared code can save storage or service.
-- **Stop.** A mathematical obstruction matters only when it is reachable on the admitted inputs and changes a numerical acceptance or physical design decision.
+- **Focus V2** · [V2-100](history/V2.md#v2-100). Determine when dependence among transformed terms invalidates interval-based cut selection.
+- **Known.** Two attainable endpoints per output solve the finite early-code tolerance test under signed monotonicity. Exact numerical admission can still trade a smaller window for a slower downstream link.
+- **Next.** Seek an exact extension for a small shared source component with competing signs, and test whether it changes a priced early or late choice.
+- **Stop.** A tighter numerical guard matters only if it changes an allowed architecture at matched output tolerance, service and storage.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-099) | Exact quantizer transfer depends on which rounding thresholds remain visible to the receiving graph. | Determine which reachable jumps and service costs govern the placement at a common nonzero tolerance. |
+| [V2 · Unity](history/V2.md#v2-100) | Signed monotonicity gives an exact finite-cell error test and preserves a real window-versus-link choice. | Derive a useful test when shared signed paths make independent intervals too pessimistic. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

@@ -5253,3 +5253,97 @@ zero row. A Winograd path with early input codes
 can still meet a shared output tolerance. Its
 numerical acceptance and its extra transform code
 width, traffic and service are separate claims.
+
+## Exact rounding-transfer error on a finite code cell
+
+Fix an early code \(c\). Suppose the legal input
+cell \(X_c\) is the Cartesian product of finite,
+nonempty coordinate sets with extrema \(\ell_i,h_i\).
+For independent source lattices and componentwise
+fixed-scale quantization this holds by intersection
+of each lattice with its rounding bin, including
+the specified tie rule. The early route produces
+one fixed output vector \(y_c\) on this cell.
+Write \(F(u)\) for the late route evaluated on
+the actual source input \(u\in X_c\).
+
+**Endpoint test.** For an output coordinate
+\(j\), suppose there is a known orientation
+\(\sigma_{ji}\in\{-1,1\}\) in which \(F_j\)
+is nondecreasing in every source coordinate \(i\).
+Choose \(v_j^+\) by taking \(h_i\) for positive
+sign and \(\ell_i\) for negative sign. Choose
+\(v_j^-\) with the opposite endpoints. These
+vertices are admissible and give the exact range
+endpoints by coordinatewise monotonicity.
+The resulting worst-case absolute coordinate
+error is
+\[
+  \sup_{u\in X_c}\|F(u)-y_c\|_\infty
+  =
+  \max_j\max\{
+       |F_j(v_j^-)-(y_c)_j|,
+       |F_j(v_j^+)-(y_c)_j|
+    \}.
+\]
+Each coordinate can use different vertices.
+The identity exchanges two finite maxima.
+For a positive fixed tolerance \(\epsilon_j\)
+per coordinate, also test the same expression
+with each absolute difference divided by
+\(\epsilon_j\). The criterion is then necessary
+and sufficient for all coordinate tolerances.
+An input-dependent relative denominator is
+a separate comparison. Outputs sharing an
+orientation can share the endpoint evaluations.
+
+For \(F(u)=B r(Mu)\), a sufficient condition
+is that all nonzero terms \(B_{jk}M_{ki}\) have
+the same sign for each \((j,i)\). Each rounded
+term is coordinatewise monotone with that
+sign, since \(r\) is nondecreasing. More
+generally on a scalarized acyclic graph,
+give an edge a sign when its operation is
+monotone in that argument throughout the
+admitted region. Corners are exact when
+all paths from source \(i\) to output \(j\)
+agree in sign. To verify the sufficient
+condition, propagate the set of possible sign
+products in topological order, multiplying
+edge signs and taking unions at a join. An
+unproved sign must be treated conservatively.
+The argument uses induction on the acyclic
+graph. It allows monotone nonlinearities such
+as a rectifier, maximum or saturation, and
+includes multiple readers. A later vector
+operation which mixes signs can invalidate
+the certificate. The condition neither requires
+independent intermediate values nor claims that
+a mixed path sign rules out true monotonicity.
+
+**Both shortcuts can fail when signs conflict.**
+On the reachable cell
+\(X_0=\{-1/2,-1/4,0,1/4,1/2\}\) of a
+unit-step nearest-even early code, take
+\(F(u)=r(4u)-2r(2u)\) and \(y_0=0\).
+Both endpoints give zero, while \(1/4\)
+gives one. The independent intervals for
+the two rounded terms give error at most
+four. Evaluating the five points gives exact
+worst error one. Such correlation is common
+to the two descendants of the same source,
+so treating their exact local ranges as
+independent can reject an admissible route.
+
+**Physical consequence.** Use the exact cell
+test to decide whether the early stored state
+is sufficient for a stated receiver tolerance.
+The reachability of the two vertices matters:
+the argument can overprice a joint source set
+that couples coordinates, even if the product
+enclosure guarantees an upper bound. An early
+state can save window bytes and increase bytes
+after an integer transform. Its tighter
+numerical certificate opens a candidate in the
+[physical comparison](ARCHITECTURE.md#when-the-same-error-budget-favors-different-cut-placements);
+it supplies neither the widths nor their service.

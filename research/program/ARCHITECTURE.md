@@ -2243,3 +2243,84 @@ migration. It does not show
 that a trained layer more often
 benefits from that choice or
 that its scales arrive on time.
+
+## When the same error budget favors different cut placements
+
+Use two candidate convolution lowerings with
+the same transform, fixed scales and receiving
+error budget. One stores pre-transform codes
+and forms the transform on integers without
+another quantizer. One stores high-precision
+source words and quantizes after the transform.
+The [finite-cell test](COMPOSITION.md#exact-rounding-transfer-error-on-a-finite-code-cell)
+can establish that both meet a common tolerance
+relative to the post-transform quantization
+route. Use a matched external reference instead
+when its error differs from that route.
+
+Let \(W\) be the number of simultaneously
+live source words in a fixed window order.
+Let \(b_E,b_L\) be their respective stored
+widths, and keep metadata, banking padding and
+other live allocations explicit. If all other
+window storage costs agree and
+\(W b_E\le C<W b_L\), only the early route
+can fit the window capacity \(C\) in that
+order. Conversely a width-limited output port
+can favor the late route. For example, an
+integer transform row with four coefficients
+in \(\{-1,1\}\) acting on signed byte
+magnitudes up to 127 has full-envelope
+magnitude 508. Ten signed bits cover it.
+A byte container is insufficient without
+a range constraint, more rounding or another
+encoding. With 16-bit containers, each produced
+integer activation takes two bytes, compared
+with one byte for the late byte code. This
+growth follows from the integer intermediate
+domain. It is not a claim about a fixed
+precision mode of the target matrix array.
+
+In an isolated pipelined model, suppose stage
+resources are independent and an idle
+allocation can be retained between repeated
+tiles. Let \(p_E,p_L\) be the initiation
+intervals with every remaining stage except
+the transform-to-matrix link accounted for.
+The link has \(\beta\) bytes per tick and
+must serialize \(s_E,s_L\) bytes per tile,
+including scales, alignment and any spill.
+With fixed per-tile link service and enough
+handoff storage for its periodic schedule,
+the steady periods are
+\[
+  P_E=\max(p_E,\lceil s_E/\beta\rceil),\qquad
+  P_L=\max(p_L,\lceil s_L/\beta\rceil).
+\]
+Each term is a throughput lower bound and
+the isolated stages admit initiation at the
+maximum, shifted by their fixed stage
+latencies. Charge the corresponding first-tile
+latency separately. If stages share DMA
+ports, banks or compute, the max formula can
+be a strict relaxation. If stall-dependent
+window lifetime changes \(W\), compute each
+route's live set independently before
+testing its capacity.
+
+This gives a direct conditional reversal
+with the same numerical tolerance. In a
+small window store with the port to carry the
+expanded codes, early rounding can be the
+only feasible one of the two routes. Increase
+window capacity and hold the link fixed with
+\(\lceil s_E/\beta\rceil>P_L\); late
+rounding now has the shorter period whenever
+its window and first result fit the deadline.
+The reverse choice requires neither an
+energy assumption nor a new quantization
+rule. A third route with fused code packing
+or recomputation must be included before
+claiming a device optimum. Transform order,
+joint port service and receiver reachability
+remain part of one feasible schedule.
