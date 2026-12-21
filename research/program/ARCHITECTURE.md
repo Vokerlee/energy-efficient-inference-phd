@@ -2128,3 +2128,118 @@ unique byte count in the plane
 banks, or cover a matrix mapping
 that performs multiple independent
 reductions in one issue.
+
+## Shared late pairing with a common inverse accumulator basis
+
+The [inverse-state derivation](COMPOSITION.md#which-early-inverse-state-is-needed-for-late-partner-choices)
+shows that a simultaneous partner switch of
+the three early row triplets does not need
+another retained vector while all four
+partial outputs remain live. A concrete
+inverse implementation need not correct
+the old accumulators at the instant of
+the switch. Let \(y\) be the default
+early inverse state in spatial order
+\((00,01,10,11)\). In the switched mode
+the same early forms contribute
+\[
+  M y=(y_{00},\ y_{00}+2y_{01},\ y_{10},\ y_{10}+2y_{11}).
+\]
+Keep a common integer state
+\(z=(y_{00},2y_{01},y_{10},2y_{11})\).
+The default mode decodes \(z\) by
+halving the right column; the switched
+mode decodes it by adding left to
+right. In the exact model the
+default divisions are exact, and
+the switched path does not divide.
+
+A late form with complete spatial
+coefficient vector \(c\) has \(c_{00}=0\)
+in both modes. Accumulate it into
+the common state with coefficients
+\[
+\begin{aligned}
+ &(0,2c_{01},c_{10},2c_{11})&&\text{in the default mode},\\
+ &(0,c_{01},c_{10},c_{11}-c_{10})&&\text{in the switched mode}.
+\end{aligned}
+\]
+The late row-triplet forms touch the
+right column. The remaining forms
+touch the bottom row. Both masks
+stay within those supports after
+this change of basis, so both modes
+keep at most one update on each
+checkerboard accumulator bank per
+paired return. The early updates
+keep the same supports as before,
+with doubled coefficients in the
+right column. Under the declared
+fixed-point representation this
+uses signed shifts and additions,
+and still needs a finite-word
+range check for the scaled
+coordinates. For instance, the
+prior bound \(36 C X W\) per
+primitive plane and at most
+twenty-one plane uses with coefficient
+magnitudes at most two gives the
+conservative bound \(1512 C X W\)
+before egress conversion. At
+\(C=128,X=W=7\) this and its
+two-term sum fit signed 32 bits.
+
+At egress the switched mode needs
+two vector additions, one per output
+row. Each addition reads one vector
+from each inverse bank. If only
+one read per bank can be used
+in a tick, reserve two final
+conversion ticks once the last
+paired return update is complete.
+With eleven issues laid out as in
+the [warm tile calendar](#a-conditional-thirteen-tick-paired-plane-calendar),
+the last update uses the phase
+corresponding to issue tick eleven.
+The two serial conversion ticks
+then fit before the next tile's
+return phase with period fourteen.
+Use the earlier thirteen-tick
+link pattern with one idle tick
+added and a completed-tile drain
+phase after conversion. No extra
+plane issue is needed. At period
+thirteen, the same conservative
+non-overlapped ordering leaves
+only one conversion tick; retaining
+thirteen would need overlap or
+additional read/capture paths.
+This is a sufficient calendar
+under the given feed and port
+conditions, not a lower bound
+against every possible fused
+egress implementation.
+
+Keeping the early left corner
+available locally until egress
+conversion is part of the proof.
+An early external consumer can
+receive a copy, but reclaiming
+the accumulator before conversion
+changes the state constraint.
+Only the shared row-triplet choice
+has the displayed common basis;
+the [independent-mode rank
+bound](COMPOSITION.md#which-early-inverse-state-is-needed-for-late-partner-choices)
+requires more information.
+The late scale signal and both
+prepared weight routes must fit
+the same matrix issue deadline.
+The construction specifies a
+small change to the inverse and
+egress stages that can support
+the choice without live-plane
+migration. It does not show
+that a trained layer more often
+benefits from that choice or
+that its scales arrive on time.
