@@ -7656,3 +7656,70 @@ The result preserves every declared frontier response.
 If a later operation ignores some distinctions among
 these responses, a narrower frontier contract may need
 less state.
+
+## Convolution origin correction respects padding and nonlinear boundaries
+
+Let \(x_{p,c}=r_{p,c}+a_{g(c)}\) at each valid
+spatial position \(p\) and channel \(c\), with one
+origin per channel group shared across all positions
+read by the convolution. Let \(V(p)\) be the kernel
+offsets that address valid positions for output \(p\),
+and \(w_{o,c,d}\) the fixed weight for output channel
+\(o\) and offset \(d\). If the lowered residual also
+uses literal-zero padding, the exact correction is
+\[
+        h_{o,V(p)}
+        =\sum_g a_g\sum_{c:g(c)=g}\sum_{d\in V(p)}w_{o,c,d}.
+\]
+It is independent of the output position within a
+class with the same valid offsets. A full stride-one
+3-by-3 same-padded rectangular map of height and width
+at least three has at most nine such classes: each
+axis has a beginning, an interior and an end. An
+interior tile has only one. Their actual correction
+vectors may also coincide if the summed weights agree.
+A 1-by-1 projection at valid positions always has one
+class. The compiler can form the fixed sums once.
+Runtime origins are still needed to form the correction.
+
+Alternatively extend the residual to the padded
+positions by supplying \(-a_{g(c)}\). Then \(x=r+a\)
+holds even at the literal zeros of the original input.
+Every output uses the *full* weight sum as its
+correction, including at the border. This trades the
+extra correction classes for generating and consuming
+nonzero padded lanes. It requires the residual format
+to represent those synthetic lanes and the lowering
+to inject them before its first arithmetic boundary.
+Zero-skipping and the DSP or matrix issue calendar
+can change. With exact arithmetic both implicit im2col
+and Winograd have the same spatial correction. Applying
+a padding replacement before a Winograd transform can
+affect more than one transformed operand. Moving an
+equivalent spatial correction to after the inverse
+requires keeping the correct sum before any mandated
+final rounding.
+
+The [archived SDXL topology](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-groupnorm-shared-source/README.md)
+has GroupNorm1 and the 1-by-1 shortcut consuming the
+same raw tensor. A common origin over each *full*
+GroupNorm group leaves its exact normalized response
+unchanged and induces a single spatial correction for
+the shortcut. The following SiLU then also sees the
+same input if the normalized values and their casts
+are preserved. This does not allow a different origin
+for each tile inside a GroupNorm group: examples with
+two different tile offsets change the centered input
+even if each tile separately has a small residual.
+
+In particular, an origin removed from the *input of
+SiLU* cannot in general be restored as a fixed
+convolution output bias. For \(\phi(x)=x/(1+e^{-x})\),
+the unit-shift differences \(\phi(0)-\phi(-1)\) and
+\(\phi(1)-\phi(0)\) are \(1/(1+e)\) and
+\(e/(1+e)\), respectively. A following identity
+projection still distinguishes them. The 3-by-3
+convolution in this cut sees the nonlinear output;
+its valid convolution correction would concern a new
+origin defined on that output, with its own lifetime
+and arithmetic contract.
