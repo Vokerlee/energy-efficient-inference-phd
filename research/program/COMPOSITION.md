@@ -7091,3 +7091,119 @@ and every implicit common-scale alternative that skips the
 same packet fails in this fixture. The example uses finite
 exactly representable values. It does not claim that deciding
 the mask is free or that all masks improve a real receiver.
+
+## Exact relative error test from a joint source Gram matrix
+
+At a linear receiver compare the activation \(x\) and the
+candidate \(x+e\), where \(e\) is the realized source
+quantization residual. With \(H=W^{\mathsf T}W\) and
+relative tolerance \(\epsilon\), acceptance means
+\[
+              e^{\mathsf T}He-\epsilon^2 x^{\mathsf T}Hx\le0 .
+\]
+The inequality remains defined at a zero reference output and
+then requires zero output error. It accounts for the linear
+receiver only. Finite accumulator changes, other nonlinear
+readers and final rounding need their own error terms or a
+different matched test.
+
+Suppose the observer knows only the source Gram entries
+\(X=\|x\|^2\), \(E=\|e\|^2\), \(J=x^{\mathsf T}e\).
+Do not assume it knows their orientation relative to \(W\).
+Let \(\lambda_+\) and \(\lambda_-\) denote the largest
+and smallest eigenvalues of \(H\). Set
+\[
+             T=E-\epsilon^2 X,\qquad
+             D=\epsilon^2(XE-J^2).
+\]
+The matrix \(ee^{\mathsf T}-\epsilon^2xx^{\mathsf T}\)
+has at most one positive and one negative eigenvalue. Including
+zeros when the rank is below two, the signed pair is
+\[
+               \mu_\pm=\frac{T\pm\sqrt{T^2+4D}}2.
+\]
+For independent \(x,e\), the determinant on their span is
+\(-D\) and its trace is \(T\). For a collinear or zero pair,
+the formula gives the one nonzero eigenvalue and zero if
+needed. The exact maximum of the relative error test over all
+orientations with the known Gram matrix is
+\[
+                   R=\lambda_+\mu_+ + \lambda_-\mu_- .
+\]
+Indeed, in an orthonormal eigenbasis of the rank-two test
+matrix, its positive direction contributes at most
+\(\lambda_+\mu_+\) and its negative direction at most
+\(\lambda_-\mu_-\) by the Rayleigh bounds. A common rotation
+of \(x,e\) preserves their Gram entries and can map those
+directions onto the two extremal eigendirections of \(H\).
+In the rank-one case only the relevant extremal direction is
+needed. This is sharp for the orientation relaxation. The
+actual quantizer or graph can restrict orientations; a
+worst-case negative claim on that graph needs a reachable
+witness or a justified relaxed-domain claim.
+
+Using \(J\) never weakens the corresponding bound with the
+two norms alone under the same relaxation. Dropping \(J\)
+allows the zero-correlation extremum, reducing to the separate
+spectral envelope \(\lambda_+E-\epsilon^2\lambda_-X\)
+when two independent source directions are available. For a
+rank-deficient nonzero receiver, \(\lambda_-=0\) and
+\(R=\lambda_+\mu_+\). For positive \(\epsilon\) and a
+noncollinear pair, \(XE-J^2>0\), so \(\mu_+>0\).
+Thus no orientation-invariant function of these three moments
+alone certifies this pair in the relaxed model. A collinear
+pair passes when \(T\le0\). If the observer already computes
+the two norms of \(x\) and \(x+e\) and the residual norm,
+the cross term follows from
+\(2J=\|x+e\|^2-X-E\), with the corresponding finite
+accumulation error accounted for.
+
+There is also a finite ambiguity under an actual quantizer.
+Take \(W=(1,0)\) and the two inputs
+\((1,1/256)\) and \((1/256,1)\). The finest covering
+dyadic INT8 step is \(1/64\) for both. Rounding retains the
+unit coordinate and turns the smaller one into zero, so the
+two source–residual pairs are coordinate permutations with
+identical Gram entries. Output relative errors are zero and
+one respectively. Both reference outputs are nonzero and
+all operands are exactly representable. Any tolerance strictly
+between zero and one requires distinguishing these two inputs.
+
+### Directional observations and affine receivers
+
+For an affine receiver \(Wx+b\), decompose
+\(b=Wz+b_\perp\) with \(b_\perp\) orthogonal to the range
+of \(W\). All quantities in this decomposition can be computed
+from the fixed receiver. Apply the test to \(x+z,e\) and add
+\(-\epsilon^2\|b_\perp\|^2\) to the result. Computing the
+shifted Gram matrix from the unshifted one requires the two
+additional scalar projections on \(z\) as well as fixed
+constants. Bias therefore cannot be assumed free in the
+runtime observation unless an existing path already supplies
+those values.
+
+One can also observe the coordinates of both vectors on a
+fixed invariant subspace of \(H\), for example selected
+right singular directions of \(W\). Evaluate their contribution
+\(C_0\) exactly and subtract their Gram entries from the
+whole-source entries. Compute \(R\) on the orthogonal
+complement using its own spectral extrema. Orthogonality in
+both source and receiver quadratic form yields an exact
+orientation-relaxed test \(C_0+R\le0\), including the bias
+constant in \(C_0\) if present. An arbitrary observing
+subspace can have cross terms with its complement; omitting
+them is unsafe. The complement can be zero-dimensional,
+in which case only the observed contribution remains.
+
+The hot test can avoid a square root. With certified spectral
+bounds \(A\ge\lambda_+\) and \(0\le B\le\lambda_-\),
+compute \(L=-2C_0-(A+B)T\) and accept if
+\[
+          L\ge0,qquad
+          L^2\ge(A-B)^2(T^2+4D).
+\]
+For exact extrema and exact Gram entries this is equivalent
+to the orientation-relaxed test. Spectral enclosures yield
+a sufficient test and do not weaken safety. Exact wide
+integer arithmetic or certified outward arithmetic still has
+to justify the comparisons and their product widths.
