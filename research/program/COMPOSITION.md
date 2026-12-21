@@ -755,3 +755,103 @@ one-way link. A physically padded layout may hide
 the reduction, and subsequent saturation or a
 different rounding rule requires redoing the
 threshold and packing tests.
+
+### A common record before the late receiver is selected
+
+Suppose the decoder later selects either of the two
+receivers above, but the writer and its early descriptor
+producer do not yet know the selection. Both receivers
+remain feasible for every pair of inputs. Use exact
+operations, $s=256$, $W=4096$ and a four-bit one-way
+message. The domains and outputs are
+$$
+\begin{aligned}
+0&\le x<512s, & 0&\le y<256s,\\
+Q_1(x,y)&=\operatorname{clamp}(x-y,0,W),&
+Q_2(x,y)&=\left\lfloor(x-y)/s\right\rfloor.
+\end{aligned}
+$$
+Under the two separate receiver contracts the previous
+results give $(s_x,s_y)=(13,12)$ for $Q_1$ and
+$(14,12)$ for $Q_2$. With the receiver choice unresolved,
+the exact minimum is $(16,12)$. This is a joint lower
+bound even for an arbitrary four-bit partition of $y$
+and a common decoder that is granted knowledge of its
+bucket.
+
+For necessity some bucket contains $p\ge4096$ distinct
+$y$ values. Write $r\ge1$ for the number of residues
+modulo $s$ represented in that bucket. The floor
+receiver distinguishes at least $512r-1$ adjacent
+$x$ edges. The clamp distinguishes all edges in
+the union of intervals $[y,y+W-1]$ for the same
+bucket. These intervals are entirely in the $x$ domain.
+Group their union into disjoint contiguous components.
+A component whose intervals start at $p_j$ values of
+$y$ has a span of start values of length $L_j$.
+Since only $r$ residues can occur, any interval of
+length $L_j$ can contain at most
+$r\lceil L_j/s\rceil$ start values. Hence
+$L_j\ge s(p_j/r-1)$. The component length is
+$L_j+W-1$. Every interval of that length has at
+least $\lfloor(L_j+W-1)/s\rfloor$ points of each
+residue. For $W\ge2s+1$ this count is at least
+$p_j/r$. At least $(s-r)p_j/r$ of its clamp edges
+are thus absent from the floor edge set. Summing
+over components and adding the class at the start
+of the ordered domain, the number of $x$ profiles
+for the common record is at least
+$$
+512r+(s-r)p/r
+\;\ge\; 512r+\frac{256\cdot4096}{r}-4096
+\;\ge\;2\sqrt{512\cdot256\cdot4096}-4096
+\;>\;2^{15}.
+$$
+The second step uses $r\le s$ and $p\ge4096$.
+The third uses arithmetic-geometric mean. The largest
+bucket also needs at least 12 bits on the $y$ side,
+because both prescribed output maps distinguish its
+distinct $y$ values for some legal $x$.
+
+For a matching implementation, split the eight-bit
+quotient and eight-bit residue of $y$ into blocks of
+64. Reveal the two block indices, each made of two
+bits, before writing either record. With index
+$u$ for the quotient block and $v$ for the residue
+block, set $\ell=256\cdot64u+64v$. Retain
+$y'=y-\ell=256q+r_y$, where $q,r_y\in[0,63]$.
+This has a 12-bit representation. Let $x'=x-\ell$.
+Both receivers now depend on $x'-y'$ and never need
+$\ell$ after writing. Across all descriptors
+$x'\in[-49344,131071]$, and $y'$ always lies in
+the same product of a 64-element quotient interval
+and a 64-element residue interval.
+
+Build one ordered record for $x'$ over that domain,
+distinguishing adjacent values only where some $y'$
+changes either exact receiver output. The floor
+receiver uses 64 periodic edge residues and hence
+at most $705\cdot64=45120$ edges across this domain.
+The clamp edges lie entirely in
+$[0,16191+4095]$, at most 20,287 edges. There are
+at most $45120+20287+1=65408$ common classes, so
+a single 16-bit class index suffices. Decode through
+a representative in the class, the retained $y'$ and
+the chosen receiver. The class table can be defined
+by periodic edge counts outside one contiguous
+clamp interval and by dense edges inside it. The
+construction proves the bit budget, independently of
+whether rank and inverse-rank operations for that
+table meet a particular port calendar.
+
+The mode-agnostic payload is therefore 28 bits. Both
+separate optima, 25 and 26 bits, are below it even
+though the early message has equal length in all
+comparisons. Early knowledge of which vector receiver
+will run can change the best metadata operation and
+the retained record width simultaneously. When
+physical allocation rounds all three cases to the
+same pair of fields, this particular distinction
+does not by itself change peak capacity. At a finer
+packing grain it gives a quantitative target for
+either earlier receiver selection or a common codec.
