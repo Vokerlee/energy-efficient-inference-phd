@@ -3563,3 +3563,76 @@ early GEMMs, or permission to expose partial values to final
 readers. The comparison therefore identifies both the address
 reuse opportunity and the datapath operation a candidate must
 supply or schedule separately.
+
+## Which accumulator transformation belongs on which path
+
+The
+[scale relocation](COMPOSITION.md#moving-a-common-accumulator-scale-to-the-output)
+gives a compiler alternative to an
+[in-place scaled preload](#when-the-final-address-can-hold-the-early-projection).
+This alternative uses the same accumulator slot and transforms
+the late contraction operands instead. Apply the compensating
+scale on the last existing output store or a next-reader route
+that already accepts the same wider representation and service.
+It pays no extra result pass only when the operand preparation
+and the outgoing transform can share their existing routes.
+A common scale known by the late issue can be metadata if that
+operand's encoding actually supports an exponent change without
+changing its numerical values beyond the certified limits.
+A separately materialized late operand or an extra wide output
+transfer must be priced. A scale shared across an output row
+but varying between positions is naturally applied to LHS
+operands or their context, not to one common programmed RHS
+unless the schedule licenses per-position RHS changes.
+
+A commodity control already supports conversion on a result
+read. The
+[pinned Gemmini specification](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+exposes scaled-down input-width reads and unscaled full-width
+reads, alongside overwrite or accumulate writes. A scaled
+narrow output can suffice when the target output is already
+narrow at that point. The documented unscaled wide mode and
+narrow scaling mode by themselves offer no guarantee of a
+transformed wide preload within a dependent issue's interval.
+The existing wide read, vector transform and ordinary
+overwrite/reload remain the comparison route. Move a transform
+to a different read or format only when all receiver references,
+including exact fallback, still hold.
+
+For the paired Winograd tile the required arithmetic differs.
+An accumulator prefix that must be rounded and reused inside
+the K issue is consumed by the next dependent MAC before the
+finished pair can be read on egress. A transformer attached
+only to completed results cannot modify that recurrence
+while preserving the same issue. The
+[egress residue route](COMPOSITION.md#exact-separate-rounding-across-a-k-seam)
+instead leaves the recurrence exact, saves the first raw
+segment residue and corrects the final quotient by \(-1,0,+1\).
+A unary scale or round of the total does not have that residue.
+For example at step four, raw segments \((1,5)\) and \((3,3)\)
+have the same total six and separately rounded sums four and
+eight. The final low-bit prefix tap, quotient correction and
+deadline therefore remain part of the egress proposal. A separate
+plane route can avoid that tap, but the
+[ordinary and paired issue budgets](#preparing-paired-operands-without-a-full-transform-each-tile)
+then have different matrix and input-link service.
+
+| Candidate placement | Sufficient for the relocated late scale when | Sufficient for separately rounded paired Winograd when |
+|---|---|---|
+| One existing output conversion | The rescaled late operands and output format satisfy the common-scale proof, and conversion fits the reader window | It can access the first-segment residue and apply the bounded correction before the existing return |
+| Transform on external partial reload | The common scale is ready before the preload deadline or has a legal wait | The K seam already exposes the partial to this reload and the translated tie state is available later |
+| Transform on local K feedback | The early projection crosses this same feedback seam, or is explicitly routed there | The rounded prefix reaches the next MAC in time and the appropriate phase survives |
+| Separate vector pass | Required read, modify and write events fit at the same accuracy and deadlines | The interface exposes the segment values in time without consuming the savings in extra commands or transfers |
+
+One arithmetic block may share dyadic scaling, low-bit
+comparisons and quotient adjustment across modes if its source
+and destination paths provide the required operands within those
+windows. A shared operation on paper does not remove a tap on
+an internal state. In the archived 13-tick paired calendar, even
+one effective tick of delay on a required result loses the first
+corner if all updates remain separate.
+The [coalesced-corner route](#when-a-delayed-result-can-share-an-inverse-bank-update)
+restores that deadline only when both vectors and a shared
+addition are visible at the original bank-update tick. This
+makes availability and arbitration part of the hardware choice
+even in the case where both transforms can end at egress.
