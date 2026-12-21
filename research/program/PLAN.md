@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-102](history/V2.md#v2-102). Check when mixed graph structure or an existing aggregate changes the correction read bound.
-- **Known.** Exact thresholds can force every nonconstant interval read. A fixed scalar tolerance yields an exact read-versus-alphabet trade and a bank-slot feasibility test.
-- **Next.** Compare an ordinary producer aggregate, direct reads and delayed correction under one receiver tolerance and one shared physical calendar.
-- **Stop.** A bypass matters only when its required producer state, service and reuse improve a feasible architecture against the strongest available alternative.
+- **Focus V2** · [V2-103](history/V2.md#v2-103). Choose a jointly useful set of timely aggregates, including the cost of making them visible.
+- **Known.** Overlapping interval sums admit exact discrete minimax recovery via contracted prefix potentials. A set of records can help even when none helps individually.
+- **Next.** Derive a direct selection test for a single required interval and relate it to service under dedicated and shared ports.
+- **Stop.** A numerically exact aggregate route changes the architecture only if its production, residency and publication fit a matched bound.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-102) | Correction width and read deadline interact even at equal scalar tolerance. Independent bank quotas give a constructive deadline test. | Price an aggregate bypass in a common graph and calendar. |
+| [V2 · Unity](history/V2.md#v2-103) | Exact interval aggregates can jointly replace a raw read on a discrete code domain. | Infer which aggregates must be simultaneously visible and price that set. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
