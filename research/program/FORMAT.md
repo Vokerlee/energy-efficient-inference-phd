@@ -921,3 +921,126 @@ substantial saving in the example comes from one
 shared activation already being observable, rather
 than an additional dense matrix multiplication or
 inspection of the hidden late inputs.
+
+## When different scales can share one paired plane issue
+
+For an output lane \(j\), let integer activation
+words from planes \(a,b\) retain their codes.
+Let \(w_{p,j,k}\) be the fixed integer
+weight words and \(s_{p,j}>0\) the represented
+product scale for plane \(p\), including
+its activation and weight scales. The
+[paired Winograd inverse](COMPOSITION.md#combining-independent-winograd-planes-in-a-wider-k-issue)
+requires the signed sum of the two scaled
+plane products. One ordinary signed integer
+issue with one final scale \(\alpha_j\)
+can implement it exactly for arbitrary
+activation codes only if the concatenated
+signed effective coefficients are expressible
+in the form \(\alpha_j w'_{j,k}\).
+This follows by testing input vectors with
+one nonzero coordinate. Assume the effective
+coefficients are nonzero in at least one plane,
+dyadic, and the transformed RHS limit is
+symmetric \(|w'_{j,k}|\le L\).
+
+Precompute, for each plane and lane,
+\(M_{p,j}=\max_k|w_{p,j,k}|\)
+and \(g_{p,j}=\gcd_k|w_{p,j,k}|\).
+Let \(g_j\) be the greatest common
+dyadic unit dividing both
+\(s_{a,j}g_{a,j}\) and \(s_{b,j}g_{b,j}\)
+into integers, ignoring zero operands.
+This unit can be computed by putting
+the two dyadics over a common power-of-two
+denominator and taking their integer gcd.
+If any positive dyadic final scale is
+allowed, fusion is possible exactly when
+\[
+  \max_{p\in\{a,b\}} s_{p,j} M_{p,j}
+     \le L g_j .
+\]
+The effective coefficient vector divided
+by \(g_j\) is primitive. Any scale giving
+integral coefficients must divide its gcd
+by an integer factor, by the integer
+linear combination expressing that gcd.
+Thus no other scale can give smaller
+integer magnitudes. If the hardware
+requires a power-of-two final scale,
+use the largest power of two dividing
+both generators instead. One zero plane
+can be omitted; if both are zero no
+paired product is required. This test
+does not price weight rewriting, and
+competitive alternatives can change
+activation codes or retain separate
+scaled accumulators.
+
+For power-of-two product scales with
+at least one odd weight in each
+nonzero plane and lane, there is a
+simple early admission test. Let the
+activation exponents be \(e_a,e_b\)
+and static weight exponents be
+\(f_{a,j},f_{b,j}\). Define
+\(h_{p,j}=\lfloor\log_2(L/M_{p,j})\rfloor\)
+on lanes whose raw masses fit. The
+larger product exponent is aligned
+to the smaller by a left shift in its
+corresponding weight words. The lane
+passes exactly when
+\[
+ -h_{b,j}\le(e_a-e_b)+(f_{a,j}-f_{b,j})\le h_{a,j}.
+\]
+Intersect these intervals over lanes,
+after shifting them by the static
+exponent differences. One comparison
+of \(e_a-e_b\) with the resulting two
+endpoints then decides this pair across
+the tile. Lanes with only one nonzero
+plane are checked separately without a
+relative-shift constraint. For example,
+if both maxima are 63, both gcds are
+odd and the operand limit is 127, an
+exponent difference of one fits
+whereas two does not. No additional
+matrix product is needed to evaluate
+that admission flag.
+
+For a three-plane group with inverse
+relation \(-v_0+v_1+v_3=0\), any two
+compatible pair edges forming a spanning
+tree can be used. Choose the coefficient
+signs in each edge form to annihilate
+the same relation vector. The two
+returned forms are independent and
+span the needed two-dimensional row
+space. Thus one rejected pair need
+not force refusal of the entire group.
+If fewer than two edges pass, splitting
+into separate issues is a safe fallback
+at the original contract, but must be
+priced against the deadline. The new
+tree may change the inverse updates
+and need a different priced schedule
+from the [13-tick example](ARCHITECTURE.md#a-conditional-thirteen-tick-paired-plane-calendar).
+
+[VS-Quant](../../literature/papers/2021-dai-vs-quant.md)
+already gives runtime per-vector scales
+and applies scales after reduced products.
+The point here is when two differently
+scaled products can legally become one
+return before that rescale. The
+[Wan precision frontier](https://github.com/Vokerlee/tensor-inference-experiments/blob/c4e17f5571b5ed7ef6b08d2a122aa50a698d7033/reports/statistics/2026-12-20-wan-fp8-precision-frontier/README.md)
+shows on a different operator why
+serialized rescale and matching RHS
+delivery can consume an oracle margin.
+It does not establish pair availability
+for the spatial Winograd formats.
+The exponent comparison is only
+actionable when the scale headers arrive
+before paired weights or issue are
+committed and when the returned lane
+scale can be applied on the inverse
+path with a proved finite-word budget.
