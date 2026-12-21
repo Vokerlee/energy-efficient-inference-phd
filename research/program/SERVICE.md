@@ -2174,3 +2174,94 @@ outcomes in that replay. These are calendar
 and assembly effects. They do not establish
 a lower count of unique raw source words in
 one convolution lowering than the other.
+
+## Exactly pricing word-pool and whole-packet assembly
+
+Fix each primary input word's read bank, release
+interval, and the issue time of the packet that
+consumes it. A read occupies one free bank slot,
+writes are fixed exclusions, and all words have
+equal size. Staging retains only the words already
+read until their fixed consumption times. Any
+requirements of later gather and issue that cannot
+overlap this stage must already appear in the read
+windows. These are the fixed-unit requests of the
+[bank-window criterion](#when-a-convolution-lowering-removes-source-bank-reads).
+
+For each bank scan free slots backward and put in
+each slot the eligible as-yet-unassigned read with
+**latest release**. Fix an arbitrary deterministic
+tie-break. If the read windows are feasible,
+this algorithm succeeds and minimizes staged
+words at every time. To see the claim, start from
+any feasible assignment and fix slots in the
+algorithm's reverse order. At slot \(t\), the
+chosen read was already in an earlier slot \(s\)
+unless it is in \(t\) itself. If \(t\) contains
+another read, exchange them. The displaced read
+has release at most the chosen read's release,
+which is at most \(s\), and its deadline is at
+least \(t\). If \(t\) was empty, move the chosen
+read from \(s\) to \(t\). Each step either keeps
+the occupied slots or shifts a read later;
+it never increases cumulative reads at any
+earlier cut. Consumption counts at these cuts
+are fixed, so the resulting staged-word profile
+is pointwise minimal across the feasible schedules.
+This statement also handles equal-width bank groups
+whose free slots are staggered by ingress.
+
+When the first word reserves a **whole packet
+slot**, two equally good word-pool schedules
+can require different slot counts. Let packets
+\(A,B,C\) each have two words. Before its
+consumption at the end of tick one, \(A\) reads
+both words in two independent banks at tick
+one. In a third bank, \(B\) reads one word at
+tick zero and its second word can use tick one
+or three. \(C\)'s first word can use the other
+one of ticks one and three; its second word is
+fixed at tick four. Consume \(B\) after reads at
+tick three and \(C\) after reads at tick four.
+Both placements have the same read and consume
+counts at every tick. Putting \(C\)'s first word
+at tick one opens three packet reservations;
+putting \(B\)'s second word there opens only
+two. Count live reservations after reads and
+before same-tick consumption in both cases.
+
+For interchangeable slots of fixed size, a precise
+feasibility test uses a candidate reservation
+start \(s_p\) for each packet \(p\) and the fixed
+end of its consumption. Restrict its word releases
+to at least \(s_p\). Require the resulting
+read windows to satisfy the independent
+bank-interval tests, and at every event require
+at most \(Q\) simultaneous packet intervals.
+These conditions are necessary for the actual
+reservation starts of any legal schedule.
+They also suffice: assign bank reads by the
+interval criterion and allocate interchangeable
+slots to the proposed lifetimes using an
+available slot at each start. The convention for
+coincident release and reservation must match
+the hardware. If reserving earlier than first
+read is unnecessary, choose the actual first
+read in the witness. Optimizing over start
+vectors can require search. The pointwise
+word result gives a lower bound, not an
+optimizer for that slot problem.
+
+In the
+[Wan gather replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+one and two beats reserve 128 and 256 B in
+the arena from the start. An abstract word
+pool can occupy fewer resident bytes and
+would not be a matched control for those
+reservations. The comparison above tells a
+compiler which of the two models it may use.
+Neither the exchange proof nor the fixed
+reservation test applies directly when
+dispatch times, bank assignment or available
+slots depend on the very staging choices
+being optimized.
