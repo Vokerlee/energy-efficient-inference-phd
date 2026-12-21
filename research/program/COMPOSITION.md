@@ -2784,3 +2784,100 @@ This comparison holds at the same exact graph
 output and asks which graph topology can use a
 given interface. It does not propose removing
 a required pair read from a fixed graph.
+
+## Exact state when a late reader uses LayerNorm
+
+Use the mean and variance of the declared group as in
+[Layer Normalization](../../literature/papers/2016-ba-layer-normalization.md).
+Let $z=X-\operatorname{mean}(X)\mathbf 1$ on a
+group of $B$ lanes. In exact arithmetic this reader
+returns $z/\sqrt{\|z\|_2^2/B+\epsilon}$ before
+elementwise affine parameters. Take fixed
+$\epsilon>0$ and nonzero gains on all lanes.
+The norm of the pre-affine result is a strictly
+increasing function of $\|z\|_2$. Therefore equal
+outputs have equal centered norms, equal scale
+and equal centered vectors. Conversely, adding a
+common offset gives precisely the same result.
+Positive epsilon matters: when $\epsilon=0$ on
+nonconstant inputs, positive scale is also an
+invariance.
+
+For independent bounded integer lanes, the joint
+output of LayerNorm and ReLU therefore has the
+same exact class count as one consistent component
+in the [overlapping pair-reader test](#overlapping-pair-readers-and-cycle-consistency).
+If any ReLU lane is positive it fixes the common
+offset. Otherwise the all-nonpositive box admits a
+canonical representative found by subtracting its
+minimum after translation to a nonnegative box.
+For signed INT4 the count is $16^B-8^B$. On a wide
+group the number of eliminable bits is much smaller
+than the ReLU-only estimate. This result uses the
+exact reader, not a claim that every finite
+LayerNorm implementation realizes those classes.
+
+**A finite-arithmetic certificate.** Consider the
+signed INT4 domain at $B=128$. Direct FP32
+summation, power-of-two averaging and subtraction
+can form the centered vector exactly: the sum is
+a bounded small integer and every centered value
+is a small integer divided by 128. Use the same
+positive finite scale $c$ for all lanes and
+assume each published output is a rounded version
+of $a_i=c z_i$ with relative error at most $u$
+on nonzero values, with zero preserved. Unit gain
+and zero bias are assumed for this finite result.
+For example, one FP32 multiplication followed by
+BF16 rounding meets $u<1/61$ when nonzero results
+are in the normal finite range. This reasonable
+precision bound does not require the approximation
+to the reciprocal norm itself to be exact; it
+requires that every lane use the same scale.
+
+Restrict inputs to two fixed anchor lanes
+$X_0=-8$ and $X_1=7$. Their exact scaled
+outputs satisfy $a_0\le a_i\le a_1$ and
+$a_0\le0\le a_1$. With $d=a_1-a_0>0$,
+the ratio $r_i=(a_i-a_0)/d$ equals
+$(X_i+8)/15$. Writing $e_i$ for the respective
+rounding errors, the observed ratio differs by
+$$
+\left|\widehat r_i-r_i\right|=
+\frac{|e_i-(1-r_i)e_0-r_i e_1|}
+     {|d+e_1-e_0|}
+\le\frac{2u}{1-u}.
+$$
+Multiply by 15 and round to the nearest integer to
+recover $X_i+8$ whenever $u<1/61$. Thus at least
+$16^{126}$ inputs remain distinguishable from the
+finite normalized output alone, even though its
+coordinate width is BF16. This is a distinguishability
+proof. A physical implementation need not run the
+ratio decoder to realize the lower bound.
+
+In the rounded-observer common-code example,
+where the largest late observation fiber has
+$5^{128}$ values independent of $X$, this gives
+at least $16^{126}5^{128}$ messages, or 802 bits
+after rounding up. A 128-lane INT4 path still
+requires four 32 B transactions even with an
+arbitrary common code. This holds for the stated
+FP32/BF16 order and exact observed normalization
+output. If an actual graph only consumes a
+coarser function of that output, the reader
+contract must be traced again.
+
+The finite condition is substantive. Even FP32
+input and output alone do not ensure shift
+invariance of an implementation. For example,
+the binary32 vectors $(0,2)$ and
+$(2^{24},2^{24}+2)$ have identical exact centered
+values. In a two-term binary32 sum the second
+sum is $2^{25}+2$, a halfway value that rounds
+to $2^{25}$, and the computed centered values
+become $(0,2)$ instead of $(-1,1)$. The example
+does not apply to the bounded signed INT4
+centering proof. It shows why the latter needs
+an explicit arithmetic path and input domain
+before drawing conclusions about a native kernel.
