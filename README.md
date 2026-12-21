@@ -9,9 +9,11 @@ to record an answer.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
-Then follow [steps 20–23](notes/README.md#core) from coordinated rounding to
-the [choice between more observations and more corrections](notes/core/observations-and-correction-modes.pdf).
-The last test asks whether the reader can use the distinction a statistic preserves.
+Then follow [steps 20–24](notes/README.md#core) from coordinated rounding to
+the [choice of observations and corrections](notes/core/observations-and-correction-modes.pdf).
+The [placement test](notes/core/safe-correction-before-matrix-readers.pdf)
+shows why the same correction can be safe before a matrix product and
+harmful before a padded convolution.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

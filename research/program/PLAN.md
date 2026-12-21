@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Gated products](../results.md#precision-before-a-gate) can require information before narrowing. [Correction directions](../results.md#observations-and-corrections) set a floor on what that information can repair. Additional actions and observations may complement or replace one another.
-- **Next.** Decide whether a physically available observation and correction change the same downstream loss. Use one fixed target and causal policy classes. Check whether even complete information can meet the target before pursuing better statistics.
-- **Stop.** A local change of norm, unmatched model scores or an unrestricted lookup on unique samples cannot decide this question. No further scalar gate variants.
+- **Known.** [Gated products](../results.md#precision-before-a-gate) can require additional information. [Response directions](../results.md#observations-and-corrections) limit what it repairs. [Placement](../results.md#placing-a-correction) determines where a common correction is safe. A safe rule can remove negligible error.
+- **Next.** Decide whether the best correction allowed by a resource budget can change an execution choice at one justified output threshold. Compare the required error reduction with the ideal ceiling before selecting a statistic or controller.
+- **Stop.** Close the correction branch if even the ideal ceiling is insufficient. Neither safety alone nor another scalar example justifies expanding the series.
 
 ## Questions for the defense
 

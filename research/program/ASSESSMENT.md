@@ -32,29 +32,29 @@ identified contribution relative to the closest existing apparatus.
 
 ## V2
 
-**Answer.** Partial. Feasibility requires compatible reader decisions and
-service. Prerequisites can generate programs. Receiver tests can force
-joint precision changes, working state and a record before narrowing.
-After mixing, a shared correction can preserve more directions than a
-single row suggests. With linear responses and squared loss, a common
-fit test characterizes when extra observation and correction cannot
-diminish each other's benefit for any target. The error outside the
-allowed response space survives even complete information.
+**Answer.** Partial. Feasibility needs compatible reader decisions and
+service. Receiver constraints can force joint choices, working state and
+separate records. The response limits what further information can
+repair. For linear readers there is a constructive placement test. Close
+the desired modes under reader Gram operators to find the smallest safe
+orthogonal correction. At padded convolutions, moving the correction
+to the window representation can restore a guarantee lost on the raw
+tensor. Universal nonincrease alone gives no positive benefit floor.
 
-**Basis.** [Interaction](../../notes/core/observations-and-correction-modes.tex),
-[placement](../../notes/core/precision-placement-for-gated-tensors.tex),
+**Basis.** [Placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
+[interaction](../../notes/core/observations-and-correction-modes.tex),
+[gate](../../notes/core/precision-placement-for-gated-tensors.tex),
 [shared sums](../../notes/core/state-for-shared-reductions.tex),
 [fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [family cost](../../notes/core/price-of-generality.tex),
-[programs](derivations/graph-to-precision-design.md),
-[joint condition](COMPOSITION.md#joint-continuation-condition) and
-[affine control](derivations/affine-baseline-equivalence.md).
+[programs](derivations/graph-to-precision-design.md) and
+[joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** The GRN archive confirms effects after mixing but does not
-identify a matched interaction or transfer the earlier product guarantee.
-A common downstream output and implementable policies remain decisive.
+**Missing.** Show that an accessible correction removes enough error
+to change an admissible execution at a justified common output.
+Nonlinearities, rounding and the cost of the correction can defeat it.
 
-**Reviewed through.** [V2-165](history/V2.md#v2-165).
+**Reviewed through.** [V2-166](history/V2.md#v2-166).
 
 ## V3
 

@@ -18,6 +18,8 @@ challenge a premise, recover a number or test a change of scope.
 distinguished. Equal error norms at a matrix output can have different
 effects after a projection. At a join, pairwise checks can miss a conflict
 across the whole set of readers.
+For linear readers, a shared correction can be safe without removing
+any of the error at the output of interest.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
@@ -27,6 +29,9 @@ makes this distinction constructive. It gives the minimum
 early mode alphabet for a defined checkpoint capacity and
 shows when the full assignment carries more information than
 the writer needs.
+The [placement test](../../notes/core/safe-correction-before-matrix-readers.tex)
+constructs a common safe projection and gives a separate upper bound
+on attainable error reduction.
 The [common clamp-or-floor record](COMPOSITION.md#a-common-record-before-the-late-receiver-is-selected)
 shows the cost of a late receiver decision itself, even
 when early operand messages have the same size. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)

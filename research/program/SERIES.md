@@ -106,13 +106,14 @@ alternatives and needs a specific unresolved service comparison.
 **Conclusion.** A common device can cost more than the hardest graph.
 For two integer resources, pairwise budgets need at most the largest
 internal gap in witnessed splits as slack. Prerequisites can generate
-programs. Receiver constraints can force joint choices, working state
-and separate records. Their costs differ. For linear responses, fitting
-new corrections by old ones across observation cells tests whether
-more information and more correction modes universally complement
-each other under squared loss.
+programs. A gate can force a separate record. Response directions
+determine how much further information can help. For linear readers a
+common invariant subspace determines safe correction placement. A small
+safe correction can become useful only on a family whose errors actually
+occupy its modes.
 
-**Basis.** [Interaction](history/V2.md#v2-165),
+**Basis.** [Placement and limits](history/V2.md#v2-166),
+[interaction](history/V2.md#v2-165),
 [product accuracy and storage](history/V2.md#v2-164),
 [shared sums](history/V2.md#v2-163),
 [receiver constraints](history/V2.md#v2-162),
@@ -134,5 +135,5 @@ closed choice. Neither excludes unmodeled alternatives. A safe mask alone
 cannot prove that every retained wide position is necessary. The earlier representative-set bound assumes known curves.
 Used archives remain development evidence.
 
-**Reopen when.** Reachable inputs and the downstream task expose the
-obligation at a real graph cut, or a stronger legal schedule removes it.
+**Reopen when.** A justified output threshold and a strong control let
+the removable error decide an execution choice for a workload class.

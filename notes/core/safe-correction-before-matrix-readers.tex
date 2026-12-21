@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathrm F}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Where can one correction reduce quantization error\\
+for every matrix reader?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A tensor may feed both a pointwise projection and a spatial convolution.
+We ask when a single rule applied before their weights are used can
+guarantee that neither reader's squared error increases. Window boundaries
+can force a change in where the rule is applied. The comparison is
+pointwise in the input tensor and requires no fitted distribution.
+
+\section{Start at the reader}
+Let $X,Q\in\R^{n\times k}$ denote reference and decoded activations,
+with positions in rows and channels in columns. Write $E=X-Q$.
+A correction changes $Q$ to $Q+C$ and the residual to $F=E-C$.
+For a right multiplication with arbitrary weights $W$, require
+\[
+                        \|FW\|_\F\le\|EW\|_\F .
+\]
+The Frobenius norm aggregates all positions and output channels. Both
+paths use the same weights and bias, with exact arithmetic. We compare
+the activation error at this output. Other errors and later nonlinear
+layers require separate treatment.
+
+\begin{theorem}\label{factor}
+For a fixed pair $E,F$, safety for every $W$ is equivalent to each of
+\[
+      F^T F\preceq E^T E,\qquad
+      F=L E \text{ for some }L\text{ with }\|L\|_2\le1 .
+\]
+Here $\preceq$ is positive semidefinite order and $\|L\|_2$ is the
+operator norm. The rule choosing $F$ can depend on the input.
+\end{theorem}
+\begin{proof}
+Test one weight column $w$ at a time and square the norms. The resulting
+quadratic inequality gives the matrix order. It also makes $Ew\mapsto Fw$
+well defined, since $Ew=0$ forces $Fw=0$. This linear map on the range
+of $E$ has norm at most one. Extend it by zero on the orthogonal
+complement to obtain $L$. Conversely such an $L$ contracts every column.
+\end{proof}
+This elementary factorization identifies the relevant direction of
+action. Left multiplication acts on positions, even when the reader
+mixes channels in an unknown way. Reducing the source norm alone gives
+only a trace inequality and can destroy cancellation at the reader.
+
+\newpage
+\section{A current-input rule with a finite representation}
+Suppose only a single row $c^T$ can be added to every position.
+Set $m=E^T\one/n$ and $E_0=E-\one m^T$, so $\one^T E_0=0$.
+Orthogonality gives
+\[
+   \|(E-\one c^T)W\|_\F^2
+       =\|E_0 W\|_\F^2+n\|(m-c)^T W\|_2^2 .
+\]
+Safety for all $W$ therefore holds exactly when
+\[
+                c=\alpha m,\qquad 0\le\alpha\le2 .
+\]
+Indeed every weight orthogonal to $m$ must annihilate $c$. The
+remaining scalar condition is $|1-\alpha|\le1$. If $m=0$ only zero
+is safe. Exact mean compensation is optimal among constant corrections
+for every reader simultaneously. Its removable error is
+$D_W=n\|m^T W\|_2^2$. This can be zero even at large source error.
+
+\paragraph{Finite precision can change the verdict.}
+For $m=(1,1/3)^T$ and $w=(1,-3)^T$, the mean has zero response.
+Rounding the components independently to $c=(1,0)^T$ adds $n$ to
+the squared error. The same issue arises for arbitrarily small
+noncollinear errors.
+
+Suppose entries of $E$ are on the grid $u\mathbb Z$, $u>0$.
+Accumulate the integer vector $s=E^T\one/u$ exactly. Let $g$ be
+the greatest common divisor of its absolute entries for $s\ne0$.
+With correction grid $u2^{-f}\mathbb Z$ and no magnitude limit,
+a nonzero safe correction exists precisely when $n\le2^{f+1}g$.
+The integer points on the line through $s$ are multiples of its
+primitive vector $s/g$. Thus the smallest positive factor is
+$n/(2^f g)$, which must be at most two. Equality leaves the error
+unchanged. This is a feasibility test, not a required runtime operation.
+
+\paragraph{One common binary shift.}
+Choose a power of two $d$ minimizing $|1-n/d|$ and set $c=us/d$.
+For $a\le n\le2a$ with $a$ a power of two, the alternatives $a,2a$
+tie at $n=4a/3$. Hence $|1-n/d|\le1/3$ and the decrease is at least
+$8D_W/9$. This fraction applies only to the removable component.
+The shifted sum must be represented exactly, without overflow or a
+second independent rounding. Each disjoint group of rows may use its
+own shift when the same grouping is used across channels.
+
+\newpage
+\section{Why zero padding defeats a shared spatial rule}
+For a finite rectangular image, flatten the spatial positions. Let
+$S_t$ shift an image by offset $t$, inserting zeros outside the rectangle.
+A stride-one convolution with output of the same size has error
+\[
+                    \mathcal D(E)=\sum_{t} S_t E W_t .
+\]
+First consider a single column on a three-position line and the filter
+$I-S$, where $S$ shifts down one place with zero at the top.
+For $E=(0,1,1)^T$ the output error is $(0,1,0)^T$. Subtracting the
+mean gives output error $(-2/3,1,0)^T$. Its squared norm rises from
+$1$ to $13/9$. With circular padding the constant would cancel.
+
+\begin{theorem}\label{raw}
+Assume at least two channels. Consider a fixed linear rule $F=T(E)$
+on the raw image, independent of weights. Require nonincrease for
+every real residual and every convolution whose independently selectable
+taps include the center and both unit shifts on each spatial axis.
+Then $T(E)=\lambda E$ with $|\lambda|\le1$. Conversely these rules work.
+\end{theorem}
+\begin{proof}
+Center-only filters give all right multiplications. If one input column
+is zero the corresponding residual column must remain zero. By linearity
+each column is transformed separately by some $L_i$. If two columns
+are equal a center filter subtracting them must still give zero, so
+$L_i=L_j=L$ for all pairs. The center test also gives $\|L\|_2\le1$.
+
+Choose two source columns $x,S_t x$ and a filter subtracting the second
+column from the shifted first. Zero output must remain zero. Hence
+$S_t L=L S_t$ for every listed shift. The joint kernel of the two shifts
+toward the top and left edges is the span of the top-left corner vector.
+Thus $L$ maps that vector to a scalar multiple of itself. The opposite
+shifts generate every coordinate vector from this corner. Commutation
+forces the same scalar everywhere. Sufficiency follows by linearity.
+\end{proof}
+Consequently a fixed linear correction of rank less than the full raw
+tensor dimension can give this universal guarantee only by doing
+nothing. This statement concerns the rank of the map $E\mapsto E-T(E)$.
+It excludes neither adaptive nonlinear rules nor filters with restricted
+weights. In particular it does not apply directly to depthwise filters.
+
+\newpage
+\section{Move the correction to the window representation}
+Write $Z=[S_1 E\ \cdots\ S_b E]$ for the residual in the logical window
+matrix, with $b$ taps, and stack the $W_t$ vertically into $W$.
+Then $\mathcal D(E)=ZW$. The rule on page~2 applies to $Z$ without
+requiring an explicit im2col array. For each tap the necessary sum is
+\[
+        s_t^T=\one^T S_t E=(S_t^T\one)^T E .
+\]
+With $d$ chosen for the number of output positions, add $s_t^T/d$ to
+each decoded row at tap $t$. The new output residual is exactly
+\[
+     \mathcal D(E)-\one\,\frac{\sum_t s_t^T W_t}{d}
+        =\left(I-\frac{\one\one^T}{d}\right)\mathcal D(E).
+\]
+Thus the same $8/9$ bound holds for the spatial mean component of the
+convolution output error. No filter weights are required to choose the
+input offsets. A single corrected raw image generally cannot express
+this operation. Even a synthetic padding lane may need a nonzero offset.
+
+\paragraph{How many linear summaries?}
+Set $H=[S_1^T\one\ \cdots\ S_b^T\one]$. For a channel residual $e$ the
+desired vector is $H^Te$. Recovering it for all real $e$ from fixed
+linear summaries $Be$ requires $\ker B\subseteq\ker H^T$, even with a
+nonlinear decoder. A basis of the columns of $H$ attains the resulting
+minimum of $\operatorname{rank}H$ scalar summaries per channel.
+This counts final linear coordinates, not accumulator widths or peak
+memory. A fixed filter can require fewer.
+
+For circular shifts the masks all equal $\one$. For a zero-padded
+$3\times3$ kernel on a rectangle with both sides at least three, the
+rank is nine. Along each axis the masks are all ones, all except the
+first, and all except the last. They are independent by testing an
+interior point and the two ends. Their nine tensor products are
+independent. One can accumulate disjoint corner, edge and interior
+sums and combine them to form the masks.
+
+\paragraph{A common target for two lowerings.}
+An implicit im2col implementation can add offsets as operands are decoded.
+An exact Winograd implementation can add the equivalent output correction
+after the inverse transform, paying for the weighted sum and broadcast.
+The proof gives neither a free correction nor permission to move it
+through intermediate rounding. Replacing a raw image before Winograd
+by its mean-corrected version is a different operation.
+
+\newpage
+\section{Choosing the cut in a mixed graph}
+For a fixed linear downstream response $D$, including all paths to
+one output, consider removing the orthogonal projection $P e$ of a
+vectorized error $e$. Universal nonincrease is equivalent to
+\[
+               (I-P)D^T D P=0 .
+\]
+Indeed for $u\in\operatorname{range}P$ and $v\in\ker P$ the inequality
+$\|Dv\|^2\le\|Dv+tDu\|^2$ for every real $t$ requires and suffices for
+$\langle Dv,Du\rangle=0$. For several separate output requirements,
+apply this test to each reader. For a joined output, add the paths
+before testing. A later coordinate gate that varies over positions can
+break the orthogonality. For example, keeping only the first entry of
+$(0,1)^T$ gives zero until mean removal changes it to $-1/2$.
+
+\paragraph{Constructing the smallest safe extension.}
+If the correction must include a subspace $U_0$, repeatedly set
+\[
+             U_{j+1}=U_j+\sum_r D_r^T D_r U_j ,
+\]
+where $r$ indexes mandatory readers. Stop on equality. In finite
+dimension this terminates. The result is invariant under every displayed
+operator, so its orthogonal projection passes every test. Every safe
+extension must contain each iterate by induction. A full resulting
+space rules out a smaller fixed orthogonal correction containing $U_0$.
+This is a design calculation, not extra matrix work at inference.
+
+\paragraph{Connection to activation statistics.}
+With channel gains $g,\hat g$ constant across positions, one can form
+the column sums of $E=X\operatorname{diag}(g)-Q\operatorname{diag}(\hat g)$
+from sums of $X,Q$ even if the gains arrive later. The following
+pointwise matrix projection then obeys the mean guarantee. Changing the
+gains again as a consequence of the correction, changing weights between
+paths or inserting a nonlinear operation requires a new response model.
+
+\paragraph{Scope.}
+The \href{observations-and-correction-modes.pdf}{previous interaction test}
+compares optimal policies. Here a fixed rule works on unseen inputs
+within the stated arithmetic. The
+\href{../others/convolution/spatial-affine-transport.pdf}{spatial transport note}
+concerns an exact change of basis. Mean compensation itself appears in
+\href{https://doi.org/10.3233/FAIA250834}{Peng et al., GCQ-ViT}.
+The results above derive safety conditions and placement limits.
+They do not estimate task quality, hardware time or the observed share
+of error carried by a spatial mean.
+\newpage
+\section{When is a safe correction worth pursuing?}
+Take any orthogonal projection $P$ on the positions and apply $C=PE$.
+For the given residual and any nonzero response $Y=EW$ the fraction of
+squared error removed is
+\[
+                        f(W)=\frac{\|P Y\|_\F^2}{\|Y\|_\F^2}.
+\]
+Write $U$ for an orthonormal basis matrix of the column space of $E$.
+The minimum and maximum of $f$ over all such $W$ are the extreme
+eigenvalues of $U^TPU$. Indeed each nonzero column contributes a
+Rayleigh quotient on that space. The fraction is their weighted
+average, and a single column can realize either extreme.
+
+If $\operatorname{rank}P<\operatorname{rank}E$, some weight vector
+therefore gives a nonzero response and \emph{no improvement}. For the
+mean projection the largest possible fraction is
+$\|U^T\one\|_2^2/n$. Even a large mean in one activation channel does
+not imply a large removable fraction for the deployed matrix.
+
+\paragraph{A ceiling at the actual output.}
+For a fixed $Y$ grant an oracle the best spatial correction of rank
+at most $r$. If $\sigma_i$ are the singular values of $Y$ in decreasing
+order, the maximum removable fraction is
+\[
+                \frac{\sum_{i\le r}\sigma_i^2}{\sum_i\sigma_i^2}.
+\]
+To see this, project onto the column space of any candidate correction.
+For that space, orthogonal projection of $Y$ gives its best approximation
+and can be realized by $PE$ before the matrix. In a left singular basis,
+the captured energy is $\sum_i\sigma_i^2 p_i$ where $p_i$ are diagonal
+entries of the projector, between zero and one with sum at most $r$.
+The first $r$ left singular vectors attain the bound. This is the
+classical low-rank approximation bound, here used to screen the
+entire correction class. The oracle can depend on the unknown output.
+
+\paragraph{Negative control.}
+If the rows of $Y$ are uncorrelated, centered and have common expected
+squared norm $v>0$, the expected energy in the spatial mean is $v$,
+against total expected energy $nv$. This ratio of expectations is $1/n$.
+For a constant nonzero error across positions, the exact mean recovers
+everything. Neither model is asserted for a trained network.
+Before adding a statistic, compare the required reduction with the
+oracle ceiling and then with the energy in the proposed modes, at the
+same output. A small ceiling rejects even an ideal controller.
+\end{document}
