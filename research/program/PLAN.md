@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-103](history/V2.md#v2-103). Choose a jointly useful set of timely aggregates, including the cost of making them visible.
-- **Known.** Overlapping interval sums admit exact discrete minimax recovery via contracted prefix potentials. A set of records can help even when none helps individually.
-- **Next.** Derive a direct selection test for a single required interval and relate it to service under dedicated and shared ports.
-- **Stop.** A numerically exact aggregate route changes the architecture only if its production, residency and publication fit a matched bound.
+- **Focus V2** · [V2-104](history/V2.md#v2-104). Check how partial consumption changes the storage cost of jointly useful interval records.
+- **Known.** A shortest prefix path gives the exact numerical radius and an executable reconstruction. At the same precision a shared route can use fewer port ticks and more live slots than independent paths.
+- **Next.** Derive when an early consumer can release a shared record without adding a read, write or deadline conflict in the receiving graph.
+- **Stop.** A saving in record slots counts only after charging every still-live accumulation or original record and checking the output calendar.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-103) | Exact interval aggregates can jointly replace a raw read on a discrete code domain. | Infer which aggregates must be simultaneously visible and price that set. |
+| [V2 · Unity](history/V2.md#v2-104) | A prefix path supplies both numerical recovery and the list of needed records. Joint paths can trade time for retained slots. | Price early consumption and partial accumulations at matched deadlines. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
