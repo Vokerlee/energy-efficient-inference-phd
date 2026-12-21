@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\family}{\mathcal F}
+\newcommand{\target}{\mathcal T}
+\newcommand{\devices}{\mathcal A}
+\title{What does it cost to support a family of tensor graphs?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two families can have equally expensive individual workloads and still
+require different devices. Their programs may exchange storage, transport
+and computation at different rates or only in large increments. We isolate
+the cost of incompatible hardware requirements and give a construction
+that bounds it using feasible programs for pairs of graphs.
+
+\section{Separate the decisions}
+A member $g$ of a finite nonempty family $\family$ specifies a tensor graph,
+legal inputs, acceptable final outputs, deadlines and any throughput
+requirement. Members run one at a time. Fix the device menu and the cost
+$c(a)$ of installing device $a$. Choose one device for the family.
+The compiler knows $g$ and may choose its own lowering, layout and schedule.
+Runtime decisions can depend only on observations available by the time of
+the decision.
+
+Let $\devices_g$ contain every device on which some program satisfies the
+contract for $g$ on every admitted input. The program must account for
+observation, temporary copies, conversions, ports and fallback. Alternative
+complete programs give a union of feasible sets for one graph. Branches
+of one execution must coexist under a common schedule. Different graphs
+require an intersection of their sets. Assume finite attained optima.
+
+Define the shared cost $C$, largest individual cost $M$ and excess $P$ by
+\[
+  C(\family)=\min_{a\in\bigcap_{g\in\family}\devices_g} c(a),\qquad
+  M(\family)=\max_{g\in\family}C(\{g\}),\qquad
+  P(\family)=C(\family)-M(\family).
+\]
+Every common device supports each member, hence $P\geq0$. Equality holds
+exactly when a device affordable at $M$ supports all members, possibly with
+different programs. There need not be a unique minimal device.
+
+For a nonempty target family $\target\subseteq\family$, the saving from
+relaxing coverage satisfies
+\[
+ C(\family)-C(\target)
+ =\bigl[M(\family)-M(\target)\bigr]+\bigl[P(\family)-P(\target)\bigr].
+\]
+The total and first term are nonnegative. The second can have either sign.
+For example, adding a more demanding member whose cheapest device already
+supports the rest sets the new excess to zero. A smaller total cost alone
+does not identify the source of a specialization benefit.
+
+\newpage
+\section{How far can one substitute two resources?}
+Hold the other hardware fixed. Let $x,y$ be nonnegative integer allocations
+to two independent resources, priced in common units so their variable
+cost is $x+y$. Extra units can be idle. Increasing one allocation preserves
+the other's service and the validity of existing programs. This assumption
+can fail for coupled ports, clocks or hardware modes.
+
+At budget $B$ a split $s$ denotes device $(s,B-s)$, with $0\leq s\leq B$.
+A witness for $g$ at $s$ is a complete feasible program on this device.
+The split describes the installed hardware. How much of it a particular
+program uses can vary.
+
+\begin{theorem}[Combining pairwise designs]
+Suppose every pair of members, including singletons, has a common witnessed
+split at the same integer budget $B$. For each $g$ let $S_g$ contain its
+splits from the pair witnesses and optionally other witnessed splits at $B$.
+Let $h$ be the largest number of absent integers strictly between consecutive
+elements of any sorted $S_g$. Take $h=0$ if all sets are singletons.
+One device of cost at most $B+h$ supports the family.
+\end{theorem}
+\begin{proof}
+Put $\ell_g=\min S_g$, $u_g=\max S_g$ and $t=\max_g\ell_g$. The member
+attaining $t$ shares a witnessed split with each other member. Thus
+$\ell_g\leq t\leq u_g$ for every $g$.
+Choose
+\[
+  s_g=\max\{s\in S_g\mid s\leq t\},\qquad a=(t,B-t+h).
+\]
+If $s_g<t$, the next witnessed split is above $t$, and the absent integers
+include $s_g+1,\ldots,t$. Therefore $0\leq t-s_g\leq h$. It follows that
+$t\geq s_g$ and $B-t+h\geq B-s_g$. Device $a$ can execute the program for
+$s_g$ unchanged. Each member has such a program.
+\end{proof}
+
+A chain of feasible substitutions at budget $B$ from $\ell_g$ to $u_g$
+with integer steps of magnitude at most $d\geq1$ leaves gaps of at most
+$d-1$ after including the chain. Crossing any wider gap would require a
+larger step. A rule for generating a suitable predecessor can replace
+enumeration of intermediate programs.
+
+Let $L$ be the largest optimum of a subfamily with one or two members.
+Then $C(\family)\geq L$. If every member's full set of feasible splits at
+$L$ is an integer interval, the theorem gives $C(\family)=L$. More generally,
+a proved lower bound $D$ for one pair gives
+\[
+                  D\leq C(\family)\leq B+h .
+\]
+An absence of witnesses can widen the upper bound. It cannot certify
+infeasibility.
+
+\newpage
+\section{When pairwise tests can fail}
+\begin{proposition}[A gap permits a counterexample]
+Suppose a graph's full feasible set at budget $B$ contains splits on each
+side of an infeasible integer $k$. If the admissible contract class includes
+the two demands $x\geq k$ and $y\geq B-k$ separately, one can form a
+three-member family that passes every pair test but fails at $B$.
+\end{proposition}
+\begin{proof}
+The first demand shares a split above $k$ with the graph. The second shares
+one below $k$. The demands together admit only $k$ at budget $B$, and the
+graph excludes it. Upward closure rules out a cheaper common device too.
+\end{proof}
+
+For example, at $B=2$ take feasible splits $\{0,1\}$, $\{1,2\}$ and
+$\{0,2\}$. Define each full device set by allowing all devices that dominate
+a listed design coordinate by coordinate. Individual and pair costs are
+two. The common optimum is three, attained by $(1,2)$. Here $h=1$ and the
+bound is attained. This abstract construction does not assert the existence
+of three neural networks with these exact requirements.
+
+\section{Implications for architecture design}
+The relevant graph property is whether a complete implementation can
+change its allocation in small steps while preserving all downstream
+obligations. Dynamic quantization can release storage only where precision
+loss is admissible and conversion service is available in time. A second
+exact reader may require a retained copy. Convolution lowerings trade
+matrix work against transforms and temporary storage. A direct connection
+changes the routes available to the compiler. Each mechanism needs its
+own proof that a substitution is feasible and a bound on its increment.
+
+Keep the compiler freedoms the same when comparing families. A lower
+bound for $\family$ above an upper bound for $\target$ certifies a saving.
+A device supporting $\family$ at a lower bound for $\target$ excludes
+any saving from narrowing coverage. Otherwise the bounds can be inconclusive.
+A claim about time at fixed cost requires a deadline comparison. No device
+speedup follows from installed cost alone.
+
+\paragraph{Basis and open question.}
+The family quantifiers and feasibility tests follow the project's
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/53c3a1a70e9d84fbe1e831c1ad1702bd4c784aa2/research/program/METHODS.md}{design formulation}.
+The earlier \href{../supporting/graphs-preserving-resource-requirements.pdf}{representative-graph bound}
+preserves a full resource curve. Here the proofs use elementary interval
+intersection and monotonicity at one price. Priority is open. The missing
+step is to infer substitutions and exclusions from mixed graph structure
+without first mapping every graph to every candidate device.
+\end{document}

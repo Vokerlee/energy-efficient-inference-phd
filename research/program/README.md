@@ -13,11 +13,16 @@ more temporary data. A smaller activation can still require the original
 operand for a later reader. Designing from operation counts alone can
 therefore select a device that cannot execute the intended graph on time.
 
-**Central question.** Given a family of mixed tensor graphs,
-which intermediate distinctions must remain observable for
-the required outputs, and by which physical event? Derive
-what state, metadata and service a device needs to preserve
-them. The [receiver disclosure comparison](ARCHITECTURE.md#the-receiver-must-be-known-before-the-information-it-needs-is-selected)
+**Central question.** How does the structure of a family of tensor graphs
+determine which hardware capabilities can replace each other at the required
+quality and deadlines? The [working concept](derivations/price-of-generality.md)
+relates this question to the cost of supporting the family. One original
+architecture for a defined application domain can demonstrate the method.
+A second domain should test a different structural constraint.
+
+To decide whether a substitution is legal, establish which intermediate
+distinctions must remain observable and by which physical event.
+The [receiver disclosure comparison](ARCHITECTURE.md#the-receiver-must-be-known-before-the-information-it-needs-is-selected)
 is a worked case: changing when one fact becomes visible
 changes the feasible checkpoint and the useful operand
 message, even at equal exactness. This is a joint prediction

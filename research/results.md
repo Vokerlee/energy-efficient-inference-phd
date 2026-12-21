@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Cost of a shared device
+
+[Family cost note](../notes/core/price-of-generality.pdf) · [Proof and counterexample](../notes/core/price-of-generality.tex)
+
+For two independently priced integer resources, suppose every pair of graphs
+admits a common device at budget B. If h is the longest internal gap in the
+witnessed splits for any graph, the construction gives one device for all
+graphs at cost at most B+h. When all feasible splits are intervals at the
+largest pair optimum, this optimum is exact for the family. A missing
+witness gives no lower bound. This result concerns one cost objective.
+The next result preserves requirements over a range of capacities.
+
 ## Representative graphs
 
 [Two-resource bound](../notes/supporting/graphs-preserving-resource-requirements.pdf) · [Proof and example](../notes/supporting/graphs-preserving-resource-requirements.tex)

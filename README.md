@@ -7,10 +7,10 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
-The [current comparison](research/program/derivations/affine-baseline-equivalence.md)
-retains the mixed-reader correctness construction but excludes recentering
-alone as an independent compression contribution.
-
+The [specialization question](research/program/derivations/price-of-generality.md)
+asks which capabilities a family of graphs needs on one accelerator.
+A [core note](notes/core/price-of-generality.pdf) separates the cost of the
+most demanding graph from the cost of incompatible hardware requirements.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from
@@ -55,7 +55,7 @@ a separate serialized input read costs 2,304 model ticks against only
 <details>
 <summary>Results by research question</summary>
 
-- **Theory.** The [sixteen core notes](notes/README.md#core) follow one decision
+- **Theory.** The first sixteen [core notes](notes/README.md#core) follow one decision
   through a tensor graph. The order of inputs and the receiving operation
   affect which errors still matter. In a [two-panel construction](research/results.md#optimal-memory),
   learning which output matters only after releasing the input can require

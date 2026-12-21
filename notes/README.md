@@ -28,8 +28,8 @@ Consider an activation that is about to leave a buffer. The accelerator
 could keep a short summary, use a lower precision for a matrix product,
 or preserve more data until it knows how the result will be used. A later
 sum can cancel an error, and a normalization can change its effect.
-The sixteen notes below follow that decision from the graph to the bits
-in a streaming accumulator.
+The first sixteen notes follow that decision from the graph to the bits
+in a streaming accumulator. Step 17 returns to a shared device for a family.
 
 | Read in order | What the argument establishes |
 |---|---|
@@ -49,6 +49,7 @@ in a streaming accumulator.
 | 14. [Quadratic decisions and vanishing slopes](core/quadratic-decisions-and-vanishing-slopes.pdf) · [TeX](core/quadratic-decisions-and-vanishing-slopes.tex) | Use the variation of the remaining response to choose an input order at increasing accuracy. A slope near zero can change the optimal state count. |
 | 15. [Decision boundaries in a tensor graph](core/decision-boundaries-and-streaming-memory.pdf) · [TeX](core/decision-boundaries-and-streaming-memory.tex) | Use the motion of downstream decisions for a lower bound. Match it with a description that the controller can update. Apply both tests to a matrix norm and nonlinear receivers. |
 | 16. [Precision deadlines and fallback memory](core/precision-commitment-and-fallback-memory.pdf) · [TeX](core/precision-commitment-and-fallback-memory.tex) | Check whether a decision is possible before issue. Price the requirement to recover an exact product or the original operand when the narrow action is rejected. |
+| 17. [The cost of supporting a graph family](core/price-of-generality.pdf) · [TeX](core/price-of-generality.tex) | Separate individual difficulty from incompatible requirements. Construct shared hardware from pairwise designs and quantify the effect of gaps in resource substitutions. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -68,6 +69,8 @@ number of visits grows with the input length.
 Step 14 permits a changing margin for quadratic scores and includes squares.
 Step 15 tests which of those ideas extend to mixed graphs with vector inputs.
 Step 16 asks whether that answer arrives in time and what issuing the chosen action requires.
+Step 17 combines complete programs across graphs. Its two-resource bound
+requires separate evidence that the program choices are achievable.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

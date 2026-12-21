@@ -21,8 +21,24 @@ A09 and A10 govern how new evidence revises the first two groups.
 | A08 · Reuse earlier work | Activation quantization, sparsity, caching and alternative multipliers remain candidate mechanisms. | A faster multiplier may expose a feeding bottleneck. A smaller representation may keep an exact fallback alive. |
 | A09 · Spiral | An implementation can expose a false assumption in the general model. | [Return to the claim](RESEARCH.md) before extending a sweep. |
 | A10 · Reflection | Reassess the original questions with the new numbers and changed assumptions. | Which answer changed, which objection now matters and what would justify a return? |
+| A11 · Scope | Narrow the graph class when it enables a useful guarantee. | What substantive decision becomes possible? |
+| A12 · Graph information | Direct matrix-to-vector transfer illustrates a choice of connections based on dependencies. | What can the compiler realize on the existing paths? |
+| A13 · Price of generality | Relate A01 and A06 through the cost of incompatible hardware requirements. | How much does joint support add beyond the hardest graph? |
+| A14 · Demonstration | Derive one original architecture with hardware quantization for an application class. A second domain can test transfer. | Which design choices change under different graph constraints? |
 
 The design space also includes alternative arithmetic, memory layouts and
 instruction support. No specific circuit, multiplication technology or hybrid
 path is assumed necessary. Capacity and cycles are separate objectives.
 Energy and end-to-end quality require their own measurements.
+
+## Questions about specialization
+
+1. What does supporting a broader family cost at equal quality and deadlines?
+2. Which capabilities are sufficient, and which minimal designs are incomparable?
+3. Which properties of a graph family justify a simpler architecture before full mapping?
+4. Which resources can substitute for each other through numerical or program transformations, and in what increments?
+5. When would the largest remaining benefit fail to justify a further loss of coverage?
+
+The [working concept and application scope](derivations/price-of-generality.md)
+links these questions to the [core note](../../notes/core/price-of-generality.pdf).
+A dissertation can answer a defensible subset for a defined graph class.
