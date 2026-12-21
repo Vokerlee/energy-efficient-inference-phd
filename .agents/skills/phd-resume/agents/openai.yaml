@@ -1,0 +1,4 @@
+interface:
+  display_name: "Resume PhD Research"
+  short_description: "Recover the current question, evidence and next decision"
+  default_prompt: "Use $phd-resume to recover the active defense question and explain what evidence would change its answer."

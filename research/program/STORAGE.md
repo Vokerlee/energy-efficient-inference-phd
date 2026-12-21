@@ -72,6 +72,7 @@ From the repository root, use just the command matching the need.
 
 ```sh
 python3 research/navigate.py
+python3 research/navigate.py --resume
 python3 research/navigate.py --question V2
 python3 research/navigate.py --history GRN
 python3 research/navigate.py --synthesis resources
@@ -79,7 +80,10 @@ python3 research/navigate.py --notes --level supporting graphs
 python3 research/navigate.py --evidence winograd
 ```
 
-The first response is limited to 1,500 characters. History defaults to one
+The first response is limited to 1,500 characters. The
+[resume skill](../../.agents/skills/phd-resume/SKILL.md) uses `--resume`
+to include the active decision within 3,000 characters. Each synthesis
+section stays within 2,000 characters. History defaults to one
 entry and list queries to four matches. Use an offset for more results.
 The plan stays under 4,000 characters. Move superseded details to the
 question history, never to an accumulating startup summary.

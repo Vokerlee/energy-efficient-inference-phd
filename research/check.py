@@ -56,7 +56,7 @@ def check_guides(files):
         "literature/related.md", "notes/README.md", "notes/supporting/README.md",
         "notes/others/README.md", "research/README.md", "research/foundations.md",
         "research/results.md", "research/limitations.md", "research/applications.md",
-        "research/evidence.md",
+        "research/evidence.md", ".agents/skills/phd-resume/SKILL.md",
     )}
     guides.update(p for p in files if p.match("notes/others/*/README.md"))
     guides.update(p for p in files if p.is_relative_to('research/program') and p.suffix == '.md')
