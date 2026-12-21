@@ -4504,3 +4504,44 @@ alone does not alter the published barrier or prove
 that a tight spatial fence fits. The physical change
 to test is whether the later live interval rather
 than the unavoidable initial raw interval is binding.
+
+## Compare late shortcut recoding with early projection
+
+The [archived SDXL shortcut frontier](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
+already compares early projection, late projection with
+raw backing, and static splits. Its 512-to-256 shortcut
+on 1,024 rows has a 1 MiB raw interior and a 512 KiB
+BF16 projected result. An exact one-byte residual
+representation of the entire raw interior also has a
+512 KiB payload. This does not fit the tested
+128 KiB persistent allowance. At 512 KiB it fills
+the allowance before any persistent header in the same
+arena. An early projection occupies the same payload
+without a residual frame header and can avoid issuing
+the shortcut after the fence. It may also have an
+earlier compute conflict. A pre-existing backing copy
+offers a further static option with partial residency
+and a later reread. The matched baseline therefore
+need not retain the full raw tile on chip at all.
+
+Across the entire first archived map the BF16 shortcut
+input is 256 MiB and the projected result is 128 MiB.
+An exact byte representation of all raw inputs would
+also be 128 MiB before metadata. It cannot reside
+entirely in the 64 MiB comparison arena across the
+global barrier. A uniform four-bit payload would
+already consume the full 64 MiB, leaving no headroom
+there for nonzero header or other simultaneous state.
+These are capacity exclusions conditional on whole-map
+retention, not conclusions about partial allocation,
+externally provided metadata or tiled reuse.
+The [in-place witness](SERVICE.md#when-late-recoding-lowers-peak-reserved-storage)
+cannot remove the initial raw working set when the
+first GroupNorm reader still requires it. Consequently
+the archive does not support a capacity advantage for
+uniform whole-interior byte recoding on its own.
+A candidate gain would have to use a selective
+lower-width representation, other reuse of those
+records, or a schedule with an early projection
+conflict and cheaper recoded retention measured at
+the same deadlines.
