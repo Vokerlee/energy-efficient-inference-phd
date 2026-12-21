@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-055](history/V2.md#v2-055). Find a graph with shared side observations that arrive before its first exact reader.
-- **Known.** Exact packed state can shrink only if mode support and side-information timing both permit joint recovery. Identical per-lane capacity does not certify the bundle.
-- **Next.** Test a concrete matrix–vector cut against individual recovery, a common packed code and the strongest static placement at matched exactness.
-- **Stop.** A logical state saving below the aligned transfer or beyond the earliest reader is not a physical feature.
+- **Focus V2** · [V2-056](history/V2.md#v2-056). Seek a native graph source for the timely side data or reader descriptor.
+- **Known.** In LTX, raw-word permutations can preserve the narrow body and shared RMS. Late unchanged side data force retention for the union of possible exact reads.
+- **Next.** Identify a graph-derived side observation or prove that the strongest static producer already covers the relevant read.
+- **Stop.** A modeled disclosure benefit cannot justify a hardware selector without an actual source and release time for the descriptor.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-055) | Shared mode and simultaneous side release can remove a packed checkpoint transfer; changing either restores the lower bound. | Locate a mixed-graph interface that already exposes these side values and price its scheduling effect. |
+| [V2 · Unity](history/V2.md#v2-056) | Numeric side data that help the early reader do not automatically replace a late exact checkpoint; the archive isolates a conditional timing benefit. | Verify a native source for an early reader restriction or side observation. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
