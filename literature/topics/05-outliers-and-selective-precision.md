@@ -240,3 +240,8 @@ calibration-free control. Retention and hardware scheduling require pricing.
 - [`ding2026coquant`](../papers/2026-ding-coquant.md): Calibrated weighted-PCA subspaces optimize an approximate expected-error surrogate.
 
 Representation-symmetry comparator: [GaugeQuant](../papers/2026-bento-gaugequant.md) learns rotations during training; full-precision invariance is distinct from quantized-family equivalence.
+
+Affine-format baseline: [Jacob et al.](../papers/2018-jacob-integer-quantization.md)
+separate zero-point corrections from the core integer matrix product.
+The [matched comparison](../../research/program/derivations/affine-baseline-equivalence.md)
+distinguishes this established mechanism, free origins and multi-reader analysis.

@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+Current boundary: the [matched affine control](program/derivations/affine-baseline-equivalence.md)
+reproduces the proposed recentering payload. The remaining question is a
+constructive graph-level guarantee beyond those established rewrites.
+
+
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
 A normalization can change which part of that discrepancy matters. Could a

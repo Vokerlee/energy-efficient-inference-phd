@@ -2,8 +2,9 @@
 
 **Series.** [Representation](../SERIES.md#representation)
 
-**Status.** Constructive synthesis for a restricted graph class. A candidate
-research contribution, not established publication priority or device gain.
+**Status.** Supporting correctness construction for a restricted class. The
+[matched affine control](affine-baseline-equivalence.md) reproduces its payload
+and direct-origin execution. No new compression mechanism or device gain.
 
 **Basis.** This construction combines the existing
 [mixed-reader result](../COMPOSITION.md#shared-translation-state-at-a-mixed-reader-cut),
@@ -207,9 +208,8 @@ missed by local quantization/fusion under a matched hardware budget. This is mor
 specific than claiming to have invented shifts, sufficiency or liveness.
 Priority over existing compilers remains unestablished.
 
-The decisive unresolved issue is a nontrivial payload or critical-path
-advantage over the strongest ordinary affine-quantization and scheduling
-control under a valid finite-arithmetic contract. If the proposed method
-selects the same implementation or saves only negligible metadata, its
-architectural contribution fails for that class. Broaden neither the model
-list nor the scheduling lemmas to conceal that outcome.
+The [matched comparison](affine-baseline-equivalence.md) now closes the claim
+of a new shift-and-correction compression mechanism. It retains the graph
+compatibility argument, but an independent synthesis contribution still
+requires a guarantee beyond those known rewrites. Do not start a model sweep
+to rescue ordinary recentering as the dissertation center.

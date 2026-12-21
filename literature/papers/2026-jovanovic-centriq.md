@@ -18,3 +18,8 @@ product. Count reductions, quantile estimation, rotation, metadata and epilogue
 service. Exact algebra does not establish bitwise finite-precision equivalence,
 K256-group behavior, or target energy. Changed grouping or omitted rotation
 would be an adapted component comparison, not reproduction of CentriQ.
+
+Section 4.2, equations (4)–(6), rechecked on 21 December 2026 for the
+[affine-format comparison](../../research/program/derivations/affine-baseline-equivalence.md).
+The live mean and range statistic rule out describing this antecedent as
+only offline recentering. It does not settle multi-reader compilation.
