@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-042](history/V2.md#v2-042). Couple early receive slots to finite accumulator width.
-- **Known.** Equal slot counts can require different retained capacity when carries cross format boundaries. With prescribed widths and equal input fields, coordinate quotas give an exact flow formulation.
-- **Next.** Decide whether the numerical contract is available early enough and cheaply enough to select a route on a target graph.
-- **Stop.** A wider accumulator format cannot be treated as free when the resulting field persists through the same memory cut.
+- **Focus V2** · [V2-043](history/V2.md#v2-043). Use the exact finite receiver and the available late range to decide whether to retain a partial accumulator.
+- **Known.** Shifted thresholds give the exact label count for monotone late quantization. A simple 8-bit code plus residue tag attains the count on a regular domain.
+- **Next.** Determine whether a matrix-vector path can provide a useful bound before eviction and price the resulting representation.
+- **Stop.** Small final output width does not certify a narrow early record when late operands remain uncertain.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
-| [V2 · Unity](history/V2.md#v2-042) | Numeric range and physical slots can reverse the capacity choice even at the same transfer count. | Certify these ranges and service on representative mixed graphs. |
+| [V2 · Unity](history/V2.md#v2-043) | A known late range and nonlinear receiver determine a sharp finite early-record cost. | Certify visibility and packing for representative mixed graphs. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-003) | Cold fills and context residency separate regimes with different accumulator and throughput requirements. | Compare with real programmed-context service and late-output constraints. |

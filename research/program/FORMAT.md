@@ -268,3 +268,107 @@ before proposing another narrow all-nine path. Keeping more
 weights resident or changing reduction order can alter the
 compulsory cut and must be charged using the
 [weight and state tradeoff](SERVICE.md#a-tradeoff-across-weight-and-accumulator-orders).
+
+## Exact early records for monotone late requantization
+
+Let an integer accumulation $x$ lie in $[a,b]\cap\mathbb Z$
+when it must be written to a retained record. At the receiver
+it is combined with a later integer contribution
+$z\in[c,d]\cap\mathbb Z$. The required output is $Q(x+z)$,
+where $Q$ is an integer nondecreasing function such as a
+saturating quantizer. Assume every pair in the product of
+the two ranges is legal. The encoder sees $x$ and the
+guaranteed late range, and the decoder sees the record and
+$z$. There is no replay of $x$. Define the threshold set
+$D=\{t: Q(t)\ne Q(t-1)\}$, limited to thresholds that
+can affect the legal input pairs.
+
+An edge between $x$ and $x+1$ can be merged in the record
+exactly when no shifted threshold distinguishes them.
+In particular, write
+$$
+E=[a,b-1]\cap\mathbb Z\;\cap\!
+  \bigcup_{t\in D}[t-1-d,t-1-c].
+$$
+Then the minimum number of record labels is $1+|E|$.
+For any $x\in E$ there is a feasible $z$ with
+$Q(x+z)\ne Q(x+1+z)$. The monotone receiver then
+distinguishes every pair of earlier values on opposite
+sides of that edge at the same $z$. If a run has no such
+edge, every adjacent pair in it gives the same answer for
+all $z$, and hence the whole run can share a label.
+These runs partition the legal domain. Encode the run
+index and decode using any fixed representative before
+adding the revealed $z$. This uses
+$\lceil\log_2(1+|E|)\rceil$ bits with a fixed-width field.
+It is an exact equality of receiver outputs, with no error
+budget inferred from data. If several monotone receiver
+modes are still possible at encoding, take the union of
+their distinguishing edges using each mode's own late range.
+The same proof assumes that the declared mode and late
+operand possibilities are valid for each earlier $x$.
+
+For an integer clamp $Q(u)=\min(H,\max(L,u))$ with $H>L$,
+the distinguishing edges form a single interval from $L-d$
+through $H-1-c$ before intersection with the input domain.
+An implementing record can clamp $x$ to
+$[L-d,H-c]$ and encode the result as an offset within
+the reachable image of this early clamp. This early clamp
+requires only comparisons and a fixed offset. The rule
+also shows why a later unsigned saturation cannot justify
+a narrow record if the late contribution may cancel a
+large part of the earlier value.
+
+### A quotient and residue implementation
+
+Take $x\in[0,65535]$ and
+$Q(u)=\min(255,\max(0,\lfloor u/256\rfloor))$. This
+is a 16-bit intermediate with a saturating 8-bit receiver.
+Let $z\in[0,\ell-1]$ for $1\le\ell\le256$. Thresholds
+are spaced 256 apart, and each covers $\ell$ distinct
+adjacent edges inside the valid domain. There are exactly
+$255\ell+1$ labels. More generally, for $J$ equally
+spaced thresholds at spacing $s$, if their shifted
+intervals lie entirely inside $[a,b-1]$, the interval union
+has length $\ell+(J-1)\min(s,\ell)$ in integer points.
+Thus late uncertainty can erase the anticipated reduction
+in retained precision even though it does not change the
+width of the final result.
+
+| Late range size $\ell$ | Exact record labels | Fixed bits per lane |
+|---:|---:|---:|
+| 1 | 256 | 8 |
+| 4 | 1,021 | 10 |
+| 16 | 4,081 | 12 |
+| 256 | 65,281 | 16 |
+
+There is a direct implementation when $\ell$ is a power
+of two. Split $x$ into its high byte $k=\lfloor x/256\rfloor$
+and low byte $r=x\bmod256$. For $k<255$ store $k$ and
+$j=\max(0,r-(256-\ell))$. For $k=255$ use $j=0$.
+There are $\ell$ tag values per nonsaturated high byte.
+After receiving $z$ the output code is
+$$
+k+\boldsymbol{1}\{k<255\text{ and }z\ge \ell-j\}.
+$$
+Indeed, the tag-zero residues cannot cross their next
+threshold. A nonzero tag retains the exact distance needed
+by the threshold comparison. The stored high byte and
+$\log_2\ell$ tag bits attain the minimum fixed width.
+No add or clamp on the original 16-bit operand is needed
+after storage. Exact semantics still require the declared
+range and receiver definition, including the direction of
+rounding and the absence of intermediate wrapping.
+
+The encoder uses extraction, comparison and subtraction;
+the decoder uses a comparison and a bounded increment.
+This provides a candidate for a low-cost ISA mode on an
+exact integer path. A dynamic mode needs a late-range
+certificate before the producer discards $x$, and a full
+record or replay route when that certificate is not
+available. Measure the value against the next legal
+representation width. For example, ten effective bits
+may occupy a 16-bit slot unless lanes can be packed
+without consuming the saved service. Readout, packing,
+metadata, fallback and additional consumers belong in
+the same physical witness as the width reduction.
