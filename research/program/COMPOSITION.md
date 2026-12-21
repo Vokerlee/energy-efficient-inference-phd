@@ -4893,3 +4893,100 @@ if earlier releases unblock other work.
 The evidence covers two known clips, one
 preselected site, two exact local contracts
 and a finite inherited menu.
+
+## Combining independent Winograd planes in a wider K issue
+
+For an exact spatial \(F(2\times2,3\times3)\)
+tile, write one output lane's sixteen completed
+channel reductions as \(p_{ij}\). In the
+[Lavin–Gray inverse](../../literature/papers/2016-lavin-fast-convolution.md)
+the output column attached to plane \((i,j)\)
+is \(v_i\otimes v_j\), with
+\[
+ v_0=(1,0),\quad v_1=(1,1),\quad
+ v_2=(1,-1),\quad v_3=(0,-1).
+\]
+Let \(A\) be the matrix of these sixteen columns.
+A widened K issue can concatenate two complete
+plane operands and return an exact signed sum
+of their two channel reductions, without returning
+the two separately. More generally, suppose each
+issue publishes one linear form with support at
+most two planes and the returned forms are rows
+of \(B\). The exact output condition for independent
+real plane variables is
+\(\ker B\subseteq\ker A\), or equivalently
+\(\operatorname{row}(A)\subseteq\operatorname{row}(B)\),
+even if the decoder itself is allowed to be nonlinear.
+
+In this model **eleven issues are necessary and
+sufficient**. Make a support graph on the sixteen
+planes, with one edge for a two-plane form and a
+single-vertex mark for a one-plane form. For a
+connected component on \(s\) planes, connectivity
+needs at least \(s-1\) forms. A component of one
+needs its one form because the corresponding
+output column is nonzero. A component of two
+cannot save a form since every pair of columns
+of \(A\) is linearly independent. Thus any
+saving component needs at least three planes
+and saves at most one issue. At most five
+components can save an issue, giving eleven
+as the lower bound. This proof includes overlapping
+issue supports, and excludes unsupported columns
+by the exact output condition.
+
+For attainment observe that \(v_1=v_0-v_3\).
+For every fixed \(i\), combine the three
+planes with \(j=0,1,3\) by publishing
+\(p_{i0}+p_{i1}\) and \(p_{i3}-p_{i1}\).
+Apply the inverse using the columns
+\(v_i\otimes v_0\) and \(v_i\otimes v_3\).
+This gives eight forms for four disjoint triples.
+Of the four remaining planes with \(j=2\),
+combine the triple \(i=0,1,3\) in the same
+way along the other axis, and leave
+\(p_{22}\) as a singleton. This gives
+eleven forms with only \(+1\) and \(-1\)
+coefficients. The construction uses twenty-one
+plane-equivalent channel reductions because
+one plane in each triple is used twice.
+It reduces issue count on the wider array
+by spending more individual products, not
+by reducing the algebraic multiplication
+count of Winograd.
+
+The first spatial corner needs only five
+of these forms: the first form for each of
+\(i=0,1,2\), the first form for the remaining
+column's triple, and \(p_{22}\).
+None uses a source outside its early
+\(3\times3\) window, because all those
+plane coordinates are in \(I_0\times I_0\).
+At least five forms are necessary for the
+corner in this model since its inverse
+reads nine distinct planes. The full
+and early counts are thus attained by
+the same construction.
+
+Two plane operands can occupy successive
+halves of one K issue by concatenating
+the activation rows and the matching signed
+weight rows. Exactness assumes shared
+fixed-point scaling or a separately proved
+scale reconciliation before this
+accumulation. In the [finite integer model](#finite-width-cost-of-streaming-the-partial-inverse),
+flipping a transformed weight sign still
+fits the declared bounds and summing two
+complete plane results increases the
+per-issue accumulator bound by at most
+a factor of two. This needs one extra
+headroom bit, not an assumption that
+the products are FP32-equivalent or
+that distinct dynamic scales can be
+combined for free. The argument does not
+cover changing the bilinear Winograd basis,
+quantized finite domains with extra
+dependencies, or an architecture that
+can already return multiple independent
+accumulators in one issue.
