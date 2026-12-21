@@ -2221,3 +2221,145 @@ The guaranteed large
 value does not license
 discarding any raw bits
 needed by other readers.
+
+## Counting exact fine-grid values from the top two binades
+
+Use a binary floating source with \(p\)
+significand bits and a symmetric signed
+\(b\)-bit covering format with
+\(L=2^{b-1}-1\). Let \(E\) be
+the binade exponent of the largest
+nonzero magnitude in the group. Before
+applying a format floor, the minimal
+covering exponent \(e\) is either
+\(E-b+2\) or \(E-b+3\). The
+former step covers magnitudes from
+\(2^E\) through
+\(L2^{E-b+2}\); the latter
+covers the rest of the binade.
+Every smaller step fails to cover
+even \(2^E\).
+A floor can only increase \(e\).
+
+By the
+[floating source grid argument](#when-a-floating-point-scale-witness-has-zero-fine-error),
+a branch rounding without saturation
+at exponent \(e+b-p-2\) changes no
+nonzero value whose binade exponent
+is at least \(e+b-3\).
+That threshold is \(E-1\), \(E\),
+or above \(E\) if the floor binds
+more strongly. This is a conservative
+alignment predicate. Finer binades
+can also contain aligned significands.
+A normalized subnormal's binade
+spacing formula is conservative
+because its actual grid is fixed at
+the minimum subnormal step.
+If the branch step is at most that
+grid and every value fits the fine
+code, all values are exact without
+using any count.
+
+Maintain the magnitude maximum,
+the number of values in its
+binade, the number in the next
+lower binade and the zero count.
+Two summaries merge by their
+larger maximum binade. A child's
+binade counts contribute only
+where they match one of the
+parent's retained binades.
+Anything discarded by a child
+would also lie below the top
+two adjacent binades of any
+parent. Merge the exact magnitude
+maximum and add zero counts.
+This is the same result as
+scanning the combined group
+and is independent of grouping
+order. It can ride an existing
+maximum reduction tree or a
+streaming feeder. It still needs
+the last group word before
+the selected exponent and count
+are known. With bank-local
+summaries, a child contributes
+only the bins allowed by the
+global exponent, including zero
+which is exact at any admitted
+fine step. No additional matrix
+multiplication is required to
+produce the counts.
+
+**A count need not be a strong
+reader observation.** For a fixed
+output dot with coefficient
+magnitudes \(w_i\) and half-step
+bound \(h\) per potentially
+inexact value, observing \(k\)
+exact positions without their
+addresses gives
+\[
+         h\left(\sum_i w_i-
+                    \sum_{r=1}^k w_{(r)}\right),
+\]
+where \(w_{(r)}\) is the
+ascending order. The worst
+location of the exact positions
+is the set of smallest weights.
+This is tight in the count-only
+box model in which such a set
+is allowed and independent
+residual errors elsewhere can
+reach both half-step extrema.
+The actual quantized sources
+can give a smaller error.
+Apply the formula per cohort
+if its count is known. A
+full mask replaces the sum
+of smallest weights by the
+sum at the known exact
+positions. For a common
+absolute tolerance across
+matrix outputs, the maximum
+over outputs can be computed
+offline as a function of one
+count; the runtime checks
+one count with the scale.
+A cohort-conditioned table
+has more entries or needs
+a more conservative rule.
+
+The [archived FC2 slice](https://github.com/Vokerlee/tensor-inference-experiments/blob/46273033090078218b446c26148bdeddbb712681/reports/statistics/2026-12-21-grn-alignment-counts/README.md)
+checks 108 groups of 128
+BF16 source values and 96
+prepared weight rows. The
+streamed predicate and its
+bank-local counts agree with
+direct evaluation. There are
+a median of seven guaranteed
+exact lanes and 22 actually
+exact lanes at the fine step.
+At the strongest output bound
+in each group, the median
+reductions against the cap-only
+guard are 0.146 percent for
+the total count, 0.364 percent
+for four logical cohort counts
+and 7.293 percent for the
+positional binade mask.
+The full divisibility mask
+reaches 18.577 percent.
+A single required witness
+improves no tested panel.
+The fine branch assumes
+enough integer range. The
+replay isolates a linear
+component of FC2 and gives
+no guarantee of a downstream
+GRN or whole-network error.
+Nor does the improvement
+alone justify a matrix-sized
+mask-weighted runtime bound
+or a physical lane shuffle.
