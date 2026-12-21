@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-009](history/V1.md#v1-009). Derive which timed observations an exact checkpoint protocol needs.
-- **Known.** A reverse-arrival tree attains terminal state minima on cyclic graphs. A forward tree preserves early availability. The two properties cannot generally share one tree.
-- **Next.** Derive a common record for target-specific deadlines with nested sets of future observations.
-- **Stop.** A subset preserving two connectivity profiles is not itself a complete executable schedule.
+- **Focus V1** · [V1-010](history/V1.md#v1-010). Determine when one state evolution serves staggered receiver deadlines.
+- **Known.** At one cut, nested observations give a tight common record. Modular difference graphs need one code per new anchor.
+- **Next.** Prove simultaneous attainability across cuts or construct a separation.
+- **Stop.** A minimum record at each individual cut leaves transition and output service unpriced.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-009) | A structural tree construction attains the terminal bound for cyclic graphs, but earliest outputs use a different observation order. | Derive the joint record under nonuniform deadlines. |
+| [V1 · Contribution](history/V1.md#v1-010) | Nested observations make the minimum common cut record exact for staggered deadlines. | Establish compatible updates across cuts and price service. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |

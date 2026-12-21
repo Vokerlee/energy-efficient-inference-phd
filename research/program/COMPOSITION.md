@@ -1488,3 +1488,87 @@ update construction and sufficient service.
 Preserving both sampled partition profiles does
 not certify that their separately optimized
 records or transfer calendars can be merged.
+
+### One retained record across output deadlines
+
+Let $X\in\mathbb F_q^n$ be arbitrary. At a fixed cut an
+encoder sees only $PX$ and writes one record. At deadline
+$j$, the decoder has this record and the observations
+$F_jX$. The row spaces of $F_j$ are nested in deadline
+order. It must return $L_jX$ exactly. The decoder may
+reuse earlier outputs. All matrices and the deadline
+order are fixed and known.
+
+Exact recovery is possible precisely when every row
+of $L_j$ belongs to the row span of $[P;F_j]$ at its
+deadline. Otherwise two inputs give the same entire
+past and all observations by that deadline but
+different outputs. When recovery is possible, set
+$K_j=\ker F_j\cap\bigcap_{i<j}\ker L_i$ and
+$d_j=\operatorname{rank}(L_j|_{K_j})$. The smallest
+record has $q^{\sum_j d_j}$ possible values and needs
+$\lceil(\sum_j d_j)\log_2 q\rceil$ bits.
+
+**Construction.** For deadline $j$, choose $d_j$ rows
+of $L_j$ forming a basis modulo the span of $F_j$ and
+the earlier output rows. Split each chosen row into a
+row in the span of $P$ plus a row in the span of $F_j$.
+Store the evaluation of the past part. At the deadline
+add the known future part, then reconstruct the
+remaining rows from the chosen rows, current
+observations and earlier outputs.
+
+**Lower bound.** For each $j$, choose a subspace
+$D_j\subseteq K_j$ of dimension $d_j$ on which
+$L_j$ is injective. Consider the sums $\sum_j v_j$
+with $v_j\in D_j$. For two tuples, let $j$ be the
+first differing index. Differences at later indices
+belong to $\ker F_j$ by nesting, and to $\ker L_j$
+by construction. Thus the two sums have identical
+observations at deadline $j$ and different $L_jX$.
+In particular the sums are distinct, and the tuples
+must give distinct records. The argument includes
+nonlinear encoders and decoders.
+
+**Modular difference graphs.** For arbitrary vertex
+codes in $\mathbb Z/2^B\mathbb Z$, add a vertex with
+known code zero and represent a raw-code observation
+as an edge to it. Past and deadline-available future
+edges together must connect each absolute target to
+zero. Process targets in deadline order. Count one
+new anchor when the component of the target in the
+current future graph contains neither zero nor an
+earlier target. The minimum common record is $B$
+bits per new anchor. To construct it, for each new
+anchor choose a path to zero in the combined graph
+and store the sum of its past edge terms. Other
+targets follow a future-only path to a known output
+or zero. For the lower bound, the components at the
+times they are counted as new anchors are disjoint.
+Assign an independent uniform offset to the vertices
+of each such component, with code zero elsewhere.
+At the first anchor where two assignments differ,
+offset changes of later anchors are constant on
+every component of the current future graph. Hence
+the future differences coincide at that deadline
+while the absolute target differs. This proves the
+bound over the modular ring without field rank.
+
+For example, absolute codes of two vertices are
+observed before the cut and are due at two different
+deadlines. If the edge giving their difference arrives
+by the second deadline, one stored code suffices. If
+that observation arrives later, two are needed even
+though each target separately needs one and the final
+receiver can recover both from one once the edge
+arrives. Moving one observation across a deadline can
+therefore change the storage requirement without
+changing the arithmetic or the final observation set.
+
+This construction prices the common cut record.
+It assumes access to earlier outputs or their
+recomputation and leaves the cost of computing,
+writing and decoding the record to the execution
+schedule. The exact alphabet bound alone gives no
+guarantee that one sequence of state updates attains
+such minima simultaneously at successive cuts.
