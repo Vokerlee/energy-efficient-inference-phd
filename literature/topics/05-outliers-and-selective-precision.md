@@ -38,6 +38,11 @@ hardware-friendly, but its relation to model sensitivity needs evidence.
 
 ## Compare mechanisms, not just thresholds
 
+[Outlier Suppression+](../papers/2023-wei-outlier-suppression-plus.md)
+is a required baseline for shifts, scales and their migration across linear
+and residual paths. The [mixed-reader construction](../../research/program/derivations/reader-aware-representation.md)
+must justify its extra graph and service analysis beyond that established transformation.
+
 | Mechanism | Work retained | Main hardware question |
 |---|---|---|
 | Promote the entire tile | One regular higher-precision operation | How often does one value force promotion? |

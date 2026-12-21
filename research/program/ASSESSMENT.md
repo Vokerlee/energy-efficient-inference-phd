@@ -36,15 +36,19 @@ physical service must belong to one causal execution. Separate optimal
 representations or schedules need not compose. This connects precision,
 vector readers, convolution lowerings and memory, but the general feasibility
 formulation does not yet provide an efficient architecture-selection method.
+For normalization and affine readers, a constructive representation method
+now combines the existing statements in one restricted-class argument.
 
 **Basis.** [Joint condition](COMPOSITION.md#joint-continuation-condition),
 [information](SERIES.md#information), [representation](SERIES.md#representation)
-and [service](SERIES.md#service).
+and [service](SERIES.md#service), with the
+[reader-aware construction](derivations/reader-aware-representation.md).
 
-**Missing.** A useful structural class on which the common condition yields
-a constructive rule and a resource bound without enumerating all executions.
+**Missing.** Establish that the restricted construction improves payload or
+critical-path cost over affine quantization and static scheduling under a
+valid finite-arithmetic contract. General architecture synthesis remains open.
 
-**Reviewed through.** [V2-158](history/V2.md#v2-158).
+**Reviewed through.** [V2-159](history/V2.md#v2-159).
 
 ## V3
 
