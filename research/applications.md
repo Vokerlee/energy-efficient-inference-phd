@@ -1205,6 +1205,14 @@ equal to the raw control. This demonstrates that last-reader
 ownership and remaining service constrain separate parts of
 the same dispatch decision.
 
+The [decision-time copy comparison](program/ARCHITECTURE.md#when-a-conditional-copy-cannot-preserve-both-branches)
+moves capture to certificate completion in that fixture. It keeps
+ten modeled ticks of lead on acceptance but needs an extra 256 B
+staging beat in the shared arena. A dedicated latch moves that
+capacity cost while the rejected path still misses both FC2 deadlines
+by four ticks. A resident rejection instead misses the final deadline
+by three. The early capture remains the control at the original cap.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to
