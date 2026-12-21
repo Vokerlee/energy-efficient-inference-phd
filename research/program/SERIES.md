@@ -33,7 +33,7 @@ result or a counterexample changes the cumulative answer in ASSESSMENT.
 
 ## Representation
 
-**Status.** paused
+**Status.** consolidated
 
 **Conclusion.** Smaller output formats do not by themselves justify smaller
 intermediate state. Later arithmetic can expose discarded bits. Exact or
@@ -45,6 +45,9 @@ timely way to establish it. Additional readers can invalidate the summary.
 [BF16 frame evidence](history/V2.md#v2-146),
 [continuation bits](history/V2.md#v2-149) and
 [bounded drift](history/V2.md#v2-151).
+The [reader-aware synthesis](derivations/reader-aware-representation.md)
+connects normalization components, affine correction state and materialization
+in one constructive restricted-class method. Its proof reuses these results.
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
 Provides candidate sufficient conditions and exclusions rather than an
@@ -52,7 +55,9 @@ established universal activation-quantization algorithm.
 
 **Limit.** Several results assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission frequency, final-task accuracy and device
-cost are not established by these constructions.
+cost are not established by these constructions. The synthesis has no
+demonstrated advantage over ordinary affine quantization and a strong static
+schedule; reducing only metadata is insufficient motivation.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest
