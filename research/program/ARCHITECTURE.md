@@ -4801,3 +4801,36 @@ also needs the ordered reference and a certified
 corridor for both trajectories, and the final mixed
 reader needs a justified error allowance. The shape
 and service archives do not establish those facts.
+
+## Account for producer delay when adding a second SDXL prefix
+
+In the
+[archived exact SDXL window](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md)
+with two producer tail tiles and modeled DMA at
+32 bytes per tick, subtract the second GroupNorm
+release time from each final completion. This
+compares each observed scheduled tail at its own
+root, without assuming the root was unchanged:
+
+| Placement | Root | Residual time to final completion | Final completion |
+|---|---:|---:|---:|
+| Preparation only | 499,568 | 505,072 | 1,004,640 |
+| One resident prefix | 507,328 | 471,280 | 978,608 |
+| Two resident, compact | 541,024 | 438,512 | 979,536 |
+
+The first prefix saves 33,792 residual ticks and
+delays the root by 7,760, for a 26,032-tick final
+saving. The second saves 32,768 more residual ticks,
+but delays the root by another 33,696, so final
+completion is 928 ticks later than with one prefix.
+This checks the decomposition numerically using
+published model times. The alternatives have
+different resource orders and the table does not
+claim a common path graph for them. The
+[fixed-order path criterion](SERVICE.md#early-work-must-cover-the-remaining-critical-paths)
+is for screening a declared candidate placement, and
+its [one-tick cut case](SERVICE.md#one-tick-of-earlier-finish-as-a-critical-subgraph-cut)
+is useful only where early service is independently
+available. Here the producer delay is already large
+enough to defeat the second carry at this DMA
+rate even when both exact records fit locally.

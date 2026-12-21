@@ -3362,3 +3362,97 @@ that already provides complete early rows. The
 extra retained state is mandatory for this witness
 unless another legal way of reconstructing the
 prefix is available.
+
+## Early work must cover the remaining critical paths
+
+Fix a placed post-fence event DAG, including resource
+order and every dependency on saved state. Assume
+its time origin is the common producer root and all
+releases within it are expressed relative to that
+root. Let \(L\) be the baseline longest path to the
+required final event, and \(\ell(P)\) the baseline
+length of one such path. A candidate moves some
+service before the root, removing \(M(P)\) ticks
+from its edges, and adds \(A(P)\) ticks of restore,
+conversion or other service along those edges. This
+description applies only if the resulting edge delays
+are nonnegative and accurately describe the new
+placed tail, with any new operation represented on
+a common graph by a zero-duration baseline edge.
+Let \(\delta\) be the measured or proved change in
+root time, positive for a delay. The exact final
+time saving on this fixed graph is
+\[
+  \min_P\big[L-\ell(P)+M(P)-A(P)\big]-\delta .
+\]
+This follows by subtracting the new longest-path
+length from the old and then charging the root
+shift. Thus a target saving \(q\) requires
+\(L-\ell(P)+M(P)-A(P)\ge \delta+q\) on
+every path. Multiple protected endpoints can each
+have their own slack and shift requirements.
+Calculate this by graph passes, not by explicitly
+enumerating all paths. If moving work changes the
+resource order or other releases, reconstruct the
+tail graph rather than reusing its path identities.
+Independent absolute-time releases can be included
+from a common absolute origin instead of treating
+all of them as shifted by the fence.
+
+This target test explains two selection effects.
+Two equal parallel tails can each require one
+moved task: moving only one does not improve the
+finish, while moving both does. An individually
+profitable-action filter loses that gain. Conversely
+two unit moves on one tail of length \(L\) with
+an alternative of length \(L-1\) each improve
+the finish by one when chosen alone. Combining
+them still improves by one. Summing individual
+benefits loses the alternative critical path.
+Both hold even with zero root shift and zero
+restore cost.
+
+## One tick of earlier finish as a critical subgraph cut
+
+For a fixed integer-tick tail, consider a restricted
+planning problem with no root delay or new
+post-fence work. Each eligible action independently
+removes at least one tick from one particular
+edge. Every chosen action can legally be moved
+into reserved early service, with its numeric
+contract and state lifetime verified. All carried
+records coexist at the common root, and their
+byte costs add. The least carry cost for improving
+the final time by at least one tick is the
+minimum source-to-final edge cut of the baseline
+critical subgraph, with edge capacity equal to the
+byte cost of moving its action and ineligible edges
+uncuttable.
+
+To establish this, let \(d(v)\) be maximum time
+from the root to event \(v\), and \(r(v)\) the
+maximum remaining time to the final event. Retain
+edges \(u\to v\) of baseline delay \(w\) satisfying
+\(d(u)+w+r(v)=L\). Every such edge lies on
+a baseline longest path, and along such an edge
+\(d(v)=d(u)+w\). Therefore every root-to-final
+path through only retained edges is critical. The
+deadline improves by one tick exactly when the
+chosen edges intersect every such path: unmodified
+noncritical paths already have at least one tick
+of slack, and delay reductions cannot lengthen
+them. The minimum additive cut is consequently a
+lower bound and is attained by choosing its edge
+actions under the stated independent feasibility.
+Uncuttable paths exclude the one-tick target.
+In an implementation, an ineligible edge may be
+represented by a capacity exceeding the sum of
+all possible move costs.
+
+This result does not apply when moves contend for
+the same early slot, a shared record pays for
+several edges once, or a restore creates a new
+ordering dependency. Those cases keep the general
+path and capacity constraints. A larger target can
+also require paths that were near-critical in the
+baseline.
