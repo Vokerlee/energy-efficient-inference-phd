@@ -584,3 +584,103 @@ independent coordinates as known controls. In particular
 a correlated observation can itself convey the old value;
 then the common-continuation assumption and the exact
 equivalence must be changed.
+
+## Late receiver phases from MX element encodings
+
+The [OCP MX formats](../../literature/papers/2023-ocp-microscaling-specification.md#finite-element-support-and-receiver-phases-refreshed-2026-12-21)
+give a useful certificate when the late operand is a
+decoded finite element of a microscaled block. Let $f$
+be the number of element fraction bits, and let $\delta$
+be its minimum positive subnormal value. For E2M1, E4M3
+and E5M2, $\delta$ is respectively $2^{-1}$, $2^{-9}$
+and $2^{-16}$. Relative to $\delta$, every finite nonzero
+element is a signed odd integer less than $2^{f+1}$ times
+a nonnegative power of two. This follows by stripping
+powers of two from its significand. All positive odd
+integers less than $2^{f+1}$ actually occur in this unit:
+the subnormals cover the lower integers and the smallest
+normal binade covers the upper ones.
+
+Suppose the finite shared scale is $2^E$, and before
+encoding the earlier operand the writer knows a lower
+bound $E_{\min}$ but does not know the actual exponent.
+Choose the common integer unit $\delta2^{E_{\min}}$.
+An exact late element in that unit has the form zero
+or $\pm o2^j$ with odd $1\le o<2^{f+1}$ and $j\ge0$.
+This guarantee uses the format and the admitted scale
+interval. It requires no per-element extrema. It assumes
+the path actually supplies this decoded value in the
+common unit without intermediate rounding or overflow.
+If smaller scale exponents can occur, that integer unit
+does not describe all late elements.
+
+Let the receiver floor-quantize the exact sum with step
+$2^b$ in that unit. The number of possible late residues
+is bounded by
+$$
+K_{\rm phase}
+ =1+\sum_{\ell=1}^{b}\min(2^{\ell-1},2^{f+1})
+ =\begin{cases}
+ 2^b,&b\le f+2,\\
+ 2^{f+1}(b-f),&b>f+2.
+ \end{cases}
+$$
+For the count, the zero residue is one separate choice.
+At valuation $j<b$ the odd factor is reduced modulo
+$2^{\ell}$ with $\ell=b-j$. Its positive and negative
+values fill all odd residues for $\ell\le f+2$.
+For larger moduli the two signed lists are disjoint and
+have $2^{f+1}$ distinct members together. Contributions
+from different valuations cannot coincide. The bound is
+exact for the full finite codebook if all shared
+exponents $E_{\min},\ldots,E_{\min}+b-1$ are admissible.
+The base odd significands with these scales attain each
+listed residue. An implementation with narrower legal
+scale or input support can use a smaller union.
+
+For example, let the earlier operand occupy 256 periods
+of a floor receiver with step 256. Assume no saturation
+of the final code and all declared late values feasible.
+The [phase-count result](#a-format-guarantee-can-replace-a-narrow-late-range)
+then gives 256 times the residue count in exact early
+labels, since zero is among the phases.
+
+| Late element format | Residues modulo 256 | Early fixed bits per lane | 128-lane payload before alignment |
+|---|---:|---:|---:|
+| MXFP4 E2M1 | 28 | 13 | 208 B |
+| MXFP8 E5M2 | 48 | 14 | 224 B |
+| MXFP8 E4M3 | 80 | 15 | 240 B |
+| All residues possible | 256 | 16 | 256 B |
+
+At 32 B transfer granularity these payloads use seven,
+seven, eight and eight slots, respectively, before
+any header. Thus not every exact numerical improvement
+moves a physical threshold. The elementary encoder
+stores the quotient and the index of the residue
+interval defined by the declared phase set. The decoder
+compares that index with the boundary selected by
+the actual late residue. This gives a small fixed
+mapping for a fixed format and step, but its lookup
+or comparisons must be priced under the target
+producer rate. A known exponent much larger than
+$E_{\min}$ can reduce the residue set further, potentially
+to zero alone if the quantum divides every admitted
+late element.
+
+**The guarantee can disappear inside a matrix path.**
+A sum of independently scaled elements need not retain
+the odd significand set of any one element. For example
+with step 256, every residue has a base-four expansion
+with four digits. Each contribution $d_j4^j$ at
+$j=0,1,2,3$ with $d_j\in\{0,1,2,3\}$ is a legal
+MXFP4 value in the common integer unit using exponent
+$E_{\min}+2j$ and one of the corresponding element
+codes. Four independent terms can therefore realize
+all 256 residues, even though each term's admitted
+phase set has only 28. This is a finite arithmetic
+counterexample to applying an element certificate to
+the aggregate of separately scaled blocks. A late
+GEMM result or a multi-branch join needs a composed
+support or another proved invariant. The floor result
+also cannot replace the actual tie rule of a hardware
+requantizer.
