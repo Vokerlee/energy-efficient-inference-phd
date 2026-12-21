@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-007](history/V1.md#v1-007). Derive retention from the live frontier and the priced graph of replayable results.
-- **Known.** One absolute state per replay component is necessary and sufficient on an exact difference cut. A hidden intermediate vertex can turn one saved anchor into two reads.
-- **Next.** Check which exact checkpoint optima can survive repeated cuts and finite replay service.
-- **Stop.** A past output is usable side information only if it can be delivered again before the next obligation.
+- **Focus V1** · [V1-008](history/V1.md#v1-008). Determine when adjacent optimal records admit an exact physical transition.
+- **Known.** A seeded observation graph gives an in-place transition at the endpoint peak under serial path service. Expiring observations can invalidate both isolated minima.
+- **Next.** Connect the transition to a priced multi-stage schedule and distinguish compiler placement from extra hardware service.
+- **Stop.** A local free-slot criterion does not create an observation or an absolute seed after release.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-007) | Frontier connectivity gives a sharp state and replay tradeoff for a graph class. | Derive the condition for a common temporal schedule and practical replay path. |
+| [V1 · Contribution](history/V1.md#v1-008) | A graph-based seeded transition both explains failure of isolated cut minima and supplies a compatible record in a structured class. | Verify physical service and retain a common witness across cuts. |
 | [V2 · Unity](history/V2.md#v2-053) | A late observed anchor and a late required anchor have sharply different state costs at the same numerical cut. | Verify when real branches and service give the requisite conditional domain. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
