@@ -4030,3 +4030,47 @@ output error and exact-real reduction from the archived
 operands and weights. Whole-network quality, changed K
 layouts, partial-lane work or measured hardware time require
 separate evidence.
+
+## What a joint moment certificate can buy before issue
+
+The [relative Gram test](COMPOSITION.md#exact-relative-error-test-from-a-joint-source-gram-matrix)
+distinguishes the correlation captured by cheap scalar
+moments from the missing orientation relative to the next
+matrix. Under its full orientation relaxation, a receiver
+with a nontrivial kernel can defeat even a very small
+noncollinear source error when the reference projection is
+poorly determined. In the archived GRN/FC2 cut the matrix
+has 384 input and 96 output coordinates. Its full-input
+kernel exists by size alone. For an unbiased receiver, the
+three scalar moments alone generally cannot certify a
+noncollinear pair on that model. The actual archive includes
+a prepared offset. Its aligned and orthogonal contributions
+must be handled explicitly before using this rejection test.
+
+An existing wide prefix or a small number of fixed directional
+observations can constrain the missing orientation. A certified
+right singular direction needs two scalar reductions over an
+activation and its residual, unless one of them is already
+known from an original data path. These reductions can run
+alongside values that the quantizer already sees. They need
+weight-side coefficients, accumulation width, and availability
+before the remaining issue. They do not require emitting all
+96 output coordinates. If coefficients are approximated or
+the observed subspace is only approximately invariant, charge
+cross terms and arithmetic errors before using the test.
+Directions that become visible only after the precision choice
+can price a later safeguard but cannot authorize the earlier
+issue.
+
+The
+[archived precision opportunity](#whole-packet-masks-on-the-archived-convnext-projection)
+gives an exact retrospective upper control and an existing
+interval certificate with no accepted issue savings. This
+motivates verifying whether one or a few directions can
+certify any of that gap at the same local tolerance.
+A spectral formula alone supplies no acceptance counts and no
+timing gain. The matched comparison should price a fixed
+precision policy, a norm-only control, shared source moments
+and the additional directional reductions. If the certificate
+never accepts before its issue deadline, the optimization is
+insufficient regardless of its later diagnostic accuracy.

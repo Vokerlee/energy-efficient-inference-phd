@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-134](history/V2.md#v2-134). Identify a cheap receiver-aware certificate for the precision gains that survive the exact control.
-- **Known.** No whole K128 mask improves the exact ConvNeXt frontier. Runtime precision still saves issues in the oracle while the available interval certificates admit none.
-- **Next.** Derive a joint directional certificate of reference and residual output energy from shared cheap observations, and compare its required arithmetic with the saved issues.
-- **Stop.** A tighter numerical certificate that would itself require a second projection or miss the original observation deadline does not justify a dynamic mode.
+- **Focus V2** · [V2-135](history/V2.md#v2-135). Determine which feasible directional observations break the scalar-moment ambiguity.
+- **Known.** The joint Gram matrix gives an exact orientation-relaxed relative error test. A nontrivial receiver kernel leaves noncollinear pairs uncertified by those moments alone.
+- **Next.** Derive a safe test for approximate or non-invariant directions already accessible before issue, including complement cross terms and the affine bias.
+- **Stop.** A certificate must improve on the exact reference-norm control at affordable observation and arithmetic cost before another model replay is warranted.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-134) | The exact archive rejects complete-packet omission and retains a gap between row-dependent precision and certifiable precision. | Find the smallest observable directional information that can tighten both the reference scale and the error before issue. |
+| [V2 · Unity](history/V2.md#v2-135) | A joint source Gram matrix gives an exact relaxed relative bound but cannot resolve an orientation hidden by the receiving matrix. | Determine which observable low-cost directions safely refine that bound under an affine or mixed receiver. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
