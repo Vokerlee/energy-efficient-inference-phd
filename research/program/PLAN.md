@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-156](history/V2.md#v2-156). Combine numerical representation widths with the deadline and retention comparison for held results.
-- **Known.** For fixed unit arrivals EDF meets feasible deadlines and minimizes record count. Bypass changes the transient admission requirement, while destination holes can defeat EDF.
-- **Next.** Derive when mixed-width record choices preserve the count rule or require a joint byte allocation and scheduling witness.
-- **Stop.** Require a strict width/service counterexample or a usable positive selection criterion under declared finite precision.
+- **Focus V2** · [V2-157](history/V2.md#v2-157). Return to causal choice: determine when the best per-trace format schedule can be executed under shared observations.
+- **Known.** A smaller retained field can lose an early decode slot. For mixed widths the minimum byte use at individual cuts can be mutually incompatible.
+- **Next.** Derive a causal obstruction or sufficient observation and reserve rule for format eligibility and return windows that are revealed late.
+- **Stop.** Require a strict comparison at the same accuracy and service budget rather than an offline rescoring.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-156) | Fixed arrivals and common return intervals admit simultaneous deadline and entry optimality. Bypass and label restrictions alter feasibility. | Price mixed-width state and service jointly where count no longer measures capacity. |
+| [V2 · Unity](history/V2.md#v2-157) | Format choice and held-byte peaks require one legal schedule. A decoder can make a numerically legal smaller record infeasible. | Distinguish shared-observation policies from per-trace format schedules. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

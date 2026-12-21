@@ -4945,3 +4945,41 @@ construction gives no right to delay any required
 tagged contribution past that tick. Only a
 labeled placement that satisfies those exact inverse
 updates can claim the held-return alternative.
+
+## Trade a narrow held record against a late decoder
+
+Consider \(j\) ready at tick 0 and due at tick 1,
+with an exact four-byte representation that can
+depart at either tick. Also allow a two-byte
+representation with the same required reader
+response, but whose only legal return is tick 1
+because its decoder is delayed. Record \(k\)
+uses a four-byte representation, arrives at
+tick 1, and is also due then. There is one unit
+return in each tick. The wide mode returns \(j\)
+at zero and \(k\) at one. With direct forwarding
+nothing remains held at the post-service cuts.
+The narrow mode cannot meet both deadlines at any
+capacity because the decoder pushes both returns
+onto tick 1. If \(k\) instead has lifetime through
+tick 2 and a free slot exists there, the narrow
+mode can use tick 1, but \(k\)'s width must be
+held past that service. The remaining bytes and
+decoder windows determine the comparison in the
+[joint format test](SERVICE.md#exact-joint-test-with-format-choices).
+A format change may therefore harm capacity
+despite reducing the bytes of its own record.
+
+This is why a cheaper continuation from the
+[BF16 feedback bound](FORMAT.md#coupled-nearest-even-feedback-bounds-early-rounding-drift)
+must be tested at the late reader, including
+whether the decoder is part of the existing
+epilogue or creates a new dependency. In a
+uniform full-word result arena a smaller logical
+field still charges the allocated full word
+unless packing, suballocation or in-place reuse is
+proved. With distinct widths in a fungible arena,
+scheduling fewer records at a cut is not equivalent
+to holding fewer bytes. Compare mode changes and
+ordinary priority changes under the same port,
+readiness and numerical contract.
