@@ -5918,3 +5918,137 @@ The [service example](ARCHITECTURE.md#when-two-readers-must-share-an-aggregate-r
 shows how the common route can win
 against independent shortest routes in
 time and still require more live records.
+
+## Joint format selection with downstream error budgets
+
+Use the [joint forwarding calendar](ARCHITECTURE.md#joint-selection-of-forwarding-and-write-slots)
+with a fixed primary schedule and one
+common deadline. Each required atomic
+record \(i\) has an explicit menu of
+formats and observation events. Within
+this comparison every option fits the
+same indivisible slot and takes the
+same unit write service. Let option
+\(m\) for record \(i\) admit an error
+vector \(e_i\) from a compact set
+\(U_{i,m}\) symmetric about zero.
+The joint uncertainty is the Cartesian
+product of the selected record sets.
+For reader coordinate \(j\), let
+\(A_{ji}\) be its exact linear map from
+the error of record \(i\), composed
+through the graph before taking its
+absolute value. All copies of one
+record share the same perturbation.
+The coordinate has fixed absolute
+tolerance \(\epsilon_j\).
+
+For a fixed selection, define
+\[
+  \rho_{ji,m}=\max_{e\in U_{i,m}} A_{ji}e .
+\]
+The exact worst absolute error at reader
+\(j\) in this uncertainty model is
+\(\sum_i\rho_{ji,m_i}\). For the upper
+bound use the triangle inequality and
+symmetry. For necessity choose a
+maximizing perturbation independently
+for each record and align their signed
+contributions to the same reader.
+Different readers need not have the same
+worst input. Meeting all tolerances
+requires every individual bound,
+because the contract covers all
+admissible inputs at each reader.
+When the sets are enclosures of
+quantization error rather than independently
+attainable sets, this becomes a sufficient
+numerical guard. In that case, failure
+of the guard alone is not proof of
+actual loss at the network output.
+
+**One effective tolerance.** For one
+reader, give the tap arc for option \(m\)
+the cost \(\rho_{ji,m}\). Keep the
+port and staging constraints in the
+time-expanded flow, using distinct
+parallel choices for different formats
+at the same tick. The minimum-cost
+integral flow of full demand is the
+smallest robust error achievable in
+this physical model. Its path decoding
+gives the jointly selected formats,
+taps and writes. Infeasibility can be
+numerical or physical. An exact reader
+can also impose a zero budget: delete
+options with any positive cost at that
+reader before optimizing the other
+one. More generally, suppose all
+reader cost vectors for a given
+record have the form
+\[
+       \rho_{i,m}=b_i+v q_{i,m}
+\]
+with the same direction \(v\ge0\)
+across records and fixed baseline
+vectors \(b_i\). With total baseline
+\(B=\sum_i b_i\), each active reader
+requires \(\sum_i q_{i,m_i}\le
+(\epsilon_j-B_j)/v_j\).
+If \(v_j=0\), it suffices to check
+\(B_j\le\epsilon_j\). Thus the minimum
+active threshold gives one equivalent
+scalar constraint. This covers several
+readers that differ in tolerance and
+overall sensitivity but agree on the
+direction of every format trade.
+
+**Separate reader objectives can be
+incompatible.** Suppose records \(x_1\)
+and \(x_2\) can each supply one coarse
+form at tick zero with independent
+error radius one, or an exact form
+at tick one. The writer and staging
+can handle one word per tick and
+both outputs are due after tick one.
+For reader \(3x_1+x_2\) at tolerance
+one, the exact slot must be used for
+\(x_1\). For reader \(x_1+3x_2\) at
+the same tolerance it must be used
+for \(x_2\). Each is feasible alone.
+Together they are infeasible on the
+same service even though the exact
+observations are individually offered
+at the same time. A second write
+without a second staging slot does
+not admit both exact choices in this
+calendar.
+
+Even checking every nonnegative linear
+combination of reader tolerances need
+not prove a joint deterministic
+solution. At one physical slot let
+two alternatives have attainable
+cost vectors \((0,2)\) and \((2,0)\),
+with tolerance vector \((1,1)\).
+They are realized, for example, by
+symmetric line-segment errors along
+one or the other axis, observed by the
+two coordinate readers. For every
+nonnegative \(\lambda\), the cheaper
+option has weighted cost
+\(2\min(\lambda_1,\lambda_2)
+\le\lambda_1+\lambda_2\), yet neither
+mode meets both original budgets.
+The crossing tolerances are a real
+obstruction for the two legal
+integer routes. A fractional mixture
+does not satisfy a per-input bound.
+Thus the scalar cost is an exact tool
+for the stated aligned class and a
+relaxation for general competing
+readers. Different physical widths,
+atomic transfers, coupled rounding
+errors or a nonlinear receiver may
+change both the flow and the cost
+formula and need their own model.
