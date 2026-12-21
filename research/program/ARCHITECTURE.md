@@ -4724,3 +4724,80 @@ constraint, a different finite representation, or
 an independent data-movement advantage at the same
 receiver deadline. No suffix phase query is
 required for the stated approximate bound.
+
+## Whole-map Conv2 checkpoints face a stricter threshold than BF16
+
+The
+[archived SDXL group dependency](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md)
+provides a cut where complete early rows are
+unavailable. The 256-channel GroupNorm2 receives
+two Conv1 panels. If the first one has completed
+over its spatial support, nine of eighteen K128
+steps of Conv2 are ready under the declared
+channel-outer lowering, and one under the
+spatial-outer lowering. The final eighteen-step sum
+requires both producer panels. This is separate
+from the K512/N256 shortcut that reads the
+original raw source. Both K orders require their
+own finite numerical reference. The archive's
+shape trace does not verify a native order.
+
+Take the original archive's generous 32.5 MiB
+grant for all open checkpoints: 32 MiB of
+global memory after the shortcut reservation
+plus one donated local FP32 tile panel, with no
+other use of those bytes. There are 262,144 rows
+and 128 values per output panel. If each stored
+value costs \(b\) bits, a choice to suspend
+one whole-map panel before the common root needs
+\(4b\) MiB, and both panels need \(8b\) MiB.
+Thus full residency requires at most 8.125
+bits per value for one panel or 4.0625 for two,
+including all shared overhead assigned to that
+arena. Treating every BF16 seed as valid, halving
+FP32 is insufficient. A fixed eight-bit payload
+for one panel leaves only 0.5 MiB for all
+metadata and other live storage in this grant;
+there is no proof that an eight-bit continuation
+can meet the output contract.
+
+On the archive's explicit backing write and
+reread discipline, before headers and other costs:
+
+| Record width | One panel extent | One panel excess round trip | Two panels extent | Two panels excess round trip |
+|---:|---:|---:|---:|---:|
+| 32 bits | 128 MiB | 191 MiB | 256 MiB | 447 MiB |
+| 16 bits | 64 MiB | 63 MiB | 128 MiB | 191 MiB |
+| 8 bits | 32 MiB | 0 MiB | 64 MiB | 63 MiB |
+
+The off-chip figures are optimistic floors for this
+retention choice, twice the positive excess above
+the 32.5 MiB grant. They do not predict a completion
+time. For an ideal one-panel 32-by-32 cohort the
+same grant holds at most 65 exact FP32 cohorts or
+130 BF16 cohorts, with no concurrent use of those
+bytes. Whole-map residence, limited-cohort residence,
+and a schedule that rereads or recomputes an
+accumulator are distinct feasibility questions.
+
+The
+[exact finite-window comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md)
+already places two resident exact FP32 continuations
+using in-place output compaction within the same
+2 MiB result arena. At 32 B/tick its one-prefix
+control finishes earlier than two despite that
+capacity feasibility: intervening producer progress
+also matters. At 128 and 256 B/tick the exact
+two-resident candidate already wins its tested
+windows. BF16 storage is therefore neither necessary
+for those exact local witnesses nor sufficient for
+whole-map residence. To justify a new profile,
+identify a cohort for which exact FP32 state is
+the binding allocation and extra early issue is
+still deadline-feasible after charging observation,
+conversion, restore and delayed producer service.
+The [numeric bound](FORMAT.md#coupled-nearest-even-feedback-bounds-early-rounding-drift)
+also needs the ordered reference and a certified
+corridor for both trajectories, and the final mixed
+reader needs a justified error allowance. The shape
+and service archives do not establish those facts.
