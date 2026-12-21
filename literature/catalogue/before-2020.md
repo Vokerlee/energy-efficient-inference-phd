@@ -99,6 +99,7 @@
 | 2004 | [Strong Preservation as Completeness in Abstract Interpretation](../papers/2004-ranzato-strong-preservation.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2004 | [Greed is Good: Algorithmic Results for Sparse Approximation](../papers/2004-tropp-cumulative-coherence.md) | [07](../topics/07-quantization-and-structured-sparsity.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2005 | [Optimal Inequalities in Probability Theory: A Convex Optimization Approach](../papers/2005-bertsimas-optimal-moment-inequalities.md) | [04](../topics/04-dynamic-activation-quantization.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2005 | [Polynomial Time Algorithms for Multicast Network Code Construction](../papers/2005-jaggi-multicast-network-coding.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2005 | [Optimal Dynamic Bit Assignment in Noise-free Quantized Linear Control Systems](../papers/2005-ling-dynamic-bit-assignment.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2005 | [Accurate Sum and Dot Product](../papers/2005-ogita-accurate-sum-dot-product.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2005 | [Sign Bit Reduction Encoding for Low Power Applications](../papers/2005-saneei-sign-bit-reduction.md) | [15](../topics/15-accelerator-memory-and-execution.md) |

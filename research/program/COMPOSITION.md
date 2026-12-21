@@ -3449,3 +3449,102 @@ path without nibble packing. The distinction
 is recovery of a late interpretation of an
 early word, with an explicit admission rule
 at the physical write.
+
+## When lane packing can replace exact checkpoint state
+
+At a fixed cut an encoder sees $X\in\mathbb F_q^n$.
+One of $m$ later modes supplies $F_iX$ and requires
+recovery of all of $X$. Every mode and every $X$
+is admitted. Let $K_i=\ker F_i$ and set
+$r=\max_i\dim K_i$. Conditioning on mode $i$ and
+one value of $F_iX$ proves that at least $r$ symbols
+are necessary even for nonlinear records. If
+$m\le q$, this is attained by a common linear
+record with no need for the encoder to know the mode.
+
+To construct it, successively choose a row that
+does not vanish identically on any nonzero
+remaining kernel. In the $n$-dimensional dual
+space each forbidden annihilator is a proper
+subspace. A union of at most $q$ such subspaces
+has at most $1+q(q^{n-1}-1)<q^n$ vectors
+(the common zero is counted once), so a valid row
+exists. Its measurement lowers the dimension
+of every nonzero remaining kernel by one.
+After $r$ rows all decoders can recover $X$.
+This is the affine-state version of a classical
+[multicast coding construction](../../literature/papers/2005-jaggi-multicast-network-coding.md).
+It does not rely on the nested future
+observations of the staggered-deadline
+construction.
+
+**Why batch semantics matter.** Over binary lanes,
+take the three possible observations $x$, $y$,
+$x+y$ of two independent bits $(x,y)$.
+Each mode on its own needs one checkpoint bit.
+Any two distinct pairs agree in one of the
+three observations, so a single mode-blind
+record requires two bits. Now gather two
+lanes and identify the two $x$ bits and the
+two $y$ bits with words in $\mathbb F_4$. If
+the same mode applies to both lanes, write
+$x+\omega y$ for fixed $\omega\notin\{0,1\}$.
+Knowledge of $x$, $y$ or $x+y$ in both lanes
+then determines both words. The common record
+is two bits total rather than four. Multiplication
+by the fixed constant in this two-bit format
+uses only a fixed binary linear map.
+
+If the two lane modes can vary independently,
+any two unequal lane-pair histories can be
+made to agree in both observations by selecting
+a confusable mode separately in each lane. All
+16 histories therefore need distinct records.
+The optimal shared-mode packing does not
+apply, despite the identical per-lane
+observations and per-lane format budgets.
+
+Even with one shared mode, suppose only the
+first lane's observation is available by the
+deadline for its exact output and the second
+observation arrives later. Any two histories
+with distinct first-lane values can be made
+indistinguishable to that first reader in one
+mode. Thus their common records must differ
+irrespective of the second lane values.
+For one fixed first-lane value, distinct
+second-lane values are still confusable in
+some shared mode at the later deadline.
+Again the record needs four bits. This is
+a timing obstruction, not a change of
+arithmetic or an oracle mode budget.
+
+**A technology-independent device prediction.**
+At a matched exact mixed tensor cut, group
+words across lanes only where the compiler can
+establish both a common continuation mode
+and joint availability by the earliest required
+reader. For example, 128 such binary lanes
+reduced to 128 retained bits instead of
+256 need the same single 32 B transfer if
+each record is aligned separately. Across
+256 jointly admitted lanes the sizes are
+32 B versus 64 B. The larger group can
+remove an aligned transfer only if its
+earliest readers and all necessary side
+observations still meet the common service
+calendar. Packing itself must be charged
+for routing, mixing and inverse operations.
+An earlier observation or a different
+receiver that makes unbundled lanes recoverable
+can also beat this proposed arrangement.
+
+The separation requires full recovery of
+the declared binary word before the
+downstream computation. A reader that needs
+only a smaller quotient can weaken the lower
+bound; one needing different arithmetic can
+rule out the linear code. This is a joint
+effect of reader semantics, correlation of
+modes, readiness and physical word size,
+while the algebraic packing is standard.

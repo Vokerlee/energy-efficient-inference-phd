@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-018](history/V4.md#v4-018). Assess the common dissertation result after pricing the tiled attention path.
-- **Known.** Different centers can share one matrix tile. The physical comparison separately prices packing, metadata, scalar correction and early publication.
-- **Next.** Return to the defense questions and select a case where the joint mathematical result predicts a meaningful architecture choice.
-- **Stop.** Do not extend the same tile example without stronger baseline, interface or accuracy evidence.
+- **Focus V2** · [V2-055](history/V2.md#v2-055). Find a graph with shared side observations that arrive before its first exact reader.
+- **Known.** Exact packed state can shrink only if mode support and side-information timing both permit joint recovery. Identical per-lane capacity does not certify the bundle.
+- **Next.** Test a concrete matrix–vector cut against individual recovery, a common packed code and the strongest static placement at matched exactness.
+- **Stop.** A logical state saving below the aligned transfer or beyond the earliest reader is not a physical feature.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
+| [V2 · Unity](history/V2.md#v2-055) | Shared mode and simultaneous side release can remove a packed checkpoint transfer; changing either restores the lower bound. | Locate a mixed-graph interface that already exposes these side values and price its scheduling effect. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
