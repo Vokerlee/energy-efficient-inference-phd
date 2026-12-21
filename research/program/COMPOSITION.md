@@ -640,3 +640,118 @@ has another exact consumer, that output obligation must
 remain satisfiable. The proof covers the exact threshold code. A full ReLU
 magnitude or a differently rounded residual imposes other
 output obligations.
+
+## Range and residue messages serve different late receivers
+
+Use the same two-bank interface as for the threshold
+receiver: independently reachable integer operands
+$x,y$, at most $c$ early bits from the $y$ bank, two
+retained records, and a common decoder without the
+early message. The receiver applies a scalar function
+to $x-y$. What the message should reveal depends on
+the actual function's threshold set.
+
+### Saturating a magnitude favors interval messages
+
+Let $y\in[0,n-1]\cap\mathbb Z$. The output is
+$\operatorname{clamp}(x-y,L,H)$, with integer $H>L$
+and $W=H-L$. Assume that the $x$ domain includes
+$[L,n-1+H]$ so all boundaries of the receiver for
+every $y$ are reachable. Write $M=2^c$ and
+$P=\lceil n/M\rceil$. The exact minimum retained
+widths, attained simultaneously, are
+$$
+s_x=\left\lceil\log_2(W+P)\right\rceil,\qquad
+s_y=\left\lceil\log_2 P\right\rceil.
+$$
+Some message bucket contains at least $P$ distinct
+$y$ values. Within a bucket with $p$ values, the
+$y$ record must distinguish all $p$: fixing an
+appropriate $x$ distinguishes any distinct shifts.
+A specific $y$ distinguishes all adjacent edges in
+$[y+L,y+H-1]$. Each such interval has $W$ integer
+edges. In increasing order of distinct $y$, each
+successive right endpoint advances by at least one.
+The union contains at least $W+p-1$ edges, and hence
+there are at least $W+p$ distinct $x$ profiles.
+Both lower bounds hold inside one bucket, even if the
+decoder is given the early message for the lower bound.
+
+To attain the bounds, partition $y$ into contiguous
+buckets of size at most $P$. For the bucket starting
+at $l$, store $y-l$ at its bank. The $x$ bank stores
+$\operatorname{clamp}(x-l,L,H+P-1)$ as an offset
+within a $W+P$-element interval. Subtract the stored
+$y-l$ at the decoder and apply the original clamp.
+Clipping the intermediate below $L$ or above $H+P-1$
+does not change that result for any legal $y-l$.
+The construction needs neither the old $x$ nor the
+bucket index at decoding. The contiguous message is
+a worst-case optimal numerical observation for this
+receiver and domain. When a physical format pads
+these widths there can be space for some other
+messages with the same final physical size.
+
+### Periodic rounding favors residue messages
+
+For a distinct receiver, set
+$Q(x,y)=\lfloor(x-y)/s\rfloor$ without saturation.
+Let $s,n_x,n_y$ be positive powers of two with
+$s\ge2$, and use
+$x\in[0,n_xs-1]$, $y\in[0,n_ys-1]$ over the
+integers. For $1\le c\le\log_2 s$, put
+$M=2^c$ and $R=s/M$. The jointly optimal record
+widths are
+$$
+s_x=\log_2(n_x R)+1,\qquad
+s_y=\log_2(n_y R).
+$$
+A bucket containing any $y$ values with residue set
+$C$ in modulus $s$ distinguishes precisely the edges
+of $x$ with residues $y-1\pmod{s}$ for some $y$ in
+the bucket. The number of $x$ profiles is therefore
+$n_x|C|+1-\boldsymbol{1}\{0\in C\}$.
+This applies the [shifted threshold count](FORMAT.md#a-format-guarantee-can-replace-a-narrow-late-range)
+with the sign of the late operand reversed. If the
+$x$ width is only $\log_2(n_xR)$, each bucket can
+cover at most $R$ residues. Any bucket with $R$ has
+to contain residue zero. Across $M>1$ buckets the
+union then contains at most $1+M(R-1)<s$ residues.
+The missing residues contradict the full input domain.
+The $y$ bound follows from a bucket of size at least
+$n_yR$: any two distinct $y$ values can be
+distinguished somewhere in a full input period.
+
+For a matching implementation, the early message
+selects a consecutive residue band of width $R$ with
+base $a$. Write $y=sb+a+\delta$, $0\le\delta<R$.
+The $y$ bank keeps $(b,\delta)$. The $x$ bank
+computes $x-a=sk+u$ with $0\le u<s$, and keeps
+$(k,\min(u,R-1))$. The quotient $k$ lies in
+$[-1,n_x-1]$, so that the $x$ tuple uses at most
+$(n_x+1)R$ states and fits in the stated width.
+The common decoder outputs
+$$
+k-b-\boldsymbol{1}\{\min(u,R-1)<\delta\}.
+$$
+The clipping of $u$ preserves the comparison with
+every feasible $\delta$. All information needed
+about the early phase-band base is already folded
+into the stored quotient. At $c=0$ both records
+must distinguish the complete input alphabets.
+
+With $n_x=n_y=s=256$, the two arguments have 16
+bits each. Four early bits for a residue band yield
+13 and 12 retained bits. Revealing the four high
+bits of the full late value still gives 12 retained
+bits at the $y$ bank, but each such numerical
+interval contains every residue modulo 256. It
+forces 16 bits at the $x$ bank. The same number
+of early bits thus gives a strictly better common
+record when it describes the part of the operand
+that moves the receiver's thresholds. This is a
+choice about a finite output contract and a fixed
+one-way link. A physically padded layout may hide
+the reduction, and subsequent saturation or a
+different rounding rule requires redoing the
+threshold and packing tests.
