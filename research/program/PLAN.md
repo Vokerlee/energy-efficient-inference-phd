@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-023](history/V2.md#v2-023). Distinguish placement flexibility from information that is genuinely missing at the receiver.
-- **Known.** A rowwise projection preserves arithmetic under indexed scheduling. A shared late statistic can prevent publication and force retention of a union of possible response directions.
-- **Next.** Compare an existing static indexed interface and a shared-statistic summary under one placed service model, preserving the declared output contract.
-- **Stop.** A valid permutation alone does not save storage if the ordered queue or retained information merely moves to the next stage.
+- **Focus V2** · [V2-024](history/V2.md#v2-024). Use one causal witness for numerical accuracy and physical feasibility.
+- **Known.** A merged history state needs a common jointly legal action at every transition. Separate accuracy and resource witnesses can have disjoint actions.
+- **Next.** Derive a compact sufficient or necessary test for a structured graph family and check it on an independently selected archived contradiction.
+- **Stop.** The exact state-space model is a definition of feasibility. An application must change a candidate decision without enumerating all possible execution histories.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-023) | Some reorder barriers are architectural and others come from unavailable numerical information. | Price a legal bypass under a common output contract. |
+| [V2 · Unity](history/V2.md#v2-024) | Accuracy, memory and service must admit one causal continuation. | Obtain a compact predictive test from regular graph structure. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |

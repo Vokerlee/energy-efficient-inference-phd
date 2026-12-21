@@ -2,6 +2,8 @@
 
 [Argument](README.md) · [Plan](PLAN.md) · [History](PLAN.md#questions-for-the-defense)
 
+The [joint continuation condition](COMPOSITION.md) links receiver accuracy,
+retained information and physical service through one causal witness.
 Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
