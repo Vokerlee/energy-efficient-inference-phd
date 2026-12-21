@@ -402,6 +402,69 @@ on the local contract is still well-defined if it names that contract
 and charges its physical resources. Inferring the application
 contract from observed errors would make the comparison circular.
 
+### One record for different late receivers
+
+Consider a cut at which the writer sees a residual $u$ in the
+Euclidean ball of radius $\rho$ in a linear space $H$. A common
+late operand has already been conditioned on. The receiver index
+$q$ becomes available only after the cut. For each index the
+required output is $a_q+L_q u$ and the tolerance is the same
+absolute Euclidean radius $\epsilon$. Assume all indices are
+possible for all residuals in this conditional domain. The writer
+retains $b$ exact real linear fields and the decoder has no
+additional read. The decoder may be nonlinear.
+
+For any encoder $B:H\to\mathbb R^b$, the least worst-case error is
+$$
+E(B)=\rho\max_q\|L_q|_{\ker B}\|_2.
+$$
+For the lower bound, take $u=\pm\rho v$ with $v$ a unit vector
+in $\ker B$. The records and index coincide. One decoded output
+must incur error at least $\rho\|L_qv\|_2$. For the upper bound,
+the record determines the orthogonal projection of $u$ onto
+$(\ker B)^\perp$. Decode the receiver on that projection. The
+discarded component lies in $\ker B$ and has norm at most $\rho$.
+Minimizing over common encoder row spaces gives the exact
+linear-record criterion. For one receiver, the optimal subspace
+uses its leading right singular vectors. With a late index it
+must serve the whole family of receiver maps.
+
+A class with a closed-form capacity separation takes
+$H=\mathbb R^m$ and $L_q u=u_q$ for $q=1,\ldots,m$. It can
+describe a matrix-produced vector whose later vector operation
+selects a coordinate. If $P$ projects onto $\ker B$, then
+$$
+\max_q \|P e_q\|_2^2
+  \ \ge\ \frac{\operatorname{tr} P}{m}
+  \ \ge\ \frac{m-b}{m},
+$$
+where $e_q$ is the $q$-th coordinate vector and $b\le m$.
+Consequently deleting even one field requires
+$\epsilon\ge\rho/\sqrt m$. This first deletion threshold is
+attainable by keeping the projection onto the hyperplane with
+zero sum of coordinates. Its omitted unit direction is
+$\mathbf 1/\sqrt m$, so the error is at most $\rho/\sqrt m$ for
+every selector. Below that tolerance all $m$ fields are necessary.
+If the writer is instead given the exact selector before the cut,
+one field suffices at zero error. A late predictor with multiple
+still-possible selectors must handle their common uncertainty
+even if each selector alone has an exact one-field solution.
+
+This establishes a storage-or-visibility decision for a class of
+mixed graphs under the specified interface. An early selector can
+replace a wider record only if its production and delivery precede
+the writer's last access. A different implementation can keep an
+addressable source and issue the single indexed read after the
+selector arrives. That design pays for the source lifetime and
+requires one feasible read before the deadline. The common
+hyperplane record instead pays for forming and accessing its
+coordinates and realizing the decoder. A reduction in real
+dimension certifies a finite storage reduction only with an encoding
+and numerical budget. In particular, if its encoding and decoding
+contribute at most $\delta$ in the final metric, the single-field
+saving is numerically sufficient at $\epsilon\ge\rho/\sqrt m+\delta$.
+The theorem supplies neither $\delta$ nor a cycle estimate.
+
 ### A convolution followed by a vector receiver
 
 Consider the same interior stride-one 3-by-3 convolution producing one
