@@ -3345,3 +3345,50 @@ output deadline. A common reduction basis alone cannot justify
 merging bank requests whose values must still be visible as distinct
 inputs to the gate. This is a constraint on an architecture decision
 even if all those requests have the same planned destination.
+
+## Pricing an approximate projection before the gate
+
+The [worst-case certificate](COMPOSITION.md#the-smallest-worst-case-error-of-an-early-gate-record)
+needs a proven gate envelope when it authorizes eviction.
+A gate statistic produced later can improve the decoder, but it can
+authorize eviction only if both outcomes still fit the deadline or
+if the earlier envelope already guarantees the chosen output.
+For the scalar upper bound, precompute maximum coefficients by
+receiver row group, then accumulate one absolute weighted sum per
+chosen group. This avoids a new matrix product for the certificate.
+Price earlier access to the values, the vector reduction and the
+buffer lifetime until its result is known. A median-based decoder
+also needs the relevant gate lanes visible. Its scalar error advantage
+over the center bound need not justify median work for each output
+row of a dense projection.
+
+The [archived GLUMBConv geometry](https://github.com/Vokerlee/tensor-inference-experiments/blob/1190abdedcaecd247a766b37cf9d458133f641c0/reports/2026-12-09-glu-storage-residency.md)
+has 2,880 gated BF16 contraction inputs and 1,152 output channels
+per spatial position. A complete gated BF16 row occupies 5,760 B.
+One dense FP32 projected row occupies 4,608 B, so the bare payload
+saving at that boundary is at most 1,152 B if the other state is
+held fixed. Two simultaneously live full-width FP32 group
+projections cost 9,216 B before gates, certificates, or fallback
+storage. To fit below 5,760 B in this comparison, their total
+number of live FP32 coordinates must be less than 1,440.
+Partial projection may instead stream or reuse output accumulators.
+That changes the lifetime or service schedule and should be
+evaluated against the existing spatial fusion route, which already
+avoids materializing every complete gated row at once.
+
+Splitting early omitted coordinates from late corrected coordinates
+does not by itself increase the mathematical multiply count.
+With fixed K packets and separate early and late issues, each
+packet containing both sets must be visited twice. A retained
+subset scattered through every native packet therefore duplicates
+the packet visits even if its arithmetic column sets are disjoint.
+A route that repacks columns and weights may avoid that charge
+if packing and subsequent service fit the same calendar. The correction-plus-center route also needs
+sufficient partial-output bandwidth and eventually the original
+matched rounding. Thus an early certificate can change the
+storage decision only if it yields enough accepted tiles at
+certifiable tolerances, has service before eviction, and avoids
+paying the savings back in duplicate issues or output state.
+The archived case specifies the widths and an exact control.
+It has not established a gate envelope or an end-to-end
+model tolerance for substituting an early projection.

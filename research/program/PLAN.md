@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-121](history/V2.md#v2-121). Establish when a cheaper early reduction can preserve a late gated matrix receiver.
-- **Known.** Required gate-conditioned rows bound an early linear record. A rounded product can invalidate even a common gate scale on a group.
-- **Next.** Derive a receiver-level tolerance certificate that prices early compression against paired publication, and identify the observable or graph constraint that would make it actionable.
-- **Stop.** A reduction that requires inaccessible gate information, changed rounding or an extra matrix pass has to beat the existing paired route after those costs.
+- **Focus V2** · [V2-122](history/V2.md#v2-122). Identify whether a tolerance-supported release changes the hardware schedule at a fixed K-packet interface.
+- **Known.** A lost-direction radius characterizes the best decoder. A cheap weighted bound can authorize release, while mixed early and late columns can duplicate K issues.
+- **Next.** Derive when whole-packet retention or legal repacking beats late paired publication under the same accuracy, buffer, and deadline constraints.
+- **Stop.** Compare complete routes. A smaller host-side certificate or an ideal reduction in words does not establish a feasible improvement.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-121) | A later gate imposes distinct receiver rows even when the intended write merges into one projection. The original rounding can impose additional distinctions. | Identify a practically certifiable tolerance and resource regime where early compression wins over publishing paired values. |
+| [V2 · Unity](history/V2.md#v2-122) | Tolerance is governed by the worst response of lost directions. A cheap safe closure can relax it, subject to rounding and timely observations. | Link a certified retained subset to issue costs and buffer peaks under matched early and late paths. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

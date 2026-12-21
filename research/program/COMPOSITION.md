@@ -6853,3 +6853,116 @@ the admissible gate family alone does not certify the transform.
 This is the same distinction between composing linear return forms
 and [preserving their original rounding points](#exact-separate-rounding-across-a-k-seam),
 now across a nonlinear vector stage before the next matrix reader.
+
+## The smallest worst-case error of an early gate record
+
+Use the [late-gate receiver](#which-early-projections-survive-a-late-vector-gate)
+in exact arithmetic. The early vector \(u\) belongs to a centrally
+symmetric convex set \(X\), centered at zero. The decoder sees the
+retained linear observation \(Au\) and the eventual gate \(g\).
+The set \(G\) of admitted gates is common to all histories.
+For positive output tolerances \(\epsilon_j\), measure error by
+\(\|z\|_{\epsilon}=\max_j |z_j|/\epsilon_j\).
+For bounded output ranges, the smallest worst-case error over
+arbitrary decoders is
+\[
+  R(A)=\sup_{v\in X\cap\ker A,\ g\in G}
+           \|W\operatorname{diag}(g)v\|_{\epsilon}.
+\]
+This expression is exact. The two histories \(v,-v\)
+have the same retained observation zero. A decoder exposed to the
+same gate must incur at least half the distance between their
+outputs on one of them. Conversely, for a fixed observation and
+gate, take the midpoint of the infimum and supremum for each
+output coordinate separately. For any two histories \(u,u'\) in
+the same fiber, \((u-u')/2\) lies in \(X\cap\ker A\).
+The coordinate ranges are at most twice the claimed radius.
+The midpoints therefore attain the bound. The derivation uses
+coordinatewise output tolerances and does not provide a cheap
+midpoint decoder for general \(W\). For a nonsymmetric finite
+domain the fiber-radius characterization still holds, but its
+kernel simplification requires the stated domain symmetry and
+midpoint condition.
+
+Suppose \(G=\{c+e:|e_i|\le\delta_i\}\), the deviations are
+independently reachable, and the centered map
+\(W\operatorname{diag}(c)u\) is recoverable from \(Au\).
+In a lost direction the centered contribution is zero. For any
+output row, choose each deviation sign to align its error term.
+The exact radius becomes
+\[
+ R(A)=\sup_{v\in X\cap\ker A}
+          \max_j \frac{\sum_i |W_{ji}v_i|\delta_i}{\epsilon_j}.
+\]
+If the decoder observes only the common center rather than
+the full gate, independent deviations must instead remain in the
+output range at that observation. For a known \(u\), the centered
+prediction then has exact worst-case output error
+\(\max_j \sum_i |W_{ji}u_i|\delta_i/\epsilon_j\).
+This quantity also certifies that decoder when it elects to ignore
+the residual deviations after computing the center output.
+
+For a cheap sufficient test, let
+\(a_i=\max_j |W_{ji}|/\epsilon_j\) be fixed by the receiver and
+its tolerance. Accumulate \(\sum_i a_i|u_i|\delta_i\) as the
+early data are seen. This needs one scalar absolute-weighted
+reduction, with fixed interval radii and weights eligible for
+precomputation. A fallback can retain selected lanes and later
+use their actual gates. Omit those lanes from the bound and
+charge every live retained value. With multiple receivers,
+one scalar maximum across rows may be loose. For \(W=I_n\)
+and all \(|u_i|\delta_i/\epsilon_i=1\), the bound returns \(n\)
+where the exact center error is one. One accumulator per fixed
+group of rows interpolates between these costs but still ignores
+the kernel when its certificate only sums absolute contributions.
+
+### One projection row reduces the decoder to a weighted median
+
+Let \(W=w^{\mathsf{T}}\), \(|u_i|\le b_i\), and retain
+\(s=\sum_i w_i u_i\) and any chosen coordinates of \(u\).
+Remove the retained contributions from \(s\), and write
+\(B_i=|w_i|b_i\) for each remaining coordinate. After observing
+\(g\), take a weighted median \(m\) of the remaining gate
+coordinates with weights \(B_i\). Use \(m\) times the remaining
+sum, plus exact contributions from the retained coordinates.
+For that gate the worst absolute error is exactly
+\[
+  \min_m \sum_{i\,\mathrm{remaining}} B_i |g_i-m| .
+\]
+The upper bound follows by subtracting \(m\) from the gates.
+For the matching lower bound let \(z_i=w_i v_i\) in the
+zero-observation fiber. It ranges over \([-B_i,B_i]\) with
+\(\sum_i z_i=0\). Set \(z_i=B_i\) for \(g_i>m\),
+\(z_i=-B_i\) for \(g_i<m\), and balance the total using
+the remaining intervals at \(g_i=m\). The weighted median
+property makes this balance possible and the attained value is
+the stated bound. With zero total weight the row contribution
+vanishes; any choice of \(m\) works.
+
+For \(k\) equal weights \(B\) and a common interval
+\([c-\delta,c+\delta]\), the worst radius over all gates is
+\(2B\delta\lfloor k/2\rfloor\). Pair the sorted lower half with
+the upper half in the sum of absolute deviations from a median.
+Each pair contributes at most \(2\delta\), attained by putting
+the lower and upper groups at opposite endpoints. At most one
+unretained nonzero-weight term is recovered exactly from the
+existing sum. The scalar center bound \(kB\delta\) is tight
+for even \(k\), and can overcharge one term for odd \(k\).
+Applying a different median to each dense output row may cost
+more than the saved writes. This result gives an exact decoder
+for a single row or proportional rows, conditional on the gate
+being observable before those outputs are due.
+
+For a matched rounded reference, suppose each gated coordinate
+differs from its ideal product by at most \(\eta_i\) uniformly
+over the admitted histories, with subsequent projection exact.
+The normalized projection error from that rounding is at most
+\(\rho=\max_j\sum_i |W_{ji}|\eta_i/\epsilon_j\).
+By triangle inequalities the rounded receiver radius lies between
+\(\max(0,R(A)-\rho)\) and \(R(A)+\rho\) over the same domain.
+A discrete representable input domain can use the general fiber
+test or an explicit pair of reachable histories for a lower
+bound. Add subsequent arithmetic and output conversion error
+separately. A runtime interval derived after the original values
+are discarded cannot authorize a raw fallback that still needs
+them.
