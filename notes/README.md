@@ -70,6 +70,7 @@ Open one group when a specific assumption or design choice changes.
 - [Which distinctions must survive a graph branch?](supporting/README.md#shared-data-and-late-decisions)
 - [How does the receiving operation change the error?](supporting/README.md#error-propagation)
 - [When can a precision choice be delayed?](supporting/README.md#precision-and-storage)
+- [How many graphs preserve a resource requirement?](supporting/graphs-preserving-resource-requirements.pdf)
 - [Does a theoretical difference affect the hardware decision?](supporting/README.md#hardware-comparisons)
 
 The [supporting index](supporting/README.md) groups derivations by question

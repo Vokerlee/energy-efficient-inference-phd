@@ -61,6 +61,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [Graphs that preserve resource requirements](graphs-preserving-resource-requirements.pdf) · [TeX](graphs-preserving-resource-requirements.tex) | Which graphs certify a family across memory capacities, with a stated allowance for extra transfers? | Tight bound · two-plan construction |
 | [Fair comparison](fair-optimization-comparisons.pdf) · [TeX](fair-optimization-comparisons.tex) | Fix the output quality, resource budget and baseline before attributing a gain. | Analysis · references |
 | [Winograd and im2col](winograd-im2col-hardware-comparison.pdf) · [TeX](winograd-im2col-hardware-comparison.tex) | Compare the same output region and include transforms, padding, reuse and buffering. | Analysis · references |
 | [In-place vector consumption](reuse-between-matrix-and-vector-stages.pdf) · [TeX](reuse-between-matrix-and-vector-stages.tex) | Can a vector stage finish reading before a matrix schedule reopens the same working slots? | Proof · counterexample · [service comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/27ebdbf7f1b4c9c426695969ac8fc4b55ded8c0e/reports/statistics/2026-12-18-ltx-streamed-inverse-service/README.md) |

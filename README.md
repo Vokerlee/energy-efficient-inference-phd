@@ -21,6 +21,11 @@ change saves cycles, frees memory or reduces energy use.
 [Derive a prediction from the output contract](research/foundations.md#from-an-output-contract-to-a-memory-prediction)
 or [choose a memory bound](research/results.md#choosing-a-memory-bound) for a specific schedule.
 
+To [compare hardware for a family of graphs](research/README.md#from-graphs-to-hardware),
+separate the costs of one schedule from the resources needed across all
+allowed schedules. A [two-resource bound](research/results.md#representative-graphs)
+shows when a smaller collection of graphs can certify a design.
+
 **Before using a memory bound**, check the [commitment deadline and wide path](research/results.md#commitment-and-fallback).
 An action may be impossible even with the whole observed prefix. A controller
 that can decide may still lack the data needed to execute the wide path.

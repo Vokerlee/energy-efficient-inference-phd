@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Representative graphs
+
+[Two-resource bound](../notes/supporting/graphs-preserving-resource-requirements.pdf) · [Proof and example](../notes/supporting/graphs-preserving-resource-requirements.tex)
+
+Fix accuracy, deadlines and inputs. Each graph runs alone and is known
+before compilation. At each of $m$ ordered memory capacities, take the
+minimum transfer budget for each graph over its feasible plans, then the
+maximum over the family. Assume every minimum is an integer from $0$ to
+$R$ and extra capacity can be left unused. For an integer allowance
+$d\ge 0$, at most $\min(m,\lfloor R/(d+1)\rfloor)$ graphs suffice to
+preserve this maximum within $d$ transfers at **every** capacity.
+The bound is sharp even with at most two choices per graph.
+
+The proof selects a worst graph at the largest capacity still violating
+the allowance. Its cost also bounds all smaller capacities from below.
+Each subsequent selection raises that bound by at least $d+1$.
+This limits the number of witnesses retained once the costs are known.
+Deriving those costs without exhaustive search remains open.
+
 ## Choosing a memory bound
 
 Start with the **legal continuations** of a prefix. A common future

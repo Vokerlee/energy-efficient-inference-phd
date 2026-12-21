@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{How many graphs preserve an accelerator's resource requirements?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Consider an accelerator with a choice of local memory capacity and a
+budget for transfers. The compiler may choose a different implementation
+for each graph. Which graphs must a designer keep to preserve the
+requirements of the whole family? We give a tight worst-case bound for
+two ordered resources. Two implementation choices per graph already
+suffice to attain it.
+
+\section{From one implementation to a family}
+
+Let $\mathcal G$ be a nonempty finite family. The graph is known at
+compilation. All graphs use the same hardware, one at a time. Fix the
+output accuracy test, deadlines, input domain and all other hardware.
+A plan includes the schedule and any runtime policy. The policy must use
+only information available at each decision and meet the contract for
+every admitted input.
+
+Index the available memory capacities in increasing order by
+$i=1,\ldots,m$. The second budget $b$ is an integer from $0$ to $R$,
+for example the number of transfers permitted per inference. Extra
+resources may be left unused. For each graph $g$ assume that at least
+one plan works at the smallest capacity with budget $R$. Write $P_g$
+for the admissible plans and $(a_p,b_p)$ for the least capacity index and
+transfer budget of plan $p$. Assume it works throughout the rectangle
+$i\ge a_p$, $b\ge b_p$. One can list multiple rectangles for one
+implementation. Define
+\[
+ f_g(i)=\min_{p\in P_g:\,a_p\le i} b_p,\qquad
+ F(i)=\max_{g\in\mathcal G} f_g(i).
+\]
+Both functions are nonincreasing. The device supports the family exactly
+when $b\ge F(i)$. A bound on one plan survives the minimum only if it
+holds for every eligible alternative. For example, a matrix schedule
+may require a separate buffer for a vector consumer while another lets
+that consumer read in place. The reader deadlines in the in-place test
+of~\cite{reuse} belong to the chosen schedule.
+
+If the same decision must precede identification of the graph, separate
+minima can be optimistic. A common initial sequence may then be required.
+The result below assumes graph-specific compilation throughout.
+
+\section{Preserving feasibility with a resource allowance}
+
+For $S\subseteq\mathcal G$ let $F_S$ denote the maximum restricted to
+$S$, with $F_{\varnothing}=0$. Choose an integer allowance $d\ge0$.
+Require, simultaneously at all capacities,
+\[
+              F_S(i)\le F(i)\le F_S(i)+d.                 \tag{1}
+\]
+Thus a candidate passing the reduced family is certified for the full
+family if it has $d$ spare transfer units above $F_S(i)$. A candidate
+below $F_S(i)$ already fails. In between, the reduced test alone may
+give no verdict. Accuracy and deadlines are unchanged.
+
+\begin{theorem}
+Over all such families the largest possible minimum size of a subset
+satisfying (1) is
+\[
+                K=\min\!\left\{m,\left\lfloor
+                         \frac{R}{d+1}\right\rfloor\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Start with the empty subset. While a violation $F(i)>F_S(i)+d$
+exists, take its largest index $j$ and retain a graph attaining $F(j)$.
+All indices at least $j$ now satisfy (1) and remain covered. At any
+smaller index $i$ the retained graph costs at least $F(j)$ by
+monotonicity. The next violating value is therefore at least
+$F(j)+d+1$. The first value is at least $d+1$ and none exceeds $R$.
+There are at most $K$ additions.
+
+For sharpness let $K>0$. Use $K$ graphs. Graph $j$, for $1\le j\le K$,
+has two plans with requirements
+\[
+ (1,T_j),\quad(j+1,0),\qquad T_j=(K-j+1)(d+1).
+\]
+Omit the second plan if $j=m$. At index $j$ all earlier graphs can use
+zero transfers and all later graphs cost at most $T_j-(d+1)$.
+Only graph $j$ attains $T_j$. Omitting it violates (1) at that index.
+For $K=0$ the empty subset always suffices.
+\end{proof}
+
+\section{What the designer can conclude}
+
+Consider three graphs with the following hypothetical transfer counts.
+An implementation with more local storage can avoid a spill.
+\[
+\begin{array}{c|rrr}
+ \text{capacity index}&1&2&3\\ \hline
+ g_1&6&0&0\\
+ g_2&4&4&0\\
+ g_3&2&2&2\\ \hline
+ F&6&4&2
+\end{array}
+\]
+All three graphs are necessary at $d=0$. With $d=2$, retaining $g_2$
+alone gives errors $(2,0,2)$. In particular, testing only the graph
+that is hardest at the smallest capacity misses the entire constraint
+at the second capacity. A shared operator mix does not enter the proof.
+
+The construction needs a way to find the last violated capacity and a
+graph attaining the maximum there. Given the curves, one may scan from
+right to left. The theorem limits how many witnesses must be retained.
+It does not promise a cheap way to obtain the curves, identify unseen
+graphs, or find the smallest subset on each instance. If increasing
+capacity also slows the ports, the monotonicity assumption needs a new
+justification. Concurrent graphs and average-case contracts require
+separate models.
+
+\paragraph{Basis.}
+The bound and the example follow from the finite ordered resource model
+above. The cited note supplies the scheduling motivation. The transfer
+counts are constructed, with no claim about measured devices or priority.
+
+\begin{thebibliography}{1}
+\bibitem{reuse} \emph{When can a vector consumer read the matrix
+pipeline's working storage in place?} Supporting note,
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/e07e7605f0a06720c6ff5387286415fe361fa41f/notes/supporting/reuse-between-matrix-and-vector-stages.tex}{source and assumptions}.
+\end{thebibliography}
+\end{document}
