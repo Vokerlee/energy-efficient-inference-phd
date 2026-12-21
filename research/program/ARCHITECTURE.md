@@ -4156,3 +4156,38 @@ reachable complement could change the decision.
 The next structural question is how much a small
 directional subspace can accomplish even when its orientation
 is chosen optimally, before testing more ad hoc sums.
+
+## A rank screen for common precision observations
+
+The
+[optimal zero-observation compression](COMPOSITION.md#best-common-observation-dimension-for-relative-accuracy)
+separates the limitation of a particular set of sums from the
+limitation of their information class. If the receiver
+\(W\) has rank \(p>0\), its Gram operator has
+\(n-p\) zero directions. When \(r<\min(p,n-p)\),
+every common rank-\(r\) observation leaves a zero reference
+direction and a positive error-gain direction in its unseen
+compression. The optimum worst relative test is strictly
+positive for feasible noncollinear pairs on the
+zero-observation fiber in the rotational relaxation.
+When \(p\le n/2\), this condition applies for every
+\(r<p\). At \(r=p\), observing the whole row space
+exposes both receiver outputs, but forming those coordinates
+may already cost the projection the controller was meant
+to avoid.
+
+The archived ConvNeXt cut has 384 inputs and 96 outputs.
+For an unbiased receiver or an adjusted reference satisfying
+the zero-observation hypotheses, the screen applies to any
+common observation smaller than its matrix rank, assuming
+the relaxed orientations are admitted. It cannot certify
+the same obstruction on all archived rows. Their observed
+projections and prepared offset need not vanish, and
+quantization ties the attainable residual to the actual
+source. The [archive screen](#archive-rejection-of-fixed-signed-group-observations)
+instead checked concrete nonzero observations and an exact
+reference control. Together these results set two distinct
+tests for the next controller: prove a restricted reachable
+residual domain, or obtain different information about
+reference and error. Paying for a few extra largest singular
+directions is not a general answer to relative error.
