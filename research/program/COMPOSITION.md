@@ -3219,3 +3219,125 @@ metadata amortize over many queries and the
 query-side reductions are reused from the
 format conversion rather than added on the
 critical port.
+
+## Correcting tile-local key centers at the online merge
+
+Let each key in tile $t$ be $k_j=r_j+c_t$,
+with one center vector $c_t$ shared by that tile.
+Compute the usual attention matrix product against
+the residual keys $r_j$. For query $q$, its
+missing logit offset on tile $t$ is
+$\beta_t=q^\top c_t/\sqrt d$. It is constant
+within the tile, but generally differs across tiles.
+For an online softmax state $(m_t,l_t,n_t)$ consisting
+of the local maximum, a sum of exponentials
+relative to that maximum, and their value-weighted
+sum, restore the offset by replacing $m_t$ with
+$m_t+\beta_t$. Neither $l_t$ nor $n_t$ changes.
+The [ordinary online merge](../../literature/papers/2022-dao-flashattention.md)
+then yields precisely the attention on the original
+keys in real arithmetic. It uses the corrected
+tile maxima to set the relative mass of the tiles.
+Broadcasting a correction to every score is
+unnecessary for this exact state representation.
+
+**Which center statistics are necessary.** Form a
+graph of co-attended tiles: connect tiles appearing
+together in some allowed query support. For each
+connected component choose one reference center.
+Define $C$ as the linear map on the admissible
+query space that evaluates a spanning set of
+within-component center differences. Additional
+exact statistics need only determine $Cq$, not
+all absolute $\beta_t$. If the existing query
+summaries are $Pq$, the minimum number of new
+linear scalar summaries is
+$$
+\operatorname{rank}\left(C|_{\ker P}\right),
+$$
+with the kernel restricted to the admissible
+query space. A basis of the missing rows modulo
+$P$ is sufficient, and a smaller linear summary
+leaves two queries with identical statistics and
+a different required center offset ratio.
+
+This lower bound is for an interface that derives
+center corrections from the summaries and known
+centers. It also distinguishes actual softmax
+outputs if it is required to correct arbitrary
+admitted tile states: take equal local maxima
+and positive masses on two tiles with independent
+value outputs. The normalized mixture depends
+strictly on their relative corrected offset.
+If the rest of the implementation already
+exposes equivalent information from the residual
+matmul or the input distribution, it belongs
+in the existing observation and can lower the
+bound. A new arbitrary continuous encoding
+or an unrelated online policy is outside the
+linear scalar claim.
+
+**A small scalar route.** Suppose centers are
+constant on each of $g$ fixed channel groups.
+The query statistics are then group sums, and
+$\beta_t$ uses $g$ scalar multiply-add terms
+per query and tile. Summing the groups uses
+$d-g$ additions per query once, potentially
+on the same producer path that computes
+quantization metadata. A tile header holds
+$g$ center coefficients. This avoids an
+additional matrix product when $g$ is small
+and the center basis is actually enforced.
+Arbitrary vectors may instead require a full
+center dot per tile. The per-row additional
+work is $g$ terms per $wd$ terms of the main
+QK product with $w$ keys per tile. This ratio
+does not account for different ports, latency
+or whether the scalar work fits before merge.
+
+For example, with $d=w=128$, $g=4$ and exact
+integer input units, a tile in which the
+keys in each group fit a seven-unit radius
+around a supported center can store the
+residuals in symmetric INT4. A center at 31
+can give original keys in $[24,38]$, outside
+that INT4 domain. Four 32-bit coefficients
+occupy 16 payload bytes, or one 32 B
+aligned header. If the alternative stores
+exact INT8 keys, the tile data are 16,384 B
+before subtraction and 8,192 B after packing,
+plus the header. The group correction is
+four terms per 16,384 main-product terms.
+These are data and service inventories,
+requiring an array and memory path that
+really pack the residual operands. When
+both integer products and rebiasing are
+exact in their accumulator range, an
+integer reference score can be recovered
+exactly before normalization. Applying
+the shift to already rounded floating
+maxima, exponentials and sums has a
+different rounding order from adding it
+to individual scores. That path needs a
+finite-arithmetic bound, such as a bound
+on implemented logit span and merge error,
+before claiming matching output bits.
+
+[SageAttention2](../../literature/papers/2025-zhang-sageattention2.md)
+already removes a tensor-wide key mean by
+softmax invariance and charges a query
+block correction product. Per-tile
+affine centering and its algebraic
+rebiasing are not in themselves a
+priority claim. The device decision
+here is the required dimension and
+arrival of the relative center summary
+on the actual mask, with group-constrained
+centers giving a concrete no-second-GEMM
+control. If a global center already
+allows the same format, the per-tile
+metadata and correction would add
+unnecessary service. Also, centers
+must be known before residual encoding
+or there must be a charged buffer or
+replay to form the residuals.

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-015](history/V4.md#v4-015). Determine how to use key spread and tile centers under a paid attention schedule.
-- **Known.** A pre-GEMM range bound certifies local QK format error from query error and key spread. Tile-local widths need centers or an absolute bound before softmax merging.
-- **Next.** Price a tiled correction or prove its limitations under a matched output, scale and port contract.
-- **Stop.** A local format decision must preserve probability mass across all attended tiles.
+- **Focus V4** · [V4-016](history/V4.md#v4-016). Determine when affordable key centers permit a different physical attention path.
+- **Known.** Relative centers determine tiled softmax mass. Their restriction to the query space prices the required extra linear summary.
+- **Next.** Establish a timely producer contract and a matched global-center or native packing control.
+- **Stop.** A logical payload reduction gives no device claim without an actually packed path and paid metadata.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-015) | Timely key spread can justify a format that magnitude cannot certify; the tiled case exposes a distinct cross-tile obligation. | Construct or reject a paid, exact correction for that obligation. |
+| [V4 · Originality](history/V4.md#v4-016) | A mask-aware rank criterion prices the minimum relative-center information beyond a classical smoothing and merge baseline. | Test metadata availability and whether the physical path admits a cheaper certified representation. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
 ## Route through the work
