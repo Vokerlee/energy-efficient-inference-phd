@@ -855,3 +855,135 @@ same pair of fields, this particular distinction
 does not by itself change peak capacity. At a finer
 packing grain it gives a quantitative target for
 either earlier receiver selection or a common codec.
+
+## Exact common convolution state from required differences
+
+Consider a finite patch of independent integer input
+values, each from an interval of $m$ consecutive values.
+A later choice selects an exact linear receiver. Suppose
+every receiver output can be recovered from a fixed set
+of differences $x_u-x_v$, and that the family of
+receivers together distinguishes every difference in
+that set. These are conditions on the outputs, not on
+whether the lowering uses im2col, Winograd or direct
+vector operations. A sufficient way to check both
+conditions is that the stacked rows of all receiver
+maps span the same row space as the oriented incidence
+rows of the difference graph.
+
+Make an undirected graph of the required difference
+edges and let its component sizes be $n_j$. Two legal
+patches have the same possible receiver outputs exactly
+when their values differ by a constant on each component.
+For connected vertices this follows by summing
+differences along a path. Conversely a constant shift
+changes no edge. Each equivalence class has a canonical
+representative obtained by subtracting its component's
+minimum from all entries. A component of size $n_j$
+then has precisely
+$$
+m^{n_j}-(m-1)^{n_j}
+$$
+possible normalized records: each component value is in
+$[0,m-1]$ and at least one is zero. Every such record is
+reachable by adding the lower endpoint of the original
+interval. The exact fixed-bit lower bound for all the
+components is
+$$
+\left\lceil \log_2\prod_j
+       \bigl(m^{n_j}-(m-1)^{n_j}\bigr)\right\rceil .
+$$
+Labeling these tuples attains the bound abstractly. If
+$m=2^B$, a simple physical code on a size-$n_j$
+component stores the index of its first minimum and
+the remaining $n_j-1$ differences from the minimum.
+It costs $\lceil\log_2 n_j\rceil+(n_j-1)B$ bits and
+requires a minimum selection and integer subtractions.
+The index can be shared across channels only if their
+minimum locations are guaranteed to agree.
+
+### Unknown axis of a later separable convolution
+
+Let a single signed eight-bit $4\times4$ patch feed
+one of four possible valid $3\times3$ convolutions.
+Two use the vertical filter $(1,0,-1)$ with either
+the first or last horizontal endpoint as a selector.
+The other two use $(1,0,-1)$ horizontally with either
+vertical endpoint selector. The choice is revealed
+after the checkpoint. Each output is an exact signed
+difference. Across the four choices the outputs are
+all the vertical and horizontal step-two differences
+inside the patch. The difference graph therefore has
+four components, corresponding to row and column
+parities, with four values in each component.
+
+If the axis is known in time, one needs just the
+eight independent pair differences along that axis.
+Each has 511 possible values. The exact width is
+72 bits for the patch, attainable using eight
+nine-bit signed fields. If the axis is unknown,
+there are $(256^4-255^4)^4$ distinguishable patch
+classes, whose fixed width is 104 bits. Indeed the
+factor for one component exceeds
+$2^{26}(1-1/128)$ and is below $2^{26}$; its fourth
+power lies strictly between $2^{103}$ and $2^{104}$.
+The simple first-minimum codec needs two index bits
+and three eight-bit normalized entries per component,
+attaining 104 bits. It preserves all the required
+differences without reconstructing the unknown
+constant. The raw patch needs 128 bits. The two
+known-axis records each need less space, but either
+one alone can drop distinctions required by the
+other axis. The sum of both separate record sizes
+overcounts the shared information in their union.
+
+The same carrier is sufficient if the late filters
+are arbitrary linear combinations of the specified
+difference receivers, as long as their required
+numeric contract permits computing the outputs from
+those differences. Its exact worst-case bound holds
+if those endpoint cases remain in the family. For
+integer arithmetic on this patch the eight-bit
+normalized entries and signed differences can be
+handled without overflow in a sufficiently wide
+accumulator. Replacing a rounded direct or
+Winograd path requires its own equality or tolerance
+proof. For arbitrary endpoint impulse filters on
+both axes the family can instead recover every
+source pixel, so the exact raw capacity returns.
+A proof for shared zero-sum filters is not a
+guarantee for generic dense kernels.
+
+### Overlapping windows can erase the finite reduction
+
+If all valid positions on a larger activation map
+are legal and use the same receiver family, the
+difference graph need not factor into independent
+$4\times4$ tiles. On a $64\times64$ map the valid
+outputs generate each horizontal and vertical
+step-two edge. There are four connected parity
+components with 1,024 values each. Under the
+same independent eight-bit input domain and a
+single full-map checkpoint, the information
+savings from dropping one offset per component
+are less than one bit. Indeed
+$(255/256)^{1024}<\exp(-4)<1/16$, so the fraction
+of distinguishable states compared to the full
+raw alphabet is greater than
+$(15/16)^4>1/2$. The exact fixed-width record for
+the entire map therefore still needs the raw
+number of bits. This is a finite-alphabet result
+even though the real linear rank drops by four.
+
+A row- or tile-streamed system can have another
+frontier, since it may have already emitted
+some of those differences or guaranteed a known
+anchor to a later consumer. Use the actual live
+edges and independently reachable values at
+that cut. Reserving 104 bits for every tile
+independently would neither characterize the
+shared full-map state nor certify release of the
+overlapping backing source. The physical case
+also pays minimum selection, normalization and
+the required last reads of any still-unconverted
+tile values.
