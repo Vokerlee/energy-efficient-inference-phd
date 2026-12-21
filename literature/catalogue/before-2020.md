@@ -54,6 +54,7 @@
 | 1997 | [Validated Roundings of Dot Products by Sticky Accumulation](../papers/1997-daumas-sticky-accumulation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1997 | [Finite-State Transducers in Language and Speech Processing](../papers/1997-mohri-weighted-transducer-determinization.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1997 | [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 1998 | [Time-Varying Systems and Computations](../papers/1998-dewilde-time-varying-systems.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1998 | [An Input Dependent Algorithm for the Inverse Discrete Wavelet Transform](../papers/1998-fernandez-input-dependent-idwt.md) | [07](../topics/07-quantization-and-structured-sparsity.md) · [10](../topics/10-fast-matrix-multiplication.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1998 | [Quantization](../papers/1998-gray-neuhoff-quantization.md) | [Related](../related.md) |
 | 1998 | [Two-sided inequalities for Laplace transforms](../papers/1998-zubkov-laplace-bounds.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
