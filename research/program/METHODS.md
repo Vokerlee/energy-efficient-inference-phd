@@ -532,6 +532,9 @@ the contract.
 
 ## One device
 
+Use the [last-reader and deadline test](SERVICE.md) when a representation
+change or direct capture alters a reservation on a fixed resource order.
+
 | Proposed capability | Consequence to derive before testing | How the argument can fail |
 |---|---|---|
 | On-the-fly precision selection | An observation arrives early enough to save a real issue or storage block. | Recovery or [the cost of observing](../applications.md#a-quantitative-rejection-test) consumes the saving. |
