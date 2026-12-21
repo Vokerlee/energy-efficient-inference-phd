@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-012](history/V4.md#v4-012). Establish which downstream consumers actually preserve the distinctions exposed by normalization.
-- **Known.** LayerNorm has a one-shift equivalence in exact arithmetic. A certified FP32/BF16 path still forces four transfers in the INT4 common-code case.
-- **Next.** Trace the normalized value into a real matrix or vector recipient, and determine whether its required output keeps or erases this lower bound.
-- **Stop.** The output type or the presence of normalization cannot certify usable compression.
+- **Focus V4** · [V4-013](history/V4.md#v4-013). Determine where dynamic magnitude can be removed across an exact matrix–vector path.
+- **Known.** Symmetric live codes ignore a common positive multiplier. A homogeneous downstream normalizer may erase the scale; epsilon, residuals and finite rounding can keep it observable.
+- **Next.** Trace one existing fused path and attempt a matched service and arithmetic certificate before proposing a device change.
+- **Stop.** A code identity does not justify removing returned scales or a scale-dependent reader.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-012) | A finite normalization witness excludes a transfer saving even when an exact-real shift symmetry exists. | Locate a bona fide downstream quotient or identify a practical obstruction that survives the reader chain. |
+| [V4 · Originality](history/V4.md#v4-013) | The mixed receiver contract explains when fusion may eliminate the scale itself rather than only its intermediate tensor, with an explicit finite guard. | Verify an existing graph and charge the fallback at the last usable observation. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
 ## Route through the work

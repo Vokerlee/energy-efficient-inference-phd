@@ -2881,3 +2881,123 @@ does not apply to the bounded signed INT4
 centering proof. It shows why the latter needs
 an explicit arithmetic path and input domain
 before drawing conclusions about a native kernel.
+
+## When a downstream normalizer erases the activation scale
+
+Consider a token with centered coordinates $a$ for
+LayerNorm, or raw coordinates $a$ for RMSNorm.
+A shared positive normalization multiplier is
+$\alpha=1/\sqrt{V_1+\epsilon_1}$, with $V_1$ the
+mean square of $a$. Let $v=\gamma\odot a$ include
+the fixed lane gains, and assume no additive bias at
+this stage. A symmetric dynamic per-token quantizer
+with unrestricted positive scale uses
+$M=\max_i|v_i|>0$, integer limit $Q$, and scale
+$s=\alpha M/Q$. In exact arithmetic its integer
+codes are therefore
+$$
+q_i=\operatorname{RNE}(Qv_i/M).
+$$
+They do not require $\alpha$. This identity only
+removes normalization from the code calculation.
+An observable returned scale or a consumer of the
+dequantized value still needs its information.
+
+Suppose the sole downstream path first applies a
+bias-free matrix $W$ to the dequantized vector
+$sq$, then normalizes. Put $z=Wq$ and let $P$
+denote the centering projection for LayerNorm or
+the identity for RMSNorm. Define
+$V_2=\|Pz\|_2^2/\dim(z)>0$. The exact value of
+the second normalization before affine parameters
+is
+$$
+\frac{Pz}{\sqrt{V_2+\epsilon_2/s^2}}.
+$$
+This gives two distinct transformations. If
+$\epsilon_2=0$, the whole path can omit the first
+variance-dependent multiplier, its scale output
+and materialization of the rescaled matrix result.
+Centering at either stage and the dynamic maximum
+for the quantizer still have to be performed.
+If $\epsilon_2>0$, one can move the scalar effect
+into the second denominator as
+$\epsilon_{\rm eff}=\epsilon_2/s^2$. The scalar
+information then remains required and must be
+delivered; the per-element rescale of the matrix
+result can still be avoided under the exact
+arithmetic contract.
+
+For a positive $\epsilon_2$ and a relative output
+allowance $\tau$ at this second pre-affine result,
+omitting $\epsilon_{\rm eff}$ has relative error
+exactly $\sqrt{1+\epsilon_2/(s^2V_2)}-1$ in any
+norm. The reference and candidate point in the
+same direction. To check this part of the error
+budget without computing $V_1$, take a certified
+bound $A\ge\max_i|a_i|$. Then
+$s^2\ge M^2/[Q^2(A^2+\epsilon_1)]$. A sufficient
+test is
+$$
+\epsilon_2 Q^2(A^2+\epsilon_1)
+\le M^2 V_2\,\tau(2+\tau).
+$$
+The test uses the maximum that the route already
+needs, a bound on the unnormalized input, and the
+second reduction. It requires a separately priced
+fallback: if the first input has been discarded
+when $V_2$ becomes known, the omitted scale cannot
+in general be recovered. An early certified lower
+bound on $V_2$ may permit the decision while the
+original input is still readable. Alternatively,
+reserve the original value or compute its required
+variance while it is available. The clean algebraic
+case can eliminate work; the late fallback case
+can move that work or its state elsewhere.
+
+**Finite codec guard.** If the reference's
+represented normalized lanes are within
+$\alpha M\eta$ of $\alpha v_i$ and $0\le\eta<1$,
+their measured maximum is within the same absolute
+error of $\alpha M$. The reference's exact ratio
+formed from those represented lanes and their
+maximum can differ from $Qv_i/M$ by at most
+$2Q\eta/(1-\eta)$ pre-round units. Add a proved
+bound on the arithmetic used to form either ratio.
+Matching integer codes is guaranteed if the
+distance of every ideal ratio to a half-integer
+exceeds the total bound and the same clipping
+rule is used. On a common integer lattice whose
+maximum magnitude is the odd integer $m$, every
+ratio is at distance at least $1/(2m)$ from a
+half-integer: $2Qv_i$ in lattice units is even and
+$(2j+1)m$ is odd. This is a sufficient block-level
+margin, without a separate threshold scan. Matching
+the downstream code sequence does not by itself
+certify any later finite reassociation; that
+reader needs its own arithmetic allowance.
+
+A fixed additive bias, an unmatched residual,
+or different scale factors on terms of one dot
+product generally prevent this elimination.
+An unmatched residual can change the direction
+of the matrix output, so even zero-epsilon
+normalization does not remove its effect.
+A residual scaled by the same $s$ can be included
+in the homogeneous path, and a constant offset
+across a LayerNorm group is erased by $P$.
+An external reader of the original magnitude
+remains binding regardless of these identities.
+
+The [pinned vLLM fused implementation](../../literature/papers/2026-vllm-dynamic-norm-quant-source.md)
+is the relevant strong kernel control. It already
+avoids materializing the normalized vector, but
+computes RMS and live scale and supplies scale
+metadata. The transformation above concerns
+a further property of the **consumer path**:
+when its output does not depend on that scale,
+some arithmetic or metadata can be eliminated.
+The vLLM source also has explicit casts, residual
+variants and scale constraints. The identity
+does not establish a valid rewrite for those paths
+or a measured benefit on any accelerator.
