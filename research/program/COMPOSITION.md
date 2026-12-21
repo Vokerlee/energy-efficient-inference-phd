@@ -7411,3 +7411,104 @@ certification. The comparison grants arbitrary exact linear
 directions. Quantized coefficients, restricted wiring and
 unequal observation maps on activation and residual require
 separate analysis.
+
+## Deferring block scales through normalization moments
+
+The [common-scale identity](#when-a-downstream-normalizer-erases-the-activation-scale)
+can extend to different block scales without first materializing
+a widened input vector. Let \(q_i\) be signed integer codes,
+\(x_i=s_0 2^{h_g}q_i\) in block \(g\), and choose \(s_0>0\)
+as the minimum dyadic scale in the normalization group.
+Then \(h_g\) is a nonnegative integer. Use
+\[
+ S_g=\sum_{i\in g}q_i,\quad Q_g=\sum_{i\in g}q_i^2,\quad
+ S=\sum_g2^{h_g}S_g,\quad Q=\sum_g2^{2h_g}Q_g .
+\]
+Only block summaries need alignment while collecting moments.
+With \(n\) lanes in the normalization group, put
+\(u_i=2^{h_g}q_i\) and \(\epsilon'=\epsilon/s_0^2\).
+The exact pre-affine outputs are
+\[
+ \operatorname{RMSNorm}:\quad
+       \frac{u_i}{\sqrt{Q/n+\epsilon'}},
+ \qquad
+ \operatorname{LayerNorm}:\quad
+       \frac{nu_i-S}{\sqrt{nQ-S^2+n^2\epsilon'}} .
+\]
+These formulas preserve the original represented real values.
+The output stage can apply the factor to each block's codes and
+a shared offset for LayerNorm, holding the narrow codes until
+that stage. Different relative block scales remain necessary,
+either in their metadata or an equivalent record: changing one
+block alone changes the direction that the normalized result
+observes. Integer-only square root and dyadic alignment
+before LayerNorm already have published controls in
+[I-BERT](../../literature/papers/2021-kim-ibert.md) and
+[FQ-ViT](../../literature/papers/2022-lin-fq-vit.md).
+The comparison here moves alignment out of the per-lane
+statistics path, where block sizes, exponent spread and
+retention determine its service.
+
+For \(n=4096\), signed codes of magnitude at most 127,
+block size 32 and exponent spread at most eight, the local
+sum of squares fits 19 unsigned bits. The aligned \(S\)
+fits 28 signed bits, \(Q\) fits 42 unsigned bits, and both
+\(nQ\) and \(S^2\) fit 54 unsigned bits before the
+LayerNorm subtraction. The centered numerator fits 29
+signed bits from
+\(|nu_i-S|\le2(n-1)127\cdot2^8\).
+These are widths for exact integer accumulation.
+The regularizer, reciprocal square root, affine gains and
+publication conversions still have separate representations.
+Comparison with a rounded dequantization path requires proof
+that the reassociation preserves its results or consumes an
+explicit part of the end-to-end allowance.
+
+### Separate allowances for mean and variance
+
+Suppose only the normalizer's statistics are approximated,
+not the numerator input values. Let \(\mu,V\) be the true
+mean and centered variance in physical coordinates, with
+\(V>0\). Let \(\widehat\mu,\widehat V\) be the
+candidate and set \(A=V+\epsilon\),
+\(B=\widehat V+\epsilon>0\). Before lane gains and bias,
+the exact relative squared L2 error is
+\[
+ \left(\sqrt{A/B}-1\right)^2
+    + \frac{A(\widehat\mu-\mu)^2}{VB}.
+\]
+Subtract the two normalized outputs. The centered true
+input and the constant mean-error vector are orthogonal,
+so their squared contributions cannot cancel. For RMSNorm
+use the uncentered mean square and zero mean difference.
+If \(V=0\), relative acceptance at a zero pre-affine
+reference requires a zero candidate. For lane-dependent
+gains or output bias, use a separate weighted or downstream
+contract rather than treating this pre-affine ratio as
+invariant.
+
+If \(|V-\widehat V|\le d_V\),
+\(|\mu-\widehat\mu|\le d_\mu\) and \(V\ge V_L>0\),
+a sufficient squared error bound is
+\[
+          (d_V/B)^2+(1+\epsilon/V_L)d_\mu^2/B .
+\]
+This follows from rationalizing the square-root difference
+and using \(1+\sqrt{A/B}\ge1\).
+When only a nonnegative variance term \(\delta\) is omitted,
+with numerator centering unchanged, the exact relative test
+at allowance \(\tau\) reduces to
+\[
+                 \delta\le B\,\tau(2+\tau).
+\]
+This also applies to dropping the regularizer by putting its
+size in \(\delta\) and using the unregularized candidate
+denominator. A high RMS energy alone cannot justify dropping
+a LayerNorm mean correction: a large common offset can
+coexist with arbitrarily small centered variance. A sum of
+nonnegative RMS block energies admits monotone bounds.
+For LayerNorm, rounding or discarding both \(S\) and \(Q\)
+requires propagation through \(nQ-S^2\), or certified
+within-block variance and between-block mean terms.
+An RMS energy cutoff substituted into that cancellation
+would miss the second term of the relative error.

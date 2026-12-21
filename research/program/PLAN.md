@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-138](history/V2.md#v2-138). Determine when a different receiver removes the shared observation obstruction.
-- **Known.** The optimum common linear observation balances both extremes of the unseen spectrum. A receiver kernel gives a rank obstruction on the zero-observation orientation fiber.
-- **Next.** Compare asymmetric reference information with scale transport through a nonlinear normalization. Establish which format and graph invariances can replace directional observations under exact or bounded error.
-- **Stop.** A receiver-specific shortcut needs a real downstream contract, finite arithmetic and matched reader lifetimes.
+- **Focus V2** · [V2-139](history/V2.md#v2-139). Bound the moment precision needed by a streaming normalizer with live block scales.
+- **Known.** Aligning block moments can avoid per-lane widening on the reduction path. LayerNorm mean error has a separate contribution from its denominator error.
+- **Next.** Derive a bounded-width moment policy at a practical exponent anchor, retaining enough recovery state and comparing against an existing shift-and-reduce schedule.
+- **Stop.** A design that claims capacity from avoiding expanded values must beat an existing fused integer normalization with the same finite receiver and output deadlines.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-138) | The best common observation balances both spectral extremes. On a zero-observation fiber the receiver kernel can impose a rank lower bound for relative acceptance. | Determine when asymmetric information or a nonlinear receiver's invariance avoids that obstruction at the same service cost. |
+| [V2 · Unity](history/V2.md#v2-139) | A nonlinear normalizer can consume aligned block moments rather than widened lanes. Its actual mean and variance errors impose separate acceptance constraints. | Price a bounded-width grouped moment path and recovery against an existing fused integer normalizer. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

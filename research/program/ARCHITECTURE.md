@@ -4191,3 +4191,47 @@ tests for the next controller: prove a restricted reachable
 residual domain, or obtain different information about
 reference and error. Paying for a few extra largest singular
 directions is not a general answer to relative error.
+
+## A grouped-moment path at a normalization boundary
+
+The [grouped-moment identity](COMPOSITION.md#deferring-block-scales-through-normalization-moments)
+allows native-width integer codes to remain in result memory
+until the normalization output stage. Instead of shifting
+every lane before statistics, a streaming reducer can collect
+one first and second moment per block, align the summaries
+once per block, compute the common denominator and then use
+the result on the original blocks. The second pass still
+needs the codes in their original order, their block scales
+and the consumer writes. If the denominator arrives after
+a code version would otherwise be freed, charge the original
+slot or its copy. A second reader of the unnormalized
+activation must continue to see the original value or a
+certified reconstruction. The normalizer's ability to absorb
+a common scale does not license removing that side path.
+
+For the declared 4,096-lane INT8 case with 32-lane blocks,
+the first pass covers 128 block records. A reducer that
+combines moments as soon as their scale is known need not
+store 128 expanded activation blocks. It still performs
+all local squares and sums. A hardware comparison should
+charge the wider summary accumulator, exact exponent
+alignment, denominator input availability and the second
+read/pass. If the reference already fuses scale conversion
+with both stages while keeping just one narrow resident
+buffer, freeing an expanded tensor supplies no independent
+capacity gain. In particular the
+[FQ-ViT shift-and-reduce control](../../literature/papers/2022-lin-fq-vit.md)
+is a closer comparator than an implementation that
+materializes widened lanes by default.
+
+When moments are truncated to meet storage or service
+limits, RMSNorm can use a nonnegative omitted-energy bound.
+A LayerNorm route also needs a mean and centered-variance
+certificate, as the
+[separate relative contributions](COMPOSITION.md#separate-allowances-for-mean-and-variance)
+show. A late small-variance detection cannot recover earlier
+discarded group summaries unless an original code path
+remains available in time. A variant with retained narrow
+codes may recover moments by reread; price every such pass.
+These requirements distinguish a feasible integer route
+from an algebraic cancellation of scales.
