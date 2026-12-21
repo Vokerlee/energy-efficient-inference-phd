@@ -720,3 +720,127 @@ only as a candidate, and verify one combined placed calendar
 before borrowing its timing for a new route. This qualification
 applies equally to any predicted compression or hardware
 service improvement.
+
+## Obtaining an early residue from the ordinary K reads
+
+The [sparse residue projection](FORMAT.md#sparse-early-residue-service-for-a-dense-matrix-result)
+identifies the activation columns needed by a checkpoint
+decision. The next question is whether their reads can
+serve both the observation and the original contraction
+before its deadline. A software placement can alter
+order without reading the data twice. It cannot change
+the physical bank service available to that placement.
+
+First use an ideal block interface where a common
+permutation of the K columns and their weight partners is
+legal, each block admits up to $K$ distinct columns, and
+any column can be supplied within that block. Assume the
+chosen arithmetic permits this order under the same exact
+receiver contract. Let panel $p$ need column subset $S_p$
+for its residue observation by the end of block $d_p$.
+The deadline is after subtracting the paid reduction of
+the observed low bits and its metadata delivery. Then a
+common order exists precisely when for every deadline $t$
+$$
+\left|\bigcup_{p:d_p\le t}S_p\right|\le Kt.
+$$
+Necessity follows because the prefix contains at most
+$Kt$ columns. For sufficiency assign each needed column
+its earliest panel deadline and pack in nondecreasing
+deadline order. Columns shared by panels appear once.
+Give ordinary columns the common final block deadline
+and fill unused positions. If the read tap and layout
+exist, this is a compiler witness using the same number
+of ordinary matrix issues. A fixed K recurrence whose
+floating result depends on order needs a numerical
+equivalence proof before using the permutation.
+
+Now fix actual source-word addresses, one read per
+distinct source word and a bank calendar. A read produces
+a word that can supply one or more activation columns.
+Each word $w$ has release $r_w$ and deadline $d_w$,
+the earlier of its first ordinary use and every required
+observation capture that depends on it. Let $U_b$ be the
+available read slots of its bank after reserving writes
+and all other required traffic. Restrict each word window
+to the declared calendar. A word can use any slot in its
+restricted window. At the read-service level, an exact
+per-bank test is
+$$
+\#\{w:\operatorname{bank}(w)=b, r_w\ge l, d_w\le u\}
+\ \le\ |U_b\cap[l,u]|
+\quad\text{for all integer time intervals }[l,u].
+$$
+Also reject a word with an empty feasible slot window.
+Necessity charges the words forced into each interval.
+For sufficiency, form the unit read matching onto the
+available slots in time order. Each job has a contiguous
+neighborhood in that list. The union of neighborhoods
+of any set of jobs decomposes into contiguous slot
+components. A job belongs to just one component. For
+each component, extend its time interval to include
+unavailable slots up to the nearest available slots
+outside it, without including those outside slots.
+The windows of its jobs are contained in the extended
+interval. The inequality ensures their count does
+not exceed the component's available slots. Hall's
+condition follows. A bank with no available outside
+slot uses the appropriate end of the declared calendar.
+The test grants eager capture and enough retention
+through each last use. Operand assembly, address
+generation, holding capacity and conflicts at shared
+service still have to appear in the joint schedule.
+
+### A rotated im2col source layout changes the answer
+
+Use an integer-exact 3×3 convolution with 128 input
+channels. A bank word holds 32 source channels.
+Suppose the nonzero weights modulo 16 of one output
+panel depend on one channel in the first chunk at each
+of four positions $(0,0),(0,1),(0,2),(1,2)$ in its
+window; all other coefficients are divisible by 16.
+The four words can form the first K128 block by
+permuting the paired activation columns and weights.
+For example choose the odd weights to be one, all
+remaining weight magnitudes at most 16 and activation
+magnitudes at most 15. The exact products and partials
+then fit FP32 throughout either traversal. The ordinary
+convolution is unchanged by the permutation in that
+domain. The observation can use the four residue
+inputs without an extra matrix multiplication.
+
+Use the word-to-bank rules of the
+[archived bank comparison](#a-source-bank-prediction-checked-on-an-archived-convolution).
+Counting from a point at which all four words are
+available, suppose only one read slot per bank remains
+before the observation capture deadline. With
+channel-aligned banking all four first-chunk words
+share bank zero. A four-read demand must fit its one
+slot, so no change of the logical K order alone can
+meet the deadline. Under rotating banking their
+bank indices are respectively zero, one, two and
+three. All four can be captured in the same slot.
+Use those captures as the first block, retain them
+through its use, and reserve sufficient later slots
+for the remaining ordinary words. The counterfactual
+layout comparison grants that both producer layouts
+are populated by the stated release time; converting
+a live existing layout would have an additional cost.
+The algebra and bank service deduction are analytical
+and use the archived mapping only, not its measured
+completion times.
+
+This separates a free choice of K order, a change of
+compiler layout, and a genuinely new read path. A
+compiler-only solution exists when the producer layout
+and its ordinary captures meet the deadline with
+charged holding and metadata service. If active
+bank conflicts or late release prevent any such
+solution, an extra reader is useful only if it
+adds enough *eligible* service before that deadline
+to cross the interval bound. The sparse support count
+alone cannot answer which case holds. A Winograd
+lowering changes which source words define the
+observation and when transforms produce them. Its
+phase certificate and calendar must be rebuilt rather
+than inherited from the im2col order.
