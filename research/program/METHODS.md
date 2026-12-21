@@ -135,6 +135,95 @@ a recomputation can each alter that contract. A resource count for a
 specific implementation supplies a candidate plan and cannot exclude
 the other paths.
 
+### A time-bounded observation interface
+
+A shared list of observations is sufficient for the previous argument,
+but is unnecessary for a weaker bound. Fix a continuation and choose
+$N$ reachable histories with pairwise disjoint accepted output sets.
+Suppose the information crossing the boundary from the prefix has at
+most $2^b$ values. Count only observations that can vary among these
+histories. Conditional on the retained state, suppose a decoder can
+receive at most $c$ bits of information about the prefix through the
+remaining interfaces before its deadline. More precisely, require at
+most $2^c$ possible complete transcripts for each state. Then
+$$
+b+c\ge \lceil\log_2 N\rceil .
+$$
+
+Indeed each complete decoder view covers at most one chosen history.
+There are at most $2^b 2^c$ views, irrespective of how a plan chooses reads
+in response to earlier observations. In a synchronous implementation
+with a fixed number of port cycles, pad the observed transcript and
+count all variable incoming fields, including any independently varying
+availability indicators. Addresses computed by the decoder from its
+view do not carry new information. A source-selected address or a varying
+arrival time can carry information and must be charged. An early result
+or a compressed checkpoint must also be counted if used by the receiver.
+Fixed weights and a recomputation using only the decoder view cannot
+increase the number of views.
+
+A physical argument can use a boundary at the end of one-shot source
+delivery and a later output deadline. At that boundary count all local
+state that can influence the receiver. Bound the total information
+obtainable from outside that state through all later allowed ports.
+This covers implementations that transform, reorder or compress the
+source before the boundary. It also covers recomputation after it,
+provided any input data for that recomputation crosses one of the
+counted interfaces. The bound can fail if a data-dependent output is
+already delivered and exempted from accounting. With graph-specific
+packs and one common interface budget the family must satisfy the
+largest of the packing bounds, even if each graph uses its own lowering.
+
+### A convolution followed by a vector receiver
+
+Consider the same interior stride-one 3-by-3 convolution producing one
+2-by-2 output tile, followed by bias and ReLU. Freeze all source words
+except four in the patch. Let these four range independently over an
+$m$-bit alphabet. Assume their four-column submatrix of the reference
+tile map is invertible, and that all four ReLU coordinates are active
+on the selected finite input set. Invertibility holds for the top-left
+four words with a corner-tap filter, where this submatrix is the
+identity, and for sufficiently small perturbations of that filter.
+A common bias can make the ReLU coordinates active throughout this
+finite set. Each of the $2^{4m}$ histories then has a distinct exact
+output. If an approximate contract permits an output ball around each
+reference, count a subset of histories with pairwise disjoint balls.
+The exact contract gives $b+c\ge4m$. In particular a design with
+$b=3m$ and $c<m$ fails for this tile whatever the internal order of
+spatial extraction, transforms, matrix computation and vector work.
+The inequality alone does not establish feasibility above the bound.
+
+There is also a finite-tolerance version. Let the input alphabet be
+$2^m$ equally spaced levels with spacing $\Delta>0$ and let $\sigma>0$
+be the least singular value of the four-column map. For a Euclidean
+output tolerance $\varepsilon$, choose every $d$-th level, where
+$d=\lfloor 2\varepsilon/(\sigma\Delta)\rfloor+1$. The distance between
+different selected inputs is at least $d\Delta$ and their reference
+outputs have distance at least $\sigma d\Delta>2\varepsilon$.
+With $k=1+\lfloor(2^m-1)/d\rfloor$ selected levels per word, the
+interface must satisfy $b+c\ge\lceil4\log_2 k\rceil$. For example, an
+eight-bit source with $\sigma\Delta\le2\varepsilon<2\sigma\Delta$
+gives $k=128$ and needs at least 28 bits. A design retaining only a
+four-bit code for each word needs at least 12 additional bits by the
+deadline. The example uses an absolute receiver tolerance and grants
+the decoder any four-bit-per-word representation with that total
+size. Other live state derived from the source must be included in $b$.
+
+
+The [same-source rounding control](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-16-lowbit-convolution-vector-contract/README.md)
+gave identical tiles across im2col and Winograd in all 72 common-source
+controls. Rounding separate representations can change the accepted
+outputs. In that record, a ReLU threshold reversed the ranking of
+pre-activation squared errors in 27 of 36 INT4 cases and 15 of 36 E2M1
+cases. This tests where to evaluate the acceptance condition. It does
+not measure the packing size for real network inputs. For a finite
+set, merging histories into one quantized code is admissible only if
+the retained state and legal later observations still give a common
+permissible answer. [The feeder comparison](../../notes/supporting/convolution-lowering-feed-retirement-and-receiver-20261216.tex)
+supplies separate bank-service and transform costs required for
+sufficiency. The packing bound does not impose either lowering's
+individual bank access schedule.
+
 ## One device
 
 | Proposed capability | Consequence to derive before testing | How the argument can fail |
