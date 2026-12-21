@@ -4324,10 +4324,10 @@ can also rule out a storage gain for that basis.
 
 For a convolution, compute the component sums after
 the actual gather and padding map. A row with
-coefficients ((1,-2,1)) on a single component ignores
+coefficients \((1,-2,1)\) on a single component ignores
 its origin on interior windows. With one literal zero
 at a padded endpoint the same row has coefficient sum
-(-1) over the remaining represented lanes. It
+\(-1\) over the remaining represented lanes. It
 needs that component's origin unless the downstream
 contract removes the border distinction. This conclusion
 applies to any mathematically equivalent lowering up

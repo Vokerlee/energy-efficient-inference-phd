@@ -7570,16 +7570,16 @@ Consider the [centered lattice path](FORMAT.md#exact-centered-moment-state-on-a-
 on the 4,096-lane class with origin 64. Use one initial
 block at step 64 and subsequent blocks at step one, with
 all lanes 64 except one lane 65 in a fine block. The
-exact raw moments are (64n+1) and (4096n+129).
+exact raw moments are \(64n+1\) and \(4096n+129\).
 The [growing-anchor intervals](#certifying-normalization-from-streamed-moment-intervals)
 with fraction counts four and six operate on raw first-
 and second-moment grids of four and 64 respectively.
 All unperturbed blocks are integral on both grids.
-The rectangular enclosure has (S_H=64n+4) and
-(Q_L=4096n+128). Then (nQ_L-S_H^2<0), so
+The rectangular enclosure has \(S_H=64n+4\) and
+\(Q_L=4096n+128\). Then \(nQ_L-S_H^2<0\), so
 this enclosure gives zero as a lower variance bound.
-The exact centered moments are (T=U=1), with
-(nU-T^2=n-1>0); the centered route retains the
+The exact centered moments are \(T=U=1\), with
+\(nU-T^2=n-1>0\); the centered route retains the
 exact pre-affine LayerNorm result in ideal arithmetic.
 An exact raw route supplies the same statistic with
 larger registers in the stated comparison.
@@ -7591,8 +7591,8 @@ with a fixed epsilon and the same affine parameters.
 RMSNorm retains the untranslated numerator and is in
 general sensitive to the same translation. So is an
 unprotected raw reader. For example, a parallel linear
-reader (Wx) needs (Wmathbf1=0) to ignore the
-origin, or it must add (bWmathbf1) with the required
+reader \(Wx\) needs \(W\mathbf1=0\) to ignore the
+origin, or it must add \(bW\mathbf1\) with the required
 arithmetic and deadline. To exploit translation across a
 mixed graph, every relevant reader must respect it or
 be supplied a legal recovery route. Even at an
@@ -7602,55 +7602,55 @@ break equivalence to the finite reference.
 
 ## Shared translation state at a mixed reader cut
 
-Consider represented (xinmathbb R^n) and a declared
-frontier of readers. For a normalized slice, let (E_g)
-be its fixed gather and (P_g=I-mathbf1mathbf1^T/m_g)
-its centering map for (m_g) lanes. Assume fixed positive
+Consider represented \(x\in\mathbb R^n\) and a declared
+frontier of readers. For a normalized slice, let \(E_g\)
+be its fixed gather and \(P_g=I-\mathbf1\mathbf1^T/m_g\)
+its centering map for \(m_g\) lanes. Assume fixed positive
 epsilon, nonzero affine gains and ideal arithmetic on the
 represented inputs. The map after centering,
-[
-             zlongmapsto z/sqrt{|z|^2/m_g+epsilon},
-]
+\[
+             z\longmapsto z/\sqrt{\|z\|^2/m_g+\epsilon},
+\]
 is injective: it preserves direction and its radial
 magnitude is strictly increasing, including zero.
 Consequently two inputs give exactly the same slice
-response if and only if (P_gE_g(x-x')=0). This
+response if and only if \(P_gE_g(x-x')=0\). This
 also holds with a fixed affine preprocessing offset;
-replace (E_g) with the linear part if preprocessing
+replace \(E_g\) with the linear part if preprocessing
 mixes lanes. An activation cast, zero gain or zero
 epsilon changes the equality test.
 
 For gathers of actual lanes, construct an undirected
-graph on the (n) coordinates, joining all coordinates
+graph on the \(n\) coordinates, joining all coordinates
 seen in each normalization slice. A zero-centered
 difference is constant on each slice, hence constant on
 each connected component. Conversely a value constant
 on each connected component meets all slice constraints.
-Let (J) be the matrix of (k) component indicators,
+Let \(J\) be the matrix of \(k\) component indicators,
 including singleton coordinates. Fix a representative
-of each component and decompose (x=r+Ja) by using
-its value as the corresponding entry of (a).
-The residual (r) has zero at the representatives.
+of each component and decompose \(x=r+Ja\) by using
+its value as the corresponding entry of \(a\).
+The residual \(r\) has zero at the representatives.
 The nonlinearity of normalization imposes no further
-constraint on (a) under this contract, even if the
+constraint on \(a\) under this contract, even if the
 groups in different readers overlap. With literal
 constants in a gather, such as filled padding, include
 a fixed vertex with zero change and use indicators only
 for components not connected to it.
 
-Stack the other required exact linear readers as (W).
-Their output is (Wr+Ba) with (B=WJ). The shared
-invisible translations are (Jker B). Among linear
-summaries of (a) intended to work over all real
-inputs, (operatorname{rank} B) entries are necessary
-and sufficient. Indeed a summary (C a) must satisfy
-(ker Csubseteqker B) because fixing (r) and
-changing (a) by a vector in (ker C) leaves the
-summary unchanged. Taking independent rows of (B)
+Stack the other required exact linear readers as \(W\).
+Their output is \(Wr+Ba\) with \(B=WJ\). The shared
+invisible translations are \(J\ker B\). Among linear
+summaries of \(a\) intended to work over all real
+inputs, \(\operatorname{rank} B\) entries are necessary
+and sufficient. Indeed a summary \(C a\) must satisfy
+\(\ker C\subseteq\ker B\) because fixing \(r\) and
+changing \(a\) by a vector in \(\ker C\) leaves the
+summary unchanged. Taking independent rows of \(B\)
 attains the bound. Readers can reconstruct their own
 correction from this common summary. If slice maps
 include a linear transform, use the common kernel of
-the centered maps before intersecting with (ker W);
+the centered maps before intersecting with \(\ker W\);
 the component construction is specific to gathers.
 The result preserves every declared frontier response.
 If a later operation ignores some distinctions among
