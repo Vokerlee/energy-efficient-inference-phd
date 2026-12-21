@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-089](history/V2.md#v2-089). Validate a selected high-resolution C128/N128 decoder slice against both narrow baselines.
-- **Known.** Geometry identifies five SDXL and six SANA-Sprint candidate calls. The small-C 3D Wan candidate loses to the stronger spatial-plus-direct-temporal control.
-- **Next.** Locate exact activation and weight evidence for one selected layer; if unavailable, validate the synthetic finite datapath separately and keep the model-level claim open.
-- **Stop.** A shape-only issue count cannot establish numerical acceptance, actual latency or energy at model scope.
+- **Focus V2** · [V2-090](history/V2.md#v2-090). Close the prepared input and matched narrow-route assumptions before claiming a deployable schedule.
+- **Known.** The finite paired tile and two warm 13-tick link calendars passed hosted checks, including one without inter-tile prefetch.
+- **Next.** Price spatial transform reuse and stage-bank reads and compare against narrow ordinary planes with suppressed padding traffic.
+- **Stop.** A synthetic exact tile and an assumed ready latch do not establish native model quality or a device speedup.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-089) | A geometry gate retains high-resolution decoder cases and rejects an apparently attractive 3D route against the strongest available partial transform. | Verify accuracy and paid service on the chosen layer. |
+| [V2 · Unity](history/V2.md#v2-090) | Exact inverse-preserving issue and conditional periodic service were checked separately on a finite realization. | Verify how a source makes the prepared arguments available at the same accuracy and port budget. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
