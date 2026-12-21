@@ -1044,3 +1044,114 @@ before paired weights or issue are
 committed and when the returned lane
 scale can be applied on the inverse
 path with a proved finite-word budget.
+
+## Choosing dynamic exponents for exact paired issue
+
+The [pair scale test](#when-different-scales-can-share-one-paired-plane-issue)
+can be used constructively before activation codes
+are formed. Consider a fixed group of transformed
+planes, each to be quantized by round-to-nearest
+with a power-of-two step \(2^{e_p}\). Prepare
+static intervals on exponent differences for
+every pair that will share an exact issue.
+For each plane, an already available
+range certificate \(|x_{p,k}|\le A_p\)
+gives an integer lower bound \(\ell_p\)
+on its exponent: \(A_p\le L_A 2^{e_p}\)
+suffices to avoid saturation for a
+symmetric code limit \(L_A\).
+Include the hardware floor in \(\ell_p\)
+and handle identically zero planes
+separately. Upper exponent limits may
+come from representability or a
+downstream error allowance.
+
+Write the pair and format constraints
+as directed inequalities
+\(e_v\ge e_u+c_{uv}\). An upper bound
+on a difference is the corresponding
+lower bound in the opposite direction.
+For a fixed pairing, if a directed cycle
+has positive total \(c\), no exponent
+assignment can satisfy the constraints.
+Otherwise precompute the longest-path
+values \(D_{uv}\), with zero diagonal
+and absent paths contributing nothing
+to the maximum. At runtime select
+\[
+  e_v^* = \max_{u:u\leadsto v}(\ell_u+D_{uv}).
+\]
+Every feasible assignment obeys this
+bound by chaining inequalities from
+each lower endpoint. Conversely the
+longest-path inequalities ensure
+\(e_v^*\ge e_u^*+c_{uv}\) and
+\(e_v^*\ge\ell_v\), so this is the
+componentwise finest feasible scale
+vector. Any upper bound is satisfiable
+exactly when this vector passes it.
+The compiler can calculate \(D\) for
+each supported pairing. Runtime for
+a triple uses small integer additions,
+maxima and comparisons plus the required
+range publication. No matrix product
+is used to calculate the exponent plan.
+
+This also minimizes any coordinatewise
+nondecreasing error certificate over
+the feasible exponents in that pairing.
+For example, the no-saturation local
+quantization error is bounded by
+\(2^{e_p-1}\), and propagating it by the
+absolute fixed plane weights and inverse
+coefficients yields a monotone absolute
+output bound. A relative contract needs
+a justified lower bound on the reference
+scale, or a more precise joint check.
+The construction does not minimize the
+realized error of an individual input,
+nor does it claim tightness of a
+triangle-inequality bound.
+
+For an example, suppose a triple uses
+a path of pairs with allowed exponent
+difference at most one on both edges.
+The three range bounds require
+\(\ell=(0,3,0)\), with upper limits
+\(u=(2,3,2)\).
+Quantizing each plane at its range-only
+minimum violates pair compatibility;
+forcing a single common exponent of
+three violates the two endpoint
+precision limits. The selected vector
+\((2,3,2)\) satisfies every bound.
+This demonstrates a decision that
+independent per-plane scaling and a
+single shared scale both miss.
+When several tree layouts are
+available, compute the closure for
+each, discard those failing the
+certificate and rank the survivors
+by the paid route. If no fused plan
+passes, the wide or separately
+scaled fallback must be available
+within the same declared deadlines.
+
+Numerical correctness has two steps:
+the chosen per-plane quantizers meet
+the declared error certificate, then
+the paired issue exactly preserves
+the resulting quantized reference.
+The scales and selected weight shifts
+must be committed before packing or
+issuing the corresponding inputs.
+If range measurement requires holding
+all transformed planes past an early
+corner deadline, the range is too late
+for that schedule. A source may supply
+a sound bound before the exact
+transformed maximum, trading a coarser
+exponent for timely issue. The
+[periodic paired calendar](ARCHITECTURE.md#a-conditional-thirteen-tick-paired-plane-calendar)
+still needs all chosen contexts and
+its inverse updates on time.
