@@ -37,6 +37,11 @@ cover transformations, vector work and simultaneous storage. The
 shows an exact savings witness at matched deadlines. The
 [Wan queue example](history/V2.md#v2-011) shows how a reduction at
 one end of a link can create an equally large reservation at the other.
+The [local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
+changes the feasible tile period under a matched exact-output contract.
+Its [cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
+shows why preloading weight bytes and making them selectable on each
+issue are distinct capabilities.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
