@@ -2082,3 +2082,142 @@ the improvement only after
 the scale is known and
 before the relevant service
 deadline.
+
+## When a floating-point scale witness has zero fine error
+
+A finite binary source with \(p\) significand
+bits has normal spacing \(2^{E-p+1}\)
+in the positive binade starting at
+\(2^E\). The spacing is a power of
+two and later binades have grids
+nested inside this one. The
+[RISC-V format table](https://docs.riscv.org/reference/isa/v20260120/unpriv/bfloat16.html)
+gives \(p=8\) for BF16 and
+\(p=11\) for binary16.
+The [covering-scale condition](#what-a-dynamically-selected-scale-reveals-about-error)
+can place a required source
+value in a region with a
+strictly coarser original
+floating-point grid.
+
+Let the coarse observer use a
+symmetric signed \(b\)-bit code
+with \(L=2^{b-1}-1\) and cover
+its group at minimum exponent
+\(e\) above its floor. At least
+one source has magnitude in
+\((L2^{e-1},L2^e]\).
+For \(b\ge2\), the lower
+threshold is in the binade
+with exponent \(E=e+b-3\).
+If that binade is normal in
+the source format, every
+finite value in the tail is
+a multiple of
+\[
+                  2^{e+b-p-2}.
+\]
+If this point is below the
+source's normal range, the
+smallest subnormal spacing
+is an available coarser grid.
+A separate dyadic rounder
+whose step is no larger than
+this grid has zero error on
+every tail witness, if its
+integer code can hold the
+converted value. This uses
+exact divisibility of the
+source value. It makes no
+claim about the error of
+rounding it with the original
+coarse scale.
+
+**Exact one-group penalty.**
+For a separable signed error
+score \(\sum_i f_i(x_i)\), let
+\(u_i\) be the maximum in
+the capped source domain and
+\(v_i\) the maximum restricted
+to the witness tail.
+The exact maximum after
+requiring one group witness
+is
+\[
+            \sum_i u_i-\min_i(u_i-v_i).
+\]
+Ignore coordinates with empty
+tail domains in the minimum.
+The bound holds because at
+least one coordinate pays its
+tail penalty. It is attained
+by taking the least-penalty
+witness and the other independent
+maximizers. Minimize by reversing
+the score. For the special case
+of a reader with coefficients
+\(a_i\), one fine rounding step
+\(s\), and both signs of the
+half-step error attainable at
+each coordinate, a tail that
+forces zero error gives the
+exact absolute radius
+\[
+       \frac{s}{2}
+       \left(\sum_i |a_i|
+              -\min_i |a_i|\right)
+\]
+when any coordinate can be a
+witness. A zero-weight source
+can absorb the entire witness
+constraint. Group membership
+and projected weight support
+therefore matter even when
+the representation is known.
+
+**BF16 and FP16 differ under
+the same observed scale.**
+Take \(b=8,e=0\), and a
+separate branch with step
+one quarter. The BF16 tail
+above 63.5 uses a grid of
+at least one quarter, so
+the fine error of its
+required witness vanishes.
+The corresponding binary16
+tail uses a step as small
+as one thirty-second, and
+its fine errors include
+both signs of one eighth.
+A four-source unit dot has
+radius one half under the
+cap alone in either format.
+Adding the witness gives
+radius three eighths for
+BF16 and one half for FP16.
+The [finite-format control](https://github.com/Vokerlee/tensor-inference-experiments/blob/5c299bad76e95d500cd2edb0a2a6953ea23317f6/reports/statistics/2026-12-21-float-scale-witness/README.md)
+checks every nonnegative finite
+encoding of both formats
+and preserves the extremal
+witnesses across twenty format
+and scale cases. A step
+one half on the nonnegative
+BF16 tail can have positive
+error without a negative
+counterpart, while the
+original unit step attains
+both half-step signs there.
+
+The chosen coarse exponent
+must be known before applying
+this guard. The count of
+actual aligned witnesses,
+their placement against the
+weights and the downstream
+receiver tolerance determine
+whether a precision or
+service comparison benefits.
+The guaranteed large
+value does not license
+discarding any raw bits
+needed by other readers.
