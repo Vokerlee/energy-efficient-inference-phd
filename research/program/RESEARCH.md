@@ -96,3 +96,10 @@ Continue only if another step could change the answer. Reopen an old
 question when a new fact, model or method addresses its specific obstacle.
 If the outcome changes only a number, stop that series. The next cycle
 can revise the central idea. The application and the mechanism may change.
+
+Compare continuation with narrowing the graph class or moving to an adjacent
+scientific problem. Prefer preserving computation graphs and hardware
+constraints as the connecting subject. The current breadth is revisable,
+and accumulated work is evidence for choosing a direction, not an obligation
+to retain it. A narrower claim still needs a substantive result and a useful
+domain. Preserve the conclusions and limits of the previous formulation.

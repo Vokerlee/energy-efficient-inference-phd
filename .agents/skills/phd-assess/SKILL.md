@@ -72,6 +72,14 @@ model now. Missing provenance can invalidate the evidence for a theorem.
 These are dependencies of the primary claim, not competing improvement goals.
 Keep matrix engines and mixed tensor graphs as the application focus.
 
+A narrower or adjacent scientific problem is a valid outcome of reflection.
+Prefer retaining computation graphs and hardware constraints, but do not
+preserve the current formulation's breadth merely because work was invested.
+Judge generality relative to a justified class and significance within its
+application. Narrowing alone neither lowers nor raises a score. Identify
+which old claims no longer apply and retain their evidence. A worthwhile
+class result still needs more than an isolated implementation improvement.
+
 Report these groups separately. Do not compensate for a weak primary result
 with strong supporting scores or an average. Version 2 changes priority and
 report grouping only; criterion IDs and scoring thresholds from version 1
