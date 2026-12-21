@@ -1386,3 +1386,105 @@ slot assignment, addition and output capture. With
 a selected tree inside a graph containing cycles,
 it prices that tree alone. It does not exclude
 cheaper encodings that use extra edge observations.
+
+### Cycles, minimum cut state and earliest absolute outputs
+
+Let $G$ be a connected graph of exact modular
+differences with a fixed, distinct arrival order
+on its edges. There is one separately supplied
+root value, observed once. Vertex values range
+independently over all $B$-bit codes. As in the
+tree model, the receiver observes no extra
+absolute values and must compute specified
+absolute target values. First require outputs
+only at the terminal event.
+
+At a cut let $G_+$ contain all *future* edges and
+all vertices. Let $q$ count its components
+meeting a still required target. Exclude its
+root component when it meets a target and the
+root value is itself a future observation.
+Every exact record needs at least $Bq$ bits.
+Fix all future differences to zero and, if the
+root value is still pending, fix it to zero.
+Within a future component all its vertices are
+then equal. Their common values can vary
+independently across the components, except for
+the pinned root component. Two different choices
+at target components must have different records.
+This works with cycles and arbitrary state codes.
+
+One compiler choice attains this bound at every
+cut. Process the edges in reverse arrival order
+and select an edge if it joins different current
+components. The resulting spanning tree
+preserves the components of every suffix of the
+observation calendar. In fact, a rejected edge
+already has a selected path within the processed
+suffix connecting its endpoints. Therefore the
+[modular tree record](#exact-reconstruction-with-out-of-order-modular-differences)
+operating on that single tree has the same $q$
+as the lower bound for the full graph at every
+cut. Its split updates can be executed in forward
+arrival order. No change of tree is needed as
+the data advance. The construction certifies the
+minimum retained bits. It does not imply that
+every rejected observation can be removed from
+the complete workload's traffic, since another
+reader may need it.
+
+**Earliest-output obligations involve the past.**
+An absolute value can be reconstructed as soon
+as the root value is visible and the target
+belongs to the root component of the graph of
+*arrived* edges. If these conditions hold, sum
+differences along a path. If the component is
+unseeded, shifting it by one residue preserves
+all arrived differences and the known root while
+changing the target, so exact output is impossible
+at that time. A forward greedy spanning tree
+preserves every arrived-edge component partition
+and attains the same earliest availability when
+the difference reads and additions can be
+serviced. The reverse tree need not attain those
+dates. For a triangle with root $u$ and arrival
+order $uv$, $vw$, then $uw$, the full graph can
+output $w$ after the second observation. The
+reverse tree uses $vw$ and $uw$ and cannot output
+$w$ until the third. The early tree uses $uv$ and
+$vw$ but lacks the two-edge suffix that makes
+the terminal-output record bound small at the
+earlier cut.
+
+There is a sharp structural separation with
+distinct edge times. A single spanning tree
+preserves the component partitions of every
+prefix and every suffix exactly when the original
+connected graph is already a tree. For an
+omitted edge, preserving its prefix forces
+its endpoints to be connected by earlier tree
+edges; preserving its suffix forces them to be
+connected by later tree edges. The unique path
+in the tree cannot satisfy both. This necessity
+concerns preservation of all component partitions.
+A specific subset of targets or later output
+deadlines can admit a smaller observation set.
+
+More generally the union of the forward and
+reverse greedy trees is the smallest fixed edge
+set preserving both sets of partitions. Every
+edge chosen by the forward pass is the unique
+arrival connecting two components of the
+immediately previous full prefix, so it is
+required by that prefix transition. Every edge
+chosen by the reverse pass has the dual
+property for the suffix. Their union includes
+all such necessary edges and is sufficient,
+with at most $2(|V|-1)$ observations. This is
+a certificate about available information for
+each direction of the calendar. Actual joint
+retention and early emissions require a common
+update construction and sufficient service.
+Preserving both sampled partition profiles does
+not certify that their separately optimized
+records or transfer calendars can be merged.

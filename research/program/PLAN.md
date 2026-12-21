@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-054](history/V2.md#v2-054). Change intermediate arithmetic to remove a traversal constraint without changing exact outputs.
-- **Known.** A modular tree record attains a finite minimum determined by the unreceived edges. Absolute outputs still wait for their complete paths.
-- **Next.** Compare representation and arrival order under shared physical service, and identify what needs an ISA capability.
-- **Stop.** A modular partial cannot be exposed early as an absolute value or evaluated with saturation.
+- **Focus V1** · [V1-009](history/V1.md#v1-009). Derive which timed observations an exact checkpoint protocol needs.
+- **Known.** A reverse-arrival tree attains terminal state minima on cyclic graphs. A forward tree preserves early availability. The two properties cannot generally share one tree.
+- **Next.** Derive a common record for target-specific deadlines with nested sets of future observations.
+- **Stop.** A subset preserving two connectivity profiles is not itself a complete executable schedule.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-008) | A graph-based seeded transition both explains failure of isolated cut minima and supplies a compatible record in a structured class. | Verify physical service and retain a common witness across cuts. |
+| [V1 · Contribution](history/V1.md#v1-009) | A structural tree construction attains the terminal bound for cyclic graphs, but earliest outputs use a different observation order. | Derive the joint record under nonuniform deadlines. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
