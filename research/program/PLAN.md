@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-150](history/V2.md#v2-150). Compare true attainable rounding phases with boundary metadata under the same service and quality contract.
-- **Known.** A positive stable binade can still reveal fifteen bits. Whole-step suffix arithmetic gives an exact tag rule, with an even-step fast path.
-- **Next.** Decide whether a realistic cut supplies enough suffix-phase information or whether the exact route must be dropped for a tolerance-based control.
-- **Stop.** Require evidence that changes feasible representation or service. Close the exact branch if the closest available operands cannot provide a discriminating case.
+- **Focus V2** · [V2-151](history/V2.md#v2-151). Test which real reader obligations and exponent corridors make early rounding useful after static-projection controls.
+- **Known.** Shared-grid ordered feedback bounds early-BF16 drift independently of suffix length. A coarser excursion can invalidate the original one-step guarantee.
+- **Next.** Seek an existing trace with genuinely late panels and sufficient finite arithmetic evidence, or return to a broader graph error contract that can guide hardware choices.
+- **Stop.** Require the candidate to change a reachable representation or matched schedule. Avoid repeated synthetic variants after the condition is settled.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-150) | Positive stable-binade accumulation does not protect early rounding. An aligned suffix plus explicit tie semantics does. | Check attainable phase and early metadata on a concrete cut before pursuing an architecture route. |
+| [V2 · Unity](history/V2.md#v2-151) | Coupled finite rounding gives a suffix-length-independent bound on a shared grid. A coarser excursion and mixed readers can change the quality contract. | Apply only with an early corridor certificate and a real service difference after static controls. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

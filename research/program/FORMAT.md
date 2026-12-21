@@ -3311,3 +3311,88 @@ grid sum suffice. The support still includes nonzero
 updates. This is a controlled comparison with the
 positive midpoint-crossing family, not a rate claim
 for a native model.
+
+## Coupled nearest-even feedback bounds early rounding drift
+
+Consider two FP32 accumulators with the same ordered
+exact additive terms, with round-to-nearest-even after
+each addition. One starts from the reference prefix
+\(p\), the other from \(Q_g(p)\), its numeric BF16
+rounding. Assume that for each update both exact inputs
+to FP32 rounding and the resulting states lie in the
+same positive normal binade with fixed FP32 step
+\(u\), so rounding on this domain is to the uniform
+grid. Assume also that both seeds lie there. Write
+\(g=2^{16}u\) for the corresponding BF16 step.
+
+In grid units, adding the same term and rounding
+has a simple action on the difference of the two states.
+For a term whose fractional part is not \(1/2\), the
+update translates both integer indices by the same
+integer, preserving their difference. At a half-integer
+term both resulting indices are even. An even incoming
+difference is preserved by translation invariance of
+nearest-even by an even number of grid steps. An odd
+incoming difference can change by one unit in either
+direction at this first tie and then becomes even.
+After that it remains unchanged for all further common
+updates in the binade. The absolute seed difference
+is at most \(g/(2u)=32768\) grid units. Since that
+limit is even, an initially odd difference is smaller
+by at least one, so even the possible increase at
+the first tie leaves
+\[
+           |p_{\rm final}-\widehat p_{\rm final}|
+                 \ \le\ g/2
+\]
+before the terminal BF16 rounding. Two real inputs
+separated by less than \(g\) cannot cross two distinct
+BF16 midpoints in this grid. Hence the final
+numeric BF16 values differ by at most \(g\), independent
+of suffix length or product phases. The same proof
+applies to the negative counterpart after reversing
+signs. It requires the common update and its finite
+rounding, not exact real addition throughout.
+
+The BF16 bound is attained. In \([1,2)\) take
+\(p=1+u\), whose seed rounds to \(1\), and add
+the single exact BF16 term \(g/2=2^{-8}\).
+Both FP32 updates are exact. The rounded seed's
+path lands on the BF16 midpoint and rounds to
+\(1\). The reference's path is above the midpoint
+and rounds to \(1+g\).
+
+A sufficient bound also holds across changes of binade
+if both trajectories share the same binade during each
+update, although the binade may vary from one update
+to the next. Let \(u_*\) be the largest encountered
+FP32 step and \(d_0\) the absolute seed difference.
+Then
+\[
+             D=2u_*\left\lceil d_0/(2u_*)\right\rceil
+\]
+bounds the difference at every update. Indeed \(D\)
+is an even translation on every finer dyadic grid.
+On that uniform grid monotonicity and translation
+invariance bound the difference of the rounded pair
+by \(D\). This use of uniform rounding defines the
+intermediate comparison even if an auxiliary translated
+point would fall outside the domain where that grid
+represents actual FP32 values. A larger common step
+can make \(D\) exceed the original \(g/2\). If the
+two exact update inputs straddle a binade boundary,
+the shared-grid argument does not apply to that step.
+
+For a counterexample to simply keeping the original
+BF16 bound after a larger binade, let \(g=2^{-7}\),
+\(p=1+g/2\) and \(\widehat p=1\). Add the same
+exact BF16 terms \(3g/4,\ 2^{17},\ -2^{17}\) in
+that order. The first addition is exact. At the
+second update the coarser FP32 step is \(2g\).
+The two operands have offsets \(3g/4\) and \(5g/4\)
+above the common grid point \(2^{17}+1\), so the
+updates round to that point and its successor.
+The last addition is exact and returns \(1\) and
+\(1+2g\), both exact BF16 values. They differ by
+two steps of the original BF16 binade even though
+both trajectories finish there.

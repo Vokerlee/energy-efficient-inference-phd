@@ -4670,3 +4670,57 @@ that grid arithmetic, the metadata path and any
 fallback. The common full-row BF16 result plus no
 pending arithmetic remains the static control when
 its dependencies permit earlier computation.
+
+## Price bounded early BF16 state at a mixed reader
+
+The [coupled feedback bound](FORMAT.md#coupled-nearest-even-feedback-bounds-early-rounding-drift)
+gives an approximate continuation path when exact
+phase admission fails. Establish that each exact
+reference and candidate rounding input stays on a
+shared uniform lattice. For a fixed positive FP32
+binade it suffices to enclose both seeds in
+\([L,U]\), derive per-term intervals
+\([l_i,h_i]\), and require for each update \(t\)
+that
+\[
+  \left[L+\sum_{i\le t} l_i-(t-1)u/2,\
+        U+\sum_{i\le t} h_i+(t-1)u/2\right]
+    \ \subseteq\ [2^E,\,2^{E+1}-u].
+\]
+The right interval is closed at the last FP32
+lattice point of the binade. Induction gives
+grid-consistent rounding and justifies using
+\(u/2\) as each earlier rounding enclosure.
+This is one conservative producer/weight
+certificate. It can be tightened by using known
+scheduled prefix ranges instead of independent
+extrema. A range observation made after narrowing
+cannot repair a certificate failure without a live
+recovery route.
+
+The final published lane error is bounded by the BF16
+step \(g\), at most \(2^{-7}\) relative to a
+positive reference lane in the same binade. This
+per-lane allowance is not automatically an output
+tolerance for a downstream linear projection,
+attention, normalization or subtractive join.
+Propagate it through the actual reader set, including
+the reference denominator and its error metric. For
+example, before a linear reader the signed box
+\(|e_j|\le g_j\) gives the componentwise bound
+\(|(We)_i|\le\sum_j|W_{ij}|g_j\), which may
+overestimate the attainable errors. A later
+cancellation can make the relative error large even
+if the lane contract holds.
+
+Keeping a BF16 seed uses fewer stored bits than a
+literal FP32 continuation. If the static final
+row already uses BF16, this seed width still does
+not beat the
+[fractional whole-row threshold](SERVICE.md#when-a-k-prefix-loses-to-completing-whole-rows)
+for a proper prefix in the free-availability
+model. A case for it needs a real K-release
+constraint, a different finite representation, or
+an independent data-movement advantage at the same
+receiver deadline. No suffix phase query is
+required for the stated approximate bound.
