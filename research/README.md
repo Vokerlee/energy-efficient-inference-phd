@@ -9,6 +9,28 @@ summary made before release tell us whether the cheaper execution is safe?
 
 [Find notes by experiment](evidence.md) · [Foundations](foundations.md) · [Results](results.md) · [Limits](limitations.md) · [Applications](applications.md)
 
+## From graphs to hardware
+
+**Which capabilities can a device give up and still run every graph in a
+workload family?** Fix output quality, deadlines and inputs before comparing
+designs. For local image and video generation, a convolution-heavy decoder
+and a graph with long residual paths can impose different constraints.
+
+| Step | What passes to the next step | What could invalidate the inference |
+|---|---|---|
+| 1. Identify the downstream operation | [Distinctions the receiver needs](foundations.md#common-futures) constrain acceptable errors and retained information. | A different normalization or a second reader changes the test. |
+| 2. Compare implementations | [Precision and fallback](results.md#commitment-and-fallback), [im2col and Winograd](../notes/supporting/winograd-im2col-hardware-comparison.pdf) give alternative ways to implement an operation. | A cheap choice may need information that arrives after issue. |
+| 3. Price a schedule | [Reader lifetimes](results.md#last-read) and [mandatory transfers](applications.md#a-quantitative-rejection-test) constrain a particular implementation. | Reordering or recomputing can remove a specific overlap. |
+| 4. Derive a graph requirement | At fixed capacity take the least cost over **all** eligible plans. | An unexamined legal plan can defeat a claimed lower bound. |
+| 5. Derive a device requirement | For separately compiled graphs take the largest of those minima. [Representative graphs](results.md#representative-graphs) can preserve this requirement. | A common policy chosen before the graph is known can cost more. |
+
+**Open problem.** Which structural dependencies force a resource cost
+under every admissible transformation? A prediction derived from such a
+dependency needs a held-out test. A counterexample at step 3 sends the
+analysis back to step 2. A new accuracy requirement sends it back to step 1.
+
+## Information needed for a decision
+
 [Start with the argument](foundations.md#from-an-output-contract-to-a-memory-prediction) if the output contract is new.
 [Check the experimental claims](applications.md#what-the-evidence-can-support) against the strongest available controls.
 [Choose a memory bound](results.md#choosing-a-memory-bound) by input order,

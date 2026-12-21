@@ -29,6 +29,14 @@
 | A temporary can be overwritten when its producer finishes. | In the [short reduction](results.md#last-read), tile seven reopens at tick 15 while its vertical consumer holds the pair through tick 33. | Account for every reader, service queue, and access port. A longer matrix reduction can remove this hazard. |
 | Equal codes identify the original error. | A [code cell](../notes/supporting/finite-code-cells-and-receiver-ambiguity-20261218.pdf) can contain originals requiring different answers after a common continuation. | Find an observable distinction before release, retain more information or use a safe fallback. |
 
+## Limits of representative graphs
+
+A graph can be the hardest at one memory capacity and irrelevant at
+another. The [three-graph example](results.md#representative-graphs)
+requires every graph for exact coverage. A smaller subset can give a
+one-sided bound when the designer allows extra transfers. That allowance
+does not relax accuracy or prove that a new, unseen graph is covered.
+
 ## Experimental limits
 
 - **Eligibility and cost.** In the [matrix comparison](applications.md#matrix-decisions)
