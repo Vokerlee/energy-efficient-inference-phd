@@ -332,3 +332,117 @@ changes the relevant output alphabet. The result gives
 a priced alternative for a residual or matrix-vector join
 once its actual branch support and transfer slots have
 been established.
+
+## Composing early exchange across a tree and shared port
+
+Consider $n$ banks with independent contributions in the
+same $d$-dimensional field space $U$. The receiver needs
+their exact sum. At the barrier only the bank records
+persist, and the final receiver observes those records.
+All bank-to-bank messages and control observations are
+charged. Storage may be distributed freely among the banks.
+There is no capacity constraint on temporary processing
+unless explicitly included in the early service.
+
+First use a tree of independent transfer edges. The edge
+$e$ has an early budget $c_e$ symbols. Allow postorder
+completion of all selected messages before the barrier.
+The exact optimum aggregate record size is
+$$
+S=nd-\sum_e\min(c_e,d).
+$$
+For necessity, cut a subset $F$ of tree edges and group
+banks on each connected component into a single party.
+The aggregate input of each party can independently be
+any value in $U$. It suffices to restrict to one varying
+source in each component and fix the other sources.
+For a fixed transcript of messages crossing between
+components, the consistent inputs form a product set:
+each next message limits only the sender's local input
+given its previous messages and the fixed transcript.
+Within this product each component record has to distinguish
+all its remaining input values. Otherwise fix inputs in
+the other components. Different contributions of the
+component with the same record would give a different
+required sum and an identical decoder view. Thus the
+number of input tuples is bounded by the number of
+transcripts times the number of joint records. With
+$|F|+1$ components this gives
+$$
+S\ge (|F|+1)d-\sum_{e\in F}c_e.
+$$
+Select every edge with $c_e<d$ to obtain the claimed
+lower bound. Transcripts use the stated capacities even
+if the code is nonlinear or interactive. The fixed-slot
+alphabet must not convey uncharged sender choices or timing.
+
+For sufficiency choose a basis of $U$. On each edge
+select $\min(c_e,d)$ different basis directions for transfer.
+For each direction the selected edges form a forest.
+Traverse each component toward its root using the original
+tree's root orientation. Send one coordinate per selected
+edge after adding all received contributions for that
+coordinate, and keep only the resulting component sum
+at its root. Across directions this takes one symbol
+per selected edge and saves one final retained symbol
+for every such transmission. The construction needs
+the prescribed ordering and receiving service. A count
+of available edge slots alone does not prove that the
+postorder can fit before the barrier.
+
+### A star with a shared receive port
+
+Now let a root bank with full $d$-dimensional contribution
+space receive from $m$ leaves. Leaf $i$ has an independently
+reachable $d_i$-dimensional subspace of the root space.
+Messages are leaf-to-root. A shared physical receive port
+has named one-symbol slots before the barrier. A symbol
+from leaf $i$ can use only a slot in $T_i$, at which its
+content is ready and the root can apply the update in
+time. Each slot can serve at most one leaf, and slot
+assignments do not encode additional input information.
+Let $M$ be the maximum matching cardinality from leaf
+symbol units to slots, with up to $d_i$ units assigned
+to leaf $i$. Then the optimal aggregate record is
+$$
+S=d+\sum_{i=1}^{m}d_i-M.
+$$
+An attaining schedule sends distinct basis directions of
+each leaf in its matched slots. The root keeps the sum of
+its own contribution and all sent coordinates. Each leaf
+keeps only the unsent coordinates. This is valid for
+different leaf subspaces because every sent direction
+lies in the root output space and the root can accumulate
+it without increasing the dimension of its record.
+
+For the converse, isolate a subset $J$ of leaves and
+group the other leaves with the root. Give that group
+arbitrary internal communication and hold the other leaf
+inputs fixed when varying the root contribution. The
+group's possible contributions now have dimension $d$.
+The isolated leaves have dimension $\sum_{i\in J}d_i$,
+and all messages crossing the grouping use at most
+$\left|\bigcup_{i\in J}T_i\right|$ distinct slots.
+The same transcript and record count gives
+$$
+S\ge d+\sum_{i\in J}d_i-
+     \left|\bigcup_{i\in J}T_i\right|.
+$$
+The minimum cut of the leaf-to-slot matching network
+gives
+$M=\min_J\bigl(\sum_{i\notin J}d_i+|\bigcup_{i\in J}T_i|\bigr)$,
+which makes the best bound identical to the construction.
+
+For two one-symbol leaves and a one-symbol root, each
+edge in isolation appears to allow a full merge. If both
+leaves can use only the same tick, $M=1$ and at least two
+symbols survive. If one leaf gains a distinct admissible
+tick, $M=2$ and only the single root sum survives. This
+distinguishes adding a physically independent receive
+slot from adding a second logical route to the same port.
+For a tensor join, finite arithmetic and actual source
+readiness must justify $d_i$ and $T_i$. When updates
+themselves compete for a bank or vector operation, the
+slot graph needs to enforce that service as well. A
+lower bound from matching transfer slots in isolation
+would then remain only a relaxation.

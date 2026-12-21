@@ -42,6 +42,10 @@ changes the feasible tile period under a matched exact-output contract.
 Its [cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
 shows why preloading weight bytes and making them selectable on each
 issue are distinct capabilities.
+The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
+gives an exact case where adding one early slot changes the
+minimum retained state. Per-edge readiness does not give that
+prediction when the edges compete for a physical receive port.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
