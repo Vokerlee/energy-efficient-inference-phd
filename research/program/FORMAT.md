@@ -2930,60 +2930,60 @@ selected for any observed accuracy target.
 
 ## Exact centered moment state on a common lattice
 
-Let a row contain (n) represented lanes (x_j=u a_j)
-on a common dyadic lattice (u>0). A causal origin is
-(b=u c) for an integer (c) available before the first
-lanes that will use it. If (|a_j-c|le R) for the
+Let a row contain \(n\) represented lanes \(x_j=u a_j\)
+on a common dyadic lattice \(u>0\). A causal origin is
+\(b=u c\) for an integer \(c\) available before the first
+lanes that will use it. If \(|a_j-c|\le R\) for the
 admitted row class, keep
-[
-           T=sum_j(a_j-c),qquad U=sum_j(a_j-c)^2 .
-]
+\[
+           T=\sum_j(a_j-c),\qquad U=\sum_j(a_j-c)^2 .
+\]
 On every prefix, a signed register of
-(1+lceillog_2(nR+1)ceil) bits holds (T), and
-(lceillog_2(nR^2+1)ceil) unsigned bits hold (U).
+\(1+\lceil\log_2(nR+1)\rceil\) bits holds \(T\), and
+\(\lceil\log_2(nR^2+1)\rceil\) unsigned bits hold \(U\).
 A zero-width unsigned field denotes a known zero. Exact
-LayerNorm uses the centered values (u(a_j-c-T/n))
-and the variance (u^2(nU-T^2)/n^2). The arithmetic
+LayerNorm uses the centered values \(u(a_j-c-T/n)\)
+and the variance \(u^2(nU-T^2)/n^2\). The arithmetic
 identity is an instance of
 [shifted-data variance](../../literature/papers/1983-chan-sample-variance.md);
 the design condition also requires a known lattice, an
 available origin, and a certified residual bound. If a
-first lane supplies (c), the class diameter is a valid
+first lane supplies \(c\), the class diameter is a valid
 radius. A known interval midpoint gives radius at most
 half the diameter rounded up. Using a midpoint of the
 actual row before it is known requires prior metadata,
 buffering or a separate pass.
 
-Let a block use codes (q_j) with step (s) and count
-(m). If its existing reduction yields
-(S_g=sum q_j, Q_g=sum q_j^2), the contributions
+Let a block use codes \(q_j\) with step \(s\) and count
+\(m\). If its existing reduction yields
+\(S_g=\sum q_j,\ Q_g=\sum q_j^2\), the contributions
 to the *physical* centered moments are
-[
-         sS_g-mb,qquad s^2 Q_g-2bsS_g+mb^2 .
-]
-Divide by (u) and (u^2) respectively to get the
+\[
+         sS_g-mb,\qquad s^2 Q_g-2bsS_g+mb^2 .
+\]
+Divide by \(u\) and \(u^2\) respectively to get the
 integer contributions. The formulas permit a correction
 at block rate with the original wide intermediates.
-If (b/s) is integral, another route computes
-(q_j-b/s) exactly on the native code lattice. Its
+If \(b/s\) is integral, another route computes
+\(q_j-b/s\) exactly on the native code lattice. Its
 scratch width is determined by the residual range, not
-just the original code width. When (b/s) is fractional,
+just the original code width. When \(b/s\) is fractional,
 the direct route needs exact alignment or a certified
 extra rounding term. A late transition to centered
-statistics also has a price. At prefix length (m),
-moving the origin by (Delta) in lattice units gives
-(T'=T-mDelta, U'=U-2Delta T+mDelta^2).
-A rectangular enclosure of (T,U) yields width
-(w_U+2|Delta|w_T) for (U') before output
+statistics also has a price. At prefix length \(m\),
+moving the origin by \(\Delta\) in lattice units gives
+\(T'=T-m\Delta,\ U'=U-2\Delta T+m\Delta^2\).
+A rectangular enclosure of \(T,U\) yields width
+\(w_U+2|\Delta|w_T\) for \(U'\) before output
 rounding. The width is exact for a full rectangle and
 can overestimate an attainable moment set. Deferred
 selection can therefore enlarge the uncertainty of the
 second moment even in exact arithmetic.
 
-For a concrete state comparison use (u=1), 4,096
-lanes and the admitted range ([62,66]). A first
+For a concrete state comparison use \(u=1\), 4,096
+lanes and the admitted range \([62,66]\). A first
 block at step 64 must supply 64, so it establishes
-(c=64). Further blocks may use step one. The
+\(c=64\). Further blocks may use step one. The
 centered route uses 15 signed and 15 unsigned bits,
 plus an 8-bit signed origin if encoded literally.
 Dedicated raw unsigned accumulators over the same
@@ -2997,40 +2997,39 @@ retained lane codes are separate.
 ## Finite correction bits depend on the receiver image
 
 For the [mixed reader cut](COMPOSITION.md#shared-translation-state-at-a-mixed-reader-cut),
-fix the residual (r) seen by all correction decoders
-and let (A_r) be its finite set of attainable
+fix the residual \(r\) seen by all correction decoders
+and let \(A_r\) be its finite set of attainable
 origins. A common fixed-width exact record for the
 origin needs at least
-[
-           leftlceil
-               log_2 max_{r:A_r
-earnothing}|B A_r|
-           ightceil
-]
-bits, where (B A_r={Ba:ain A_r}) is the
-set of joint required corrections. For fixed (r),
+\[
+           \left\lceil
+               \log_2 \max_{r:A_r\ne\varnothing}|B A_r|
+           \right\rceil
+\]
+bits, where \(B A_r=\{Ba:a\in A_r\}\) is the
+set of joint required corrections. For fixed \(r\),
 different joint corrections cannot have the same
 record. Conversely an index in a fixed enumeration of
-(B A_r) suffices when both sides know (r) and
+\(B A_r\) suffices when both sides know \(r\) and
 can implement the indexing. This is a fixed-width
 information bound independent of organization. It makes
 no claim about the time to form the index, decode a
-particular output, handle a larger unknown (A_r), or
-keep (r) available. If the observations at a
-decoder differ from (r), use the actual side
+particular output, handle a larger unknown \(A_r\), or
+keep \(r\) available. If the observations at a
+decoder differ from \(r\), use the actual side
 information in the distinction argument.
 
 For a concrete family of eight lanes, let the two sets
 of normalization slices use the partitions
-({12,34,56,78}) and ({23,14,67,58}), where
+\(\{12,34,56,78\}\) and \(\{23,14,67,58\}\), where
 each two digits denote a pair of lane indices. Their
-joint translation components are (1) through (4)
-and (5) through (8). For a zero residual take
+joint translation components are \(1\) through \(4\)
+and \(5\) through \(8\). For a zero residual take
 both component origins independently from
-({0,ldots,255}). The row (W x=x_1+x_5)
+\(\{0,\ldots,255\}\). The row \(W x=x_1+x_5\)
 needs 511 possible corrections and nine bits, compared
-with sixteen literal origin bits. For (W x=x_1+256x_5)
-the range is exactly (0,ldots,65535) and sixteen bits
+with sixteen literal origin bits. For \(W x=x_1+256x_5\)
+the range is exactly \(0,\ldots,65535\) and sixteen bits
 are necessary. Both rows give real correction rank one.
 All input codes and the two coefficients are exactly
 representable in BF16, and both sums are exactly
