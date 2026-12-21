@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-090](history/V2.md#v2-090). Close the prepared input and matched narrow-route assumptions before claiming a deployable schedule.
-- **Known.** The finite paired tile and two warm 13-tick link calendars passed hosted checks, including one without inter-tile prefetch.
-- **Next.** Price spatial transform reuse and stage-bank reads and compare against narrow ordinary planes with suppressed padding traffic.
-- **Stop.** A synthetic exact tile and an assumed ready latch do not establish native model quality or a device speedup.
+- **Focus V2** · [V2-091](history/V2.md#v2-091). Test the input feeder under a real source ordering and the strongest compact narrow control.
+- **Known.** Horizontal overlap reuse can feed paired planes at the modeled period under explicit ports. Ordinary padding suppression can make the paired route lose on a narrow link.
+- **Next.** Price source layout and RHS preparation, and check whether changing scale choices preserves the matched schedule.
+- **Stop.** A logical transform reuse or fewer issues cannot compensate automatically for extra words on the binding port.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-090) | Exact inverse-preserving issue and conditional periodic service were checked separately on a finite realization. | Verify how a source makes the prepared arguments available at the same accuracy and port budget. |
+| [V2 · Unity](history/V2.md#v2-091) | Joint graph reuse and paired issue can shorten a ready-source calendar, while compact delivery can change which link budget permits it. | Establish a native source/weight feed at matched finite quality. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
