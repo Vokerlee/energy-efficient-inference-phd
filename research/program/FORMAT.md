@@ -1571,3 +1571,115 @@ architecture decision must count
 co-certification of the complete
 issue group, not just individual
 plane coverage.
+
+## Aligning scale without changing the represented input
+
+An already quantized operand block represents
+\(c_i2^e\) with signed integer codes \(c_i\)
+and symmetric limit \(L\). To change its
+stored exponent to \(f\) exactly while
+keeping that code width, the new codes
+must equal \(c_i2^{e-f}\). For a nonzero
+block, let \(M=\max_i |c_i|\) and let
+\(t\) be the number of common trailing
+zero bits of all nonzero magnitudes.
+The entire set of legal exponents is
+the integer interval
+\[
+  e-\left\lfloor\log_2(L/M)\right\rfloor
+     \ \le f\le\ e+t,
+\]
+intersected with the format's admitted
+exponents. Moving left in this interval
+left-shifts the codes without overflow;
+moving right right-shifts them without
+losing a set bit. An identically zero
+block admits all supported scales.
+The two sufficient statistics are the
+maximum magnitude and the trailing
+zeros of the bitwise OR of magnitudes.
+They can be accumulated during an
+already-required code publication.
+
+For exact pairing, give each plane this
+interval and keep the previously derived
+[weight-side scale constraints](#when-different-scales-can-share-one-paired-plane-issue).
+Solving the
+[exponent closure](#choosing-dynamic-exponents-for-exact-paired-issue)
+with these intervals, rather than raw
+range intervals, selects a representation
+of the **same** quantized values.
+For example, magnitude codes 64 and
+126 can be written at one exponent
+higher as 32 and 63, while codes 65
+and 127 cannot move to that exponent
+exactly. Changing code representation
+does not by itself establish the
+two-plane issue. The product reference
+is preserved only if any weight-side
+rebasing and returned scale satisfy the
+matched arithmetic. A common solution
+for all edges can use one code copy
+per plane. Allowing different exact
+representations of a reused plane can
+increase compatibility, but adds a
+read, on-the-fly shift or retained
+copy to the service comparison.
+If the bit statistic is available only
+after already committing its codes,
+charge the later rewrite or recoding.
+
+There is also a sharp scalar bound
+when a coarser scale is accepted
+instead of preserving the exact
+values. Let \(Q_e\) denote nearest
+rounding to step \(2^e\) and assume
+no saturation in either format.
+For an integer exponent difference
+\(f-e\ge1\),
+\[
+  |Q_f(x)-Q_e(x)|
+    = \operatorname{dist}(Q_e(x),2^f\mathbb Z)
+    \ \le 2^{f-1}.
+\]
+Each midpoint between adjacent coarse
+codes lies on the fine lattice.
+Rounding to the fine lattice cannot
+cross a coarse midpoint strictly:
+it can only land on that midpoint.
+Consequently the directly rounded
+coarse value is a nearest coarse
+point to the fine result too. A
+midpoint input attains the upper
+bound. Coarsening from already rounded
+codes can change the tie direction
+compared with direct coarsening
+from the raw value. This identity
+does not assert equality of those
+two signed errors. The distance is
+nondecreasing as the permitted
+dyadic lattice becomes coarser.
+
+For a fixed receiving linear map,
+compose the completed inverse and
+any downstream linear weights before
+assigning a coefficient to each
+underlying quantized source word.
+Then multiply its absolute coefficient
+by the bound above and sum to get
+a sufficient absolute error budget.
+An exactly reencoded word has zero
+contribution. A reused plane in a
+paired reduction represents the same
+source perturbation in both issues;
+count it through the composed map,
+not as independent uncertainty twice.
+Rounding in the inverse, nonlinear
+regions and relative reference scale
+need their own enclosures. Hence a
+conservative early scale can be
+accepted when exact-bucket recovery
+fails, but only relative to the
+declared receiver and with the
+scale change accounted in the
+physical schedule.
