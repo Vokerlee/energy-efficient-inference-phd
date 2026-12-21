@@ -7,15 +7,18 @@ Follow applicable workspace instructions first. Resolve the real path of this
 file. Work from the repository containing `.agents/skills/phd-resume`.
 
 1. Run `python3 -B research/navigate.py --resume`. If unavailable, read
-   [the plan](../../../research/program/PLAN.md) and its current linked decision.
+   [the plan](../../../research/program/PLAN.md) and its cumulative assessment.
    Reconcile unfinished local work with the public answer. Keep private
    checkpoints local. Flag a conflicting premise before acting on it.
 2. Follow the [research protocol](../../../research/program/RESEARCH.md)
-   to choose a scientific step. State the question, current limit, proposed
+   to choose a scientific step. Apply its series gate before admitting a
+   continuation. Read the relevant group with `--series` before individual
+   evidence. State the question, current limit, proposed
    discriminator and stop condition. Search prior exclusions with
    `python3 -B research/navigate.py --history TERM`. Reopen a case only
    when a changed premise addresses its obstacle.
-3. Read one relevant synthesis, then one source if needed. Use
+3. Keep the cumulative defense answer distinct from the latest local result.
+   Read one relevant synthesis, then one source if needed. Use
    `--synthesis resources`, `--notes TERM` or `--evidence TERM` with
    the same navigator. Distinguish a proof from a measured example.
    A request for status ends here. This skill grants no execution or

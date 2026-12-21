@@ -2,6 +2,11 @@
 
 [Current plan](PLAN.md) · [Research protocol](RESEARCH.md) · [Storage protocol](STORAGE.md) · [Ideas](IDEAS.md)
 
+Start with the [cumulative dissertation assessment](ASSESSMENT.md), then
+one [group conclusion](SERIES.md). The latest history entry is evidence for
+a local result and does not replace the overall answer. Existing long
+derivation collections remain reference material, not required startup reading.
+
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require
 more temporary data. A smaller activation can still require the original

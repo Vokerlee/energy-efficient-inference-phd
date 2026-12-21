@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROGRAM = ROOT / 'research/program'
 LEVELS = ('core', 'supporting', 'others')
 QUESTIONS = tuple(f'V{i}' for i in range(1, 6))
+SERIES = ('information', 'representation', 'service', 'family')
 
 
 def read(path):
@@ -32,11 +33,48 @@ def start():
 def resume():
     handoff = start()
     focus, = re.findall(r'\*\*Focus (V[1-5])\*\*', handoff)
-    latest = next(history(focus, []))
-    decision = latest.splitlines()[0].lower()
-    if f'(history/{focus}.md#{decision})' not in handoff:
-        raise ValueError(f'Update the current decision to {decision}')
-    return f'{handoff}\n\nFrom research/program/history/{focus}.md\n{latest}'
+    answer = assessment(focus)
+    return f'{handoff}\n\nCumulative {focus} answer from research/program/ASSESSMENT.md\n{answer}'
+
+
+def assessment(question):
+    return section(read(PROGRAM / 'ASSESSMENT.md'), question)
+
+
+def check_assessments(plan):
+    """Allow local findings without silently replacing the cumulative answer."""
+    for question in QUESTIONS:
+        answer = assessment(question)
+        if len(answer) > 1600:
+            raise ValueError(f'Keep cumulative {question} under 1600 characters')
+        for field in ('Answer', 'Basis', 'Missing', 'Reviewed through'):
+            if answer.count(f'**{field}.**') != 1:
+                raise ValueError(f'Expected one {field} in cumulative {question}')
+        markers = re.findall(
+            rf'\*\*Reviewed through\.\*\* \[({question}-\d{{3}})\]'
+            rf'\(history/{question}\.md#(v[1-5]-\d{{3}})\)', answer
+        )
+        if len(markers) != 1 or markers[0][0].lower() != markers[0][1]:
+            raise ValueError(f'Invalid reviewed-through marker for {question}')
+        reviewed = markers[0][0]
+        entries = [item.splitlines()[0] for item in history(question, [])]
+        if reviewed not in entries:
+            raise ValueError(f'Unknown reviewed history {reviewed}')
+        if entries.index(reviewed) > 3:
+            raise ValueError(f'Consolidate {question}: more than three unreviewed decisions')
+        link = f'(ASSESSMENT.md#{question.lower()})'
+        if link not in section(plan, 'Questions for the defense'):
+            raise ValueError(f'Link cumulative {question}, not the latest local decision')
+
+    for name in SERIES:
+        summary = section(read(PROGRAM / 'SERIES.md'), name.capitalize())
+        if len(summary) > 2200:
+            raise ValueError(f'Keep the {name} series summary under 2200 characters')
+        for field in ('Status', 'Conclusion', 'Basis', 'Defense impact', 'Limit', 'Reopen when'):
+            if summary.count(f'**{field}.**') != 1:
+                raise ValueError(f'Missing or repeated {field} in series {name}')
+        if not re.search(r'^\*\*Status\.\*\* (active|consolidated|paused|rejected)$', summary, re.M):
+            raise ValueError(f'Invalid series status for {name}')
 
 
 def matches(terms, text):
@@ -75,7 +113,8 @@ def evidence_hits(terms):
 def check_program(files):
     """Check links to decisions and fail if the entry point grows into a log."""
     documents = {Path('research/program') / f'{name}.md' for name in
-                 ('README', 'PLAN', 'IDEAS', 'METHODS', 'RESEARCH', 'STORAGE', 'SYNTHESIS')}
+                 ('README', 'PLAN', 'IDEAS', 'METHODS', 'RESEARCH', 'STORAGE',
+                  'SYNTHESIS', 'ASSESSMENT', 'SERIES')}
     documents.update(Path('research/program/history') / f'{q}.md' for q in QUESTIONS)
     if missing := documents - files:
         raise ValueError(f'Missing program files: {missing}')
@@ -98,10 +137,9 @@ def check_program(files):
                 raise ValueError(f'Check {q} history sequence')
             if '**Limit.**' not in entry or '**Reopen when**' not in entry or '](' not in entry:
                 raise ValueError(f'Incomplete {q} decision {index}')
-        latest = entries[-1].splitlines()[0].lower()
-        link = f'(history/{q}.md#{latest})'
-        if link not in section(plan, 'Questions for the defense') or (q == focus[0] and link not in current):
-            raise ValueError(f'Reconcile {q} with {latest}')
+    check_assessments(plan)
+    if f'(ASSESSMENT.md#{focus[0].lower()})' not in current:
+        raise ValueError('Link the current focus to its cumulative assessment')
     if len(resume()) > 3000:
         raise ValueError('Keep the combined handoff and decision under 3000 characters')
     for name in ('Quality', 'Resources', 'Family'):
@@ -117,12 +155,14 @@ def check_program(files):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--question', choices=QUESTIONS, type=lambda s: s.upper().replace('В', 'V'))
+    mode.add_argument('--question', choices=QUESTIONS, type=lambda s: s.upper().replace('В', 'V'),
+                      help='Show the cumulative defense answer, not the latest history item')
     mode.add_argument('--resume', action='store_true', help='Include the current decision and its limit')
     mode.add_argument('--history', action='store_true')
     mode.add_argument('--notes', action='store_true')
     mode.add_argument('--evidence', action='store_true')
     mode.add_argument('--synthesis', choices=('quality', 'resources', 'family'))
+    mode.add_argument('--series', choices=SERIES, help='Show one group conclusion before its evidence')
     parser.add_argument('terms', nargs='*')
     parser.add_argument('--level', choices=LEVELS)
     parser.add_argument('--limit', type=int)
@@ -134,8 +174,16 @@ def main():
         hits = notes(args.level, args.terms)
     elif args.evidence:
         hits = evidence_hits(args.terms)
-    elif args.question or args.history:
-        hits = history(args.question, args.terms)
+    elif args.question:
+        if args.terms:
+            parser.error('Use --history to search individual decisions')
+        print(assessment(args.question))
+        return
+    elif args.history:
+        hits = history(None, args.terms)
+    elif args.series:
+        print(section(read(PROGRAM / 'SERIES.md'), args.series.capitalize()))
+        return
     elif args.synthesis:
         print(section(read(PROGRAM / 'SYNTHESIS.md'), args.synthesis.capitalize()))
         return
