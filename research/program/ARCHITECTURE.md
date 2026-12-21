@@ -3983,3 +3983,50 @@ those responses. Both mappings use the issue and weight-load
 counts only after fixing legal layouts, metadata availability
 and accumulator ownership. They can trade an apparent issue
 saving for a larger staging or repacking cost.
+
+## Whole-packet masks on the archived ConvNeXt projection
+
+Use the [packet-mask conditions](#which-resources-an-empty-k-packet-can-release)
+on the frozen ConvNeXt V2 GRN/FC2 cut. Compare the union of
+whole K128 masks with precision-only actions while keeping
+the original RHS groups of 256 and 128 columns. The
+previously checked decoded-real projection is the local
+reference. For INT8, the exact control enumerates the
+covering dyadic step and all coarser steps up to the
+all-zero representative. The mask is applied before
+choosing the scale of the retained values. This makes the
+test sensitive to an advantage from coordinating the two
+operations rather than reducing a favorable isolated packet
+at a fixed scale.
+
+In the [hosted replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e9beaff1b809013638f688025bb7ee7a414e4a3/reports/statistics/2026-12-21-grn-packet-masks/README.md), over 36 archived
+rows, the best precision-only and joint
+routes both need 80, 94 and 108 issues at relative output
+L2 tolerances 1/64, 1/128 and 1/256, respectively. All
+retain 18 logical prepared RHS groups across the nine
+cohorts. At each tolerance no row gets an additional saved
+issue from an exact joint choice. The smallest relative
+output error among nonempty explicit K128 masks is about
+15.45% even when all admitted retained quantization choices
+are available. This makes lack of a good omission detector
+irrelevant to the rejection of these masks on the archive.
+
+There is nonetheless an opportunity to study precision
+admission. The best common retrospective action per layer
+needs 96 issues at the 1/64 tolerance, compared with 80
+for row-dependent precision. The tested causal interval
+certificate still needs 108, even when its error upper
+bound is given the exact reference magnitude. Thus the
+gap between certifiable and exact precision savings
+cannot be diagnosed as a small reference denominator alone.
+The next unresolved question is whether a small observation
+that preserves the relevant directional relation between
+the input and its quantization residual closes that gap
+without computing the projection twice.
+
+The archive is one captured image and three layer fragments.
+The conclusion concerns this fixed packet layout, local
+output error and exact-real reduction from the archived
+operands and weights. Whole-network quality, changed K
+layouts, partial-lane work or measured hardware time require
+separate evidence.

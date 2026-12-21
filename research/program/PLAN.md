@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-133](history/V2.md#v2-133). Check whether a mask plus retained-value precision can actually remove issues on a different archived matrix receiver.
-- **Known.** Aligned finest covering quantization preserves nonempty packets. An explicit packet mask followed by scale selection admits a wider certified route family than implicit zeros at a shared scale.
-- **Next.** Compare exact action and conservative receiver bounds for full-packet omission, precision alone and joint masks on a frozen projection with established local tolerances.
-- **Stop.** If the exact control admits no learned omission or its issue savings cannot change the path after weight reuse, do not develop a runtime selector for that case.
+- **Focus V2** · [V2-134](history/V2.md#v2-134). Identify a cheap receiver-aware certificate for the precision gains that survive the exact control.
+- **Known.** No whole K128 mask improves the exact ConvNeXt frontier. Runtime precision still saves issues in the oracle while the available interval certificates admit none.
+- **Next.** Derive a joint directional certificate of reference and residual output energy from shared cheap observations, and compare its required arithmetic with the saved issues.
+- **Stop.** A tighter numerical certificate that would itself require a second projection or miss the original observation deadline does not justify a dynamic mode.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-133) | A change of quantization scale produces an empty packet only at the declared zero threshold; explicit masks have their own quality budget and different issue and weight-load counts. | Test whether a frozen learned receiver admits useful joint actions beyond a strong fixed or precision-only control. |
+| [V2 · Unity](history/V2.md#v2-134) | The exact archive rejects complete-packet omission and retains a gap between row-dependent precision and certifiable precision. | Find the smallest observable directional information that can tighten both the reference scale and the error before issue. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
