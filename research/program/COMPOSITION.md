@@ -2475,3 +2475,100 @@ early slot in return for avoiding the separate
 late record. The link order and arithmetic to
 form and decode the labels must fit both
 reader deadlines.
+
+## The joint late alphabet of a ReLU and a linear branch
+
+Let $X\in\{-a,\ldots,0,1,\ldots,t\}^B$ range over
+all values in an exact integer domain. Suppose the
+complete late output obligation is
+$(\operatorname{ReLU}(X),WX)$, with the linear
+branch evaluated exactly. Let $S$ be the zero
+coordinates of the ReLU output. For fixed ReLU
+values, the coordinates outside $S$ are known
+and the coordinates in $S$ can independently
+range through $-a,\ldots,0$. The exact joint
+alphabet is therefore
+$$
+K=\sum_{S\subseteq\{1,\ldots,B\}}
+ t^{B-|S|}
+ \left|\{W_S x:x\in\{-a,\ldots,0\}^{|S|}\}\right|.
+$$
+This counts different required output tuples,
+not their preimages. For a late observer already
+guaranteed to know part of the tuple, the
+relevant conditional counts can be smaller.
+If another consumer needs the unreduced
+preactivation, count that output as well.
+
+For one unweighted sum over a group of $n$
+coordinates, the variable part is a consecutive
+integer interval of $a|S|+1$ sums. The binomial
+formula gives
+$$
+K_n=(t+1)^n\left(1+\frac{an}{t+1}\right).
+$$
+Disjoint groups multiply their alphabets.
+For signed INT4, $(a,t)=(8,7)$, so an
+$n$-lane group gives $8^n(n+1)$ exact joint
+values. One exact sum of 128 lanes adds only
+$\log_2(129)$ bits to the logarithm of the
+ReLU-only alphabet. An independent raw identity
+reader instead restores the full $16^{128}$
+possibilities. Thus the existence of a second
+linear reader alone does not determine the
+checkpoint width.
+
+Even identical matrix dimensions and rank can
+give different widths. Compare groups of four
+lanes with unit weights to a projection with
+weights $(1,16,256,4096)$. Given the ReLU output,
+subtract the contribution of the known positive
+lanes. On the other lanes, the absolute
+nonpositive values are base-16 digits from
+zero through eight. The weighted value identifies
+every such digit, so the pair of branch outputs
+uniquely identifies the original four INT4
+values. Both projections have rank one and
+the same number of inputs and outputs. The
+weights are exactly representable in BF16 and
+the ordered sum of products is exact in FP32
+over the declared domain. In the positional
+case the largest possible absolute sum is
+$8(1+16+256+4096)<2^{24}$. Do not apply the
+injectivity result if a downstream narrowing
+changes that exact weighted output.
+
+**Aligned common-code example.** Keep the
+[known-coefficient contract](#a-code-independent-limit-for-a-rounded-late-observer)
+with early INT4 recovery and a late
+round-to-nearest-even value after division by
+four. Every independent four-lane group has
+$M=16^4$ and $J=5^4$. With the unweighted
+sum along the ReLU branch, $K=8^4\cdot5$.
+The common alphabet therefore has size
+$KJ=12{,}800{,}000$ and fits in 24 bits per
+group. Groupwise coding of 128 lanes occupies
+96 B, exactly three 32 B transactions. With
+the positional weights $K=16^4$ instead. For
+all 128 lanes the exact alphabet now forces
+four transactions even with a joint code
+across groups. The same scalar output count
+and the same number of matrix products
+therefore yield different interface choices
+at the same exactness.
+
+A group encoder can index a ReLU vector
+followed by the offset of its aggregate within
+the interval for its zero mask. For uniform
+weights, a prefix with $z$ fixed zero lanes
+and $m$ remaining positions has
+$(t+1)^m(az+1)+am(t+1)^{m-1}$ completions
+including the sum label, with the second
+term zero at $m=0$. These counts implement
+the index and its inverse with bounded
+per-group arithmetic and no full-support
+table. They must be priced before claiming
+a scheduled win. No unrestricted downstream
+model can be assumed to have either of
+these exact obligations without checking
+all its consumers.
