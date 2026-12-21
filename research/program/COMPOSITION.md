@@ -66,10 +66,10 @@ recomputed before using this monotonicity.
 
 Fix a decision at which a narrow completion is numerically valid
 on one history but invalid on another. Suppose a wide path is
-numerically valid on both, but missing prior work or a reserved
-slot prevents its completion on the first history before the
-deadline. Assume there is no affordable wait or additional
-observation. The numerical action sets are
+numerically valid on both, but later data in the first history
+requires more wide repair work. From the same physical state this
+work cannot finish by the deadline. Assume no affordable wait or
+additional observation. The numerical action sets are
 $\{\mathrm{narrow},\mathrm{wide}\}$ and $\{\mathrm{wide}\}$.
 The physically timely sets are $\{\mathrm{narrow}\}$ and
 $\{\mathrm{narrow},\mathrm{wide}\}$. Both independent intersections
@@ -114,3 +114,59 @@ or representation must fail a necessary condition, possibly at
 different cuts. Comparing only the smallest numerical record
 and the smallest peak of unrelated plans can neither certify
 support nor justify a compiler or ISA choice.
+
+## Short certificates at one admission boundary
+
+Fix a last admission boundary and the prepared layout. If a
+complete menu has $k$ actions and a merged class has no common
+feasible action, select one reachable history excluding each
+action. At most $k$ histories suffice. The bound is sharp:
+with $k$ histories, let history $j$ forbid only action $j$.
+Every proper subset has a common action. Exclusion by a later
+obligation requires a proof of failure of that continuation, not
+just failure of one attempt.
+
+Suppose each history's allowed actions form an interval
+$[l_h,u_h]$ in a common, discrete precision order. A receiver
+minimum can give $l_h$, while a service limit gives $u_h$.
+Their actual interval property must be verified. For the
+numerical premise see the
+[precision-order analysis](../../notes/others/arithmetic/precision-order-rank-rigidity-and-panel-scope-20261215.tex).
+Format-specific packing and fallback may likewise break the
+service order.
+
+The common-action test becomes $\max_h l_h\le\min_h u_h$.
+Two extreme histories suffice to witness violation. An empty
+interval rejects that history alone. A test using conservative
+envelopes certifies only their guaranteed menu. Ruling out a
+device also requires ruling out the omitted legal actions.
+
+For nonempty intervals, the fewest abstract observation labels
+equal the fewest menu indices that hit all intervals. An arbitrary
+encoder can select one admissible index per history. Choose
+the smallest right endpoint among uncovered intervals, mark all
+intervals containing it as covered, and repeat. In any solution a
+point hitting that earliest interval can be replaced by its right
+endpoint without uncovering any interval the original point hit:
+their left endpoints are no larger than that point and their
+right endpoints are at least the chosen endpoint. This proves
+greedy optimality. The triggering intervals are also pairwise
+disjoint and certify the required number of labels. It remains
+necessary to compute the chosen label within the physical budget
+and to preserve transitions from earlier cuts.
+
+### What changes in the archived admission decision
+
+The [ConvNeXt observation comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-19-convnext-late-admission/README.md#when-the-oracle-learns-the-admissible-mode)
+is a binary example with a different strength of evidence.
+At gap eight and tolerance $1/128$, a fixed early layout with
+the free exact late admission bit takes 896 ticks on the held
+aggregate. Fixed execution and the free *tested* certificate bit
+both take 1,927 ticks. Giving the early layout chooser the outcome
+as well saves just four additional ticks. At gap one with inline
+scales, even exact late information changes no selected action
+in the archived optimum. A better late discriminator has a
+budget to spend in the first profile only. The 1,031-tick
+difference is aggregate model service, not a row deadline or a
+worst-case guarantee. The records do not show a deployable
+detector or a general precision order for other formats.
