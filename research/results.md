@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision before a gate
+
+[Placement proof](../notes/core/precision-placement-for-gated-tensors.pdf) · [TeX](../notes/core/precision-placement-for-gated-tensors.tex)
+
+Suppose a group of activations feeds both a mean-dependent multiplier
+and the values that multiplier scales. A large output can force the common
+reconstruction scale high enough that every small activation must use code
+zero. Those small activations can still change the large output collectively.
+This forces extra information across the write using only a tolerance on
+the final products. A sufficiently flat gate permits ordinary rounding.
+
+For $k$ groups of length $n+1$ interleaved in batches of $p$ after a common
+first position, the stated gain and error conditions give $\Theta(k)$
+side bits and $\Theta(k+p\log n)$ working bits for $n\ge3p$. The proof
+reduces the final product test to
+[parallel counting](../literature/papers/2024-wang-approximate-counting.md).
+It fixes a bounded integer code and one multiplier per group. It allows
+arbitrary computation on the complete record. Reachability of the input
+family and the timing of the first writes are essential.
+
+The implementation accumulates the gate input before discarding precision.
+An error allowance for the unseen suffix can let it release the counter
+before the last code slots are due. Those slots can then serve as scratch.
+This recovers capacity at the cost of updates to the result array. A
+dedicated accumulator, a grouped schedule and a wider stored tensor
+are alternatives. No hardware throughput advantage is implied.
+
 ## State for shared reductions
 
 [Streaming quantizer proof](../notes/core/state-for-shared-reductions.pdf) · [TeX](../notes/core/state-for-shared-reductions.tex)

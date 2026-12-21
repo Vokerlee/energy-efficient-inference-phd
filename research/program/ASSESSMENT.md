@@ -34,27 +34,26 @@ identified contribution relative to the closest existing apparatus.
 
 **Answer.** Partial. Feasibility requires compatible reader decisions and
 service in one execution. Prerequisite closures bound the cost of a common
-device with two opposing demands. Pairwise tests can force coordinated
-precision changes. For shared axis sums the graph also forces state in
-the quantizer. The lower bound survives every fixed order and tiled
-feedback matches its scaling. An early hint can remove the buffer only
-under appropriate scheduling freedom and reader obligations.
+device with opposing demands. Pairwise tests can force coordinated
+precision changes. For shared sums, tiled feedback matches a state bound
+valid for any fixed order. With a direct branch and a mean-dependent gate,
+the final product error alone can force a separate record. Interleaving
+determines the cost to compute it. Unwritten slots can supply capacity
+if the counter can be released in time and the array can serve updates.
 
-**Basis.** [Streaming state](../../notes/core/state-for-shared-reductions.tex),
+**Basis.** [Placement](../../notes/core/precision-placement-for-gated-tensors.tex),
+[shared sums](../../notes/core/state-for-shared-reductions.tex),
 [fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [family cost](../../notes/core/price-of-generality.tex),
 [programs](derivations/graph-to-precision-design.md),
-[joint condition](COMPOSITION.md#joint-continuation-condition),
-[information](SERIES.md#information) and [representation](SERIES.md#representation).
-The [affine control](derivations/affine-baseline-equivalence.md) reproduces
-the earlier shift mechanism.
+[joint condition](COMPOSITION.md#joint-continuation-condition) and
+[affine control](derivations/affine-baseline-equivalence.md).
 
-**Missing.** Determine whether a final output forces a shared representation
-at the required accuracy. Fixed mean tolerances, a direct path and early
-descriptor computation can each change the conclusion. Compare full
-implementations before making a hardware claim.
+**Missing.** Determine whether a real producer and downstream computation
+preserve the distinction. Compare the full path with local accumulation,
+rescheduling, other codebooks and replay under a justified task tolerance.
 
-**Reviewed through.** [V2-163](history/V2.md#v2-163).
+**Reviewed through.** [V2-164](history/V2.md#v2-164).
 
 ## V3
 

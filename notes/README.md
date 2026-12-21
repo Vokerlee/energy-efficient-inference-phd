@@ -13,8 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–21. Start at step 21 for
-the memory cost of serving several reductions from one quantized tensor.
+For the current design argument, read steps 17–22. Start at step 22 for
+the connection between a final output test, a quantized write and the
+memory needed to compute a descriptor.
 
 For the shortest route through the memory results, read steps 1, 15 and 16
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
@@ -57,6 +58,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 19. [Precision at the last safe write](core/precision-at-publication.pdf) · [TeX](core/precision-at-publication.tex) | Derive the joint effect of observation timing and width groups on result storage. Test fixed layouts and the information needed for a smaller store. |
 | 20. [When restoring precision breaks an output guarantee](core/precision-fallback-on-graphs.pdf) · [TeX](core/precision-fallback-on-graphs.tex) | Derive directed fallback requirements from output tests. Compare a packet mask, sequential decisions and a common correction on the same inputs. |
 | 21. [How shared tensor reductions set the memory of a streaming quantizer](core/state-for-shared-reductions.pdf) · [TeX](core/state-for-shared-reductions.tex) | Bound working bits across all fixed production orders. Match the scaling by tiled feedback and distinguish sum from mean tolerances. |
+| 22. [Where to discard precision in a gated tensor graph](core/precision-placement-for-gated-tensors.pdf) · [TeX](core/precision-placement-for-gated-tensors.tex) | Use the product error to force a side record. Bound peak state and derive a safe release rule for scratch stored in future output slots. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -84,6 +86,8 @@ Step 20 checks when the required positions can be represented by one mask
 and derives alternatives when a return to higher precision breaks cancellation.
 Step 21 derives a state requirement from overlapping sums even when the
 encoder can choose any deterministic rounding rule.
+Step 22 replaces that sum contract with a final product test on a different
+graph and prices the state needed to extract the gate before narrowing.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

@@ -105,15 +105,16 @@ alternatives and needs a specific unresolved service comparison.
 
 **Conclusion.** A common device can cost more than the hardest graph.
 For two integer resources, pairwise budgets suffice with slack bounded
-by the largest internal gap in the witnessed splits. Intervals need
-no slack. Prerequisite closures generate programs for opposing demands.
-Visibility at the write and group width can be complementary. Rejected
-pairs can impose implications whose closure gives the least causal
-fallback policy. For shared axis sums the reader graph forces working
-memory across all fixed production orders. Tiled feedback matches its
-scaling under a sum contract. A fixed mean tolerance allows bounded tiles.
+by the largest internal gap in witnessed splits. Intervals need none.
+Prerequisites generate programs for opposing demands. Visibility at the
+write and group width can be complementary. Rejected pairs may force
+joint precision changes. Shared sums can force working state across all
+fixed orders. For a direct path with a gate, product accuracy can require
+a separate summary. Its length, working bits and extra allocated capacity
+can all differ.
 
-**Basis.** [Shared sums](history/V2.md#v2-163),
+**Basis.** [Product accuracy and storage](history/V2.md#v2-164),
+[shared sums](history/V2.md#v2-163),
 [receiver constraints](history/V2.md#v2-162),
 [program construction and design](derivations/graph-to-precision-design.md),
 [family cost and proof](../../notes/core/price-of-generality.tex),
@@ -133,5 +134,5 @@ closed choice. Neither excludes unmodeled alternatives. A safe mask alone
 cannot prove that every retained wide position is necessary. The earlier representative-set bound assumes known curves.
 Used archives remain development evidence.
 
-**Reopen when.** Final quality and a legal alternative such as computing
-descriptors before the write distinguish device choices at equal cost.
+**Reopen when.** Reachable inputs and the downstream task expose the
+obligation at a real graph cut, or a stronger legal schedule removes it.
