@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-002](history/V4.md#v4-002). Use classical linear realization for rank and identify what a finite, serviced implementation adds.
-- **Known.** Equal spectra at every cut can require different exact numbers of bits on the same input alphabet and tolerated output error.
-- **Next.** Identify a joint quantitative guarantee where the finite domain and the physical calendar both change the device decision.
-- **Stop.** Real-state rank and abstract packing are prior mathematical tools.
+- **Focus V2** · [V2-040](history/V2.md#v2-040). Jointly price distributed retention and early exchange through a receiver.
+- **Known.** Exact two-bank linear joins have a sharp storage and directional link bound. Integer carries can reduce the physical storage saving of early fusion.
+- **Next.** Derive when the algebraic dependence is observable in time to change the architecture under a matched finite output contract.
+- **Stop.** A centralized sufficient record cannot be allocated across banks without paying for the required observations.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
-| [V2 · Unity](history/V2.md#v2-039) | A change of basis connects minimum live state, update service and finite exactness. | Identify the architecture conditions that make this joint witness useful. |
+| [V2 · Unity](history/V2.md#v2-040) | Physical separation changes the smallest sufficient record through directional early exchange. | Derive the service and numerical conditions of an actual join. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-003) | Cold fills and context residency separate regimes with different accumulator and throughput requirements. | Compare with real programmed-context service and late-output constraints. |
