@@ -4621,3 +4621,52 @@ continuation width. A cheaper prefix design requires
 a bound on the actual attainable late terms, or a
 different graph calendar that makes the whole-row
 control unavailable.
+
+## Establish continuation phase from operand metadata
+
+The [BF16 phase certificate](FORMAT.md#a-phase-certificate-for-an-ordered-bf16-continuation)
+needs two separate checks. First, certify that the
+reference states stay within the chosen binade. For
+a prefix range \([L,U]\) and independent safe
+per-term bounds \([l_i,h_i]\), a sufficient condition
+in the exact grid arithmetic is
+\[
+  [L+\sum_i\min(0,l_i),\ U+\sum_i\max(0,h_i)]
+     \subseteq [2^E,2^{E+1}).
+\]
+This covers every ordered prefix, and induction
+then validates the assumed exact FP32 additions
+when the grid condition holds. The bound can be
+tightened by checking scheduled block prefixes.
+Positivity alone only supplies the lower bound;
+it cannot exclude the
+[midpoint-crossing case](FORMAT.md#positive-suffixes-can-still-cross-every-rounding-midpoint).
+
+Second, certify the grid at the actual accumulation
+boundary. For products represented as
+\(a_jw_j2^{e_g}\) in a group with signed integer
+codes and effective exponent \(e_g\), a precomputed
+weight descriptor \(t_g=\min_j\nu_2(w_j)\) supplies
+a lower bound \(e_g+t_g\) on the valuation of
+every nonzero product; an activation valuation
+bound can strengthen it. This is the
+[existing product lattice test](FORMAT.md#a-matrix-accumulator-needs-a-different-phase-certificate)
+applied before each finite accumulation update.
+Compare the lower bound with \(E-7\) or \(E-6\)
+for respectively a whole or even BF16 step.
+Zero terms impose no condition. A post-product cast,
+bias or scale needs the same check in the consumed
+units. A late exponent field supports admission only
+if it is available before the irrevocable retention
+choice, or its producer guarantees a sufficient
+bound in advance.
+
+The check uses compiler-known weights and
+producer range or scale metadata. It calls for no
+second contraction. The retained code and tie tag
+nevertheless need a receiver that can translate the
+coarse suffix result before final publication. Price
+that grid arithmetic, the metadata path and any
+fallback. The common full-row BF16 result plus no
+pending arithmetic remains the static control when
+its dependencies permit earlier computation.

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-149](history/V2.md#v2-149). Find causal restrictions on suffix support that justify an actually smaller continuation record.
-- **Known.** Exact BF16 evaluation can distinguish fifteen low FP32 prefix bits despite an identical BF16 cast at the cut.
-- **Next.** Derive inexpensive sufficient metadata for the reachable later range, reduction order and cancellation floor, then test whether it applies to an existing graph.
-- **Stop.** Require a mechanically available bound that changes representation or excludes a tempting encoding before measuring.
+- **Focus V2** · [V2-150](history/V2.md#v2-150). Compare true attainable rounding phases with boundary metadata under the same service and quality contract.
+- **Known.** A positive stable binade can still reveal fifteen bits. Whole-step suffix arithmetic gives an exact tag rule, with an even-step fast path.
+- **Next.** Decide whether a realistic cut supplies enough suffix-phase information or whether the exact route must be dropped for a tolerance-based control.
+- **Stop.** Require evidence that changes feasible representation or service. Close the exact branch if the closest available operands cannot provide a discriminating case.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-149) | Ordered BF16 products can reveal fifteen silent FP32 prefix bits. Exact continuation width follows from attainable later operations. | Identify an inexpensive operator or producer guarantee that removes the relevant cancelling suffixes. |
+| [V2 · Unity](history/V2.md#v2-150) | Positive stable-binade accumulation does not protect early rounding. An aligned suffix plus explicit tie semantics does. | Check attainable phase and early metadata on a concrete cut before pursuing an architecture route. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
