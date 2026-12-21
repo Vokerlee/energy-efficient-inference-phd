@@ -3473,3 +3473,93 @@ retirement barrier. They leave the actual first-reader and
 throughput comparisons to a common addressed schedule with
 overlapping lifetimes. Independent first-stripe or per-cut
 feasibility checks cannot supply that schedule.
+
+## When the final address can hold the early projection
+
+Consider one result vector with an early projection \(p\) and
+a late contribution \(q\). The certified target route publishes
+\(y=\alpha p+q\), where one scalar \(\alpha\) is known before
+the first late contribution is applied. The formulation concerns
+the candidate's numeric contract. In particular
+[the original gate-product conversion](COMPOSITION.md#a-rounded-gate-can-invalidate-the-common-scale-shortcut)
+can invalidate the late scale algebra unless its error was included
+in the accepted tolerance.
+
+Suppose the result address holds a full-width accumulator and its
+previous owner's last uncopied read has completed before the first
+early store. Neither a final reader nor an independent raw-partial
+reader observes a wrong generation. Store \(p\) at the final
+address, read it as the preload of the first late update, scale the
+preload exactly once, and use that update's ordinary result store.
+Subsequent updates and final publication use their original
+accumulator semantics with the new partial in place. The normal
+one-read and one-write interface suffices for that transition
+provided it allows the scale before the first late update consumes
+the preload. Intermediate and final arithmetic must follow the
+certified order, with adequate width. A future raw-partial reader
+would require the original value or a separately certified and
+priced way to reconstruct it.
+
+An alternative scales the stored partial in a separate pass and
+then rereads it for the first late issue. Per active N128 FP32
+state this costs an extra 512 B read and 512 B write relative to
+the fused preload. If the gate is ready at \(g\), the normal
+partial read ends at \(s\), the ordinary LHS is ready at
+\(\ell\), and the scale/forward operation has latency
+\(\lambda\), the fused issue changes from
+\(\max(s,\ell)\) to \(\max(\ell,\max(s,g)+\lambda)\)
+for those fixed read and operand events. Thus only latency
+within the unused readiness window can be hidden without
+reordering or adding a queue. When hardware consumes the partial
+at a different pipeline stage, use that stage's deadline in
+this calculation and charge any latch needed while waiting.
+With fixed per-address K order, the first late packet identifies
+the scale operation. A dynamic order needs an equivalent marker
+or persistent status so scaling happens exactly once.
+
+For comparison, if \(p_1\) and \(p_2\) are independent early
+full-width vectors and the future may apply \((\alpha_1,\alpha_2)
+=(1,0)\) or \((0,1)\), a single full-width slot cannot hold
+both with a fixed-width code over the full finite value domain.
+The two common futures distinguish every pair of independent
+vector values. A common scale, a restriction of the reachable
+pairs, additional later information or a tolerated loss can
+remove the second record only under the
+[receiver tests](COMPOSITION.md#which-early-projections-survive-a-late-vector-gate).
+Sharing an address between successive states is useful only when
+the successive values do not have simultaneous independent readers.
+
+### Ownership in the archived stripe calendar
+
+The [addressed GLUMBConv schedule](https://github.com/Vokerlee/tensor-inference-experiments/blob/07837861472fcceea85e79bd5d9cd8844b75d6d8/scripts/glu_halo_port_calendar.py)
+maps position \(r\) local to a stripe and output panel \(j\)
+to 256-byte line offset \(2(9r+j)\) in the existing result
+region. For an 11×32 stripe that region already holds
+\(352\cdot9\cdot512=1{,}622{,}016\) B of accumulator addresses.
+The baseline stores the first partial without a read and uses
+one two-line partial read and one two-line write for each later
+K slice. In the archived stripe order, the entire outgoing stripe
+drains before the next stripe's sweep. Thus the current stripe
+can own those addresses before its normal first partial write,
+so long as its speculative stores are after the previous releases
+and replace its own first partial stores. This removes the
+[separate-region capacity ceiling](#the-resident-result-ceiling-of-an-early-stripe)
+for such **within-stripe** aliases. Under the fixed mapping, the
+same offsets are reused by the next stripe. Starting its partials
+while the previous stripe's reads are still outstanding requires
+per-address capture times, disjoint locations or separately
+retained old values. An early handoff at a stripe boundary and
+a longer sustained overlap are different claims.
+
+A hypothetical preload scale could reuse the archived normal
+partial traffic. A standalone extra pass on all 3,168 panel
+states would add 6,336 reads and 6,336 writes in 256-byte beats.
+The pass adds 12,672 bank slots of demand, requiring at least
+6,336 elapsed ticks of two ideal RES banks if considered
+alone. This does not say how much falls on the critical path. The archived replay budgets two outstanding returns and
+the usual RES reads/writes. It does not expose a scale on the
+accumulator preload, a released-resource window for the proposed
+early GEMMs, or permission to expose partial values to final
+readers. The comparison therefore identifies both the address
+reuse opportunity and the datapath operation a candidate must
+supply or schedule separately.
