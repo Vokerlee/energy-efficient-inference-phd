@@ -106,3 +106,88 @@ arithmetic capable of breaking the proof, restrict the domain with
 an explicit contract or admit a priced escape. This is a structural
 format choice. A runtime observer is only beneficial where the
 static residual uncertainty leaves more than one worthwhile action.
+
+## A weight-only bound for a partial accumulator
+
+Use the staged reference in the
+[ConvNeXt full-row archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/00517806b0e2c85cd9b7afc967e1cbc821cd9ce7/reports/statistics/2026-12-04-full-row-accumulator/README.md).
+Per K block $j$, let the integer activation codes satisfy
+$|a_i|\le A$, the prepared integer weights be $w_{ij,c}$ for
+output column $c$, and the scale of that output contribution
+be $2^{e_{j,c}}$. The archive's
+[integer-dot check](https://github.com/Vokerlee/tensor-inference-experiments/blob/8a74090664cea8a48d180de02898646fcea79841/scripts/probe_full_row_accumulator.py)
+acquires the codes and checks each K256 dot against $256\cdot127^2$.
+For a compiler certificate use the integers' guaranteed input
+domain instead of observed dot magnitudes.
+
+Fix a checkpoint and a shared exponent $\ell$ no greater than the
+block exponents being represented. Each aligned integer partial
+and its prefix sum obey the column bounds
+$$
+B_{j,c}=2^{e_{j,c}-\ell}A\sum_{i\text{ in block }j}|w_{ij,c}|,
+\qquad
+C_{k,c}=\sum_{j\le k} B_{j,c}.
+$$
+If the input codes can vary independently and span the endpoints
+$\pm A$, the aligned exact prefix can attain $C_{k,c}$ by aligning
+its input signs with the weight column. Without independence it
+is a safe upper bound. These weight norms can be precomputed
+without activation calibration. Scale exponents or upper bounds on
+their spread must arrive before the representation is committed.
+Check all prefix bounds, operand casts, exponents, zero conventions
+and representable widths of the staged reference. If its casts
+and partial sums are all exactly representable, storing the
+aligned integer gives the same value as that stage of the
+reference. If even one reference addition rounds, an exact-real
+sum alone does not certify the representation. The
+[exact-prefix note](../../notes/others/precision/exact-prefix-retirement.tex)
+gives the constructive conditional alignment update.
+
+### Which checkpoint deserves a 24-bit reservation?
+
+For symmetric signed codes $[-127,127]$ and K256, one unscaled
+block has magnitude at most 4,129,024. At a *common* compatible
+exponent, two blocks fit signed24 with bound 8,258,048, while
+three can reach 12,387,072 and cannot be guaranteed to fit
+signed24 at that exponent. The compiler can therefore grant
+an unconditional two-block reservation for this declared domain,
+with no dynamic escape check for that width. Even the code
+alphabet matters. If both operands may use $-128$, two K256
+groups can reach positive $2^{23}$, which exceeds the positive
+endpoint of signed24 by one.
+
+A one-bit exponent difference between two symmetric blocks can
+already falsify the same guarantee. Give one block the coarse
+exponent $\ell+1$ and the other exponent $\ell$. Take dot values
+$P=4{,}129{,}024$ and $P-127$, respectively; these are attainable
+by reducing one activation code from 127 to 126 in the finer
+block with all weights 127. The aligned sum
+$3P-127=12{,}386{,}945$ is odd and exceeds $2^{23}-1$.
+It is an exactly representable binary32 integer before the
+finite power-of-two scale is applied. No coarser dyadic grid
+can encode this odd value exactly as signed24. Hence the
+failure is not just due to choosing a pessimistic shared
+exponent. A narrower learned weight column or tighter guaranteed
+activation bounds can restore the guarantee when their aligned
+sum satisfies the same bound. These are worst-case input
+statements, not claims that the archived rows have this pair
+of blocks.
+
+### Consequence for the memory proposal
+
+A codec can skip the dynamic escape operation only when the
+scale and code contract prove that every value in the saved
+checkpoint fits. Otherwise the raw or wider reservation must
+remain available until its verification completes. The
+[ConvNeXt physical feedback control](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b1c8639679ad9f71b43ca48285192552ac7ea7e/reports/statistics/2026-12-20-convnext-full-panel-feedback/README.md)
+saw no INT24 escape on its captures, but reserves no escape path
+in that comparison. The static condition above specifies what
+would be needed to remove that caveat on a declared stage.
+It also preserves the stronger existing-interface result:
+when two FP32 roles can share one slot, narrowing the feedback
+is not automatically preferable to exact FP32 reuse. Evaluate
+the certified INT24 route where the bound holds and the
+strong FP32 control at the same placed deadline, with both
+encoder service and address sharing charged. This is a joint
+format-and-placement decision, not a recommendation to add an
+INT24 datapath to an unverified array.
