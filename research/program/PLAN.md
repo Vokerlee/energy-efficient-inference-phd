@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-118](history/V2.md#v2-118). Compare transporting phase with performing the matched separate rounding inside the paired issue.
-- **Known.** At step four exactly six side bits suffice and are needed for fixed unrounded observations. Distributed tags fit existing words, but require observation and later decode.
-- **Next.** Derive a seam rounding rule using the existing accumulator and the minimum local tie state. Compare feedback logic, egress correction and phase transport at the same precision and deadlines.
-- **Stop.** A cheaper alphabet or one return slot per pair does not establish a cycle gain without the readiness of the feedback or egress stage.
+- **Focus V2** · [V2-119](history/V2.md#v2-119). Determine whether phase transport or local rounding can meet the earliest corner when a stage adds latency.
+- **Known.** Shared-grid rounding needs one local tie bit, and exact late fallback needs the original residue. Moving rounding changes which physical stage bears the dependency.
+- **Next.** Derive a deadline bound for the earliest corner under one extra result-stage tick, including legal issue reordering and the shared inverse bank. Compare it with the seam feedback dependency.
+- **Stop.** A shorter local representation cannot stand in for the required earliest output or a balanced issue-and-bank calendar.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-118) | The exact step-four reference needs six bits beyond the unchanged paired returns, and those bits fit the same words. | Check whether changing the published form can remove phase transport at lower service cost. |
+| [V2 · Unity](history/V2.md#v2-119) | Seam feedback and egress rounding preserve the same reference but require different state and deadlines. | Establish which matched route serves the first corner under added stage latency. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
