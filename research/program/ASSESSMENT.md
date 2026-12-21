@@ -32,24 +32,25 @@ identified contribution relative to the closest existing apparatus.
 ## V2
 
 **Answer.** Partial. Receiver acceptance, retained distinctions and legal
-physical service must belong to one causal execution. Separate optimal
-representations or schedules need not compose. This connects precision,
-vector readers, convolution lowerings and memory, but the general feasibility
-formulation does not yet provide an efficient architecture-selection method.
-For normalization and affine readers, one construction combines the existing
-statements, but its direct-origin execution reduces to a matched affine control.
+physical service must belong to one causal execution. A device can use a
+different program for each graph. The cost of family support separates into
+the largest individual cost and an excess for incompatible requirements.
+With two independently priced integer resources, gaps in witnessed allocations
+bound the extra cost sufficient to combine pairwise designs.
 
-**Basis.** [Joint condition](COMPOSITION.md#joint-continuation-condition),
+**Basis.** [Family cost](../../notes/core/price-of-generality.tex),
+[joint condition](COMPOSITION.md#joint-continuation-condition),
 [information](SERIES.md#information), [representation](SERIES.md#representation)
-and [service](SERIES.md#service), with the
-[reader-aware construction](derivations/reader-aware-representation.md) and
+and [service](SERIES.md#service). The
+[reader-aware construction](derivations/reader-aware-representation.md)
+remains a correctness argument under the
 [affine comparison](derivations/affine-baseline-equivalence.md).
 
-**Missing.** A constructive graph-level guarantee beyond known affine rewrites
-and scheduling. Recentered payload alone cannot supply it. Optional origin-state
-reduction has no established device advantage; architecture synthesis remains open.
+**Missing.** Derive feasible substitutions and their limits from graph
+structure. Show how that result determines a design for a meaningful
+domain. The current proof assumes that feasible programs are supplied.
 
-**Reviewed through.** [V2-159](history/V2.md#v2-159).
+**Reviewed through.** [V2-160](history/V2.md#v2-160).
 
 ## V3
 

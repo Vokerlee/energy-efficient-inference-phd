@@ -2,21 +2,21 @@
 
 [Argument](README.md) · [Three conclusions](SYNTHESIS.md) · [Research protocol](RESEARCH.md) · [Ideas](IDEAS.md)
 
-**Goal.** Derive which capabilities can be removed from an accelerator for a class of tensor graphs, subject to accuracy, storage and deadline constraints.
+**Goal.** Derive when hardware capabilities can substitute for each other in a family of mixed tensor graphs. Demonstrate the method with an original accelerator design for a defined application domain, including hardware quantization.
 
 ## Current decision
 
-- **Focus V4** · [Cumulative answer](ASSESSMENT.md#v4). Identify a constructive graph-level guarantee beyond known representation rewrites.
-- **Known.** The [affine control](derivations/affine-baseline-equivalence.md) reproduces the candidate's payload and direct-origin execution. Live centering also has prior art. The candidate remains a correctness construction, not a new compression mechanism.
-- **Next.** Reassess the general synthesis question: what does the method derive about feasible representation, materialization and service that applying known rewrites does not? A precise guarantee and comparison must precede another case.
-- **Stop.** No recentering sweep or extra scheduling lemma without that distinction. Optional metadata reduction is unpriced, not automatically negligible or beneficial.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Connect graph requirements to choices in a shared device at matched quality and deadlines.
+- **Known.** The [family cost note](../../notes/core/price-of-generality.pdf) separates individual difficulty from incompatible designs. Pairwise plans give a conditional bound for two independently priced resources.
+- **Next.** Establish which structural properties allow whole programs to exchange resources and which obligations prevent it. Use the [application scope](derivations/price-of-generality.md) to judge whether that result would change an actual design.
+- **Stop.** A useful result for one domain suffices. A second should test a different constraint. The remaining conceptual questions can stay open. Require a predicted design decision before measurements.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Conditional bounds and constructions exist. | Identify the central original result. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Derive a constructive guarantee beyond the matched affine control. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Derive feasible substitutions from graph structure. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Dissertation-level priority remains open. | Compare the precise central claim with the nearest framework. |
 | [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Derive and fully price one class-level architecture decision. |

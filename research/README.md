@@ -4,10 +4,12 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
-Current boundary: the [matched affine control](program/derivations/affine-baseline-equivalence.md)
-reproduces the proposed recentering payload. The remaining question is a
-constructive graph-level guarantee beyond those established rewrites.
-
+The [family design question](program/derivations/price-of-generality.md)
+links the information required by later readers to choices about which
+hardware capabilities to retain together. The
+[matched affine control](program/derivations/affine-baseline-equivalence.md)
+shows why reproducing a numerical representation leaves the architectural
+choice open.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

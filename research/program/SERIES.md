@@ -98,25 +98,29 @@ alternatives and needs a specific unresolved service comparison.
 
 ## Family
 
-**Status.** consolidated
+**Status.** active
 
-**Conclusion.** For separately compiled graphs a shared device must cover
-the graph-specific optima. Changing legal lowering or reader obligations
-can invalidate a bound based on one schedule. Preserving known resource
-curves is distinct from deriving those curves from a graph.
+**Conclusion.** The cost of one device includes the largest individual
+requirement and a possible excess due to incompatible allocations. For two
+independently priced integer resources, pairwise plans at B yield a common
+device by adding at most the largest internal gap in the witnessed splits.
+Interval feasibility at the largest pair optimum makes that optimum exact.
 
-**Basis.** [Representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
+**Basis.** [Family cost and proof](../../notes/core/price-of-generality.tex),
+[application scope](derivations/price-of-generality.md),
+[representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [quantifier correction](history/V2.md#v2-002),
 [family certificate](METHODS.md#certifying-choices-for-the-family) and
 [causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** Supplies the scope needed for V1, V3 and V5. Matrix,
-vector and convolution implementations remain examples of the common
-design question. No particular network is the dissertation's entire scope.
+**Defense impact.** Connects V1, V2 and V5 through the cost of substituting
+resources in complete graph programs. The intended demonstration is an
+original architecture for one domain, with a second domain useful for transfer.
 
-**Limit.** The representative-set bound assumes known monotone costs.
-A useful method deriving those costs without exhaustive search remains
-open. Used archives are development evidence, not fresh validation.
+**Limit.** The construction needs feasible programs. A gap in evidence is
+insufficient to exclude a cheaper device. Coupled hardware parameters require
+separate analysis. The earlier representative-set bound assumes known curves.
+Used archives remain development evidence.
 
-**Reopen when.** A graph class supports a computable bound and matching
-construction, or a structurally different graph refutes that class claim.
+**Reopen when.** Graph structure yields a rule for generating feasible
+substitutions or excluding alternatives that changes an architecture choice.
