@@ -19,7 +19,8 @@ information even at a fixed output tolerance. Before collecting it, test
 [what the downstream operation can correct](results.md#observations-and-corrections).
 A [rule for unseen inputs](results.md#placing-a-correction) then determines
 when a shared correction works before all readers and when to move it
-to a particular branch.
+to a particular branch. The [correction budget](results.md#correction-budget)
+then tests whether the error directions fit before the gain is known.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

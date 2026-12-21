@@ -103,16 +103,16 @@ alternatives and needs a specific unresolved service comparison.
 
 **Status.** active
 
-**Conclusion.** A common device can cost more than the hardest graph.
-For two integer resources, pairwise budgets need at most the largest
-internal gap in witnessed splits as slack. Prerequisites can generate
-programs. A gate can force a separate record. Response directions
-determine how much further information can help. For linear readers a
-common invariant subspace determines safe correction placement. A small
-safe correction can become useful only on a family whose errors actually
-occupy its modes.
+**Conclusion.** A device for a family can cost more than its hardest
+graph. For two integer resources the largest gap in witnessed splits
+bounds pairwise slack. Prerequisites can generate programs. Gates can
+force state. A common invariant subspace ensures safe correction at
+linear readers, with benefit limited by error in those directions.
+For a symmetric family, early group bits trade exactly against rank.
+The common mean buys nothing.
 
-**Basis.** [Placement and limits](history/V2.md#v2-166),
+**Basis.** [Early bits and rank](history/V2.md#v2-167),
+[placement and limits](history/V2.md#v2-166),
 [interaction](history/V2.md#v2-165),
 [product accuracy and storage](history/V2.md#v2-164),
 [shared sums](history/V2.md#v2-163),
@@ -125,15 +125,13 @@ occupy its modes.
 [family certificate](METHODS.md#certifying-choices-for-the-family) and
 [causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** Connects V1, V2 and V5 through the cost of substituting
-resources in complete graph programs. The intended demonstration is an
-original architecture for one domain, with a second domain useful for transfer.
+**Defense impact.** V1, V2 and V5 connect through substitution costs
+in complete graph programs for a domain.
 
-**Limit.** The pairwise argument takes programs as inputs. The local
-construction requires certified reservations and a legal program for every
-closed choice. Neither excludes unmodeled alternatives. A safe mask alone
-cannot prove that every retained wide position is necessary. The earlier representative-set bound assumes known curves.
-Used archives remain development evidence.
+**Limit.** Pairwise budgets assume known programs. Local construction
+requires reservations and a legal program per closed choice. Neither
+excludes other routes. Safe masks need not be minimal. Representative
+sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** A justified output threshold and a strong control let
-the removable error decide an execution choice for a workload class.
+**Reopen when.** A dependency restricts continuations before eviction
+or a changed representation alters the storage bound.

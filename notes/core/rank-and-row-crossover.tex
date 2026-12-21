@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathrm F}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\col}{\operatorname{col}}
+\setlength{\emergencystretch}{2em}
+\title{How much correction must survive\\a late channel normalization?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A narrow matrix output may suggest retaining only a few directions of
+activation error. This reasoning assumes the preceding vector operation
+has already been resolved. We derive the cost of choosing directions
+early and a separate test that can reject a storage format even if the
+entire future is known.
+
+\section{What the prefix must be able to correct}
+A prefix contains $P$ positions and $K$ channels. Let $E=X-Q$ be its
+fixed error between reference and decoded activations. A later gain
+$a\in\mathcal A\subseteq\R^K$ multiplies the channels of both paths.
+A fixed matrix $W\in\R^{K\times N}$ then produces the error
+\[
+             Y(a)=E\diag(a)W\in\R^{P\times N}.
+\]
+The continuation set $\mathcal A$ contains only gains consistent with
+the same prefix and early observations. Both paths use the reference
+gain. A changed gain on the decoded path requires a new error formula.
+
+Choose a spatial subspace $S\subseteq\R^P$ before the continuation is
+known. Allow the coefficient of every basis vector for every output
+column to be chosen perfectly after disclosure. This grants access to
+the correct coefficients for free. It bounds schemes whose corrections
+must stay in $S$, irrespective of how those coefficients are obtained.
+
+\begin{theorem}
+The minimum dimension for exact correction in this model is
+\[
+ r_{\rm early}=\dim\operatorname{span}\{\col Y(a):a\in\mathcal A\}.
+\]
+If $\operatorname{span}\mathcal A=\R^K$, then
+$r_{\rm early}=\rank E_{:,J}$ where $J$ indexes the nonzero rows of $W$.
+With disclosure before selection the worst required dimension is
+$r_{\rm late}=\max_a\rank Y(a)\le N$.
+\end{theorem}
+\begin{proof}
+Every possible output column must belong to $S$, and their span suffices.
+All lie in $\col E_{:,J}$. If the gains span channel space, linear
+combinations of the products give $E_{:,j}W_{j,:}$ for every $j$.
+A nonzero entry in that row recovers the corresponding column direction.
+With disclosure, each product can use its own column space.
+\end{proof}
+
+\newpage
+\section{When a vector operation changes the decision}
+For global response normalization (GRN), let $n_j$ be the full spatial
+norm of channel $j$, $\bar n$ their mean, and $\gamma_j$ a fixed scale.
+The multiplicative part of the residual block is
+\[
+                 a_j=1+\gamma_j n_j/(\bar n+\varepsilon).
+\]
+The common additive shift cancels. Suppose $\varepsilon>0$, all scales
+are nonzero and the remaining positions allow the norm vector to vary
+in an open set. For instance one unrestricted real row can raise each
+norm independently above its prefix norm. For $z=n/(\bar n+\varepsilon)$
+the inverse is $n=\varepsilon z/(1-\bar z)$. The image contains an open
+set and the gains span channel space. Thus even a one-column product
+can require $\rank E$ early directions if every weight is nonzero.
+A finite input alphabet or restricted network can invalidate the open-set
+assumption. Exact span can also overstate the burden at finite tolerance.
+
+\paragraph{A test with positive error budgets.}
+Select any finite set of legal futures $a_j$ with squared Frobenius
+budgets $B_j>0$. For any nonnegative weights $p_j$ summing to one form
+\[
+ M=\left[\,\sqrt{p_1/B_1}\,Y(a_1)\ \cdots\
+                  \sqrt{p_m/B_m}\,Y(a_m)\,\right],\qquad
+ T_r(M)=\sum_{i>r}\sigma_i(M)^2 ,
+\]
+where singular values are in decreasing order. Every common space of
+dimension $r$ meeting all budgets requires $T_r(M)\le1$. Indeed with
+orthogonal projector $H$ onto that space, $\|(I-H)M\|_\F^2$ is the
+weighted mean of the normalized errors under optimal coefficients.
+Its minimum is $T_r(M)$ since a projector captures at most the first
+$r$ squared singular values. In a left singular basis its diagonal
+entries lie in $[0,1]$ and sum to $r$. Projection onto the leading
+directions attains equality. This is the Frobenius case of the Eckart--Young--Mirsky bound.
+A passing mean need not satisfy all futures.
+
+\newpage
+\section{An exact law at positive tolerance}
+Consider $m\ge2$ channels and positions, prefix error $E=\delta I_m$
+with $\delta>0$, one output $W=\mathbf 1$ and equal positive scales
+$\gamma$. Here $\mathbf 1$ is the all-ones column. Suppose any one of
+the channels can have the greater final norm. Specifically let the $m$
+possible norm vectors be
+\[
+ n^{(j)}=s\mathbf 1+h(e_j-\mathbf 1/m),\qquad 1\le j\le m,
+\]
+where $e_j$ is a coordinate vector, $0<h\le s$ and $s-h/m$ exceeds all
+prefix norms. Each completion is possible with one unrestricted real
+row. The mean is always $s$. Even disclosure of the mean cannot tell
+these continuations apart. Write
+\[
+ u=1+\gamma s/(s+\varepsilon),\quad v=\gamma h/(s+\varepsilon),
+ \qquad y_j=\delta\{u\mathbf 1+v(e_j-\mathbf 1/m)\}.
+\]
+Thus $y_j$ is the required correction on the prefix. Let $D_r$ be the
+minimum, over all early spaces of dimension $r$, of the worst squared
+distance from these $m$ vectors to that space.
+
+\begin{theorem}
+For $1\le r\le m$,
+\[
+                 D_r\ge\delta^2v^2(1-r/m).
+\]
+Equality holds for every $r$ when $m$ is a power of two. After disclosure
+one direction always suffices for zero residual.
+\end{theorem}
+\begin{proof}
+Put $J=\mathbf 1\mathbf 1^\top/m$. The second moment under the uniform
+choice of $j$ is $\delta^2[mu^2J+(v^2/m)(I-J)]$. The mean direction
+has the largest eigenvalue. The least average squared residual is
+therefore $(m-r)\delta^2v^2/m$, a lower bound on the worst case.
+
+For powers of two, start with $H_1=[1]$ and form orthogonal matrices
+$H_{2k}=2^{-1/2}\left(\begin{smallmatrix}H_k&H_k\\H_k&-H_k\end{smallmatrix}\right)$.
+Keep the constant column and any $r-1$ others of $H_m$. The projector
+$P_r$ has every diagonal entry equal to $r/m$ because every entry of
+$H_m$ has magnitude $1/\sqrt m$. Only $\delta v(I-P_r)e_j$ remains.
+Its squared norm equals the lower bound for every $j$.
+\end{proof}
+For budget $B=\eta\delta^2v^2$ with $0\le\eta<1$, the exact early
+dimension for powers of two is $\lceil m(1-\eta)\rceil$. The scale here
+is the varying part of the signal. A budget proportional to total output
+energy can instead make one mean direction sufficient. This constructed
+family makes no frequency claim about trained models.
+
+\newpage
+\section{Which information can replace retained directions?}
+Keep the same family. Suppose a deterministic message of at most $b$
+fixed bits about the continuation reaches the encoder before it commits
+to its spatial basis. The basis may depend on the message. Final
+coefficients can still depend on the exact future. Assume $m=2^k$ and
+$0\le b\le k$ is an integer. Let $D_{r,b}$ be the optimal worst squared
+residual, minimizing over message partitions and the space for each
+message, with $r\ge1$.
+
+\begin{theorem}
+For the stated family,
+\[
+ D_{r,b}=\delta^2v^2\max\{0,1-2^b r/m\}.
+\]
+Thus for budget $\eta\delta^2v^2$, $0\le\eta<1$, the exact condition
+is $2^b r\ge m(1-\eta)$.
+\end{theorem}
+\begin{proof}
+A message class $G$ of size $q$ has mean $\mu_G$ of the vectors $y_j$
+over $j\in G$. Its centered vectors are
+$\delta v(e_j-\mathbf 1_G/q)$, where $\mathbf 1_G$ is the indicator
+column of the class. These vectors lie in the $(q-1)$-dimensional
+space of contrasts supported on $G$ with sum zero. The mean is constant
+on $G$ and perpendicular to the contrasts. The uniform second moment
+is the sum of $\mu_G\mu_G^\top$ and $\delta^2v^2/q$ times the contrast
+projector. The mean eigenvalue is largest since
+$\|\mu_G\|_2^2\ge m\delta^2u^2$. The same average argument gives a
+worst error of at least $\delta^2v^2\max\{0,1-r/q\}$. Some class has
+$q\ge m/2^b$.
+
+Send the group index in an equal partition with $q=m/2^b$. In each
+group keep its mean and $\min(r-1,q-1)$ nonconstant columns of $H_q$
+supported there. Each omitted contrast contributes exactly
+$\delta^2v^2/q$ to each squared error in that group. This attains the
+bound simultaneously for all continuations.
+\end{proof}
+
+\paragraph{Meaning for a device.}
+An early group identifier can halve the necessary dimension per bit
+up to integer rounding. A statistic constant across the futures, such
+as the overall mean norm here, buys nothing even at infinite precision.
+If the group is first known after eviction, use $b=0$ at that cut.
+For $m=64$ and $\eta=1/4$, zero, two and four informative bits require
+48, 12 and 3 directions, respectively. This is a trade between early
+information and the permitted correction space. It is not a storage
+lower bound on arbitrary decoders. In particular a device able to
+generate a new direction after disclosure violates the fixed-space
+restriction. The model grants the message and does not price its delivery.
+
+\newpage
+\section{Allow arbitrary exact rows as well}
+A device might retain selected positions at high precision and repair
+the rest with a small factorization. Assume that restoring a row erases
+its error without changing the others. In particular the gain must stay
+fixed for each future. For a common choice of rows the test below applies
+to the concatenation $M$ or to a single unscaled error matrix $Y$.
+Write $A$ for either matrix. A common spatial space on remaining rows
+allows a correction of rank at most $r$ across all columns together.
+
+Let $A=U\Sigma V^\top$ be a thin singular value decomposition. Put
+$c=\sigma_{r+1}(A)$, using zero beyond the spectrum, and let
+\[
+ Z=U\diag\bigl(\min(\sigma_i,c)\bigr)V^\top,\qquad
+ H_t(Z)=\max_{|D|=t}\sum_{i\in D}\|Z_{i,:}\|_2^2 .
+\]
+This maximum only requires the $t$ largest row energies. For a set
+$D$ of restored positions, let $R$ be its complement.
+
+\begin{theorem}
+For every choice of $t$ restored rows and any correction $C$ of rank
+at most $r$ on the remaining rows,
+\[
+ \|A_{R,:}-C\|_\F^2\ \ge\
+ L_{r,t}(A):=\max\{T_{r+t}(A),\ T_r(A)-H_t(Z)\}.
+\]
+\end{theorem}
+\begin{proof}
+Append the exact deleted rows in their original positions. The resulting
+approximation has rank at most $r+t$, proving the first term.
+There is a right contraction $F$ with $Z=AF$, obtained by multiplying
+each nonzero right singular direction by $\min(1,c/\sigma_i)$. Thus
+$T_r(Z)=T_r(A)$, $\rank(CF)\le r$ and
+$\|Z_{R,:}-CF\|_\F\le\|A_{R,:}-C\|_\F$. Extend $CF$ by zero on $D$.
+Its full squared error on $Z$ is at least $T_r(Z)$ and the deleted
+rows contribute at most $H_t(Z)$. Subtraction gives the second term.
+\end{proof}
+
+\paragraph{Why clipping matters.}
+Every row of $Z$ has at most its original energy. Clipping avoids giving
+the exceptions credit for energy that the low-rank part can already
+capture. Let $A$ have orthonormal left directions $(1,1,1,1)^\top/2$
+and $(1,-1,1,-1)^\top/2$ with singular values $10$ and $1$. For $r=t=1$
+the rank bound is zero, and subtracting the largest raw row energy
+from $T_1=1$ gives a negative value. Clipping leaves energy $1/2$ in
+each row and certifies a squared residual of at least $1/2$.
+
+\newpage
+\section{How far the saved bits go}
+Consider a specific record format. The comparator stores each row
+at eight bits per channel and $g=8\lceil K/256\rceil$ bits of exponents.
+A candidate stores $t$ rows in BF16 and the remainder at four bits
+per channel with the same exponent overhead. Its two rectangular
+factors have shapes $(P-t)\times r$ and $r\times d$, with 16 bits
+per entry. Input corrections cost $d=K$. As an optimistic alternative
+price output corrections at $d=N$. For both placements grant arbitrary
+real coefficients and free row indices. Common gain storage cancels.
+The bit counts are
+\begin{align*}
+ L_8 &= P(8K+g),\\
+ L_4(r,t;d)&=(P-t)(4K+g)+16Kt+16r(P-t+d).
+\end{align*}
+For fixed gain, an input correction of rank $r$ before $W$ can realize
+the best spatial projection of $Y$. Apply the same left projector
+to $E\diag(a)$ before multiplication. This uses the reference error
+and is an ideal limit. An actual device must also produce the factors,
+store them at finite precision and apply them in time.
+
+\paragraph{Shape predicts the cost of rank.}
+At $t=0$ strict saving requires $r<PK/[4(P+d)]$. For $K=4N$ put
+$x=P/N$ and $b=d/N$. The admissible fraction of the largest possible
+single-output rank obeys
+\[
+           \frac{r}{\min(P,N)} < \frac{\max(x,1)}{x+b}.
+\]
+The right side decreases to $1/(1+b)$ at $x=1$ and increases thereafter.
+Square output maps are therefore most restrictive in this normalized
+budget. For very few positions the input ceiling tends to one quarter
+and the output ceiling to one. The required fraction still depends on
+the actual error spectrum. Directly storing a 16-bit output residual
+would consume exactly $16PN=4PK$ bits here, exhausting the savings.
+
+\paragraph{A finite rejection test.}
+For $K=4N$, $1\le N$ and $r\le N$, each restored row adds
+$12K-g-16r>0$ bits. For each rank affordable at $t=0$ the greatest
+legal exception count is
+\[
+ t_r=\min\left(P,\left\lfloor
+ \frac{4PK-1-16r(P+d)}{12K-g-16r}
+ \right\rfloor\right).
+\]
+More exact rows can only reduce the optimal remaining error since
+one can restrict the old correction. Hence for a single output with
+budget $B$, $\min_r L_{r,t_r}(Y)>B$ excludes every affordable split.
+Here $L_{r,t}$ is the error bound of Theorem 4, distinct from the bit
+counts $L_4,L_8$. Ranks above $\min(P,N)$ cannot improve a single
+output. A joint test must use its own rank range and storage charges.
+
+\newpage
+\section{A check on archived activation maps}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover}{The archived report, inputs, code and rank curves}
+cover 18 GRN blocks from one ConvNeXtV2 Tiny input. Each block starts
+from its own native capture. The full map and gain are disclosed.
+These data test the storage exclusion, not the set of feasible futures
+for an unseen prefix.
+
+Take the BF16-rounded source $X$ and fixed decoded eight-bit weights
+$W$. In each row segment of up to 256 channels use the smallest covering
+power-of-two step and round ties to even, with signed limits $7$ and
+$127$. Call the decoded maps $Q_4$ and $Q_8$. With $a$ computed from
+$X$, the common comparison is
+\[
+ Y=(X-Q_4)\diag(a)W,\qquad
+ B=\|(X-Q_8)\diag(a)W\|_\F^2 .
+\]
+This matches the local error of the eight-bit alternative. It does
+not set an acceptable task-level accuracy loss. The first rank with
+$T_r(Y)\le B$ is the dense requirement. The last two columns below
+give the number of blocks excluded even with exact rows, for the two
+factor widths.
+
+\begin{center}
+\begin{tabular}{r r r c c c}
+\hline
+$P$ & $N$ & Required rank & Caps in / out & Input & Output\\
+\hline
+3136 & 96  & 79--87   & 85 / 93  & 1 of 3 & 0 of 3\\
+784  & 192 & 171--179 & 96 / 154 & 3 of 3 & 3 of 3\\
+196  & 384 & 145--185 & 43 / 129 & 9 of 9 & 9 of 9\\
+49   & 768 & 46--48   & 12 / 46  & 3 of 3 & 1 of 3\\
+\hline
+\end{tabular}
+\end{center}
+
+In the second block of the first stage the ideal dense input residual
+is $1.229B$ at the cap. The raw row-energy subtraction alone gives
+zero after optimizing the split. Theorem 4 still gives $1.082B$.
+In the second block of the last stage, recomputing each candidate's
+own gain changes its dense rank requirement from 46 to 47 at a cap of
+46. Row deletion no longer preserves the other errors under that rule.
+
+\paragraph{Design consequence and limits.}
+The \href{safe-correction-before-matrix-readers.pdf}{preceding placement test}
+asks where a correction cannot hurt. Here the spatial directions that
+must survive depend on when the gain becomes known, while their price
+depends on where factors are stored. Test the most favorable disclosed
+case first. If it fails, a better predictor alone cannot rescue that
+format on that input. If it passes, test legal continuations before
+committing the basis early. Changing the code, sharing a basis or
+recomputing data changes the comparison. The evidence uses floating-point
+replay and gives no hardware timing or network-wide guarantee.
+\end{document}

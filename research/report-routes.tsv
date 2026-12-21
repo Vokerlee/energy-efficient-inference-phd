@@ -1,4 +1,4 @@
-# 9d057be3314d8341e3ee5a36bed8dfc1911574c1
+# e2837e39a86b239eade8d4021a7a1c86c316a339
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -120,3 +120,4 @@ reports/statistics/2026-12-18-weight-aligned-pilot-cut	memory/case-reuse-3.md
 reports/statistics/2026-12-19-activation-tie-routing	precision/case-scaling-2.md
 reports/statistics/2026-12-19-panel-hint-receiver	decision/foundation-all.md
 reports/statistics/2026-12-19-routing-components	method/case-other.md
+reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.md
