@@ -1739,3 +1739,142 @@ pairs separate. Archived gaps do not
 establish that a particular hardware
 interface or weight preparation
 supports them.
+
+## Exact error for dyadic rounders sharing one source
+
+Let one source word have integer value
+\(x\in[L,H]\) in a common lattice unit.
+Several branches round that value
+directly to steps \(2^k\), using
+nearest-even rounding without saturation.
+Write \(Q_k(x)\) for the returned value
+in the source lattice. A fixed composed
+linear reader has error
+\[
+          E(x)=\sum_k a_k(Q_k(x)-x),
+\]
+with coefficients from its branches.
+Terms at a common step can be added
+before analysis. Treating the errors in
+this sum as independent ignores that
+they share the same rounding bits.
+
+For a nonnegative input, let \(b_j\)
+be its bit of weight \(2^j\).
+For \(k\ge1\), nearest-even rounds the
+truncated quotient up exactly when
+\(b_{k-1}=1\) and either an earlier
+lower bit is set or \(b_k=1\).
+The latter is the retained quotient's
+parity and decides a tie. Hence
+\[
+ Q_k(x)-x =
+ -\sum_{j<k}2^j b_j
+ +2^k b_{k-1}
+       \bigl(b_k\mathbin{\lor}\bigvee_{j<k-1}b_j\bigr).
+\]
+The zero step exponent has zero error.
+Group the first term by bit and let
+\(T_j=\sum_{k>j}a_k\). On processing
+bit \(j\), the contribution to \(E\)
+is
+\[
+ 2^j\left[
+    -T_j b_j
+    +a_j b_{j-1}(b_j\mathbin{\lor}s_j)
+ \right],\qquad
+ s_j=\bigvee_{i<j-1}b_i .
+\]
+At \(j=0\) take \(b_{-1}=s_0=0\).
+Thus the next value only needs the
+previous bit and the sticky flag
+\(s_j\). Update them after scoring
+the bit.
+
+**Exact search on an interval.**
+Read the bits from low to high.
+For each state keep the minimum and
+maximum partial scores, with one
+partial input for each witness.
+Besides the flag and previous bit,
+store each comparison of the processed
+input prefix with the corresponding
+low bits of the two interval bounds.
+Each comparison has three possible
+values. A new most-significant bit
+overrides a comparison if it differs
+from the bound's new bit. Otherwise
+the old comparison remains valid.
+After processing all bits, accept
+only states above or equal to the
+lower bound and below or equal to
+the upper bound. Process through
+the larger of the input width and
+one past the largest exponent index,
+so the final parity test can see a
+zero leading bit if needed.
+Histories in a common state have
+identical possible continuations
+and score increments, making it
+safe to retain just both extrema.
+For a signed interval, split at
+zero and use \(Q_k(-x)=-Q_k(x)\)
+for the negative part, reversing
+signs and extrema. After grouping
+the coefficients and building
+the suffix sums \(T_j\), the
+method uses linear work in the
+processed bit width in arithmetic
+updates, with at most 36 live
+states. This count does not assume
+that arbitrarily wide score
+arithmetic is constant-cost.
+
+**Effect on one placement.** For
+steps two and four and coefficients
+both equal to one, the independent
+error estimate on \([-32,32]\) is
+three. The exact largest absolute
+combined error is two. Subtracting
+the two branches gives the same
+distinction. A tolerance of two
+therefore allows that joint
+precision configuration.
+A separate interval test would
+reject it, even before pricing
+the service. For example, an
+implicit im2col gather can
+reuse one source scalar across
+two windows whose fixed legal
+scales differ. A receiving linear
+join can use this exact common
+source bound. It can reuse
+the existing coarse record at
+that guard when changing its
+format would require a copied
+source or further service.
+The gain requires those records
+and branch arrivals to be physically
+available. No port saving follows
+from the numerical bound alone.
+
+The [hosted arithmetic control](https://github.com/Vokerlee/tensor-inference-experiments/blob/f5117d03005ec8f4ceb836ca8a53f1f1e0a5f57d/reports/statistics/2026-12-21-shared-dyadic-rounding/README.md)
+checks 4,596 signed interval
+and coefficient cases against
+direct integer enumeration and
+retains witnesses. It also checks
+a 60-bit example without
+enumerating its domain. For
+independent raw source coordinates
+one can add their attained
+minima and maxima to compute
+a tight scalar receiver bound.
+Correlations introduced by
+runtime scale selection, a
+Winograd sum of several source
+coordinates, double rounding
+and nonlinear downstream regions
+require their own model. The
+condition above fixes the scales
+and directly rounds the same
+scalar input in each branch.

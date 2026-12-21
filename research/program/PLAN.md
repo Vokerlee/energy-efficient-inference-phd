@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-109](history/V2.md#v2-109). Distinguish genuine conflicts between numerical readers from conflicts created by conservative error sets.
-- **Known.** Aligned linear reader budgets give an exact numerical and scheduling optimization for equal-size records. Nonaligned readers can invalidate every separate or scalarized plan.
-- **Next.** Identify one mapped matrix-to-vector graph where reachable joint errors permit a stronger guard or force a concrete architectural change under the same service.
-- **Stop.** A reported conflict must have an attainable witness or a demonstrated conservative role, and its resolution must be physically priced.
+- **Focus V2** · [V2-110](history/V2.md#v2-110). Recover the joint error bound after conditioning on dynamically selected scales.
+- **Known.** Shared dyadic bits allow exact fixed-scale extrema in linear arithmetic work in the word width. Independent estimates can reject valid branch precision.
+- **Next.** Derive when observed covering scales constrain multiple coordinates via an attaining maximum and check which tensor group layouts admit an exact joint guard.
+- **Stop.** A tighter guard counts toward an architecture only if the relevant scale information is visible in time and it changes a priced path.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-109) | Aligned reader costs give exact integral selection. Separate or scalarized tests can miss a conflict across output obligations. | Check a receiver pair with actual reachable shared errors and a priced bypass. |
+| [V2 · Unity](history/V2.md#v2-110) | A fixed-scale guard can retain exact dependence between different roundings of one shared word. | Bind runtime group-scale facts to error reachability and a physical decision. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
