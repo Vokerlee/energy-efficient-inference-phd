@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-011](history/V4.md#v4-011). Determine whether structural exact counts support a useful mixed-graph decision beyond pair readers.
-- **Known.** Signed pair overlaps give a component formula. One link or inconsistent cycle can cross an aligned transfer limit.
-- **Next.** Assess overlapping linear structure and a realistic vector consumer against the same finite-output contract.
-- **Stop.** A desired compression cannot justify deleting an actual reader.
+- **Focus V4** · [V4-012](history/V4.md#v4-012). Establish which downstream consumers actually preserve the distinctions exposed by normalization.
+- **Known.** LayerNorm has a one-shift equivalence in exact arithmetic. A certified FP32/BF16 path still forces four transfers in the INT4 common-code case.
+- **Next.** Trace the normalized value into a real matrix or vector recipient, and determine whether its required output keeps or erases this lower bound.
+- **Stop.** The output type or the presence of normalization cannot certify usable compression.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-011) | The exact overlap certificate derives aligned state and transfer choices from component structure, beyond individual reader counts. | Establish practical scope on a mixed graph with charged observation and service. |
+| [V4 · Originality](history/V4.md#v4-012) | A finite normalization witness excludes a transfer saving even when an exact-real shift symmetry exists. | Locate a bona fide downstream quotient or identify a practical obstruction that survives the reader chain. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
 ## Route through the work
