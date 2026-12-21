@@ -1891,3 +1891,79 @@ INT6/INT7 weight eligibility does
 not certify activation widths,
 late scale alignment or a shared
 service advantage for the new route.
+
+## Decoder shapes that survive the narrow-route screen
+
+The [archived decoder geometry](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/statistics/2026-11-30-decoder-geometry/README.md)
+contains complete meta-execution call lists
+for SDXL and SANA-Sprint decoders. Filter
+to marked spatial Winograd shape candidates
+with groups one, and use the proposed
+K256/N128 issue geometry at the same byte
+operand width for ordinary and paired
+planes. Among exact C128/N128 calls,
+five SDXL and six SANA-Sprint calls produce
+1024 by 1024 output maps. Their recorded
+direct-equivalent MACs sum to
+773,094,113,280 and 927,712,935,936.
+These are approximately 14.8% and 22.2%
+of each decoder profile's matrix-plus-
+convolution MAC total, respectively.
+These shares count arithmetic in the
+decoder only. Meta execution has no
+activation or weight-range evidence.
+
+First choose **decoder.up_blocks.0.1.conv1**
+of the archived SANA-Sprint decoder, or the
+same-shaped SDXL **decoder.up_blocks.3.resnets.0.conv2**
+as a transfer case. They are dense
+stride-one spatial three-by-three convolutions.
+For a matched output batch and fixed
+separate output windows, ordinary narrow
+Winograd needs sixteen K256 issues,
+full plane pairing needs eleven,
+and dense narrow direct needs
+\(4\lceil9\cdot128/256\rceil=20\).
+The direct first corner and the paired
+first corner both need five issues
+in this accounting. The declared 13-tick
+paired periodic witness has stronger
+port and readiness assumptions than
+this geometry screen.
+
+The small input-channel boundary layers
+fail the same direct control. For
+C4 in SDXL and C32 in SANA-Sprint the
+four-window direct counts are four
+and eight, below eleven. The separate
+three-output C128 layers have a
+different output mapping. For the other
+profiled candidates with C256, C512 or
+C1024, K256 reductions have no short
+tail. Thus these shapes do not offer
+the same folding opportunity.
+
+A similar rejection emerges for
+the [Wan weight-shape table](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/2026-11-30-wan22-temporal-weights.csv).
+Its spatial-plus-temporal screen has
+29 layers with reduction 256, 512
+or 1,024 and one C48 input convolution.
+The latter has room for paired
+3D Winograd: 43 issues instead of
+64 independent full-transform planes.
+But the screened K256 control with
+the spatial transform and **direct
+temporal** reduction uses 32 issues:
+for each of sixteen spatial
+planes, issue two temporal outputs
+with reduction \(3\cdot 48\) fitting
+in one issue each. Thus the sole
+whole-plane candidate in that
+profile fails this partially
+transformed static comparator on
+issue count. The prepared INT6
+weight check passes the recorded
+groups there. The 2D choice and
+3D rejection remain structural
+until source scales and tolerances
+are evaluated on model inputs.
