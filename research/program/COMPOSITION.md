@@ -1572,3 +1572,79 @@ writing and decoding the record to the execution
 schedule. The exact alphabet bound alone gives no
 guarantee that one sequence of state updates attains
 such minima simultaneously at successive cuts.
+
+### Sequential minimum state and persistent slots
+
+For finite-field linear receivers, the single-cut
+minima above are simultaneously attainable when
+state updates can perform arbitrary linear operations
+and incoming observations are known in a fixed order.
+This claim concerns payload across event boundaries.
+Temporary storage, arithmetic and port service within
+an update are accounted for separately.
+
+Take a cut immediately after servicing its due outputs.
+Use $F_{t,j}$ for observations after cut $t$ and by a
+remaining deadline $j$. Outputs issued by cut $t$
+need not remain accessible. Let $S_tX$ be the linear
+state produced by the one-cut construction. For each
+remaining receiver, its rows belong to the span of
+$[S_t;F_{t,j}]$: this follows by substituting the
+earlier output formulas in deadline order. If $EX$
+is the next batch of observations, any receiver due
+at that event is therefore recoverable from $[S_t;E]$.
+For any later receiver, $F_{t,j}$ is the combination
+of $E$ and $F_{t+1,j}$, so that receiver is feasible
+using $[S_t;E]$ in place of its full raw past. Apply
+the one-cut construction again with this smaller
+encoder input. Its optimum depends only on the
+remaining receivers and the future observations.
+By induction, the resulting protocol reaches the
+lower bound at every cut. This proof assumes an
+offline-known observation and deadline calendar, not
+that the future observed values are available early.
+
+**Retaining existing physical slots.** Now fix the
+incoming state coordinates and assume each slot holds
+one field symbol. At an update, keeping an old slot
+in place requires no write. Any changed or newly
+allocated slot costs one write. For a chosen subset
+of $s$ unchanged slots, let $A$ contain their rows.
+Every later decoder may use $AX$ as an observation.
+For each remaining deadline, let $T_j$ be the row span
+of the future observations together with all earlier
+remaining output rows, and let $U_j=T_j+\operatorname{row}L_j$.
+By the one-cut result, the minimum number of writes
+outside the chosen slots is exactly
+$D(A)=\sum_j(\dim(U_j+\operatorname{row}A)-\dim(T_j+\operatorname{row}A))$.
+The encoder can form the additional state from the
+old slots and the new batch. Charge for reading the
+unchanged slots and computing the replacement
+coordinates separately.
+
+If the payload limit is $H$ symbols, the fixed-layout
+update can meet it with $W$ writes exactly when there
+is a subset of old slots satisfying both
+$s+D(A)\le H$ and $D(A)\le W$. Necessity follows by
+taking the actually unchanged slots in any valid
+update and applying the one-cut lower bound to the
+rest. Sufficiency follows by preserving those slots
+and constructing the remaining fields. In particular,
+if $H=D(0)$, a subset can be kept precisely when its
+$s$ slots together remove $s$ new symbols from the
+required record. This local criterion makes no claim
+about a globally optimal choice of layout.
+
+For example, just after the earlier output $(x,y)$
+has been issued and is no longer readable, the only
+remaining output is $x+y$ with no future observation.
+If the old slots hold $x$ and $y$, a one-slot payload
+requires a new write. Keeping either coordinate
+still requires one extra symbol. If instead the old
+slots hold $x+y$ and $x$, the earlier output remains
+recoverable and the later one requires no write.
+Thus the same exact payload bound and deadline order
+admit different write requirements under fixed slot
+layouts. A compiler permitting the second encoding
+can trade a read or write bottleneck at a later event
+against the cost of forming that coordinate earlier.

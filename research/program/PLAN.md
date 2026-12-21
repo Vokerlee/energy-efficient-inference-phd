@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-010](history/V1.md#v1-010). Determine when one state evolution serves staggered receiver deadlines.
-- **Known.** At one cut, nested observations give a tight common record. Modular difference graphs need one code per new anchor.
-- **Next.** Prove simultaneous attainability across cuts or construct a separation.
-- **Stop.** A minimum record at each individual cut leaves transition and output service unpriced.
+- **Focus V1** · [V1-011](history/V1.md#v1-011). Determine when the write calendar forces a different layout or transfer path.
+- **Known.** Linear cut optima compose across time. Fixed old slot coordinates determine the exact payload and write feasibility of a local update.
+- **Next.** Derive a practical sufficient layout or a paid service separation when the producer layout is fixed.
+- **Stop.** A write count without read and bank service does not establish a schedule.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-010) | Nested observations make the minimum common cut record exact for staggered deadlines. | Establish compatible updates across cuts and price service. |
+| [V1 · Contribution](history/V1.md#v1-011) | An exact linear protocol attains all cut minima; fixed slot layouts can require different writes. | Determine when the separation persists with paid service and feasible compiler layouts. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
