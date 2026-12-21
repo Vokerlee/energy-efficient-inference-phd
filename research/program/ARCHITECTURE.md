@@ -4273,3 +4273,31 @@ second-pass reader and exact layout. If certification
 fails after the first pass, permit recomputation only if
 the original codes or sufficient local summaries are still
 present and their reads meet the same output deadline.
+
+## Compare origin delivery with raw moment width
+
+The [centering example](COMPOSITION.md#a-causal-centering-origin-can-recover-a-variance-floor)
+separates a provably useful coordinate change at a
+vector node from its implementation. Check the row
+class and lattice first. If the origin is a native lane
+of the first block, decide whether it arrives before the
+remaining lanes in that block are reduced. A first
+vector delivered together may need extraction and
+broadcast in its critical path. A compiler-known origin
+removes that dependency only for the corresponding
+admitted class. If runtime admission can fail after
+codes have crossed the cut, retain a path to the exact
+moments with adequate lifetimes and read slots.
+
+Then price a per-lane subtract and a block-rate
+correction as separate implementations. The latter can
+reuse the sums but still needs wide block scratch and
+correction arithmetic. The first path can make the
+reduction narrow provided alignment, lane issue rate
+and second-pass reconstruction all fit. Restore an
+absolute-value sibling only when its required
+correction or original representation remains live.
+The analytic 38 versus 44 bits are a register
+comparison. A gain in occupancy or cycles requires
+the entire scheduled path to fit a resource boundary
+that the raw route exceeds.

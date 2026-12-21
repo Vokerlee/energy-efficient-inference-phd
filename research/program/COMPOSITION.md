@@ -7563,3 +7563,39 @@ conversion, approximate reciprocal square root, affine gains
 and later layers separately. The interval passed to the test
 must describe the chosen finite arithmetic and actual
 reference, not solely the exact real formula.
+
+## A causal centering origin can recover a variance floor
+
+Consider the [centered lattice path](FORMAT.md#exact-centered-moment-state-on-a-common-lattice)
+on the 4,096-lane class with origin 64. Use one initial
+block at step 64 and subsequent blocks at step one, with
+all lanes 64 except one lane 65 in a fine block. The
+exact raw moments are (64n+1) and (4096n+129).
+The [growing-anchor intervals](#certifying-normalization-from-streamed-moment-intervals)
+with fraction counts four and six operate on raw first-
+and second-moment grids of four and 64 respectively.
+All unperturbed blocks are integral on both grids.
+The rectangular enclosure has (S_H=64n+4) and
+(Q_L=4096n+128). Then (nQ_L-S_H^2<0), so
+this enclosure gives zero as a lower variance bound.
+The exact centered moments are (T=U=1), with
+(nU-T^2=n-1>0); the centered route retains the
+exact pre-affine LayerNorm result in ideal arithmetic.
+An exact raw route supplies the same statistic with
+larger registers in the stated comparison.
+
+The reason is a property of the receiving vector node.
+A common translation changes neither the centered
+numerator nor the variance of LayerNorm, including
+with a fixed epsilon and the same affine parameters.
+RMSNorm retains the untranslated numerator and is in
+general sensitive to the same translation. So is an
+unprotected raw reader. For example, a parallel linear
+reader (Wx) needs (Wmathbf1=0) to ignore the
+origin, or it must add (bWmathbf1) with the required
+arithmetic and deadline. To exploit translation across a
+mixed graph, every relevant reader must respect it or
+be supplied a legal recovery route. Even at an
+invariant receiver, separately changing rounding or
+forming the residual after reducing its precision can
+break equivalence to the finite reference.
