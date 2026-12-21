@@ -323,6 +323,85 @@ be certified at that receiver. The
 [common-skip rounding calculation](../../notes/others/precision/shared-skip-finite-increments-20261218.tex)
 explains why output grids should be checked after both operations.
 
+### Deriving retention bounds from a final-output contract
+
+A local error cap can certify a particular implementation. To exclude
+a smaller device, use the actual output contract. Fix a common
+observed continuation and the guaranteed late operand. For two
+reachable histories with states $x$ and $y$, let $F(x)$ and $F(y)$
+be the exact reference *at the final receiver*, including its
+specified finite arithmetic. If their output obligations are balls
+of respective radii $\epsilon_x,\epsilon_y$, and
+$$
+\|F(x)-F(y)\|>\epsilon_x+\epsilon_y,
+$$
+the retained state and permitted observations must distinguish
+them. For a relative norm contract the radii are
+$\epsilon_x=\epsilon\|F(x)\|$ and $\epsilon_y=\epsilon\|F(y)\|$.
+A lower bound on the denominator of a relative error is useful
+for a sufficient certificate. To infer incompatibility use an
+*upper* bound on the sum of the two radii. A pair that passes this
+separation test contributes to the packing lower bound. Pairwise
+nonseparation alone does not certify a single decoder output for a
+class with many histories or restricted output values.
+
+The following estimate makes the test computable on a restricted
+suffix. Write $F=f+e$, where $f$ is a real graph with the same
+common continuation, and $e$ contains reference roundoff and any
+other explicitly bounded discrepancy. Use Euclidean norms and the
+induced matrix norm. On the segment between $x$ and $y$, suppose
+$\|Df(u)-J\|\le\eta$ and
+$\|e(x)-e(y)\|\le\omega(x,y)$. Then
+$$
+\left|\|F(x)-F(y)\|-\|J(x-y)\|\right|
+ \le \eta\|x-y\|+\omega(x,y).
+$$
+Integrate the derivative difference over the segment and use the
+reverse triangle inequality. If there is a uniform bound
+$\|e\|\le E$, use $2E$ for $\omega$. Shared rounding and cancellation
+can give a tighter bound than $2E$. One fixed piece of a ReLU
+suffix has $\eta=0$ in exact real arithmetic. A segment that
+crosses a gate boundary needs a different estimate or the literal
+finite receiver. A point Jacobian alone supplies no bound on
+$\eta$.
+
+For a lower bound, choose a reachable grid in a conditional input
+fiber, with differences in a subspace $V$. If the minimum gain of
+$J$ on $V$ is $\sigma>\eta$, separation follows whenever
+$(\sigma-\eta)\|x-y\|-\omega(x,y)>\epsilon_x+\epsilon_y$.
+With a uniform positive separation this yields an output packing
+without introducing a local tolerance. A nearly invisible direction
+does not satisfy this sufficient test. That failure alone never
+shows that the direction is safe to remove.
+
+For an upper bound, take an encoder whose decoded states
+$\widehat x$ lie in a certified domain. Suppose the suffix
+actually selected by the implementation differs from $F$ at
+$\widehat x$ by at most $E_{\rm route}$. It suffices that
+$$
+\|J(x-\widehat x)\|+\eta\|x-\widehat x\|
+ +\omega(x,\widehat x)+E_{\rm route}\le\epsilon_x
+$$
+for every required input and continuation. Keep encoding cost,
+decode time, fallback, occupied buffers and service in the feasible
+witness separately. Both tests use the same eventual output metric,
+and may leave a gap between the necessary and sufficient capacity.
+The [article's graph error model](../../publications/gemm-simulator-accuracy/parts/s3_model.tex)
+supplies the derivative interpretation, including contributions along
+multiple paths. Measured propagation on selected inputs does not
+supply a uniform remainder or a lower gain over a legal fiber.
+
+**Limit identified in the archive.** The
+[SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5ad8bce97545a56a3195e5482f024b2be068feeb/reports/statistics/2026-12-18-sana-finite-skip/README.md) verifies a finite receiving
+operation and guards a local relative error budget on recorded inputs.
+It provides neither a global application tolerance nor an upper
+bound on variation of the remaining diffusion suffix. Its numbers
+can compare local policies. They cannot rule out a thinner retention
+bank under an application-level quality contract. A route comparison
+on the local contract is still well-defined if it names that contract
+and charges its physical resources. Inferring the application
+contract from observed errors would make the comparison circular.
+
 ### A convolution followed by a vector receiver
 
 Consider the same interior stride-one 3-by-3 convolution producing one

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-008](history/V2.md#v2-008). Turn a finite receiver bound into a slower or smaller hardware choice at an unchanged output contract.
-- **Known.** Representable outputs and packet granularity change the memory bound. With 128 BF16 grid levels and tolerance 3.5, a 512-bit buffer cannot replace one replay packet; at tolerance 4 a four-bit code is sufficient in the abstract model.
-- **Next.** Test whether an application-derived accuracy bound supports this type of decision after encoding, staging, transfers and full workspace are charged.
-- **Stop.** A merely hypothetical tolerance or independent input set cannot establish a saving on deployed graphs.
+- **Focus V2** · [V2-009](history/V2.md#v2-009). Derive architecture choices at a declared output contract.
+- **Known.** A suffix separation bound can certify necessary retention. The same final metric certifies a candidate codec with a forward bound. Local SANA residual data do not establish end-to-end tolerance.
+- **Next.** Seek an interface with an independently defined output obligation and enough graph structure or exact arithmetic to price both an exclusion and a feasible alternative.
+- **Stop.** A selected layer tolerance can validate local execution only. Do not infer architectural necessity from it under task quality.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-008) | Finite receiver outputs and packet observations constrain the combined removal of storage and ports. | Certify those properties and both route prices under one application contract. |
+| [V2 · Unity](history/V2.md#v2-009) | One receiver metric gives necessary retention and a sufficient route test. | Price both under an independently declared application contract. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
