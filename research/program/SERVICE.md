@@ -1647,3 +1647,79 @@ the supported granularity, buffer and port timing,
 and the cost of the new encoder/decoder.
 The archive verifies the baseline but does not
 record this faster codec implementation.
+
+### A static terminal stream with independent landing banks
+
+A larger improvement is possible without changing
+the exact representation. Start from the common
+3,448-tick Wan calendar above, which backs frame
+two and completes the earlier inverse and vector
+work through tick 3,152. Keep the final 4,608 B
+input burst unchanged, from 3,200 to 3,344, at
+32 B/tick. Publish three contiguous 1,536 B
+portions at ticks 3,248, 3,296 and 3,344. Allow
+the consumer to read an already published portion
+while ingress writes the next portion in a
+different bank. Process only the terminal Winograd
+plane this way. The other schedule and its
+arithmetic remain unchanged.
+
+This is a fixed-address layout in the modeled arena.
+Use two 4,608 B frame slots. The first is used by
+frames zero and three, the other by frames one,
+four and five. The static last reads in the
+[recorded calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b55a487cc0b40f868fb1ab5cd72ddb32f588549/reports/statistics/2026-12-20-wan-window-reader-calendar/README.md)
+free these slots in that order. Split the second
+slot across three independently accessible banks
+with 1,536 B per portion. The raw landing writes
+only its current portion. The terminal reader
+accesses the previous portion and the corresponding
+data from frame three, using the existing modeled
+read rate of 128 B/tick. Other reads and writes
+within this terminal dispatch can be serialized
+as in the service ledger. Reserve 1,024 B of
+scratch and four 512 B result words outside
+the frame slots, totaling 12,288 B. In the static
+order, producing a fourth plane result never
+requires a fifth slot: the inverse already retired
+one of the earlier plane words before that
+production. The terminal partial reuses one
+slot until the last dispatch ends.
+
+The [archived split arithmetic recipe](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
+permits these dispatch boundaries if the FP32 prefix
+is restored and continued in the same order. Charge
+24 source-read ticks and nine matrix/transform
+ticks per portion. Each dispatch writes its
+512 B result, and the second and third also
+reload the previous partial at 256 B/tick.
+Thus the three durations are 35, 37 and 37 ticks.
+The first two fit under the following two ingress
+windows of 48 ticks. The last finishes at 3,381.
+The common inverse then reads two 512 B parents,
+performs one tick of work and writes one result,
+taking seven ticks. RMSNorm reads that result
+and performs four ticks of work, taking six ticks
+in total. The terminal receiver finishes at
+**3,394**. Applying those same result and receiver
+charges to the unchanged whole-frame tail gives
+**3,458**. Both keep every earlier charge from the
+shared archive; the added terminal accounting is
+matched on the two paths. The two discontinuities
+pay 2,048 additional FP32 feedback bytes.
+
+The architecture requirement is narrower than
+a generally faster input link or a new format.
+It is publication of a completed portion and
+independent service of a subsequent write and
+the previous read; the vector consumers need
+no new hint. A single-frame-granularity
+publication rule or a serial ingress/read port
+makes the first two 48-tick opportunities
+unusable. A port-rate increase without letting
+those reads occur before the final publication
+does not give the same witness. This 64-tick
+improvement is a conditional fully priced
+terminal schedule in the model. Bank selection,
+their actual timing, and weight-programming
+overlap remain implementation requirements.
