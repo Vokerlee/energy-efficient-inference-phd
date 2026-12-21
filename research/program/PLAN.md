@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Program construction and design](derivations/graph-to-precision-design.md) bound a common budget from local prerequisites and predict a joint effect of early information and precision grouping. Both results are conditional.
-- **Next.** Determine whether a meaningful domain supplies the required receiver obligations and timely observations. Separate a sufficient mask from a necessary one and compare the best legal compiler layout, early use and recovery paths.
-- **Stop.** Do not expand packet examples or measure networks without a decision that could change. If the receiver contract fails, revisit the graph abstraction. One defensible domain suffices.
+- **Known.** [Program construction and design](derivations/graph-to-precision-design.md) connect receiver tests to joint precision choices. The information required can change when a compiler or device changes the action available at the write.
+- **Next.** Assess the scope of the design argument as a whole. Identify a meaningful class with justified receiver tests and distinguishable costs for changing the decoder, decision time or storage. Include compiler-only recovery.
+- **Stop.** No additional packet variants or measurements without a domain-level decision that could change. A graph with binary operations need not have pairwise output obligations.
 
 ## Questions for the defense
 

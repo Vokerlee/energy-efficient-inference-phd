@@ -119,6 +119,49 @@ subsets. It assumes an observer that already knows the requirement and a
 decoder that can issue the allocation in time. A 32-bit bitmap may be
 cheaper to use. A smaller signal may suffice on a restricted graph family.
 
+## Which decision should the signal control?
+
+The [fallback proof](../../../notes/core/precision-fallback-on-graphs.pdf)
+([source](../../../notes/core/precision-fallback-on-graphs.tex)) derives
+prerequisites from the output contract. First compose all paths from a
+stored value to the tested receiver. Count the independently selectable
+representations that can change the test. A sequence of binary neural
+operations can still have a final test depending on many choices.
+
+For a pair of sites, a failing wide–narrow combination requires the second
+site to go wide whenever the first does. If both narrow fail, at least
+one must be wide. Merge decisions with the same site and available
+observation across cases. In the implication-only class, reachability
+yields the least causal wide policy. This also supplies the forced base of
+the earlier resource construction. A dependency on a later choice can force
+early retention across otherwise distinct cases. Charging only the
+per-case minima would implicitly grant future knowledge.
+
+For a path of adjacent differences with an exact first value, suppose
+narrow errors compensate on every adjacent pair. One low-error position
+among the next d positions can stop the propagation of wide decisions.
+A shared unknown sign changes the available hardware alternative.
+
+| Design | Information needed in the constructed family | Limitation |
+|---|---|---|
+| Entire width mask fixed before the errors arrive | At least ceil(log2 d) advance bits to guarantee any narrow position with the ordinary decoder | No other identifying observations |
+| Commit as each site arrives | One carried mode bit and a local error test at each site | Decisions must stay open until the test completes |
+| Select a common reconstruction offset | One sign bit suffices for all-narrow storage and is necessary given the same codes | The decoder must apply the offset and preserve the other receiver tests |
+
+The bit counts refer to different interfaces. The stream still observes
+each local flag. The last row uses the same codes and changes the allowed
+reconstruction. For general exact anchors A and other readers depending
+on a linear map D, a correction direction v invisible to D is useful when
+the anchor error lies along Av and the remaining tests already pass.
+This reuses the [translation analysis](reader-aware-representation.md).
+It compares what a signal can accomplish with different actions.
+
+An architecture study should first test whether the graph permits a cheap
+correction, including an already available compiler transform. If that
+fails, compare the cost of deciding later with the cost of an earlier
+signal and conservative retention. The path tolerance is an analytical
+condition. It supplies no accuracy target for a trained video model.
+
 ## When this matters for an application
 
 The first domain question is whether the legal reader demands are known
