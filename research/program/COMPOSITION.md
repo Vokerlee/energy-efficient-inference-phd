@@ -3728,3 +3728,70 @@ release. Under the ordered-chain assumptions a static
 schedule already attains the bound. A useful selector
 therefore needs an input-dependent change of an obligation,
 a size or an eligibility time.
+
+## When a score prefix can certify that a value has no reader
+
+A numerical graph may forbid early execution of a
+receiver while allowing an early proof that the receiver
+will not read a particular operand. For a finite score
+row, let \(S\) be the set of observed unmasked keys,
+including key \(i\). In the contract “exact softmax,
+then round the probability to a specified format,”
+\[
+  p_i \le u_i(S)=
+  \frac{\exp(z_i)}{\sum_{k\in S}\exp(z_k)}.
+\]
+This is the sharp upper bound when unknown scores can
+be arbitrarily negative: taking those scores to negative
+infinity approaches it. Known lower bounds on unseen
+scores add their exponential terms to the denominator
+and sharpen the result. For round to nearest with ties
+to even and least positive result \(a\), \(u_i(S)\le
+a/2\) certifies zero. An unrounded softmax assigns positive
+mass to every finite unmasked score. This result is therefore
+a property of the specified recorded output format.
+The test for a value panel is the conjunction for every
+key in the panel and every query that can read it.
+
+A cheaper sufficient test needs no prefix sum. Let
+\(m_S=\max_{k\in S} z_k\). Then
+\(u_i(S)\le \exp(z_i-m_S)\), giving a single gap
+threshold. For a stable *rounded* implementation a
+separate test uses an upper bound \(E\) for its exponential
+on every argument at most
+\(\operatorname{fl}(z_i-m_S)\). This holds for monotone
+subtraction and a final max over the same scores. If
+\(\exp(0)\) returns one and the denominator uses
+nonnegative rounded additions preserving the lower bound
+one, the quotient cannot exceed the numerator under
+correctly rounded division. In particular, if the
+specified exponential itself returns exact zero on that
+interval, a subsequent finite reciprocal and product
+also preserve the zero. A test using the final probability
+rounding threshold alone requires accounting for
+intermediate rounding, reciprocal approximation and the
+guaranteed output format. Port retirement must separately
+respect observed signed-zero behavior and exclude
+nonfinite V inputs if removing the product would change
+the result.
+
+The bound depends on the state at a scheduled cut.
+For the same two finite scores, seeing the low score
+alone gives \(u_i=1\); seeing the higher score in the
+prefix may give \(u_i\le a/2\). The final support
+is the same in both orders, but the availability of
+the certificate differs. For a shared value record the
+retirement time is at least the last certificate among
+its possible readers and the end of its mandatory write.
+If this time follows the contested next write, knowledge
+of final support does not relieve that capacity constraint.
+
+The [DINOv3 probability/value replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fefea0260a65be8898048de4dfa38010146bd914/reports/statistics/2026-12-20-attention-rank-reader-retention/README.md)
+audited already-rounded probabilities for four queries.
+The [shared-matrix calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/49101a5b9b1862dcb256d0b14ee1f20bf6b8b7ec/reports/statistics/2026-12-20-attention-shared-zero-release/README.md)
+issued retirement flags after global normalization.
+Neither observed final support nor this calendar
+establishes that a prefix satisfies the test or that all
+readers are covered. Prefix score margins, a documented
+rounding path and a contested live interval are necessary
+to assign architecture credit to the earlier signal.

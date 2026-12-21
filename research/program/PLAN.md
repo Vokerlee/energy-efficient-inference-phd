@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-057](history/V2.md#v2-057). Determine whether receiver eligibility can move earlier under the numerical contract.
-- **Known.** Ordered producer and receiver jobs on one matrix engine admit exact static capacity sizing from producer deadlines. A normalization barrier can force retention independently of those deadlines.
-- **Next.** Identify a graph condition that certifies early receiver eligibility against the strongest fixed schedule.
-- **Stop.** Ideal eager placement alone cannot establish savings if normalization, arrival cadence or argument staging blocks the reader.
+- **Focus V2** · [V2-058](history/V2.md#v2-058). Determine when partial observations certify a changed physical obligation.
+- **Known.** A softmax score prefix can prove zero recorded mass before normalization. Final support and the time of its certificate are different observables.
+- **Next.** Connect the monotone certificate to another mixed graph or to a full-query trace with a contested write.
+- **Stop.** Rounded final probabilities alone give neither complete reader coverage nor an early release time.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-057) | Graph dependencies and physical service independently force exact retention. Ordered chains admit a matching fixed schedule. | Identify which receiver can legally move across the barrier. |
+| [V2 · Unity](history/V2.md#v2-058) | A later vector operation can forbid early execution yet permit an early proof that some reads disappear. | Establish the first valid certificate at a physical write boundary. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
