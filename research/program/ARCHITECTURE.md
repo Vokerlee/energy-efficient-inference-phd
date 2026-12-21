@@ -1660,3 +1660,48 @@ tags to a common matrix input and to the
 epilogue, with a timed metadata and service
 contract. These are constructive costs and
 conditions, not a measured kernel advantage.
+
+## What wide-K Winograd pairing would remove
+
+The
+[eleven-issue construction](COMPOSITION.md#combining-independent-winograd-planes-in-a-wider-k-issue)
+folds the spatial inverse into exact
+signed two-plane issues. For \(C=128\)
+in the declared geometry, compare sixteen
+K128 wide issues against eleven proposed
+K256 byte-operand issues. Both sides retain
+the same four exact N128 outputs and use
+256 B per LHS issue, including padding.
+Under the warm-weight local-inverse link
+model the combined link traffic becomes
+\(11\cdot256+4\cdot512=4864\) B per tile,
+instead of 6,144 B. At 384 B/tick, matrix
+issue requires at least eleven ticks and
+the link requires at least thirteen.
+This removes both original 16-tick lower
+bounds. It does not by itself prove a
+13-tick implementation.
+
+A link-only placement at thirteen ticks
+assigns two of three 128 B slots to LHS
+during eleven issue ticks and uses the
+remaining slots for the preceding tile's
+outputs. There are seventeen available
+return slots and sixteen are needed.
+Attainment needs prepared concatenated
+operands at those ticks and a result buffer
+that can serve up to three link slots
+during a non-issue tick. It also needs
+the inverse update ports, known scale
+alignment, context selection and one extra
+bit of accumulator headroom under the
+declared integer contract. Padding the
+singleton uses half an issue without
+producing extra information. The twenty-one
+plane operands include five repeated
+ones. On a cold path the prepared RHS
+payload and residency can grow even
+as matrix issues fall. A comparison
+at the same physical capacity must price
+these preloads and repeated reads or
+show their reuse.

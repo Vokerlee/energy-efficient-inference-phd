@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-082](history/V2.md#v2-082). Check which stream resource an early choice can actually free.
-- **Known.** A shorter isolated path can leave the periodic bottleneck unchanged. The local Winograd inverse saturates matrix issue and its shared link at the same target.
-- **Next.** Price a candidate format or producer observation against both binding cycles and the buffer recurrence.
-- **Stop.** A summed sequence of individual latency margins does not establish a sustained throughput gain.
+- **Focus V2** · [V2-083](history/V2.md#v2-083). Determine whether a two-plane Winograd issue fits the priced matrix and link calendar.
+- **Known.** Eleven such issues are optimal under exact linear plane fusion, with five for the first corner. Both warm issue and link floors fall, while repeated operands increase cold work.
+- **Next.** Price the paired feeder, inverse updates and cold weight residency before claiming the lower period.
+- **Stop.** A link-only witness does not establish an array schedule if scale alignment, preloads or updates are incompatible.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-082) | Numerical actions affect throughput only through changed physical recurrence constraints. | Verify a joint change to all binding cycles with an actual compiled schedule. |
+| [V2 · Unity](history/V2.md#v2-083) | An exact downstream inverse permits plane combinations that lower both binding service floors, with a matching issue lower bound. | Verify the coupled finite operand and calendar constraints. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
