@@ -3694,3 +3694,60 @@ with the same numeric domain, gate availability, issue slots
 and output deadlines. If the epoch that owns the existing
 metadata has no safe view at the issue time, arithmetic equality
 alone cannot authorize the cheaper route.
+
+## A row correction instead of replicated MX contexts
+
+The [combined-exponent construction](FORMAT.md#correcting-the-combined-block-dot-exponent)
+provides a candidate datapath capability for the case where
+the compiler cannot assign one weight exponent image to all
+early-scale views. An existing reference for joining microscale
+products and the previous accumulator is
+[MXDOTP](../../literature/papers/2025-islamoglu-mxdotp.md).
+Its operation streams both ordinary scale factors and adds the
+shifted accumulator in fixed point before converting to FP32
+[as described in Section III](https://arxiv.org/html/2505.13159v1#S3).
+The candidate here is an independently selected row correction
+at that pre-conversion scale calculation, or an equivalent
+virtual activation exponent carried to the same point.
+The streaming reference makes the scale staging cost explicit.
+It supplies neither array timing for K256 nor a comparison
+against the previously derived common-offset constraint.
+
+For K256 with MXFP8, keep the 256 code bytes and eight original
+scale bytes per issued LHS vector. One uniform row correction
+in the declared range fits an additional signed byte if carried
+with each issue. Alternatively, eight virtual activation
+exponents of nine bits pack into nine bytes, again adding one
+byte over the original scale plane before alignment. The former
+can reuse a stable context value and avoid reading the byte on
+every issue. The latter can precompute subtraction at ingress
+and leave the result path to sum the widened exponents. Both
+need sufficient metadata service and the widened combined
+range. If every issue carries 265 total LHS bytes over the
+same 256 B/tick path, the sustained lower bound is 265 ticks
+per 256 issues before further reservations. A separate path
+or a pre-existing correction field changes that comparison.
+
+Set the correction's deadline at the first state update that
+must consume the adjusted block scale. If an unscaled mantissa
+sum can wait with its original metadata, the correction need
+not arrive before raw dot execution. The waiting record must
+then be held until the corrected exponent, the dot and the
+accumulator are jointly available. A bound on the number of
+overlapping waiting records follows from the same
+[shared-arena cut](SERVICE.md#which-early-issues-can-share-a-result-arena)
+when the waiting lifetimes and service windows are fixed.
+If the uncorrected scaled result is already irreversibly
+rounded, waiting for the correction at that point can be wrong.
+
+Use the [prepared-context alternatives](#the-service-cost-of-an-exponent-only-operand-view)
+as a control. When one ordinary offset already fits all the
+active rows, the internal correction must win on some other
+resource to justify its arithmetic and service. When prepared
+views would split a shared RHS cohort or require reprogramming,
+a single retained image plus timely row corrections can avoid
+that split. It still cannot admit a late exact fallback unless
+the unmodified inputs, block record or another sufficient
+observation remains available. The arithmetic comparison
+therefore identifies a precise regime for examining the
+new path without claiming a positive physical timing result.
