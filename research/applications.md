@@ -983,6 +983,15 @@ compiler-visible state therefore changes the interpretation
 of the original split. It does not provide a reliable
 substitute for the missing numerical information.
 
+The [independent same-depth Wan replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9f625cf7a37a99a35d96eef64f1561a13cb38185/reports/statistics/2026-12-21-wan-same-depth-transfer/README.md)
+matches vtest and bear at the original layer 14 site at both
+cache depths. The eight inherited masks give a common fixed
+choice at all four targets defined by the slower paid oracle
+under the local and joint contracts. The faster individual
+choice still beats the common mask in every pair. This
+distinguishes a common-deadline rejection from an individual
+latency opportunity on an independent input.
+
 The [wide-accumulator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
 exports all 128 signed FP32 sums of a completed prefix in the second
 temporal output. At the same calendar and with the same refusal,

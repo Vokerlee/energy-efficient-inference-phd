@@ -4841,3 +4841,55 @@ certified unseen continuations contains
 that obstruction. Replay more positions
 with distinct keys does not by itself
 supply this comparison.
+
+## Repeated early descriptors at one Wan site
+
+The [independent same-depth replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9f625cf7a37a99a35d96eef64f1561a13cb38185/reports/statistics/2026-12-21-wan-same-depth-transfer/README.md)
+adds the missing repeated keys to the previous
+[finite descriptor comparison](#when-a-descriptor-comparison-can-prove-information-insufficiency).
+It fixes layer 14, temporal pair zero, spatial
+position zero and the menu of eight suffix masks,
+then pairs the vtest and bear clips at each of
+two depths. Within each pair, the checkpoint,
+tensor and cache geometry and site agree, but
+the captured activation and clip hashes differ.
+The hosted replay reproduces the original two
+vtest cases and prices the same 32 B descriptor
+reservation and one-tick latch for the oracle.
+
+For each paired key, choose the common deadline
+as the slower individually optimal completion
+on the paid calendar. For the local 1/256
+contract, the fixed common plan is wide at 121
+modeled ticks for both depth-one and depth-two
+pairs. The paid optima are respectively
+112 and 121, and 117 and 121. For the contract
+requiring all three readouts at 1/32, the
+depth-one pair has a common four-narrow-packet
+mask at 117, versus paid optima 117 and 109.
+The depth-two pair shares wide at 121 against
+120 and 121. Thus all four exact-action
+intersections are nonempty at the paired worst
+targets. This defeats the proposed witness of
+a new early observation for **that** objective
+at the preselected site. It does not show
+that a rule using only this key matches both
+individual paid-optimal completions: the best
+common mask at each paired key is slower than
+the faster member, even with no observation
+charge assigned to that common mask.
+
+This distinction fixes the next comparison.
+A common real-time deadline, a pair of tighter
+input-specific deadlines, and sustained cycle
+rate are three separate claims. Independent
+calendar sums give a potential time benefit
+for a per-input observer. They do not prove
+that a pipeline slot is freed, nor that any
+new signal can achieve the oracle's choice.
+On the other hand, an unchanged worst bound
+does not refute a gain in shared throughput
+if earlier releases unblock other work.
+The evidence covers two known clips, one
+preselected site, two exact local contracts
+and a finite inherited menu.
