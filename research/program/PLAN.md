@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-112](history/V2.md#v2-112). Test whether cheap aligned-lane observations are enough for a useful matrix reader guard.
-- **Known.** A BF16 scale witness can have no fine error where the FP16 witness still attains both extrema. The benefit depends on which projected coefficients can host witnesses.
-- **Next.** Compare exact masks with one count or bank-local counts at fixed receiver tolerance and service, using an available archived weight and activation slice if suitable.
-- **Stop.** A guaranteed alignment fact does not justify extra matrix work or a new format when it certifies no additional feasible path.
+- **Focus V2** · [V2-113](history/V2.md#v2-113). Determine when a static layout can retain enough positional information with cheap runtime counts.
+- **Known.** Two binades suffice to count certified alignment. On the archived FC2 weights, one count and four logical counts preserve little of the mask improvement.
+- **Next.** Derive a worst-case count-versus-mask gap for a declared partition and identify when a weight-informed grouping improves it without disturbing bank service.
+- **Stop.** A numerical grouping gain counts only if it can be placed at the actual producer and consumed at the original rate with a priced guard.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-112) | Floating source spacing can turn a dynamic scale fact into a tight receiver error reduction. | Check the affordable statistic and actual matrix weights against a priced format choice. |
+| [V2 · Unity](history/V2.md#v2-113) | Low-cost exact counts may discard most of the positional information relevant to learned weight rows. | Derive a sensitivity-aware layout bound and price its realization. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
