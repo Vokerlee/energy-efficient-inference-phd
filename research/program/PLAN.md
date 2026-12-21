@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-129](history/V2.md#v2-129). Identify whether a timely observation or a second ready context can replace the local exponent correction.
-- **Known.** Optimal ordered batching with releases can hide a switch that a longest run exposes. An unrevealed choice prevents hiding a required switch in a single destructive context.
-- **Next.** Derive when an early observation, prepared alternatives, or an in-context transform meet the same quality and deadline, and apply the result to distinct receiver graphs.
-- **Stop.** A design should beat the strongest existing event placement or explain exactly which earlier observation is absent.
+- **Focus V2** · [V2-130](history/V2.md#v2-130). Test whether the early fact in a context preparation certificate can be supplied on the original observation path.
+- **Known.** Different deadlines give different minimum preparation depths. An earlier fact, another resident slot and a local transform can change feasibility by different mechanisms.
+- **Next.** Derive when actual observations refine the admitted continuation set in time, under one shared read-and-setup calendar. Compare the smallest added observation with existing preparation and local correction.
+- **Stop.** A certificate obtained from a full trace or a hypothetical early bit must be matched to the physical observation and its timing before it can support a device choice.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-129) | Context compatibility, programming windows and information available at setup jointly determine whether a correction saves time. | Characterize which early facts or ready alternatives can achieve the same deadline across receiver graphs. |
+| [V2 · Unity](history/V2.md#v2-130) | Late requirements impose jointly feasible context preparation depths. An early observation partitions those requirements only if it arrives before the relevant staging service. | Find the minimum observable refinement and verify it shares a feasible physical calendar with preparation. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

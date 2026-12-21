@@ -3791,3 +3791,53 @@ supporting simultaneous ready views, or compiling a different
 form and consumer route can change the result. Hence the same
 time obstruction identifies different physical remedies
 depending on which parts of the context actually change.
+
+## When early information replaces ready weight views
+
+The
+[timed preparation recurrence](SERVICE.md#preparing-late-choice-contexts-to-different-depths)
+distinguishes a small catalogue of weights from a feasible
+set of prepared views under heterogeneous reader deadlines.
+For the scalar MX example, the intervals \([l,u]\) can be
+realized without changing the original weight exponent zero.
+In a two-row cohort set activation exponents to −127 and 127
+and row shifts to \(l\) and \(u\) respectively. The
+[shared exponent bounds](FORMAT.md#redistributing-a-dyadic-scale-across-fixed-mx-payloads)
+require the common offset to be at least \(l\) for the first
+row and at most \(u\) for the second. Finite codes for 16
+and \(1/8\) in the two rows can keep the relevant decoded
+values representable for the example offsets 1 through 3.
+Holding preselected context prefixes is therefore an exact
+control, conditional on the context view actually being
+restartable and separately banked or staged.
+
+For a concrete temporal comparison, let the full setup take
+six units and the four possible receiver histories be the
+two depth-five intervals and the two depth-two singletons.
+One unit of post-reveal service remains for either tight
+history, four for either relaxed one. If nine preparation
+units and two slots are available, no shared early staging
+plan can meet all deadlines. A third slot suffices. So does
+one timely bit that distinguishes the histories with intervals
+\([1,2]\) or \([1,1]\) from those with intervals
+\([2,3]\) or \([3,3]\): prepare only offset 1 or only
+offset 3 respectively, at depth five. That bit must arrive
+with five service units still free before reveal. The same
+bit after the preparatory window cannot recover that route.
+
+A [row correction](#a-row-correction-instead-of-replicated-mx-contexts)
+also avoids the extra prepared views when it produces the
+needed scale before irreversible conversion and all affected
+updates still meet the tight deadline. Test it against the
+information and extra-slot alternatives on the same calendar.
+A device whose contexts can only be programmed destructively
+must instead use the
+[serial late-choice comparison](SERVICE.md#choosing-context-boundaries-with-ordered-deadlines).
+The archived paired Winograd schedule, for example, needs
+particular transformed weight codes already visible in its
+early issue window. An exponent correction does not generate
+those codes. Earlier knowledge of the demanded form or
+separately ready weights can change that service constraint.
+This is a common choice-and-preparation problem with
+different admissible implementations, conditional on the
+real context and reader contracts.

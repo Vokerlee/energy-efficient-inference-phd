@@ -3031,3 +3031,108 @@ correction availability, receiver deadlines and buffer state.
 When the clairvoyant control already meets the same times,
 a claimed dynamic advantage instead needs evidence about what
 information the deployed scheduler can observe before setup.
+
+## Preparing late-choice contexts to different depths
+
+The [serial late-choice limit](#choosing-context-boundaries-with-ordered-deadlines)
+assumes one active context and no persistent preparation of
+alternatives. A different interface can stage independently
+restartable prefixes of several context loads. The load
+prefixes occupy real storage and have to survive until the late
+choice. The amount of preparation needed then depends on the
+receiver deadline, not just on the number of incompatible choices.
+
+Fix an early observation and its possible late histories \(h\).
+Their exact admissible context sets \(I_h\) are intervals over
+a finite ordered scalar menu, such as the
+[compatible MX offsets](FORMAT.md#redistributing-a-dyadic-scale-across-fixed-mx-payloads).
+All new contexts take \(\sigma\) service units to prepare from
+scratch on a serial resource. Before a common reveal boundary
+\(r\), reserve \(T\) units of free preparation service and
+at most \(B\) equally sized independently addressable staging
+slots. A context started early reserves one slot even when
+only part of it is present. Initially ready contexts can be
+handled by removing the histories they already serve, then
+charging their reserved space. After revelation, the chosen
+context alone can finish on the serial resource. Let
+\(s_h\) be the free post-reveal preparation service before
+the actual issue deadline for history \(h\), after reserving
+reader service and other work. No extra output delay is
+allowed. Use integer service units, disallow histories
+without a valid context or nonnegative remaining execution
+time, and assume every candidate early prefix is available
+for the whole early window.
+
+Preparing \(x_c\in[0,\sigma]\) units of context \(c\)
+before revelation is enough on history \(h\) exactly when
+some \(c\in I_h\) has
+\[
+                  x_c\ge w_h=\max(0,\sigma-s_h).
+\]
+A zero threshold needs no staged slot. All other thresholds
+have to be met by the **same early choice of staged prefixes**.
+Hence feasibility in this interface is equivalent to finding
+prefix lengths with
+\[
+      \sum_c x_c\le T,\qquad
+      |\{c:x_c>0\}|\le B
+\]
+that cover the positive-threshold demands. Necessity follows
+by counting service before and after the late choice.
+Sufficiency follows by preparing the selected prefixes in any
+order in the free early slots and completing the selected
+context after reveal. If context-specific releases, bank
+placements, a destructive setup job or a programming order
+forbids such an independent prefix, this equivalence does
+not apply without modelling that additional state.
+
+### Exact interval recurrence
+
+In a contiguous sub-menu \(J\), pick an interval \(I^*\)
+contained in \(J\) with the largest remaining threshold \(w^*\).
+A feasible preparation must include some point \(c\in I^*\)
+at depth at least \(w^*\). It suffices to give it exactly
+\(w^*\) in this subproblem, because no interval has a higher
+threshold. Every interval containing \(c\) is now covered,
+and each remaining interval lies entirely to its left or right.
+Let \(F(J,b)\) be the minimum early service allowed by at most
+\(b\) staged slots on that sub-menu. The exact recurrence is
+\[
+ F(J,b)=\min_{c\in I^*,\,b_L+b_R\le b-1}
+  \left(w^*+F(J_{<c},b_L)+F(J_{>c},b_R)\right).
+\]
+A sub-menu with no positive demand costs zero, and nonempty
+demand with no slots is infeasible. At each recursive split
+only intervals contained in the remaining sub-menu are relevant.
+The pivot argument proves both directions and yields a finite
+table over sub-menus and capacities. Unequal slot costs can
+replace the unit slot subtraction if contexts still occupy
+independent slots and have the same setup-time model. With
+indivisible full loads and the same common cut, the older
+ordinary interval cover is the special case where every
+positive demand requires a full prepared context.
+
+Optimizing each deadline class separately can underestimate
+the cost. On offsets 1, 2 and 3, require depth five for
+intervals \([1,2]\) and \([2,3]\), and depth two for
+\([1,1]\) and \([3,3]\). At depth five one point suffices,
+but it must be 2. At depth two the minimum is two points,
+and they must be 1 and 3. These minima cannot be nested.
+With two staging slots the only possible support is \(\{1,3\}\),
+both at depth five, costing ten early service units.
+With three slots, preparing \((2,5,2)\) costs nine, which is
+optimal: either offset 2 is prepared at depth five and the two
+singleton demands still cost four, or offsets 1 and 3 both
+need depth five. With just nine early service units, the third
+staging slot therefore changes feasibility even though no
+individual class needs three contexts.
+
+An earlier observation partitions the late histories before
+staging. Under mutually exclusive executions the same arena
+and setup resource may be reused across those cells, so size
+the resources for the largest conditional requirement at the
+chosen budget. An observation after staging cannot supply that
+partition retroactively. A local correction that provably
+serves some histories within their deadlines can remove just
+those interval demands, but its parameters, arithmetic and
+needed retained inputs still consume the declared resources.
