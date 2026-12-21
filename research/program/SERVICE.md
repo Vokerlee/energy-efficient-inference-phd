@@ -1126,3 +1126,100 @@ charging their ports has lost the device decision.
 The example identifies a feasible alternative and an
 impossibility boundary for one contract, not an observed
 publication capability of a physical device.
+
+## Replacing a timed region under bounded release skew
+
+Consider two feasible implementations of a region,
+potentially containing matrix operations, nonlinear
+vector operations and joins. Require the same values
+for all externally visible readers, or a separately
+proved common downstream acceptance relation for all
+allowed inputs. For each implementation fix a
+resource order and a feasible address placement.
+Expose every event at which a dependency crosses the
+boundary, including an entry or exit caused by a
+shared resource order or overwrite protection.
+Assume acyclic combined event graphs, with outside
+dependencies unchanged. A private instance must
+also fit the same reserved resource capacities.
+
+Let $K_A(o,i)$ be the longest delay from input
+boundary event $i$ to output boundary event $o$ in
+implementation $A$, using $-\infty$ when no path
+exists, and similarly for implementation $B$. Each
+output is reachable from at least one entry. Use a
+time-origin event to represent absolute reservations
+when needed. With entry times $r$, the earliest exit
+time is $f_A(o;r)=\max_i(r_i+K_A(o,i))$.
+This boundary representation is a specialization
+of the classical [max-plus system model](../../literature/papers/1992-baccelli-synchronization-linearity.md).
+Fixing resource orders matters: it resolves internal
+arbitration before forming the boundary table.
+
+Assume the allowed release vectors are specified by
+consistent pairwise bounds $r_i-r_k\le c_{ik}$.
+Take the shortest-path closure of the bounds, so every
+$c_{ik}$ is tight, $c_{ii}=0$ and all $c_{ik}$ are finite.
+Common translation is immaterial. The exact largest
+lateness of $A$ relative to $B$ at exit $o$ is
+$$
+\sup_r\bigl(f_A(o;r)-f_B(o;r)\bigr)
+=\max_i\left(K_A(o,i)-\max_k\bigl(K_B(o,k)-c_{ik}\bigr)\right).
+$$
+For each $i$, the inner maximum lower-bounds
+$f_B(o;r)-r_i$ over every allowed release vector.
+It is attained by choosing $r_k=-c_{ik}$ for all
+$k$: the triangle inequalities for the closed bounds
+make this release vector feasible. A common shift
+can set the origin back to zero. Maximizing over the
+finitely many candidate entry terms gives the identity.
+Thus the criterion tests dominance exactly and
+supplies a concrete release vector when a candidate
+fails. For unrestricted independent entry shifts,
+the corresponding criterion is componentwise
+comparison of the boundary tables. To prove a fixed
+deadline instead of dominance over another route,
+include its anchor time as an entry and replace
+$f_B(o;r)$ by that entry plus the allowed offset.
+
+If the criterion is nonpositive at every exposed
+exit, the replacement cannot delay the unchanged
+outside allocation on a release domain maintained
+at its entries. Each outside event is monotone in
+its predecessor times. In an acyclic composition,
+one propagates that inequality through the exposed
+event graph. Where an entry depends on an earlier
+exit, the release domain must also hold for the
+replacement's resulting entries. For an exact reader
+this allows testing mixed tensor graphs without
+assuming their numeric operators are linear. The
+timing table models dependencies and fixed service,
+while output equivalence is a separate proof.
+
+For example, one route exits at $\max(r_1+2,r_2)$
+and the other at $r_1+3$. The former is no later
+throughout a domain with $r_2-r_1\le3$, even though
+its boundary path from $r_2$ is absent in the other
+route. Permitting $r_2=r_1+4$ reverses the order.
+This explains why a common producer readiness
+vector does not certify the same choice at a changed
+input interface. If the required property is a
+deadline pair, a route can pass those deadlines
+without dominating another route at every exit.
+
+**A resource boundary counterexample.** An isolated
+route that occupies a shared link for three slots
+finishes earlier than a route taking four slots on
+a private path. Suppose both compute the same
+boundary value, due at time 4. A separate reader
+released at time 1 needs that link for one slot
+by time 2. If the three-slot transfer cannot be
+preempted, it must either delay the reader or run
+from time 2 and miss time 4. The private path and
+reader meet both deadlines. A summary exposing
+only data arrivals and completions cannot justify
+replacing the private path by the isolated faster
+one. Exposing the shared-link order and the reader
+deadline reveals why the substitution fails. The
+same issue arises with a live checkpoint slot
+whose next write is not represented at the cut.
