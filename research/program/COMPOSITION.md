@@ -987,3 +987,98 @@ overlapping backing source. The physical case
 also pays minimum selection, normalization and
 the required last reads of any still-unconverted
 tile values.
+
+### A supplied anchor and an additional anchor reader have opposite effects
+
+Consider one connected component of the difference graph
+with $n$ values $x_i\in\{0,\ldots,m-1\}$, independent
+before conditioning on the anchor. Its late receiver
+must determine all the required differences. The
+decoder also receives an interval of $k$ consecutive
+possible values for $x_1$. All other values remain
+independently reachable, and $k\ge1$. Assume the
+writer can compute the interval label from its input
+or sees it by the write deadline. The label is
+available to the decoder by the receiving deadline.
+Its production, transport and storage are charged
+as side information.
+
+The exact conditional number of difference records is
+$$
+m^{n-1}+(k-1)\bigl(m^{n-1}-(m-1)^{n-1}\bigr).
+$$
+A set of differences is represented by
+$d_i=x_i-x_1$ for $i\ne1$. For a fixed anchor $a$,
+the possible vectors $d$ form the cube
+$[-a,m-1-a]^{n-1}$ of integer points. Increase $a$
+through its allowed interval, one unit at a time.
+Each new cube intersects the union of preceding
+cubes exactly in its intersection with the
+immediately preceding cube. To see this, any point
+also belonging to an earlier cube lies above that
+cube's lower bound, which is at least the previous
+cube's lower bound. It also lies below the current
+upper bound, which is below the previous upper
+bound. The overlap therefore has $(m-1)^{n-1}$
+points, proving the count. Different vectors of
+anchor-relative differences have different required
+edge outputs since the component is connected.
+
+An attaining abstract code ranks the cubes in this
+order and counts only newly introduced points. The
+first cube uses a base-$m$ rank. A later cube's new
+points have some coordinate on its newly introduced
+lower face. They can be ranked using the cube
+address with at least one zero coordinate, excluding
+the all-positive subcube. Choose the first cube
+containing the difference vector and its index
+there; the inverse code uses the same interval.
+At $k=1$ the result reduces to $m^{n-1}$ states,
+and raw storage of the other $n-1$ values is enough
+because the exact anchor arrives separately. At
+$k=m$ it recovers the unconditioned component
+count $m^n-(m-1)^n$.
+
+Requiring an absolute anchor value as an additional
+output changes the conditional minimum to
+$k m^{n-1}$. Differences and an absolute value at
+any vertex together determine the component; with
+the interval label given there are exactly
+$k m^{n-1}$ possible input vectors. Raw non-anchor
+values plus the anchor offset in its interval attain
+this count. The distinction applies even when the
+later mode selects either the differences or the
+absolute anchor as its output. Before the selector
+is known, the common record must support both
+requirements. Supplying the exact anchor instead
+allows its absolute output without any additional
+retained bits. If the writer cannot identify the
+late interval, another common code for the possible
+observations is needed; conditional ranks alone are
+then insufficient.
+
+For a four-vertex eight-bit component the fixed
+widths are:
+
+| Late anchor information | Differences required | Differences and absolute anchor required |
+|---|---:|---:|
+| None | 26 bits | 32 bits |
+| A known 16-value interval | 25 bits | 28 bits |
+| Exact anchor | 24 bits | 24 bits |
+
+The 16-value interval column counts assume the
+conditional record has access to that interval as
+specified. If it costs four additional stored bits
+and is not supplied on an already available path,
+the total resource comparison changes. Likewise
+a byte-aligned destination can hide the difference
+between 25 and 28 payload bits. The anchor must be
+captured before the receiver reads the compressed
+record, and any extra lifetime imposed on an
+otherwise shared source needs a reservation. The
+[same-source normalization
+example](ARCHITECTURE.md#when-a-late-normalized-value-can-replace-shortcut-storage)
+uses the same distinction between observing a lost
+direction and owing that direction to another reader.
+A late value from a different branch does not
+automatically supply it.
