@@ -6966,3 +6966,66 @@ bound. Add subsequent arithmetic and output conversion error
 separately. A runtime interval derived after the original values
 are discarded cannot authorize a raw fallback that still needs
 them.
+
+## Moving a common accumulator scale to the output
+
+Suppose a certified route starts a late matrix reduction with
+\(\alpha p\) and then accumulates the ordinary late products
+\(a_i b_i\) to produce \(\alpha p+\sum_i a_i b_i\).
+Here \(\alpha\) is a nonzero common scale for the output row.
+The inputs \(a_i,b_i\) are the values after the original operand
+conversions. If the interface can supply
+\(a'_i=a_i/\alpha\) exactly before each late issue, an alternative
+keeps the normal preload \(p\), computes
+\(p+\sum_i a'_i b_i\), and scales only the result by \(\alpha\).
+It uses the original number of mathematical products, and can
+use the original issue count if the rescaled operands can keep
+the same K partition. The original points of conversion for the
+gate product are not moved by this identity.
+
+For \(\alpha=\pm2^m\), the relocation can also preserve the
+reference fused multiply-add sequence in a binary nearest-even
+accumulator. Assume exact conversion of \(\alpha p\), of every
+\(a'_i\) in the operand format, and of the final result's
+scale back. Assume every nonzero intermediate and its scaled
+counterpart lie in the ordinary normal ranges, away from
+overflow and any underflow boundary where scaling could change
+the set of nearest representable values. Under those conditions,
+nearest-even rounding commutes with the common scale.
+Scaling by a power of two preserves significands and their tie
+parity, and nearest-even is sign symmetric. The exact pre-round
+sum in the alternative is the corresponding reference sum
+divided by \(\alpha\), inductively starting at \(p\). Hence
+every rounded accumulator has the same relation and the final
+scale recovers the reference before publication. For a different
+sequence such as separately rounded multiply followed by add,
+the same reasoning requires the relation at every intermediate
+rounding point.
+
+Exact operand representability matters even when the final
+answer fits. Use BF16 operands and an exact FP32 accumulator
+for one product with \(p=0\), \(a=2^{-126}\), \(b=1\),
+and \(\alpha=2^9\). The ordinary reference returns
+\(2^{-126}\). The new operand would be \(2^{-135}\), below
+half the smallest positive BF16 subnormal \(2^{-133}\).
+Nearest-even turns it into zero, and output scaling cannot
+recover the reference. An integer operand can fail the test
+without a range edge: dividing an odd integer code by two
+cannot be represented on the same integer grid.
+
+If an arbitrary scale is replaced by a signed power of two,
+charge that approximation before doing a bitwise transform
+comparison. For a fixed early projection \(p\) and the
+[coordinatewise receiver tolerance](#the-smallest-worst-case-error-of-an-early-gate-record),
+the added normalized error in exact arithmetic is
+\[
+              |\alpha-\widehat\alpha|\,\|p\|_\epsilon .
+\]
+Between two consecutive allowed positive powers of two the
+nearest of the two has worst relative scalar error \(1/3\),
+attained at their arithmetic midpoint. The corresponding
+negative interval is symmetric. Range saturation of the
+allowed exponents and any physical rounding error are separate.
+A dyadic-only interface therefore covers a certified domain,
+with ordinary scaling or an exact fallback needed on excluded
+cases.
