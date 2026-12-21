@@ -6052,3 +6052,181 @@ atomic transfers, coupled rounding
 errors or a nonlinear receiver may
 change both the flow and the cost
 formula and need their own model.
+
+## What the Winograd inverse can infer about plane precision
+
+The [spatial F(2,3) inverse](#combining-independent-winograd-planes-in-a-wider-k-issue)
+has one column \(v_i\otimes v_j\)
+for each of sixteen plane reductions.
+Take one flag per plane and one
+prescribed absolute radius for that
+plane when flagged. A clear flag
+guarantees zero error. With independent
+symmetric errors, the reader bound
+vector is the sum of columns
+\(|v_i\otimes v_j|\) times the
+flagged radii. One flag influences
+every output in its column. This is
+a bound on error from the declared
+plane reference, including its
+subsequent linear inverse and
+excluding additional rounding in
+that inverse.
+
+With uniform radii the one-axis
+absolute signatures are \((1,0)\),
+\((1,1)\) and \((0,1)\).
+They have multiplicities one,
+two and one. Their outer products
+give nine two-axis signatures.
+Four occur once, four occur twice
+and one occurs four times. Counts
+within these classes are sufficient,
+with a joint alphabet of
+\(2^4 3^4 5=6480\) possibilities.
+The [finite control](https://github.com/Vokerlee/tensor-inference-experiments/blob/76dbda0a06cd9d17a64a3e268f822326b5d431b7/reports/statistics/2026-12-21-winograd-inverse-guards/README.md)
+takes all such flags and finds
+only 1,140 reachable four-output
+bound profiles. A fixed-width
+label sufficient to reconstruct
+the whole profile therefore needs
+eleven bits. That is a lower
+bound on a complete profile
+record and a sufficient width
+with an encoder and decoder.
+A particular control predicate
+need not retain this whole profile.
+With varying radii by plane,
+the absolute signatures include
+those multipliers. Giving the
+sixteen planes radii
+\(2^{(i+j)\bmod 3}\) yields
+9,304 reachable profiles and
+fourteen bits in this same
+comparison. Equal inverse
+supports alone do not imply
+equal numerical effects.
+
+**Ordered finite decision.**
+For a fixed common threshold,
+terminal states need only declare
+whether all four coordinates
+pass. For each cut, group
+reachable partial profiles
+by the pair of next labels
+from a clear or set next flag.
+Induction shows exact equivalence
+on every possible remaining
+flag sequence. Thus the number
+of labels is necessary and
+sufficient at that cut under
+the declared order and independent
+flags, even with an arbitrary
+deterministic update. At a
+threshold of four times the
+uniform error radius, row-major
+order has a peak of 61 states.
+Putting planes with larger
+inverse support first reduces
+that peak to 26 states.
+These are six and five bits.
+The labeled-state result does
+not supply a free combinational
+decoder. Whether an ordering
+can be issued and which
+operations or mask signals
+supply the flags are separate
+questions. At 128 independent
+lanes and dense packing, a
+complete eleven-bit profile
+uses 176 B before alignment
+or 192 B at 32 B allocation.
+Fourteen bits use 224 B and a
+sixteen-bit mask uses 256 B.
+Five and six bits use 80 and
+96 B before alignment but both
+occupy 96 B with the same
+rounding rule. One profile
+stored per independently aligned
+record may move no allocation
+threshold at all.
+
+**The paired observations are
+a different interface.** In
+a saved triple the exact forms
+returned are
+\(a=p_0+p_1\) and
+\(b=p_3-p_1\).
+The two-plane inverse construction
+recovers the exact unrounded
+output. If an error guard needs
+odd-or-even flags from the
+original planes, however, these
+forms leave one free parity in
+each triple. At fixed \(a,b\)
+one can choose \(p_1=t\),
+\(p_0=a-t\) and \(p_3=b+t\),
+leaving both parity values of
+\(t\) attainable. Across
+five independent triples there
+are 32 possibilities per
+paired parity pattern. At
+least one observation fiber
+contains 31 distinct profiles
+and some contain both passing
+and failing flags at the same
+threshold. Every tested fiber
+can be realized with fixed
+exact paired observations:
+choose representatives zero
+or one for the returned
+parities and choose each
+\(t\) from zero and one.
+Thus five extra bits suffice
+by returning one parity per
+triple and five are necessary
+for the full profile in
+the worst fixed fiber.
+No part of this count
+makes those extra bits
+observable by itself.
+
+For a concrete numerical
+contrast, suppose the reference
+rounds each integer plane
+separately to an even integer,
+using nearest-even on a
+tie, before applying the
+inverse. Write \(Q\) for
+that rounding rule. If
+\(r=p_1\bmod 4\), translation
+invariance by multiples of
+four gives the two separately
+rounded forms directly:
+\[
+  Q(a-r)+Q(r),\qquad Q(b+r)-Q(r).
+\]
+Two bits of phase are sufficient
+for one triple. With
+\(a=b=1\) and residues
+zero through three, these
+pairs are respectively
+\((0,0),(0,2),(2,2),(2,0)\).
+The two output columns
+for these forms are independent.
+With the other planes fixed,
+the four possibilities give
+distinct final outputs.
+Two phase bits are thus
+necessary for that isolated
+triple. This lower bound does
+not say that the entire tile
+needs ten independent bits.
+It distinguishes reconstructing
+the declared separate rounding
+reference from rounding a
+combined output that the
+hardware already has. Either
+reference needs to be selected
+before comparing service and
+accuracy.
