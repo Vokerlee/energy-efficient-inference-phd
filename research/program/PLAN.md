@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-152](history/V2.md#v2-152). Return from a settled memory-capacity exclusion to the general relation between graph readiness and required carried state.
-- **Known.** BF16 cannot make the full archived Conv2 checkpoint resident under the matched grant. Local exact prefixes already fit in some windows and may still lose to producer service.
-- **Next.** Derive a reusable criterion for early-work benefit under selective carry, common quality and competing producer slots, using archived calendars as controls.
-- **Stop.** Require a prediction or a design decision beyond rescoring one local experiment.
+- **Focus V2** · [V2-153](history/V2.md#v2-153). Extend the critical-path carry threshold to selections that compete for a real early service window.
+- **Known.** A fixed ordered tail is governed by all residual paths. With independent single-edge moves, the minimum critical cut gives the least carry for one tick.
+- **Next.** Decide whether early service constraints preserve a tractable cut construction or require a joint witness.
+- **Stop.** Require a transferable selection result or a strict counterexample to a plausible independent fit test.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-152) | Ordered arithmetic bounds and graph readiness can identify a useful route, while mandatory live state still excludes a full-map schedule. | Generalize the limit under selective carry and priced producer service. |
+| [V2 · Unity](history/V2.md#v2-153) | Root delay and residual path coverage determine the gain. Under independent early slots the minimum critical cut prices an exact one-tick target. | Derive the priority and allocation rule when critical actions share early service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
