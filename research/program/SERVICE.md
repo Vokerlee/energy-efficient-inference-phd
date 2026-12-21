@@ -1898,3 +1898,86 @@ producer gaps or resident weights depend on past
 block choices outside this state, extend the state
 or keep a separate joint calendar. The recurrence
 does not make the split physically free.
+
+## When a GEMM guard pays for exposing a partial sum
+
+A [whole-tile certificate](COMPOSITION.md#when-a-matrix-prefix-can-retire-a-full-relu-tile)
+changes issued work only if its result precedes the
+commitment of that work. Compare against the fastest
+allowed fixed plan at the same numerical contract and
+storage limits. In a serial cut model, write \(T(x)\)
+for that baseline's completion on input \(x\).
+The guarded plan pays \(g(x)\ge 0\) extra ticks on the
+path even on a refusal. This includes any forced
+partition, publication, fence, readout and fixed
+zero-result handling beyond the baseline. On a certified
+input it avoids \(s(x)\ge0\) ticks of baseline work, net
+of success-specific costs. On refusal it additionally
+pays \(r(x)\ge0\) ticks for continuation, such as a
+reload or refill. For a certificate event \(C\), its
+completion is
+\[
+  T(x)+g(x)+\mathbf{1}_{x\notin C}r(x)
+        -\mathbf{1}_{x\in C}s(x).
+\]
+Costs here are exposed critical-path service. If
+jobs overlap or unrelated work can issue while waiting,
+a complete calendar must first establish these
+increments, and skipped traffic needs its own accounting.
+
+For a deadline \(D\), every refused input must have
+slack \(D-T(x)\ge g(x)+r(x)\). In particular, if a
+single refused input already saturates the deadline,
+improvement elsewhere does not make this guard legal.
+For a fixed distribution and finite costs, mean
+completion improves exactly when
+\(\mathbb E[\mathbf{1}_C s]>
+\mathbb E[g+\mathbf{1}_{C^c}r]\).
+For fixed costs and \(s+r>0\), the necessary and
+sufficient mean threshold is
+\(\Pr(C)>(g+r)/(s+r)\). This is a rate for complete
+certified tiles under a particular placement. Multiplying
+scalar zero frequency by nominal matrix service does
+not estimate either side of the inequality. A suffix
+legally omitted for all inputs can be omitted by the
+fixed control; only input-varying obligations remain
+available to this comparison.
+
+The [pinned Gemmini ISA](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+makes a software control expressible: one command can
+leave an accumulated partial result and a full-width
+accumulator read avoids output scaling and activation.
+Using the documented [move-out interface](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#data-movement)
+for a host decision sends the partial state to shared
+memory before the host may decide whether to enqueue
+the continuation. An already committed loop's matrix
+tail is outside that software decision. A full export
+of one logical N128 row with four-byte accumulators
+has 512 B of payload, and 128 such rows have 64 KiB.
+These are raw payload sizes, not a claim about a
+native Gemmini tile or link rate. A fixed split that
+keeps the accumulator local is an additional comparison;
+its placement savings are not due to the guard.
+
+A narrower local interface could reduce a preactivation
+bound to a Boolean before export. It still needs
+visibility of the live partial operands, a legal time to
+sample them, and a place to hold any refused state.
+Its lower external traffic does not imply a lower
+accumulator-port requirement. If a hardware unit
+publishes only final results and permits no partial
+split with kept state, dropping the tail using the
+partial-sum certificate is impossible on that interface.
+A final zero-output encoding may still remove an
+output write if downstream readers accept its tag,
+but every suffix issue has already happened.
+
+The [Wan prefix disclosure replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
+prices 128 exposed FP32 sums under a separate
+receiver contract. Waiting for the late export reduces
+the oracle's summed improvement over the best fixed
+reference from 42 ticks to eight. The exported sums
+did not change the tested certified choice. That
+archive supports the relevance of the refusal and
+delay costs. It supplies neither ReLU tile frequency
+nor calibrated Gemmini timing.

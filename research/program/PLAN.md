@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-059](history/V2.md#v2-059). Move from a graph certificate to a physically removable obligation.
-- **Known.** Attention and GEMM–ReLU admit early proofs about future reads or writes. The tight bound depends on legal continuation and shared source coordinates.
-- **Next.** Price a cancelable command or an independently transferable output record using existing device evidence.
-- **Stop.** Scalar sparsity and selective output gating cannot be counted as skipped matrix work without a matching issue boundary.
+- **Focus V2** · [V2-060](history/V2.md#v2-060). Find where a certificate survives the cost of publication and refusal.
+- **Known.** A cut has different mean and deadline conditions. A refused input at its deadline rules out any positive exposed overhead on that path.
+- **Next.** Derive when a narrow event can replace full-state publication using the same physical port budget.
+- **Stop.** A documented full-width read proves visibility but gives neither tile frequency nor an accelerator latency claim.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-059) | Feasible continuations certify early absence in both softmax and GEMM–ReLU. Physical granularity determines whether the proof removes work. | Identify an actual cancellable suffix or independently transferable record. |
+| [V2 · Unity](history/V2.md#v2-060) | A known safe omission survives only at a physical cut that fits both publication and refusal service. | Find a local observation that beats the full-state control under equal staging. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
