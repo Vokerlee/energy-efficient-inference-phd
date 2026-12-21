@@ -1015,3 +1015,94 @@ charges a different separable implementation. Its service
 threshold cannot be reused for these streaming updates.
 Both routes still need an explicit finite-arithmetic check:
 reordering the FP32 additions can change the spatial result.
+
+### A four-vector Winograd inverse with two update banks
+
+The live-rank lower bound can be met without the 36 writes
+of the direct update recipe. Use row-major transformed
+products $m_{ij}$ for $i,j\in\{0,1,2,3\}$. A product is an
+$N$-lane vector. Define the two-component horizontal output
+of transformed row $i$ by
+$$
+h_i=(m_{i0}+m_{i1}+m_{i2},\ m_{i1}-m_{i2}-m_{i3}).
+$$
+The required spatial rows are $h_0+h_1+h_2$ and
+$h_1-h_2-h_3$. Keep two vector pairs $P,Q$. Form $P=h_0$
+and $Q=h_1$ during the first two transformed rows. Change
+basis to $P=h_0+2h_1$ while preserving $Q=h_1$. Accumulate
+row 2 directly into $Q$, subtracting the horizontal
+contribution of each product. With $Q=h_1-h_2$, emit
+$P-Q=h_0+h_1+h_2$. Then subtract the horizontal contribution
+of row 3 from $Q$ and emit $Q=h_1-h_2-h_3$. The changed
+basis lets each product in the last two rows modify just
+one state pair.
+
+This uses 28 destination updates including four
+initializations. Each of the four horizontal rows takes six
+updates, and two basis updates and two reconstruction updates
+add four. With a scale-by-two fused add, it uses 22 vector
+additions or subtractions and two fused operations, besides
+the initializations. The two reconstructed vectors can use
+their old $P$ slots before transfer. This accounts for them
+even if the hardware can forward the result to the receiver
+without an intervening write. All counts concern this specific
+recipe, with no lower bound claimed on updates over all
+possible factorizations.
+
+A schedule with one transformed product per tick is possible
+in a model with two independent state banks. Assign one bank
+to each horizontal coordinate of both $P$ and $Q$. In the
+table, subscript $k$ denotes the coordinate within a pair
+and the listed exceptional step runs with the regular update
+for that product.
+
+| Product received | Regular update | Extra update on the other bank |
+|---|---|---|
+| $m_{13}$ | Subtract from $Q_1$. | Set $P_0\leftarrow P_0+2Q_0$ after $Q_0$ completed at $m_{12}$. |
+| $m_{20}$ | Subtract from $Q_0$. | Set $P_1\leftarrow P_1+2Q_1$ after $Q_1$ completed at $m_{13}$. |
+| $m_{23}$ | Add to $Q_1$. | Set $P_0\leftarrow P_0-Q_0$ after the row-2 contribution to $Q_0$ completed at $m_{22}$. |
+| $m_{30}$ | Subtract from $Q_0$. | Set $P_1\leftarrow P_1-Q_1$ after the row-2 contribution to $Q_1$ completed at $m_{23}$. |
+
+Regular updates use at most one write per bank per tick.
+The exceptional steps also fit if each bank can source both
+register operands in its tick, and the compute and forwarding
+paths retire dependent updates at this cadence. The four
+registers occupy 2 KiB at $N=128$ in FP32, before latches and
+output staging. The model requires a separate product latch
+and timely transfer of completed outputs so the next tile can
+reclaim the four slots. For direct accumulation, 36 updates
+per 16 products exceed the 32 writes that two banks can serve
+in a steady 16-tick tile period, even if some updates are
+delayed within or between tiles. This exclusion is for the
+priced direct recipe with all destination writes. Additional
+bypass or another factorization requires its own count.
+
+**A finite exactness domain.** For each lane let all
+$m_{ij}=2^e z_{ij}$ with integer $|z_{ij}|\le B$ and a common
+exponent $e$ for the tile in that lane. All intermediate
+integer coefficients in the streamed recipe stay within
+$9B$ in magnitude. The basis term is bounded by
+$3B+2(3B)=9B$; after row 2 the magnitude of $Q$ is at
+most $6B$ and after row 3 at most $9B$. Reconstruction equals
+the sum of three horizontal terms of magnitude at most $3B$
+each. If $9B\le2^{24}$ and the scaled values stay in the
+normal FP32 range or are zero, each operation is exact in
+value under correctly rounded FP32 with the specified fused
+operation. The same bound covers the ordinary separated
+inverse on these input products. This gives a common exact
+receiver for the two local implementations on the declared
+domain. It does not imply that different matrix lowerings
+produce identical $m_{ij}$ or agree after upstream rounding.
+A signed-zero-sensitive contract needs its own check.
+
+The construction applies more broadly to a separable
+synthesis whose outer transformed rows feed separate output
+rows and whose two interior rows have cheap axis coefficients.
+Choose a stored linear combination that cancels the later
+interior row, update the other stored pair, and invert that
+basis change once the first output row is ready. This retains
+the independent receiver directions through the transition.
+A different synthesis may require costly coefficients or a
+larger value range in that basis. Those two conditions
+separate a useful change of basis from a rank-only storage
+claim.

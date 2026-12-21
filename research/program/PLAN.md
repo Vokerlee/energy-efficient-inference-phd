@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-038](history/V2.md#v2-038). Derive where early receiver output reduces simultaneous state and how update service constrains the design.
-- **Known.** Live rank is exact at static cuts of a one-pass linear receiver. A local streaming Winograd inverse requires four spatial accumulator vectors and direct updates write 36 destinations per tile.
-- **Next.** Decide whether a different factorization or receiver interface can meet the same numerical contract at lower combined cost.
-- **Stop.** A state count with unconstrained transition service cannot certify a buffer size or device choice.
+- **Focus V2** · [V2-039](history/V2.md#v2-039). A structured basis change can attain a live-state bound and satisfy a joint update cadence.
+- **Known.** A spatial inverse witness uses four vectors, two update banks and 28 logical destination updates per tile. Its finite exactness is conditional on a common lattice and range.
+- **Next.** Price matrix production, actual format and egress jointly with the local witness before recommending a device change.
+- **Stop.** A model with timely accumulator forwarding and warm local operands does not establish a wall-clock win on the accelerator.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
-| [V2 · Unity](history/V2.md#v2-038) | Outstanding receiver dependence predicts unavoidable live state and concrete update traffic. | Bound transition cost and finite arithmetic jointly. |
+| [V2 · Unity](history/V2.md#v2-039) | A change of basis connects minimum live state, update service and finite exactness. | Identify the architecture conditions that make this joint witness useful. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
