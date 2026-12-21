@@ -30,3 +30,17 @@ feedback and final outputs is therefore too weak as a generic
 software baseline. This focused documentation check does not
 establish actual last-capture latency, read-after-reload timing,
 or arithmetic equivalence to the studied quantized ConvNeXt route.
+
+## Move-in granularity and dependency release
+
+At that same revision the
+[load controller](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/LoadController.scala#L80-L115)
+tracks completion per command. The
+[reservation station](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/ReservationStation.scala#L385-L389)
+uses overlapping address ranges for load dependencies.
+Splitting commands is therefore the relevant documented
+control when comparing a new early fragment-publication
+mechanism. The
+[service comparison](../../research/program/SERVICE.md#gemmini-provides-a-compiler-control-for-fragment-publication)
+states what the ISA cannot establish about achieved timing
+or numerical compatibility.

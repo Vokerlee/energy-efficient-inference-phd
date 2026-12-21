@@ -1723,3 +1723,94 @@ improvement is a conditional fully priced
 terminal schedule in the model. Bank selection,
 their actual timing, and weight-programming
 overlap remain implementation requirements.
+
+### What fragment visibility is worth at a fixed deadline
+
+For a fixed-order contraction, let $r_i$ be the
+observable release time of the matched operands
+for fragment $i$, and $p_i$ its charged service
+on the serial execution chain. Include any
+materialization and restoration of exact continuation
+state. Assume publication proceeds on independent
+resources or is already priced in $r_i$. Any other
+predecessor affecting a fragment also belongs in
+its release time. If the final reader tail is $v$,
+the earliest finish is
+$$
+T=v+\max_{1\le i\le m}\left(r_i+\sum_{j=i}^m p_j\right).
+$$
+Induction on $t_i=\max(t_{i-1},r_i)+p_i$ proves
+attainment because there is one execution chain.
+In particular, a new command boundary with extra
+costs $c_i$ is worthwhile for deadline $D$ precisely
+when those costs fit the slack of **every suffix**:
+$\sum_{j=i}^m c_j\le D-v-r_i-\sum_{j=i}^m p_j$.
+This is the fixed-order service test specialized
+to a prefix that can be continued exactly. An
+atomic load can make all $r_i$ equal to the last
+byte's arrival even with idle compute and independent
+banks. Conversely a visible fragment cannot help
+if those operands cannot read while ingress is busy.
+
+In the Wan terminal calendar, two-fragment static
+dispatch gives an intermediate cost point. Merging
+the first two portions releases its 68-slot
+dispatch at 3,296. The third fragment starts at
+3,364, finishes its 37 slots at 3,401 and enters
+the same 13-slot tail. The overall finish is
+3,414. Splitting after the first portion instead
+leaves a 70-slot final dispatch starting at 3,344
+and finishes at 3,427. Both use a single FP32
+handoff between dispatches and charge 1,024
+extra result bytes versus one whole dispatch.
+With three fragments, the finish is 3,394 and
+the extra result traffic is 2,048 B. The unsplit
+control finishes at 3,458. These are all the
+contiguous partitions of three portions. Thus
+a 3,420 deadline needs only a two-fragment
+interface in this class, and a 3,400 deadline
+needs three fragments. At deadline 3,400, an
+equal further serial cost per fragment can be
+at most six slots; for a deadline of 3,457
+that cost can be at most 29 slots. The actual
+command and port events can consume nonuniform
+slack and should be tested separately.
+
+## Gemmini provides a compiler control for fragment publication
+
+The pinned
+[Gemmini ISA](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+makes a programmable compiler-only control plausible.
+It exposes dimensions and a local address for each
+`mvin`, separate load and execute controllers, and
+accumulator addresses with explicit accumulation and
+full-width reads. In the
+[load implementation](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/LoadController.scala#L80-L115),
+the tracker counts the bytes of a command and reports
+its completion by command ID. The
+[reservation station](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/ReservationStation.scala#L385-L389)
+records execute hazards against overlapping older
+load address ranges, then
+[clears them on load completion](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/ReservationStation.scala#L577-L589).
+In that command path, an execute command overlapping
+a still-pending move-in does not obtain a separate
+dependency release for just the portion it needs.
+Separate shorter move-ins can expose distinct
+completion events and avoid dependencies on
+disjoint later loads.
+
+Therefore the appropriate first control is to
+split the existing move-in and exact continuation
+commands and allocate their addresses to avoid
+crossing hazards, rather than adding a readiness
+mechanism solely because whole commands wait.
+One shared DMA and finite queue space can still
+prevent short commands from sustaining the original
+burst. A further hardware publication mechanism is
+relevant only if it preserves that burst and fits
+the deadline when existing command granularity or
+overhead cannot. The cited interface establishes
+the allowed address and dependency controls. It
+does not establish the BF16/FP32 sequence required
+by the Wan witness, the modeled bank bandwidths,
+or realized overlap for those particular dimensions.
