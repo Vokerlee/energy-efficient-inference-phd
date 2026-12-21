@@ -2144,3 +2144,96 @@ valid on the admitted inputs or an analysis of the
 actual reachable support. Dropping that requirement
 and fitting a linear link from sampled activations
 does not certify either part of the interface.
+
+## One exact hint before a nonlinear mask is known
+
+Let a mixed tensor graph expose two independent
+$B$-lane vectors $X,Y$ of bits, with $B\ge1$.
+Before the early decision the producer sees $X,Y$
+and issues one message. The controller knows $X$
+and must recover $Y$, for example as a routing
+descriptor. At the late reader the original $X$
+is no longer present, $G$ is disclosed, and the
+reader sees $Q=Y\oplus(G\odot X)$ and must recover
+$X$. Here $G$ can be any independent binary mask,
+$\oplus$ is bitwise addition modulo two, and
+$\odot$ is lane-wise multiplication. Neither
+early endpoint knows $G$ before sending the
+message. The same message serves both readers,
+with no other prefix-dependent state.
+
+This is a finite mixed operator graph, not an
+assumption that arbitrary tensor arithmetic is
+linear over bits. A matrix stage can propagate
+the binary operands in BF16. For bits, the
+masked vector operation can be implemented with
+$\operatorname{ReLU}(G+X-1)$ for the product,
+and $a+b-2\operatorname{ReLU}(a+b-1)$ for
+the exclusive-or of two bits. These additions,
+signed unit offsets and multiplications by two
+are exact in the declared finite arithmetic.
+Each fixed mask gives an affine support over
+the binary field, but the mask is a late
+nonlinear branch parameter.
+
+**Known mask.** A $B$-bit hint
+$Y\oplus((\mathbf 1\oplus G)\odot X)$
+works for both readers. The early controller
+cancels the known expression in $X$; the later
+reader XORs the hint with $Q$ to obtain $X$.
+At least $B$ bits are necessary because the
+early controller must recover all $2^B$
+possible values of $Y$ for fixed $X$.
+
+**Unknown mask.** Exactly $B+1$ bits are
+necessary and sufficient, even allowing a
+nonlinear encoder. For each fixed message,
+the early decoder allows at most one $Y$ for
+each $X$. A message cannot occur at two
+complementary values $X$ and $\overline X$:
+if the associated values are $Y,Y'$, choose
+$G=Y\oplus Y'$. The two histories then have
+the same $Q$ and mask, while their required
+late values differ. At most $2^{B-1}$ of the
+$2^{2B}$ pairs can share any one message,
+forcing at least $2^{B+1}$ messages.
+
+For attainment let $R$ be the cyclic shift
+$(RX)_i=X_{i+1}$, with wrap at $B$. Send
+$(U,X_1)$, where $U=Y\oplus RX$. The early
+controller can recover $Y$ directly. At the
+late reader set $V=Q\oplus U$ and use
+$$
+X_{i+1}=V_i\oplus G_i X_i.
+$$
+Starting from the transmitted $X_1$ determines
+all coordinates; the wrap equation holds on
+every admitted input. Thus lack of an early
+mask costs one bit across the whole vector,
+not one bit per lane or a retained copy of
+$X$. The mask itself remains a separately
+required late observation.
+
+**Physical alternatives.** Segmenting the rotation
+into groups of at most $\ell$ lanes and sending
+one anchor per segment gives $B+\lceil B/\ell\rceil$
+bits and at most $\ell-1$ dependent recurrence steps
+per segment. Within a segment, these recurrences
+are affine maps of one bit. Their associative
+composition allows a parallel prefix circuit if
+its ports, fan-in and depth can be afforded. The
+individual recurrence is exact, whether serial or
+parallel. A bit-optimal message is not necessarily
+the schedule-optimal one.
+
+For $B=128$ the cyclic record uses 129 bits and
+eight segments of 16 lanes use 136 bits, or 17
+packed bytes. Both that record and two separate
+raw 128-bit fields fit in one 32 B transfer if
+each record occupies its own aligned slot. Hence
+this exact coding difference cannot by itself
+reduce the number of transfers on such an
+interface. Packing multiple adjacent records or
+using bit-addressed state could change the physical
+result, but then the concurrent lifetimes and
+the decode schedule must also be compared.
