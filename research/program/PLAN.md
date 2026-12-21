@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-026](history/V1.md#v1-026). Judge the architectural significance of simultaneous publication and read service.
-- **Known.** A static terminal stream saves 64 modeled slots at the same exactness, ingress and memory capacity by reading completed portions during later writes.
-- **Next.** Synthesize the class of graph and service conditions that justify this capability and compare the closest independent interface.
-- **Stop.** A measured speed or energy gain cannot be inferred from the modeled terminal ledger.
+- **Focus V1** · [V1-027](history/V1.md#v1-027). Determine when existing compiler controls already provide the predicted hardware capability.
+- **Known.** A suffix deadline prices the least useful fragment granularity. Gemmini has command-level move-in dependencies and a plausible compiler-only split.
+- **Next.** Compare paid command fragmentation and producer publication under one exact resource contract, or delimit what remains unobservable.
+- **Stop.** An existing ability to split commands does not establish a sustained burst or the correct downstream arithmetic.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-026) | A static change of publication and bank service crosses the Wan tail bound at fixed accuracy and capacity. | Establish which existing interfaces could implement the conditional schedule or falsify its broader use. |
+| [V1 · Contribution](history/V1.md#v1-027) | A constructive suffix bound predicts the least fragment granularity and supplies an existing compiler control. | Determine which physical cost can make explicit publication necessary. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
