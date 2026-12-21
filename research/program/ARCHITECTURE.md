@@ -1461,3 +1461,41 @@ as design constraints. It does not impose that slot
 size on a weight-specific SDXL format, exclude
 joint coding of spatial rows, or apply the sparse
 witness's actual weight traffic to SDXL.
+
+### A conditional narrow slot in the replay budget
+
+The [operand-bound certificate](COMPOSITION.md#certifying-a-narrow-partial-from-operand-bounds)
+gives 336 B of exact payload for an N128 prefix on
+its restricted domain. A 16 B header makes a 352 B
+slot, aligned to 32 B. That meets the necessary
+width for the boundary-clipped patch traffic case
+above. It does not meet the 349 B screen when each
+padded patch is transferred in full. Storage alignment
+and activation fetch geometry affect the answer
+even though neither changes the numeric guarantee.
+
+The remaining capacity margin is small. A live set
+of $r$ items, including $u$ FP32 fallbacks, costs
+$352r+160u$ bytes. At the 5,955 live slots required
+by the boundary-clipped screen, a 2 MiB arena
+leaves room for only six wide items and no further
+full slot, even before scratch or the port schedule.
+This is an inventory constraint on any schedule
+that reaches that live count, not a bound on how
+often the fallback occurs. A predictor with high
+mean admission coverage still cannot justify that
+reservation on a workload with highly correlated
+range failures. An early certified admission decision
+can instead choose a different route before producing
+live state.
+
+The prefix tables need two signed sums per lane and
+group. Even with one shared input range, evaluating
+a lane-specific offset may need two integer products
+and an addition per lane at each cut unless cached
+or incorporated into the output path. Packing,
+restoration and the needed state reads are additional.
+A design can use this certificate as input to the
+joint timing and capacity test. The width alone does
+not establish a traffic-saving replay schedule or
+admission on native SDXL weights.

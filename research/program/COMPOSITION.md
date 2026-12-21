@@ -1796,3 +1796,80 @@ downstream consumer if the rest of the operation
 order is unchanged. Any dynamic lattice metadata,
 restore time or inspection cost belongs to the
 service budget.
+
+### Certifying a narrow partial from operand bounds
+
+Suppose weights and activations at a scheduled cut
+already have exact integer coordinates in known
+dyadic units. Let the integer weight at output lane
+$j$ and position $i$ be $w_{ji}$. Assume the prefix
+arithmetic is exact on this domain in a common
+lattice unit for that lane. For example, a bound of
+$2^{24}$ on the sum of absolute integer product
+magnitudes ensures exact FP32 accumulation when
+scaling stays within normal range or at zero.
+This condition is on the actual prefix order,
+independently of later output rounding.
+
+Group source coordinates by a bound that is available
+before committing the record. For group $g$, let
+all its integer coordinates lie in $[l_g,u_g]$.
+For each prefix and output lane, prepare
+$P_{jg}=\sum_{i\in g}\max(w_{ji},0)$ and
+$N_{jg}=\sum_{i\in g}\min(w_{ji},0)$.
+The partial lies between
+$$
+L_j=\sum_g(l_g P_{jg}+u_g N_{jg}),\qquad
+U_j=\sum_g(u_g P_{jg}+l_g N_{jg}).
+$$
+The endpoints are attained on the independent box:
+choose each coordinate at the sign-dependent endpoint.
+If multiple positions read the same source coordinate,
+first sum their weights for this endpoint calculation.
+That preserves the exact prefix value and may shrink
+the interval. Certify the underlying FP32 order with
+the absolute bound on the uncombined operations.
+If known affine residue classes also apply, use a
+common divisor of their coefficient-weighted strides
+when indexing lattice points between the endpoints.
+
+Encode the integer offset from $L_j$ with
+$\lceil\log_2(U_j-L_j+1)\rceil$ bits in the unit-stride
+case. The decoder reconstructs $L_j$ from the same
+header and weight summaries and restores the exact
+FP32 value before continuing in the original order.
+The record can be narrow even when its location
+in the numeric range changes by a large amount.
+The header is part of the record. Reconstruction
+work, signed-zero constraints and any simultaneous
+uncompressed copy must be charged.
+
+For a concrete sufficient domain, take a K axis of
+length at most 4,608, integer weights of magnitude
+at most seven and unsigned activation coordinates
+at most 255. Let the BF16 inputs and weights
+already represent these dyadic coordinates exactly.
+The absolute product sum is at most 8,225,280
+integer units, within the FP32 exact-integer bound.
+If the activation range in a source patch is at
+most 64 integer units, the width of every prefix
+interval is at most $64\cdot4{,}608\cdot7=2{,}064{,}384$.
+Thus every lane fits in 21 bits. A single patch
+range descriptor plus precomputed signed summaries
+suffices to certify any prefix on this domain.
+This is a restricted exact operand family. It does
+not convert arbitrary BF16 activations or weights to
+bounded integers with a guarantee of no error.
+
+Timing determines whether this certificate is usable.
+If the input path supplies a verified range before
+the first irreversible storage commitment, the
+dispatcher may reserve a narrow slot on success and a
+wide one otherwise. A statistic established only
+after that commitment cannot certify past capacity.
+A wide fallback that may be needed after a narrow
+admission must have a reserved destination, a
+recomputation path, or a separately proved admission
+rule. Statistics gathered from only part of the
+patch cannot establish its full range without an
+independent bound on the unseen positions.
