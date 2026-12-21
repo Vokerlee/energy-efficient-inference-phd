@@ -212,3 +212,74 @@ static scope and return only if a verified timing gap yields an
 allocation or deadline gain against the existing-interface control.
 Use the [precision observation comparison](ADMISSION.md) for a
 separate test of genuinely late information.
+
+## Independent transfer check at an SDXL residual barrier
+
+The [archived SDXL residual tile](https://github.com/Vokerlee/tensor-inference-experiments/blob/03f1dbdef060abdfcb36094d7c2b8e01cda33a48/reports/statistics/2026-12-20-sdxl-shortcut-layer-calendar/README.md)
+tests a different physical choice. A dedicated shortcut reader
+removes 8,192 ticks of argument-port work in the winning
+narrow-DMA cases. With both main-path convolutions using the
+same array, the best completed tile remains 658,576 ticks at
+a 128 KiB persistent quota and 658,552 ticks at 512 KiB,
+with or without the dedicated reader. The alternative early
+shortcut placements already available on the shared port
+improve over the late-only route. The cost difference in a
+single component is therefore insufficient to recommend a port.
+
+There is an architecture restriction that persists beyond the
+tile's chosen issue order. In the [shortcut retention model](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
+the second spatial GroupNorm delays the join across the whole
+map. Before that barrier, the exact shortcut for a row may
+remain resident as a projected value or as its original
+activation. Outside the retained arena, the row can be served
+by rereading the raw activation or by writing and rereading
+the projection. Exclude recomputation, any additional smaller
+equivalent representation, and a delayed producer that avoids
+creating the row in this interval. Let $n$ be the number of
+rows, $s$ the exact projected bytes per row, and $2s$ the
+exact raw bytes in the width-halving case. Across the two phases
+each nonresident row costs at least $2s$ bytes beyond the
+common initial production. A resident projected row costs
+$s$ bytes of arena; an exact raw row costs $2s$. Thus even
+arbitrary per-row allocation and mixtures of early and late
+projection satisfy
+$$
+B_{\rm transfer}\ge 2s\max\{0,n-\lfloor C/s\rfloor\}
+$$
+for $C$ bytes available through the whole barrier. The proof
+grants all retained rows the smaller projected footprint. It does
+not assume equal allocation across cohorts or the worst placement
+order. It ignores port and matrix contention during projection.
+The chosen time interval must cover both the writes and the
+later reads that are counted.
+
+For the archived K512/N256 shape with BF16 output,
+$n=262{,}144$ and $s=512$ B. Even giving the shortcut all 64 MiB
+permits at most 131,072 projected rows to remain resident.
+At least 128 MiB of backing transfer is then necessary under
+these alternatives. At 32 B/tick, this is at least 4,194,304
+ticks of demand on that modeled backing resource across the
+whole map. This is a work lower bound, not a measured
+whole-layer time. Any other values sharing the arena reduce its
+available $C$. The dedicate-reader option only changes the local
+argument path, so it leaves this lower bound unchanged. A
+representation no larger than 256 B per row would be necessary
+to retain the entire projection within 64 MiB even before
+metadata or other reservations. Representability at that width
+has not been established for the archived branch.
+
+This transfer has the same proof structure as the SANA
+[compulsory-work cut](SERVICE.md#deriving-simultaneous-state-from-a-protected-deadline),
+but a different binding mechanism. The SDXL live set comes from
+a shared numerical barrier across rows. The SANA live set is
+forced by how much matrix work fits after the input becomes
+available. A local port improvement is plausible only where
+it changes the priced complete schedule and leaves the relevant
+cut constraints satisfiable. For this SDXL scope the strongest
+recorded control rejects the dedicated reader as a standalone
+recommendation. Test a new representation, a genuine change to
+the normalization dependency, or a separately achieved release
+only if it can change that joint comparison at the same
+residual accuracy. A rewrite that changes the normalization
+result or introduces an extra uncopied source is a different
+contract.
