@@ -1414,3 +1414,50 @@ weight-only bound at $c=4$ is 224 MiB, below the
 512 MiB raw reread, so this bound does not exclude
 that case. No native timing or unmodeled operand
 format is inferred.
+
+### How much would an exact partial code have to save?
+
+In the C512 case of the
+[row-independent replay bound](#a-replay-traffic-bound-independent-of-row-grouping),
+keep $K=36$, $c\le4$, the 2 MiB result arena and the
+unmodified dense panel schedule. Suppose one fixed-size
+slot contains one N128 partial, now using $a$ packed
+bytes. Even granting the whole arena and no spill,
+$R=\lfloor2\,\mathrm{MiB}/a\rfloor$. With the
+32×32 tiled patch reads, charge a full 18×18 seed
+patch even at the boundary. Activation traffic then
+decreases by 175 MiB per full map. A strict improvement
+needs fewer than $175\,\mathrm{MiB}/32{,}768=5{,}600$
+weight fetches. The panel bound thus requires at
+least 5,993 concurrent partial slots, or $a\le349$ B.
+Uniform integer bit widths per lane must be at most
+21 bits even with perfect packing and no metadata.
+If boundary patches are clipped at both ends of each
+axis, the low-resolution fetch covers $286^2$ pixel
+instances rather than $288^2$. The new activation
+saving is 184,676,352 B. Strict improvement permits
+at most 5,635 panel fetches, requiring at least 5,955
+slots and $a\le352$ B, or 22 bits per lane. These
+are necessary widths; the true crossover can be
+stricter once the service and other storage are
+charged.
+
+The [24-bit-magnitude continuation witness](COMPOSITION.md#a-rounded-receiver-can-require-more-bits-than-its-output)
+requires a 400 B fixed slot even though the result
+is BF16. An architecture promising one such slot
+format for the whole witnessed operand class cannot
+guarantee either width merely from the result
+type. In fact, if all 64 MiB of the low-resolution
+seed must be fetched at least once, even perfect
+spatial reuse leaves at most 192 MiB of activation
+savings. A 400 B fixed slot gives a weight traffic
+lower bound of 200 MiB before rounding to complete
+fetches, since
+$32{,}768\,m(36-4)\,400/(2\,\mathrm{MiB})=200\,\mathrm{MiB}$.
+Thus the wider universal slot fails even that
+optimistic traffic test under the same cap. This
+comparison keeps the dense schedule and fixed slots
+as design constraints. It does not impose that slot
+size on a weight-specific SDXL format, exclude
+joint coding of spatial rows, or apply the sparse
+witness's actual weight traffic to SDXL.

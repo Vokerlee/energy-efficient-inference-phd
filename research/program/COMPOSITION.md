@@ -1725,3 +1725,74 @@ raw bypass latency. The reduced write count then
 cannot by itself justify the one-port route. This is
 a parametric schedule and a condition for choosing a
 route, with no measured device throughput implied.
+
+### A rounded receiver can require more bits than its output
+
+Consider an ordered FP32 contraction with BF16
+operands and a BF16 result. The encoder must retain
+a fixed-size record of its partial sum before an
+independent tail of BF16 operands becomes available.
+It cannot replay the prefix or access any other
+prefix-dependent side record. The decoder must
+produce the same result for every admissible tail.
+This is the numeric condition in a cut-retention
+contract; the physical cost of the record depends on
+where it is kept and how many such records coexist.
+
+For one output lane, use three prefix coefficients
+$1,2^8,2^{16}$. All coefficients and every signed byte
+digit from $-255$ to $255$ are exactly representable
+in BF16. Using all three digits with a common sign
+reaches every integer $u$ from $-(2^{24}-1)$ to
+$2^{24}-1$. The ordered FP32 prefix computes it
+exactly. Permit an independently supplied tail with
+the same coefficients and the same signed-digit
+domain. For two distinct prefix values $u,v$, choose
+the same tail representing $-u$. The first result is
+exactly zero. For like signs, every intermediate in
+the second calculation remains in the exact integer
+range, and the final difference $v-u$ is nonzero.
+For opposite signs the tail terms and $v$ have the
+same sign, and rounding cannot yield zero. Zero cases
+follow by direct addition. BF16 rounding preserves
+the distinction between zero and a nonzero result
+of magnitude at least one. The argument even
+separates the two outputs under a uniform absolute
+error budget strictly below one half.
+
+Replicate the construction on 128 disjoint lane
+inputs. There are $(2^{25}-1)^{128}$ jointly reachable
+prefix states. Any two differ in at least one lane,
+and choosing a tail that cancels one of the vectors
+distinguishes them. Even a record with arbitrary
+cross-lane coding needs
+$\lceil128\log_2(2^{25}-1)\rceil=3{,}200$ bits.
+The equality follows from
+$(1-2^{-25})^{128}>1/2$. A 25-bit signed integer
+for each lane attains this bound on the constructed
+prefix family. The construction also has the
+geometry of an interior C512, 3×3 convolution after
+nearest-neighbor doubling by two. At an even-even
+output position the first and last spatial taps read
+distinct low-resolution pixels. Assign three disjoint
+channels per lane at the first pixel for the prefix
+and the same channels at the last pixel for the
+tail, with all other terms zero. Use tap-major
+ascending K and cut after the first tap. This is a
+family of legal coefficients and inputs, not a
+claim about captured SDXL weight values or about
+joint encoding across different spatial rows.
+
+The lower bound addresses distinguishability, not the
+number of bits in a BF16 output. A positive width
+certificate requires a narrower domain for the
+partial. For example, if it is guaranteed to take
+values on a known dyadic lattice in a known bounded
+interval, store the exact integer lattice index in
+the number of bits needed to name those values.
+Restore the original FP32 partial before the next
+operation. This preserves even a nonlinear
+downstream consumer if the rest of the operation
+order is unchanged. Any dynamic lattice metadata,
+restore time or inspection cost belongs to the
+service budget.
