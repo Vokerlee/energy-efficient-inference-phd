@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-107](history/V2.md#v2-107). Derive a common selection rule for forwarding data from alternative exact observations.
-- **Known.** On the GRN calendar the producer fork fits the arena and saves two port beats. The late shared fork has enough time but insufficient staging.
-- **Next.** For a fixed primary calendar, choose exact-data capture times and write slots jointly under queue limits. Check when a strictly stronger architecture changes the choice over a declared graph family.
-- **Stop.** A model with free forwarding or fungible records gives no architecture conclusion until service, identity and visibility are matched.
+- **Focus V2** · [V2-108](history/V2.md#v2-108). Check the boundary of the capture-and-write selector under atomic groups or distinct reader deadlines.
+- **Known.** With a common deadline, exact tap choices and addressable beats, a time-set cut identifies whether extra staging or port service removes the obstruction.
+- **Next.** Derive when actual burst ordering or receiver deadlines destroy the guarantee, and identify a graph interface where regrouping gives a provable gain.
+- **Stop.** A device proposal needs both a feasible common contract and a priced difference from the strongest unchanged dataflow.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-107) | Read forwarding saves service only when the exact data are visible and their queue fits its drain. | Select among multiple existing observation points without assuming free service. |
+| [V2 · Unity](history/V2.md#v2-108) | A physical cut jointly prices alternative observations, queue slots and deadline service. | Identify the strongest exact interface with genuine atomic groups or distinct readers. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

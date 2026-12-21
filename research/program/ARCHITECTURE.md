@@ -2762,3 +2762,145 @@ It does not establish those
 implementation properties or
 repair the late shared-port
 rejection on its own.
+
+## Joint selection of forwarding and write slots
+
+Consider a fixed primary calendar and a
+set of named unit beats required at one
+destination by the boundary \(D\).
+Beat \(i\) can be tapped without changing
+the primary events at any tick in
+\(R_i\subseteq\{0,\ldots,D-1\}\).
+Those events expose the same exact
+word for its destination address.
+At tick \(t\), the leftover staging
+capacity in units of one beat is \(b_t\)
+and the destination can accept \(c_t\)
+writes after other reservations.
+Arrivals must hold staging space
+during their write tick, with space
+released before arrivals at the next
+tick. Beats can be issued in any order
+to their distinct addresses. Tapping
+itself has no competing service in
+this model.
+
+**Exact selection.** Use a time-expanded
+flow. The source supplies one unit to
+each required beat node. That node can
+choose any incoming-staging vertex
+\(v_t\) for \(t\in R_i\).
+The arc from \(v_t\) to the
+post-allocation vertex \(u_t\) has
+capacity \(b_t\). From \(u_t\),
+a write can go to the sink
+with capacity \(c_t\), or retain
+the beat on an unconstrained
+arc to \(v_{t+1}\) if \(t+1<D\).
+An unconstrained arc can have
+capacity larger than the total
+number of beats. A flow that
+saturates the source realizes
+precisely a valid route. Each beat
+chooses one tap, occupies every
+intervening staging slot including
+its write tick and reaches its
+own address. Conversely every
+schedule traces such paths.
+Integral capacities give an
+integral solution and path
+decomposition recovers the named
+beats. The construction extends to
+per-tick admission quotas by having
+new taps pass through a separate
+quota arc before they meet carried
+beats.
+
+**Which time sets certify failure.**
+With no separate tap quota, define
+for any tick set \(P\)
+\[
+  m(P)=\#\{i:R_i\subseteq P\},
+  \qquad
+  k_t(P)=
+   \begin{cases}
+     \min(b_t,c_t), & t=D-1\ \text{or}\ t+1\in P,\\
+     b_t, & \text{otherwise}.
+   \end{cases}
+\]
+Then a complete transfer is possible
+if and only if for every \(P\)
+\[
+                m(P)\le\sum_{t\in P} k_t(P).
+\]
+To see this, fix the source side
+of a cut on incoming-staging nodes
+to be the ticks in \(P\).
+Put each beat node on that side
+precisely when all its tap options
+lead into \(P\); doing so avoids
+cutting its unit source arc.
+At a tick in \(P\), one can cut
+the staging arc. The alternative
+is to keep \(u_t\) on the source
+side and cut the write arc, which
+is allowed only at the last tick
+or when its carry stays in \(P\).
+Each such choice is independent
+given \(P\). At ticks outside
+\(P\) there is no advantage to
+keeping \(u_t\) on the source side.
+This gives the displayed cut cost
+plus the number of untrapped beats.
+The max-flow/min-cut condition
+proves sufficiency. It also
+provides a concrete violated time
+set when a feasible schedule
+does not exist. Repeated observation
+opportunities can make a disconnected
+time set decisive.
+
+**Constructed checks.** With three
+ticks and \(b_t=c_t=1\), consider
+beats with tap sets \(\{0,1,2\}\),
+\(\{0,1\}\) and \(\{1,2\}\).
+Taking all earliest taps overflows
+tick zero. All latest taps overflow
+tick two. A joint assignment taps
+the second beat at zero, the third
+at one and the first at two, with
+immediate writes. In a separate
+case all three beats have tap set
+\(\{0,2\}\) and the same capacities.
+Every contiguous tick set passes
+its inequality. The set \(\{0,2\}\)
+traps all three beats but has
+capacity two. Increasing only the
+first staging capacity to two
+allows the first pair to be
+carried across the gap and drained
+over ticks zero and one. Increasing
+only write service at tick two
+leaves one staging slot there
+and does not resolve that cut.
+The example distinguishes a
+buffer change from a port change
+at identical data and deadline.
+
+This test combines alternative
+capture events with the
+[fixed-calendar FIFO bound](#when-forwarding-a-paid-read-still-needs-a-queue).
+It does not replace the primary
+matrix and vector schedule. If
+individual deadlines differ,
+an anonymous aggregate sink count
+can deliver the wrong beat early.
+For example a beat required
+after tick zero that can only
+be tapped at tick one cannot be
+made timely by writing a different
+beat at zero. Fixed-order output,
+unsplittable multi-beat records
+or a physical FIFO with additional
+head-of-line constraints likewise
+require explicit handling.
