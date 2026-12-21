@@ -3136,3 +3136,85 @@ partition retroactively. A local correction that provably
 serves some histories within their deadlines can remove just
 those interval demands, but its parameters, arithmetic and
 needed retained inputs still consume the declared resources.
+
+## The remaining reader response determines live correction state
+
+Fix a legal ordered calendar of origin arrivals and exact
+reader publications. Take a cut after each event that
+can separate arrivals from publications. Condition on
+fixed metadata and residual values available wherever
+needed. Past arrivals cannot be reread, past publications
+cannot feed back, and the set of possible remaining inputs
+is the same for every admitted past at this cut. Further
+assume that every reader is ready by its publication event,
+meaning its required exact output is determined by the
+arrivals up to that event. A publication includes every
+history-dependent value the receiver requires at that
+boundary. All other history-dependent data surviving the
+cut count toward the state.
+
+For each possible past, consider its function from the
+remaining arrivals to the tuple of still-unpublished
+reader outputs, indexed by publication event. The number
+of distinct such functions is exactly the minimum
+number of distinct logical states at the cut. For the
+lower bound, different functions disagree on a common
+continuation. Equal states followed by that continuation
+would give equal outputs, violating the contract.
+For sufficiency, store a label for the function. At an
+arrival, restrict the function to the newly received
+value. At a publication, its next output is independent
+of future arrivals by the readiness condition, so emit
+it and delete that tuple component. Each operation
+determines the next label from the present label and
+event. Independently minimal label widths at all cuts
+are thus simultaneously achievable by unrestricted
+event transitions. This is a fixed-width state result.
+If transition scratch, combinational depth, ports
+or runtime metadata constrain the implementation, those
+costs must be proved separately. The same-continuation
+assumption matters: conditioning on past-dependent
+sets of legal continuations makes equality of functions
+on a shared domain unavailable as a general partition.
+
+For independent finite origins in the
+[mixed reader construction](COMPOSITION.md#shared-translation-state-at-a-mixed-reader-cut),
+write \(P_t\) for the arrived origin indices and \(F_t\)
+for the pending reader rows. Let \(A_{P_t}\) be the
+joint alphabet for the arrived origins, with a product
+set across the cut, and \(B\) the fixed matrix of
+correction coefficients. Two pasts induce the same
+remaining response if and only if their partial
+corrections \(B_{F_t,P_t}a_{P_t}\) agree. Their future
+contributions are equal for each common continuation,
+and an unequal partial correction then remains unequal
+in the exact output. The bit bound and a realizing
+logical state are therefore
+\[
+             \left\lceil
+               \log_2 |B_{F_t,P_t}A_{P_t}|
+             \right\rceil .
+\]
+An arrival adds a column times its origin to the
+pending response. A publication reads the completed
+correction row and removes it. At a final cast the
+partial-sum image is still sufficient when it supports
+the specified final operation, but may be too fine:
+different partial sums can give identical rounded outputs
+for every allowed continuation.
+
+For a service comparison take independent unsigned
+eight-bit origins \(a,b\), with \(a\) arriving first.
+The exact required reader corrections are \(a\) and
+\(a+b\). If the linear reader of \(a\) can be served
+before \(b\) arrives, the needed state between events
+is eight bits through that publication and nine bits
+after arrival of \(b\). Storing \(a\) until the
+arrival and then keeping their nine-bit sum realizes
+the bound with one addition. If both publications
+must follow \(b\)'s arrival, then at the cut before
+either publication the reachable pairs \((a,a+b)\)
+are all distinct, so the exact minimum is sixteen bits.
+The same alphabet, coefficients, eventual outputs
+and latest deadlines can exhibit either peak, with only
+the early service opportunity changed.

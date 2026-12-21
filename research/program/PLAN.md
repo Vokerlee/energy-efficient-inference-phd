@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-142](history/V2.md#v2-142). Compare exact live correction state with literal origins across a sequence of reader deadlines.
-- **Known.** Overlapping normalization gathers determine the removable component shifts. The finite image of matrix corrections determines the joint bit bound, and border padding can change it.
-- **Next.** Derive when early correction publication reduces peak state after charging dependencies, conversion and reconstruction.
-- **Stop.** Require a strict comparison on a legal reader calendar and preserve same-quality controls.
+- **Focus V2** · [V2-143](history/V2.md#v2-143). Transfer the correction liveness bound to an explicit lowering and equal-deadline service comparison.
+- **Known.** Exact logical state is determined by remaining reader responses, including the timing of possible publications.
+- **Next.** Identify an origin correction with a real existing service path and compare early publication against a static fused or relocated control.
+- **Stop.** Require a bottleneck or a formal exclusion after charging all data lifetimes and service slots.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-142) | Normalization components and the matrix correction image determine the exact distinctions to preserve. Rank alone does not determine state bits. | Price common, direct and staggered correction at equal reader deadlines. |
+| [V2 · Unity](history/V2.md#v2-143) | For common continuations the remaining reader response determines exact state, and an early publication can change the bound. | Transfer to a lowering and compare against every applicable static bypass. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
