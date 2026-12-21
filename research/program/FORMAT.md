@@ -463,3 +463,124 @@ A comparable guarantee must use its actual period,
 include the relevant tie information, or establish that
 no tie is reachable. Alignment of scales does not by
 itself justify dropping the residue.
+
+## Composing exact records through monotone stages
+
+At cut $t$ let the authoritative scalar state be an integer
+$x_t$ in a finite interval $I_t$. A subsequent operation
+observes a control or contribution $z$ in a known set $Z_t$
+and makes the update
+$$
+x_{t+1}=F_t(x_t,z), \qquad o_t=G_t(x_t,z).
+$$
+The output $o_t$ can be a tuple of emissions to different
+readers, or it can be empty. Every legal choice of $z$ is
+available for every state at this cut, and every updated
+value lies in $I_{t+1}$. For a fixed $z$, $F_t$ is
+nondecreasing in $x_t$ and each coordinate of $G_t$ is
+nondecreasing. All specified emissions must be reproduced
+exactly. The endpoint receiver can be treated as the last
+emission with no subsequent state. The sequence of $z$
+values is observed only at its specified update events.
+
+Let $E_t$ be the set of adjacent edges at which the state
+at cut $t$ must be distinguished for at least one future
+continuation. Set the edge set after the final emission
+to empty and pull it backwards. An edge $(x,x+1)$ in
+$I_t$ belongs to $E_t$ if there exists $z\in Z_t$ such
+that either
+$$
+G_t(x,z)\ne G_t(x+1,z)
+$$
+or the interval of adjacent edges between $F_t(x,z)$
+and $F_t(x+1,z)$ intersects $E_{t+1}$.
+The second test is empty when both updated values agree.
+This recurrence treats an output to another branch as
+an obligation at its actual emission time. Moving that
+obligation later is a change to the model.
+
+For any fixed continuation each emitted coordinate is a
+monotone function of the current state. Therefore any
+edge witnessed by that continuation also separates all
+pairs on opposite sides of the edge. Adjacent states
+with no distinguishing edge agree for every continuation.
+The equivalence classes are exactly the contiguous runs
+separated by $E_t$, and $1+|E_t|$ labels are necessary
+and sufficient. A joint sequential implementation exists
+at these dimensions: once $z$ arrives, apply the step to
+a fixed representative of the current run. All states in
+that run yield the same $G_t$ and an updated state in
+the same next run, by the recurrence. Emit the prescribed
+outputs and keep that next label. This proves closure
+across the cuts. It specializes the established notion of
+[compatible state reduction](../../literature/papers/1993-kam-exact-state-minimization.md)
+to intervals and explicit propagated boundaries. It does
+not assume that a general quotient is cheap to update or
+that each individual emission's code suffices for the
+rest of the graph.
+
+For every fixed $z$, each future boundary pulls back
+through a monotone $F_t$ to at most one current boundary.
+Different future $z$ values can nevertheless produce
+disjoint boundaries. For example start with an integer
+$x_0\in[0,2^T]$ and add $z_t\in\{0,2^t\}$ at each stage
+$t=0,\ldots,T-1$. Emit just the final bit
+$\boldsymbol{1}\{x_T\ge2^T\}$. All $2^T$ shifts from
+zero through $2^T-1$ can occur. The pulled-back thresholds
+are precisely $1,\ldots,2^T$. The initial record has
+$2^T+1$ distinct classes and needs $T+1$ bits, although
+each update sees one bit and the final receiver emits
+just one. A coincident threshold set or a common lattice
+can give a much smaller implementation. A final small
+alphabet alone provides no such guarantee.
+
+### Quotient updates without reconstructing the residue
+
+One simple physical candidate stores only
+$q=\lfloor x/g\rfloor$ for an integer $g\ge1$.
+For an observed update $F(x)=ax+b$ with integer $a\ge0$,
+suppose the next field stores $\lfloor F(x)/h\rfloor$
+for an integer $h\ge1$. On a complete current cell
+$x=gq+r$, $0\le r\le g-1$, the exact next code is
+determined by $q$ if and only if
+$$
+\bigl((agq+b)\bmod h\bigr)+a(g-1)<h.
+$$
+The arithmetic residue is in $[0,h-1]$.
+To prove the test, compare the earliest value in the
+cell with the latest. They fall in the same next cell
+exactly when the added range does not cross its upper
+boundary. If the reachable current cell is truncated,
+use its actual extreme residues. If the next output
+saturates, one may also prove the full reachable range
+maps to the same clipped code even across a quotient
+boundary. A distinct emitted output requires its own
+test at that event.
+
+Under the guard the next label is
+$\lfloor(agq+b)/h\rfloor$. For $a>0$, a sufficient
+condition independent of $q$ is that $ag$ divides both
+$h$ and $b$. The base term's residue is then a multiple
+of $ag$ and the remaining uncertainty is strictly less
+than $ag$. Write $h=agv$ and $b=agu$; the update becomes
+$\lfloor(q+u)/v\rfloor$. In particular aligned additions
+can keep the same quantum with a single integer add.
+When the relevant quanta are powers of two, shifts and
+adds can implement the guarded chain without access to
+the discarded residue. The dependency on the next scale
+matters: with $g=h=4$, $a=2$ and $b=0$, inputs $0$ and
+$3$ share an early label but map to different next labels.
+Even zero bias is insufficient in that example.
+
+This establishes a useful scope for a format-aware
+vector stage: exact updates are possible when every mode
+and every still-live output respects the cell boundary,
+or when the stored refinement includes the crossed
+boundaries. It requires the control facts in time, an
+integer range certificate and a priced implementation of
+the guard or an invariant replacing it. The theorem does
+not apply to an arbitrary tensor join by treating other
+independent coordinates as known controls. In particular
+a correlated observation can itself convey the old value;
+then the common-continuation assumption and the exact
+equivalence must be changed.
