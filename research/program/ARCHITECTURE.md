@@ -4545,3 +4545,41 @@ lower-width representation, other reuse of those
 records, or a schedule with an early projection
 conflict and cheaper recoded retention measured at
 the same deadlines.
+
+## Price partial shortcut projection against the static row split
+
+For the
+[archived K512/N256 SDXL shortcut](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md),
+four K128 panels supply each row. A full BF16 raw
+row costs 1,024 bytes, a final BF16 projected row
+512 bytes and a literal full-width FP32
+accumulator record 1,024 bytes. With two early
+panels per row, retaining both the remaining
+raw inputs and the accumulators costs 1,536 bytes
+per row. Completing half the rows early would
+retain 768 bytes per row on average while shifting
+the same matrix panel work in the
+[additive comparison](SERVICE.md#when-a-k-prefix-loses-to-completing-whole-rows).
+The storage difference is 768 KiB across a
+1,024-row tile, before banking and feedback
+charges. Even if the unprocessed raw suffix can
+be reread rather than retained, the partial
+accumulator alone costs 1 MiB per tile before
+spill and restore. The archive's 512 KiB
+persistent allowance cannot hold all of it at
+once under a literal record.
+
+The archive explicitly compares whole-row
+placements with early access to the shared
+shortcut source. It supplies no K-suffix release
+event that would prove the restrictive example
+above for this particular shortcut. Before
+adding a split-K continuation route, find such an
+availability or resource asymmetry in the complete
+reader graph, or show a faithful narrower
+accumulator encoding that beats the prefix
+threshold. If a producer can make a whole row
+available earlier with a legal layout and the
+same deadline, include that as a comparator.
+An arithmetic count alone cannot remove the
+preexisting row split or the source backing path.

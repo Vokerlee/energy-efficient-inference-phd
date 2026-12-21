@@ -3290,3 +3290,75 @@ improvement vanishes. The positive case assumes no
 legal earlier consumption or backing reread that
 satisfies the same service calendar. It does not
 rule them out for an actual model.
+
+## When a K-prefix loses to completing whole rows
+
+Fix a two-phase shortcut schedule with identical
+independent output rows, \(k\) ordered K panels per
+row, and one common final retirement deadline. Let
+\(R\) be the retained raw bytes for a whole row if
+projection is late, \(F\) the bytes of its completed
+early result, and \(P_p\) the bytes of the exact
+resumable accumulator state after a prefix of \(p\)
+panels. For this comparison assume all panels are
+available early, panel work is additive with the same
+charge in both phases, there are no row-specific
+deadlines, and raw suffix bytes are proportional to
+their panel count. The required suffix is retained
+through the phase boundary. Any format headers, fixed
+packet costs or rounding state have to be included
+in the appropriate quantities to apply this model.
+
+Let \(\lambda=p/k\) for \(0<p<k\). Prefixing every
+row shifts the same panel work into the early phase as
+completing a fraction \(\lambda\) of the rows there,
+when the latter row count is integral. They retain
+respectively
+\[
+        (1-\lambda)R+P_p,\qquad
+        (1-\lambda)R+\lambda F
+\]
+bytes per row on average across the boundary.
+Therefore \(P_p\ge\lambda F\) excludes a storage
+advantage for prefixing in this comparison. With
+\(P_p>\lambda F\) the whole-row split strictly
+improves it. The comparison also applies to a
+charged set of partly processed rows if that set
+has an integral total of full-row work and the same
+additive assumptions hold. Physical packets,
+additional state ports, different panel programming
+costs, or an external raw reread need a matched
+resource comparison. This result does not equate any
+two device schedules by their matrix issue counts.
+
+The same-accuracy control completes each chosen
+row using the declared accumulation order and
+terminal cast. A resumed prefix must preserve the
+actual state of that same accumulation and all
+rounding obligations. Separately reducing the suffix
+and combining two FP32 results can change the
+reference. If a rounded pending-output record or
+smaller exact accumulator representation is
+available, its certified width may reduce \(P_p\);
+one cannot simply use \(F\) when the suffix still
+affects final rounding.
+
+Availability can reverse the decision. For example,
+take two rows and two ordered K panels per row,
+with the first panels available before a fence and
+both second panels arriving after it. Give the
+shortcut two legal early and two legal late matrix
+issue slots before the common deadline. Each early
+issue can save its accumulator state and each late
+issue can restore the appropriate state, with
+separately reserved transfer slots before reuse.
+The prefix route uses two early and two late issues,
+preserving the arithmetic order of both rows. A
+whole-row early/late split cannot complete either
+row early and needs four late issues. The result
+depends on actual arrival or service restrictions
+and is not an argument for splitting a schedule
+that already provides complete early rows. The
+extra retained state is mandatory for this witness
+unless another legal way of reconstructing the
+prefix is available.

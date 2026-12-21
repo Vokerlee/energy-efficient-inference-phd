@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-147](history/V2.md#v2-147). Compare representation choices using the actual joint reader contract rather than a blanket raw storage target.
-- **Known.** Late recoding cannot lower an unavoidable raw peak. In the archived shortcut a byte raw payload matches the early projected BF16 payload.
-- **Next.** Derive when preserving only the information shared by a normalization and a matrix reader can cross the persistent boundary more cheaply than retaining the early projection.
-- **Stop.** Require a strict finite storage or service separation with a legal reader calendar and keep the early projection control.
+- **Focus V2** · [V2-148](history/V2.md#v2-148). Decide what a finite late suffix can actually distinguish in a retained accumulator.
+- **Known.** With complete early rows, literal half-prefix accumulators lose the payload comparison to the exact static row split. A late suffix release changes the admissible schedule.
+- **Next.** Derive the continuation width for a declared final cast and attainable suffix support, and compare with the early full-result width.
+- **Stop.** Require a strict width separation or a proof that the reachable continuation needs the full record, at the same numerical contract.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-147) | Lifetime profiles and safe in-place conversion delimit capacity gains. A byte raw record alone cannot beat the archived projected payload. | Choose remaining-reader information or a selective format against the optimized static comparator. |
+| [V2 · Unity](history/V2.md#v2-148) | The exact row split sets a threshold for prefix state, unless K-release or shared service excludes the split. | Bound the information an attainable finite suffix can distinguish in the pending accumulator. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
