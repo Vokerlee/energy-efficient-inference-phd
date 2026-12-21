@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-064](history/V2.md#v2-064). Test whether a source range already available to the compiler or device makes the guard actionable.
-- **Known.** Joint cell supports yield exact scalar relative admission from certified ranges and static weight sums. A nearest-even example separates joint and marginal tests.
-- **Next.** Match a documented source range and scale observation to the physical K issue and its strongest fixed control.
-- **Stop.** A compile-time-known range also serves the static control. A late new scan must repay its full cost.
+- **Focus V2** · [V2-065](history/V2.md#v2-065). Determine which cheap positional fact can complement a block scale.
+- **Known.** Exact max and equal narrow codes can conceal opposite receiver decisions. The anchor constraint still yields an exact support correction in an independent cell box.
+- **Next.** Check one source with naturally available positional metadata or prove it cannot meet the decision deadline.
+- **Stop.** A compact header does not reduce transfers on an isolated aligned record and does not imply a native narrow issue.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-064) | Exact quantization-cell bounds retain joint error and scale without a second GEMM in a defined group model. | Establish that range metadata, full-tile admission and service align. |
+| [V2 · Unity](history/V2.md#v2-065) | Exact magnitude metadata can tighten the continuation set yet leave receiver admission ambiguous at the same dot product. | Identify an early positional observation with priced delivery. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
