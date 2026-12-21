@@ -10,7 +10,7 @@ For a report, open its **topic** for the group finding and limits, or **Collecti
 
 | Record | Notes that cite it | Related comparison |
 |---|---|---|
-| [ltx-adaptive-projection.md](https://github.com/Vokerlee/tensor-inference-experiments/blob/651da36576ebcc61011d267409960e8df1637ecd/docs/ltx-adaptive-projection.md) | [PDF](../notes/others/methodology/optimization-search-methodology.pdf) · [TeX](../notes/others/methodology/optimization-search-methodology.tex) |  |
+| [ltx-adaptive-projection.md](https://github.com/Vokerlee/tensor-inference-experiments/blob/a123875ee828ee24d558c15a66f334d8fdef8c85/docs/ltx-adaptive-projection.md) | [PDF](../notes/others/methodology/optimization-search-methodology.pdf) · [TeX](../notes/others/methodology/optimization-search-methodology.tex) |  |
 
 ## Model cards
 
