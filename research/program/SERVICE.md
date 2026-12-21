@@ -844,3 +844,90 @@ lowering changes which source words define the
 observation and when transforms produce them. Its
 phase certificate and calendar must be rebuilt rather
 than inherited from the im2col order.
+
+## What reversible preparation buys before a lowering is chosen
+
+A shared preparation can reduce the work that remains
+after the choice of im2col or Winograd. Whether it reduces
+the information held at that point is a separate question.
+If the retained representation has to recover the entire
+captured patch, a reversible transform of $n$ independent
+$B$-bit codes needs at least $nB$ bits. There are exactly
+$2^{nB}$ possible source patches, every one requiring a
+different code under this contract. A reversible transform
+meets that bound with a suitable packing. It can change
+when arithmetic occurs and which representation is convenient
+to access, while leaving the number of exact source states
+unchanged. If only final receiver outputs must be preserved,
+the lower bound instead concerns the
+[distinctions the receiver requires](METHODS.md#required-information-with-delayed-readers).
+Recovering the full patch is then an extra constraint.
+
+The [preselected reversible preparation archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/7b44cb6d8c97e2d89524c29b7e447fa5fe88e924/reports/statistics/2026-12-16-conv-modular-common-state/README.md)
+checks this distinction on an exact integer carrier. It
+keeps an anchor and a modular difference; restoring an
+ordinary Winograd difference requires its carry or borrow.
+The archive verifies the arithmetic exhaustively on code
+pairs and compares two forms of ownership. A tile-local
+replacement of a sealed 6×6, C64, B8 case uses the
+same 4,096 B as the sealed raw control. If raw backing
+remains live for overlapping tiles, taking ownership of
+a separate reversible copy cannot remove that backing.
+The same archive prices a difference side buffer at
+3,840 B including 2,304 B for the resident raw source.
+A tile-local payload saving and an upstream release
+are different obligations. Neither figure bounds the
+peak during preparation without a placement and an
+overwrite schedule.
+
+### A strict preparation-time crossover
+
+For a fixed preparation route, let $P$ be its charged
+work before the branch can proceed, $\delta$ the time
+when the branch choice becomes available, and $R_j$
+the remaining work for branch $j$. Consider a phase
+contract in which preparation begins at time zero,
+the choice is independent of it, and the remaining
+work begins only when both the choice and preparation
+are complete. A fixed committed route then has
+worst-case completion
+$$
+T(\delta)=\max(\delta,P)+\max_j R_j.
+$$
+Compare to a raw route with no preparation and worst
+remaining work $R_0$. If
+$\Delta=R_0-\max_j R_j>0$, the prepared route finishes
+strictly earlier exactly when $\delta>P-\Delta$.
+This uses elapsed time under a precisely stated phase
+order, before multiplying service by a rate or treating
+the reduction as energy. If early work delays the
+producer of the choice or shares its resource, this
+overlap identity has to be replaced by a joint calendar.
+
+In the archived 4,096 B sealed case, raw takes
+$(P,R_{\rm direct},R_{\rm Winograd})=(0,0,64)$.
+The reversible carrier takes $(16,16,52)$ in the same
+modeled work slots. Thus its strict worst-preparation
+crossover is $\delta>4$ slots; for $\delta\ge16$ its
+advantage is twelve slots. A direct-only decision
+would favor the raw representation in this sealed
+comparison. There is also more total worst-branch
+preparation work in the carrier, 68 against 64, so the
+interval advantage comes from performing paid work
+during authorized waiting. It does not show less
+arithmetic. Conversely the width-preserving carrier
+has a witness that avoids the 6,144 B sealed exact
+difference representation, with a different recovery
+cost. These are deductions from the archived
+preparation inventories, not a full accelerator timing
+test.
+
+The re-usable criterion is to compare same-state raw,
+shared-side-buffer and replacement routes at the
+actual ownership cut. First remove any path that
+assumes a source release after just producing a
+second copy. Then price the flexibility to take the
+direct or transformed path after observing the choice.
+A different retained representation can be justified
+only if it frees a real reservation, reduces a priced
+critical interval, or both under that same control.

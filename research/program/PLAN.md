@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [V5-006](history/V5.md#v5-006). Price residue observation on the ordinary input-bank service before proposing a new path.
-- **Known.** Logical K reordering and physical word capture have different feasibility conditions. Rotation can rescue a four-word observation when aligned banking has only one eligible slot.
-- **Next.** Look for a representative captured graph where this change affects the downstream checkpoint after transforms and metadata are charged.
-- **Stop.** A compact residue formula alone does not provide timely activation access.
+- **Focus V3** · [V3-006](history/V3.md#v3-006). Distinguish reversible preparation, storage ownership and latency before receiver selection.
+- **Known.** A sealed convolution carrier keeps its exact raw capacity but can move paid work earlier. The raw overlap control prevents attributing upstream release to a tile-local replacement.
+- **Next.** Seek a common representation that preserves only the obligations of all legal receivers and changes a priced full schedule.
+- **Stop.** A preparation crossover with a convenient overlap assumption is not an end-to-end speedup.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-006) | Receiver selection can change both which operand information must arrive and the feasible checkpoint size. | Validate that timing and cost at an independent device boundary. |
 | [V2 · Unity](history/V2.md#v2-051) | Low-bit support can be sparse despite dense computation, giving an exact and cheap early receiver observation in a structured class. | Establish practical reachability and finite arithmetic. |
-| [V3 · Prediction](history/V3.md#v3-005) | The documented static NVDLA fusion excludes the late-selection premise while preserving a numerical checkpoint. | Establish a real late dependency at a forced release. |
+| [V3 · Prediction](history/V3.md#v3-006) | An archived reversible representation confirms the distinction between state capacity and preparation latency. | Verify a full schedule with an actual release change. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
