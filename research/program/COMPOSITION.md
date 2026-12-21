@@ -5043,3 +5043,107 @@ fits one issue. This includes
 spatial and temporal axes only
 under the matched tensor-product
 basis and exact plane arithmetic.
+
+## Which early inverse state is needed for late partner choices
+
+The
+[late-partner reconstruction](FORMAT.md#selecting-the-last-plane-partner-after-the-early-issue)
+can retain fewer than all early composite
+products. Let \(x\) collect the independent
+early forms for one lane, let \(Sx\) be
+the state already retained and accessible,
+and let \(D_mx\) be the correction for
+late mode \(m\). Assume all declared
+modes are possible for the same linear
+early domain and the early record cannot
+depend on the eventual mode. An additional
+linear record must have dimension at least
+\[
+  \operatorname{rank}
+  \begin{bmatrix}S\\D_{m_1}\\\vdots\\D_{m_k}\end{bmatrix}
+  -\operatorname{rank} S .
+\]
+The bound is attained by keeping one
+coordinate for each basis row needed
+to extend the row space of \(S\)
+to that stacked row space. Necessity
+follows since a vector in the kernel
+of the retained observations must
+be in the kernel of every later
+required correction. This is a linear
+dimension claim. Finite word encoding,
+arithmetic widths, or correlations
+between modes and feasible values
+can change the implemented storage cost.
+
+For the first corner of the paired
+two-dimensional tile, write
+\(x=(X_0,X_1,X_2,X_c,P)\) for
+the three early paired forms along rows,
+the early paired form of column two,
+and the singleton \(p_{22}\).
+After both scheduled updates from
+the singleton, the four default
+partial output accumulators are
+\[
+\begin{aligned}
+ y_{00}&=X_0+X_1+X_2+X_c+P,\
+ y_{01}&=-X_c-P,\
+ y_{10}&=X_1-X_2-P,\
+ y_{11}&=P .
+\end{aligned}
+\]
+These rows have rank four and the
+unobserved direction is
+\((-2,1,1,0,0)\).
+Switching row-triplet partner choices
+with indicators \(m_0,m_1,m_2\)
+adds corrections
+\(\sum_i m_i X_i\) to \(y_{01}\)
+and \(m_1 X_1-m_2 X_2\) to \(y_{11}\).
+The correction vanishes on the
+unobserved direction if and only
+if the three indicators are all
+equal. A switch of the column-two
+triplet depends on \(X_c\), which
+is already known from \(y_{01},y_{11}\).
+If the three row-triplet modes
+are always shared, the live four
+accumulators therefore suffice.
+If the allowed choices contain a
+nonuniform pattern, one extra
+coordinate is necessary and
+sufficient. For example, retain
+\(X_0\), and reconstruct the other
+two row forms from their sum and
+difference using exact division by
+two on the known lattice.
+
+If \(y_{00}\) is no longer accessible
+at partner selection, the retained
+rank drops to three. Arbitrary
+independent switches then need
+two coordinates, since the four
+switches together can recover
+the four early paired forms, and
+\(P\) is already in \(y_{11}\).
+For a shared row-triplet switch
+one coordinate, such as the early
+sum \(X_0+X_1+X_2\), is sufficient.
+Keeping the external early output
+in a live egress buffer can recover
+the four-accumulator result only
+when there is legal service to
+reread it, and before later updates
+overwrite the other needed partial
+sums. If late updates have already
+begun, their contributions must
+be separately available or the
+checkpoint must use a different
+state. One additional N128
+32-bit coordinate is 512 B under
+that declared representation.
+Modes can thus reopen a state
+requirement that does not exist
+in the fixed-partner
+[13-tick calendar](ARCHITECTURE.md#a-conditional-thirteen-tick-paired-plane-calendar).
