@@ -1479,3 +1479,95 @@ scale becomes decidable from
 already available summaries before
 the context or destination is
 committed.
+
+## When more extrema still cannot certify a whole corner
+
+Suppose an observer knows the extrema of each
+of two horizontal vectors \(a,b\) and must
+bound \(\lVert a-b\rVert_\infty\).
+The sharp interval given **only** those
+extrema is
+\[
+  \max(|a_{\min}-b_{\min}|,|a_{\max}-b_{\max}|)
+  \ \le\ \lVert a-b\rVert_\infty\ \le\
+  \max(a_{\max}-b_{\min},b_{\max}-a_{\min}).
+\]
+The lower bound follows by evaluating each
+pair of extrema at the coordinate where one
+of the extrema occurs. It is attained at
+aligned minimum and maximum endpoints
+with no other restrictions on positions.
+The upper bound is attained by placing
+the appropriately opposed endpoints in one
+coordinate. For one coordinate there is no
+uncertainty. A sum uses the same argument
+with \(-b\). Across independently placed
+channel cohorts, taking the maximum over
+cohort intervals gives the extrema
+observer's sharp endpoints. This explains
+why the [early bucket rule](#when-a-horizontal-summary-fixes-the-transformed-scale)
+cannot always be sharpened through better
+arithmetic on the same recorded extrema.
+Dependencies or additional positional
+information can narrow the class.
+
+There is also a state lower bound for
+exact scale queries before the later row
+is known. Let the early vector have
+\(k>0\) nonzero entries of a common
+magnitude \(m\) among \(n\) positions.
+The later row may be \(m\) at a
+single disclosed index and zero elsewhere.
+For the sum vector the maximum is
+\(2m\) if the chosen index is contained
+in the early support, and \(m\)
+otherwise. Choose the code limit and
+represented \(m\) so those magnitudes
+require different exponent buckets.
+Two distinct supports with the same
+size must then give different early
+records: a later singleton in their
+symmetric difference distinguishes them.
+An arbitrary exact early summary with
+no other access to the first row
+requires at least
+\(\lceil\log_2\binom{n}{k}\rceil\) bits.
+A support index attains this bound.
+If histograms fix subgroup sizes,
+replace the binomial by the product of
+their binomials. This bound concerns
+recovering the precise scale for every
+allowed late query. Early conservative
+scaling, rereading the raw vector or
+restricting the late support changes
+the contract or the available inputs.
+
+The [archived Wan horizontal-window test](https://github.com/Vokerlee/tensor-inference-experiments/blob/3911c6533c81b7e552323b98a4d5b6ea4eaf9ce3/reports/statistics/2026-12-21-wan-horizontal-scale-bounds/README.md)
+checks all nine planes used by the
+earliest spatial corner on matched source
+patches from two clips. It keeps C128
+quantization groups fixed. Moving from one
+pair of absolute maxima per horizontal
+vector to signed extrema in groups of eight
+increases exact certificates from
+1,012 to 1,539 out of 4,608 individual
+planes. The complete result stays at
+92 of 512 corners in all four coarse
+summary schemes. Thirty-two have
+all-zero source; on nonzero sources
+the complete coverage is 60 of 480.
+One-channel values certify everything
+and preserve positional information.
+A conservative upper exponent in the
+eight-channel case still differs from
+the exact exponent on 1,480 plane
+observations, up to three exponent
+steps. That larger step can be legal
+under a different downstream accuracy
+contract. The experiment measures
+neither this quality nor physical
+round-trip timing. It shows why an
+architecture decision must count
+co-certification of the complete
+issue group, not just individual
+plane coverage.

@@ -992,6 +992,16 @@ choice still beats the common mask in every pair. This
 distinguishes a common-deadline rejection from an individual
 latency opportunity on an independent input.
 
+The [Wan horizontal-scale comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/3911c6533c81b7e552323b98a4d5b6ea4eaf9ce3/reports/statistics/2026-12-21-wan-horizontal-scale-bounds/README.md)
+uses the same two clips' raw spatial windows to compare early
+intervals with exact first-corner Winograd scale buckets.
+Signed summaries on eight-channel cohorts certify more
+individual scales than one absolute maximum, but give no more
+complete early corners. Removing all-zero raw groups leaves
+60 of 480 fully certified nonzero corners under every coarse
+summary. This is a scale-observation test without native
+Winograd accuracy or a ready-time claim.
+
 The [wide-accumulator replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
 exports all 128 signed FP32 sums of a completed prefix in the second
 temporal output. At the same calendar and with the same refusal,
