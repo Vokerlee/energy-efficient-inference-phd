@@ -3218,3 +3218,75 @@ are all distinct, so the exact minimum is sixteen bits.
 The same alphabet, coefficients, eventual outputs
 and latest deadlines can exhibit either peak, with only
 the early service opportunity changed.
+
+## When late recoding lowers peak reserved storage
+
+Fix a calendar, capacity arena and exact reader contract.
+Let \(A(t)\) count all other live reservations. Let
+\(R(t)\) count the reserved raw representation under
+the baseline, including any alignment or inability to
+release a suballocation. Its peak is
+\(P_R=\max_t[A(t)+R(t)]\). In the recoded schedule,
+let \(R'(t)\) count still-reserved raw bytes, \(C(t)\)
+the narrow allocation, and \(E(t)\) additional
+metadata, alignment and conversion scratch charged to
+the same arena. Bytes in an overlapping allocation
+count only once, provided an address-level witness
+establishes safe reuse. If the remaining reservations
+and their calendar are unchanged, the corresponding
+peak is exactly
+\[
+  P_C=\max_t\big[A(t)+R'(t)+C(t)+E(t)\big].
+\]
+The representation wins at capacity \(Q\) exactly
+when every cut of its legal schedule stays within
+\(Q\) while some cut of the baseline exceeds \(Q\).
+In particular, if an unavoidable predecision cut
+already attains \(P_R\) in the same arena, late
+recoding cannot strictly reduce that peak. If either
+plan changes the rest of the graph schedule or permits a
+different buffer placement, recompute its own profile.
+This criterion cannot exclude such alternative
+placements by reasoning about the fixed calendar alone.
+
+For a constructive reuse route, suppose the original
+source is an aligned contiguous allocation of \(n\)
+blocks of stride \(r\), and each compact output has
+an aligned stride \(s\le r\). Assume all raw-value
+readers of a block have finished or can use its
+new exact encoding. Read blocks in increasing order
+into sufficient conversion scratch, then write each
+compact block to its location in the front of the
+same allocation, after the read completes. For
+zero-based block \(i\) the compact store ends by
+\((i+1)s\le(i+1)r\), the start of the first unread
+block. It therefore neither corrupts an unread
+block nor overlaps any preceding compact block.
+Once complete, the suffix beyond \(ns\) is
+reusable if the allocator can shrink or release that
+range. Intermediate holes are reusable only with
+addressable suballocations. Without that property
+the complete raw reservation remains charged until
+shrink. A format header must live separately or
+preserve the same last-read inequality after shifting
+addresses. This witness controls overlapping storage,
+not bank conflicts or elapsed conversion time.
+
+As an illustrative calendar, consider one initial
+1 MiB raw tile with no other coincident reservation,
+followed later by a reader that needs the source and
+has a 768 KiB live workspace. Suppose a half-sized
+exact representation is admitted and an in-place
+conversion can run between them with at most 64 KiB of
+scratch and metadata, of which at most 32 KiB remain
+when the later reader starts. The raw route peaks at
+1,792 KiB. The recoded route peaks at most at
+1,312 KiB. A separate full compact allocation cannot
+meet a 1,408 KiB capacity if it must coexist with
+the whole raw tile before release, even without
+scratch. If the 768 KiB workspace instead coincides
+with the unavoidable raw prefix, the fixed-calendar
+improvement vanishes. The positive case assumes no
+legal earlier consumption or backing reread that
+satisfies the same service calendar. It does not
+rule them out for an actual model.
