@@ -650,3 +650,12 @@ Additional comparator: [rump2012errorestimation](../papers/2012-rump-error-estim
 - [`burris1981universalalgebra`](../papers/1981-burris-universal-algebra.md): Compatible ordered quotients for min/max have a classical algebraic foundation; a numerical representation still needs its own contract.
 
 - [`neal2015superaccumulators`](../papers/2015-neal-exact-superaccumulators.md): Exact retained accumulation is established; distinguish rounded products, serialized state and working accumulator cost.
+
+## Scaling before a nonlinear normalization
+
+[I-BERT](../papers/2021-kim-ibert.md) provides the integer
+square-root LayerNorm control. [FQ-ViT](../papers/2022-lin-fq-vit.md)
+prepares dyadic channel factors and aligns codes before its
+moment reduction. A grouped-moment route based on live exponents
+must compare its retained state, rounding order and publication
+against that existing shift-and-reduce control.
