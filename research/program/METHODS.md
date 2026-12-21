@@ -174,6 +174,84 @@ already delivered and exempted from accounting. With graph-specific
 packs and one common interface budget the family must satisfy the
 largest of the packing bounds, even if each graph uses its own lowering.
 
+### Retention after accounting for a correlated branch
+
+Suppose a later branch guarantees a value $z=R(x)$ to the receiver by
+the target deadline. The comparison keeps this path in both devices.
+If the compiler moves work across the boundary, the guarantee must
+still hold and its computation, storage and transfer must be paid.
+For any fixed $z$ and continuation, pack mutually incompatible outputs
+among histories with $R(x)=z$. If the largest such packing has size
+$N_*$, the retained state and the *additional* transcript must satisfy
+$b+c\ge\lceil\log_2N_*\rceil$. The proof counts views conditional on
+$z$, using the same state and service budgets as above. Treating the
+late branch as both a fixed condition and extra replay bits would
+count the same information twice.
+
+For one exact output and no more observations, the abstract optimum
+is the maximum number of distinct outputs on any one fiber of $R$,
+rounded up to bits after taking the base-two logarithm. Necessity
+follows by counting. To attain it, assign consecutive labels to the
+distinct outputs separately inside each fiber. The decoder uses
+$z$ to interpret the label. This assumes the encoder can compute the
+fiber label from the full history and the decoder can realize the
+table. Those operations and the lifetime of $z$ still need a service
+check.
+
+For a real linear segment, let $Rx$ be the guaranteed late operand
+and let the required output on a fixed activation region be $Lx+d$.
+For example, after a skip projection $Ax$, a projection $BRx$ on the
+late operand and a fixed ReLU mask $D$, take $L=D(A+BR)$.
+The dimension of the output variation at fixed late operand is
+$$
+s=\operatorname{rank}(L|_{\ker R})
+ =\operatorname{rank}\begin{bmatrix}R\\L\end{bmatrix}
+  -\operatorname{rank}(R).
+$$
+The rank identity follows by projecting the image of the stacked map
+onto the image of $R$. The kernel of that projection consists of the
+pairs $(0,Lv)$ with $v\in\ker R$. With no replay, an exact linear
+representation needs at least $s$ retained scalars if a reachable fiber
+contains an open set relative to that affine space. Fewer rows leave a
+direction in $\ker R$ on which the representation is constant but the
+output changes. An input set restricted to an affine subspace can be
+handled by parameterizing that subspace before forming the maps.
+Conversely choose $s$ rows of $L$
+whose classes form a basis modulo the row span of $R$. Keep their
+values. Every output row is a linear combination of those rows and
+the late operand. The same argument applies to one jointly required
+stack of outputs or multiple possible queries when the guaranteed
+late operand is common and the decoder has no query-specific replay.
+
+A scalar rank is insufficient for a bit claim. Suppose a legal fiber
+contains a grid $x_0+\Delta Vt$, where $t\in\{0,\ldots,K-1\}^{s}$,
+$RV=0$ and $LV$ has full column rank. A fixed activation region must
+contain the chosen grid. If $\sigma_{\min}(LV)\Delta>2\varepsilon$,
+distinct outputs have disjoint Euclidean error balls of radius
+$\varepsilon$, giving $b+c\ge\lceil s\log_2 K\rceil$. For irregular
+reachable sets, apply the packing test directly. Actual low-bit or BF16
+rounding also requires the actual receiver map. A real affine region
+alone does not certify its finite-precision version.
+
+This restriction can change which bank is worth removing. If
+$D A$ factors through $R$, on that activation region the late path
+determines the exact output without retaining skip information.
+A feasible decoder still needs the required operations and time.
+If $DA$ varies along $s$ independently reachable directions in
+$\ker R$, every design must preserve or recover them, irrespective
+of its internal matrix lowering. A small late operand can therefore
+be sufficient if it preserves the needed directions. Counting its
+bytes alone cannot determine this.
+
+The [archived SANA residual replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5ad8bce97545a56a3195e5482f024b2be068feeb/reports/statistics/2026-12-18-sana-finite-skip/README.md)
+supplies a concrete limit on reusing an affine proof. The actual
+receiver rounds the gated product and the sum, and a shared skip
+norm need not determine the increment. The replay compares
+descriptors and a known-skip oracle on captures. It does not show
+which histories share the same late operand on the legal input
+domain. It can therefore challenge the receiver assumptions but
+cannot establish the packing or the removable bank for SANA.
+
 ### A convolution followed by a vector receiver
 
 Consider the same interior stride-one 3-by-3 convolution producing one
