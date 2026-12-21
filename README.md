@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+The [current comparison](research/program/derivations/affine-baseline-equivalence.md)
+retains the mixed-reader correctness construction but excludes recentering
+alone as an independent compression contribution.
+
+
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from
 the active question and its latest decision, including the condition for

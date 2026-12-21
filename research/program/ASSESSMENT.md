@@ -36,17 +36,18 @@ physical service must belong to one causal execution. Separate optimal
 representations or schedules need not compose. This connects precision,
 vector readers, convolution lowerings and memory, but the general feasibility
 formulation does not yet provide an efficient architecture-selection method.
-For normalization and affine readers, a constructive representation method
-now combines the existing statements in one restricted-class argument.
+For normalization and affine readers, one construction combines the existing
+statements, but its direct-origin execution reduces to a matched affine control.
 
 **Basis.** [Joint condition](COMPOSITION.md#joint-continuation-condition),
 [information](SERIES.md#information), [representation](SERIES.md#representation)
 and [service](SERIES.md#service), with the
-[reader-aware construction](derivations/reader-aware-representation.md).
+[reader-aware construction](derivations/reader-aware-representation.md) and
+[affine comparison](derivations/affine-baseline-equivalence.md).
 
-**Missing.** Establish that the restricted construction improves payload or
-critical-path cost over affine quantization and static scheduling under a
-valid finite-arithmetic contract. General architecture synthesis remains open.
+**Missing.** A constructive graph-level guarantee beyond known affine rewrites
+and scheduling. Recentered payload alone cannot supply it. Optional origin-state
+reduction has no established device advantage; architecture synthesis remains open.
 
 **Reviewed through.** [V2-159](history/V2.md#v2-159).
 
@@ -70,16 +71,19 @@ tested on evidence not used to formulate it, with a strong static control.
 **Answer.** Open at dissertation level. The record distinguishes several
 numeric and service constraints that a single-cost comparison misses.
 That usefulness does not establish priority or make a renamed feasibility,
-information or scheduling formulation a new scientific method.
+information or scheduling formulation a new scientific method. The matched
+affine comparison closes the proposed new shift-and-correction mechanism;
+live origins also have a direct antecedent in CentriQ.
 
 **Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
-and [scope of the segmented construction](history/V4.md#v4-018).
+and [scope of the segmented construction](history/V4.md#v4-018), with the
+[affine control](derivations/affine-baseline-equivalence.md).
 
 **Missing.** Compare a precise central claim with the nearest existing
 framework under matched assumptions. Broad literature accumulation cannot
 substitute for this comparison.
 
-**Reviewed through.** [V4-018](history/V4.md#v4-018).
+**Reviewed through.** [V4-019](history/V4.md#v4-019).
 
 ## V5
 

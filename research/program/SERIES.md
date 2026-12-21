@@ -46,8 +46,10 @@ timely way to establish it. Additional readers can invalidate the summary.
 [continuation bits](history/V2.md#v2-149) and
 [bounded drift](history/V2.md#v2-151).
 The [reader-aware synthesis](derivations/reader-aware-representation.md)
-connects normalization components, affine correction state and materialization
-in one constructive restricted-class method. Its proof reuses these results.
+connects normalization components, affine correction state and materialization.
+The [affine comparison](derivations/affine-baseline-equivalence.md) reproduces
+its payload and direct-origin execution; this closes the claim of a new
+shift-and-correction mechanism, retaining a supporting correctness construction.
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
 Provides candidate sufficient conditions and exclusions rather than an
@@ -56,8 +58,10 @@ established universal activation-quantization algorithm.
 **Limit.** Several results assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission frequency, final-task accuracy and device
 cost are not established by these constructions. The synthesis has no
-demonstrated advantage over ordinary affine quantization and a strong static
-schedule; reducing only metadata is insufficient motivation.
+independent payload mechanism beyond matched affine coding. Optional reduced
+origin state may change service, but its rank antecedent is known and a useful
+graph-level synthesis guarantee is missing. Small metadata can matter at a
+capacity threshold; it cannot be dismissed or counted as a win without pricing.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest
