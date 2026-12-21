@@ -1967,3 +1967,48 @@ groups there. The 2D choice and
 3D rejection remain structural
 until source scales and tolerances
 are evaluated on model inputs.
+
+## Finite execution gate for the paired tile
+
+The [hosted finite paired tile check](https://github.com/Vokerlee/tensor-inference-experiments/blob/9e8ae585ca246e919084f4c61cbf5e6bd727b8b8/reports/statistics/2026-12-21-paired-winograd-tile/README.md)
+verifies sixteen inverse basis inputs and four
+constructed signed C128/N128 convolution tiles.
+The explicit concatenated dots reproduce direct
+and ordinary transformed integer convolution
+exactly under the scaled integer arithmetic.
+The first five forms reproduce the first corner.
+The separate scale test accepts compatible
+dyadic shifts and refuses a case that
+would overflow the signed byte operand.
+
+The hosted slot check retains eleven issues and
+a 13-tick warm period with the declared inverse
+ports and two egress tile buffers. A second link
+calendar also removes the inter-tile half-vector
+prefetch: use two LHS slots in ticks 0–4 and
+7–11, one in ticks 5 and 6, and zero in tick
+12. This starts and ends with an empty latch.
+It exactly fits the required sixteen output
+slots when the egress path can issue up to two
+per tick. With a fixed three-tick result delay,
+the first corner is locally ready at tick
+seven. A separate slot is required if an
+external early reader needs that result at
+the same time; the tested return calendar
+drains a previously completed tile.
+
+The [archived SANA packed-complex execution](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/2026-12-08-packed-components-receiver.md)
+is the relevant prior implementation control.
+It already concatenates component operands
+and preserves decoder words for the standard
+complex two-dot embedding. Our finite check
+concerns real F(2,3) inverse columns and the
+eleven-issue lower bound, not novelty for
+concatenation as a hardware technique.
+Published SANA receiver capsules contain
+metadata and numerical ledgers but do not
+supply the raw paired activation patch and
+weight bank needed for this new layer test.
+The hosted experiment therefore leaves
+native SANA numerical acceptance, operand
+preparation, and measured device time open.
