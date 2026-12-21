@@ -849,3 +849,105 @@ A locally supplied aggregate fact, such as a guaranteed
 containing set generated with the format, can bypass the
 specified one-bit observation model. The probe lower
 bound does not rule out such an interface.
+
+## Gemmini control for narrowing ahead of a late integer join
+
+The [pinned Gemmini ISA and memory description](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+gives the compiler a full-width or narrow accumulator
+read. The accumulator address selects whether writes
+overwrite or accumulate. For a read, it selects whether
+to bypass the scaler and activation. Narrow output is a
+conversion on the read path; it does not shrink the
+still-live wide accumulator row. The [default scaling
+implementation](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/Configs.scala#L111-L143)
+uses FP32 scaling and nearest-even integer conversion.
+The [result path](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/src/main/scala/gemmini/AccumulatorScale.scala#L72-L86)
+clips to the narrow type. Use activation disabled and signed 8-bit saturation in
+the following comparison. The examples use small integers
+and a power-of-two scale, so conversion to FP32 and
+multiplication are exact. No device timing is inferred.
+
+Let the reference first add a late contribution $z=sm$
+to the wide integer $x$, then divide by $s$ and round
+to nearest even, followed by signed byte saturation.
+Here $s$ is a power of two and $m$ is a signed integer.
+A compiler can use the wide route and schedule the
+narrow conversion after the addition. This control can
+retain the accumulator if it is still live, or pay for
+full-width storage and retrieval if the row must leave
+it. If all early rounded codes fit the signed byte and
+either no halfway value is reachable or all $m$ are even,
+the existing narrow read followed by integer $m$ addition
+and final clipping is also exact. Away from a tie,
+translation by an integer commutes with rounding. At a
+tie, translation by an even integer preserves the parity
+choice. This certified subset needs only a mapping change
+if the remaining addition and saturation already have
+adequate vector service.
+
+Two effects invalidate that shortcut on a wider domain.
+
+- For $s=2$, $x=0$ and $x=1$ both convert to byte zero
+  before the join, while the same $z=2$ gives final codes
+  one and two. No decoder using just that narrow byte
+  and the revealed $z$ can repair the collision.
+- For $s=2$, $x=254$ and $x=300$ both convert to byte
+  127 before the join. The same $z=-60$ gives final
+  codes 97 and 120. There is no tie here. Early
+  saturation alone erased the information.
+
+### A specialized ties-to-even record
+
+An exact alternative can retain only the rounding-relevant
+state. Write $x=sk+r$ with $0\le r<s$ and $s$ even.
+Define an integer label
+$$
+e(x)=2k+
+\begin{cases}
+0,&2r<s,\\
+1,&2r=s,\\
+2,&2r>s.
+\end{cases}
+$$
+After the late integer increment $m$ is known, set
+$u=\lfloor e/2\rfloor+m$. If $e$ is even the result
+before saturation is $u$. If $e$ is odd, the result
+is $u+(u\bmod2)$. This uses the parity of the *final*
+integer part to resolve a halfway value. All computation
+is in the exact integer lattice before the final
+receiver saturation.
+
+On a domain with $N$ complete consecutive bins and
+$s\ge4$, the label set has $2N+1$ elements. The labels
+0, 1, 2 of the first bin are followed by increments of
+two from bin to bin, because the upper class of one
+bin matches the lower class of the next. If $m=0$ and
+$m=1$ are legal and neither causes saturation anywhere
+on this domain, all these labels are necessary. As $x$
+increases across either midpoint transition, one of
+the two parity choices distinguishes the adjacent
+labels. Monotonicity then distinguishes all nonadjacent
+labels as well. This gives a sharp fixed-width bound
+for this receiver, with early saturation excluded from
+the record itself.
+
+For example, take $s=256$ and $0\le x<64s$. There are
+129 labels. A signed byte can store $e-64$ in
+$[-64,64]$ and both parity choices fit comfortably in
+the final signed output. The required label is a midpoint
+classification with a widened meaning, rather than the
+ready-to-use byte produced by the default narrow read.
+It also satisfies $e(x+sm)=e(x)+2m$ under the same
+integer alignment, so an exact sequence of such updates
+can keep the label while its integer range remains legal.
+The compiler can synthesize it by accessing the original
+accumulator integers and using integer vector operations,
+if their service is available. That route must charge the
+wide access, the label operations and the lifetime until
+the write. Putting a dedicated conversion on the result
+path is a distinct hardware proposal. Its possible value
+is to deliver this label before a constrained boundary
+without a separate wide round trip. The documented ISA
+alone gives no guarantee that this changes a deadline,
+nor a reason to require hardware if the compiler can
+already schedule the classified record within budget.
