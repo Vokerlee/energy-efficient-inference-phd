@@ -1981,3 +1981,103 @@ did not change the tested certified choice. That
 archive supports the relevance of the refusal and
 delay costs. It supplies neither ReLU tile frequency
 nor calibrated Gemmini timing.
+
+## When a direct corner and a Winograd tail are jointly worthwhile
+
+Use the [spatial plane dependencies](COMPOSITION.md#partial-winograd-publication-and-its-continuation-state)
+and the [finite-width comparison](COMPOSITION.md#finite-width-cost-of-streaming-the-partial-inverse).
+In a tile with two input release waves, the
+first \(3\times3\) patch is ready at \(r_0\) and
+the remaining sources are ready at \(r_1\ge r_0\).
+Both a first-corner deadline and a full-output deadline
+must hold. Use a single serial issue resource and
+count all input, transformation, weight and feedback
+service that is not already overlapped or reserved
+elsewhere. For a route let \(E\) be service to
+produce the corner, \(P\) the other service
+enabled by the first patch, and \(F\) the remaining
+service. For fixed feasible preparation choices
+the earliest pair of completion times is
+\[
+  t_{\rm corner}=r_0+E,\qquad
+  t_{\rm full}=\max(r_1,r_0+E+P)+F.
+\]
+Running the corner first loses no final throughput
+in this serial model because the early work is all
+available at \(r_0\), and the later work cannot
+start before \(r_1\). Intermediate storage and
+external port service must also permit that order.
+
+For pure phased Winograd, nine matrix planes serve
+the corner and seven need the later sources.
+A hybrid executes the corner directly; among the
+fifteen planes required for the other three outputs,
+eight can run during the gap and seven need the
+later sources. Those eight are an additional early
+cost. Since they can be paid while waiting for the
+next patch, comparison using only total issue counts
+misses a possible two-deadline benefit. However,
+the strongest direct reference also prepares partial
+sums for the other corners during the gap. It can
+use six already available taps for each adjacent
+corner and four for the diagonal corner. This is
+legal under exact integer accumulation with
+permitted issue partition and matched storage.
+
+For a concrete analytic comparison take \(C=64\),
+\(K_{\rm direct}=256\), \(K_{\rm transformed}=128\)
+and equal issue time units. The direct corner
+costs three issues. The nine-plane corner costs
+nine. The hybrid needs up to eight more transformed
+issues before the next release and seven after it.
+With enough early slack, an optimally split direct
+reference needs just four *late* issues: one per
+adjacent output and two for the diagonal. If each
+split output pays additional exposed late service
+\(f\ge0\) in the same units, the optimal direct
+tail within the stated partition model is exactly
+\[
+  F_{\rm direct}=2\min(3,1+f)+\min(3,2+f).
+\]
+The alternatives per output are the three-issue
+unsplit convolution or its least late work with
+a split. Additional partitions cannot reduce the
+late issue count, and do not remove the required
+first continuation in this model. Early slack and
+capacity must permit the chosen splits.
+
+Write \(\gamma\ge0\) for exposed late hybrid
+overhead beyond the seven issues. When early
+slack hides its preparation **including** transforms
+and other exposed early service, a hybrid-only
+region within the three route families is
+\[
+ t_{\rm corner,hybrid}\le D_0<t_{\rm corner,Winograd},
+ \qquad
+ r_1+7+\gamma\le D_1<r_1+F_{\rm direct}.
+\]
+At \(f=0\), the hybrid has no such region.
+Even for \(f\le1\) the direct optimum has
+\(F_{\rm direct}\le7\), so positive hybrid
+overhead cannot produce it. For \(f\ge2\) and
+\(\gamma<2\), the final interval is nonempty
+if the early inequalities can also be met.
+All of this compares fixed compilations; a
+runtime mode would need real variation in readiness
+or service that changes the preferred feasible route.
+
+The [Wan terminal control](#what-fragment-visibility-is-worth-at-a-fixed-deadline)
+already charges 1,024 B of FP32 feedback at one
+partition and 2,048 B at two under its distinct
+temporal geometry. It shows why \(f\) must be
+measured or bounded after overlap, rather than
+assuming either free feedback or its full raw
+transfer latency. It does not show that the
+spatial hybrid meets the required deadlines.
+An initial test should establish the exposed
+direct feedback, the latest preparation arrival
+and the actual late hybrid overhead at equal
+bank and accumulator capacity. If direct can
+accumulate the earlier taps in place with
+essentially no exposed cost, this particular
+hybrid rationale is ruled out.
