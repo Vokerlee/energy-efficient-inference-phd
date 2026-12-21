@@ -1817,3 +1817,77 @@ witness assumes warm ready operands and
 the specified two-way accumulator and
 egress service, not that any existing
 chip meets these assumptions.
+
+## Which reduction widths benefit from pairing
+
+For the
+[higher-dimensional construction](COMPOSITION.md#paired-planes-in-higher-dimensional-winograd-tiles),
+let each complete plane reduction have
+length \(R\) and the matrix issue width
+be \(K\). The ordinary static
+transformed route at the **same**
+operand width uses
+\((3t+1)\lceil R/K\rceil\) issue fragments
+for \(t\) triples and one singleton.
+The paired construction uses
+\(2t\lceil 2R/K\rceil+\lceil R/K\rceil\)
+when each paired form is itself split
+into standard K fragments. Thus its
+increment is
+\[
+  t\big(2\lceil 2R/K\rceil-3\lceil R/K\rceil\big).
+\]
+For \(R=mK+r\), \(0\le r<K\), the
+coefficient is \(m\) for \(r=0\),
+\(m-1\) for \(0<r\le K/2\), and
+\(m+1\) for \(r>K/2\). In the
+complete-plane construction, positive
+issue savings at fixed hardware width
+therefore require \(0<R\le K/2\).
+A comparison against a wider-word
+baseline with a smaller K width is a
+different comparison. Both must be
+shown when the ordinary narrow plane
+route is numerically legal.
+
+A residue-only variant issues the
+\(mK\) prefix of every plane separately
+and applies the paired construction
+only to its nonempty short tail
+\(r\le K/2\). It then saves \(t\)
+issue fragments compared with ordinary
+per-plane tail handling, under
+exact additive continuation. This
+does not pretend to compress all
+reduction chunks. It must charge
+keeping the separate prefix state
+or distributing the partial inverse
+early, plus matching scale and address
+constraints. If \(r=0\), even the
+tail opportunity disappears in
+this model.
+
+As a rejection test for deployment,
+the archived [Wan temporal weight-headroom
+screen](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/2026-11-30-wan22-temporal-weights.md)
+compares temporal-only F(2,3) after
+spatial im2col with a spatial plus
+temporal transform and tests prepared
+weight eligibility. On the existing
+C256 temporal-only decoder shape,
+the spatial tap reduction is
+\(R=9\cdot256=2304=9K\) for \(K=256\).
+Even granting exact compatible weights,
+the proposed temporal pairing needs
+45 issue fragments whereas ordinary
+temporal planes need 36 at that width.
+It should not replace that static
+route on an issue-count justification.
+Spatial transforms change \(R\) and
+the eligibility of weights, so the
+same rejection cannot be imported
+unchanged. Conversely, archived
+INT6/INT7 weight eligibility does
+not certify activation widths,
+late scale alignment or a shared
+service advantage for the new route.
