@@ -105,8 +105,13 @@ requirement and a possible excess due to incompatible allocations. For two
 independently priced integer resources, pairwise plans at B yield a common
 device by adding at most the largest internal gap in the witnessed splits.
 Interval feasibility at the largest pair optimum makes that optimum exact.
+With implication constraints and opposing resource demands, one can also
+generate programs from individual prerequisites. Their joint peak bounds
+the cost gap. Under mandatory precision masks, visibility at the last safe
+write and alignment of width groups can be complementary.
 
-**Basis.** [Family cost and proof](../../notes/core/price-of-generality.tex),
+**Basis.** [Program construction and design](derivations/graph-to-precision-design.md),
+[family cost and proof](../../notes/core/price-of-generality.tex),
 [application scope](derivations/price-of-generality.md),
 [representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [quantifier correction](history/V2.md#v2-002),
@@ -117,10 +122,11 @@ Interval feasibility at the largest pair optimum makes that optimum exact.
 resources in complete graph programs. The intended demonstration is an
 original architecture for one domain, with a second domain useful for transfer.
 
-**Limit.** The construction needs feasible programs. A gap in evidence is
-insufficient to exclude a cheaper device. Coupled hardware parameters require
-separate analysis. The earlier representative-set bound assumes known curves.
+**Limit.** The pairwise argument takes programs as inputs. The local
+construction requires certified reservations and a legal program for every
+closed choice. Neither excludes unmodeled alternatives. A safe mask alone
+cannot prove that every retained wide position is necessary. The earlier representative-set bound assumes known curves.
 Used archives remain development evidence.
 
-**Reopen when.** Graph structure yields a rule for generating feasible
-substitutions or excluding alternatives that changes an architecture choice.
+**Reopen when.** A justified receiver obligation and information source
+distinguish a hardware intervention from layout, early use or replay.

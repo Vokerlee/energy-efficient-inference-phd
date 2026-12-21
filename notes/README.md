@@ -13,6 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
+For the current design argument, read steps 17–19. Start at step 19 for
+the architectural prediction and step 18 for its assumptions.
+
 For the shortest route through the memory results, read steps 1, 15 and 16
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
 for the schedule and output test. If accuracy varies, distinguish
@@ -50,6 +53,8 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 15. [Decision boundaries in a tensor graph](core/decision-boundaries-and-streaming-memory.pdf) · [TeX](core/decision-boundaries-and-streaming-memory.tex) | Use the motion of downstream decisions for a lower bound. Match it with a description that the controller can update. Apply both tests to a matrix norm and nonlinear receivers. |
 | 16. [Precision deadlines and fallback memory](core/precision-commitment-and-fallback-memory.pdf) · [TeX](core/precision-commitment-and-fallback-memory.tex) | Check whether a decision is possible before issue. Price the requirement to recover an exact product or the original operand when the narrow action is rejected. |
 | 17. [The cost of supporting a graph family](core/price-of-generality.pdf) · [TeX](core/price-of-generality.tex) | Separate individual difficulty from incompatible requirements. Construct shared hardware from pairwise designs and quantify the effect of gaps in resource substitutions. |
+| 18. [From graph dependencies to hardware budgets](core/substitutions-from-graph-dependencies.pdf) · [TeX](core/substitutions-from-graph-dependencies.tex) | Generate programs from prerequisite closures. Bound the cost of combining individual choices and identify when the design is optimal. |
+| 19. [Precision at the last safe write](core/precision-at-publication.pdf) · [TeX](core/precision-at-publication.tex) | Derive the joint effect of observation timing and width groups on result storage. Test fixed layouts and the information needed for a smaller store. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -71,6 +76,8 @@ Step 15 tests which of those ideas extend to mixed graphs with vector inputs.
 Step 16 asks whether that answer arrives in time and what issuing the chosen action requires.
 Step 17 combines complete programs across graphs. Its two-resource bound
 requires separate evidence that the program choices are achievable.
+Step 18 derives such programs in a restricted class. Step 19 applies the
+logic to a proposed storage path for mixed-precision results.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Connect graph requirements to choices in a shared device at matched quality and deadlines.
-- **Known.** The [family cost note](../../notes/core/price-of-generality.pdf) separates individual difficulty from incompatible designs. Pairwise plans give a conditional bound for two independently priced resources.
-- **Next.** Establish which structural properties allow whole programs to exchange resources and which obligations prevent it. Use the [application scope](derivations/price-of-generality.md) to judge whether that result would change an actual design.
-- **Stop.** A useful result for one domain suffices. A second should test a different constraint. The remaining conceptual questions can stay open. Require a predicted design decision before measurements.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
+- **Known.** [Program construction and design](derivations/graph-to-precision-design.md) bound a common budget from local prerequisites and predict a joint effect of early information and precision grouping. Both results are conditional.
+- **Next.** Determine whether a meaningful domain supplies the required receiver obligations and timely observations. Separate a sufficient mask from a necessary one and compare the best legal compiler layout, early use and recovery paths.
+- **Stop.** Do not expand packet examples or measure networks without a decision that could change. If the receiver contract fails, revisit the graph abstraction. One defensible domain suffices.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Conditional bounds and constructions exist. | Identify the central original result. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Derive feasible substitutions from graph structure. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Show which structural assumptions transfer to a domain. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Dissertation-level priority remains open. | Compare the precise central claim with the nearest framework. |
-| [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Derive and fully price one class-level architecture decision. |
+| [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Price the proposed precision path against legal alternatives. |
 
 ## Route through the work
 

@@ -20,6 +20,11 @@ relates this question to the cost of supporting the family. One original
 architecture for a defined application domain can demonstrate the method.
 A second domain should test a different structural constraint.
 
+The [constructive argument](derivations/graph-to-precision-design.md)
+generates programs from local choices in a restricted class and predicts
+when earlier information and finer precision control must work together.
+The proposed result-memory path still requires application evidence.
+
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.
 The [receiver disclosure comparison](ARCHITECTURE.md#the-receiver-must-be-known-before-the-information-it-needs-is-selected)

@@ -39,6 +39,11 @@ quality need their own evidence.
 
 ## What would count as a useful dissertation result?
 
+The [program construction and result-memory proposal](graph-to-precision-design.md)
+give a first restricted answer. The method uses prerequisites and live
+reservations. Its application still needs evidence of receiver obligations
+and a whole-device comparison.
+
 Derive a repeatable design decision for a specified class of mixed graphs.
 Demonstrate it through one original accelerator architecture or subsystem
 and, preferably, a second application with materially different constraints.

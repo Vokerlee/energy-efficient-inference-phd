@@ -11,6 +11,10 @@ hardware capabilities to retain together. The
 shows why reproducing a numerical representation leaves the architectural
 choice open.
 
+The [current design argument](program/derivations/graph-to-precision-design.md)
+derives a hardware budget from prerequisites and peaks, then examines what
+must be known before storing matrix results at different precisions.
+
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
 A normalization can change which part of that discrepancy matters. Could a
