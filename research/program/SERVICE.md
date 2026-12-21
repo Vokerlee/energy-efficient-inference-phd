@@ -1482,3 +1482,96 @@ individual probe count by its actual resource and
 release certificate. A forecast that sometimes
 guesses correctly substitutes neither for those
 probes nor for a physically reserved deferred item.
+
+## Wan: the cache hint and the last-reader window are different tests
+
+The frozen [cache prediction](README.md#next-independent-test)
+has two relevant records. The
+[depth-hint holdout](https://github.com/Vokerlee/tensor-inference-experiments/blob/362b39767adda1a0f55d2cde86e07955769afe3a/reports/statistics/2026-12-20-wan-cache-phase-formats/README.md)
+tests suffix precision at local, ReLU sum and ReLU
+difference receivers. Its cache-depth bit arrives
+in time even when latched at the first matrix output,
+but the calibrated depth-aware tables violate the held
+quality contract more often than the depth-blind
+tables. It supplies neither exact raw lifetimes nor
+a required cache publication boundary. That record
+alone cannot confirm the frozen liveness prediction.
+
+The companion
+[exact window calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/2b55a487cc0b40f868fb1ab5cd72ddb32f588549/reports/statistics/2026-12-20-wan-window-reader-calendar/README.md)
+identifies a conditional instance of the predicted
+conflict. Frame zero of temporal Winograd is read
+only by the plane combining frames zero and two.
+Every reader of frame one also needs a frame that
+has not arrived before the third admission. Their
+BF16 values must therefore remain recoverable.
+The archive allows a lossless packed replacement
+or backing transfer; neither changes the declared
+transformed arithmetic or vector receiver. It does
+not match finite direct and Winograd accuracy
+against a common final output. Compare the placement
+routes within Winograd.
+
+With 4,608 B per raw frame, a 1,024 B staging
+reservation and a 12,288 B arena, the third raw
+admission leaves $12{,}288-1{,}024-4{,}608=6{,}656$
+B for the first two frames. Consequently packing
+only one old frame needs that frame to be at most
+2,048 B. The first two packed sizes in the six
+captured spans all exceed 2,048 B. If both raw
+frames are already resident, there is also only
+2,048 B for the first out-of-place destination.
+Thus any policy in this finite model keeping
+the first three frames on chip through admission
+must complete the frame-zero pack before frame one
+arrives. No hint speed can move this commitment past
+the second intake without another placement route.
+
+At the 640-tick pitch and 128 B/tick local reads,
+a frame-zero record of size $S_0$ uses
+$4{,}608/128+S_0/32+9$ pack ticks, with archived
+packed sizes aligned to 32 B. A certificate required
+for the start of that pack must arrive by
+$640-45-S_0/32$. For the 2,592 B records this is
+tick 514, well after frame zero finishes arriving
+at tick 144 and before frame one begins. The second
+pack must finish before the third intake at tick
+1,280, and it fits jointly with that intake exactly
+when $S_0+S_1\le6{,}656$ B. This is a prefix
+condition, not a sufficient test for the full
+six-frame execution. The archived full run still
+needs backing.
+
+Extracting the six packed-size pairs and exact
+completed calendars gives the following split.
+
+| First two packed sizes, B | Prefix can retain the third intake on chip by packing both earlier frames | Best completed mixed schedule, ticks |
+|---|---|---|
+| 2,592 / 3,008, twice; 2,592 / 2,976 | Yes | 3,445 |
+| 3,488 / 3,520; 3,712 / 3,744; 3,520 / 3,584 | No | 3,448 |
+
+The dense-span optimum uses no pack, sends the third
+frame to backing and completes in 3,448 ticks.
+Its commands depend on frame shape and arrival but
+not packed extents, so the very same static schedule
+also works for the three smaller spans. The exact
+per-span search lower-bounds the worst common time
+by 3,448. Therefore **no selector over this tested
+placement menu can improve the worst-span deadline
+on the six captures**, even if it learns every
+packed size ahead of time. A selector could still
+reduce individual times or traffic on some spans;
+that is a different objective. A size observation
+after the second intake cannot make the out-of-place
+two-pack prefix available. An in-place exact codec,
+subframe service or a different backing interface
+changes the test.
+
+The outcome separates sufficient information for a
+numeric format from information for a physical
+placement. One archive supplies finite receiver
+decisions without the ownership calendar. The other
+supplies a last-reader and placement obstruction,
+with an exact static control rejecting a guaranteed
+deadline gain from a selector in the tested class.
+Neither is a native hardware time measurement.
