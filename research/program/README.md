@@ -25,7 +25,7 @@ proposed restriction.
 The [combined architecture test](COMPOSITION.md#one-combined-architecture-test-on-a-mixed-graph)
 shows how the same exact matrix–ReLU graph can require
 extra probe service, more staging, or a wider hint
-interface. The [prediction protocol](#next-independent-test)
+interface. The [cache prediction and outcome](#next-independent-test)
 identifies a case where early release could instead
 follow from graph order alone.
 
@@ -95,6 +95,11 @@ has no such exact reader or gives neither ownership intervals
 nor a publication deadline, report respectively that the
 hypothesis does not apply or that evidence is insufficient.
 An absent native calendar leaves device timing unverified.
+
+**Outcome.** The phase-format archive does not record
+raw liveness. A companion ownership calendar confirms
+the conditional conflict and provides an exact common
+static deadline control. [Derivation and scope](SERVICE.md#wan-the-cache-hint-and-the-last-reader-window-are-different-tests).
 
 **Read selectively.** For the live scientific gap, open the [plan](PLAN.md).
 For a derivation, use the [notes](../../notes/README.md). For one empirical

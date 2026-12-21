@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-023](history/V1.md#v1-023). Test the joint architecture prediction on a causal video cache edge.
-- **Known.** In an exact matrix–ReLU graph, capacity and probe deadlines force wider metadata or an extra staged record. The three costs bind together.
-- **Next.** Check the frozen Wan prediction against raw reader liveness and the strongest static encoding schedule.
-- **Stop.** A cache archive with no native calendar cannot establish device timing.
+- **Focus V1** · [V1-024](history/V1.md#v1-024). Determine what producer capability can beat the matched static controls.
+- **Known.** Wan separates a timely but invalid precision hint from a real cache ownership conflict. Static backing attains the best worst-span deadline in the tested placement class.
+- **Next.** Seek a structural service or representation change that can beat a static control, or close the branch with a paid bound.
+- **Stop.** A cache hint inferred from the six captures cannot establish an all-input deadline gain.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-023) | One exact mixed-graph instance jointly binds numerical state, early probing and route choice, with constructive alternative resource budgets. | Test its architectural principle on the frozen cache case. |
+| [V1 · Contribution](history/V1.md#v1-024) | The mixed-graph theory separates timed observations from physical release. The Wan static control attains the observed worst-case optimum. | Identify a producer or representation change that crosses the paid bound. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
