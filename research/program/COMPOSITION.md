@@ -4676,3 +4676,93 @@ It illustrates the remaining physical question:
 publication only helps when the new partial
 output is on a contested reader path, and the
 tail does not restore the eliminated service.
+
+## Finite-width cost of streaming the partial inverse
+
+For the [spatial Winograd cuts](#partial-winograd-publication-and-its-continuation-state),
+consider exact symmetric INT4 source values and
+weights with absolute bounds \(X,W\le 7\).
+Use \(G'=2G\) rather than rounding transformed
+filters. The two-dimensional transformed product
+after channel reduction is then four times its
+usual value, and division by four is applied only
+to each complete spatial output. The partial
+inverse sums must retain the scaled integer
+numerators. They need not individually be
+divisible by four.
+
+Every row of \(B^{\mathsf T}\) has absolute
+coefficient sum two. The row absolute sums of
+\(G'\) are \((2,3,3,2)\); denote them by
+\(g_p\). For \(C\) input channels,
+\[
+ |(B^{\mathsf T}dB)_{pq}|\le4X,\qquad
+ |(G'wG'^{\mathsf T})_{pq}|\le g_p g_q W,\qquad
+ |m'_{pq}|\le4 C X W g_p g_q.
+\]
+The bounds on the transformed operands are
+attainable for suitable input patches and filters.
+The exact transformed operands therefore need up
+to signed six and seven bits for \(X=W=7\),
+respectively. An exact native INT4 product path
+for the original operands cannot be assumed
+for the planes. A separate narrower quantizer
+would change the numerical contract.
+
+For the first corner's nine-plane cut, the
+two adjacent partial inverse outputs have
+bound \(192 C X W\) and the opposite corner
+bound \(144 C X W\). This follows by summing
+the plane bounds over the inverse row support
+intersection. The two partial inverse outputs
+after the first row cut each have bound
+\(192 C X W\). All intermediate inverse
+accumulations, including complete outputs before
+the final division, fit the uniform bound
+\(256 C X W\). At \(C=128,X=W=7\),
+the latter is 1,605,632 and fits signed 22 bits.
+Thus conventional signed 32-bit accumulator
+words suffice for the exact proposed example.
+An actual device must also support the
+transformed operand formats and the
+corresponding signed products.
+
+A serial construction routes each returned plane
+vector to the spatial output accumulators with
+nonzero inverse coefficients, then frees that
+plane's temporary address. At most four 32-bit
+output vectors and one 32-bit plane temporary
+are live, including the early output before
+delivery. For N128, this is 2,560 B on this
+result-side subgraph, excluding unrelated input,
+weight and movement state. After the first output
+is delivered the three continuation vectors take
+1,536 B. A representation keeping eight
+separate N128 plane vectors across the same
+cut needs 4,096 B for those alone. This is a
+real reduction against plane retention in the
+declared serial model, not a lower bound against
+recomputation or a compiler that already streams
+the inverse. The simple unscheduled arithmetic
+count is 32 vector additions/subtractions
+to combine the four nine-plane outputs, versus
+24 for the standard separable inverse on an
+all-ready tile. Overlap, update bandwidth and
+serialization determine the relevant exposed cost.
+
+Widening operands also narrows the claim about
+GEMM issue. If a proposed device can hold a
+constant byte width per issue and the exact
+direct and transformed values respectively use
+packed four-bit and byte operands, take
+\(K_{\mathrm{direct}}=2K_{\mathrm{transformed}}\)
+for comparison. In the large-channel limit of
+the fixed-batch model the original 36:16 scalar
+product ratio then becomes a 36:32 ratio of
+ideal issue work, before input/output transforms
+or weight delivery. Early- and final-deadline
+predictions use the ceilings at the actual
+channel count. This comparison assumes both
+integer modes exist and can feed the same
+N width. It is not a measured cycle ratio
+and cannot be inferred from compressed file sizes.
