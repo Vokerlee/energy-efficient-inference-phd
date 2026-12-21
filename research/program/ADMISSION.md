@@ -151,3 +151,73 @@ not be used to claim a benefit from adaptive output accuracy: here
 it is a stress case for the physical contract. The model still
 needs a smaller-fallback workload with a placed, profitable calendar
 to motivate the design.
+
+## The order of commitments changes the memory requirement
+
+Fix a trial and repair calendar, so row $i$ has a known time
+$a_i$ when all of its accepted narrow or repaired wide values
+are ready. Assume one result port, a nonpreemptive write taking
+$p_i$ ticks and occupying $u_i$ bytes of stored result to its
+completion, no free shuffle buffer, and a consumer that requires
+row order. Let $c_{-1}=0$. The earliest ordered completion times
+are
+$$
+c_i=\max(a_i,c_{i-1})+p_i .
+$$
+This follows by induction from the two prerequisites. Every other
+ordered schedule with these releases completes each row at or
+after $c_i$. With pre-existing results arriving at the stated
+times and separate unit-slot placement available, the minimum
+buffer for complete results under this fixed calendar is
+$$
+\max_t\sum_{\{i:\ a_i\le t<c_i\}}u_i .
+$$
+At any time another schedule has released a subset of the slots
+released by the earliest schedule. Thus running the earliest
+order attains the pointwise lower envelope on completed-row
+occupancy. Variable-size contiguous allocation can require more.
+The expression excludes raw operands and partially repaired rows,
+whose lifetimes must be joined to it. Moving a row's production
+earlier or later requires a new release calendar rather than
+reusing the fixed-calendar bound.
+
+A single delayed first row can force $W-1$ completed results
+to wait in a window of $W$ rows. This holds even when all other
+rows are exactly ready from their narrow trial with no repairs.
+A small *total* number of exceptions is therefore insufficient
+to size this memory. It matters where unresolved rows occur
+relative to the consumer's committed prefix. Reordering
+independent rows can eliminate that blockage if the next
+operation consumes an indexed result in any order. If the
+ordering obligation merely moves to a later stage, account
+for the state held there. A vector operation that reads one whole
+row at a time may allow row reordering while still forcing all
+of a row's head components to be ready and each dot product to
+stay in its original reduction order.
+
+The archived SANA geometry has 36 heads of 32 components. At
+16 bits per accepted component this gives 2,304 B for a fully
+materialized attention row. In a hypothetical single-write
+256-row window, early completion of 255 rows behind one unresolved
+first row can therefore hold 587,520 B of fully materialized
+outputs in an ordered raw layout. This is a stress case derived
+from the declared geometry, not an observed window or an
+additional charge to sum blindly with the existing result
+reservation. The same addresses may already be included in that
+reservation. The [archived folded projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/0dd966dd531de3ff2be41b1daf20e2e58d7c0ab5/reports/statistics/2026-12-20-sana-projection-bias/README.md)
+does not time a native out-of-order indexed consumer together
+with resident repair. The architecture comparison must state
+which ordering constraint holds at the first receiving stage
+and at the visible output. Until that is known, neither the
+low repair count nor the single-publication port bound certifies
+the needed working storage.
+
+**A usable static control.** If the program can publish a later
+row early and preserve its identity and exact per-row arithmetic,
+test indexed writes and an out-of-order projection placement
+before adding a hardware reorder mechanism. Compare with
+delaying narrow trials under a fixed queue quota. Backpressure
+may keep the result bank small, but then exact operands and
+producer state must remain live or be regenerated. Use the same
+two output deadlines, memory accounting and numerical contract
+for both controls.
