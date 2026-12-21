@@ -1814,3 +1814,87 @@ the allowed address and dependency controls. It
 does not establish the BF16/FP32 sequence required
 by the Wan witness, the modeled bank bandwidths,
 or realized overlap for those particular dimensions.
+
+### When splitting DMA commands cannot replace early visibility
+
+Keep the finite arithmetic, banks and total ingress
+bytes fixed. In the static command-split control,
+assume that each boundary between move-ins introduces
+$g\ge0$ uncovered ticks on the serial producer. This
+is the increment after queueing and overlap, not the
+nominal latency of an instruction. Charge an additional
+$h\ge0$ serial ticks for each compute fragment, beyond
+its already accounted feedback and arithmetic.
+For the three-fragment Wan path, the earliest operand
+releases become $3{,}248$, $3{,}296+g$ and
+$3{,}344+2g$. The original first-command setup is
+common and not added again. The matched receiver
+finish is then
+$$
+T_{\rm commands}
+=\max(3{,}370+3h,\ 3{,}383+g+2h,\ 3{,}394+2g+h).
+$$
+A deadline of 3,400 requires exactly $2g+h\le6$.
+The other two suffix inequalities follow from this
+one for $g,h\ge0$. The one- and two-command partitions
+already miss this deadline at zero overhead, so there
+is no better static command partition in this class.
+
+If internal publication preserves the one-command
+burst and every fragment signal has delay $s\ge0$,
+the same ledger gives
+$$
+T_{\rm progress}=s+
+  \max(3{,}370+3h,\ 3{,}383+2h,\ 3{,}394+h).
+$$
+Here the 3,400 deadline requires exactly $s+h\le6$.
+Thus, within the class, internal publication supports
+a strictly larger set of devices when
+$s+h\le6<2g+h$. If existing split commands have
+$g=0$, a progress signal with the same execution
+cost cannot beat their feasibility. Conversely, when
+the execution overhead alone exceeds six ticks,
+faster publication is insufficient. A device
+measurement must distinguish the uncovered producer
+gap from execution and feedback overhead before
+testing this mechanism.
+
+A looser deadline admits different partitions.
+With the two-command split after portion two,
+the suffix finish is
+$\max(3{,}414+2h,\ 3{,}394+g+h)$, so deadline
+3,420 holds when $2h\le6$ and $g+h\le26$.
+The split after portion one misses that deadline
+even at zero overhead. Three commands remain a
+competing static option, governed by the first
+formula. This explains why a conclusion drawn at
+one deadline cannot be reused at another by
+comparing total work alone.
+
+**Static partition control for a longer chain.**
+For $N$ ordered pieces with common producer
+publication times $r_j$ before gap charges, suppose
+a command covers a contiguous block $i+1,\ldots,j$.
+The one-parameter producer gap model releases block
+$k$ at $r_j+(k-1)g$. Let $p(i,j)$ be the priced
+execution of that block, including exact state
+continuation and command service. A block excluded
+by its own state or placement contract is assigned
+infinite service. If admissibility depends only on
+these block bounds, the earliest finish of the first
+$j$ pieces with $k$ commands is
+$$
+F(j,k)=\min_{0\le i<j}
+ \bigl(\max(F(i,k-1),r_j+(k-1)g)+p(i,j)\bigr).
+$$
+Use $F(0,0)=0$ and infeasible boundary states
+elsewhere. The recurrence follows by choosing the
+last block and using monotonicity in the previous
+finish. Minimizing $F(N,k)$ over $k$ and adding
+the final tail prices the best static split in
+$O(N^3)$ time with precomputed block costs,
+without enumerating partitions. If allocations,
+producer gaps or resident weights depend on past
+block choices outside this state, extend the state
+or keep a separate joint calendar. The recurrence
+does not make the split physically free.

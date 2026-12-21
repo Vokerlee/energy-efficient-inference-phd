@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-027](history/V1.md#v1-027). Determine when existing compiler controls already provide the predicted hardware capability.
-- **Known.** A suffix deadline prices the least useful fragment granularity. Gemmini has command-level move-in dependencies and a plausible compiler-only split.
-- **Next.** Compare paid command fragmentation and producer publication under one exact resource contract, or delimit what remains unobservable.
-- **Stop.** An existing ability to split commands does not establish a sustained burst or the correct downstream arithmetic.
+- **Focus V1** · [V1-028](history/V1.md#v1-028). Return from the Wan case to the weakest dissertation claim.
+- **Known.** Paid command partitioning and internal progress have different exact deadline regions. The latter helps only when it removes a real producer gap while preserving exact continuation.
+- **Next.** Assess originality and scope of the common apparatus, with an explicit competing explanation and an independent architecture prediction.
+- **Stop.** Further variations of the same Wan calendar do not change the defense answer without new interface evidence.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-027) | A constructive suffix bound predicts the least fragment granularity and supplies an existing compiler control. | Determine which physical cost can make explicit publication necessary. |
+| [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
