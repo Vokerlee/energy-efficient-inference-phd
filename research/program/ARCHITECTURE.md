@@ -133,3 +133,66 @@ compiler contract. Its strongest advantage is a stage-level capacity
 witness using the archived model. Deployability requires an actual
 bank, port and control comparison, and evidence about whether the
 overlap pattern recurs in the declared workload family.
+
+## When a new release event can help
+
+The first hardware hypothesis is weakened by existing interfaces.
+The [Gemmini ISA and memory description](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#memory-addressing-scheme)
+exposes a common accumulator address space for partial sums and
+results, chooses overwrite or accumulate on writes, and permits
+full accumulator-width reads. Its
+[controller dependency rules](https://github.com/ucb-bar/gemmini/blob/27e74cd9b676e24a904fd876fd841a81a9c9f429/README.md#rob)
+already order conflicting commands across controllers. Therefore
+a fixed split reservation is not a suitable general baseline.
+Where the accesses fit this interface, a compiler can request
+reuse subject to the existing hazard semantics. The documentation
+does not establish the ConvNeXt arithmetic or timing on Gemmini.
+It also does not give the last physical capture time for a
+specific overlapping read and write. Scratchpad and accumulator
+are distinct memories; ordinary accumulator aliasing does not
+share their capacities.
+
+A sharper candidate is to expose the *last capture* earlier than
+the completion event available to the existing caller. Hold the
+placed event graph and the old and new access ranges fixed.
+Let $c$ be the time when the original slot actually ceases to
+be needed, including any late reader. Let $d$ be the earliest
+old completion event on which the replacement write can legally
+depend, with $d\ge c$. Let $e$ be the earliest write time imposed
+by all other prerequisites and $W$ the latest write time compatible
+with every protected deadline. In an acyclic fixed order, $W$
+is the minimum over reachable protected outputs of their deadlines
+minus the longest path from that write to the output. Assume the
+unaffected deadlines already fit and that the captured value can
+live in its allocated destination. A finer event changes the
+decision precisely when
+$$
+\max(e,c)\le W <\max(e,d).
+$$
+If the interface already exposes a usable event at or before $W$,
+use that event. If capture itself is after $W$, a new event
+cannot make the alias feasible. Changing the resource order
+or adding a capture buffer requires a new time and allocation
+witness. A proof for one placement cannot exclude equivalent
+software orders elsewhere in the menu.
+
+There is also a causal distinction. Suppose two allowed executions
+have identical observations under the old interface at the
+deadline: in one the old value has been captured and overwriting
+is necessary to meet $W$, while in the other the reader is still
+live and overwriting is invalid. If no spare slot, alternative
+order or recovery is available, a deterministic dispatcher with
+those observations cannot be both safe and timely. A release
+signal carrying the already existing dependency state can
+distinguish the two. A conservative fixed guarantee on the
+capture time can instead suffice. This is the
+[common-answer condition](METHODS.md#required-information-with-delayed-readers)
+applied to the memory controller.
+
+For the ConvNeXt witness the final reload already finishes before
+reuse and the following store already waits for drain. There is
+no demonstrated interval in which the old completion is too
+late and the actual last capture is early enough. Treat the
+archived saving as an exact static baseline. Keep the hardware
+hypothesis conditional on a second case with independent
+capture and completion times and a resource-bounded deadline.
