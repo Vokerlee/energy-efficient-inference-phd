@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-032](history/V2.md#v2-032). Decide when to change the order or the representation at a compulsory live cut.
-- **Known.** Exact FP32 alias dominates a separate narrow reservation on the one-context ConvNeXt trace. A 24-bit-only change cannot fit the fixed all-nine SANA cut into 192 KiB.
-- **Next.** Seek a structural reduction in simultaneous obligations by changing when a subset of panels is admitted, then compare against a proved narrower state.
-- **Stop.** A wider raw fallback and the price of preserving all protected deadlines count toward feasibility. Do not copy a format proof between different receivers.
+- **Focus V2** · [V2-033](history/V2.md#v2-033). Check which change of upstream release or resource service can remove mandatory overlap.
+- **Known.** At the recorded SANA release the protected projection deadline forces six early panels under the same ordered K blocks and charged matrix programming.
+- **Next.** Compare an earlier upstream release, weight residency and a narrower exact state as alternatives, preserving all protected endpoints and charging the same stores.
+- **Stop.** A downstream deadline alone does not fix input readiness. Keep the scope of the exclusion explicit when a different upstream route is legal.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-032) | Numerical width and simultaneous lifetimes jointly determine whether a format change can fit. | Test a change of live-set structure at matched deadlines. |
+| [V2 · Unity](history/V2.md#v2-033) | A deadline can force simultaneous state even after reordering the same matrix work. | Price changes in upstream release or resource service. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |

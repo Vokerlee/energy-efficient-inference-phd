@@ -442,3 +442,79 @@ on the declared counted boundaries, and say which assumptions
 must be tested before proposing a new command or an additional
 buffer. They do not equate modeled programming ticks with native
 accelerator timing.
+
+## Deriving simultaneous state from a protected deadline
+
+Suppose a set of results must finish by $D$ and none can finish
+before a shared release at $t$. Fix one serialized resource
+and let $W$ be a lower bound on its work required for those
+results. At most $U(t,D)$ service is available from the release
+to the deadline. Then at least $(W-U(t,D))_+$ work must already
+be done at the cut. For each unfinished result $i$ let $a_i(t)$
+upper-bound its possible contribution to that earlier work.
+If doing any of that work creates a state that must survive the
+cut, a live set $J$ at that cut satisfies
+$$
+\sum_{i\in J} a_i(t)\ge (W-U(t,D))_+ .
+$$
+Minimizing the corresponding sum of state sizes yields a capacity
+lower bound. With equal states and equal prior-work ceilings $a$,
+at least $\lceil(W-U)_+/a\rceil$ states must survive.
+If some necessary work can execute early without opening a
+state, credit its maximum separately before applying the bound.
+Backing, recomputation and free partially executed state change
+the result and must be charged in the permitted class.
+This proof only counts work. It relaxes shared-port interference
+from other operations and last-read ordering. Passing the test
+does not construct a schedule.
+
+### Pressure at the first protected SANA tile
+
+The [archived output projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/fa694d39b3f1c9e18c22acf31630857713969bc5/reports/statistics/2026-12-20-sana-attention-output/README.md)
+defines first projection as all nine N128 panels of the first
+64 rows. Each panel has nine ordered K128 blocks. The last K
+request depends on the final head group of the tile. The
+[placed service model](https://github.com/Vokerlee/tensor-inference-experiments/blob/d117812272ab75f5060081502d9c42381bfba0f3/scripts/check_sana_attention_output.py)
+charges 64 issue ticks and 128 programming ticks per block in
+the wide profile, serially on one matrix resource. Keep that
+programming and issue contract. Each partially begun panel has
+an exact FP32 state until its next update. Count that state at
+the cut in the allocated result budget, including an active
+matrix state if it is charged there.
+
+At the **recorded** first complete attention time
+$t=1{,}547{,}697$, and protected first projection deadline
+$D=1{,}555{,}361$, the remaining gap is 7,664 ticks.
+Even granting it entirely to projection, the 81 K blocks need
+15,552 matrix ticks, so at least 7,888 must precede the cut.
+No panel can execute its last K block before that cut under the
+declared task model, which programs and issues the block together
+after the operands are ready. Each early panel contributes at
+most $8\cdot192=1{,}536$ ticks. Five panels supply at most 7,680,
+so at least **six partially computed panels** are necessary.
+This conclusion covers arbitrary panel orders that obey these
+conditions. It does not need the known trace with all nine panels
+open.
+
+The six exact $64\times128$ FP32 states occupy 192 KiB without
+other co-live workspace. If they all use the early workspace,
+any positive extra reservation at that cut makes a 192 KiB cap
+infeasible. A dedicated active context outside this cap or
+backing could relax that exclusion. Earlier attention could also
+relax it: to fit at most five early panels, the last head must
+arrive at least $15{,}552-5(1{,}536)=7{,}872$ ticks before the
+first projection deadline, at tick 1,547,489 or earlier.
+This is 208 ticks earlier than the recorded release. It is
+a necessary threshold, with output and conflict service omitted.
+
+The [feedback archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/536a9e4f8e2554163d441507edc0225c43b1e240/reports/statistics/2026-12-20-sana-output-feedback-lease/README.md)
+shows a six-panel allocation of 208 KiB with additional
+workspace. It gives no general exclusion for a different
+upstream release time. The deadline used for attention in a
+fair comparison is an upper bound and does not fix that actual
+release. This calculation conditions on the given or later
+release. Moving it earlier, overlapping weight programming
+with issue, allowing backing, or changing the prepared arithmetic
+defines a new hypothesis. In particular, merely narrowing the
+matrix operand format with all of these conditions fixed need
+not change the simultaneous FP32 state bound.
