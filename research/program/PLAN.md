@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-094](history/V2.md#v2-094). Determine whether a source can support the shared mode without committing a wrong weight context.
-- **Known.** A common integer inverse state moves shared-mode adaptation to two egress additions, with a conservative 14-tick warm calendar under the stated ports.
-- **Next.** Price timely scale and weight context selection for both branches and compare with a fixed route that never changes its layout.
-- **Stop.** Independent partner choices do not use the same state and need their own service calculation.
+- **Focus V2** · [V2-095](history/V2.md#v2-095). Check whether the early scale certificate preserves time and accuracy on a concrete source path.
+- **Known.** Some horizontal magnitude intervals certify the same scale as the exact vertical maximum. Ambiguity otherwise forces conservative precision, staging or recomputation.
+- **Next.** Compare an exact scale and a sound early interval under a matched preparation/retention calendar.
+- **Stop.** A modeled reduction latency does not become a hardware fact and compressed staging has its own bounds and cost.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-094) | A change of accumulator basis preserves the early prefix and turns a shared late correction into explicit egress work. | Establish a native scale source and matched contexts for both branches. |
+| [V2 · Unity](history/V2.md#v2-095) | Early scale certainty depends on the observation interval and the location of the write. | Verify an available summary and the remaining physical service or staging. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

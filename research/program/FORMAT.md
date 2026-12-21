@@ -1367,3 +1367,115 @@ for the decision. No issued path
 is justified until its scale,
 weight context and inverse state
 fit the physical deadlines.
+
+## When a horizontal summary fixes the transformed scale
+
+In separable spatial Winograd, an output transform
+plane is formed from two horizontal vectors
+as \(z=a+b\) or \(z=a-b\), with the signs
+determined by the row of \(B^{\mathsf T}\).
+Let \(m_a=\lVert a\rVert_\infty\),
+\(m_b=\lVert b\rVert_\infty\).
+The two summaries give the certified interval
+\[
+  |m_a-m_b|\le \lVert z\rVert_\infty\le m_a+m_b .
+\]
+Stored minima and maxima can sharpen the
+upper bound by combining appropriate signed
+endpoints, since the maximum of
+\(|x\mathbin{\pm}y|\) on a rectangle is at a
+corner. The ordering of lanes can still
+matter. With \(a=(m,-m)\), choices
+\(b=(m,-m)\) and \(b=(-m,m)\)
+have the same extrema, absolute maximum,
+histogram and Euclidean norm. Yet
+\(\lVert a-b\rVert_\infty\) is zero
+or \(2m\). This obstruction does not
+require unstable transforms or a learned
+predictor failure. Per-subgroup extrema
+can narrow uncertainty once their
+memberships preserve some alignment.
+
+Let the reference power-of-two scale be
+the smallest admissible exponent \(e\)
+with \(\lVert z\rVert_\infty\le L2^e\)
+for a symmetric code limit \(L\),
+with a declared minimum exponent and
+a separate zero rule. If both endpoints
+of a certified magnitude interval give
+the same exponent, that interval already
+determines the exact scale **before**
+the full vertical max reduction. If
+they disagree, the upper endpoint
+permits a conservative exponent, but
+the quantized codes may differ from
+the independently scaled reference.
+A fixed subset of already computed
+vertical entries can raise the lower
+endpoint. This is safe only while their
+unobserved values remain covered by
+the upper bound. An interval itself
+does not determine the new output's
+accuracy; the resulting scale must
+pass the [downstream exponent caps
+and pair checks](#choosing-dynamic-exponents-for-exact-paired-issue).
+
+When the exact scale is required,
+the late plane has an ownership cost
+before its bank is selected. Use the
+[two-plane-per-tick feeder](ARCHITECTURE.md#preparing-paired-operands-without-a-full-transform-each-tile)
+with eight consecutive production
+ticks in a 13-tick period. Let its
+exact max, selection and write
+path require \(\ell\) ticks during
+which each completed raw plane
+must remain accessible. Assume writes
+can initially follow that maturity
+cadence without another downstream
+stall. If the completed uncompressed
+vectors are staged instead of
+recomputed, their exact maximum
+in-flight count is
+\[
+  Q(\ell)=2\left(8\left\lfloor\ell/13\right\rfloor+
+                        \min(8,\ell\bmod13)\right).
+\]
+This is the maximum production in
+an \(\ell\)-tick sliding interval,
+using same-tick retirement before
+admission. For seven ticks it is
+fourteen vectors, or 1,792 B
+for 128-byte plane vectors.
+Seven is a model parameter,
+not an unconditional latency
+of a circuit with seven max-tree
+logic levels. If scale or layout
+is available only after a committed
+write, the physical comparison
+instead includes that prior write
+and any change of bank. Stalls
+from the selected weight context
+may increase the live interval.
+
+One alternative is to keep the
+already computed horizontal state
+and recompute the vertical plane
+after its scale is known. Doing
+so for every plane adds sixteen
+vector additions per tile. The
+declared two-add-lane feeder then
+needs at least twenty ticks of
+add service, including its 24
+steady preparation additions,
+so full recomputation cannot fit
+its 13-tick target on those same
+lanes. A selective reread or
+a separate transform resource
+changes that comparison. The
+early magnitude certificate
+therefore has a specific resource
+benefit only on planes whose
+scale becomes decidable from
+already available summaries before
+the context or destination is
+committed.
