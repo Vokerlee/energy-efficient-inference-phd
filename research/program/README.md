@@ -26,7 +26,7 @@ then [bound the choices for the family](METHODS.md#certifying-choices-for-the-fa
 | Layer | What it contributes | Where the argument lives |
 |---|---|---|
 | Motivation and scope | Which workloads, quality criterion and device limits matter? | [Application and alternatives](IDEAS.md) · [Closest prior approaches](../../literature/README.md#closest-comparisons) |
-| Mathematical model | What can a future consumer distinguish in two histories? | [Joint numerical and resource continuation](COMPOSITION.md) · [Proofs across numerical cuts](../../notes/core/decision-memory-across-cuts.tex) |
+| Mathematical model | What can a future consumer distinguish in two histories? | [Joint numerical and resource continuation](COMPOSITION.md) · [Producer format guarantees](FORMAT.md) · [Proofs across numerical cuts](../../notes/core/decision-memory-across-cuts.tex) |
 | Derived bounds | Which directions survive a cut? How much state does a sequential decision require? | [Matrix](../results.md#matrix-memory) · [Nonlinear graph](../results.md#moving-decision-boundaries) |
 | Method | Which requirements depend on the chosen schedule? | [From a graph to a resource bound](METHODS.md#one-graph) · [Counterexamples](../limitations.md) |
 | Algorithm | Which graphs preserve resource requirements across capacities? | [Selection procedure](METHODS.md#one-family) · [Tight bound](../../notes/supporting/graphs-preserving-resource-requirements.tex) |
