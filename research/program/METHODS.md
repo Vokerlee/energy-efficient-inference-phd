@@ -656,3 +656,66 @@ Wan to a hybrid direct and Winograd device still requires a shared
 acceptance test across arithmetic paths, charged prepared weights
 and a banking model. The recorded Winograd peak cannot substitute
 for those checks.
+
+### When pacing moves storage to the producer
+
+Separate production from admission. Let $P(t)$ count bytes already
+produced and irrevocably live in a fixed stream order by time $t$.
+Let $A(t)$ count bytes whose transfer to the consumer has completed
+by that time. In a lossless byte-stream interface, if a byte can
+leave the producer queue as soon as transfer completes, the queue
+holds $P(t)-A(t)$ bytes. At least
+$$
+B_{\rm producer} = \max_t\{P(t)-A(t)\}
+$$
+bytes of installed capacity must be available to it over the
+interval. A byte FIFO of that size suffices for the stated trace.
+Whole-packet release, duplicate copies in transit, alignment,
+other live values and service constraints can only require further
+accounting. A shared physical arena is a different case. Its
+necessary capacity uses the maximum of the *joint* occupancy
+over time and requires one valid allocation. Adding two peaks
+bounds installed space only when the two arenas are reserved
+separately.
+
+Apply this to a streaming producer with no pre-existing backing
+for the frame, under the
+[paced Wan comparison](#joint-removal-of-capacity-and-read-service-in-an-archived-wan-cut).
+Suppose the producer still emits 32 B/tick from tick 0 through
+144 of every frame. Pace acceptance to the three 48-tick windows
+starting at 0, 128 and 256. At tick 128 the producer has emitted
+4,096 B and the consumer has accepted only 1,536 B. The difference
+of 2,560 B persists through tick 144 and then drains. Subsequent
+frames start 640 ticks apart, so this queue clears before the next
+frame. The byte FIFO is already an optimistic interface.
+
+Under these conditions, a physically separate producer queue and
+the 4,096 B paced consumer reserve at least 6,656 B together.
+The continuous addressed direct schedule uses 6,656 B on the
+consumer alone, with no added producer queue under the same burst
+obligation. Pacing the fixed burst saves no installed storage for
+these two separate arenas. It finishes at 3,532 instead of 3,408
+model ticks in the archived calendars. This conclusion fixes the
+two intake profiles and makes no claim about arbitrary arrival
+orders. The producer queue and its occupancy are derived here
+from the declared service rates. The archive did not execute
+this producer queue.
+
+**Interface implication.** A producer credit can change physical
+capacity if it prevents generation of the packet until needed and
+the producer does not have to retain an equally large substitute,
+or if a previously allocated backing store serves the delayed
+read without extending a conflicting lifetime. Compare against
+the best consumer and producer schedules at the same deadline.
+A compiler or ISA dependency can express a credit returned after
+the last physical capture. Its receiver counter must cover every
+reader and the captured representation must have reserved space.
+The [Wan last-capture comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/565e9b9db2ef1b30956be643d398928c78451e4a/reports/statistics/2026-12-20-wan-last-capture-release/README.md)
+documents a portion released before the next write with no change in
+peak. It also shows why charging capture storage can erase a
+putative gain. The [ConvNeXt producer comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed213aeb59508aa3838d1e3df08ceca5618b30d8/reports/statistics/2026-12-20-gradient-streamed-landing/README.md)
+supplies an independent case of a changed producer order. Its
+schedule assumes the producer can emit in that order without a
+second materialized tensor, and observes different results
+depending on backing service. These are precisely the additional
+obligations needed before using a credit as an SRAM reduction.
