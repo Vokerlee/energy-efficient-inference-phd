@@ -747,3 +747,105 @@ can realize the same code if it receives the applicable
 mode facts before the deadline. The combinatorial
 cover concerns the description of those facts; it does
 not by itself make them observable.
+
+### Obtaining the descriptor from distributed format flags
+
+The covering number assumes that the descriptor producer
+already knows the width assignment. Consider instead one
+immutable format bit at each of $n$ banks. Exactly $k$ of
+them are wide, and all such assignments are legal. The
+controller can read one addressed bit per probe. It must
+output a set of at most $r$ candidates containing all wide
+rows. First allow any set as the output descriptor.
+For $1\le k\le r<n$, the exact worst-case number of
+probes, even with adaptive addresses, is
+$$
+q_* = n-r+k-1 .
+$$
+After observing $k$ wide flags the complete mask is known.
+Before then, every unread position can be wide. Hence the
+candidate set is all rows except those observed narrow.
+It fits exactly when at least $n-r$ narrow flags are
+known. Both stopping criteria are independent of query
+order, and at most $k-1$ wide and $n-r-1$ narrow flags can
+be seen without satisfying one. Conversely an adversary
+can give those two unresolved counts within $q_*-1$ reads.
+There remains one wide flag among $r-k+2$ unread rows, so
+the controller cannot exclude any of them. A fixed set of
+$q_*$ reads also suffices when every containing set of
+size $r$ can be sent. For $r=n$ no flags have to be read.
+
+The minimum descriptor alphabet from full information
+and the minimum probe count need not be jointly attainable.
+For the seven-row, two-wide, three-candidate example,
+$q_*=5$ and the minimum full-information alphabet has seven
+triples. Any seven covering triples cover each pair exactly
+once. Suppose an adaptive policy promises five probes using
+those seven triples. Along a transcript of four narrow
+flags, let $T$ be the three unread rows. A fifth probe
+reporting wide leaves all of $T$ possible, so $T$ must be a
+descriptor triple. Now follow the same first three
+narrow flags but change the fourth to wide. That fourth
+row $a$ lies outside $T$. If the fifth read reports narrow,
+both still-unread positions in $T$ could be the second
+wide row. The necessary triple comprises $a$ and those two
+positions. It cannot coexist with $T$ in a seven-triple
+cover because the pair from $T$ would be covered twice.
+Both adversarial continuations satisfy the two-wide
+promise. Six observations do suffice with seven triples:
+reading six flags determines the last flag from the count.
+
+A three-bit field can actually represent eight descriptor
+values. One extra value restores the five-probe optimum
+with adaptive reads. Number the rows $0$ through $6$.
+Use the following triples, including a named triple $B_j$
+for each possible earliest positive at zero-based index
+$j\le4$:
+
+| Layout | Three possible wide rows |
+|---|---|
+| $B_0$ | $0,1,6$ |
+| $B_1$ | $1,2,4$ |
+| $B_2$ | $2,3,6$ |
+| $B_3$ | $3,4,5$ |
+| $B_4$ | $4,5,6$ |
+| Additional | $1,3,5$ |
+| Additional | $0,2,5$ |
+| Additional | $0,3,4$ |
+
+These cover all 21 pairs. Probe in ascending order until
+the first wide row $j$ is found. If this happens by row
+four, defer the other two members of $B_j$ and probe
+every remaining row outside $B_j$. Including the probes
+before the first wide flag, this uses at most five probes.
+If a second wide row is seen, use any triple covering
+the known pair. Otherwise use $B_j$. If the first five
+flags are narrow, rows five and six are wide and $B_4$
+contains both.
+
+By contrast a fixed set of five flag reads requires at
+least nine triples and hence four descriptor bits.
+For a result with only one observed wide row, the
+controller must use the triple containing that row and
+the two unread rows. This forces five triples. None of
+these contains a pair of observed rows, so the ten
+such pairs require at least four more triples. Four
+suffice: label the observed rows $0$ through $4$ and
+use $\{0,1,2\},\{0,3,4\},\{1,3,4\},\{2,3,4\}$.
+The mandatory triples already cover all pairs with at
+least one unread row.
+
+This separates a three-bit descriptor delivered by a
+controller with the complete mask, a five-read adaptive
+controller using eight layouts, and a five-read fixed
+budget using nine layouts. All write the same ten
+payload slots with the same exact receiver. The
+adaptive choice has a response dependency between
+probes. Five parallel reads can fit a deadline that
+five dependent reads cannot. Any claim of advantage
+must price which flags exist, the read windows, lookup
+time and how the resulting descriptor reaches the writer.
+A locally supplied aggregate fact, such as a guaranteed
+containing set generated with the format, can bypass the
+specified one-bit observation model. The probe lower
+bound does not rule out such an interface.
