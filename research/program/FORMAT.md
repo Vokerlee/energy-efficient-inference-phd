@@ -2840,3 +2840,90 @@ the dyadic scale selection matters. Treat a packet holding
 only padding as structurally empty and track it separately
 from packets whose represented zeros depend on activation
 values.
+
+## Bounded moment state with a growing exponent anchor
+
+For one normalized row of signed integer codes, let block
+\(i\) have scale \(2^{k_i}\). Its exact contribution to a
+first or second moment sum is \(v_i=2^{p k_i}M_i\),
+with \(p=1\) and \(M_i\) the code sum, or \(p=2\) and
+\(M_i\) the sum of code squares. See the
+[grouped moment identities](COMPOSITION.md#deferring-block-scales-through-normalization-moments).
+Choose a nonnegative fractional width \(f\) for this moment
+and a streaming anchor \(a_i=\max_{j\le i}k_j\).
+The current storage unit is \(u_i=2^{p a_i-f}\).
+This anchor never decreases. Store inclusive interval endpoints
+as integers \([L,H]\) meaning \([u_iL,u_iH]\),
+initially a zero-width interval.
+
+When the anchor grows, let the new unit be \(du\) for an
+integer power of two \(d\). Rebase the endpoints as
+\[
+              L' = \lfloor L/d\rfloor,\qquad
+              H' = \lceil H/d\rceil .
+\]
+Then add \(\lfloor v_i/u_i\rfloor\) to the lower endpoint
+and \(\lceil v_i/u_i\rceil\) to the upper endpoint.
+Induction proves enclosure of the exact signed sum.
+For a first moment, floor division of negative values is
+essential. Truncation toward zero could move the lower
+endpoint above the true sum. If using lower endpoint plus
+integer width \(B=H-L\), rebasing needs only
+\[
+    L'=\lfloor L/d\rfloor,\qquad
+    B'=\left\lceil\frac{(L\bmod d)+B}{d}\right\rceil
+\]
+with a nonnegative Euclidean residue. An incoming block
+adds either zero or one to the width, according to whether
+its contribution is exact in the current unit. The low
+discarded bits determine both updates.
+
+There is a bound on the total physical width that does
+not grow with the number of exponent changes. At a rebase
+from \(u\) to \(u'\), each endpoint was on the old grid.
+Each outward move is therefore at most \(u'-u\).
+The combined growth attributable to all reanchors is at
+most \(2(u_f-u_1)\), where \(u_f\) is the final unit.
+If \(I_i=1\) exactly when \(v_i/u_i\) is nonintegral,
+the final physical width is bounded by
+\[
+             u_f B_f\le\sum_i I_i u_i+2(u_f-u_1).
+\]
+The additions can make the interval wider even when their
+signs later cancel. The result is a worst-case enclosure,
+with the width recurrence retaining tighter actual bounds.
+With \(G\) blocks, \(B_f<G+2\). In particular, 128
+blocks need an 8-bit width counter per moment. If the
+final anchor is known ahead of arrival, a fixed-grid
+implementation has no rebase term. It still rounds each
+block separately and has to pay for making that anchor
+available before the first block arrives.
+
+For the 4,096-lane signed INT8 case, choose separate
+fraction counts \(f_S,f_Q\). At the final maximum
+exponent, the absolute exact first moment in its unit is
+at most \(4096\cdot127\cdot2^{f_S}\). The second
+moment is at most \(4096\cdot127^2\cdot2^{f_Q}\).
+The same bounds apply on every prefix at its current
+anchor. Including outward width, the first lower endpoint
+fits \(20+f_S\) signed bits and the second fits
+\(26+f_Q\) unsigned bits. Both positive endpoints also
+fit these widths in this geometry: the margin to the next
+power of two exceeds 129 units for either moment.
+This covers moment registers, with exponent representation,
+block scratch, the variance product and the reciprocal root
+accounted for separately.
+
+For example \(f_S=4\), \(f_Q=6\) gives 24- and
+32-bit lower endpoints. Adding both width counters gives
+72 bits before the anchor and control fields. The
+[exact minimum-anchor control](COMPOSITION.md#deferring-block-scales-through-normalization-moments)
+uses \(46+3r\) bits for the two exact moments at admitted
+exponent spread \(r\) in this example. At spread eight
+the exact pair takes 70 bits, so the proposed interval
+moment registers alone do not save storage there. At larger
+spread the fixed-width route may help. For RMSNorm only,
+the second moment with \(f_Q=6\) and its width take
+40 bits, compared with 42 for exact accumulation at spread
+eight. The fraction counts here are illustrative, not
+selected for any observed accuracy target.
