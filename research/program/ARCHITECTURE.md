@@ -4371,3 +4371,52 @@ intermediate adder wires as register bits. If an
 existing schedule can release the early response at
 the same memory cost, require that schedule as the
 static control before proposing a new port.
+
+## Compare shift correction with the SDXL shortcut control
+
+At the existing 512-channel, 32-group, 32-by-32
+interior shortcut cut, compare a shared centered
+source with local pointwise recovery or an early
+shortcut followed by in-place normalization. The
+[banked schedule archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-banked-reconstruction/README.md)
+charges the strongest static comparator, operand bank
+service and the GroupNorm2 fence. This release point
+is still required. The
+[raw-source identity](COMPOSITION.md#convolution-origin-correction-respects-padding-and-nonlinear-boundaries)
+can instead keep the main branch in centered
+coordinates and form a shortcut correction once for
+each origin set and output panel. If there are \(N\)
+output channels, a dense direct correction uses
+\(32N\) scalar products, followed by up to \(1024N\)
+scalar additions where the spatial shortcut outputs
+are completed. This is separate from the shortcut
+contraction on the residual. As a comparator, restoring
+absolute lanes at a pointwise shortcut input uses up
+to \(1024\cdot512\) lane additions before operand
+delivery. Scheduling and physical rates, rather than
+these operation counts, decide which route is cheaper.
+The literal raw lane representation needs neither
+correction and can win if the residual uses the same
+issued format and storage.
+
+A precomputed *coefficient sum* is independent of
+the model input, while the correction value is not.
+If a runtime correction is ready to fold into the
+existing bias at the exact accumulation boundary,
+a separate per-output addition may be avoidable.
+Generating the corrected bias, making it visible to
+every panel and retaining it until the last applicable
+shortcut reader are still required. If the origination
+stage is late, use the
+[remaining-reader cut](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
+to account for whether literal origins, pending
+corrections or a fallback remain live past the fence.
+This comparison does not imply a legal BF16 or
+FP32 reassociation. The
+[existing arithmetic replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-normalization-state-words/README.md)
+detects changed words on altered normalization
+boundaries. It supplies no finite equivalence evidence
+for the new centered contraction. Establish exact
+accumulation with a common final cast or bound the new
+rounding error before assigning this path a slot
+advantage.
