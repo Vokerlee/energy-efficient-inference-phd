@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-148](history/V2.md#v2-148). Decide what a finite late suffix can actually distinguish in a retained accumulator.
-- **Known.** With complete early rows, literal half-prefix accumulators lose the payload comparison to the exact static row split. A late suffix release changes the admissible schedule.
-- **Next.** Derive the continuation width for a declared final cast and attainable suffix support, and compare with the early full-result width.
-- **Stop.** Require a strict width separation or a proof that the reachable continuation needs the full record, at the same numerical contract.
+- **Focus V2** · [V2-149](history/V2.md#v2-149). Find causal restrictions on suffix support that justify an actually smaller continuation record.
+- **Known.** Exact BF16 evaluation can distinguish fifteen low FP32 prefix bits despite an identical BF16 cast at the cut.
+- **Next.** Derive inexpensive sufficient metadata for the reachable later range, reduction order and cancellation floor, then test whether it applies to an existing graph.
+- **Stop.** Require a mechanically available bound that changes representation or excludes a tempting encoding before measuring.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-148) | The exact row split sets a threshold for prefix state, unless K-release or shared service excludes the split. | Bound the information an attainable finite suffix can distinguish in the pending accumulator. |
+| [V2 · Unity](history/V2.md#v2-149) | Ordered BF16 products can reveal fifteen silent FP32 prefix bits. Exact continuation width follows from attainable later operations. | Identify an inexpensive operator or producer guarantee that removes the relevant cancelling suffixes. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
