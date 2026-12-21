@@ -1035,3 +1035,94 @@ deduction from archived inputs and a modified producer
 contract. It is not a recorded device or model run,
 and it does not establish a win over direct paths with
 different input preparation granularity or matrix mappings.
+
+### Operand granularity can remove the inverse requirement
+
+Keep the geometry, exact-value contract, phased result
+release and receiver of the preceding comparison.
+Now let direct convolution prepare and send a contiguous
+first fragment of $b$ LHS vectors from each 20-vector
+tile before preparing the whole tile. There are two
+nonpreempted transfer fragments, of lengths $b$ and
+$20-b$. A fragment must be prepared and delivered
+before the matrix engine uses it. Both preparation
+and the external link supply one LHS vector per slot.
+The bank-side capture times, matrix order and
+per-vector return interface are unchanged.
+
+If the first source patch is ready at $r$, the earliest
+first matrix issue is $r+2b$ when the whole first fragment
+must be packed before it is sent. If the run contains
+$M$ matrix issues of $m$ slots each, completion is at least
+$r+2b+mM+w$, where $w$ is the mandatory return and
+receiver tail after the final issue. This follows by
+precedence on the first fragment and by conservation of
+matrix service. It applies even with unlimited overlap
+after the first issue. In the archived geometry
+$(r,M,m,w)=(52,80,2,6)$. A last-output deadline of 240
+requires $b\le11$. This rules out any larger mandatory
+initial fragment in this class, including the original
+whole-tile contract ($b=20$).
+
+The condition is tight for the deadline pair 140 and 240.
+For $b=10$ or $11$, set $t=52+2b$. Preparation uses
+the original intervals starting at 52, 72, 92 and 112.
+Run the four matrix tiles consecutively over
+$[t,t+160)$, with 40 matrix slots per tile. The external
+link has the following schedule before the third tile
+starts returning data. Intervals are half-open.
+
+| Link operation | Interval or intervals |
+|---|---|
+| Tile 1 LHS fragments | $[52+b,t)$, $[t,72+b)$ |
+| First tile 2 LHS fragment | $[72+b,t+20)$ |
+| First two tile 1 results | $[t+20,t+24)$ |
+| Second tile 2 LHS fragment | $[t+24,t+44-b)$ |
+| Third and fourth tile 1 results | $[t+44-b,t+46-b)$, $[t+40,t+42)$ |
+| Tile 3 and tile 4 LHS | $[t+42,t+62)$, $[t+62,t+82)$ |
+| All four tile 2 results | $[t+82,t+90)$ |
+
+The fragment release times are respected. In particular,
+the last fragment of tile 1 has arrived by the time its
+first $b$ issues finish, and later tiles have both fragments
+ready before their first matrix issue. Tile 3 begins
+returning results at $t+90$. From then on one result
+is ready every ten slots until $t+160$, so each
+two-slot send fits. After a tile's fourth result arrives,
+the receiver consumes four slots. The first and last
+receivers finish at $t+46$ and $t+166$. This gives
+**120/240** for $b=11$, or **118/238** when splitting
+at a natural boundary of two spatial reductions ($b=10$).
+These times attain the mandatory head, matrix work and
+tail bounds for both outputs.
+
+The schedule uses the same $28{,}672$ B on the shared
+boundary as batched direct execution. It does not add
+a transform or a local return link. A conservative
+direct argument reservation is
+$5\cdot32{,}768+4(20\cdot256+16\cdot64\cdot4)
+=200{,}704$ B, covering warm weights, fully staged
+LHS tiles and FP32 source captures. Keeping four
+spatial result vectors per tile in each of two
+domains, plus one explicit 512 B outlet latch per
+tile, uses 18,432 B across the two domains. These
+reservations fit the respective budgets. Transferring
+the first fragment while preparing the rest requires
+independent staging access or separate banks, with
+no added turnaround on the stated link. The local
+inverse from the previous section still finishes
+earlier on the last tile (234), but it is no longer
+required to meet the pair of deadlines if the direct
+operand interface admits the split. A transformed
+schedule with finer operand preparation could also
+improve, which is relevant if minimizing latency
+rather than testing feasibility of the given deadlines.
+
+This replacement compares two capabilities for the same
+exact contract: advancing first-fragment publication on the
+argument side or adding local inversion on the result side.
+An allocation that assumes both capable paths without
+charging their ports has lost the device decision.
+The example identifies a feasible alternative and an
+impossibility boundary for one contract, not an observed
+publication capability of a physical device.
