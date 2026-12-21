@@ -233,3 +233,102 @@ originality should be attached to a verifiable joint result
 such as the [live state and port
 construction](METHODS.md#a-four-vector-winograd-inverse-with-two-update-banks),
 not to the real-state rank or the packing argument alone.
+
+## Exact storage and early exchange at a two-bank join
+
+Let two banks see independent streams $x$ and $z$ with full
+finite input alphabets. The future receiver requires
+$Ax+Bz$ over a finite field $\mathbb F_q$. Set
+$U=\operatorname{im}A$, $V=\operatorname{im}B$,
+$a=\dim U$, $b=\dim V$ and $d=\dim(U\cap V)$. The images
+are independently reachable. Before a barrier the banks can
+exchange at most $c_{12}$ and $c_{21}$ field symbols in the
+two directions. All data-dependent observations, including
+addresses, timing or the existence of a transmission, must
+be represented within the stated communication budget.
+At the barrier only the two records persist, with capacities
+$s_1$ and $s_2$ field symbols. The decoder can see both
+records, with no free access to the transcript or inputs.
+The budgets in this section count symbols, independently of
+the cost of encoding, transmission and reading the records.
+
+The feasible integer budgets are exactly those satisfying
+$$
+s_1+s_2\ge a+b-d,\qquad
+s_1+c_{12}\ge a,\qquad
+s_2+c_{21}\ge b.
+$$
+The sum bound follows because all $q^{a+b-d}$ distinct
+outputs must be recoverable from the records. For the
+first directional bound fix the second input and choose
+one first input for each element of $U$. The second
+bank's final record is determined by its fixed input and
+the transcript received from the first bank. These
+transcripts have at most $q^{c_{12}}$ possible charged
+values. Hence the pair consisting of the first record
+and that transcript can distinguish at most
+$q^{s_1+c_{12}}$ required outputs. Swap the banks for the
+other directional condition. This proof applies even to
+interactive exchange and nonlinear encoding with the
+declared fixed alphabets and transcript bounds.
+
+To attain the conditions, choose a common basis on
+$U\cap V$, and extend it separately for the two image
+spaces. Initially each bank could keep its own complete
+image coordinates. Define the deficits
+$e_1=(a-s_1)_+$ and $e_2=(b-s_2)_+$. If both banks
+are short, $e_1+e_2\le d$ by the sum bound. Choose
+disjoint shared coordinates for the deficits. For each
+such coordinate, its bank sends its contribution to the
+other bank, which substitutes the sum for its own
+contribution. The sender drops the transmitted field.
+Each bank sends precisely as many symbols as its deficit.
+If only the first bank is short, the second has spare
+capacity $u=s_2-b\ge0$. Merge $\max(0,e_1-u)$ of
+the shared coordinates at the second bank, possible
+because $e_1-u\le d$. Move the remaining deficit as
+uncombined coordinates into the available spare slots.
+The other one-deficit case swaps the banks. This constructs
+both records with the same shared output contract; it
+requires no interactive feedback.
+
+With freely split storage and a total early-exchange
+budget $c$, the optimum aggregate retention is therefore
+$$
+s_1+s_2=a+b-\min(d,c).
+$$
+No exchange requires $a+b$ fields even if a central
+observer would keep just $a+b-d$. Every shared image
+direction can trade one early field transfer for one saved
+field. A wider link cannot shrink the record below the
+joint receiver dimension; a link available only after the
+barrier cannot make the early merge. The separate
+directional conditions predict when relocating capacity
+from one bank to the other increases the minimum exchange
+even with no change in aggregate memory. This is a joint
+storage and exchange statement for an exact finite join.
+The ordinary real Hankel rank alone does not determine it.
+
+**Integer residual addition has a different rate.** If the
+two branches each produce a length-$m$ vector of unsigned
+$w$-bit integer values, and the receiver requires the
+ordinary, non-wrapping sum, no early exchange requires
+$2wm$ retained bits. Fix the opposite operand for each bank:
+every distinct input vector must give a different local
+record. A centralized record has
+$(2^{w+1}-1)^m$ possible sums and requires
+$\lceil m\log_2(2^{w+1}-1)\rceil$ bits abstractly. Sending
+$w$ bits for one selected coordinate before the cut and
+keeping its sum in $w+1$ bits saves $w-1$ retained bits
+in a fixed-width implementation. With 128 eight-bit
+lanes, full early fusion sends 128 B and saves 112 B
+of persistent payload across the two banks, before
+any staging or added format metadata. If the recipient
+cannot perform that exact addition before eviction,
+count the full separate records or find another valid
+mapping. Correlated branch inputs can make both statements
+too pessimistic, and clipping or rounding the receiver
+changes the relevant output alphabet. The result gives
+a priced alternative for a residual or matrix-vector join
+once its actual branch support and transfer slots have
+been established.
