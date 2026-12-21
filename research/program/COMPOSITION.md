@@ -3942,3 +3942,68 @@ guarantee of a fast implementation. A refusal may
 also require the underlying partial sum for continuing
 the computation, independently of the size of the
 observation record.
+
+## When sum and difference share an error observation
+
+Late receiver choices can share a certificate because
+they preserve a common error quantity, even if their
+numerical thresholds are not ordered uniformly across
+inputs. Let paired preactivations be \(x,y\), apply
+ReLU \(\phi\) separately, and change only \(y\) to
+\(y+e\). In exact receiver arithmetic the changes of
+\(\phi(x)+\phi(y)\) and \(\phi(x)-\phi(y)\)
+are \(d\) and \(-d\), where
+\(d=\phi(y+e)-\phi(y)\). Thus a single norm
+\(b=\lVert d\rVert\) suffices for both numerator
+comparisons. With later nonzero reference norms
+\(D_+,D_-\) and tolerances \(\tau_+,\tau_-\), accepting
+both reduces to \(b\le \min(\tau_+D_+,\tau_-D_-)\).
+At equal tolerances the difference budget is at most
+the sum budget for the Euclidean norm, since the
+two reference ReLU outputs have nonnegative inner
+product. At different tolerances the ordering can
+change with the input. With \(\tau_-/\tau_+=8\)
+and positive denominators, the difference budget
+is tighter precisely if \(D_+/D_->8\).
+A finite receiver that separately rounds the merge
+needs a rounding enclosure beyond the common
+increment \(d\). A rounded zero reference also needs
+its own defined absolute criterion.
+
+Neither the local preactivation norm nor the two-branch
+version generally collapses to this statistic. For
+\(y=(1,-2)\), local deviations \((0,2)\) and
+\((1,0)\) have local norms two and one, but ReLU
+deviation norms zero and one. Choosing absolute
+budgets \(1.5\) locally and \(0.5\) after ReLU makes
+the two contracts incomparable. With two changed
+branches and post-ReLU increments \(d_x,d_y\),
+the squared sum and difference norms are
+\[
+  \lVert d_x\rVert_2^2+\lVert d_y\rVert_2^2
+       \ \pm\ 2\langle d_x,d_y\rangle .
+\]
+Changing only the sign of one nonzero increment can
+reverse which receiver is sensitive while preserving
+both branch norms. Their joint maximum depends on
+the absolute inner product. The required shared
+quantity thus changes with the number of approximate
+branches and the sign of their interaction.
+
+For the [Wan diagnostic](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-17-learned-wan-receiver-admission/README.md),
+the one-wide-branch comparison already identifies the
+shared absolute numerator when the finite wide graph
+is the reference. An ideal dyadic reference can also
+assign an error to the wide branch. The analysis above
+distinguishes the case in which a single numerator
+is sufficient and the denominator order changes, from
+the case in which the joint numerator itself changes.
+In the [paid observation replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md),
+the wide prefix produces neither the future signed
+narrow error nor an exact reference denominator before
+the commit. Replacing that export by a scalar sufficient
+for *already known* numerators would not solve this
+information problem. A useful local observer would
+need a justified early bound on the joint numerator
+and scale, or a reference contract that supplies a
+known scale. It must still match the best fixed mask.
