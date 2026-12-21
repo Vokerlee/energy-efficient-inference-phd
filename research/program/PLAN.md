@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-028](history/V2.md#v2-028). Decide when an exact late scale is compatible with a smaller live representation.
-- **Known.** A no-exception tile can use a common intersection prefix and switch to its first exclusive grid. With an exception quota, early legal prefixes can require a larger alphabet before the scale is resolved.
-- **Next.** Compare an early descriptor, reversible source retention and a priced side path against the exact prefix bound and the same issue deadline.
-- **Stop.** A smaller eventual record cannot remove an information requirement before commitment.
+- **Focus V2** · [V2-029](history/V2.md#v2-029). Find a producer guarantee that enables early exact commitment and pays for its interface costs.
+- **Known.** A promise that one scale meets the quota need not permit an irrevocable choice before the last word. A proved scale descriptor and a consumer identity reveal different information.
+- **Next.** Assess whether a reusable graph structure or an existing producer contract supplies this guarantee without another input pass.
+- **Stop.** A suggested scale without a proof or a paid fallback cannot justify discarding exact state.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-028) | Exact scale selection and pre-commitment storage are coupled by reachable input support. | Price the time and service for a useful early descriptor. |
+| [V2 · Unity](history/V2.md#v2-029) | Software hints change feasible state only when they reveal relevant information before commitment. | Establish a cheap guarantee on a priced producer interface. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |

@@ -525,3 +525,79 @@ supplies a related way to split original bits into an early
 and a later transport state. A comparison should price these
 representations and raw retention under the same release time,
 rather than comparing only final encoded lengths.
+
+## When a software descriptor can permit early commitment
+
+Return to the [two-grid exact contract](#reversible-storage-before-the-scale-is-known):
+every complete input has at most $q$ exact exceptions under at
+least one grid. Both grids have common values and each has
+values exclusive to it. In the prefix already read, let $e_i$
+count exceptions relative to grid $i$. There are $m$ words still
+to arrive. Assume all suffixes over the declared union alphabet are
+legal when they meet the complete-packet promise.
+
+A scale $i$ is safe to commit now for **every** reachable suffix
+if and only if
+$$
+e_i\le q\quad\text{and}\quad
+\big(e_{1-i}>q\quad\text{or}\quad e_i+m\le q\big).
+$$
+A prefix already over quota cannot be repaired by later arrivals.
+If the other grid is over quota, only grid $i$ can satisfy the
+given promise. Otherwise the unseen words can all be exclusive
+to the other grid. This remains a legal completion for the
+other grid and makes all $m$ words exceptions for grid $i$.
+The bound $e_i+m\le q$ is then both necessary and sufficient.
+The proof conditions on a reachable prefix. A prefix over quota
+for both grids violates the original input contract.
+
+This gives a sharp timing obstruction. For $n\ge2q+1$ an
+adversarial legal packet can send $q$ words exclusive to each grid,
+follow them by common words, and choose its last word in either
+exclusive set. Both grid choices remain possible before that last
+word, and neither is safe irrevocably. Thus a promise that one
+scale works cannot by itself support an earlier irrevocable packet
+issue. An exact label of the chosen grid supplied before issue
+removes this ambiguity. Establishing that label from the actual
+producer may itself require a pass, state, or an arithmetic
+invariant. Metadata is useful only if it is available before
+information is destroyed and is priced.
+
+### Separate guarantee, prediction and consumer identity
+
+A compiler can supply a **guaranteed format** if the producer's
+operation and declared inputs prove that the selected grid stays
+under its exception quota. For this use, the descriptor changes
+the reachable input set at the consumer. A measured tendency
+or smoothed range does not exclude other legal inputs. It can
+prioritize an attempt while two exact alternatives remain
+recoverable. It cannot safely replace the guarantee without a
+priced verification and restoration path. In an automatic mode
+the hardware follows the current prefix bounds and uses a
+reversible or wide path while both choices remain possible.
+A fixed wide mode is the required control when extra late state
+or checking outweighs any narrow benefit.
+
+A descriptor can also identify the *future consumer* while
+leaving the source support unchanged. This may remove a response
+obligation, rather than establish a bound on magnitudes. The
+[archived panel-hint control](https://github.com/Vokerlee/tensor-inference-experiments/blob/83f0682e0a248b134721bd1b628a77c15e5ff4ce/reports/statistics/2026-12-19-panel-hint-receiver/README.md)
+shows why the best hint can change with the receiver. A partition
+that exposes the common component gives the smaller early state
+in its ReLU comparison, while the other partition wins for the
+centered receiver. Delaying the hint leaves earlier state intact.
+This is evidence about receiver obligations on a finite
+controlled graph, not evidence that a suggested quantization
+scale guarantees range or exactness.
+
+A usable software and hardware contract records both the
+descriptor's meaning and its visibility event. One example is
+a validated operand-format guarantee emitted with the first
+packet by a producer whose exact range is structural. A second
+example is a model-known lowering hint with a proved output
+contract and calibrated *hardware service*, requiring no fitting
+to the model's activation distribution. A prediction-only hint
+can share the same encoding only if the hardware distinguishes
+its weaker guarantee and retains the required fallback. Compare
+any new descriptor to an existing configuration or dataflow
+flag under the same numerical obligations and port budget.
