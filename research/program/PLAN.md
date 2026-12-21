@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-039](history/V2.md#v2-039). A structured basis change can attain a live-state bound and satisfy a joint update cadence.
-- **Known.** A spatial inverse witness uses four vectors, two update banks and 28 logical destination updates per tile. Its finite exactness is conditional on a common lattice and range.
-- **Next.** Price matrix production, actual format and egress jointly with the local witness before recommending a device change.
-- **Stop.** A model with timely accumulator forwarding and warm local operands does not establish a wall-clock win on the accelerator.
+- **Focus V5** · [V5-002](history/V5.md#v5-002). Price placement of a streamed inverse across a shared matrix link.
+- **Known.** A modeled region has a strict tile-period gap against the stated external and direct routes at common exact output. Lossless eight-bit return can remove the wire-volume gap.
+- **Next.** Identify which numerical domains and physical interfaces supply this region, including useful short runs and weight delivery.
+- **Stop.** A fast steady-state schedule does not imply a hardware feature if preparation, return coding or current interface flexibility changes the comparison.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](history/V2.md#v2-039) | A change of basis connects minimum live state, update service and finite exactness. | Identify the architecture conditions that make this joint witness useful. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
-| [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
+| [V5 · Application](history/V5.md#v5-002) | A local inverse meets a target cadence that two idealized alternatives miss under the declared interface. | Validate attainability of the service and numerical assumptions on the target class. |
 
 ## Route through the work
 

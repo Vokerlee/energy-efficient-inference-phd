@@ -344,3 +344,103 @@ substitute for a shortcut only if it meets this receiver condition
 and its access, moments, reconstruction, and lifetimes fit a
 cheaper joint schedule. Count the normalized vector's live
 storage if this use extends its lifetime.
+
+## When a local inverse changes the device service budget
+
+The [streamed inverse witness](METHODS.md#a-four-vector-winograd-inverse-with-two-update-banks)
+can be compared with an ideal external inverse at the same
+absolute output requirement. Consider a dense spatial F(2,3)
+tile, one group of 128 output lanes, BF16 matrix operands and
+$C=K=128$. Assume sixteen matrix issues, one per transformed
+coordinate, and one 128-lane FP32 product vector returned per
+issue after fixed startup. The comparison uses a shared
+half-duplex boundary for LHS delivery and returns. Its
+sustainable capacity is $\beta$ B/tick. The weight panels
+are warm, and the same prepared 256 B LHS vector per issue
+is charged in both placements. Input preparation must sustain
+one such vector per tick. Its arrivals, transform costs and
+staging are included as common prerequisites of the witness.
+
+Let the external inverse receive each product vector in a
+fixed exact format of $p$ bits per lane without projection
+on the matrix side. The local inverse returns four final
+512 B spatial vectors. For a sustained period of $T$ ticks
+per tile the necessary byte budgets are
+$$
+\begin{aligned}
+\beta T &\ge 4096+256p &&\text{for external inversion},\\
+\beta T &\ge 6144 &&\text{for local inversion}.
+\end{aligned}
+$$
+This prices an ideal external inverse with no cost for
+unpacking or computing, as long as it uses that return
+representation. Headers, metadata, spills and cold weight
+delivery would be additional. The eight-bit exact format
+is the wire-volume break-even point. Sizes based on FP32
+alone cannot justify local inversion if external product
+packing is already available at eight bits. An alternate
+format that transmits sufficient combinations instead of
+the individual products changes the interface and has its
+own work and retention obligations.
+
+At $\beta=384$ B/tick, with 128 B link time slots and
+$T=16$, an explicit local schedule reserves two link slots
+per tick for the next prepared LHS vector and one slot per
+tick to emit a previous tile. Four ticks convey each spatial
+vector. Use two tile-sized egress buffers, 4 KiB total,
+so that a completed tile can be sent while its successor
+is finished by the local inverse. Four FP32 accumulator
+vectors take another 2 KiB. Reserve the input latch,
+two update channels with the specified operand service,
+product delivery at 512 B/tick on the local side, and the
+egress capture from each ready output. The link allocations
+are achievable only if the arbiter supports the stated
+granularity without extra direction-change slots. The
+witness is a steady-state schedule. Its pipeline latency
+includes the completion of a tile before it begins its
+scheduled boundary drain.
+
+In this model the local route attains the 16-tick tile
+period. An external FP32 return needs at least 32 ticks
+on the same link. Any admitted $p>8$ exact word format
+still prevents the external route from reaching 16 ticks.
+The standard dense implicit im2col comparator needs
+$4\lceil9C/K\rceil=36$ matrix issues per tile at this
+shape, hence at least 36 ticks on the common one-issue
+array even under ideal transfer and compute scheduling.
+The comparison covers these lowerings and interface
+choices. It does not exclude richer external encoders,
+alternate matrix mappings, or a full-duplex boundary.
+
+There is a finite equal-output witness for a restricted
+operand family. For integer input and filter elements with
+$|x|\le32$ and $|w|\le8$, use the usual F(2,3) input
+transform with two signed entries per one-axis transform
+row. The transformed activations have magnitude at most
+$4\cdot32=128$. Double the one-axis filter transform,
+whose largest absolute row sum is then three. The resulting
+integer transformed filters are four times the ordinary
+two-axis filters and have magnitude at most $9\cdot8=72$.
+Both operands are exactly representable in BF16. Each
+coordinate's FP32 sum over 128 products has magnitude
+bounded by $128\cdot128\cdot72=1{,}179{,}648$, including
+during accumulation. The inverse's sufficient range bound
+is nine times that, $10{,}616{,}832<2^{24}$. The
+[scaled-integer receiver proof](METHODS.md#a-four-vector-winograd-inverse-with-two-update-banks)
+therefore covers both placements on these products.
+Rescale the four spatial outputs by $1/4$ before the
+common receiver. The real Winograd identity gives the
+same integer-valued results as direct convolution. Its
+direct FP32 accumulation is also exact in this family
+since $9\cdot128\cdot32\cdot8<2^{24}$. A bitwise contract
+that distinguishes signed zero is separate.
+
+The candidate operating region follows from the specified link
+and service budgets. The result favors moving the inverse when there is
+sustained product traffic, no sufficiently cheap external
+return format, room for the counted local service and
+time for the final drain. Existing accelerator interfaces
+may already support the placements or lack the link slots,
+independent internal path or input preparation rate that make
+the witness possible. Those conditions need verification
+before proposing a hardware-only feature.
