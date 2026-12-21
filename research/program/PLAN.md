@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-120](history/V2.md#v2-120). Determine which receiver reductions can legally compress simultaneous bank updates.
-- **Known.** A saturated update window rules out retiming, but one exact shared vector sum restores the earliest corner in the paired calendar.
-- **Next.** Derive a reusable criterion for the arithmetic, destination and availability of merged updates. Test it on a matrix–vector subgraph outside the convolution transform using archived evidence.
-- **Stop.** A merger that assumes a wider result interface or occupies the entire timing margin has to be compared with the best existing route under those same resources.
+- **Focus V2** · [V2-121](history/V2.md#v2-121). Establish when a cheaper early reduction can preserve a late gated matrix receiver.
+- **Known.** Required gate-conditioned rows bound an early linear record. A rounded product can invalidate even a common gate scale on a group.
+- **Next.** Derive a receiver-level tolerance certificate that prices early compression against paired publication, and identify the observable or graph constraint that would make it actionable.
+- **Stop.** A reduction that requires inaccessible gate information, changed rounding or an extra matrix pass has to beat the existing paired route after those costs.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-120) | Necessary supports and a saturated bank window rule out retiming. Exact contributions to the same corners can share one sum and preserve the deadline. | Identify which receiver reductions admit the same service change, including the cost of making both values available. |
+| [V2 · Unity](history/V2.md#v2-121) | A later gate imposes distinct receiver rows even when the intended write merges into one projection. The original rounding can impose additional distinctions. | Identify a practically certifiable tolerance and resource regime where early compression wins over publishing paired values. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

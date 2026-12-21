@@ -27,6 +27,9 @@ The [common clamp-or-floor record](COMPOSITION.md#a-common-record-before-the-lat
 shows the cost of a late receiver decision itself, even
 when early operand messages have the same size. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
 show how to test the receiving operation and the timing of the decision.
+The [late gate](COMPOSITION.md#which-early-projections-survive-a-late-vector-gate)
+adds a test for early reductions before a matrix receiver, including
+a BF16 collision on a shared gate.
 
 **Limit.** These conditions do not select a global quantization threshold.
 Revisit the test if a new reader, support or quality criterion changes which

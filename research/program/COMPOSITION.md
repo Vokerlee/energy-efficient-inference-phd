@@ -6767,3 +6767,89 @@ phase or an equivalent
 structured observation,
 even when it exports no
 phase field.
+
+## Which early projections survive a late vector gate
+
+Let \(u\) be an early activation vector, \(g\) a later gate vector,
+and \(W\) a fixed linear projection. Keep the receiver
+\(y=W\operatorname{diag}(g)u\) exact for this first analysis.
+The encoder knows \(u\) before the gate arrives, and the decoder
+later gets \(g\) and any already retained linear observations
+\(Pu\). There is no replay of discarded coordinates. Let
+\(\mathcal G\) be the admitted set of gates. Assume each member
+can follow every compared history. A graph may correlate its two
+branches; using their Cartesian product then establishes safety on
+a larger domain and does not prove a lower bound for that graph.
+
+For a proposed linear record \(Eu\), the necessary and sufficient
+condition on a full-dimensional exact real domain is
+\[
+  \operatorname{row}(W\operatorname{diag}(g))
+  \subseteq \operatorname{row}[P;E]
+  \qquad \text{for every }g\in\mathcal G .
+\]
+For sufficiency, express the required rows as combinations of
+known rows after the decoder learns the gate. For necessity, a
+direction in \(\ker[P;E]\) on which any required row is nonzero
+gives two nearby admissible histories with the same observations
+and different outputs for the same gate. Over the full vector
+space of a finite field the same proof uses a nonzero direction
+directly. On a restricted finite domain use actual reachable
+collisions instead of assuming every kernel direction is reachable.
+
+Let \(S\) be the span of the required rows over all gates.
+The smallest number of additional linear coordinates is
+\[
+  \dim(S+\operatorname{row}P)-\operatorname{rank}P .
+\]
+Store a basis of the missing rows modulo \(\operatorname{row}P\).
+To compute the span, it suffices to stack the matrices
+\(W\operatorname{diag}(g)\) over a basis of the gate span.
+If gate restrictions leave only an affine reference \(g_0\) and
+allowed individual coordinate increments, each permitted increment
+supplies a difference of two gated projections. Whenever
+\(W_{:,i}\ne0\), an independent increment at coordinate \(i\)
+forces its unit row into \(S\). Thus even a one-row projection can
+require one separately distinguishable coordinate for every active
+input. For one common scale on a group \(I\), the required rows
+on that group are instead those of \(W_{:,I}\), provided that
+the group scales span independent choices across the partition.
+The additional dimensions are charged after accounting for
+\(P\). If the domain is finite, an arbitrary record must separate
+the different receiver signatures within each observed fiber. An
+achievable linear dimension does not specify the number of bits for
+a bounded real-valued code or the physical cost of forming it.
+
+### A rounded gate can invalidate the common-scale shortcut
+
+For a fixed receiver that rounds each gated coordinate before the
+matrix reduction, replace its row-span check by constancy of
+\[
+            W Q\bigl(\operatorname{diag}(g)u\bigr)
+\]
+on each fiber of the proposed record and side observations. Here
+\(Q\) is the original elementwise rounding operation. The condition
+over fibers is necessary and sufficient for exact recovery from those
+observations under the same admitted continuations. It does not
+grant a cheap decoder.
+
+For BF16 with nearest-even rounding, let \(h=2^{-7}\), \(x_k=1+kh\), and take
+\(W=(1,-1)\). The early pairs \((x_0,x_1)\) and \((x_1,x_2)\)
+have the same projected value \(-h\). With the same common gate
+\(g=3/2\), their products before rounding in units of \(h\) are
+\((192,193.5)\) and \((193.5,195)\). On this binade BF16 rounds
+193.5 to 194. The actual projected results are consequently
+\(-2h\) and \(-h\). Each is also exactly representable if the
+projected result is subsequently written to BF16. Giving a decoder
+only the common gate and the early projected value precludes
+absolute error strictly below \(h/2\) on both inputs. This is a
+reachable collision of individual representable operands, without
+overflow or approximate evaluation of the counterexample.
+
+The successful exact common-scale rearrangement consequently needs
+a matched placement of conversions, a certificate that the
+products are exact, or a separately retained correction. Restricting
+the admissible gate family alone does not certify the transform.
+This is the same distinction between composing linear return forms
+and [preserving their original rounding points](#exact-separate-rounding-across-a-k-seam),
+now across a nonlinear vector stage before the next matrix reader.
