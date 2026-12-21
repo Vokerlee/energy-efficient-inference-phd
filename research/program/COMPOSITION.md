@@ -1873,3 +1873,83 @@ recomputation path, or a separately proved admission
 rule. Statistics gathered from only part of the
 patch cannot establish its full range without an
 independent bound on the unseen positions.
+
+## One combined architecture test on a mixed graph
+
+The width of a retained value, the last useful time
+to learn a route, and the bandwidth to acquire that
+knowledge are separate design quantities. A single
+instance can make all three binding.
+
+Use $n$ independent N128 matrix prefixes on the
+[finite BF16 operand family](#a-rounded-receiver-can-require-more-bits-than-its-output).
+After the cut, add the separately supplied matrix
+tail, round to BF16, and apply a ReLU on each
+lane. The same 400 B lower bound holds for every
+prefix. Given distinct prefixes, choose the one
+with the smaller value in a differing lane and
+cancel that entire vector in the tail. It gives
+zero after ReLU while the other prefix gives a
+positive value in that lane. These prefixes have
+independent tail choices. Thus a concatenated
+record of $b$ retained options needs
+$\lceil128b\log_2(2^{25}-1)\rceil=3{,}200b$ bits
+for the illustrated values $b\le6$, even with a
+joint encoding across those prefixes. Packing the
+per-lane integer code attains the bound. The
+argument uses exact final output and therefore
+enforces the accuracy needed by both routes.
+
+The controller reserves the resident and reload
+paths under the
+[two-route service model](SERVICE.md#trading-an-early-route-hint-for-retained-options).
+Each path unit already includes the service to
+retrieve the appropriate record and to deliver the
+same tail operand before its consumer deadline.
+An unassigned option holds its exact data in
+staging, with no reread or other prefix-dependent
+record available until a route is committed.
+Allocation and probe choices depend on control
+flags, not on the numerical payload; if a design
+uses their indices or path allocations to encode
+the payload, those choices are additional stored
+information and must enter the budget. The buffer
+and two paths are reserved on separate resources
+in this construction. If they share ports or
+physical slots, their reservations must be
+recomputed before applying the test.
+
+For six inputs, fix four flag probe slots before
+commitment, then require an early decision before
+the remaining flags arrive. Let the residual route
+capacities be $(6-k,k)$ for the flag sum $k$.
+With a staging cap of 1,200 B, at most three options
+can stay unassigned. The
+[probe and hint bound](SERVICE.md#a-short-route-hint-can-require-more-input-observations)
+then requires at least three distinct hint values.
+One bit is infeasible, and two bits suffice.
+A one-bit interface can instead use either a fifth
+probe slot or a fourth 400 B staging record. It
+can also use a verified producer aggregate that
+arrives before commitment and is not constrained
+to those individual probes. Each of these changes
+repairs the same exact graph and timing contract,
+given the stated resource reservations. Ignoring
+the ReLU receiver could give the wrong state
+width, and assuming the count is observed directly
+would give the wrong observation interface.
+A single fixed assignment, even one selected
+offline to minimize the worst case, cannot cover
+both extreme residual allocations.
+
+This is an exact joint separation for a declared
+graph and route class. It supports a conditional
+architecture prediction: adding a hint port is
+useful only if the producer can change the
+available observation class before commitment.
+Otherwise the design needs a new service window
+or a physically available retained option. The
+separation does not exclude other graph rewrites,
+more informative built-in observations or a new
+backing store capable of reconstructing the tail
+operand from existing data.
