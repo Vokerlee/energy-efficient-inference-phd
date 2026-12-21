@@ -2012,3 +2012,119 @@ weight bank needed for this new layer test.
 The hosted experiment therefore leaves
 native SANA numerical acceptance, operand
 preparation, and measured device time open.
+
+## Preparing paired operands without a full transform each tile
+
+For a fixed spatial tile column, consecutive
+two-by-two Winograd tiles advance by two source
+rows. Their four-row vertical patches overlap
+in two rows. A separable input transform can
+retain the four horizontal transformed vectors
+for each of those two rows. Preparing the next
+tile then requires eight horizontal vector
+additions for its two new rows and sixteen
+vertical additions for the plane values.
+For a run of \(M\) vertical tiles in one
+column the exact operation count of this
+construction is \(24M+8\), compared with
+\(32M\) for recomputing the whole separable
+transform per tile. The first tile still
+requires all sixteen horizontal operations.
+This is input-transform reuse, independent
+of the output inverse grouping.
+
+The paired issue graph of the
+[eleven-issue construction](COMPOSITION.md#combining-independent-winograd-planes-in-a-wider-k-issue)
+consists of five length-two paths on plane
+variables and one singleton. Assign the
+centre of each path to one read bank
+and both leaves to the other. Reverse
+the assignment for two of the five
+paths and place the singleton in the
+smaller bank; there are eight plane
+vectors per bank. Each paired issue
+reads one from each bank. This gives
+a duplicate-free prepared-data layout
+despite five repeated operand uses.
+It does not reduce the actual
+twenty-one reads at issue.
+
+A conditional next-tile feeder uses
+two vector add lanes, with four
+vector operand deliveries per tick
+in the general case. Compute the eight
+new horizontal values in four ticks
+with the two new raw rows already
+staged. Compute sixteen vertical
+values in eight more ticks, producing
+one value for each bank per tick.
+After the horizontal phase every
+vertical form is ready, so this
+production ordering is legal.
+Use separate read and fill halves
+of the plane banks: the consumer
+reads two words from the current
+tile while the transform writes
+two for the next. At C128 and one
+byte per intermediate element,
+the two plane halves total 4 KiB
+and the sixteen live horizontal
+vectors require 2 KiB. Only eight
+of those horizontal vectors survive
+to the next tile. The two new
+raw rows have eight source vectors
+per tile column, or 1 KiB at the
+same byte width, with staging and
+ports charged separately. The scaled
+integer source forms fit a byte in
+the [finite-width example](COMPOSITION.md#finite-width-cost-of-streaming-the-partial-inverse).
+This construction leaves one of the
+13 ticks unused by the input adders.
+It assumes separate raw and horizontal
+operand service, ready scales,
+next-tile source availability and
+prepared weight pairs. It does not
+advance the first result of a tile
+whose full source window lands only
+after that preparation must start.
+
+The external comparison needs a
+narrow ordinary baseline that may
+suppress its padding. At C128/K256,
+if an interface sends only the
+nonzero input words, ordinary planes
+consume \(16\cdot128=2048\) B of LHS
+traffic; paired forms consume
+\(21\cdot128=2688\) B even when
+the singleton sends only its
+nonpadding half. Both add 2048 B
+of spatial returns. Under these
+packing assumptions the necessary
+steady floors in ticks are
+\[
+  \max(16,4096/\beta),\qquad
+  \max(11,4736/\beta)
+\]
+for ordinary and paired,
+respectively, from matrix and
+shared-link service. At
+\(\beta\le296\) B/tick the paired
+floor cannot beat the ordinary
+floor. With integer periods a strict
+improvement over sixteen needs
+at least \(4736/15\) B/tick even
+in this warm, ready-source model.
+At 384 B/tick the
+[verified padded paired calendar](#finite-execution-gate-for-the-paired-tile)
+already fits thirteen ticks, so the
+ideal padding suppression in the
+ordinary route does not erase its
+matrix floor of sixteen for this
+geometry. These comparisons assume
+the same output batches and one
+complete N128 vector per issue.
+They do not infer savings from the
+unique byte count in the plane
+banks, or cover a matrix mapping
+that performs multiple independent
+reductions in one issue.
