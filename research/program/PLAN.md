@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-031](history/V2.md#v2-031). Evaluate a certified checkpoint width against exact physical address reuse.
-- **Known.** Two symmetric K256 blocks at one exponent fit signed24. A one-bit spread can force a 25-bit aligned result even when exact FP32 is still possible.
-- **Next.** Establish which scale information is known before reservation and whether a certified narrower checkpoint can beat the strong alias control under multiple contexts.
-- **Stop.** Captured lack of overflows does not justify removing fallback. Any improvement must preserve the staged arithmetic and charge codec and buffer transitions.
+- **Focus V2** · [V2-032](history/V2.md#v2-032). Decide when to change the order or the representation at a compulsory live cut.
+- **Known.** Exact FP32 alias dominates a separate narrow reservation on the one-context ConvNeXt trace. A 24-bit-only change cannot fit the fixed all-nine SANA cut into 192 KiB.
+- **Next.** Seek a structural reduction in simultaneous obligations by changing when a subset of panels is admitted, then compare against a proved narrower state.
+- **Stop.** A wider raw fallback and the price of preserving all protected deadlines count toward feasibility. Do not copy a format proof between different receivers.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-031) | A bound on producer arithmetic can eliminate an escape check for a declared checkpoint. | Determine whether exact narrower storage improves on aliasing. |
+| [V2 · Unity](history/V2.md#v2-032) | Numerical width and simultaneous lifetimes jointly determine whether a format change can fit. | Test a change of live-set structure at matched deadlines. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |

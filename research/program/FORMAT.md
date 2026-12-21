@@ -191,3 +191,80 @@ strong FP32 control at the same placed deadline, with both
 encoder service and address sharing charged. This is a joint
 format-and-placement decision, not a recommendation to add an
 INT24 datapath to an unverified array.
+
+## When narrower checkpoints can beat address reuse
+
+A live-state lower bound separates two cases. If two lifetimes
+are disjoint, an exact wide alias can remove an entire reservation
+without changing arithmetic or adding encoding work. If the
+lifetimes overlap at a compulsory cut, aliasing alone cannot make
+the contents share addresses. Any narrower path must then show
+both a representable width and a legal way to attain that width
+before the cut.
+
+Consider a cut at which $J$ panels remain simultaneously live
+under a fixed physical schedule. Panel $i$ has $m_i$ scalar
+values and a fixed independently addressable encoding of $b_i$
+bits per value. With $H$ bits of compulsory metadata, staging
+and other live state, any implementation in this encoding class
+needs
+$$
+B\ge H+\sum_{i=1}^{J}m_i b_i
+$$
+bits at that cut. Alignment can strengthen the bound. A
+uniform width no greater than
+$\lfloor (B-H)/\sum_i m_i\rfloor$ is necessary. A different
+schedule can change the set of live panels. A cross-panel code
+changes the representation class and requires its own decoding
+and live-state bound.
+
+A heterogeneous layout needs a joint fallback guarantee. For
+equal-size panels, if each of $J$ panels starts with an
+approved narrow width $b$ but at most $f$ of the panels may
+require the original width $w>b$, the encoding reservation
+must cover $m(Jb+f(w-b))$ bits when those $f$ fallbacks can
+coincide. A per-panel success rate does not bound $f$. It takes
+a joint source guarantee, a legal cut-time capacity guard with
+a different schedule on failure, or enough space for every
+original-width record. The original operands must remain
+available until the format is committed. A capacity guard also
+needs a feasible fallback calendar by the same deadlines.
+
+### Compare the two recorded cuts
+
+- **One live feedback context.** In the [ConvNeXt result
+  comparison](ARCHITECTURE.md#a-bounded-architectural-prediction),
+  a 128-row exact FP32 alias needs 66,560 B. The separate exact
+  INT24 control needs 117,248 B to preserve the same
+  9,216 / 372,224 tick endpoints in that feedback order. The
+  smaller numerical width is still a larger allocation under
+  that comparison. Removing an INT24 escape check by proof does
+  not eliminate the separate result context. Exact aliasing is
+  therefore the strong control.
+- **Nine simultaneous feedback contexts.** In the
+  [SANA output feedback calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/536a9e4f8e2554163d441507edc0225c43b1e240/reports/statistics/2026-12-20-sana-output-feedback-lease/README.md)
+  the fixed early order has nine live $64\times128$ panels
+  between the last two passes. Each bit per scalar costs
+  1 KiB per panel. Even an optimistic exact 24-bit payload
+  requires 216 KiB before staging or metadata. Under the 192 KiB
+  cut budget a uniform independent-record format needs at most
+  21 bits even if metadata and staging are free. If the only
+  offered widths were 24 and 16, at least three panels would
+  have to use 16 bits at that cut, before any overhead. One
+  32-bit fallback raises that requirement to at least four.
+  The archive gives no exact 16-bit certificate for those
+  states. Its paid half-width variant also misses protected
+  times. Neither the ConvNeXt arithmetic guarantee nor its
+  one-context reuse can be imported here.
+
+This rules out a 24-bit-only change for the *all-nine* schedule
+under the stated cap without pricing a codec. It leaves legal
+alternatives: admit fewer simultaneous panels, change when the
+wide state is retired, or prove a lower jointly feasible width
+with paid handling of exceptions. The archive's exact three-
+and six-panel controls price a partial change in the early
+schedule. A physically meaningful follow-up must compare them
+before proposing another narrow all-nine path. Keeping more
+weights resident or changing reduction order can alter the
+compulsory cut and must be charged using the
+[weight and state tradeoff](SERVICE.md#a-tradeoff-across-weight-and-accumulator-orders).
