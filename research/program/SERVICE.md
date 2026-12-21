@@ -2081,3 +2081,96 @@ bank and accumulator capacity. If direct can
 accumulate the earlier taps in place with
 essentially no exposed cost, this particular
 hybrid rationale is ruled out.
+
+## When a convolution lowering removes source-bank reads
+
+On one interior spatial \(F(2\times2,3\times3)\)
+tile of a generic filter, both direct convolution
+and exact Winograd depend on the same \(4\times4\)
+source patch in each input channel. Given independent
+uncached words and no upstream encoding, a raw word
+interface must observe those 16 words. Explicit
+im2col contains 36 word occurrences for four output
+windows, but an implicit direct lowering can
+read each source once if it can retain and fan
+out the value to every use. The first corner
+requires nine source words under either lowering,
+and the remaining outputs expose seven additional
+distinct words. These are counts at the raw bank
+boundary, not counts of matrix feed words or
+inverse-transform operations. A transform cannot
+reduce the raw distinct-word requirement simply
+by reducing matrix product count.
+
+A compilation can derive service windows from the
+reader graph, the current source ownership and
+the permitted staging lifetime. For one address,
+give each use an interval of acceptable raw read
+times. A single read can serve a set of uses if
+their intervals intersect and the value can stay
+accessible until each use. With no cross-address
+port or staging limit, the minimum reads for the
+address is the minimum number of points hitting
+all its intervals. Greedy choice of the earliest
+remaining right endpoint is optimal: every
+solution needs a point for that interval, and
+replacing that point with its right endpoint
+keeps it in every interval it formerly hit.
+Iterating gives matching disjoint witness
+intervals. Disjoint ownership intervals can
+therefore force repeated reads even when the
+numerical source word is the same.
+
+For a fixed choice of the coalesced requests,
+give each request its common feasible read
+window and a fixed bank. Assume a unit bank
+service per request, independent banks, and
+erase slots reserved for writes or other
+mandatory work. There is a feasible read
+assignment exactly when, in each bank,
+every interval contains at least as many free
+slots as there are read windows wholly inside
+it. Necessity follows by counting. For
+sufficiency, the interval condition implies
+Hall's matching condition between requests and
+free slots. For any subset of requests,
+decompose the union of their original intervals
+into disjoint interval components. Every
+request's window belongs to one component,
+and the interval condition supplies enough
+free slots in each. The union of these free
+slots is the subset's set of possible matches.
+The result holds for fixed packets that use
+only one bank slot and do not have a
+simultaneous multi-bank requirement.
+
+Some lowering choices trade the independent
+minimum-read count for allocatable windows or
+queue space. One should first compile source
+identity and feasible coalescing, then account
+for bank conflicts, and finally for simultaneous
+assembly and matrix publication. The two
+bounds should not be combined into an
+attainment claim without checking these joint
+constraints. For example, a single bank
+reserved by ingress at a mandatory early read
+slot can defeat a plan with the optimal total
+read count. A different layout or earlier
+staging could repair it; skipping unrelated
+later reads cannot repair that missed deadline.
+
+The
+[Wan gather and grant replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+prices 32 B writes on one of four read-bank
+groups and a logical 128 B gather. Depth zero
+blocks source reads during ingress. A reservoir
+of one or two beats makes other bank slots
+usable but must retain incomplete assembled
+arguments. Continuous temporal Winograd requires
+two beats for the reduced-budget witness;
+paced direct needs one, and splitting the
+competing grant does not improve the matched
+outcomes in that replay. These are calendar
+and assembly effects. They do not establish
+a lower count of unique raw source words in
+one convolution lowering than the other.
