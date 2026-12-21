@@ -2611,3 +2611,91 @@ one-dimensional result then applies only when each group may
 select its view independently or the whole context uses a single
 common offset. Count the cost of making those alternatives
 visible to the multiplier before selection.
+
+## Correcting the combined block-dot exponent
+
+The [MX shared-offset condition](#redistributing-a-dyadic-scale-across-fixed-mx-payloads)
+applies when adjusted scales must themselves be encodable and
+presented as ordinary MX operands. It need not bind an internal
+block-dot path. Keep all original activation and weight codes
+and metadata. Let \(D_{ij}\) be their unscaled block dot and
+let \(m_i\) be the additional requested row shift. Present
+\[
+                  2^{a_i+b_j-m_i}D_{ij}
+\]
+to the accumulator by adding \(-m_i\) to the combined
+exponent **before** its first range-limiting conversion or
+rounding. This gives the same real block contribution as an
+exact rescaling of the original operands. It permits distinct
+row shifts using one original weight image. It also satisfies
+the two-row counterexample from the preceding section, in which
+individual operand exponents cannot realize both shifts with
+the same prepared image.
+
+For bitwise matching, fix the accumulator reference explicitly.
+If it rounds a fixed block contribution, the corrected path
+must compute the same unscaled dot and scale it before that
+rounding. If it adds the block and the previous accumulator
+before one final rounding, the exponent correction must occur
+before their alignment and addition. Fixed-width clipping,
+flush-to-zero or an implementation-specific change in the
+unscaled reduction can invalidate either route. For example
+with \(a=b=64\), \(D=1\) and \(m=1\), the desired block
+contribution is \(2^{127}\), a finite normal FP32 result.
+Rounding the uncorrected block value \(2^{128}\) to FP32
+first produces overflow under nearest-even, and later scaling
+cannot recover the finite result.
+
+For the full finite input ranges of E8M0 and a row shift
+\(m\in[-127,127]\), the exact raw exponent sum before
+rejection has range \([-381,381]\), requiring ten signed
+two's-complement bits. Without the correction the range
+\([-254,254]\) needs nine. Both operands can instead be
+left unchanged in storage while the activation side computes
+and sends a virtual exponent \(a-m\) in nine signed bits.
+Adding \(b\) then needs the same ten-bit sum. These minima
+concern **lossless transport of those complete integer ranges**.
+A restricted admitted range or a design that classifies results
+using the normalized block exponent can use narrower state.
+
+In particular, checking the raw combined exponent alone is
+insufficient. For E4M3, each unscaled finite code is a
+multiple of \(2^{-9}\) and has magnitude at most 448.
+For an exact 32-term unscaled dot,
+\(2^{-18}\le |D|\le32\cdot448^2\) when \(D\ne0\).
+Its leading binary exponent therefore lies in \([-18,22]\).
+For E5M2 the corresponding bounds are \([-32,36]\)
+from its minimum nonzero magnitude \(2^{-16}\) and
+maximum finite magnitude 57,344. The normalized exponent of
+the corrected dot is the raw combined exponent plus this
+leading exponent. For example a corrected combined exponent
+135 with \(D=2^{-18}\) gives a normal FP32 magnitude
+\(2^{117}\), although 135 exceeds the maximum FP32 exponent.
+Zero dots need no range test on their exponent. The true
+representability check also accounts for the significand near
+range boundaries and whether subnormals are supported. These
+are parameter-width bounds, not estimates of datapath area.
+
+### One row shift can leave block alignment unchanged
+
+Let \(e_k=a_k+b_k\) be combined exponents of K blocks in
+one output context and \(D_k\) their unscaled dots. If the
+same shift \(m\) applies to all of them, then for any chosen
+anchor \(E\)
+\[
+ \sum_k 2^{e_k-m}D_k
+   = 2^{E-m}\sum_k 2^{e_k-E}D_k .
+\]
+Thus a reduction that aligns the block values relative to a
+common exponent may keep those shifts and adjust only the
+common anchor. This applies when the relative reduction domain
+and its rounding do not depend on the absolute exponent and
+there is no early range-limiting conversion. A pre-existing
+unscaled preload cannot be included in this transformation
+as though it had the same factor. Align it to the adjusted
+anchor before final rounding, or prove that an equivalent
+preload scaling preserves the reference. If shifts differ
+between dot blocks, a single output factor cannot preserve
+every block contribution of independent data. In particular,
+on inputs with just one nonzero block at a time that factor
+would have to equal the requested factor for each block.

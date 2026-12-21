@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-127](history/V2.md#v2-127). Determine whether selectable exponent views are best provided by placement, context, or a local transformation.
-- **Known.** Exact MX exponent redistribution leaves codes intact precisely when the sharing component admits a common representable offset. A shared physical metadata link can still reduce issue throughput.
-- **Next.** Price competing programs of scale metadata, including ready contexts and local composition, with a compulsory selection and issue schedule.
-- **Stop.** A new route needs a witnessed advantage after addressing, context switching, and committed recovery are charged.
+- **Focus V2** · [V2-128](history/V2.md#v2-128). Compare timed context selection with a local correction before accumulation.
+- **Known.** A combined-exponent correction bypasses the common-offset conflict, but must act before irreversible conversion and consume a serviceable metadata view.
+- **Next.** Derive a context-switch and buffering bound for ordered demands, then compare the compiler's strongest legal batching with one original context and timely row corrections.
+- **Stop.** A local arithmetic operation with no matched deadline advantage over legal context preparation is insufficient as a device proposal.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-127) | Code-preserving scale relocation reduces to exponent-offset intervals linked by physical sharing. Choosing a feasible offset still needs a ready and serviceable metadata view. | Distinguish dynamic local composition from prepared context selection with matched issue and storage budgets. |
+| [V2 · Unity](history/V2.md#v2-128) | Moving a correction from stored operand scales to the combined exponent removes the common context restriction but keeps numeric and metadata deadlines. | Establish when legal batching and existing context preparation are slower than a local correction on the same demanded receivers. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
