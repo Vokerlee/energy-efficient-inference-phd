@@ -4990,3 +4990,56 @@ quantized finite domains with extra
 dependencies, or an architecture that
 can already return multiple independent
 accumulators in one issue.
+
+## Paired planes in higher-dimensional Winograd tiles
+
+Let \(d\ge1\) be the number of spatial or
+temporal axes using the same separable exact
+\(F(2,3)\) basis. Its inverse columns are
+products \(v_{i_1}\otimes\cdots\otimes v_{i_d}\)
+of the four one-axis columns in the
+[two-plane construction](#combining-independent-winograd-planes-in-a-wider-k-issue).
+Distinct columns are pairwise noncollinear
+over the reals: proportional nonzero
+rank-one tensors must have proportional
+factors in each axis, and the basis columns
+are pairwise noncollinear. The previous
+support-component argument thus applies
+with \(N=4^d\) independent plane values.
+At most one issue can be saved per
+component, and any saving component
+contains at least three planes. The
+lower bound is \(N-\lfloor N/3\rfloor\).
+
+For an attaining layout, in every line
+along the last axis combine indices
+0, 1 and 3 into two forms using
+\(v_1=v_0-v_3\). All leftovers have
+last coordinate 2. Repeat on the
+other axes, leaving one singleton
+at the all-2 index. This partitions
+the planes into \(t=(4^d-1)/3\)
+triples and one singleton, and
+attains \(2t+1\) issues. There
+are \(4^d+t\) plane operand uses.
+For the first output corner in all
+axes, the inverse support consists
+of the \(3^d\) coordinates with indices
+0, 1 and 2. At each recursive group
+the first form uses only 0 and 1 and
+contributes with \(v_0\); the other
+uses index 3 and does not contribute
+to this corner. Thus the number of
+necessary forms is
+\(3^{d-1}+\cdots+3+1+1=(3^d+1)/2\).
+This attains the lower bound from
+the corner's \(3^d\) active columns
+and at most two plane operands per issue.
+The same construction therefore
+gives 43 completed issues and 14 to
+the first corner for a three-axis
+tile when each paired reduction
+fits one issue. This includes
+spatial and temporal axes only
+under the matched tensor-product
+basis and exact plane arithmetic.
