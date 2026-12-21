@@ -3650,3 +3650,81 @@ supports the numerical obstruction and the
 conditional timing comparison, but not a
 claim that native LTX provides a free
 early reader-selection capability.
+
+## When matrix deadlines force intermediate retention
+
+The same numerical contract can admit two different
+storage requirements depending on when the intermediate
+may first be consumed. Consider one serial matrix engine,
+with two ordered chains of nonpreemptive jobs. Producer
+job \(Q_j\) writes a record of aligned size \(b_j>0\);
+receiver job \(P_j\) consumes it and frees the allocation
+at completion. Each receiver is enabled at its producer's
+completion and after the preceding receiver. Each producer
+is enabled after the preceding producer, and inputs are
+available at that point. The arena holds only these records,
+including the current producer's reservation. Other state
+must be budgeted separately. Times \(Q(j)\) and \(P(h)\)
+are the sums of durations of the first \(j\) producers
+and first \(h\) receivers, with \(P(0)=0\).
+
+For capacity \(B\), let \(h_B(j)\) be the smallest
+\(h\) in \(0,\ldots,j-1\) for which
+\(\sum_{i=h+1}^{j} b_i\le B\). If none exists, the
+capacity is infeasible. The earliest jointly attainable
+producer completion times are
+\[
+  t_j(B)=Q(j)+P(h_B(j)).
+\]
+Any feasible schedule must already have consumed at least
+\(h_B(j)\) records when producer \(j\) reserves space.
+Both chains share the engine, so their required prefix
+times add. The indices \(h_B(j)\) are nondecreasing
+because enlarging the produced prefix adds positive bytes.
+A fixed schedule runs exactly the receivers needed to
+reach \(h_B(j)\) just before producer \(j\), then runs
+the remaining receivers after the last producer.
+This attains every lower bound at once and finishes
+at total service time, with no idle slots.
+
+Equivalently, for producer deadlines \(d_j\ge Q(j)\),
+let \(H_j\) be the greatest \(h\le j-1\) satisfying
+\(P(h)\le d_j-Q(j)\). The exact minimum capacity is
+\[
+  B_* = \max_j \sum_{i=H_j+1}^{j} b_i,
+\]
+provided the final deadline permits total service time.
+With uniform unit jobs, zero producer slack forces storage
+of every record, while producer slack \(j-1\) at stage
+\(j\) permits a single record at a time. Both schedules
+have the same final completion. These are deadlines on
+intermediate producers, not a congestion penalty inferred
+from the final completion alone.
+
+A second obstruction comes from the graph: if every
+receiver requires an additional vector operation depending
+on all producer outputs, the records in this model cannot
+be freed before that dependency clears and the peak is
+their total size. Even absent producer deadlines, a
+separate matrix engine would not remove that barrier.
+A recurrence with a smaller state changes the graph and
+record lifetimes. To substitute one, the numerical
+contract must allow its reduction and rounding order.
+A release decision using exact zero support must also
+account for any full normalization needed to certify that
+support.
+
+The [DINOv3 reader-support replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/fefea0260a65be8898048de4dfa38010146bd914/reports/statistics/2026-12-20-attention-rank-reader-retention/README.md)
+priced ideal early value consumption for four observed
+queries. Its [shared-matrix replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/49101a5b9b1862dcb256d0b14ee1f20bf6b8b7ec/reports/statistics/2026-12-20-attention-shared-zero-release/README.md)
+included full normalization and a paced source on a
+shared staging port. Relaxing the latter source cadence
+removed the modeled storage advantage. Values in that
+replay arrive separately from QK, so the formula does not
+predict its byte counts. It identifies exactly what must
+be established before transplanting the eager result:
+receiver eligibility, producer slack and physical input
+release. Under the ordered-chain assumptions a static
+schedule already attains the bound. A useful selector
+therefore needs an input-dependent change of an obligation,
+a size or an eligibility time.
