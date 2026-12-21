@@ -545,3 +545,104 @@ It does not charge programming beyond a fill. The bounds
 above explain why adding that missing service can change the
 hardware choice even when the argument SRAM can hold every
 prepared weight panel.
+
+## When format disclosure changes a matrix-to-vector checkpoint
+
+The
+[exact requantization record](FORMAT.md#a-format-guarantee-can-replace-a-narrow-late-range)
+is useful only if the writer knows enough about the late
+receiver when it must release the original result. Mode
+correlations alone need not reduce the record. Suppose that
+early values in the lanes are independently reachable.
+A control observation $h$ available at the write permits
+a set of future mode assignments $\mathcal M(h)$. For lane
+$i$ and assignment $m$, let $E_{i,m}$ be the set of adjacent
+old values distinguished by a legal late contribution to
+that lane. Use the same exact monotone receiver convention
+as in the threshold result. Assume for any early history
+the declared assignment and required distinguishing
+continuations are legal, and that the receiver delivers the
+lane outputs. Then the exact minimum number of retained
+bits, before physical alignment and service, is
+$$
+\left\lceil\sum_i\log_2\left(
+  1+\left|\bigcup_{m\in\mathcal M(h)}E_{i,m}\right|
+\right)\right\rceil .
+$$
+For each lane take the interval classes determined by the
+union of edges. If two early histories differ in any class,
+there is an assignment and a late contribution that distinguishes
+them at that lane. This same continuation is feasible for
+both histories. Therefore one record for each tuple of lane
+classes is necessary. Conversely encode that tuple and use
+a representative in each class. All admitted assignments
+then give their required outputs. This is a fixed-width worst
+case. It permits arbitrary joint coding of the lanes after
+the stated observation.
+
+Consider two rows of 128 independent 16-bit nonnegative
+matrix results. Their vector receivers use the exact
+saturating floor code with step 256. Exactly one row
+has late contributions in $\{0,256,\ldots,65280\}$ and
+the other has contributions in $[0,65280]\cap\mathbb Z$.
+The unknown assignment can place either row in the
+broader mode. The receiver learns that assignment.
+Without the assignment at the checkpoint, every lane
+must allow all 65,281 classes of the broader mode, even
+though that mode will occur for only one row. The total
+abstract state is $\lceil256\log_2(65281)\rceil$ bits.
+This exceeds three 128 B slots, since each factor
+65,281 exceeds $2^{15}$. With a known assignment, one
+row needs eight bits per lane and the other sixteen.
+The joint abstract minimum also exceeds two slots, and
+the aligned 384 B record of three slots suffices.
+The information restriction distinguishes a guaranteed
+count of wide rows from knowing which row is wide.
+
+One concrete interface has an independent descriptor
+field in a previously scheduled control transaction, a
+128 B retained-record port with three available slots
+and a producer that must release both original rows by
+the end of those slots. The descriptor identifies the
+broad row before the first transfer. In slot one, read
+the 256 B narrow source row, extract its high bytes and
+write a 128 B record. Use slots two and three for the
+two halves of the wide row. The receiver later gets the
+same assignment, reads those three slots and executes
+the common numerical contract. The witness needs
+256 B/tick of source-side read and extraction in slot
+one, in addition to the narrower state port. The source
+buffer for both original rows starts at 512 B, and the
+384 B reservation is for a separate persistent bank.
+The simultaneous reservation during the transfer can
+therefore reach 896 B across the two banks. The witness
+does not imply a total cut capacity of just 384 B. Any
+read service after retention is separately reserved as
+three payload slots plus the descriptor access.
+
+A fixed wide representation needs four payload slots.
+If the format assignment misses the release deadline
+and no other copy survives, the arbitrary-coding bound
+also excludes any three-slot write. Delaying the overwrite
+can change that conclusion only by charging the still
+live state or a permitted reread. If the assignment
+requires a new separately rounded 128 B transaction on
+the same link, the proposed three payload slots and that
+transaction need four slots. An existing command bit can
+avoid that extra link slot, subject to control delivery
+and retention. If both rows may be broad, a four-slot
+fallback or an extended deadline is needed for that
+contract. An expected count of exceptional rows cannot
+substitute for a guaranteed bound.
+
+This yields one testable interface provision: make format
+admission visible before a constrained result write when
+the allowed checkpoint widths actually cross a physical
+capacity or service boundary. A compiler that knows the
+assignment, or an existing writer that already uses it in
+time, can achieve the same layout without hardware changes.
+If the guaranteed format is only computed after the write,
+the useful change is earlier visibility or a different
+release policy. Additional port traffic, late disclosure
+and addressability of packed fields decide which change
+can support the exact receiver.
