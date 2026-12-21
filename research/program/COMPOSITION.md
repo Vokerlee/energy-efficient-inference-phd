@@ -7311,3 +7311,103 @@ for both histories is \(-1/16\), which would accept them.
 With the terms present, the two squared tests are
 \(-5/16\) and \(3/16\). The one-dimensional complement
 makes the cross-support bound exact on this finite pair.
+
+## Best common observation dimension for relative accuracy
+
+The [Gram certificate](#exact-relative-error-test-from-a-joint-source-gram-matrix)
+calculates the worst orientation relative to an unseen
+receiver. To compare all linear observers of a given rank,
+consider the fiber in which both the activation \(x\) and
+its residual \(e\) have zero observed coordinates. An
+observer of rank \(r\) uses the same fixed map for both,
+so those vectors lie in a chosen unseen subspace \(S\)
+of dimension \(d=n-r\). Assume a linear receiver, a feasible
+pair Gram matrix of rank at most \(d\), and the full
+orientation relaxation within that subspace. This is a
+necessary fiber to handle for a guarantee that covers all
+admitted observations, provided the actual domain includes
+the relevant zero-observation orientations. It is not a
+claim that every nonzero-observation fiber behaves the same.
+
+Write the eigenvalues of \(H=W^{\mathsf T}W\) in
+ascending order \(\lambda_1,\ldots,\lambda_n\).
+For the signed Gram eigenvalues \(\mu_+\ge0\ge\mu_-\),
+the worst relative test on \(S\) is
+\[
+  \mu_+\lambda_{\max}(H|_S)
+     +\mu_-\lambda_{\min}(H|_S),
+\]
+where \(H|_S\) denotes its orthogonal compression to \(S\).
+Let \(L=\lambda_{r+1}\), \(U=\lambda_d\), and
+\(T=\mu_++\mu_-\). The smallest attainable worst test is
+\[
+ \begin{cases}
+    \mu_+ U+\mu_- L, & L\le U,\\
+    T U, & L>U\text{ and }T\ge0,\\
+    T L, & L>U\text{ and }T<0.
+ \end{cases}
+\]
+A rank equal to the full input dimension leaves no unseen
+nonzero pair and instead uses the observed linear response.
+
+The compression constraints themselves are classical
+[interlacing](../../literature/papers/1957-fan-pall-hermitian-compression.md).
+An elementary extreme-value construction suffices here.
+A \(d\)-dimensional subspace intersects the span of the
+largest \(n-d+1\) eigenvectors and the span of the
+smallest \(n-d+1\) eigenvectors. Its compressed maximum
+is therefore at least \(U\), and its minimum at most
+\(L\). If \(L\le U\), keep the middle eigenvectors with
+indices \(r+1\) through \(d\). Pair each of the \(r\)
+lower directions with one of the \(r\) upper directions.
+For each pair choose a unit linear combination with
+Rayleigh quotient in \([L,U]\). The combinations are
+orthogonal and have zero mutual \(H\)-inner products
+because their spectral supports are disjoint. The result
+has the required dimension and both compressed extrema
+are attained. This construction applies directly when
+\(r+1\le d\); if the spectral limits coincide across a
+larger overlap, use the scalar construction below.
+
+If \(U\le L\), fix \(\theta\in[U,L]\). At least
+\(d\) eigenvalues are no greater than \(\theta\) and
+at least \(d\) no smaller. Use existing \(\theta\)
+directions when available, and construct any remaining
+directions by pairing an unused strictly lower and
+strictly higher eigenvector and mixing to Rayleigh quotient
+\(\theta\). This produces a scalar compression
+\(\theta I_d\). When \(T\ge0\), the objective is at
+least \(T\lambda_{\max}(H|_S)\ge TU\).
+When \(T<0\), it is at least
+\(T\lambda_{\min}(H|_S)\ge TL\).
+The scalar compression attains these bounds at the
+corresponding endpoints. The proofs also cover repeated
+eigenvalues and rank-one feasible Gram matrices.
+
+### Relative and absolute observations can prefer different directions
+
+For spectrum \((0,9,25)\), observe one coordinate and leave
+two unseen. Observing the strongest eigenvector leaves
+compressed spectrum \((0,9)\). Any feasible noncollinear
+pair at a positive tolerance has \(\mu_+>0\), and this
+observation gives a worst test of \(9\mu_+>0\).
+Another observation leaves the middle eigenvector and
+\((4e_1+3e_3)/5\) unseen. Both have quotient 9 and are
+orthogonal in the compression. Its worst test is \(9T\),
+passing whenever \(T\le0\). For instance \(X=1\),
+\(E=1/16\), \(J=0\), and \(\epsilon=1/2\) distinguish
+these two observation designs. The second design lifts the
+worst reference direction without increasing the largest
+error gain in the unseen part.
+
+If a lower reference magnitude is already proved by a
+different observation, and only the residual is uncertain
+with zero observed coordinates, the absolute residual
+energy worst case is \(E\lambda_{\max}(H|_S)\).
+Its optimum is \(E\lambda_d\), realized by observing the
+top \(r\) directions. Thus the preferred observation
+generally depends on whether the denominator also needs
+certification. The comparison grants arbitrary exact linear
+directions. Quantized coefficients, restricted wiring and
+unequal observation maps on activation and residual require
+separate analysis.

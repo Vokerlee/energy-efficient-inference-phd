@@ -162,3 +162,13 @@ Reviewed **2026-12-01**. [LRQ-Cache: Compressing Feature Caches in Video Diffusi
 - [vyas2020clusteredattention](../papers/2020-vyas-clustered-attention.md): Query clustering and attention reuse already have approximation bounds and explicit preparation costs.
 
 - [`donoho2003nmf`](../papers/2003-donoho-nmf-geometry.md): Positive factorization already has a cone geometry; stability and source-update cost need separate analysis.
+
+## Spectral compression and relative receiver tolerance
+
+[Fan and Pall](../papers/1957-fan-pall-hermitian-compression.md)
+characterize attainable spectra of real symmetric compressions.
+This supplies the mathematical control for choosing an observed
+subspace. A relative accuracy test can depend on both extremal
+eigenvalues of the unseen part, whereas an absolute energy bound
+uses its maximum. The reachable source set, observation cost and
+available service window remain separate.

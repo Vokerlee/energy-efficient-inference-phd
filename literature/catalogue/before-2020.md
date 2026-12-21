@@ -7,6 +7,7 @@
 | 1931 | [Graphs and Matrices](../papers/1931-konig-graphs-matrices.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 1949 | [On a Theorem of Weyl Concerning Eigenvalues of Linear Transformations I](../papers/1949-fan-eigenvalue-maximum.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 1953 | [Equivalent Comparisons of Experiments](../papers/1953-blackwell-comparison-experiments.md) | [Related](../related.md) |
+| 1957 | [Imbedding Conditions for Hermitian and Normal Matrices](../papers/1957-fan-pall-hermitian-compression.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 1959 | [Finite Automata and Their Decision Problems](../papers/1959-rabin-scott-automata.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1960 | [Kantorovich's Inequality](../papers/1960-newman-kantorovich.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 1964 | [On a combinatory detection problem I](../papers/1964-lindstrom-detecting-matrices.md) | [Related](../related.md) |

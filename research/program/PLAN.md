@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-137](history/V2.md#v2-137). Characterize the best attainable relative certificate for a limited number of observed directions.
-- **Known.** No tested group-sum direction certifies the ConvNeXt precision opportunity. An optimistic numerator relaxation already exceeds the exact reference budget.
-- **Next.** Derive an orientation-independent lower bound on observation dimension when both amplification and loss of reference signal matter. Determine when the best subspace differs from keeping only the largest singular directions.
-- **Stop.** A design should identify a genuine cheap observation or a reachable-set restriction before another replay of group directions.
+- **Focus V2** · [V2-138](history/V2.md#v2-138). Determine when a different receiver removes the shared observation obstruction.
+- **Known.** The optimum common linear observation balances both extremes of the unseen spectrum. A receiver kernel gives a rank obstruction on the zero-observation orientation fiber.
+- **Next.** Compare asymmetric reference information with scale transport through a nonlinear normalization. Establish which format and graph invariances can replace directional observations under exact or bounded error.
+- **Stop.** A receiver-specific shortcut needs a real downstream contract, finite arithmetic and matched reader lifetimes.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-137) | Fixed low-cost observations leave an adverse receiver direction even with an exact reference magnitude in the numerator-only model. | Determine the best possible directional subspace and what additional source restrictions could avoid this obstruction. |
+| [V2 · Unity](history/V2.md#v2-138) | The best common observation balances both spectral extremes. On a zero-observation fiber the receiver kernel can impose a rank lower bound for relative acceptance. | Determine when asymmetric information or a nonlinear receiver's invariance avoids that obstruction at the same service cost. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
