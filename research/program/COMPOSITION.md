@@ -5826,3 +5826,95 @@ dependent source codes or a
 different lattice also requires
 an explicit check before using
 the attained bound.
+
+## Selecting interval observations by paths between prefixes
+
+For a target interval \([l,r]\), its
+difference on two indistinguishable histories
+is \(p_r-p_{l-1}\), using the
+[prefix potentials](#exact-discrete-recovery-from-overlapping-interval-sums).
+Make a graph with one vertex per prefix.
+Each neighboring pair \((i-1,i)\) has an
+uncertainty edge of length \(w_i\).
+Every already visible interval sum adds a
+zero-length edge between its endpoint
+prefixes. The worst attainable difference
+of the target is exactly the shortest-path
+length between \(l-1\) and \(r\).
+Each path bounds their potential difference
+by its length. For attainment, take the
+potential of each vertex to be its distance
+from \(l-1\), shifted by the distance to
+prefix zero. Distances are integer and
+satisfy every edge constraint by the
+triangle inequality. The discrete input
+pair construction realizes the difference.
+
+The path is also a decoder. Add or subtract
+known interval sums when traversing record
+edges. On uncertainty edges substitute the
+midpoint of the corresponding coordinate
+interval, with sign chosen by traversal.
+Round the resulting target estimate to an
+integer. If the path has length \(D\), the
+error is at most \(\lceil D/2\rceil\).
+This matches the attained lower bound for
+a shortest path. An integer target and
+an integer tolerance \(d\) allow precisely
+the paths of length at most \(2d\).
+The reconstruction uses signed linear
+operations and requires access to the
+records listed along the path.
+
+**One reader and publication budget.**
+Suppose every optional interval record is
+individually ready and each publication
+consumes one unit, with no other service
+or lifetime coupling. Allow at most \(q\)
+new publications. Keep layers \(0,\ldots,q\)
+of the prefix graph. Existing observation
+edges and uncertainty edges stay within
+a layer. Traversal of an optional record
+has uncertainty length zero and advances
+by one layer. The least distance from the
+source prefix in layer zero to any target
+layer is the exact minimum possible
+diameter. A feasible chosen observation
+set gives a shortest simple path using
+at most \(q\) of its optional edges.
+Conversely a layered path identifies a
+set of at most \(q\) distinct records.
+Repeated traversals can be discarded,
+and an unused published record cannot
+improve the witness path. Integer additive
+publication costs can advance by their
+cost in the budget layers. This gives
+a test at a stated budget rather than
+assuming that individual numerical
+reductions add. The deadline must
+actually imply the given service budget.
+A record's release, bank or reader
+lifetime can impose additional constraints.
+
+**Several readers.** A common selected
+set must admit one path for every
+reader at that reader's tolerance and
+time. For exact targets and strictly
+positive uncertainty edges, this means
+connecting every required endpoint pair
+with observation edges alone. With
+additive publication costs and a shared
+start prefix, selecting the cheapest
+observations is a Steiner tree problem:
+it must connect all target prefixes to
+the start, can use intermediate prefixes
+and pays a shared edge once. With
+different endpoint pairs a forest can
+serve them. Removing a paid cycle cannot
+destroy connectivity. This specialization
+assumes all chosen observations remain
+visible to all relevant readers.
+The [service example](ARCHITECTURE.md#when-two-readers-must-share-an-aggregate-route)
+shows how the common route can win
+against independent shortest routes in
+time and still require more live records.

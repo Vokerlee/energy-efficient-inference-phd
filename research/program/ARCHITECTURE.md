@@ -2398,3 +2398,73 @@ read width for reconstruction
 tolerance unless the graph
 output contract itself permits
 that change.
+
+## When two readers must share an aggregate route
+
+Use the [prefix path test](COMPOSITION.md#selecting-interval-observations-by-paths-between-prefixes)
+for targets \([1,2]\) and \([1,3]\).
+Both must be exact at one common cut.
+Assume every source has strictly
+positive width. Restrict the example to
+the five aggregate records shown below.
+Each becomes ready at time zero. One
+port serializes its entire indicated
+service, one fixed-size slot retains
+each delivered record through the
+common cut, and a separate receiver can
+perform its additions after the cut.
+Its latency and output service are
+the same budgeted stage for both
+routes. There are no earlier
+partial reads, replacements or
+extra aggregates in this example.
+
+| Aggregate | Prefix endpoints | Port ticks |
+|---|---|---:|
+| \(x_1+x_2\) | 0 and 2 | 3 |
+| \(x_1+x_2+x_3\) | 0 and 3 | 3 |
+| \(x_1\) | 0 and 1 | 3 |
+| \(x_2\) | 1 and 2 | 1 |
+| \(x_2+x_3\) | 1 and 3 | 1 |
+
+The individual cheapest route for
+either reader is its direct
+three-tick record, compared with at
+least four via prefix one. Their
+union takes six port ticks and
+two live slots. Publishing the
+three records incident to prefix one
+takes five ticks and three slots.
+The first reader adds \(x_1\) and
+\(x_2\); the second adds \(x_1\)
+and \(x_2+x_3\). No connection
+from prefix zero can omit all
+three-tick edges. With a single
+three-tick edge, both other
+terminals need the two one-tick
+edges. With two three-tick edges,
+the six-tick cost is unavoidable.
+Hence at a five-tick cut the
+common route is feasible with
+three slots and infeasible with
+two under this retention rule.
+At a six-tick cut, two slots
+suffice for the direct route.
+This is a numerical match and a
+service-and-storage reversal in a
+finite model. If the receiver can
+consume early and update its
+outputs in place, the retention
+premise must be checked again.
+
+The archived [Wan grant comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+uses real arrival cases and a modeled
+shared port with setup ticks, striped
+banks and last use. In that calendar,
+aggregate edge eligibility must be
+checked against actual ingress and
+competing reads. The replay does not
+contain the five records above.
+It supplies a control for service
+assumptions, with no evidence of an
+aggregate-route speedup in Wan.
