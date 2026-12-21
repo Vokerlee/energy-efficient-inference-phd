@@ -2,6 +2,10 @@
 
 [Argument](README.md) · [Plan](PLAN.md) · [History](PLAN.md#questions-for-the-defense)
 
+For overall maturity use the [assessment](ASSESSMENT.md). For a series and
+its stopping boundary use the [group conclusions](SERIES.md). The sections
+below organize established relationships, not the next-task queue.
+
 The [joint continuation condition](COMPOSITION.md) links receiver accuracy,
 retained information and physical service through one causal witness.
 Each section links a general claim to a proof or a specific comparison.

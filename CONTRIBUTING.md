@@ -4,6 +4,12 @@ Use the [research protocol](research/program/RESEARCH.md) for deciding
 what would change a claim and the [storage protocol](research/program/STORAGE.md)
 for recording its consequences. Start from the [current question](research/program/PLAN.md).
 
+Keep the [cumulative assessment](research/program/ASSESSMENT.md) distinct
+from local history. Apply the [series gate](research/program/RESEARCH.md#series-gate)
+and update the affected [group conclusion](research/program/SERIES.md)
+before publishing a coherent research result. Preserve old long collections
+as references and follow the storage protocol for new focused derivations.
+
 Every change should leave a route from a question to its assumptions,
 evidence and limits. Follow the relevant row when adding, revising,
 moving or superseding material. A correction belongs with the affected

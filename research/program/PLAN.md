@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-158](history/V2.md#v2-158). Tie the required early information to actual producer-visible classes and legal delivery.
-- **Known.** Two traces can each fit yet require opposite early returns. An early distinguishing bit or a larger reserve can restore feasibility.
-- **Next.** Determine when feasible-action cover bounds can be realized from existing producer metadata or imply a physical observation limit.
-- **Stop.** Require the information comparison to change an ISA, schedule or reserve decision at a real cut.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Connect conditional results into a constructive claim for a stated graph class.
+- **Known.** Numerical state and physical service need one causal witness. Existing constructions establish conditional bounds, not general architecture synthesis.
+- **Next.** No new series is admitted. [Grouped findings](SERIES.md) preserve the results and their reopening conditions. The next scientific step needs the series gate in [RESEARCH.md](RESEARCH.md#series-gate).
+- **Stop.** A further local lemma is insufficient unless it removes an identified obstacle to the cumulative claim. V2-159 is not an automatic continuation of V2-158.
 
 ## Questions for the defense
 
-| Question | Current answer | Missing evidence |
+| Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-158) | Per-trace fits can demand opposite causal actions. Action covers give exact one-decision information and reserve alternatives. | Identify the observable producer classes and price their delivery against static legal controls. |
-| [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
-| [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Conditional bounds and constructions exist. | Identify the central original result. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Derive a constructive rule for a useful structural class. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Dissertation-level priority remains open. | Compare the precise central claim with the nearest framework. |
+| [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Derive and fully price one class-level architecture decision. |
 
 ## Route through the work
 

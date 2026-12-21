@@ -8,6 +8,41 @@
 The purpose of a cycle is to improve a defensible answer. A proof,
 an impossibility or a counterexample can complete a cycle without a run.
 
+## Series gate
+
+Read the [cumulative answer](ASSESSMENT.md) and the relevant
+[group conclusion](SERIES.md) before following its evidence. One local
+result is not the whole answer to a defense question.
+
+Before opening or extending a series, record in the private current handoff:
+
+- The general claim and the precise objection it must remove. State the
+  objection that would remain even if the proposed step succeeds.
+- The indispensable link from this step to that claim. If the argument
+  remains equally incomplete after success, select a stronger alternative.
+- One discriminating test, a concrete effort ceiling and the stop condition.
+  Default to one proof attempt or one bounded use of existing evidence.
+- Whether to continue, consolidate, reformulate or close the series. A new
+  network, lemma number or boundary case is not a reason to continue.
+
+Return to the cumulative claim after at most three substantive attempts,
+including unsuccessful attempts. This is a maximum before reassessment,
+not a quota. If the remaining defense objection is unchanged and no
+necessary intermediate step has been established, pause the branch. A
+repeat needs a changed premise and an explicit comparison with abandoning
+the branch. Long goals, compaction and model changes never reset this gate.
+
+Publish one coherent argument with its supporting lemmas and limitations.
+Record unsuccessful attempts compactly in that argument or its series
+summary. Do not create a commit or history entry for each thought. Reusable
+findings must not remain indefinitely in private drafts.
+
+The structural checker bounds unreviewed history, summary length and growth
+of large collections. It cannot certify novelty, proof validity or scientific
+importance. Advancing a review marker requires reading the relevant result
+and explicitly deciding whether the cumulative answer changes. The absence
+of a failing check is never permission to continue an unproductive series.
+
 ### 1. Choose a weakness
 
 Return to the [five questions](PLAN.md#questions-for-the-defense). Give priority

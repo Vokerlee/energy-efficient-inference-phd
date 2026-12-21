@@ -84,6 +84,7 @@ def check_preservation(base, files):
     previous = subprocess.check_output(
         ['git', 'ls-tree', '-r', '--name-only', '-z', base], cwd=ROOT, text=True
     ).split('\0')
+    substantive_change = False
     for name in previous:
         if not name.endswith('.md'):
             continue
@@ -92,6 +93,44 @@ def check_preservation(base, files):
         if path.is_relative_to('research/program/history'):
             old = subprocess.check_output(['git', 'show', f'{base}:{name}'], cwd=ROOT)
             require((ROOT / path).read_bytes().startswith(old), f'Append a correction to {name}')
+            substantive_change |= (ROOT / path).read_bytes() != old
+        elif path.parent == Path('research/program') or path.is_relative_to('research/program/derivations'):
+            old = subprocess.check_output(['git', 'show', f'{base}:{name}'], cwd=ROOT, text=True)
+            new = read(path)
+            check_collection_growth(path, old, new)
+            if path.stem in ('COMPOSITION', 'FORMAT', 'SERVICE', 'ARCHITECTURE', 'ADMISSION', 'METHODS') or path.is_relative_to('research/program/derivations'):
+                substantive_change |= old != new
+    substantive_change |= any(
+        path.is_relative_to('research/program/derivations') and str(path) not in previous
+        for path in files
+    )
+    if substantive_change and 'research/program/SERIES.md' in previous:
+        old_groups = subprocess.check_output(
+            ['git', 'show', f'{base}:research/program/SERIES.md'], cwd=ROOT, text=True
+        )
+        require(read(Path('research/program/SERIES.md')) != old_groups,
+                'Update the affected group conclusion for changed research evidence')
+
+
+def check_collection_growth(path, old, new):
+    if len(old.splitlines()) > 800:
+        old_headings = set(re.findall(r'^#{2,6} .+$', old, re.M))
+        added = set(re.findall(r'^#{2,6} .+$', new, re.M)) - old_headings
+        require(not added, f'Put new derivations in a focused page, not the long collection {path}')
+        require(len(new) <= len(old) + 2000,
+                f'Limit in-place corrections in {path}; publish a linked focused argument')
+
+
+def check_derivations(files):
+    for path in files:
+        if not path.is_relative_to('research/program/derivations') or path.suffix != '.md':
+            continue
+        text = read(path)
+        require(len(text) <= 12000, f'Keep one focused argument under 12000 characters: {path}')
+        for field in ('Series', 'Status', 'Basis', 'Limit'):
+            require(text.count(f'**{field}.**') == 1, f'Missing or repeated {field}: {path}')
+        group = re.search(r'^\*\*Series\.\*\* \[[^]]+\]\(\.\./SERIES.md#([a-z]+)\)', text, re.M)
+        require(group and group[1] in navigate.SERIES, f'Link the owning series: {path}')
 
 
 def main():
@@ -104,6 +143,7 @@ def main():
         check_preservation(args.base, files)
     check_notes(files)
     check_guides(files)
+    check_derivations(files)
     navigate.check_program(files)
     for script in ("literature/catalogue.py", "research/evidence.py"):
         subprocess.run([sys.executable, script, "--check"], cwd=ROOT, check=True)
