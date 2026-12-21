@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [V3-003](history/V3.md#v3-003). Extend the fixed source-bank prediction only when a complete priced path can change the decision.
-- **Known.** A bank prefix bound exactly predicted opposing start and completion rankings in an archived im2col and Winograd comparison.
-- **Next.** Separate omitted operations that can be priced as a tail from shared resources that can change the calendar.
-- **Stop.** A first-issue or source-completion advantage alone does not establish a hardware recommendation.
+- **Focus V3** · [V3-004](history/V3.md#v3-004). Local inverse has a sharp service threshold on a matched convolution calendar.
+- **Known.** The source and receiver can prefer different paths. The faster local inverse has one slot of margin against direct at the archived warm-weight control.
+- **Next.** Seek a structural class with a robust device choice under the same numerical and resource contract.
+- **Stop.** A modeled one-slot lead does not justify adding a link or an inverse transform unit.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
 | [V2 · Unity](history/V2.md#v2-037) | Common uncertainty before a cut determines the necessary state and the possible routes around it. | Map the condition to a priced finite implementation. |
-| [V3 · Prediction](history/V3.md#v3-003) | Frozen per-bank start and finish predictions matched an archived convolution pair. | Price the rest of the path and test a device choice. |
+| [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
 
