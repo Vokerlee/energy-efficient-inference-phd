@@ -4115,3 +4115,44 @@ and free preparation, native implementation of those sums
 cannot recover the observed issue gap. If it accepts some
 choices, retest with certified finite statistics, original
 deadlines and the actual costs of obtaining the signed sums.
+
+## Archive rejection of fixed signed group observations
+
+On the frozen ConvNeXt GRN/FC2 cut, compare scalar source
+moments with six ordinary sums and six fixed signed sums
+on disjoint 64-channel groups. For the signed basis, choose
+each group's weight row by maximum static squared norm in
+that group, then use its signs. The observer knows both
+source and residual sums. Apply the
+[cross-support bound](COMPOSITION.md#accounting-for-cross-terms-of-an-observed-source-subspace)
+with the fixed prepared affine offset. The calculation
+encloses the complementary maximum eigenvalue by both the
+trace and the absolute row sums of the complementary
+output Gram matrix. All statistics are exact on the
+reference grid, with outward square-root enclosures.
+
+In the [hosted replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-21-grn-signed-directions/README.md), all three observers
+certify 108 issues at each tested
+relative tolerance, versus the exact precision controls
+of 80, 94 and 108 at 1/64, 1/128 and 1/256. Giving the
+numerator test the exact reference norm does not help.
+At 1/64 the exact comparison admits 49 issue-saving
+row-and-action pairs, with 25 at 1/128. In each pair, the
+known output residual energy plus the complementary energy
+times a Rayleigh-quotient **lower** bound already exceeds
+the true error budget for all three observers. Indeed the
+unobserved residual in the numerator-only relaxation can
+align with that high-gain direction, and a choice of sign
+makes its cross term nonnegative. Better spectral upper
+bounds alone cannot repair that particular relaxation.
+
+This result rules out the tested summaries as a guaranteed
+selector for this archived issue frontier. It does not show
+that the adverse direction is reachable by the actual
+quantizer after all source constraints, or that more
+informative observations cannot help. In particular a
+joint observation that also constrains the numerator's
+reachable complement could change the decision.
+The next structural question is how much a small
+directional subspace can accomplish even when its orientation
+is chosen optimally, before testing more ad hoc sums.
