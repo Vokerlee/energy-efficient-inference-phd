@@ -1115,3 +1115,7 @@ Additional comparator: [girard2007approximationmetrics](../papers/2007-girard-pa
 - [Kam et al.](../papers/1993-kam-exact-state-minimization.md) explain compatibility and closure under input transitions when several responses are legal.
 - [Misra et al.](../papers/2011-misra-functional-scalar-quantization.md) give a distributional baseline for scalar encoding before a maximum reduction.
 - [Safran et al.](../papers/2023-safran-maximum.md) relate the cost of evaluating a maximum to network architecture and approximation accuracy.
+
+### Shared support and coding across reader modes
+
+- [Jaggi et al.](../papers/2005-jaggi-multicast-network-coding.md): finite-field re-encoding and field-size conditions for multicast are established. Hardware use still needs joint mode support, coincident side-information availability and actual word service.
