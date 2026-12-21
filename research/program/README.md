@@ -22,6 +22,13 @@ then determines which capabilities a shared device can
 remove and names the legal alternatives that would refute a
 proposed restriction.
 
+The [combined architecture test](COMPOSITION.md#one-combined-architecture-test-on-a-mixed-graph)
+shows how the same exact matrix–ReLU graph can require
+extra probe service, more staging, or a wider hint
+interface. The [prediction protocol](#next-independent-test)
+identifies a case where early release could instead
+follow from graph order alone.
+
 ## Findings to carry forward
 
 - [Quality](SYNTHESIS.md#quality). The next reader determines which differences matter.
@@ -58,6 +65,36 @@ flowchart TD
     E -->|alternative bypasses a bound| P
     E -->|unpaid work| S
 ```
+
+### Next independent test
+
+Check whether the same argument selects an interface on
+an archived causal video cache edge, using the
+Wan cache phase comparison as a held-out case for this
+particular prediction. Fix the downstream finite reader,
+all raw alias or cache readers, the last useful encode
+time, and the baseline producer reservations first.
+The static control may encode immediately after the
+last exact raw reader and reuse the storage without
+compiler or dynamic hints whenever the calendar allows.
+
+**Prediction.** The phase comparison will leave at least one
+protected cache edge for which the earliest permitted in-place
+narrow write misses the required cache publication time because
+an exact raw reader is still live. On that edge a range or mode
+hint alone cannot reduce peak storage. Count a compatible exact
+code, an earlier static release or a paid fallback as alternative
+ways to change the decision.
+
+**Falsifier.** For every eligible cache edge, show a common
+static schedule with the last exact raw read before narrow
+publication, and no additional simultaneously live state.
+Alternatively, identify that the supposedly exact raw consumer
+already accepts the common narrow representation. If the archive
+has no such exact reader or gives neither ownership intervals
+nor a publication deadline, report respectively that the
+hypothesis does not apply or that evidence is insufficient.
+An absent native calendar leaves device timing unverified.
 
 **Read selectively.** For the live scientific gap, open the [plan](PLAN.md).
 For a derivation, use the [notes](../../notes/README.md). For one empirical

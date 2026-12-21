@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-022](history/V1.md#v1-022). Reconcile numerical state, timing substitution and paid observation in one defense argument.
-- **Known.** A compact route hint can require many flag probes. An exact class separates hint width, probing and staging.
-- **Next.** Identify the strongest connected theorem and the independent example needed to falsify the proposed architectural rule.
-- **Stop.** A new hint calculation that leaves the defense decision unchanged does not advance the argument.
+- **Focus V1** · [V1-023](history/V1.md#v1-023). Test the joint architecture prediction on a causal video cache edge.
+- **Known.** In an exact matrix–ReLU graph, capacity and probe deadlines force wider metadata or an extra staged record. The three costs bind together.
+- **Next.** Check the frozen Wan prediction against raw reader liveness and the strongest static encoding schedule.
+- **Stop.** A cache archive with no native calendar cannot establish device timing.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-022) | Output quality, timing and route observation have linked certificates. An exact class prices the hint, acquisition and staging together. | Reconcile the scope of the three certificates and test an independent architecture prediction. |
+| [V1 · Contribution](history/V1.md#v1-023) | One exact mixed-graph instance jointly binds numerical state, early probing and route choice, with constructive alternative resource budgets. | Test its architectural principle on the frozen cache case. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
