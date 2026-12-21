@@ -3392,3 +3392,44 @@ paying the savings back in duplicate issues or output state.
 The archived case specifies the widths and an exact control.
 It has not established a gate envelope or an end-to-end
 model tolerance for substituting an early projection.
+
+## What repacking would have to buy at the contraction input
+
+Apply the
+[packet gain rule](SERVICE.md#when-processing-k-packets-early-shortens-the-late-path)
+to a conditional split of the archived GLUMBConv contraction
+geometry. Each position has 2,880 input columns, K128 packets
+and nine output panels. Suppose half of each native packet is
+eligible for early approximation under a matched receiver
+certificate, including 32 out of 64 valid columns in the tail.
+This is a constructed placement using the archived shape.
+It does not characterize the SANA checkpoint gates.
+
+- The all-late contraction issues 23 packets per output panel,
+  or 207 per spatial position under the common gate barrier.
+- Keeping the native order forces 23 early issues and all 23
+  late issues per panel. Even with enough free early slots,
+  this opportunity cannot shorten the issue suffix.
+- Repacking the 1,440 early columns and the 1,440 late columns
+  separately needs 12 packets each per panel. Across nine panels
+  there are 108 early and 108 late issues. The excess is nine
+  issues against the baseline. If \(a\) early slots are
+  available per position across the panels, the modeled gain is
+  \(\min(a,108)-9-h\). It is positive only if the schedulable
+  early issues pay for those nine extra padded issues and the
+  unhidden suffix \(h\).
+
+A materialized early projection uses 4,608 B per position in
+FP32. The 1,440 BF16 columns it represents account for 2,880 B.
+If the two phases coexist with an entirely resident late half,
+the early record and late half total 7,488 B. Streaming the
+late half avoids assuming that coexistence. It also incurs real
+input and output scheduling obligations before the next reader.
+For the archived 11-row stripe of a 32-wide map, a live early
+result per position alone would reserve 1,622,016 B of RES before
+other users. Pinned weights, FP32 accumulator lifetime, gate
+visibility and the original receiver tolerance remain prerequisites.
+This fixture identifies a break-even to compare with the existing
+[spatial fusion route](https://github.com/Vokerlee/tensor-inference-experiments/blob/1190abdedcaecd247a766b37cf9d458133f641c0/reports/2026-12-09-glu-storage-residency.md).
+It does not establish a free slot calendar, an actual early
+eligibility map or a positive speedup for that layer.

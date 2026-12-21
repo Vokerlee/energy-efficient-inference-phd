@@ -2777,3 +2777,86 @@ The [same-depth Wan study](COMPOSITION.md#repeated-early-descriptors-at-one-wan-
 does not record a periodic pipeline, so its
 individual oracle margins cannot be substituted
 for changes in these cycle weights.
+
+## When processing K packets early shortens the late path
+
+Consider a gate or publication barrier at time zero. Fix a baseline
+that consumes \(P\) unit matrix issue slots after that barrier for
+one output obligation. Leave any work already overlapped by the
+baseline in place. A candidate lowering uses \(E\) eligible early
+packets and \(L\) gate-dependent late packets, counted over all
+affected output panels. All early packets have their operands and
+weights ready in time for any of \(a\) reserved pre-barrier issue
+slots. Unissued early packets can still run after the barrier.
+After it, matrix issues have one slot per tick in this model and
+all other added critical-path work is represented by a fixed
+nonnegative suffix \(h\) in the same units. This includes any
+unhidden merge, scaling or movement compared with the baseline.
+The barrier time, the baseline suffix, numerical tolerance and
+common resource reservations are matched. If an added activity
+also consumes a pre-barrier slot, remove that slot from \(a\).
+
+Let \(\Delta=E+L-P\) be the total change in packet issues.
+The exact gain in this restricted calendar is
+\[
+         P-\bigl(L+\max(0,E-a)+h\bigr)
+           =\min(a,E)-\Delta-h .
+\]
+At most \(\min(a,E)\) issues can leave the late path. Filling
+those free slots and issuing the remaining packets subsequently
+attains the count when the stated readiness and suffix assumptions
+hold. If early issue times are constrained by different release
+and overwrite windows, replace \(\min(a,E)\) by the maximum
+schedulable early issue count for those windows. The formula is
+then exact only if its maximizing early schedule leaves the assumed
+same suffix and the late packets can indeed use consecutive slots.
+A more constrained schedule can use the simplified gain as an
+upper bound if its overhead is known to be at least \(h\).
+This test treats the operation-level gate as one cut. A baseline
+whose packets see gates at different times can exploit those earlier
+events and must be compared on its own actual calendar.
+
+### Native packets and repacking
+
+For a fixed partition into native K packets, let \(F\) packets
+be wholly early and \(M\) be split between early and late columns.
+Suppose no issue can combine nonempty columns from different
+native packets. Each split packet has two issued versions with
+masking or padding, so \(E=F+M\) and \(\Delta=M\). The
+gain simplifies to \(\min(F,a-M)-h\). With no wholly early
+packet, the native split cannot accelerate this matrix issue path.
+A mixed packet may still have separate value for freeing a reader
+or reducing late argument bytes. Those benefits require their own
+service and lifetime accounting. In the equal-cost ideal model,
+if all early columns have certified nonnegative error charges and
+no obligation requires processing a mixed packet early, moving that
+packet entirely to the original late route weakly improves both
+the time bound and the error certificate.
+
+Now grant arbitrary repacking of \(n\) columns into packets of
+width \(k\) within one output panel. If \(e\) columns run
+on the early path, the counts are \(E=\lceil e/k\rceil\),
+\(L=\lceil(n-e)/k\rceil\), and the packed baseline has
+\(P=\lceil n/k\rceil\). The overhead \(\Delta\) is either zero
+or one because of the ceiling sum. The same bound applies per
+separately packable group. Group requirements, panel boundaries or
+kept bank assignments can make those spare slots nonexchangeable.
+A new ordering also needs matched weights, scale metadata, and the
+operand exchange paths; the arithmetic packing count grants that
+service and does not justify a hardware peak-issue claim.
+
+The cheaper sufficient error certificate uses a nonnegative charge
+per early column from the
+[receiver-level bound](COMPOSITION.md#the-smallest-worst-case-error-of-an-early-gate-record).
+When native packets all have equal storage and issue cost, no
+individual window constraints and no need to process partial packets,
+the least certified error charge for any \(q\) wholly early packets
+is the sum of the \(q\) smallest packet charges. Select the
+largest \(q\le a\) whose sum is within the available tolerance,
+then compare its saved issues against the suffix and its feasibility
+against capacity. This is optimal for the scalar sufficient
+certificate in that packet model. With static compatibility groups
+or per-row tolerances, discarding one packet changes different
+budgets and the one-dimensional sorting rule need not survive.
+Runtime column sorting is not a free replacement for sorting
+whole-packet charges.
