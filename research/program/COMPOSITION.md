@@ -2040,3 +2040,107 @@ is to derive the required relation, observation
 width and timing directly from structured numerical
 and physical contracts before selecting an execution
 scenario or a hardware capability.
+
+## Reusing an early linear hint at a late reader
+
+A common affine ancestor can supply the joint support
+without enumerating histories. Let $Z$ be arbitrary in
+a finite-field vector space, after parametrizing any
+fixed affine support and subtracting known constants.
+Write $P,Q,E,L,H$ for subspaces of linear observations
+of $Z$. Early side information is $P$, and the early
+action requires the values of $E$. Late side information
+is $Q$, and the exact late reader requires $L$.
+A producer able to evaluate $H$ may transmit a linear
+hint whose row space is $S\subseteq H$. Require it to
+arrive at the early action and remain readable through
+the late deadline. A separate checkpoint encoder sees
+the values required at $L$ and can store independent
+linear combinations. The scratch and hint use two
+declared budgets; if charged to one physical arena,
+their simultaneous payload belongs in that arena.
+
+Assume $E\subseteq P+H$, since otherwise the early
+decision is impossible even with the whole producer
+message. Form two pairs of subspaces in $H$:
+$$
+A_0=H\cap P,\quad A_1=H\cap(P+E),\qquad
+B_0=H\cap Q,\quad B_1=H\cap(Q+L).
+$$
+The minimum number of early hint symbols for the
+action alone is $e=\dim A_1-\dim A_0$. An
+early-valid hint must project onto $A_1/A_0$
+within $S\cap A_1$. The baseline checkpoint size
+is $\dim(Q+L)-\dim Q$. A hint $S$ can remove
+exactly
+$$
+g(S)=\dim(S\cap B_1)-\dim(S\cap B_0)
+$$
+of those checkpoint symbols. This follows by the
+rank increment from adding $L$ to $Q+S$. Different
+remaining output values in any one fiber require
+different checkpoint records, even with a
+nonlinear checkpoint encoder.
+
+The exact most reuse among minimum-size early hints is
+$$
+c=\min\bigl\{
+ \dim(A_1\cap B_1)-\dim(A_0\cap B_1),
+ \ \dim(A_1\cap B_1)-\dim(A_1\cap B_0)
+\bigr\}.
+$$
+For any required reduction
+$0\le u\le\dim B_1-\dim B_0$, the minimum linear
+hint size satisfying both readers is
+$$
+h_*(u)=e+\max(0,u-c).
+$$
+Thus the reuse of the minimum early hint depends
+on common complements, beyond counting identical
+rows in the two demands.
+
+**Proof.** From any valid hint take a subspace
+$T\subseteq S\cap A_1$ that complements $A_0$ in
+$A_1$, with $\dim T=e$. The intersection $T\cap B_1$
+avoids $A_0\cap B_1$, and its useful portion
+projects into $(A_1\cap B_1)/(A_1\cap B_0)$,
+so its gain is at most $c$. To attain $c$, in
+$A_1\cap B_1$ find a $c$-dimensional subspace
+disjoint from both $A_0\cap B_1$ and $A_1\cap B_0$.
+This is possible over any field: enlarge the smaller
+of the two subspaces to equal dimension, pair bases
+of their complements to their intersection, take
+the spans of the paired sums, and add a complement
+of their sum in the ambient space. The resulting
+common complement avoids both and has the smaller
+codimension. Extend it to $T$ complementing $A_0$
+in $A_1$. It contributes $c$ independent directions
+modulo $B_0$, attaining the maximum. Each additional
+hint dimension can raise $g$ by at most one. Choose
+additional rows of $B_1$ with independent images
+modulo $B_0$ and the already useful hint rows to
+increase that gain by one at each step. This proves
+both the lower bound and the construction.
+
+For example, the early controller knows $x$ and
+needs route label $y$. The later reader knows $y$
+and requires $x$. The hint producer sees both.
+An early raw hint containing $y$ leaves a
+checkpoint requirement for $x$. Sending $x+y$
+uses the same one-symbol hint and lets both
+readers recover their values. If the hint is
+forwarded rather than stored through the later
+deadline, that route has to be paid for explicitly.
+The example distinguishes reusing a physically
+observable message from relying on a separate
+scenario label that is revealed only later.
+
+This comparison allows arbitrary relative ordering
+of $P$ and $Q$, unlike the earlier nested-observation
+theorem. The construction is exact for linear hints
+and the stated affine support. At a nonlinear tensor
+operation one needs either a proved affine regime
+valid on the admitted inputs or an analysis of the
+actual reachable support. Dropping that requirement
+and fitting a linear link from sampled activations
+does not certify either part of the interface.
