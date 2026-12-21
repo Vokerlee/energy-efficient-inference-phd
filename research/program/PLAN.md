@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-153](history/V2.md#v2-153). Extend the critical-path carry threshold to selections that compete for a real early service window.
-- **Known.** A fixed ordered tail is governed by all residual paths. With independent single-edge moves, the minimum critical cut gives the least carry for one tick.
-- **Next.** Decide whether early service constraints preserve a tractable cut construction or require a joint witness.
-- **Stop.** Require a transferable selection result or a strict counterexample to a plausible independent fit test.
+- **Focus V2** · [V2-154](history/V2.md#v2-154). Determine which changes to bank and return service can realize critical actions that a scalar slot model rejects.
+- **Known.** A critical cut and its window matching must be selected jointly. Separate interval cuts and their fractional average can all fit without a legal schedule.
+- **Next.** Extend the comparison to a shared read/return route with atomic packets or word-level assembly and an explicit static layout control.
+- **Stop.** Require the added complication to change a real resource choice or yield a strict transferable exclusion.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-153) | Root delay and residual path coverage determine the gain. Under independent early slots the minimum critical cut prices an exact one-tick target. | Derive the priority and allocation rule when critical actions share early service. |
+| [V2 · Unity](history/V2.md#v2-154) | Joint cut and assignment decide one-tick service under unit early actions. Marginal tests can all pass for an infeasible calendar. | Test which physical layout or service capability extends the relevant early windows. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

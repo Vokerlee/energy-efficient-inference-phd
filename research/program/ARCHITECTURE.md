@@ -4834,3 +4834,35 @@ is useful only where early service is independently
 available. Here the producer delay is already large
 enough to defeat the second carry at this DMA
 rate even when both exact records fit locally.
+
+## Choose an early slot for the critical record that uses it
+
+The [common-calendar cut test](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar)
+distinguishes a port change useful for a missing
+slot from extra service at the wrong time. In the
+two-pair counterexample, increasing either eligible
+slot capacity from one to two allows a full pair
+to move, and that pair fits the two-byte carry
+budget. Appending a free slot after the two action
+windows does not help. Alternately, permitting
+exactly one action of a pair to use a previously
+unused capacity at the other slot gives a matching
+without a port increase. Such a window extension
+needs a concrete mechanism, such as earlier operand
+release, delayed result capture or legal staging.
+Retest the end-to-end numeric contract and address
+lifetimes under that mechanism.
+
+This is a fixed-port selection model that can be
+used before changing an accelerator. Build windows
+from operand readiness, port order and last safe
+capture, and include producer reservations before
+assigning early actions. If the model represents a
+candidate in the
+[SDXL prefix window comparison](ARCHITECTURE.md#account-for-producer-delay-when-adding-a-second-sdxl-prefix),
+a longer prefix may also delay the common root,
+and its writes and reads may require several ports.
+Such a tile is not a unit early job. It needs the
+complete placed dependency and service witness.
+The cut remains a relaxation when the resulting
+windows omit any such dependence.
