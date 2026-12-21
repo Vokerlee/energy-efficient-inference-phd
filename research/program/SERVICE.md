@@ -3560,3 +3560,92 @@ sum of those budgets paired with an unconstrained
 minimum cut cannot exclude the example. The
 integral selection or an appropriate additional
 structural constraint is essential.
+
+## When a bank assignment determines the return slot
+
+Extend the [critical cut and calendar test](#a-critical-cut-must-fit-one-common-early-calendar)
+to an early unit action that uses one bank-read
+slot \(r\) and one return slot \(v\). Reserve all
+mandatory work before counting the free capacities
+of these slots. Assume that whenever an action uses
+\(r\), its return is forced to use the same
+\(v=\phi(r)\), independent of which action was
+chosen. For example, \(r\) can be a bank and issue
+tick and \(\phi(r)\) its fixed routed return
+endpoint and latency. Each action's eligibility set
+contains only reads whose forced returns meet that
+action's own deadline and destination constraints.
+The pipeline must otherwise be known to accept the
+selected unit actions without a new intermediate
+bottleneck. The read and return capacity accounts
+must be distinct, or be split into fixed read and
+return reservations in a common port calendar.
+
+For any selected cut, construct a capacitated network
+from a source through its actions, read slots and
+return slots to the sink. Each action has unit
+ingress and connects to its eligible read slots.
+A read slot has its stated read capacity and
+connects only to \(\phi(r)\). Each return slot
+connects to the sink with its return capacity.
+Full integral flow is equivalent to an assignment.
+A legal assignment supplies the paths directly.
+Conversely an integral unit through an action can
+leave its read slot only by the forced return, which
+was already checked for that action. The assignment
+therefore retains identity despite sharing the
+read-slot nodes. For a common read and return port
+pair and a common fixed latency, the corresponding
+capacity at tick \(t\) reduces to the smaller of
+the read capacity at \(t\) and return capacity at
+its forced tick.
+
+If the critical graph consists of internally disjoint
+root-to-final paths, a minimum-cost extension
+selects and schedules the carry simultaneously.
+Start with a unit from each critical path instead of
+a unit from each preselected action. At each
+path-to-read edge, use the cost of the cheapest
+eligible action on that path for the read and its
+forced return. Recover that labeled action from the
+chosen edge. Since the paths share no required
+actions and the return is forced, a full minimum-cost
+flow gives the least retained bytes for the target.
+When critical paths share actions use the earlier
+joint cut selection with the coupled eligibility
+constraints; the path replacement can overcount the
+work needed.
+
+## Distinct return latencies can make an aggregate flow lie
+
+Consider read capacity one at each of ticks zero
+and one. There is one return slot at each of
+ticks one and two. Action A can read only at
+tick zero with latency two. Action B can read
+at either tick with latency one. Thus A's only
+legal pair is \((0,2)\); B's legal pairs are
+\((0,1)\) and \((1,2)\). Each action is individually
+feasible. A read-only assignment uses A at zero
+and B at one. A return-only assignment uses A at
+two and B at one. The pair constraints instead
+force both to return at two because A owns
+read tick zero. No joint assignment exists.
+
+A pooled flow that allows every read slot to use
+the union of possible returns also falsely succeeds:
+it sends A through read zero to return one, an
+edge valid solely for B. Class splitting repairs
+this only if classes still contend for each
+physical read slot and each flow unit keeps its
+valid read/return pairing. One exact finite model
+uses an integral variable for each action and
+eligible pair; require one pair for each selected
+action and charge both of its slots. Keep any
+cross-phase capacity, label-preserving holds and
+fixed latency constraints. Separate marginals or
+the unlabeled union provide lower bounds but
+cannot certify that plan. With a variable queue
+or staging path, the relevant service action can
+instead include an explicit held interval, which
+consumes buffer capacity until the labeled
+return occurs.
