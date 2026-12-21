@@ -4411,3 +4411,102 @@ lifetime. A candidate numerical pass is not
 a physical win unless its reduced computation
 or retained records remove a real allocation or
 issue at identical reader deadlines.
+
+## Exact fast and backing alphabets for staged readers
+
+For a fixed cut let the early reader need a value
+\(s=A(x)\), and the later reader need \(t=T(x)\)
+in addition to any already delivered output that
+it can actually access. Both outputs are exact.
+Write one local record and one backing record
+from \(x\). The early reader cannot access backing
+by its deadline. The late reader can use both
+records, or their available continuations. For
+each possible \(s\), let \(f_s\) be the number of
+distinct late values compatible with \(s\). The
+minimum local alphabet with a backing alphabet of
+size \(B\ge1\) is
+\[
+  L_*(B)=\sum_s \left\lceil f_s/B\right\rceil .
+\]
+Distinct early results require disjoint local labels.
+Within one early result, each local label may
+combine with at most \(B\) backing labels to
+distinguish late values. Conversely, enumerate the
+\(f_s\) late values and put the quotient on
+division of the rank by \(B\) in the local record,
+together with its early class. Put the remainder
+in backing. The construction is an information
+bound with unrestricted encoding and decoding.
+Tables, indexing and reassembly still need
+a schedulable implementation.
+
+Thus the total-product bound \(LB\ge\sum_s f_s\)
+and the early bound \(L\ge |\{s\}|\) can both
+hold for an infeasible layout. Two independent
+\(M\)-ary integer operands \(u,v\), with early
+\(s=u+v\) and late \(t=v\), give
+\(f_s=\min(s+1,2M-1-s)\) for
+\(s=0,\ldots,2M-2\).
+For \(M=4\) and \(B=2\), the two weaker bounds
+permit eight local labels. The exact minimum is
+ten, so a three-bit local field fails. For \(n\)
+independent pairs the fibers multiply. With
+no backing the local count is \(M^{2n}\).
+With \(M^n\) backing labels it falls to
+\((2M-1)^n\). Early and late can then be
+served by the sum and the separately available
+second operand. With only the sum available at
+the late deadline, a full-width ambiguity
+remains at the middle sum.
+
+If \(v\) is already a live input to another branch
+and promised to arrive by the late deadline, it
+can replace the newly written backing record.
+This removes the new backing write, but its
+live storage and any additional routing or read
+service must remain in the comparison. If it is
+available before the early deadline, the admissible
+fixed plans change as well: for example, retaining
+only \(u\) and computing the early sum using
+\(v\) may be smaller than storing the sum.
+If neither future availability guarantee holds,
+the necessary backing history must be paid.
+Once the early local record is freed, any later
+decoder requiring it must have separately
+retained its content. A late value \(t=v\) carried
+verbatim by a promised path is one case that
+does not require that retention.
+
+Physical alignment can suppress the logical gain.
+In a model with a 256 B transaction and 16-bit
+unsigned operands, separately transferring the
+128 exact 17-bit sums takes two beats, the same
+as both 128-element raw operands together.
+A 256-pair group crosses the step: 544 B of sums
+round to 768 B, while the two raw vectors total
+1,024 B. These are modeled bytes. Whether using
+two groups at once is legal depends on early
+release deadlines, arrival, and simultaneous
+backing and staging. A lowering must compare a
+fixed plan using raw retention, earliest legal
+reuse, and rereads on the same ports.
+
+The
+[LTX reversible-record replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/statistics/2026-12-20-ltx-reversible-format-layers/README.md)
+already demonstrates the separate physical issue.
+The early body uses 160 B and the exact sidecar
+96 B after local alignment, equaling raw 256 B.
+It can win only by moving less traffic on a
+slow backing port at a tight local budget.
+The one-exact-panel replay at 4 B/tick gains
+64.35 modeled ticks on the winning budgets;
+the six-panel comparisons and 32 B/tick cases
+do not establish the same choice. The
+[SDXL shortcut replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
+prices a different already-backed original:
+spilling the projected result then costs as
+much traffic as rereading the raw source.
+These illustrate the importance of accounting for
+the existing path, without validating the
+abstract quotient/remainder code.

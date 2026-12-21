@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-067](history/V2.md#v2-067). Evaluate an available linear summary at the time each reader can actually use it.
-- **Known.** A due-time observation map on a box gives matching worst-error and decoder bounds. Group sums use weighted-median coefficients so overlapping readers need not share one fidelity decision.
-- **Next.** Identify a source grouping whose bound and physical lifetime both change a device choice.
-- **Stop.** A numerical pass does not imply a smaller allocation, and a late exact observation cannot help an earlier reader.
+- **Focus V2** · [V2-068](history/V2.md#v2-068). Connect exact staged-reader capacity to a physical time window.
+- **Known.** Each early output class needs its own local record range. A cold backing record must be paid, while an independently guaranteed later operand changes the feasible encoding.
+- **Next.** Check how much backing can reach each late reader by its deadline and whether a shared port invalidates the apparent capacity gain.
+- **Stop.** A logical reduction that stays in the same aligned transfer class is insufficient without changed port use.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-067) | Known optimal-recovery duality gives a sharp fidelity gate for observations visible to each linear reader by its deadline. | Verify an architecture choice with paid observations and a matched fixed plan. |
+| [V2 · Unity](history/V2.md#v2-068) | Early output classes impose an exact local/backing tradeoff. Later side availability and alignment determine the resource interpretation. | Price the deliverable backing alphabet at each reader deadline. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
