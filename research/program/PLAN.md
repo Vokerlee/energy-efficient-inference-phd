@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-017](history/V1.md#v1-017). Determine when numeric representation can open an otherwise excluded replay schedule.
-- **Known.** Live partials bound the sharing of paid weights independently of row grouping. At C512 the bound excludes a traffic saving with at most four panels locally available at each birth.
-- **Next.** Relate the exact partial representation or panel residency to the break-even boundary under the same reader contract.
-- **Stop.** A wider cache or shorter partial helps only if the downstream partial and service conditions can be met.
+- **Focus V1** · [V1-018](history/V1.md#v1-018). Find structure that admits a certified narrower exact state or a different replay layout.
+- **Known.** A BF16 receiver can require 25 bits per lane across a cut. The fixed-slot C512 traffic screen requires at most 352 bytes per N128 partial with boundary-clipped patch reads.
+- **Next.** Test an analytic certificate that uses actual weight or cross-row structure, then price the resulting state and service.
+- **Stop.** The BF16 output width alone cannot justify a partial encoding.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-017) | A bound on paid panel sharing survives arbitrary row groups and prices full-partial spills. | Establish when smaller exact partial state or extra panel residency changes that bound and the feasible schedule. |
+| [V1 · Contribution](history/V1.md#v1-018) | An exact rounded receiver can force a wider partial than the physical replay break-even allows. | Identify structure that supports a compatible narrower encoding or a different service path. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
