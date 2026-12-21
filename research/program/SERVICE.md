@@ -250,3 +250,103 @@ establishes why a dynamic policy needs a strong static comparison,
 while the inventory supplies only work counts for these two modes.
 Compatible arithmetic and realized service must be established
 before applying the budget to a device.
+
+## Partial sums near the matrix array
+
+Consider a fixed matrix issue order and the reference reduction
+that rounds each K-block contribution and then merges contributions
+in order. The array-side accumulator must implement those same
+operations and boundaries. Carrying a previous partial directly into
+a different fused K-block reduction need not be bitwise equivalent.
+An external baseline forwards each block's completed FP32 vector
+to a receiver which merges there. An array-side alternative keeps
+one FP32 state per unfinished contraction, spills it between
+updates if necessary, and forwards only the final vector and spills.
+Use the same output acceptance and charge additions on the actual
+execution units.
+
+For contraction $i$ with $g_i$ K blocks, each consecutive pair of
+updates specifies a gap in which the current state is live. Assume
+an untouched state must either occupy one local slot for the full
+gap or be written and later retrieved; all states have the same size
+$r$. No second copy or recomputation is available. The separate
+work space for inputs, active updates and port queues is already
+reserved. Let $G$ count contractions and $H=\sum_i(g_i-1)$ count
+gaps. If $s$ gaps spill, the array-side path transfers $G+s$ outgoing
+vectors and $s$ incoming vectors across the same boundary. The
+external baseline transfers $G+H$ outgoing partials. Consequently
+$$
+B_{\rm local}=r(G+2s),\qquad B_{\rm external}=r(G+H).
+$$
+On one shared bidirectional link, local merging saves traffic at this
+boundary exactly when $2s<H$. On independent links, separately
+check $G+s$ outbound service, $s$ inbound service, and the time
+when each is needed. The external receiver's own storage, merge
+operations and any off-boundary traffic still belong to the full
+comparison. These byte counts do not give latency without a calendar.
+
+### Selecting which partial sums stay local
+
+For $q$ local idle-state slots, retain a set of gaps whose intervals
+overlap at most $q$ at any time. A nonretained gap must spill. This
+criterion is necessary from simultaneous occupancy and sufficient
+for assigning the retained gaps to identical slots. Process the
+interval starts in order and take a free slot after releasing
+intervals that have ended. Any two adjacent retained gaps of one
+state meet at the merge operation, whose staging and copy service
+must also be priced. Fixed addresses for the entire reduction or
+bank-restricted slots impose additional constraints.
+
+The optimal work-only retention can be computed without enumerating
+sets of spill decisions. Sort boundary times and connect consecutive
+boundaries with edges of capacity $q$ and zero cost. For each gap
+add an edge from its start to its end of capacity one and cost
+minus its saving. Send $q$ integral units of flow from the first
+boundary to the last. Each path is one slot. Taking a gap edge marks
+it retained and that path cannot take another overlapping gap.
+Conversely an allocation of retained gaps to slots gives these paths.
+Thus the flow gives the best retained savings within this model.
+For uniform FP32 states each gap has the same byte saving $2r$.
+This procedure does not choose a new matrix order or guarantee that
+the spill transfers fit their windows. The
+[placed calendar](#representing-a-physical-allocation) checks those
+requirements.
+
+### A capacity threshold from the archived convolution geometry
+
+The [2D convolution interface count](../../notes/supporting/convolution-lowering-feed-retirement-and-receiver-20261216.tex)
+gives four direct contractions with five BF16 K128 issues each at
+C64. Consider a fixed order that issues each of the five blocks across
+the four contractions, with a nonempty weight-service interval
+between consecutive sweeps. No partial waits in an uncharged
+active latch during that interval. Its inter-update gaps can be
+partitioned into four sets of four, all overlapping within each set
+during that service interval. At every boundary
+at most four contractions need idle state. For $0\le q\le4$, any
+allocation must spill at least $4(4-q)$ gaps; following the same
+$q$ contractions across all sweeps attains this bound. This is a
+count derived for the declared sweep order, not a timing replay
+of a complete convolution.
+
+With 512 B N128 FP32 vectors, the external baseline has 20
+transfers. Two local slots give 12 outward transfers and 8 reloads:
+the total is still 20. Three slots give 8 outward transfers and 4
+reloads, reducing the same shared-link traffic by 40%. Four slots
+give 4 final vectors. The corresponding idle state budgets are
+1,024 B, 1,536 B and 2,048 B, plus separately charged active
+merge space. Thus adding just two slots has no work-count case for
+replacing the external path on a shared link, even though its
+return counter falls. An independent reload link changes this
+decision. The port type and the issue order are jointly relevant.
+
+The [archived SANA exact feedback and half-width comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/536a9e4f8e2554163d441507edc0225c43b1e240/reports/statistics/2026-12-20-sana-output-feedback-lease/README.md)
+provides the realistic control for this interpretation. Exact reuse
+changes the allocation without changing arithmetic. Granting free
+conversion makes shorter feedback fit a different quota, but paid
+conversion misses the tested endpoints. Together these cases support
+an architecture condition: expose local partial-state slots only
+when their count, reload path and merge service are sufficient for
+an admitted placement. A fixed full-K order can avoid feedback
+instead and must remain a competing static control. Numerical
+precision, slot count and transfer width cannot be chosen from
+the outgoing transaction count alone.
