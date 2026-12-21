@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-080](history/V2.md#v2-080). Separate failure to predict at a held site from proven insufficiency of an early observation.
-- **Known.** Cache-depth Wan keys at full site granularity have singleton held classes. The archive rejects fitted rules, without proving that the legal descriptor is insufficient.
-- **Next.** Seek two independent histories with the same legal key or construct a matched continuation witness with disjoint feasible actions.
-- **Stop.** A hindsight lookup on singleton observations is not predictive evidence, and a fitted-rule violation is not an information-theoretic lower bound.
+- **Focus V2** · [V2-081](history/V2.md#v2-081). Determine when input-specific time savings change the shared physical schedule.
+- **Known.** Two independent Wan clips with matched depth and site permit a common mask at all four paired worst deadlines. Faster input-specific actions remain possible.
+- **Next.** Price whether those earlier completions can release a busy bank, context or queue slot on a full matched calendar.
+- **Stop.** A shorter isolated input does not establish a sustained rate advantage unless its freed service is available to real dependent work.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-080) | A fundamental observation limit requires incompatible actions within a legally indistinguishable class. | Establish it on a repeated key or a certified continuation family. |
+| [V2 · Unity](history/V2.md#v2-081) | Independent equal-key inputs share feasible common targets, even when individually optimal actions differ. | Quantify when earlier input-specific release can change a shared architecture goal. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
