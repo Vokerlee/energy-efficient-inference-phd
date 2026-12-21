@@ -196,3 +196,19 @@ late and the actual last capture is early enough. Treat the
 archived saving as an exact static baseline. Keep the hardware
 hypothesis conditional on a second case with independent
 capture and completion times and a resource-bounded deadline.
+
+### Decision on the early release branch
+
+The [Wan last-capture audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/565e9b9db2ef1b30956be643d398928c78451e4a/reports/statistics/2026-12-20-wan-last-capture-release/README.md)
+contains a portion that can be retired at tick 2,803 before a tick
+2,816 write. Its earlier retirement leaves the peak unchanged.
+The tighter 12 KiB paced Winograd case still fails. On the
+[direct LTX capture](SERVICE.md#result-for-a-connected-ltx-decoder),
+the major difference is eliminating a copy under a stallable
+source, rather than demonstrating a gap in an existing ISA
+completion event. These records do not supply a priced case for
+a new release signal. Defer that hardware hypothesis. Retain the
+static scope and return only if a verified timing gap yields an
+allocation or deadline gain against the existing-interface control.
+Use the [precision observation comparison](ADMISSION.md) for a
+separate test of genuinely late information.
