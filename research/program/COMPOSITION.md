@@ -2572,3 +2572,104 @@ a scheduled win. No unrestricted downstream
 model can be assumed to have either of
 these exact obligations without checking
 all its consumers.
+
+### A weight-only count for bounded divisibility chains
+
+For the
+[ReLU and scalar projection](#the-joint-late-alphabet-of-a-relu-and-a-linear-branch),
+suppose all nonzero weight magnitudes lie in a
+finite divisibility chain
+$v_1<\cdots<v_m$, so each divides the next, and
+$v_m/v_1\le a+1$. Zero weights simply carry
+their ordinary ReLU classes. Work in a domain
+where the projection is evaluated exactly and
+its full result is required.
+
+For every nonempty set $S$ of nonzero weights
+on zero ReLU coordinates, let $d$ be the
+smallest magnitude appearing in $S$. After
+fixing positive coordinates, shift negative
+coefficient digits to replace them by
+nonnegative digits and a known offset. Divide
+the resulting weights by $d$. They start with
+one and are all integers at most $a+1$. The
+first digit spans $0,\ldots,a$. If the current
+sum spans an integer interval of length $L+1$,
+adding a digit with weight $w\le L+1$ extends
+it to a complete interval of length $L+aw+1$.
+This follows by taking the union of its
+integer translates by $0,w,\ldots,aw$.
+Induction applies here from the first digit.
+Thus the exact size of the image for that mask
+is $1+a\sum_{i\in S}|w_i|/d$. The first value
+of the lattice can depend on signs and known
+positive activations, but its cardinality does
+not.
+
+Group all magnitudes $v_j$ with multiplicities
+$m_j$. Set $h=t+1$ and $\rho=t/h$ and let $n$
+count all lanes, including zero weights.
+To compute the joint alphabet, give each lane
+one zero ReLU choice and $t$ positive choices.
+Normalize the count by $h^n$. The apparent
+probability of a zero is then $1/h$ solely as
+a counting device, without any distribution
+assumption about the actual activations. The
+contribution of each possible smallest active
+magnitude yields
+$$
+K=h^n\left[
+1+a\sum_{j=1}^m
+\rho^{\sum_{l<j}m_l}
+\left(
+ \frac{m_j}{h}+
+ (1-\rho^{m_j})
+ \frac{\sum_{l>j}m_lv_l}{h v_j}
+\right)
+\right].
+$$
+The first inner term sums the expected count of
+selected positions in the minimum group, after
+excluding all smaller groups. If this count
+is zero the term is zero automatically. The
+second inner term counts the contributions
+from higher magnitudes when at least one
+minimum-group position is selected. Zero
+weights affect neither term. Sorting, prefix
+counts and suffix weight sums give this
+exact count with one pass after grouping,
+without enumerating input values or masks.
+For a family of projections on disjoint
+groups, multiply their joint alphabets.
+
+**A boundary without full recovery.** For signed
+INT4, four-lane groups with absolute magnitudes
+$(1,1,2,4)$ give $K=24{,}712$ late classes.
+Changing only the weights to $(1,2,4,8)$
+gives $K=28{,}296$. Both sets satisfy the
+divisibility criterion, and neither distinguishes
+all $16^4$ inputs. Both sets are exact in the
+BF16-operand and FP32-accumulator domain
+used for the grouped comparison. With the
+same rounded observation ($J=5^4$ per group)
+and known coefficient in the shared code,
+the required alphabets per group are
+15,445,000 and 17,685,000, respectively.
+The first fits in 24 bits. The second exceeds
+$2^{24}$. Across 32 independent groups even
+arbitrary joint coding needs more than
+768 bits for the second family. The aligned
+choice changes from a feasible three-transaction
+record to a minimum of four. It changes
+before the projection becomes injective.
+
+This certificate is an offline arithmetic count
+for a specific structural family. It can select
+a representation width without collecting
+activations, provided the admitted inputs and
+exact reader are justified. It does not certify
+that a particular encoder, grouping operation
+or parallel reader can meet the early drive
+and late decode budgets. For matrices with
+overlapping rows the joint image is not the
+product of the scalar images.
