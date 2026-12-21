@@ -61,6 +61,76 @@ bank layouts or dispatcher orders. If a smaller depth delays the host
 producer, count its retained bytes using the [producer-queue
 rule](METHODS.md#when-pacing-moves-storage-to-the-producer).
 
+## Required buffer credits at a repeating cadence
+
+A repeating graph permits a check before expanding a long calendar.
+Fix an operation placement and repeating resource orders. An edge
+$e=(u,v,k_e,d_e)$ means that event $u$ in iteration $i$ must precede
+event $v$ in iteration $i+k_e$ by at least $d_e$ ticks. The integer
+lag $k_e\ge0$ counts iterations. Holds on a single port give
+resource edges, while raw operands and output leases give ownership
+edges. Ring overwrite edges have lags determined by depth and
+the assignment of publications to slots. For a schedule repeating
+with period $T$, write $t_v(i)=iT+\phi_v$. The phase constraints are
+$$
+\phi_v-\phi_u\ge d_e-k_e T.
+$$
+For each directed cycle $C$ of event types sum those inequalities:
+$$
+\sum_{e\in C}d_e\le T\sum_{e\in C} k_e .
+$$
+Conversely, if every cycle satisfies the bound, choose longest-path
+potentials in the phase graph with edge weights $d_e-k_eT$ and
+an artificial source of zero-weight edges. There is no positive
+cycle, so deleting nonpositive cycles leaves maximal finite path
+weights and those potentials satisfy every edge. With integer
+durations and a whole-tick period, the phases are integer. This is
+the usual cycle test for difference constraints. It proves
+existence for the declared periodic placement. Startup constraints,
+finite-horizon completion, stalls and physical address coverage
+must be checked separately. A same-iteration output deadline can
+be included as an edge back to its reference event with lag zero
+and delay minus the deadline. The criterion remains valid for
+those signed delays.
+
+Cycles with no reusable credits can limit throughput even with
+unbounded buffer space. At a fixed period, a cycle that uses two
+independent ring-credit edges may instead require the sum of
+their lags. If its total delay is $3T$, and its only iteration lags
+come from two rings, two credits in each ring provide four units.
+Reducing either ring to one still leaves three. Reducing both
+leaves two and violates that cycle. The example is a constraint
+from one cycle. Feasibility of either standalone reduction also
+requires every other cycle to pass. Thus the useful design object
+is the set of joint credit inequalities for one legal placement,
+rather than a list of independent buffer depths. If a family
+permits several placements per graph, take their union before
+intersecting family requirements.
+
+A practical early screen uses only one write event and a mandatory
+reader. If a raw slot written in iteration $i$ is overwritten in
+iteration $i+b$, and the earliest possible last capture of the
+old value is $L$ ticks after the original write, that cycle needs
+$bT\ge L$ when the write phase is fixed. For multi-phase arrivals,
+apply the bound with the actual pair of phases and frame shifts.
+On the [paced Wan address check](https://github.com/Vokerlee/tensor-inference-experiments/blob/9e007de655121e06b6edb611ba39c9431492dd77/reports/statistics/2026-12-20-wan-subframe-addresses/README.md)
+a six-slot Winograd ring reuses the first slot at tick 1,280.
+One mandatory reader cannot finish before tick 1,361 even in
+the relaxed calendar. This excludes the six-slot ring without a
+complete dispatch schedule. The seven-slot case is feasible in
+the archived calendar. It does not follow from the single
+inequality, which leaves all other readers, ports and output
+deadlines to check.
+
+For an architecture proposal, select a target period and compare
+which cycles become binding when changing the matrix issue width,
+capture time, port service or credit depth. A precision change
+can move multiple edge delays at once. Count packing and
+conversion as well as the cheaper matrix issues. This criterion
+does not determine the legality of changing numerical precision.
+Use the [receiver contract](METHODS.md#deriving-retention-bounds-from-a-final-output-contract)
+for numerical validity before comparing period and space.
+
 ## Result for a connected LTX decoder
 
 The [archived LTX pair](https://github.com/Vokerlee/tensor-inference-experiments/blob/6af2989f75017b753dd5b824d0878bdeebcff76d/reports/statistics/2026-12-20-ltx-direct-ring-capture/README.md)
