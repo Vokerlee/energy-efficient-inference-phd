@@ -4326,3 +4326,88 @@ that a full multiset can be produced cheaply.
 The result gives an exact compiler test for
 an existing source grouping and an exact numerical
 limit if the grouping hides distinguishable columns.
+
+## Exact minimax loss from due-time linear summaries
+
+The scalar mathematical fact behind this limit is
+classical optimal recovery for symmetric convex
+sets, as discussed by
+[Foucart and Liao](../../literature/papers/2024-foucart-radius-information.md).
+For the architecture question, take centered source
+values \(|x_i|\le a_i\) and linear reader outputs
+\(w_j^{\mathsf T}x\). Fix an observation schedule.
+By reader \(j\)'s deadline it sees only
+\(y_j=S_j x+\eta_j\), with adversarial errors
+\(|\eta_{j,k}|\le b_{j,k}\) independent of source
+choices in the robust model. A known source center,
+if present, can be subtracted and restored separately.
+With maximum absolute error over the readers, the
+exact minimum worst-case error over arbitrary
+individual decoders is
+\[
+  \max_j \min_{\lambda}
+  \left(\sum_i a_i
+      |w_{j,i}-(S_j^{\mathsf T}\lambda)_i|
+      +\sum_k b_{j,k}|\lambda_k|\right).
+\]
+For the upper bound use \(\lambda^{\mathsf T}y_j\)
+for each reader and take the support of the two
+boxes. For the lower bound choose any state
+\((x,\eta_j)\) with \(S_jx+\eta_j=0\).
+Its negation is also legal and causes the same
+observation. At least one of the opposite outputs
+incurs error at least \(|w_j^{\mathsf T}x|\).
+Maximizing under the box and equality constraints
+has the displayed dual minimum by linear-program
+duality. Taking the maximum over readers is valid
+even if different reader bounds have different
+worst inputs. Reusing the same observation to serve
+many readers changes its cost and arrival, not
+this numerical lower bound for a fixed schedule.
+
+For disjoint group sums and no noise, the per-group
+coefficient is a weighted median of the target
+row's coefficients using radii \(a_i\) as weights.
+Put another way, one applies a reduced weight
+matrix directly to the group sums. Known noise
+radius \(b\) on a sum simply adds weight \(b\)
+at coefficient zero in that median problem.
+Approximation of stored weights or finite evaluation
+requires another accounted enclosure. If the
+observation error is deterministic rounding of
+\(S_jx\), the adversarial box gives a sufficient
+bound. Its lower bound may no longer be valid
+because some paired extremizers might be absent.
+
+For overlapping windows with weights \((1,1)\),
+suppose the two required outputs are
+\(x_1+x_2\) and \(x_2+x_3\), with \(|x_i|\le a\).
+Timely records \(x_1+x_2\) and \(x_3\) recover
+the first exactly and incur minimax error \(a\)
+on the second. The pair \((a,-a,0),(-a,a,0)\)
+produces the same records with opposite second
+outputs. Later publication of \(x_2\) restores
+only the second reader if it arrives by its
+deadline. If it arrives late, either retain an
+earlier positional record or accept error at
+least \(a\). For a nonzero finitely supported
+filter with full spatial convolution outputs,
+two distinct positions of the same input channel
+have distinct columns whenever that channel affects
+an output. A nonzero finitely supported impulse
+response cannot equal a distinct translate of
+itself. Thus overlap can limit exact group sums
+even for uniform weights, while the minimax formula
+allows approximate grouping when the contract
+provides slack.
+
+This test evaluates the representation at its
+actual cut and deadline. Candidate observations
+include existing tap sums, a newly materialized
+group or a raw coordinate forwarded only to a
+later branch. The respective records can differ
+in payload width, number of reads and shared
+lifetime. A candidate numerical pass is not
+a physical win unless its reduced computation
+or retained records remove a real allocation or
+issue at identical reader deadlines.

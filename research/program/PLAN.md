@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-066](history/V2.md#v2-066). Connect exact source grouping to a physically available observation.
-- **Known.** Equal stacked receiver columns permit order-blind grouping. Implicit im2col and exact Winograd agree at the same mathematical cut and may expose different physical groups.
-- **Next.** Check a natural group or transport boundary where the compiler has sufficient reader information and a physical removal remains possible.
-- **Stop.** A positional summary that hides a live unequal column cannot preserve that reader, even if it preserves the current tile.
+- **Focus V2** · [V2-067](history/V2.md#v2-067). Evaluate an available linear summary at the time each reader can actually use it.
+- **Known.** A due-time observation map on a box gives matching worst-error and decoder bounds. Group sums use weighted-median coefficients so overlapping readers need not share one fidelity decision.
+- **Next.** Identify a source grouping whose bound and physical lifetime both change a device choice.
+- **Stop.** A numerical pass does not imply a smaller allocation, and a late exact observation cannot help an earlier reader.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-066) | Source grouping depends on all receiver columns, independent of exact convolution layout at matched cuts. | Establish a timely observable group and an aligned transfer or issue it changes. |
+| [V2 · Unity](history/V2.md#v2-067) | Known optimal-recovery duality gives a sharp fidelity gate for observations visible to each linear reader by its deadline. | Verify an architecture choice with paid observations and a matched fixed plan. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
