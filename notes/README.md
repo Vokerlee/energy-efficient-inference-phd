@@ -4,7 +4,7 @@
 
 [Research map](../research/README.md) · [Claims and limits](../research/limitations.md) · [Related experiments](../research/applications.md) · [Look up a report](../research/evidence.md)
 
-To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/README.md),
+To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/guide/README.md),
 search its title in the [citation index](../research/evidence.md).
 The topic gives the shared conclusion and limit. The collection lists
 related cases. The report itself opens at the evidence revision.
@@ -13,8 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–24. Start at step 24
-for a correction rule that depends on the graph and applies across inputs.
+For the current design argument, read steps 17–25. Start at step 25
+for the exact exchange between early information and correction rank.
+Step 24 gives a correction rule that applies across inputs.
 
 For the shortest route through the memory results, read steps 1, 15 and 16
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
@@ -60,6 +61,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 22. [Where to discard precision in a gated tensor graph](core/precision-placement-for-gated-tensors.pdf) · [TeX](core/precision-placement-for-gated-tensors.tex) | Use the product error to force a side record. Bound peak state and derive a safe release rule for scratch stored in future output slots. |
 | 23. [When extra observations and extra correction modes help each other in a tensor graph](core/observations-and-correction-modes.pdf) · [TeX](core/observations-and-correction-modes.tex) | Separate information from correctable error. Test whether finer observations gain value when more corrections are enabled. |
 | 24. [Where can one correction reduce quantization error for every matrix reader?](core/safe-correction-before-matrix-readers.pdf) · [TeX](core/safe-correction-before-matrix-readers.tex) | Derive the smallest safe projection containing chosen modes. Relocate a mean correction at padded windows and bound the attainable benefit. |
+| 25. [How much correction must survive a late channel normalization?](core/rank-and-row-crossover.pdf) · [TeX](core/rank-and-row-crossover.tex) | Derive the early dimension from legal continuations. Reject whole families of low-rank and exact-row corrections at matched output error. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -93,6 +95,8 @@ Step 23 follows shared gains through a matrix contraction and compares two
 changes at a common output under a squared-error criterion.
 Step 24 replaces free policies with a rule based on live residual sums.
 It tests the rule at a pointwise projection and a spatial convolution.
+Step 25 separates choosing a common basis before the gain is known
+from paying for factors at a particular graph cut.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

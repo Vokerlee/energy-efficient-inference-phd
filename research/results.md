@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Correction budget
+
+[Late gains and affordable corrections](../notes/core/rank-and-row-crossover.pdf) · [TeX](../notes/core/rank-and-row-crossover.tex)
+
+Fix the prefix residual and select one spatial correction space before
+the vector gain arrives. Its exact required dimension is the rank of the
+concatenated possible output errors. For gains spanning channel space,
+it equals the residual rank on channels with nonzero weight rows, even
+for one output. For positive tolerances, a weighted concatenation gives
+a necessary spectral test. For a symmetric family with one
+exceptional channel among $m$ (a power of two), $b$ early message bits
+and $r$ retained spatial directions, the exact condition at fractional
+contrast budget $\eta$ is $2^b r \ge m(1-\eta)$. A balanced group index
+and orthogonal contrasts attain it. The common mean carries no information.
+This complements the [linear record test](program/COMPOSITION.md#which-early-projections-survive-a-late-vector-gate)
+by fixing the prefix and varying its legal future after basis selection.
+
+A separate bound clips the leading singular values before crediting
+the largest row exceptions. This prevents counting the same correctable
+energy twice. On [18 archived blocks](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover)
+the disclosed-gain bound already excludes 16 input and 13 output
+placements for the specified INT4 record at matched INT8 projection
+error. The data do not establish which future gains a prefix permits.
+See [application limits](applications.md#matrix-decisions).
+
 ## Placing a correction
 
 [Reader and placement proof](../notes/core/safe-correction-before-matrix-readers.pdf) · [TeX](../notes/core/safe-correction-before-matrix-readers.tex)

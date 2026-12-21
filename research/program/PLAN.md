@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Gated products](../results.md#precision-before-a-gate) can require additional information. [Response directions](../results.md#observations-and-corrections) limit what it repairs. [Placement](../results.md#placing-a-correction) determines where a common correction is safe. A safe rule can remove negligible error.
-- **Next.** Decide whether the best correction allowed by a resource budget can change an execution choice at one justified output threshold. Compare the required error reduction with the ideal ceiling before selecting a statistic or controller.
-- **Stop.** Close the correction branch if even the ideal ceiling is insufficient. Neither safety alone nor another scalar example justifies expanding the series.
+- **Known.** [Placement](../results.md#placing-a-correction) tests safety. [Early information and rank](../results.md#correction-budget) give an exact exchange in a symmetric late-gain family. Even full disclosure fails to make one INT4 record smaller at matched INT8 error on most captured projections.
+- **Next.** Derive from the graph and its legal schedules which continuations can be separated before a tensor leaves the buffer. Compare delaying commitment with changing the order of reductions. Price the live state on both routes.
+- **Stop.** A hint computed from the same indistinguishable prefix cannot help. Require a changed set of available dependencies and a resulting change in feasible execution before opening another empirical series.
 
 ## Questions for the defense
 

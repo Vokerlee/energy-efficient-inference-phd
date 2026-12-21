@@ -41,7 +41,11 @@ orthogonal correction. At padded convolutions, moving the correction
 to the window representation can restore a guarantee lost on the raw
 tensor. Universal nonincrease alone gives no positive benefit floor.
 
-**Basis.** [Placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
+In a symmetric late-gain family, b early bits can divide the required
+spatial dimension by up to 2^b. The mean alone gives no reduction.
+
+**Basis.** [Rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
+[placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
 [interaction](../../notes/core/observations-and-correction-modes.tex),
 [gate](../../notes/core/precision-placement-for-gated-tensors.tex),
 [shared sums](../../notes/core/state-for-shared-reductions.tex),
@@ -50,11 +54,11 @@ tensor. Universal nonincrease alone gives no positive benefit floor.
 [programs](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Show that an accessible correction removes enough error
-to change an admissible execution at a justified common output.
-Nonlinearities, rounding and the cost of the correction can defeat it.
+**Missing.** Derive which distinctions a schedule can disclose in time.
+The archive excludes one format at most sites with full disclosure.
+It cannot establish the gain family or the cost of obtaining a signal.
 
-**Reviewed through.** [V2-166](history/V2.md#v2-166).
+**Reviewed through.** [V2-167](history/V2.md#v2-167).
 
 ## V3
 

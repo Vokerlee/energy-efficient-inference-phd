@@ -294,6 +294,15 @@ test distinguishes lack of information from lack of useful work to save.
 
 ## Matrix decisions
 
+**A storage condition before timing.** At [18 complete GRN projections](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover),
+two early blocks escape the predicted input exclusion. In 16 others,
+the [ideal bound](results.md#correction-budget) rules out INT4 with
+two 16-bit factors and BF16 exception rows under the INT8 payload
+and local error limits. Moving the factors after the projection leaves
+five cases open. This comparison shares a single image and assumes
+the original gain has already been disclosed. It does not evaluate
+a causal controller or task quality.
+
 [Commitment and fallback](results.md#commitment-and-fallback) distinguishes
 feasibility at a deadline, the cost of the decision and the cost of
 retaining its wide alternative. The independent budget stream in that

@@ -14,7 +14,7 @@
 | Change in a conclusion | One of [V1](history/V1.md), [V2](history/V2.md), [V3](history/V3.md), [V4](history/V4.md), [V5](history/V5.md) | Stable ID, change, limit, source, condition for returning |
 | Derivation or algorithm | [Notes](../../notes/README.md) | PDF and TeX, assumptions, derivation and evidence scope |
 | Prior work | [Literature](../../literature/README.md) | Canonical card, primary source and relevant comparison |
-| Empirical evidence | [Experiment index](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/README.md) | Dated record, control, outcome, provenance and one topic row |
+| Empirical evidence | [Experiment index](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/guide/README.md) | Dated record, control, outcome, provenance and one topic row |
 | Implementation | [Operator map](https://github.com/Vokerlee/tensor-inference-engine/blob/b25c302f04d732205f2e28c765002dba86e78749/docs/README.md) | Contract, source, reference and tests |
 
 ## Recording a change

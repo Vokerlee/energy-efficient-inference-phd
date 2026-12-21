@@ -38,7 +38,10 @@ The [interaction test](../results.md#observations-and-corrections)
 determines when additional information and correction modes help each
 other. A [placement rule](../results.md#placing-a-correction) tests a
 fixed action across a reader family. It separates guaranteed nonincrease
-from the fraction of error that can be removed.
+from the fraction of error that can be removed. The [storage test](../results.md#correction-budget)
+derives how a late normalization changes the required spatial basis
+and screens precision changes at a matched receiver. For a symmetric
+family it also gives the exact number of early bits needed to reduce rank.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.
@@ -133,6 +136,6 @@ static deadline control. [Derivation and scope](SERVICE.md#wan-the-cache-hint-an
 
 **Read selectively.** For the live scientific gap, open the [plan](PLAN.md).
 For a derivation, use the [notes](../../notes/README.md). For one empirical
-test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/README.md).
+test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/guide/README.md).
 For implementation semantics, start with the [operator map](https://github.com/Vokerlee/tensor-inference-engine/blob/b25c302f04d732205f2e28c765002dba86e78749/docs/README.md).
 These navigation snapshots are independent of the historical reproduction pins.
