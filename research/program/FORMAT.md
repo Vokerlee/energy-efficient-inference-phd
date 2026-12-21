@@ -2527,3 +2527,87 @@ only if it admits a
 format or placement at
 a relevant tolerance and
 before the last decision tick.
+
+## Redistributing a dyadic scale across fixed MX payloads
+
+Use the finite MXFP8 blocks defined in the
+[OCP MX v1.0 specification](../../literature/papers/2023-ocp-microscaling-specification.md).
+A block has 32 FP8 element codes and one E8M0 scale
+\(2^a\), with integer \(-127\le a\le127\). Field code 255
+is reserved and there is no zero scale. Restrict decoded
+values to the range required by the device and the numerical
+reference. MX specifies block-dot semantics. Exact precedence
+and precision inside an implementation are separate constraints.
+
+For the
+[late-scale relocation](COMPOSITION.md#moving-a-common-accumulator-scale-to-the-output),
+suppose row \(i\) of one K group needs a factor \(2^{-m_i}\)
+relative to its original products. Preserve all FP8 codes.
+For activation exponent \(a_i\) and weight exponent \(b_j\),
+the nonzero product scale needed at a contributing row–column
+pair is \(2^{a_i+b_j-m_i}\). This requirement preserves
+individual scaled block contributions, independently of
+whether unrelated products could cancel in the final output.
+
+If the graph connecting participating activation and weight
+blocks is connected, every exponent-only solution must be
+\[
+                  a'_i=a_i-m_i+c,\qquad b'_j=b_j-c
+\]
+for one integer \(c\). Indeed, subtract the required exponent
+sum from \(a'_i+b'_j\). On every used edge, the residual
+left shift equals the negative right shift. Connectivity
+propagates the same offset to every vertex. Conversely any such
+offset gives the required exponent sum. For disconnected
+components the offsets may be chosen independently, subject to
+other sharing constraints of the interface. An all-zero block
+need not impose a product-scale equation. A version still owed
+to another reader must be preserved or served by a separate view.
+
+For one connected component, exponent representability is
+therefore exactly the nonemptiness of the integer interval
+\[
+ \bigcap_i[-127-a_i+m_i,\,127-a_i+m_i]
+ \ \cap\ \bigcap_j[b_j-127,\,b_j+127].
+\]
+Intersect also with any narrower bounds induced by the decoder,
+element ranges, and the certified accumulation domain. With
+fixed programmed weights only \(c=0\) is available. If weights
+are prepared ahead of runtime, a fixed offset for all admitted
+row shifts must satisfy the intersection over their whole
+admissible range. If the device can form several views of the
+same weight codes, those views differ in exponents rather than in
+the codes. They may still require distinct weight programming.
+
+For example, with \(a=-127\), \(m=1\), and \(b=0\),
+compensating at the activation alone would need exponent \(-128\).
+The choice \(c=1\) instead leaves the activation exponent at
+\(-127\) and adjusts the weight exponent to \(-1\). Their sum
+is the desired \(-128\). The activation code for 16 and
+the weight code for 1 make the decoded values and desired
+product normal in an FP32 execution. If another activation row
+shares that weight block and has \(a=127\), \(m=0\), and
+code for \(1/8\), its upper exponent limit requires \(c\le0\).
+Thus a union of individually feasible rows has no single offset,
+even with finite, individually representable products. Separate
+weight views, repartitioning or a fallback are required under
+the declared product obligations.
+
+### Minimum static alternatives for scalar offsets
+
+Suppose each independently dispatchable tile or domain requires
+one offset from a known interval, and a prepared context with
+offset \(c\) can serve any demand containing \(c\). A set
+of prepared offsets that covers all required domains is a set
+of points hitting all intervals. The minimum cardinality is
+attained by picking the earliest remaining right endpoint,
+removing all intervals it meets and repeating. A solution must
+hit the interval that ends first. Moving its chosen point to
+that right endpoint retains every interval still containing
+the original point because none ends earlier. Iteration proves
+the greedy count. If one context binds a distinct offset for
+each K group, each tile admits a **tuple** of offsets. The
+one-dimensional result then applies only when each group may
+select its view independently or the whole context uses a single
+common offset. Count the cost of making those alternatives
+visible to the multiplier before selection.
