@@ -1084,6 +1084,20 @@ The dependency on available producer and vector service transfers to a
 graph with a global nonlinear statistic. The realized local gain is
 under one percent and does not establish a hardware benefit.
 
+The [exact GRN layout replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9c4ed12e3b609d8347e4cadb80675b5954b37b4a/reports/statistics/2026-12-21-grn-lossless-root-barrier/README.md)
+uses an exact source representation across the reciprocal barrier.
+It transfers the capacity-boundary question from LTX to a
+normalization dependency. Keeping adjacent records in the same
+lines fits 40 KiB in all three captured blocks. Independently
+aligning those records to 32 B leaves a 41,340 B peak. Moving the
+first decode into the root interval spends one 768 B row lease
+and advances both outputs six modeled ticks. The best exact
+raw backing control remains earlier on the first output at both
+backing rates. The new route avoids the backing traffic in those
+traces. The decision depends on physical line allocation and
+when the decoder can spend service. It does not change the
+matrix issue count or establish a worst-case compression guarantee.
+
 The [GRN service-floor audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/9dcfc2c76217f927ed7e2f0452c1fff7f8e83308/reports/statistics/2026-12-20-grn-root-service-bound/README.md)
 checks this decision before scheduling the tail. Preparation and
 projection must fit between the last activation and the reciprocal.
