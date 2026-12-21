@@ -1323,3 +1323,90 @@ case the declared reroute cannot replace the memory
 reservation. The archived graph does not supply a
 measured range-failure envelope or certify such a
 free DMA window.
+
+## Trading an early route hint for retained options
+
+Consider a phase in a mixed graph with $n$ equal
+work items. Each item has two exact routes, for
+example retaining a wider value or staging a raw
+reload. Each route uses one unit of its own
+reserved capacity before the relevant deadline.
+Charge the units in advance against physical slots,
+time windows and competing work. Assume no
+per-item eligibility restrictions within a route.
+Route reservations made before the decision cannot
+be reassigned. Later background work forces a
+residual capacity pair $(q_M(s),q_D(s))$ in scenario
+$s$, where $M$ and $D$ name the two routes.
+Every scenario has $q_M(s)+q_D(s)\ge n$ and
+nonnegative capacities: with advance knowledge it
+can serve every item. The scenario is fully
+disclosed eventually, while any early decision
+without a hint must use the same assignment in
+all possible scenarios.
+
+If up to $b$ items can remain unassigned until
+disclosure, the exact minimum required staging in
+items is
+$$
+b_* = \bigl[n-\min_s q_M(s)-\min_s q_D(s)\bigr]_+.
+$$
+Indeed, the committed items on each route must
+fit its worst residual capacity separately. This
+forces $n-b\le\min_s q_M(s)+\min_s q_D(s)$.
+Conversely, commit $n-b$ items within those minima.
+In each later scenario the residual capacities
+still sum to at least $b$, so the deferred items
+can be assigned within the revealed residuals.
+This uses a staging representation that preserves
+both options and has the service to deliver the
+deferred items by the two destinations' deadlines.
+If it consumes the same memory or transfer
+capacity, include that consumption before
+evaluating $q_M,q_D$. Merely increasing the
+nominal number of buffers does not produce the
+assumed capacities.
+
+An early hint with a proved guarantee from
+software or a producer may identify a subset of
+scenarios, with no requirement to give the exact
+scenario. Set $m=n-b$. The number $x$ of early
+items committed to route $M$ must belong to the
+integer interval
+$$
+J_s=\bigl[\max(0,m-q_D(s)),\ \min(m,q_M(s))\bigr].
+$$
+A hint value may stand for exactly those scenarios
+sharing some feasible $x$ in their intervals. The
+minimum hint alphabet is the minimum number of
+integer points meeting all the intervals. It
+equals the largest number of pairwise disjoint
+intervals. To prove this, choose the smallest
+remaining right endpoint as an assignment, delete
+the intervals containing it, and repeat. The
+intervals providing the selected endpoints are
+disjoint, since every later interval avoids the
+previous point and cannot end earlier. They force
+at least that many hint values. This turns the
+earlier [general covering problem](ARCHITECTURE.md#minimum-early-descriptor-for-a-family-of-width-assignments)
+into a closed constructive calculation in the
+two-route homogeneous case. It does not account
+for acquiring the hint; its guarantee and arrival
+time still have to be established.
+
+For example, set $n=6$ and use the seven scenarios
+$(q_M,q_D)=(6-k,k)$ for $k=0,\ldots,6$.
+Every scenario is individually feasible and no positive
+early commitment is robust without a hint. With
+$b$ deferred items, fixing $x$ covers exactly
+$b+1$ consecutive values of $k$, from $6-b-x$ to
+$6-x$. Choosing intervals of consecutive $k$ therefore
+gives the exact minimum of $\lceil7/(b+1)\rceil$
+hint values. The trade includes three bits with no
+staging, two bits with one staged item, one bit with
+three staged items, or six staged items with no hint.
+These service quotas are illustrative. In a physical
+instance, an item is one preserved option, not an
+unpriced summary of its data. A late observation that
+arrives after its route's last useful service slot
+cannot be substituted for an early hint.

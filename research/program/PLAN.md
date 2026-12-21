@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-020](history/V1.md#v1-020). Determine when jointly choosing fallback routes expands feasible admission.
-- **Known.** A fixed fallback rule has exact inventory and residual-link tests under a stated failure envelope. One common range failure can exceed the whole widening margin.
-- **Next.** Establish what must be known before choosing memory or DMA fallback, and whether an online choice improves the strongest static control.
-- **Stop.** Average range coverage cannot certify a hard bound on correlated failures.
+- **Focus V1** · [V1-021](history/V1.md#v1-021). Determine which early route hints have an affordable producer.
+- **Known.** Two interchangeable exact routes admit a tight trade between deferred items and early hint values. Every scenario being individually feasible can still require staging or information.
+- **Next.** Bind the hint or staging to a real graph event and a charged physical window, then choose the better interface.
+- **Stop.** A compact hint that cannot arrive by commitment does not improve the schedule.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-020) | Joint capacity and interval service bounds certify a fixed fallback under correlated failures. | Determine which physical reservations or observations allow a better online rule than static placement. |
+| [V1 · Contribution](history/V1.md#v1-021) | Homogeneous fallback routes give an exact staging and early-hint frontier. | Price the hint producer or the retained option on a concrete matrix-vector cut. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
