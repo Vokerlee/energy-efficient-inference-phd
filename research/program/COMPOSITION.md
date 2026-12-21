@@ -3001,3 +3001,122 @@ The vLLM source also has explicit casts, residual
 variants and scale constraints. The identity
 does not establish a valid rewrite for those paths
 or a measured benefit on any accelerator.
+
+## Which scale information attention still observes
+
+For a quantized input token with positive scale $s$,
+write one reference query or key projection as
+$s u+b$. Its exact RMSNorm with positive epsilon
+may be written as RMSNorm of $u+b/s$ with
+$\epsilon/s^2$. A zero bias would make this
+simpler. The scale may still be necessary for
+both the bias and the effective epsilon, and
+rotary embedding is applied after normalization.
+The projection weight and bias order and the actual
+arithmetic must be preserved. In particular,
+a bias-free derivation does not establish a
+rewrite for a biased projection.
+
+The [pinned Wan implementation](../../literature/papers/2025-diffusers-wan-attention-source.md)
+has biased Q, K and V projections, learned
+modulation with an additive shift before the
+projections, and query/key RMSNorm. The V branch
+does not pass through that normalization. The
+result is gated and added to a residual. Thus
+the [homogeneous-path elimination](#when-a-downstream-normalizer-erases-the-activation-scale)
+cannot delete the common scale across this
+block. A Q/K-only relocation would have to
+adjust the biases and epsilon while preserving
+V's scales separately. In this implementation
+the prospective optimization still needs to
+demonstrate a reduced service count: multiplying
+each bias by an inverse scale can cost as
+much per lane as the original rescale.
+
+**The scale equivalence of a normalized value
+mixture.** Fix the query/key logits and their
+support masks. For one query, let $p_j>0$
+denote the softmax weight of each attended key
+$j$, write each value as $s_jv_j$ with $s_j>0$,
+and consider $Y=\sum_j p_j s_jv_j$. If the
+only next consumer is a bias-free,
+zero-epsilon normalization, positive scaling of
+$Y$ is invisible. This does not make the
+individual $s_j$ invisible. For two scale vectors
+$s,s'$, equality of the normalized output for
+all admissible nondegenerate values follows if
+$s'_j/s_j$ is constant over the support.
+Conversely, assuming that any two keys in the
+support can supply independent centered
+directions (or independent directions for
+RMSNorm), set all other values to zero. A
+nonconstant ratio on the two keys changes the
+direction of the mixture, giving different
+normalized outputs. This includes the case
+where head width is at least three for
+mean-centered directions. Consequently the
+scales can drop only up to one common factor
+per connected component of the graph that
+joins keys co-attended by any query. Different
+masked supports can give different components.
+A positive epsilon, additive residual or raw
+output reader may also retain those common
+factors. This argument assumes logits are
+held fixed, not altered by the candidate
+value path.
+
+There is an alternative exact placement:
+$\operatorname{softmax}(\ell+\log s)$ applied
+to the unscaled values gives $Y/\mu$, with
+$\mu=\sum_j p_j s_j$. A scale-insensitive
+next consumer can erase $\mu$. The placement
+still needs the relative key scales and
+additional logit service. It is not a free
+replacement for value rescaling.
+
+**A sufficient guard for a changed Q/K path.**
+For a fixed query support, let $d_j$ be the
+candidate-minus-reference logit error and let
+$D=\max_j d_j-\min_j d_j$. Write $p,p'$ for
+the two softmax vectors. Then
+$$
+\operatorname{TV}(p,p')\le\tanh(D/4)\le D/4.
+$$
+Indeed, the likelihood ratio is proportional
+to $\exp(d_j)$. Before normalization these
+multipliers lie between two positive endpoints
+with ratio $R=\exp(D)$. For a fixed mean
+multiplier, the maximum mean absolute
+deviation occurs by concentrating the
+multipliers at the two endpoints, by the
+chord bound for absolute value. Maximizing
+over the mean gives
+$(\sqrt R-1)/(\sqrt R+1)$ for total variation.
+A common logit error across the row therefore
+costs nothing. Bounds on individual dot
+errors can instead use the Q/K error norms
+and original vector norms via Cauchy–Schwarz.
+These checks do not require a second full
+matrix product. Their summary reductions,
+threshold decision and fallback still need
+service before the attention consumer.
+
+With reference values $V_j$, candidate values
+$V'_j$, and $E_V=\max_j\|V'_j-V_j\|$, the
+change in the attention output row is at most
+$$
+E_V+\operatorname{diam}(\{V_j\})
+         \operatorname{TV}(p,p').
+$$
+The positive and negative probability
+changes have equal total mass. Their two
+normalized value mixtures lie in the convex
+hull of the reference values; their separation
+is at most its diameter. One may upper-bound
+the diameter by $2\max_j\|V_j\|$ when a
+cheap existing range summary is available.
+The bound assumes an identical mask and charges
+any arithmetic approximation in the dot products
+and softmax. It controls the attention output,
+not a later residual or a final task metric
+without a separate propagation bound.

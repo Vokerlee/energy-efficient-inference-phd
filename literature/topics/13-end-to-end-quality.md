@@ -862,3 +862,7 @@ Additional comparator: [thushara2020backwardaccuracy](../papers/2020-thushara-fo
 - [`haghighi2026sencache`](../papers/2026-haghighi-sencache.md): Retain the first-order remainder and sensitivity-estimation premises before transferring quality guarantees.
 
 - [`li2026spectralcache`](../papers/2026-li-spectralcache.md): A full-map Lipschitz bound needs a justified residual-map bridge for additive cache reuse.
+
+### Scale observability after QKV projections
+
+- [Pinned Wan attention source](../papers/2025-diffusers-wan-attention-source.md): Q and K are normalized, but the biased projections, unnormalized V and later residual make scale observable. The path is a negative control for unconditional elimination.
