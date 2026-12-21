@@ -11,8 +11,9 @@ therefore select a device that cannot execute the intended graph on time.
 **Central idea.** Start with what the application must preserve. Identify
 which requirements survive a change of implementation. Then ask which
 capabilities a common device can relinquish across the workload family.
-The missing step is a useful way to derive those requirements from graph
-structure without already knowing the cost of every plan.
+A common physical interface gives one way to derive such requirements
+from receiver accuracy. Feasible executions and necessary conditions
+then [bound the choices for the family](METHODS.md#certifying-choices-for-the-family).
 
 ## Findings to carry forward
 
@@ -29,7 +30,7 @@ structure without already knowing the cost of every plan.
 | Derived bounds | Which directions survive a cut? How much state does a sequential decision require? | [Matrix](../results.md#matrix-memory) · [Nonlinear graph](../results.md#moving-decision-boundaries) |
 | Method | Which requirements depend on the chosen schedule? | [From a graph to a resource bound](METHODS.md#one-graph) · [Counterexamples](../limitations.md) |
 | Algorithm | Which graphs preserve resource requirements across capacities? | [Selection procedure](METHODS.md#one-family) · [Tight bound](../../notes/supporting/graphs-preserving-resource-requirements.tex) |
-| Architecture | Which storage, arithmetic or dispatch mechanism can be removed? | [Candidate decisions and falsifiers](METHODS.md#one-device) |
+| Architecture | Which storage, arithmetic or dispatch mechanism can be removed? | [Joint capability removal](METHODS.md#joint-removal-of-retention-and-reread) · [Two-sided decision](METHODS.md#what-changes-in-an-archived-matrix-and-vector-route) |
 | Evidence | Does the conclusion survive a new graph and a stronger baseline? | [Applications](../applications.md#what-the-evidence-can-support) · [Cases and provenance](../evidence.md) |
 
 ## How the pieces fit
