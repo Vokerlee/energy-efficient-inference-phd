@@ -33,15 +33,16 @@ identified contribution relative to the closest existing apparatus.
 ## V2
 
 **Answer.** Partial. Feasibility requires compatible reader decisions and
-service in one execution. Prerequisite closures bound the cost of a common
-device with opposing demands. Pairwise tests can force coordinated
-precision changes. For shared sums, tiled feedback matches a state bound
-valid for any fixed order. With a direct branch and a mean-dependent gate,
-the final product error alone can force a separate record. Interleaving
-determines the cost to compute it. Unwritten slots can supply capacity
-if the counter can be released in time and the array can serve updates.
+service. Prerequisites can generate programs. Receiver tests can force
+joint precision changes, working state and a record before narrowing.
+After mixing, a shared correction can preserve more directions than a
+single row suggests. With linear responses and squared loss, a common
+fit test characterizes when extra observation and correction cannot
+diminish each other's benefit for any target. The error outside the
+allowed response space survives even complete information.
 
-**Basis.** [Placement](../../notes/core/precision-placement-for-gated-tensors.tex),
+**Basis.** [Interaction](../../notes/core/observations-and-correction-modes.tex),
+[placement](../../notes/core/precision-placement-for-gated-tensors.tex),
 [shared sums](../../notes/core/state-for-shared-reductions.tex),
 [fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [family cost](../../notes/core/price-of-generality.tex),
@@ -49,11 +50,11 @@ if the counter can be released in time and the array can serve updates.
 [joint condition](COMPOSITION.md#joint-continuation-condition) and
 [affine control](derivations/affine-baseline-equivalence.md).
 
-**Missing.** Determine whether a real producer and downstream computation
-preserve the distinction. Compare the full path with local accumulation,
-rescheduling, other codebooks and replay under a justified task tolerance.
+**Missing.** The GRN archive confirms effects after mixing but does not
+identify a matched interaction or transfer the earlier product guarantee.
+A common downstream output and implementable policies remain decisive.
 
-**Reviewed through.** [V2-164](history/V2.md#v2-164).
+**Reviewed through.** [V2-165](history/V2.md#v2-165).
 
 ## V3
 

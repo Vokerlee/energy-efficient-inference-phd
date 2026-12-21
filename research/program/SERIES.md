@@ -104,16 +104,16 @@ alternatives and needs a specific unresolved service comparison.
 **Status.** active
 
 **Conclusion.** A common device can cost more than the hardest graph.
-For two integer resources, pairwise budgets suffice with slack bounded
-by the largest internal gap in witnessed splits. Intervals need none.
-Prerequisites generate programs for opposing demands. Visibility at the
-write and group width can be complementary. Rejected pairs may force
-joint precision changes. Shared sums can force working state across all
-fixed orders. For a direct path with a gate, product accuracy can require
-a separate summary. Its length, working bits and extra allocated capacity
-can all differ.
+For two integer resources, pairwise budgets need at most the largest
+internal gap in witnessed splits as slack. Prerequisites can generate
+programs. Receiver constraints can force joint choices, working state
+and separate records. Their costs differ. For linear responses, fitting
+new corrections by old ones across observation cells tests whether
+more information and more correction modes universally complement
+each other under squared loss.
 
-**Basis.** [Product accuracy and storage](history/V2.md#v2-164),
+**Basis.** [Interaction](history/V2.md#v2-165),
+[product accuracy and storage](history/V2.md#v2-164),
 [shared sums](history/V2.md#v2-163),
 [receiver constraints](history/V2.md#v2-162),
 [program construction and design](derivations/graph-to-precision-design.md),

@@ -7,22 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
-The [specialization question](research/program/derivations/price-of-generality.md)
-asks which capabilities a family of graphs needs on one accelerator.
-A [core note](notes/core/price-of-generality.pdf) separates the cost of the
-most demanding graph from the cost of incompatible hardware requirements.
-The [next two notes](research/program/derivations/graph-to-precision-design.md)
-construct programs from local dependencies and apply the result to precision
-selection at the output of a matrix engine.
-[Precision fallback](notes/core/precision-fallback-on-graphs.pdf) shows why
-restoring one operand can break cancellation and how the decoder changes
-the information needed before a write.
-[Shared reductions](notes/core/state-for-shared-reductions.pdf) show how
-the graph and the permitted production order determine the quantizer's
-working memory.
-[Placement in a gated graph](notes/core/precision-placement-for-gated-tensors.pdf)
-derives a reason to extract information before narrowing and shows when
-unwritten output slots can hold the working state.
+Which hardware capabilities does a family of graphs need? Start with
+[family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
+Then follow [steps 20–23](notes/README.md#core) from coordinated rounding to
+the [choice between more observations and more corrections](notes/core/observations-and-correction-modes.pdf).
+The last test asks whether the reader can use the distinction a statistic preserves.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

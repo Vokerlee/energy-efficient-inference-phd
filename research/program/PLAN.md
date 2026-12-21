@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Shared sums](../results.md#state-for-shared-reductions) and [gated products](../results.md#precision-before-a-gate) distinguish which information is needed, how much state produces it and when that state requires separate capacity.
-- **Next.** Decide whether a legal producer and downstream task preserve a distinction that the narrow codes lose. Compare retaining a descriptor with eliminating the cut through fusion or rescheduling. Include actual array service if claiming a device benefit.
-- **Stop.** A flat or insensitive downstream response, unreachable input variation or a dominating legal schedule closes that application. Do not extend the scalar example with more tolerances or sizes.
+- **Known.** [Gated products](../results.md#precision-before-a-gate) can require information before narrowing. [Correction directions](../results.md#observations-and-corrections) set a floor on what that information can repair. Additional actions and observations may complement or replace one another.
+- **Next.** Decide whether a physically available observation and correction change the same downstream loss. Use one fixed target and causal policy classes. Check whether even complete information can meet the target before pursuing better statistics.
+- **Stop.** A local change of norm, unmatched model scores or an unrestricted lookup on unique samples cannot decide this question. No further scalar gate variants.
 
 ## Questions for the defense
 
