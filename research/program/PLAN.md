@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-130](history/V2.md#v2-130). Test whether the early fact in a context preparation certificate can be supplied on the original observation path.
-- **Known.** Different deadlines give different minimum preparation depths. An earlier fact, another resident slot and a local transform can change feasibility by different mechanisms.
-- **Next.** Derive when actual observations refine the admitted continuation set in time, under one shared read-and-setup calendar. Compare the smallest added observation with existing preparation and local correction.
-- **Stop.** A certificate obtained from a full trace or a hypothetical early bit must be matched to the physical observation and its timing before it can support a device choice.
+- **Focus V2** · [V2-131](history/V2.md#v2-131). Check whether the offset obstruction occurs within useful headroom on an existing capture.
+- **Known.** Conditional exponent extrema characterize a safe ordinary context. Certifying even a single choice bit can require all independently observable metadata groups.
+- **Next.** Recover defensible E4M3 scale intervals from stored activation codes and their quantization steps, then test the fixed-context margin over the archived rows.
+- **Stop.** If the ordinary context already covers the relevant tested shifts, keep the full-range result conditional and return to a stronger unresolved architecture question.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-130) | Late requirements impose jointly feasible context preparation depths. An early observation partitions those requirements only if it arrives before the relevant staging service. | Find the minimum observable refinement and verify it shares a feasible physical calendar with preparation. |
+| [V2 · Unity](history/V2.md#v2-131) | A fixed offset can be certified by conditional extrema. Reading a certificate can cost much more than passing its decision bit. | Check whether archived operand headroom avoids the obstruction for useful shifts and whether a late fact still binds the issue window. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

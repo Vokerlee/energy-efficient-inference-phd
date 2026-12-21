@@ -2699,3 +2699,96 @@ between dot blocks, a single output factor cannot preserve
 every block contribution of independent data. In particular,
 on inputs with just one nonzero block at a time that factor
 would have to equal the requested factor for each block.
+
+## Observing enough MX exponents to choose an early context
+
+In the [shared-offset model](#redistributing-a-dyadic-scale-across-fixed-mx-payloads),
+write \(v_i=a_i-m_i\) for each participating activation block.
+An early observation \(z\) describes a set of possible histories
+with conditional extrema \(\ell_i(z)\) and \(u_i(z)\) of
+\(v_i\). If a block is inactive on some histories, take these
+extrema only on histories where the block imposes a constraint.
+For a fixed sharing component and a fixed available RHS offset
+set \(C_B\), the common offsets safe on every such history
+are exactly
+\[
+ C_B\ \cap\ [\,-127-\min_i\ell_i(z),\quad
+                         127-\max_i u_i(z)\,].
+\]
+For each block and each history, its adjusted exponent must be
+between −127 and 127. Intersecting those constraints over
+histories and blocks gives the interval. This uses actual
+conditional extrema, and does not assume the extrema of
+different blocks are jointly attained. Outer interval bounds
+can give a cheaper sufficient test. Taking separate extrema
+of \(a_i\) and \(m_i\) is only sufficient unless their
+relative variations have been accounted for. For example, when
+\(a_i=m_i\) throughout the admitted histories, the difference
+is always zero despite the two quantities varying.
+
+When the late shift \(m\) is common to the entire component,
+an early producer can summarize only the original activation
+exponents. If their overall conditional range is
+\([a_-,a_+]\) and both bounds are admitted independently of
+the common shift, offset \(c\) is safe for the late shifts
+\[
+                  m\in[c-127+a_+,\ c+127+a_-].
+\]
+Thus a single ordinary context can cover at most
+\(255-(a_+-a_-)\) consecutive integer shifts. If the range
+spans both extreme finite E8M0 exponents, the context must
+match the actual shift exactly. If some exponents or rows are
+correlated with the shift, compute their conditional difference
+bounds instead of imposing a larger Cartesian product.
+All these statements concern exponent representability, with
+decoder range, nonzero support and arithmetic validity checked
+under the same histories.
+
+### One output bit can require reading every metadata group
+
+Use two prepared offsets \(\{0,1\}\) for one shared context,
+with an admissible weight exponent zero. In each of \(n\)
+logical observation groups there are two activation blocks.
+The first has requested shift one and ordinarily has activation
+exponent one. The second has shift zero and ordinarily has
+activation exponent zero. Both adjusted differences are then
+zero. Admit either the all-ordinary history or one exceptional
+group of either of these types:
+
+- Its first activation exponent is −127, making its adjusted
+  difference −128 and forcing offset 1.
+- Its second activation exponent is 127, making its adjusted
+  difference 127 and forcing offset 0.
+
+Points at the extremes can use nonzero finite E4M3 codes such
+as 16 and \(1/8\) respectively to keep their scaled blocks
+representable in the corresponding valid contexts. The other
+blocks may use code 1. This construction needs neither special
+E8M0 encodings nor multiple simultaneous exceptions.
+
+A deterministic policy that must commit to a single ordinary
+context on the all-ordinary history cannot stop without
+distinguishing both possible exceptions in every unread group.
+If a whole group is still unread, the two exceptional histories
+on that group agree with everything observed while requiring
+opposite offsets. If a probe returns exactly one whole group's
+two fields, the all-ordinary history therefore requires all
+\(n\) probes, even though its final decision is one bit.
+Reading all groups suffices. If probes instead return individual
+fields, a certificate for offset 0 needs every first field
+checked, while one for offset 1 needs every second field checked
+on that same ordinary history. Returning a safe fallback on
+ambiguous histories is valid, but cannot provide the proposed
+guaranteed single-context commitment there.
+
+More generally, on a fixed ordinary history let \(F(c)\)
+be the individually perturbable fields that can invalidate
+context \(c\) while leaving all other fields unchanged and
+retaining at least one valid alternative. If each probe returns
+a known set of fields, every certificate for \(c\) on that
+history must cover \(F(c)\). When all other allowed histories
+differ in at most one field and there are no other objections
+to \(c\), coverage is also sufficient. This turns the cost
+of locating a one-bit choice into a field-coverage problem.
+A pre-existing aggregate that is guaranteed to report the
+relevant extrema can change this observation interface.

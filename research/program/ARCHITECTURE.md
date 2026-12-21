@@ -3841,3 +3841,50 @@ separately ready weights can change that service constraint.
 This is a common choice-and-preparation problem with
 different admissible implementations, conditional on the
 real context and reader contracts.
+
+## The context choice must arrive before useful setup
+
+The [MX extrema and observation bound](FORMAT.md#observing-enough-mx-exponents-to-choose-an-early-context)
+separates the descriptor width from the cost of obtaining it.
+A producer already reading all exponents could accumulate
+minimum and maximum signed adjusted exponents for its sharing
+component. In the declared full range each difference needs
+nine signed bits. With a common late shift, accumulate the
+unshifted extrema and apply the shift to both endpoints once
+it is known. When prior bounds on the unread blocks are
+available, the interval certificate can succeed before the
+last read. The constructed witness gives a case where none
+of the unread fields can be dismissed by the corresponding
+single-context guarantee. A count of eight MX scale fields for
+one K256 vector is not a count of physical reads. Packing and
+agreed read granularity can expose several fields at once. The
+witness applies to eight groups from paired activation scale
+sets only if the selected context actually binds all eight
+groups to one offset and the probes expose them separately.
+
+Consider the
+[one-slot, five-unit preparation control](#when-early-information-replaces-ready-weight-views).
+A choice bit observed after fewer than five free preparation
+units remain cannot justify that control. If simultaneous
+metadata and setup use a shared service path, first reserve
+the actual metadata reads and the reduction that publishes the
+certificate. Count the remaining setup slots after that event.
+An ordinary metadata read at issue time may be adequate for the
+[combined exponent correction](#a-row-correction-instead-of-replicated-mx-contexts)
+and too late to select a prepared context. The same field can
+therefore enable one lowering while failing to enable the other.
+Conversely a certified producer aggregate or an existing earlier
+read window can avoid extra traffic and restore the compiler route.
+The substitution requires timely availability of the raw or higher
+precision fallback if its ordinary route is still owed elsewhere.
+
+For a real crossover comparison, preserve the native first
+and sustained reader deadlines and fix legal side-path widths,
+bank masks and metadata release times. Charge the worst-case
+field cover when a guarantee is required and an explicit
+conditional acceptance rate when the route may decline.
+Neither an unobserved one-bit choice nor an assumed single read
+for many scale fields provides those facts. The evidence here
+identifies the necessary observation and timing condition.
+It does not establish that the specific archived BF16 graph
+publishes such an MX certificate.
