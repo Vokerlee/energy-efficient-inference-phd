@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-123](history/V2.md#v2-123). Generalize the single-barrier issue gain to concurrent tile lifetimes and receiver deadlines.
-- **Known.** Native mixed K packets cannot shorten the issue suffix without moving whole packets. Repacking changes the packet count and creates a separate storage and service obligation.
-- **Next.** Bound early work that fits through simultaneous result retention, pre-barrier issue slots, and the next reader deadline on an existing addressed calendar.
-- **Stop.** Compare against any legal existing interleaving. Reject designs whose best additional early issue count cannot pay their suffix.
+- **Focus V2** · [V2-124](history/V2.md#v2-124). Determine when receiver-by-receiver publication can reduce the live-state bound without adding matrix work.
+- **Known.** Shared issue windows force live records at storage cuts. Each cut can be feasible in isolation while the joint schedule is impossible.
+- **Next.** Compare a full gate barrier with panel- or position-specific release and explicit overwrite ownership. Check which cut is still binding under the strongest existing legal route.
+- **Stop.** A reduction that moves state to another arena or needs new result traffic must price that path and any first-reader loss.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-123) | The single-barrier gain is usable early issues minus padding and unhidden suffix. Mixed native packets and repacking have distinct break-even conditions. | Bound usable early issues when several tile lifetimes compete for result storage and reader deadlines. |
+| [V2 · Unity](history/V2.md#v2-124) | Issue windows imply mandatory live records across a cut. Independent minima do not guarantee a common execution. | Determine which physical lifetime remains binding when receiver-specific publication or overwrite is legal. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

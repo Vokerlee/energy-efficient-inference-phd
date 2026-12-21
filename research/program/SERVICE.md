@@ -2860,3 +2860,78 @@ or per-row tolerances, discarding one packet changes different
 budgets and the one-dimensional sorting rule need not survive.
 Runtime column sorting is not a free replacement for sorting
 whole-packet charges.
+
+## Which early issues can share a result arena
+
+The [single-barrier gain](#when-processing-k-packets-early-shortens-the-late-path)
+counts how many issues leave the late path. A shared accumulator
+arena can bound that count even when the issue slots themselves
+are feasible. Let tile \(i\) need \(p_i\) unit early issues at
+distinct ticks from a known set \(S_i\). The issue port has one
+available slot at each named tick. The first early issue reserves
+\(b_i\) bytes through the last reader, with fixed release boundary
+\(d_i\) after all its early issue slots. No recomputation, spill
+or change to the result representation is allowed in this version.
+At integer cut \(t\), after releases and before the issue of
+tick \(t\), the arena's remaining budget is \(C_t\).
+An early state is active if it has issued before \(t\) and
+\(t<d_i\).
+
+For any subset \(J\) of tiles with \(d_i>t\), at most
+\[
+       n_t(J)=\left|\bigcup_{i\in J}
+                    \{s\in S_i:s\ge t\}\right|
+\]
+issue slots remain in their joint future. If \(A_t\) is the
+set of live tiles, necessarily
+\[
+   \sum_{i\in J\cap A_t}p_i\ge
+       \max\left(0,\ \,\sum_{i\in J}p_i-n_t(J)\right).
+\]
+Indeed, every unopened tile in \(J\) must put its entire
+demand in the future union, even if it is granted all those slots.
+Combine this inequality with \(\sum_{i\in A_t}b_i\le C_t\).
+For equal requirements \(p\) and sizes \(b\), the shortage
+divided by \(p\), rounded upward, is a minimum number of live
+records costing \(b\) bytes each. For variable sizes, the
+cheapest subset of \(J\) carrying enough total \(p_i\) gives
+a necessary memory price at that cut. Allowing all slots in the
+union to serve the unopened tiles makes this a lower bound.
+
+There is also an exact minimum-live-bytes test for **one cut**
+when other cuts' storage limits are relaxed. Propose a set
+\(A\) of tiles that are allowed to be active there, and remove
+from all other not-yet-retired tiles every eligible slot before
+the cut. Match \(p_i\) units from each tile to its remaining
+slots, with each slot serving at most one unit. Assigning units
+from a tile to ticks is ordinary integer bipartite flow. A
+saturating flow implies that only tiles in \(A\) can be active
+at the cut. Conversely, every schedule supplies such a matching
+for its actual active set. Minimize \(\sum_{i\in A}b_i\)
+among feasible choices. This step may need a subset search.
+
+### Independent minimum at each cut need not be attainable
+
+Use four equal-size tiles, one issue per tick and two result
+slots. Tile \(A\) issues at tick 0 and retires at boundary 4.
+Tile \(B\) needs one issue at tick 1 or 4 and retires at 7.
+Tile \(C\) needs one issue at tick 5 or 7 and retires at 8.
+Tile \(D\) needs two issues from \(\{2,4,7\}\) and retires
+at 8. The sets may reflect operand and bank exclusions.
+
+At cut 6, \(B\) is active and \(D\) must have started,
+because it has only one eligible tick left. Thus \(C\) must
+wait until tick 7. That forces \(D\) to ticks 2 and 4 and
+\(B\) to tick 1, so at cut 3 the three states \(A,B,D\)
+are all live. The assignment \(A0,D2,D7,B4,C5\) satisfies
+cut 3 but fails cut 6. The assignment \(A0,B1,D2,D4,C7\)
+satisfies every cut except cut 3. Because the first assignment
+satisfies cut 3, all cuts pass individually, yet no common
+assignment satisfies them together.
+
+For interchangeable storage slots, an exact joint feasibility
+test can propose reservation starts for all tiles, match their
+allowed suffix issue sets and check the resulting simultaneous
+lifetimes, as in the
+[fixed-end storage construction](#exactly-pricing-word-pool-and-whole-packet-assembly).
+Account separately for actual bank and address placement.
