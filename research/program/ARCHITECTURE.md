@@ -4866,3 +4866,37 @@ Such a tile is not a unit early job. It needs the
 complete placed dependency and service witness.
 The cut remains a relaxation when the resulting
 windows omit any such dependence.
+
+## Preserve return identity when changing the phase path
+
+A [fixed coupled assignment](SERVICE.md#when-a-bank-assignment-determines-the-return-slot)
+can prove that moving stage boundaries or changing the
+bank layout opens useful read/return pairs. In the
+[distinct-latency case](SERVICE.md#distinct-return-latencies-can-make-an-aggregate-flow-lie),
+a second eligible read at tick zero allows B to
+return at tick one, and an additional return unit
+at tick two allows both to finish with their given
+latencies. A free return at tick three changes
+neither solution unless the interface supports a
+held continuation and the affected deadline allows
+it. This separates adding raw bandwidth from
+changing phase, a capability a compiler may supply
+with existing routes and reservations.
+
+The archived
+[Winograd phase-return control](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-21-winograd-phase-return/README.md)
+gives a downstream instance of the timing
+distinction. Decoding the tags in its existing
+inverse input service preserves the modeled first
+corner at tick seven. Introducing an extra tick
+only for the tagged return paths yields two
+conflicts in the inherited update calendar at tick
+seven. A uniform extra tick moves all updates and
+removes those conflicts, with first corner at eight.
+These are the archive's explicit return and
+inverse slots, not a reconstruction of its hidden
+read pipeline. Its arithmetic reference is the
+separately rounded transform, so treating both
+tagged and untagged paths alike requires preserving
+that result and pricing the chosen decode and
+any hold, not just summing read and write capacity.
