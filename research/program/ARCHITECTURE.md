@@ -2468,3 +2468,153 @@ contain the five records above.
 It supplies a control for service
 assumptions, with no evidence of an
 aggregate-route speedup in Wan.
+
+## When output backpressure restores the retained state
+
+Revisit the
+[five-record model](#when-two-readers-must-share-an-aggregate-route)
+using the same shared route but remove
+the requirement to keep every arriving
+record until a common cut. Let
+\(x_1,x_2,x_3\) be independent codes
+in \([0,Q]\cap\mathbb Z\) with
+\(Q=2^B-1\). Use exact widened
+integer arithmetic. The first
+receiver requests \(x_1+x_2\)
+and the second requests
+\(x_1+z\), with \(z=x_2+x_3\).
+Here \(z\) is the supplied late
+aggregate. There is no available
+read of the source records after
+they cross the port.
+
+The shared port sends \(x_1\)
+during \([0,3)\), \(x_2\) during
+\([3,4)\) and \(z\) during \([4,5)\).
+An independent vector stage accepts
+one operation per tick, with one
+tick to output. It forms the first
+output from ticks four to five
+and the second from five to six.
+When the respective consumers
+accept them at ticks five and
+six, one persistent \(B\)-bit
+common record suffices across
+these operations. The adder takes
+a \(B\)-bit first tail and a
+\((B+1)\)-bit second tail. An
+output needs as many as
+\(B+2\) bits, including the
+first output stage's handoff
+if implemented with a shared
+wide register. These operand
+and output registers are
+explicit service storage
+in addition to the persistent
+record. The calculation does
+not charge the transient
+registers only to the route
+that happens to need a prefix.
+It assumes one new arrival
+can be captured at the tick
+when the previous result is
+accepted. The writer is free
+after five service ticks.
+The direct route uses six
+writer ticks, even if it
+can bypass the adder for
+its final output.
+
+**Blocked output.** Consider
+the cut after both initial
+records have crossed the
+port and neither output has
+been accepted, while \(z\)
+is still future. Keep the
+same irrevocable observations
+and permit any representation
+of the retained state,
+including output and operand
+latches. Fix the future
+aggregate to \(z=Q\) by
+choosing \(x_3=Q-x_2\),
+which is attainable for every
+pair \((x_1,x_2)\).
+The two pending exact outputs
+then determine that pair:
+\(x_1\) follows from the second
+and \(x_2\) from the first.
+All \((Q+1)^2\) possibilities
+must remain distinguishable.
+Therefore \(2B\) bits of
+data-dependent state are
+necessary. They suffice in
+information by keeping
+\(x_1\) and \(x_2\).
+That representation may need
+to postpone or repeat the
+first add, so sufficiency
+at a particular output tick
+still requires a schedule.
+A blocked output cannot
+be declared retired just
+because its addition already
+ran. A queue can move its
+state outside the window
+store, but its capacity and
+handoff remain real costs.
+
+**Effect of a nonlinear reader.**
+If the first receiver instead
+needs only
+\(\min(x_1+x_2,H)\) for
+an integer \(H\ge0\), while
+the second is unchanged,
+the exact number of states
+at the blocked cut is
+\[
+  \sum_{a=0}^{Q}
+  \left(1+\min(a+Q,H)-\min(a,H)\right).
+\]
+For fixed future \(z=Q\), the
+second output distinguishes
+each \(a=x_1\). Within that
+group, the first reader
+takes every integer from
+\(\min(a,H)\) through
+\(\min(a+Q,H)\). This is
+a matching lower bound
+because the encoder can
+retain just \(a\) and the
+clipped first value, which
+suffice for any attainable
+future \(z\). A dense
+encoding needs the ceiling
+of the base-two logarithm,
+with packing and decoding
+priced separately. This
+recovers \(2B\) bits once
+\(H\ge2Q\) and requires
+only \(B\) when \(H=0\).
+Thus the same backpressure
+and the same matrix-path
+records can impose different
+retention requirements solely
+through a downstream vector
+operation. Sending an
+unclipped intermediate to
+another reader would reinstate
+its obligation.
+
+This is a fixed-arrival
+application of the distinction
+between
+[exact information across cuts](COMPOSITION.md#one-retained-record-across-output-deadlines)
+and a physical service witness.
+If the scheduler may avoid the
+cut by delaying the second
+source record, retain it
+upstream or replay it later,
+price those routes before
+applying the lower bound to
+a whole device.
