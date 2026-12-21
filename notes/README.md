@@ -13,8 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–23. Start at step 23
-to decide whether the available corrections can use a better observation.
+For the current design argument, read steps 17–24. Start at step 24
+for a correction rule that depends on the graph and applies across inputs.
 
 For the shortest route through the memory results, read steps 1, 15 and 16
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
@@ -59,6 +59,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 21. [How shared tensor reductions set the memory of a streaming quantizer](core/state-for-shared-reductions.pdf) · [TeX](core/state-for-shared-reductions.tex) | Bound working bits across all fixed production orders. Match the scaling by tiled feedback and distinguish sum from mean tolerances. |
 | 22. [Where to discard precision in a gated tensor graph](core/precision-placement-for-gated-tensors.pdf) · [TeX](core/precision-placement-for-gated-tensors.tex) | Use the product error to force a side record. Bound peak state and derive a safe release rule for scratch stored in future output slots. |
 | 23. [When extra observations and extra correction modes help each other in a tensor graph](core/observations-and-correction-modes.pdf) · [TeX](core/observations-and-correction-modes.tex) | Separate information from correctable error. Test whether finer observations gain value when more corrections are enabled. |
+| 24. [Where can one correction reduce quantization error for every matrix reader?](core/safe-correction-before-matrix-readers.pdf) · [TeX](core/safe-correction-before-matrix-readers.tex) | Derive the smallest safe projection containing chosen modes. Relocate a mean correction at padded windows and bound the attainable benefit. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -90,6 +91,8 @@ Step 22 replaces that sum contract with a final product test on a different
 graph and prices the state needed to extract the gate before narrowing.
 Step 23 follows shared gains through a matrix contraction and compares two
 changes at a common output under a squared-error criterion.
+Step 24 replaces free policies with a rule based on live residual sums.
+It tests the rule at a pointwise projection and a spatial convolution.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

@@ -17,6 +17,9 @@ connects [joint decisions](results.md#restoring-precision) to the
 A [gated product](results.md#precision-before-a-gate) can require additional
 information even at a fixed output tolerance. Before collecting it, test
 [what the downstream operation can correct](results.md#observations-and-corrections).
+A [rule for unseen inputs](results.md#placing-a-correction) then determines
+when a shared correction works before all readers and when to move it
+to a particular branch.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

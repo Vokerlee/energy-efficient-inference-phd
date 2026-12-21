@@ -34,9 +34,11 @@ before the shared write.
 [Precision before a gate](../results.md#precision-before-a-gate) derives
 the need for a separate record from the product error alone. It distinguishes
 record length, working state and extra capacity after placing the state.
-[Observations and corrections](../results.md#observations-and-corrections)
-tests whether the effect persists after channel mixing and when two
-proposed changes can replace each other.
+The [interaction test](../results.md#observations-and-corrections)
+determines when additional information and correction modes help each
+other. A [placement rule](../results.md#placing-a-correction) tests a
+fixed action across a reader family. It separates guaranteed nonincrease
+from the fraction of error that can be removed.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.

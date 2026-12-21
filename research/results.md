@@ -7,6 +7,36 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Placing a correction
+
+[Reader and placement proof](../notes/core/safe-correction-before-matrix-readers.pdf) · [TeX](../notes/core/safe-correction-before-matrix-readers.tex)
+
+For a fixed linear reader $D$, removing an orthogonal projection $P$ of
+the residual never increases its output norm exactly when
+$(I-P)D^TDP=0$. Starting from desired modes, close their span under
+each required $D^TD$ to construct the smallest safe extension. Combine
+paths to a common output before testing. Changes of nonlinear regime
+require separate analysis.
+
+Before arbitrary pointwise channel mixing, a constant correction across
+positions is universally safe exactly when it is a common multiple of
+the residual mean, with factor between zero and two. Independent rounding
+can spoil this property. An exactly represented common binary shift
+of the live sums removes at least eight ninths of the **mean component**
+of squared output error. That component can vanish. If the spatial
+projector has lower rank than the residual, some matrix reader receives
+nonzero error and no improvement.
+
+A padded convolution can make the same raw correction harmful. Under
+independent center and unit-shift taps and at least two channels, universal
+safety forces a fixed linear raw residual map to be a scalar contraction.
+Correcting the logical window matrix restores the guarantee. The required
+linear summaries per channel for an exact all-tap mean change from one
+for circular shifts to nine for zero-padded $3\times3$ windows on a
+rectangle of side lengths at least three. Implicit im2col and Winograd
+can target the same corrected output in exact arithmetic. Their execution
+costs and intermediate rounding differ.
+
 ## Observations and corrections
 
 [Response and interaction proof](../notes/core/observations-and-correction-modes.pdf) · [TeX](../notes/core/observations-and-correction-modes.tex)
