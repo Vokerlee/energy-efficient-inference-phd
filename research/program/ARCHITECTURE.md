@@ -3304,3 +3304,44 @@ updates share the same sum up to a sign, they can reuse one
 calculation across banks. These are schedule and arithmetic
 conditions for introducing a merger, with capacity, buffering and
 forwarding still part of the architecture comparison.
+
+## A late gate can defeat an early result merger
+
+The [projection condition](COMPOSITION.md#which-early-projections-survive-a-late-vector-gate)
+distinguishes an early linear reduction from a reduction across a
+still-unresolved nonlinear stage. For example, the
+[archived GLUMBConv schedule](https://github.com/Vokerlee/tensor-inference-experiments/blob/1190abdedcaecd247a766b37cf9d458133f641c0/reports/2026-12-09-glu-storage-residency.md)
+specifies the first projection, elementwise and depthwise
+operations, then the value–gate product before the next pointwise
+projection. The existing producer pairs 64 value lanes with 64 gate
+lanes per N128 result. Retaining overlap in the
+[halo alternative](https://github.com/Vokerlee/tensor-inference-experiments/blob/7337ddcf6f5d6f67d0bb37257907a05ed046c5c3/reports/statistics/2026-12-20-glu-halo-layout/README.md)
+keeps the original pre-SiLU FP32 words, including their spatial
+identities and future tap obligations. A merger at the later
+value–gate cut would need the matching gate for each lane, as well
+as all outstanding readers at the earlier cut.
+
+For independent admissible changes of the gates on used lanes,
+the next pointwise projection cannot justify replacing the earlier
+values by their ungated sum. A late value of the gate distinguishes
+histories which have that same sum. Even a tied gate does not
+certify this reduction in the archived BF16 contraction contract
+when moving the gate would move the BF16 conversion. The paired
+route that computes the actual gated products before publishing
+the contraction input is the legal existing control. The reachable
+joint gate and value set with the actual checkpoint weights has not
+been characterized by this comparison.
+
+A candidate with gates shared across known groups can use their
+partial projections only when its graph and numeric contract certify
+the reduction. With compatible exact arithmetic, a disjoint group
+partition can evaluate each ordinary projection product once, and
+store its group sum instead of the original coordinates if that
+sum is narrower after precision and tiling are charged. The
+decoder still has to scale and combine every group sum. Count
+separately their peak storage, argument traffic and issue slots for
+early projections, and access to the completed sums before the
+output deadline. A common reduction basis alone cannot justify
+merging bank requests whose values must still be visible as distinct
+inputs to the gate. This is a constraint on an architecture decision
+even if all those requests have the same planned destination.
