@@ -350,3 +350,95 @@ an admitted placement. A fixed full-K order can avoid feedback
 instead and must remain a competing static control. Numerical
 precision, slot count and transfer width cannot be chosen from
 the outgoing transaction count alone.
+
+## A tradeoff across weight and accumulator orders
+
+Changing the order can remove feedback by completing a contraction
+before starting another. It can also increase weight programming.
+The following bound allows arbitrary interleavings within a
+restricted dense panel. Each of $T$ contractions needs the same
+$M$ distinct weight blocks and preserves its own K order. The
+initial programmed-weight store is cold and can hold $A<M$ blocks.
+Count every transfer that programs a block, including a prefetch.
+At most $q$ unfinished contraction states can be stored locally,
+including the executing state at completion. Moving an unfinished
+state to backing and retrieving it costs one spill pair. No
+recomputation, free external state or alternative representation
+of unfinished contractions is available in this comparison.
+
+Linearize completion events and cut immediately after a completion.
+At most $q-1$ other unfinished states remain in the local store:
+just before the cut one slot belonged to the completing state.
+For any subsequent block of $g\ge q$ completions, one of two
+requirements applies.
+
+- A contraction starts after the cut and also finishes in the block.
+  Its required weights include at least $M-A$ blocks absent at the
+  cut. Their programming is charged inside the block.
+- Every contraction that completes in the block was already started
+  at the cut. At least $g-q+1$ of their states are then in backing.
+  Each must have been spilled and must later be recovered.
+
+Take disjoint groups of $g$ completions and retain the complete
+groups. The first complete group always charges at least $M$
+programs in the cold model. Each later group either charges its
+own programs or charges spill pairs of *different completed
+contractions*. A spill that overlaps several boundaries can
+therefore be assigned at most once. If $L$ is the total number of
+programs and $S$ the number of spill pairs, for $T\ge g$ this gives
+the necessary tradeoff
+$$
+\left\lfloor\frac{L-M}{M-A}\right\rfloor+
+\left\lfloor\frac{S}{g-q+1}\right\rfloor
+\ge \left\lfloor\frac{T}{g}\right\rfloor-1 .
+$$
+Changing $g$ gives several simultaneous bounds. The bound can
+exclude a pair of programming and feedback budgets without
+choosing the dispatch order. It is a lower bound, and neither
+passing it nor separately attaining the two minima proves a
+schedule. With $A=M$ the compulsory programming term no longer
+distinguishes orders. With overlap, these are independent resource
+budgets; summing their times requires a shared serialized service
+assumption.
+
+A stronger endpoint holds when there is exactly one programmed
+weight slot, one program per block and a fixed K order. Every
+contraction must use a block before the next block is programmed.
+Otherwise it misses that required block. Across each of the
+$M-1$ weight changes all $T$ contractions are unfinished and no more
+than $q$ states are local. At least $(M-1)\max(0,T-q)$ inter-update
+gaps must spill, since the cuts separate distinct K updates for
+each contraction. Conversely, for $q=1$ and *no* spill the
+contractions execute serially. If the K order is the same and uses
+distinct blocks, each contraction goes from block 1 to block $M$,
+with block $M$ distinct from block 1. The single programmed slot
+then requires $TM$ programs for $M>1$. These endpoints depend on
+one active programmed slot, not on the number of copies of
+unprogrammed weights in upstream memory.
+
+### Archived control and design implication
+
+In the [ConvNeXt FC2 producer comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/ed213aeb59508aa3838d1e3df08ceca5618b30d8/reports/statistics/2026-12-20-gradient-streamed-landing/README.md),
+48 rows are processed in groups of two and each group needs six
+K128 blocks in order. With one active programmed tile, completing
+row pairs in order gives $24\times6=144$ programs and keeps the
+two current result vectors in the array context in the declared
+optimistic control. By contrast the six-program K-major schedule
+has $24\times5=120$ possible two-row feedback gaps and the
+archived schedule materializes all of them. One pair occupies
+two N128 FP32 vectors, or 1,024 B. The recorded writes and reloads
+are 122,880 B in each direction. The comparison also changes
+producer traversal, which is a reason to compare the complete
+archived calendars when selecting a route.
+
+The architectural implication is that local accumulation must be
+compared with both more programmed-weight residency and a
+different static issue order. If a candidate reduces partial
+feedback with one local context by doing full K per row pair, it
+does not retain the six-program advantage. If weights are
+simultaneously usable across K from local storage, the endpoint
+obstruction no longer applies. Both observations are conditional
+on the declared counted boundaries, and say which assumptions
+must be tested before proposing a new command or an additional
+buffer. They do not equate modeled programming ticks with native
+accelerator timing.
