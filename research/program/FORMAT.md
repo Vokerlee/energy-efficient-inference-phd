@@ -3038,3 +3038,86 @@ output makes the distinction a finite arithmetic example.
 The count can change if the contract ends at a narrower
 cast. In the first example the image index is the sum
 itself and requires only one addition.
+
+## Exact dyadic residual coding before irreversible publication
+
+The [range and congruence descriptor](#a-compositional-sufficient-condition)
+also gives a necessary-and-sufficient test on a completed
+finite block. Write the represented values \(x_i=u a_i\)
+in a common dyadic unit \(u\), where \(a_i\) are
+integers. Seek \(a_i=c+2^j q_i\) for an integer
+origin \(c\), integer \(j\ge0\), and fixed code
+interval \([L,H]\). Let \(m=\min a_i\) and
+\(M=\max a_i\). For any candidate \(j\), a code exists
+exactly when
+\[
+  a_i\equiv a_0\pmod{2^j}\ \text{for all }i,\qquad
+  M-m\le (H-L)2^j .
+\]
+Necessity follows by subtracting two encoded lane
+values. For sufficiency, any origin in
+\[
+    [M-H2^j,\ m-L2^j]\ \cap\ (a_0+2^j\mathbb Z)
+\]
+works. Under the congruence condition both endpoints
+are in the required residue class, so a nonempty
+interval suffices. For example \(m-L2^j\) sets the
+minimum lane to code \(L\). If a physical header
+restricts \(c\), intersect with its representable
+origins as well.
+
+For a nonconstant block the largest possible dyadic
+step is fixed by the lowest set bit in the integer OR
+of all \(a_i\mathbin{\mathrm{xor}}a_0\), using a
+common signed word width. Lower bits coincide in the
+two's-complement representations precisely when the
+difference is divisible by the corresponding power of
+two. Consequently testing the diameter at the largest
+permitted step decides existence when the origin may
+be arbitrary on the lattice. A constant block has no
+congruence restriction on \(j\) and can use code zero
+if it is available. The OR formula is an observation
+rule in the common integer unit, not an instruction
+to interpret raw floating-point bit patterns that way.
+It needs scale alignment or an equivalent descriptor
+derived from the producing operations. The minimum
+unit of a local tensor class should be charged
+separately from supporting the entire floating-point
+exponent range. The claim is about represented numeric
+values. Signed zero, NaN and infinity need explicit
+semantics in a bit-level contract.
+
+For signed eight-bit codes with both endpoints
+available the maximum span is 255 code steps.
+The two BF16 blocks \(\{1,4\}\) and
+\(\{1,129/128,4\}\) share the same extrema.
+The first fits with unit step. The second requires a
+step no coarser than \(1/128\), yielding a span of
+384 steps and excluding an exact signed eight-bit
+representation. Small absolute size alone cannot
+guarantee a suitable lattice. Conversely a positive
+BF16 block guaranteed to stay in a known normal
+exponent bin has \(a_i\) in \([128,255]\) at the
+bin's fraction unit. A fixed origin \(c=192\) then
+gives a signed seven-bit range \([-64,63]\) for all
+continuations within that bin.
+
+For an irrevocable streaming header, before committing
+\(c,j\) apply the test to the **union of values** over
+all possible completions consistent with the currently
+visible prefix. A common frame works for every
+completion exactly when it works for this union. This
+differs from testing each completion with its own
+frame. For instance, for first value zero and
+continuations containing either \(-255\) or \(255\),
+each of the two BF16 blocks fits signed eight-bit
+codes at unit step. Each has a unique admissible
+origin, \(-127\) or \(128\), respectively. The
+first lane must therefore use code \(127\) or
+\(-128\). No unchanged first code can work in both
+completions, even if the header itself were delayed:
+for each block the odd difference 255 excludes a
+coarser dyadic step and the diameter excludes a finer
+one. Exact admission in such a case needs an early
+producer guarantee, retained information for replay,
+a separately tagged segment, or a wider code.

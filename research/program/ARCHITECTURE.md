@@ -4420,3 +4420,40 @@ for the new centered contraction. Establish exact
 accumulation with a common final cast or bound the new
 rounding error before assigning this path a slot
 advantage.
+
+## Distinguish frame admission from residual computation
+
+The [dyadic admission test](FORMAT.md#exact-dyadic-residual-coding-before-irreversible-publication)
+can narrow traffic at a producer cut only if its
+observations arrive before irreversible code issue.
+A compiler-proved exponent bin can use a fixed
+frame without an additional scan. A dynamic
+min/max and residue reduction over a complete group
+can select a frame before a second read if the
+producer already retains the group for another
+consumer, such as a spatial normalization stage.
+Charge the new reduction, earliest metadata read,
+allocation holding the original words, and the
+conversion into the matrix operand format. Updating
+an origin after narrow codes were issued requires
+changing their interpretation. A new interpretation
+preserves the original values only with compatible
+codes or extra information such as a per-segment
+record. A fallback cannot recover a lost prefix
+solely from evidence that the final span was too
+large.
+
+In comparing the
+[centered SDXL shortcut](#compare-shift-correction-with-the-sdxl-shortcut-control),
+a local frame may compress the raw words yet fail
+to provide a single origin for the full GroupNorm
+group. Restoring words at its reader remains a
+valid storage route. Exploiting the affine matrix
+correction requires keeping each origin aligned to
+the group or position that actually used it. At a
+128-lane cut a byte code uses 128 bytes versus
+256 bytes for BF16, before metadata and packing.
+That does not double useful issue rate if the
+control and candidate both issue one physical
+packet or the reader must first regenerate the
+whole BF16 vector.
