@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-144](history/V2.md#v2-144). Determine when shifted shortcut inputs actually fit a narrower exact or certifiable format.
-- **Known.** A shared origin is compatible with exact GroupNorm and admits a pointwise shortcut correction. Spatial padding and nonlinear boundaries constrain other moves.
-- **Next.** Derive a causal representability or error certificate for residual origin coding, at common arithmetic and service deadlines.
-- **Stop.** Keep the literal raw control if narrow residuals or an unhidden service gain cannot be established.
+- **Focus V2** · [V2-145](history/V2.md#v2-145). Test whether a producer already observes the exact narrow-frame admission metadata before its reader consumes the row.
+- **Known.** Exact residual coding requires both span and common dyadic residue. Individually compressible completions can demand incompatible first codes.
+- **Next.** Price a merged metadata reduction in an existing normalization producer pass against retaining or restoring raw BF16.
+- **Stop.** Require earlier useful publication or a live-capacity reduction after charging the same reader and fallback obligations.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-144) | Shared group origins lead to specific correction and padding choices. The raw GroupNorm branch and a subsequent SiLU are different translation boundaries. | Establish a genuinely narrower causal representation and matched receiver quality. |
+| [V2 · Unity](history/V2.md#v2-145) | Exact frame feasibility depends on span and residue. Early irrevocable issue requires the frame to cover possible continuations. | Test metadata visibility and a strict capacity or service improvement without extra source reads. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
