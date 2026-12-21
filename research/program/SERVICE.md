@@ -1223,3 +1223,103 @@ one. Exposing the shared-link order and the reader
 deadline reveals why the substitution fails. The
 same issue arises with a live checkpoint slot
 whose next write is not represented at the cut.
+
+## Joint admission against correlated certificate failures
+
+Consider a fixed candidate calendar using a narrow
+state only when a source certificate succeeds. Group
+items that share a certificate, so failure of a group
+may affect all of its items. Let $\mathcal F$ contain
+the admissible sets of failing groups. The set constraint
+is part of the numeric and producer contract. An
+empirical mean success rate does not bound it.
+
+Use a binding contingency rule for every failed group:
+some records widen at their prescribed locations in
+time, and other items take a predeclared exact alternate
+route. Include the unchanged work and a capacity
+reservation $B_0(t)$ for narrow records, common state and
+bounded alternate-route staging. For group $g$, let
+$b_g(t)$ be the additional live bytes charged to this
+rule. Start a reservation no later than its first
+possible use and include any overlap while replacing a
+record. The layout here uses a fungible allocation model
+with explicit aligned slot sizes. A bank or address order
+can impose additional constraints.
+
+Assume that after charging common work, each alternate
+route reduces to independent transfer requests on one
+residual link. Request $j$ needs $p_j$ indivisible
+service slots, each of which can be scheduled separately
+inside $[r_j,d_j)$. Release times include the arrival
+of the certificate, production and address availability;
+deadlines include the mandatory work after the transfer.
+The requests are revealed by their release times.
+Let $C(I)$ be the number of unreserved link slots in
+calendar interval $I$. If each request belongs to a
+group $g(j)$, two exact conditions for this rule are
+$$
+B_0(t)+\max_{F\in\mathcal F}\sum_{g\in F}b_g(t)
+\le B_{\mathrm{cap}} \qquad\text{for all }t,
+$$
+and
+$$
+\max_{F\in\mathcal F}
+\sum_{\substack{g(j)\in F\\[r_j,d_j)\subseteq I}}p_j
+\le C(I) \qquad\text{for all calendar intervals }I.
+$$
+The first condition counts a simultaneous inventory.
+The second is necessary because requests whose whole
+windows lie in $I$ cannot be served outside it. It is
+also sufficient under the stated link model. Whenever
+some available slot can serve pending work, dispatch
+the request with earliest deadline. If a deadline $d$
+is missed, look back to the last available slot in
+which the dispatcher served no request due by $d$.
+The slots after it and before $d$ are all used for
+requests due by $d$. Every request contributing to
+that overload was released after the last such slot,
+because it could not have been pending then. If there
+was no such slot, take the start of the calendar.
+The resulting interval violates the second inequality.
+The same online dispatch rule works for every admissible
+failure set without using future certificate values.
+
+For a contract permitting any $h$ groups to fail
+simultaneously, compute the maxima by adding the $h$
+largest group contributions separately for each
+time or interval (or all contributions when fewer
+than $h$ exist). There is no assumption of independence
+within or between groups. With a known partition
+into independent quotas, use the same sum inside
+each partition. Without a proved quota, charge every
+group that can fail in the interval. The test prices
+a specified rule, rather than optimizing alternative
+assignments. Nonpreemptible bursts, competing links,
+matrix work on fallback or stage-state lifetimes
+that depend on dispatch require their own calendar
+or conservative reservations.
+
+**Granularity changes the C512 decision.**
+In the [conditional replay inventory](ARCHITECTURE.md#a-conditional-narrow-slot-in-the-replay-budget)
+5,955 narrow records leave 992 B for additional
+state. One shared range descriptor that covers 32
+simultaneously live work items can require widening
+all 32 together. Their additional 5,120 B cannot
+be reserved at that live count, even if every other
+certificate succeeds. An alternate rule can instead
+exclude those rows from replay and read the raw
+backing. For 32 distinct C512 rows requiring separate
+1024 B reads, this needs 32,768 B, or 1,024 slots on
+a 32 B/tick DMA, after those reads are authorized and
+before the shortcut needs them. Existing reads of
+the same rows, if present, must be accounted for
+once. This alternate route is feasible only if those
+slots and their staging are available under the
+common schedule. A later certificate can shorten the
+window below 1,024 slots without changing the amount
+of data or the correctness of the range test. In that
+case the declared reroute cannot replace the memory
+reservation. The archived graph does not supply a
+measured range-failure envelope or certify such a
+free DMA window.
