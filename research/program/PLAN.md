@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-007](history/V2.md#v2-007). Derive retained information from graph dependencies and late operands.
-- **Known.** A correlated late branch can eliminate or reduce the need to retain early values. The conditional rank gives a computable criterion on an affine region and a separated reachable grid gives a bit bound.
-- **Next.** Identify a realistic input domain and finite receiver for which the conditional bound rules out a memory and replay choice, then price the alternative.
-- **Stop.** Captures with unverified conditional support cannot establish a capacity requirement. Stop if the late operand or legal recomputation already determines the required output.
+- **Focus V2** · [V2-008](history/V2.md#v2-008). Turn a finite receiver bound into a slower or smaller hardware choice at an unchanged output contract.
+- **Known.** Representable outputs and packet granularity change the memory bound. With 128 BF16 grid levels and tolerance 3.5, a 512-bit buffer cannot replace one replay packet; at tolerance 4 a four-bit code is sufficient in the abstract model.
+- **Next.** Test whether an application-derived accuracy bound supports this type of decision after encoding, staging, transfers and full workspace are charged.
+- **Stop.** A merely hypothetical tolerance or independent input set cannot establish a saving on deployed graphs.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-007) | Conditional output variation links graph dependencies to required retention and replay. | Certify reachable variation and service under a realistic receiver. |
+| [V2 · Unity](history/V2.md#v2-008) | Finite receiver outputs and packet observations constrain the combined removal of storage and ports. | Certify those properties and both route prices under one application contract. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
