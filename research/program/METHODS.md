@@ -224,6 +224,84 @@ supplies separate bank-service and transform costs required for
 sufficiency. The packing bound does not impose either lowering's
 individual bank access schedule.
 
+### A packet-level boundary with a feasible schedule
+
+Consider a family of fixed, stride-one 3-by-3 convolutions producing a
+2-by-2 tile on 128 channels, followed by bias and ReLU. The four pixels
+in the upper-left 2-by-2 region vary independently. Each channel is one
+of the integers 0 through 255. The other pixels are known constants, zero
+in the construction. Use a nonsingular integer channel map at the
+upper-left tap, for example disjoint 2-by-2 blocks with rows $(2,1)$ and
+$(1,2)$. The other taps can be nonzero maps. For the witness, use diagonal
+maps with entries 0 or 1. Add a positive integer bias. The four output
+vectors depend on the four unknown vectors by a block triangular map
+with the nonsingular tap on its diagonal. Order the pixels by row then
+column to see this, since all other taps address later pixels. On this
+domain ReLU stays active. Outputs are integer, and any two inputs differ
+in at least one output component by at least 1. An absolute infinity-norm
+tolerance below $1/2$ separates all $2^{4096}$ output obligations.
+
+The read contract is common to the family. Data initially arrives in
+BF16. At the end of ingress the accelerator may keep at most $b$ bits
+of data-dependent state. This includes any early accumulators and data
+left in staging or passed ahead. The original source remains in an
+immutable backing store. During a fixed service window, a port can
+return at most $r$ packets, each one a previously specified pixel
+address and its full 128-word BF16 vector. Read addresses may be chosen
+from the local state and earlier responses. Service events are
+data-independent. Output has no audience before the boundary and
+no uncounted path supplies input information later. The comparisons
+retain the same output deadline and the same service window.
+
+Each response is physically 256 B and has at most $2^{1024}$ possible
+payloads, because the 128 values are drawn from a 256-element alphabet.
+Known pixels contribute no variable information. The adaptive
+transcript yields at most $2^{1024r}$ possibilities for each initial
+state. Pad unused fixed service slots; skipping one is determined by
+the view and supplies no independent information. Every plan therefore
+satisfies
+$$
+b+1024r\ge 4096.
+$$
+This necessity allows arbitrary internal arithmetic, encodings and
+convolution lowerings with the declared interface.
+
+For $b=1024k$ and $k\in\{0,1,2,3,4\}$ the bound is attainable if
+$r\ge4-k$ and the remaining resources below are available.
+
+1. During ingress, store any fixed $k$ of the unknown pixels as exact
+   unsigned eight-bit codes. Packing fits the declared ingress service.
+   Clear other input-dependent state before the boundary.
+2. In the service window, recover the remaining $4-k$ pixels. Store
+   them in a common workspace in the same eight-bit representation,
+   released for allocation after the boundary. Its maximum payload,
+   including the already retained pixels, is 512 B. Separately reserve
+   the same 256 B arrival staging and its decode service in all designs.
+3. After the window, use the same direct 3-by-3 schedule. For each
+   output pixel, unpack each source vector, issue nine K128 by N128 BF16
+   operations, accumulate the FP32 partial vectors and apply bias and
+   ReLU before output. This serial witness uses 36 matrix issues and
+   reserves the weight service, operand staging, FP32 result and
+   accumulator space, vector operations and output transfers. Its
+   integer-valued arithmetic fits exactly in BF16 inputs and FP32
+   products and sums for the specified tap and bias ranges, for example
+   bias 1. Set the common deadline to the end of the service window
+   plus the time budget for that complete serial schedule. The issue
+   count alone does not determine that time budget.
+
+At $b=4096$, the reread port can be removed. At $b=2048$, retention at
+the ingress boundary can be halved if two packets remain available.
+Removing both leaves $b=2048$ and $r=0$, which violates the necessary
+condition. This is a joint choice between an ingress retention bank
+and a guaranteed reread service. The common later workspace is still
+required. These packet counts and deadlines are a design contract
+and symbolic schedule for a BF16-width interface. No measured latency
+or power is inferred. If workspace is physically shared, the effect
+on total SRAM depends on which other state is live at that boundary.
+Mixed layouts, noninteger activations, an earlier output release or
+a reread service that can carry additional information require revising
+the contract.
+
 ## One device
 
 | Proposed capability | Consequence to derive before testing | How the argument can fail |
