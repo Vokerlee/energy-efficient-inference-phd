@@ -797,3 +797,127 @@ With a 16-bit-only slot layout the same certificate
 has no guaranteed capacity benefit. If the late
 receiver uses ties to even, the congruence must
 also protect its tie case as established above.
+
+## Sparse early residue service for a dense matrix result
+
+Let the later vector contribution be $y=Wa$ in a common
+integer unit. The weight and scale coefficients in $W$
+are fixed at the early decision. To predict $y\bmod 2^k$
+exactly, only columns nonzero modulo $2^k$ matter. Define
+$$
+t_j=\min_i\{k,\nu_2(W_{ij})\}.
+$$
+For column $j$ the low $k-t_j$ bits of $a_j$ are
+sufficient. Higher bits multiply every coefficient to
+a multiple of $2^k$. This input information is also
+necessary for the exact residue vector on independent
+full activation supports: fix the other inputs, and
+inspect an output in which the coefficient attains the
+minimum valuation. Two different residues of $a_j$
+modulo $2^{k-t_j}$ give different residues there.
+The result concerns required information. A pre-existing
+derived signal that exposes it can replace a separate
+read of the activation itself.
+
+The minimum fixed-size metadata for publishing the whole
+residue vector can be less than the sum of its row
+widths. Over $\mathbb Z/2^k\mathbb Z$, form a diagonal
+matrix equivalent to $W$ by invertible row and column
+operations. One can choose a nonzero entry of minimum
+valuation $t$ as a pivot, multiply its odd factor away
+by a unit, then clear the column and row using the
+divisibility of all other entries by $2^t$. Repeat on
+the remaining block. If the nonzero diagonal entries
+are $2^{t_1'},\ldots,2^{t_r'}$, the image cardinality
+on a full independent residue domain is
+$$
+|\operatorname{im}W|=
+2^{\sum_{j=1}^r(k-t_j')}.
+$$
+Indeed, the invertible coordinate changes preserve
+image cardinality, and the diagonal map produces
+$2^{k-t_j'}$ values in output coordinate $j$. Ranking
+the image gives a matching abstract header size.
+The coordinate transforms used to compute and decode
+such a header have their own cost. A structured,
+sparse realization is preferable when the claim is
+about fast generation or a small hardware path.
+For a restricted activation alphabet, the exact
+image cardinality may decrease. Predicting the whole
+residue vector is also a stronger obligation than
+predicting a particular receiver's code.
+
+### A shared four-bit observation reduces a 128-lane record
+
+Let all 128 later lanes be of the form
+$y_i=16b_i+a_0$, where $a_0\in[0,15]$ is shared and
+$b_i$ is the output of a dense integer map on other
+activations. A concrete instance is
+$b_i=a_{\pi(i)}+2\sum_{j=1}^{127}a_j$ with independent
+$a_j\in[0,15]$ and a fixed map $\pi$ from the 128
+output lanes to the 127 private inputs. Together with
+$a_0$ this gives 128 source columns and 128 output lanes.
+The matrix is dense but has only one active column
+modulo 16. The same four-bit value of $a_0$ determines
+all its residues modulo 16. The integers used as
+operands are exactly representable in BF16, and the
+products and intermediate sums fit exact FP32 or INT32
+evaluation.
+
+The earlier matrix result has independent lanes
+$x_i\in[0,65520]$, and the required vector receiver
+is the exact floor of $(x_i+y_i)/256$. Without an
+early observation, every lane's late contribution
+covers every phase modulo 256: set the other dense
+inputs to zero so that $b_i=3a_{\pi(i)}$ traverses every
+residue modulo 16, and vary $a_0$. Every adjacent
+pair of earlier scalar values can then be
+distinguished. Even a joint record must distinguish
+all $65{,}521^{128}$ possible early vectors. To see
+this, choose a lane on which two histories differ
+and use a common late activation assignment that
+witnesses their different outputs on that lane.
+The early records exceed 240 B in total and
+therefore need at least eight 32 B writes. A
+16-bit per-lane representation attains eight.
+
+If the shared four-bit $a_0$ is visible before the
+checkpoint, use one transmitted value and write
+$$
+q_i=\left\lfloor\frac{x_i+a_0}{16}\right\rfloor.
+$$
+Every $q_i$ fits in twelve bits because
+$x_i+a_0\le65535$. The receiver later gets $y_i$
+and computes
+$$
+\left\lfloor\frac{q_i+\lfloor y_i/16\rfloor}{16}\right\rfloor
+=\left\lfloor\frac{x_i+y_i}{256}\right\rfloor.
+$$
+In this path the early nibble need not survive
+with the checkpoint. Its offset is absorbed in $q_i$,
+and the late $y_i$ gives the quotient independently.
+All 4,096 values of each $q_i$ are reachable for
+every fixed $a_0$. The $b_i$ residues make them
+distinguishable by a common continuation argument,
+so the resulting fixed-width record is tight.
+It is 192 B, or six 32 B writes. If the early
+nibble occupies one additional 32 B transaction
+on the same link, the route uses seven transactions
+in this accounting rather than eight. It still
+needs the early nibble capture, add-and-shift packing,
+its source access and separate readout service.
+
+This is exact when the late calculation follows
+the integer recurrence. A homogeneous dyadic
+lattice is preserved by finite binary rounding,
+as shown in the previous section. A nonzero
+residue generally is not. FP32 rounding of the
+exact integer $2^{24}+1$ to nearest even gives
+$2^{24}$ and changes its parity. To use the early
+projection with a rounded late matrix result,
+prove preservation of the specified residue or
+exactness of the relevant operations. The
+substantial saving in the example comes from one
+shared activation already being observable, rather
+than an additional dense matrix multiplication or
+inspection of the hidden late inputs.
