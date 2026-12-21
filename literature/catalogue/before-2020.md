@@ -129,6 +129,7 @@
 | 2009 | [Pipelining Saturated Accumulation](../papers/2009-papadantonakis-saturated-accumulation.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [Roofline: An Insightful Visual Performance Model for Multicore Architectures](../papers/2009-williams-roofline.md) | [01](../topics/01-inference-energy.md) |
 | 2010 | [Gossip consensus algorithms via quantized communication](../papers/2010-carli-quantized-gossip.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) |
+| 2010 | [Zigzag Persistence](../papers/2010-carlsson-de-silva-zigzag-persistence.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2010 | [C-Pack: A High-Performance Microprocessor Cache Compression Algorithm](../papers/2010-chen-cpack.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2010 | [Functional Compression Through Graph Coloring](../papers/2010-doshi-functional-compression.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2010 | [Near-Optimal Bayesian Active Learning with Noisy Observations](../papers/2010-golovin-equivalence-class-determination.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
