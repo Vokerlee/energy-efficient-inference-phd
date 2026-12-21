@@ -518,3 +518,64 @@ with issue, allowing backing, or changing the prepared arithmetic
 defines a new hypothesis. In particular, merely narrowing the
 matrix operand format with all of these conditions fixed need
 not change the simultaneous FP32 state bound.
+
+### Charge the mandatory tail before comparing levers
+
+A stronger comparison reserves the compulsory tail after the
+last matrix block needed for a protected output. If every legal
+schedule in the declared class needs at least $L$ ticks after
+that last block, the available interval for the matrix demand
+ends at $D-L$. The last relevant block may belong to any panel.
+Use a tail lower bound valid for each such panel. A route that
+overlaps some of the tail with matrix execution can use its
+shorter remaining chain if that overlap is legal and paid.
+
+The placed SANA output epilogue above gives a 576-tick bound in
+its wide profile. Following the final matrix block, the modeled
+last panel needs a 128-tick FP32 return (32,768 B at 256 B/tick),
+a 64-tick exact raw residual read (16,384 B at 256 B/tick),
+320 ticks of vector bias, gate and addition, and a 64-tick
+output transfer. These edges are serial for that panel in the
+archived implementation. A residual prefetched under a different
+contract would change the chain and the live footprint.
+
+This leaves at most $7{,}664-576=7{,}088$ matrix ticks from the
+recorded first-attention release. At most five early panels
+leave at least $81-5\cdot8=41$ blocks after that release.
+Their ordinary matrix service is $41\cdot192=7{,}872$ ticks.
+The deficit is therefore at least **784 ticks**, independently
+of how those panels are ordered within the placed service class.
+The earlier 208-tick bound granted a free epilogue, so it remains
+valid as a weaker necessary condition.
+
+The same deficit prices alternatives in comparable units. Each
+line eliminates the *necessary* deficit with the other inputs
+held fixed. None supplies a sufficient schedule.
+
+| Proposed change | Necessary threshold for a solution with at most five early panels |
+|---|---|
+| Earlier final-head release | Advance it by at least 784 ticks, to 1,546,913 or earlier. Preserve upstream protected outputs and charge any added buffering. |
+| Remove programming work from the post-release critical resource | Save at least 784 matrix ticks, for example by avoiding at least seven complete 128-tick programming services among the remaining blocks. Preloading into argument SRAM alone does not remove array programming. |
+| Increase uniform programming service | With all 41 programs unavoidable and all issue service unchanged, grant at most 108 ticks per 32 KiB programming transaction, requiring at least 304 B/tick under whole-byte, whole-tick service. |
+| Allow and store a sixth early panel | Keep a proof of the encoded state and charge every other live role. If the original 16 KiB staging reservation remains, six independent $64\times128$ states can use at most 29 bits per value under 192 KiB, even before metadata or extra codec scratch. |
+
+A partially overlapping alternative can combine these levers.
+For instance let $\Delta_t$ advance release, $\Delta_m$
+remove post-release matrix work, and $\Delta_L$ shorten the
+last-panel chain. Their sum must reach 784 in this five-panel
+relaxation when no other assumption changes. This is a joint
+bound on the three improvements; scoring each one by a
+standalone arbitrary latency limit would miss valid combinations.
+
+The result defines a comparison to a strong software control.
+A change to upstream placement that releases the needed data
+early enough should compete against a new accumulator or
+programming mechanism. There is no proof that an upstream
+candidate achieves this advance while preserving all deadlines
+and ports. The archive's separate fenced run reaches first
+attention earlier, but runs a different downstream schedule and
+misses the protected projection time. Use its upstream placement
+only as a candidate, and verify one combined placed calendar
+before borrowing its timing for a new route. This qualification
+applies equally to any predicted compression or hardware
+service improvement.
