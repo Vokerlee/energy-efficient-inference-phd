@@ -3795,3 +3795,82 @@ establishes that a prefix satisfies the test or that all
 readers are covered. Prefix score margins, a documented
 rounding path and a contested live interval are necessary
 to assign architecture credit to the earlier signal.
+
+## When a matrix prefix can retire a full ReLU tile
+
+The score-prefix certificate uses the supremum of a
+receiver quantity over feasible completions. The same
+decision applies across a different matrix–vector
+boundary. Consider an exact integer GEMM with no
+overflow, followed by ReLU. At a fixed K cut, absorb
+the completed prefix, bias and any already known tail
+terms into \(s_{ij}\). In a fixed weight matrix, write
+the unknown contribution to an output as
+\(c_{ij}^{\mathsf T} u\), using one coordinate of \(u\)
+per distinct still possible source value. For a known
+set of legal continuations \(U\), the necessary and
+sufficient condition for every output in a tile \(T\)
+to equal zero on every continuation is
+\[
+  \max_{(i,j)\in T}\left(s_{ij}
+       + \sup_{u\in U} c_{ij}^{\mathsf T}u\right)\le 0.
+\]
+The maximizers for different outputs need not agree.
+One output with a positive feasible completion prevents
+whole-tile elision under the exact output contract.
+Any exact affine constraints among unknowns can be
+substituted into the weight expressions before evaluating
+the supremum. When the remaining source coordinates
+range independently over integer intervals
+\([\ell_r,h_r]\), the exact value is the sum of
+\(c_{ij,r}h_r\) for nonnegative coefficients and
+\(c_{ij,r}\ell_r\) for negative coefficients. Discrete
+interval endpoints suffice because the objective is linear.
+
+The identity of a source coordinate matters within each
+output. Replacing two aliases of one scalar in \([0,7]\)
+by independent operands, with coefficients \(+1,-1\),
+changes the maximum tail contribution from zero to
+seven. This is relevant where a layout actually maps
+two terms of the same output to one source, as can occur
+under replication at a boundary. Overlap between
+different im2col windows alone does not make the
+per-output maximum smaller. A fixed zero pad is a
+known term and needs no dynamic test. In an exact
+transform-domain route, substitute the input transform
+and output reconstruction into the final spatial
+preactivation before certifying negativity. The signs
+of individual Winograd planes cannot certify it.
+Finite transformed arithmetic requires an additional
+enclosure for its actual rounding and saturation.
+
+A lower-cost sufficient test can trade certificate power
+for hardware simplicity. Suppose all remaining aligned
+activation words satisfy certified bounds
+\(|u_{ir}|\le r_i\) for each row and define
+\(L_j=\sum_r |w_{rj}|\) for each fixed weight column
+at the cut. For the tile it suffices to check
+\[
+  \max_{(i,j)\in T} s_{ij}
+    + \left(\max_i r_i\right)\left(\max_j L_j\right)\le 0.
+\]
+Weight-side summaries can be supplied for a small set
+of compile-time cuts. The activation-side range must
+already be guaranteed, for example by the integer
+format, or supplied by an observation before the K
+tail. A maximum observed only on the prefix is
+insufficient. Losing association between maxima can
+reject valid candidates but cannot certify a wrong skip.
+
+This yields a distinct architecture test from
+[early support in attention](#when-a-score-prefix-can-certify-that-a-value-has-no-reader).
+The certificate can suppress a whole remaining GEMM
+command only at a schedulable K cut with visible partial
+sums and a cancelable suffix. Without such a cut it
+might still suppress an independently transferable
+output record if a zero representation meets the next
+reader's contract. Neither consequence follows from
+scalar ReLU sparsity alone. Charge prefix publication,
+the flag or zero record, and any suffix work that
+serves another tile before comparing with the fixed
+convolution routes.
