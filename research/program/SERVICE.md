@@ -2681,3 +2681,99 @@ the two branches in this replay. A real
 reader descriptor would have to come
 from graph control or another source
 that changes with the reader choice.
+
+## When faster individual completion changes a streaming period
+
+Use a fixed physical schedule template for a repeated
+tile, including resource order, issue, writes and
+returns, buffer reuse and credits. An event edge
+\(e=(u,v)\) with delay \(d_e\) and nonnegative
+integer displacement \(q_e\) requires
+\(t_v(k+q_e)\ge t_u(k)+d_e\). The displacement counts
+which future tile the dependency constrains.
+Assume no positive-delay cycle with total
+displacement zero. For a periodic schedule
+\(t_v(k)=k T+\phi_v\), the exact minimum feasible
+period is
+\[
+  T_* = \max_{\gamma:\,q(\gamma)>0}
+       \frac{d(\gamma)}{q(\gamma)},\qquad
+  d(\gamma)=\sum_{e\in\gamma}d_e,\quad
+  q(\gamma)=\sum_{e\in\gamma}q_e .
+\]
+This is the classical cycle-ratio condition for
+[max-plus event graphs](../../literature/papers/1992-baccelli-synchronization-linearity.md).
+Summing the inequalities around a cycle gives
+necessity. For sufficiency, the phase constraints
+become ordinary difference constraints with edge
+weights \(d_e-q_eT\), and have a solution exactly
+when no cycle has positive weight. Integer phases
+and period are possible at the ceiling of the
+ratio when edge delays are integer. Only simple
+cycles need to be considered, provided the
+zero-displacement cycles satisfy feasibility.
+
+In a fixed template, replacing delays by
+\(d_e+\Delta_e\) preserves a target \(T\) exactly
+when every cycle satisfies
+\[
+  \sum_{e\in\gamma}\Delta_e
+     \le T q(\gamma)-d(\gamma).
+\]
+This compares shortening and overhead on the
+*same* paths. At the old optimum every critical
+cycle must shorten for a strict improvement, and
+any other cycle must stay below the old threshold.
+A shorter one-tile output path need not change
+any such cycle. Parallel copies or wider queues
+can change the displacements or dependency
+edges. They require a new feasible template,
+particularly when buffer address overlaps
+or shared readers prohibit the proposed reuse.
+
+A shared reservation policy across several
+phases adds a second constraint. If each
+phase \(s\) changes only the delays and one
+common offset vector must serve them all,
+that vector must satisfy the componentwise
+maximum delays \(\widehat d_e=\max_s d_{e,s}\).
+Therefore its period is the cycle ratio of
+\(\widehat d\), which can exceed the maximum
+of the individually scheduled phase periods.
+For example, take the two edges
+\(A\to B\) in the same tile and
+\(B\to A\) in the next tile, with delay
+pairs \((5,1)\) and \((1,5)\).
+Each phase admits period six, while a common
+reservation of the same phases needs period
+ten. This conclusion concerns fixed offsets
+shared across phases. An early scheduling
+decision, ready-driven issue or buffering can
+change the result, but must be compared with
+all such interfaces already present. The
+example is not a bound for unrestricted
+dynamic dispatch.
+
+The [local inverse link witness](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
+shows the relevant bottleneck in a compiled
+Winograd template. Sixteen matrix issues per
+tile at one issue per tick and 6,144 B per
+tile on a 384 B/tick half-duplex link both
+impose a period of sixteen. The stated
+prefetch, inverse and egress buffers attain
+that period. Saving matrix issue with link
+traffic unchanged, or reducing link traffic
+with issue count unchanged, cannot shorten
+this period. FP32 external return instead
+needs at least 32 ticks on the link
+under the same prepared LHS supply.
+At the saturated local 16-tick target, an
+observer serialized on one of the two
+resources must displace enough service
+there or lower its exposed cost to zero.
+Avoiding costs on a private noncritical
+path does not change these lower bounds.
+The [same-depth Wan study](COMPOSITION.md#repeated-early-descriptors-at-one-wan-site)
+does not record a periodic pipeline, so its
+individual oracle margins cannot be substituted
+for changes in these cycle weights.
