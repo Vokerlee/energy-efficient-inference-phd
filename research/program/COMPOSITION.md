@@ -545,3 +545,98 @@ whether spare accumulator bits are available through the
 whole barrier. The field model's simple matching is
 recovered when no fusion can increase the preallocated
 root widths.
+
+## Exact early exchange at a distributed threshold receiver
+
+Consider independent integers $x,y\in\{0,\ldots,n-1\}$
+at two banks. The required late output is
+$\boldsymbol{1}\{x\ge y\}$, which also models the
+threshold of an exact integer residual $x-y$. Before the
+barrier only the $y$ bank can send a message, of at most
+$c$ fixed bits, to the $x$ bank. The persistent records
+have widths $s_x$ and $s_y$ bits. The decoder sees both
+records after the barrier and does not receive the
+message separately or reread either input. All input pairs
+are legal and the output must be exact.
+
+Let $P=2^{s_y}$, $Q=2^{s_x}$ and $M=2^c$. Feasibility is
+equivalent to
+$$
+n\le \min(P,Q)+(M-1)\min(P,Q-1).
+$$
+A message partitions the possible $y$ values into at most
+$M$ buckets. Within a fixed bucket of size $L$, the
+$y$ record must distinguish all $L$ values: for any
+two distinct thresholds there is an $x$ between them
+that needs different answers, and the $x$ encoder
+sees the same message. The $x$ record must distinguish
+$L+1$ possible threshold-response profiles if the
+bucket excludes zero. If it contains zero, its response
+at zero is always true and the number of profiles is
+$L$. Thus the bucket containing zero holds at most
+$\min(P,Q)$ values and every other bucket at most
+$\min(P,Q-1)$. The proof grants the decoder knowledge
+of the bucket for these conditional lower bounds.
+
+For attainment partition the values with those bucket
+capacities. In each bucket define $r$ to be the number
+of thresholds at most $x$ and $j$ the zero-based rank of
+$y$ among the bucket's thresholds. The desired result
+is $\boldsymbol{1}\{r>j\}$. If $P<Q$, all buckets have
+size at most $P\le Q-1$ and the ordinary records $r,j$
+already fit. If $P\ge Q$, keep the same records in the
+buckets excluding zero. Their $y$ ranks range at most
+from zero through $Q-2$. In the bucket with zero, store
+$r-1$ on the $x$ side because $r\ge1$. Store $j-1$
+on the $y$ side for a positive threshold; for threshold
+zero use the unused code $Q-1$. A single decoder returns
+true on that sentinel and uses the rank comparison
+otherwise. The label $Q-1$ is available because $P\ge Q$
+and no ordinary rank reaches it. The early message
+therefore need not be retained in addition to either
+record. Counts here are for fixed-width payloads and
+the named direction of communication; all routing and
+storage service must still be charged.
+
+For a power-of-two domain $n=2^m$, with $m\ge1$, the
+minimum aggregate retained widths are
+$$
+\min(s_x+s_y)=
+\begin{cases}
+2m,&c=0,\\
+2(m-c)+1,&1\le c\le m .
+\end{cases}
+$$
+With $1\le c\le m$, the capacity condition implies
+$s_y\ge m-c$. If $s_x=m-c$ then $Q=2^{m-c}$ and
+the right side is at most
+$M Q-(M-1)<n$. Hence $s_x\ge m-c+1$.
+Choose balanced contiguous buckets indexed by the
+high $c$ bits of $y$. Given bucket base $l$ and bucket
+size $L=2^{m-c}$, the $x$ record is
+$\min\{L,\max(0,x-l+1)\}$, and the $y$ record is
+its low $m-c$ bits. These attain the bound using a
+subtraction, displacement by one, integer clipping and
+a final comparison. They use the ordinary rank decoder
+and do not need the sentinel case. At $c=0$ the single
+bucket contains zero, and each bank must retain $m$
+bits. At $c=m$ one bank knows enough to write the final
+bit before the cut and the other keeps no record.
+
+For an eight-bit operand at each bank, exchanging four
+high bits in time reduces the required persistent payload
+from sixteen to nine bits. This saves seven persistent
+bits for four early transmitted bits under the scalar
+fixed-field model. It differs from the one-bit-per-bit
+saving of the [finite linear
+join](#exact-storage-and-early-exchange-at-a-two-bank-join):
+here both records can use an order local to the same
+message partition. A byte-aligned store that allocates
+one full byte to each record will not realize the
+nine-bit payload saving unless it can pack fields.
+The early high bits must also be captured before the
+$x$ bank releases its full operand. If either operand
+has another exact consumer, that output obligation must
+remain satisfiable. The proof covers the exact threshold code. A full ReLU
+magnitude or a differently rounded residual imposes other
+output obligations.
