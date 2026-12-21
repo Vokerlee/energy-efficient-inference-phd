@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-063](history/V2.md#v2-063). Identify when a physical source packet preserves joint error and scale information.
-- **Known.** Exact marginal bounds can reject a safe mode. Joint support gives the exact scalar test on a known reference sign and a directional vector certificate.
-- **Next.** Trace one already-paid packet observation and determine whether it can certify a joint tail set without a second GEMM.
-- **Stop.** A paired statistic available only after issuance cannot select the issued format.
+- **Focus V2** · [V2-064](history/V2.md#v2-064). Test whether a source range already available to the compiler or device makes the guard actionable.
+- **Known.** Joint cell supports yield exact scalar relative admission from certified ranges and static weight sums. A nearest-even example separates joint and marginal tests.
+- **Next.** Match a documented source range and scale observation to the physical K issue and its strongest fixed control.
+- **Stop.** A compile-time-known range also serves the static control. A late new scan must repay its full cost.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-063) | Separate tight marginals can lose the decisive correlation. Paired support determines exact scalar admission. | Identify an existing timely source description for both quantities. |
+| [V2 · Unity](history/V2.md#v2-064) | Exact quantization-cell bounds retain joint error and scale without a second GEMM in a defined group model. | Establish that range metadata, full-tile admission and service align. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

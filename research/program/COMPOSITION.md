@@ -4090,3 +4090,78 @@ certificate and why separate error and scale
 summaries may fail, even if a later diagnostic
 provides both exact numbers. It does not show
 that a new table fits or passes on those inputs.
+
+## Exact relative guards from quantization cell endpoints
+
+For a fixed uniform quantizer \(Q\), let an already
+known interval \(I\) enclose each input in a K group.
+For a scalar dot product with static weights, reference
+\(z=z_0+\sum_k w_k x_k>0\), and deviation
+\(e=e_0+\sum_k w_k(Q(x_k)-x_k)\), robust relative
+admission is exactly the two sign tests of the
+[joint-uncertainty criterion](#joint-uncertainty-in-reference-magnitude-and-error).
+With independent inputs and the same interval for
+every lane in this group, a static output column
+needs only two coefficient sums:
+\(W_+=\sum_{w_k>0} w_k\) and
+\(W_-=\sum_{w_k<0}|w_k|\).
+For \(\sigma\in\{-1,1\}\), the group's exact support is
+\[
+  W_+ \sup_{x\in I} \{\sigma(Q(x)-x)-\tau x\}
+  +W_- \sup_{x\in I} \{-\sigma(Q(x)-x)+\tau x\}.
+\]
+Add the known prefix term \(\sigma e_0-\tau z_0\)
+and the supports of other independent groups.
+An analogous minimum from the coefficient sums
+checks the assumed reference sign. Different
+intervals need separate cohorts. Shared source values
+must instead use their aggregate coefficients.
+
+Each supremum has the form \(\sup(AQ(x)+Bx)\).
+On a cell of a round-to-nearest uniform quantizer
+with saturation, the expression is affine in \(x\).
+The extreme attainable input values of that cell
+therefore suffice, including the two clipped outer
+cells. On a common uniform input lattice with
+quantizer step an integer multiple of input spacing,
+full interior cells of the same center parity are
+translates by twice the step \(\Delta\).
+Nearest-even endpoint inclusion repeats under that
+translation, and the objective changes by the
+constant \(2\Delta(A+B)\). Only the first and
+last full cell of each parity can maximize over
+complete cells, along with the endpoint and saturated
+cells. This gives a constant-size calculation or
+a small range-indexed lookup for the four support
+values. Without the common lattice, enumerating
+attainable cell endpoints is valid but the
+parity reduction needs a separate proof.
+
+For example, the scalar reference \(z=x\) with
+integer inputs \(9\le x\le15\) and step eight
+has maximum relative error \(4/12=1/3\), attained
+at the tie \(x=12\). Its exact separate marginal
+bounds give \(4/9\). A tolerance of \(3/8\)
+therefore accepts by the joint test and rejects
+by the marginal test. If the same static site also
+admits \(1\le x\le3\), that second cohort
+rounds to zero with relative error one. A global
+static guarantee over the site must then refuse
+the narrow mode. An existing early tag that
+distinguishes the two certified ranges permits the
+conditional choice. A compile-time-known range
+belongs in the fixed comparison and supplies no
+adaptation benefit.
+
+The example establishes a construction, not a
+model-level frequency or speedup. It requires
+known weight signs and exact arithmetic, a certified
+range and fixed scale before the decision, and
+an independently issuable suffix. Source metadata
+must be available at that cut. Computing the range
+with an extra late scan can spend the saving.
+When mapping several scalar guards to a physical
+output quantum, every changed lane must meet its
+required numerical contract. The stored coefficient
+sums and comparison work belong in the resource
+budget.
