@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-097](history/V2.md#v2-097). Check whether code headroom or allowed error can rescue a physical paired issue.
-- **Known.** Exact re-encoding has an integer interval determined by code maximum and trailing zeros. Conservative coarsening has a sharp pre-receiver half-step bound.
-- **Next.** Test the interval using already-produced activation codes and a fixed prepared weight contract, with rewriting and fallback paid.
-- **Stop.** A wider feasible exponent range does not help if the source cannot expose the statistic or write its chosen representation in time.
+- **Focus V2** · [V2-098](history/V2.md#v2-098). Find where quantizing before a linear expansion can remove a scale decision while preserving the joint receiver bound.
+- **Known.** Every tested nonzero Wan plane block has a singleton exact scale interval. Code recoding adds no compatible pair even if free.
+- **Next.** Compare quantization on opposite sides of a tensor transform using composed receiver coefficients and account for code growth, intermediate storage and service.
+- **Stop.** A tighter bound or a smaller summary alone is insufficient if the changed placement cannot alter the matched resource decision.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-097) | Exact re-encoding and receiver-bounded coarsening give separate admissible scale changes with different physical costs. | Determine which path improves a matched issue or capacity on existing data. |
+| [V2 · Unity](history/V2.md#v2-098) | The minimum signed covering scale and an odd code eliminate exact exponent freedom. | Determine when the cut can move upstream while meeting receiver quality and physical service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

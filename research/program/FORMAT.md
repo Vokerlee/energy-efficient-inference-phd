@@ -1683,3 +1683,59 @@ fails, but only relative to the
 declared receiver and with the
 scale change accounted in the
 physical schedule.
+
+## When a covering scale is already the only exact scale
+
+Consider a symmetric signed \(b\)-bit code
+with \(L=2^{b-1}-1\), nearest rounding
+and the smallest supported power-of-two
+step \(2^e\) covering a block maximum
+\(A\). Take consecutive admissible
+exponents and suppose \(e\) lies above
+their floor. Minimality implies
+\(A/2^e>L/2=2^{b-2}-1/2\).
+The largest magnitude code is therefore
+at least \(2^{b-2}\). Doubling that
+code exceeds \(L\), which excludes
+every finer step. At the format floor
+finer steps are already unavailable.
+Thus an exact move can only coarsen
+the step, and an odd code anywhere
+in a nonzero block rules out every
+such move. If only a one-step move is
+proposed, the replacement for the
+general re-encoding statistics is an
+OR of the low bits of the emitted codes.
+This still comes after those bits
+become available. A deliberately padded
+reference scale uses a different rule.
+
+The [archived Wan recoding replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7ef1e70b1da06416e162b47e02bfcaa3e795e03b/reports/statistics/2026-12-21-wan-scale-recoding/README.md)
+checks this condition after exact
+spatial transformation and nearest-even
+rounding in 128-channel groups.
+Each of 4,320 nonzero plane blocks
+contains an odd code. The other
+288 come from all-zero source groups.
+For a hypothetical one-step pairing
+gap, 234 of 480 nonzero source corners
+admit all four disjoint pairs, with or
+without re-encoding. An exact common
+step admits 19 and a three-step gap
+admits 472. Per-clip and per-call
+data are preserved. Rewriting the code
+would add no compatible cases here
+even if its service were free.
+
+The architectural implication is
+conditional. For a minimal covering
+format on odd-containing code blocks,
+an exact shifter cannot enlarge the
+compatible scale set. An interface
+would have to tolerate different
+exponents, change its initial rounding
+or code contract, or leave some
+pairs separate. Archived gaps do not
+establish that a particular hardware
+interface or weight preparation
+supports them.
