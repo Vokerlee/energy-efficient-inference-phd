@@ -30,7 +30,7 @@ then [bound the choices for the family](METHODS.md#certifying-choices-for-the-fa
 | Derived bounds | Which directions survive a cut? How much state does a sequential decision require? | [Matrix](../results.md#matrix-memory) · [Nonlinear graph](../results.md#moving-decision-boundaries) |
 | Method | Which requirements depend on the chosen schedule? | [From a graph to a resource bound](METHODS.md#one-graph) · [Counterexamples](../limitations.md) |
 | Algorithm | Which graphs preserve resource requirements across capacities? | [Selection procedure](METHODS.md#one-family) · [Tight bound](../../notes/supporting/graphs-preserving-resource-requirements.tex) |
-| Architecture | Which storage, arithmetic or dispatch mechanism can be removed? | [Joint capability removal with a schedule](METHODS.md#a-packet-level-boundary-with-a-feasible-schedule) · [Placed schedule and service cost](SERVICE.md) |
+| Architecture | Which storage, arithmetic or dispatch mechanism can be removed? | [Result-memory proposal and falsifiers](ARCHITECTURE.md) · [Placed schedule and service cost](SERVICE.md) |
 | Evidence | Does the conclusion survive a new graph and a stronger baseline? | [Applications](../applications.md#what-the-evidence-can-support) · [Cases and provenance](../evidence.md) |
 
 ## How the pieces fit
