@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-033](history/V2.md#v2-033). Check which change of upstream release or resource service can remove mandatory overlap.
-- **Known.** At the recorded SANA release the protected projection deadline forces six early panels under the same ordered K blocks and charged matrix programming.
-- **Next.** Compare an earlier upstream release, weight residency and a narrower exact state as alternatives, preserving all protected endpoints and charging the same stores.
-- **Stop.** A downstream deadline alone does not fix input readiness. Keep the scope of the exclusion explicit when a different upstream route is legal.
+- **Focus V2** · [V2-034](history/V2.md#v2-034). Use common deadline and storage thresholds to compare software and hardware alternatives.
+- **Known.** Five early panels miss the SANA work-only deadline by at least 784 ticks once the ordered last-panel tail is charged. Release, programming and output-latency levers share that threshold.
+- **Next.** Decide whether any existing alternative pays those improvements in one schedule, then extract a general architecture prediction that can be independently falsified.
+- **Stop.** A positive work margin obtained from different traces does not establish a feasible combined placement.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-033) | A deadline can force simultaneous state even after reordering the same matrix work. | Price changes in upstream release or resource service. |
+| [V2 · Unity](history/V2.md#v2-034) | Upstream release, matrix service and state width can offset a common deadline deficit. | Construct or reject a joint physical route. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
