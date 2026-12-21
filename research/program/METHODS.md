@@ -234,3 +234,63 @@ individual bank access schedule.
 
 A design recommendation requires a causal implementation, an equally
 constrained static alternative, and an independent test at the stated output.
+
+### Certifying choices for the family
+
+Let $a$ specify the available operations and representations, storage
+capacities, port service and deadlines. For a graph $g$, let $U_g(a)$ be
+its legal input histories and continuations. Compare architectures on
+the same $U_g$ and output acceptance sets. A plan for $g$ on $a$ chooses
+its lowering and layout from the known graph and acts causally on input
+data. It certifies support only if it meets the output and resource
+obligations for every input in the contract. A trace certifies execution
+on its declared input, so it can also serve as a witness for an
+explicitly restricted evaluation domain.
+
+For each graph, construct an inner set $I_g$ of architectures from
+feasible plans and an outer set $O_g$ from necessary conditions.
+Inclusion requires the same graph, inputs, accuracy and deadline in
+both constructions. A sufficient condition for family support is
+$a\in\bigcap_g I_g$. Any $a\notin\bigcap_g O_g$ is excluded for the family
+by a graph whose necessary condition failed. Outside the inner set
+but inside the outer set, the current evidence leaves the choice open.
+
+A strategy-specific necessary condition defines an outer set for that
+strategy. If a list of strategies covers every legal plan, take the
+union of their outer sets before intersecting across graphs. A bound on
+one route cannot exclude the others. A common interface bound such as
+the [packing condition](#a-time-bounded-observation-interface) can
+intersect the whole union. Charge simultaneous peak storage, occupied
+ports and the deadline in the same trace when constructing an inner
+set. Separate best cases for these three quantities do not compose into
+one witness.
+
+### What changes in an archived matrix and vector route
+
+The [GRN and FC2 comparison](history/V2.md#v2-001) supplies a two-sided
+decision on its declared traces. Use the slower-ingress profile and
+the parent's declared numerical tolerance. At 48,960 B and a deadline
+of 2,778 ticks the raw route with the fixed row lease and first FC2 issue
+dependency is outside its outer set. Its compulsory 48,384 B of raw
+input and 768 B of destination already require 49,152 B. The three
+static early-projection traces are inside the corresponding inner set
+for those captures. They peak at 48,624, 48,848 and 48,960 B and finish
+in 2,672, 2,672 and 2,688 ticks, respectively. Their compiled route
+therefore supplies a feasible choice for the measured blocks at the same
+resource and time limits. These ticks are from the service model.
+
+Dropping the first-issue dependency reduces the raw lower bound to
+48,384 B in the relaxation. This neither constructs a new raw schedule
+nor excludes one. Thus the defensible choice is to retain the
+early-projection option for these inputs and discard the fixed raw
+route at this budget. Removing the raw-route hardware altogether would
+require proving support on the full declared input family, including
+fallbacks. Treat wider early projections and other layouts as alternative
+plans when their costs and output obligations are matched.
+
+The GRN traces validate the two-sided decision procedure on a mixed
+matrix and vector route. The trace bound is a compulsory allocation
+bound. The convolution packing argument is an information bound at a
+physical interface. The first can resolve a candidate even when the
+second is weak. Only the second in this comparison applies regardless
+of the internal lowering as long as its interface assumptions hold.

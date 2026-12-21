@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-004](history/V2.md#v2-004). Obtain an architecture constraint from receiver accuracy and the graph boundary.
-- **Known.** A packing of incompatible outputs bounds retained state plus observations by the deadline. The bound covers im2col and Winograd under one external interface and has an exact convolution and ReLU construction.
-- **Next.** Establish a nontrivial approximate-output packing with prices for the interface in one applicable edge design or report why its legal paths bypass the bound.
-- **Stop.** A bound that cannot change capacity, transfer or precision decisions under the same output obligation warrants a revised model before further measurements.
+- **Focus V2** · [V2-005](history/V2.md#v2-005). Derive family-wide architecture choices from common bounds and feasible execution witnesses.
+- **Known.** Joint capability removal can fail despite feasible individual removals. A common interface yields a bound across convolution lowerings. The GRN archive separates a feasible projection route from an infeasible fixed raw route at a matched budget.
+- **Next.** Identify which deployed input contract and readout deadline give an informative approximation bound and a feasible alternative for the same graph family.
+- **Stop.** A trace cannot certify every input. An implementation-specific exclusion cannot close the device choice while another legal route remains.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-004) | Output distinguishability constrains retention and deadline-limited transfer under a common interface. | Certify a nontrivial approximate case under useful resource constraints. |
+| [V2 · Unity](history/V2.md#v2-005) | Common bounds and route witnesses bracket architecture choices for a family. | Close a bracket over a deployed input contract. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
