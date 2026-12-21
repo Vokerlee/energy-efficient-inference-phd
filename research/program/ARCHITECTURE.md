@@ -2904,3 +2904,156 @@ unsplittable multi-beat records
 or a physical FIFO with additional
 head-of-line constraints likewise
 require explicit handling.
+
+## Carrying Winograd rounding phase in a result word
+
+For a paired form, order the repeated
+plane first in K and let \(t\) be its
+signed partial sum. It appears with
+a plus sign in one paired issue and
+with a minus sign in the other.
+Let \(s\) be the complete sum and
+\(r=t\bmod4\) its nonnegative
+residue. The
+[separate-plane rounding contract](COMPOSITION.md#what-the-winograd-inverse-can-infer-about-plane-precision)
+can be decoded after that pair
+returns, without a second full-width
+accumulator result. With \(Q\) rounding
+to even integers using nearest-even on
+ties, set \(\eta=(0,-1,0,1)\).
+The desired contribution of the
+two separately rounded operands is
+\[
+              s+\eta[r]+\eta[(s-r)\bmod4].
+\]
+Both correction terms depend only on
+the low two bits. The decoder need
+not materialize either original
+accumulator to produce this form.
+
+**Return word bound.** Send the
+integer \(4s+r\) in one binary32
+word. Euclidean division and
+remainder recover \(s,r\) also
+when \(s\) is negative. With the
+proposed symmetric INT8 code
+path and \(K=256\),
+\[
+     |s|\le 256\cdot127^2=4{,}129{,}024,
+     \qquad
+     |4s+r|\le16{,}516{,}099<2^{24}.
+\]
+Each dot partial sum is also an
+exact binary32 integer by its
+absolute product envelope. For a
+general \(q\)-bit tag and a
+bound \(|s|\le U\), the sufficient
+return condition is
+\(2^qU+2^q-1\le2^{24}\).
+For unrestricted integer sums and
+tag values in those ranges it is
+also necessary for this numeric
+packing once a nonrepresentable
+integer is reached. The symmetric
+byte envelope supports two bits,
+without a guarantee for three.
+The return uses a mode agreed
+by the encoder and inverse
+receiver. Arithmetic consumers
+must decode it before using the
+number as an ordinary sum.
+Common dyadic product scaling
+and finite source accumulation
+must already satisfy the paired
+dot's arithmetic contract.
+
+In the identical separate-plane
+reference each rounded plane
+result is even. For the signed
+unit inverse coefficients and
+C128, each output corner uses
+nine plane terms with envelope
+\(128\cdot127^2\) per term.
+Each paired form contributing
+to a corner uses exactly the
+two original plane terms it
+replaces there. The matched
+inverse sum and its partial
+sums are therefore even with
+magnitude at most
+\(9\cdot128\cdot127^2=18{,}580{,}608\).
+This exceeds \(2^{24}\) but
+lies below \(2^{25}\), where
+all even integers remain
+representable in binary32.
+It does not justify exact
+accumulation of unrestricted
+unrounded integers in that
+larger range.
+
+**Stage compatibility.**
+The
+[phase-return control](https://github.com/Vokerlee/tensor-inference-experiments/blob/a0b2f616586cd8f13f5a6d6707038c605d5679ab/reports/statistics/2026-12-21-winograd-phase-return/README.md)
+reproduces the 13-tick
+abstract period, eleven
+issues and sixteen output
+slots if the tag is tapped
+within the issue and
+decoded within existing
+inverse input service.
+The first corner remains
+ready at tick seven under
+that premise. Adding one
+tick only on tagged paths
+instead produces two bank
+conflicts at tick seven.
+Delaying all returns
+uniformly removes the
+conflicts in the update
+calendar and shifts first
+corner readiness to tick
+eight. The original slot
+comparison does not measure
+the altered decoder.
+It assumes the next stage
+can accept the form in its
+stated slot and the new
+order within K can be
+supplied without another
+input-port conflict.
+
+Tap both paired returns
+and the inverse requires
+no tag state lasting from
+one return to the next.
+This still needs a local
+snapshot from the K seam
+to each tagged return,
+two bits per live tagged
+dot context. Tap only the
+plus form and the minus
+receiver can infer the
+signed tag by negation
+modulo four. This saves
+five taps per modeled tile,
+but all five tags are
+simultaneously live for
+one cut of the same
+calendar. That requires
+160 B over 128 lanes
+before physical alignment,
+on top of the tags
+still at their dot
+contexts. A partial sum
+recomputed by another
+dot is outside this
+candidate. This gives
+a testable design
+alternative in the
+accumulator and vector
+interface under a matched
+rounded reference. It
+does not establish native
+INT8 support, tag capture
+or timing on the target
+chip.

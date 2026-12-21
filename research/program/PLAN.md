@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-115](history/V2.md#v2-115). Price the phase information needed to preserve separately rounded Winograd planes in a paired issue.
-- **Known.** Eleven exact pair results preserve the unrounded inverse but omit a two-bit phase needed for separately rounded output on a saving triple. The full error profile and a fixed-threshold guard have different state costs.
-- **Next.** Check accumulator headroom, phase visibility during K and a shared result-port calendar for paying no additional full-width return.
-- **Stop.** A compact code does not establish a feasible phase tap unless its acquisition, encoding, decoding and residency are priced.
+- **Focus V2** · [V2-116](history/V2.md#v2-116). Determine when the phase need not be transported at all under an admitted operand representation.
+- **Known.** Two phase bits fit one exact binary32 integer on the proposed symmetric K256 path. An asymmetric decode delay can still violate the existing inverse bank calendar.
+- **Next.** Derive from reachable operand or product lattices which phase distinctions the paired results already reveal. Compare the resulting tag-free route, charged tap and separate returns.
+- **Stop.** A representation constraint only changes architecture if it preserves the requested rounding reference and leaves operand preparation, service and deadlines feasible.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-115) | Exact algebraic Winograd pairing, error certification, and separate rounding use different observed state. | Test an actual phase-carrying return under the matched rounded contract. |
+| [V2 · Unity](history/V2.md#v2-116) | Return width suffices for phase, while capture and receiver time still determine feasibility. | Check whether operand representation itself can supply or eliminate the phase. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
