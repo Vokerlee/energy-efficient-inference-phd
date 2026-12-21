@@ -3242,3 +3242,72 @@ If the same prefix instead has a known zero suffix,
 its final BF16 value is independent of \(n\), and
 no such bits need survive. A smaller output alphabet
 does not determine the continuation width.
+
+## Positive suffixes can still cross every rounding midpoint
+
+For the [FP32 prefix family](#bf16-continuations-can-expose-fifteen-silent-fp32-bits),
+let \(u=2^{-23}\) and \(p_n=1+nu\) for
+\(0\le n<32768\). Use a suffix consisting entirely
+of nonnegative BF16 products with unit weight.
+For two prefixes \(p_n<p_m\), choose the suffix
+sum \((32768-n)u\), using its high and low base-256
+digits as two BF16 terms in fixed order. Both
+terms and all FP32 updates are exact. Both paths
+stay in the positive FP32 binade \([1,2)\).
+The smaller prefix reaches the BF16 midpoint
+\(1+32768u\) and rounds to \(1\) by the even tie
+rule. The larger one crosses it and rounds to
+\(1+2^{-7}\). Thus nonnegative accumulation and a
+fixed exponent binade still allow every adjacent
+pair of this family to be separated. No cancellation
+or FP32 rounding transition is needed.
+
+## A phase certificate for an ordered BF16 continuation
+
+Let the reference accumulator be FP32 with
+round-to-nearest-even, and let its positive prefix
+and all of its ordered suffix states stay in one
+normal binade \([2^E,2^{E+1})\).
+The FP32 step is \(u=2^{E-23}\) and the BF16
+step there is \(g=2^{E-7}=2^{16}u\).
+If all exact suffix products and internal offsets
+are multiples of \(g\), each original FP32 update
+is exact in that binade. Consequently the final
+state is \(p+mg\) for an integer \(m\). BF16
+rounding is exact rounding of this value to the
+indexed grid of step \(g\), including the possible
+rounded result at its upper endpoint. Writing
+\(Q_g\) for this rounding:
+- If \(p\) is not a midpoint, \(Q_g(p+mg)=Q_g(p)+mg\)
+  for any \(m\).
+- If \(p\) is a midpoint, the same equation holds
+  for even \(m\). For odd \(m\) the opposite
+  direction at the midpoint is selected.
+
+Thus an early BF16 code suffices for the numeric final
+output if the products are known multiples of \(2g\),
+or if the prefix is known not to be a midpoint.
+The stronger \(2g\) rule on each term is sufficient,
+but an even sum of grid offsets also suffices.
+If only the multiples-of-\(g\) condition is
+guaranteed, retain a three-valued tag for whether
+the prefix is below its rounded code by \(g/2\),
+above it by \(g/2\), or not a midpoint. When \(m\)
+is odd, the tag gives a correction of \(-g,+g,0\)
+respectively to \(Q_g(p)+mg\). The tag resolves
+the two distinct ties that can share one rounded
+even code. This is a result about the final output.
+Intermediate readers still require their own
+certificate, and the proposed integer-grid update
+is distinct from seeding an unchanged FP32 pipeline
+with the rounded prefix. A rounded seed can itself
+take an exact intermediate out of the binade.
+
+For reference, the previous prefix family with at
+most 32 late terms drawn from \(\{0,2^{-6}\}\)
+satisfies this rule with \(g=2^{-7}\) and even
+offsets. The prefix code \(1\) and a legal suffix
+grid sum suffice. The support still includes nonzero
+updates. This is a controlled comparison with the
+positive midpoint-crossing family, not a rate claim
+for a native model.
