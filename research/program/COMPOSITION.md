@@ -6230,3 +6230,186 @@ hardware already has. Either
 reference needs to be selected
 before comparing service and
 accuracy.
+
+## One shared phase in the scaled integer F(2,3) basis
+
+The [independent-plane phase result](#what-the-winograd-inverse-can-infer-about-plane-precision)
+permits arbitrary integer reductions.
+Consider instead the actual integer
+operand transform from the
+[paired tile construction](#combining-independent-winograd-planes-in-a-wider-k-issue),
+with the integer weight transform
+scaled by two on both axes and
+no rounding of either transformed
+operand. This gives fewer reachable
+joint phases.
+
+For one axis let \(B\) be the input
+transform and \(G\) the scaled
+weight transform, with rows
+\((2,0,0),(1,1,1),(1,-1,1),(0,0,2)\)
+for \(G\). A raw source impulse
+at coordinate \(u\) and a kernel
+impulse at tap \(w\) contribute the
+plane vector \(B_{:,u}\odot G_{:,w}\).
+Its two outer coordinates are even
+and its two middle coordinates
+have the same parity. The latter
+holds because input rows one
+and two agree modulo two, and
+so do weight rows one and two.
+Write \(c=(0,1,1,0)^{\mathsf T}\).
+The one-axis integer generators
+are therefore in the span of
+\(c,2e_0,2e_2,2e_3\), with
+\(e_i\) standard basis vectors.
+All four generators are attainable
+by signed combinations of impulses.
+The impulse pairs \((1,1)\),
+\((0,0)\), \((1,0)\) and
+\((3,2)\) produce respectively
+\(c,2e_0,c-2e_2,-2e_3\).
+
+Expand the two-dimensional bilinear
+transform as a sum over raw input
+and kernel coordinates and then
+over channels. Each generator
+is the outer product of two
+one-axis generators. Any product
+of two even terms vanishes
+modulo four. Thus the sixteen
+integer plane reductions \(P\)
+satisfy
+\[
+   P\equiv z c c^{\mathsf T}
+           +2u c^{\mathsf T}
+           +2c v^{\mathsf T}\pmod 4,
+\]
+where \(z=P_{11}\bmod4\), and
+\(u,v\) are binary four-vectors
+with \(u_1=v_1=0\).
+Each of the 256 such patterns
+is attainable within the raw
+signed four-bit source and weight
+range of the constructed case.
+Indeed the three independent
+entries of each binary vector
+come from putting one even
+axis generator against \(c\).
+The center term comes from
+\(c\) on both axes, with an
+integer multiplier zero through
+three. The
+[hosted control](https://github.com/Vokerlee/tensor-inference-experiments/blob/9f12e5a1e6bb16b44c8754359d2624f3f0d543bf/reports/statistics/2026-12-21-winograd-joint-phase/README.md)
+checks the 144 impulse products
+and constructs all representatives
+with at most nine channels,
+including any two impulses
+needed for \(2e_2\).
+
+**One correction.** Consider
+nearest-even rounding of each
+plane to an even integer,
+before the inverse. If \(z\)
+is even all planes already
+lie on that grid. Otherwise
+only the middle two-by-two
+block has a rounding error.
+Set \(\eta(1)=-1,\eta(3)=1\).
+The output correction to the
+unrounded paired result is
+\[
+  \eta(z)\left(v_1^{\rm inv}
+       +(-1)^{u_2}v_2^{\rm inv}\right)
+      \otimes
+      \left(v_1^{\rm inv}
+       +(-1)^{v_2}v_2^{\rm inv}\right),
+\]
+where \(v_1^{\rm inv}=(1,1)\)
+and \(v_2^{\rm inv}=(1,-1)\)
+are the two middle inverse
+columns. Each factor is twice
+one coordinate vector. Thus
+the correction changes at
+most one spatial corner per
+output lane, by four in
+the scaled integer units.
+After division by four this
+is one underlying integer
+unit. This error is sparse
+per lane. It need not
+occupy the same corner for
+all lanes.
+
+A tolerated receiver can use
+this structure without taking
+the phase bit. For a fixed
+downstream linear coordinate
+with coefficient \(w_{j\ell}\)
+on corner \(j\) of output lane
+\(\ell\), the absolute error
+after division by four is
+at most \(\sum_\ell\max_j
+|w_{j\ell}|\). This follows
+from the one-corner support
+in each lane. Using independent
+errors on all corners can give
+a larger bound. The bound
+does not assert that every
+combination of lane corrections
+is attainable with fixed
+trained weights.
+
+**One bit, and it is needed.**
+Use the same issue forms as
+the unrounded paired basis.
+Let \(S_i=P_{i0}+P_{i1}\)
+and \(T=P_{02}+P_{12}\).
+The low bit of \(z\) comes
+from \(S_1\), because
+\(P_{10}\) is even. For an
+odd value send its other
+bit from the first half
+of the \(S_1\) issue, with
+\(P_{11}\) first. Then
+\[
+   2u_2\equiv S_2-S_1,\qquad
+   2v_2\equiv T-S_0-z\pmod4.
+\]
+The correction corner and
+sign follow. The witness
+keeps weights fixed and
+activates extra source
+impulses only in one input.
+Their plane matrices
+are \(c c^{\mathsf T}\)
+and
+\(c(-2,3,1,2)\).
+They give identical eleven
+exact paired results but
+separately rounded outputs
+\((0,0,0,0)\) and
+\((4,4,0,0)\).
+The difference is supported
+on the two middle rows and
+has the triple null direction
+\((-2,2,2)\) at horizontal
+indices zero, one and three.
+The hosted data provide the
+five fixed filters and both
+raw inputs. All arithmetic
+fits signed four-bit raw
+operands. Therefore some
+extra information is
+necessary even on physically
+reachable integer-transformed
+planes. One bit is sufficient
+and sharp per output lane
+in this reference model.
+Rounding or independently
+requantizing the input or
+weight transforms can destroy
+this reachable residue
+constraint. Independent
+plane tags remain the
+safe interface outside it.

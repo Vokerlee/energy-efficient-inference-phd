@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-116](history/V2.md#v2-116). Determine when the phase need not be transported at all under an admitted operand representation.
-- **Known.** Two phase bits fit one exact binary32 integer on the proposed symmetric K256 path. An asymmetric decode delay can still violate the existing inverse bank calendar.
-- **Next.** Derive from reachable operand or product lattices which phase distinctions the paired results already reveal. Compare the resulting tag-free route, charged tap and separate returns.
-- **Stop.** A representation constraint only changes architecture if it preserves the requested rounding reference and leaves operand preparation, service and deadlines feasible.
+- **Focus V2** · [V2-117](history/V2.md#v2-117). Determine how the structured phase result scales with rounding step and which reader tolerances can eliminate its tag.
+- **Known.** The exact scaled integer F(2,3) basis reduces the separately rounded reference to one necessary phase bit per lane and a single-corner correction.
+- **Next.** Derive the reachable paired kernels for additional practical dyadic steps, then compare phase transport and a tolerance-certified untagged route under the same return constraints.
+- **Stop.** A wider family claim requires reachable witness residues or an explicit bound. A modeled timing window does not establish a hardware tap.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-116) | Return width suffices for phase, while capture and receiver time still determine feasibility. | Check whether operand representation itself can supply or eliminate the phase. |
+| [V2 · Unity](history/V2.md#v2-117) | A bilinear transform restricts the phase a fused return loses, and the correction has structured spatial support. | Establish how much of the restriction survives a changed rounding step or downstream tolerance. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

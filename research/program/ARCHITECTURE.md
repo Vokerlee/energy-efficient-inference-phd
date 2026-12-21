@@ -3057,3 +3057,98 @@ does not establish native
 INT8 support, tag capture
 or timing on the target
 chip.
+
+## Fusing the shared Winograd correction into one corner update
+
+The [joint transform-phase result](COMPOSITION.md#one-shared-phase-in-the-scaled-integer-f23-basis)
+can replace repeated triple
+tags with one bit per lane.
+Attach it to \(S_1\),
+the second paired return.
+The numeric transport can use
+\(2S_1+\text{bit}\), with
+exact integer binary32
+representation under the
+[symmetric byte envelope](#carrying-winograd-rounding-phase-in-a-result-word).
+No full return word is added.
+This still assumes a K seam
+tap for the middle reduction
+and no extra data readiness
+penalty from reversing the
+two halves of that pair.
+
+In the 13-tick abstract
+calendar, the required
+returns \(S_0,S_1,S_2,T\)
+are visible at ticks
+three, four, five and six.
+The last update of each
+corner is at tick seven,
+twelve, fourteen or fourteen.
+For the first corner a
+correction determined by
+the fourth return must
+fit a one-tick decision
+window before the normal
+final update. It can be
+added to that update rather
+than demanding another
+bank write. The claim is
+conditional on this fused
+update service and the
+existing operand readiness.
+It does not prove a
+new physical cycle time.
+
+One retained implementation
+keeps a two-bit partial
+horizontal residue, the
+plus return's low two bits
+until the vertical parity
+is found, and the one
+phase bit. After the
+vertical selector is known,
+the retained pieces are
+the horizontal residue,
+vertical selector, odd
+enable and sign.
+At most five retained bits
+per output lane suffice
+across the return events
+in this implementation,
+or 80 B for 128 lanes before
+alignment. This count excludes
+the usual pipeline latches
+and the internal dot tag
+before its return. After
+choosing the correction,
+only its enable, sign
+and corner remain.
+The [hosted control](https://github.com/Vokerlee/tensor-inference-experiments/blob/9f12e5a1e6bb16b44c8754359d2624f3f0d543bf/reports/statistics/2026-12-21-winograd-joint-phase/README.md)
+uses the abstract release
+calendar to check this
+window and the exact
+rounded result on four
+constructed tiles.
+
+Unlike the
+[per-pair separate rounding path](#carrying-winograd-rounding-phase-in-a-result-word),
+the inverse before this final
+correction consumes unrounded
+paired forms. Its partial
+integer sums can be odd,
+so the earlier even-result
+binary32 guarantee cannot
+be applied to those partial
+sums. In the fixed raw INT4
+construction the documented
+range is below \(2^{24}\).
+For a broader transformed
+byte envelope, use sufficient
+integer inverse width or
+prove every partial sum
+exact before claiming
+binary32 equivalence. The
+wire headroom and the local
+inverse representation are
+distinct feasibility checks.
