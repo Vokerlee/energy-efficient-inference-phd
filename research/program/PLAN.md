@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-135](history/V2.md#v2-135). Determine which feasible directional observations break the scalar-moment ambiguity.
-- **Known.** The joint Gram matrix gives an exact orientation-relaxed relative error test. A nontrivial receiver kernel leaves noncollinear pairs uncertified by those moments alone.
-- **Next.** Derive a safe test for approximate or non-invariant directions already accessible before issue, including complement cross terms and the affine bias.
-- **Stop.** A certificate must improve on the exact reference-norm control at affordable observation and arithmetic cost before another model replay is warranted.
+- **Focus V2** · [V2-136](history/V2.md#v2-136). Test whether cheap signed group observations certify any of the archived precision gains.
+- **Known.** Arbitrary observed directions need cross terms. Their exact joint support follows from two small Gram matrices, with a certified error bracket for the full receiver test.
+- **Next.** Compare uniform and fixed signed group projections against the norm-only and exact-reference controls on the frozen precision replay. Use certified spectral enclosures.
+- **Stop.** A certificate with no additional accepted rows under optimistic observation and arithmetic stops that observation family for these data.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-135) | A joint source Gram matrix gives an exact relaxed relative bound but cannot resolve an orientation hidden by the receiving matrix. | Determine which observable low-cost directions safely refine that bound under an affine or mixed receiver. |
+| [V2 · Unity](history/V2.md#v2-136) | The exact cross support for arbitrary observed directions needs only the residual Gram and a prepared coupling matrix. The full error admits a certified bracket. | Test whether a concrete inexpensive direction closes the gap to the exact precision control before the decision deadline. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

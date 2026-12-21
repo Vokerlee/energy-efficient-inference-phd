@@ -4074,3 +4074,44 @@ precision policy, a norm-only control, shared source moments
 and the additional directional reductions. If the certificate
 never accepts before its issue deadline, the optimization is
 insufficient regardless of its later diagnostic accuracy.
+
+## Pricing an available direction in the precision controller
+
+An activation producer can sometimes emit a group sum, a
+signed sum with fixed signs, or another linear observation
+before the receiving GEMM. Such a direction need not lie
+in an invariant subspace of the receiver. The
+[cross-term test](COMPOSITION.md#accounting-for-cross-terms-of-an-observed-source-subspace)
+allows a fixed orthogonal basis for those observed directions
+and identifies the missing coupling through small prepared
+matrices. In the archived GRN/FC2 contract the offset is a
+prepared constant, so its coupling to the observed and
+unobserved parts may be included in the offline parameters.
+It does not require the two bias-shift dot products of the
+equivalent source-shift formulation. A runtime residual from
+another branch has a different availability contract.
+
+For disjoint fixed signed sums of length 64, scaling each
+by \(1/8\) gives orthonormal directions with dyadic
+coefficients. The source and residual each need the signed
+sum on the selected groups, and the Gram summary needs their
+norms and cross product. The coefficients and coupling
+matrices do not require new reads of the full weights per row.
+However the residual sum cannot finish before the candidate
+scale and rounded values exist. If the existing quantizer
+first scans for a scale and then reads the block, the
+certificate is ready only after the resulting reductions.
+Charge any extra lookahead or activation lifetime relative to
+the baseline, including exact fallback before freeing the
+source.
+
+This route targets the remaining
+[precision-only gain](#whole-packet-masks-on-the-archived-convnext-projection).
+First compare a norm-only receiver bound, a group-sum bound
+without the cross terms as an explicitly unsafe diagnostic,
+and the signed joint bound with the static coupling included.
+If the valid certificate fails even with exact observations
+and free preparation, native implementation of those sums
+cannot recover the observed issue gap. If it accepts some
+choices, retest with certified finite statistics, original
+deadlines and the actual costs of obtaining the signed sums.
