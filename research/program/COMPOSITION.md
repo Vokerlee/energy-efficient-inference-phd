@@ -2391,3 +2391,87 @@ and decoder can use the whole hint. At $B=128$
 it needs at least 298 bits. Different common
 hints or a different observed arithmetic
 contract require their own lower bound.
+
+## A code-independent limit for a rounded late observer
+
+Let $X$ and $Z$ be independently variable finite
+values. The early reader knows $X$ and must
+recover $Z$. The late reader knows $f(Z)$ and
+needs only $g(X)$ for specified deterministic
+functions $f,g$. One common message must meet
+both requirements with no other data-dependent
+record. Write $M=|\mathcal Z|$, $K=|g(\mathcal X)|$
+and $J=\max_y|f^{-1}(y)|$. The minimum common
+message alphabet is exactly
+$$
+H=\max(M,KJ).
+$$
+A known affine join $Z=Y+G\odot X$ on fixed-width
+word codes is such a case when the coefficient
+$G$ is available early. Given $X,G$, recovering $Z$
+is equivalent to recovering $Y$. If $Y$ ranges
+over all words independently of $X$, then so
+does $Z$. Fixing one allowed coefficient value
+gives the same lower bound for codes that must
+work before that coefficient is known, but may
+not give a sufficient code in the unknown case.
+
+For the lower bound, a fixed $X$ needs $M$ distinct
+messages. For a largest fiber of $f$, choose a
+representative of each $g$ class of $X$. All $KJ$
+pairs must have different messages. A collision
+between two distinct $g$ classes would fail the
+late reader. A collision within a class but with
+different $Z$ would fail the early reader for its
+fixed representative.
+
+For an optimal code, enumerate the $Z$ values
+as integers $0,\ldots,M-1$, placing each fiber of
+$f$ in a consecutive block, and number the late
+classes $u=g(X)$ from zero to $K-1$. Send
+$(\operatorname{index}(Z)+uJ)\bmod H$.
+For fixed $X$ the translation is invertible on
+all indices, since $H\ge M$. For a fixed fiber of
+$f$, the class-dependent translations place that
+consecutive block in disjoint positions modulo
+$H$, since its length is at most $J$ and
+$H\ge KJ$. This lets the late reader identify
+its required class. The result is a constructive
+form of two-receiver compatible labeling, without
+a priority claim for the underlying coloring
+problem. Independent identical lanes give the
+exact alphabet $H^B$ on a $B$-lane vector by applying
+the same argument to the Cartesian products.
+
+**INT4 geometry at a nearest-even boundary.**
+Let $Z$ be a signed INT4 value and let $f$ divide
+it by four and round to nearest even without
+saturation within this small domain. The largest
+fiber has size five. If the late reader needs all
+of $X$ exactly, then $M=K=16$. The exact common
+alphabet is 80 per lane for known $G$, and the
+same value is a lower bound for any common code
+when unknown $G$ includes a fixed admissible
+value. For 128 lanes this is at least 810 bits
+and therefore four 32 B transfers. This physical
+obstruction no longer depends on the particular
+[residue hint](#one-low-digit-anchors-a-prime-power-word-code).
+
+If instead the only late obligation is the exact
+ReLU of signed INT4 $X$, then its eight distinct
+outputs give $K=8$ and $H=40$. With known $G$, a
+simple six-bit label per lane achieves three
+32 B transfers for 128 lanes. Packing four
+base-40 labels in 22 bits gives 88 payload
+bytes, leaving eight bytes under that aligned
+budget if those grouping operations can be
+served. In this example the exact ReLU is the
+declared output. If any later reader also
+requires the signed preactivation, $K$ returns
+to 16 and the saving disappears. The earlier
+raw $Y$ occupies two transfers, so the common
+three-transfer message still consumes an extra
+early slot in return for avoiding the separate
+late record. The link order and arithmetic to
+form and decode the labels must fit both
+reader deadlines.
