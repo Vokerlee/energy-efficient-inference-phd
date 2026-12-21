@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-110](history/V2.md#v2-110). Recover the joint error bound after conditioning on dynamically selected scales.
-- **Known.** Shared dyadic bits allow exact fixed-scale extrema in linear arithmetic work in the word width. Independent estimates can reject valid branch precision.
-- **Next.** Derive when observed covering scales constrain multiple coordinates via an attaining maximum and check which tensor group layouts admit an exact joint guard.
-- **Stop.** A tighter guard counts toward an architecture only if the relevant scale information is visible in time and it changes a priced path.
+- **Focus V2** · [V2-111](history/V2.md#v2-111). Find a measured scale-group configuration where the witness constraint actually changes a format decision.
+- **Known.** Conditioning on a covering scale imposes a maximum witness. Full phase tails preserve every capped error vector, while additional source bounds can lower the attainable worst case.
+- **Next.** Check actual group and scale relationships and a receiver error target before any replay. Use the criterion to reject cases where the extra scale fact provably cannot help.
+- **Stop.** A statistical distribution or a biased trace maximum does not by itself justify a reachable source bound or a hardware change.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-110) | A fixed-scale guard can retain exact dependence between different roundings of one shared word. | Bind runtime group-scale facts to error reachability and a physical decision. |
+| [V2 · Unity](history/V2.md#v2-111) | A selected scale gives a group witness whose extra information can vanish by rounding phases. | Find an eligible group layout and deadline where conditioning matters. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
