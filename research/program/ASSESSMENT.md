@@ -8,6 +8,10 @@ marker certifies a review, not a stronger result. Change an answer only when
 its claim, evidence, scope or remaining objection changes. Novelty is not
 established by the existence of a derivation.
 
+For a comparable review use the [assessment skill](../../.agents/skills/phd-assess/SKILL.md).
+Its fifteen criteria include literature synthesis and methodology. Scores
+are reported in the conversation unless saving is explicitly requested.
+
 ## V1
 
 **Answer.** Partial. The record contains conditional information bounds,

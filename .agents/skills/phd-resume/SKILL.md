@@ -23,6 +23,9 @@ file. Work from the repository containing `.agents/skills/phd-resume`.
    the same navigator. Distinguish a proof from a measured example.
    A request for status ends here. This skill grants no execution or
    publication permissions.
+   For an explicit dissertation evaluation or a spiral reflection, use
+   [phd-assess](../phd-assess/SKILL.md). Ordinary resumption does not require
+   a new scorecard. Report scores only in the conversation unless asked to save them.
 4. Before writing, follow the [storage protocol](../../../research/program/STORAGE.md).
    Record changed conclusions, limits, evidence and reopening conditions.
    Propagate only affected summaries. Run the owning repository checks.
