@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-044](history/V2.md#v2-044). Use format invariants available at the cut to protect exact downstream quantization.
-- **Known.** Equal late extrema can require eight or sixteen bits of retained state. Scale congruence can protect an exact floor result without a range pass.
-- **Next.** Make the admission and fallback decision for a physically priced matrix-to-vector interface.
-- **Stop.** A nominal scale does not preserve ties or other rounding decisions without an appropriate residue guarantee.
+- **Focus V5** · [V5-004](history/V5.md#v5-004). State exactly when earlier format disclosure changes a physical checkpoint.
+- **Known.** A timely descriptor permits three retained-record writes for two rows. An unresolved assignment needs four even if only one row will be wide.
+- **Next.** Compare this joint result with the strongest compiler and interface defaults, and identify what a complete claim can defend.
+- **Stop.** A payload reduction is insufficient if the descriptor, source retention or fallback consumes the same constrained slots.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](history/V2.md#v2-044) | Late operand congruence can halve the exact record at unchanged extrema. | Identify which real interfaces can supply and exploit the format guarantee. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
-| [V5 · Application](history/V5.md#v5-003) | Cold fills and context residency separate regimes with different accumulator and throughput requirements. | Compare with real programmed-context service and late-output constraints. |
+| [V5 · Application](history/V5.md#v5-004) | Timely format disclosure can make an exact checkpoint feasible within fewer physical slots. | Identify devices and graphs where existing control and packing cannot already achieve it. |
 
 ## Route through the work
 
