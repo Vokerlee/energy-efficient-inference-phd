@@ -1339,3 +1339,78 @@ these cases. The
 also shows why a new route would still require an
 arrival and completion certificate on both shared
 resources before claiming a latency advantage.
+
+### A replay traffic bound independent of row grouping
+
+For the same exact replay, one work item is an N128
+output block for one spatial row, reduced through $K$
+distinct weight panels. It visits each panel once in the
+specified arithmetic order. Let $m$ be the number of
+work items and $R$ the maximum number of simultaneously
+live partials. Count all locations that can preserve
+such a partial without crossing the priced DMA boundary,
+including accumulated values in matrix registers. Suppose
+at most $c$ of an item's necessary panels are already
+available on the local side when that item becomes
+live. Include programmed, prefetched and pinned weights
+if they can be used without another charged transfer.
+Panel sizes are $w$ bytes for this bound. A fetched
+panel may serve many live work items.
+
+With no spills, at least
+$$
+F \ge \left\lceil\frac{m(K-c)_+}{R}\right\rceil
+$$
+fresh panel fetches are required, independently of
+row grouping, interleaving or prefetch order. For each
+item, charge the first local availability of every panel
+that was absent at its birth to its transfer while the
+item is live. Each charged fetch can serve at most $R$
+items this way. An item started after that transfer
+can use the retained panel, but counts it among its
+already available panels instead. This accounts for
+early prefetch and reuse across item lifetimes without
+assuming aligned cohorts.
+
+If there are $s$ spills followed by reload of a complete
+partial, with $a$ bytes per partial and all spill traffic
+on the same boundary, split each work item into
+resident episodes. Each episode may start with up to
+$c$ panels already available. Counting once again gives
+$RF+cs\ge m(K-c)$ and the combined traffic bound
+$$
+wF+2as\ge \frac{w}{R}m(K-c)
+                 +\left(2a-\frac{wc}{R}\right)s.
+$$
+This variant allows interrupted service but does not
+grant a cheaper encoding of the spilled partial.
+If $2a>wc/R$, spilling raises the lower bound on
+combined traffic even when it could improve timing.
+
+For the SDXL C512 replay there are 262,144 spatial rows
+and four N128 blocks per row, thus $m=1{,}048{,}576$.
+Each item needs $K=36$ panels. A 2 MiB result arena
+with a 512 B FP32 partial gives the optimistic
+$R=4{,}096$, granting the whole arena to these partials.
+At $w=32{,}768$ B and $c=4$, the weight traffic lower
+bound alone is 256 MiB, equal to the full raw reread.
+The bound still excludes a strict DMA saving even
+if the compact seed costs nothing to fetch. Using
+fewer than four resident panels only raises the weight
+bound, and complete-partial spills raise the combined
+bound because $2a=1{,}024$ B and $wc/R\le32$ B under
+this cap. A candidate in this replay class needs more
+than four locally available panels at some item births,
+a larger effective live-partial budget, or a change
+of numerical representation or contraction.
+
+This does not show that the device has at most four
+such panels. The argument arena may support more,
+subject to the simultaneously resident LHS, weight
+delivery and control requirements. The result is a
+condition against which a proposed cache and schedule
+can be checked. At C256 with $K=18$, the corresponding
+weight-only bound at $c=4$ is 224 MiB, below the
+512 MiB raw reread, so this bound does not exclude
+that case. No native timing or unmodeled operand
+format is inferred.
