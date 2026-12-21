@@ -4457,3 +4457,50 @@ That does not double useful issue rate if the
 control and candidate both issue one physical
 packet or the reader must first regenerate the
 whole BF16 vector.
+
+## Share BF16 frame reduction reads without changing the fence
+
+The [mergeable numeric summary](FORMAT.md#merge-exact-bf16-frame-evidence-in-the-producer-pass)
+can be fed from the same raw BF16 lanes as a
+normalization statistic. In the archived 32-group
+shape, storing all summaries costs 164 bytes if
+densely packed, or 256 bytes with an eight-byte
+entry. These costs are separate from copies needed
+in a reduction tree, headers and the original
+normalization statistics. A partition can emit the
+same summary as a serial scan. This permits overlap
+with existing statistic reductions if their input
+values and spatial group ownership match. It avoids
+a second source traversal solely for choosing a
+frame. Publication must still wait for the last
+contributor used by the bound.
+
+The [archived GroupNorm stream](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-groupnorm-stream/README.md)
+has early groups that are already spatially complete
+at its entry root and late groups constrained by
+outstanding Conv1 contributions. A summary computed
+by the producer can accompany the early roots. If
+instrumentation starts only at the consumer, the
+already saved normalization statistics cannot be
+assumed to include the new descriptor. For the late
+groups, the descriptor for the whole group remains
+unavailable at an earlier partial transpose. The
+raw storage used by that transpose cannot be
+charged as narrow under a full-group dynamic frame
+unless there is an independent early guarantee.
+
+After a root, use a planned read of the retained
+raw tensor to produce narrow codes. Examples are
+the existing normalize-and-replace read or a
+matching consumer read. If both would otherwise
+emit their result directly without a retained buffer,
+inserting a narrow backing store may add a new
+write and subsequent read. If the operation instead
+rewrites locations already storing raw words, only
+the capacity after that rewrite and the bytes on later
+reads can change. Earlier raw allocations and reads
+are still present in the peak. Thus shared observation
+alone does not alter the published barrier or prove
+that a tight spatial fence fits. The physical change
+to test is whether the later live interval rather
+than the unavoidable initial raw interval is binding.

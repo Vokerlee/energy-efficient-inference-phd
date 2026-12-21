@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-145](history/V2.md#v2-145). Test whether a producer already observes the exact narrow-frame admission metadata before its reader consumes the row.
-- **Known.** Exact residual coding requires both span and common dyadic residue. Individually compressible completions can demand incompatible first codes.
-- **Next.** Price a merged metadata reduction in an existing normalization producer pass against retaining or restoring raw BF16.
-- **Stop.** Require earlier useful publication or a live-capacity reduction after charging the same reader and fallback obligations.
+- **Focus V2** · [V2-146](history/V2.md#v2-146). Determine when post-root narrowing can reduce peak live storage despite an unavoidable raw prefix.
+- **Known.** Exact BF16 frame evidence has a 41-bit mergeable summary. Sharing producer reads does not remove a late spatial fence.
+- **Next.** Compare peak raw, replacement and post-root intervals against a static release or placement, with the normalization reader and fallback included.
+- **Stop.** Require a strict capacity or deadline difference that survives the best exact static route.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-145) | Exact frame feasibility depends on span and residue. Early irrevocable issue requires the frame to cover possible continuations. | Test metadata visibility and a strict capacity or service improvement without extra source reads. |
+| [V2 · Unity](history/V2.md#v2-146) | Exact frame evidence can share producer reads with bounded summary state. Root visibility still controls valid publication. | Determine which lifetime interval sets the peak after charging replacement and readers. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
