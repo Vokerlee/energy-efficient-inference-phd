@@ -600,3 +600,59 @@ bound. The convolution packing argument is an information bound at a
 physical interface. The first can resolve a candidate even when the
 second is weak. Only the second in this comparison applies regardless
 of the internal lowering as long as its interface assumptions hold.
+
+### Joint removal of capacity and read service in an archived Wan cut
+
+Use the [paced direct-convolution calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/7329297d78bef6e9f6f92e6c71873a45a713abb4/reports/statistics/2026-12-20-wan-subframe-last-read/README.md)
+on the six captured frame spans. Keep the 128-tick spacing between
+subframe intakes, prepared weights, order within each direct
+reduction, paid FP32 feedback, and exact result under that arithmetic.
+The same input and output obligations apply at both local read rates.
+The task scope is the serial subframe model with a fixed unthrottled
+producer. It does not cover changed arithmetic, arbitrary lowering
+or earlier release inside a dispatch.
+
+Take a common deadline of at least 3,568 model ticks. Start with a
+12 KiB installed arena and 128 B/tick local reads. Both of these
+reductions are feasible separately.
+
+| Installed arena | Local read service | Result within the modeled deadline |
+|---:|---:|---|
+| 4,096 B | 128 B/tick | An [addressed direct schedule](https://github.com/Vokerlee/tensor-inference-experiments/blob/9e007de655121e06b6edb611ba39c9431492dd77/reports/statistics/2026-12-20-wan-subframe-addresses/README.md) finishes at 3,532 ticks. It uses one 1,536 B source slot, three 512 B result slots and the 1,024 B reserve. |
+| 12,288 B | 32 B/tick | The archived slower schedule finishes at 3,568 ticks. An independent pool allocation described below fits within 11,264 B. |
+| 4,096 B | 32 B/tick | [The compulsory intake bound](https://github.com/Vokerlee/tensor-inference-experiments/blob/e23c12bbce16bcad296be3f8eb4eb75e5c58cfc2/reports/statistics/2026-12-20-ingress-release-screen/README.md) requires at least 6,656 live bytes for any eligible split schedule. No placement can implement the two reductions together. |
+
+For the slower schedule the live peak is 6,656 B, including the
+1,024 B reserve. At every allocation event at most three 1,536 B
+source portions and at most eleven 512 B result words can be
+live. These are separate upper estimates obtained by giving each
+kind all 5,632 nonreserved live bytes. Reserve fixed pools of those
+sizes. Each slot can be assigned at compile time from the recorded
+lifetimes using any free slot of the right pool. The fixed-size
+pools need $1{,}024+3(1{,}536)+11(512)=11{,}264$ B including the
+reserve. No movement or extra copy is needed for placement. This
+is a conservative installed upper bound derived from the archive;
+6,656 B by itself is only a live upper bound for that slow witness.
+This model has no address-dependent bank contention.
+
+The exclusion comes from the last reader and the compulsory intake
+sequence. It persists despite granting relaxed timing inside the
+cut, as long as a reader releases its source at dispatch completion.
+In this restricted domain it is an architectural decision using
+the same numerical route. Faster service unlocks a smaller arena.
+Reducing width while keeping the arena is possible, but reducing
+both is impossible. The 48-tick continuous intake is an independent
+countercondition. Even with 128 B/tick reads the addressed direct
+calendar needs 6,656 B there. The result therefore does not justify
+an unconditional 4 KiB arena for a device that must support both
+arrival profiles.
+
+The [LTX disclosure comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/c2e8ece3449f28b353e81cf9d3a6412706e48348/reports/statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md) needs the reader
+descriptor to arrive during execution for its guarded advantage.
+The [SANA compact lease comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/a3ed671d85d39dfd94fcacb4dd2719bf0bd72591/reports/statistics/2026-12-20-sana-skip-compact-lease/README.md) needs bounds on
+recoding time and overflow before admitting a client. Neither
+missing condition is needed for the restricted Wan result. Extending
+Wan to a hybrid direct and Winograd device still requires a shared
+acceptance test across arithmetic paths, charged prepared weights
+and a banking model. The recorded Winograd peak cannot substitute
+for those checks.
