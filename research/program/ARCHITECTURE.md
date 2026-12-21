@@ -444,3 +444,104 @@ may already support the placements or lack the link slots,
 independent internal path or input preparation rate that make
 the witness possible. Those conditions need verification
 before proposing a hardware-only feature.
+
+## Cold starts and the cost of changing weight contexts
+
+The local-inverse schedule assumes that an issue can select
+any of sixteen transformed weight panels without occupying
+an extra matrix or link slot. A panel merely present in
+argument memory may still require a separately charged
+programming transaction. These cases impose different
+constraints.
+
+**Cold link with issue-ready contexts.** Let $T$ count the
+tiles in one finite call. Keep the same C128, K128, N128
+comparison, with weights supplied once per call. Each weight
+panel is 32 KiB. Local Winograd has sixteen panels; direct
+im2col has nine, reused across its four spatial positions.
+The otherwise unchanged boundary demands are 6,144 B per
+local tile and 11,264 B per direct tile. Thus the local route
+has strictly smaller total compulsory link volume only when
+$$
+T>\frac{(16-9)\,32\,768}{11\,264-6\,144}=44.8.
+$$
+This volume crossover does not determine elapsed time.
+For example, at 384 B/tick a sufficient test for the
+local execution to beat any direct schedule in the same
+menu is
+$$
+1366+16T+d<
+\max\left\{36T,\left\lceil
+\frac{9\cdot32\,768+11\,264T}{384}\right\rceil\right\}.
+$$
+The left side is a constructive upper bound if all weight
+delivery can be completed in 1,366 ticks and $d$ bounds
+remaining startup and drain beyond the 16-tick tile periods.
+The right side grants the direct plan perfect overlap of
+transfers and issues. It still charges the exact direct
+compulsory volume. If $d=16$ in the declared schedule, the
+strict inequality holds from $T=47$ onwards. At $T=46$
+the link lower bound and local upper bound coincide. This
+is a conditional guarantee; the 16-tick tail allowance is a
+parameter example. If the weights cannot be made issue-ready
+by the link transaction alone, load plus programming replaces
+the weight-delivery term. Conversely an independently priced
+weight channel or warm retained panels change both estimates.
+
+**One programmable context with serial programming.** Suppose
+each cohort consists of $g$ tiles, all needing the same
+sixteen distinct panels. There is one active programmed
+context, with no free switch among resident panels. For a
+cohort that uses each panel in a single activation interval,
+each interval must issue that panel for all its tiles. Just
+before the interval that first makes a spatial output ready,
+the earlier coordinates span four spatial receiver directions
+per tile. Indeed, the first soon-ready output has eight of
+its nine products already captured, and those eight contain
+the independent two-by-two subset in the
+[live-rank proof](METHODS.md#live-rank-when-a-linear-receiver-can-emit-early).
+Assuming independent tiles, the joint prefix map is block
+diagonal with rank $4gN$ and no output is yet ready. This
+gives a linear-state lower bound, attained at the level of
+state coordinates by separate tile streams with four
+accumulators per tile. The independence premise holds,
+for example, on an admitted model with non-overlapping
+source patches and a diagonal channel mapping. Overlapping
+patches or a finite format with a different coding budget
+require a reachable-domain bound. The per-tile state
+scheme gives a constructive space cost in FP32 independently
+of the rank lower bound.
+
+For an arena measured in slots of 512 B and reserved for
+that four-vector FP32 scheme, $g\le\lfloor B/(4\cdot512)\rfloor$
+for an arena of $B$ bytes, before staging and result queues.
+For $H$ sequential cohorts with one active context, at least
+$16+15(H-1)$ programming events are necessary starting cold.
+Only one context can carry across a cohort boundary. A fixed
+row-major order that does not share the last context of one
+cohort with the first of the next charges sixteen per cohort
+and preserves the earlier inverse schedule. If programming
+occupies $\gamma$ ticks on the same serialized resource as
+matrix issue, the matrix demand is at least
+$$
+16T+\gamma[16+15(H-1)] .
+$$
+The warm 16-tick period is impossible under this serial
+contract with positive $\gamma$ and repeated finite cohorts.
+An increased cohort size amortizes programming and increases
+required live receiver state. This statement concerns plans
+that program each context once per cohort. Interleavings
+that jointly reuse extra contexts, spill partial state or
+recompute have other costs and require a different bound.
+The proof gives a design distinction: fast issue selection,
+simultaneous receiver capacity and cold bytes cannot be
+exchanged using a single number for cache residency.
+
+The [finite convolution context archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/d43f10d96eece1bdd1a4baadf57f0fbb7b440ebc/reports/statistics/2026-12-16-conv-weight-contexts/README.md)
+already separates prepared weight fills and live staging.
+Its mixed routes sometimes fail even an optimistic lower
+bound although some coefficients can be shared across modes.
+It does not charge programming beyond a fill. The bounds
+above explain why adding that missing service can change the
+hardware choice even when the argument SRAM can hold every
+prepared weight panel.

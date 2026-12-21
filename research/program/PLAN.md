@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [V5-002](history/V5.md#v5-002). Price placement of a streamed inverse across a shared matrix link.
-- **Known.** A modeled region has a strict tile-period gap against the stated external and direct routes at common exact output. Lossless eight-bit return can remove the wire-volume gap.
-- **Next.** Identify which numerical domains and physical interfaces supply this region, including useful short runs and weight delivery.
-- **Stop.** A fast steady-state schedule does not imply a hardware feature if preparation, return coding or current interface flexibility changes the comparison.
+- **Focus V5** · [V5-003](history/V5.md#v5-003). Distinguish cold bytes, program-ready weight contexts and live receiver state.
+- **Known.** A local inverse wins the shared-link volume comparison after 44.8 tiles under the cold fill model. One active context can force four live accumulator vectors per independent tile when fills are amortized by cohorts.
+- **Next.** Carry simultaneous numerical and physical obligations into a device decision that remains valid under stronger static schedules.
+- **Stop.** Prepared weight residency does not establish one issue-ready context per cycle.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](history/V2.md#v2-039) | A change of basis connects minimum live state, update service and finite exactness. | Identify the architecture conditions that make this joint witness useful. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
-| [V5 · Application](history/V5.md#v5-002) | A local inverse meets a target cadence that two idealized alternatives miss under the declared interface. | Validate attainability of the service and numerical assumptions on the target class. |
+| [V5 · Application](history/V5.md#v5-003) | Cold fills and context residency separate regimes with different accumulator and throughput requirements. | Compare with real programmed-context service and late-output constraints. |
 
 ## Route through the work
 
