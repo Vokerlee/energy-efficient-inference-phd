@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-084](history/V2.md#v2-084). Test the paired-plane route at the actual boundary for operand preparation and precision.
-- **Known.** A charged warm 13-tick calendar is feasible under explicit update, latch and egress service. Every saved matrix issue adds a repeated operand, and cold weights can bind.
-- **Next.** Determine whether the route survives legal per-plane scale variation and what the minimal sufficient scale interface is.
-- **Stop.** A common-scale integer schedule cannot be credited on hardware that must rescale separate plane contributions after a mixed accumulation.
+- **Focus V2** · [V2-085](history/V2.md#v2-085). Test whether a legal dynamic scale observation arrives before paired Winograd issue.
+- **Known.** Exact two-plane admission can reduce to one exponent-difference interval. An alternate compatible tree can preserve fusion while changing its preparation and inverse schedule.
+- **Next.** Connect the interval to existing scale publication and the required weight shifts or prebuilt contexts; price fallback at the same deadline.
+- **Stop.** A passing numeric flag gives no gain if preparing the newly scaled weights or applying lane scales serializes the bottleneck.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-084) | The exact inverse compression yields a matched warm schedule only with charged update, link and feed capabilities. | Verify common scales and preparation on an actual or archived format path. |
+| [V2 · Unity](history/V2.md#v2-085) | A downstream inverse and represented input scales together determine which wider issues are numerically legal. | Establish timely scale and context service for a common reference. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
