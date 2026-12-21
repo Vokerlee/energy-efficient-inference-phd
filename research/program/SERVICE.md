@@ -931,3 +931,107 @@ direct or transformed path after observing the choice.
 A different retained representation can be justified
 only if it frees a real reservation, reduces a priced
 critical interval, or both under that same control.
+
+## When phased matrix returns change the convolution decision
+
+The [archived composed calendar](#a-transform-service-threshold-for-a-local-inverse)
+commits all sixteen transformed products before starting
+the local return stage. Even with zero transform work, its
+first local-inverse tile needs at least 160 slots, versus
+144 for archived im2col. Changing only the link order
+cannot remove that first-output obstruction: the first
+local product tile is not available at the vector unit
+until the full serialized drain ends. The issue here is
+when the matrix producer releases a vector, independently
+of how many vectors the inverse must retain.
+
+Consider the same 6×6, C64, K128 geometry and source
+readiness, warm weight panels, whole-tile operand preparation
+and whole-tile receiver service. Change the producer
+contract so a final FP32 vector is available at the end of
+each completed reduction and its return can overlap later
+matrix issues. The receiving and matrix stages remain
+independent. Permit any external link order respecting
+dependencies, at the same rates as the archive. Keep
+contiguous, non-interleaved matrix service within each
+tile. An input transform still takes four additional slots.
+The local inverse uses four slots for its 24 vector adds:
+eight first horizontal adds, eight second horizontal adds,
+four first vertical adds and four second vertical adds.
+This respects the archive's limit of eight adds per slot
+and accounts for the dependence depth in the ordinary
+separable implementation.
+
+For the local inverse, prepare the four tiles during
+slots 52–72, 72–92, 92–112 and 112–132, written as
+half-open intervals. Send LHS tiles 1–3 at 72–88,
+92–108 and 112–128. Execute consecutive matrix tiles
+from 88 to 216, each taking 32 slots. Completed planes
+use the internal link for two slots apiece. The last plane
+of each tile arrives at 122, 154, 186 and 218. The inverse
+then completes at 126, 158, 190 and 222. Emit the four
+spatial tiles at 128–136, 158–166, 190–198 and 222–230.
+LHS tile 4 uses 136–152, so the first spatial emission
+does not delay its matrix start at 184. The first and last
+receivers finish at **140 and 234**. With an effective
+inverse-and-ready delay $v$ per tile after its final
+internal return, the same schedule family finishes
+the first tile at $\max(128,122+v)+12$ and the last
+at $230+v$ for $0\le v\le 9$: start the first
+emission as soon as both inputs are ready and schedule
+LHS tile 4 after it.
+
+Retiming the direct comparator under the same new producer
+contract matters. Prepare it on the same four intervals.
+Send the first two LHS tiles at 72–92 and 92–112. Each
+direct tile needs 40 matrix slots and each spatial
+result becomes available after five issues, or ten slots.
+Matrix service runs consecutively from 92 to 252.
+Return the four results of tile 1 at 112–114, 114–116,
+122–124 and 132–134. Send LHS tiles 3 and 4 at 134–154
+and 154–174. Return tile 2 at 174–182, then tiles 3 and
+4 as each result becomes available. The final result is
+returned at 252–254. Charging the same four receiver
+slots after each complete spatial tile gives **138 and
+258**. These direct first and last times are tight under
+the declared batching contract. The first matrix tile
+cannot start before 92. Completing one tile or all tiles
+takes at least 40 or 160 matrix slots, respectively, and
+its last output incurs two return and four receiver slots.
+Thus the phased local path saves 24 slots at the end but
+still misses a 138-slot first-tile deadline. For example,
+deadlines of 140 for the first tile and 240 for the last
+are met by the displayed local schedule and are impossible
+for this direct lowering in the stated class.
+
+The shared boundary carries 24,576 B for the local path
+and 28,672 B for direct, including all LHS and spatial
+returns. Local adds 32,768 B of internal returns. Both
+schedules can conservatively reserve all four tiles'
+temporary data. Local arguments take at most
+$16\cdot32{,}768+4(4{,}096+8{,}192)=573{,}440$ B,
+including warm weights, LHS vectors, captured FP32 source
+and its separate transform intermediate. Local results
+and neighboring staging take at most 102,400 B with space
+for all 16 products, all 24 inverse additions, both copies
+of the four spatial vectors per tile and a separate
+512 B return latch per tile, rounded up. Direct requires
+five resident panels and no inverse workspace. These
+reservations fit the respective 2 MiB budgets. They are
+conservative capacities, not port counts: the proof
+requires the stated independent local return access,
+a vector unit and state ports that sustain the explicit
+four-slot inverse, and an external arbiter supporting
+the listed order. If the matrix producer exports a
+whole batch atomically, these schedules do not apply.
+
+There is a common exact-value witness on the
+[bounded integer family](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
+with zero padding from 64 to 128 reduction lanes for
+the transformed convolution. Direct and transformed
+operations then have equal spatial outputs, excluding
+signed-zero distinctions. The timing result is a
+deduction from archived inputs and a modified producer
+contract. It is not a recorded device or model run,
+and it does not establish a win over direct paths with
+different input preparation granularity or matrix mappings.
