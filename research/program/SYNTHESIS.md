@@ -56,7 +56,9 @@ issue are distinct capabilities.
 The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
 and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
 show how competing edges fill a service window. An earlier slot or
-one exact shared update can change feasibility.
+one exact shared update can change feasibility. The
+[K-packet test](SERVICE.md#when-processing-k-packets-early-shortens-the-late-path)
+subtracts padding and unhidden work from early issue savings.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
