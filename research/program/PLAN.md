@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-088](history/V2.md#v2-088). Identify eligible spatial or spatiotemporal reductions with real unused K.
-- **Known.** The exact fusion count extends across axes. Ordinary narrow planes beat paired ones on the full K-aligned temporal Wan shape, while small planes and short tails can benefit.
-- **Next.** Use archived operator shapes to choose an eligible physical cut and price continuation, scale availability and the strongest narrow fixed baseline.
-- **Stop.** A lowered count compared with a wide route has no value claim if the ordinary narrow implementation is already faster at the same accuracy.
+- **Focus V2** · [V2-089](history/V2.md#v2-089). Validate a selected high-resolution C128/N128 decoder slice against both narrow baselines.
+- **Known.** Geometry identifies five SDXL and six SANA-Sprint candidate calls. The small-C 3D Wan candidate loses to the stronger spatial-plus-direct-temporal control.
+- **Next.** Locate exact activation and weight evidence for one selected layer; if unavailable, validate the synthetic finite datapath separately and keep the model-level claim open.
+- **Stop.** A shape-only issue count cannot establish numerical acceptance, actual latency or energy at model scope.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-088) | Exact algebraic sharing improves hardware issue only in defined width regimes; a matched narrow static route can reverse the result. | Identify source shapes with unfilled K and verify their complete service paths. |
+| [V2 · Unity](history/V2.md#v2-089) | A geometry gate retains high-resolution decoder cases and rejects an apparently attractive 3D route against the strongest available partial transform. | Verify accuracy and paid service on the chosen layer. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
