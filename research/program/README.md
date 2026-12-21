@@ -8,12 +8,19 @@ more temporary data. A smaller activation can still require the original
 operand for a later reader. Designing from operation counts alone can
 therefore select a device that cannot execute the intended graph on time.
 
-**Central idea.** Start with what the application must preserve. Identify
-which requirements survive a change of implementation. Then ask which
-capabilities a common device can relinquish across the workload family.
-A common physical interface gives one way to derive such requirements
-from receiver accuracy. Feasible executions and necessary conditions
-then [bound the choices for the family](METHODS.md#certifying-choices-for-the-family).
+**Central question.** Given a family of mixed tensor graphs,
+which intermediate distinctions must remain observable for
+the required outputs, and by which physical event? Derive
+what state, metadata and service a device needs to preserve
+them. The [receiver disclosure comparison](ARCHITECTURE.md#the-receiver-must-be-known-before-the-information-it-needs-is-selected)
+is a worked case: changing when one fact becomes visible
+changes the feasible checkpoint and the useful operand
+message, even at equal exactness. This is a joint prediction
+about information, representation and timing. A
+[family certificate](METHODS.md#certifying-choices-for-the-family)
+then determines which capabilities a shared device can
+remove and names the legal alternatives that would refute a
+proposed restriction.
 
 ## Findings to carry forward
 

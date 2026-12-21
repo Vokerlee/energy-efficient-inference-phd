@@ -951,3 +951,117 @@ without a separate wide round trip. The documented ISA
 alone gives no guarantee that this changes a deadline,
 nor a reason to require hardware if the compiler can
 already schedule the classified record within budget.
+
+## The receiver must be known before the information it needs is selected
+
+The [common clamp-or-floor result](COMPOSITION.md#a-common-record-before-the-late-receiver-is-selected)
+gives a case in which independently optimized numerical
+and control choices cannot be composed. It yields a
+physical checkpoint decision if the two implementations
+are compared at the same interface, rather than at their
+respective best control assumptions.
+
+Consider the proved integer receiver pair, with at most
+four early operand bits per lane and independent inputs
+in 128 lanes. The early message is produced per lane.
+The vector receiver uses a common operation selector for
+all lanes. Allow arbitrary joint encoding of the first
+bank's lane records after their messages are observed,
+and grant the strongest legal decoder. Fix the deadline
+at which both uncompressed operands must be released.
+There is no other reader, replay or shadow copy in the
+comparison. Fused writes and codecs are allowed if they
+maintain that contract.
+
+With the receiver known before the early messages, use
+the optimal range message for clamp and residue message
+for floor. The first bank needs at most 14 bits per
+lane in either case, and the second needs 12. Packing
+those fields in 128 lanes takes 224 B and 192 B. At a
+32 B transfer granularity, this is seven writes and six
+writes. The group selector can be one separately visible
+control bit. It must arrive early enough to select the
+message generator as well as the checkpoint codec.
+The witness assumes the codecs can fill the writes and
+that generation and transmission of the per-lane operand
+messages are reserved at both placements. Input buffers,
+metadata layout and decoder readout need separate
+reservations. The numeric result supplies the payload
+witness and does not price an implementation of those
+codecs.
+
+If both programs are still possible at the write, the
+same arithmetic and message budget cannot fit the
+224 B first-bank record. In each lane choose a largest
+message bucket. These choices can be realized together
+by independence. For each such bucket there are more
+than $2^{15}$ distinguishable histories at the first
+bank. Any two vectors of class labels that differ in
+one lane can be separated by a common continuation
+choosing the operation and value that witnesses the
+difference in that lane. This remains true when the
+operation is common to all lanes. Thus even a joint
+first-bank code needs over $128\cdot15$ bits, or
+over 240 B. The second bank independently needs at
+least 192 B in the same fixed-message comparison.
+On a shared record port the total is consequently
+over 432 B, at least fourteen 32 B writes. The
+mode-visible codec needs thirteen. The lower bound
+is conditional on the separate four-bit-per-lane
+early messages. A richer joint observation path can
+change it and is a distinct implementation.
+
+### Disclosing the receiver after the message can also be too late
+
+Suppose the first-bank writer learns the receiver before
+writing but the four-bit message function was already
+fixed without it. It may now use different codecs for
+the two receivers. In a largest bucket, let $p\ge4096$
+be its population and $r$ its count of residues modulo
+256. A first-bank 14-bit record for the floor receiver
+requires $512r+1-\boldsymbol{1}\{0\in R\}\le2^{14}$,
+where $R$ is the bucket's residue set. In particular
+$r\le32$. But the ordinary clamp edge count in this
+same bucket is at least $(256/r)p$. To see this,
+partition the shifted clamp intervals by connected
+components. In each one, the count of start values
+is at most $r$ per period, and the 4,096-edge
+intervals extend the union beyond the span of their
+starts. The
+[component estimate](COMPOSITION.md#a-common-record-before-the-late-receiver-is-selected)
+then gives the displayed bound. With $r\le32$ and
+$p\ge4096$ it is at least 32,768 edges, before
+adding the initial class. Thus the clamp cannot fit
+the same 14-bit record. This proves that late codec
+selection alone cannot match the two early-known
+controls. On a group with per-lane messages choose
+the same largest-bucket test in every lane. Some
+lanes could prefer clamp and others floor; each lane
+nevertheless has a sum of the two log-profile counts
+strictly above 28 bits. Indeed the clamp has at
+least $(256/r)p+1$ profiles, and floor has at least
+$512r$. Their product exceeds
+$256\cdot4096\cdot512=2^{29}$. At least one of the
+two common receiver modes therefore requires over
+14.5 bits per lane on average in the first-bank
+record. The second bank still needs 192 B for that mode
+on the same bucket choices. The two records together
+exceed thirteen 32 B writes even when joint coding is allowed.
+
+This is a candidate criterion for a result-buffer or
+ISA feature: make the receiver selection visible at
+the earliest event whose numerical partition depends
+on it. The comparison isolates this event between
+message generation and the record write and is
+falsifiable. If software can choose the message from
+existing graph configuration before that event, the
+same exact witness works with the existing visibility
+mechanism. If the supposedly late interface can still
+achieve thirteen writes without changing the observation,
+source lifetime, joint message rules or final acceptance,
+then some condition of the exclusion is wrong. The
+inference for a real design requires the code and
+control to fit the calendar and must charge the cost
+of advancing the selection. Earlier visibility is
+not an architectural improvement when its cost
+consumes the saved slot.

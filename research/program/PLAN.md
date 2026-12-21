@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-048](history/V2.md#v2-048). Make receiver uncertainty part of storage and control decisions.
-- **Known.** A shared exact checkpoint for two possible receivers needs 28 bits where separate optima use 25 and 26. One mixed descriptor attains the common bound.
-- **Next.** Synthesize the results across receiver visibility, finite representation and physical service, and isolate the strongest architecture claim.
-- **Stop.** Combining separately optimal payloads and controls does not certify one executable codec at the common deadline.
+- **Focus V1** · [V1-006](history/V1.md#v1-006). Derive which receiver fact changes the smallest feasible physical checkpoint and when it must arrive.
+- **Known.** A matched exact case separates thirteen from fourteen payload writes. Making the receiver known at the writer may still be too late to choose useful operand metadata.
+- **Next.** Search for a representative documented boundary where these same information and service timelines can be independently verified or refuted.
+- **Stop.** A control bit is a device contribution only if compiler scheduling cannot supply the fact at the same paid deadline.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-005) | Exact observation, descriptor and payload limits need not have a common optimum. | Price available metadata paths at a practical matrix result boundary. |
+| [V1 · Contribution](history/V1.md#v1-006) | Receiver selection can change both which operand information must arrive and the feasible checkpoint size. | Validate that timing and cost at an independent device boundary. |
 | [V2 · Unity](history/V2.md#v2-048) | Receiver uncertainty can strictly increase optimum state even with the same early operand metadata budget. | Establish when layout and coding service make the gap relevant on a device. |
 | [V3 · Prediction](history/V3.md#v3-004) | Exact source prefix and full-service timings are available within fixed archived calendars. | Validate a robust joint choice at matched finite accuracy. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
