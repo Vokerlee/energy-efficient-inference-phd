@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-075](history/V2.md#v2-075). Check whether a storage-saving placement also feeds each matrix issue at the required rate.
-- **Known.** A pooled copy layout is a simultaneous bank assignment problem. Small individual reads can still require replication or more banks.
-- **Next.** Connect the bank assignment to one actual source reservation and write/return rate before selecting an architecture mechanism.
-- **Stop.** A faster matrix clock and a smaller word pool cannot establish higher end-to-end rate with unpriced input, output or replica writes.
+- **Focus V2** · [V2-076](history/V2.md#v2-076). Test whether route flexibility requires a larger common bank layout.
+- **Known.** Rectangular source reads admit an exact modular layout, but equally wide mixed footprints can need more common banks than either route alone.
+- **Next.** Identify an architecture-facing bound that links common layout, early mode knowledge and the price of remapping under the same reader deadlines.
+- **Stop.** A shape-only layout draws no benefit from available banks when writes or the matrix argument link remain binding.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-075) | The same legal source record can fit storage while failing simultaneous bank placement or sustained physical service. | Find a trace-grounded dominance comparison with matched port and write budgets. |
+| [V2 · Unity](history/V2.md#v2-076) | Combining route choices can require a strictly stronger common bank layout even at the same per-route peak width. | Determine when early mode information avoids that shared-layout cost. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

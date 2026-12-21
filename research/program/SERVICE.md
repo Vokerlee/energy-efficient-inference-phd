@@ -2356,3 +2356,93 @@ pooled replacement. A compiler can first try the
 conflict test for a fixed declared issue set
 before proposing replication, another port,
 or an engine with a higher raw clock.
+
+## Which sliding-window bank layouts can be shared
+
+For a fixed family of all spatial translates of
+a rectangular \(H\times W\) raw footprint
+with \(C\) simultaneous channels per position,
+the exact minimum in the single-copy, one-word
+read per bank model is \(HWC\) banks. Each
+footprint is a simultaneous read clique, giving
+the lower bound. Assign bank by the triple
+\((i\bmod H,j\bmod W,c)\) at position \((i,j)\)
+and channel \(c\); all words within every
+rectangle then occupy distinct banks.
+If \(u\) horizontally adjacent stride-one
+output windows of a \(k_h\times k_w\) filter
+must share a source read and the issue path
+can broadcast overlaps, their union is the
+rectangle \(k_h\times(k_w+u-1)\).
+Thus this ideal raw-side model needs exactly
+\(k_h(k_w+u-1)C\) banks for that union,
+rather than one separate read per window
+occurrence. For positive stride \(s\le k_w\)
+between neighboring outputs, replace \(u-1\)
+by \((u-1)s\). Gaps, boundaries, separately
+reserved bank writes and lack of broadcast
+require their own issue constraints.
+
+Supporting several families with one mapping
+can cost more than the maximum of their
+separate minima. Consider all translates of
+\(1\times4\), \(4\times1\) and \(2\times2\)
+footprints on a single-channel grid. Each
+family by itself needs four banks. If there
+are only four common banks, each horizontal
+pair in consecutive rows must be colored
+by complementary two-element sets, by the
+\(2\times2\) requirement. The pair-set at
+row \(i+2\) must therefore equal that at
+row \(i\). At an interior column intersect
+the pair-set to its left with the one to
+its right. The intersection identifies its
+unique bank because any horizontal four
+has distinct banks. Rows \(i\) and \(i+2\)
+then agree at that column, which violates
+the vertical four. Five banks suffice:
+use \((i+2j)\bmod 5\). In each of the
+three footprint shapes its four residues
+are distinct. Hence the optimum is five.
+The counterexample concerns unchanged
+live addresses across route choices.
+A remap, extra read cycle, replication
+or mode-specific materialization changes
+the physical comparison.
+
+A residue layout also has a wrap condition.
+If one logical coordinate is reduced modulo
+the ring length \(R\) to produce a physical
+offset, and that offset alone determines
+its bank, a logical bank pattern of period
+\(H\) can agree with the physical pattern
+on all generations only if it repeats after
+\(R\). For the coordinate-residue layout
+this means \(H\) divides \(R\) on that axis.
+The five-bank affine example likewise
+requires a multiple of five along a
+wrapped axis if the offset alone determines
+the bank. Otherwise the design must allow
+bank phases tied to the generation or
+change the padding/layout. This is a
+condition on the prescribed addressing
+scheme, not a universal capacity limit
+for cyclic buffers.
+
+The result gives an exact compiler screen
+for regular packet shapes before proposing
+a second port. For instance, an ideal
+three-by-three single-channel source read
+covering two horizontally adjacent
+outputs uses twelve raw bank reads with
+broadcast, while independent window
+reads use eighteen. It does not imply
+two matrix argument issues in one cycle:
+the [pool-to-array rate and bank tests](#when-a-smaller-assembly-pool-can-issue-a-full-argument)
+still apply to assembled argument
+width, destination capacity and return
+traffic. The
+[Wan gather comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+uses model-specific four-group port
+service rather than the translated
+spatial layouts above.
