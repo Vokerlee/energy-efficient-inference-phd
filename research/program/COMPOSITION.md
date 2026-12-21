@@ -1648,3 +1648,80 @@ admit different write requirements under fixed slot
 layouts. A compiler permitting the second encoding
 can trade a read or write bottleneck at a later event
 against the cost of forming that coordinate earlier.
+
+### Simultaneous bases and a write-port test
+
+Let $S_0,\ldots,S_T$ be prescribed feasible linear state
+row spaces in one ambient space. A slot stores one basis
+coordinate. Assume fungible slots with capacity at least
+$\max_t\dim S_t$ and no requirement to use a given basis.
+The minimum number of writes at transition $t$ is
+$\dim S_{t+1}-\dim(S_t\cap S_{t+1})$, and one layout
+over the whole chain attains every such minimum.
+Initial installation costs $\dim S_0$ writes.
+
+For the lower bound, each unchanged coordinate must
+lie in the intersection, and the unchanged coordinates
+are independent. For simultaneous attainment, insert
+$I_t=S_t\cap S_{t+1}$ between consecutive states, with
+inclusion maps $S_t\leftarrow I_t\rightarrow S_{t+1}$.
+Apply the classical
+[interval decomposition](../../literature/papers/2010-carlsson-de-silva-zigzag-persistence.md).
+If an interval contains $I_t$, it also contains both
+neighboring states, by injectivity of both maps. The
+corresponding basis vector represents the same ambient
+row on the two states, since both maps are inclusions.
+Choose one slot for that coordinate throughout its
+interval. Retire ending slots before placing new
+coordinates. The intervals crossing a cut transition
+carry a basis of $I_t$, so only the newly beginning
+coordinates need writes. The maximum simultaneous
+interval count at the state boundaries is
+$\max_t\dim S_t$, which suffices for slot allocation.
+This is a write-count result for prescribed row spaces.
+It neither chooses the row spaces nor bounds the
+workspace needed during a transition.
+
+**When a single port suffices.** Consider two $q$-word
+vectors $x,y$ from the matrix path, with an early exact
+reader of both and a later reader of $(x+y,z)$.
+Operations are exact in the declared word domain, for
+example addition and subtraction modulo the word
+radix with the same interpretation at both readers.
+A two-vector state is allowed. The early reader is
+serviced from a locked old layout. After its snapshot,
+there is a retirement window of $q$ write slots before
+the later reader. The fresh vector $z$ is unavailable
+before that window. Assume the old read ports, local
+vector latches and vector unit can supply both operands
+and finish the relevant add or subtract before the
+window. These latches feed the arithmetic and early
+reader but cannot serve as persistent state for the
+later reader. The later reader can access the result
+only via the state store.
+
+With fixed raw slots $(x,y)$, neither final coordinate
+has already been stored. For independent $x,y,z$, the
+old and new row spaces intersect in the $x+y$ rows,
+but no raw slot belongs to that intersection. The
+window therefore needs $2q$ writes. With slots
+$(x,x+y)$ established at production, inverse subtraction
+recovers the early output and retirement writes only
+$z$, in $q$ slots. A second write port can serve the raw
+layout if it provides the missing $q$ writes, the bank
+placement allows the concurrent writes, and the local
+path supplies the corresponding data rate.
+
+Both layouts perform $2q$ initial writes and service
+two $q$-word vector reads for each reader. Under direct
+producer forwarding, the encoded layout adds one
+vector add at installation and one vector subtraction
+at early release. The raw layout adds one vector add
+at retirement. Forwarding or the two arithmetic
+opportunities can be absent, for example when the
+producer releases the operands in different windows
+with no free latch or when the early reader requires
+raw bypass latency. The reduced write count then
+cannot by itself justify the one-port route. This is
+a parametric schedule and a condition for choosing a
+route, with no measured device throughput implied.
