@@ -3649,3 +3649,77 @@ or staging path, the relevant service action can
 instead include an explicit held interval, which
 consumes buffer capacity until the labeled
 return occurs.
+
+## Joint deadline and buffer test for held returns
+
+Fix a ready time \(a_j\) and last acceptable
+return slot \(d_j\) for each labeled unit record.
+Let \(n_t\) records become ready at tick \(t\), and
+suppose the port can return \(c_t\) records then,
+after charging all competing traffic. Each ready
+record is eligible for every free slot from \(a_j\)
+through \(d_j\), with no address-specific exclusions
+or FIFO obligation. Each record occupies one
+interchangeable buffer entry while held. Once a record
+becomes ready, its production cannot be slowed in
+this comparison.
+
+The deadline condition is the existing
+[interval demand test](#joint-admission-against-correlated-certificate-failures):
+each interval must have capacity at least the number
+of records whose entire eligibility interval lies
+inside it. Work-conserving earliest-deadline service
+meets every deadline if any service order can. For
+unit jobs, at its first departure choice that differs
+from a feasible schedule, place its chosen ready
+record in that slot. If the slot already had another
+record, put that record in the chosen one's former
+slot, which is not after the displaced record's
+deadline. The displaced record was already ready
+and remains eligible. If the slot was idle, move
+the selected record up. Repeating proves the claim
+with multiple same-tick slots ordered arbitrarily.
+
+The same algorithm minimizes live entry count at
+every cut after service, because it always uses
+\(\min(c_t,q_{t-1}+n_t)\) slots. With initial
+\(q_{-1}=0\), its queue obeys
+\[
+  q_t=\max(0,q_{t-1}+n_t-c_t)
+      =\max\left(0,\max_{s\le t}\sum_{i=s}^t(n_i-c_i)\right).
+\]
+Any policy's recurrence can only leave more pending
+records for the same arrivals and capacity. The
+deadline and storage minima are thus simultaneously
+attainable under the assumptions. The physical limit
+depends on the order inside a tick:
+
+- With all arrivals inserted before departures, peak
+  entry use is \(\max_t(q_{t-1}+n_t)\).
+- With direct bypass for immediately served arrivals
+  and legal reclamation of cells read in that tick
+  before other writes, peak entry use is
+  \(\max_t\max(q_{t-1},q_t)\). This presumes adequate
+  access bandwidth and the stated event order. Without
+  such paths or ordering, the higher occupancy may
+  be binding.
+
+The distinction gives a test for assigning one extra
+return unit at one tick. For the deadline require no
+interval to be deficient by more than one, and choose
+a tick inside every interval with a positive
+deficiency. For storage with bypass and reclamation,
+require \(\sum_{i=s}^t n_i-\sum_{i=s}^t c_i\le Q\)
+on every \([s,t]\) for a \(Q\)-entry queue, and
+apply the same one-unit repair test to its violations.
+For arrival-before-return storage, the capacity sum
+ends at \(t-1\) instead. A violation for \(s=t\)
+cannot be repaired by any return slot, since the
+whole arriving burst must first be resident.
+To meet both demands use the intersection of the
+eligible repair ticks from both sets of constraints.
+This prices a positioned service increment, not a
+uniform bandwidth increase. When deadlines or
+destinations are record-specific gaps rather than
+ordinary intervals, the EDF exchange and its joint
+queue optimum need not hold.
