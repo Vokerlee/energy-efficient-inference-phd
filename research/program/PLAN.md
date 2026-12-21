@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-069](history/V2.md#v2-069). Test the staged-reader bound against information that can use a real shared port window.
-- **Known.** A nested requirement tree gives an exact local-state recurrence for fixed delivery windows. Equal total traffic can impose different capacity.
-- **Next.** Connect the window alphabet to a charged route and check whether an early symbol or alternative packet boundary changes the chosen interface.
-- **Stop.** A code with optimal alphabet size still needs a realizable decoder and visibility of the required prefix before its deadline.
+- **Focus V2** · [V2-070](history/V2.md#v2-070). Determine whether a partial Winograd output can legally meet a real early reader.
+- **Known.** A first corner uses nine planes. Three partial inverse outputs can replace eight live planes under exact continuation. Fixed-width issue counts can favor different routes at early and final deadlines.
+- **Next.** Price the partial inverse state and shared input/weight service against exact direct and full-tile static controls.
+- **Stop.** A lower continuation rank gives no capacity claim until finite words, shared staging and matched reader accuracy are accounted for.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-069) | Obligations due at several readers determine a nested information bound, independently of total transferred bytes. | Verify that a concrete port placement changes the deliverable windows. |
+| [V2 · Unity](history/V2.md#v2-070) | A graph-dependent continuation can be smaller than its live transformed planes. Issue width can change the best lowering between early and final outputs. | Validate the finite continuation and available ports at a real deadline. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
