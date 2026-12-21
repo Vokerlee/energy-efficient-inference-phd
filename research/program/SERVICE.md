@@ -3456,3 +3456,107 @@ ordering dependency. Those cases keep the general
 path and capacity constraints. A larger target can
 also require paths that were near-critical in the
 baseline.
+
+## A critical cut must fit one common early calendar
+
+Extend the [one-tick carry problem](#one-tick-of-earlier-finish-as-a-critical-subgraph-cut).
+Each eligible edge action now requires one unit of
+service on a common port before a protected root.
+Fix its permissible interval \(I_e\) of early slots
+and the available integer capacity \(k_t\) in each
+slot after all mandatory producer reservations.
+Assume these windows include the actual operand
+ready times and state write deadlines and that
+selected actions have no other early dependencies.
+All carried records remain live at the root and their
+byte costs add. Retain the same tail graph and
+one-tick target, with no additional restore cost
+or shift of the root.
+
+A candidate meets the target exactly when there is
+one directed critical cut \(C\) such that its total
+carry fits memory and
+\[
+           |\{e\in C:I_e\subseteq I\}|
+                \ \le\ \sum_{t\in I} k_t
+            \qquad\text{for every slot interval }I .
+\]
+Necessity follows because those jobs can only use
+that interval. For sufficiency, any collection of
+its jobs has a union of eligibility intervals.
+Each component of that union contains the entire
+window of each job it intersects. The displayed
+test bounds the number of such jobs by that
+component's capacity. Summing over the disjoint
+components gives the capacitated Hall condition
+for every job collection. Hence a matching into
+the early slots realizes the cut. Arbitrary
+eligibility sets can use the general matching rule
+without the interval simplification. It suffices to
+consider outgoing cut boundaries of source-side sets:
+given any separating action set, the vertices still
+reachable after removing it give such a boundary
+contained in the action set. With nonnegative bytes
+and service only consumed by chosen actions, dropping
+the extra actions cannot hurt.
+
+This yields a compact joint formulation. Assign
+binary source-side labels \(y_v\) with root label
+one and final label zero. Give each eligible edge
+a binary action flag \(x_e\) and require
+\(x_e\ge y_u-y_v\) for each edge \(e=(u,v)\).
+An ineligible edge instead imposes \(y_u\le y_v\).
+Combine the memory bound and the displayed
+interval inequalities on \(x_e\), or use slot
+assignment variables. The formulation does not
+require enumerating critical paths. It enforces
+one placement choice across all interval tests.
+
+Two cases preserve simpler exact algorithms.
+When all actions have the same carry cost and the
+same early window, the minimum-cardinality
+critical cut suffices if its size fits both the
+window capacity and the byte budget. Also suppose
+the critical subgraph consists of internally
+disjoint root-to-final paths. At optimum use one
+eligible action on each such path. Build a
+bipartite assignment between the paths and the
+early slots, with each path-slot edge priced as
+the cheapest action on that path capable of
+using that slot. A complete minimum-cost matching
+then gives both the least carry and its timing
+witness, even with different windows and costs.
+Paths that share actions do not satisfy this
+reduction.
+
+### Separate interval cuts can give a false pass
+
+Take two successive pairs of parallel critical
+edges. The first pair joins the root to a middle
+event, and the second joins that event to the
+terminal. Every edge costs one byte and can
+remove one tick. Both edges in the first pair
+can use only early slot 1 and both in the second
+can use only slot 2. Each slot has capacity one.
+Every critical cut contains a whole pair. Its two
+jobs need the same unit-capacity slot, so the
+target cannot be met at any byte budget.
+
+Nevertheless the minimum carry cut uses two
+bytes and the aggregate early capacity is two.
+For each singleton slot separately, there is a
+cut needing zero jobs in that slot, namely the
+other pair. The minimum over cuts of the forced
+demand in the full interval is two, which also
+fits. Thus even a separate minimum cut for every
+interval fails to certify one jointly feasible cut.
+A linear relaxation of the joint formulation can
+likewise set \(y_{\rm middle}=1/2\) and every
+\(x_e=1/2\), fitting both slots with two total
+bytes. Equivalently, the equally weighted average
+of the two cuts satisfies all linear service
+budgets. This proves that a nonnegative weighted
+sum of those budgets paired with an unconstrained
+minimum cut cannot exclude the example. The
+integral selection or an appropriate additional
+structural constraint is essential.
