@@ -4301,3 +4301,38 @@ The analytic 38 versus 44 bits are a register
 comparison. A gain in occupancy or cycles requires
 the entire scheduled path to fit a resource boundary
 that the raw route exceeds.
+
+## Price a common correction for normalization and matrix readers
+
+The [reader construction](COMPOSITION.md#shared-translation-state-at-a-mixed-reader-cut)
+gives an executable comparison. A compiler can build
+the joint normalization components, form each matrix
+reader's component-summed coefficients, and choose
+between retaining literal origins, retaining a compact
+common correction, and computing absolute operands for
+the sensitive reader. If an origin is dropped, the
+common correction must be formed while its inputs are
+live and arrive before the first reader that needs it.
+Charge its reduction, output broadcast, storage until
+the last dependent reader, and reconstruction before
+the required rounding boundary. A basis of rows can
+minimize the number of linear statistics while doing
+more work at each receiver than carrying its direct
+correction. The
+[finite-width bound](FORMAT.md#finite-correction-bits-depend-on-the-receiver-image)
+can also rule out a storage gain for that basis.
+
+For a convolution, compute the component sums after
+the actual gather and padding map. A row with
+coefficients ((1,-2,1)) on a single component ignores
+its origin on interior windows. With one literal zero
+at a padded endpoint the same row has coefficient sum
+(-1) over the remaining represented lanes. It
+needs that component's origin unless the downstream
+contract removes the border distinction. This conclusion
+applies to any mathematically equivalent lowering up
+to the declared finite boundaries. Changing from
+im2col to Winograd can change the price and point of
+correction, with the same represented border obligation
+under exact arithmetic. Include border windows in any
+decision to no longer carry absolute activation values.
