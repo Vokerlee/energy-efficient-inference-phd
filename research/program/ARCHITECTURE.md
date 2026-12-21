@@ -1141,3 +1141,95 @@ requires the actual accumulator support, downstream
 eligibility, delivery-buffer costs and a matching
 static control. This rejection does not supply an
 independent cycle estimate for the new path.
+
+## What a GRN output reveals about the original activation
+
+In [ConvNeXt V2 GRN](../../literature/papers/2023-woo-convnext-v2.md),
+let $x_j$ be the spatial vector of channel $j$. For $C$
+channels define $r_j=\|x_j\|_2$,
+$t=\epsilon+C^{-1}\sum_j r_j$ with $\epsilon>0$,
+and $a_j=1+\gamma_j r_j/t$. In exact arithmetic the
+output obeys
+$$
+y_j-\beta_j\mathbf 1=a_j x_j.
+$$
+This has a different invariance from mean subtraction.
+If the late branch supplies $a_j$ and $y_j$ for the
+same source, nonzero $a_j$ suffices to recover the
+original channel. If $a_j=0$, a record-free replacement
+is valid only for receivers that do not distinguish
+the remaining histories of that channel. For example
+with one channel, $x=\pm\epsilon$ and $\gamma=-2$,
+both histories have $r/t=1/2$ and the same zero gain.
+The output is $\beta$ in both, even if the norm is
+also revealed. An original-sign receiver cannot be
+reconstructed. Learned signed gains therefore require
+a verified range, even before considering rounding.
+
+For nonnegative $\gamma_j$ there is a stronger exact-real
+fact: the whole output and known parameters determine
+$x$ without separately transmitting the norms. Let
+$s_j=\|y_j-\beta_j\mathbf1\|_2$ and $d_j=r_j/t$.
+Then for fixed proposed $t$ solve
+$$
+d_j+\gamma_j d_j^2=s_j/t
+$$
+for the unique nonnegative $d_j(t)$. The function
+$d_j(t)$ is continuous and nonincreasing in $t$.
+The consistency condition
+$$
+C^{-1}\sum_j d_j(t)=1-\epsilon/t
+$$
+has exactly one solution for $t\ge\epsilon$.
+At $t=\epsilon$ the left side is nonnegative and
+the right side is zero. At
+$t=\epsilon+C^{-1}\sum_j s_j$, use
+$d_j(t)\le s_j/t$ to bound the left side by the
+right. The right side strictly increases, giving
+uniqueness, also when the interval is a single
+point. Then recover
+$x_j=(y_j-\beta_j\mathbf1)/(1+\gamma_j d_j(t))$. This demonstrates a structural
+case where loss of the moment record does not imply
+information loss. It requires reductions over the
+output and a scalar solve. It supplies no lightweight
+reconstruction schedule by itself.
+
+Even nonnegative gains do not give bitwise
+recoverability. In a one-coordinate channel let
+$\gamma=0$, $\beta=1$ and $x=\pm2^{-26}$. These
+are normal FP32 values with equal norms. Both
+$1+x$ round to one in FP32 nearest-even. The stored
+output and the norm therefore do not distinguish
+the original sign. For a finite target allow an
+approximate reconstruction only if it meets the
+downstream numerical obligation. For example,
+when exact nonzero gains and biases are available,
+a rounded $\widehat y$ changes a fixed linear
+receiver $W x$ by
+$W D_a^{-1}(\widehat y-y)$ in exact reconstruction
+arithmetic. Here $D_a$ applies each channel gain to
+its spatial entries. A small gain can amplify the
+error. Other arithmetic, gain error and bias error
+need separate terms in the bound.
+
+The [preselected paired GRN archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/3762fbbaf78f1d0dcb6b44a7b34d1972977cc862/reports/statistics/2026-12-05-grn-paired-inference/README.md)
+documents the forward GRN-to-fc2 contract, where
+the matrix consumes the modulated activation. It
+compares putting the affine gain on activations
+or on weights, with requantization and current
+source statistics charged in its arithmetic.
+It provides no second exact reader of the raw
+source at the tested boundary and does not
+exercise reconstruction of that source. In
+particular, global invertibility of a restricted
+GRN does not reduce required state for this
+documented sole receiver: it already consumes
+the forward output. The archive verifies the
+specified paired computations but does not
+certify nonnegative gains, inverse accuracy,
+a cheaper late shared representation or port
+timing. To justify removing a raw retention
+obligation by reconstruction, a new control must
+first exhibit that obligation and demonstrate
+the same-source, gain, rounding and lifetime
+conditions at its actual deadline.
