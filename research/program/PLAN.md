@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-003](history/V1.md#v1-003). Derive family comparisons from the graph and its causal interface.
-- **Known.** A causal restriction preserves feasibility if it also preserves output acceptance, deadlines and resource use. Zero-preserving independent channel groups give a controlled case.
-- **Next.** Determine whether a concrete family changes the required device after admitting the strongest legal static route.
-- **Stop.** A smaller graph, projection of exact references or cheaper local operation alone is insufficient to order shared-device requirements.
+- **Focus V3** · [V3-003](history/V3.md#v3-003). Extend the fixed source-bank prediction only when a complete priced path can change the decision.
+- **Known.** A bank prefix bound exactly predicted opposing start and completion rankings in an archived im2col and Winograd comparison.
+- **Next.** Separate omitted operations that can be priced as a tail from shared resources that can change the calendar.
+- **Stop.** A first-issue or source-completion advantage alone does not establish a hardware recommendation.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
 | [V2 · Unity](history/V2.md#v2-037) | Common uncertainty before a cut determines the necessary state and the possible routes around it. | Map the condition to a priced finite implementation. |
-| [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
+| [V3 · Prediction](history/V3.md#v3-003) | Frozen per-bank start and finish predictions matched an archived convolution pair. | Price the rest of the path and test a device choice. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
 
