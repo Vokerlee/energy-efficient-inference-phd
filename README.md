@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+After a break, run `python3 -B research/navigate.py --resume` or use the
+[phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from
+the active question and its latest decision, including the condition for
+reopening it.
+
 **When can an accelerator discard part of a tensor and still make a safe,
 useful decision later?**
 

@@ -14,6 +14,7 @@ jobs:
                   sparse-checkout-cone-mode: false
                   sparse-checkout: |
                       /*.md
+                      /.agents/skills/phd-resume/**
                       /code/README.md
                       /research/**
                       /literature/**/*.md

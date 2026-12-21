@@ -29,6 +29,16 @@ def start():
     return f'{goal}\n{current}\nResearch rules: research/program/RESEARCH.md · Record changes: research/program/STORAGE.md'
 
 
+def resume():
+    handoff = start()
+    focus, = re.findall(r'\*\*Focus (V[1-5])\*\*', handoff)
+    latest = next(history(focus, []))
+    decision = latest.splitlines()[0].lower()
+    if f'(history/{focus}.md#{decision})' not in handoff:
+        raise ValueError(f'Update the current decision to {decision}')
+    return f'{handoff}\n\nFrom research/program/history/{focus}.md\n{latest}'
+
+
 def matches(terms, text):
     return all(word.casefold() in text.casefold() for word in terms)
 
@@ -92,6 +102,11 @@ def check_program(files):
         link = f'(history/{q}.md#{latest})'
         if link not in section(plan, 'Questions for the defense') or (q == focus[0] and link not in current):
             raise ValueError(f'Reconcile {q} with {latest}')
+    if len(resume()) > 3000:
+        raise ValueError('Keep the combined handoff and decision under 3000 characters')
+    for name in ('Quality', 'Resources', 'Family'):
+        if len(section(read(PROGRAM / 'SYNTHESIS.md'), name)) > 2000:
+            raise ValueError(f'Shorten the {name} synthesis or link the details')
     titles = set(evidence.note_titles())
     actual = {p for p in files if p.parts[0] == 'notes' and p.suffix == '.tex'}
     if titles != actual:
@@ -103,6 +118,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--question', choices=QUESTIONS, type=lambda s: s.upper().replace('В', 'V'))
+    mode.add_argument('--resume', action='store_true', help='Include the current decision and its limit')
     mode.add_argument('--history', action='store_true')
     mode.add_argument('--notes', action='store_true')
     mode.add_argument('--evidence', action='store_true')
@@ -126,7 +142,7 @@ def main():
     else:
         if args.terms:
             parser.error('Choose --notes, --history or --evidence')
-        print(start())
+        print(resume() if args.resume else start())
         return
     limit = args.limit if args.limit is not None else (1 if args.question or args.history else 4)
     if not 1 <= limit <= 10 or args.offset < 0:
