@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-028](history/V1.md#v1-028). Return from the Wan case to the weakest dissertation claim.
-- **Known.** Paid command partitioning and internal progress have different exact deadline regions. The latter helps only when it removes a real producer gap while preserving exact continuation.
-- **Next.** Assess originality and scope of the common apparatus, with an explicit competing explanation and an independent architecture prediction.
-- **Stop.** Further variations of the same Wan calendar do not change the defense answer without new interface evidence.
+- **Focus V4** · [V4-003](history/V4.md#v4-003). Derive joint numerical and physical scenario support from a graph contract.
+- **Known.** Identical marginal and pairwise profiles can require different timely hint ports, even at the same retained state width.
+- **Next.** Identify a practical source of certified joint support and price its acquisition against a scenario-aware static control.
+- **Stop.** A statistical correlation or an oracle scenario label does not justify removing physical service.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
+| [V4 · Originality](history/V4.md#v4-003) | Joint support can change the necessary early interface without changing pairwise profiles or oracle route capacities. | Establish how a structured graph yields and corroborates the relation without scenario enumeration. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
 ## Route through the work

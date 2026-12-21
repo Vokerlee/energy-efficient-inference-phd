@@ -1953,3 +1953,90 @@ separation does not exclude other graph rewrites,
 more informative built-in observations or a new
 backing store capable of reconstructing the tail
 operand from existing data.
+
+## Marginal profiles do not determine the device choice
+
+A [scenario-aware dataflow model](../../literature/papers/2011-stuijk-scenario-aware-dataflow.md)
+can represent separate execution scenarios, buffers,
+and transitions, provided their behavior is supplied.
+Likewise, linear realization and max-plus timing give
+strong guarantees on specified observations and
+calendars. The missing input for a device choice can
+be the joint relation between the value to preserve,
+the encoder's observations and the physical scenario.
+Even complete pairwise profiles need not determine that
+relation.
+
+**An exact separation.** Work in the binary vector
+space $G=\mathbb F_2^B$. Let $X$ be the numerical
+value at a graph cut, $A$ a read-only observation
+known to both encoder and later decoder, and $S$ a
+scenario disclosed after a binding route choice.
+The allowed input triples obey
+$$
+X+A+S\in D
+$$
+for a fixed linear subspace $D\subseteq G$.
+The encoder and route controller see $(X,A)$ before
+commitment. A producer holding $S$ can send a bounded
+early hint. The only legal route at commitment is
+the label $\Pi S$ for a fixed linear projection
+$\Pi$. For example, the selected bank or transfer
+window is the only one with a reservation in that
+scenario. Once the scenario is disclosed, the
+reader must recover $X$ exactly. The route label,
+and the hint computed only from $S$, are functions
+of the already disclosed scenario at this point.
+Any other prefix-dependent allocation observable
+at the reader must be counted as part of the retained
+record.
+
+Exactly $\dim D$ retained bits suffice and are
+necessary. For each fixed $(A,S)$ the allowed $X$
+form one coset of $D$, whose members need distinct
+records. A linear map injective on $D$ gives a
+record of that width and allows reconstruction from
+the known coset. Independently, the minimum number
+of early hint bits is $\dim\Pi(D)$. For fixed
+$(X,A)$ the possible route labels form a coset of
+$\Pi(D)$, so they require distinct early hint values.
+Let the producer send a linear map of $\Pi S$
+that is injective on $\Pi(D)$. The controller can
+then recover the label from its known coset.
+Both encoders can be used together. The minimum
+is conditional on the producer holding $S$ and
+the controller receiving the hint in time. When
+that port can convey fewer bits by the commitment
+and no choice can be staged, the required route
+is impossible regardless of the retained bit
+budget. These exact widths measure information,
+not the time to compute or transmit the maps.
+
+For any $D$, each pair $(X,A)$, $(X,S)$ or $(A,S)$
+has full support $G^2$. If $A,S$ are independent
+uniform vectors and the offset in $D$ is uniform,
+each pair even has the same uniform distribution
+for every $D$. Nevertheless with $B=2d$ and
+$\Pi$ the projection onto the first $d$ coordinates,
+take $D$ to be either the first or the last $d$
+coordinate axes. Both need $d$ retained bits.
+The first needs $d$ timely hint bits and the second
+needs none. The oracle route budgets and the
+pairwise profiles agree in both cases. To vary
+retention as well, take $D=\{0\}$ or $D=G$.
+
+The conclusion applies to mixed-graph cuts even if
+the finite exact numeric values are represented as
+BF16 lane values zero and one and the final
+observable vector passes through ReLU. The binary
+linear relation is on admitted values and observations,
+not a presumption that the tensor graph computes
+binary linear maps. The construction is an exact
+counterexample to a comparison based on marginal
+profiles. It is not a claim that scenario-aware
+dataflow cannot express the joint relation after
+an appropriate expansion. The candidate contribution
+is to derive the required relation, observation
+width and timing directly from structured numerical
+and physical contracts before selecting an execution
+scenario or a hardware capability.
