@@ -2330,3 +2330,64 @@ removing the separate late $X$ transfer. The
 decoder also needs the modular affine prefix
 and the indicated unit computation and must
 deliver $X$ by the actual late deadline.
+
+### Exact residue cost after a monotone narrow read
+
+Let a wide integer $z$ range over the bounded
+lattice $\{a+gi: i_0\le i\le i_1\}$ with
+positive integer step $g$. The late interface
+reveals only the nondecreasing quantized value
+$f(z)$, and the next operation needs $z\bmod M$.
+For each reachable output $y$, let $n_y$ count
+the lattice points with $f(z)=y$. The minimum
+size of a separate residue supplement alphabet
+is
+$$
+\max_y\min\!\left(n_y,\frac{M}{\gcd(M,g)}\right).
+$$
+Each fiber consists of consecutive lattice
+indices. Their residues visit a cycle of length
+$M/\gcd(M,g)$ without a repetition before the
+cycle repeats. The decoder must distinguish every
+distinct residue in a fiber. To attain the bound,
+send the index from the start of the fiber modulo
+that cycle length. The receiver can calculate the
+first index from the declared domain and $y$.
+This covers both clipped and interior bins.
+The alphabet is sized for the largest fiber,
+and the bookkeeping to identify its start still
+has to fit the service calendar.
+
+For integer round-to-nearest-even after division
+by four, an interior even output can have five
+consecutive integer preimages, and an odd
+interior output has three. In particular
+$-2,-1,0,1,2$ all round to zero. A general INT4
+residue joint therefore needs three supplement
+bits per lane if this bin is reachable in full.
+One cannot charge only two bits for the
+two-position shift: both tie endpoints belong
+to the even bin. If the wide input instead lies
+on the aligned lattice of multiples of four and
+saturation is excluded, the rounded value itself
+restores the residue by multiplication by four.
+An unaligned lattice or a clipped bin needs its
+own fiber check.
+
+There is also a lower bound with the actual
+[shared word hint](#one-low-digit-anchors-a-prime-power-word-code)
+available. In the INT4 case, choose $G=0$, anchor
+$a=0$ and hold $U$ fixed with last word $U_B=2$.
+Allow every $Y_i$ to range independently over the
+signed values $-2,-1,0,1,2$. Set the remaining
+$X_{i+1}=U_i-Y_i\pmod {16}$, and choose
+$X_1=2(2-Y_B)$ in canonical representatives.
+All resulting histories satisfy the fixed hint,
+and $Q=Y$ has rounded output zero in every lane.
+Every distinct $Y$ gives a distinct $X$. Hence
+any supplement to this particular common hint
+must distinguish $5^B$ states even if its encoder
+and decoder can use the whole hint. At $B=128$
+it needs at least 298 bits. Different common
+hints or a different observed arithmetic
+contract require their own lower bound.
