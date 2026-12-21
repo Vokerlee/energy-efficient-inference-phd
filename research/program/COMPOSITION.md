@@ -6413,3 +6413,174 @@ this reachable residue
 constraint. Independent
 plane tags remain the
 safe interface outside it.
+
+## The phase kernel for wider dyadic rounding steps
+
+Take the same [scaled integer F(2,3) transform](#one-shared-phase-in-the-scaled-integer-f23-basis)
+and the same eleven paired returns.
+Let the separate-plane rounder have
+step \(2^k\), \(k\ge1\), with
+period \(2^{k+1}\) for its rounding
+error. The integer lattice generated
+by all raw impulse products is the
+tensor product of the one-axis
+lattice with basis
+\(c,2e_0,2e_2,2e_3\).
+An integer plane matrix in this
+lattice can be written
+\[
+  P=zcc^{\mathsf T}+2uc^{\mathsf T}
+    +2cv^{\mathsf T}+4Z ,
+  \qquad u_1=v_1=0,\quad Z_{1j}=Z_{i1}=0 .
+\]
+Here \(z,u,v,Z\) are integer
+parameters. This lattice is an
+exact generation statement with
+integer combinations of raw
+impulses. For a finite operand
+range and K extent, separate
+reachability is needed for lower
+bounds about actual tiles.
+
+Let \(d=(-1,1,0,1)^{\mathsf T}\).
+Two plane matrices with the same
+exact paired observations differ
+by
+\[
+    \Delta P=(t_0,t_1,t_2,t_3)^{\mathsf T}
+                  d^{\mathsf T}
+                +t_* d e_2^{\mathsf T}.
+\]
+Each \(t_i\) is the freedom in
+one horizontal triple, and
+\(t_*\) is the one in the
+remaining vertical triple.
+Intersecting with the lattice
+gives exactly
+\[
+ t_1\in2\mathbb Z,\qquad
+ t_0,t_3,t_*,t_2-t_1\in4\mathbb Z .
+\]
+Indeed the entries with row or
+column one in the lattice form
+determine \(z,u,v\). The
+column-zero and column-three
+conditions there require
+\(t_1\) even. The outer
+corner entries require
+\(t_0,t_3\) divisible by four.
+The remaining conditions at
+column two require \(t_*\)
+divisible by four and the
+row-two outer-column conditions
+require \(t_2-t_1\) divisible
+by four. Substituting these
+relations satisfies all residual
+entries. Equivalently a lattice
+basis for the kernel is
+\(2c d^{\mathsf T}\),
+\(4e_i d^{\mathsf T}\) for
+\(i=0,2,3\), and
+\(4d e_2^{\mathsf T}\).
+Each basis vector is a tensor
+product of the one-axis
+generators or their integer
+combinations. This supplies
+a raw construction as well
+as a necessary condition.
+
+Modulo the rounding period,
+this kernel has
+\[
+            2^{k+4(k-1)}=2^{5k-4}
+\]
+phase vectors for a fixed exact
+observation in the unrestricted
+transform lattice. In particular
+there are two at step two
+and 64 at step four.
+Counting phases is an upper
+bound on how many separate
+rounded outputs are possible.
+Rounded outputs can merge
+phase states. The count alone
+does not prove a required
+side alphabet for the final
+output.
+
+**Step four is sharp.** The
+[hosted finite check](https://github.com/Vokerlee/tensor-inference-experiments/blob/3709e77c4f105c6b1f4405bee976f43015e0ac5f/reports/statistics/2026-12-21-winograd-phase-step-four/README.md)
+constructs all 64 kernel shifts
+with raw source impulses and the
+same impulse filters throughout.
+It preserves a fixed-filter
+witness with 53 channels, where
+one tuple of eleven exact paired
+returns has 64 distinct
+separately rounded output tiles.
+The other C128 channels can
+be zero. Thus six bits are
+necessary for that output
+reference in the finite
+constructed domain as well
+as sufficient for preserving
+the entire phase. The witness
+does not require freely
+chosen plane reductions.
+
+For step four, send high phase
+bits in the five plus returns
+with widths \(1,2,1,1,1\) in
+issue order. The other phase
+bits follow from the observed
+forms. Reuse \(S_i=P_{i0}+P_{i1}\)
+and \(T=P_{02}+P_{12}\).
+The phases of \(P_{01}\) and
+\(P_{31}\) modulo four equal
+\(S_0,S_3\) modulo four because
+their paired outer products
+are multiples of four.
+The parity of \(P_{11}\)
+equals that of \(S_1\). With
+this phase reconstructed,
+\(P_{21}\equiv S_2-S_1+P_{11}\)
+and \(P_{12}\equiv T-S_0\)
+modulo four.
+The tags supply the other
+one or two digits up to
+modulo eight. For either
+signed pair, recall its
+signed middle phase \(r\)
+and use \(Q(s-r)+Q(r)\)
+for the rounded result
+of pair sum \(s\), because
+nearest-even rounding to
+step four commutes with
+translation by eight.
+
+The [return headroom result](ARCHITECTURE.md#carrying-winograd-rounding-phase-in-a-result-word)
+allows up to two unrestricted
+tag bits per word on
+the symmetric K256 envelope.
+These five fields all fit.
+The single tagged-return
+argument for step two
+does not by itself schedule
+this step-four decoder.
+A simple positive-only
+implementation may retain
+all five reconstructed
+three-bit phases until
+their negative returns,
+up to 240 B across
+128 lanes before alignment.
+Deriving a tighter lifetime
+or encoding the already
+rounded paired form at
+egress offers a different
+service trade. No wider
+return is required by
+the conditional reference
+in the checked arithmetic,
+but capture and timed
+decode still have to fit.
