@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-079](history/V2.md#v2-079). Find whether an actual reader descriptor can arrive before physical address binding.
-- **Known.** In the SANA fixture the same symbolic commands bind different addresses at tick nine. The bit releases one original without relocating another.
-- **Next.** Identify an existing graph control or scheduler event that supplies the reader class at a comparable cut.
-- **Stop.** A synthetic independent reader choice cannot be inferred from native activation values, and equal symbolic commands do not prove an equal live-prefix state.
+- **Focus V2** · [V2-080](history/V2.md#v2-080). Separate failure to predict at a held site from proven insufficiency of an early observation.
+- **Known.** Cache-depth Wan keys at full site granularity have singleton held classes. The archive rejects fitted rules, without proving that the legal descriptor is insufficient.
+- **Next.** Seek two independent histories with the same legal key or construct a matched continuation witness with disjoint feasible actions.
+- **Stop.** A hindsight lookup on singleton observations is not predictive evidence, and a fitted-rule violation is not an information-theoretic lower bound.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-079) | Early reader knowledge can change exact address ownership without changing the symbolic command trace or moving a surviving source. | Verify where a native reader descriptor originates and when it arrives. |
+| [V2 · Unity](history/V2.md#v2-080) | A fundamental observation limit requires incompatible actions within a legally indistinguishable class. | Establish it on a repeated key or a certified continuation family. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

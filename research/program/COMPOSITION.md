@@ -4766,3 +4766,78 @@ channel count. This comparison assumes both
 integer modes exist and can feed the same
 N width. It is not a measured cycle ratio
 and cannot be inferred from compressed file sizes.
+
+## When a descriptor comparison can prove information insufficiency
+
+Fix the candidate actions, numerical contract,
+resources and deadline. For input history \(x\),
+let \(F(x)\) be the actions or prefixes that
+can meet the complete contract. If a
+controller observes only \(o(x)\) at the cut,
+a guaranteed decision for a class of
+observationally equal histories exists
+exactly when
+\[
+  \bigcap_{x:o(x)=z} F(x)\ne\varnothing.
+\]
+Here every history retains its own future
+continuation when testing a prefix, as in
+the [route compatibility criterion](SERVICE.md#how-much-early-route-information-a-common-layout-needs).
+A trained rule choosing an inadmissible
+action is not itself a witness of an empty
+intersection. If the observed keys are
+distinct for every archived history, any
+finite hindsight oracle can be expressed
+as a lookup keyed by those observations.
+That lookup says nothing about identifying
+a suitable action on a new history.
+
+The [Wan cache-depth study](https://github.com/Vokerlee/tensor-inference-experiments/blob/362b39767adda1a0f55d2cde86e07955769afe3a/reports/statistics/2026-12-20-wan-cache-phase-formats/README.md)
+has 72 held entries at 36 paired sites.
+Inspection of its archived case metadata
+shows that every held key
+\((\text{layer},\text{temporal pair},\text{position},
+\text{cache depth})\) occurs exactly once.
+Each layer has one depth-one and one
+depth-two call. Dropping depth gives
+exactly two entries per site. The replay's
+trained tables deliberately restrict usable
+site information and do not specialize
+on the held positions. The difference
+between tables with and without depth
+is therefore a test of these fitted
+policies. It does not show that the
+full early metadata is mathematically
+insufficient. A retrospective table
+of all four key fields could reproduce
+the priced per-input oracle on these
+72 cases with the same latch. That table
+would use held outcomes, so it would not
+be a prediction or a valid deployment
+baseline.
+
+Both results matter. The original
+same-site conflict proves a limitation
+when the depth field is ignored at the
+earlier deadline; depth is already
+known before the production decision.
+The held tables that use depth show
+more numerical violations under the
+testing split, so they do not justify
+deploying this feature as a stand-alone
+classifier. The claimed 101/105
+summed-tick gap is the room between a
+depth-blind hindsight plan and a
+per-input oracle in this archive.
+It is not a lower bound on the value
+of inspecting activations given all
+available compiler and controller
+metadata. To establish a missing input
+observable, compare histories with the
+same full **legally accessible**
+observation and incompatible acceptable
+actions, or prove that a class of
+certified unseen continuations contains
+that obstruction. Replay more positions
+with distinct keys does not by itself
+supply this comparison.
