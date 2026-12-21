@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-013](history/V2.md#v2-013). Choose a hardware contract that remains useful across captures under the same output obligation.
-- **Known.** Last-reader placement and path slack price direct capture on a fixed resource order. The LTX captures protect their deadlines at different argument capacities in the tested schedules.
-- **Next.** Decide whether this is a useful class-wide result by identifying the graph and service properties that predict the deadline margin before timing the paths.
-- **Stop.** A modeled local timing gain alone cannot justify a hardware proposal. Price producer pauses and all affected protected endpoints.
+- **Focus V2** · [V2-014](history/V2.md#v2-014). Check which throughput and storage constraints survive changes in the placed graph.
+- **Known.** A periodic resource order gives joint credit inequalities before schedule expansion. A compulsory Wan reader excludes a six-slot cyclic placement.
+- **Next.** Compare one structure across more than one legal mapping, charging numerical conversion and producer service. Identify which constraints persist after a mapping change.
+- **Stop.** A binding cycle of one order rules out that order. Excluding an architecture requires coverage of its legal alternatives.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-013) | Graph order and physical service couple storage savings to protected output times. | Predict timing margins for a declared graph family. |
+| [V2 · Unity](history/V2.md#v2-014) | Periodic ownership cycles yield joint credit bounds at a target cadence. | Identify cycle constraints common to legal mappings. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
