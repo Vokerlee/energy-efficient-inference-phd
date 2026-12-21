@@ -1155,3 +1155,103 @@ exponent for timely issue. The
 [periodic paired calendar](ARCHITECTURE.md#a-conditional-thirteen-tick-paired-plane-calendar)
 still needs all chosen contexts and
 its inverse updates on time.
+
+## When scale alignment delays an otherwise ready output
+
+In the
+[exponent closure](#choosing-dynamic-exponents-for-exact-paired-issue)
+the finest legal exponent of plane \(v\) can
+depend on lower range bounds of planes that its
+arithmetic does not yet read. Let \(E\) be
+the planes whose codes must be committed
+before the remaining ranges are known, and
+let \(\mathcal U\) be the allowed set of
+completed integer lower-bound vectors \(\ell\)
+given the early observation. The pair graph
+and its upper limits \(u\) are fixed.
+Assume bounded range exponents and no
+positive-weight constraint cycles. Define
+\(\overline\ell_i=\sup_{\ell\in\mathcal U}\ell_i\)
+and set
+\[
+  \overline e_v=\max_{i:i\leadsto v}
+             (\overline\ell_i+D_{iv}).
+\]
+This is the supremum of the finest fully
+informed exponent \(e_v^*(\ell)\) over
+the remaining histories. The equality
+holds without independence of source ranges
+because a supremum commutes with the finite
+maximum across individual path origins.
+
+If any \(\overline e_v>u_v\), some allowed
+history has no feasible exponent assignment
+for the fixed pair graph and coordinatewise
+caps. Otherwise, committing \(e_j=\overline e_j\)
+for \(j\in E\) is the componentwise finest
+robust early choice. Any viable commitment
+must be at least that large at each early
+plane, or one allowed history needs a
+larger value. When the remaining ranges
+arrive, close the constraints with the
+frozen \(\overline e_j\) as additional
+lower bounds:
+\[
+  e_v=\max\left(e_v^*(\ell),
+       \max_{j\in E:\,j\leadsto v}(\overline e_j+D_{jv})
+       \right).
+\]
+The result equals the frozen value for
+every \(j\in E\), since \(\overline e\)
+already satisfies all the difference
+constraints. It is at most
+\(\overline e_v\) at every node and hence
+respects the caps. This exact result is
+for a fixed topology and coordinatewise
+limits. A joint nonlinear loss contract or
+a choice of pair graph after disclosure may
+require a different feasibility test.
+
+For instance, take two scales with
+\(|e_0-e_1|\le1\). Plane zero initially
+has lower bound zero; the later plane's
+lower bound can be zero or three.
+The fully informed finest choice at
+plane zero is zero or two. An early
+commitment of zero cannot serve both.
+If its cap is two, choosing two early
+allows either late extension, including
+an unnecessarily coarser early value
+on the small-range branch. If instead
+the late plane's upper range exponent
+is known to be at most one, zero is
+legal without waiting. The relevant
+quantity is the late bound propagated
+to the early vertex, not the mere
+existence of a late plane.
+
+In the spatial \(F(2\times2,3\times3)\)
+lowering, each unscaled transformed
+input value is a signed sum of four
+known source positions when those
+positions become available. Given
+per-position certified intervals,
+the sum of the signed endpoints gives
+an outward early bound, tight under
+independent position uncertainty.
+This can use bounds on unread sources
+but may produce coarser exponents than
+the later exact maximum. The
+[first corner's five-issue path](COMPOSITION.md#combining-independent-winograd-planes-in-a-wider-k-issue)
+uses only its own spatial patch;
+particular shared pair weights can
+still connect its exponent constraints
+to a later plane. The proof identifies
+the latest information that needs to
+be bounded without running that later
+product first. If choosing a more
+conservative exponent consumes the
+error allowance, the lawful options
+are a different prepared pairing,
+earlier observation or an explicitly
+priced fallback.
