@@ -3751,3 +3751,43 @@ the unmodified inputs, block record or another sufficient
 observation remains available. The arithmetic comparison
 therefore identifies a precise regime for examining the
 new path without claiming a positive physical timing result.
+
+## When a local exponent correction beats context programming
+
+Use the [optimal ordered-context comparison](SERVICE.md#choosing-context-boundaries-with-ordered-deadlines)
+with equivalent numeric views. In the MX example, the
+[exponent offset intervals](FORMAT.md#redistributing-a-dyadic-scale-across-fixed-mx-payloads)
+can realize the demanded subsets \(\{0\},\{0,1\},\{1\}\) of a
+prepared context menu. With a fixed weight exponent zero,
+activation exponents 127, 0 and −127 and shifts 0, 0 and 1
+give those three subsets. Dyadic element values can keep the
+products finite. Under the sparse releases \((0,10,11)\) with
+serial setup five, both a correction with no added service and
+the strongest prepared route can finish at tick 12. Under dense
+releases \((0,1,2)\), a common image with a
+[block correction](#a-row-correction-instead-of-replicated-mx-contexts)
+can finish at tick three if its metadata and arithmetic do
+not increase service. The best ordered prepared route finishes
+at eight. The correction may therefore spend up to four full
+ticks of additional unhidden service and still improve the
+final integer deadline in that dense fixture. Earlier row
+deadlines can make the admissible overhead smaller. Altering
+the row order or allowing independently ready weight images
+changes the relevant control.
+
+The same serial obstruction applies without MX. The
+[paired Winograd first-corner bound](#when-a-delayed-result-can-share-an-inverse-bank-update)
+requires the five contributing forms to take the first five
+issue slots to meet tick seven with separate inverse writes.
+If those forms have distinct RHS contexts and a serial context
+transition occupies even one issue slot, their earliest
+issue window is no longer sufficient. The published calendar
+takes the relevant weights as ready. Holding them in local
+memory without selection readiness does not implement that
+control. An MX exponent correction cannot account for
+transitions between genuinely different Winograd weight codes.
+Preparing the image while an independent issue is running,
+supporting simultaneous ready views, or compiling a different
+form and consumer route can change the result. Hence the same
+time obstruction identifies different physical remedies
+depending on which parts of the context actually change.

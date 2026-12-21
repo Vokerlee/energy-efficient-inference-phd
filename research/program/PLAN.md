@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-128](history/V2.md#v2-128). Compare timed context selection with a local correction before accumulation.
-- **Known.** A combined-exponent correction bypasses the common-offset conflict, but must act before irreversible conversion and consume a serviceable metadata view.
-- **Next.** Derive a context-switch and buffering bound for ordered demands, then compare the compiler's strongest legal batching with one original context and timely row corrections.
-- **Stop.** A local arithmetic operation with no matched deadline advantage over legal context preparation is insufficient as a device proposal.
+- **Focus V2** · [V2-129](history/V2.md#v2-129). Identify whether a timely observation or a second ready context can replace the local exponent correction.
+- **Known.** Optimal ordered batching with releases can hide a switch that a longest run exposes. An unrevealed choice prevents hiding a required switch in a single destructive context.
+- **Next.** Derive when an early observation, prepared alternatives, or an in-context transform meet the same quality and deadline, and apply the result to distinct receiver graphs.
+- **Stop.** A design should beat the strongest existing event placement or explain exactly which earlier observation is absent.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-128) | Moving a correction from stored operand scales to the combined exponent removes the common context restriction but keeps numeric and metadata deadlines. | Establish when legal batching and existing context preparation are slower than a local correction on the same demanded receivers. |
+| [V2 · Unity](history/V2.md#v2-129) | Context compatibility, programming windows and information available at setup jointly determine whether a correction saves time. | Characterize which early facts or ready alternatives can achieve the same deadline across receiver graphs. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

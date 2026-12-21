@@ -2935,3 +2935,99 @@ allowed suffix issue sets and check the resulting simultaneous
 lifetimes, as in the
 [fixed-end storage construction](#exactly-pricing-word-pool-and-whole-packet-assembly).
 Account separately for actual bank and address placement.
+
+## Choosing context boundaries with ordered deadlines
+
+Use the [allowed-offset intervals](FORMAT.md#redistributing-a-dyadic-scale-across-fixed-mx-payloads)
+or any finite set of valid weight contexts for each row or tile.
+Let \(I_i\) be the contexts that can serve ordered job \(i\),
+with release \(r_i\), service time \(p_i\) and completion
+deadline \(d_i\). One context is active. Programming a different
+context occupies the service resource for \(\sigma\) time units
+after the last job using the previous context. Programming may
+begin before operands of the next job are ready. There is no
+overlap with any job using that resource and no second context
+programmed in parallel. The initial warm context is known.
+First consider a fully revealed trace.
+
+Ignoring setup timing, the minimum number of runs is attained
+by taking the longest feasible prefix with a common context and
+repeating. Every solution's first run ends no later than that
+prefix. Extending it to the prefix can drop whole runs or
+shorten the first surviving run, since any subset of a feasible
+run remains feasible. Induction gives the minimum run count.
+If an initial warm-context prefix is used, taking its longest
+compatible prefix is optimal among schedules with that choice
+by the same argument. Compare its subsequent paid runs with
+the case that pays for an initial programming event. For
+intervals, maintain their intersection while extending each run.
+This differs from counting prepared contexts without a fixed order.
+
+The longest-run rule does not minimize completion time with
+nontrivial release dates. For that objective, let \(F_j\)
+be the earliest completion of the first \(j\) jobs while
+meeting their deadlines, and \(F_0=0\). For each candidate last
+run \(i,\ldots,j\) with a nonempty context intersection and
+finite \(F_{i-1}\), compute
+\[
+  t_{i-1}=F_{i-1}+\sigma,\qquad
+  t_k=\max(t_{k-1},r_k)+p_k\quad(i\le k\le j).
+\]
+For \(i=1\), omit the setup if the warm context belongs to
+the run intersection. Reject a transition if any \(t_k>d_k\).
+Take \(F_j\) as the minimum finite \(t_j\).
+The recurrence permits a paid programming time even if a
+chosen context happens to coincide with the previous run's.
+Such a schedule is implementable by retaining that context and
+idling for that time, or by merging and omitting the delay.
+Conversely an optimal schedule decomposes into actual context
+runs, whose transitions have the stated setup duration and
+whose earliest completion times are obtained by the recurrence.
+Replacing a prefix with an earlier completion cannot delay
+a permitted new setup. This proves optimality with the given
+release, deadline and setup rules, without storing the final
+context of each prefix. Scanning run endings for each start
+incrementally takes quadratic work for scalar intervals.
+For unequal context-to-context setup costs or prefetched
+contexts, the final context or a richer resource state must
+remain in the optimization.
+
+For a concrete example take initially active context 0 with
+\(I_1=\{0\}\), \(I_2=\{0,1\}\), \(I_3=\{1\}\).
+Let \(p_i=1\), \(\sigma=5\), and releases be
+\((0,10,11)\). Keeping the first two jobs in context 0 gives
+completion ticks \((1,11,17)\). Programming context 1 after
+the first job fills the idle interval instead and gives
+\((1,11,12)\). Both use one switch. A final deadline of 12
+is feasible in the second schedule. If the releases are
+\((0,1,2)\), the same jobs cannot finish before tick 8:
+three issues and a required five-tick switch occupy one
+resource. The same context requirement gives fully hidden or
+fully exposed setup in the two release regimes.
+
+### A revealed context choice can remove the idle hiding window
+
+Suppose the single-context engine must choose between two
+disjoint context sets at an observation boundary \(r\).
+Either demand is possible and both have identical observations
+before \(r\). Assume a serial destructive programming job
+with no separately ready destination, so at most one choice
+can be ready or in progress at the boundary. Before revelation,
+a programming decision cannot depend on the unrevealed demand.
+For one allowed continuation the required context then needs a
+full new programming interval. In the worst case the next
+job cannot complete before \(r+\sigma+p\), even if the
+entire interval before \(r\) had enough spare issue time.
+Waiting and programming the revealed alternative attains
+that bound under the stated model. A second issue-ready context,
+an earlier fact that identifies the continuation or an
+in-context correction can change it. Off-array copies of the
+contexts alone cannot change it.
+
+The fully revealed schedule is an optimistic compiler control
+for runtime-dependent contexts. A claimed hardware win may
+compare against that optimistic control and pay the actual
+correction availability, receiver deadlines and buffer state.
+When the clairvoyant control already meets the same times,
+a claimed dynamic advantage instead needs evidence about what
+information the deployed scheduler can observe before setup.
