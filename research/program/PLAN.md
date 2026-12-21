@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-052](history/V2.md#v2-052). Derive common finite state from the live receiver graph.
-- **Known.** Exact convolution differences admit a 104-bit tile codec for a particular receiver family. Shared-map overlap can erase the entire fixed-bit saving.
-- **Next.** Characterize how adding an anchor reader or changing which edges remain live alters the exact physical checkpoint.
-- **Stop.** A tile-local quotient does not determine the live footprint of overlapping windows.
+- **Focus V2** · [V2-053](history/V2.md#v2-053). Identify which missing directions a late branch actually supplies and which it still demands.
+- **Known.** A supplied exact or coarse anchor reduces the finite difference record. An added absolute reader increases it even if the late mode selects one output at a time.
+- **Next.** Decide whether a realistic source lifetime and metadata service make these paired obligations change a complete schedule.
+- **Stop.** A conditional record omits the cost of the observation that makes its condition true.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-006) | Receiver selection can change both which operand information must arrive and the feasible checkpoint size. | Validate that timing and cost at an independent device boundary. |
-| [V2 · Unity](history/V2.md#v2-052) | A graph quotient predicts a common finite record and explains why overlap can erase tile-local savings. | Determine the actual cut obligations and service on a representative receiver family. |
+| [V2 · Unity](history/V2.md#v2-053) | A late observed anchor and a late required anchor have sharply different state costs at the same numerical cut. | Verify when real branches and service give the requisite conditional domain. |
 | [V3 · Prediction](history/V3.md#v3-006) | An archived reversible representation confirms the distinction between state capacity and preparation latency. | Verify a full schedule with an actual release change. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
