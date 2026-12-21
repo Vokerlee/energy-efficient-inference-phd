@@ -283,3 +283,64 @@ only if it can change that joint comparison at the same
 residual accuracy. A rewrite that changes the normalization
 result or introduces an extra uncopied source is a different
 contract.
+
+## When a late normalized value can replace shortcut storage
+
+Let a vector $x\in\mathbb R^n$ be the raw shortcut input and
+$W$ its fixed linear receiver. Suppose a separately required
+late branch already produces the exact pre-affine normalized
+vector $z=(x-\mu\mathbf 1)/s$, where $\mu$ is the mean and
+$s=\sqrt{n^{-1}\|x-\mu\mathbf 1\|_2^2+\varepsilon}>0$.
+Then
+$$
+Wx=sWz+\mu W\mathbf 1.
+$$
+This is a sufficient record consisting of the available vector
+and two scalars, provided those scalars are represented exactly.
+The reconstruction can serve the original receiver by rebuilding
+$x$, or use the displayed identity in exact arithmetic. The
+identity alone does not establish bitwise equality when it
+reorders operations at finite precision.
+
+For $\varepsilon=0$, a fixed feasible $z$ leaves the mean and
+positive scale free. On a domain containing an open set of
+both parameters, the minimum number of additional real linear
+fields in $(\mu,s)$ is $\operatorname{rank}[W\mathbf 1,Wz]$.
+Indeed, a sufficient linear summary must distinguish any two
+parameters with different projected outputs, so its kernel is
+contained in the kernel of this two-column matrix. Coordinates
+in a basis of its image attain the rank. This is a dimension
+result. It gives no bit count on a finite hardware alphabet.
+
+For $\varepsilon>0$, exact $z$ determines $s$ through
+$s^2=\varepsilon/(1-\|z\|_2^2/n)$. Only the shift can remain
+unresolved in this exact model, and it is irrelevant when
+$W\mathbf 1=0$. The inverse is sensitive near unit average
+squared norm. The rounded normalized vector can discard scale
+entirely. For instance, take $n=2$, $\varepsilon=1$ and
+$x=(a,-a)$ for $a=16$ or $32$. In both cases each normalized
+magnitude lies strictly between $511/512$ and $1$, so BF16
+round-to-nearest gives the same $(1,-1)$. Both means are zero.
+For an identity receiver any common reconstruction has Euclidean
+error at least $8\sqrt{2}$ on one input, by the triangle
+inequality. Forwarding exact scale distinguishes these inputs.
+For a general rounded $\hat z$ and exact saved moments, rebuilding
+$x$ from $\hat z$ before exact projection incurs output error
+$s\|W(\hat z-z)\|_2$. With inexact moments or execution, their
+errors must be included in the same receiver budget.
+
+If the late branch normalizes $F(x)$, its exact output and
+moments recover $F(x)$. For linear $F(x)=Lx$ on a full-dimensional
+domain, an exact reconstruction of $Wx$ from $Lx$ exists
+exactly when $\ker L\subseteq\ker W$. Necessity follows by
+varying $x$ along a small feasible segment parallel to any
+vector in $\ker L$. Sufficiency follows because $W$ then factors
+through $L$. For nonlinear $F$, the corresponding condition
+is constancy of $Wx$ on every feasible observation fibre.
+The archived SDXL second GroupNorm uses a main-branch
+intermediate, so the same-source construction gives no release
+there. A late value that already serves another consumer can
+substitute for a shortcut only if it meets this receiver condition
+and its access, moments, reconstruction, and lifetimes fit a
+cheaper joint schedule. Count the normalized vector's live
+storage if this use extends its lifetime.
