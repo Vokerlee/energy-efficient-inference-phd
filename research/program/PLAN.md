@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-100](history/V2.md#v2-100). Determine when dependence among transformed terms invalidates interval-based cut selection.
-- **Known.** Two attainable endpoints per output solve the finite early-code tolerance test under signed monotonicity. Exact numerical admission can still trade a smaller window for a slower downstream link.
-- **Next.** Seek an exact extension for a small shared source component with competing signs, and test whether it changes a priced early or late choice.
-- **Stop.** A tighter numerical guard matters only if it changes an allowed architecture at matched output tolerance, service and storage.
+- **Focus V2** · [V2-101](history/V2.md#v2-101). Compare a compact correction with complete late coding once the information release is priced.
+- **Known.** Scalar integer receiver classes admit an exact minimum correction alphabet. Mixed-sign variables can be conditioned on while other coordinates use exact endpoints.
+- **Next.** Derive when a correcting label is observable by the latest permissible write and when competing producers can compute it using their existing reads.
+- **Stop.** A smaller label alone cannot justify an architectural change if its earliest affordable release misses the same receiver deadline.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-100) | Signed monotonicity gives an exact finite-cell error test and preserves a real window-versus-link choice. | Derive a useful test when shared signed paths make independent intervals too pessimistic. |
+| [V2 · Unity](history/V2.md#v2-101) | Exact scalar correction size follows from the reachable receiver outputs, with a matching impossibility witness. | Price the causal release of the minimal correction for competing placements. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
