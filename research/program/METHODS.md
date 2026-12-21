@@ -934,3 +934,84 @@ receiver equivalence and compare transition peaks. For a dense
 basis, applying a column can touch every retained coordinate;
 the operation count, coefficient traffic and state writes can
 erase the capacity or timing advantage.
+
+### Live rank when a linear receiver can emit early
+
+Let $y=Ax$ be an exact linear receiver. Independent inputs
+$x_1,\ldots,x_n$ arrive once in a chosen order, with no reread
+or feedback of emitted outputs. Assume the legal input domain
+contains an open product in the input coordinates. At a cut
+after $j$ captures let $U_j$ contain output rows that have
+not yet been emitted. In particular every row needing a future
+input is in $U_j$. A linear record for future output must have
+at least
+$$
+r_j=\operatorname{rank} A_{U_j,1:j}
+$$
+real fields at that cut. If an encoder has smaller rank, its
+kernel contains a prefix change that alters an outstanding
+output. Both histories can share the next inputs, so the
+decoder could not produce both required outputs. This
+argument applies to any decoder after the linear record.
+
+The bound is attainable at the cuts without a service limit.
+Keep coordinates of the accumulated contribution to $U_j$ in
+a basis of the corresponding prefix column space. To update,
+recover that contribution from its coordinates, add the next
+column times its input, emit the selected ready rows, and
+express the remaining components in the next basis. The
+transition need not fit in $\max_j r_j$ physical fields.
+Operand latches, bank access, coefficient traffic and the
+prescribed time to deliver each output are separate obligations.
+The result extends the
+[streamed projection bound](#peak-during-a-change-of-representation)
+to receivers whose rows can leave the live set. Assuming a row
+is free before its last recipient has captured the result is
+valid only when that capture is guaranteed at the stated cut.
+
+**Local Winograd inverse.** For a spatial F(2,3) inverse,
+write the two-by-four one-axis synthesis using columns
+$e_1,(1,1)^\top,(1,-1)^\top,-e_2$. Here $e_1,e_2$ are the
+two unit vectors. Each of the 16 transformed products has a
+column in the two-dimensional synthesis equal to the tensor
+product of the two relevant one-axis columns. Each spatial
+output depends on nine distinct transformed products. Of
+the three one-axis columns supporting either spatial
+coordinate, any two are linearly independent. Immediately
+before the last required product for the *first ready* output,
+the other eight required products have arrived and no output
+has been emitted. By excluding the row of the missing
+product one can select a two-by-two subset of products whose
+four columns form a basis for the four spatial outputs.
+Thus the live rank is at least four at some cut in every
+serial product order. Four spatial accumulators attain this
+input-dependent state size by adding each arriving product
+to its affected outputs and emitting those whose support is
+complete. For $N$ independent lanes the lower bound is $4N$
+real fields. One may realize the independent-coordinate
+hypothesis with an invertible input transform, independent
+input channels and filters whose transformed entries are all
+nonzero in a diagonal channel mapping.
+For a restricted operand family the rank test must use its
+reachable prefix variations.
+
+This gives a concrete reason to test a local inverse near a
+matrix result buffer. It can replace an interface carrying
+sixteen product vectors per tile with one carrying four
+completed spatial vectors. The idealized stream needs four
+accumulator vectors. A tile-atomic capture reserves all sixteen
+product vectors. It also incurs up to four accumulator updates for
+one product. The direct update recipe has 36 destination
+updates per tile because the one-axis support sizes are
+$1,2,2,1$. Four first updates can initialize their destinations,
+leaving 32 vector additions. A single destination-write
+service needs at least 36 slots per tile for this recipe,
+even with free reads and arithmetic. Counting only its four
+live fields therefore misses a throughput cost. A factored
+inverse can have another update count and another buffering
+requirement. The [archived composed
+calendar](SERVICE.md#a-transform-service-threshold-for-a-local-inverse)
+charges a different separable implementation. Its service
+threshold cannot be reused for these streaming updates.
+Both routes still need an explicit finite-arithmetic check:
+reordering the FP32 additions can change the spatial result.
