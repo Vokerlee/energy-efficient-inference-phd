@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-025](history/V2.md#v2-025). Use compact witnesses to select which observations and hardware changes deserve a design.
-- **Known.** A finite final menu needs at most one witness per action. Ordered feasible intervals admit a two-history witness and an exact abstract count of observation labels.
-- **Next.** Identify a cheap observable that separates physically meaningful action classes under a verified finite precision menu and actual readiness limits.
-- **Stop.** A free oracle or a retrospective interval order does not certify executable dynamic admission.
+- **Focus V2** · [V2-026](history/V2.md#v2-026). Check whether a cheap grouped observation can authorize a different precision in time.
+- **Known.** One set of magnitude counters bounds error across a scale menu. Grouping by receiver sensitivity can separate histories merged by a global statistic.
+- **Next.** Compare certificate strength and acquisition time on an existing numerical cut against the best fixed control and a free exact observation.
+- **Stop.** Separating observations is insufficient if the certificate admits no new timely actions or needs unpriced retention.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-025) | A compact set of receiver and service witnesses can exclude every action at a fixed boundary. | Construct or reject a cheap feasible observation. |
+| [V2 · Unity](history/V2.md#v2-026) | Cheap statistics must preserve receiver-relevant information and arrive before issue. | Verify useful admissions and a priced single-pass path. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
