@@ -5,7 +5,7 @@ description: Assess dissertation maturity and research drift using fifteen evide
 
 # Dissertation assessment
 
-Rubric version 1. Scores describe the current dissertation argument, not
+Rubric version 2. Scores describe the current dissertation argument, not
 effort, intelligence, publication count or the attractiveness of a topic.
 Follow workspace permissions and the research/storage protocols. This skill
 does not resume goals, start experiments, change standing rules or authorize
@@ -46,6 +46,36 @@ the evidence and obey the criterion-specific ceilings below.
 Scores are a structured expert judgment, not a calibrated measurement.
 Do not calculate a headline average. Strong documentation cannot compensate
 for missing originality or a missing constructive result.
+
+## Priority of the criteria
+
+**Primary — the scientific foundation:** C01 question and scope, C04
+originality, C05 conceptual unity, C06 mathematical substance, C07 proof
+correctness, C09 constructive method, C10 structural generality and C13
+prediction with independent validation. Choose research by the decisive gap
+in this group. Prefer the step that repairs a necessary link in the common
+argument, not the easiest score to improve. Current emphasis is conceptual
+unity and mathematical substance leading to a constructive general result.
+
+**Supporting — application, justification and verification:** C02 practical
+significance, C03 literature analysis, C08 methodology, C11 receiver accuracy,
+C12 hardware fidelity, C14 architectural application and C15 reproducibility.
+Improving these alone does not establish a stronger scientific foundation.
+Undertake supporting work when it is needed to establish or falsify a primary
+claim, or when the foundation is ready for its application. Do not create
+parallel improvement queues for all criteria.
+
+Supporting does not mean optional or permission to defer correctness. A
+novelty claim needs its literature comparison now. A quantization guarantee
+needs its receiver contract now. A hardware saving needs its full resource
+model now. Missing provenance can invalidate the evidence for a theorem.
+These are dependencies of the primary claim, not competing improvement goals.
+Keep matrix engines and mixed tensor graphs as the application focus.
+
+Report these groups separately. Do not compensate for a weak primary result
+with strong supporting scores or an average. Version 2 changes priority and
+report grouping only; criterion IDs and scoring thresholds from version 1
+remain comparable when the evidence and scope are unchanged.
 
 ## Fifteen criteria
 
@@ -90,7 +120,8 @@ a necessary dependency of the selected general claim.
 
 ## Report and preserve the comparison
 
-Give one table with ID/name, score, confidence, previous comparable score,
+Give a table grouped into primary and supporting criteria, with ID/name,
+score, confidence, previous comparable score,
 supporting evidence and the decisive gap. For each changed score say whether
 the cause was new evidence, correction of an earlier assessment or a change
 of scope. If the rubric changed, record the old version and treat affected

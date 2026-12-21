@@ -14,6 +14,14 @@ Read the [cumulative answer](ASSESSMENT.md) and the relevant
 [group conclusion](SERIES.md) before following its evidence. One local
 result is not the whole answer to a defense question.
 
+Prioritize the scientific foundation in the
+[assessment rubric](../../.agents/skills/phd-assess/SKILL.md#priority-of-the-criteria).
+Conceptual unity, mathematical substance and a constructive general result
+guide selection. Literature, methodology, reproducibility and application work
+serve a named dependency of that argument. They cannot compensate for its
+absence. Numerical validity and full hardware costs remain mandatory for
+claims that depend on them, even though their standalone improvement is secondary.
+
 Before opening or extending a series, record in the private current handoff:
 
 - The general claim and the precise objection it must remove. State the
