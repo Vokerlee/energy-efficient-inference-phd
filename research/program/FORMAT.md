@@ -3190,3 +3190,55 @@ one-term test. This gives a finite bound on the
 arithmetic in the admission decision; it does not
 prove that the post-admission subtract, origin
 encoding and publication meet a given hardware cycle.
+
+## BF16 continuations can expose fifteen silent FP32 bits
+
+The [monotone state reduction](#composing-exact-records-through-monotone-stages)
+applies to ordered FP32 accumulation with fixed finite
+suffix products. For each admitted suffix \(s\) let
+\(f_s(p)\) be the final BF16 numeric value obtained
+from the FP32 prefix state \(p\). Each FP32 update
+with a fixed finite product is nondecreasing in the
+accumulator, as is the terminal rounding. Assume
+finite numeric results and no contract to distinguish
+signed zero. If the admitted prefix states are
+\(p_1<\cdots<p_m\), split an adjacent pair at
+index \(i\) if some \(s\) has
+\(f_s(p_i)\ne f_s(p_{i+1})\). The number of
+necessary and sufficient fixed record labels is one
+plus the number of these splits, with a known common
+suffix domain and no other available prefix information.
+This specializes the order argument to actual FP32
+feedback rather than collapsing a floating-point
+suffix to a real sum. A sound elimination certificate
+for all suffixes is that both interval endpoints give
+the same final BF16 value for each suffix. The
+endpoint result may depend on the suffix, which the
+decoder must receive or otherwise reconstruct.
+
+A reachable stress case uses
+\[
+             p_n=1+n\,2^{-23},\qquad 0\le n<2^{15}.
+\]
+All these FP32 numbers round to the same BF16 value
+\(1\). They can be built in a fixed prefix order from
+BF16 products with unit weight: add \(1\), then
+\(h\,2^{-15}\), then \(\ell\,2^{-23}\), where
+\(n=256h+\ell\), \(0\le h<128\) and
+\(0\le\ell<256\). Each term is an exact BF16 number
+and each addition is exact in FP32. Now allow
+the suffix to choose any \(d=256a+b\) in the same
+integer range. Apply the three BF16 terms
+\(-1,-a\,2^{-15},-b\,2^{-23}\) in that order.
+The FP32 updates are exact, and the final pre-cast
+value is \((n-d)2^{-23}\). Taking \(d=n\)
+distinguishes \(p_n\) from every other prefix in
+the family: only \(p_n\) gives numeric zero. A
+nonzero value with magnitude at least \(2^{-23}\)
+cannot round to BF16 zero. Thus fifteen bits are
+necessary and sufficient for this family even though
+the immediate BF16 cast discards every distinction.
+If the same prefix instead has a known zero suffix,
+its final BF16 value is independent of \(n\), and
+no such bits need survive. A smaller output alphabet
+does not determine the continuation width.

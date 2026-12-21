@@ -4583,3 +4583,41 @@ available earlier with a legal layout and the
 same deadline, include that as a comparator.
 An arithmetic count alone cannot remove the
 preexisting row split or the source backing path.
+
+## A reachable prefix family can exceed the row-split width
+
+Use the [BF16 continuation construction](FORMAT.md#bf16-continuations-can-expose-fifteen-silent-fp32-bits)
+to compare both choices at a K512/N128 cut. Split
+K into two length-256 segments. In each segment
+use one shared coordinate for the constant \(1\) or
+\(-1\), two distinct coordinates per output for
+127 outputs, and one padding coordinate. Fixed
+weights are one on those selected coordinates of
+each output column and zero elsewhere. The 128th
+output is fixed zero. In the first half, choose the
+two digit coordinates independently for each of the
+127 outputs. In the second half allow the corresponding
+independent suffix choices. Under the ordered FP32
+reference this realizes the scalar construction in every
+varying lane, with zero weights on other lanes
+preserving the numeric state.
+
+Any distinct pair of joint prefixes differs in some
+lane. The suffix that cancels one prefix in that
+lane witnesses different final numeric BF16 outputs.
+The retained record therefore needs at least
+\(127\cdot15=1905\) bits, or 239 whole bytes,
+even with a shared encoder. This exceeds the
+[half-whole-row threshold](SERVICE.md#when-a-k-prefix-loses-to-completing-whole-rows)
+of \(128\cdot16/2=1024\) bits for the fixed-width
+BF16 result contract and equal dense panel work.
+The example is a finite counterexample to assuming that
+an already-roundable accumulator can use a record below
+that threshold. The sparse constructed coefficients
+can permit a different schedule under a sparsity-aware
+engine. The calculation neither describes the weights
+of the archived SDXL shortcut nor proves its actual
+continuation width. A cheaper prefix design requires
+a bound on the actual attainable late terms, or a
+different graph calendar that makes the whole-row
+control unavailable.
