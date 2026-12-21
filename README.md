@@ -14,6 +14,9 @@ most demanding graph from the cost of incompatible hardware requirements.
 The [next two notes](research/program/derivations/graph-to-precision-design.md)
 construct programs from local dependencies and apply the result to precision
 selection at the output of a matrix engine.
+[Precision fallback](notes/core/precision-fallback-on-graphs.pdf) shows why
+restoring one operand can break cancellation and how the decoder changes
+the information needed before a write.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -22,6 +22,19 @@ information and finer groups can each be useless alone yet useful together.
 See the [design comparison](program/derivations/graph-to-precision-design.md)
 for the scope of both results.
 
+## Restoring precision
+
+[Output tests and causal decisions](../notes/core/precision-fallback-on-graphs.pdf) · [TeX](../notes/core/precision-fallback-on-graphs.tex)
+
+A wide value beside a narrow one can violate a tolerance that both narrow
+values meet. If each final test depends on at most two binary decisions,
+the rejected combinations give implications, required choices and
+alternatives. Identifying decisions with identical visible histories yields
+one causal constraint graph. With implications alone, reachability from the
+required vertices gives the least wide policy. Alternatives may leave no
+least policy. The [design consequences](program/derivations/graph-to-precision-design.md#which-decision-should-the-signal-control)
+compare three implementations under the same output test.
+
 [Family cost note](../notes/core/price-of-generality.pdf) · [Proof and counterexample](../notes/core/price-of-generality.tex)
 
 For two independently priced integer resources, suppose every pair of graphs

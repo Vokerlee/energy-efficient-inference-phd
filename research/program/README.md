@@ -24,6 +24,9 @@ The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
 when earlier information and finer precision control must work together.
 The proposed result-memory path still requires application evidence.
+A [receiver-derived rule](derivations/graph-to-precision-design.md#which-decision-should-the-signal-control)
+explains when to coordinate several precision decisions or choose a
+different decoder instead.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.

@@ -14,6 +14,8 @@ choice open.
 The [current design argument](program/derivations/graph-to-precision-design.md)
 derives a hardware budget from prerequisites and peaks, then examines what
 must be known before storing matrix results at different precisions.
+A [receiver test](results.md#restoring-precision) determines when those
+decisions can be made independently.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

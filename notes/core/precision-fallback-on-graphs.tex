@@ -1,0 +1,318 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\title{When restoring precision breaks an output guarantee}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Suppose a matrix result is stored at reduced precision except for selected
+positions. Can the hardware restore one value exactly whenever a local
+test requests it? Cancellation at a later reader can make this unsafe.
+We derive compulsory joint decisions from output tests and show how the
+time of the decision changes the minimum number of wide values.
+
+\section{From a receiver to constraints on precision}
+Fix a finite set $\Om$ of admitted cases, a reference computation and a
+contract on the final outputs. At site $i$ let $z_i=0$ use its prescribed
+narrow value and $z_i=1$ the original wide value. A site may be a whole
+region. All consumers of one stored copy see the same decision. For each
+case assume acceptance is exactly the conjunction of tests, each depending
+on at most two site decisions. All-wide execution passes every test.
+This restriction is on the dependence of the tests, not on the number of
+inputs to individual graph operators.
+
+For each test, compose the graph up to the receiver in the declared
+arithmetic. Evaluate the four wide and narrow combinations for its two
+sites $i,j$. Each rejected combination adds a necessary constraint.
+\[
+\begin{array}{c|l}
+ (z_i,z_j)\text{ rejected}&\text{constraint}\\ \hline
+ (1,0)&z_i\Rightarrow z_j\\
+ (0,1)&z_j\Rightarrow z_i\\
+ (0,0)&z_i\lor z_j
+\end{array}
+\]
+A rejected narrow unary choice forces that site wide. Equality of modes
+within one physical group requires both directed implications. All of
+these constraints together are sufficient since they exclude exactly
+the failing assignments. A conservative decomposition of an end-to-end
+tolerance gives only a sufficient implementation.
+
+Even in exact real arithmetic, the errors $2u$ and $3u$ at the inputs
+of a difference give an output error of magnitude $u$. Restoring just
+the first gives $3u$. With tolerance $2u$ and $u>0$, restoring the first
+requires restoring the second. Restoring the second alone is safe.
+Grouping the two symmetrically would discard this distinction.
+
+\newpage
+\section{Compile a causal policy from the tests}
+Let $o_i(\omega)$ denote the information visible at the last safe choice
+of site $i$ in case $\omega$. Use fixed decision times and observations
+independent of the chosen modes. Include earlier information that the
+controller actually retains. Specify its cost separately. A deterministic
+policy assigns a single bit to each pair $(i,o)$, where $o$ ranges over
+observations reachable at that site.
+
+Create a vertex for each such pair. For each case substitute
+$(i,o_i(\omega))$ for each site in its tests and collect the resulting
+constraints on these vertices. A vertex shared across cases enforces
+the same action on their indistinguishable histories. A dependency can
+point backwards in decision time. It constrains the earlier program at
+compile time and grants it no future observation.
+
+\begin{theorem}[Least causal recovery]
+When the constraints consist of forced vertices $D$ and implications,
+the set $R$ reachable from $D$, including $D$ itself, is the unique least
+safe set of wide decisions. It minimizes every nondecreasing function
+of the wide choices, including the worst live extension payload at fixed
+lifetimes. After constructing the graph, one reachability traversal suffices.
+\end{theorem}
+\begin{proof}
+Every safe policy includes $D$ and the endpoints of every implication
+path starting there. Assigning wide precisely on $R$ meets all forced
+requests and leaves no implication from a wide to a narrow vertex.
+Each vertex is indexed by available information, so this assignment
+defines a causal policy.
+\end{proof}
+
+Let $R_\omega$ be the least wide set if the entire case were known.
+One causal policy reproduces these least sets for every case exactly
+when membership of $i$ in $R_\omega$ is constant over cases with the
+same $o_i(\omega)$, at every $i$. Necessity follows from causality.
+For sufficiency assign the common membership to each vertex. Every case
+then follows its own feasible least set. This describes equality of the
+decisions. Different decisions can still have equal peak cost.
+
+The graph may be large if histories are enumerated. The theorem supplies
+a reference for deciding what an observation must distinguish. A device
+needs an affordable description of the policy. The path construction
+below avoids enumerating cases at runtime.
+
+\newpage
+\section{When a least policy does not exist}
+A rejected double-narrow choice can leave a genuine alternative. Consider
+two equal positive contributions of size $u$ to a sum with tolerance $u$.
+Either wide choice suffices. Neither position is individually mandatory,
+yet an empty wide set fails. A single mask of compulsory positions cannot
+represent this contract.
+
+There is an exact test even with these alternatives. Let $V$ be the policy
+vertices. For each $v$, remove $v$ and every vertex that reaches $v$ by
+implications, and call the remaining set $T_v$. Test $T_v$ against all
+forced requests and positive clauses $i\lor j$. Define $M$ as the set
+of vertices whose test fails.
+\begin{theorem}
+$M$ contains exactly the vertices wide in every feasible policy. A least
+policy exists if and only if $M$ itself passes every constraint.
+\end{theorem}
+\begin{proof}
+$T_v$ is closed under the implications and is the largest such set avoiding
+$v$. Every policy avoiding $v$ lies inside $T_v$. Forced requests and
+positive clauses are preserved by adding wide vertices, so a failed test
+excludes every policy avoiding $v$. A passing $T_v$ supplies a witness.
+Thus $M$ is the intersection of feasible policies, which is least exactly
+when feasible.
+\end{proof}
+
+When $M$ fails, the hardware designer must still choose between alternative
+ways to cover the unmet demands. Even when $M$ passes, some of its supersets
+can violate implications. A safe rule for arbitrary additional fallback
+requests is to start with a feasible policy, add the requests, and propagate
+all consequences. This is a compile-time rule for declared request histories.
+If a request first becomes known after a predecessor is committed, a
+backwards implication cannot be executed as a late repair without recovery.
+
+\paragraph{Relation to the previous model.}
+The \href{precision-at-publication.pdf}{mandatory-position model} assumes
+that every superset of the compulsory mask works. The present construction
+also admits directional dependencies and alternatives. In the implication
+case it supplies the prerequisites of the
+\href{substitutions-from-graph-dependencies.pdf}{hardware budget construction}.
+Using that cost bound still requires opposing monotone resource demands
+and correct service reservations. Least wide storage need not minimize
+conversion work.
+
+\newpage
+\section{A separation between packet and stream decisions}
+Let a path contain $n$ positions numbered $0,\ldots,n-1$. The final outputs
+are $x_0$ exactly and the adjacent differences $x_i-x_{i-1}$ within
+absolute tolerance $\tau$. The narrow reconstruction has error $e_i$,
+while wide storage has zero error. Use exact differences with no overflow.
+Assume $e_0\ne0$ and $|e_i-e_{i-1}|\le\tau$ on every edge. Thus each
+double-narrow difference passes. With one wide endpoint the other endpoint
+must have error magnitude at most $\tau$ or also be wide.
+
+Put $h_i=\mathbf1_{\{|e_i|>\tau\}}$. The least policy for a known path is
+\[
+        z_0=1,\qquad z_i=z_{i-1}\land h_i \quad (1\le i<n).
+\]
+Indeed the initial wide request propagates across every successive high
+error until the first low error. The remaining suffix can be narrow.
+Every edge internal to it passes, and its incoming edge passes by the
+low error at the first narrow position. This also proves that a streaming
+writer observing $h_i$ before writing $i$ needs only one bit of carried
+decision state. Computing the flags and validating the adjacent-error
+premise are separate costs.
+
+\begin{theorem}[Advance information or sequential commitment]
+Fix $2\le d<n$ and $0<\ell\le\tau<h$ with $h-\ell\le\tau$.
+Let $e_0=\ell$ and let exactly one position $t$ among $1,\ldots,d$
+have error $\ell$. All other positive indices have error $h$.
+A stream needs at most $d$ wide words. A writer fixing the entire mask
+before seeing the errors needs at least $\lceil\log_2 d\rceil$ fixed
+message bits to guarantee even one narrow word. That many bits suffice
+for the same $d$-word bound as the stream.
+\end{theorem}
+\begin{proof}
+At known $t$ the least wide set is the prefix $0,\ldots,t-1$.
+If two distinct positions $t$ give the same advance message, every
+positive index is high in at least one of the two cases. Starting at zero,
+the common mask is forced wide at each next position by one of the cases.
+It is therefore all wide. Distinguishing all $d$ cases is necessary,
+and sending $t$ is sufficient.
+\end{proof}
+
+The writer in the lower bound has no other distinguishing observation.
+The stream pays for later decisions. Its one carried bit is not the total
+number of input bits observed. If a reader can consume the exact anchor
+early, the initial forced request may disappear.
+
+\newpage
+\section{Physical interpretation and an alternative explanation}
+The separation is realizable by rounding to the nearest multiple of
+$\Delta$ on a sufficiently large grid. Choose $h<\Delta/2$ and let
+$x_i=k_i\Delta-e_i$ for integer $k_i$ away from saturation. The narrow
+code reconstructs $k_i\Delta$. For fixed $k_i$, all possible paths have
+the same narrow codes. One exact integer instance takes
+$\Delta=8$, $\ell=2$, $h=3$ and $\tau=2$. These parameters construct an
+analytical witness. They do not prescribe a network quality tolerance.
+
+\paragraph{Hardware interpretation.}
+With a fixed narrow decoder, a matrix-result writer can compare the
+local reconstruction error to a threshold, propagate a mode bit, and
+allocate extra bits only until the first safe boundary. On a parallel
+packet the recurrence is a prefix AND. A grouped writer must also enforce
+equal decisions within each group. If the unique low position is inside
+a wide group, the group can bridge the boundary and force the next high
+position wide. The serial guarantee assumes individually selectable sites.
+
+If all words remain live, the narrow base uses $nb$ bits for narrow width
+$b$. With full width $w>b$, the streamed extension uses at most
+$d(w-b)$ bits versus $n(w-b)$ for a blind fixed mask. The producer must
+still deliver the original words. Compare the cost of the flags, layout,
+scale readiness, prefix logic, metadata, banking, delayed writes and replay.
+A peak over a whole device is not obtained by summing incompatible peaks.
+
+\paragraph{A stronger control changes the conclusion.}
+If the decoder is free to subtract the common offset $\ell$ from every
+narrow reconstruction, the same narrow codes now give errors zero or
+$h-\ell$. The anchor becomes exact and every difference passes with all
+positions narrow. Even keeping the anchor wide suffices. The resulting
+device may prefer a prepared offset to a streaming controller. This is
+why the theorem compares decision timing for a fixed format. It cannot
+exclude a better encoding, a different arithmetic order or a program
+that stores differences directly.
+
+\newpage
+\section{The useful observation depends on the action it controls}
+Extend the path family to a common unknown sign $\sigma\in\{-1,+1\}$.
+Write $r_i(t)$ for the positive errors on page 4 and choose
+\[
+               x_i=k_i\Delta-\sigma r_i(t).
+\]
+The entire narrow code vector $k$ is fixed across all $2d$ cases. Only the
+original values vary. Keep both signs possible for each $t$. All previous
+difference tests depend on magnitudes and remain valid.
+
+\begin{theorem}
+For this family the following comparisons hold at the same output contract.
+\begin{enumerate}
+\item With ordinary decoding $k_i\Delta$, a packet mask still needs
+$\lceil\log_2 d\rceil$ advance bits to guarantee any saving in wide words.
+\item With a fixed mask and a fixed decoder for each narrow position that
+can use the entire code vector but no other data, every word must be wide.
+\item If a shared reconstruction offset may depend on one bit, all positions
+can be narrow. One bit is necessary for all-narrow decoding from these codes.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Restrict to the positive sign for the first lower bound. The index $t$
+still suffices for both signs. For the second claim consider the first
+narrow position $i$. At zero the two required exact anchor values differ.
+Otherwise its predecessor is exact. Choose a common $t\ne i$, possible
+since $d\ge2$. The two possible values of $x_i$ differ by $2h>2\tau$,
+so no fixed reconstruction of that position can pass both differences.
+
+For the third claim use $\sigma$ to decode $k_i\Delta-\sigma\ell$.
+The anchor is exact. The errors are zero or $\sigma(h-\ell)$ with one
+common sign, so every adjacent difference passes. Without side information
+the identical code vector cannot distinguish the two exact anchors.
+\end{proof}
+
+The writer can derive the sign from the anchor residual when it is available.
+The first controller needs to know \emph{where} the precision change can
+stop. The second needs to know \emph{which} common correction to apply.
+Increasing $d$ separates their information costs. Count the offset arithmetic
+and signal service. Changing the codes, using an exact anchor as side
+information, or encoding the final outputs directly changes the comparison.
+
+\newpage
+\section{A graph test for the common correction}
+Consider a fixed set of narrow codes with decoded vector $q$ and an input
+$x$ from a finite family. Let $e=q-x$. Suppose one set of receivers needs
+$Ax$ exactly and all other tests depend on $x$ through $Dx$, possibly
+followed by nonlinear operations. $A$ and $D$ are fixed linear maps.
+The decoder can subtract $v c$ for a fixed vector $v$ and a selectable
+scalar $c$ from an admissible alphabet. Assume exact arithmetic,
+$Dv=0$ and $Av\ne0$.
+
+\begin{theorem}
+All positions can be narrow with such a correction if and only if
+the tests through $D$ already pass on $q$ and $Ae=(Av)c$ has an
+admissible solution for every case. The solution $c$ is unique for each
+case. With $q$ shared by the observer and decoder, the smallest fixed
+message width for this code vector is
+$\lceil\log_2|\{c\}|\rceil$, where the set ranges over the required
+corrections for its cases. This assumes a timely observer able to
+distinguish them.
+\end{theorem}
+\begin{proof}
+Every allowed correction leaves $Dq$ unchanged. It can neither repair
+nor damage the other tests. Exactness at $A$ is equivalent to the stated
+equation. Since $Av\ne0$, distinct scalar corrections give distinct
+required anchor outputs for the same $q$. They need distinct messages,
+and the index of the correction suffices.
+\end{proof}
+
+The path uses the all-ones vector for $v$, adjacent differences for $D$
+and one coordinate for $A$. More generally a connected region of differences
+ignores a common shift. With one exact coordinate, its residual gives
+$c$ directly. A wide matrix output need not be recomputed to obtain
+that scalar. With multiple exact coordinates, unequal residuals can
+exclude this action. If $D$ sees the correction direction, the other
+receivers must be checked again. Rounding before applying $D$ can break
+the identity even for a zero-sum operator.
+
+This test uses the
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/0aca74ef924d72c6998ee43023501bf0650be622/research/program/derivations/reader-aware-representation.md}{earlier translation construction}.
+Its role here is to compare alternative hardware actions and the information
+each needs at a deadline. Neither the common shift nor the code alphabet
+is asserted to be new.
+
+\paragraph{Basis and boundary.}
+The construction develops the
+\href{../supporting/activation-error-direction.pdf}{direction of activation errors}
+and the \href{decision-memory-across-cuts.pdf}{common-future requirement}
+using Boolean implications and elementary reachability. It needs no
+extra matrix product for the path recurrence. A general nonlinear suffix
+can couple many sites in a single test or make future observations depend
+on present choices. Neither the pairwise reduction nor the streaming
+implementation is then automatic. The path is a mathematical example,
+not evidence that a specific video model meets the assumptions.
+\end{document}

@@ -38,9 +38,12 @@ exceed the largest individual cost. For prerequisites and two opposing
 monotone demands, individual closures yield a device and bound its cost gap
 without enumerating complete programs. For mandatory precision choices,
 unresolved cases and hardware grouping jointly determine safe capacity.
-An advantage can require changing both.
+An advantage can require changing both. Pairwise output tests can generate
+directed fallback obligations. The useful observation depends on which
+decoding and timing choices the architecture permits.
 
-**Basis.** [Family cost](../../notes/core/price-of-generality.tex),
+**Basis.** [Fallback and cancellation](../../notes/core/precision-fallback-on-graphs.tex),
+[family cost](../../notes/core/price-of-generality.tex),
 [construction and prediction](derivations/graph-to-precision-design.md),
 [joint condition](COMPOSITION.md#joint-continuation-condition),
 [information](SERIES.md#information), [representation](SERIES.md#representation)
@@ -54,7 +57,7 @@ contract. An omitted legal schedule can defeat a lower bound. Joint error
 budgets can invalidate independent narrowing choices. A useful architecture
 must survive both objections and a full cost comparison.
 
-**Reviewed through.** [V2-161](history/V2.md#v2-161).
+**Reviewed through.** [V2-162](history/V2.md#v2-162).
 
 ## V3
 

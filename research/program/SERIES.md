@@ -39,8 +39,11 @@ result or a counterexample changes the cumulative answer in ASSESSMENT.
 intermediate state. Later arithmetic can expose discarded bits. Exact or
 bounded-error narrowing needs a reachable-domain guarantee and a cheap,
 timely way to establish it. Additional readers can invalidate the summary.
+Restoring selected values can break cancellation. A different decoder
+can change the observation required even with the same narrow codes.
 
-**Basis.** [Joint observation](history/V2.md#v2-135),
+**Basis.** [Precision fallback](../../notes/core/precision-fallback-on-graphs.tex),
+[joint observation](history/V2.md#v2-135),
 [mixed readers](history/V2.md#v2-142),
 [BF16 frame evidence](history/V2.md#v2-146),
 [continuation bits](history/V2.md#v2-149) and
@@ -108,9 +111,12 @@ Interval feasibility at the largest pair optimum makes that optimum exact.
 With implication constraints and opposing resource demands, one can also
 generate programs from individual prerequisites. Their joint peak bounds
 the cost gap. Under mandatory precision masks, visibility at the last safe
-write and alignment of width groups can be complementary.
+write and alignment of width groups can be complementary. For pairwise output tests,
+rejected mode combinations generate dependencies and alternatives.
+Reachability gives the least causal wide policy in the implication case.
 
-**Basis.** [Program construction and design](derivations/graph-to-precision-design.md),
+**Basis.** [Receiver constraints](history/V2.md#v2-162),
+[program construction and design](derivations/graph-to-precision-design.md),
 [family cost and proof](../../notes/core/price-of-generality.tex),
 [application scope](derivations/price-of-generality.md),
 [representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
