@@ -40,6 +40,9 @@ def check_notes(files):
             raise SystemExit(f"Choose a note level and topic for {source}")
         require(index in files, f"Missing note index {index}")
         page = read(index)
+        for link in re.findall(r"\\href\{([^}:]+\.pdf)\}", read(source)):
+            target = (ROOT / folder / link).resolve().relative_to(ROOT)
+            require(target in notes, f"Broken PDF reference in {source}: {link}")
         for part in (source, source.with_suffix(".pdf")):
             require(part in notes, f"Missing tracked note file {part}")
             require(f"]({part.relative_to(index.parent)})" in page, f"Link {part} from {index}")

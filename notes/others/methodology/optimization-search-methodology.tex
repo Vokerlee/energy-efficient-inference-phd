@@ -82,7 +82,7 @@ Shared source/weight encodings and live row groups change storage and copies,
 while mixed precision can retain duplicate views. Record actual representation
 lifetimes and physical interface actions. Smaller code inventory alone does
 not establish traffic or energy savings. The
-\href{winograd-im2col-hardware-comparison.pdf}{Winograd/im2col note} describes
+\href{../../supporting/winograd-im2col-hardware-comparison.pdf}{Winograd/im2col note} describes
 the corresponding transform, filter and partial-sum obligations.
 
 \paragraph{Observed accuracy can improve through compensation.}
@@ -90,7 +90,7 @@ An implementation error can partially cancel existing model/reconstruction
 error. Also, a backend's partitioning can change arithmetic before quantization
 is enabled. Matched A16 controls, multiple references and fixed-policy
 ablations help distinguish these effects~\cite{projectioncontrols}. The
-\href{activation-error-direction.pdf}{error-direction note} gives the
+\href{../../supporting/activation-error-direction.pdf}{error-direction note} gives the
 underlying cross-term identity. A better paired PSNR is useful evidence,
 but is not by itself a causal explanation or a task-quality guarantee.
 
