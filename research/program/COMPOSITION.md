@@ -1,0 +1,116 @@
+# Composing numerical decisions with resource guarantees
+
+[Dissertation map](README.md) · [Receiver accuracy](METHODS.md#required-information-with-delayed-readers) · [Service](SERVICE.md)
+
+A hardware design supports a graph only if one causal execution
+preserves the output contract and fits the physical resources on
+every legal input. A safe encoder with an unpriced transition
+and a feasible calendar for another encoder do not establish this.
+The failure can be seen with one state that merges two histories
+just before the controller must act.
+
+## Joint continuation condition
+
+At an event let $p$ be the visible physical state: slot ownership,
+available credits, pending commands and time. Let $B$ be the set
+of reachable true histories compatible with the controller's
+retained information and observations at that event. Include past
+outputs and their obligations in the history. The set $B$ is a
+mathematical object for analysis. Implementations need not
+enumerate it. A finite controller state and $p$ determine its
+action; the controller cannot see which member of $B$ is real.
+
+For each history $h\in B$, let $A(h,p)$ be the set of allowable
+next actions including their numerical effects, earliest and latest
+legal times, dependencies, and allocations. An action can wait or
+obtain more information if that action itself leaves its deadlines
+and capacity obligations feasible. After the same action, legal
+hidden developments can split into different observed successors.
+For each observation form the set of all reachable successor
+histories consistent with it. Keep the affected physical state
+in the observation or in the hidden history according to what the
+controller can actually see.
+
+With a finite event horizon, a state is feasible precisely when
+one next action lies in
+$$
+\bigcap_{h\in B} A(h,p)
+$$
+and every possible observed successor of that action is feasible
+recursively. At the terminal event, check the actual output
+obligation in every remaining history. Necessity follows by
+inspecting the action taken by a deterministic controller on a
+shared observable state. Sufficiency follows by working backwards
+and choosing a witnessing action for each reachable observable
+state. When synthesizing under a finite storage cap, the transition
+must go to one of the allotted representation states and account
+for implementing that transition. Treating every reachable set as
+an independently available state for free relaxes the synthesis
+problem. The [successive-cuts note](../../notes/core/decision-memory-across-cuts.tex)
+proves the corresponding consistency condition for numerical
+summaries. The joint condition adds the physical action and
+placement obligations.
+
+At fixed $p$ and within the same resource model, feasibility is
+downward closed under restricting $B$. A strategy for all its
+members is a strategy for a subset, with no new legal successor.
+An infeasible subset is therefore an exclusion certificate for
+any possible merged state containing it. This observation is
+useful for finding short counterexamples without enumerating every
+controller. It is not a guarantee of tractable general synthesis.
+If the design changes which observations are free or which
+memory ranges are usable, its feasible action set needs to be
+recomputed before using this monotonicity.
+
+## Why two separate certificates can fail
+
+Fix a decision at which a narrow completion is numerically valid
+on one history but invalid on another. Suppose a wide path is
+numerically valid on both, but missing prior work or a reserved
+slot prevents its completion on the first history before the
+deadline. Assume there is no affordable wait or additional
+observation. The numerical action sets are
+$\{\mathrm{narrow},\mathrm{wide}\}$ and $\{\mathrm{wide}\}$.
+The physically timely sets are $\{\mathrm{narrow}\}$ and
+$\{\mathrm{narrow},\mathrm{wide}\}$. Both independent intersections
+are nonempty. Their witnesses are different actions, and the
+joint intersection is empty. With a timely discriminator the
+controller could choose narrow on the first history and wide on
+the second. With guaranteed reserved wide service it could choose
+wide for both. Removing both mechanisms together breaks support.
+
+The example also gives a prediction when a new reader is added.
+If that reader extends an exact operand's lease, a previously
+legal narrow commit may need a retained fallback while waiting
+for its next observation. If the lease consumes the slot that
+made wide service timely, a formerly compatible state becomes
+infeasible without changing the acceptable output sets. If the
+reader can use the existing exact summary or the same live
+copy, the proposed exclusion must be rechecked. This prediction
+ties numerical admissibility to an explicitly identified allocation
+or service witness.
+
+## What the archive already distinguishes
+
+The [ConvNeXt late-admission replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-19-convnext-late-admission/README.md)
+is a check of the hypothesis that numerically safe histories are
+also useful at the interface. At the stated strict tolerance the
+ideal controller has a large saving under the wider issue gap,
+but the implemented certificate does not admit a narrow row.
+On the relaxed tolerance at a matched interface the eligible
+fixed narrow mode matches the ideal policy. Thus the relevant
+set of actions depends on both timing and quality. This replay
+uses local accuracy and its timing model. It is not a verification
+of the example's two history-specific action matrices on hardware.
+
+The [Wan intake-prefix audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/e23c12bbce16bcad296be3f8eb4eb75e5c58cfc2/reports/statistics/2026-12-20-ingress-release-screen/README.md#consistency-across-intakes)
+shows the distinct temporal part: fitting each cut separately
+can require incompatible preceding progress. The two
+[family certificates](METHODS.md#certifying-choices-for-the-family)
+therefore have different quantifiers. For a fixed graph, a positive
+witness must carry the same physical and numerical state through
+successive cuts. To exclude a device, every allowed placement
+or representation must fail a necessary condition, possibly at
+different cuts. Comparing only the smallest numerical record
+and the smallest peak of unrelated plans can neither certify
+support nor justify a compiler or ISA choice.
