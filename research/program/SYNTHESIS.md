@@ -17,7 +17,12 @@ across the whole set of readers.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
-supply separate arguments. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
+supply separate arguments.
+The [width-assignment cover](ARCHITECTURE.md#minimum-early-descriptor-for-a-family-of-width-assignments)
+makes this distinction constructive. It gives the minimum
+early mode alphabet for a defined checkpoint capacity and
+shows when the full assignment carries more information than
+the writer needs. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
 show how to test the receiving operation and the timing of the decision.
 
 **Limit.** These conditions do not select a global quantization threshold.

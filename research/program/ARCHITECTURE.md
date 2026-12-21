@@ -646,3 +646,104 @@ the useful change is earlier visibility or a different
 release policy. Additional port traffic, late disclosure
 and addressability of packed fields decide which change
 can support the exact receiver.
+
+## Minimum early descriptor for a family of width assignments
+
+Let an exact receiver have two nested per-row equivalences:
+a narrow mode with $K_n$ distinguishable row values, and
+a wide one with $K_w>K_n$. Every narrow distinction is
+also a wide distinction. The row inputs vary independently.
+A mode assignment is a subset $A$ of the $n$ rows that
+will use the wide receiver. The family of possible subsets
+is $\mathcal A$. An early controller can observe $A$ but
+may send only a fixed-size descriptor whose value depends
+on $A$, independently of the earlier row values. The
+decoder eventually sees the actual mode assignment. No
+hidden side channel supplies assignments to the writer.
+
+If descriptor value $h$ allows a cell of assignments
+$\mathcal A_h$, the necessary and sufficient abstract
+record size in bits is
+$$
+\left\lceil n\log_2 K_n+
+ \left|\bigcup_{A\in\mathcal A_h}A\right|
+ \log_2(K_w/K_n)\right\rceil .
+$$
+This uses the
+[joint mode-label bound](#when-format-disclosure-changes-a-matrix-to-vector-checkpoint).
+Every row in the union must be represented by its wide
+classes. Encoding the selected classes separately, or
+jointly if packing at fractional bit counts is useful,
+is sufficient. The full eventual assignment is not needed
+at the writer. It suffices to tell the writer a superset
+within which the wide rows are guaranteed to lie.
+
+Suppose the physical target can hold any layout with
+up to $r$ potential wide rows and cannot hold a layout
+that has more than $r$ candidates, even with arbitrary
+coding in this checkpoint model. This assumption can be
+checked from the abstract lower bound and a concrete
+packing. If the payload is a common $B$-bit word with
+no further alignment restrictions, the abstract value of
+$r$ is the largest integer satisfying
+$n\log_2 K_n+r\log_2(K_w/K_n)\le B$.
+With explicit slot reservations, compare the lower bound
+for $r+1$ to the constructed allocation for $r$.
+
+The minimum descriptor alphabet is the minimum number of
+$r$-element supersets whose contained assignments cover
+$\mathcal A$. Indeed, each descriptor cell needs its
+union to fit, so it admits a containing $r$-set.
+Conversely send the index of any covering set containing
+the actual assignment and use that set's preset layout.
+If all $k$-subsets can occur for $1\le k\le r\le n$, this
+is the covering-design number $C(n,r,k)$, with lower bound
+$$
+C(n,r,k)\ge
+\left\lceil\frac{\binom nk}{\binom rk}\right\rceil .
+$$
+The controller needs $\lceil\log_2 C(n,r,k)\rceil$ bits.
+For $k=1$ the optimum is $\lceil n/r\rceil$ descriptors;
+for $r=k$ each possible assignment needs its own
+descriptor. At $r=n$ no early descriptor is needed.
+A smaller supported assignment family can reduce the
+label requirement, provided its restriction is justified
+before using the design.
+
+Pairwise compatibility does not characterize the valid
+cells. With three rows, one wide row at a time and space
+for two wide candidates, every pair of modes can share
+a descriptor. The three modes together cannot. Thus a
+test that records only pairwise conflicts would allow one
+label although two are necessary.
+
+**A seven-row service comparison.** Use seven of the
+128-lane rows from the preceding example, two genuinely
+wide rows per group, and ten 128 B payload slots.
+Three candidate rows can use two slots each and the
+remaining four use one. Four candidates would require
+more than ten slots even before alignment: each narrow
+row has $2^{1024}$ classes, and each broad row has
+$65{,}281^{128}>2^{1920}$ classes. Thus $r=3$.
+Each triple covers at most three of the 21 possible wide
+pairs. The seven cyclic translates of $\{0,1,3\}$ modulo
+seven attain the counting bound. Its pair differences
+up to sign are one, two and three, so translating this
+triple covers every unordered pair exactly once. Send
+the triple index in three early bits. The writer reserves
+ten payload slots. An exact label of the actual wide
+pair needs five bits and permits nine slots. The static
+layout with no descriptor needs fourteen slots.
+
+The construction therefore gives an explicit trade
+between early information and physical capacity, with
+no need to guess which data will arrive. It does not
+grant a free source for the three-bit descriptor. If
+the controller lacks the mode assignment at issue time,
+only available observations can select the covering set.
+Routing, lookup time, source-side writes and the storage
+of layout metadata must fit the reserve. A compiler
+can realize the same code if it receives the applicable
+mode facts before the deadline. The combinatorial
+cover concerns the description of those facts; it does
+not by itself make them observable.
