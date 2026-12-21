@@ -221,3 +221,86 @@ may keep the result bank small, but then exact operands and
 producer state must remain live or be regenerated. Use the same
 two output deadlines, memory accounting and numerical contract
 for both controls.
+
+## When rows can be consumed out of order
+
+Consider a receiving subgraph after repaired rows are defined.
+Treat weights and common inputs already available before it starts
+as immutable. If the subgraph factors into per-index computations
+$y_i=f_i(x_i;c)$, with the layout carrying the index $i$, any
+permutation of the ready $x_i$ preserves the indexed results.
+Run each local operation graph with the same rounding, operand
+order and state initialization. No operation of a different row
+can modify its inputs or state. Finite reductions *within* a row
+therefore keep exactly the same order. This sufficient condition
+does not allow reordering the K fragments of one row, nor does
+it grant an unordered external interface. If the visible output
+is an ordered stream, the result must still wait at some boundary.
+If the visible output is a fixed indexed array, an indexed store
+can remove that particular ordering dependency.
+
+A shared input produced later changes this result even if the
+final work is itself rowwise. If row $i$ needs a statistic $z$
+depending on other rows, it cannot publish early whenever the
+as-yet unseen rows admit two continuations with disjoint acceptable
+outputs for $i$. This is a semantic test. A graph edge can
+sometimes be bypassed by proving that the receiving function is
+constant over the remaining possibilities for $z$ or by preserving
+a sufficient intermediate representation. Merely storing rows at
+indexed addresses does not show either property.
+
+### A phase test for linear work before a shared statistic
+
+Consider a stage after some prefix statistics have been fixed.
+The remaining output from row $x$ at shared statistic $z$ is
+$L(z)x+a(z)$ in a real affine model. Assume a common set $Z$ of
+possible $z$ for the rows under comparison and a full-dimensional
+open reachable row set compatible with each $z$. A linear
+intermediate $Sx$ without a raw fallback is sufficient for every
+$z$ exactly when
+$$
+\operatorname{row} L(z)\subseteq\operatorname{row} S
+\quad\text{for all }z\in Z.
+$$
+Sufficiency follows by expressing every requested row as a
+linear combination of the summary's rows. For necessity, a direction
+in $\ker S$ that changes $L(z)x$ makes two reachable rows have
+identical summaries and different exact outputs at that $z$.
+Thus the smallest linear summary dimension is the rank of the
+span of all requested rows. If $L(z)=\sum_j\phi_j(z)L_j$ and
+the attainable coefficient vectors span all coefficient axes,
+the answer is the rank of the vertically stacked matrices $L_j$.
+Take a basis of the attainable coefficient vectors otherwise.
+This is a linear exact test. Conditional reachability, nonlinear
+state, rounded evaluation, throughput and relative tolerance
+can all change the physical conclusion.
+
+This gives a direct distinction between two archived receivers.
+
+- The [SANA folded projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/0dd966dd531de3ff2be41b1daf20e2e58d7c0ab5/reports/statistics/2026-12-20-sana-projection-bias/README.md)
+  uses a common projected center and query-specific remainder.
+  Once common preparations are ready and each query's corrected
+  heads are available, the specified projection does not need
+  other query rows. It is eligible for the indexed row control at
+  the level of arithmetic. The archived tiles and service do not
+  certify indexed issue, actual port service, or removal of the final
+  external admission order. Both head paths must agree on the
+  centered convention and its remainder first.
+- The [GRN reciprocal cut](https://github.com/Vokerlee/tensor-inference-experiments/blob/c61a0bc12d9f2ad539ac2ae94e51817e873eaedd/reports/statistics/2026-12-18-grn-reciprocal-retention/README.md)
+  has a late common reciprocal after the relevant prefix norms
+  are known. With two distinct possible reciprocals on the common
+  domain, the affine family $Wx+rWDx$ requires the row span of
+  both $W$ and $WD$ for exact linear retention. A single projection
+  at an arbitrary provisional reciprocal is not sufficient unless
+  it spans both. This explains why early projection can move
+  arithmetic out of the wait while retaining both an intercept
+  and a slope. It does not show that the resulting FP32 record
+  is smaller than the raw row. The original archive uses a stated
+  local approximation test and prices the transfer near the
+  shared-statistic barrier.
+
+The distinction provides a compiler and architecture screen. Use
+an indexed per-row queue only after proving which late quantities
+are row local. Where a statistic couples rows, compare sufficient
+summaries, retained input and paid recomputation across its cut.
+A larger reorder buffer cannot create missing numerical information.

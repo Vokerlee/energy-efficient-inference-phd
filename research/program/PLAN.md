@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-022](history/V2.md#v2-022). Compare ordered and indexed consumption before proposing more adaptive buffering.
-- **Known.** With fixed trial and repair arrivals, the earliest ordered schedule minimizes completed-row occupancy. One late row can force all later ready rows to wait even at a small repair fraction.
-- **Next.** Identify which consumer order is a numerical dependency and which is an interface choice. Compare indexed writes and backpressure with the best existing static route.
-- **Stop.** A smaller repair count cannot by itself justify memory capacity. Charge any order constraint that moves to a later edge.
+- **Focus V2** · [V2-023](history/V2.md#v2-023). Distinguish placement flexibility from information that is genuinely missing at the receiver.
+- **Known.** A rowwise projection preserves arithmetic under indexed scheduling. A shared late statistic can prevent publication and force retention of a union of possible response directions.
+- **Next.** Compare an existing static indexed interface and a shared-statistic summary under one placed service model, preserving the declared output contract.
+- **Stop.** A valid permutation alone does not save storage if the ordered queue or retained information merely moves to the next stage.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-022) | Late decisions and ordered receivers can retain many outputs even when repairs are sparse. | Verify actual order and service at the first receiving operation. |
+| [V2 · Unity](history/V2.md#v2-023) | Some reorder barriers are architectural and others come from unavailable numerical information. | Price a legal bypass under a common output contract. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
