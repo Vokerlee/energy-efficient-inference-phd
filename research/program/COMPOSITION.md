@@ -2237,3 +2237,96 @@ interface. Packing multiple adjacent records or
 using bit-addressed state could change the physical
 result, but then the concurrent lifetimes and
 the decode schedule must also be compared.
+
+### One low digit anchors a prime-power word code
+
+Extend the preceding problem to words in
+$R=\mathbb Z/p^k\mathbb Z$ for prime $p$. Set
+$M=p^k$, let $X,Y\in R^B$ be arbitrary, and
+allow every $G\in R^B$ at the late reader.
+That reader sees $G$ and $Q_i=Y_i+G_iX_i$ in
+$R$ and needs $X$. The early reader sees $X$
+and needs $Y$. The one message is generated
+from $X,Y$ without $G$. No further
+prefix-dependent state is available. If $G$
+is known in advance, $M^B$ messages suffice:
+send $Y+(G-1)\odot X$ and subtract it from
+$Q$ at the late reader. The early reader's
+$M^B$ possible values of $Y$ for fixed $X$
+give the matching lower bound.
+
+With unknown $G$, the exact minimum is
+$pM^B$ messages, including for nonlinear
+encoders. To see the lower bound, fix a
+message. Each $X$ can have at most one $Y$
+in that message class. If two $X$ vectors
+differ by a unit of $R$ in every coordinate,
+one can choose $G$ so their late observations
+$Q$ coincide despite any associated $Y,Y'$.
+Such $X$ vectors therefore cannot share a
+message. Reduce the $X$ vectors modulo $p$
+and partition the residue vectors into
+cosets of the all-ones line. Any two
+different residues in one coset have unit
+differences in all coordinates, so a message
+can include lifts of at most one residue per
+coset. There are $p^{B-1}$ cosets and at most
+$(M/p)^B$ lifts per residue. A message covers
+at most $M^B/p$ of the $M^{2B}$ pairs
+$(X,Y)$, proving the bound.
+
+For attainment take canonical representatives
+$X_i$ in $0,\ldots,M-1$, set $a=X_1\bmod p$,
+and send $a$ and the $B$ words
+$$
+U_i=Y_i+X_{i+1}\quad(1\le i<B),\qquad
+U_B=Y_B+\lfloor X_1/p\rfloor.
+$$
+The early reader can undo each addition. At the
+late reader, put $V=U-Q$ and use
+$X_{i+1}=V_i+G_iX_i$ for $i<B$. These recurrences
+give $X_B=A X_1+C$ for known $A,C$ in $R$.
+Set $X_1=a+pt$, with $t=\lfloor X_1/p\rfloor$.
+The wrap equation is
+$$
+(1-pG_B A)t=V_B+G_B(Aa+C)\pmod M.
+$$
+Its coefficient is a unit. In fact for
+$w=pG_B A$ its inverse is
+$1+w+\cdots+w^{k-1}$ because $w^k=0$ in $R$.
+Thus it recovers the unique actual $t$, and then
+the full vector. The construction uses exactly
+one additional base-$p$ digit over the known
+regime. When $M=2^k$, only one extra bit is
+needed for the entire vector of $k$-bit words.
+
+This scope includes a composed exact integer
+reader which presents the low $k$ bits of
+$Y_i+G_iX_i$. If a wider exact integer
+observation is already present, the code still
+works by using its residue, but the minimality
+argument concerns the residue-only observation.
+If an earlier saturation or rounding changes that
+residue, a new value-equivalence proof is needed.
+The reversible code does not change the required
+matrix accumulation arithmetic or its output
+format.
+
+**Aligned record budgets.** For 128 INT4 lanes,
+the common record occupies 513 bits, or 65 packed
+bytes, versus 128 B for two full vectors. On an
+aligned 32 B interface that is three transactions
+rather than four, if the message replaces both
+transfers and stays accessible to both readers.
+Eight 16-lane segments occupy 520 bits, also
+65 packed bytes. These segments permit independent
+decode jobs without increasing the aligned size.
+For INT8 the corresponding figures are 129 packed
+bytes (five transactions) versus 256 B (eight).
+In either case sending the hint costs one more
+aligned transaction at the early interface than
+sending only $Y$; the total saving requires
+removing the separate late $X$ transfer. The
+decoder also needs the modular affine prefix
+and the indicated unit computation and must
+deliver $X$ by the actual late deadline.
