@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-061](history/V2.md#v2-061). Relate the structure of receiver guard menus to actual observation service.
-- **Known.** A nested threshold menu admits a streaming index. Independent lane tests require more early bits even though each final decision is Boolean.
-- **Next.** Identify an existing graph with a meaningful nested or incomparable mode menu and a paid lane publication event.
-- **Stop.** A compact code does not shorten a scan when the last eligible lane can still change its answer.
+- **Focus V2** · [V2-062](history/V2.md#v2-062). Separate compact sufficient records from timely numerical certificates.
+- **Known.** With one changed branch, sum and difference share an absolute error numerator. With two, the error inner product affects both. Wan's early prefix supplies neither future error nor full scale.
+- **Next.** Seek an already-paid input observation that certifies the missing joint quantity at a cut.
+- **Stop.** A compact post-merge statistic provides no hardware benefit if it arrives after the narrowed issue.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-061) | The geometry of possible late queries gives the exact early decision record for threshold boxes. | Determine which physical producer can compute it before the relevant commit. |
+| [V2 · Unity](history/V2.md#v2-062) | Reader symmetry and branch coupling determine which numerical information can be shared. | Find an early observation of the shared quantity at the physical decision boundary. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
