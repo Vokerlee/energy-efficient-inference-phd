@@ -6584,3 +6584,186 @@ the conditional reference
 in the checked arithmetic,
 but capture and timed
 decode still have to fit.
+
+## Exact separate rounding across a K seam
+
+Suppose a paired issue should publish
+the sum of separately rounded K
+segments. The
+[phase-return result](#the-phase-kernel-for-wider-dyadic-rounding-steps)
+keeps the original unrounded
+observations and carries additional
+data. Changing the published
+observation allows a different trade.
+Use exact signed integer arithmetic
+up to each prescribed rounding,
+without saturation. Let \(Q_d\)
+be nearest-even rounding to
+multiples of \(d=2^k\).
+
+**Translation state.** Suppose
+completed segments have rounded sum
+\(A\), and the next segment adds
+its unrounded value \(x\). The
+physical accumulator now holds
+\(S=A+x\). Its required rounded
+state is \(A+Q_d(S-A)\).
+With Euclidean residue
+\(r=A\bmod 2d\), this is exactly
+\[
+                      r+Q_d(S-r).
+\]
+Translation by \(2d\) preserves
+ties-to-even parity. Supposing
+the accumulator stores \(S\)
+and no other copy of \(A\) is
+available, distinct residues
+of \(A\) modulo \(2d\) are
+distinguishable if the next
+segment can range over all integer
+values. Residues differing modulo
+\(d\) give answers in different
+output classes. Residues differing
+by \(d\) give different answers
+at a common halfway value of
+\(S\), for \(d\ge2\).
+The result therefore holds
+with an exact minimum number
+of labels equal to the number
+of reachable prefix residues
+under those continuations.
+When \(d=1\) every input is
+already exact and no translation
+state is needed.
+
+If \(A\) is a multiple of
+\(d\), keep just
+\(\alpha=(A/d)\bmod2\).
+For \(S=dq+f\), \(0\le f<d\),
+round up when \(f>d/2\), or
+when \(f=d/2\) and
+\((q\bmod2)\oplus\alpha=1\).
+This is ordinary nearest
+rounding except that an odd
+prefix flips the tie rule.
+For example at \(d=4\) and
+\(S=6\), the admissible states
+\((A,x)=(0,6)\) and \((4,2)\)
+must return eight and four.
+The bit is necessary when
+both prefixes are feasible
+and the segment can reach
+a tie. The same one-bit
+rule works across multiple
+segments on nonincreasing
+dyadic steps, since earlier
+rounded steps are multiples
+of the current one. More
+generally a guaranteed prefix
+lattice \(2^h\mathbb Z\) needs
+at most \(\max(0,k+1-h)\)
+bits, and exactly that
+under full reachable residues
+and unrestricted next segments.
+Changing segment order
+can reduce state, but it
+can also change physical
+operand readiness.
+
+**Exact fallback.** If the
+first raw segment \(p\) is
+replaced by \(A=Q_d(p)\),
+a later request for the
+unrounded paired sum needs
+\(\delta=p-A\) since it must
+return \(S+\delta\).
+For an even rounded quotient,
+one cell contains \(d+1\)
+integers including both
+ties. They all give the same
+\(A\) and the same \(S\)
+under a common next segment.
+A late raw fallback can
+therefore need \(k+1\)
+bits, even if the rounded
+path needs only one.
+The sum of independent
+field widths is not a
+necessary joint cost.
+The residue \(p\bmod2d\)
+determines both \(\alpha\)
+and \(\delta\); its
+\(2d\) values correspond
+bijectively to the
+\(d+1\) even-cell and
+\(d-1\) odd-cell cases.
+It gives exactly \(k+1\)
+fixed-width bits in the
+unrestricted late-choice
+model. A support restricted
+by the source transform
+or a reader that only
+requires a quotient of
+the raw result may need
+fewer.
+
+**Keep the seam exact
+and round at egress.**
+There is also a way to
+emit the separately rounded
+sum without feedback into
+the next MAC. Keep the
+first raw segment's
+residue modulo \(2d\)
+until the unrounded
+pair sum returns. Let
+\(q\) and \(f\) be the
+quotient and remainder
+of that sum, and let
+\(q_1\bmod2,f_1\) be
+the first segment's
+quotient parity and
+remainder. The other
+remainder is
+\(f_2=(f-f_1)\bmod d\)
+and the borrow is
+\(\beta=[f<f_1]\).
+Its quotient parity is
+\((q-q_1-\beta)\bmod2\).
+If \(u_1,u_2\) are their
+two nearest-even round-up
+decisions, publish
+\[
+                    d(q-\beta+u_1+u_2).
+\]
+The correction to \(q\)
+is only minus one, zero
+or one. If there is no
+borrow, the two remainders
+sum to less than \(d\)
+and cannot both round up.
+With a borrow the sum
+of the two increments
+minus one is already
+in that range. The
+expression avoids
+reconstructing the full
+individual sums.
+
+The [arithmetic check](https://github.com/Vokerlee/tensor-inference-experiments/blob/3002631fdbf9d0f57a280fb6f24304aec25f704c/reports/statistics/2026-12-21-winograd-rounding-seam/README.md)
+compares both placements
+with direct separate
+rounding. It covers
+8,214 signed pairs,
+85,184 mixed-step triples
+and twenty constructed
+tile scenarios, including
+a mixed ordering of steps.
+It checks values, not the
+cost of feedback or egress
+units. The egress variant
+still needs the full local
+phase or an equivalent
+structured observation,
+even when it exports no
+phase field.

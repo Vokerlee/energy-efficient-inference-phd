@@ -3152,3 +3152,76 @@ binary32 equivalence. The
 wire headroom and the local
 inverse representation are
 distinct feasibility checks.
+
+## Placing the separately rounded pair operation
+
+For the
+[translated seam arithmetic](COMPOSITION.md#exact-separate-rounding-across-a-k-seam),
+three interfaces can deliver the
+same rounded inverse input.
+They do not have the same
+availability or recovery contract.
+
+| Placement | State that must survive | Stage with new work |
+|---|---|---|
+| Round the accumulated prefix at the K boundary | Tie bit on a common step, with a larger residue if exact raw fallback is still due | MAC feedback before accepting the next segment, then a prefix-relative tie at output |
+| Keep the K feedback exact and round at egress | First-segment phase until the combined sum is ready | Local residue comparisons and quotient correction before the existing return |
+| Publish the unrounded pair with phase | Phase in the return and any cross-return reader state | Consumer unpacking and separate-rounding correction |
+
+Both local rounding placements can
+publish one already-rounded word.
+The first changes a real recurrence:
+the next segment can add to the
+rounded prefix only after that
+prefix has been installed.
+If the old schedule leaves
+\(g\) free time before the next
+dependent MAC and the new
+feedback result takes
+\(\lambda\), the same chain
+needs at least
+\(\max(0,\lambda-g)\)
+additional time before that MAC.
+Other independent contexts can
+hide some of this time only if
+their storage and issue slots
+are available. An abstract
+K issue calendar alone cannot
+measure that overlap.
+Order different dyadic steps
+to save tie state only if
+the producer, DMA and
+matrix-argument layout can
+provide the new order.
+
+The second placement leaves
+this recurrence unchanged and
+instead places a signed unit
+quotient correction on egress.
+With a common unit and
+sufficient accumulator width,
+the return can carry just
+the corrected sum. It need
+not transport old phase
+fields merely to reconstruct
+that one output. It does
+have to finish before the
+consumer's bank update.
+The existing
+[bank timing counterexample](#carrying-winograd-rounding-phase-in-a-result-word)
+shows that a delay applied
+to only the paired returns
+can change the bank conflicts,
+even if return bytes remain
+unchanged. A reference that
+may still select the raw sum
+requires its residue or an
+alternate exact path.
+Before deciding the location
+of the precision operation,
+check which mode is irrevocable
+at the seam and which reader
+still needs the original
+information. This decision
+can dominate the one-bit
+tie cost.
