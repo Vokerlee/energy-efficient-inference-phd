@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V3** · [V3-007](history/V3.md#v3-007). Check whether a late nonlinear branch actually replaces a live input obligation.
-- **Known.** GRN can be injective in a restricted exact model while losing finite information. The selected forward archive has no second raw receiver to exploit that inversion.
-- **Next.** Return to the structural family claim and seek a predictor of the graphs that require a shared capability.
-- **Stop.** Invertibility alone does not establish a useful buffer release.
+- **Focus V1** · [V1-007](history/V1.md#v1-007). Derive retention from the live frontier and the priced graph of replayable results.
+- **Known.** One absolute state per replay component is necessary and sufficient on an exact difference cut. A hidden intermediate vertex can turn one saved anchor into two reads.
+- **Next.** Check which exact checkpoint optima can survive repeated cuts and finite replay service.
+- **Stop.** A past output is usable side information only if it can be delivered again before the next obligation.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-006) | Receiver selection can change both which operand information must arrive and the feasible checkpoint size. | Validate that timing and cost at an independent device boundary. |
+| [V1 · Contribution](history/V1.md#v1-007) | Frontier connectivity gives a sharp state and replay tradeoff for a graph class. | Derive the condition for a common temporal schedule and practical replay path. |
 | [V2 · Unity](history/V2.md#v2-053) | A late observed anchor and a late required anchor have sharply different state costs at the same numerical cut. | Verify when real branches and service give the requisite conditional domain. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |

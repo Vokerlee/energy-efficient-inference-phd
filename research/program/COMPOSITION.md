@@ -1082,3 +1082,114 @@ uses the same distinction between observing a lost
 direction and owing that direction to another reader.
 A late value from a different branch does not
 automatically supply it.
+
+## Frontier state and reads of previously emitted differences
+
+Let vertices of a graph carry independent $B$-bit integer
+values. Every edge requires the exact difference of its
+endpoint values. A fixed vertex arrival order determines
+a cut: $P$ has arrived and the other vertices have not.
+An edge entirely in $P$ has already been emitted. Set
+$F=\{v\in P : v\text{ has a neighbor outside }P\}$.
+These frontier vertices have outstanding future outputs.
+The record can retain arbitrary bits about $P$. It
+cannot reread source values. It may read a fixed set
+$H$ of already-emitted edges inside $P$ before it has
+to use the frontier. The same eligible set and service
+are available for all inputs. Its addresses and
+contents are charged. Every replayed difference is
+exact in the same integer unit.
+
+Let $c_F(H)$ be the number of connected components of
+$(P,H)$ incident to $F$, counting isolated frontier
+vertices. Then the exact worst-case number of retained
+bits is
+$$
+B\,c_F(H).
+$$
+For a lower bound take the legal transcript in which
+every replayed difference is zero. Each component
+meeting $F$ can have an independent common value.
+Different choices are distinguishable by some future
+edge and a shared assignment to the future vertices.
+Thus even arbitrary joint coding of the source state
+needs $B$ bits per active component. For sufficiency
+save one $B$-bit anchor in each such component and
+reconstruct any required frontier value by telescoping
+the replayed differences along a path. Edges not on
+used paths can be dropped, and the decode work, reads
+and lifetimes of the anchor and observations must be
+paid. With no replay this is exactly $B|F|$. With
+a given nonzero transcript a component's legal shift
+alphabet can be smaller, but that cannot improve the
+worst-case count without excluding the zero transcript.
+
+### Reads between frontier vertices and reads through old vertices
+
+If all eligible replay edges have both endpoints in
+$F$, a budget of $r$ unit edge reads yields
+$$
+B\max\{c(G_F), |F|-r\}
+$$
+retained bits, where $G_F$ is the graph of eligible
+edges on $F$. Every edge reduces the active component
+count by at most one. A spanning forest of the eligible
+graph reaches the connectivity limit and any prefix
+of that forest realizes the intermediate reductions.
+Thus the count is exact when any selected reads can
+feasibly be delivered in the declared window.
+
+If paths are allowed through earlier vertices outside
+$F$, a unit read need not save an anchor. After removing
+cycles and nonfrontier leaves, a chosen forest with
+$e$ replay edges and $u$ nonfrontier vertices saves
+exactly $e-u$ anchors. Include isolated frontier vertices
+in the forest; in each active component the edge
+count is the number of vertices minus one. For example
+two frontier values can be joined by an earlier emitted
+direct difference, costing one read and leaving one
+anchor. If the only available relation is a two-edge
+path through a vertex with no future edge, one read
+leaves both anchors and two reads are needed to save
+one. The relevant control is a forest joining frontier
+vertices under the service budget, rather than a count
+of historical outputs. Deadlines or shared-bank conflicts
+can further prohibit a forest even when its edge count
+fits. The result here fixes the chosen replay edges and
+does not assert optimality against adaptive queries.
+
+### An overlapping spatial map has a different live cut
+
+For the
+[step-two convolution differences](#unknown-axis-of-a-later-separable-convolution)
+consider a row-major traversal of a 64-wide map,
+cut after a complete row with at least two rows
+on both sides. The previous two rows comprise the
+128 frontier positions. All horizontal step-two
+differences in those rows have already been emitted.
+If precisely those differences are eligible for
+replay, their graph on the frontier has four
+paths of 32 vertices. The exact retained state is
+$B\max(4,128-r)$ with $r$ eligible reads. For
+$B=8$, replay of all 124 path edges uses four
+one-byte anchors. With no replay the record is
+128 B. The reduced holding capacity is purchased
+by reading 124 signed nine-bit differences, at
+least 140 B with tight packing. The emitted
+differences must already have been accessible at
+the correct interface; creating and storing
+another archive copy solely for recovery is a
+different cost. Thus the same overlap that erases
+the full-map quotient gain can give a live-cut
+tradeoff, with a priced read path.
+
+The construction applies at a fixed cut. Carrying
+it through multiple cuts still requires a legal
+transition when a frontier component changes:
+the chosen anchor may stop being a future source
+even though later restoration needs it. Adapting
+the forest or moving the anchor cannot silently
+reread values that were released at a previous
+cut. The
+[joint continuation condition](#joint-continuation-condition)
+governs that additional compositional requirement.
