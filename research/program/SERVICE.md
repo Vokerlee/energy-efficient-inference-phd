@@ -251,6 +251,72 @@ while the inventory supplies only work counts for these two modes.
 Compatible arithmetic and realized service must be established
 before applying the budget to a device.
 
+### A source-bank prediction checked on an archived convolution
+
+Suppose a single-ported bank receives one write per slot for
+$W$ consecutive slots starting at zero. All source words needed
+by the trace have been written when reads begin. A read in
+slot $t$ makes its word usable at timestamp $t+1$. Let $N(j)$
+count distinct words at this bank whose first requested use is
+due by issue offset $j$. For an issue stream starting at
+timestamp $S$, the exact read constraint is
+$$
+S\ge W+\max_{j:N(j)>0}\{N(j)-j\}.
+$$
+By timestamp $S+j$, only $S+j-W$ read slots are available.
+Conversely serve the distinct words from slot $W$ in deadline
+order. The prefix inequalities ensure each word arrives by its
+first use. Take the maximum across banks for a common start.
+This construction requires enough live storage to keep the
+words through their last uses, and assumes no cache-bank
+access limit after a read. With a tighter live quota,
+startup and residency must be solved jointly.
+
+The [archived convolution fixture](https://github.com/Vokerlee/tensor-inference-experiments/blob/9b522d3bdc40303fc30015ea701c43684271c603/reports/statistics/2026-12-16-conv-bank-deadlines/README.md)
+offers a direct check against archived schedules. Select a 6×6
+source, 256 channels, K256, channel-aligned single-ported
+banks and unit gap. In this case 32 channels form each bank
+word, every pixel writes one word to each of eight banks and
+$W=36$. Direct im2col issues at most one new word per bank
+per slot and starts with one, so its prefix maximum is 1.
+For Winograd F(2,3) the first coordinate requests four words
+per bank. In the first tile the running counts when a new word
+first appears are $4,6,8,10,11,12,14,15,16$ at offsets
+$0,1,3,4,5,7,12,13,15$, respectively. The maximum difference
+is 6. The second tile begins at offset 16 with 16 words already
+requested. It introduces two words at offset 16 and two more by
+offset 19, with at most eight new words overall. Before offset
+19 the difference is at most 2, at offsets 19–20 it is at
+most 1, and from offset 21 it is at most 3. The last two
+tiles cannot exceed that maximum since their first offsets are
+32 and 48 and their cumulative coverage is at most 32 and 36.
+
+Thus the frozen prediction was a start of 37 and last source
+request at 180 for im2col, and a start of 42 and last source
+request at 105 for Winograd. The two archived rows match all
+four timestamps. Each archived schedule uses a peak of 112
+retained source words at that start, under the same cache
+definition. Before opening the rows the prediction allowed all
+288 source words to be kept. The smaller observed peak was
+not needed to make the prediction. This transfer compares a
+new analytical calculation to an existing modeled schedule;
+it is not a new held-out hardware run.
+
+This ordering reversal distinguishes an early-feed requirement
+from a completed-source requirement. At the same stated source
+quota, an enforced first issue by 40 admits only im2col at
+these parameters, and a source completion by 120 with no
+separate early-issue requirement admits only Winograd. The
+test grants free prepared-operand staging and excludes
+transform execution, arithmetic equivalence, weights, output
+traffic and accumulator ports. A Winograd path has 75 slots
+of source-completion margin against im2col in this comparison.
+If a full schedule is expressible as that source timestamp plus
+a counted nonnegative tail for each path, Winograd can absorb
+less than 75 extra slots of *differential* tail and remain
+strictly faster. If omitted work competes during issue, the
+source prefix and complete schedule must instead be rebuilt.
+
 ## Partial sums near the matrix array
 
 Consider a fixed matrix issue order and the reference reduction
