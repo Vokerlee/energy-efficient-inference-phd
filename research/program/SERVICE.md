@@ -3723,3 +3723,97 @@ uniform bandwidth increase. When deadlines or
 destinations are record-specific gaps rather than
 ordinary intervals, the EDF exchange and its joint
 queue optimum need not hold.
+
+## When a deadline order also minimizes held bytes
+
+Keep the [held-return calendar](#joint-deadline-and-buffer-test-for-held-returns)
+with fixed arrivals and one slot per action.
+Let \(b_j>0\) be the aligned retained bytes of
+record \(j\). Its chosen representation is already
+valid for its reader at that width. The port gives
+equal service to either width in this comparison.
+With compatible ordering, meaning
+\(d_i<d_j\) implies \(b_i\ge b_j\),
+dispatch by earliest deadline and break ties in
+favor of larger records. Whenever it serves a
+pending record, that record has at least as many
+bytes as any other ready record.
+
+Starting with any feasible schedule, fix the
+greedy decisions from the beginning. If the
+current slot serves another record, exchange its
+assignment with the greedy record's later slot.
+The displaced record is already ready and has no
+earlier deadline than the greedy record, so this
+preserves feasibility. From this slot through the
+one preceding the exchange slot the cumulative
+returned bytes can only increase. After the two
+departures the count is equal. Moving a record
+from a later slot to an idle slot has the same
+nondecreasing effect. Repeating establishes that
+the rule minimizes held bytes at every cut among
+feasible schedules. With no compatible ordering,
+the local exchange remains a valid dominance test
+when the earlier moved record is at least as wide
+and has no later deadline, but a globally optimal
+order need not follow from these exchanges.
+
+### Minimum queue bytes at separate cuts need not coexist
+
+Allow one departure in each of ticks 0, 1 and 2.
+Let A have one byte, release at tick 0 and deadline
+at tick 1. Let B have two bytes, release at tick 0
+and deadline at tick 2. Let C have four bytes,
+release at tick 1 and deadline at tick 2. Both
+orders B,A,C and A,C,B meet the deadlines.
+Under same-tick bypass and reuse the post-service
+held profiles at ticks 0 and 1 are respectively
+\((1,4)\) and \((2,2)\) bytes. One byte is
+the minimum at the first cut, and two bytes at
+the second. The first minimum forces B to depart
+first. Then A is due at the second slot, leaving
+four bytes and preventing the second minimum.
+Thus a result assembled from the per-cut minima
+can describe a profile no schedule attains.
+Returning the largest ready record first without
+deadline checks also fails: B at tick 0 and C at
+tick 1 leaves A late. Equal service counts do not
+avoid this conflict.
+
+### Exact joint test with format choices
+
+Suppose record \(j\) has finite admitted modes
+\(m\) with aligned bytes \(b_{jm}\) and legal
+return slots \(I_{jm}\). A mode has a valid
+numeric contract and already occupies the stated
+storage from its fixed ready time \(a_j\). Its
+legal return set can account for a decoder ready
+later, but extra staged or simultaneous raw
+storage is charged separately. Select binary
+\(x_{jmt}\) only for \(t\in I_{jm}\), exactly one
+mode and departure per record. The service and
+post-return occupancy inequalities are
+\[
+  \sum_{j,m}x_{jmt}\le c_t,\qquad
+  \sum_{j,m,t\,:\,a_j\le\tau<t} b_{jm}x_{jmt}
+       \le Q_\tau .
+\]
+This is necessary and sufficient for the declared
+fixed unit service and fungible byte model with
+direct bypass and legal reclamation. For
+arrival-before-return usage replace \(\tau<t\)
+by \(\tau\le t\), to count records at their
+departure tick after they have arrived. Add other
+live storage to the respective sides of the
+capacity comparison. Physically aligned byte
+weights must include headers or allocation units
+that are inseparable from a record, and fungible
+bytes do not imply contiguous layout. If mode
+changes share an error budget at a receiving
+node, constrain their joint selection against
+that budget as well. If a smaller admitted mode
+has the same or a larger slot set and needs
+no additional charged resources, the larger
+mode is dominated. A capacity gain from a format
+may still disappear if the smaller mode loses a
+key return slot or requires a temporary wide copy.
