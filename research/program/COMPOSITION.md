@@ -4007,3 +4007,86 @@ information problem. A useful local observer would
 need a justified early bound on the joint numerator
 and scale, or a reference contract that supplies a
 known scale. It must still match the best fixed mask.
+
+## Joint uncertainty in reference magnitude and error
+
+A relative-error certificate can fail because it combines
+two extreme values that cannot occur together. Let an
+early observation determine a set \(U\) of possible
+pairs \((z,e)\) at the receiver, where \(z\) is the
+reference and \(e\) its signed deviation. For a scalar
+reference of known positive sign, relative tolerance
+\(\tau\) is guaranteed exactly when the two support
+values
+\[
+  \sup_{(z,e)\in U}(e-\tau z)
+  \quad\text{and}\quad
+  \sup_{(z,e)\in U}(-e-\tau z)
+\]
+are both nonpositive. If the set is a prefix pair plus
+a sum of independent group sets, each support value
+is the prefix term plus the sum of the group support
+values for that direction. This follows by maximizing
+separable linear forms over the product of feasible
+group choices. A joint set is essential if e.g. one
+adaptive scale ties choices across groups; treating
+those choices as independent can enlarge the support.
+A known negative sign uses \(-z\) as the denominator.
+If the sign is unknown, split by sign and apply the
+specified zero-reference rule separately.
+
+The pair set \(\{(1,1),(10,10)\}\) passes tolerance
+one, while the two marginal intervals give maximum
+error ten against minimum scale one. The pair set
+\(\{(1,10),(10,1)\}\) has the same marginals and
+fails. Hence tightening each marginal to its exact
+support is insufficient in general. This is a question
+about the correlation of numeric continuations,
+independent of how many bits encode the final flag.
+
+For a vector reference, fix a witness \(w\), known
+at the decision cut, with dual norm at most one.
+The condition \(\lVert e\rVert\le\tau w^{\mathsf T}z\)
+is sufficient since \(w^{\mathsf T}z\le\lVert z\rVert\).
+For a prefix and independent group sets \(U_g\),
+one computable sufficient test is
+\[
+  \lVert e_0\rVert-\tau w^{\mathsf T}z_0+
+  \sum_g \sup_{(z_g,e_g)\in U_g}
+     (\lVert e_g\rVert-\tau w^{\mathsf T}z_g)\le 0.
+\]
+The triangle inequality justifies the aggregation,
+while each group keeps its error and reference
+coupled. This is tight for suitable aligned groups
+with a common reference direction and maximizing
+error sign. It can fail on rotated or canceling
+vectors. Nonlinear receivers require group sets
+at their outputs or a verified affine region and
+a charged remainder. A positive scale lower bound
+is still needed if the contract forbids zero-reference
+evaluation.
+
+This suggests a comparison at a specific hardware
+cut. With a fixed weight cohort and a fixed
+quantizer mode, the compiler can provide tables of
+the two scalar supports for certified source sets,
+such as quantization cells in a finite lattice.
+Table lookup and accumulation can then consume
+metadata already arriving with the cohort. There
+is no saving if the cell assignments become known
+only by running the skipped computation, if the
+table needs one entry per full dynamic input, or
+if the directional scan misses the physical
+commit. The test uses no extra matrix product in
+the case where those tables already fit and the
+source sets are available.
+
+In the [Wan paid-prefix replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/2e44fd29129970875ceaab98cb053e8989cfc0ff/reports/statistics/2026-12-20-wan-causal-prefix/README.md)
+there is no established such early paired group
+description. Full prefix export leaves future narrow
+deviations undetermined. This derivation specifies
+which additional early data could improve the
+certificate and why separate error and scale
+summaries may fail, even if a later diagnostic
+provides both exact numbers. It does not show
+that a new table fits or passes on those inputs.

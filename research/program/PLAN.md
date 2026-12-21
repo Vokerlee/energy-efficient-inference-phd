@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-062](history/V2.md#v2-062). Separate compact sufficient records from timely numerical certificates.
-- **Known.** With one changed branch, sum and difference share an absolute error numerator. With two, the error inner product affects both. Wan's early prefix supplies neither future error nor full scale.
-- **Next.** Seek an already-paid input observation that certifies the missing joint quantity at a cut.
-- **Stop.** A compact post-merge statistic provides no hardware benefit if it arrives after the narrowed issue.
+- **Focus V2** · [V2-063](history/V2.md#v2-063). Identify when a physical source packet preserves joint error and scale information.
+- **Known.** Exact marginal bounds can reject a safe mode. Joint support gives the exact scalar test on a known reference sign and a directional vector certificate.
+- **Next.** Trace one already-paid packet observation and determine whether it can certify a joint tail set without a second GEMM.
+- **Stop.** A paired statistic available only after issuance cannot select the issued format.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-062) | Reader symmetry and branch coupling determine which numerical information can be shared. | Find an early observation of the shared quantity at the physical decision boundary. |
+| [V2 · Unity](history/V2.md#v2-063) | Separate tight marginals can lose the decisive correlation. Paired support determines exact scalar admission. | Identify an existing timely source description for both quantities. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
