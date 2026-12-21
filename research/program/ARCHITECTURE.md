@@ -1499,3 +1499,48 @@ A design can use this certificate as input to the
 joint timing and capacity test. The width alone does
 not establish a traffic-saving replay schedule or
 admission on native SDXL weights.
+
+## Obtaining a residue without exporting a wide accumulator
+
+The
+[Gemmini accumulator comparison](#gemmini-control-for-narrowing-ahead-of-a-late-integer-join)
+gives an existing full-width bypass and a narrowed
+path with nearest-even conversion and clipping
+when the activation is disabled. Neither the
+input datatype nor the advertised output width
+certifies that the narrow path supplies an exact
+low residue. The
+[residue-fiber test](COMPOSITION.md#exact-residue-cost-after-a-monotone-narrow-read)
+can prove that property from an actual wide
+lattice and the configured scaling and saturation.
+The division-by-four counterexample uses small
+integers with exact FP32 conversion and scaling.
+
+On the example 32 B interface, the 128-lane INT4
+common hint has 513 bits; adding the worst-case
+298-bit supplement makes at least 811 bits.
+Even when the two records are ideally packed
+together, this needs four transactions, equal
+to the raw $X,Y$ comparator. If the late
+supplement crosses separately, it needs two
+transactions in addition to the three early
+ones. Exporting an otherwise unnecessary
+128-lane 32-bit view costs 512 B and has still
+higher transfer demand. These are counts for
+the declared interface, not Gemmini's actual
+configured transaction timing.
+
+A valid positive route can take the low residue
+at a local full-width reader that the graph
+already visits, or prove that its existing
+narrow read is residue-sufficient on the
+accepted domain. It must still reserve the
+larger early hint and finish the late decoding.
+If neither route applies, the ideal packed
+storage comparison cannot justify the common
+hint in the division-by-four example. This
+identifies the useful placement for a future
+integer vector implementation: next to the
+wide value or under a proved conversion
+contract, with no new wide wire transaction
+introduced solely for the code.
