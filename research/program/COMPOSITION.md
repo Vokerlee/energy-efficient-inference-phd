@@ -1193,3 +1193,94 @@ reread values that were released at a previous
 cut. The
 [joint continuation condition](#joint-continuation-condition)
 governs that additional compositional requirement.
+
+### Transitions between frontier anchor records
+
+The minimum state at a cut does not say whether the
+anchors can be replaced at the following cut. Consider an
+old record containing $a$ exact anchors in a pool of
+equal-sized slots. At a transition the graph $H$ comprises
+the exact difference values actually available by the
+next write deadline. They can come from eligible replay
+or from already scheduled forward service. In addition
+to the old anchors, some newly arrived values may be
+directly visible from an input latch or another reserved
+source. Call all those exact values the seeds. A new
+record requires $b$ specified anchor values. Assume the
+old anchor values and the named observations are the
+entire view supporting this transition.
+
+The new record is recoverable for every legal full-domain
+input exactly when every requested anchor is in a
+component of $H$ containing a seed. Sufficiency follows
+by evaluating a signed edge path from a seed to each
+requested value. For necessity, if an unseeded component
+contains a requested value, compare two inputs that
+differ by a common unit shift there. Choose the values
+away from the range boundary so that both inputs are
+legal. Observed differences stay the same and all seeds
+stay fixed. No transition can return both required
+anchor values from the same observation. This uses
+independent source ranges with at least two distinct
+values and no other constraint that fixes the component
+offset. For a restricted domain, the correct criterion
+is constancy on its remaining observation fibers.
+
+There is an in-place allocation bound when slots are
+interchangeable, there are no other pending readers of
+the old anchors, and the paths can be evaluated serially
+with one working latch. New seeds are in separately
+charged staging. Assign each requested anchor to one
+accessible seed, discarding old seeds with no assignment.
+For an old seed assigned $j\ge1$ targets, form $j-1$
+targets in free slots and replace the old seed with the
+last target after its final capture. For an external
+seed, allocate each target using a free slot. Over
+this procedure the number of occupied pool slots
+never exceeds $\max(a,b)$: after initial discards
+each seed group increases occupancy monotonically
+towards the final count. The path latch helps
+separate reading the old value from overwriting its old
+address. Exact additions along a path and the capture
+of its edge differences are work that must be paid.
+The storage theorem alone gives no deadline guarantee,
+and a fixed address permutation or a bank that
+cannot read before writing requires a placement check.
+
+When several new targets can share path prefixes, it
+may be possible to read a difference only once and
+reuse its partial reconstruction. The serial
+construction needs no such assumption. If the
+available service supports at most one read of a
+particular edge and it is needed by several paths,
+reserve an admissible stored observation or a shared
+partial value, or show that the evaluation order
+satisfies all consumers without reusing the slot
+prematurely. This is precisely where a
+[last-reader ownership rule](ARCHITECTURE.md#candidate-hardware-and-compiler-choice)
+can change the feasible allocation. It cannot replace
+a missing absolute seed.
+
+**Two small cut minima can be incompatible.** Take two
+independent $B$-bit values $u,v$. A first cut exposes
+the difference $u-v$ for a bounded phase and one anchor
+suffices to represent the pair during that phase. Later
+the difference is no longer available, and a
+data-dependent branch asks for exactly one of $u$ or
+$v$. After the branch is known one anchor still
+suffices for each branch. If the branch is revealed
+only after the difference expires and both raw values
+are discarded, any common retained record at that
+expiry must have at least $2B$ bits. To see this,
+any distinct pair differs in at least one requested
+value, and the same branch can request that value
+for both histories. Earlier observation of the
+difference at the encoder does not lower this bound
+if it is not also observable from the retained
+state at the later event. Keeping one anchor works
+if the branch is revealed in time to replace the
+anchor using the difference, or if the difference
+remains readable up to the transition. In the latter
+case the extra lifetime and read belong in the resource
+comparison. This explains a strict gap between the
+individual cut minima and a common causal schedule.
