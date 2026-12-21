@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ran}{\operatorname{range}}
+\setlength{\emergencystretch}{2em}
+\title{When extra observations and extra correction modes\\
+help each other in a tensor graph}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+An accelerator can preserve a statistic before narrowing a tensor.
+Alternatively it can give the reader a finer correction, such as a
+different scale for each region. Does the availability of one change
+the value of the other? We derive an exact test at a common output.
+It covers a contracting matrix after a vector gate and explains how
+a later branch can reverse the answer.
+
+\section{Four versions of the same decision}
+Fix a finite set of cases $s$ with positive probabilities $\pi_s$ summing
+to one, the same source codes and a reference output for each case.
+Let $y_s$ be the reference minus the baseline output at the point where
+quality is assessed. A legal action adds
+\[
+                  A_s u+B_s v
+\]
+to the baseline there. The matrices include every downstream path to
+the assessment point. Their rows are output coordinates. Columns are
+responses to unit changes of adjustable coefficients. They need not be
+known to the controller. A constant offset can be absorbed in the
+baseline. First assume this response is exact and the coefficients are
+unrestricted real numbers.
+
+The coarse observation identifies a cell of a partition of the cases
+at decision time. An extra observation splits each cell into finer cells.
+A policy must use the same coefficients on indistinguishable cases.
+The second choice enables $v$, otherwise fixed to zero. Write $L_{ij}$
+for the minimum $\sum_s\pi_s\|y_s-A_su-B_sv\|_2^2$, where $i=1$
+enables the finer observation and $j=1$ enables $v$. Define
+\[
+  J=(L_{01}-L_{11})-(L_{00}-L_{10}).
+\]
+Positive $J$ means a larger benefit from observing more when both actions
+are available. Negative $J$ means that the two improvements overlap in
+what they repair. The output criterion follows the task-oriented perspective of~\cite{misra}.
+This is a quality comparison. Observation work, policy
+storage and issue cost are separate admission tests.
+
+\newpage
+\section{A test using only the downstream responses}
+Within one coarse cell, let $c$ range over its finer cells. Form
+\[
+ G_c=\sum_{s\in c}\pi_s A_s^{\mathsf T}A_s,\qquad
+ H_c=\sum_{s\in c}\pi_s A_s^{\mathsf T}B_s .
+\]
+\begin{theorem}
+The inequality $J\ge0$ holds for every target vector $y=(y_s)_s$
+if and only if in each coarse cell there exists a single matrix $T$
+satisfying
+\[
+                       G_c T=H_c \qquad\text{for all its fine cells }c .
+\]
+No invertibility assumption is needed. If the test fails, some target
+has $J<0$. Such a target need not be reachable from a given network.
+\end{theorem}
+The equations ask whether one combination of old actions can fit the
+new actions in least squares in every finer cell simultaneously.
+
+\begin{proof}
+Use the weighted inner product $\langle x,z\rangle=\sum_s\pi_s x_s^Tz_s$
+on stacked outputs. Let $D,I,C,F$ be the attainable correction subspaces
+for settings $00,10,01,11$ respectively. Write $P$ with a subscript
+for orthogonal projection. For $U=I\ominus D$, $V=C\ominus D$ and
+$Z=F\ominus D$, where $I\ominus D=I\cap D^\perp$ and likewise for $C$ and $F$, the least-squares identities give
+\[
+            J=\|P_Z y\|^2-\|P_U y\|^2-\|P_V y\|^2 .
+\]
+Both $U,V$ lie in $Z$. If $U\perp V$, the right side is the squared
+norm of the projection onto $F\ominus(I+C)$. Otherwise take $y\in U$
+with $P_Vy\ne0$. Then $J=-\|P_Vy\|^2<0$.
+
+Distinct coarse cells have disjoint support, so work on one cell.
+Orthogonality is equivalent to $P_I C\subseteq D$. The old columns
+already lie in $D$. Projecting a new column onto $I$ fits it by the old
+columns independently in each fine cell. The fitted outputs belong to
+$D$ exactly when one common coefficient vector achieves all these fits.
+Their normal equations, stacked over new columns, are precisely the
+displayed system. Uniqueness of fitted outputs suffices.
+\end{proof}
+The subspace proof also works for nested linear classes of policies.
+The cell equations assume all cellwise coefficient choices are allowed.
+
+\newpage
+\section{What changes the value of an observation?}
+When both response matrices are fixed within a coarse cell, the test
+always passes. Let $P$ project in output space onto $\ran A$ and $R$
+onto $\ran[A\ B]$, using the matrices of that coarse cell. Write
+$m_0,m_1$ for the conditional means of $y_s$ given the coarse and fine
+observations. The optimal output correction for a cell is its conditional
+mean projected onto the allowed space. Subtracting the four losses and
+using $\E[m_1-m_0\mid\text{coarse}]=0$ gives
+\[
+              J=\E\big\|(R-P)(m_1-m_0)\big\|_2^2 .
+\]
+This identifies exactly the part of the newly predictable error that
+requires the new actuation. It can vanish even for a statistic that
+predicts large errors.
+
+\paragraph{Only the combination works.}
+Take two equiprobable cases $t=\pm1$ with target $(0,t)^T$. The coarse
+observation is constant, and the fine one reveals $t$. An old adjustment
+moves only the first coordinate, while a new one moves the second.
+The errors $(L_{00},L_{10},L_{01},L_{11})=(1,1,1,0)$ give $J=1$.
+Screening either change alone discards the useful pair.
+
+\paragraph{A later vector operation can make them substitutes.}
+Use the same observation timing and the same two adjustment coordinates.
+After the decision a separate input path supplies $t$ to a vector
+operation that multiplies the second coordinate by $t$. A matrix row
+then adds both coordinates. That path is unaffected by the action. Take the baseline before that operation to be
+$(0,0)$ and the reference $(0,1)$, so the scalar target is $t$.
+The correction is $u+tv$. With early information use $u=t$. Without
+the information but with the second coordinate use the constant $v=1$.
+The four errors are $(1,0,0,0)$, giving $J=-1$. The equations would
+require $T=1$ and $T=-1$ together.
+
+These examples describe two different receiving graphs. Everything in
+each four-way comparison, including the target, is held fixed across
+its legal interventions. Both comparisons use an exact downstream map.
+Changing an assessment point requires recomputing that map.
+
+\newpage
+\section{A contraction can preserve all shared gain differences}
+Let $Q\in\R^{P\times K}$ be decoded activations at $P$ spatial positions
+with $K$ channels. Let $W\in\R^{K\times N}$ be the following matrix.
+Changing one gain per channel by $h\in\R^K$ gives the response
+\[
+              \mathcal A(h)=Q\,\operatorname{diag}(h)W .
+\]
+For a finer correction on selected rows, append columns obtained by
+restricting each old response to those rows. This implements the second
+action family of the test. For a fixed $Q,W$ and this assessment point,
+the response is fixed even if the original activation that produced
+the codes is unknown.
+
+Write $q_i$ for column $i$ of $Q$ and $w_i^T$ for row $i$ of $W$.
+The response to gain $i$ is $q_i w_i^T$. Taking pairwise Frobenius
+inner products gives the Gram matrix
+\[
+        G=(Q^TQ)\circ(WW^T),\qquad
+        \|\mathcal A(h)\|_F^2=h^TGh ,
+\]
+where $\circ$ denotes entrywise multiplication. Thus all gain differences
+are visible precisely when $G$ is positive definite. If $Q$ has full
+column rank and every $w_i$ is nonzero, a left inverse of $Q$ proves
+injectivity even for $N=1$. Conversely, if two nonzero responses are
+proportional there is exact cancellation. Near dependence makes
+identifiability a poor proxy for practical sensitivity.
+
+\paragraph{Same matrix, opposite conclusions.}
+Let $W=(1,1)^T$. For $Q=I_2$ the response is $(h_1,h_2)^T$.
+If both columns of $Q$ equal $(1,1)^T$, only $h_1+h_2$ survives.
+The nullspace for a single spatial row gives no general verdict on
+the repeated use of one gain.
+
+\paragraph{A stopping test.}
+For a desired matrix correction $Y$ define $b_i=q_i^T Y w_i$.
+Completing the square gives
+\[
+ \min_h\|Y-\mathcal A(h)\|_F^2=\|Y\|_F^2-b^TG^\dagger b ,
+\]
+with $\dagger$ the Moore--Penrose inverse. The residual is a lower bound
+even with complete information and arbitrary real gains. If it exceeds
+the allowed squared error, gaining more information alone cannot help.
+This is a research diagnostic requiring the reference, not a proposed
+extra matrix product in the execution path.
+
+\newpage
+\section{What the archived networks actually establish}
+In ConvNeXt V2~\cite{woo}, global response normalization (GRN) uses
+channel norms and a common denominator to scale spatial columns.
+The affine offset cancels in a comparison holding it fixed. For the
+same decoded input and fixed decoded projection, the gain replacement
+term has exactly the form on page~4 in real arithmetic. The full error
+also includes the original activation change. The target $Y$ must
+include that change when testing end-to-end correction of the block.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/tree/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/statistics/2026-12-17-grn-signed-statistic-update}{archived signed-update comparison}
+uses three tensors from one image, each with $56\times56$ positions and
+384 channels before a projection to 96 outputs. With the first 256 channels
+encoded in INT8, the remaining panel contributed a nonzero change after
+projection at all 36 sampled positions. Its cross term with the changed
+panel was negative at 12. This establishes that an effect can survive
+the projection, with cancellation in some cases. It gives neither the
+rank of the stacked response nor a lower bound on useful side information.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/abd13bb60fe1faee67c86fadc3cce93d54a09823/reports/2026-12-05-grn-paired-inference.md}{whole-network comparison}
+reports a smaller local pooled error for early weight modulation than
+for late eight-bit quantization ($0.009207$ versus $0.010095$).
+Across 100 reused images their reported relative logit errors order
+the other way ($0.041536$ versus $0.028408$). The references and
+trajectories differ. These figures cannot identify $J$ or establish
+a reversal for a controlled intervention. The local ranking alone would select the higher logit error here.
+
+\paragraph{What remains from the earlier argument.}
+The \href{precision-placement-for-gated-tensors.pdf}{scalar product bound}
+requires a common positive multiplier and an output test per product.
+A channel-mixing projection, signed gains and downstream processing
+prevent importing that necessity result by shape alone. Here the
+target is instead a fixed squared error at the chosen receiver.
+This distinction precludes inferring a task accuracy guarantee.
+
+The archive supplies the graph form and a measured warning about
+cancellation. It does not contain a matched comparison of optimal
+policies for all four information and action sets.
+
+\newpage
+\section{Using the test to select a research direction}
+\begin{enumerate}
+\item Fix the output of interest, reference, codes, case weights and the
+last time when each action can change. Decide which observation is actually
+available then. Account for all later paths to the common output.
+\item Give the old action complete information. If its residual floor
+already violates the target, change the allowed representation or the
+point of intervention. A more accurate statistic alone cannot suffice.
+\item For a feasible action family, test whether the same fit works
+across the finer cells. When it does, isolated negative results can miss
+a useful combination. When it fails, compare the actual four losses
+before treating two changes as complementary.
+\item Compare costs only for interventions that survive the quality
+test. A fused schedule that removes the write is a separate alternative.
+\end{enumerate}
+
+\paragraph{A validation hazard.}
+If each observed tensor is unique on a finite sample and the model
+allows a lookup table indexed by the entire tensor, the coarse observation
+already identifies every sampled case. The empirical benefit of any
+extra statistic is then zero by construction. Use a physically available
+summary with meaningful repeated cases, or constrain the policy class
+before fitting and evaluate on separate inputs. In the latter case the
+subspace proof applies to nested linear policy classes. The four optimal
+training losses alone do not measure transfer.
+
+\paragraph{Limits of exactness.}
+The response can include fixed linear mixing, residual joins and
+case-dependent gates supplied by unaffected branches. A nonlinear
+operation whose regime changes with the correction requires a separate
+argument. For a common set of legal actions let an approximate map have
+weighted output error at most $e$ uniformly over policies. By the
+triangle inequality, optimal root losses differ by at most $e$ in either
+direction. This gives intervals for the four losses after squaring the
+nonnegative bounds. A sign is certified only if the resulting interval
+for $J$ excludes zero. Constrained or rounded actions can destroy the
+subspace property. Their four losses remain comparable directly.
+
+\begin{thebibliography}{9}\small
+\bibitem{woo} S. Woo et al.
+\href{https://arxiv.org/abs/2301.00808}{ConvNeXt V2},
+CVPR 2023, Sec.~3, global response normalization.
+\bibitem{misra} V. Misra, V. K. Goyal and L. R. Varshney.
+\href{https://doi.org/10.1109/TIT.2011.2158882}{Distributed Scalar
+Quantization for Computing}, 2011. Background on distortion measured
+after a function. The tests here follow from orthogonal projection.
+\end{thebibliography}
+\end{document}

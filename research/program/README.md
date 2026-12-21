@@ -34,6 +34,9 @@ before the shared write.
 [Precision before a gate](../results.md#precision-before-a-gate) derives
 the need for a separate record from the product error alone. It distinguishes
 record length, working state and extra capacity after placing the state.
+[Observations and corrections](../results.md#observations-and-corrections)
+tests whether the effect persists after channel mixing and when two
+proposed changes can replace each other.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.

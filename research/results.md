@@ -7,6 +7,30 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Observations and corrections
+
+[Response and interaction proof](../notes/core/observations-and-correction-modes.pdf) · [TeX](../notes/core/observations-and-correction-modes.tex)
+
+Fix the codes, target output and squared error. Cross two decisions,
+revealing an extra statistic and allowing extra correction modes.
+For a linear response, even an all-knowing controller cannot correct
+the target component perpendicular to its output directions. If that
+error exceeds the budget, stop refining the statistic for this action.
+
+With arbitrary real coefficients per observation cell, a common
+least-squares fit of the new response columns by the old ones in every
+subcell is necessary and sufficient for the value of more information
+to never decrease for any target. The test allows a different fit per
+coarse cell. A failed test only establishes the possibility of overlap.
+A later vector gate can make the two improvements interchangeable.
+
+For channel gains shared over spatial positions, a contracting projection
+can still preserve every gain direction. The test uses the entrywise
+product of the spatial and weight Gram matrices. The archived ConvNeXt V2
+comparisons show surviving effects and cancellation. They neither
+establish this rank nor measure the four matched optima. Changing the
+output, the legal policy class or a nonlinear regime changes the test.
+
 ## Precision before a gate
 
 [Placement proof](../notes/core/precision-placement-for-gated-tensors.pdf) · [TeX](../notes/core/precision-placement-for-gated-tensors.tex)

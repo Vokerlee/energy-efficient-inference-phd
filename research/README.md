@@ -11,18 +11,12 @@ hardware capabilities to retain together. The
 shows why reproducing a numerical representation leaves the architectural
 choice open.
 
-The [current design argument](program/derivations/graph-to-precision-design.md)
-derives a hardware budget from prerequisites and peaks, then examines what
-must be known before storing matrix results at different precisions.
-A [receiver test](results.md#restoring-precision) determines when those
-decisions can be made independently.
-For [multiple reductions](results.md#state-for-shared-reductions), that
-coordination itself needs memory. A bound for every fixed order separates
-the effect of an early hint from the ability to reschedule production.
-For a [direct path with a gate](results.md#precision-before-a-gate),
-the final product can force the code to drop information needed by the
-gate. Computing a small record first can save the wider tensor. Its
-working state and the ports that serve it still matter.
+The [design argument](program/derivations/graph-to-precision-design.md)
+connects [joint decisions](results.md#restoring-precision) to the
+[state needed for a shared write](results.md#state-for-shared-reductions).
+A [gated product](results.md#precision-before-a-gate) can require additional
+information even at a fixed output tolerance. Before collecting it, test
+[what the downstream operation can correct](results.md#observations-and-corrections).
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
