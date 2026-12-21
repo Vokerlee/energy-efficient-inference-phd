@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-015](history/V2.md#v2-015). Identify which physical interface costs survive switching lowering or precision.
-- **Known.** Joint weighted work can rule out every mixture in a priced mode list. The captured spatial and full-3D counts share a return floor and constrain the latter mode by vector service.
-- **Next.** Evaluate whether internal accumulation or representation changes remove that shared floor while respecting accumulator lifetime and numerical receiver obligations.
-- **Stop.** A work count alone does not certify a schedule. Guard against counting reused operand service twice.
+- **Focus V2** · [V2-016](history/V2.md#v2-016). Determine when moving accumulation changes physical feasibility rather than just the return count.
+- **Known.** Bidirectional feedback requires a joint test. In the fixed C64 sweep two idle slots save outgoing traffic but do not save total link work; three reduce it.
+- **Next.** Compare paid accumulator slots with reordering and weight reuse under the same port schedule and receiver arithmetic.
+- **Stop.** A transfer-count saving by itself establishes neither latency nor total SRAM. Reject incompatible merge semantics and uncharged spill or conversion service.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-015) | Joint work and credit constraints expose costs that survive a mapping choice. | Test an interface change against both bounds and the output contract. |
+| [V2 · Unity](history/V2.md#v2-016) | Moving a receiver boundary changes the joint buffer and bidirectional transfer budget. | Compare alternate orders and complete physical service. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
