@@ -317,6 +317,81 @@ less than 75 extra slots of *differential* tail and remain
 strictly faster. If omitted work competes during issue, the
 source prefix and complete schedule must instead be rebuilt.
 
+### A transform service threshold for a local inverse
+
+The [composed convolution calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/de6e24a3a9a61f2d519a27effd03be760d9d7ce2/reports/statistics/2026-12-16-conv-composed-service/README.md)
+charges preparation, LHS transfer, matrix computation, FP32
+returns, inverse transform, spatial output and a vector receiver.
+Unlike the preceding source comparison, it captures each whole
+source patch before preparing the tile. The archive reports
+settings where fewer matrix issues still give a later receiver
+output. Its warm-weight, fixed-order scope permits a closed
+form for the transform service at which the ranking changes.
+
+Use its 6×6, C64, K128, channel-aligned single-port case, with
+two matrix slots per issue and tile readiness at 52, 60, 68
+and 72. Let $a$ be the additional input transform duration
+per tile and $v$ the inverse transform duration, in slots.
+In the local-inverse route each of four tiles uses $p=16+a$
+preparation slots, 16 external LHS slots, 32 matrix slots,
+32 internal return slots, $v$ inverse slots, eight external
+spatial output slots and four receiver slots. Distinct resource
+orders are those of the archive. In particular all four LHS
+sends are ordered before the first spatial output on the shared
+external link. Warm weights do not consume delivery slots.
+
+Because $p\ge16$ and the largest source-readiness gap is eight,
+preparation proceeds without a bubble after the first tile.
+The first internal return finishes at $52+p+16+32+32$ and
+subsequent returns are spaced by $\max(p,32)$. Inverse
+completions then have spacing $\max(p,32,v)$. The final
+spatial output completes either eight slots after the final
+inverse or 32 slots after the fourth LHS send, whichever is
+later. The former bound is attained when it dominates because
+inverse completions are separated by at least 32 slots. The
+receiver adds four slots and cannot build a queue on eight-slot
+emissions. Thus the last receiver completion obeys
+$$
+\begin{aligned}
+T_{\rm local}
+ &=\max\{144+p+v+3\max(p,32,v),\ 104+4p\}\
+ &=160+a+v+3\max(16+a,32,v).
+\end{aligned}
+$$
+The second term in the first line is dominated for all
+nonnegative $a,v$. This is an interleaved-service calculation;
+adding all transform work as a serial tail after the last
+source issue would give a different threshold.
+
+The direct calendar in this archived matched case
+completes at 264. A strict win over this calendar occurs
+exactly when $a+v<8$ in the fixed-order service model.
+Indeed, $T_{\rm local}\ge256+a+v$, and $a+v<8$ guarantees
+that 32 sets the spacing. The faster archived transform
+setting, $a=\lceil64/16\rceil=4$ and $v=\lceil24/8\rceil=3$,
+yields 263. The slower setting, $a=16$, $v=12$, yields
+284. Both match the archive. With the faster transform it
+takes only one unhidden slot to erase the local route's strict
+win over im2col. The external-inverse route finishes at 279
+in the faster setting. The observed local-inverse saving
+therefore depends on the charged internal return link and a
+narrow transform throughput range, in addition to the issue
+reduction from 20 to 16 per tile.
+
+This is a numerical threshold in model slots. Ledger
+reservations and two transform-rate points are archived;
+the timing formula alone does not certify buffers at every
+other rate. A device claim also needs the same finite output
+acceptance, evidence that the extra internal return and
+inverse resources fit the comparison, and cold weight service
+or a justified resident-weight contract. Under the archive's
+weight size the direct route reserves five panels and the
+local-inverse route sixteen. The analytical result narrows the
+case worth testing: before adopting the local return path,
+certify a shared quality and capacity contract while retaining
+the strict service inequality. The archive excludes that
+recommendation at its slower rate despite fewer matrix issues.
+
 ## Partial sums near the matrix array
 
 Consider a fixed matrix issue order and the reference reduction
