@@ -1,5 +1,9 @@
 # Maintaining the research record
 
+Use the [research protocol](research/program/RESEARCH.md) for deciding
+what would change a claim and the [storage protocol](research/program/STORAGE.md)
+for recording its consequences. Start from the [current question](research/program/PLAN.md).
+
 Every change should leave a route from a question to its assumptions,
 evidence and limits. Follow the relevant row when adding, revising,
 moving or superseding material. A correction belongs with the affected

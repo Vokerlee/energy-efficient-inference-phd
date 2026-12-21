@@ -1,0 +1,51 @@
+# What can we rely on?
+
+[Argument](README.md) · [Plan](PLAN.md) · [History](PLAN.md#questions-for-the-defense)
+
+Each section links a general claim to a proof or a specific comparison.
+Stop at the first level that answers the question. Follow a link to
+challenge a premise, recover a number or test a change of scope.
+
+## Quality
+
+**Conclusion.** The receiving operation determines which errors must be
+distinguished. Equal error norms at a matrix output can have different
+effects after a projection. At a join, pairwise checks can miss a conflict
+across the whole set of readers.
+
+**Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
+and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
+supply separate arguments. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
+show how to test the receiving operation and the timing of the decision.
+
+**Limit.** These conditions do not select a global quantization threshold.
+Revisit the test if a new reader, support or quality criterion changes which
+histories may share a representation.
+
+## Resources
+
+**Conclusion.** A decrease in products, bytes or state count does not by
+itself imply earlier output. A storage lower bound for one order can fail
+after another legal lowering changes the last read.
+
+**Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
+gives the ordering test. [Resource comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/resources.md)
+cover transformations, vector work and simultaneous storage. The
+[GRN case](history/V2.md#v2-001) explains why this qualification matters.
+
+**Limit.** Generalize to an architecture only after eliminating every legal
+bypass or conditioning the claim on a fixed order. This is the [current gap](history/V2.md#v2-002).
+
+## Family
+
+**Conclusion.** When each graph has its own compiled plan, one device
+must cover the largest of the graph-specific minima. Even two alternatives
+per graph can make every graph necessary for an exact resource test.
+
+**Basis.** The [selection proof](../../notes/supporting/graphs-preserving-resource-requirements.tex)
+also bounds the number needed with transfer slack. [Transfer cases](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/transfer.md)
+show why reader obligations and input identity need checking across workloads.
+
+**Limit.** The theorem assumes known monotone costs. Transfer cases do
+not establish it for unseen models. The [open issue](history/V1.md#v1-002)
+is whether structure alone can identify decisive graphs.

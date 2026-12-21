@@ -5,6 +5,9 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import argparse
+
+import navigate
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\(([^)\s]+)\)")
@@ -56,6 +59,7 @@ def check_guides(files):
         "research/evidence.md",
     )}
     guides.update(p for p in files if p.match("notes/others/*/README.md"))
+    guides.update(p for p in files if p.is_relative_to('research/program') and p.suffix == '.md')
     directories = {parent for p in files for parent in p.parents}
     for page in sorted(guides):
         require(page in files, f"Missing tracked guide {page}")
@@ -72,11 +76,32 @@ def check_guides(files):
     print(f"Checked {len(guides)} navigation pages")
 
 
+def check_preservation(base, files):
+    require(re.fullmatch('[a-f0-9]{40}', base), 'Use the full base revision')
+    previous = subprocess.check_output(
+        ['git', 'ls-tree', '-r', '--name-only', '-z', base], cwd=ROOT, text=True
+    ).split('\0')
+    for name in previous:
+        if not name.endswith('.md'):
+            continue
+        path = Path(name)
+        require(path in files, f'Retain the existing Markdown path {name}')
+        if path.is_relative_to('research/program/history'):
+            old = subprocess.check_output(['git', 'show', f'{base}:{name}'], cwd=ROOT)
+            require((ROOT / path).read_bytes().startswith(old), f'Append a correction to {name}')
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--base', help='Check preservation against a PR base revision')
+    args = parser.parse_args()
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT, text=True)
     files = {Path(name) for name in tracked.split("\0") if name}
+    if args.base:
+        check_preservation(args.base, files)
     check_notes(files)
     check_guides(files)
+    navigate.check_program(files)
     for script in ("literature/catalogue.py", "research/evidence.py"):
         subprocess.run([sys.executable, script, "--check"], cwd=ROOT, check=True)
     print("Both generated indexes are current")

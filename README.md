@@ -1,5 +1,12 @@
 # Energy-Efficient Inference PhD
 
+**[Dissertation map](research/program/README.md)** · [Current question and plan](research/program/PLAN.md) · [Findings and limits](research/program/SYNTHESIS.md)
+
+Start with the plan. To see the current decision from a checkout, run
+`python3 research/navigate.py`. Open the [research protocol](research/program/RESEARCH.md)
+to choose the next question or the [storage protocol](research/program/STORAGE.md)
+to record an answer.
+
 **When can an accelerator discard part of a tensor and still make a safe,
 useful decision later?**
 

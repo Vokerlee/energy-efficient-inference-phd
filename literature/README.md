@@ -1,5 +1,7 @@
 # Literature reviews
 
+[Dissertation map](../research/program/README.md) · [Findings and limits](../research/program/SYNTHESIS.md)
+
 [Research map](../research/README.md) · [Theory](../notes/README.md#core) ·
 [Topic reviews](#topic-reviews) · [Paper index](#paper-index)
 

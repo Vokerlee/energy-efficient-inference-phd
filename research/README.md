@@ -1,5 +1,7 @@
 # What must survive until a decision?
 
+[Dissertation map](program/README.md) · [Findings and limits](program/SYNTHESIS.md)
+
 [How to maintain this map](../CONTRIBUTING.md)
 
 An accelerator receives an activation, uses it in a matrix product and
