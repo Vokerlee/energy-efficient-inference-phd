@@ -374,3 +374,76 @@ or a certified zero-residue flag. This example proves that the
 grouped observation can separate the two histories. It does not
 prove that this coarse bound admits either one at the stated RMS
 tolerance, or that more groups pay for themselves on a matrix tile.
+
+## Exact scale selection with a bounded exception store
+
+A related one-pass observation can give an exact decision without
+a receiver-dependent error envelope. Its objective is different:
+select a dyadic scale whose encoded packet can reconstruct the
+original operands exactly, with at most a declared number of
+original-value exceptions. The decoder must be exact; if the
+execution uses integer arithmetic directly, still check the
+original multiplication and accumulation contract.
+
+Let the supported scales have exponents
+$k\in[k_{\min},k_{\max}]\cap\mathbb Z$ and symmetric signed
+integer codes in $[-M,M]$. Write a nonzero finite dyadic source
+value as $x=\pm u2^v$ with $u$ a positive odd integer. Then $x$
+has an exact integer code at exponent $k$ iff
+$$
+\left\lceil \log_2(|x|/M)\right\rceil \le k\le v.
+$$
+The minimum exponent is the magnitude constraint and the maximum
+comes from divisibility. Zero accepts every supported exponent.
+Both conditions are necessary and sufficient, independent of the
+decoder's policy for inexact values. Intersect the interval with
+the menu; an empty interval means this lane is always an exception.
+
+Accumulate the counts with a difference table. A nonempty
+interval $[l_i,u_i]$ contributes $+1$ at $l_i$ and $-1$ just
+after $u_i$. One prefix sum over the scale menu gives the exact
+number $N_k$ of reconstructible lanes for every candidate. A
+packet with $n$ lanes satisfies its exact payload quota $q$ at
+$k$ iff $n-N_k\le q$, assuming a fixed finite exception cost
+per lane and all metadata priced separately. For weighted,
+known per-lane exception costs, add and subtract that cost
+instead of one and subtract from the total all-exception cost.
+The running counters make two endpoint updates per input lane
+independent of the number of candidate scales. That operation
+count does not guarantee two SRAM writes can sustain the input
+width; counter collisions, reductions and the final scan must
+fit the observed service. Exponents are extracted using
+integer comparison and trailing-bit information from the source
+format; no runtime general logarithm is required.
+
+For illustration, take source values
+$1,1/2,1/4,128,256$, $M=127$ and menu $k=-2,-1,0,1,2$.
+The smallest exponent covering the maximum without saturation
+is $2$. It reconstructs the last two values and needs three
+exceptions. The exponent $-2$ reconstructs the first three and
+needs only two exceptions. Thus a quota of two exact escapes
+can be met even though range-only scale selection fails it.
+This example is about exact reconstruction, not small
+relative error or end-to-end task quality.
+
+The count table identifies a feasible scale and the minimum
+number of escapes on the declared menu. It does not identify
+the exception addresses or preserve their values. If the scale
+becomes known only after the whole vector arrives, the producer
+must either retain information sufficient for the selected
+representation, scan the resident raw input again, or commit
+a scale early with a correct bound on future exceptions. The
+raw-to-packed transition must count both sides whenever they
+overlap. Dense low-bit matrix issues are an additional question:
+executing exceptions separately may change the rounding order or
+consume more issue slots. Exact decode back to the original
+operand is defensible without that arithmetic change, but gives
+only a storage or transfer candidate.
+
+The [LTX disclosed-reader comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/c2e8ece3449f28b353e81cf9d3a6412706e48348/reports/statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md)
+already demonstrates a physical cost distinction among reversible
+storage layouts. Its encoded sizes and service do not establish that
+this interval estimator or its escape policy would win. The
+[transition peak test](METHODS.md#peak-during-a-change-of-representation)
+and a priced exact decode are required before taking the smaller
+escape count as evidence for a smaller bank.

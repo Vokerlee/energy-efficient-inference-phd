@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-026](history/V2.md#v2-026). Check whether a cheap grouped observation can authorize a different precision in time.
-- **Known.** One set of magnitude counters bounds error across a scale menu. Grouping by receiver sensitivity can separate histories merged by a global statistic.
-- **Next.** Compare certificate strength and acquisition time on an existing numerical cut against the best fixed control and a free exact observation.
-- **Stop.** Separating observations is insufficient if the certificate admits no new timely actions or needs unpriced retention.
+- **Focus V2** · [V2-027](history/V2.md#v2-027). Check a scale choice that preserves exact inputs under a fixed escape budget.
+- **Known.** Exact representability is one exponent interval per dyadic word. Interval counts give all menu escape counts in one observation pass.
+- **Next.** Price address and escape value retention, transition space and service, then compare the strongest fixed reversible representation at the same deadline.
+- **Stop.** A smaller escape count is not evidence for a smaller bank if the raw input must coexist or the decoder loses the issue deadline.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-026) | Cheap statistics must preserve receiver-relevant information and arrive before issue. | Verify useful admissions and a priced single-pass path. |
+| [V2 · Unity](history/V2.md#v2-027) | Finite code properties can supply an exact scale decision from lightweight observations. | Price the physical representation and decision deadline. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
