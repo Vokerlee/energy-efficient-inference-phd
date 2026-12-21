@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-096](history/V2.md#v2-096). Test whether a bounded scale deviation can remove the need for exact per-plane readiness.
-- **Known.** Finer signed summaries improve isolated exact bucket recovery but leave complete coverage unchanged on the archived windows. Exact early scale can require positional state.
-- **Next.** Derive a receiver-level bound for conservative early scale or find an already-paid positional read.
-- **Stop.** A plane-wise coverage gain or a favorable hindsight exponent does not certify the full early issue group.
+- **Focus V2** · [V2-097](history/V2.md#v2-097). Check whether code headroom or allowed error can rescue a physical paired issue.
+- **Known.** Exact re-encoding has an integer interval determined by code maximum and trailing zeros. Conservative coarsening has a sharp pre-receiver half-step bound.
+- **Next.** Test the interval using already-produced activation codes and a fixed prepared weight contract, with rewriting and fallback paid.
+- **Stop.** A wider feasible exponent range does not help if the source cannot expose the statistic or write its chosen representation in time.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-096) | The early observer must resolve a joint set of plane scales before issue; isolated coverage can overstate physical progress. | Verify a tolerable approximate scale or a positional observation on the paid path. |
+| [V2 · Unity](history/V2.md#v2-097) | Exact re-encoding and receiver-bounded coarsening give separate admissible scale changes with different physical costs. | Determine which path improves a matched issue or capacity on existing data. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
