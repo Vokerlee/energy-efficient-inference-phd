@@ -447,3 +447,81 @@ this interval estimator or its escape policy would win. The
 [transition peak test](METHODS.md#peak-during-a-change-of-representation)
 and a priced exact decode are required before taking the smaller
 escape count as evidence for a smaller bank.
+
+## Reversible storage before the scale is known
+
+Consider two symmetric integer grids $D_0,D_1$ with $2M+1$
+points at exponents $k$ and $k+d$, $d>0$. Assume the exact source
+alphabet is their union, no values have yet left the converter
+for free, and a later operation must recover the raw prefix
+exactly. Their intersection has
+$$
+I=2\lfloor M/2^d\rfloor+1
+$$
+points, since a coarse-grid index is also a fine-grid index
+only when scaling it by $2^d$ stays within range. Put
+$L=2M+1$ and $U=2L-I$ for the single-grid and union sizes.
+For adjacent INT8 grids with $M=127$, $I=127$ and $U=383$.
+
+If the producer guarantees that the full tile fits one grid
+without exceptions, an extendible prefix of $t$ values belongs
+to $D_0^t\cup D_1^t$. Both alternatives can be completed using
+zero. Exact reconstruction before any free outside observation
+therefore needs at least
+$$
+\left\lceil\log_2(2L^t-I^t)\right\rceil
+$$
+bits of total state. The independent-lane count $U^t$ would
+overestimate the state for this promise, since a prefix cannot
+contain values exclusive to both grids.
+
+There is a constructive format close to this count without
+revisiting the source. Store the common prefix in the
+intersection grid. The first value outside the intersection
+determines which grid the remainder must use. Emit the suffix
+in that grid and record the scale and the switch position.
+The prefix can later be converted by exact integer scaling.
+For adjacent INT8 grids, common values fit in seven signed
+bits indexed in the coarser scale, and suffix values fit in
+eight. For a known packet length $n$, at most
+$8n+1+\lceil\log_2(n+1)\rceil$ bits are enough before transaction
+alignment. If all values are common, a switch position of $n$
+and either grid suffice. This construction presupposes a
+guaranteed input domain. A conflicting later word violates it
+and cannot be silently discarded. The final header, decoding of
+both streams and placement of the switch-dependent layout all
+require a schedule.
+
+The situation changes when up to $q$ exact exceptions are
+allowed relative to the selected grid. For the first
+$t\le\min(n,2q+1)$ values, *every* prefix in the union
+alphabet is still extendible: between the two exclusive sets,
+at least one count is at most $q$. Choose the grid for which
+that smaller set is the exception set and complete with zero.
+Consequently any exact late-choice scheme on this enlarged
+domain needs
+$$
+\left\lceil t\log_2 U\right\rceil
+$$
+state bits at such a cut. With adjacent INT8 grids this exceeds
+$8t$. The state includes counters and any side information
+retained by the choice logic. Access to an external copy or an
+independent late source of exact bits changes the result. A
+uniform nine-bit dictionary on the union is a simple upper
+bound per word, but the eventual sparse exception format and
+its transition still have to be charged.
+
+This gives a design distinction. With the no-exception
+promise, the first exclusive word resolves the scale and
+permits a short shared prefix. With exceptions, an exclusive
+word can be an escape instead, so that same early decision can
+lose the guaranteed quota. A circuit that counts the best
+final scale cannot by itself compress the entire undecided
+prefix to one fixed eight-bit token per value on all legal
+inputs. The result applies to exact reconstruction, not to
+narrow arithmetic that may tolerate a lossy substitute. The
+[reversible-prefix note](../../notes/others/decisions/reversible-return-prefix-20261218.tex)
+supplies a related way to split original bits into an early
+and a later transport state. A comparison should price these
+representations and raw retention under the same release time,
+rather than comparing only final encoded lengths.
