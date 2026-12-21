@@ -3888,3 +3888,43 @@ for many scale fields provides those facts. The evidence here
 identifies the necessary observation and timing condition.
 It does not establish that the specific archived BF16 graph
 publishes such an MX certificate.
+
+## Archive screen for the ordinary MX context
+
+The [archived GLUMBConv case](https://github.com/Vokerlee/tensor-inference-experiments/blob/d080ff93b7e7dc93ec9bc9808cf74056c3327ed1/reports/statistics/2026-12-09-glu-storage-residency/README.md)
+contains audited INT8 codes and per-64-channel dyadic steps.
+Split each parent group into two 32-channel groups.
+For maximum absolute code \(q\) and step \(2^e\), the parent
+codec and its no-saturation bound enclose the original
+maximum magnitude in that half in
+\[
+  [2^e\max(0,q-1/2),\ 2^e\min(127,q+1/2)].
+\]
+Evaluate both ends with the declared conservative E4M3
+covering rule \(a=\max(-127,\lceil\log_2(M/448)\rceil)\)
+for nonzero \(M\).
+
+In the [hosted archive screen](https://github.com/Vokerlee/tensor-inference-experiments/blob/a2007b24059203261292d8ecc74f1d514d962d3e/reports/statistics/2026-12-21-mx-archive-headroom/README.md), over 56 sets,
+896 rows and 80,640 groups, every
+possible exponent under these envelopes lies in \([-14,-4]\).
+Of the individual groups, 2,465 have an uncertain exact
+covering exponent. The E8M0 margin of the whole conservative
+envelope with \(c=0\) nevertheless admits every compensating
+shift from \(-131\) through 113 at the field level, so all
+rows pass the predefined ±16, ±32 and ±64 checks. No change
+of RHS exponent image is needed to accommodate those tested
+shifts on these operands. This rules out the **input exponent
+field limit** as a justification for a special combined-exponent
+path in this case.
+
+The hypothetical shifts are a stress range, not observed gate
+values. This calculation accounts for reconstruction uncertainty
+from the older INT8 codec but does not execute E4M3 on the
+graph. Quantized receiver accuracy, product range, the way
+the scale is generated and delivered, and the correctness
+of moving a gate past a rounding boundary remain separate
+requirements. The [prepared-context obstruction](#a-row-correction-instead-of-replicated-mx-contexts)
+is still a valid full-range result. Reopen this application
+only if a justified scale or a different valid capture makes
+the common-offset bound active, or if an independently priced
+metadata path gives a gain even far from the exponent limits.
