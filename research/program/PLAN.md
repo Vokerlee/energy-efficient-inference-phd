@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-155](history/V2.md#v2-155). Compare a labeled hold with static rephasing before proposing extra port service.
-- **Known.** A functional read-to-return map admits a coupled flow. Different action latencies can defeat separate assignments and pooled routing.
-- **Next.** Derive when a bounded intermediate buffer repairs the mismatch while preserving each reader deadline, or when static routing already wins.
-- **Stop.** Require a strict comparison on actual labeled traffic and retained state, including existing slots and address reuse.
+- **Focus V2** · [V2-156](history/V2.md#v2-156). Combine numerical representation widths with the deadline and retention comparison for held results.
+- **Known.** For fixed unit arrivals EDF meets feasible deadlines and minimizes record count. Bypass changes the transient admission requirement, while destination holes can defeat EDF.
+- **Next.** Derive when mixed-width record choices preserve the count rule or require a joint byte allocation and scheduling witness.
+- **Stop.** Require a strict width/service counterexample or a usable positive selection criterion under declared finite precision.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-155) | When reads force returns, a coupled flow prices the placement. With heterogeneous latencies, independent assignments can exchange record identities. | Compare legal labeled holding and rephasing at matched service and storage. |
+| [V2 · Unity](history/V2.md#v2-156) | Fixed arrivals and common return intervals admit simultaneous deadline and entry optimality. Bypass and label restrictions alter feasibility. | Price mixed-width state and service jointly where count no longer measures capacity. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

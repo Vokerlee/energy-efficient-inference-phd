@@ -4900,3 +4900,48 @@ separately rounded transform, so treating both
 tagged and untagged paths alike requires preserving
 that result and pricing the chosen decode and
 any hold, not just summing read and write capacity.
+
+## Select bypass, one held entry or more return service
+
+In the [distinct-latency case](SERVICE.md#distinct-return-latencies-can-make-an-aggregate-flow-lie),
+schedule the read of A at tick zero and that of B
+at tick one. Both results are ready at tick two.
+If both deadlines are tick two, enlarging the
+buffer cannot make one return slot enough. If B can
+return at tick three, and that slot exists on its
+actual route, return A at two and B at three. The
+[held-return test](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)
+then needs one extra entry with direct bypass or
+two entries at the transient cut if both arrivals
+must first enter storage. The same stored numeric
+results and deadlines distinguish the two designs.
+An existing slot can replace either allocation only
+when its last capture, new write and subsequent
+read satisfy the same order.
+
+Arbitrary access to the staged records matters.
+With A ready at zero and due at two, B ready at
+one and due at one, and one service unit at each of
+ticks one and two, EDF returns B first. Strict FIFO
+returns A first and misses B's deadline regardless
+of queue depth. A legal direct bypass to B can
+implement the successful ordering without treating
+the entire FIFO as random access, provided its
+destination is available. If route availability has
+holes, even EDF may fail. For example, take all
+records ready at zero, with eligible return slots
+A in \(\{0,2\}\), B in \(\{0,3\}\), and C
+only at 3. EDF picks A at zero and then cannot
+finish B and C by three. The labeled assignment
+B at zero, A at two, C at three works. Model the
+actual route rather than treating a masked bank or
+receiver as a larger interchangeable queue.
+
+In the archived Winograd timing comparison the
+first corner uses a fixed inverse service
+requirement. Its later uniform return is known to
+miss the original first-corner tick. The queue
+construction gives no right to delay any required
+tagged contribution past that tick. Only a
+labeled placement that satisfies those exact inverse
+updates can claim the held-return alternative.

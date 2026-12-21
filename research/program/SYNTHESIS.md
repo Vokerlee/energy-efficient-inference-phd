@@ -54,11 +54,12 @@ separates resident weights from weights selectable on issue.
 The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
 and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
 show how competing edges fill a service window. The
-[K-packet test](SERVICE.md#when-processing-k-packets-early-shortens-the-late-path)
-charges padding and unhidden work. The
-[remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
-derives exact logical state at each cut and shows when an
-early publication lowers the peak.
+[critical cut and calendar](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar)
+price early state and slots together. The
+[labeled return test](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)
+distinguishes bypass, queue depth and a missed deadline.
+The [remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
+derives exact logical state at each cut.
 
 **Limit.** Generalize to an architecture only after eliminating every legal
 bypass or conditioning the claim on a fixed order. The proposed interface
