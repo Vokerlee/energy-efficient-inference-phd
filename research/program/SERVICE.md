@@ -1575,3 +1575,75 @@ supplies a last-reader and placement obstruction,
 with an exact static control rejecting a guaranteed
 deadline gain from a selector in the tested class.
 Neither is a native hardware time measurement.
+
+### The terminal reader sets the paid crossover in Wan
+
+Changing the first two frame packs can remove an
+early capacity conflict without improving the worst
+finish. In the archived continuous-intake calendar,
+frame five arrives atomically at the end of tick
+3,344, and the last Winograd plane needs frames three
+and five. Under the unchanged serial model its
+mandatory tail is two local frame reads, 27 plane
+ticks, one inverse tick and four RMSNorm ticks.
+The raw read takes 36 ticks. A packed frame of
+extent $S$ takes $\lceil S/128\rceil+d$ ticks with
+decoder cost $d$. Backing only adds traffic before
+the same read. Packing frame five after its raw
+arrival costs at least its full raw read, so cannot
+accelerate the mandatory tail. These statements
+allow arbitrary earlier placement but keep the
+atomic final landing, the same plane granularity and
+the stated representation menu.
+
+With the archived $d=9$, the held dense cases have
+frame-three extents 3,648, 3,744 and 3,520 B.
+Every packed read costs at least 37 ticks. The
+fastest tail in those cases is therefore raw:
+$3{,}344+36+36+27+1+4=3{,}448$. The terminal
+bound matches the fixed static control independently
+of how efficiently the first two frames were packed.
+This rules out a strict worst-finish gain from
+early packet compaction alone. It leaves open
+earlier publication of matched final portions,
+a different terminal representation or better decode
+service, subject to their own costs.
+
+There is a constructive codec target under the
+same exact Winograd order and raw ingress calendar.
+Keep the static backing strategy for frame two
+and preserve its schedule through tick 2,417,
+when it has completed the first tile's vector
+receivers. Pack frame three during the gap before
+frame four starts arriving at tick 2,560.
+There are 143 free serial slots. The archived live
+peak at the preceding receiver was 6,144 B, so
+even reserving an additional 3,744 B there stays
+within 12 KiB. If the exact pack finishes in
+at most 143 ticks and decoding costs at most
+five ticks, every captured frame-three packed
+read now takes at most 35 ticks. The old
+post-intake schedule remains feasible: each
+modified read is shorter, its retained source
+is smaller, and all other commands can keep their
+old times. Advance the final plane and its two
+successors by at least one tick. This gives
+worst completion at most 3,447 in the model,
+using the same early backing placement and no
+per-input mode hint. The final raw ingress,
+persistent output contract and outstanding
+reader dependencies are unchanged.
+
+For the largest extent, the original pack
+inventory is $36+117+9=162$ ticks. A write
+service of 40 B/tick for that pack and the
+same raw read and encoder work gives
+$36+\lceil3{,}744/40\rceil+9=139$ ticks,
+which crosses the first threshold. The five-tick
+decode target is separate and must also fit.
+The additional codec service is a real requirement
+for the substitution. A true device claim needs
+the supported granularity, buffer and port timing,
+and the cost of the new encoder/decoder.
+The archive verifies the baseline but does not
+record this faster codec implementation.
