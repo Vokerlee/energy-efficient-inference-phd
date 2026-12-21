@@ -3636,3 +3636,61 @@ restores that deadline only when both vectors and a shared
 addition are visible at the original bank-update tick. This
 makes availability and arbitration part of the hardware choice
 even in the case where both transforms can end at egress.
+
+## The service cost of an exponent-only operand view
+
+The [MX exponent redistribution test](FORMAT.md#redistributing-a-dyadic-scale-across-fixed-mx-payloads)
+can replace a scaled preload without rebuilding FP8 element
+codes, but only if both numeric views are supported by the
+physical operand paths. Compare three routes on the same
+low-precision reference and accumulator schedule.
+
+- **Activation-only adjustment.** Keep the programmed RHS
+  image and compute the new activation exponents from the
+  row shift. This can act on the normal read of the scale
+  plane. A producer-owned copy or immutable view is needed
+  if another reader still expects the original exponent.
+  A round trip through a rewritten exponent buffer is a
+  different route.
+- **Redistributed adjustment.** Offset the activation scales
+  and compensate in the RHS image. Static compatible offsets
+  can reuse prepared contexts. Selecting a different image of
+  the exponents introduces weight-side timing and storage
+  obligations under the
+  [cold context condition](#cold-starts-and-the-cost-of-changing-weight-contexts).
+  The sharing interval can be empty, requiring repacking the
+  row cohort, giving up that relocation or using an original
+  wide route.
+- **Scaled preload or vector pass.** Leave activation and
+  weight codes and metadata on their ordinary routes. A
+  supported accumulator transform or charged wide read and
+  write can handle the remaining admitted scales. Its costs
+  are the existing [preload and ownership comparison](#when-the-final-address-can-hold-the-early-projection).
+
+On the example K256 operand path, 256 FP8 codes occupy 256 B and
+eight separate E8M0 scales occupy eight more bytes before
+alignment. If all those bytes share a fixed 256 B/tick port
+and nothing else consumes it, 32 consecutive issues still
+require at least 33 port ticks of traffic. This bound is for
+sustained traffic, even if a finite initial latch hides the
+shortfall on one issue. Local production or a separate scale
+path able to supply eight scale bytes per issue can avoid that
+particular payload-port bound. A constant row offset can be
+carried once as context and incorporated into the exponent
+read; it does not eliminate the need for the original per-block
+exponent data. Buffered reads, burst granularity and other
+readers can add service beyond these byte counts. MX defines
+the numerical block, not how the implementation moves its
+metadata.
+
+The byte result concerns a K256 FP8 candidate under the declared
+link rates. It does not substitute that format into the
+existing BF16 GLUMBConv schedule or establish output accuracy
+on that graph. First establish a common quantized reference and
+check raw or higher-precision fallback. Compare a locally
+adjusted view against the
+[late-scale preload](#when-the-final-address-can-hold-the-early-projection)
+with the same numeric domain, gate availability, issue slots
+and output deadlines. If the epoch that owns the existing
+metadata has no safe view at the issue time, arithmetic equality
+alone cannot authorize the cheaper route.
