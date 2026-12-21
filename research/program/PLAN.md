@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-068](history/V2.md#v2-068). Connect exact staged-reader capacity to a physical time window.
-- **Known.** Each early output class needs its own local record range. A cold backing record must be paid, while an independently guaranteed later operand changes the feasible encoding.
-- **Next.** Check how much backing can reach each late reader by its deadline and whether a shared port invalidates the apparent capacity gain.
-- **Stop.** A logical reduction that stays in the same aligned transfer class is insufficient without changed port use.
+- **Focus V2** · [V2-069](history/V2.md#v2-069). Test the staged-reader bound against information that can use a real shared port window.
+- **Known.** A nested requirement tree gives an exact local-state recurrence for fixed delivery windows. Equal total traffic can impose different capacity.
+- **Next.** Connect the window alphabet to a charged route and check whether an early symbol or alternative packet boundary changes the chosen interface.
+- **Stop.** A code with optimal alphabet size still needs a realizable decoder and visibility of the required prefix before its deadline.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-068) | Early output classes impose an exact local/backing tradeoff. Later side availability and alignment determine the resource interpretation. | Price the deliverable backing alphabet at each reader deadline. |
+| [V2 · Unity](history/V2.md#v2-069) | Obligations due at several readers determine a nested information bound, independently of total transferred bytes. | Verify that a concrete port placement changes the deliverable windows. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

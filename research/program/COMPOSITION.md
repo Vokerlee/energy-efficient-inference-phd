@@ -4510,3 +4510,80 @@ much traffic as rereading the raw source.
 These illustrate the importance of accounting for
 the existing path, without validating the
 abstract quotient/remainder code.
+
+## Several deadlines constrain different parts of a record
+
+Suppose a fixed reader sequence requires progressively
+more exact outputs. Make a tree whose level \(i\)
+identifies the joint tuple of all outputs due through
+reader \(i\), starting at level zero. Thus a child
+refines its parent's required information. A local
+label is readable by reader zero. Between readers
+\(i-1\) and \(i\), fixed issue slots can deliver
+an additional symbol of alphabet size \(B_i\).
+Earlier symbols remain accessible. The full history
+is known to the encoder, schedules and reader
+deadlines are fixed, and the symbols are the only
+observations of that history.
+
+For a node \(v\) at level \(i\), let \(N(v)\)
+be the minimum number of received prefixes assigned
+to that node, including prefixes already
+distinguishing different future continuations.
+A leaf needs one. The exact recursion is
+\[
+  N(v)=
+  \left\lceil
+     \frac{\sum_{u\text{ child of }v}N(u)}{B_{i+1}}
+  \right\rceil,
+  \qquad
+  L_* = \sum_{v\text{ at level }0} N(v).
+\]
+Different children need disjoint extended
+prefixes at the next deadline, and a prefix
+extends in at most \(B_{i+1}\) ways. Conversely,
+allocate the required extended prefixes of each
+child from that parent's available slots and
+repeat downward. Multiple prefixes identifying
+the same current output are legal and can carry
+information about later outputs. The two-reader
+case is the
+[local/backing alphabet theorem](#exact-fast-and-backing-alphabets-for-staged-readers).
+
+For a single early output, four possible middle
+outputs, and two final refinements of each
+middle output, window alphabets \((4,2)\) let
+the local label remain constant. With \((2,4)\)
+the same three total bits leave a two-label
+local requirement, since only two middle
+outputs can be delivered per local label.
+Thus the total traffic and the last deadline
+do not characterize capacity. When a later
+alphabet factors, moving a factor to an earlier
+window never increases the required local
+record in this model: write that factor of
+the later symbol as part of the earlier
+symbol and ignore it until needed. This
+monotonicity assumes space to keep the early
+symbol and a source ready to send it, with
+no competing use for the earlier slots.
+
+To apply the bound to a physical calendar, assign
+\(B_i\) from the data-bearing payload that
+actually arrives in that interval, after command,
+alignment and prior ownership constraints. The
+model does not grant hidden information in an
+unpriced timing or address choice. Using optimistic
+window alphabets proves a lower bound. Attainment
+on the device requires a concrete encoding and
+delivery calendar, retained head state, and
+backing writes when the bits do not already
+exist. In the
+[Wan command-splitting control](SERVICE.md#when-splitting-dma-commands-cannot-replace-early-visibility),
+for instance, a split must fit \(2g+h\le6\)
+at the fixed target while an internal progress
+event fits under \(s+h\le6\). The recursion
+does not reproduce that schedule. It explains
+what may change when those charged release
+rules open different early data windows without
+changing total payload.
