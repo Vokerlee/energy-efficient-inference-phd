@@ -4983,3 +4983,39 @@ scheduling fewer records at a cut is not equivalent
 to holding fewer bytes. Compare mode changes and
 ordinary priority changes under the same port,
 readiness and numerical contract.
+
+## Compare a causal hint with one byte of reservation
+
+For the
+[return-capacity obstruction](SERVICE.md#per-trace-return-feasibility-can-require-future-knowledge),
+keep one return unit per tick and the two-byte
+arena. An early hint must separate X and Y at
+tick zero without consuming that return slot.
+A message at tick one is already too late.
+A three-byte arena with the fixed first choice A
+instead admits both continuations. An extra legal
+return unit at tick zero could return A and B
+before either branch arrives, and a valid one-byte
+format for B with the same return eligibility
+would also remove this specific two-byte
+obstruction: choose A first and the residual B
+plus F in Y fit in two bytes. These compare one
+early observation bit, memory reservation, early
+service and a smaller numerical record under one
+exact receiver contract. No claim follows if the
+smaller record delays its decoder or the hint
+changes the calendar used in the proof.
+
+The
+[archived destination experiment](https://github.com/Vokerlee/tensor-inference-experiments/blob/c308daeb1b1a9aa1f93633bc5c7abbc87dc21f30/reports/statistics/2026-12-20-sdxl-late-tail-binding/README.md)
+already compares a physically timed late credit
+with alternative static placements. It illustrates
+why the side information must be delivered while
+the decision still has a legal slot, with a priced
+route for the unresolved case. Its
+credit is available at a different graph boundary;
+it is not evidence that the bit in this constructed
+calendar is exposed by SDXL. A useful ISA or
+runtime hint should name its producer, latest
+delivery, recipient and class of actions it actually
+distinguishes before asking for support in hardware.

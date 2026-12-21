@@ -3817,3 +3817,92 @@ no additional charged resources, the larger
 mode is dominated. A capacity gain from a format
 may still disappear if the smaller mode loses a
 key return slot or requires a temporary wide copy.
+
+## Per-trace return feasibility can require future knowledge
+
+Keep the [mixed-width unit-return model](#exact-joint-test-with-format-choices)
+with direct forwarding, same-tick cell reclamation and
+two bytes of post-return capacity. There is one unit
+of service at each of ticks zero through three.
+At tick zero both calendars have A, one byte due
+at tick two, and B, two bytes due at tick three.
+Their representations and deadlines are known and
+unchanged. The calendars differ only in their
+future arrivals:
+
+| Continuation | Additional arrivals (tick, bytes, deadline) | Feasible return order | Post-return held bytes |
+|---|---|---|---|
+| X | C \((1,4,3)\), D \((2,1,2)\) | A, C, D, B | \(2,2,2,0\) |
+| Y | E \((1,2,1)\), F \((1,1,3)\) | B, E, A, F | \(1,2,1,0\) |
+
+Idling at tick zero would leave three bytes, so a
+causal controller must return A or B without knowing
+the continuation. In X, C must bypass at tick one
+because four bytes cannot be held. D must return at
+tick two. A cannot use either of those slots and
+must therefore return at tick zero. In Y, E must
+return at tick one. If A returned at zero, B and F
+would then leave three held bytes. Hence B must
+return first. The same present records and port
+capacity thus admit separate offline schedules but
+no common causal policy at two bytes, including any
+randomized policy required to succeed on every run.
+
+The minimum common reserve with no early observation
+is three bytes. Return A first. When X becomes
+visible, use the displayed X continuation, and
+when Y becomes visible, return E, B, F, with
+post-return held bytes \(2,3,1,0\) over that
+trace. Alternatively one bit identifying X versus Y,
+if causally available before the tick-zero choice,
+suffices at the two-byte capacity. The example uses
+no format error or uncertain deadlines. The
+information gap is induced solely by hidden later
+arrivals and a shared memory and service calendar.
+
+## Price early information by feasible-action coverage
+
+At one irrevocable decision, let \(H\) be the
+finite set of continuations consistent with the
+current observation. Define \(S_\omega\) as the set
+of actions allowing a feasible continuation on
+\(\omega\) at the declared resource budget and
+quality. If the rest of the uncertainty is revealed
+before any further choice, an action without new
+information is sufficient exactly when it lies in
+\(\bigcap_{\omega\in H}S_\omega\). A physical
+observation \(\sigma\) works exactly when each of
+its attainable cells \(H_z=\{\omega:\sigma(\omega)=z\}\)
+has a common action. This permits many different
+traces to share an observation, even if they need
+different later work after observation.
+
+For an unrestricted encoder already able to see
+\(\omega\), the minimum number of observation
+messages is the smallest action-set size whose
+success sets \(\{\omega:a\in S_\omega\}\) cover
+\(H\). Necessity follows because each decoder
+message selects one action and sufficiency follows
+by using the index of a covering action.
+The corresponding fixed-field bit bound is the
+ceiling of the base-two logarithm of that cover
+size. This is an information requirement rather
+than an authorization for a noncausal encoder.
+A physical observer may lack the information,
+may deliver it too late, or may consume the port
+slot that it would have saved.
+
+With further hidden decisions, per-trace
+\(S_\omega\) are necessary but cannot certify
+an entire policy. For a finite horizon, a common
+history is feasible exactly when some action is
+safe now on every compatible continuation and
+leads to a feasible child for each possible next
+observation. Include the retained records, port
+history, rounding semantics and trace constraints
+in the state, and check deadlines at the leaves.
+This backward characterization enforces one
+decision per observed history. It separates the
+value of a hint from a different solution that
+keeps enough capacity to preserve several
+future choices without the hint.
