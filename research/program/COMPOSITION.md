@@ -3120,3 +3120,102 @@ any arithmetic approximation in the dot products
 and softmax. It controls the attention output,
 not a later residual or a final task metric
 without a separate propagation bound.
+
+### A range certificate before the attention matrix product
+
+Assume one query and its identical reference/candidate
+mask. Let $q'=q+e$ be the candidate query and let
+$k'_j=k_j+f_j$ be the candidate keys after all
+upstream operations that define the QK operands,
+including rotary embedding where applicable.
+Before matrix rounding, the candidate logit error
+at attended key $j$ is
+$$
+d_j=\frac{e^\top k_j+{q'}^\top f_j}{\sqrt{d}},
+$$
+where $d$ is the head width. Define the channel
+widths $w_i$ of the reference keys and $u_i$ of
+the key errors across the entire attended support.
+Taking a difference of two logits gives the
+pre-matrix certificate
+$$
+\operatorname{span}(d_j)
+  \le\frac{\sum_i |e_i|w_i+\sum_i|q'_i|u_i}{\sqrt d}.
+$$
+Add an independently justified bound on the span
+of any finite dot-product error omitted from this
+expression. No second QK product is needed. The
+width formula is optimal as a worst-case bound
+given only independent coordinate boxes for both
+sets: a pair of legal box corners can align each
+difference with the corresponding signed
+coefficient. Actual correlations may give a
+smaller span.
+
+To reduce the metadata, partition the channels
+into groups $C_g$ and retain
+$w_g=\max_{i\in C_g}w_i$ and
+$u_g=\max_{i\in C_g}u_i$. Evaluate
+$\sum_g(w_g\|e_{C_g}\|_1+
+u_g\|q'_{C_g}\|_1)/\sqrt d$.
+The query norms and quantization error can be
+collected while forming the candidate codes.
+The key statistics can be reused across queries
+whose masks stay inside the certified support.
+For an unclipped uniform quantizer with a known
+step, the key error box can be obtained from the
+step and arithmetic contract. Saturation or a
+different scale layout needs a separate bound.
+The group width generally still needs an
+observation of extrema over keys; a single key's
+maximum magnitude is not such an observation.
+A true superset of the mask gives valid, potentially
+loose widths.
+
+Combining this $D$ with the
+[attention output bound](#which-scale-information-attention-still-observes)
+gives the sufficient local admission rule
+$E_V+\operatorname{diam}(\{V_j\})D/4\le\tau$.
+For head width 128, suppose a candidate changes
+only a channel group where $\|e_{C_g}\|_1=1/8$
+and the key width is at most $1/8$, with unchanged
+keys and values. With value diameter at most two,
+the error guarantee is
+$1/(128\sqrt{128})<1/256$.
+If the only available statistic for those key
+channels is absolute magnitude at most four, the
+symmetric box has width eight and the analogous
+certificate is $1/(2\sqrt{128})$, which cannot
+certify this same allowance. A large offset
+shared by the keys is the reason for the
+difference. These are design limits on a stated
+class, not measured pass rates on Wan activations.
+
+**Key tiling preserves an additional obligation.**
+When metadata is per key tile, compute lower
+and upper bounds on $d_j$ within each tile,
+then use the largest upper bound minus the
+smallest lower bound across the mask. Taking
+only the maximum of the within-tile widths
+is unsafe. Two tiles with constant but different
+logit offsets each have zero local width, yet
+the softmax changes their relative mass. A
+per-tile certificate may retain absolute centers
+or deliver a separately charged common-offset
+correction before merging the softmax rows.
+Without either, only a global width bound can
+certify the common receiver.
+
+The admission must finish before the candidate
+replaces a needed query representation or
+commits the matrix issue. If tile metadata arrive
+late, the controller must bound the unseen tiles,
+defer the issue with a charged reservation, or
+use the exact higher-precision route. Computing
+group widths, moving summaries and retaining a
+fallback representation are all part of the
+comparison. This is most plausible when key
+metadata amortize over many queries and the
+query-side reductions are reused from the
+format conversion rather than added on the
+critical port.
