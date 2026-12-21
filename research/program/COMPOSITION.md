@@ -5147,3 +5147,109 @@ Modes can thus reopen a state
 requirement that does not exist
 in the fixed-partner
 [13-tick calendar](ARCHITECTURE.md#a-conditional-thirteen-tick-paired-plane-calendar).
+
+## When a quantizer can cross a linear transform exactly
+
+Consider two placements of nearest-even rounding in an
+otherwise exact graph: immediately before a linear expansion
+\(T\) or immediately after it. Let \(D_x\) and \(D_z\)
+be positive diagonal matrices of fixed quantization steps
+at its input and output. Write the real input as \(D_x u\),
+and normalize the transform to \(M=D_z^{-1}TD_x\).
+Let \(r\) round each coordinate to a nearest integer
+without saturation. Stack all observing linear readers
+into \(P\), and set \(B=P D_z\). Their two output maps
+are
+\[
+  B M r(u) \qquad\text{and}\qquad B r(Mu).
+\]
+An identical additive offset at the readers cancels.
+
+**Exact criterion on the unrestricted real domain.**
+For each nonzero row of \(M\), orient its first nonzero
+entry positively. Include the same sign in the associated
+column of \(B\). Group equal oriented rows and sum
+their signed columns. The two output maps agree for all
+\(u\) if and only if every group whose oriented row is
+not a standard basis vector has zero summed column.
+Zero rows impose no condition. In particular a visible
+nonzero group involving two or more input coordinates
+prevents an exact change of placement. So does a visible
+gain along a single axis unless it is a unit gain in
+the normalized coordinates.
+
+To prove necessity, let \(B r(Mu)-B M r(u)\) be
+identically zero. Include the input rounders with
+rows equal to basis vectors and columns from \(-BM\)
+in this expression. The sign convention uses odd
+rounding, including at ties. Group the resulting finite
+sum by row direction. For a fixed unit direction \(v\),
+write its distinct positive gains as \(a\) and their
+summed columns as \(b_a\). Each component of the sum
+along that direction has jumps on
+\[
+      v^\mathsf{T}u=(k+1/2)/a,\qquad k\in\mathbb Z .
+\]
+The largest gain \(a_*\) has an isolated first positive
+threshold \(1/(2a_*)\) among the parallel terms.
+One can cross it at a point outside the thresholds
+from other directions. Indeed the latter intersect its
+hyperplane in proper subspaces, and they are locally
+finite. The jump of the whole sum there is \(b_{a_*}\).
+It must vanish. Removing that group and repeating shows
+that every signed sum in the enlarged expression is zero.
+In particular, every non-basis row group of \(M\)
+has zero summed column. For sufficiency, canceled row
+groups contribute to neither output map. For each
+remaining normalized basis row, rounding commutes
+with copying that input coordinate. This proof includes
+the chosen tie rule and does not rely on testing samples.
+
+**Finite domain and tolerance.** On a bounded or
+discrete input domain the global necessity argument
+applies only when its crossing is accessible. A local
+certificate uses any two attainable inputs with the
+same pre-transform codes. Let their post-transform
+rounded values, at the input to all remaining
+readers, be \(z^-,z^+\). A deterministic common
+receiver \(R\) receives the same pre-transform
+state for both inputs if it has no other varying
+input. At least one error from moving the rounding
+is at least
+\[
+       \tfrac12\, \|R(z^+)-R(z^-)\|.
+\]
+This follows from the triangle inequality and also
+holds for nonlinear vector operations. Under the
+linear model, if the only crossing is one oriented
+row group then the difference is its summed column
+in the normalized units above. A continuation
+which annihilates that jump makes this certificate
+zero. A second reader seeing the jump reinstates
+the bound. The bounded-domain certificate requires
+two attainable inputs with the claimed full common
+state. It is not a sufficient tolerance test.
+
+**Application to Winograd.** In the usual F(2,3)
+input transform each one-dimensional input row
+uses two distinct tap coordinates. In two dimensions
+the rows are tensor products, and the sixteen rows
+are nonzero, distinct up to sign and involve four
+coordinates each. Rescaling input and output by
+positive steps preserves those supports and does
+not make distinct rows parallel. For a nonzero
+fixed kernel, the exact product and inverse are
+linear readers of the transformed inputs. At least
+one transformed input has a nonzero observing
+column because convolution by that kernel is
+not identically zero. Hence quantizing raw window
+elements before this transform cannot reproduce
+transform-plane rounding universally under this
+fixed-scale model. The same raw quantization can
+be reused across implicit im2col windows because
+gather rows have one nonzero entry and can copy
+the matching scale. Zero padding corresponds to a
+zero row. A Winograd path with early input codes
+can still meet a shared output tolerance. Its
+numerical acceptance and its extra transform code
+width, traffic and service are separate claims.
