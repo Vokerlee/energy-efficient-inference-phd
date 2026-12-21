@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-060](history/V2.md#v2-060). Find where a certificate survives the cost of publication and refusal.
-- **Known.** A cut has different mean and deadline conditions. A refused input at its deadline rules out any positive exposed overhead on that path.
-- **Next.** Derive when a narrow event can replace full-state publication using the same physical port budget.
-- **Stop.** A documented full-width read proves visibility but gives neither tile frequency nor an accelerator latency claim.
+- **Focus V2** · [V2-061](history/V2.md#v2-061). Relate the structure of receiver guard menus to actual observation service.
+- **Known.** A nested threshold menu admits a streaming index. Independent lane tests require more early bits even though each final decision is Boolean.
+- **Next.** Identify an existing graph with a meaningful nested or incomparable mode menu and a paid lane publication event.
+- **Stop.** A compact code does not shorten a scan when the last eligible lane can still change its answer.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-060) | A known safe omission survives only at a physical cut that fits both publication and refusal service. | Find a local observation that beats the full-state control under equal staging. |
+| [V2 · Unity](history/V2.md#v2-061) | The geometry of possible late queries gives the exact early decision record for threshold boxes. | Determine which physical producer can compute it before the relevant commit. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

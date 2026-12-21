@@ -3874,3 +3874,71 @@ scalar ReLU sparsity alone. Charge prefix publication,
 the flag or zero record, and any suffix work that
 serves another tile before comparing with the fixed
 convolution routes.
+
+## How late threshold selection limits local publication
+
+Suppose a matrix prefix produces an integer vector
+\(s\) in the independent box \([\ell,h]\), and a
+later mode asks only whether \(s\le t^q\) componentwise.
+This is the factorized whole-tile guard when
+\(t^q_{ij}\) is the negated maximum contribution
+of the remaining work for mode \(q\). Assume the
+mode is not yet visible when the record is published,
+the record is the only access to \(s\), and any mode
+can be requested for any prefix. Drop thresholds
+below the lower endpoint in any coordinate, as
+their answer is always false, and clip the others
+to \(h\).
+
+Let \(\mathcal M\) be the distinct componentwise
+minima of subsets of the clipped menu, including
+the empty minimum \(h\). The exact minimum
+fixed-length record is
+\[
+  \left\lceil\log_2 |\mathcal M|\right\rceil
+\]
+bits. For a prefix \(s\), intersect all threshold
+boxes whose answers are true and represent the
+intersection by its upper corner \(v(s)\).
+Then \(s\le v(s)\). A mode has a true answer
+exactly when \(v(s)\le t^q\): this follows from
+the definition in one direction and transitivity
+in the other. Conversely, for any \(v\in\mathcal M\)
+the prefix \(s=v\) is legal. The family of thresholds
+that contain it includes the subset defining \(v\)
+and all its members are at least \(v\); their minimum
+is exactly \(v\). Distinct corners therefore induce
+distinct answer patterns. The record must separate
+them, and indexing the corners attains the bound.
+On a restricted input set only the corners reached
+by its legal prefixes need be counted.
+
+For \(m\) distinct nested proper thresholds the
+count is at most \(m+1\): publishing the first
+accepted mode in sorted order, or “none,” suffices.
+With \(m\) independent binary lanes, a threshold
+can require zero in one distinct lane and allow
+either value in the others. All \(2^m\) answer
+patterns occur and the record needs \(m\) bits.
+The individual decisions and the menu size are
+the same in both examples. The ordering relations,
+not the size of one decision, govern the record.
+
+The nested case also gives a streaming construction.
+Each lane computes its own first accepting mode,
+then a maximum across the lane indices gives the
+tile index. If each lane is already emitted, this
+avoids a second accumulator read and can keep the
+running state in one small index. It does not avoid
+visiting the last relevant lane in the worst case:
+an as-yet unseen lane may change the result from
+accepted to refused. Binary search or a comparator
+tree per lane still has a service cost. An
+aligned write is saved only if the resulting record
+and its access state fit a smaller quantum and fit
+the [guard's decision window](SERVICE.md#when-a-gemm-guard-pays-for-exposing-a-partial-sum).
+For a general menu the exact bit bound gives no
+guarantee of a fast implementation. A refusal may
+also require the underlying partial sum for continuing
+the computation, independently of the size of the
+observation record.
