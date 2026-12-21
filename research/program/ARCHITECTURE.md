@@ -3928,3 +3928,58 @@ is still a valid full-range result. Reopen this application
 only if a justified scale or a different valid capture makes
 the common-offset bound active, or if an independently priced
 metadata path gives a gain even far from the exponent limits.
+
+## Which resources an empty K packet can release
+
+The [numeric zero condition](FORMAT.md#when-rounding-creates-an-empty-matrix-packet)
+makes packet-level skipping depend on which zero codes
+coincide within the existing issue layout. The
+[receiver budget](COMPOSITION.md#certifying-a-packet-mask-before-selecting-the-scale)
+tests the alternative of selecting such packets explicitly
+and then choosing the scale of the surviving data. This
+builds on the distinction between gating, skipping and reuse
+in [Sparseloop](../../literature/papers/2022-wu-sparseloop.md)
+and on structured zero tags in
+[SPOTS](../../literature/papers/2022-soltaniyeh-spots.md).
+Neither runtime zero detection nor the coexistence of sparsity
+and a systolic array by itself distinguishes the proposal.
+
+Fix a contraction that reuses the weights of each K packet
+across a batch of positions, and repeats this across \(N\)
+output panels. Let \(m_{rk}=1\) if position \(r\) has an
+active packet in context \(k\), and zero if the complete
+packet can be omitted. Suppose there is one issue per active
+position and context on each panel, and weights for a context
+are prepared once per panel per batch. With a skip tag
+available in time, issue demand is
+\(N\sum_{r,k}m_{rk}\). Required weight context loads are
+\(N\sum_k[\sum_r m_{rk}>0]\). A context with any remaining
+position still needs its weights. For two positions and two
+contexts, an active diagonal and a single active column both
+use two issues per panel. The diagonal needs both context
+loads, while the column needs one. Thus neither element zeros
+nor the number of skipped issues determines the weight-side
+saving.
+
+The timed route must have the skip tag before the associated
+payload read or issue if that event is to be removed. A tag
+learned at the multiplier may save switching without changing
+the read or issue calendar. If the weight context or future
+input is already prefetched, count the corresponding traffic
+as paid. An omitted first issue requires the next real update
+to use the original initial state. An omitted last issue
+still needs publication of the appropriate accumulator state
+by the receiver deadline. With no remaining issues the bias,
+prior update or defined zero can still need delivery. A zero
+increment can be suppressed only under the intended finite
+numeric semantics, including any observable zero signs or
+exception conditions.
+
+For im2col, existing padding and boundary windows are static
+skip candidates, separate from runtime numerical masks. For
+Winograd, zeroing a transformed packet changes the later
+inverse and other readers, so the certificate must cover
+those responses. Both mappings use the issue and weight-load
+counts only after fixing legal layouts, metadata availability
+and accumulator ownership. They can trade an apparent issue
+saving for a larger staging or repacking cost.

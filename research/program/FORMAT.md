@@ -2792,3 +2792,51 @@ to \(c\), coverage is also sufficient. This turns the cost
 of locating a one-bit choice into a field-coverage problem.
 A pre-existing aggregate that is guaranteed to report the
 relevant extrema can change this observation interface.
+
+## When rounding creates an empty matrix packet
+
+For symmetric uniform integer quantization, let \(Q\ge1\)
+be the largest positive code and \(s\) the power-of-two step.
+Round to nearest even without saturation. A value is represented
+by numeric zero exactly when \(|x|\le s/2\), including both
+ties. For a nonzero quantization group of maximum magnitude
+\(M\), a finest covering scale with no active exponent floor
+satisfies
+\[
+                     M/Q\le s<2M/Q .
+\]
+Thus \(M>sQ/2\ge s/2\). At least one code in that group
+survives. If each quantization group is contained in one
+physical issue packet, a nonzero packet cannot become entirely
+zero under this policy. This is a property of the scale rule
+and its layout, independent of how many other lanes round to
+zero. An active minimum exponent can instead make the selected
+step coarser than the unconstrained covering step. An
+asymmetric integer format has the analogous check against its
+decoded zero point, with clipping and tie conventions checked
+for that format.
+
+The same argument extends to a finite floating element format
+with positive minimum element \(u\) and maximum finite value
+\(Q\). The largest magnitude that rounds to zero is then at
+most \(su/2\) under nearest rounding.
+The finest power-of-two covering scale obeys
+\(M>sQ/2\), so a format with \(Q\ge u\) preserves the
+existence of a nonzero element when neither scale-floor
+rounding nor flush-to-zero changes the declared rule.
+
+If a scale group \(g\) spans several issue packets, with
+scale \(s_g\), the necessary and sufficient test for the
+uniform-integer case is
+\[
+        \max_{i\in P\cap g}|x_i|\le s_g/2
+        \quad\text{for every nonempty intersection with }P .
+\]
+A shared covering scale allows a small packet to vanish next
+to a larger packet. Within one such group, if packet magnitude
+is at most \(M_g/(2Q)\) it certainly vanishes, and if it is
+at least \(M_g/Q\) it cannot vanish. Between those thresholds
+the dyadic scale selection matters. Treat a packet holding
+only padding as structurally empty and track it separately
+from packets whose represented zeros depend on activation
+values.

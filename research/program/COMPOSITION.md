@@ -7029,3 +7029,65 @@ allowed exponents and any physical rounding error are separate.
 A dyadic-only interface therefore covers a certified domain,
 with ordinary scaling or an exact fallback needed on excluded
 cases.
+
+## Certifying a packet mask before selecting the scale
+
+Consider a fixed matrix receiver \(Wx\) with allowed absolute
+errors \(\epsilon_j\) at its outputs. Let \(S\) be the
+union of packets proposed for omission and \(R\) the retained
+coordinates. Use the
+[numeric zero rule](FORMAT.md#when-rounding-creates-an-empty-matrix-packet)
+for symmetric nearest-even quantization of the retained values.
+For an admissible dyadic scale \(s\), the exact signed error
+from omission alone in output row \(j\) is
+\(-\sum_{i\in S}W_{ji}x_i\). Let \(b_j\) be its absolute
+value or a certified upper bound. With exact projection and
+independent rounding-residual intervals \([-s/2,s/2]\)
+on retained coordinates, a sufficient receiver test is
+\[
+       b_j+\frac{s}{2}\sum_{i\in R}|W_{ji}|\le\epsilon_j
+       \quad \text{for every }j .
+\]
+If \(b_j\) is exact, the bound is sharp for that relaxed box:
+one can choose residual signs to reinforce the dropped
+contribution in the tested output row. Actual nearest-even
+errors need not realize that sign pattern. Subsequent
+rounding and other graph operations need their own error
+propagation before using an end-to-end budget. Offline weight
+sums and cheap observed activation magnitudes can bound
+\(b_j\), or make a more conservative shared-row test.
+Computing the exact omitted matrix contribution solely to
+decide whether to omit it would have to be charged.
+
+With an unmasked common scale, a design that forces zero
+codes on \(S\) while covering all input values must have
+\(s\ge \max(M_{S\cup R}/Q,2M_S)\), where \(M_U\)
+denotes the maximum magnitude on set \(U\). With an explicit
+mask before scale selection, rounding only the retained values
+requires \(s\ge M_R/Q\). The upper bound from the receiver
+test is the same in both cases. In this conservative model,
+the cheapest scale choice is therefore the smallest supported
+dyadic step meeting the corresponding lower bound and all
+upper bounds. A row with no retained weight only requires
+\(b_j\le\epsilon_j\). Scale floors, packet metadata, the
+cost of the mask, and raw fallback remain separate
+requirements. Choosing finer precision after the same mask
+weakly improves this **certificate** and need not monotonically
+improve the realized error when cancellation changes.
+
+An exact small witness separates the two choices for a
+specific receiver. Let the omitted packet contain \((1,1)\)
+and the retained packet \((4,3)\), with \(Q=7\) and
+\(W=(-1/4,-1/4,0,1)\). Zero padding embeds each packet in
+any larger packet width. The reference gives \(5/2\).
+The finest common step that makes the omitted packet zero
+is two. The retained pair rounds to \((4,4)\), and the
+output error is \(3/2\). A still coarser dyadic step either
+produces the same retained value four at step four, or rounds
+three to zero at steps eight and above. Masking the first
+packet before scale selection admits step one and gives error
+\(1/2\). For a tolerance of one, the explicit mask is valid
+and every implicit common-scale alternative that skips the
+same packet fails in this fixture. The example uses finite
+exactly representable values. It does not claim that deciding
+the mask is free or that all masks improve a real receiver.
