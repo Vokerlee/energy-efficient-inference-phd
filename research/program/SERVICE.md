@@ -168,3 +168,85 @@ Thus a defensible circuit or ISA proposal needs both a placed credit
 or commit event and a bounded cost on the affected paths. These
 archives support restrictions on their service models. Timing and the
 availability of producer backpressure in a deployed device remain open.
+
+## Excluding all mixed lowerings under additive service budgets
+
+Fix one interval in which the graph must complete an agreed set of
+work units, for example disjoint output tiles with fixed boundaries
+and independently available inputs. Certify the same receiver accuracy
+for every admitted mode. Let $w_{im}\in\mathbb R^d_+$ give lower
+bounds on the work required by mode $m$ of unit $i$ on the $d$ physical
+resources. Examples include source read beats, matrix issues, FP32
+returns and vector updates. Count work against the same available
+capacities $B$ in this interval. If cross-unit reuse is allowed, ensure
+the per-unit lower bounds can be charged without counting an access
+more than once. Peak space is not additive work; include it in a
+separate lifetime constraint.
+
+For any nonnegative vector $\lambda$, every configuration with
+these budgets must satisfy
+$$
+\sum_i\min_m\lambda^\top w_{im}\le\lambda^\top B.
+$$
+This follows by applying $\lambda$ to the work of the chosen modes.
+The inequality holds for an arbitrary per-unit mixture, even selecting
+with advance knowledge of all inputs, when the mode lists contain
+all legal choices for the verified domain. It retains the coupling
+between resources because the minimum uses one mode for the whole
+weighted charge. Taking the best alternative separately for each
+resource can miss impossibility on every implementable mode.
+
+The inequalities exactly describe feasibility of the *fractional*
+work model. Put $C=\sum_i\operatorname{conv}\{w_{im}\}_m$, where the
+sum takes one point per unit. If $C$ has no point below $B$, minimize
+$\|(w-B)_+\|_2^2$ on the compact convex set $C$. At a minimizer $w_*$,
+$\lambda=(w_*-B)_+$ is nonzero and the first-order condition gives
+$\lambda^\top w\ge\lambda^\top w_*$ for all $w\in C$. The right
+side beats $\lambda^\top B$ by $\|\lambda\|_2^2$. The support
+minimum on $C$ is exactly the sum above, so this $\lambda$ supplies
+a certificate. Membership of the fractional set only makes the test
+inconclusive about the integral modes and their schedules.
+
+For independent units with exact measured work or certified upper
+work bounds, the same relaxation also helps construct a *static*
+baseline. Use variables $a_{im}\ge0$ summing to one per unit and
+$d$ shared budget inequalities. At a basic feasible solution, at
+most $n+d$ variables $a_{im}$ are positive, with $n$ units, because
+the $n$ unit equations and $d$ resource equations with slack
+variables span at most $n+d$ independent constraints. There are
+at most $d$ fractional units. Choosing a single legal mode on
+each adds at most the sum of those units' resource-wise ranges.
+Reserving that much headroom before rounding makes the additive
+count feasible. This construction still requires an issued schedule,
+including setup, nonoverlappable service, bank allocation and output
+deadlines. It is not a bound for switching per activation if a
+batch loses reuse or changes the numerical contract.
+
+### A consequence for mixed convolution paths
+
+The [archived axis and width inventory](https://github.com/Vokerlee/tensor-inference-experiments/blob/32650528b2e6d286013bddf16a5d84f2960281c7/reports/2026-12-04-winograd-reduction-and-output-cost.md)
+includes a matched $2\times2\times2$ output region at C128 and
+K256. Under its external-accumulation contract each spatial and
+full-3D path returns 64 partial vectors. Their vector sums and
+inverse transforms use 80 and 112 additions, respectively.
+For $n$ repetitions of those units with independent accounting,
+any mixture of these two modes, with $k$ full-3D units, therefore
+demands $64n$ return vectors and $80n+32k$ vector additions on
+the counted resources. Under a vector budget $V$ the mixed
+class cannot complete if $V<80n$. When $V\ge80n$, it admits at most
+$\lfloor (V-80n)/32\rfloor$ full-3D units as a matter of work.
+Choose a different feasible layout, widen vector service, or drop
+the option of using full-3D in that region if preserving a proposed
+minimum full-3D share exceeds the budget. A cheaper matrix
+arithmetic mode cannot change this particular constraint while
+it preserves the same return and reconstruction contract.
+
+An internal accumulator, fewer externally visible reductions,
+halo reuse, or one-axis lowering changes the mode table and may
+bypass the restriction. The conclusion applies to the two stated
+modes under one contract. It does not exclude other implementations.
+The [archived mixed decoder control](https://github.com/Vokerlee/tensor-inference-experiments/blob/9bc4a50d93dabd04bd78a009f108d668340077a6/reports/2026-11-24-winograd.md)
+establishes why a dynamic policy needs a strong static comparison,
+while the inventory supplies only work counts for these two modes.
+Compatible arithmetic and realized service must be established
+before applying the budget to a device.
