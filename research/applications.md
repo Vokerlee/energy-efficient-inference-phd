@@ -1098,6 +1098,17 @@ traces. The decision depends on physical line allocation and
 when the decoder can spend service. It does not change the
 matrix issue count or establish a worst-case compression guarantee.
 
+The [selective exact GRN comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/6f227ef78a02a4b47e50894496e2047a023e53ff/reports/statistics/2026-12-21-grn-selective-packing/README.md)
+keeps the first two rows raw and uses the future normalization
+destination for early reads. It passes 40 KiB in all three captured
+blocks without backing. A raw-size stress input still fits under
+the guard with charged spills. The stronger exact raw backing plan
+returns first at tick 2,793 at 32 B/tick, versus 2,826 for the
+selective layout. An optimistic lower bound from required codec
+work exceeds 2,793 on every captured block. The selective plan
+finishes earlier at the slower backing rate while preserving
+only the capacity and exactness contracts under the stress.
+
 The [GRN service-floor audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/9dcfc2c76217f927ed7e2f0452c1fff7f8e83308/reports/statistics/2026-12-20-grn-root-service-bound/README.md)
 checks this decision before scheduling the tail. Preparation and
 projection must fit between the last activation and the reciprocal.
