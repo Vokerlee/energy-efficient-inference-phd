@@ -1705,3 +1705,115 @@ as matrix issues fall. A comparison
 at the same physical capacity must price
 these preloads and repeated reads or
 show their reuse.
+
+## A conditional thirteen-tick paired-plane calendar
+
+The [wide-K inverse construction](#what-wide-k-winograd-pairing-would-remove)
+admits a full periodic witness under an explicit
+port contract. Use a constant matrix return
+latency, one returned vector per issue and a
+fixed 13-tick tile period. Issue the four
+two-plane forms needed for the first corner
+in ticks 0–3. Issue the singleton \(p_{22}\)
+in tick 4, leave tick 5 without an issue,
+and issue the remaining six forms in ticks
+6–11. Tick 12 also has no issue.
+
+The paired forms contribute only to one
+spatial row or one spatial column of the
+two-by-two output. Color the four output
+accumulators in a checkerboard across
+two independent signed update paths.
+Each paired form therefore updates at
+most one accumulator on each path in its
+return cycle. The singleton contributes
+to all four outputs. Update its top pair
+when it returns, hold its vector in one
+temporary, and update the bottom pair
+one tick later during the corresponding
+return gap. The first corner then becomes
+locally ready on the singleton's first
+update, and the next tile uses these same
+accumulator paths after the final updates
+have completed. The path requires signed
+read-modify-write service for both
+accumulators in parallel. In the exact
+scaled 32-bit construction the per-output
+sum remains within the established bound:
+each output receives at most one composite
+term for each triple. Thus it accumulates
+a subset of its original signed plane
+contributions without an extra rounding
+boundary.
+
+At 128 B link granularity, assign **one**
+input slot on ticks 0, 5, 6 and 12, and
+two on the other nine ticks. Tick 12
+prepares the first half of the next
+tile's first issue. Tick 5 similarly
+prepares the first half of tick 6's
+argument. The two halves fit the ordinary
+256 B input latch. Each period sends
+22 input slots and leaves 17 slots for
+the 16 required output slots; output
+service never needs more than two slots
+in the same tick. The output link drains
+a previously completed tile. Two
+tile-sized egress buffers are sufficient
+when completed vectors can be captured
+from the inverse paths and the older
+buffer can serve two output slots in
+a tick. Use four working accumulator
+vectors and one retained return vector
+for the singleton. Startup, constant
+return latency, a reserved route for
+an early external consumer, and drain
+after the last tile are separate from
+the periodic witness.
+
+The price of the reduced issue count can
+also be characterized exactly in the fixed
+two-plane issue class. With \(k\) issues
+in the range \(11\le k\le16\), at least
+\(32-k\) plane operands must be touched,
+counting repeated operands. Each connected
+support component that saves one issue
+is a tree of \(s-1\) two-plane forms
+with \(s\ge3\), hence touches at least
+\(s+1\) operands. Every other component
+touches each of its planes at least once.
+There must be at least \(16-k\) saving
+components, so the bound follows.
+Combining any \(16-k\) of the five
+disjoint triples attains it and leaves
+the others as separate plane issues.
+This gives a direct tradeoff between
+available wide issues and extra physical
+operands rather than an arbitrary
+choice of one fused kernel.
+
+For example, without deduplication a
+prepared byte RHS stores 16 KiB per
+C128/N128 plane operand. The eleven-issue
+form uses 336 KiB of active prepared
+coefficients compared with 256 KiB for
+unfused byte operands, or 352 KiB if
+every K256 context includes a full
+padded half for the singleton. If the
+336 KiB must cross the same boundary
+once per \(M\) tiles, the 13-tick
+link has room for only 128 B per tile
+beyond the prepared activations and
+outputs. Even ideal uniform amortization
+then requires \(M\ge2688\).
+For a 16-tick target the analogous bound
+is \(M\ge269\). These are necessary
+cold-bandwidth bounds for that explicit
+programming path. Distinct upstream
+weight storage, local sign reuse, cached
+contexts or a different programming port
+change the accounting. The 13-tick
+witness assumes warm ready operands and
+the specified two-way accumulator and
+egress service, not that any existing
+chip meets these assumptions.
