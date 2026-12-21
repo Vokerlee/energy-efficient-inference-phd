@@ -7207,3 +7207,107 @@ to the orientation-relaxed test. Spectral enclosures yield
 a sufficient test and do not weaken safety. Exact wide
 integer arithmetic or certified outward arithmetic still has
 to justify the comparisons and their product widths.
+
+## Accounting for cross terms of an observed source subspace
+
+Extend the [joint Gram test](#exact-relative-error-test-from-a-joint-source-gram-matrix)
+to an arbitrary observed subspace with an orthonormal
+basis \(U\). Use \(V\) for an orthonormal basis of its
+complement in the derivation. No explicit complement basis
+is required by the implementation. Write
+\(x=Uu+Vy_x\), \(e=Uv+Vy_e\), and let
+\(Y=[y_x, y_e]\). The observer knows \(u,v\) and the residual
+two-by-two Gram matrix \(G=Y^{\mathsf T}Y\), obtained by
+subtracting the observed coordinates' Gram contribution.
+Let \(H=W^{\mathsf T}W\) and \(J=\operatorname{diag}(-\epsilon^2,1)\).
+For the affine receiver \(Wx+b\), define
+\[
+\begin{aligned}
+ C_0 &= \|WUv\|^2-\epsilon^2\|WUu+b\|^2,\\
+ H_R &= V^{\mathsf T}HV,\quad
+ B=V^{\mathsf T}HU,\quad d=V^{\mathsf T}W^{\mathsf T}b,\\
+ C &= [\,-\epsilon^2(Bu+d),\ Bv\,].
+\end{aligned}
+\]
+The signed relative error test on a completion is exactly
+\[
+       C_0+\operatorname{tr}(H_R YJY^{\mathsf T})
+           +2\operatorname{tr}(C^{\mathsf T}Y).
+\]
+This handles a fixed bias directly. In this form there is no
+need to find a source vector whose projection equals the
+bias, or to observe source projections on that vector.
+
+The quadratic part has maximum \(q_+\) and minimum \(q_-\)
+over the common Gram fiber from the two-extremes proof.
+For eigenvalues \(\mu_+\ge0\ge\mu_-\) of \(YJY^{\mathsf T}\),
+take \(q_+=\lambda_{\max}\mu_++\lambda_{\min}\mu_-\)
+and \(q_-=\lambda_{\min}\mu_++\lambda_{\max}\mu_-\),
+with the extrema of \(H_R\). The exact one-sided support of
+the **linear** cross term on that same fiber is
+\[
+    2 S=2\|C G^{1/2}\|_*=
+    2\sqrt{\operatorname{tr}(C^{\mathsf T}C G)
+                       +2\sqrt{\det(C^{\mathsf T}C)\det G}} .
+\]
+Here \(\|\cdot\|_*\) is the sum of singular values.
+To prove the first equality, write \(Y=QG^{1/2}\) where
+\(Q\) is isometric on the support of \(G\). Choose its
+images to match the singular directions of
+\(C G^{1/2}\). Each corresponding inner product is at most
+one, and all can attain one simultaneously. The same proof
+works when the support has rank zero or one. The second
+formula uses the trace and determinant of the two squared
+singular values. For example, if the two residual columns
+coincide and the two linear coefficient columns oppose exactly,
+this cross contribution vanishes. Adding independently
+maximized cross terms can miss that cancellation.
+
+Writing \(M\) for the true maximum of the complete test on
+the fiber, we get
+\[
+  C_0+\max(q_+,q_-+2S)\le M\le C_0+q_++2S .
+\]
+For the lower bound from \(q_+\), take a quadratic maximizer
+and choose its sign to make the cross term nonnegative. For
+the other lower bound, take a linear maximizer. The upper
+bound sums their possibly different maximizers. Its gap
+above the lower bound is at most
+\(\min(2S,q_+-q_-)\). Accept if the upper bound is at most
+zero. A positive lower bound excludes a guarantee over the
+whole orientation fiber, conditional on that fiber being the
+declared uncertainty set. It does not by itself prove a
+reachable violation under a particular quantizer.
+The bounds meet when \(C=0\), when the complement is
+one-dimensional or isotropic, and in any case where the
+quadratic part is constant over the fiber.
+
+All small matrices required for \(C^{\mathsf T}C\) follow
+from the statically prepared \(B^{\mathsf T}B\),
+\(B^{\mathsf T}d\) and \(d^{\mathsf T}d\).
+The runtime values are \(u,v,G\). This requires small
+quadratic forms in the number of observed coordinates,
+independent of the dimensionality of the unobserved vector.
+A reduction with \(k\) observed coordinates still needs its
+\(k\) projections on each source, or already available
+equivalents. Approximate statistics or a dynamic bias need
+additional enclosures. A cheap conservative variant replaces
+\(S\) by \(\sqrt{2\operatorname{tr}(C^{\mathsf T}C G)}\)
+when avoiding the determinant calculation is worth the
+looser bound.
+
+### A finite false acceptance when the cross term is dropped
+
+Take \(W=(1,128)\), observe the first source coordinate, and
+use inputs \((1,1/256)\) and \((1,-1/256)\). The finest
+covering INT8 step is again \(1/64\), so the second coordinate
+rounds to zero in both cases. Both inputs produce the same
+observed coordinates of \(x,e\) and the same residual Gram
+matrix. Their reference outputs are \(3/2\) and \(1/2\),
+and the candidate output is one. At tolerance \(1/2\),
+the first relative error is admissible and the second is
+not. If the two cross terms are dropped, the squared test
+for both histories is \(-1/16\), which would accept them.
+With the terms present, the two squared tests are
+\(-5/16\) and \(3/16\). The one-dimensional complement
+makes the cross-support bound exact on this finite pair.
