@@ -3548,3 +3548,105 @@ rule out the linear code. This is a joint
 effect of reader semantics, correlation of
 modes, readiness and physical word size,
 while the algebraic packing is standard.
+
+## When a shared activation statistic cannot replace the exact record
+
+In the [LTX format handoff archive](https://github.com/Vokerlee/tensor-inference-experiments/blob/3be5fd4114121f16e0d6298784eb4f2523c0a4a8/reports/statistics/2026-12-20-ltx-inplace-format-handoff/README.md),
+the early reader observes E4M3 codes, their
+panel scale and the original exact RMS statistic.
+The actual BF16 word order still matters to a
+later exact reader. All four archived cohorts
+contain a witnessed swap of two different
+BF16 words that preserves the ordered narrow
+body and the exact sum of squares. This is
+observed numerical evidence of a nontrivial
+conditional fiber, even with the statistic
+already available. It gives no reason to
+suppose that the corresponding exact reader
+occurs in the native graph.
+
+A structural bound follows without treating
+the global statistic as free positional
+information. For each panel, partition
+positions by their narrow code, with the
+scale fixed. Within a class $u$ of size $n_u$,
+let $n_{u,w}$ be the count of distinct raw
+words $w$. Permuting the raw words within
+each class preserves the ordered code
+body, the raw histogram, the maximum used
+for scaling and the exact sum of squares.
+If the later reader needs every such
+position, one fiber of the already available
+observation contains at least
+$$
+\prod_u \frac{n_u!}{\prod_w n_{u,w}!}
+$$
+different required outputs. If the reader
+demands only $k_u$ fixed positions of one
+class, that factor becomes
+$$
+\sum_{\substack{0\le j_w\le n_{u,w}\\\sum_w j_w=k_u}}
+ \frac{k_u!}{\prod_w j_w!}.
+$$
+Each term counts distinct words on the
+selected positions and can be extended to
+a permutation of the whole class. Other
+classes and panels multiply as long as
+permutations can be made independently
+without violating the admitted domain.
+This is a lower bound conditional on a
+histogram; other raw assignments with the
+same statistic can increase the fiber.
+The invariant uses the exact RMS statistic
+of the fixture or an independently certified
+permutation-invariant finite implementation.
+
+If the final exact reader can choose any
+one of a family of position sets, with its
+choice disclosed after writing the record,
+and the late side information is identical
+in all modes, the record must distinguish
+the union of the queried positions. Two
+sequences differing anywhere in that union
+can be separated by some allowed reader.
+Conversely recovering the union suffices.
+Joint coding cannot count a single chosen
+panel in advance when any of several panels
+could be requested. This is a contrasting
+case to the [lane-packing example](#when-lane-packing-can-replace-exact-checkpoint-state):
+there the mode supplies a **different exact
+observation**, whereas the same shared RMS
+statistic here constrains magnitudes without
+locating them.
+
+**What the paid archive does establish.**
+The
+[reversible format replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/statistics/2026-12-20-ltx-reversible-format-layers/README.md)
+restores original bits with a separate
+remainder. In its aligned local split that
+remainder and body can use the same total
+bytes as raw BF16. The gain for one exact
+panel at slow backing comes from putting
+the right bytes on the right port, not
+from inferring a word arrangement from RMS.
+In the
+[reader-disclosure calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c2e8ece3449f28b353e81cf9d3a6412706e48348/reports/statistics/2026-12-20-ltx-disclosed-reader-frontier/README.md),
+the first three publications are shared.
+A future all-original reader requires
+their exact remainders already in that
+prefix. The early statistic cannot eliminate
+them. The supplied descriptor can remove the
+requirements for two suffix panels in the
+one-reader branch, after disclosure.
+At the matched four deadlines that changes
+local capacity from 1,696 B to 1,536 B
+against the stronger fixed search. At
+the fastest all-reader target there is
+no such improvement. Native graph
+availability of that exact descriptor was
+not established. The measured equality
+of narrow codes and statistics therefore
+supports the numerical obstruction and the
+conditional timing comparison, but not a
+claim that native LTX provides a free
+early reader-selection capability.
