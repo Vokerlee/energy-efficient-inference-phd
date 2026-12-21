@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [V1-008](history/V1.md#v1-008). Determine when adjacent optimal records admit an exact physical transition.
-- **Known.** A seeded observation graph gives an in-place transition at the endpoint peak under serial path service. Expiring observations can invalidate both isolated minima.
-- **Next.** Connect the transition to a priced multi-stage schedule and distinguish compiler placement from extra hardware service.
-- **Stop.** A local free-slot criterion does not create an observation or an absolute seed after release.
+- **Focus V2** · [V2-054](history/V2.md#v2-054). Change intermediate arithmetic to remove a traversal constraint without changing exact outputs.
+- **Known.** A modular tree record attains a finite minimum determined by the unreceived edges. Absolute outputs still wait for their complete paths.
+- **Next.** Compare representation and arrival order under shared physical service, and identify what needs an ISA capability.
+- **Stop.** A modular partial cannot be exposed early as an absolute value or evaluated with saturation.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-008) | A graph-based seeded transition both explains failure of isolated cut minima and supplies a compatible record in a structured class. | Verify physical service and retain a common witness across cuts. |
-| [V2 · Unity](history/V2.md#v2-053) | A late observed anchor and a late required anchor have sharply different state costs at the same numerical cut. | Verify when real branches and service give the requisite conditional domain. |
+| [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-002) | The chronological rank is classical. Finite budgets require the reachable output geometry and physically feasible transitions. | Establish originality of a joint selection or construction result. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

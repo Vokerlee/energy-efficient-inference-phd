@@ -1284,3 +1284,105 @@ remains readable up to the transition. In the latter
 case the extra lifetime and read belong in the resource
 comparison. This explains a strict gap between the
 individual cut minima and a common causal schedule.
+
+## Exact reconstruction with out-of-order modular differences
+
+Let a rooted tree relate old $B$-bit integer values.
+The interface supplies the root value once and the
+oriented differences on tree edges, each once and in
+any order. Each difference is reduced modulo
+$M=2^B$ on this interface. The receiver eventually
+needs exact values at selected target vertices. Work
+over $\mathbb Z/M\mathbb Z$ during reconstruction and
+interpret each complete target code in the original
+signed or unsigned $B$-bit representation. The root
+code together with all tree differences is a bijection
+on the full product of vertex codes: starting at the
+root, recover each child by adding its difference.
+Thus the supplied codes can independently take any
+residue. This does not assume that the full signed
+differences or other side channels are visible.
+
+At a cut, delete the edges whose differences have
+already arrived, leaving connected components of
+*unreceived* edges. A target's partial residue is the
+root value, if received, plus every received oriented
+difference along its root path. In each remaining
+component all its targets share that partial residue.
+Let $q$ count components meeting at least one pending
+target. If the root value has not arrived and the
+root component meets a pending target, exclude that
+component from $q$ because its partial residue is
+known to be zero. The exact record minimum is $Bq$
+bits.
+
+To prove necessity, contract all unreceived edges.
+The received differences are independent differences
+on the resulting tree. Its component partial values
+can vary independently, except for the root's
+prescribed zero before receiving its value. This is
+the same tree-coordinate bijection applied to the
+contracted tree. Give both compared histories the
+same future differences and root value if pending.
+A pair of distinct pending component residues gives
+a distinct final target value in some lane. Thus the
+possible tuple has exactly $M^q$ distinguishable
+states. Sufficiency follows by saving one modular
+partial residue per counted component. Future
+uncertainty about edge directions or target sets
+requires preserving the classes appropriate to
+every admitted continuation.
+
+When an edge arrives, its old component splits into
+a parent and a child part. The parent part keeps
+its partial residue. The child part adds the received
+difference. Only parts with pending targets need
+a record. If both parts need one, use the old slot
+for the parent and write one new sum for the child.
+If only the child does, update the existing slot,
+or initialize a slot when splitting the implicit
+zero component. This gives one modular addition
+per received edge that affects a pending target.
+The addition result can be emitted immediately if
+its final target is ready then. Each edge can
+therefore be processed with its exact contribution
+without waiting for a full absolute path. A late
+root code adds a common offset to all pending
+components. Charging these writes explicitly
+attains the count. Keeping a separate shared
+offset and adding it on output is another legal
+placement, with its own offset field and output
+service.
+
+**Time and numeric contract.** An exact target value
+can be emitted only after its whole root path and
+the root code are observed under this interface.
+Any unseen path code can still change the result.
+For instance, on a two-edge path with an eight-bit
+root value 250, the far-edge residue 10 can arrive
+before the near-edge residue 8. The record for the
+final target is first $250+10\equiv4\pmod{256}$,
+then $4+8\equiv12\pmod{256}$. Only the last value is
+the required target. An absolute traversal would
+first need the near edge or would have to hold the
+unresolved far difference separately. The modular
+method uses one field for this target and consumes
+both observations in their arrival order. If another
+output requires the root or the intermediate vertex
+in the meantime, its pending obligation must remain
+in the component count. An unready modular partial
+cannot serve such an absolute reader.
+
+This is a way to remove a traversal order constraint
+without changing the final exact integer outputs.
+The transition uses wrapping addition on a
+difference representation. Saturating addition on
+these intermediates would change the example's
+answer. A wide nonwrapping path can implement the
+same calculation if it has enough range and reduces
+to the final $B$-bit code. An actual schedule must
+still price the source event, component split,
+slot assignment, addition and output capture. With
+a selected tree inside a graph containing cycles,
+it prices that tree alone. It does not exclude
+cheaper encodings that use extra edge observations.
