@@ -252,6 +252,77 @@ which histories share the same late operand on the legal input
 domain. It can therefore challenge the receiver assumptions but
 cannot establish the packing or the removable bank for SANA.
 
+### Finite output grids and the granularity of replay
+
+The output representation can itself change a storage lower bound.
+Consider one fiber of the guaranteed late operand. Suppose each output
+coordinate independently ranges over $n$ consecutive points on a grid
+of pitch $\delta$, and each returned coordinate must lie on that same
+grid. Use an absolute infinity-norm tolerance $\varepsilon$. Each
+returned value serves at most
+$$
+h=2\lfloor\varepsilon/\delta\rfloor+1
+$$
+consecutive levels. Partition the $n$ levels into consecutive groups of
+at most $h$ and return a central grid point of each group. This attains
+the tolerance. Conversely, select level indices $0,h,2h,\ldots$.
+Two such levels have no common *representable* acceptable result.
+Indeed a value agreeing with both would have an integer grid index
+within $\lfloor\varepsilon/\delta\rfloor$ of both indices.
+Thus $K=\lceil n/h\rceil$ is the exact number of labels for one
+coordinate without replay. With independent coordinates, take the
+product of the one-coordinate packings and of their encoders.
+The argument applies when allowed returns inside the target range
+lie on the same grid. For absolute error, any return outside that range
+can be clamped to the nearest target endpoint without increasing its
+error. If denser interior outputs or another representation are legal,
+account for them. With unrestricted real outputs use
+$h=1+\lfloor 2\varepsilon/\delta\rfloor$ instead.
+
+Now consider $m$ such groups of $w$ coordinates. One read returns
+the raw packet for one group, whose content on the chosen packing
+depends only on that group's $w$ selected levels. Other fields,
+including service times, carry no information. At most $r\le m$
+packets can arrive before the decode deadline. Even an adaptive
+sequence with at most $r$ reads has at most $K^{wr}$ transcript
+leaves for each state value on the selected packing. At a fixed
+state and read prefix the next request is determined. A fresh packet
+has at most $K^w$ possible values under the restricted packing.
+Repeated requests cannot increase that bound. The selected
+$K^{wm}$ output obligations give
+$$
+b\ge\left\lceil w(m-r)\log_2 K\right\rceil.
+$$
+This differs from using the entire BF16 payload as independent
+replay bits. At any fixed late value the raw packets may reveal far
+fewer distinct responses on the witnesses forcing the state lower
+bound. A fixed strategy attains this information bound if the
+encoder can already identify the unreplayed groups' labels. Pack
+their label tuple into an integer using base $K$, and reread the
+remaining groups. This attains the bit bound with unrestricted
+encoder and decoder work. A separate per-coordinate code with
+$\lceil\log_2K\rceil$ bits can cost less to execute. The appropriate
+physical upper bound includes all codec work, scratch and packet
+service.
+
+**Architectural consequence.** For the 128 consecutive BF16 grid
+points from 128 through 255, the pitch is one. With absolute
+tolerance $3.5$ and BF16 at the observed output, there are $K=19$
+classes. Leaving one 128-coordinate packet without reread requires
+at least 544 bits even with unrestricted encoding. A fixed
+four-bit-per-coordinate buffer has 512 bits and cannot do it.
+A decoder returning unrestricted real numbers would need only
+$K=16$. At tolerance $4$ the BF16 grid has $K=15$, and a four-bit
+label with a grid-valued lookup suffices if its execution fits the
+physical schedule. The example uses a product domain and a declared
+output tolerance. It identifies exactly which port or precision
+choice to check; it is not an allowance for any particular model.
+If the reference is produced by a matrix reduction followed by a
+nonlinear stage, the product structure and allowed results must
+be certified at that receiver. The
+[common-skip rounding calculation](../../notes/others/precision/shared-skip-finite-increments-20261218.tex)
+explains why output grids should be checked after both operations.
+
 ### A convolution followed by a vector receiver
 
 Consider the same interior stride-one 3-by-3 convolution producing one
