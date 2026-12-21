@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-101](history/V2.md#v2-101). Compare a compact correction with complete late coding once the information release is priced.
-- **Known.** Scalar integer receiver classes admit an exact minimum correction alphabet. Mixed-sign variables can be conditioned on while other coordinates use exact endpoints.
-- **Next.** Derive when a correcting label is observable by the latest permissible write and when competing producers can compute it using their existing reads.
-- **Stop.** A smaller label alone cannot justify an architectural change if its earliest affordable release misses the same receiver deadline.
+- **Focus V2** · [V2-102](history/V2.md#v2-102). Check when mixed graph structure or an existing aggregate changes the correction read bound.
+- **Known.** Exact thresholds can force every nonconstant interval read. A fixed scalar tolerance yields an exact read-versus-alphabet trade and a bank-slot feasibility test.
+- **Next.** Compare an ordinary producer aggregate, direct reads and delayed correction under one receiver tolerance and one shared physical calendar.
+- **Stop.** A bypass matters only when its required producer state, service and reuse improve a feasible architecture against the strongest available alternative.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-101) | Exact scalar correction size follows from the reachable receiver outputs, with a matching impossibility witness. | Price the causal release of the minimal correction for competing placements. |
+| [V2 · Unity](history/V2.md#v2-102) | Correction width and read deadline interact even at equal scalar tolerance. Independent bank quotas give a constructive deadline test. | Price an aggregate bypass in a common graph and calendar. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

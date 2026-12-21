@@ -2324,3 +2324,77 @@ or recomputation must be included before
 claiming a device optimum. Transform order,
 joint port service and receiver reachability
 remain part of one feasible schedule.
+
+## Pricing correction reads against a fixed deadline
+
+The [integer interval result](COMPOSITION.md#when-a-smaller-correction-needs-a-later-read)
+gives an observable width requirement
+for a scalar sum. At a candidate deadline,
+give each still-eligible source word a
+value equal to its contribution width.
+Subtract from the available slots all
+reservations for ordinary consumers.
+In a banked model with a fixed bank
+per word, allowed ticks per word and
+global and bank read quotas per tick,
+construct one weighted assignment.
+Match each chosen word to at most
+one legal bank and tick slot. Each
+bank and tick slot has the remaining
+bank quota and each shared tick has
+the overall quota. This is a
+max-cost integral flow through word,
+bank-tick and shared-tick nodes.
+Its value is the maximum removed
+width before the decision. Include
+fixed visibility or accumulation
+latency by removing slots whose
+value would arrive too late. More
+complex accumulation conflicts
+require their own service schedule.
+
+With free decoder centers, the
+deadline is feasible just when
+that value is at least the
+initial total width minus twice
+the tolerance. If a static plan
+must also fit \(H\) distinct
+decoder centers, use the fixed-set
+count instead of the width-only
+condition. In this independent
+interval model, writing
+\(V=\sum_i w_i\) for the initial
+width and \(W\) for the residual
+width gives the condition
+\[
+    W\le2d
+    \quad\text{and}\quad
+    V-W+1\le H(2d-W+1).
+\]
+It is monotone as reads remove
+more width: for \(H\ge1\), moving
+one unit from the unread width to
+the observed width increases the
+available covering count by at
+least the extra observed value.
+The maximum-width feasible read
+set can therefore also test both
+constraints for a static plan.
+If the center values are prescribed
+in advance, count feasibility
+alone is insufficient.
+
+This yields a concrete comparison
+between reading late source words,
+publishing an already computed
+partial sum and encoding a larger
+correction while fewer words are
+available. Move to a hardware
+decision only after accounting
+for the accumulator, message
+allocation and transport. Exact
+threshold semantics cannot trade
+read width for reconstruction
+tolerance unless the graph
+output contract itself permits
+that change.
