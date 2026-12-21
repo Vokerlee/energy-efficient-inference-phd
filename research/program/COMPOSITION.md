@@ -4165,3 +4165,79 @@ output quantum, every changed lane must meet its
 required numerical contract. The stored coefficient
 sums and comparison work belong in the resource
 budget.
+
+## What an absolute-max scale reveals about a guard
+
+[VS-Quant](../../literature/papers/2021-dai-vs-quant.md)
+establishes dynamic maximum-derived activation scales
+as prior art. A scale of that kind bounds magnitudes
+but need not distinguish two inputs with very different
+receiver errors. For symmetric four-bit codes
+\(-7,\ldots,7\) and step eight, take
+\[
+  x=(56,8,9),\qquad x'=(56,9,8),\qquad w=(1,1,-7).
+\]
+Both blocks have maximum magnitude 56 and quantize
+to \((56,8,8)\) after dequantization. They also share
+the exact range, histogram and RMS. The narrow dot
+product is eight in both cases. The exact products
+are one and nine, giving relative errors seven and
+\(1/9\). A tolerance of \(1/8\) separates them.
+The single bit identifying which of the last two
+positions contains nine suffices on this two-block
+family. No function of the common scale, narrow
+payload and permutation-invariant statistics can
+give the exact admission decision on both. A safe
+controller using only those fields must refuse both,
+just as a matched fixed choice must. The obstruction
+exists even for this positive-valued example.
+
+The exact maximum, if retained without rounding,
+does give a stronger support calculation than a
+plain magnitude bound. Condition on the scale and
+on the narrow codes. Each original lane has a
+quantization-cell interval \(I_i\) clipped to
+\([-M,M]\), and legality additionally requires
+one lane to attain \(M\) or \(-M\). Let
+\(U_0=\sum_i\max_{x_i\in I_i} c_i x_i\) be
+the independent box support of a weight query
+\(c\). For a candidate anchor \((i,a)\)
+with \(a\in\{-M,M\}\cap I_i\), enforcing that
+anchor changes the support by replacing the
+maximizing term for lane \(i\) with \(c_i a\).
+The exact support over all legal original blocks
+is therefore
+\[
+  U_0-\min_{(i,a)}
+  \left(\max_{x_i\in I_i} c_i x_i-c_i a\right).
+\]
+Each term corresponds to an attainable block,
+assuming the cells contain independent discrete
+values apart from the maximum constraint. An
+empty anchor list means the given header and
+payload are inconsistent. Knowing the anchor
+index restricts the minimization, but still does
+not resolve the swap in the example, which
+keeps the anchor fixed. If the stored scale
+only buckets the maximum, substitute the
+preimage of that bucket; exact equality to
+one value is then unjustified.
+
+At an aligned transfer boundary the extra bit can
+be free in payload rounding or can force a larger
+record. For a hypothetical packer with 256 B
+transactions, a raw K128 BF16 record uses 256 B.
+A proposed K128 INT4 body uses 64 B before its
+header. With a one-byte byte-aligned header,
+three 65 B bodies fit one transaction and four
+do not. Spending another byte per record does
+not change that packing count. An isolated
+record still occupies a full transaction in this
+model. This calculation assumes a separate
+packer and says nothing about native INT4
+issue or the hardware's actual alignment
+rules. If *only* the scale is available at the
+format decision, the cell support itself cannot
+be evaluated yet. A useful observation must
+preserve a position-sensitive fact before the
+format commit and have a priced path.
