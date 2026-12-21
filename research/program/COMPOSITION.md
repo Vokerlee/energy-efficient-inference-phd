@@ -446,3 +446,102 @@ themselves compete for a bank or vector operation, the
 slot graph needs to enforce that service as well. A
 lower bound from matching transfer slots in isolation
 would then remain only a relaxation.
+
+### Carry growth changes a maximum-matching choice
+
+The field-valued shared-port theorem treats the receiver
+record's width as unchanged by a merge. For ordinary
+unsigned integer addition, suppose coordinate $j$ has a root
+input and candidate early contributions. Each input $i$
+independently takes every integer from zero to $B_i$.
+A selected set $F$ of contributions is transferred in
+admissible receive slots, and each selected value is added
+to its own coordinate at the root before the barrier. The
+root retains one separately sized field per coordinate.
+Unselected fields stay at the leaves. There is no joint
+encoding across coordinates in this storage format.
+
+If $F_j$ denotes the selected indices for coordinate $j$,
+the exact root width is
+$$
+w_j(F)=\left\lceil\log_2\left(1+B_{0j}
+  +\sum_{i\in F_j} B_i\right)\right\rceil .
+$$
+Here $B_{0j}$ is the root input maximum. The formula follows
+because every integer through the sum of the upper endpoints
+is reachable, including intermediate sums before the barrier.
+Let $w_i$ be the physical width of an unselected field,
+including any padding. The minimum persistent payload for
+the declared mapping is
+$$
+\sum_j \operatorname{align}\bigl(w_j(F)\bigr)
+  +\sum_{i\notin F} w_i,
+$$
+where $\operatorname{align}$ rounds up to the nearest
+available physical width. The alignment convention is
+per field. Block-wide formats require a different cost
+function. These expressions hold for a fixed worst-case
+domain. A narrower dynamic record needs an observed
+range certificate available before allocation, with a priced
+fallback where its admission test fails.
+
+**Equal service can give different capacity.** Take two
+coordinates with unsigned eight-bit root values. Three
+leaves each have an unsigned eight-bit value for each
+coordinate. Each leaf has a distinct receive slot and can
+send either of its two values. Both policies below use all
+three slots and leave three unchanged eight-bit fields
+at the leaves.
+
+| Choice of coordinate for the three transfers | Root widths, packed bits | Aggregate packed bits | Aggregate with 8/16-bit fields |
+|---|---:|---:|---:|
+| All three to the first coordinate | $10+8$ | 42 | 48 |
+| Two to the first, one to the second | $10+9$ | 43 | 56 |
+
+The first root sum ranges from zero to 1,020. In the
+second case the two root sums range from zero to 765 and
+zero to 510. At a 48-bit aligned state budget one calendar
+is feasible and the other is excluded under the same exact
+numerics. Thus a maximum-cardinality matching does not
+by itself select the optimal coordinate placement.
+Treating each transfer as a fixed independent saving
+also fails. For three unsigned one-bit values in one
+coordinate including the root, merging either leaf alone
+keeps the total width at three bits. Merging both reduces
+it to two. The memory savings exhibit a discrete
+complementarity even though the underlying sum is linear.
+
+**An exact scheduling reduction for fixed root formats.**
+Suppose all candidates use independent unsigned $w$-bit
+fields, and coordinate $j$ has a reserved root field of
+$W_j$ bits wide enough for its root input. Enforcing the
+root format is equivalent to the integer quota
+$$
+|F_j|\le
+\left\lfloor\frac{2^{W_j}-1-B_{0j}}{2^w-1}\right\rfloor .
+$$
+All selected summands are nonnegative, so any permitted
+arrival order of a quota-feasible set also fits along the
+way. A maximum flow finds the best schedule at these fixed
+widths. Connect a source to coordinate nodes with the
+quotas, coordinates to their candidate contributions with
+unit capacity, contributions to admissible receive slots
+with unit capacity, and slots to the sink with the physical
+slot capacities. A unit of flow selects a contribution and
+assigns it a slot. With all leaf fields of width $w$ and
+the root widths reserved already, maximizing this flow
+minimizes the total retained width. Metadata, allocation
+work and any other service sharing those slots must be
+charged independently or included in their availability.
+
+For a finite menu of root width choices, minimize the
+charged root widths plus the remaining leaf bits over
+the width assignments and their respective flows. This is
+an exact formulation for the stated mapping. Exhaustive
+iteration can be costly. It explains
+which numerical information the scheduler needs:
+reachable ranges, conversion and alignment choices, and
+whether spare accumulator bits are available through the
+whole barrier. The field model's simple matching is
+recovered when no fusion can increase the preallocated
+root widths.
