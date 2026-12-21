@@ -3433,3 +3433,43 @@ This fixture identifies a break-even to compare with the existing
 [spatial fusion route](https://github.com/Vokerlee/tensor-inference-experiments/blob/1190abdedcaecd247a766b37cf9d458133f641c0/reports/2026-12-09-glu-storage-residency.md).
 It does not establish a free slot calendar, an actual early
 eligibility map or a positive speedup for that layer.
+
+## The resident-result ceiling of an early stripe
+
+In the
+[addressed GLUMBConv control](https://github.com/Vokerlee/tensor-inference-experiments/blob/07837861472fcceea85e79bd5d9cd8844b75d6d8/reports/statistics/2026-12-20-glu-halo-ports/README.md),
+the two published address colors reserve 1,819,648 B and
+1,819,904 B of the 2 MiB result arena. The reservation includes
+the existing output region and the two-vector queue. Freeze
+that layout and provision a disjoint additional region for
+early projections. The optimistic byte budget for that region
+is 277,504 B or 277,248 B, respectively, before any new
+metadata or bank reservations. This is a fixed-layout comparison.
+An overwrite, reuse of a region after the actual last reader,
+or forwarding to a different tier changes the relevant budget.
+
+Apply the [shared-arena cut](SERVICE.md#which-early-issues-can-share-a-result-arena)
+to early projections retained through one new common gate barrier.
+A panel at one position keeps 128 FP32 words, or 512 B. At most
+541 such panel–position records fit the residual bytes under
+either address color. They can represent at most 60 positions
+with all nine panels simultaneously ready. A single panel across
+an 11×32 stripe fits, whereas two complete panels would need
+360,448 B. The complete stripe needs 3,168 panel–position
+records if all nine projections across all 352 positions are
+held across the same barrier.
+
+In the
+[repacked half-column alternative](#what-repacking-would-have-to-buy-at-the-contraction-input),
+each activated panel–position can move at most 12 of its issues
+to the early calendar and saves at most 11 issue slots of the
+late path after its extra padded issue. If unactivated panels
+can keep the ordinary packed form, the frozen additive arena
+caps the possible saving at 5,951 ticks of the unit issue
+resource per stripe, before the unhidden suffix. It admits at
+most 6,492 early issues even with more free matrix slots.
+These are upper bounds for the constructed split and a common
+retirement barrier. They leave the actual first-reader and
+throughput comparisons to a common addressed schedule with
+overlapping lifetimes. Independent first-stripe or per-cut
+feasibility checks cannot supply that schedule.
