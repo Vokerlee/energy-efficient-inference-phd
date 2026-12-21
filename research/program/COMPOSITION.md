@@ -4241,3 +4241,88 @@ format decision, the cell support itself cannot
 be evaluated yet. A useful observation must
 preserve a position-sensitive fact before the
 format commit and have a priced path.
+
+## Which positional distinctions the graph requires
+
+Suppose an observer reveals the exact multiset of
+values in each of several source groups but hides
+their assignment to source coordinates. Each
+assignment in a group is legal and different groups
+can permute independently. Let \(W\) be the stacked
+linear receiver map after composing any exact gather,
+transforms and fixed linear operators up to the
+chosen comparison cut. Fold repeated reads of a
+single source value into one source column. Constants
+and padding contribute no unknown columns.
+
+For a group with at least two distinct observed
+values, its order is irrelevant to exact \(Wx\)
+if and only if all columns of \(W\) in that group
+are equal. Sufficiency follows because the group
+then contributes one column times the group sum.
+For necessity, exchange unequal values \(a,b\)
+between positions \(i,j\); the difference is
+\((a-b)(W_i-W_j)\). This also characterizes the
+coarsest compile-time partition for exact recovery
+using one sum per group for arbitrary inputs:
+merge positions with identical stacked columns.
+A receiver that only compares one projected output
+can instead use equality in that projection. Another
+nonlinear receiver may identify further outputs;
+the statement concerns the declared linear cut.
+
+Even when the order remains ambiguous, its exact
+linear support is available if the multisets are
+known. For a direction \(v\), sort the coefficients
+\(v^{\mathsf T}W_i\) and the given values in each
+group in the same order to maximize, or opposite
+orders to minimize. Exchanging any inverted pair
+cannot decrease the maximum, so the rearrangement
+bound is attainable. Independent groups add their
+bounds. For a fixed narrow result \(q\) and scalar
+reference \(z=v^{\mathsf T}Wx>0\), relative-error
+tolerance \(0\le\tau<1\) holds on all assignments
+exactly when the extreme references are inside
+\([q/(1+\tau),q/(1-\tau)]\). This statement assumes
+exact arithmetic and the same \(q\) on all those
+assignments. A code-preserving permutation of
+original values provides such a fixed result.
+
+For instance, on a one-dimensional stride-one
+convolution whose kernel is \((1,1)\), a histogram
+of one two-element window suffices to recover the
+first output. The same source pair is not generally
+interchangeable when a shifted output also reads
+only the second position. Stacking the two outputs
+makes the two source columns different. Thus grouping
+must be based on all live readers, including
+overlapping windows and side branches. Checking
+only the current arithmetic tile can remove positional
+information needed later.
+
+For implicit im2col, compose the gather with the
+per-window weight map. For Winograd with exact
+transforms and reconstruction, compose the input
+transform, the linear operator determined by the
+fixed transformed weights, and the output transform.
+If both implement the same spatial convolution,
+on the same sources and cut the stacked source
+columns agree. The criterion is then independent
+of layout. It does not predict equal thresholds
+on intermediate transformed coordinates, identical
+finite rounding or identical times at which groups
+become visible. The
+[matched Wan gather replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/f9c210540b0b9ce3a2e0bc592498a28373933b9c/reports/statistics/2026-12-20-wan-gather-grants/README.md)
+prices different source reads and deadlines.
+It motivates separate physical checks and does
+not verify arithmetic equivalence for this result.
+
+An architecture can exploit a compiler-derived group
+only if its sum or multiset is actually available
+before the relevant decision. The code-preserving
+[LTX swaps](#when-a-shared-activation-statistic-cannot-replace-the-exact-record)
+are evidence of ambiguous positions, not evidence
+that a full multiset can be produced cheaply.
+The result gives an exact compiler test for
+an existing source grouping and an exact numerical
+limit if the grouping hides distinguishable columns.
