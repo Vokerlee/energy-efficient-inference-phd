@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-005](history/V2.md#v2-005). Derive family-wide architecture choices from common bounds and feasible execution witnesses.
-- **Known.** Joint capability removal can fail despite feasible individual removals. A common interface yields a bound across convolution lowerings. The GRN archive separates a feasible projection route from an infeasible fixed raw route at a matched budget.
-- **Next.** Identify which deployed input contract and readout deadline give an informative approximation bound and a feasible alternative for the same graph family.
-- **Stop.** A trace cannot certify every input. An implementation-specific exclusion cannot close the device choice while another legal route remains.
+- **Focus V2** · [V2-006](history/V2.md#v2-006). Transfer a matched lower bound and feasible plan to an application-derived contract.
+- **Known.** A convolution and vector receiver family has an attainable packet-level retention and reread bound. Its joint removal fails for every legal lowering at the common interface.
+- **Next.** Identify an application whose live inputs satisfy a comparable information bound and whose service schedule fixes the early retention and reread budget.
+- **Stop.** Keep conclusions conditional on the verified domain and deadlines. A fit at the ingress boundary alone does not establish a total SRAM saving.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
-| [V2 · Unity](history/V2.md#v2-005) | Common bounds and route witnesses bracket architecture choices for a family. | Close a bracket over a deployed input contract. |
+| [V2 · Unity](history/V2.md#v2-006) | Matched lower and upper bounds give a joint choice at a packet interface. | Derive the declared input and service envelope from an application. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |
 | [V5 · Application](history/V5.md#v5-001) | Separate observation can consume the entire benefit. | Derive a device choice and its failure region. |
