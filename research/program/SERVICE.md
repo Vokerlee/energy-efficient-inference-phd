@@ -2446,3 +2446,81 @@ traffic. The
 uses model-specific four-group port
 service rather than the translated
 spatial layouts above.
+
+## When a late route choice forces source relocation
+
+Layouts that are cheap for each route individually
+need not share a feasible written prefix. For route
+\(m\) let \(\mathcal L_m\) be its permitted
+single-copy bank assignments under its synchronous
+read sets. Assume every live word can change bank
+only by a paid relocated or duplicated word, and
+that fixed physical bank labels are not themselves
+changed by a free crossbar. For initial placement
+\(z\), the necessary number of word relocations
+for route \(m\) is the Hamming distance
+\(d(z,\mathcal L_m)\). This is an equality
+for final assignment changes with unconstrained
+temporary storage and transfers. Actual swaps,
+capacities and write/read timing can cost more.
+
+For two modes, let \(\Delta=d(\mathcal L_1,\mathcal
+L_2)\) be the minimum distance between valid
+layouts. If the initial map can be any assignment,
+and every live word has the same move cost, the
+minimax number of required final assignment changes
+is \(\lceil\Delta/2\rceil\). The lower bound
+is the triangle inequality applied to nearest
+valid layouts in the two modes. The upper bound
+takes a nearest pair and puts the initial bank
+of half its differing positions in each layout.
+This need not be a feasible intermediate layout
+when there are capacity limits or an earlier
+reader. If the initial map must serve mode one
+before the disclosure, the corresponding minimax
+distance is \(\Delta\). This is the distance
+to valid endpoint assignments, not a time bound
+for an in-place permutation.
+
+In the
+[translated shape witness](#which-sliding-window-bank-layouts-can-be-shared),
+mode one requires the horizontal and vertical
+four-word footprints, while mode two requires
+the square \(2\times2\) footprints. Four banks
+suffice for either when the route is known
+before placement: use \((i+j)\bmod4\) for
+mode one and the two parities of \((i,j)\) for
+mode two. On any fully live \(4\times4\) block,
+no four-bank layout serves both. Now take \(J\)
+disjoint such blocks, with one common route
+choice across them after the last compulsory
+source write. Whatever the initial layout, each
+block conflicts with at least one mode. At least
+\(\lceil J/2\rceil\) blocks therefore conflict
+with some common mode, requiring at least that
+many relocated words or new physical copies.
+With copies already installed in at most \(R\)
+blocks, the same count applies to the remaining
+\(J-R\) blocks. Their extra writes and residence
+are paid before disclosure. Five banks can serve
+both mode families with the common static layout
+of the witness. The two-bank example's
+read-matching control still applies if using
+prescribed duplicates instead of relocation.
+
+If the available port has fewer eligible write
+slots than the lower bound between disclosure
+and these readers, four banks with late selection
+cannot satisfy both histories. On a bank where
+the original value is not already available
+to the copy engine, any required read is
+additional traffic. The lower bound uses
+worst-case deadlines and survives unused slots
+elsewhere that the moved data cannot reach.
+The options are an earlier single mode bit,
+a layout prepared for both routes with more
+physical resources, or a more tolerant schedule.
+This attaches an architectural consequence to
+a causality assumption without assuming that
+particular convolution mappings or the actual
+accelerator realize these mode shapes.

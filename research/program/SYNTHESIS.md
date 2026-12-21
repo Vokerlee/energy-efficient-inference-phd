@@ -72,6 +72,11 @@ A [causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-devi
 can certify that one graph subsumes another before measuring their curves.
 It must preserve numerical acceptance, output deadlines and physical
 interface costs. Independent zero-padded groups supply a controlled case.
+When one live prefix must support multiple late routes, the
+[relocation bound](SERVICE.md#when-a-late-route-choice-forces-source-relocation)
+gives a separate requirement. A shared written layout can
+force moves even though a compiler knowing the route before
+materialization could use the smaller device for either one.
 
 **Limit.** The size bound assumes known monotone costs. A structural restriction
 supports only the family and interface it describes. The [open issue](history/V1.md#v1-003)
