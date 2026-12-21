@@ -2993,3 +2993,49 @@ origin can also be fixed from the early step and range
 contract. Neither count is a general lower bound for
 all encodings, and merge scratch, metadata and
 retained lane codes are separate.
+
+## Finite correction bits depend on the receiver image
+
+For the [mixed reader cut](COMPOSITION.md#shared-translation-state-at-a-mixed-reader-cut),
+fix the residual (r) seen by all correction decoders
+and let (A_r) be its finite set of attainable
+origins. A common fixed-width exact record for the
+origin needs at least
+[
+           leftlceil
+               log_2 max_{r:A_r
+earnothing}|B A_r|
+           ightceil
+]
+bits, where (B A_r={Ba:ain A_r}) is the
+set of joint required corrections. For fixed (r),
+different joint corrections cannot have the same
+record. Conversely an index in a fixed enumeration of
+(B A_r) suffices when both sides know (r) and
+can implement the indexing. This is a fixed-width
+information bound independent of organization. It makes
+no claim about the time to form the index, decode a
+particular output, handle a larger unknown (A_r), or
+keep (r) available. If the observations at a
+decoder differ from (r), use the actual side
+information in the distinction argument.
+
+For a concrete family of eight lanes, let the two sets
+of normalization slices use the partitions
+({12,34,56,78}) and ({23,14,67,58}), where
+each two digits denote a pair of lane indices. Their
+joint translation components are (1) through (4)
+and (5) through (8). For a zero residual take
+both component origins independently from
+({0,ldots,255}). The row (W x=x_1+x_5)
+needs 511 possible corrections and nine bits, compared
+with sixteen literal origin bits. For (W x=x_1+256x_5)
+the range is exactly (0,ldots,65535) and sixteen bits
+are necessary. Both rows give real correction rank one.
+All input codes and the two coefficients are exactly
+representable in BF16, and both sums are exactly
+representable in FP32, so retaining the FP32 matrix
+output makes the distinction a finite arithmetic example.
+The count can change if the contract ends at a narrower
+cast. In the first example the image index is the sum
+itself and requires only one addition.
