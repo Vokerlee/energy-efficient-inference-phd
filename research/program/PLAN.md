@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [V4-010](history/V4.md#v4-010). Test how much of a mixed graph is covered by structural receiver counts.
-- **Known.** A weight-only divisibility criterion gives an exact alphabet and changes the aligned transfer choice without a rank change.
-- **Next.** Compare an overlapping or rounded receiver with the independent-group control, or establish a practical boundary to the certificate.
-- **Stop.** A narrower algebraic image requires proof that all physical readers observe that image on time.
+- **Focus V4** · [V4-011](history/V4.md#v4-011). Determine whether structural exact counts support a useful mixed-graph decision beyond pair readers.
+- **Known.** Signed pair overlaps give a component formula. One link or inconsistent cycle can cross an aligned transfer limit.
+- **Next.** Assess overlapping linear structure and a realistic vector consumer against the same finite-output contract.
+- **Stop.** A desired compression cannot justify deleting an actual reader.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
 | [V2 · Unity](history/V2.md#v2-054) | A change of numeric representation can eliminate an observation order restriction while preserving an exact receiver. | Price the resulting transitions and release service. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
-| [V4 · Originality](history/V4.md#v4-010) | A structural weight certificate computes a numerical interface choice without enumerating activations and can predict a transfer discontinuity. | Determine the scope of the certificate at overlapping or rounded readers. |
+| [V4 · Originality](history/V4.md#v4-011) | The exact overlap certificate derives aligned state and transfer choices from component structure, beyond individual reader counts. | Establish practical scope on a mixed graph with charged observation and service. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
 
 ## Route through the work

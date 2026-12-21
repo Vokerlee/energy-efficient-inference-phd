@@ -2673,3 +2673,114 @@ or parallel reader can meet the early drive
 and late decode budgets. For matrices with
 overlapping rows the joint image is not the
 product of the scalar images.
+
+## Overlapping pair readers and cycle consistency
+
+Consider independent integer lane values
+$X_i\in\{-a_i,\ldots,t_i\}$ with $a_i,t_i\ge0$.
+The complete exact late output consists of their
+ReLU values and a graph of pair reads. Edge
+$uv$ returns $X_u-\sigma_{uv}X_v$ with a fixed
+sign $\sigma_{uv}\in\{-1,1\}$. This includes both
+sums and differences; compute the sums without
+rounding or clipping. Call a component consistent
+if signs $s_u\in\{-1,1\}$ can be assigned so that
+$s_u=\sigma_{uv}s_v$ on all its edges. A traversal
+establishes this precisely when every cycle has
+sign product $+1$. An isolated coordinate is
+consistent.
+
+For a component $C$, the number of jointly
+distinguishable late values is exactly
+$$
+K_C=
+\begin{cases}
+\displaystyle\prod_{i\in C}(a_i+t_i+1)
+             -\prod_{i\in C} a_i,
+ & \text{if } C \text{ is consistent},\\
+\displaystyle\prod_{i\in C}(a_i+t_i+1),
+ & \text{otherwise}.
+\end{cases}
+$$
+Independent components multiply these counts.
+One can compute them by signed connectivity and
+products, without enumerating input vectors or
+ReLU masks.
+
+For two inputs with identical pair reads, their
+difference satisfies the edge sign equations.
+In an inconsistent component a cycle forces the
+difference to equal its negative, hence it is
+zero over the integers. In a consistent component
+the only degree of freedom is the common offset
+after multiplying by the fixed vertex signs.
+If any ReLU output is positive, the corresponding
+original lane value is known, so the offset is
+fixed and the whole component is determined.
+The only remaining possible collisions occur with
+all ReLU outputs zero. On that restricted box
+multiply each coordinate by its vertex sign
+and shift its lower endpoint to zero. This
+gives independent interval coordinates
+$z_i\in[0,a_i]$. Each equivalence class consists
+of common translates inside the box. Subtract
+the minimum coordinate to obtain its unique
+representative with at least one zero. Counting
+those representatives gives
+$\prod_i(a_i+1)-\prod_i a_i$ for the all-zero
+ReLU output. Restoring the input vectors with
+at least one positive coordinate gives $K_C$.
+This also gives a canonical exact record: use
+the original coordinate vector if a positive
+lane exists, and the shifted representative
+otherwise. The reader need only reconstruct
+the two specified outputs, for which the
+representative is sufficient.
+
+For pair sums alone, consistency is ordinary
+bipartiteness. Adding a reader inside a
+consistent component changes nothing if its
+sign agrees with the existing sign assignment.
+An edge with the other sign removes the
+remaining translation freedom. An edge
+joining two components can reduce freedom
+even without a cycle: the two independent
+offsets become one. Thus tensor shape and
+the number of readers are insufficient to
+count the exact state. The conclusion also
+differs from a **modular** pair-read model,
+where a contradictory cycle need not force a
+zero difference, because $2d=0$ can have
+nonzero solutions.
+
+**Aligned threshold for the common INT4 record.**
+At signed INT4, a component with $n$ coordinates
+has $K_C=16^n-8^n$ if consistent and $16^n$
+otherwise. Connect this receiver to the
+[known-coefficient common-code example](#a-code-independent-limit-for-a-rounded-late-observer),
+where the other reader has five preimages
+per lane in the largest rounding bin.
+The total exact common alphabet is
+$\max(16^{128},5^{128}\prod_C K_C)$.
+A consistent pair gives 192 late classes
+rather than the 256 raw pairs, and an isolated
+lane gives eight. A perfect matching of all
+128 lanes still requires four 32 B transfers:
+$5^{128}192^{64}>2^{768}$. If $m$ lanes are
+isolated and the rest form disjoint signed
+pairs, the needed savings from distinct late
+classes are at least
+$128\log_2(80)-768$. The available savings
+are
+$$
+m+\frac{128-m}{2}\log_2(4/3).
+$$
+The smallest admissible even $m$ is 20.
+Consequently the model does admit a
+three-transfer record for that family,
+while linking just one further pair of
+isolated lanes makes four transfers necessary.
+This comparison holds at the same exact graph
+output and asks which graph topology can use a
+given interface. It does not propose removing
+a required pair read from a fixed graph.
