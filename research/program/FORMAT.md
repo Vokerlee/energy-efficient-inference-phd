@@ -1255,3 +1255,115 @@ error allowance, the lawful options
 are a different prepared pairing,
 earlier observation or an explicitly
 priced fallback.
+
+## Selecting the last plane partner after the early issue
+
+A fixed pair graph can impose late scale
+dependence on an otherwise ready output,
+as in the [early exponent condition](#when-scale-alignment-delays-an-otherwise-ready-output).
+For the triplet with \(v_1=v_0-v_3\), one
+can instead fix only the first pairing.
+Let \(p_0,p_1\) be exact scaled reductions
+whose codes and scales are known early,
+and \(p_3\) the late one. When the known
+pair qualifies, issue \(X=p_0+p_1\).
+The complete inverse contribution has
+two equivalent realizations:
+\[
+\begin{aligned}
+ v_0 X+v_3(p_3-p_1)
+   &=v_0p_0+v_1p_1+v_3p_3,\\
+ v_1 X+v_3(p_3+p_0)
+   &=v_0p_0+v_1p_1+v_3p_3.
+\end{aligned}
+\]
+Any receiver projection annihilating \(v_3\)
+sees the same early output from \(X\)
+under both realizations. That output does
+not need to wait for the late scale.
+The remaining issue can use the
+pair with \(p_1\) or the pair with
+\(p_0\) according to its exact
+[scale compatibility](#when-different-scales-can-share-one-paired-plane-issue).
+Under the independent-plane model and
+a single two-plane late issue these
+are the only two supports that can
+suffice: the late issue must include
+\(p_3\), and returning \(p_3\) alone
+leaves \(p_1\) unresolved at fixed
+\(X\). The coefficients of either
+allowed pair are fixed up to common
+scaling by the inverse relation.
+
+With symmetric exponent-distance
+allowance one, take early exponents
+\(e_0=0,e_1=1\) and a late exponent
+that may be \(-1\) or two. Both early
+codes and the first issue can be fixed.
+The negative late outcome can pair
+only with plane zero and the larger
+late outcome only with plane one.
+Neither fixed late pair is robust.
+The available late set is the union
+of the two pair intervals. If the
+late exponent is still selectable
+within certified caps, compare that
+union with the legal exponent range
+instead of requiring its unconstrained
+finest value. This computation
+depends on actual represented scales.
+It has no need to change already
+quantized early codes.
+
+There is a retention cost to the
+choice. The early sum \(X\) must
+remain available to the inverse
+until the late basis is selected,
+or enough equivalent projected
+state must remain. If the inverse
+already applied \(v_0X\) to the
+unfinished output and later uses
+the second realization, it needs
+the correction \(-v_3X\).
+A design can defer this update
+for the unresolved output while
+releasing the projection that
+annihilates \(v_3\). This does
+not imply that the early externally
+visible scalar provides all of
+the necessary intermediate state
+when multiple triplets meet there.
+
+There is also a concrete two-bank
+constraint. The initial operands
+\(p_0,p_1\) need opposite source
+banks. To allow both later partners
+with a **fixed** single-copy bank
+for \(p_3\) would require the triangle
+of edges \(\{0,1\},\{0,3\},\{1,3\}\),
+which needs three banks. If the
+late value has not yet been placed,
+and its scale is known before that
+placement, write it to the bank
+opposite the selected partner.
+Then both branches use the same
+two banks, with no move of a
+still-live source. Until the scale
+is known, the producer may need
+a holding register or allocation
+for the ready value; that service
+is part of the choice. If \(p_3\)
+must be stored first, the repair
+instead needs a bank copy, extra
+port, extra cycle or narrower
+set of legal outcomes. This
+is the same distinction between
+late knowledge before writing
+and after writing exposed by the
+[physical SANA address audit](SERVICE.md#the-same-command-list-can-hide-incompatible-address-histories),
+with the scale header here giving
+a candidate numerical source
+for the decision. No issued path
+is justified until its scale,
+weight context and inverse state
+fit the physical deadlines.
