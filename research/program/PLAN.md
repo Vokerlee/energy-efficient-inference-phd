@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-085](history/V2.md#v2-085). Test whether a legal dynamic scale observation arrives before paired Winograd issue.
-- **Known.** Exact two-plane admission can reduce to one exponent-difference interval. An alternate compatible tree can preserve fusion while changing its preparation and inverse schedule.
-- **Next.** Connect the interval to existing scale publication and the required weight shifts or prebuilt contexts; price fallback at the same deadline.
-- **Stop.** A passing numeric flag gives no gain if preparing the newly scaled weights or applying lane scales serializes the bottleneck.
+- **Focus V2** · [V2-086](history/V2.md#v2-086). Determine where the runtime range bounds for joint exponent choice become available.
+- **Known.** Difference-constraint closure selects the finest legal scale vector before fused issue. The algorithm can admit choices missed by independent or single-scale quantization.
+- **Next.** Derive or reuse an early bound and price its timing against late transformed-plane measurement.
+- **Stop.** A compact rule that needs the last transformed plane can forfeit the early output it was meant to enable.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-085) | A downstream inverse and represented input scales together determine which wider issues are numerically legal. | Establish timely scale and context service for a common reference. |
+| [V2 · Unity](history/V2.md#v2-086) | A graph-level packing constraint can jointly select dynamic scales under a numerical certificate. | Supply timely source bounds, paid context choices and a deadline-safe fallback. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
