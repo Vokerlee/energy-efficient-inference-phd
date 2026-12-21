@@ -3225,3 +3225,82 @@ still needs the original
 information. This decision
 can dominate the one-bit
 tie cost.
+
+## When a delayed result can share an inverse-bank update
+
+A deadline can be tight even when the steady-state issue and output
+bandwidths suffice. Fix a warm tile issued no earlier than tick zero,
+with one result issue per tick, return latency at least three ticks,
+and one additive update to the bank holding its top-left corner per
+tick. Each independently issued form reads at most two transformed
+planes. Ordinary nearest-even phase tags may report residues modulo
+the rounding period. Updating that corner requires the independently
+issued values that carry its dependencies.
+
+The top-left corner uses the nine planes with indices
+\(0\le i,j\le2\). For any one of these planes there are two raw
+input tiles with identical filters and a difference of exactly
+\(8e_i e_j^\mathsf{T}\) in the scaled transformed product.
+In the
+[raw impulse basis](COMPOSITION.md#one-shared-phase-in-the-scaled-integer-f23-basis),
+the one-axis unit impulses or their signed sums generate
+\(2e_i\). In particular the two impulse responses with source
+index 1 and filter indices 0 and 1 add to \(2e_1\). Taking a
+tensor product and doubling one raw amplitude gives the desired
+difference with at most four input channels. Both step-two and
+step-four nearest-even rounding preserve the difference and its
+phase modulo the respective period. Every form that omits that
+plane is identical on the two inputs. Consequently the forms used
+by the corner must cover all nine planes, even if they can use
+those phase tags. At least five forms are required.
+
+For separate bank updates, deadline seven leaves exactly five
+available slots, ticks three through seven. The five contributing
+issues cannot have total issue time below
+\(0+1+2+3+4\). Their bank service times must sum to at least this
+quantity plus five base return delays plus the sum of any
+additional delays. But \(3+4+5+6+7\) already equals the lower
+bound with zero added delay. Any positive effective delay on a
+required return rules out deadline seven **for every issue
+permutation** under separate updates. This argument also applies
+to a larger graph slice whose required forms saturate a bank window.
+It depends on exact dependency coverage, available issue time, and
+the way results consume bank service. A local arithmetic stage only
+counts as a delay if it moves result availability beyond its
+previous earliest tick.
+
+In the 13-tick paired calendar with one extra tick on the paired
+forms, the vertical top term \(T\) issued at tick three and the
+singleton \(P\) issued at tick four become available together at
+tick seven. Their contributions to the two upper corners are
+\((T,-T)\) and \((P,-P)\). Their simultaneous write requests to
+each upper bank refer to the **same** corner. One lane-wise add
+\(U=T+P\) can feed the two existing writes as \((U,-U)\).
+The two bottom-corner updates of the singleton are still due at
+tick eight and use \(P\) directly. Where the intended reference
+rounds each plane separately, \(T\) and \(P\) must already equal
+the corresponding rounded forms. The merger occurs in the exact
+inverse accumulator domain.
+
+The top-left corner still completes at tick seven. Other
+corner completion times move from \((12,14,14)\) to
+\((13,15,15)\). The start of full-tile output remains tick
+26 with two live egress buffers and sixteen outgoing half-slots
+per period. The opportunity requires simultaneous access to two
+result vectors and a vector sum on the existing bank-update path.
+The merger replaces four corner updates by two at that tick.
+A second visible result, path steering and possibly a 512-byte
+register must be provisioned.
+Additional physical latency on that critical sum can lose the
+first-corner deadline. Inexact accumulation can also change the
+reference under the changed addition order.
+
+For other graphs, conflicting requests to different addresses
+cannot be serviced by this particular merger. Requests to the
+same address can share an update when their operation permits
+composition, deadlines allow their joint arrival and the receiver
+can access and combine them in time. When the conflicting address
+updates share the same sum up to a sign, they can reuse one
+calculation across banks. These are schedule and arithmetic
+conditions for introducing a merger, with capacity, buffering and
+forwarding still part of the architecture comparison.
