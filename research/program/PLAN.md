@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-140](history/V2.md#v2-140). Distinguish the width of streaming moment state from the ability of that state to certify normalization.
-- **Known.** Growing-anchor interval rebasing has a telescoping physical-width bound. At spread eight the illustrative two-moment implementation costs two more bits than exact accumulation.
-- **Next.** Determine whether a common centering origin improves the full LayerNorm certificate within the same online access and state budget.
-- **Stop.** Require a strict change in the acceptance or service comparison, with the origin's availability and surviving numerators charged.
+- **Focus V2** · [V2-141](history/V2.md#v2-141). Derive which coordinate changes can remove stored information across a mixed graph cut.
+- **Known.** A causal centering origin can preserve a variance floor with less exact moment state on a restricted lattice class. A raw sibling can require that origin back.
+- **Next.** Characterize shared removable directions for several actual receivers, including weighted matrix readers and grouped nonlinear normalizers.
+- **Stop.** Require the characterization to change the live-state or service comparison for a feasible graph, with correction and finite boundaries priced.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-140) | Streaming intervals bound moment rounding with bounded state. Exact accumulation can still be cheaper, and rectangular intervals can lose their variance floor. | Test a common centering origin under the same access and recovery constraints. |
+| [V2 · Unity](history/V2.md#v2-141) | A known origin reduces centered moment range. A graph can discard it only where receivers are invariant or admit legal correction. | Characterize the common removable directions and resulting service cost. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
