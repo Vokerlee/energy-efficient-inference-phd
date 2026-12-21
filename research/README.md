@@ -16,6 +16,9 @@ derives a hardware budget from prerequisites and peaks, then examines what
 must be known before storing matrix results at different precisions.
 A [receiver test](results.md#restoring-precision) determines when those
 decisions can be made independently.
+For [multiple reductions](results.md#state-for-shared-reductions), that
+coordination itself needs memory. A bound for every fixed order separates
+the effect of an early hint from the ability to reschedule production.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

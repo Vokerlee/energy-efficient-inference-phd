@@ -17,6 +17,9 @@ selection at the output of a matrix engine.
 [Precision fallback](notes/core/precision-fallback-on-graphs.pdf) shows why
 restoring one operand can break cancellation and how the decoder changes
 the information needed before a write.
+[Shared reductions](notes/core/state-for-shared-reductions.pdf) show how
+the graph and the permitted production order determine the quantizer's
+working memory.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

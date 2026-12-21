@@ -32,32 +32,29 @@ identified contribution relative to the closest existing apparatus.
 
 ## V2
 
-**Answer.** Partial. Receiver acceptance, retained distinctions and legal
-service must hold in one execution. The cost of supporting a family can
-exceed the largest individual cost. For prerequisites and two opposing
-monotone demands, individual closures yield a device and bound its cost gap
-without enumerating complete programs. For mandatory precision choices,
-unresolved cases and hardware grouping jointly determine safe capacity.
-An advantage can require changing both. Pairwise output tests can generate
-directed fallback obligations. The useful observation depends on which
-decoding and timing choices the architecture permits.
+**Answer.** Partial. Feasibility requires compatible reader decisions and
+service in one execution. Prerequisite closures bound the cost of a common
+device with two opposing demands. Pairwise tests can force coordinated
+precision changes. For shared axis sums the graph also forces state in
+the quantizer. The lower bound survives every fixed order and tiled
+feedback matches its scaling. An early hint can remove the buffer only
+under appropriate scheduling freedom and reader obligations.
 
-**Basis.** [Fallback and cancellation](../../notes/core/precision-fallback-on-graphs.tex),
+**Basis.** [Streaming state](../../notes/core/state-for-shared-reductions.tex),
+[fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [family cost](../../notes/core/price-of-generality.tex),
-[construction and prediction](derivations/graph-to-precision-design.md),
+[programs](derivations/graph-to-precision-design.md),
 [joint condition](COMPOSITION.md#joint-continuation-condition),
-[information](SERIES.md#information), [representation](SERIES.md#representation)
-and [service](SERIES.md#service). The
-[reader-aware construction](derivations/reader-aware-representation.md)
-remains a correctness argument under the
-[affine comparison](derivations/affine-baseline-equivalence.md).
+[information](SERIES.md#information) and [representation](SERIES.md#representation).
+The [affine control](derivations/affine-baseline-equivalence.md) reproduces
+the earlier shift mechanism.
 
-**Missing.** Show where the declared local rules capture an application
-contract. An omitted legal schedule can defeat a lower bound. Joint error
-budgets can invalidate independent narrowing choices. A useful architecture
-must survive both objections and a full cost comparison.
+**Missing.** Determine whether a final output forces a shared representation
+at the required accuracy. Fixed mean tolerances, a direct path and early
+descriptor computation can each change the conclusion. Compare full
+implementations before making a hardware claim.
 
-**Reviewed through.** [V2-162](history/V2.md#v2-162).
+**Reviewed through.** [V2-163](history/V2.md#v2-163).
 
 ## V3
 

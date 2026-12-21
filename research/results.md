@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## State for shared reductions
+
+[Streaming quantizer proof](../notes/core/state-for-shared-reductions.pdf) · [TeX](../notes/core/state-for-shared-reductions.tex)
+
+One causal write emits an integer code per activation. A group of readers
+checks sums of these codes. In each phase count readers with a fresh
+position exclusive to each within the group. Histories that leave the same
+state can accumulate different errors. The fractional parts of the inputs
+force a minimum growth of that uncertainty across phases. This gives a
+lower bound even when the rounding rule changes at every position.
+
+For a tensor with side $n$ and $d$ axes, require all axis-line sums within
+$B$ output steps. With fixed $d \ge 2$ and a fixed positive number of
+discarded bits the optimal state scales as $\Theta((n/B)^{d-1})$ for
+$2^{d-2} \le B \le n/(16d)$. The lower bound allows every fixed permutation
+and independent fractional input choices. Tiled mixed differences attain
+the order with adequate code range. For a fixed tolerance on means,
+the admissible sum error grows with line length and a bounded tile suffices.
+
+A single known axis permits a scalar residual if production can follow
+its lines. With a fixed row scan, even a known column query can require
+line storage. [Coordinate Attention](../literature/papers/2021-hou-coordinate-attention.md)
+uses both means and a direct path. Computing the means before quantization
+bypasses the shared-code requirement. The direct path also needs its own
+quality check. Neither the network tolerance nor a cycle saving follows
+from the state bound.
+
 ## Cost of a shared device
 
 [Program construction](../notes/core/substitutions-from-graph-dependencies.pdf) · [TeX](../notes/core/substitutions-from-graph-dependencies.tex)

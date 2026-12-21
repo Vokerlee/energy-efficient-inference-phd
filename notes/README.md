@@ -13,8 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–20. Start at step 20 to see
-how a receiver changes which control signal the hardware needs.
+For the current design argument, read steps 17–21. Start at step 21 for
+the memory cost of serving several reductions from one quantized tensor.
 
 For the shortest route through the memory results, read steps 1, 15 and 16
 below. Then [choose a bound](../research/results.md#choosing-a-memory-bound)
@@ -56,6 +56,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 18. [From graph dependencies to hardware budgets](core/substitutions-from-graph-dependencies.pdf) · [TeX](core/substitutions-from-graph-dependencies.tex) | Generate programs from prerequisite closures. Bound the cost of combining individual choices and identify when the design is optimal. |
 | 19. [Precision at the last safe write](core/precision-at-publication.pdf) · [TeX](core/precision-at-publication.tex) | Derive the joint effect of observation timing and width groups on result storage. Test fixed layouts and the information needed for a smaller store. |
 | 20. [When restoring precision breaks an output guarantee](core/precision-fallback-on-graphs.pdf) · [TeX](core/precision-fallback-on-graphs.tex) | Derive directed fallback requirements from output tests. Compare a packet mask, sequential decisions and a common correction on the same inputs. |
+| 21. [How shared tensor reductions set the memory of a streaming quantizer](core/state-for-shared-reductions.pdf) · [TeX](core/state-for-shared-reductions.tex) | Bound working bits across all fixed production orders. Match the scaling by tiled feedback and distinguish sum from mean tolerances. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -81,6 +82,8 @@ Step 18 derives such programs in a restricted class. Step 19 applies the
 logic to a proposed storage path for mixed-precision results.
 Step 20 checks when the required positions can be represented by one mask
 and derives alternatives when a return to higher precision breaks cancellation.
+Step 21 derives a state requirement from overlapping sums even when the
+encoder can choose any deterministic rounding rule.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

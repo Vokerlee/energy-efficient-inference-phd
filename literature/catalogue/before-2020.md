@@ -47,7 +47,7 @@
 | 1993 | [Improving the Performance of Runtime Parallelization](../papers/1993-leung-runtime-inspector.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 1994 | [Division by Invariant Integers using Multiplication](../papers/1994-granlund-invariant-integer-division.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 1994 | [Competitive Randomized Algorithms for Nonuniform Problems](../papers/1994-karlin-competitive-randomized.md) | [12](../topics/12-adaptive-execution-control.md) |
-| 1995 | [Two-Way Rounding](../papers/1995-knuth-two-way-rounding.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 1995 | [Two-Way Rounding](../papers/1995-knuth-two-way-rounding.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1995 | [Bus-Invert Coding for Low-Power I/O](../papers/1995-stan-bus-invert.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1996 | [Implementing Data Cubes Efficiently](../papers/1996-harinarayan-materialized-cubes.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1996 | [State Minimization of FSM's with Implicit Techniques](../papers/1996-villa-permissive-state-minimization.md) | [Related](../related.md) |
