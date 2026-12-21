@@ -1878,3 +1878,207 @@ require their own model. The
 condition above fixes the scales
 and directly rounds the same
 scalar input in each branch.
+
+## What a dynamically selected scale reveals about error
+
+Consider independently bounded integer
+source coordinates, with each scale
+group \(G\) choosing the smallest
+supported dyadic exponent \(e_G\)
+whose symmetric code limit \(L_G\)
+covers its maximum absolute value.
+Suppose the supported exponents
+are consecutive and the tuple of
+chosen exponents is now fixed.
+An exponent implies
+\[
+  |x_i|\le L_G2^{e_G}\quad(i\in G).
+\]
+Above the format floor it additionally
+implies
+\[
+  \exists i\in G: |x_i|\ge d_G,\qquad
+  d_G=\lfloor L_G2^{e_G-1}\rfloor+1.
+\]
+At the floor take \(d_G=0\).
+Both constraints together are
+equivalent to the observed
+selection. They concern exact source
+maxima, not maxima read from
+already rounded codes.
+
+Intersect the upper caps with
+the original coordinate domains
+\(X_i\). With the fixed observed
+exponents, let \(f_i(x_i)\) be
+the contribution of source \(i\)
+to one composed linear reader's
+signed error. When copies of
+that source use several steps,
+the [shared-source recurrence](#exact-error-for-dyadic-rounders-sharing-one-source)
+can compute its scalar extrema.
+For a nonempty conditioned class
+the sum of independent maxima is
+still attainable if and only if
+each group \(G\) has an eligible
+coordinate whose maximizing values
+include an absolute magnitude at
+least \(d_G\). Necessity follows
+because an attaining input has
+to maximize every summand. For
+sufficiency pick a maximizer of
+largest absolute magnitude at
+each coordinate. Its one value
+can satisfy every witness duty
+assigned to that coordinate.
+The criterion also applies to
+overlapping groups. Test minima by
+reversing the objective. For the
+maximum signed error a failed
+criterion proves strict slack
+from the independent upper bound,
+but does not by itself quantify it.
+
+**Exact conditioned bounds for
+nested groups.** If the groups
+are disjoint or nested, form the
+inclusion tree or forest. Add
+singleton leaves for uncovered
+coordinates and take proper
+children to partition each
+internal node. Combine duplicate
+group thresholds by their maximum.
+All upper bounds have already
+been applied at the leaves.
+For node \(G\), define
+\(F_G(h)\) as the greatest
+sum of contributions within
+the node, satisfying the local
+and all descendant thresholds
+and with one magnitude in the
+node at least \(h\).
+A leaf evaluates the scalar
+criterion on its two tails
+or its full set if the threshold
+is zero. At an internal node
+let \(u=\max(h,d_G)\).
+If \(u=0\), use the sum
+of the children's \(F_C(0)\).
+Otherwise use
+\[
+      F_G(h)=\max_{C}
+         \left[F_C(u)+\sum_{C'\ne C} F_{C'}(0)\right].
+\]
+An impossible case returns
+negative infinity and is
+excluded from finite witnesses.
+At least one child must supply
+the joint threshold, and the
+others can optimize independently.
+Only zero and the finitely many
+local threshold values are
+needed as table indices.
+A passing objective value at a
+root sums with the other roots,
+if any. This gives both the
+bound and attaining values when
+the conditioned source class is
+nonempty. A nonnested layout
+cannot be analyzed by assuming
+its overlapping child scopes
+are independent.
+
+**A full phase interval can make
+the extra information useless.**
+Take the same \(L\ge4\) and
+the same exponent floor in
+all groups. For each covered
+coordinate let \(e_i\) be the
+smallest observed exponent
+among its groups, so that its
+tightest scale cap is
+\(U_i=L2^{e_i}\).
+Assume each coordinate can use
+the entire positive interval
+up to its cap, with no additional
+cross-coordinate constraint.
+Assume its vector of local branch
+errors is periodic with period
+at most \(2^{e_i+1}\). For example
+nearest-even errors for steps
+at most \(2^{e_i}\) have common
+period \(2^{e_i+1}\), because
+a shift of that length changes
+each retained quotient by
+an even integer. At a
+nonfloor exponent, relative to
+the integer source lattice,
+the positive tail
+\[
+          L2^{e_i-1}<x_i\le L2^{e_i}
+\]
+contains \(L2^{e_i-1}\) consecutive
+integers, at least one full
+period under these assumptions.
+Shift each such coordinate to
+the same residue in this tail.
+Floor coordinates and uncovered
+coordinates can keep their values.
+For every feasible observed
+group above the floor, one
+member has \(e_i=e_G\).
+Otherwise all of its members
+would have caps at most
+\(L2^{e_G-1}\), contradicting
+the selection. That member
+now witnesses the observed
+group scale. Therefore every
+possible error vector from
+the product of caps is also
+attainable with all the
+group maxima conditions.
+This includes overlapping
+groups. The observed minima
+of covering scales do not
+further shrink such an error
+image. This result is about
+functions of those error
+vectors. It does not preserve
+the unrounded network output
+or an input-dependent relative
+denominator.
+
+**When the extra information
+does help.** Consider three
+nonnegative integer sources
+bounded by 16, an INT4-style
+symmetric limit of seven and
+an observed exponent of two
+above the floor. The group
+maximum must be at least 15.
+A receiver adds the errors
+of rounding the three
+sources independently to
+multiples of four. Ignoring
+the lower witness gives
+an absolute bound of six.
+A value of 15 contributes
+one and a value of 16
+contributes zero. The
+conditioned maximum is
+five, attained at
+\((15,6,6)\). The
+minimum is minus four,
+attained at \((16,2,2)\).
+A tolerance of five admits
+the conditioned route
+and rejects the cap-only
+guard. This is an analytical
+example of an additional
+source bound shortening
+the phase interval. The
+format decision may use
+the improvement only after
+the scale is known and
+before the relevant service
+deadline.
