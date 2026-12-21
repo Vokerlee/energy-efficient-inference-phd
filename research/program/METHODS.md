@@ -937,6 +937,13 @@ erase the capacity or timing advantage.
 
 ### Live rank when a linear receiver can emit early
 
+This is the finite ordered version of the
+[time-varying linear realization theorem](../../literature/papers/1998-dewilde-time-varying-systems.md).
+We use it as an established real-state lower bound. The
+[matched finite-domain separation](COMPOSITION.md#what-a-linear-realization-can-certify)
+shows which quantities must be added to infer a bit budget.
+
+
 Let $y=Ax$ be an exact linear receiver. Independent inputs
 $x_1,\ldots,x_n$ arrive once in a chosen order, with no reread
 or feedback of emitted outputs. Assume the legal input domain

@@ -170,3 +170,66 @@ budget to spend in the first profile only. The 1,031-tick
 difference is aggregate model service, not a row deadline or a
 worst-case guarantee. The records do not show a deployable
 detector or a general precision order for other formats.
+
+## What a linear realization can certify
+
+The past-to-future Hankel block in
+[Dewilde and van der Veen](../../literature/papers/1998-dewilde-time-varying-systems.md)
+is the outstanding-rows matrix of the
+[linear receiver model](METHODS.md#live-rank-when-a-linear-receiver-can-emit-early),
+up to transpose and indexing. Fix arrivals and emissions,
+zero future inputs, and retain only past input columns and
+future output rows. Both constructions then compute the same
+map. Its rank and a compatible linear realization are
+established results. Moving from that result to an accelerator
+budget requires a finite input domain, an output acceptance
+set and a causal, serviced transition.
+
+Here is a finite-domain separation with the same cut spectra.
+Read $m$ independent pairs $(x_i,z_i)$ of signs, each pair
+arriving together, before emitting any outputs. The two
+receivers act componentwise by $5x_i$ and $3x_i+4z_i$.
+The input alphabet, all cut times and the required error
+$\|y-\widehat y\|_\infty\le\epsilon$ are shared. There is
+no post-cut observation. Each nonzero singular value of
+either past-to-future block is five, both after pair
+arrivals and during output drain in coordinate order.
+However the output sets of a single pair are
+$\{-5,5\}$ and $\{-7,-1,1,7\}$, respectively. Define
+$k$ as the number of scalar error intervals of radius
+$\epsilon$ needed to cover its output set.
+
+| Tolerance $\epsilon$ | $k$ for $5x_i$ | $k$ for $3x_i+4z_i$ |
+|---|---:|---:|
+| $0\le\epsilon<1$ | 2 | 4 |
+| $1\le\epsilon<3$ | 2 | 3 |
+| $3\le\epsilon<5$ | 2 | 2 |
+| $5\le\epsilon<7$ | 1 | 2 |
+| $7\le\epsilon$ | 1 | 1 |
+
+In each case there is a scalar packing of size $k$ with
+pairwise separations greater than $2\epsilon$. For the
+four-level output at $1\le\epsilon<3$ take $-7,1,7$;
+a cover separately represents the two extremes and groups
+$-1,1$. At $3\le\epsilon<7$ the extreme points are separated
+and the two pairs $\{-7,-1\}$ and $\{1,7\}$ can be covered.
+The Cartesian product of the packing gives $k^m$ mutually
+incompatible output vectors in the maximum norm, so at least
+$\lceil m\log_2 k\rceil$ retained bits are necessary.
+The product cover attains this bound abstractly by storing a
+code for the tuple of scalar cover elements. The code need
+not be cheap to update or decode in a fixed implementation.
+
+Thus at error below one, the same full cut spectra allow
+either $m$ or $2m$ bits, even before port constraints.
+At tolerances from five up to seven, the first receiver
+requires no record and the other needs $m$ bits. This is
+consistent with classical realization and Hankel-norm
+approximation, which use a real input model and a different
+cost or error contract. A hardware comparison based on rank
+or singular values must establish how the actual reachable
+set intersects the receiver's directions. A claim of general
+originality should be attached to a verifiable joint result
+such as the [live state and port
+construction](METHODS.md#a-four-vector-winograd-inverse-with-two-update-banks),
+not to the real-state rank or the packing argument alone.
