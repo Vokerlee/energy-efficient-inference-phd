@@ -1,0 +1,192 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\cost}{\operatorname{cost}}
+\title{From graph dependencies to a shared hardware budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Which choices can a compiler combine on the same device? An earlier
+\href{price-of-generality.pdf}{family cost bound} starts from programs for
+pairs of graphs. Here the inputs are local alternatives, prerequisites
+and resource reservations. We construct a program for each graph, give
+a lower bound on shared hardware cost, and identify when the two agree.
+
+\section{A class of legal substitutions}
+Fix a finite mixed tensor graph, its input domain, output acceptance,
+deadlines, layout and a calendar of physical events. One switch can cover
+a whole region. A switch may enable a causal runtime policy whose worst-case
+requirements are certified in advance. Let $S$ contain the switches using
+more of resource $X$ to save resource $Y$. For instance, retaining a wide
+value can consume more local memory but avoid later reconstruction work.
+Some switches are mandatory. An implication $i\to j$ means choosing $i$
+requires $j$. For example, a consumer requiring the original operand needs
+a wide source unless an exact alternative is available.
+
+Let $\cl(S)$ add the mandatory switches and all reachable prerequisites.
+Conflicting modes must be removed or handled as separate cases. Assume
+every closed set specifies a legal program after its reservations are met,
+including interface compatibility and numerical quality. Assume the
+programs being compared are all covered for lower bounds. A restricted
+menu can only exclude designs within that menu.
+
+For closed sets write $m(S)$ for required $X$ and $q(S)$ for required $Y$.
+Both include peaks over the full schedule. Assume $m$ is nondecreasing
+and $q$ nonincreasing under inclusion, with feasibility exactly given by
+meeting both thresholds. One concrete input format is
+\[
+ m(S)=\max_e\left(b_e+\sum_{i\in S}w_{ei}\right),\qquad
+ q(S)=\max_f\left(d_f+\sum_{i\notin S}v_{fi}\right),
+\]
+where the bases and all increments are nonnegative. For storage, $w_{ei}$
+charges extra live bytes at event $e$ from production through the last
+reader. For service, $v_{fi}$ charges work reserved in slot $f$.
+Reservations must include scratch and stalls or guarantee their absence.
+Aggregate work alone cannot certify deadlines.
+
+\newpage
+\section{The cost of combining individually feasible choices}
+Let $C_0=\cl(\varnothing)$ and $C_i=\cl(\{i\})$. For an allocation $x$
+of resource $X$, reject $x<m(C_0)$. Otherwise compute
+\[
+ a_i=m(C_i),\qquad U(x)=\{i:a_i\leq x\},\qquad
+ \delta(x)=\max\{0,m(U(x))-x\}.
+\]
+These quantities require reachability and evaluation of local reservations.
+No list of full program combinations is needed.
+
+\begin{theorem}
+At budget $x$ every feasible program uses a subset of $U(x)$ and needs
+at least $q(U(x))$ units of $Y$. The closed set $U(x)$ produces a program
+meeting that lower bound with $x+\delta(x)$ units of $X$. The extra amount
+$\delta(x)$ is the least uniform allowance that suffices to attain the
+bound for \emph{every} nonincreasing service function $q$.
+\end{theorem}
+\begin{proof}
+A feasible $S$ containing $i$ contains $C_i$, hence $a_i\leq m(S)\leq x$.
+Conversely each $C_i$ with $a_i\leq x$ fits individually. Their union,
+including $C_0$, is $U(x)$ since prerequisites of a reachable switch
+have no larger threshold. Unions preserve the implications. Monotonicity
+of $q$ now gives the lower bound. Executing $U(x)$ gives the upper bound.
+For sharpness charge one unit for each
+\emph{unselected member of $U(x)$}
+and zero for all other switches. Attaining zero requires the entire set
+$U(x)$ and thus at least $m(U(x))$ units of $X$.
+\end{proof}
+
+For a specific $q$, a smaller set can suffice. Positive $\delta$ is a bound
+on a construction, not evidence that the actual optimum must pay it.
+
+\begin{theorem}
+For every $x$ the individually feasible choices fit together if and only if
+for all closed sets $A,B$,
+\[
+                 m(A\cup B)=\max\{m(A),m(B)\}.
+\]
+\end{theorem}
+\begin{proof}
+Set $x=\max\{m(A),m(B)\}$. Joint feasibility gives the upper inequality
+and monotonicity gives the reverse. Conversely apply the identity to the
+finite union defining $U(x)$.
+\end{proof}
+
+\newpage
+\section{What graph structure can certify}
+In the additive storage model absorb mandatory costs into the bases and
+consider the remaining switches. Let $L_e=\{i:w_{ei}>0\}$. If at each event
+either $i$ requires $j$ or $j$ requires $i$ for every pair in $L_e$,
+then $\delta(x)=0$ for every admissible budget. Indeed, among the selected
+live switches choose one whose closure contains all the others. Its
+individual test covers their entire load at that event. If none are live,
+the base load fits by the mandatory test.
+
+Conversely, if two incomparable switches can be live together, some
+nonnegative choice of weights on that support defeats the guarantee.
+Give each of the two incomparable switches unit weight at that event and
+all other increments and bases zero. Each closure fits one unit, but both
+together require two. This tests a guarantee across weights. The measured
+weights of a given graph can still give zero excess. With strictly positive
+weights on the rest of the support, the same separation persists under
+sufficiently small perturbations.
+
+For the actual weights, let $W_e$ be the sum of increments of $U(x)$ at
+event $e$ and $H_e$ the largest such sum contributed by one fitting closure,
+including $C_0$. Since $b_e+H_e\leq x$,
+\[
+                    \delta(x)\leq\max_e(W_e-H_e).
+\]
+Thus the possible loss is governed by simultaneous commitments outside
+one dominating prerequisite set. Counting all quantizable layers or the
+largest tensor does not measure this overlap.
+
+\section{Construct one device for a family}
+Give each graph $g$ its own closures, legal program and event table.
+Graphs execute separately. For common $x$ covering all mandatory bases,
+put
+\[
+ y(x)=\max_g q_g(U_g(x)),\qquad
+ X(x)=\max_g m_g(U_g(x)).
+\]
+At positive installed unit prices $\alpha,\beta$, define
+\[
+ L=\min_x\{\alpha x+\beta y(x)\},\qquad
+ H=\min_x\{\alpha X(x)+\beta y(x)\}.
+\]
+If $C$ is the optimum common cost in the declared class, then
+\[
+ L\le C\le H\le L+\alpha\max_g\delta_g(x_*),
+ \quad x_*\in\arg\min_x\{\alpha x+\beta y(x)\}.
+\]
+The lower bound follows separately for every graph. For the upper bound
+run its $U_g(x)$ on the common device $(X(x),y(x))$. Evaluating at $x_*$
+gives the last inequality. Only the largest mandatory base and individual
+thresholds above it need testing since the selected sets are constant
+between them. Zero excess at $x_*$ therefore certifies an optimal design.
+
+\newpage
+\section{What would change the design?}
+If the bounds separate two priced designs, their order is certified within
+the model. If they overlap, inspect the simultaneous choices creating
+the gap before claiming a hardware benefit. Removing a prerequisite can
+reduce an individual threshold and still leave a new simultaneous conflict.
+A converter or bypass must pay for its ports, storage and control on its
+own calendar. A different calendar can change the result. For several
+eligible calendars on a graph, use the union of their feasible choices.
+At a fixed $x$, take the smallest valid service lower bound over those
+alternatives and retain a specific program for every upper bound. An
+unexamined legal schedule can invalidate a claimed exclusion.
+
+\paragraph{Deriving the input.}
+Start from the consumers and trace a mode requirement to its producers.
+A branch with an exact observer may force retention through its last read.
+A vector transform can remove that requirement only with a proof for the
+declared receiver and finite arithmetic. A shared format can force several
+regions to switch together. Condense mutually implying regions before
+assigning incremental costs. At each event count each physical object once,
+including copies that coexist during a conversion. A runtime decision must
+be based on available observations and its worst-case recovery must fit.
+
+\paragraph{Failure modes.}
+A rule that either one of two producers may supply an exact duplicate
+is a disjunction. Requiring both would overstate the lower bound.
+A common error allowance can forbid two approximations jointly even
+when each is individually safe. Independent switches would overstate
+feasibility. Interacting bank conflicts, a change of critical path and
+nonmonotone service also require a richer model. The proof does not
+deduce a safe tolerance from a precision label.
+
+\paragraph{Scope and provenance.}
+The proofs use finite unions, reachability and monotonicity. They extend
+the project's \href{price-of-generality.pdf}{family cost question}
+and its
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/09ce0245310bae9966ffb3ad9174ba7e6117ab38/research/program/METHODS.md}{feasibility tests}
+to a program class generated by local implications. The upper and lower
+bounds use the same event model. Conservative reservations alone prove
+only an upper bound on a less restricted device. These statements
+establish neither publication priority nor a measured speedup.
+\end{document}

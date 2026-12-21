@@ -9,6 +9,19 @@ proofs for scrutiny. They do not certify publication priority.
 
 ## Cost of a shared device
 
+[Program construction](../notes/core/substitutions-from-graph-dependencies.pdf) · [TeX](../notes/core/substitutions-from-graph-dependencies.tex)
+and [precision at publication](../notes/core/precision-at-publication.pdf) · [TeX](../notes/core/precision-at-publication.tex)
+
+When legal program choices close under prerequisites and two demands move
+in opposite directions, testing one closure per choice yields a lower cost
+bound and a feasible common device. The gap is bounded by the extra peak
+needed to combine individually affordable choices. For a wide-or-narrow
+write with mandatory positions, the exact safe set is the union over cases
+still indistinguishable at issue, extended to complete groups. Earlier
+information and finer groups can each be useless alone yet useful together.
+See the [design comparison](program/derivations/graph-to-precision-design.md)
+for the scope of both results.
+
 [Family cost note](../notes/core/price-of-generality.pdf) · [Proof and counterexample](../notes/core/price-of-generality.tex)
 
 For two independently priced integer resources, suppose every pair of graphs

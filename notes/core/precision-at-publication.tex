@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\groups}{\mathcal P}
+\newcommand{\caseset}{\Omega}
+\title{Which results need a full-width storage path?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Consider an accelerator deciding the retained precision of matrix results
+while vector and matrix consumers may still need them. We derive a design
+rule for three alternatives: earlier information, finer independent choices
+of precision and a larger memory for additional bits. The rule separates
+the effects of graph dependencies, observation timing and physical grouping.
+
+\section{An explicit contract at the last safe write}
+A packet has $n$ logical values. For each admitted case $\omega\in\caseset$,
+let $D_\omega\subseteq\{1,\ldots,n\}$ be the positions that must remain
+wide. The contract is exact for this model: a set of retained wide positions
+is admissible if and only if it contains $D_\omega$. The other positions may
+use a prescribed narrow encoder. All cases share a fixed physical layout.
+A compiler can choose a different legal layout for a different graph.
+
+To obtain such a contract, work backwards from the remaining readers.
+A reader requiring the exact source may mark its live coordinates. A
+consumer already served imposes no further storage requirement. For a
+bounded-error reader, one sufficient construction budgets the effect of
+each narrow value at the receiver and checks the sum of those bounds.
+If output error can cancel, a conservative mask gives a sufficient design
+but cannot prove a physical lower bound. If either of two values alone
+can be narrowed but both cannot, a single mandatory set is inadequate.
+
+Let $o(\omega)$ denote everything visible before the irreversible choice.
+Use a partition $\groups$ of the positions into groups that have to share
+one width. Define
+\[
+  U_o=\bigcup_{\omega:\,o(\omega)=o}D_\omega,\qquad
+  H_{\groups}(U)=\bigcup_{G\in\groups:\ G\cap U\ne\varnothing} G .
+\]
+An unseen branch outcome or an unavailable scale statistic can merge cases.
+The observation includes any data-dependent indication actually available
+to the selector. A later exact reread, replay or recovery copy would change
+this contract and must be costed separately.
+
+\newpage
+\section{The cost of deciding early and in groups}
+\begin{theorem}
+The smallest safe set at observation $o$ is $H_{\groups}(U_o)$.
+For every case producing that observation, its size decomposes as
+\[
+ |D_\omega|+
+ \underbrace{|U_o\setminus D_\omega|}_{\text{unresolved cases}}+
+ \underbrace{|H_{\groups}(U_o)\setminus U_o|}_{\text{grouping}} .
+\]
+\end{theorem}
+\begin{proof}
+A causal selector takes one action on all indistinguishable cases. It must
+therefore cover their union. Every touched group must then be included.
+The resulting set meets every contract. The three terms count disjoint sets.
+\end{proof}
+Take the maximum of the complete expression for capacity. The separate
+maxima can occur in different cases. Extra information can shrink the
+union while leaving the touched groups unchanged. Finer groups cannot
+compensate for an observation that already forces every position wide.
+
+\begin{theorem}[Compiler layout test]
+Give position $i$ the signature $(\mathbf{1}_{i\in U_o})_o$ over all
+reachable observations. A fixed partition incurs no grouping excess at
+any observation exactly when each group has one common signature.
+With unrestricted permutation and full groups of size $k$ dividing $n$,
+such a layout exists exactly when every signature multiplicity is divisible
+by $k$.
+\end{theorem}
+\begin{proof}
+Two different signatures have a distinguishing observation. Their group
+then widens a position outside $U_o$. Conversely a homogeneous group is
+always wholly inside or outside that union. Packing equal signatures into
+full groups gives the divisibility test in both directions.
+\end{proof}
+
+This is a fixed-layout criterion. A runtime permutation with a paid inverse
+map can do better. A convolution layout or bank assignment may restrict
+the permitted permutations. The signature table can also be too expensive
+to enumerate. A proof that two graph positions share their obligations on
+all admitted inputs suffices to group them.
+
+\paragraph{Deriving a mask from a receiver.}
+Suppose an exact gather reads positions $J_\omega$ after the write.
+The prescribed narrow code for $i$ changes its decoded value exactly when
+$i\in E_\omega$. If all other readers accept either representation and there
+is no alternative source, then $D_\omega=J_\omega\cap E_\omega$. Gather
+dependencies determine $J_\omega$, while representability determines
+$E_\omega$. A useful early test must expose their relevant intersection
+before the write. Computing it is part of the design cost.
+
+\newpage
+\section{A candidate result-memory architecture}
+Use a base store of $b$ bits per value and a pooled extension store. Let
+$w>b$ be the original word width. In narrow mode the base holds a quantized
+code. In wide mode it holds a prescribed slice of the original word and
+the extension holds the remaining $w-b$ bits. A group tag selects the
+interpretation. Reading only the slice of a wide word need not give a
+valid narrow code. The writer reserves extension space before publication.
+
+For one packet with all its values resident together, the minimum worst-case
+extension payload in this format is
+\[
+            (w-b)\max_o |H_{\groups}(U_o)|.
+\]
+Charge the base $nb$, tags, scales, address map, alignment and allocation
+scratch separately. For overlapping lifetimes evaluate the sum over live
+groups in each reachable history and event before maximizing. A queue
+holding the original packet until the selector finishes counts as storage.
+No savings in result production bandwidth are implied by a smaller store.
+
+\paragraph{A prediction that survives static reordering.}
+Suppose each case requires $r$ wide positions, with $1\le r<n$ and width
+groups of size $k$ dividing $n$. With the demand visible by the write,
+a single fixed set can be packed into $k\lceil r/k\rceil$ wide positions
+when arbitrary static permutation is legal. If every $r$-subset can occur,
+any fixed layout instead requires $k\min(r,n/k)$ positions in the worst
+case. Choose one position in as many different groups as possible and
+fill the remaining demand arbitrarily. No case can touch more groups.
+If every subset can occur and all cases look identical until after the
+write, the required count is $n$ even for independent width choices.
+
+Thus an accelerator can face equal per-case demand yet need a different
+extension store. In the all-subsets case, once $r\ge n/k$, a visible mask
+alone cannot reduce worst-case extension capacity at that granularity.
+A completely hidden mask defeats finer grouping alone. A compiler that can
+already pack a fixed demand needs neither extra mechanism for that purpose.
+
+\newpage
+\section{How much advance information is worth providing?}
+Fix the layout and let $G=n/k$ be the number of groups. A proposed extension
+store can cover at most $m$ complete groups per packet. Consider all
+cases with the same observations already available to the writer. Each
+case requires a set of group indices $R\subseteq\{1,\ldots,G\}$ obtained
+by projecting its mandatory positions onto the groups.
+
+Suppose a separate observer knows $R$ in time and can send one of $K$
+messages. Define a cover to be a list of sets of at most $m$ groups such
+that each required $R$ is contained in at least one listed set.
+The least sufficient $K$ equals the minimum cover size. Indeed each
+message selects one such allocation, so the allocations must cover the
+requirements. Conversely the observer can send the index of a containing
+allocation. No message can help when some $|R|>m$. If the observer itself
+cannot distinguish some cases, replace their requirements by the union
+before applying this test, assuming the writer's existing observations are
+shared with the observer.
+
+If every set of $d$ groups can be required and none needs more than $d$,
+then for $1\le d\le m\le G$,
+\[
+   \left\lceil\frac{\binom Gd}{\binom md}\right\rceil
+       \le K_{\min}\le \binom Gd .
+\]
+Each allocation covers at most $\binom md$ distinct $d$-sets. Listing
+all $d$-sets suffices. At $m=d$ these bounds coincide, giving the minimum
+fixed message width $\lceil\log_2\binom Gd\rceil$ bits. In contrast, if
+required sets lie in one known region of $m$ groups, no message is needed.
+The family of possible demands, and not only its largest cardinality,
+determines how much information can substitute for resident capacity.
+
+\paragraph{Architecture decision.}
+A proposed early signal is useful for guaranteed capacity only if it can
+change the allocation before publication. Compare the number of allocations
+it can actually distinguish with the cover requirement. A passing count
+alone does not certify that the right cases are distinguished. A fixed
+group arrangement, a different graph order, a cheaper observer and a
+larger extension store are competing designs. Include observer work,
+index delivery, decoding, allocation and data movement. A mathematical
+cover gives no free hardware implementation.
+
+\paragraph{Basis and limits.}
+The derivation applies the
+\href{decision-memory-across-cuts.pdf}{common-future condition}
+to width decisions. The sets are closed under mandatory choices and group
+equality, as in the
+\href{substitutions-from-graph-dependencies.pdf}{substitution model}.
+The arguments use set inclusion and elementary covering counts.
+The memory organization is a proposal. Operational benefit, task quality
+and publication priority remain open.
+\end{document}

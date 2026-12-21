@@ -11,6 +11,9 @@ The [specialization question](research/program/derivations/price-of-generality.m
 asks which capabilities a family of graphs needs on one accelerator.
 A [core note](notes/core/price-of-generality.pdf) separates the cost of the
 most demanding graph from the cost of incompatible hardware requirements.
+The [next two notes](research/program/derivations/graph-to-precision-design.md)
+construct programs from local dependencies and apply the result to precision
+selection at the output of a matrix engine.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

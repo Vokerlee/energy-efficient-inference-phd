@@ -20,7 +20,8 @@ numerical state and physical resources. A defensible contribution must
 identify which of these supplies a general, constructive result beyond the
 underlying established mathematical tools.
 
-**Basis.** [Family selection](../../notes/supporting/graphs-preserving-resource-requirements.tex),
+**Basis.** [Dependency construction](../../notes/core/substitutions-from-graph-dependencies.tex),
+[family selection](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex) and
 [grouped findings](SERIES.md#information).
 
@@ -32,13 +33,15 @@ identified contribution relative to the closest existing apparatus.
 ## V2
 
 **Answer.** Partial. Receiver acceptance, retained distinctions and legal
-physical service must belong to one causal execution. A device can use a
-different program for each graph. The cost of family support separates into
-the largest individual cost and an excess for incompatible requirements.
-With two independently priced integer resources, gaps in witnessed allocations
-bound the extra cost sufficient to combine pairwise designs.
+service must hold in one execution. The cost of supporting a family can
+exceed the largest individual cost. For prerequisites and two opposing
+monotone demands, individual closures yield a device and bound its cost gap
+without enumerating complete programs. For mandatory precision choices,
+unresolved cases and hardware grouping jointly determine safe capacity.
+An advantage can require changing both.
 
 **Basis.** [Family cost](../../notes/core/price-of-generality.tex),
+[construction and prediction](derivations/graph-to-precision-design.md),
 [joint condition](COMPOSITION.md#joint-continuation-condition),
 [information](SERIES.md#information), [representation](SERIES.md#representation)
 and [service](SERIES.md#service). The
@@ -46,11 +49,12 @@ and [service](SERIES.md#service). The
 remains a correctness argument under the
 [affine comparison](derivations/affine-baseline-equivalence.md).
 
-**Missing.** Derive feasible substitutions and their limits from graph
-structure. Show how that result determines a design for a meaningful
-domain. The current proof assumes that feasible programs are supplied.
+**Missing.** Show where the declared local rules capture an application
+contract. An omitted legal schedule can defeat a lower bound. Joint error
+budgets can invalidate independent narrowing choices. A useful architecture
+must survive both objections and a full cost comparison.
 
-**Reviewed through.** [V2-160](history/V2.md#v2-160).
+**Reviewed through.** [V2-161](history/V2.md#v2-161).
 
 ## V3
 
@@ -94,9 +98,11 @@ hardware benefits disappear under a legal compiler-only schedule. No single
 architecture proposal is yet established across a justified workload class.
 
 **Basis.** [Service choices](SERIES.md#service), [family scope](SERIES.md#family)
+[precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Derive a concrete design choice from the central result and
-price its full implementation at matched quality, capacity and deadlines.
+**Missing.** Price the proposed storage and precision path, including an
+executable source of timely observations, against strong alternatives at
+matched quality, capacity and deadlines.
 
 **Reviewed through.** [V5-006](history/V5.md#v5-006).
