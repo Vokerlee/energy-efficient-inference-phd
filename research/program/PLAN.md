@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-077](history/V2.md#v2-077). Test whether real runtime routes share or disagree on a live layout before disclosure.
-- **Known.** A one-bit late mode can force a linear number of relocated words. Early mode knowledge or a layout valid for both can avoid this.
-- **Next.** Trace one existing route pair and check whether it has equal source cuts, different legal bank layouts, and enough write service to repair their disagreement.
-- **Stop.** A shared source held under a common admissible map does not justify a separate mode-sensitive bank interface.
+- **Focus V2** · [V2-078](history/V2.md#v2-078). Separate structural route knowledge from scheduling phase observations.
+- **Known.** Whole-subset layout compatibility determines the early message count. Pairwise compatibility can miss the shared-layout obstruction. Wan's phase notification does not change the layout.
+- **Next.** Seek an existing choice with actual differing legal prefixes, or use the criterion to explain why an archived selector has no physical advantage.
+- **Stop.** A larger message cannot improve a measured class if no earlier producer observation distinguishes its incompatible modes.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-077) | Separately feasible modes may lack a common prefix. Late knowledge can require source relocation proportional to live regions. | Find a trace-grounded mode pair and its admissible repair window. |
+| [V2 · Unity](history/V2.md#v2-078) | Compatibility of whole route subsets determines required early layout information on a fixed resource budget. | Ground the mode classes and their distinguishing observation in a real issue path. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
