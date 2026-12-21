@@ -2363,3 +2363,167 @@ Nor does the improvement
 alone justify a matrix-sized
 mask-weighted runtime bound
 or a physical lane shuffle.
+
+## Partitioning counts by the weights seen by a reader
+
+Consider the [same count-only model](#counting-exact-fine-grid-values-from-the-top-two-binades)
+with half-step error \(h\) and a fixed
+partition of source indices into cohorts.
+Let \(w_{ji}=|A_{ji}|\) for reader \(j\).
+For a given exact-alignment mask, knowing
+the counts yields a conservative bound
+larger than the positional bound by \(h\)
+times the weight of the actual exact
+positions minus the weight of the
+smallest allowed positions in their
+cohorts. This difference concerns
+information in the two certificates.
+The gap need not be realized as error
+on one numerical input.
+
+**Exact worst gap.** For one cohort \(C\)
+with \(n\) members, sort its weights
+\(w_{(1)}\le\cdots\le w_{(n)}\).
+If \(k\) exact positions are declared,
+the largest possible gap between the
+count and mask bounds, divided by \(h\),
+is the sum of the \(k\) largest
+minus the sum of the \(k\) smallest.
+It is attained with the largest
+\(k\) positions exact. This gap
+increases by
+\(w_{(n-k+1)}-w_{(k)}\) when
+the count changes from \(k-1\)
+to \(k\). It peaks at a middle
+count and equals
+\[
+                  \sum_{i\in C}|w_{ji}-m_{jC}|,
+\]
+where \(m_{jC}\) is any median
+of the cohort weights for that
+reader. When every positional
+mask is admissible, the worst
+gap for that reader is the sum
+of these median deviations over
+cohorts, times \(h\).
+This is an upper bound if
+architectural or input constraints
+rule out some of those masks.
+For a vector of per-reader bounds,
+the worst coordinatewise gap is
+the largest of the individual
+worst gaps, even if different
+masks attain them.
+
+**One reader and equally sized
+cohorts.** A minimax partition may
+sort the lanes by that reader's
+weight and group successive
+equal-size blocks. To see this,
+fix medians of an optimal partition
+and order the groups by these
+centers. If two assigned weights
+are out of order across two
+centers, exchanging them cannot
+increase their summed absolute
+distances. For \(a\le b\) and
+\(u\le v\), this follows
+from \(|a-u|+|b-v|\le
+|a-v|+|b-u|\).
+Exchanging until there are no
+inversions produces the sorted
+blocks with the required sizes.
+Recomputing the medians can
+only improve the objective.
+If all readers have a common
+nondecreasing weight order,
+the same grouping minimizes
+every reader's worst gap.
+This covers common ordering
+without requiring proportional
+weight rows.
+
+For a conflicting case take
+four lanes, two equal cohorts
+and reader weight vectors
+\((0,0,1,1)\) and \((0,1,0,1)\).
+Each reader has a zero-gap
+partition on its own. No common
+partition attains both, and
+any partition gives one reader
+a worst gap of \(2h\).
+No bank scheduling assumption
+is needed for that numerical
+obstruction. With general
+reader rows, any nonnegative
+weighted sum of the reader
+gaps is a clustering cost
+on the sensitivity vectors
+\((w_{ji})_j\), using weighted
+absolute coordinate distances
+to their cohort medians.
+Optimizing such a sum does
+not in general minimize the
+largest reader gap.
+
+**When counts preserve every
+reader's bound.** For the full
+vector of bounds and all
+positional masks, a cohort is
+lossless exactly when all
+its source lanes have the
+same vector of absolute
+receiver coefficients. If
+two signatures differ, placing
+the only exact lane at
+either position gives the
+same count and different
+positional bounds. If the
+signatures agree, multiplication
+by the count recovers the
+weighted exact mass at every
+reader. With a maximum cohort
+size \(m\) and no layout
+constraints, the smallest
+number of lossless cohort
+labels is
+\(\sum_s\lceil n_s/m\rceil\),
+where \(n_s\) counts lanes
+having signature \(s\).
+A coarser grouping can still
+be enough for a fixed scalar
+threshold or an admitted
+subset of masks.
+
+**How to realize the partition.**
+A weight-informed group can
+change the placement of the
+source and the matching
+matrix weights. Their joint
+permutation preserves the
+declared linear map, but
+a gather or bank issue
+may now have a different
+calendar. Alternatively
+keep the physical placement
+and attach a static logical
+cohort label to each lane.
+The existing maximum scan
+can combine two-binade
+summaries per label, with
+no full dot product for
+the guard. The selector,
+counter storage, grouped
+reductions, guard lookup
+and the transfer of count
+metadata then have to fit
+the same physical budget.
+The two implementations trade
+bank movement against metadata
+routing. In either case
+a reduced median gap is
+an architecture benefit
+only if it admits a
+format or placement at
+a relevant tolerance and
+before the last decision tick.

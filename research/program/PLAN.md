@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-113](history/V2.md#v2-113). Determine when a static layout can retain enough positional information with cheap runtime counts.
-- **Known.** Two binades suffice to count certified alignment. On the archived FC2 weights, one count and four logical counts preserve little of the mask improvement.
-- **Next.** Derive a worst-case count-versus-mask gap for a declared partition and identify when a weight-informed grouping improves it without disturbing bank service.
-- **Stop.** A numerical grouping gain counts only if it can be placed at the actual producer and consumed at the original rate with a priced guard.
+- **Focus V2** · [V2-114](history/V2.md#v2-114). Find the structural regime where positions can be compressed before a shared matrix decision.
+- **Known.** Cohort median deviation gives the exact worst count-versus-mask gap. Common reader orders give a joint sorted optimum, while conflicting orders can force loss.
+- **Next.** Compare an available structured convolution or projection with dense FC2 using exact signature classes and the physical bank or label service.
+- **Stop.** A learned layout improvement must change an admitted route at matched numerical output and service. Cheap counters alone are insufficient.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-113) | Low-cost exact counts may discard most of the positional information relevant to learned weight rows. | Derive a sensitivity-aware layout bound and price its realization. |
+| [V2 · Unity](history/V2.md#v2-114) | The median gap and sensitivity signatures determine the worst cost of erasing positions. | Identify an actual structured receiver with a useful and timely grouping. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
