@@ -5526,3 +5526,130 @@ from which producer can obtain
 and deliver it in time, not
 from counting the bit for
 only one candidate.
+
+## When a smaller correction needs a later read
+
+Consider a scalar reference \(S=\sum_i x_i\),
+where the contributions range independently
+over integer intervals \([a_i,b_i]\). Let
+\(w_i=b_i-a_i\). One observation reveals a whole
+contribution and gives no information about
+other contributions. At a prefix with
+observed sum \(s\), let \([L,U]\) be the
+sum of the unread intervals. Every integer
+in \([s+L,s+U]\) is attainable. Assume
+there is no additional later side information
+at the decoder.
+
+**Exact binary threshold.** If the correction
+label is prescribed as the side of an integer
+threshold \(K\), with sides \(S\le K\)
+and \(S>K\), then even adaptive read ordering
+has to read every nonconstant contribution
+in the worst case, provided both sides are
+attainable initially. To keep the label
+undetermined, maintain
+\[
+       s+L \le K < s+U .
+\]
+When the controller reads a contribution
+in \([a,b]\), let \([L',U']\) be
+the interval from the contributions that
+will still be unread. If at least one of
+them is nonconstant, \(U'-L'\ge1\).
+The adversary can choose an integer
+\[
+     x\in[a,b]\,\cap\,[K-s-U'+1,K-s-L'] .
+\]
+The second interval is nonempty. The
+current invariant guarantees its left
+endpoint is at most \(b\) and its right
+endpoint is at least \(a\). The label
+remains undetermined for that history.
+The invariant therefore survives until
+the last nonconstant read, regardless
+of which legal word the controller
+chooses. Reading them all is sufficient.
+Correlations, a jointly observed sum or
+a known exterior threshold invalidate
+the stated necessity.
+
+**Flexible reconstruction at error \(d\).**
+Instead of reproducing a threshold,
+allow any integer decoded output within
+integer distance \(d\ge0\) of all
+attainable continuations of the prefix.
+The permissible centers are
+\[
+       [s+U-d,s+L+d]\cap\mathbb Z .
+\]
+With unrestricted centers, a decision
+is possible if and only if
+\(\sum_{i\,\mathrm{unread}}w_i\le 2d\).
+In particular the ability to commit
+depends on which contributions have
+been read and not on their values.
+An adaptive policy cannot beat the
+earliest time at which some feasible
+fixed observation schedule removes
+width at least \(\sum_i w_i-2d\).
+For a schedule reaching that bound,
+select any integer center in the
+interval. With equal read cost and
+no constraints on read order, read
+the largest widths first. With an
+externally bounded correction alphabet,
+the allowable center also has to be
+in the prepared codebook.
+
+**Price of a fixed observation set.**
+Suppose the observed indices are
+fixed, their sum ranges over
+\([A,B]\cap\mathbb Z\), and the
+unread width at the write is
+\(W=U-L\le2d\). The exact minimum
+number of decoder centers at that
+write is
+\[
+     \left\lceil
+       \frac{B-A+1}{2d-W+1}
+     \right\rceil .
+\]
+Indeed one center can serve at
+most \(2d-W+1\) consecutive
+values of \(s\). Partition
+the observed sums into blocks of
+that size. For one block
+\([s_0,s_1]\), use a center
+between \(s_1+U-d\) and \(s_0+L+d\);
+the interval is nonempty.
+The construction and the counting
+lower bound match. The decoder
+must know the early cell and
+observation plan for this count.
+With adaptive choices visible
+only to the encoder, include
+the choices in the codebook
+analysis.
+
+For example with three independent
+contributions in \(\{0,1,2\}\)
+and tolerance one, reading two
+suffices if the decoder has five
+centers. Their values must be
+the observed sum plus one.
+All five observed sums occur
+even for adaptive choice of the
+two indices, since the contributions
+are independent and have the same
+domains. Reading all three
+needs only three centers. A
+fixed-width local record therefore
+trades three bits after two
+reads against two bits after
+three. An exact nonconstant
+threshold would require all
+three under either read order.
+This comparison holds at the
+same absolute error tolerance
+for the two approximate routes.
