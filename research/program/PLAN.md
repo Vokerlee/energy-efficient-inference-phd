@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-037](history/V2.md#v2-037). Use receiver uncertainty and release time to choose between retention, early visibility and an indexed late read.
-- **Known.** Late receiver selection can force a full linear record even if one field would suffice for every known receiver. The first-deletion threshold is exact on a conditional Euclidean ball with coordinate selectors.
-- **Next.** Compare representation and dependency changes across barriers with known distinct structure, and concentrate on one contribution that survives the best exact static control.
-- **Stop.** A tile-local quota cannot be installed repeatedly across a global barrier. A receiver change must have its own numerical contract.
+- **Focus V1** · [V1-003](history/V1.md#v1-003). Derive family comparisons from the graph and its causal interface.
+- **Known.** A causal restriction preserves feasibility if it also preserves output acceptance, deadlines and resource use. Zero-preserving independent channel groups give a controlled case.
+- **Next.** Determine whether a concrete family changes the required device after admitting the strongest legal static route.
+- **Stop.** A smaller graph, projection of exact references or cheaper local operation alone is insufficient to order shared-device requirements.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
-| [V1 · Contribution](history/V1.md#v1-002) | Tight bounds for specific decision streams and representative graphs under two ordered budgets. | Derive the resource curves from graph structure. |
+| [V1 · Contribution](history/V1.md#v1-003) | Causal restriction can remove graphs without comparing their cost curves. | Find physical families with a verified restriction or a sharp failure of one. |
 | [V2 · Unity](history/V2.md#v2-037) | Common uncertainty before a cut determines the necessary state and the possible routes around it. | Map the condition to a priced finite implementation. |
 | [V3 · Prediction](history/V3.md#v3-002) | Some schedule-specific lower bounds match feasible schedules. | Freeze an architecture prediction before an independent test. |
 | [V4 · Originality](history/V4.md#v4-001) | No priority claim for the overall framework. | Compare one precise guarantee with the closest method on the same domain. |

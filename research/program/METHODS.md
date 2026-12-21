@@ -637,6 +637,78 @@ ports and the deadline in the same trace when constructing an inner
 set. Separate best cases for these three quantities do not compose into
 one witness.
 
+### When one graph can represent another in a device comparison
+
+A graph with fewer operations need not have weaker hardware
+requirements. One way to certify the implication is to restrict
+a larger graph's legal histories and carry its whole execution
+over to the smaller contract. Let $G$ be the graph to keep in a
+test family and $g$ a candidate for removal. A sufficient
+condition, uniform over the architectures under comparison, is:
+
+1. Each legal history of $g$ induces a legal history of $G$.
+   At every physical input or control event used by the execution
+   of $G$, the required value and observation can be supplied
+   causally. Account for input adapters, pending values and port
+   events at the same boundaries as in the measurement.
+2. The required outputs of $g$ can be read from outputs of $G$
+   with a fixed map $D$. For each legal input, every result
+   acceptable for $G$ maps to a result acceptable for $g$.
+   The mapped outputs arrive by the deadlines of $g$.
+3. For any feasible implementation of $G$, the embedding and
+   output map, together with that implementation, fit the same
+   architecture and budgets. This is automatic for an interface
+   restriction with externally supplied constants at existing
+   delivery events and an externally selectable subset of outputs.
+   If a device must perform the adapters, account for them using
+   certified slack on each resource while they are live.
+
+The implementation of $g$ runs the feasible plan for $G$ with
+the induced history and applies $D$ at its outputs. These
+conditions establish feasibility of $g$ whenever $G$ is
+feasible. Thus dropping $g$ from a conjunction of support tests
+preserves the feasible architecture set. Because the argument
+uses a complete legal execution, changes to the lowering menu,
+including selection between direct convolution and Winograd, do
+not invalidate it when the same three conditions continue to hold.
+The implication also composes through intermediate graphs. It
+offers a sufficient structural screen for the
+[representative-family problem](history/V1.md#v1-002).
+
+For example, consider mixed convolution, matrix and pointwise
+graphs in which the large instance adds independent channel
+groups. In exact arithmetic a zero-input extra group with zero
+bias stays zero if all its operators preserve zero and there is
+no cross-group state or normalization. The small graph then
+has the retained group outputs. With an absolute Euclidean
+tolerance, coordinate projection is nonexpansive. With a
+relative Euclidean tolerance, the reference norm for the padded
+instance is equal to the small norm, because the added
+reference outputs are zero. The same proof applies to a finite
+reference only if zero padding and projection preserve that
+specified reference, including its rounding. This gives
+elimination by group inclusion within a controlled family
+whose ingress and egress satisfy the interface conditions.
+All work, storage and traffic of the larger execution remain
+charged. There is no assumption that a narrow implementation
+schedules its operations in the order used by a wide one.
+
+Two failures matter for architecture selection. If extra groups
+have a large constant reference output, the mask can still
+recover the small exact output but the relative error implication
+can fail. For example, with references $1$ and $(1,M)$ and
+tolerance $0<\epsilon<1$, the wide output $(1+2\epsilon,M)$
+passes for $M\ge\sqrt3$, while its first coordinate fails
+on the small graph. Equally, knowing a selector before the
+writer's last read can make a wide graph cheaper than a narrower
+graph which exposes its selector after that event. A
+[late selection lower bound](#one-record-for-different-late-receivers)
+provides a concrete obstruction. Tensor sizes, subgraph inclusion
+and earlier arrival without an accounted holding path therefore
+give no general exclusion rule. The usable order is on causal
+interface restrictions that preserve output acceptance and
+resource budgets.
+
 ### What changes in an archived matrix and vector route
 
 The [GRN and FC2 comparison](history/V2.md#v2-001) supplies a two-sided

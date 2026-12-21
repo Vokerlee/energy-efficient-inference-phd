@@ -51,7 +51,11 @@ per graph can make every graph necessary for an exact resource test.
 **Basis.** The [selection proof](../../notes/supporting/graphs-preserving-resource-requirements.tex)
 also bounds the number needed with transfer slack. [Transfer cases](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/transfer.md)
 show why reader obligations and input identity need checking across workloads.
+A [causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison)
+can certify that one graph subsumes another before measuring their curves.
+It must preserve numerical acceptance, output deadlines and physical
+interface costs. Independent zero-padded groups supply a controlled case.
 
-**Limit.** The theorem assumes known monotone costs. Transfer cases do
-not establish it for unseen models. The [open issue](history/V1.md#v1-002)
-is whether structure alone can identify decisive graphs.
+**Limit.** The size bound assumes known monotone costs. A structural restriction
+supports only the family and interface it describes. The [open issue](history/V1.md#v1-003)
+is how often such a restriction certifies an actual device choice.
