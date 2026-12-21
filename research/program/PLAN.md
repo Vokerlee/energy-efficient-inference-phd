@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-105](history/V2.md#v2-105). Use existing matrix and vector calendars to identify a real choice between preserving and consuming a shared state.
-- **Known.** Streaming can retain only the common record. Backpressure and the downstream numerical map determine the exact additional state at the blocked cut.
-- **Next.** Trace one existing workload to a reachable blocked cut and compare the strongest existing consumption, queue and replay alternatives under its actual port quotas.
-- **Stop.** A synthetic blocked cut matters for an architecture only if the expected obligations, buffers and timing can occur in an admitted graph and calendar.
+- **Focus V2** · [V2-106](history/V2.md#v2-106). Test whether a published raw-head read can provide the late side copy without extending the rejection path.
+- **Known.** Serial copy at the format decision misses either capacity or output deadlines across the archived GRN outcomes. Reserving extra staging does not remove its port delay.
+- **Next.** Track existing read beats, stage ownership and available backing writes on both branches. Compare inline forwarding, retained scratch and the early-copy control at the same reader deadlines.
+- **Stop.** A bypass must preserve the late exact head and both FC2 deadlines without hiding new storage or shared-port service.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-105) | Backpressure and downstream clipping give different exact state sizes on the same incoming stream. | Find the controlling blocked cut and best bypass on an existing mixed-graph calendar. |
+| [V2 · Unity](history/V2.md#v2-106) | Matched GRN endpoints expose different acceptance and rejection costs of conditional copy. | Determine whether existing reads or earlier scratch retirement make a joint bypass feasible. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |

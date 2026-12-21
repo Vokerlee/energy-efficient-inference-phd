@@ -2618,3 +2618,64 @@ upstream or replay it later,
 price those routes before
 applying the lower bound to
 a whole device.
+
+## When a conditional copy cannot preserve both branches
+
+Consider a format decision at which a success
+can overwrite data still owed to an exact later
+reader. A decision-time copy must read each
+old beat before its last permitted source slot.
+With a nonpreemptible copy that stages one beat
+and completes backing before the first overwrite,
+a sufficient fixed-calendar test is a continuous
+free window of the charged copy length before that
+overwrite, together with the staging and backing
+allocations. If the overwrite can move, require
+the new output times to meet their contracts.
+If the copy can be interleaved by beat, a
+separate test of beat dependencies and staging
+lifetimes can permit a smaller free window.
+A rejected format can keep its source numerically
+intact yet still miss a deadline if its late
+reader and the fallback use the same physical
+port. Both success and rejection therefore need
+a joint continuation with the same arena and
+remaining calendar.
+
+The [conditional GRN capture replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/df5a20b0853db9216ea8423994a0f4ab58d4ed0e/reports/statistics/2026-12-21-grn-decision-copy/README.md)
+reuses saved data and the constructed exact
+side reader from the
+[early-capture control](https://github.com/Vokerlee/tensor-inference-experiments/blob/738843fe1dc0137fcc865f828c0ab6ee84d4e848/reports/statistics/2026-12-20-grn-late-reader/README.md).
+The source head occupies 512 B. Copying it
+uses two result-port read beats and two
+serial backing-write beats. The new copy
+starts at certificate completion, before
+the two-beat destructive record write.
+It is not started after the logged commit
+event. Across eight accepts, this serial
+shift spends four of the original fourteen
+ticks of lead on each FC2 output. The shared
+arena peak rises from 49,408 B to 49,664 B
+because the staging beat overlaps the
+projected pair. A dedicated 256 B latch
+restores the original local peak with
+its own storage cost.
+
+The four reject cases still fail the original
+output contracts with that dedicated latch.
+Copying on reject delays both outputs by
+four model ticks. Keeping the original
+head for a resident side read preserves the
+first output but delays the final output
+by three. Thus the original early-copy
+control remains feasible where the three
+decision-time policies fail. These outcomes
+hold for the prescribed serial copy, fixed
+receiver schedule and immutable read of
+original values. They do not exclude an
+existing exact read feeding the backing
+write, a separately scheduled backing
+port or an earlier release of the projected
+pair. Those alternatives require a new
+service and ownership witness before
+being treated as cheaper.
