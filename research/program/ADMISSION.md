@@ -304,3 +304,73 @@ an indexed per-row queue only after proving which late quantities
 are row local. Where a statistic couples rows, compare sufficient
 summaries, retained input and paid recomputation across its cut.
 A larger reorder buffer cannot create missing numerical information.
+
+## A one-pass conservative certificate for a scale menu
+
+A histogram that discards lane addresses can merge safe and
+unsafe inputs. The [paired-code example](../../notes/supporting/paired-code-observations.tex)
+has the same scale, codes and residual multiset on two rows,
+but their receiver errors differ. Therefore collecting more
+global moments need not make a safe and useful gate. One
+possible small observation preserves a coarse distinction
+between lanes with different receiver sensitivity. The
+following bound allows that proposal to be evaluated before
+building a detector.
+
+Let a candidate quantizer round to the nearest integer multiple of
+$s>0$ with symmetric saturation at $\pm Ms$. For $a\ge0$ define
+$$
+f_s(a)=\max\big((a-Ms)_+,\,\min(a,s/2)\big).
+$$
+For $|x|\le a$ the quantization error obeys
+$|Q_s(x)-x|\le f_s(a)$. Inside the saturation interval, zero is
+an available level and a nearest level incurs error at most $s/2$.
+Outside it, the error is the excess over the largest level. Both
+branches are bounded by the displayed monotone envelope. If the
+positive and negative saturation magnitudes differ, use the smaller
+one for a symmetric bound or collect separate signed bins.
+
+Partition lanes into a compiler-declared set of groups $g$.
+For a matrix consumer $W$, give group $g$ a static bound
+$v_g\ge\max_{i\in g}\|W_{:,i}\|$ in the chosen receiver norm.
+While the original operand arrives, count $H_{gj}$ lanes in group
+$g$ whose magnitude falls in bin $j$ with upper endpoint $u_j$.
+For every $s$ in the supported scale menu the same counters give
+$$
+\|W(Q_s(x)-x)\|
+\le\sum_g v_g\sum_j H_{gj} f_s(u_j).
+$$
+This follows by applying the scalar envelope, summing over columns
+and using the triangle inequality. The matrix bound depends on
+weights and grouping, not on measured activation ranges. A
+subsequent vector operation is covered only when its amplification
+on the admitted domain has an independently justified bound. Include
+finite implementation error and a lower reference-norm bound when
+certifying relative accuracy. A cancellation or a small output
+norm can make the certificate too conservative.
+
+This is a way to evaluate a scale menu with one magnitude pass,
+not a zero-cost observer. The hardware needs group lookup,
+histogram updates, storage and a final comparison before the issue
+deadline. With fixed bins and scales, tabulate the coefficients
+$ v_g f_s(u_j)$ and use conservative rounding in the table and
+accumulator. Write down when the last needed bin count arrives.
+If the tile must issue earlier, wait only with an accounted raw
+reservation, or combine a prefix summary with a proved bound on
+the unseen suffix. Scale prediction from prior tiles alone does
+not certify that bound. The fixed precision baseline receives the
+same input placement and any already available exact statistics.
+
+For a concrete information discriminator, reuse the paired-code
+case with $u=1/512$, $s=1/127$ and columns
+$(1,0)$, $(0,0)$ and $(0,8)$. Put the last two lanes in different
+sensitivity groups. A bin covering $u$ then has charge zero when
+it belongs to the second lane and positive charge when it belongs
+to the third. The equal maximum and global histogram still do
+not discriminate. The bound above can also charge rounding to
+the first lane even though its particular value is exactly
+represented. Exact equality needs a finer known residual bound
+or a certified zero-residue flag. This example proves that the
+grouped observation can separate the two histories. It does not
+prove that this coarse bound admits either one at the stated RMS
+tolerance, or that more groups pay for themselves on a matrix tile.
