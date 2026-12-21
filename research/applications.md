@@ -1213,6 +1213,14 @@ capacity cost while the rejected path still misses both FC2 deadlines
 by four ticks. A resident rejection instead misses the final deadline
 by three. The early capture remains the control at the original cap.
 
+The [forwarding comparison](program/ARCHITECTURE.md#when-forwarding-a-paid-read-still-needs-a-queue)
+uses the same absolute calendar. Forking exact values as the
+producer publishes removes two port beats at unchanged modeled
+output times. Forking the existing rejection read on the shared
+port has enough time but adds 256 B to peak live storage.
+Moving those writes to a separate channel restores the local peak
+with the extra service resource accounted separately.
+
 For the LTX comparison against the archived direct route, the modeled
 local time falls from 40,112 to 29,356 ticks at 32 KiB. Even under the same
 service assumptions, a 10% end-to-end reduction would require this cut to

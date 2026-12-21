@@ -2679,3 +2679,86 @@ port or an earlier release of the projected
 pair. Those alternatives require a new
 service and ownership witness before
 being treated as cheaper.
+
+## When forwarding a paid read still needs a queue
+
+An exact value can be duplicated at its
+producer or at a read already required
+by the main graph. On a fixed primary
+calendar, take unit-size beats with
+ordered release times \(a_i\) at the
+forwarding point, one ordered backing
+writer and a common deadline. Let
+\(w_i\) be the start of the first free
+write slot at or after both \(a_i\)
+and completion of the previous write.
+Greedy placement minimizes every
+completion time by induction. At
+integer tick \(t\) the holding queue
+must count the beats with
+\(a_i\le t<w_i+1\), including the beat
+being written. Greedy choice also
+minimizes this occupancy pointwise
+among schedules of the same stream
+on that port. If this occupancy plus
+fixed arena allocations exceeds
+capacity, a later schedule of those
+same beats cannot cure the excess.
+Accounting changes if the writer
+can consume a beat without a holding
+slot or if the original source
+lease extends through delivery.
+
+The [GRN forwarding replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/5775998c15d1be28acc69c3835b103afe8b5bd42/reports/statistics/2026-12-21-grn-read-forwarding/README.md)
+keeps the original endpoint calendar.
+A copy from the producer's exact
+published output places both backing
+writes in ticks 24 and 25. Holding
+both words transiently needs 512 B.
+At this early event the arena has
+that slack in all twelve cases,
+with unchanged peak 49,408 B.
+The forwarded route avoids two
+serialized source reads and retains
+the original output times. It
+requires a physical fork of the
+already produced values.
+
+The rejected path can instead tap
+the main consumer's two exact
+head-read beats. The shared writer
+cannot drain the first during the
+second read, and a 512 B FIFO then
+raises the local peak to 49,664 B.
+There are enough write slots before
+the side deadline. The failure is
+the simultaneous resident state.
+A separate backing write channel
+can drain one beat while the other
+is read, giving 256 B FIFO and the
+original peak. The channel is an
+additional service resource. This
+is a conditional alternative to
+the producer fork, not a faster
+measured device.
+
+On acceptance, a different
+conditional layout keeps the
+aligned 512 B compact packet
+inside the departing 1,024 B
+projected-pair extent and uses
+256 B of its retired space
+for capture. The calendar
+fits 49,408 B and remains ten
+ticks earlier than matched raw,
+four ticks later than early
+capture. This assumes packing
+and retirement by certificate
+completion with no extra
+copy or live reader of the
+reused subrange. The overlay
+prices the lifetime and service.
+It does not establish those
+implementation properties or
+repair the late shared-port
+rejection on its own.
