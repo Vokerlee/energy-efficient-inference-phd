@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-092](history/V2.md#v2-092). Price a native scale-before-write event for late partner binding.
-- **Known.** A fixed early sum admits two exact later branches. Pending inverse state must survive; a late source can still choose its bank before it is written.
-- **Next.** Determine whether the needed headers, prepared weight alternatives and retained inverse state fit a same-deadline calendar.
-- **Stop.** A valid late partner is not a cheap selector if the chosen source bank or weight context has already been committed.
+- **Focus V2** · [V2-093](history/V2.md#v2-093). Check whether dynamic partner choices require independent state or a shared mode.
+- **Known.** With the early output retained, a shared decision can use the existing inverse state. Independent switches need one extra vector and lose another degree of reuse after the early output is discarded.
+- **Next.** Price the state and update path for the most useful admissible mode group, at the same early output deadline.
+- **Stop.** A logical readback counts only if it is physically available before any corrections consume or overwrite its state.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-092) | Early inverse information admits different exact continuations, whose feasibility depends on scale timing and address binding. | Find a real pre-placement numerical event and verify its physical route. |
+| [V2 · Unity](history/V2.md#v2-093) | Mode correlation and the lifetime of the completed early output determine the exact extra linear inverse state. | Verify a concrete correction and readback schedule under the existing update budget. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
