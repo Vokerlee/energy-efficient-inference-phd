@@ -2610,3 +2610,74 @@ layout candidate has to be rejected by
 a read-set or service incompatibility
 before the added mode metadata gets any
 credit.
+
+## The same command list can hide incompatible address histories
+
+The
+[SANA undisclosed-reader replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/33d0f88b143f7dfaa0c54163775b1863a6f316e3/reports/statistics/2026-12-20-sana-late-reader-prefix/README.md)
+permits two bank-local assignment histories at
+5,632 B. In the archived result, the grouped
+plans for request 0 and requests 8 or 17 have
+the same entire symbolic command prefix
+through tick 23, same bank allocation sizes
+and same aggregate boundary state. These
+commands carry panel IDs instead of resolved
+SRAM addresses. Consequently their equality
+does not establish an observation-blind
+pre-disclosure prefix.
+
+The [replay code](https://github.com/Vokerlee/tensor-inference-experiments/blob/33d0f88b143f7dfaa0c54163775b1863a6f316e3/scripts/check_sana_late_reader_prefix.py)
+assigns original panels by stream index parity
+and gives each new result the first free slot
+on its designated bank. At the grouping tick
+it releases already-read originals that are no
+longer possible late obligations. This binding
+rule determines the following address cut
+directly from the published command list.
+Use zero-based slots within bank zero.
+Before tick nine its four prior results
+\(0,2,4,6\) occupy slots \(9,1,2,3\);
+the six retained originals \(0,8,10,12,14,16\)
+occupy slots \(0,4,5,6,7,8\). All ten slots
+are therefore occupied.
+
+| Tick-nine knowledge | Required originals among 0 and 8 | Slot for new result 8 |
+|---|---|---|
+| No grouping signal | Both remain possible | None on bank zero in this prefix |
+| Group \(\{0\}\) | Keep original 0 | 4, released by original 8 |
+| Group \(\{8,17\}\) | Keep original 8 | 0, released by original 0 |
+
+Original 17 is in bank one and has not been
+read there at this point. The tick-nine
+command list contains the same write of
+result 8 and the same read of panel 9
+in both branches. The physical difference
+is the address and the original that stays
+live. No still-live original needs to be
+moved in this witness. Treating the write
+simply as “one output word” would erase
+the dependency on the signal. Conversely,
+charging a remap of a live original would
+overprice the demonstrated mechanism.
+
+Within the archived schedule menu, the
+two groups are sufficient for the matched
+34-tick bound and a common group fails.
+Thus at least two distinguishable messages
+are needed for this fixture and one bit
+suffices at the tested tick-nine delivery.
+The published search verifies tick ten
+already fails for the pinned grouping,
+not for every possible new interface or
+higher-bandwidth hint. The eventual exact
+request remains undisclosed until tick 23.
+This checks a concrete use of early
+information while leaving the source of
+that signal open. Since the late request
+is a controlled external choice on the
+same captured activations, a function of
+those activations alone cannot distinguish
+the two branches in this replay. A real
+reader descriptor would have to come
+from graph control or another source
+that changes with the reader choice.

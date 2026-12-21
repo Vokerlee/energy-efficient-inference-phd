@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [V2-078](history/V2.md#v2-078). Separate structural route knowledge from scheduling phase observations.
-- **Known.** Whole-subset layout compatibility determines the early message count. Pairwise compatibility can miss the shared-layout obstruction. Wan's phase notification does not change the layout.
-- **Next.** Seek an existing choice with actual differing legal prefixes, or use the criterion to explain why an archived selector has no physical advantage.
-- **Stop.** A larger message cannot improve a measured class if no earlier producer observation distinguishes its incompatible modes.
+- **Focus V2** · [V2-079](history/V2.md#v2-079). Find whether an actual reader descriptor can arrive before physical address binding.
+- **Known.** In the SANA fixture the same symbolic commands bind different addresses at tick nine. The bit releases one original without relocating another.
+- **Next.** Identify an existing graph control or scheduler event that supplies the reader class at a comparable cut.
+- **Stop.** A synthetic independent reader choice cannot be inferred from native activation values, and equal symbolic commands do not prove an equal live-prefix state.
 
 ## Questions for the defense
 
 | Question | Current answer | Missing evidence |
 |---|---|---|
 | [V1 · Contribution](history/V1.md#v1-028) | Exact device-choice conditions distinguish command partitioning from internal publication after pricing producer and receiver overhead. | Identify the cross-graph result and the limits of originality. |
-| [V2 · Unity](history/V2.md#v2-078) | Compatibility of whole route subsets determines required early layout information on a fixed resource budget. | Ground the mode classes and their distinguishing observation in a real issue path. |
+| [V2 · Unity](history/V2.md#v2-079) | Early reader knowledge can change exact address ownership without changing the symbolic command trace or moving a surviving source. | Verify where a native reader descriptor originates and when it arrives. |
 | [V3 · Prediction](history/V3.md#v3-007) | Existing normalizers require a separate check of inverse accuracy, actual reader obligations and availability. | Verify a full independent device-relevant schedule. |
 | [V4 · Originality](history/V4.md#v4-018) | Joint numeric and service certificates give a single-tile construction and explain when late metadata loses its net benefit. | Reconcile contribution scope with existing fusion and test the strongest predictive claim. |
 | [V5 · Application](history/V5.md#v5-006) | Existing reads can supply an exact residue if both K placement and bank windows permit it. | Price the producer layout and metadata on a real competing route. |
