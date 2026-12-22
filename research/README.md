@@ -27,6 +27,8 @@ the cost of learning a gain from the same stream that feeds a product.
 when the activation format must also influence which gate arrives first.
 [One output deadline](results.md#one-output-deadline) derives the
 conflict from the two branches and gives a counterexample at the same shapes.
+[Collective error](results.md#collective-error) extends the test to
+small contributions and a consumer that can accept intermediate sums.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

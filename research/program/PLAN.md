@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [One deadline](../results.md#one-output-deadline) can force [different issue orders](../results.md#precision-and-issue-order) at the same memory limit. A row-wise bypass at identical shapes shows why dependencies matter. The construction uses separated integer outputs and one-pass final delivery.
-- **Next.** Determine whether the forced-read argument survives when a receiver tolerates small individual errors but many omitted contributions can act together. Include the option of sending an intermediate representation if the downstream graph accepts it. Require a consequence for a class of graphs before choosing an application.
-- **Stop.** A legal partial representation or a common fixed order meeting the same final criterion defeats a necessity claim. Do not extend the integer example by changing sizes alone.
+- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Identify the central constructive result linking receiver accuracy, mandatory reads and feasible execution.
+- **Known.** [One deadline](../results.md#one-output-deadline) can force [different orders](../results.md#precision-and-issue-order). [Collective error](../results.md#collective-error) extends the separation to individually negligible contributions. Moving a transformation to the receiving side can remove the need for adaptation.
+- **Next.** State a single decision problem for a defined graph class. Compare retaining a summary, changing issue order and moving a transformation under one error and service contract. Identify which part of the decision follows from the combined argument and which steps reuse established tools.
+- **Stop.** A list of compatible lemmas is insufficient. Require a test that eliminates a design or produces a feasible one. Do not extend the example by another parameter sweep.
 
 ## Questions for the defense
 

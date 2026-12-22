@@ -31,6 +31,12 @@ handoff from one final deadline. To transfer its result, check the
 output contract, sensitivity to unread coordinates and whether the
 consumer can accept partial results. Shapes alone miss the row-wise bypass.
 
+[Step 29](../notes/core/collective-error-and-unread-inputs.pdf) extends
+the comparison to partial reads. Check which combinations of later
+coefficients can actually occur. A consumer that accepts row sums
+can move the mixing operation across the link. Include its storage
+and work when comparing orders.
+
 ## 1. Would a better precision decision save time?
 
 **Theory.** [Safe admission](../notes/supporting/safe-admission-coverage.pdf)

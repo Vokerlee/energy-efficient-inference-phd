@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Log}{\log_2}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cZ}{\mathcal Z}
+\setlength{\emergencystretch}{2em}
+\title{What must survive when each contribution\\is smaller than the output tolerance?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A dependence test based on one changed scalar fails when every such
+change fits the error budget. This note gives a replacement. One output
+bounds how many source values can remain unread. Another determines
+how many distinctions among the inputs must survive, even after
+approximation. The two bounds together can force a data-dependent
+order of matrix updates.
+
+\section{Separate the obligations of two receivers}
+Suppose an execution must commit to a first answer while another
+answer still depends on future data. Require absolute error at most
+$\epsilon$ per final scalar for every admitted input. We use two
+different tests.
+
+\paragraph{Read obligation.}
+Fix the observed transcript and an output already sent. Among all
+inputs consistent with that transcript, the range of its true value
+has width at most $2\epsilon$. For a scalar this condition also
+suffices for a common answer via the midpoint. For an affine function
+of independently varying unread coordinates the width is
+\[
+            \sum_{i\text{ unread}} |w_i|(h_i-l_i),
+\]
+where $w_i$ is the coefficient and $[l_i,h_i]$ the range with both
+endpoints attainable. For coupled inputs the extrema must be taken
+over jointly admissible completions. Repeated occurrences of the same
+coordinate must first be combined.
+
+\paragraph{Retention obligation.}
+Two earlier inputs may share a representation only if the answer
+required by each common future remains compatible. We must also
+charge information which can still be obtained by reading previously
+untouched source coordinates. Counting those coordinates as already
+stored overstates a memory lower bound. Giving the controller their
+addresses as an extra message can understate it.
+
+The \href{deadline-and-precision-order.pdf}{previous deadline argument}
+used individual sensitivity to force every read. Here neither the set
+of unread coordinates nor its size has to be fixed in advance.
+
+\newpage
+\section{A bound with data-dependent unread coordinates}
+Let $\cX$ be a finite family of earlier inputs and $\cZ$ a finite
+set of common legal continuations. All continuations leave the history
+up to a chosen cut unchanged for each $x\in\cX$. Denote the required
+remaining output by $F(x,z)$ for $z\in\cZ$, and put
+\[
+ d(x,x')=\max_{z\in\cZ}\|F(x,z)-F(x',z)\|_\infty .
+\]
+Let $K$ be the largest size of a subset of $\cX$ with pairwise
+distances at most $2\epsilon$. This diameter condition is necessary
+for a common approximation. No efficient reconstruction is assumed.
+
+\begin{theorem}
+Assume deterministic one-pass access to source coordinates with at
+most $b$ bits per value. At most $u$ variable source coordinates
+remain unread at the cut on each input. Past output cannot be read
+back. Count all data-dependent state, including addresses and control.
+If its capacity is $M$ bits then
+\[
+                     M+bu\ \ge\ \Log|\cX|-\Log K .
+\]
+\end{theorem}
+\begin{proof}
+Describe an input by its state and a string of at most $bu$ further
+bits, padded to that length. To generate the string, simulate the
+remaining computation for each future in a fixed order, restarting
+each simulation from the same state. Keep a common dictionary of
+source addresses across the simulations. On the first request for a
+variable source coordinate append its value and remember it. On
+subsequent requests across simulations reuse it. The union of these
+requests lies in the same unread set for this input and has size at
+most $u$. This uses the one-pass premise separately in every future.
+
+A decoder repeats the simulations. Each next address is determined
+by state, future and values received so far. The dictionary therefore
+needs no address bits in the string. Two inputs with the same description
+produce identical answers in all simulations. Their distance is at most
+$2\epsilon$, so at most $K$ inputs share one description. Counting
+descriptions proves the bound.
+\end{proof}
+
+The simulations are a counting device, never an execution on the
+accelerator. If a separate transcript of at most $p$ bits can also
+be retrieved after the cut, include it in the description and replace
+$M$ by $M+p$. If the earlier receiver accepts a different answer,
+the read obligation itself must be recomputed.
+
+\newpage
+\section{A mixed graph of two averages}
+Let $q=D$ be a positive even integer. The activation matrix
+$X\in\R^{D\times 2q}$ has entries $X_{ij}=1+c_{ij}/(L-1)$,
+where $c_{ij}\in\{0,\ldots,L-1\}$ and $L=2^b$. A column is narrow
+when all its codes lie on a specified grid of $2^a$ codes, $a<b$.
+At most $q$ columns are wide. All their positions are allowed.
+
+Let $C$ be a fixed $D\times D$ matrix with entries in $[1,2]$.
+For the implementation take a cyclic window of $D/2$ twos per row
+and ones elsewhere. A second operand has $D$ signed bytes $z_{kj}$
+per column. Define the two matrix-vector outputs by
+\[
+ S=X\mathbf 1,\qquad
+ B=\frac{CS}{2qD},\qquad
+ Y=\frac{Xg}{2q},\qquad
+ g_j=\begin{cases}
+     1,&\sum_{k=1}^D z_{kj}\le0,\\
+    -1,&\sum_{k=1}^D z_{kj}>0 .
+ \end{cases}
+\]
+The two averages share every activation. The first mixes rows. The
+second retains spatial positions but weights columns by a nonlinear
+reduction. A single activation changes any entry of $B$ by at most
+$1/(qD)$ and of $Y$ by at most $1/(2q)$. Even flipping a whole gate
+changes any entry of $Y$ by at most $2/q$.
+
+\paragraph{Service contract.}
+Both raw inputs are available immediately. Each service epoch admits
+at most $2D$ activation coordinates and $D$ gate samples. Every
+coordinate can be read once, in arbitrary scalar order. At the start
+of each epoch the port accepts one final scalar of either output in
+any order. All $2D$ entries are due within $3q$ epochs. No readback,
+spill, early summary from the gate producer or revision of a transmitted
+answer is available. Internal computation is unrestricted for the
+lower bound. A fixed gate list specifies the logical gate sample
+addresses, allowing stalls. Activation order, packing and arithmetic
+may still depend on the input. A list ending early can be padded by
+unused addresses.
+
+The distinction concerns which gate samples can be requested. A
+conditional program and a hardware selector can both implement this
+choice. The quantitative example prices a service envelope rather
+than physical latency.
+
+\newpage
+\section{A compulsory read volume without compulsory positions}
+Consider any fixed gate list. In its first $qD$ addresses at most
+$q$ columns can be complete. Choose $q$ other columns $J$ each
+having an unread sample outside this prefix. Let all codes in $J$
+vary freely and fix all others to zero. This respects the wide-column
+limit even when a variable column happens to be narrow. The family has
+$L^{qD}$ members.
+
+\paragraph{The time of the cut.}
+Use zero gate samples up to the start of epoch $q+1$, just after the
+emission opportunity and before any further reads. By this instant
+at least one answer must have been sent, since only $2q-1$ opportunities
+remain. For each column in $J$, a designated sample outside the prefix
+can independently be zero or one, all others remaining zero. Thus
+all $2^q$ signs on $J$ are still possible. No $Y_i$ can have been
+sent for $\epsilon<1/2$. Switching all these signs changes $Y_i$ by
+at least one, since $X_{ij}\ge1$.
+
+\paragraph{The number of deferred activation reads.}
+At least one $B_i$ has therefore left the device. Suppose $u_x$
+variable codes remain unread for the given input. Setting all these
+codes to opposite endpoints in two completions changes $B_i$ by at
+least $u_x/(2qD)$. Neither choice alters a prior read. Hence
+\[
+                u_x\le 4\epsilon qD .
+\]
+This constrains the number of unread values, without identifying
+any one of them. The device may leave different positions unread
+on different inputs.
+
+\paragraph{The distinctions required by the other branch.}
+For two inputs in this family the exact future distance is
+\[
+ d(X,X')=\frac{1}{2q(L-1)}
+                 \max_i\sum_{j\in J}|c_{ij}-c'_{ij}|.
+\]
+For a maximizing row choose the signs to reinforce its differences.
+These signs need only expose one row to violate a maximum-entry
+criterion. The triangle inequality gives the reverse bound. This
+step would fail if only a common sign were possible. It is the
+\href{../supporting/activation-error-direction.pdf}{direction of error}
+after a legal continuation that controls the count.
+
+\newpage
+\section{How much compression can approximation buy?}
+Put $\delta=4\epsilon$ and choose $0<z<1$. In a subset of diameter
+at most $2\epsilon$, fix one member. Relative to that member every row
+of every other code matrix differs on $J$ by an integer vector whose
+sum of absolute entries is at most $\delta q(L-1)$. The number of
+such vectors is bounded above by
+\[
+ z^{-\delta q(L-1)}
+     \left(\sum_{k\in\mathbb Z}z^{|k|}\right)^q
+       =\left[z^{-\delta(L-1)}\frac{1+z}{1-z}\right]^q .
+\]
+Each counted vector contributes at least $z^{\delta q(L-1)}$ to the sum.
+This argument overcounts differences that leave the finite alphabet,
+which is safe for an upper bound. Multiply over $D$ rows to bound $K$.
+
+\begin{theorem}
+With the two receivers above, any fixed gate list and any deterministic
+activation encoder require
+\[
+ \frac{M}{qD}\ \ge\
+ b(1-\delta)-\delta(L-1)\Log(1/z)
+                    -\Log\!\left(\frac{1+z}{1-z}\right).
+\]
+\end{theorem}
+\begin{proof}
+Apply Theorem 1 to $F=Y$ with the shared set of sign continuations of Section~4,
+$u\le\delta qD$ and the preceding bound on $K$.
+\end{proof}
+
+\paragraph{A sufficient comparison.}
+A policy can read two columns and settle a wide one first, keeping
+one deferred column per pair. At most $q/2$ deferred columns are wide.
+The deferred payload never exceeds $(a+b)qD/2$ bits. If $F_0$ bits
+cover all other storage, compare $(a+b)/2+F_0/(qD)$ to the right
+side of Theorem 2. A strictly smaller value separates the schedules.
+This is a sufficient test, not the exact threshold for every tolerance.
+
+For the concrete comparison set $b=8$, $a=4$ and $z=1/4$. Use the
+narrow grid $0,17,\ldots,255$. For $0<\epsilon\le1/2048$ the lower
+bound per variable code is at least
+\[
+              8-\frac{8+510}{512}-\Log(5/3)>6.25 .
+\]
+The tolerance is a parameter of this construction. It has not been
+inferred from a trained model.
+
+\newpage
+\section{An attainable bound at the same deadline}
+Take $q=D=8192$ and $\epsilon=1/2048$. The largest effect of one
+gate is at most half the allowed error. A single activation has still
+less influence. Nonetheless any fixed gate list needs more than
+$6.25qD$ bits, or 50 MiB, since $qD$ bits equal 8 MiB.
+
+\paragraph{Schedule.}
+During each of the first $q$ epochs read a pair of columns and accumulate
+their row sums. Detect narrow columns by testing grid membership during
+intake. Pick a wide member if present, breaking ties by position. Read
+its $D$ gate samples, reduce them and update the signed row sums.
+Push the other column on a stack with its width and identity within
+the pair. No future formats are required.
+
+The row sums are complete at the end of epoch $q$. Compute $B_1$ then,
+and send one $B_i$ per epoch in the next $q$ epochs, preparing the next
+entry while retiring one deferred column in reverse pair order.
+The second branch is complete at the end of epoch $2q$. Send $Y$ in
+the last $q$ epochs.
+
+\paragraph{Accounting.}
+Use integer numerators throughout. The unsigned and signed row sums
+of $255+c_{ij}$ fit 32 bits. A gate sum fits 32 bits as well. The
+weighted total for one $B_i$ is at most $2D\cdot2q\cdot510$ and fits
+64 bits. The two output scales are fixed. The link accepts one 64-bit
+numerator per epoch with the appropriate known scale.
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Reserved variable state & Bits\\
+\hline
+Packed deferred columns & $6qD$\\
+Two input columns & $16D$\\
+Two arrays of row sums & $64D$\\
+Flags, stack pointer, arithmetic and control allowance & $48D$\\
+\hline
+Sufficient peak & $6qD+128D$\\
+\hline
+\end{tabular}
+\end{center}
+Two flags per pair suffice for the stack. The remaining allowance
+covers counters and scalar registers. The peak is 48.125 MiB. Allow
+$64D$ local scalar operations per epoch including lookup, additions,
+packing, local transfers and one length-$D$ weighted sum. These loops
+use at most $2D$ source codes, $D$ gate samples and one deferred
+column in an epoch. The comparison uses abstract operation budgets,
+not hardware cycles.
+
+\newpage
+\section{Two controls for the same sources of error}
+\paragraph{Restrict the possible directions.}
+Give all columns one common sign determined by the sign of the sum
+of all $2qD$ gate samples. The sign can still be unknown until the
+last read. Now $Y=gS/(2q)$ for that scalar $g$. Any activation change
+with zero row sums over channels cancels exactly, including in $B$.
+Read activations in a fixed order over the first $q$ epochs and keep
+only $S$. Reduce the gate samples in any fixed order over $2q$ epochs,
+using a 64-bit total. Send $B$ then $Y$ as before. No deferred activation
+columns are needed. The time of disclosure alone cannot justify the
+previous lower bound.
+
+\paragraph{Keep the original function but move one operation.}
+Suppose the downstream consumer accepts exact $S_i$ in place of
+$B_i$ and can apply $C$ locally. Keep independent gate signs, the same
+source limits and the same link width. Reduce column $j$ in epoch $j$.
+Read the $2q=2D$ activation codes of row $i$ in epoch $q+i-1$ and send
+$S_i$ at the start of the next epoch. Fold already known gates into
+$Y_i$. Keep the other codes until their gates arrive. At each epoch
+retire older codes for the current gate before adding new pending ones.
+
+After row $i$, exactly $i(q+1-i)$ codes are pending. With even $q$ the
+maximum is $q^2/4+q/2$. Lifetimes are fixed. Reuse a free byte slot at
+each arrival and release it at its last read. A fixed address schedule
+suffices. The resulting payload is $2qD+4D$ bits. Allow another $128D$
+bits for row staging, gate flags, the signed sums, downstream storage of
+$S$ and control. In the last $q$ epochs the consumer computes one row
+of $CS$ per epoch while $Y$ arrives. Both results are ready by the same
+deadline, within the same scalar work allowance. The total storage
+bound is below 17 MiB including the consumer. This bypass changes
+the permitted link representation and the site of computation.
+
+\paragraph{Basis and boundaries.}
+The \href{decision-memory-across-cuts.pdf}{state distinction argument}
+and the \href{../supporting/cancellation-at-a-stream-cut.pdf}{cancellation analysis}
+motivate the comparison. The lower bound needs worst-case accuracy,
+the admitted independent completions and one-pass raw access. Correlated
+features, an average-loss objective or a different interface require a
+new bound. The examples establish a conditional separation without
+claiming a deployment speedup.
+\end{document}

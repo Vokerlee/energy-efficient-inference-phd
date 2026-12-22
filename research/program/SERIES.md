@@ -14,7 +14,8 @@ condition is necessary but does not itself give priority or authorize work.
 legal continuations. A numerically acceptable summary must also support
 future updates and causal decisions. Independent cut minima can conflict.
 
-**Basis.** [Successive cuts](../../notes/core/decision-memory-across-cuts.tex),
+**Basis.** [Partial reads and joint error](../results.md#collective-error),
+[successive cuts](../../notes/core/decision-memory-across-cuts.tex),
 [matrix bounds](../results.md#matrix-memory),
 [packet bound](history/V2.md#v2-006),
 [late receiver](history/V2.md#v2-099) and
@@ -103,14 +104,15 @@ alternatives and needs a specific unresolved service comparison.
 
 **Status.** active
 
-**Conclusion.** A shared device can cost more than its hardest graph.
-Gates and sums force state. Safe modes need not capture useful error.
-Early information can replace directions but cost live rows.
-A common worst case favors a fixed order. With changing precision
-patterns, final output dependencies can force adaptive issue under
-a capacity limit. A row-wise bypass shows that shapes are insufficient.
+**Conclusion.** The hardest graph may underprice a shared device.
+Safe modes need not capture useful error. Early information can
+replace directions but cost live rows. Collective errors can force
+adaptive issue even when each individual effect fits the tolerance.
+A common sign allows cancellation. Moving a transformation across
+the link can restore a fixed schedule at the same deadline.
 
-**Basis.** [Common deadline](history/V2.md#v2-170),
+**Basis.** [Collective error and bypass](history/V2.md#v2-171),
+[common deadline](history/V2.md#v2-170),
 [precision and order](history/V2.md#v2-169),
 [read order and live state](history/V2.md#v2-168),
 [early bits and rank](history/V2.md#v2-167),
@@ -135,5 +137,5 @@ requires reservations and a legal program per closed choice. Neither
 excludes other routes. Safe masks need not be minimal. Representative
 sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** A receiver obligation or permitted intermediate
-representation changes the forced-read test or the feasible order.
+**Reopen when.** A joint placement and order decision follows from
+the bound or a domain changes the admissible future responses.

@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Collective error
+
+[Partial reads and future responses](../notes/core/collective-error-and-unread-inputs.pdf) · [TeX](../notes/core/collective-error-and-unread-inputs.tex)
+
+An early scalar answer with absolute tolerance $\epsilon$ leaves at
+most $2\epsilon$ of variation over its possible completions. A second
+receiver determines how many earlier inputs remain distinguishable.
+For a finite family $X$, let $K$ be the maximum size of a subset whose
+remaining answers differ by at most $2\epsilon$ under every common
+future. With at most $u$ unread variable coordinates of $b$ bits each,
+one-pass state satisfies $M+bu\ge\log_2(|X|/K)$. Simulating all futures
+from the same state accounts for adaptive unread positions without
+transmitting their addresses separately.
+
+In a two-average construction, no individual activation or gate changes
+an answer by the tolerance. Independent future signs can still reinforce
+a whole row of discrepancies. At a shared deadline every fixed gate
+list requires more than 50 MiB, while a pair rule fits 48.125 MiB.
+A common sign allows cancellation. Keeping independent signs and
+sending row sums instead of the mixed output gives a fixed schedule
+below 17 MiB including the consumer. These are service-model bounds at
+a chosen worst-case tolerance. The interface change relocates work.
+
 ## One output deadline
 
 [Forced reads and a causal schedule](../notes/core/deadline-and-precision-order.pdf) · [TeX](../notes/core/deadline-and-precision-order.tex)
