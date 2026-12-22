@@ -32,14 +32,15 @@ identified contribution relative to the closest existing apparatus.
 
 ## V2
 
-**Answer.** Partial. Gates and shared sums can force state. Linear
-reader Gram operators locate safe corrections without promising gain.
-Early bits can replace directions but may cost live matrix rows.
-A common worst case can make fixed order optimal. With variable
-precision patterns, a covering bound instead separates one, two
-and unrestricted early choices at a common deadline.
+**Answer.** Partial. Gates and shared sums force state. Linear readers
+restrict safe corrections. Early bits can replace directions at the
+cost of live rows. A common worst case permits a fixed order.
+With variable precision, output sensitivity and one final deadline
+can instead force an order choice. A pair rule strictly beats every
+fixed gate list in a one-pass family. Row independence permits a bypass.
 
-**Basis.** [Precision and order](../../notes/core/precision-and-issue-order.tex),
+**Basis.** [Output deadline](../../notes/core/deadline-and-precision-order.tex),
+[order choices](../../notes/core/precision-and-issue-order.tex),
 [schedule and rank](../../notes/core/reading-before-release.tex),
 [rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
 [placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
@@ -51,11 +52,11 @@ and unrestricted early choices at a common deadline.
 [programs](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive when a domain forces the overlap and limited early
-access even after compiler transformations. Input-dependent order
-alone does not require a dedicated hardware unit.
+**Missing.** Transfer the forced-read test to a meaningful receiver
+tolerance and legal downstream interface. Partial outputs or weak
+influence can break the proof.
 
-**Reviewed through.** [V2-169](history/V2.md#v2-169).
+**Reviewed through.** [V2-170](history/V2.md#v2-170).
 
 ## V3
 

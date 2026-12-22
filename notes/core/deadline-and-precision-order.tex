@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Log}{\log_2}
+\setlength{\emergencystretch}{2em}
+\title{When a common output deadline forces\\precision-dependent issue order}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two branches share activations. One mixes spatial positions. The other
+weights channel groups by coefficients computed from a second operand.
+All inputs are available from the start. Only the final deadline is
+specified. Can a compiler avoid retaining wide activations by delaying
+their reads or advancing coefficient production?
+
+\section{What has to be derived}
+The \href{precision-and-issue-order.pdf}{preceding order bound} imposed
+an incoming allocation between two batches of gate requests. Here
+both outputs are computed from the same input. There is no independent
+incoming allocation, designated handoff or externally supplied format
+mask. We infer a time when the activation source must already have been
+read but the second branch still needs information about its values.
+
+The argument has three independent steps.
+\begin{enumerate}
+\item Final output service and sensitivity to individual input values
+force reads even after fusion, reassociation or reordered output.
+\item An unresolved gate makes different values of a consumed activation
+distinguishable at the receiver. This gives a storage lower bound for
+every implementation with a fixed gate read order.
+\item A causal policy observes two activation tiles at a time. It
+meets the same deadline with a smaller peak store. Removing the
+cross-row dependence permits a cheaper fixed schedule.
+\end{enumerate}
+
+\paragraph{Scope.}
+The interface accepts one pass over raw inputs and only final scalar
+outputs. It cannot read back emitted values. We allow arbitrary local
+encodings and all computations consistent with that interface. A fixed
+gate order means a fixed sequence of logical sample addresses. It may
+use the full activation data to change its packing, arithmetic, input
+order on the activation port and output order. Conditional software
+that changes the logical sample addresses implements adaptive issue.
+The result separates two capabilities, independently of their location
+in hardware or software.
+
+\newpage
+\section{A test using dependencies of the final outputs}
+Let $B$ and $Y$ have $b$ and $y$ scalar entries. Both are due within
+$T$ epochs. Each epoch starts with room to emit at most $w$ final
+entries, followed by reads and computation. At the start of epoch
+$t+1$, just after the emission opportunity and before new reads, at least
+\[
+                 e(t)=\max\{0,b+y-w(T-t-1)\}
+\]
+entries must have been emitted. If no entry of $Y$ can yet be determined
+on a chosen input family, all these entries belong to $B$.
+
+For each entry $i$ of $B$ let $D_i$ contain coordinates which, on
+every input in the family, can individually change that entry by more
+than twice the allowed absolute error, with everything else fixed.
+These are functional dependencies. A mere path in the graph does not
+suffice. Even if the device selects the output order, it has consumed
+at least the following set of coordinates:
+\[
+      C(t)=\bigcap_{\substack{I\subseteq [b]\\|I|=e(t)}}
+                \ \bigcup_{i\in I}D_i ,
+        \qquad [b]=\{1,\ldots,b\}.
+\]
+Indeed, if an emitted entry still had an unread sensitive coordinate,
+the two possible completions would give the same transcript but
+require disjoint answers. Use this test only for $e(t)\le b$. A larger
+requirement while $Y$ is unavailable is already infeasible.
+
+\paragraph{From consumed coordinates to bits.}
+Partition the activations into groups. Suppose that for each group
+$j$ outside a set $J$ of already covered gates we can independently
+vary $N_j$ assignments to its consumed coordinates in $C(t)$, keeping
+all other inputs fixed on a common gate history. Suppose also that two
+assignments differing in that group require different remaining answers
+for some common legal continuation of the unread gate samples. Then
+\[
+                       M\ \ge\ \sum_{j\notin J}\Log N_j
+\]
+bits of state are necessary. Otherwise two histories have identical
+state and cannot answer the distinguishing continuation. All input
+values that can vary have already been read, and past output is
+unavailable. The argument counts all persistent information, including
+addresses, controller state, pending transfers and partial results.
+
+This test may be weak. For example, different possible output subsets
+may have disjoint dependencies. The empty intersection alone cannot
+establish a feasible schedule. We give one explicitly in Section~7.
+
+\newpage
+\section{Two projections and a reduction}
+Take an even integer $q\ge2$, $n=q$ and $D=n^2$. There are $2q$
+activation tiles $X_j\in\R^{n\times n}$, each with $D$ byte codes.
+Write $X_j=1+u_j$ entrywise, with $u_j$ unsigned eight-bit codes.
+Exactly $q$ tiles are wide. In a narrow tile every code is a multiple
+of 16, so storing its high nibble is lossless. Any other tile is wide.
+The positions of the wide tiles are arbitrary. Their detection requires
+only the OR of the low nibbles per tile. The two alphabet sizes are
+\[
+                      L=2^{4D},\qquad H=2^{8D}-2^{4D}.
+\]
+
+Put $J_n=\ones\ones^\top$ for the all-ones matrix of order $n$.
+Take $A=I+J_n$ and $W_j=J_n+P_j$ for fixed permutation matrices $P_j$.
+These are positive integer matrices. Each $W_j$ is invertible, since
+$W_j=(I+J_n)P_j$ and $I+J_n$ has eigenvalues $1$ and $n+1$.
+Define
+\[
+ Z_j=X_jW_j,\qquad
+ B=A\sum_{j=1}^{2q}Z_j,\qquad
+ Y=\sum_{j=1}^{2q}a_jZ_j,\qquad
+ a_j=1+\mathbf 1_{\{\sum_{i=1}^{f} z_{ji}>0\}} .
+\]
+The second input contains independent signed byte samples $z_{ji}$.
+The port supplies raw samples, not their sums. Set $f=256$ for the
+worked schedule. Each output entry must be within $\epsilon<1/2$
+of its exact value. Arithmetic in the construction is exact.
+
+\paragraph{Service contract.}
+Both inputs are available at epoch one. Read up to $2D$ activation
+codes and $f$ gate samples per epoch. No input coordinate may be
+fetched twice. Reads can be interleaved at scalar granularity.
+At the start of each epoch the write-only output port accepts up
+to $n$ final entries, with arbitrary addresses across the two outputs.
+No partial sums, coded surrogates or later revisions are accepted.
+The deadline is $T=3q+\ell$ with integer $0\le\ell<q$.
+There are no intermediate deadlines.
+
+A fixed gate program can interleave groups, preview individual samples
+and stall. Its reads follow one list of distinct addresses independent
+of the activations. A fixed list can be extended by unused addresses.
+Changes to the logical list in response to data are precisely the
+capability being tested.
+
+\newpage
+\section{No fixed gate order escapes the cut}
+\begin{theorem}
+Under the preceding contract every fixed gate order requires at least
+\[
+                         \left\lceil(q-\ell)\Log H\right\rceil
+\]
+bits of peak state. The lower bound allows unlimited local arithmetic.
+\end{theorem}
+\begin{proof}
+Set all gate samples to zero. Until all samples have been inspected,
+a single unread one can change from zero to one and toggle its gate.
+Each $Z_j$ is strictly positive in every entry. Therefore no entry of
+$Y$ can yet have been emitted. Reading all samples needs $2q$ epochs.
+
+Consider the start of epoch $q+\ell+1$. If no output is sent by this
+point, only $2q-1$ emission opportunities remain, insufficient for
+$2n^2$ entries at width $n=q$. Thus some entry of $B$ must be sent
+by this instant. It uses only information available by the end of
+epoch $t=q+\ell$. This is the test of Section~2 applied just after
+the emission opportunity and before the next reads.
+
+Every scalar code is sensitive for every entry of $B$. Even holding
+the tile type fixed, a narrow code has 16 choices. A wide tile with
+only one possible nonzero low nibble still admits 240 choices at that
+coordinate. Positivity of $A,W_j$ gives a nonzero integer output change.
+Thus every activation coordinate must have been read by epoch $t$.
+This conclusion does not depend on executing either product literally.
+
+At most $t$ groups can be complete in the first $tf$ addresses of the
+fixed gate list. Pick $q-\ell$ groups outside that set and make them
+wide. Complete the pattern with any other $\ell$ wide tiles. Vary only
+the first $q-\ell$ wide tiles, independently over their full alphabets.
+Every selected group has a common sample address outside the prefix.
+
+Suppose two histories share a state at the cut. For a differing group
+$j$, compare the zero continuation with one changing that common
+unread sample to one. Within each continuation the implementation
+must give the same $Y$ for both histories. Since true outputs are
+integers and $2\epsilon<1$, their exact values must agree. Subtracting
+the two equalities gives $(X_j-X'_j)W_j=0$, contradicting invertibility.
+Consequently all $H^{q-\ell}$ states must be distinct.
+\end{proof}
+
+\newpage
+\section{An online schedule using only the current pair}
+In epochs $i=1,\ldots,q$, read tiles $2i-1,2i$. Inspect their
+low nibbles during intake. Reduce one complete group of gate samples
+for a wide tile if the pair contains one, taking the first on a tie.
+Form both $Z_j$ in turn, add their $AZ_j$ contributions to $B$ and
+add the selected $a_jZ_j$ to $Y$. Store the other activation tile at
+its actual width, with a record of the choice. No future tile is known.
+
+At the end of epoch $q$, $B$ is ready. During epochs $q+1$ through
+$2q$ emit one row of $B$ per epoch while finishing one deferred group.
+Retrieve its stored activation, reduce its gate, recompute its $Z_j$
+and accumulate into $Y$. During the last $q$ epochs emit $Y$.
+The construction finishes at $3q$ even when extra slack is permitted.
+
+\begin{theorem}
+The deferred activation payload never exceeds $6qD$ bits. If $F$
+bits suffice for all other simultaneous state, this schedule strictly
+beats every fixed gate order whenever
+\[
+             6qD+F < \left\lceil(q-\ell)\Log H\right\rceil .
+\]
+\end{theorem}
+\begin{proof}
+There is at most one deferred tile per pair. A wide one is deferred
+only in a pair of two wide tiles. Since there are $q$ wide tiles,
+at most $q/2$ deferred tiles are wide. The largest possible stack is
+therefore $4qD+4(q/2)D=6qD$. Its size is nondecreasing during intake
+and nonincreasing during retirement. Apply Theorem~1.
+\end{proof}
+
+\paragraph{Limit of the claim.}
+The construction is sufficient. It need not minimize adaptive storage.
+The fixed comparison includes any data-dependent compression and any
+activation order while holding the logical gate list fixed. Even an
+exactly factored version of the positive matrices is subject to the
+same dependency argument. The separation is about a real choice of
+addresses, not a particular layout of the issue logic.
+
+\newpage
+\section{A finite resource witness}
+Choose $n=q=128$, $D=16{,}384$. The two matrix outputs each have
+$D$ entries. $Z_j$ is at most $256(n+1)$ entrywise. $B$ and $Y$
+are bounded by $2q\cdot256(n+1)^2$ and $4q\cdot256(n+1)$.
+All partial sums fit signed 32-bit words. A signed 16-bit register
+holds a full reduction of 256 signed bytes.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+Simultaneous provision & Bits\\
+\hline
+Deferred activations, packed stack & $768D$\\
+Two full byte tiles for intake & $16D$\\
+Two output accumulators and one reusable $Z_j$ & $96D$\\
+Control, addresses, masks and scalar scratch & $D$\\
+\hline
+Sufficient peak & $881D$\\
+\hline
+\end{tabular}
+\end{center}
+Pop in reverse pair order. Two bits per pair identify the deferred
+tile and its width. One stack pointer suffices. Of the $D$ control
+bits, 256 cover these flags, 256 more cover the current permutation
+index and control flags, and 32 registers of 32 bits suffice for loop
+indices, addresses, gate reduction and scalar arithmetic. The remaining
+allowance can stage a 128-word output row. Fixed permutations may be
+cyclic shifts generated from $j$. No variable lookup table is needed.
+
+\paragraph{An epoch is a service budget.}
+Allow an output-row transfer, $2D$ source-byte slots, $f$ gate-sample
+slots, $4n^3$ integer multiply-accumulates and $16D$ scalar operations
+for inspection, packing, transfers within the store and scaled additions.
+A multiply-accumulate includes its operand reads and accumulator update.
+Allow byte transfers with nibble packing in the local store. These
+services can be serialized in the order of Section~5. The first phase
+uses two products $X_jW_j$ and two $AZ_j$ per epoch. The retirement
+phase uses one recomputed product. The common budget includes this
+recomputation. No claim about physical clock rate or energy follows.
+
+\paragraph{Strict interval.}
+With zero slack the fixed lower bound is $1024D$ bits, exactly
+2048 KiB. Indeed $H=2^{8D}(1-2^{-4D})$ and
+$(1-2^{-4D})^{128}>1/2$. The adaptive peak is at most 1762 KiB.
+The separation persists through $\ell=17$, since $8(128-17)=888>881$.
+At 18 extra epochs this test no longer separates the two. It does
+not certify a fixed implementation at that point.
+
+\newpage
+\section{Two ways the obstruction can disappear}
+\paragraph{Change just the spatial dependence.}
+Replace $A$ by $I$, preserving the tensor shapes, final deadline $3q$,
+ports and all other data. Now $B$ is row-separable. Use a fixed
+gate order, reducing group $j$ in epoch $j$ for $j=1,\ldots,2q$.
+Start reading activation row $i$ across all groups in epoch $q+i-1$,
+for $i=1,\ldots,q$. The $2qn=2D$ codes fit the epoch. Form its row
+of $B$ and emit it at the start of the next epoch. Fold all groups
+whose gates are ready into $Y$ and retain raw row segments for the
+others. Each new gate also retires its group in all earlier rows.
+All of $Y$ is ready at the end of epoch $2q$.
+
+Retire previous segments before adding new ones. Immediately after
+row $i$ there are $i(q+1-i)$ retained segments of $n$ bytes each.
+For $q=128$ the maximum is 4160 segments, or $32.5D$ bytes.
+Use $33D$ bytes. Each segment has a fixed lifetime. Assign its slot
+to any free one at its start and release on its last read. A fixed
+address schedule can implement this assignment with no data-dependent
+allocation. The same $113D$ bits of other state easily include the
+$2q$ gate bits. The total is at most $377D$ bits, or 754 KiB.
+The current row and earlier segments need at most $2qn^2+n^3$
+multiply-accumulates per epoch, within the original budget.
+This route exploits the fact that the first completed row needs
+no activation from the last row.
+
+\paragraph{Relax only the deadline.}
+Restore the dense $A$. At $T=4q$, read one tile with its gate per
+epoch for $2q$ epochs and accumulate both outputs. Emit them in
+the remaining $2q$ epochs. This fixed order uses no deferred tiles.
+It fits the original service envelope and the $113D$ auxiliary budget.
+
+\paragraph{Design implication.}
+Early output sensitivity, limited gate production and moving precision
+patterns are separate premises. Check all three before pricing adaptive
+issue. A streamed partial-output interface, rereading activations,
+an upstream gate summary or extra output service changes the test.
+These constructions use a common mathematical graph family. They do
+not establish which premises hold on a measured network.
+\end{document}

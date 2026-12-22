@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Shared reads](../results.md#reading-before-release) can make a fixed order optimal. [Precision patterns](../results.md#precision-and-issue-order) can force different orders even with arbitrary compression. The separation requires late coefficients and simultaneous live tensors.
-- **Next.** Determine whether the graph and its deadlines force those conditions after the compiler may move either branch. Compare producing the coefficients early, admitting the other tensor later and changing the issue order at runtime. Derive which capability changes feasibility.
-- **Stop.** A legal fixed schedule bypassing the overlap defeats this argument for that class. Require an unavoidable conflict before proposing a device extension or opening a measurement series.
+- **Known.** [One deadline](../results.md#one-output-deadline) can force [different issue orders](../results.md#precision-and-issue-order) at the same memory limit. A row-wise bypass at identical shapes shows why dependencies matter. The construction uses separated integer outputs and one-pass final delivery.
+- **Next.** Determine whether the forced-read argument survives when a receiver tolerates small individual errors but many omitted contributions can act together. Include the option of sending an intermediate representation if the downstream graph accepts it. Require a consequence for a class of graphs before choosing an application.
+- **Stop.** A legal partial representation or a common fixed order meeting the same final criterion defeats a necessity claim. Do not extend the integer example by changing sizes alone.
 
 ## Questions for the defense
 

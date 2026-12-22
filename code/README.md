@@ -26,6 +26,11 @@ formats and compression. Vary only the permitted logical gate requests.
 Check the early read limit and the simultaneous allocation first.
 No captured workload here establishes those premises.
 
+[Step 28](../notes/core/deadline-and-precision-order.pdf) derives a
+handoff from one final deadline. To transfer its result, check the
+output contract, sensitivity to unread coordinates and whether the
+consumer can accept partial results. Shapes alone miss the row-wise bypass.
+
 ## 1. Would a better precision decision save time?
 
 **Theory.** [Safe admission](../notes/supporting/safe-admission-coverage.pdf)
