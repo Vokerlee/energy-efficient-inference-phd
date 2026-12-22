@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Routing and retention
+
+[Joint capacity proof](../notes/core/routing-and-retained-activations.pdf) · [TeX](../notes/core/routing-and-retained-activations.tex)
+
+At a known handoff, the same receiver record must support the early
+interface, the sender's remaining state and every possible late message.
+For exact linear records, intersect its row space with each required
+output space. If the requirements share a coordinate basis, selecting
+coordinates suffices even against dense linear codes.
+
+For $t$ independent candidate blocks of $m$ symbols each, an independent
+early scalar and one late request, the minimum useful receiver record is
+$\max(t(m-\ell),tm-r)$, given sender storage $r$ and late transfer
+$0\le\ell<m$. It must fit both receiver storage and the early transfer
+after reserving the scalar. This also covers arbitrary deterministic
+coding of full finite products with exact answers. The proof constructs
+a placement and optimizes how many binary route questions to ask when
+they compete with early transfers. Eight routes can force exactly two
+questions even with variable-depth policies.
+
+For linear records on the unit ball with the early answer exact, the
+same block test holds below worst-case Euclidean error $1/\sqrt{t}$
+at a leaf. Equality can permit a smaller dense record. These are service
+and approximation conditions. A graph must supply the route questions,
+independent inputs and residual budgets before this predicts a schedule.
+
 ## Collective error
 
 [Partial reads and future responses](../notes/core/collective-error-and-unread-inputs.pdf) · [TeX](../notes/core/collective-error-and-unread-inputs.tex)

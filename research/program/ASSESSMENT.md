@@ -14,21 +14,24 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** Partial. The record contains conditional information bounds,
-matching constructions and counterexamples to independently minimizing
-numerical state and physical resources. A defensible contribution must
-identify which of these supplies a general, constructive result beyond the
-underlying established mathematical tools.
+**Answer.** Partial. At one handoff, a shared receiver record gives a
+constructive test for exact linear transfers. For independent candidate
+blocks the test yields the maximum number of routes under a shared
+deadline, including variable-depth decisions and arbitrary exact finite
+codes. Partial selection can be compulsory. A sharp error example shows
+where linear mixing first saves storage in a specified family.
 
-**Basis.** [Dependency construction](../../notes/core/substitutions-from-graph-dependencies.tex),
-[family selection](../../notes/supporting/graphs-preserving-resource-requirements.tex),
-[successive cuts](../../notes/core/decision-memory-across-cuts.tex) and
-[grouped findings](SERIES.md#information).
+**Basis.** [Routing law](../results.md#routing-and-retention),
+[read obligation](../results.md#collective-error),
+[successive cuts](../../notes/core/decision-memory-across-cuts.tex)
+and [grouped findings](SERIES.md#information).
 
-**Missing.** A compact central statement, explicit assumptions and an
-identified contribution relative to the closest existing apparatus.
+**Missing.** Separate the joint decision from existing placement and
+communication results at matched assumptions. Establish which real
+graph supplies the route queries and the residual service capacities.
+A one-cut solution does not compose automatically across a graph.
 
-**Reviewed through.** [V1-028](history/V1.md#v1-028).
+**Reviewed through.** [V1-029](history/V1.md#v1-029).
 
 ## V2
 
