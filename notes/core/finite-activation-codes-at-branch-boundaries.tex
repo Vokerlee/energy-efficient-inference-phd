@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{2em}
+\title{When one branch bit changes the precision\\of an activation record}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+Two graphs can have identical worst errors from dropping a selector
+and identical tests on each output row, yet need different numbers of
+bits to transmit a common activation. We derive the dependence on the
+rows that exhaust their error allowances at the same input. A finite
+set of inputs then supplies a direct test of a hardware choice.
+
+\section{Start at the final tensor}
+Let a matrix stage supply a vector $z$. A score difference
+$g(z)=a^\top z+b$ with $a\ne0$ selects one of two affine continuations
+$G_+(z),G_-(z)$, measured at the final tensor. Work inside one region
+where the stated affine maps apply. The selected output is required
+within absolute error $\varepsilon$ in every coordinate.
+
+If the continuations agree on a relatively open patch of $g=0$, then
+\[
+                   G_+(z)-G_-(z)=v g(z)
+\]
+for a fixed vector $v$. Indeed each affine difference vanishes along
+every tangent direction of that hyperplane and at one point on it.
+Thus on $|g|\le\eta$, always executing one branch costs at most
+$\|v\|_\infty\eta$ in output error. If both maps can be evaluated,
+their midpoint halves the bound. Evaluation and storage of that
+midpoint still have to fit. When the difference is nonzero at a tie,
+arbitrarily small score changes can instead separate the two limits.
+Two outputs more than $2\varepsilon$ apart cannot share one answer.
+
+\paragraph{Question at the interface.}
+How many messages suffice if the score path gives only partial
+information about the branch? \href{routing-and-retained-activations.pdf}
+{Note 30} treated exact block requests and linear records on a ball.
+\href{score-observations-and-placement.pdf}{Note 31} priced information
+about a maximum. Here we permit any deterministic finite encoder of
+the payload and place the error test after the downstream maps.
+The derivation below uses interval intersection, Euclidean geometry
+and elementary covering arguments. It assumes no workload measurements.
+
+\newpage
+\section{What is observed and what must be encoded?}
+The payload $w\in\R^n$ ranges over the closed Euclidean unit ball.
+For route $j$ the true output is $A_jw\in\R^m$. There are finitely many
+routes, partitioned into groups $G$. The sender sees $w$ alone.
+The decoder receives its message and later the group of the true route.
+All routes can accompany every $w$. One group means no route signal.
+Singleton groups reveal the exact route. The decoder may be nonlinear.
+No replay, feedback, or extra information through timing is available.
+
+Let $M(\varepsilon)$ be the minimum message count, possibly infinite,
+that guarantees the output tolerance for every input and route.
+The fixed-length payload budget is $\lceil\log_2 M\rceil$ bits.
+Route communication is priced separately. For output $i$ and group
+$G$, define the set $S$ of row vectors $a$ giving $a^\top w$ in that
+coordinate across the group. Keep all such sets indexed by $(G,i)$.
+For two rows of the same set write
+\[
+ c=(a+b)/2,\qquad d=(a-b)/2,\qquad
+ D=\max_{S}\max_{a,b\in S}\|d\|_2 .
+\]
+With $w$ known exactly, the smallest uniform error is $D$. Indeed the
+best answer in a coordinate is the midpoint of its range. Maximizing
+its half-width over the ball gives $D$. For any given pair, a common
+coordinate value $y$ is valid exactly when
+\[
+          |y-c^\top w|\le \varepsilon-|d^\top w|.
+          \tag{1}
+\]
+For $\varepsilon<D$ no payload precision suffices.
+
+\paragraph{A computable rank from the graph.}
+Suppose $D>0$. Form the finite set of directions $p=d/D$ from all
+ordered pairs with $\|d\|_2=D$. For each $p$ collect the midpoints
+$c$ of the pairs with $d=Dp$ in a list $C_p$. Define
+\[
+ r_p=\dim\operatorname{span}\{(I-pp^\top)c:c\in C_p\},
+ \qquad r=\max_p r_p .
+\]
+The projection removes the component along $p$. At $w=p$ the listed
+pairs all exhaust the tolerance $D$. Their midpoints determine how
+many independent output values can still vary to first order along
+the sphere. The same payload must support all groups.
+
+\newpage
+\section{Cost near the smallest feasible error}
+\begin{theorem}\label{th:bits}
+For fixed finite matrices, $D>0$ and relative slack $\delta\downarrow0$,
+\[
+ M(D(1+\delta))=
+ \begin{cases}
+  \Theta(\delta^{-r/2}) & r>0,\\
+  \Theta(\log(1/\delta)) & r=0,\ \exists\,p,\ c\in C_p:
+                                     |c^\top p|>D,\\
+  \Theta(1) & \text{otherwise}.
+ \end{cases}
+\]
+Only the last case permits a finite record at $\varepsilon=D$.
+For $r>0$ the payload costs $(r/2)\log_2(1/\delta)+O(1)$ bits.
+Constants may depend on the maps and their dimensions.
+\end{theorem}
+
+\paragraph{Lower bound for positive rank.}
+Fix a maximizing $p$ and choose $r$ independent projected midpoints.
+Let $V$ be their span. Consider
+\[
+ w=(1-\delta)p+u,\qquad u\in V,\quad \|u\|_2\le\sqrt\delta,
+ \qquad 0<\delta<1.
+\]
+These inputs are in the ball. For every chosen pair the right side
+of (1) is $2D\delta$. The $r$ midpoint values are a translate of
+an invertible linear image of this $r$-ball. Its volume is a positive
+constant times $\delta^{r/2}$. One message can cover only a box of side
+$4D\delta$ in these values, since it fixes one decoder output per
+group and coordinate. Dividing the volumes proves the lower bound.
+This covers encoders with arbitrarily complicated decision rules.
+
+\paragraph{Lower bound for a radial midpoint.}
+If $|c^\top p|=a>D$, take $w=(1-h)p$ and reverse the sign of the
+coordinate if necessary. Its allowed interval has centre $a(1-h)$
+and radius $D(\delta+h)$. Choose $h=\delta,R\delta,R^2\delta,\ldots$
+up to a fixed small constant with $R>(a+3D)/(a-D)$. Consecutive
+intervals are disjoint because
+$a(R-1)h>D(2\delta+(R+1)h)$. Each needs its own message.
+The diverging lower bounds also exclude finite codes at zero slack.
+
+\newpage
+\section{An encoder attaining these orders}
+Take disjoint small neighbourhoods of the finitely many directions
+$p$ on the ball. For an indexed row set active at $p$, meaning that
+its width there equals $2D$, the extreme rows at $p$ are unique up to
+identical copies. Indeed an extreme difference with dot product $2D$
+against $p$ and norm at most $2D$ must equal $2Dp$. Fixing one extreme
+therefore fixes the other. Finiteness keeps the same extremes throughout
+a small neighbourhood. Equation (1) for this pair suffices for the
+entire indexed set there.
+
+All other indexed sets at $p$ have strict slack. Their coordinate
+midpoints at $p$ remain valid on a sufficiently small neighbourhood
+even at $\varepsilon=D$. Away from these neighbourhoods all widths
+are strictly below $2D$. By continuity and compactness finitely many
+constant answer tables cover the remainder. Each table specifies
+one vector for each group.
+
+\paragraph{Encoding near $p$.}
+Write $w=(1-h)p+u$ with $u\perp p$ and $\|u\|_2\le\sqrt{2h}$.
+For an active pair its midpoint and remaining error allowance are
+\[
+ (1-h)c^\top p+u^\top(I-pp^\top)c,\qquad D(\delta+h).
+\]
+Use an inner region $0\le h\le\delta$ and shells
+$H\le h\le2H$ with $H=\delta,2\delta,4\delta,\ldots$ up to the
+neighbourhood boundary. Use $H=\delta$ in the inner region too.
+Encode $h$ and the $r_p$ coordinates of $u$ in an orthonormal basis
+of the projected midpoint span. Grid step $\alpha H$ in each suffices
+for a fixed small $\alpha>0$, since the finitely many midpoint maps
+are linear in these variables and the allowance is at least $DH$.
+The decoder evaluates the midpoints at the grid representative.
+There are $O(1)$ radial choices and $O(H^{-r_p/2})$ tangential choices
+per shell. Shell and direction identifiers are included by summing
+the message counts. The geometric sum for $r_p>0$ is
+$O(\delta^{-r_p/2})$. For $r_p=0$ it is logarithmic.
+
+If $r_p=0$ and every $|c^\top p|\le D$ there, the constant answer
+$c^\top p$ for each active pair already has error from its midpoint
+at most $Dh$. One table covers that neighbourhood even at zero slack.
+Together with the lower bounds this proves Theorem~\ref{th:bits}.
+
+\paragraph{Zero floor.}
+If $D=0$, stack one map per group. For positive stack rank $k$,
+$M(\varepsilon)=\Theta(\varepsilon^{-k})$ as $\varepsilon\downarrow0$.
+Its image of the ball is a $k$-dimensional ellipsoid, covered above
+by a grid in its span and below by volume. A zero stack needs one message.
+
+\newpage
+\section{Same per-channel test, different transfer cost}
+Let $w=(u,v)$ be on the unit ball in $\R^{2n}$, $n\ge2$, and let
+$\sigma\in\{-1,1\}$ be selected by the sign of an independent
+nonzero score $t$. Write $\lambda>0$ for the branch amplitude.
+Compare two graph outputs when the sign is unavailable:
+\[
+  Y_i=u_i+\sigma\lambda v_1,\qquad
+  Z_i=u_i+\sigma\lambda v_i,\qquad 1\le i\le n .
+\]
+Every single output has the same two-row geometry up to permutation.
+Both floors are $D=\lambda$. For $Y$ the same direction in $v$ is
+critical for all $n$ coordinates. For $Z$ each critical direction
+has just one active coordinate. Consequently, at the same tolerance
+$\lambda(1+\delta)$ the bit counts are
+\[
+ B_Y=\tfrac n2\log_2(1/\delta)+O(1),\qquad
+ B_Z=\tfrac12\log_2(1/\delta)+O(1).
+\]
+This is a fixed-dimension limit. It does not give a uniform factor $n$
+at a given operating precision.
+
+\paragraph{A finite decision for $Y$.}
+Take $0<\lambda\le1$, $0<\delta<1$ and
+$L=\lceil\log_2(2/\lambda)\rceil$. With the route, send $L$ uniform
+bits for each $u_i$ on $[-1,1]$ and one sign bit for $v_1$, decoded
+as $\pm1/2$. Total output error is at most
+$2^{-L}+\lambda/2\le\lambda$. Let $C$ be the additional cost of
+resolving and delivering $\sigma$ in shared bit slots, including
+any extra control or work charged to that window. Without the route,
+fix $v_1=1-\delta$ with other $v_i=0$. Vary each $u_i$ independently
+in $[-\sqrt{\delta/n},\sqrt{\delta/n}]$ on a grid spaced $5\lambda\delta$
+starting at the left endpoint. Equation (1) forces different messages
+for all tuples. Thus the route is sufficient and omission is impossible
+at budget $B$ whenever
+\[
+ nL+1+C\le B <
+ n\log_2\!\left(1+\left\lfloor
+        \frac{2}{5\lambda\sqrt{n\delta}}\right\rfloor\right).
+\]
+This finite witness requires those inputs to be attainable. All
+other service and temporary costs must fit their reservations.
+
+\paragraph{A switch that can be dropped.}
+On the same input $(u,v,t)$ with $0<|t|\le\lambda$, use
+$u_i+\sigma t=u_i+|t|$ instead. Sending just the $nL$ bits for $u$
+and adding $\lambda/2$ suffices. The two score paths are identical.
+The dependence of the final tensor on the selected data reverses the
+decision. The comparison treats a fixed-length link at one cut.
+It assumes neither measured device savings nor an application tolerance.
+\end{document}

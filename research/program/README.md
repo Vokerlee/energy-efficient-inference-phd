@@ -28,6 +28,9 @@ depends on the actual graph allowing the assumed early decisions.
 For a [maximum over scores](../results.md#score-observations), the
 rank of early observations limits how many requests can be discarded.
 This turns the cost of computing a selector into a placement decision.
+The [final tensor](../results.md#finite-activation-codes) determines
+whether that work can be omitted. Channels that exhaust their error
+allowances on the same input can force a longer common activation code.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

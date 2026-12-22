@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Determine when unresolved branches require distinct data at the final receiver.
-- **Known.** [Score observations](../results.md#score-observations) limit how quickly a maximum can be resolved. The placement cost assumes independent blocks and exact recovery. A near tie in scores need not imply a small difference in the selected output.
-- **Next.** For a shared matrix input, compare a selected block with a downstream operation that makes competing branches agree near a tie. Derive when the receiver tolerance removes a storage or transfer requirement and when the same score ambiguity still forces it.
-- **Stop.** Require a graph condition changing the feasible execution or a counterexample to the proposed reduction. Do not substitute score error or an arbitrary tolerance for the final output test.
+- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Decide how much of the joint precision and service result follows from a matrix producer shared by the data and control paths.
+- **Known.** [Finite codes](../results.md#finite-activation-codes) separate identical per-channel tests and price a branch bit. The proof lets every route accompany every payload. A selector determined by data already at the encoder can defeat that premise.
+- **Next.** Consolidate the placement, score and final-tensor results into one graph decision. From a shared matrix input, certify either an attainable family forcing a paid signal or an equally accurate implementation that derives it from already available data. Count the cost of that derivation.
+- **Stop.** Require a choice that changes under a legal producer or interface. If the bound cannot survive this control, narrow the claim before looking for a workload. Avoid another independent selector example.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A one-cut placement and selection law is constructive. | Establish its scope and distinct contribution. |
-| [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Show which structural assumptions transfer to a domain. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Joint final errors can determine the cost of one branch bit. | Justify the attainable joint inputs and observation cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
 | [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Price the proposed precision path against legal alternatives. |

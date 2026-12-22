@@ -19,6 +19,10 @@ also prices arbitrary binary route queries and exact finite codes.
 The [caching comparison and score bound](../results.md#score-observations)
 separate the receiver term from the cost of producing a request partition.
 A partial maximum may require far more work than a bit of the final index.
+[Finite codes](../results.md#finite-activation-codes) connect the
+missing selector to precision at the final tensor. Jointly critical
+rows determine the leading bit cost on a ball when their projected
+midpoints have positive rank.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -35,9 +39,9 @@ establish possibilities, not their prevalence in neural networks.
 Its relationship to known mathematical frameworks still needs a precise
 comparison. No general efficient architecture synthesis follows yet.
 
-**Reopen when.** A downstream error test changes which possible routes
-require separate payloads, or a different graph permits the same decision
-with fewer observations.
+**Reopen when.** The producer restricts which routes and activations
+coexist, or a legal rewrite removes the need to transmit a selector.
+Check the new reachable set before using a product-domain bound.
 
 ## Representation
 
