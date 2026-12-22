@@ -9,14 +9,16 @@ to record an answer.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
-Then follow [steps 20–25](notes/README.md#core) from coordinated rounding to
+Then follow [steps 20–26](notes/README.md#core) from coordinated rounding to
 the [choice of observations and corrections](notes/core/observations-and-correction-modes.pdf).
 The [placement test](notes/core/safe-correction-before-matrix-readers.pdf)
 shows why the same correction can be safe before a matrix product and
 harmful before a padded convolution. The
 [rank and storage test](notes/core/rank-and-row-crossover.pdf) asks how
 many directions must survive until a vector operation resolves and
-whether the saved bits can pay for them.
+whether the saved bits can pay for them. The
+[read-order bound](notes/core/reading-before-release.pdf) derives which
+directions can be released and how many matrix rows must stay live.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -1,0 +1,348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathrm F}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{2em}
+\title{What must be read before a tensor can be released?\\
+\large A joint bound on correction directions and live matrix rows}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Knowing which half of the channels can still matter may save half the
+correction directions. Sending this distinction takes one bit. Producing
+it may require reading half the next tensor while keeping every matrix
+row open. We derive the tradeoff from the operations sharing that read.
+
+\section{One stream, two consumers}
+A pending tensor has $P$ positions and $m$ channels. Its reference and
+decoded values differ by $E\in\R^{P\times m}$. A later channel gate
+$a\in\R^m$ acts on both paths before a fixed matrix
+$W\in\R^{m\times N}$. The error to be corrected is
+\[
+             Y(a)=E\diag(a)W=\sum_{j=1}^m a_j E_{:,j}W_{j,:}.
+\]
+Suppose a second tensor supplies this gate by a reduction over packets.
+A packet can contribute to one or more channels. The same read also
+updates a row of a matrix product on that second tensor. A started row
+occupies one accumulator slot through its last update. A compiler can
+interleave rows while preserving the required order within each row.
+Weights are resident. There is one packet visit per service slot, with
+no preview, replay, omitted update, spill or change of reduction order
+within a matrix row. The gate reduction must admit the chosen interleaving.
+
+At a fixed cut the device settles channels whose gains are complete.
+For the remaining channels it commits to one spatial correction space
+$S\subseteq\R^P$. Each column of its eventual correction must lie in
+$S$. Late coefficients are unrestricted. A dedicated path is allowed
+to consume settled channels before the pending record is released.
+We price the required simultaneous reservations below. The cut is
+measured in packet visits. Processing the settled channels and building
+a basis may require a separate service interval.
+
+The \href{rank-and-row-crossover.pdf}{previous note} gave a trade
+between a supplied message and spatial dimension. Here all early
+information must come from the packets actually read. We first derive
+which uncertainties a schedule can remove, then price the schedule.
+
+\newpage
+\section{A test for a general packet dependency graph}
+Let $F$ be the set of packets still unread at the cut. For each packet
+$e$ let $J_e$ be the channels it can affect. Define
+\[
+                  U(F)=\bigcup_{e\in F}J_e.
+\]
+Assume the final gain belongs to a compact set $\mathcal K$ containing
+zero and closed under setting coordinates to zero. Write $\mathcal K_U$
+for the subset supported on $U$. For tolerance $\tau$ on squared error,
+define the required dimension
+\[
+ d(U)=\min_S\left\{\dim S:
+  \sup_{a\in\mathcal K_U}\|(I-H_S)Y(a)\|_\F^2\le\tau\right\},
+\]
+where $H_S$ is the orthogonal projector. The following assumption is
+stronger than the presence of graph edges alone.
+
+\paragraph{Unrevealing input.}
+There is a common legal input on which all gate contributions vanish.
+For each admissible prefix of its reads, every $a\in\mathcal K_{U(F)}$
+is possible with exactly that observed prefix, including all side
+signals. For instance, an additive reduction has this property when
+each unresolved coordinate can place its entire value independently
+in one unread packet, subject to the final set constraint. Correlated
+operands or an informative upstream branch can break the assumption.
+
+\begin{theorem}
+Under this assumption the minimum worst-case dimension is
+$\min_F d(U(F))$ over legal fixed schedules. Adaptive packet selection
+cannot improve it. More generally, if schedule costs depend only on
+the issued order, and increase weakly with reserved dimension, one
+fixed schedule attains the best worst-case cost.
+\end{theorem}
+\begin{proof}
+Run any deterministic controller on the unrevealing input. All specified
+continuations give it the same observations and hence the same decisions
+up to the cut. It must reserve at least $d(U(F))$ on that path. Freeze
+the path's read order. On any input the unresolved part of the final
+gain is in $\mathcal K_{U(F)}$ by coordinate deletion. Settle the
+complement and project the remaining error onto a minimizing space.
+This matches the requirement with a fixed order. The cost statement
+uses a fixed continuation of the order, legal independently of values.
+\end{proof}
+For the cost statement the reserved dimension is held through completion
+and all packet updates remain mandatory. If work can end on discovery,
+a certificate about the cut alone need not settle the cost of the suffix.
+Expected time on a distribution is a different objective.
+
+\newpage
+\section{How the gate geometry changes the answer}
+Take one output column and absorb its weights into
+$v_j=E_{:,j}W_{j,1}\in\R^P$. Suppose $v_1,\ldots,v_m$ are orthonormal.
+This is a class of residuals, not an independence assumption about data.
+For $q=|U|>0$ compare two gate domains at the same squared tolerance
+$0\le\tau<1$. Both contain all unit coordinate vectors.
+
+\begin{theorem}
+For the unit $\ell_1$ ball the required dimension is
+$d(U)=\lceil q(1-\tau)\rceil$. For the signed unit $\ell_2$ ball it
+is $q$. The first result also holds for nonnegative gains with sum at
+most one.
+\end{theorem}
+\begin{proof}
+On the first domain the worst distance to a space is the largest
+distance of a $v_j$ in $U$, by the triangle inequality and the unit
+vectors. For any rank $r\le q$ the sum of the captured squared lengths
+is at most $r$. The worst squared error is therefore at least $1-r/q$.
+
+To attain the bound, index the $q$ coordinates by $i=0,\ldots,q-1$.
+Use the real Fourier basis. At each frequency $1\le k<q/2$ use the pair
+\[
+ \sqrt{2/q}\cos(2\pi ki/q),\qquad \sqrt{2/q}\sin(2\pi ki/q).
+\]
+Each pair contributes $2/q$ on every projector diagonal. The constant
+column and, for even $q$, the alternating column have entries of
+magnitude $1/\sqrt q$. Orthogonality follows by summing roots of unity.
+Take whole pairs, adding the constant for odd $r$, and use the full
+basis for $r=q$. Transport these directions through the isometry
+$e_j\mapsto v_j$ on the selected coordinates. The squared error is
+$1-r/q$ for every unit vector of the coordinate basis.
+
+For the signed Euclidean ball any proper projection misses a unit vector
+of the $q$-dimensional response space completely. Keeping the space
+suffices.
+\end{proof}
+
+\paragraph{A general matrix reader.}
+For a unit $\ell_1$ gate the same triangle argument gives the exact
+test $\max_{j\in U}\|(I-H_S)E_{:,j}\|_2^2\|W_{j,:}\|_2^2\le\tau$
+for any number of output columns. At zero tolerance $d(U)$ is the
+rank of the corresponding active error columns, excluding zero weight
+rows. Thus neither the channel count nor the reduction shape alone
+determines the answer.
+
+\newpage
+\section{When can the gate be narrowed?}
+Let each of $L$ matrix rows have $g$ packets, one for each group of
+$c$ channels, with $m=cg$. A packet affects all channels in its group
+and no others. Each row visits groups $1,\ldots,g$ in order. Fix an
+integer $0<T<Lg$ of reads before the cut and let $D=Lg-T$ be the
+remaining work. Let $h$ count groups still unresolved. With suffixes
+in each row this equals the longest unread suffix. Let $k$ count the
+maximum number of simultaneous accumulator slots including the executing
+row. For $h<g$ every row must already have started.
+
+\begin{theorem}
+Exactly the integers $\lceil D/L\rceil\le h\le\min(D,g)$ are possible.
+For each such $h$ the smallest peak row count is
+\[
+ k_D(h)=
+ \begin{cases}
+    \lceil D/h\rceil,& h<g,\\
+    1,&h=g .
+ \end{cases}
+\]
+For $h<g$ the minimum is necessary at the cut itself.
+\end{theorem}
+\begin{proof}
+Each unfinished row has between one and $h$ packets left. At least
+one has $h$ left. This proves the range and the lower bound on
+unfinished rows. When $h<g$, every unfinished row is live. Complete
+$L-\lceil D/h\rceil$ rows first. Leave $h$ packets in each remaining
+row except one, which gets the positive remainder, taking $h$ for
+a zero remainder. Finish these rows one by one after the cut. This
+attains the bound. If $h=g$, an untouched row keeps all groups possible.
+A row-at-a-time order leaves at least one such row because $D\ge g$.
+It requires only the executing row's slot.
+\end{proof}
+
+\paragraph{The price of the first useful distinction.}
+To leave at most $h<g$ groups with a limit of $k$ row slots,
+the earliest possible cut is
+\[
+                     T_{\min}=Lg-h\min(k,L).
+\]
+For even $g$, ruling out half the groups needs at least half the
+packets. At that earliest cut all $L$ rows must be live. With one
+slot it costs $Lg-g/2$ reads. This is a statement about the worst
+remaining support. An early nonzero contribution need not identify
+the only active channel. A free message encoding its group would
+change the premises.
+
+\newpage
+\section{Capacity at the actual handoff}
+Use a shared pool of storage units. Each matrix row costs $A>0$.
+Let $X$ be the full initial reservation, retained until the cut.
+Let $V$ be the other work that must become live immediately after the
+cut, and $B>0$ the storage of a single retained direction. For $h$
+unresolved groups let $r_h$ be $d(U)$ for the final $h$ groups.
+Post-cut storage is $V+B r_h$ until the last packet is consumed.
+These amounts exclude row slots. Any constant common storage is added
+once. Counts refer to reserved records, with no compression across
+records. Let $J_h$ be the non-row peak during the switch, including
+any simultaneous source, destination and conversion workspace. The
+switch neither starts nor completes a row.
+
+\begin{theorem}
+With the stated fixed phases and the unrevealing input of Theorem 1,
+the minimum worst-case peak is $\min_h M(h)$ over the range in Theorem 3,
+where for $h<g$
+\[
+ M(h)= A\lceil D/h\rceil+\max\{X,J_h,V+B r_h\}.
+\]
+For $h=g$ replace this expression by
+\[
+ M(g)=\max\{X+A,\ J_g+A\,\mathbf 1_{\{D\bmod g\ne0\}},\
+                    V+B r_g+A\}.
+\]
+Here reservation costs are fixed for the chosen width and do not
+decrease if additional directions are requested.
+\end{theorem}
+\begin{proof}
+For $h<g$ the required rows are simultaneously live at the end of the
+first phase, throughout the switch and at the start of the second.
+The construction of Theorem 3 never needs more. For $h=g$ both phases
+have at least one read. A partially processed row must exist at the
+switch if $D$ is not divisible by $g$. Row-at-a-time service attains
+these three requirements. Theorem 1 excludes a lower worst-case peak
+from adapting to previously read values.
+\end{proof}
+
+\paragraph{Implementation boundary.}
+For exact correction with independent columns and one output, store
+the actual unresolved error columns and release the others after their
+contributions are settled. This can use a suffix of the same records.
+For approximate projection the model grants exact stored directions
+and coefficient evaluation. A feasible implementation must provide
+their representation, compute the basis and charge the switch. The
+capacity formula assumes the chosen service interval is sufficient.
+It does not turn a count of visits into a cycle estimate.
+
+\newpage
+\section{An interior choice can beat both extreme orders}
+Consider exact correction with one independent direction per channel,
+$c=1$, and $X=V=gB$. Suppose a fixed buffer for the output and all
+gate accumulators is common to every route. At the switch, consume the
+settled prefix of channels, keep the suffix in place, then admit $V$.
+This permits $J_h\le\max(X,V+Bh)$ if no conversion copy is needed.
+All matrix rows and channel contributions are processed once in their
+prescribed orders. Any stall for settling completed channels must be
+allowed in the schedule. The comparison concerns storage only.
+
+For $h<g$ the excess over $V$ is
+\[
+                 Bh + A\lceil D/h\rceil\ \ge\ 2\sqrt{ABD}.
+\]
+The continuous minimizer without the ceiling is $\sqrt{AD/B}$.
+To select an actual schedule compare legal integers and the isolated
+$h=g$ case. This gives a compiler choice and a row-capacity target.
+
+\paragraph{Worked example.}
+Take $A=B=1$, $L=g=16$ and $D=16$. All routes perform 240 visits
+before the switch and 16 afterwards. The unit is a record of equal
+size for the two uses in this example.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Order at the cut & $h$ & Peak rows & Peak units\\
+\hline
+Finish one row at a time & 16 & 1 & 33\\
+Finish 12 rows, leave 4 packets in each other row & 4 & 4 & 24\\
+Leave one packet in every row & 1 & 16 & 33\\
+\hline
+\end{tabular}
+\end{center}
+The middle route attains the lower bound. With 24 units the two
+extreme orders fail. With $V=0$ instead, $X$ dominates all post-cut
+requirements. Under the same in-place assumption a single row slot
+is optimal and the advantage disappears. If the device can simply
+delay admission of $V$ until all packets finish, this latter route
+must be considered.
+
+\paragraph{Scope.}
+The graph supplies the dependencies, the gain domain supplies the
+numerical requirement, and the schedule prices the simultaneous
+state. None follows from the others alone. A full normalization with
+a denominator depending on all channels need not settle a single gain
+early. Reordering cannot be justified for it by counting completed
+numerators. Similarly, replay, a separate reduction stream, changed
+weight traffic or a different deadline requires repricing the route.
+This example is a deduction, not an accelerator measurement.
+
+\newpage
+\section{A shared denominator changes what can be settled}
+For global response normalization let $n_j$ be the completed spatial
+norm of channel $j$, let $\gamma_j$ be fixed, and let
+$\lambda=1/(\varepsilon+\sum_j n_j/m)$ with $\varepsilon>0$.
+The common-gain residual of the
+\href{rank-and-row-crossover.pdf}{preceding note} has
+$a_j=1+\lambda\gamma_j n_j$. Suppose a subset $C$ of norms is
+complete. Its gains may all remain unknown. Nevertheless its entire
+output contribution has the form
+\[
+  Y_C(\lambda)=Y_0+\lambda Y_1,\qquad
+  Y_0=E_{:,C}W_{C,:},\qquad
+  Y_1=E_{:,C}\diag(\gamma_C\odot n_C)W_{C,:}.
+\]
+Here $\odot$ is componentwise multiplication. Put $Y_0$ in the normal
+output accumulator. Retain one extra output-shaped coefficient $Y_1$
+and finish this part with a scalar multiply and addition. The pending
+channels can use their final gains directly.
+
+\paragraph{Why one coefficient?}
+For any family of unresolved outputs $Z(t)$ and a legal reference
+$t_0$, the minimum number of stored output tensors in a representation
+$Z(t_0)+\sum_{i=1}^s f_i(t)R_i$ with free late scalar coefficients is
+\[
+       \dim\operatorname{span}\{Z(t)-Z(t_0):t\text{ legal}\}.
+\]
+Every difference lies in the span of the records. Conversely a basis
+attains that dimension. For two distinct possible denominators and
+$Y_1\ne0$, one extra tensor is necessary and sufficient in this model.
+This dimension counts output tensors, unlike the spatial rank in
+Theorem 2. A compressed representation or recomputation changes its cost.
+
+\paragraph{Decision at the cut.}
+Relative to retaining all pending input columns, releasing $|C|$
+columns of $P$ entries at $s_x$ bits each in exchange for an additional
+$P\times N$ output at $s_y$ bits per entry gives positive net space
+after the switch exactly when
+\[
+                          |C|s_x>N s_y .
+\]
+This assumes common output and norm state, dense unpadded records and
+no other changed storage. With $m=4N$, 16-bit columns and 32-bit output,
+more than half the norms must be complete. Reaching equality buys
+no space. A higher switch peak can erase any later saving.
+
+The two partial products can require an extra matrix pass over $C$.
+The identity is an alternative to price, not a recommendation to add
+that pass. Compare it with waiting and changing the read order, including
+a final output rescale, weight service and rounding. The packet geometry
+of Theorem 3 applies when norm contributions have that incidence.
+The unrevealing-input premise for Theorem 1 is not assumed for GRN.
+\end{document}

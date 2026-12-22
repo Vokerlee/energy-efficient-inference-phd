@@ -32,19 +32,20 @@ identified contribution relative to the closest existing apparatus.
 
 ## V2
 
-**Answer.** Partial. Feasibility needs compatible reader decisions and
-service. Receiver constraints can force joint choices, working state and
-separate records. The response limits what further information can
-repair. For linear readers there is a constructive placement test. Close
-the desired modes under reader Gram operators to find the smallest safe
-orthogonal correction. At padded convolutions, moving the correction
-to the window representation can restore a guarantee lost on the raw
-tensor. Universal nonincrease alone gives no positive benefit floor.
+**Answer.** Partial. One schedule must satisfy the readers and the
+resource limits. Shared sums and gates can force extra state. Linear
+reader Gram operators determine safe projection placement. At padded
+windows the safe action may move to the lowered representation.
+Safety alone permits zero benefit.
 
-In a symmetric late-gain family, b early bits can divide the required
-spatial dimension by up to 2^b. The mean alone gives no reduction.
+In a symmetric family early group bits can replace spatial directions.
+When the stream also supplies a matrix product, reducing unresolved
+channels can force simultaneous partial sums. If a common input can
+hide every remaining response, a fixed order is optimal for worst-case
+reserved capacity. This is a restriction on when adaptation can help.
 
-**Basis.** [Rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
+**Basis.** [Schedule and rank](../../notes/core/reading-before-release.tex),
+[rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
 [placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
 [interaction](../../notes/core/observations-and-correction-modes.tex),
 [gate](../../notes/core/precision-placement-for-gated-tensors.tex),
@@ -54,11 +55,11 @@ spatial dimension by up to 2^b. The mean alone gives no reduction.
 [programs](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive which distinctions a schedule can disclose in time.
-The archive excludes one format at most sites with full disclosure.
-It cannot establish the gain family or the cost of obtaining a signal.
+**Missing.** Establish a positive advantage from an attainable early
+signal over the best fixed order at the same deadline. Correlations,
+switch costs and a shared denominator can change the conclusion.
 
-**Reviewed through.** [V2-167](history/V2.md#v2-167).
+**Reviewed through.** [V2-168](history/V2.md#v2-168).
 
 ## V3
 

@@ -44,7 +44,9 @@ histories may share a representation.
 
 **Conclusion.** A decrease in products, bytes or state count does not by
 itself imply earlier output. A storage lower bound for one order can fail
-after another legal lowering changes the last read.
+after another legal lowering changes the last read. A [shared stream](../results.md#reading-before-release)
+can exchange correction directions for unfinished matrix rows.
+When an input hides all residual futures, a fixed order is minimax.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

@@ -13,8 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–25. Start at step 25
-for the exact exchange between early information and correction rank.
+For the current design argument, read steps 17–26. Start at step 26
+for the cost of obtaining information before a buffer must be released.
+Step 25 derives the exchange between early information and correction rank.
 Step 24 gives a correction rule that applies across inputs.
 
 For the shortest route through the memory results, read steps 1, 15 and 16
@@ -62,6 +63,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 23. [When extra observations and extra correction modes help each other in a tensor graph](core/observations-and-correction-modes.pdf) · [TeX](core/observations-and-correction-modes.tex) | Separate information from correctable error. Test whether finer observations gain value when more corrections are enabled. |
 | 24. [Where can one correction reduce quantization error for every matrix reader?](core/safe-correction-before-matrix-readers.pdf) · [TeX](core/safe-correction-before-matrix-readers.tex) | Derive the smallest safe projection containing chosen modes. Relocate a mean correction at padded windows and bound the attainable benefit. |
 | 25. [How much correction must survive a late channel normalization?](core/rank-and-row-crossover.pdf) · [TeX](core/rank-and-row-crossover.tex) | Derive the early dimension from legal continuations. Reject whole families of low-rank and exact-row corrections at matched output error. |
+| 26. [What must be read before a tensor can be released?](core/reading-before-release.pdf) · [TeX](core/reading-before-release.tex) | Derive the remaining error directions from unread packets. Optimize the order at a shared memory limit and identify when a fixed schedule is sufficient. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -97,6 +99,8 @@ Step 24 replaces free policies with a rule based on live residual sums.
 It tests the rule at a pointwise projection and a spatial convolution.
 Step 25 separates choosing a common basis before the gain is known
 from paying for factors at a particular graph cut.
+Step 26 charges the matrix rows needed to disclose those gains and
+distinguishes a completed numerator from a known normalized output.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

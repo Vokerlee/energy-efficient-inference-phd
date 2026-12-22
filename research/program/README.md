@@ -42,6 +42,9 @@ from the fraction of error that can be removed. The [storage test](../results.md
 derives how a late normalization changes the required spatial basis
 and screens precision changes at a matched receiver. For a symmetric
 family it also gives the exact number of early bits needed to reduce rank.
+The [read-order test](../results.md#reading-before-release) removes the
+free signal assumption for a shared stream. It relates the required
+correction space to the matrix rows that must remain live.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.
