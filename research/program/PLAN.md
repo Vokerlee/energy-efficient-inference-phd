@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Cumulative answer](ASSESSMENT.md#v5). Which physical decision in an image or video graph could depend on an early precision request?
-- **Known.** [Placement and prefetch](../results.md#feedback-and-prefetch) connect final obligations to timing given fixed physical endpoints. An attention score alone does not establish a need for a return path.
-- **Next.** Use existing graph descriptions to seek a real separation of input views. Check all legal copies, the output contract after later operators, common reader coverage and the best local or prefetch bypass before proposing hardware.
-- **Stop.** Identify a defensible workload class and a design choice that can change, or reject this application and name the failed premise. Avoid a new timing sweep or further variants of the ideal channel.
+- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). When does a compact source still force retention of expanded results because reconstruction cannot finish in time?
+- **Known.** [Text conditioning](../results.md#shared-conditioning) and [convolution boundaries](../results.md#recomputable-data) permit replay. Information alone cannot price the required matrix work or weight access.
+- **Next.** Seek one structural bound from shared producers, overlapping reader demands and available reconstruction service. Allow partial records, precomputation, fusion and relocation. Compare to the strongest static option at equal final quality.
+- **Stop.** Require a prediction beyond enumerating fixed cache entries. If arbitrary coding or local replay defeats the bound, identify the necessary computational assumption. Avoid another channel variant or model sweep.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Physical inputs and deadlines bound coded prefetch. | Verify the separation and final demand on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
-| [V5 · Application](ASSESSMENT.md#v5) | A resident gate rules out one signal proposal. A bank can admit another schedule. | Derive the downstream requirement and compare complete paths. |
+| [V5 · Application](ASSESSMENT.md#v5) | A common caption rules out independent LTX refinement planes. | Compare retention with the cost of regeneration. |
 
 ## Route through the work
 

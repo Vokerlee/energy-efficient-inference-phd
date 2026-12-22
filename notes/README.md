@@ -139,6 +139,9 @@ and gives a scalar approximation when the sign is unavailable.
 The [SANA check](supporting/service-value-of-recomputable-data.pdf)
 shows why a resident multiplier does not justify such a signal and
 separates the two ways faster memory can improve a schedule.
+The [conditioning audit](supporting/shared-source-of-attention-refinements.pdf)
+checks the independence premise of steps 35 and 36 against the source
+of the value projections in image and video generators.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

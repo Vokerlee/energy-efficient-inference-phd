@@ -62,6 +62,7 @@ Choose one question. Each row gives the condition under which that derivation is
 | Note | When to use it | Basis |
 |---|---|---|
 | [Service value of recomputable data](service-value-of-recomputable-data.pdf) · [TeX](service-value-of-recomputable-data.tex) | Can retaining a spatial boundary change the best schedule even when the source remains available? | Conditional bound · SANA graph and deadline comparison |
+| [Shared source of attention refinements](shared-source-of-attention-refinements.pdf) · [TeX](shared-source-of-attention-refinements.tex) | Can a fixed prompt supply independent refinements across layers? | Source bound and static alternatives · LTX-Video and SANA-Sprint |
 | [Graphs that preserve resource requirements](graphs-preserving-resource-requirements.pdf) · [TeX](graphs-preserving-resource-requirements.tex) | Which graphs certify a family across memory capacities, with a stated allowance for extra transfers? | Tight bound · two-plan construction |
 | [Fair comparison](fair-optimization-comparisons.pdf) · [TeX](fair-optimization-comparisons.tex) | Fix the output quality, resource budget and baseline before attributing a gain. | Analysis · references |
 | [Winograd and im2col](winograd-im2col-hardware-comparison.pdf) · [TeX](winograd-im2col-hardware-comparison.tex) | Compare the same output region and include transforms, padding, reuse and buffering. | Analysis · references |

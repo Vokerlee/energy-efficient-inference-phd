@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Can a text prompt force independent\\activation refinements across attention layers?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+In a conditional image or video generator, the evolving latent can
+determine which text values matter. It does not follow that a memory
+unit must send a separate fine code for each of those values. This
+note checks the origin of the information, the cost of regenerating
+it and the scope of a proposed return path. The cases are archived
+LTX-Video and SANA-Sprint graphs. All counts below are analytical.
+
+\section{Apply the independence test before pricing a request}
+Fix the model weights, numerical execution, public data and all sources
+except a finite conditioning record $u\in\mathcal U$. Let $Z(u)$ collect
+the proposed refinement packets of \emph{all} layers and repeated uses
+that depend only on this record. For any public observation $p(u)$,
+including the already available coarse codes, the conditional support
+satisfies
+\[
+  \log_2|\{Z(u):p(u)=p_0\}|
+       \le \log_2|\{u:p(u)=p_0\}|\le \log_2|\mathcal U|.
+\]
+This follows by counting images of a deterministic map. If $n$ packets
+of $d$ bits are supposed to admit every combination for each reader
+choice, then $nd\le\log_2|\mathcal U|$ is necessary. A requirement
+that several reader choices share the same sender possibilities can
+only reduce the available support.
+
+The \href{../core/feedback-and-activation-precision.pdf}{serial feedback result}
+allows a common support of size at least $2^{nd-h}$ and gives an exact
+reduction when $d>h+\log_2 M$ for $M$ maximal demands. Combining the
+two inequalities requires
+\[
+            (n-1)d+\log_2 M < \log_2|\mathcal U|.
+\]
+This tests a sufficient condition of that theorem. Its failure alone
+does not determine the optimum. The independent-packet premise of the
+\href{../core/precision-feedback-under-compiler-placement.pdf}{prefetch theorem}
+is stronger still.
+
+There is also a constructive static alternative. Transmit an exact
+description of $u$ once and regenerate all conditioning projections
+on the reader side. This preserves downstream outputs if the necessary
+operators and weights are available and the same arithmetic is used.
+The information bound alone says nothing about the time or memory
+needed to execute this alternative.
+
+\newpage
+\section{Two graph families and a failed premise}
+For a projected caption $E$ and block $\ell$, write the text keys and
+values as
+\[
+  K_\ell=N_\ell(EW^K_\ell+b^K_\ell), \qquad
+  V_\ell=EW^V_\ell+b^V_\ell .
+\]
+Here $N_\ell$ is the key normalization, or the identity if absent.
+The query comes from the current latent path. The same $E$ supplies
+many blocks. Different projections need not create independent data.
+Even the key and value in one block have a common input.
+
+\paragraph{Video.}
+The archived LTX-Video 0.9.7-dev pipeline [1] forms token identifiers
+and Boolean masks for the positive and negative prompts. With one
+video, guidance and the recorded length, each branch has 128 positions.
+Its T5 configuration has 32,128 vocabulary entries. Fifteen bits per
+identifier and one per mask entry suffice. Both branches therefore
+admit a description of at most
+\[
+                  2\cdot128\cdot16=4096\ \text{bits}=512\ \text{bytes}.
+\]
+This is a fixed-width upper bound including padding. Assume fixed
+prompts, no callback replacing embeddings, no supplied continuous
+embeddings and deterministic inference. The text encoder and caption
+projection act separately on each batch member. In one branch the
+bound is 2048 bits. A full single binary refinement plane across one
+4096-channel value row cannot realize all $2^{4096}$ sign patterns
+even before conditioning on its coarse code. Across both branches and
+one layer the plane has $256\cdot4096$ positions. The gap already
+excludes the independent-row construction within this layer.
+
+The pipeline reuses the prompts during denoising [1]. Every transformer
+call passes the same projected text to 48 blocks [2]. In contrast,
+the queries change with the latent. A callback, changing weights or a
+quantizer whose codes jointly depend on latent data changes the source
+and requires a new support test.
+
+\paragraph{Image.}
+SANA-Sprint [3] projects and normalizes the caption before the block
+loop. Each cross-attention layer projects keys and values from that
+caption. The input to its query projection includes the preceding
+self-attention residual. The common caption therefore supplies a
+static replay route within one call. We make no assumption about
+token vocabulary or reuse across calls for this case.
+
+\paragraph{Reader check.}
+In both sources the attention product passes through an output projection
+and a residual addition, followed by normalization and further operations.
+A final image or video tolerance need not force recovery of any particular
+value bit. Even a strong maximum per query does not bound the union of
+required positions across heads, spatial locations and steps.
+
+\newpage
+\section{How expensive is the static alternative?}
+Use $m$ caption rows including batch, width $w$, $L$ blocks and $b$
+bytes per scalar. In both archived shapes the value projection is
+square. Retaining the shared projected caption costs $bmw$ bytes.
+Retaining all materialized values costs $bLmw$ bytes, and keys plus
+values of this width cost twice that. One binary plane over all values
+takes $Lmw/8$ bytes when divisible. These are payloads before padding,
+addressing, scales, ports and concurrent live tensors.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Quantity & LTX-Video & SANA-Sprint\\ \hline
+$(m,w,L)$ & $(256,4096,48)$ & $(300,1152,28)$\\
+BF16 shared caption & 2 MiB & 675 KiB\\
+BF16 values, one block & 2 MiB & 675 KiB\\
+BF16 values, all blocks & 96 MiB & 18,900 KiB\\
+One bit plane, all blocks & 6 MiB & 1,181.25 KiB\\
+BF16 value weights, one block & 32 MiB & 2,592 KiB\\ \hline
+\end{tabular}
+\end{center}
+
+If the reader already holds the weights, sending $E$ once is a useful
+comparison to sending one correction plane fraction $f$ for every
+block. For a common width $w$ the latter carries $fLmw$ bits, so
+a strict payload reduction relative to a BF16 caption requires
+$f<16/L$. Count each transmission, including a resend. With reuse,
+count distinct delivered bits plus any evictions and reloads. This
+compares incremental traffic only when the base codes, masks and
+other traffic have the same accounting on both routes. If the caption
+is already resident, its additional transfer cost is zero.
+
+\paragraph{A second static control.}
+When each projection has fixed inputs throughout a request, a compiler
+can compute it once and retain the output in a table. For one block
+the ratio of dense value weight bytes to materialized value bytes at
+equal scalar widths is $w/m$. It is 16 for LTX and 3.84 for SANA.
+Thus retaining the relevant table can require much less space than
+retaining its weights solely for regeneration. This comparison excludes
+the initial projection, other users of the weights and changes of
+conditioning. In particular SANA's one-call shape alone demonstrates
+no saving across calls.
+
+A small source can be expensive to expand. The LTX accounting [4]
+assigns 595,926,712,320 multiply-accumulates (MACs) to encoding one
+128-token T5 prompt. A 512-byte description cannot be credited as a
+free replacement for a resident caption.
+
+\newpage
+\section{Where could the choice affect the request?}
+The dense value projections alone cost $Lmw^2$ MACs per denoiser call.
+For LTX this gives 206,158,430,208 MACs at each of the recorded video
+sizes. For SANA it gives 11,147,673,600 MACs. Dividing by the archived
+per-call totals [3,4] gives the following scope check. Dimensions denote
+frames, height and width for video, and spatial size for the image.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Geometry & Denoiser MACs & Value projection share\\ \hline
+LTX $9\times128\times128$ & 1,146,791,919,616 & 17.98\%\\
+LTX $9\times256\times256$ & 3,333,400,035,328 & 6.18\%\\
+LTX $161\times512\times704$ & 210,831,792,930,816 & 0.098\%\\
+SANA $1024\times1024$ & 560,745,676,800 & 1.99\%\\ \hline
+\end{tabular}
+\end{center}
+
+For $H$ identical conditioning uses, exact retention after the first
+use can remove at most $(H-1)Lmw^2$ MACs of these value projections
+relative to recomputing them every time. The 50-call LTX accounting
+would leave one projection pass out of 50. For $H=1$ the saving is
+zero. This estimate excludes key projections, attention products, reads
+of the table and cache replacement. The geometries are accounting
+scenarios. No timing, energy, numerical quality or deployment gain was
+measured here.
+
+\paragraph{Architecture decision.}
+Do not justify a dedicated reverse path for this class by assuming
+independent text refinement packets. Compare three placements at equal
+quality and capacity. Retain the common caption near the matrix engine,
+retain block outputs in backing storage, or regenerate selected rows.
+For the third option charge the actual weight panels touched by those
+rows. One requested full-width row can still require the whole dense
+weight matrix. Charge every reader, output port and overlap window
+before translating payload into a completion time.
+
+The strongest remaining case for a request is a demonstrated shortage
+of accessible computation or storage during the relevant window.
+A fresh input stream or externally supplied embeddings can also change
+the support bound. These are separate premises to verify.
+
+\paragraph{Evidence and scope.}\small
+[1] LTX \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/installed-sources/pipeline_ltx.py}{pipeline}
+(tokenization, guidance, denoising loop and callback) and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/text_encoder/config.json}{T5 configuration}.
+[2] LTX \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/installed-sources/transformer_ltx.py}{transformer}
+and \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-ltx-complete-request-work/ltx-full-request-shapes-20261202/configuration/transformer/config.json}{block dimensions}.
+[3] SANA \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py}{transformer},
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sana-native-receiver/transformer-config.json}{configuration}
+and \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/models/sana-sprint-06b/geometry-2026-11-23.json}{operator geometry}.
+[4] \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-ltx-complete-request-work/README.md}{LTX complete request ledger}.
+The archived sources identify dependencies and dimensions. Support bounds,
+payload comparisons and projection shares are derived here.
+\end{document}

@@ -113,22 +113,22 @@ joint rule from established search bounds before claiming priority.
 
 ## V5
 
-**Answer.** Partial. Derived alternatives include representation width,
-retention, rereads, observation timing and service placement. The SANA
-residual has an available multiplier and a legal static reuse plan.
-Its stripe comparison isolates a different benefit. An extra bank can
-admit a cheaper static schedule, but the large gains occupy narrow
-first-row deadline windows. No measured application requirement puts
-this graph inside those windows.
+**Answer.** Partial. The resident SANA gate allows static reuse. A bank
+can admit another schedule under a first-row deadline. A shiftable
+reader seeing two events limits that gain to 4,608 model ticks.
+Text conditioning gives another bypass. In LTX, a fixed prompt
+cannot supply independent full-row refinement planes. Both LTX and
+SANA allow regeneration from a shared caption given weights and time.
 
-**Basis.** [Recomputable data](../results.md#recomputable-data),
-[service choices](SERIES.md#service), [family scope](SERIES.md#family),
+**Basis.** [Conditioning](../results.md#shared-conditioning),
+[completion](../results.md#final-completion),
+[recomputable data](../results.md#recomputable-data),
+[service](SERIES.md#service), [family](SERIES.md#family),
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Derive the value of early publication from downstream
-dependencies and compare with materialization, source replay and
-fusion. A device proposal still needs an attainable precision choice
-and full service costs at matched quality.
+**Missing.** Determine when local expansion, precomputed tables and
+selective restoration differ in attainable completion time under the
+same capacity, weight access and final quality constraints.
 
-**Reviewed through.** [V5-007](history/V5.md#v5-007).
+**Reviewed through.** [V5-008](history/V5.md#v5-008).

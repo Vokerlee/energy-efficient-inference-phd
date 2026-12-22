@@ -51,6 +51,9 @@ The union across simultaneous readers determines the demand on each input.
 [Compiler placement](results.md#feedback-and-prefetch) can change where
 that demand becomes visible. Bounds from the physical inputs still apply
 if all paths to the final output are counted.
+In [text-conditioned generation](results.md#shared-conditioning)
+one prompt feeds many projections. Count the joint possibilities at
+the source before treating layers as independent.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
