@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Final completion
+
+[Proof and examples](../notes/core/end-to-end-value-of-early-results.pdf) · [TeX](../notes/core/end-to-end-value-of-early-results.tex)
+
+Fix the final output contract. Suppose each plan finishes at the latest
+of its release times plus the corresponding downstream path lengths.
+Allow both compilers to choose a plan per graph. When the path lengths
+obey exactly a system of difference bounds, each proposed plan has one
+test workload that aligns its effective paths. If no single old plan
+matches it there, the new device wins on that workload. Otherwise the
+matching old plan covers it on every workload. This extends the
+[fixed-order comparison](program/SERVICE.md#replacing-a-timed-region-under-bounded-release-skew).
+
+The maximum error from relaxing the graph family is bounded by the
+largest distance to a realizable workload, measured by the spread of
+path-length errors. The bound is sharp across unrestricted menus.
+For one ordered packet port, free slots after each prerequisite and
+the mandatory restoration work give exact effective releases.
+
+In the [SANA ledger](#recomputable-data) a downstream reader seeing only
+the first row and final producer time, with unchanged opportunities to
+shift later, limits the saving to 4,608 model ticks. A reader gated by
+producer completion alone saves zero. Actual projection timing requires
+its dependencies and shared resource calendar. A change in that calendar
+can change the answer even with identical first and last times.
+
 ## Recomputable data
 
 [Schedule comparison and proof](../notes/supporting/service-value-of-recomputable-data.pdf) · [TeX](../notes/supporting/service-value-of-recomputable-data.tex)

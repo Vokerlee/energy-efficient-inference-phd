@@ -22,8 +22,12 @@ linear observations below the cost of spanning the score cannot reduce
 the worst-case message count. Projection onto the tie plane gives the
 exact error floor, a scalar approximation and a reduction to the finite
 code law for linear outputs.
+For completion under exact path difference bounds, a single workload
+tests each new plan against the whole old menu. A sharp bound quantifies
+the risk of admitting unattainable graphs.
 
-**Basis.** [Shared producer](../results.md#shared-matrix-producer),
+**Basis.** [Final completion](../results.md#final-completion),
+[shared producer](../results.md#shared-matrix-producer),
 [finite codes](../results.md#finite-activation-codes),
 [score test](../results.md#score-observations),
 [routing law](../results.md#routing-and-retention),
@@ -36,7 +40,7 @@ survive legal placement on a real graph. The message-count optimum
 allows arbitrary encoding. A fixed-length handoff does not establish a
 device gain or compose automatically across multiple cuts.
 
-**Reviewed through.** [V1-030](history/V1.md#v1-030).
+**Reviewed through.** [V1-031](history/V1.md#v1-031).
 
 ## V2
 

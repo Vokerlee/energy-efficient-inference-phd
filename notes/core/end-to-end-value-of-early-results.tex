@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When does an earlier tensor result reduce final completion time?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can change its entire schedule when a new bank, a shorter code
+or an alternative convolution becomes available. A small change in row
+timing can then admit a much faster schedule under a first-row deadline.
+Does that difference survive when only the final output matters?
+We derive a comparison allowing both compilers to reoptimize, quantify
+the error of relaxing graph dependencies and construct the timing
+variables for an ordered shared port.
+
+\section{Which parts of a tensor can be used?}
+Fix a common final task, numerical acceptance rule, input information
+and resource limits except for the capability being compared. Each
+implementation must meet that rule, including rounding through all
+subsequent vector and matrix operations. Charge live storage, copies,
+conversion, recomputation and any lost overlap. A retained input on a
+skip branch must remain available until its last use.
+
+For each graph let $x_i$ be the remaining work, in ticks along a longest
+path, from event $i$ to the output. For a schedule with release times
+$v_i$, completion is
+\[
+  F_v(x)=\max_{1\le i\le m}(v_i+x_i).
+\]
+Include a terminal producer event with zero tail when its completion is
+required. A matrix product on a normalized row may start once that row's
+statistics and operands are ready. A stage using global statistics
+waits for the last contribution to the reduction. Earlier accumulation
+can itself be a separate event.
+
+For a fixed acyclic order of dependencies and resource service, taking
+the longest path from each boundary event gives the formula above.
+This is the standard max-plus timing model [1]. We also derive
+\emph{effective} release times for a shared port in Section 4.
+The essential assumption is that every admissible plan has the same
+tail coordinates and a fixed profile $v$ over the whole family.
+A return dependency, changing contention or a reader with an expiring
+slot needs explicit representation before using this model.
+
+Let $A,B$ be finite nonempty sets of profiles on the two devices. The
+compiler knows the graph when choosing a plan. Define
+\[
+ T_A(x)=\min_{a\in A} F_a(x),\qquad
+ G_X(A,B)=\max_{x\in X}\bigl(T_A(x)-T_B(x)\bigr).
+\]
+The signed advantage $G_X$ asks whether \emph{any} graph in $X$ benefits.
+No single schedule must win on every graph. Include legal static fusion,
+materialization and replay in both menus. A restricted menu answers
+only the corresponding restricted question.
+
+\newpage
+\section{One downstream workload can test an entire menu}
+Assume the possible tails, up to a common shift, are exactly
+\[
+ X=\{x\in\mathbb R^m:x_i-x_j\le d_{ij}\ \text{for all }i,j\}.
+\]
+Take finite tight bounds with $d_{ii}=0$ and $d_{ik}\le d_{ij}+d_{jk}$.
+They can be obtained by shortest paths in a consistent set of difference
+constraints. Adding a common time to all coordinates cancels in a
+comparison. One may therefore set a terminal tail to zero. For integer
+times and bounds all the witnesses below are integral.
+
+Define the effective profile
+\[
+ E_i(v)=\max_j(v_j-d_{ij}).
+\]
+It includes the delay of other events that the graph forces us to
+wait for. In particular $E_i(v)\ge v_i$. Since
+$v_j-d_{ij}+x_i\le v_j+x_j$, we have $F_{E(v)}(x)=F_v(x)$ on $X$.
+
+\begin{theorem}
+Allowing independent plan selection on each graph gives
+\[
+ \boxed{\displaystyle
+ G_X(A,B)=\max_{b\in B}\min_{a\in A}
+              \max_i\bigl(E_i(a)-E_i(b)\bigr).}
+\]
+\end{theorem}
+\begin{proof}
+For each $x$ take its best $b$. For any $a$, subtracting the two
+maxima bounds the difference above by the largest coordinate difference
+of their effective profiles. Minimize over $a$, then maximize over $b$.
+
+Conversely, fix $b$ and set $x^b_i=-E_i(b)=\min_j(d_{ij}-b_j)$.
+The triangle inequalities imply $x^b_i\le d_{ik}+x^b_k$ for every $i,k$.
+At this feasible workload all effective paths of $b$ finish together,
+so $F_b(x^b)=0$ and $T_B(x^b)\le0$. Every old plan simultaneously has
+$F_a(x^b)=\max_i(E_i(a)-E_i(b))$. Taking the best old plan and choosing
+a maximizing $b$ proves the reverse inequality.
+\end{proof}
+
+\paragraph{A hardware exclusion test.}
+A new capability never improves final completion over $X$ precisely when
+each new plan has a single old counterpart with $E(a)\le E(b)$
+coordinatewise. This necessity holds even though the old compiler can
+choose a different plan on each graph. Taking the best timing of each
+event separately can invent an impossible plan. For instance, profiles
+$(0,10)$ and $(10,0)$ both take ten ticks at equal tails, while their
+coordinatewise minimum would predict zero.
+
+After computing $d$, the comparison uses
+$O((|A|+|B|)m^2+|A||B|m)$ operations. Generating complete legal menus
+can be much harder. The constructed tail is an architectural witness
+only if a graph can realize it with the assumed resources.
+
+\newpage
+\section{How much can a graph abstraction overstate the benefit?}
+A family may enforce dependencies that pairwise bounds lose. Let $Y$
+be its nonempty set of actual tails and $X$ an outer approximation.
+Assume both are compact after fixing a common reference coordinate,
+or use finite sets of integer ticks. Define
+\[
+ \rho(x,y)=\max_i(x_i-y_i)-\min_i(x_i-y_i),\qquad
+ R=\max_{x\in X}\min_{y\in Y}\rho(x,y).
+\]
+The distance discards a common delay. It measures the largest error in
+any pairwise timing difference between two workloads.
+
+\begin{theorem}
+For every pair of menus,
+\[
+ 0\le G_X(A,B)-G_Y(A,B)\le R.
+\]
+The upper bound is attained over unrestricted finite profiles, even
+when the new device retains all old plans and adds just one.
+\end{theorem}
+\begin{proof}
+For each menu, $T_A(x)-T_A(y)$ lies between the smallest and largest
+coordinates of $x-y$ by monotonicity and uniform time translation.
+The same interval contains $T_B(x)-T_B(y)$. Thus the gain changes by
+at most $\rho(x,y)$. Take an optimizer in $X$ and its closest point in $Y$.
+
+For sharpness take a maximizer $z$ in the definition of $R$, put $b=-z$
+and use $A=\{b+R e_i:1\le i\le m\}$, where $e_i$ is the $i$th unit
+vector. Set $B=A\cup\{b\}$. An old plan delays just one event. The best
+choice delays the earliest path, giving
+\[
+ T_A(x)=\max\{F_b(x),\,R+\min_i(x_i-z_i)\},\qquad
+ T_A(x)-T_B(x)=[R-\rho(x,z)]_+,
+\]
+where $[u]_+=\max(0,u)$. The gain is $R$ at $z$ and zero throughout
+$Y$. A common offset makes all releases nonnegative. Ordered releases
+or fixed device constraints can restrict this construction.
+\end{proof}
+
+\paragraph{Example and use.}
+Suppose only $(0,2)$ and $(2,0)$ are possible, up to translation.
+The tight pairwise bounds also allow $(0,0)$. With these same two
+vectors as old release profiles, adding $(1,1)$ saves one tick at
+$(0,0)$ and none on either actual graph. For a specific menu, it
+suffices to find one real graph within distance $r$ of the maximizing
+witness in Section 2. That graph saves at least $G_X-r$. This gives
+a test for whether the omitted dependencies can reverse a decision
+without computing the global radius. A nonpositive upper bound
+already excludes a benefit on every subset.
+
+\newpage
+\section{From a shared port to a family of graph tails}
+Suppose the producer finishes at tick $t$. A reader uses unused unit
+slots on one shared port and has exclusive access from $t$ onward.
+The producer calendar is fixed for each plan. Storage holds all
+outstanding data and service can pause between packets. There are no
+other conflicts. Groups $i=1,\ldots,p$ are served in order, and
+$r_i\le t$ is the first tick allowed by all prerequisite events up to
+group $i$. Use the running maximum of those release times. Each group
+requires $k_i$ plan-specific slots for transfer or restoration and
+$n_i$ common slots of useful work. All counts are nonnegative integers.
+Let $H_i$ count free slots in $[r_i,t)$.
+
+\paragraph{Exact completion.}
+For each suffix, all its work must fit after $r_i$. Hence the first
+possible completion including the producer is
+\[
+ T=\max\left\{t,\ \max_{1\le i\le p}
+ \left(t-H_i+\sum_{j=i}^p(k_j+n_j)\right)\right\}.
+\]
+Indeed, place all packets backwards into the latest available slots
+before $T$, in reverse service order. For each suffix at least
+$H_i+T-t$ slots are available from $r_i$, enough for all its packets.
+The first packet of every nonempty group therefore meets its release.
+This proves attainability even with gaps in the port calendar.
+
+Take $m=p+1$. The formula separates into
+\[
+ v_i=t-H_i+\sum_{j=i}^p k_j,\qquad x_i=\sum_{j=i}^p n_j,\qquad
+ v_m=t,\quad x_m=0
+ \quad (1\le i\le p).
+\]
+If all independent counts $0\le n_i\le B_i$ are possible, the resulting
+family has exactly $0\le x_i-x_{i+1}\le B_i$. Thus $d_{ij}$ is the sum
+of $B_\ell$ from $\ell=i$ to $j-1$ for $i<j$, and zero otherwise.
+The witness translates back to actual packet counts
+$n_i=E_{i+1}(b)-E_i(b)$. Correlated tensor dimensions may require
+the check in Section 3.
+
+\paragraph{Why the first and last times can fail.}
+Two plans both emit a row at $h$ and finish at $2h$. A reader needs
+$h$ packets from that row. If the producer occupies the port during
+$[0,h)$, the reader fits before $2h$. With occupation during $[h,2h)$
+the same reader finishes at $3h$. A reader gated by a full reduction
+at $2h$ finishes at $3h$ in either case. A shorter activation code can
+free slots, yet mandatory decoding on the same port uses part of that
+saving. The suffix formula prices both effects. A noninterruptible
+matrix operation, coupled ports or blocking due to a full buffer
+requires its own feasibility argument.
+
+\newpage
+\section{Reassessing a bank comparison without a row deadline}
+The SANA-Sprint residual and normalization study [2,3] records first
+normalized row $f$ and producer finish $t$ in model ticks. Keep two
+result banks. These are the relevant $(f,t)$ pairs from the ledger,
+including full-plane materialization with serial cache accounting.
+Other recorded stripe policies are dominated on both devices.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Plan & One argument bank & Two argument banks\\ \hline
+Recompute, first row & $931778,\ 2898920$ & $931778,\ 2898920$\\
+Direct, first row & $933314,\ 2870788$ & $931778,\ 2866180$\\
+Direct, early panels & $947354,\ 2843545$ & $945818,\ 2838937$\\
+Materialize, panels & $2123072,\ 2700184$ & $2123072,\ 2700184$\\
+Materialize, fused statistics & $2146581,\ 2683032$ & $2146581,\ 2683032$\\ \hline
+\end{tabular}
+\end{center}
+
+Under a hard first-row deadline [3], changing the admitted schedule
+can save $32740$ or $31851$ ticks. Suppose instead that the continuation
+sees only $(f,t)$, can wait for data and can shift any legal schedule
+later by $\delta$ at a cost of at most $\delta$. Assume identical
+downstream opportunities on both devices. Each two-bank plan has a
+one-bank counterpart at most $1536$ ticks later at $f$ and $4608$ at
+$t$. Reusing the winning continuation shifted by $4608$ therefore bounds
+the final saving by $4608$, even after reoptimization. A reader gated
+solely by $t$ saves zero since both minima equal $2683032$.
+
+For an independent streaming reader take $T_j(n)=\min\max(f+n,t)$
+over bank menu $j$, with $n$ ticks of work released by the first row.
+For integral $L\ge0$ the sharp bound over this family is
+\[
+ \max_{0\le n\le L}(T_1(n)-T_2(n))
+       =\min\{4608,\,[L-715865]_+\}.
+\]
+Through $n=2838937-2123072=715865$ the common materialized panel plan
+beats or ties every stripe. From there through $2843545-2123072=720473$
+the one-bank optimum is $2123072+n$ and the two-bank optimum is
+$2838937$. This reaches the upper bound. The formula maximizes over
+$n$ and need not equal the saving at $n=L$.
+
+The ledger ends before the next projection. Its bank calendar, usable
+row dependencies and reader work remain unspecified. Materialization
+uses a cache model. These bounds describe conditional models only.
+
+\paragraph{Basis.}\small
+[1] F. Baccelli, G. Cohen, G. J. Olsder and J.-P. Quadrat,
+\href{https://www.rocq.inria.fr/metalau/cohen/SED/book-online.html}{\emph{Synchronization and Linearity}},
+Wiley, 1992, Ch.~6 (fixed timing map).
+[2] \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/README.md}{Receiver assumptions} and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/result.json}{event ledger}.
+[3] \href{../supporting/service-value-of-recomputable-data.pdf}{Recomputable data and service costs}
+(deadline comparison). Sections 2--5 derive the menu, relaxation,
+shared-port and final-time results from the stated assumptions.
+\end{document}

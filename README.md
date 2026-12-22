@@ -41,6 +41,9 @@ its effect on the output.
 The [SANA application check](research/results.md#recomputable-data)
 finds an available gate and a different constraint on the service of
 spatial boundaries.
+The [final-time comparison](notes/core/end-to-end-value-of-early-results.pdf)
+determines when earlier data can help after both compilers choose their
+best plan and how much an unrealizable graph can inflate the advantage.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -13,7 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–33. Start at step 33
+For the current design argument, read steps 17–34. Step 34 tests whether
+an earlier result can shorten the whole graph. Start at step 33
 when activations and a sign share one matrix input. Step 32 treats
 the precision needed when a branch signal is missing. Step 31
 prices a maximum computed from scores. Step 30 allows arbitrary questions
@@ -78,6 +79,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 31. [How the computation of a maximum changes activation placement](core/score-observations-and-placement.pdf) · [TeX](core/score-observations-and-placement.tex) | Separate the caching bound from the cost of resolving a maximum. Optimize comparisons and transfers under one deadline. |
 | 32. [When one branch bit changes the precision of an activation record](core/finite-activation-codes-at-branch-boundaries.pdf) · [TeX](core/finite-activation-codes-at-branch-boundaries.tex) | Derive the number of bits from the output rows that reach their error limits together. Compare a paid branch signal with arbitrary finite payload codes. |
 | 33. [What can a producer recover before sending a gated tensor?](core/shared-producer-and-branch-information.pdf) · [TeX](core/shared-producer-and-branch-information.tex) | Derive the cost threshold for observing a binary decision, the exact error without it and an attainable finite transfer test on a common matrix input. |
+| 34. [When does an earlier tensor result reduce final completion time?](core/end-to-end-value-of-early-results.pdf) · [TeX](core/end-to-end-value-of-early-results.tex) | Compare optimized plan sets, bound the effect of unrealizable workloads and derive effective releases for an ordered shared port. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

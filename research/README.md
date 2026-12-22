@@ -42,6 +42,9 @@ also gives a direct approximation to the signed term.
 The [SANA check](results.md#recomputable-data) excludes that signal
 at a gated residual and distinguishes the need to retain data from the
 cost of recomputing it.
+The [final-time test](results.md#final-completion) asks whether any
+continuation can exploit earlier data after both schedules are optimized.
+It also bounds the error from admitting impossible continuations.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

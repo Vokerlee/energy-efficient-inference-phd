@@ -50,8 +50,9 @@ histories may share a representation.
 can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
 can determine issue. [Output deadlines](../results.md#one-output-deadline)
 can force that choice even with free reordering of activations.
-[Recomputation](../results.md#recomputable-data) can preserve information
-yet miss a deadline. An earlier row can admit another static plan.
+[Early data](../results.md#final-completion) can change the optimal
+plan. Final savings depend on attainable downstream paths and free
+slots after each release.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the
