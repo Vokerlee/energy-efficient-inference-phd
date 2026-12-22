@@ -1,0 +1,241 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\setlength{\emergencystretch}{2em}
+\title{What can a producer recover before\\sending a gated tensor?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+A matrix stage produces activations and a second path computes a sign
+from the same input. Should a device read more of the input, deliver the
+sign, or approximate the final tensor locally? We give an exact test of
+the information available to the sender, a constructive approximation,
+and a finite service comparison.
+
+\section{One common source}
+Let $z$ range over the closed Euclidean unit ball in $\R^N$.
+The encoder sees $w=Wz$ and the binary decision is
+$\sigma=\sgn(a^\top z)$, where $\norm a=1$. Exclude exact ties.
+The final tensor is $F_\sigma(w)$. The two maps may include nonlinear
+operations. A deterministic encoder sends one fixed-length message.
+The decoder sees only this message and must return an answer within
+$\varepsilon$ of the true tensor in every coordinate, for every input.
+There is no other observation, replay or timing channel.
+
+The encoder may first observe additional scalar products $b^\top z$,
+choosing each row from a finite library using $w$ and all earlier
+answers. Its bounded policy is defined also on ties, where no answer
+accuracy is required. Each row has a positive fixed cost. Linear
+observations are exact. Computing with the values and encoding them
+are initially unrestricted. We price concrete operations separately
+on page five.
+
+Write $M_W$ for the least message count with $w$ alone and $M_*$ for
+the count when the encoder also knows $\sigma$. Either may be infinite.
+Here the decoder does not receive a free decision bit, even for $M_*$.
+
+\paragraph{Recoverability.}
+If $a=W^\top b$, the encoder can use $\sgn(b^\top w)$.
+Otherwise a vector in $\ker W$ changes the score. This alone does
+not say which activations admit both signs, what partial observations
+can save, or whether the difference matters at the final tensor.
+
+\newpage
+\section{A threshold for the value of extra observations}
+Let $c_*$ be the least total cost of a subset of library rows which,
+together with $\row W$, spans $a$. Set $c_*=0$ if the original rows
+suffice and $c_*=\infty$ if no such subset exists.
+
+\begin{theorem}\label{th:span}
+At any tolerance, the minimum message count with worst-case probe
+budget $C$ is $M_W$ for $C<c_*$ and $M_*$ for $C\ge c_*$ when
+$c_*$ is finite. The first conclusion applies to every finite $C$
+if $c_*=\infty$.
+\end{theorem}
+\begin{proof}
+Fix an encoder below the threshold and a particular $w$. If only
+one sign is possible, any one of its messages for that $w$ suffices.
+Otherwise two inputs with that $w$ have opposite signs. Their segment
+contains a tie $z_0$ strictly inside the ball. Follow the adaptive
+observations at $z_0$. With the chosen rows stacked under $W$ in
+a matrix $R$, the cost bound gives $a\notin\row R$. Hence there is
+$v\in\ker R$ with $a^\top v\ne0$. For small enough $s>0$ the two inputs
+\[
+                        z_0+s v,\qquad z_0-s v
+\]
+are admissible. Every observation on the path is identical, inductively
+including the choice of the next row. Both inputs produce the same
+message. Its decoder answer works for both $F_+(w)$ and $F_-(w)$.
+
+Choose such a message separately for every $w$, using the first valid
+one in a fixed ordering. This removes every probe without enlarging
+the message alphabet. The reverse inequality follows by ignoring the
+probes. At the threshold a fixed set of rows recovers the score by
+linear combination. Knowing $w,\sigma$ already fixes the target, so
+extra input information cannot improve on $M_*$.
+\end{proof}
+
+If probes and fixed-length transfer consume one serial budget, with
+one slot per bit and arithmetic reserved, the minimum is
+\[
+ \min\{\lceil\log_2 M_W\rceil,\ c_*+\lceil\log_2 M_*\rceil\}.
+\]
+Thus a partial read can save arithmetic or average traffic, but cannot
+reduce the required worst-case message count under this contract.
+Removing the probes in the proof is an existence argument and may
+require a costly encoder. The result uses one binary gate, exact
+observations and a continuous input domain.
+
+\newpage
+\section{Which part of the output requires the sign?}
+Take final coordinates
+\[
+          y_i=c_i^\top z+\sigma d_i^\top z,\qquad
+          c_i,d_i\in\row W .
+\]
+This covers two linear continuations of the available tensor by taking
+half their row sums and differences. Let $P=I-aa^\top$ project onto the
+tie plane. Put $D_i=\norm{Pd_i}$ and $D=\max_i D_i$.
+
+\begin{theorem}\label{th:floor}
+If $a\notin\row W$, the least uniform output error from $w$ alone,
+before limiting the message length, is $D$. It is attained by
+\[
+ \widehat y_i=c_i^\top z+
+ \sgn(a^\top d_i)\max\{|d_i^\top z|-D_i,0\},
+ \qquad \sgn(0)=0\ \text{in this formula}.
+\]
+If $a\in\row W$, the error is zero by local reconstruction.
+\end{theorem}
+\begin{proof}
+For $D_i>0$, set $z_0=(1-\eta)Pd_i/D_i$ for $0<\eta<1$.
+This is an interior tie. Perturbing inside $\ker W$ as on page two
+gives both signs at the same $w$, with answers separated by
+$2(1-\eta)D_i$ in coordinate $i$. Let $\eta$ decrease to zero.
+
+For the upper bound write $t=d_i^\top z$ and
+$\alpha=a^\top d_i$. Then $|t-\alpha a^\top z|\le D_i$.
+If $|t|\le D_i$, dropping the signed term costs at most $D_i$.
+Otherwise $\sigma t=\sgn(\alpha)|t|$. Subtracting $D_i$ in magnitude
+therefore incurs exactly $D_i$. Both inner products used in the formula
+are available as linear functions of $w$.
+\end{proof}
+
+\paragraph{What a nearly complete score can miss.}
+For a visible coordinate $v$ and a hidden coordinate $h$, let the score
+be $\sqrt{1-\tau^2}\,v+\tau h$, $0<\tau<1$. A signed term
+$\sigma\lambda v$ costs $\lambda\tau$ in unavoidable error for
+$\lambda>0$. A signed term $\sigma\lambda u$ on an independent visible
+coordinate $u$ orthogonal to the score still costs $\lambda$.
+At $\tau=0$ both costs fall to zero by direct recovery.
+A small missing score component alone gives no uniform guarantee.
+Quantizing the available common term and $t$ with errors $e_c,e_t$
+adds at most $e_c+e_t$ to the bound by the unit Lipschitz constant
+of the scalar operation above, assuming exact constants.
+
+\newpage
+\section{Transferring the finite precision result}
+Suppose $a\notin\row W$ and $D>0$. The closed set of ambiguous
+activations, including its limit points, is
+\[
+       \{Wz_0:\ a^\top z_0=0,\ \norm{z_0}\le1\}
+       =\{WPx:\ \norm x\le1\}.
+\]
+Indeed opposite signs give a tie by interpolation. Every interior tie
+permits both signs by perturbation. Boundary ties are limits of interior
+ones by scaling.
+
+Consider the auxiliary problem on the unit ball with both routes
+possible for every $x$ and output rows $P(c_i\pm d_i)$.
+Let its message count without the sign be $M_T(\varepsilon)$.
+Then, for a finite constant $K$ independent of
+$\varepsilon\ge D$,
+\[
+ M_T(\varepsilon)\ \le\ M_W(\varepsilon)\
+               \le\ M_T(\varepsilon)+K .
+\]
+For the lower bound a payload-only decoder table must cover both
+answers at every interior tie. A finite union of closed sets of
+simultaneously covered pairs also covers their limits. For the upper
+bound use the auxiliary table at each ambiguous $w$. Its pair of
+answers depends only on $w$, so the encoder can select a valid entry
+without knowing $x$. Elsewhere the sign is determined by $w$ and
+a fixed finite grid covers all bounded outputs at error $D>0$.
+This proves both inequalities, including impossibility for a finite
+alphabet. No efficiency of table search is assumed.
+
+\paragraph{A matrix calculation for the number of bits.}
+Apply \href{finite-activation-codes-at-branch-boundaries.pdf}{Note 32,
+Theorem 1} to the projected rows. For each distinct direction
+$p=\pm Pd_i/D$ with $D_i=D$, collect all indices with
+$Pd_i=\pm Dp$. Take the maximum over $p$ of
+\[
+        r_p=\dim\operatorname{span}
+        \{(I-pp^\top)Pc_i:\ Pd_i=\pm Dp\}.
+\]
+Write $r=\max_p r_p$. When $r>0$, at error $D(1+\delta)$ the minimum
+fixed-length message uses
+$(r/2)\log_2(1/\delta)+O(1)$ bits as $\delta\downarrow0$.
+For zero rank the bounded and logarithmic message-count cases of
+Note 32 transfer as well. This reduction accounts for the shared
+matrix source. Treating every original activation as ambiguous can
+overestimate the cost.
+
+\newpage
+\section{A finite choice between three implementations}
+Let the visible matrix outputs be $(u_1,\ldots,u_n,v)$ and let
+$h_1,\ldots,h_k$ be hidden input coordinates. Their joint vector has
+Euclidean norm at most one. For $0<\tau<1$, $0<\lambda\le1$ take
+\[
+ s=\sqrt{1-\tau^2}\,v+\frac{\tau}{\sqrt{k}}\sum_{j=1}^k h_j,
+ \qquad \sigma=\sgn(s), \qquad y_i=u_i+\sigma\lambda v.
+\]
+Only individual hidden coordinates can be probed locally.
+Fix $\varepsilon=\lambda\tau(1+\delta)$ for $0<\delta<1$ and put
+$L=\lceil\log_2(2/(\tau\lambda))\rceil$,
+$J=\lceil\log_2(2/\tau)\rceil$. With a known sign, uniform quantization
+of $u_i,v$ on $[-1,1]$ in $L,J$ bits gives error at most
+$2^{-L}+\lambda 2^{-J}\le\lambda\tau$.
+
+\paragraph{Charge the alternatives.}
+Send $nL+J$ payload bits and one decision bit. Let $C_s$ price sourcing
+and delivering that bit from the score path, including the bit.
+Local recovery reads all $k$ hidden entries at $p$ slots each, then
+uses $C_a$ slots for reduction, scaling, comparison and sign delivery.
+It can stream with one running sum. In a serial window this construction
+fits at budget
+\[
+             B\ge nL+J+\min(C_s,kp+C_a).
+\]
+Common costs are reserved, including payload coding, receiver arithmetic,
+buffers and the final broadcast. Either sign path must finish on time.
+If the sign is omitted, the scalar rule on page three also gives a
+constructive option. At the same $L,J$ it costs at most $2\lambda\tau$
+in error. Adding $\lceil\log_2(1/\delta)\rceil$ bits per scalar suffices
+for the tighter target. Price its absolute value, subtraction, clamp
+and scaling once before broadcast.
+
+\paragraph{When incomplete reads cannot fit.}
+Fix $v=(1-\delta)\tau$ and every
+$h_j=-(1-\delta)\sqrt{1-\tau^2}/\sqrt{k}$. Vary each $u_i$ on a grid in
+$[-\sqrt{\delta/n},\sqrt{\delta/n}]$ spaced $5\lambda\tau\delta$.
+The squared norm is at most $(1-\delta)^2+\delta<1$ and $s=0$.
+Perturb each single hidden entry in turn by a sufficiently small amount
+of either sign. Every policy reading fewer than $k$ entries has an
+unread one at each grid point. Its answer for the corresponding pair
+must lie within $2\lambda\tau\delta$ of each $u_i$. Thus if
+\[
+ B<n\log_2\left(1+\left\lfloor
+             \frac{2}{5\lambda\tau\sqrt{n\delta}}\right\rfloor\right)
+\]
+no such policy fits even with free reads, provided these finitely many
+perturbations are attainable and the grid starts at the left endpoint.
+These are service conditions, not measurements of accelerator cycles.
+\end{document}

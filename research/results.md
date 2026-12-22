@@ -7,6 +7,34 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Shared matrix producer
+
+[Observation threshold, optimal error and finite construction](../notes/core/shared-producer-and-branch-information.pdf) · [TeX](../notes/core/shared-producer-and-branch-information.tex)
+
+An encoder sees $Wz$ on a Euclidean unit ball. A sign from $a^\top z$
+selects a function of $Wz$, with $\|a\|_2=1$ and exact ties excluded.
+If $a$ lies in the span of the visible rows, a local linear combination
+recovers the score. Otherwise the least worst-case message count cannot
+improve until extra linear observations can complete that span. Even an
+adaptive policy with a smaller budget sees an identical transcript on
+opposite sides of an interior tie at every ambiguous activation.
+This statement concerns arbitrary encoding and one fixed-length link.
+
+For final rows $c_i^\top z+\sigma d_i^\top z$ with both terms locally
+available before applying the sign, the exact error floor without it
+is $\max_i D_i$ when the sign is unresolved, with
+$D_i=\|(I-aa^\top)d_i\|_2$. Taking the magnitude of the signed operand,
+subtracting $D_i$, clipping below at zero and using the fixed sign of
+$a^\top d_i$ attains this bound. The [finite code calculation](#finite-activation-codes)
+applies to the rows projected onto the tie plane. The proof also gives
+a finite grid where incomplete coordinate reads fail under a stated
+budget. A source sign and a local reduction are priced separately.
+
+The scalar rule assumes its operands are available. Reading extra rows,
+forming dense combinations and broadcasting a result require service.
+Quantized observations, a discrete input set, margins or feedback can
+change the indistinguishability argument.
+
 ## Finite activation codes
 
 [Joint precision bound and construction](../notes/core/finite-activation-codes-at-branch-boundaries.pdf) · [TeX](../notes/core/finite-activation-codes-at-branch-boundaries.tex)

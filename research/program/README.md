@@ -31,6 +31,11 @@ This turns the cost of computing a selector into a placement decision.
 The [final tensor](../results.md#finite-activation-codes) determines
 whether that work can be omitted. Channels that exhaust their error
 allowances on the same input can force a longer common activation code.
+For a [shared producer](../results.md#shared-matrix-producer), first
+check which linear combinations are visible. If the sign remains
+ambiguous, restrict the precision calculation to the score tie plane.
+This yields a choice between computing the sign, carrying it across the
+cut and approximating the final signed term.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

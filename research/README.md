@@ -36,6 +36,9 @@ can actually reveal in that window.
 [Finite activation codes](results.md#finite-activation-codes) ask
 whether that information is needed after the remaining vector operations.
 Equal per-channel bounds can hide different joint transfer costs.
+The [shared producer](results.md#shared-matrix-producer) determines
+which alternatives can occur with the same visible activations. It
+also gives a direct approximation to the signed term.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

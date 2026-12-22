@@ -13,8 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–32. Start at step 32
-to decide whether the final tensor needs a branch signal. Step 31
+For the current design argument, read steps 17–33. Start at step 33
+when activations and a sign share one matrix input. Step 32 treats
+the precision needed when a branch signal is missing. Step 31
 prices a maximum computed from scores. Step 30 allows arbitrary questions
 about the final index. Step 29 bounds memory when no single activation
 decides the output.
@@ -76,6 +77,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 30. [How much of a future branch should a device resolve before moving activations?](core/routing-and-retained-activations.pdf) · [TeX](core/routing-and-retained-activations.tex) | Choose a shared receiver record and an early route partition under two deadlines. Derive when approximation permits a smaller record. |
 | 31. [How the computation of a maximum changes activation placement](core/score-observations-and-placement.pdf) · [TeX](core/score-observations-and-placement.tex) | Separate the caching bound from the cost of resolving a maximum. Optimize comparisons and transfers under one deadline. |
 | 32. [When one branch bit changes the precision of an activation record](core/finite-activation-codes-at-branch-boundaries.pdf) · [TeX](core/finite-activation-codes-at-branch-boundaries.tex) | Derive the number of bits from the output rows that reach their error limits together. Compare a paid branch signal with arbitrary finite payload codes. |
+| 33. [What can a producer recover before sending a gated tensor?](core/shared-producer-and-branch-information.pdf) · [TeX](core/shared-producer-and-branch-information.tex) | Derive the cost threshold for observing a binary decision, the exact error without it and an attainable finite transfer test on a common matrix input. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -126,6 +128,8 @@ Step 31 derives the possible winners from the rank of early observations
 and identifies when one more comparison saves service.
 Step 32 tests the final output under unresolved branches. The code
 length depends on which channels exhaust their tolerances together.
+Step 33 restricts that calculation to attainable ambiguous inputs
+and gives a scalar approximation when the sign is unavailable.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

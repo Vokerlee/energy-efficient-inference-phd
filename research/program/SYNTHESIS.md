@@ -20,6 +20,8 @@ can make one sum sufficient. The [routing test](../results.md#routing-and-retent
 can force partial selection. For [finite codes](../results.md#finite-activation-codes)
 the channels reaching their limits together determine how quickly
 payload precision must grow when the selector is missing.
+For a [shared input](../results.md#shared-matrix-producer), project
+the output rows onto the score tie plane before applying this test.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
