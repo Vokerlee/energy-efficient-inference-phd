@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Recomputable data
+
+[Schedule comparison and proof](../notes/supporting/service-value-of-recomputable-data.pdf) · [TeX](../notes/supporting/service-value-of-recomputable-data.tex)
+
+The SANA-Sprint residual has a resident channel multiplier. Static
+last-read reuse is legal in the archived join. Source overlap also
+survives the stripe boundary, so retaining the expanded halo cannot
+be justified by loss of the input. If some source sites really are
+missing, an ordered separation test gives a conditional information
+bound for the residual after the nonlinear stencil.
+
+For a first-output deadline $D$, compare the previous best completion
+with the best completion on the changed device restricted to previously
+feasible plans. Compare that again with the unrestricted new optimum.
+The second difference measures the gain from newly feasible schedules.
+If the first output advances by at most $h$ ticks, this gain requires
+a plan whose old first time lies in $(D,D+h]$.
+
+With two result banks, adding a second argument bank can save 32,740
+or 31,851 model ticks in two windows each 1,536 ticks wide. Over the
+old feasible menu the saving is at most 4,608. At a first-row deadline
+of 2,123,072 or later the modeled full-plane control wins on both
+devices. The next consumer supplies no required deadline in this ledger.
+These schedule comparisons do not predict device time.
+
 ## Shared matrix producer
 
 [Observation threshold, optimal error and finite construction](../notes/core/shared-producer-and-branch-information.pdf) · [TeX](../notes/core/shared-producer-and-branch-information.tex)

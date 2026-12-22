@@ -26,6 +26,11 @@ test whether local rows already determine the score. Charge the row
 reads and reduction, a delivered bit, or the scalar approximation.
 Include any exact values a legal compiler schedule can keep live.
 
+In the [SANA graph check](../research/results.md#recomputable-data) the
+gate is resident. The [archived schedules](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/result.json)
+instead distinguish faster execution from admission of a different
+static plan. The larger differences require a tight first-row deadline.
+
 Before comparing schedules, check whether the proposed record can fit.
 [Step 25](../notes/core/rank-and-row-crossover.pdf) and the [matched INT8 control](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover)
 give one such test. Charging two dense factors and BF16 row exceptions

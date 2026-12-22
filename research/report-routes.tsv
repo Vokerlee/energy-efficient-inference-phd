@@ -43,6 +43,7 @@ reports/2026-12-15-source-resolution-order.md	decision/foundation-all.md
 reports/2026-12-15-sparse-binade-order.md	sparsity/case-all.md
 reports/2026-12-15-whole-receiver-scope.md	receiver/case-other-1.md
 reports/2026-12-16-receiver-certified-rounding.md	receiver/foundation-all.md
+reports/statistics/2026-12-02-sana-causal-projection-risk	decision/application-sana.md
 reports/statistics/2026-12-05-finite-window-feeder	method/foundation-all.md
 reports/statistics/2026-12-13-positive-response	decision/case-bounds.md
 reports/statistics/2026-12-13-shadow-controller-stream	decision/case-other.md
@@ -120,4 +121,7 @@ reports/statistics/2026-12-18-weight-aligned-pilot-cut	memory/case-reuse-3.md
 reports/statistics/2026-12-19-activation-tie-routing	precision/case-scaling-2.md
 reports/statistics/2026-12-19-panel-hint-receiver	decision/foundation-all.md
 reports/statistics/2026-12-19-routing-components	method/case-other.md
+reports/statistics/2026-12-20-glu-halo-layout	memory/case-other.md
+reports/statistics/2026-12-20-glu-normalized-receiver	receiver/application-sana.md
+reports/statistics/2026-12-20-sana-residual-bank-last-read	receiver/application-sana.md
 reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.md

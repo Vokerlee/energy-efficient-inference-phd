@@ -1,0 +1,182 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When does retaining recomputable data\\change the best schedule?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+A device can have all the information needed to reconstruct a tensor
+and still miss a deadline if it discards that tensor. We derive how
+much of the benefit of a hardware change comes from admitting a
+different static schedule. A SANA-Sprint example separates this effect
+from faster execution of the same operations.
+
+\section{Check the producer before proposing a signal}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py}{archived block source}
+constructs the feed-forward gate from the timestep and a learned table
+before attention. Let $s$ be the skip after attention, $g$ that gate
+and $z$ the final pointwise projection of GLUMBConv. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sana-residual-bank-last-read/README.md}{residual replay}
+uses the two separate BF16 roundings
+\[
+             y=R\bigl(s+R(g\odot z)\bigr).
+\]
+Here $R$ denotes rounding to nearest with ties to even. The channel
+vector $g$ is resident in this comparison. It is a multiplier.
+The earlier internal GLUMBConv gate uses SiLU. Neither operation
+supplies a missing binary selector of the type required in
+\href{../core/shared-producer-and-branch-information.pdf}{Note 33}.
+
+\paragraph{Static control.}
+Once a projection panel and its skip are available, a vector unit
+can perform the join and reuse the skip address after its last read.
+Preserve the two roundings and check other readers. In the archived
+two-row comparison, both aliasing and independent output addresses
+finish the drained schedule in 32 model ticks with two banks and
+the specified two-word queues. The corresponding storage subtotals
+are 5,632 and 10,240 bytes. Both match all 896 sampled rows. Those
+numbers describe the small join model only. They are not added to
+the stripe calendar on the following pages.
+
+\newpage
+\section{Is the spatial boundary missing?}
+The block normalizes channels at each spatial position, applies
+modulation, expands channels with a pointwise matrix product and SiLU,
+and applies a depthwise $3\times3$ stencil. It then gates the two
+halves, projects pointwise and joins the skip. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-halo-layout/README.md}{stripe comparison}
+permits the BF16 input overlap to remain in the argument store.
+With the same weights, ordering and casts, that source determines
+the FP32 expansion rows used on both sides of each stripe boundary.
+Thus zero additional bits of \emph{expanded} state are necessary
+for reconstruction if time and local reads are unrestricted. Source
+storage and repeated matrix work remain chargeable.
+
+\paragraph{A test for a different placement.}
+For a straight boundary, take outputs at positions $(1,j)$ for
+$j=1,\ldots,w$ and candidate missing inputs at $(0,j+1)$.
+Fix all other data visible to the receiver. Suppose a subset $J$ of
+these inputs admits $K$ choices at each site in full combination.
+For each admissible preceding context, require changes of the current
+choice to separate the corresponding \emph{final residuals} at $(1,j)$
+by more than $2\varepsilon$ in maximum norm. Test the actual arithmetic.
+A stride-one $3\times3$ stencil at $(1,j)$ cannot see a later candidate.
+Two strings differing first at $j$ therefore force distinct answers
+there. If the receiver has $b$ bits of information about these choices
+at the cut and may receive $l$ more before the deadline, then
+\[
+                      b+l\ \ge\ |J|\log_2 K .
+\]
+This follows by counting distinct transcripts for the $K^{|J|}$
+strings, including all data-dependent timing and control. The test
+extends the \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/4daf47bea58f8797faac2b5c9749ba5a48eba5a2/research/program/METHODS.md}{triangular convolution argument}
+to a nonlinear receiver by checking separation conditional on earlier
+sites. It presumes access only to the stated inputs and messages.
+It is independent of the convolution lowering if the final test and
+side information are unchanged.
+
+\paragraph{Application boundary.}
+The archived retained source already supplies the overlap. It cannot
+simultaneously be treated as an unknown input in this test. No such
+separation on trained SANA inputs is assumed. The actual choice is
+whether holding some expansion rows is worth its service cost. The
+direct plan holds twelve expansion groups in a 425,984-byte boundary
+pool and pins fewer weight contexts than recomputation.
+
+\newpage
+\section{Price the schedules that become feasible}
+A schedule $s$ has a first useful output time $f_h(s)$ and final
+completion time $t_h(s)$ on hardware $h$. Require the same output
+contract and include all charged work. For a finite schedule menu let
+\[
+ A_h(D)=\{s:f_h(s)\le D\},\qquad
+ T_h(D)=\min_{s\in A_h(D)}t_h(s).
+\]
+A missing schedule has infinite times. Compare two devices at the
+same first-output deadline $D$. Suppose $A_0(D)\subseteq A_1(D)$ and
+$A_0(D)$ is nonempty. Define $U(D)=\min_{s\in A_0(D)}t_1(s)$. Then
+\[
+ T_0(D)-T_1(D)=
+ \underbrace{T_0(D)-U(D)}_{\text{old feasible menu}}+
+ \underbrace{U(D)-T_1(D)}_{\text{newly feasible choices}}.
+\]
+The first term allows re-optimization over all previously feasible
+schedules. The second isolates the benefit of admitting others.
+Comparing just one execution across devices can miss this term.
+
+\begin{theorem}
+Suppose every schedule present on both devices finishes at most
+$g$ ticks earlier on device 1, all first times advance by at most
+$h$ ticks, and no new schedules appear except by meeting the first
+deadline. If $T_0(D)-T_1(D)>g$, an improving new choice must have
+had first time in $(D,D+h]$ on device 0.
+\end{theorem}
+\begin{proof}
+For every previously feasible schedule,
+$t_1(s)\ge t_0(s)-g\ge T_0(D)-g$. A better optimum therefore uses
+a previously infeasible schedule. Its old first time exceeds $D$ and
+is at most $f_1(s)+h\le D+h$.
+\end{proof}
+
+\paragraph{Useful consequence.}
+If the first deadline is uncertain, check the width of these intervals.
+For a schedule whose first time advances from $f_0$ to $f_1$, its
+admission changes only on $[f_1,f_0)$. A common delay $p$ on the new
+device changes its optimum to $T_1(D-p)+p$, assuming the delay moves
+both times equally. Recheck feasibility before subtracting overhead.
+
+\newpage
+\section{A discontinuous benefit in the archived schedules}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/README.md}{normalized receiver}
+needs all nine panels of a spatial row for LayerNorm. The next skip
+also reads the residual. Use the first complete normalized row and
+the completion through that stage. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/result.json}{event ledger}
+compares one and two argument banks with two result banks. The table
+lists the nondominated stripe schedules on at least one device.
+Entries give first and final model ticks. Early panels process each
+projection panel on return. Priority starts with the first complete row.
+
+\begin{center}\small
+\begin{tabular}{lrr}
+\hline
+Schedule & One bank & Two banks\\ \hline
+Recompute, priority & $931778,\ 2898920$ & $931778,\ 2898920$\\
+Direct carry, priority & $933314,\ 2870788$ & $931778,\ 2866180$\\
+Direct carry, early panels & $947354,\ 2843545$ & $945818,\ 2838937$\\ \hline
+\end{tabular}
+\end{center}
+For example, recompute with early panels finishes at $2871677$ and
+starts at $945818$ on either device. Direct priority already dominates
+it. Row and fused-statistics policies are also dominated in the ledger.
+Taking the minima gives the following differences.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\hline
+First deadline $D$ & Old menu & New choices & Total saved\\ \hline
+$[931778,933314)$   & 0 & 32740 & 32740\\
+$[933314,945818)$   & 4608 & 0 & 4608\\
+$[945818,947354)$   & 4608 & 27243 & 31851\\
+$[947354,2123072)$  & 4608 & 0 & 4608\\ \hline
+\end{tabular}
+\end{center}
+
+Below $931778$ neither menu fits. At $2123072$ the first full-plane
+materialization control enters on both devices. Even its serial cache
+accounting finishes at $2700184$, beating every stripe plan. The
+additional bank then saves zero within this menu. Materialization uses
+modeled cache costs rather than an addressed event trace. Its timings
+are conditional on that accounting.
+
+Both large gains occur in windows only $1536$ ticks wide. A common
+extra delay of $1536$ ticks on the two-bank device removes both admission
+advantages. The study ends before the subsequent QKV schedule. It does
+not supply a required first-row deadline, device time or energy.
+An architecture decision requires a downstream reason for that deadline
+and a comparison against any additional legal schedules.
+\end{document}

@@ -130,6 +130,9 @@ Step 32 tests the final output under unresolved branches. The code
 length depends on which channels exhaust their tolerances together.
 Step 33 restricts that calculation to attainable ambiguous inputs
 and gives a scalar approximation when the sign is unavailable.
+The [SANA check](supporting/service-value-of-recomputable-data.pdf)
+shows why a resident multiplier does not justify such a signal and
+separates the two ways faster memory can improve a schedule.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

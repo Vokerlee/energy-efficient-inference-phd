@@ -39,6 +39,9 @@ Equal per-channel bounds can hide different joint transfer costs.
 The [shared producer](results.md#shared-matrix-producer) determines
 which alternatives can occur with the same visible activations. It
 also gives a direct approximation to the signed term.
+The [SANA check](results.md#recomputable-data) excludes that signal
+at a gated residual and distinguishes the need to retain data from the
+cost of recomputing it.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
