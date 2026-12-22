@@ -44,6 +44,9 @@ spatial boundaries.
 The [final-time comparison](notes/core/end-to-end-value-of-early-results.pdf)
 determines when earlier data can help after both compilers choose their
 best plan and how much an unrealizable graph can inflate the advantage.
+The [precision feedback rule](notes/core/feedback-and-activation-precision.pdf)
+derives which groups of activations to refine at runtime from the joint
+needs of their readers. A short request for extra data can save time.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

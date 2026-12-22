@@ -14,6 +14,12 @@ only partial route selection fits. Before applying it, identify which
 route decisions can actually be issued early and charge their shared
 service with the activation transfer. The comparisons below do not test
 this prediction.
+
+For [precision feedback](../notes/core/feedback-and-activation-precision.pdf)
+identify the packets forced by the final error across simultaneous
+readers. Verify who knows the demand, whether the source can reconstruct
+it, and how long refinements must stay live. The serial comparison
+breaks if the transfers can overlap with score computation.
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.
