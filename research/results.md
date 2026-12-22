@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Feedback and prefetch
+
+[Allocation theorem and construction](../notes/core/precision-feedback-under-compiler-placement.pdf) · [TeX](../notes/core/precision-feedback-under-compiler-placement.tex)
+
+Start from a physical separation with independent refinement packets on
+one side and a reader input and final output on the other. The output
+must determine the demanded packets given the reader input. A kernel
+test gives sufficient conditions for realizing these combinations from
+one linear producer. Conversely a locally recoverable query can remove
+the need for a request if its computation fits.
+
+For every forward symbol grant all reader inputs that could already
+influence it. Conditional information in the resulting common histories
+turns any legal coded schedule into a fractional allocation of packet
+bits. A weighted inequality certifies infeasibility even after fusion,
+recomputation or moving a matrix product. An integral allocation is
+constructive on one ideal interface when both sides know the history.
+
+If any k of n equal packets can be required and p bits fit before
+disclosure, prefetching p/n bits from every packet is optimal when
+aligned. With a full-rate transfer time T and disclosure at t within
+it, the ideal remaining transfer takes (k/n)(T − t). Independent work
+can hide the saving. This extends the [serial rule](#precision-feedback)
+to a separate return path. Fixed initial views, all routes, adequate
+retention and the actual final quality contract must be checked before
+applying it to hardware.
+
 ## Precision feedback
 
 [Theorem and construction](../notes/core/feedback-and-activation-precision.pdf) · [TeX](../notes/core/feedback-and-activation-precision.tex)

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). When is a precision feedback path necessary after the compiler may move computations across the cut?
-- **Known.** [Feedback](../results.md#precision-feedback) has an exact service cost on a serial cut with wide independent packets. [Final completion](../results.md#final-completion) can reduce or erase a local saving.
-- **Next.** Derive from the shared producer which reader demands can coexist with the same refinements. Compare sending a request with recovering the decision where the refinements reside, moving the computation or prefetching before the decision.
-- **Stop.** Require a graph-level condition for a surviving advantage or a constructive elimination of feedback at matched quality, storage and completion. Do not tune a request code on the example.
+- **Focus V5** · [Cumulative answer](ASSESSMENT.md#v5). Which physical decision in an image or video graph could depend on an early precision request?
+- **Known.** [Placement and prefetch](../results.md#feedback-and-prefetch) connect final obligations to timing given fixed physical endpoints. An attention score alone does not establish a need for a return path.
+- **Next.** Use existing graph descriptions to seek a real separation of input views. Check all legal copies, the output contract after later operators, common reader coverage and the best local or prefetch bypass before proposing hardware.
+- **Stop.** Identify a defensible workload class and a design choice that can change, or reject this application and name the failed premise. Avoid a new timing sweep or further variants of the ideal channel.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Shared inputs limit observation. Downstream paths can certify or exclude a final gain. | Establish scope under physical placement. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Joint final errors can price feedback for precision. | Establish mandatory service after placement and overlap. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Physical inputs and deadlines bound coded prefetch. | Verify the separation and final demand on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
 | [V5 · Application](ASSESSMENT.md#v5) | A resident gate rules out one signal proposal. A bank can admit another schedule. | Derive the downstream requirement and compare complete paths. |

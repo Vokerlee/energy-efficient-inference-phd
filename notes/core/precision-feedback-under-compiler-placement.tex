@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\title{Can a compiler eliminate feedback\\for activation precision?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A consumer can request just the missing bits that affect its final
+output. A compiler can try to anticipate this request, prefetch coded
+mixtures, fuse operations or move an entire matrix product. We derive
+a lower bound that survives these changes when the input locations and
+the required output location are fixed. The same argument constructs
+an optimal prefetch policy on a single ideal interface.
+
+\section{Start at the physical inputs and the final output}
+Unroll the permitted computation and communication resources through
+a proposed completion time $T$. Choose a physical separation into sides
+$A$ and $B$. Fix the program and public data. A family of legal inputs
+is indexed by
+\[
+   z=(z_1,\ldots,z_n),\qquad z_i\in\{0,1\}^{d_i},\qquad s\in S .
+\]
+All combinations must occur. The initial data of $A$ depend only on $z$,
+those of $B$ only on $s$. Public constants can reside on both sides.
+Include all physical copies, source reads and later external arrivals.
+A different allowed placement of the initial data needs its own bound.
+
+A required output at $B$, together with its local input, determines
+$z_i$ for each $i$ in a demand $D_s$. This must hold for \emph{every}
+output allowed by the quality contract. For a matching construction,
+require separately that the demanded packets suffice to form such an
+output. They may be refinement planes of a coarse tensor. All theorems
+below also apply to any other independent records with this property.
+Discard indices never demanded.
+
+\paragraph{Why placement of operations is free in the lower bound.}
+Every effect of $z$ on the output must cross from $A$ to $B$.
+Count the entire forward transcript through $T$, including operands,
+partial sums, results, commands, addresses and any observable timing.
+A forward slot of capacity $c$ has at most $2^c$ distinguishable
+symbols, including idling if observable. Use a fixed calendar of
+possible events covering every permitted schedule. A compiler may
+recompute, fuse, send a different intermediate, or execute the operator
+on either side. Each such program still induces a transcript.
+An uncounted path or an observation already at $B$ can invalidate
+this separation.
+
+\newpage
+\section{What can be learned from a common tensor?}
+A shared producer does not automatically give both sides the same
+information. Suppose an input $x\in\R^m$ is available initially only
+through $Px$ at $A$ and $Qx$ at $B$, for fixed linear maps $P,Q$.
+For any base point $x_0$, the independently variable view directions are
+\[
+             P(\ker Q)\quad\text{and}\quad Q(\ker P).
+\]
+Indeed a change of the first view alone requires a displacement in
+$\ker Q$, and conversely. Adding one displacement from each kernel
+realizes both changes together whenever the sum is legal. The statement
+is exact on an unrestricted linear domain.
+
+For a concrete test let $R$ be the linear map producing $D=\sum_i d_i$
+refinement coordinates before coding, and $J$ the map producing the
+reader's query coordinates. If $R$ factors through $P$ and $J$ through
+$Q$, test
+\[
+ \operatorname{rank}(R|_{\ker Q})=D,\qquad
+ \operatorname{rank}(J|_{\ker P})=\dim(\text{query space}).
+\]
+Right inverses on these kernels independently realize an arbitrary
+sign array around the coarse value and an arbitrary query from the
+chosen finite set. Check the actual summed inputs, quantization cells,
+public metadata and any other graph constraints. Rank alone does not
+ensure that a bounded or discrete domain contains them. This is a
+sufficient test. A smaller set of queries can require fewer directions.
+
+\paragraph{A bypass with the same logical operations.}
+If $\ker P\subseteq\ker J$, then $J=LP$ for some linear map $L$.
+Define $L(Px)=Jx$ on the image of $P$. The kernel inclusion makes
+this well defined. With known keys the producer can then recompute
+the query and determine the refinement set locally. It can send the
+chosen packets in a canonical order if the receiver knows that choice.
+This removes the \emph{informational} need for a request. The cost of
+forming $LPx$, selection, storage and issue can still exclude the bypass.
+Knowing just the demand may be cheaper than recovering the whole query.
+
+\paragraph{Where to start the clock.}
+Trace the earliest possible influence of each independent reader input
+back to every forward transmission, through all permitted routes.
+Before that influence arrives, the symbol cannot depend on that input.
+Include even a route carrying raw queries in place of a request.
+For a lower bound one may grant the entire reader input as soon as
+any part can arrive. An unrealistically late reveal would instead
+exclude a legal compiler transformation.
+
+\newpage
+\section{A bound for progressively available decisions}
+Let a finite tree describe which reader inputs can be distinguished
+at successive forward slots. Each $s$ follows a root-to-leaf path
+$\pi_s$. At node $v$ allow $c_v$ forward bits. For the same $z$ all
+$s$ passing through $v$ must induce the same forward history through
+$v$. A safe tree groups inputs by the raw reader data that could have
+influenced any forward event up to that slot. It may grant earlier
+knowledge than a particular program uses. The tree is independent of
+$z$. A data-dependent request tree cannot be substituted without proving
+this common-history property.
+
+\begin{theorem}
+Every correct deterministic program admits nonnegative real allocations
+$x_{vi}$ satisfying
+\[
+ \sum_i x_{vi}\le c_v,\qquad
+ \sum_{v\in\pi_s}x_{vi}\ge d_i\quad(i\in D_s).
+ \tag{1}
+\]
+On a single interface with the actual tree revealed to both sides,
+all packets resident at the sender, space for the transcript at the
+receiver and sufficient decoding, integral allocations suffice.
+Rational allocations suffice after proportional replication with
+a common decision history and independent packet contents.
+\end{theorem}
+\begin{proof}
+For counting, choose packet bits independently and uniformly. Let $Y_v$
+be the forward transcript up to $v$ as a function of $z$. Let $Y_p$
+be its preceding prefix, empty at the root. Write $Z_{<i}$ for the
+packets with index below $i$ and use base-two conditional entropy.
+Set
+\[
+ x_{vi}=H(Z_i\mid Z_{<i},Y_p)-H(Z_i\mid Z_{<i},Y_v).
+\]
+Conditioning on the longer transcript cannot increase this entropy.
+Summing over $i$ by the chain rule gives the information supplied by
+the next symbol about the whole packet array, bounded by $c_v$.
+Along $\pi_s$ the differences telescope. For fixed $s$ the receiver
+can simulate its output from its input and the transcript, even if it
+previously sent replies. Each required packet is determined, so its
+last conditional entropy is zero and its initial entropy is $d_i$.
+
+Conversely, send the next $x_{vi}$ bits of each packet in a fixed order
+at $v$, stopping at its full length. The receiver knows the offsets
+from the same path. Equation (1) delivers each required packet.
+Clearing common denominators gives the replicated construction.
+\end{proof}
+Thus coding arbitrary mixtures cannot evade (1). On a general machine
+the allocation is only a necessary condition. Simultaneous port access,
+retention and knowledge of the tree remain separate obligations.
+
+\newpage
+\section{Which time windows make feedback valuable?}
+Assign a nonnegative weight $\lambda_{si}$ to each required pair
+$(s,i)$, taking zero for other pairs. Equation (1) is feasible over
+the reals exactly when every such choice satisfies
+\[
+ \boxed{\displaystyle
+ \sum_{s,i}\lambda_{si}d_i\ \le\
+ \sum_v c_v\max_i \sum_{s:v\in\pi_s}\lambda_{si}.}
+ \tag{2}
+\]
+For necessity, multiply the demand inequalities by their weights.
+Each node can spend its capacity on the largest aggregate weight.
+For sufficiency consider all nonnegative delivered amounts per pair,
+allowing unused deliveries to be discarded. This is a compact convex
+set closed under coordinatewise decrease within the nonnegative orthant.
+If the target vector lies outside, take its nearest point in the set.
+That point cannot exceed the target in any coordinate. The vector
+from it to the target is therefore nonnegative. Moving toward any other
+feasible point cannot decrease squared distance to first order, so this
+vector strictly separates the target from all feasible deliveries.
+The maximum weighted delivery is exactly the right side of (2),
+contradicting the inequality.
+
+\paragraph{Physical interpretation.}
+Suppose an earlier observation splits a slot into alternative histories
+with identical capacity on each path. The weighted value of that slot
+changes from the maximum of the summed weights to the sum of their
+separate maxima. It increases strictly for positive capacity precisely
+when the alternatives have no common maximizing packet. A violated
+inequality that stays violated after the split rules out the proposed
+change. Repairing just one inequality need not establish feasibility.
+
+\paragraph{One reveal.}
+Let $n$ packets each have $d$ bits and let every $k$-subset be possible,
+$1\le k\le n$. There are $p\le nd$ bits before any reader influence
+and $q$ afterward, when the complete demand is granted. The exact
+fractional threshold is
+\[
+                   q\ge k(d-p/n).                         \tag{3}
+\]
+Give every required pair weight $1/\binom nk$. The early slot has
+weight $k/n$ and each late slot has weight $1/\binom nk$ for its
+particular subset. Equation (2) gives (3). Prefetch $p/n$ bits of
+each packet and finish the selected ones after disclosure. This is
+exact for integral $p/n$. Without disclosure all $nd$ bits must cross
+even if a fixed code can mix arbitrary input coordinates.
+If a receiver record of at most $b$ bits is the only
+surviving evidence of the early transfer at disclosure, use
+$\min(p,b)$ in place of $p$ provided the record is a function of $z$
+alone and the same for every demand. A receiver already knowing $s$
+may keep different evidence, so this last substitution then needs proof.
+
+\newpage
+\section{An end-to-end separation and its failure cases}
+Take the dense matrix product $Y=A(V^0+\delta R)$ from the
+\href{feedback-and-activation-precision.pdf}{precision feedback construction}.
+Here $V^0$ is public, $\delta>0$, and $R$ has $n$ rows of $d$ signs
+held on the source side. The $k$ reader queries produce softmax rows
+of $A$. Each has a different dominant position of mass at least
+$\alpha>2/3$. With maximum entry error $\epsilon\delta$ where
+$1-\alpha\le\epsilon<2\alpha-1$, subtracting the public baseline
+$AV^0$ at the reader recovers the dominant signs. Indeed the signed
+margin is at least $(2\alpha-1)\delta$. Keeping just the dominant
+correction suffices. Distinct binary sign keys and suitably scaled
+matching queries realize every $k$-subset. Assume independent signs
+and queries as justified on page 2 or by distinct physical inputs.
+
+\paragraph{Comparable schedules.}
+Suppose all forward paths together carry at most $C$ bits per tick
+and a delivery schedule achieves that rate. The output must reside
+at the reader. Without a return route the refinement transfer
+requires $T_0=nd/C$ ticks, attained by sending everything.
+A return route makes the selected indices available at time $\tau$
+while the forward path remains usable. Assume no reader data can
+influence any forward symbol earlier. The return latency includes
+observation, selection, encoding, transport and decoding. Allow enough
+return bits for the selected set and enough memory on both sides.
+For $0\le\tau\le T_0$, take aligned integral times and $C\tau/n$
+integral. By (3), the optimal transfer finish with this route is
+\[
+           T_1=\tau+\frac{k}{n}(T_0-\tau).
+\]
+No program can finish sooner than $\tau$ if $\tau<T_0$, since it
+would have had to deliver the entire union. The bound grants arbitrary
+local computation and allows the entire product to move.
+
+Let $W$ be the finish of a common independent branch, and let the
+output join require $J$ additional ticks after both requirements.
+If these paths can overlap freely and no other work is exposed, the
+two completion times are $\max(W,T_j)+J$ for $j=0,1$. The available
+margin is
+\[
+ \left[\min\{(1-k/n)(T_0-\tau),\, T_0-W\}\right]_+ .
+\]
+An implementation beats the static lower bound if extra exposed work
+fits strictly inside this margin. Include arithmetic, restoration,
+contention, storage stalls and any lost bandwidth. If $W\ge T_0$,
+$k=n$ or $\tau\ge T_0$, sending everything already matches the ideal
+finish in this model. If the producer can recover the demand locally,
+compare against that schedule as well.
+
+\paragraph{Basis.}\small
+The \href{state-for-shared-reductions.pdf}{shared reductions note}
+uses the entropy chain rule. The \href{end-to-end-value-of-early-results.pdf}{final-time note}
+prices overlap. The \href{feedback-and-activation-precision.pdf}{serial feedback note}
+derives the dense example and charges a shared serial channel.
+Here the physical separation, allocation proof, weighted test and
+overlapping return path are derived analytically. No trained workload
+or measured speedup is assumed.
+\end{document}

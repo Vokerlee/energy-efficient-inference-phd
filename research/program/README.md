@@ -49,6 +49,10 @@ Within one graph, [feedback](../results.md#precision-feedback) can let
 the receiver choose which activations to refine. A final error condition
 can force a family of packet demands. This family determines the best
 trade between reverse control and forward service on a serial interface.
+With [overlapping prefetch](../results.md#feedback-and-prefetch), start
+from all input copies and trace the earliest influence of the reader on
+the sender. A weighted allocation test then rules out deadlines even if
+the compiler changes the transmitted representation or moves operations.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

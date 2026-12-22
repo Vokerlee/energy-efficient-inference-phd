@@ -49,15 +49,15 @@ histories may share a representation.
 **Conclusion.** [Shared reads](../results.md#reading-before-release)
 can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
 can determine issue. [Output deadlines](../results.md#one-output-deadline)
-can force that choice even with free reordering of activations.
-[Early data](../results.md#final-completion) can change the optimal
-plan. Final savings depend on attainable downstream paths and free
-slots after each release.
+can force issue order even with free activation reordering.
+[Completion](../results.md#final-completion) depends on the remaining
+paths. [Prefetch](../results.md#feedback-and-prefetch) is limited by
+which reader inputs can already affect each transmission.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the
 [result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
-gives a savings witness at matched deadlines.
+shows savings at matched deadlines.
 The [Wan queue](history/V2.md#v2-011) can move a reservation
 between ends of a link. The
 [local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
@@ -74,8 +74,8 @@ distinguishes bypass, queue depth and a missed deadline.
 The [remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
 derives exact logical state at each cut.
 
-**Limit.** Generalize to an architecture only after eliminating every legal
-bypass or conditioning the claim on a fixed order. The proposed interface
+**Limit.** Rule out every legal
+bypass or fix the order. The proposed interface
 needs a [comparison to compiler-only placement](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 ## Family

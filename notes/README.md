@@ -13,7 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–35. Step 35 derives the
+For the current design argument, read steps 17–36. Step 36 tests feedback
+after prefetch and compiler placement. Step 35 derives the
 value of feedback for activation precision. Step 34 tests whether
 an earlier result can shorten the whole graph. Start at step 33
 when activations and a sign share one matrix input. Step 32 treats
@@ -82,6 +83,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 33. [What can a producer recover before sending a gated tensor?](core/shared-producer-and-branch-information.pdf) · [TeX](core/shared-producer-and-branch-information.tex) | Derive the cost threshold for observing a binary decision, the exact error without it and an attainable finite transfer test on a common matrix input. |
 | 34. [When does an earlier tensor result reduce final completion time?](core/end-to-end-value-of-early-results.pdf) · [TeX](core/end-to-end-value-of-early-results.tex) | Compare optimized plan sets, bound the effect of unrealizable workloads and derive effective releases for an ordered shared port. |
 | 35. [How much feedback should control activation precision?](core/feedback-and-activation-precision.pdf) · [TeX](core/feedback-and-activation-precision.tex) | Derive the optimal serial cost of refinement under arbitrary interaction and show how simultaneous dense attention queries change the decision. |
+| 36. [Can a compiler eliminate feedback for activation precision?](core/precision-feedback-under-compiler-placement.pdf) · [TeX](core/precision-feedback-under-compiler-placement.tex) | Bound arbitrary coded transfers from physical input locations and reveal times. Construct an optimal prefetch policy on a single ideal interface. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
