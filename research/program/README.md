@@ -36,6 +36,10 @@ check which linear combinations are visible. If the sign remains
 ambiguous, restrict the precision calculation to the score tie plane.
 This yields a choice between computing the sign, carrying it across the
 cut and approximating the final signed term.
+The [SANA audit](../results.md#recomputable-data) rejects this premise
+for the timestep gate. There, an extra memory bank can make a different
+static schedule feasible. Its value depends on when the next operation
+can actually use the first row.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

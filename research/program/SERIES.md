@@ -94,6 +94,10 @@ static control and has a justified receiver tolerance.
 early work and narrower records can lose their advantage through live
 copies, bank conflicts, decoder work or delayed roots. Offline feasibility
 for each trace does not guarantee a common causal policy.
+The [SANA comparison](../results.md#recomputable-data) rejects the
+missing sign premise. Retaining expansion rows saves recomputation.
+Most of the largest conditional bank gain comes from admitting a
+different static schedule under a first-row deadline.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),
@@ -109,7 +113,8 @@ and return comparisons are applications of this obligation.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.
-The latest queue example is not the central dissertation result.
+The SANA ledger stops before QKV and does not establish a first-row
+requirement. Its materialization control has modeled cache service.
 
 **Reopen when.** A service condition is necessary to finish a selected
 cross-graph claim, or a proposed device decision survives compiler-only

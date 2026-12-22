@@ -38,6 +38,9 @@ determines how the final tensor changes the price of omitting a branch bit.
 The [shared producer test](notes/core/shared-producer-and-branch-information.pdf)
 uses the matrix rows to choose between recovering a sign and approximating
 its effect on the output.
+The [SANA application check](research/results.md#recomputable-data)
+finds an available gate and a different constraint on the service of
+spatial boundaries.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Cumulative answer](ASSESSMENT.md#v5). Determine whether a real mixed graph leaves a decision missing when its matrix result must be released.
-- **Known.** The [shared producer test](../results.md#shared-matrix-producer) compares local recovery, a sign signal and an approximation. Its lower bound assumes a specific set of visible rows and a fixed communication cut.
-- **Next.** Audit a documented matrix-to-vector path from the existing image or video work. Identify the true decision, last useful time, available operands and final reader. Compare the strongest legal static fusion or reordering before pricing a signal. A continuous operation without a discrete choice cannot be treated as an independent hidden sign.
-- **Stop.** Require a graph-derived service conflict or identify the bypass or missing premise. If the example does not qualify, retain the conditional result and reconsider the application class before any measurements.
+- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Determine when earlier publication changes final completion without prescribing an intermediate deadline.
+- **Known.** The [SANA audit](../results.md#recomputable-data) rules out a hidden branch bit at this join. Its large conditional bank savings come from changing the feasible static schedule. The first useful row deadline is external to that comparison.
+- **Next.** Derive the downstream demand for a partial tensor from the graph and shared resources. Compare a streaming reader with a reader that needs a complete reduction. Require the same final output contract and allow static fusion, recomputation and materialization. Apply the result to precision or placement choices only where it changes an optimum.
+- **Stop.** Require a transferable condition for a change in final completion or a counterexample to inferring it from first-row timing. Do not select a convenient deadline or tune another SANA schedule.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Joint final errors can determine the cost of one branch bit. | Justify the attainable joint inputs and observation cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
-| [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Price the proposed precision path against legal alternatives. |
+| [V5 · Application](ASSESSMENT.md#v5) | A resident gate rules out one signal proposal. A bank can admit another schedule. | Derive the downstream requirement and compare complete paths. |
 
 ## Route through the work
 

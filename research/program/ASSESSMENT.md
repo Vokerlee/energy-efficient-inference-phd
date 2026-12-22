@@ -109,16 +109,21 @@ joint rule from established search bounds before claiming priority.
 ## V5
 
 **Answer.** Partial. Derived alternatives include representation width,
-retention, rereads, observation timing and service placement. Some proposed
-hardware benefits disappear under a legal compiler-only schedule. No single
-architecture proposal is yet established across a justified workload class.
+retention, rereads, observation timing and service placement. The SANA
+residual has an available multiplier and a legal static reuse plan.
+Its stripe comparison isolates a different benefit. An extra bank can
+admit a cheaper static schedule, but the large gains occupy narrow
+first-row deadline windows. No measured application requirement puts
+this graph inside those windows.
 
-**Basis.** [Service choices](SERIES.md#service), [family scope](SERIES.md#family)
+**Basis.** [Recomputable data](../results.md#recomputable-data),
+[service choices](SERIES.md#service), [family scope](SERIES.md#family),
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Price the proposed storage and precision path, including an
-executable source of timely observations, against strong alternatives at
-matched quality, capacity and deadlines.
+**Missing.** Derive the value of early publication from downstream
+dependencies and compare with materialization, source replay and
+fusion. A device proposal still needs an attainable precision choice
+and full service costs at matched quality.
 
-**Reviewed through.** [V5-006](history/V5.md#v5-006).
+**Reviewed through.** [V5-007](history/V5.md#v5-007).
