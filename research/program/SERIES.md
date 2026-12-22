@@ -23,10 +23,10 @@ A partial maximum may require far more work than a bit of the final index.
 missing selector to precision at the final tensor. Jointly critical
 rows determine the leading bit cost on a ball when their projected
 midpoints have positive rank.
-For a [shared input](../results.md#shared-matrix-producer), incomplete
-linear observations cannot lower the worst-case message count for one
-sign. The tie plane determines both the error floor and the projected
-rows for the bit calculation.
+The [tie plane](../results.md#shared-matrix-producer) sets the error
+floor for a hidden sign. [Limited reads](history/V1.md#v1-032) can
+force more state than the source. Overlap and final tolerance set
+the required distinctions.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),

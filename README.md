@@ -53,6 +53,10 @@ identifies the transfer windows in which earlier feedback can help.
 The [text-conditioning check](research/results.md#shared-conditioning)
 shows how a common prompt limits independent refinements across layers.
 The remaining choice depends on what it costs to regenerate them.
+The [limited reconstruction bound](notes/core/storage-under-limited-reconstruction.pdf)
+shows when a short read window requires more stored state than the
+source itself. The result depends on overlap between possible matrix
+rows and the error allowed after the vector operation.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

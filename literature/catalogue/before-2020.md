@@ -76,6 +76,7 @@
 | 2001 | [On Computing Functions with Uncertainty](../papers/2001-khanna-functions-uncertainty.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2001 | [Network Calculus: A Theory of Deterministic Queuing Systems for the Internet](../papers/2001-leboudec-network-calculus.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2001 | [Method and apparatus for high speed Haar transforms](../papers/2001-marchand-haar-hardware.md) | [10](../topics/10-fast-matrix-multiplication.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2001 | [The Quantum Complexity of Set Membership](../papers/2001-radhakrishnan-membership.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2002 | [Generalized Cores](../papers/2002-batagelj-generalized-cores.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2002 | [Stochastic Discrete Scale Invariance](../papers/2002-borgnat-discrete-scale-invariance.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2002 | [A Knowledge Compilation Map](../papers/2002-darwiche-knowledge-compilation-map.md) | [12](../topics/12-adaptive-execution-control.md) |

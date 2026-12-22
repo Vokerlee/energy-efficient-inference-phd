@@ -57,6 +57,11 @@ The [conditioning audit](../results.md#shared-conditioning) tests
 the premise on two denoisers. With a fixed prompt a small common input
 can determine many large tensors. The cost of reconstructing them
 becomes the relevant architectural constraint.
+The [limited reconstruction proof](../results.md#limited-reconstruction)
+bounds all retained encodings when the remaining computation can access
+only a few words. A family of translated windows and freely selectable
+matrix rows can have the same arithmetic count and different storage
+requirements. The conditioning examples do not establish this read limit.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

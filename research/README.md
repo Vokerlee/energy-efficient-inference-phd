@@ -54,6 +54,9 @@ if all paths to the final output are counted.
 In [text-conditioned generation](results.md#shared-conditioning)
 one prompt feeds many projections. Count the joint possibilities at
 the source before treating layers as independent.
+A [short recovery window](results.md#limited-reconstruction) can still
+force expansion. The required storage depends on which outputs remain
+possible and how the final operation separates them.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Limited reconstruction
+
+[Proof and construction](../notes/core/storage-under-limited-reconstruction.pdf) · [TeX](../notes/core/storage-under-limited-reconstruction.tex)
+
+Suppose a late input selects r of n independent activation signs. A
+nondecreasing convex scalar operation follows their scaled sum. Let t
+be the most signs that can be omitted while the resulting output
+interval still fits twice the tolerance. Put k = r − t. A family of
+supports with pairwise intersections below k yields a forced identity
+matrix after thresholding the answers. Its rank bounds every retained
+representation with limited adaptive reads, using the
+[decision-tree method](../literature/papers/2001-radhakrishnan-membership.md).
+
+With every support possible, allow $a$ raw sign reads and $b$ retained
+word reads. Additional storage has order $n^{(k-a)/b}$ when $a<k$,
+$b$ is a positive divisor of $k-a$ and the fixed word holds the partial sum.
+Storing sums attains the order. For one retained read and no raw reads,
+limiting the choice to any one of several disjoint regions of width w
+gives order $nw^{k-1}$ for $k>0$ and words large enough for a k-term sum.
+The support family must still be unknown when the record is built.
+
+These are restricted analytical results. The [conditioning audit](#shared-conditioning)
+motivates the recovery question but does not supply these independent
+signs. Real widths, usable ports and numerical distinctions must be
+established at the cut. Unrestricted arithmetic with full source access
+can regenerate the result without extra state.
+
 ## Shared conditioning
 
 [Source bound and graph audit](../notes/supporting/shared-source-of-attention-refinements.pdf) · [TeX](../notes/supporting/shared-source-of-attention-refinements.tex)

@@ -30,6 +30,12 @@ compare retaining the projected caption, retaining per-block values and
 regenerating selected rows. Check weight residency and prompt changes.
 The archived costs count dense work and payload only.
 
+For [late reconstruction](../notes/core/storage-under-limited-reconstruction.pdf)
+locate the earliest information about the requested output. Bound all
+data-dependent values that can reach it from that point, including
+preissued results and complete vector transfers. A count of scalar
+reads is valid only for a scalar interface.
+
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.
