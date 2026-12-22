@@ -13,7 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–29. Start at step 29
+For the current design argument, read steps 17–30. Start at step 30
+to choose how much of a future branch to identify before transfer.
+Use step 29
 for a memory bound when no single activation decides the output.
 Step 28 derives a conflict from output dependencies and a common deadline.
 Step 27 prices the choice of order at a fixed handoff.
@@ -70,6 +72,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 27. [When should activation precision change the order of matrix updates?](core/precision-and-issue-order.pdf) · [TeX](core/precision-and-issue-order.tex) | Bound the memory required by any encoding for a menu of issue orders. Construct a strict separation using an observed precision mask and a late vector reduction. |
 | 28. [When a common output deadline forces precision-dependent issue order](core/deadline-and-precision-order.pdf) · [TeX](core/deadline-and-precision-order.tex) | Derive mandatory reads from final output sensitivity. Compare a causal pair rule to arbitrary fixed gate lists and construct a row-wise bypass. |
 | 29. [What must survive when each contribution is smaller than the output tolerance?](core/collective-error-and-unread-inputs.pdf) · [TeX](core/collective-error-and-unread-inputs.tex) | Bound the information left after partial reads. Compare independent and shared signs, then transfer row sums across the interface at the same deadline. |
+| 30. [How much of a future branch should a device resolve before moving activations?](core/routing-and-retained-activations.pdf) · [TeX](core/routing-and-retained-activations.tex) | Choose a shared receiver record and an early route partition under two deadlines. Derive when approximation permits a smaller record. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -114,6 +117,8 @@ common deadline. One branch forces reads needed by the other.
 Step 29 allows the unread coordinates to depend on the input. Collective
 uncertainty bounds how many can remain while future responses determine
 which distinctions the device must preserve.
+Step 30 gives a joint test for the two records and two transfers once
+the cut is known. The finite-alphabet result needs independent blocks.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

@@ -29,6 +29,8 @@ when the activation format must also influence which gate arrives first.
 conflict from the two branches and gives a counterexample at the same shapes.
 [Collective error](results.md#collective-error) extends the test to
 small contributions and a consumer that can accept intermediate sums.
+The [routing decision](results.md#routing-and-retention) then asks
+how much selection work can precede a transfer when both share a deadline.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

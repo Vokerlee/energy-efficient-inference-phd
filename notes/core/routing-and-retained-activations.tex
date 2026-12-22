@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{How much of a future branch should a device\\resolve before moving activations?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+A matrix stage produces activations. A vector stage needs one result
+now and a selected part of the activations later. Computing the selection
+earlier can reduce storage. It can also consume the very transfer slots
+needed to put the data in the right place. We derive a decision rule
+and a case where resolving only part of the selection is necessary.
+
+\section{One handoff with two deadlines}
+Let $x$ denote the available producer output. The receiver owes $Fx$
+at the first deadline and $B_gx$ at the second, where $g$ is a route.
+A separate vector computation can determine $g$ nonlinearly. All routes
+remain possible for each $x$. Only a transcript about $g$ may influence
+the choice of coding maps. At a fixed transcript the remaining routes
+form a set $C$.
+
+\begin{itemize}
+\item Before the first deadline the sender transmits at most $p$ scalars.
+The receiver must form $Fx$ and can keep $d$ scalars. The sender can
+keep $r$ scalars. All other copies, including the early output, become
+unavailable unless counted in these records.
+\item Both sides then learn $g$. The sender may use its record to send
+at most $\ell$ further scalars. The receiver must answer from this
+message and its record. There is no feedback or replay.
+\end{itemize}
+
+The capacities are nonnegative integers. They describe two service
+windows after reserving prefix execution, input residency, route control,
+temporary space, evaluation and output delivery. Any placement that
+changes these reservations needs its own residual capacities. Padding
+fixes message lengths. Timing, addresses and control cannot convey
+extra information about $x$. We first allow linear real records and
+messages, with unrestricted decoding. Exact reconstruction is required
+until Section~\ref{sec:error}.
+
+\paragraph{Scope.}
+The cut is given. The read and deadline arguments in
+\href{collective-error-and-unread-inputs.pdf}{Note 29} address when such
+a cut can arise. Here the question is what to send and keep at that cut.
+An initial copy of $x$ is already available in the prefix budget.
+
+\newpage
+\section{One receiver record must serve all remaining routes}
+Write $H=\row F$, $U_g=\row B_g$ and $U=\sum_{g\in C}U_g$.
+These are spaces of linear functions of $x$. Assume the input set
+contains a ball about zero. The early interface admits rows from a
+space $A$ containing $H$. A rigid interface has $A=H$. An unrestricted
+one admits every row. A receiver record has row space $D$.
+
+\begin{theorem}\label{th:space}
+A transcript is feasible precisely when some $D\subseteq A$ satisfies
+\begin{align*}
+ \dim D&\le d, &\dim(H+D)&\le p,\\
+ \dim U-\dim(U\cap D)&\le r, &
+ \max_{g\in C}\bigl(\dim U_g-\dim(U_g\cap D)\bigr)&\le\ell .
+\end{align*}
+\end{theorem}
+\begin{proof}
+A linear observation determines a linear target on a ball only if
+its kernel lies in the target kernel. Otherwise opposite small inputs
+give identical observations and different targets. Thus the early
+message spans $H+D$. If the sender keeps row space $R$, each $U_g$
+lies in $D+R$. After removing $D$ the union of all requirements has
+dimension at most $r$ and each individual requirement has dimension
+at most $\ell$.
+
+Conversely, send a basis of $H+D$. Form $Fx$ and retain a basis of
+$D$ evaluated on $x$. At the sender keep a complement of $U\cap D$
+in $U$, evaluated on $x$. For route $g$, project $U_g$ onto that
+complement along $U\cap D$. Send a basis of the projected functions
+evaluated from the sender record. The receiver supplies the missing
+parts in $D$. All four capacities hold for the same construction.
+\end{proof}
+
+\paragraph{A finite test for overlapping channel requests.}
+Suppose $A,H,U_g$ are spanned by subsets of one basis. Identify each
+with its index set. Choose indices $I\subseteq A$ satisfying
+\[
+ |I|\le d,\quad |H\cup I|\le p,\quad |U\setminus I|\le r,\quad
+ |U_g\setminus I|\le\ell\quad(g\in C).
+\]
+This test is exact even against dense linear messages. Given a feasible
+$D$, take any $\dim D$ independent columns of a row basis matrix for
+$D$ in these coordinates. Restriction to those columns $I$ is injective
+on $D$. For any coordinate space $T$, the image of $D\cap T$ has support
+in $I\cap T$. Hence $|I\cap T|\ge\dim(D\cap T)$ simultaneously for all
+the required spaces. Replacing $D$ by the selected basis rows preserves
+every inequality. Enumerating subsets suffices, with no efficiency claim.
+
+\newpage
+\section{An explicit law for independent activation blocks}
+Let $x=(x_0,x_1,\ldots,x_q)$ consist of one early scalar and $q$ blocks
+of $m\ge1$ independent coordinates each. The early answer is $x_0$.
+Route $j$ requests the whole block $x_j$. These can be coordinates
+after an invertible linear change of variables. A full range of possible
+inputs in the stated coordinates is essential. Take $0\le\ell<m$,
+$p\ge1$ and an unrestricted early interface.
+
+\begin{theorem}\label{th:blocks}
+For $t=|C|$ possible blocks, define
+\[
+  K=\min(d,p-1),\qquad
+  k_{\min}(t)=\max\{t(m-\ell),\,tm-r\}.
+\]
+The two answers can be delivered exactly if and only if
+$k_{\min}(t)\le K$. This holds both for linear real messages and for
+arbitrary deterministic codes on a full product of a common finite
+alphabet of size $a\ge2$, with capacities in alphabet symbols.
+\end{theorem}
+\begin{proof}
+For linear records the index test requires at least $m-\ell$ positions
+in each possible block and at least $tm-r$ in total. The early answer
+uses one slot, leaving at most $K$ useful positions.
+
+For a finite alphabet, fix all irrelevant blocks. Among the $a$ early
+answers there is one for which at most $a^{p-1}$ early messages occur,
+since distinct answers have disjoint message sets. Fix that answer.
+Every tuple of the $t$ possible blocks still occurs. There are at most
+$a^K$ receiver records. Together with the sender record one can simulate
+every continuation and recover the tuple, so $K+r\ge tm$. Alternatively
+collect the $t$ late messages for these continuations, each generated
+from the same saved state. They and the receiver record also recover
+the tuple, so $K+t\ell\ge tm$. This is a counting argument, with only
+one route actually executed.
+
+For either model first assign $m-\ell$ positions per block to the receiver.
+Add arbitrary remaining positions until there are $k_{\min}(t)$ in total.
+Send them with the early answer. Keep every other relevant position at
+the sender and transfer the requested remainder after selection.
+\end{proof}
+
+\paragraph{Where to compute the early answer.}
+For example, let $x_0=z+\sum_j x_{j,1}$ with independent $z$ (use
+addition modulo $a$ for finite symbols). With retained positions $I$,
+send $x_0-\sum_{(j,1)\in I}x_{j,1}$ and the selected positions.
+The receiver finishes the sum. Sending $x_0$ plus the same positions
+works equally well if allowed. The gain comes from admitting reusable
+data at the interface. Moving addition alone has no intrinsic advantage.
+
+\newpage
+\section{Choosing the amount of early work}
+Suppose a binary question about the route uses $c\ge1$ early slots
+including delivery of its answer to both sides. A full selection
+arrives later at a reserved cost. A question may partition the remaining
+routes arbitrarily. All questions precede encoding and depend only on
+previous answers. With $P\ge1$ initial slots, depth $b$ leaves
+$p_b=P-cb\ge1$. Write
+\[
+ K_b=\min(d,p_b-1),\qquad
+ L_b=\min\left\{\left\lfloor\frac{K_b}{m-\ell}\right\rfloor,
+                 \left\lfloor\frac{K_b+r}{m}\right\rfloor\right\}.
+\]
+Here $L_b$ counts possible blocks a single transcript can still serve.
+
+\begin{theorem}\label{th:depth}
+Even allowing different question counts on different paths, the largest
+number of routes supported under the two deadlines is
+\[
+          q_{\max}=\max_{0\le b\le\lfloor(P-1)/c\rfloor} 2^b L_b .
+\]
+\end{theorem}
+\begin{proof}
+A leaf at depth $b_i$ serves at most $L_{b_i}$ routes by
+Theorem~\ref{th:blocks}. Assign half the parent mass to each child,
+starting with one. Disjoint leaves have total mass at most one. Thus
+\[
+ q\le\sum_i L_{b_i}
+ \le\left(\max_b 2^b L_b\right)\sum_i 2^{-b_i}
+ \le\max_b 2^b L_b .
+\]
+At a maximizing depth partition routes into at most $2^b$ groups of
+size at most $L_b$. Learn the group index, then apply the construction
+of Theorem~\ref{th:blocks}. Empty branches need no execution.
+\end{proof}
+
+\paragraph{A decision that separate minima miss.}
+Set $q=8$, $m=4$, $\ell=3$, $P=7$, $c=2$, $d=2$, $r=6$.
+\[
+\begin{array}{c|rrrr}
+ b &0&1&2&3\\ \hline
+ p_b&7&5&3&1\\
+ K_b&2&2&2&0\\
+ L_b&2&2&2&0\\
+ 2^b L_b&2&4&8&0
+\end{array}
+\]
+Equality forces every occupied leaf to have depth two. Identify a pair,
+send one position of each candidate with the early answer, keep six
+positions at the sender and send three later. Resolving the full route
+leaves no reusable early slot. A rigid early interface carrying only
+$x_0$ fails even with the route known, since $\ell<m$. If available
+questions cannot split routes as required, the upper bound remains
+valid but the construction may fail.
+
+\newpage
+\section{When approximation changes the decision}\label{sec:error}
+Keep the independent block model. Inputs now fill the Euclidean unit
+ball in the stated coordinates. Require the early scalar exactly and
+each requested block within Euclidean error $\epsilon$. Use linear
+records and messages, with arbitrary decoders. Fix a leaf of size $t$.
+
+\begin{theorem}
+If $\epsilon<1/\sqrt{t}$, Theorem~\ref{th:blocks} remains exact at
+that leaf. At equality a dense record can save one receiver position
+for every $t\ge2$ in a family of examples.
+\end{theorem}
+\begin{proof}
+Restrict inputs to the $tm$ requested coordinates, with early scalar
+zero. Because the early message must determine the early scalar on
+the full ball, its rank on this restriction is at most $p-1$.
+The receiver record therefore has rank at most $K$.
+
+If $K+r<tm$, the two records have a common unit null vector on this
+restriction. If $K+t\ell<tm$, the receiver record and the stacked
+late messages for all $t$ routes have such a vector. In either case
+opposite inputs yield identical observations for each corresponding
+route. Some block has norm at least $1/\sqrt t$. The triangle inequality
+forces at least this much error for one sign on that route. This proves
+necessity. The exact construction proves sufficiency.
+
+For sharpness take $\ell=m-1$, $d=t-1$, $p=t$ and $r=t(m-1)$.
+Keep the last $m-1$ coordinates of each block at the sender. For the
+vector $v$ of first coordinates send the $t-1$ coefficients of its
+orthogonal projection onto the zero-sum subspace, along with $x_0$.
+The receiver keeps the coefficients and restores each first coordinate
+with error $|\sum_i v_i|/t\le1/\sqrt t$. Selecting only $t-1$ individual
+coordinates would leave some entire block unrepresented. On that block
+the late message alone has a unit null vector, forcing error at least one.
+\end{proof}
+
+\paragraph{Implications and limits.}
+The depth law is unchanged for a fixed family of $q$ routes when
+$\epsilon<1/\sqrt q$. At larger tolerances each leaf needs its own
+test. The threshold is for worst-case block error on a unit ball.
+It gives no universal bit width or network quality target. A quantized
+alphabet is covered by the counting proof only when all tuples occur
+and the receiver must recover the symbols. A dense transform also needs
+arithmetic and ports. No chip timing follows from a rank.
+
+\paragraph{Basis of the argument.}
+\href{precision-and-issue-order.pdf}{Note 27} motivates early selection
+and \href{collective-error-and-unread-inputs.pdf}{Note 29} motivates
+changing the early interface. The arguments above derive the joint
+capacity test using kernel inclusion, counting and binary tree mass.
+No measured workload is assumed.
+\end{document}

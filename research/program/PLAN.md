@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Identify the central constructive result linking receiver accuracy, mandatory reads and feasible execution.
-- **Known.** [One deadline](../results.md#one-output-deadline) can force [different orders](../results.md#precision-and-issue-order). [Collective error](../results.md#collective-error) extends the separation to individually negligible contributions. Moving a transformation to the receiving side can remove the need for adaptation.
-- **Next.** State a single decision problem for a defined graph class. Compare retaining a summary, changing issue order and moving a transformation under one error and service contract. Identify which part of the decision follows from the combined argument and which steps reuse established tools.
-- **Stop.** A list of compatible lemmas is insufficient. Require a test that eliminates a design or produces a feasible one. Do not extend the example by another parameter sweep.
+- **Focus V4** · [Cumulative answer](ASSESSMENT.md#v4). Identify what the two-deadline construction adds to the nearest placement and communication model.
+- **Known.** The [routing law](../results.md#routing-and-retention) constructs a shared record and selects a question depth. Full early selection can miss the deadline.
+- **Next.** Match a single-receiver placement model to the same early output, two finite stores, late transfer and cost of learning a route. Derive an equivalence or isolate a constraint that changes a feasible design.
+- **Stop.** If the existing formulation gives the same decision, retain the reduction and narrow the contribution. A vocabulary difference or a further parameter sweep cannot decide this.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Conditional bounds and constructions exist. | Identify the central original result. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A one-cut placement and selection law is constructive. | Establish its scope and distinct contribution. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Show which structural assumptions transfer to a domain. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Dissertation-level priority remains open. | Compare the precise central claim with the nearest framework. |

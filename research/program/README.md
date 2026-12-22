@@ -20,6 +20,12 @@ relates this question to the cost of supporting the family. One original
 architecture for a defined application domain can demonstrate the method.
 A second domain should test a different structural constraint.
 
+The [two-deadline construction](../results.md#routing-and-retention)
+takes a family of downstream requests and returns a placement and a
+route decision for independent blocks. It also gives a threshold at
+which a dense approximation can change that placement. Its applicability
+depends on the actual graph allowing the assumed early decisions.
+
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
 when earlier information and finer precision control must work together.

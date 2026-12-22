@@ -13,6 +13,9 @@ condition is necessary but does not itself give priority or authorize work.
 **Conclusion.** What must survive a cut depends on the later receivers and
 legal continuations. A numerically acceptable summary must also support
 future updates and causal decisions. Independent cut minima can conflict.
+For one cut, a common receiver space yields an exact linear construction.
+With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
+also prices arbitrary binary route queries and exact finite codes.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -29,8 +32,9 @@ establish possibilities, not their prevalence in neural networks.
 Its relationship to known mathematical frameworks still needs a precise
 comparison. No general efficient architecture synthesis follows yet.
 
-**Reopen when.** A structural restriction yields a constructive general
-result or a counterexample changes the cumulative answer in ASSESSMENT.
+**Reopen when.** A graph supplies a restricted family of early queries or
+correlated records that changes the predicted placement, or a matched
+framework already derives the same decision.
 
 ## Representation
 

@@ -14,28 +14,28 @@ challenge a premise, recover a number or test a change of scope.
 
 ## Quality
 
-**Conclusion.** Direction and joint compatibility matter.
-[Collective error](../results.md#collective-error) can force retention
-when no individual contribution exceeds tolerance. Shared signs can
-instead make a row sum sufficient.
+**Conclusion.** [Collective error](../results.md#collective-error)
+can force retention even for individually negligible terms. Shared signs
+can make one sum sufficient. For independent blocks the
+[routing test](../results.md#routing-and-retention) gives an error range
+where only partial branch selection fits.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
-supply separate arguments.
+govern which errors are safe.
 The [width-assignment cover](ARCHITECTURE.md#minimum-early-descriptor-for-a-family-of-width-assignments)
-gives the minimum early mode alphabet at a fixed checkpoint capacity.
+bounds early mode count at fixed storage.
 The [placement test](../../notes/core/safe-correction-before-matrix-readers.tex)
 constructs a common safe projection and bounds its benefit.
 [Late gains](../results.md#correction-budget) can require a full basis
-even for one output. In a symmetric case group bits replace rank exactly.
-A separate storage bound tests ideal corrections with disclosed gains.
-The [common clamp-or-floor record](COMPOSITION.md#a-common-record-before-the-late-receiver-is-selected)
-shows the cost of a late receiver decision itself, even
-when early operand messages have the same size. The [precision and receiver comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
-show how to test the receiving operation and the timing of the decision.
+for one output. Group bits replace rank exactly in a symmetric case.
+A separate bound prices corrections with disclosed gains.
+The [clamp-or-floor record](COMPOSITION.md#a-common-record-before-the-late-receiver-is-selected)
+isolates the cost of late selection at equal early message sizes.
+[Comparisons](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d057be3314d8341e3ee5a36bed8dfc1911574c1/reports/guide/quality.md)
+test receiver choice and decision timing.
 The [late gate](COMPOSITION.md#which-early-projections-survive-a-late-vector-gate)
-adds a test for early reductions before a matrix receiver, including
-a BF16 collision on a shared gate.
+tests reductions before a matrix reader, including a BF16 collision.
 
 **Limit.** These conditions do not select a global quantization threshold.
 Revisit the test if a new reader, support or quality criterion changes which
