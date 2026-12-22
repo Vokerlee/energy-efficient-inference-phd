@@ -20,6 +20,12 @@ when matrix rows and channel reductions share the same reads. Its capacity
 example is analytic. The captured projection outputs above contain no
 packet schedule with which to validate that example.
 
+[Step 27](../notes/core/precision-and-issue-order.pdf) gives a constructive
+control for future comparisons. Allow the fixed order to change all
+formats and compression. Vary only the permitted logical gate requests.
+Check the early read limit and the simultaneous allocation first.
+No captured workload here establishes those premises.
+
 ## 1. Would a better precision decision save time?
 
 **Theory.** [Safe admission](../notes/supporting/safe-admission-coverage.pdf)

@@ -45,6 +45,9 @@ family it also gives the exact number of early bits needed to reduce rank.
 The [read-order test](../results.md#reading-before-release) removes the
 free signal assumption for a shared stream. It relates the required
 correction space to the matrix rows that must remain live.
+[Precision and issue order](../results.md#precision-and-issue-order)
+derive the opposite regime. Different activation patterns force
+incompatible fixed choices under a common memory limit.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.

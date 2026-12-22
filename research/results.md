@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision and issue order
+
+[Order choices and the memory bound](../notes/core/precision-and-issue-order.pdf) · [TeX](../notes/core/precision-and-issue-order.tex)
+
+For each activation pattern $S$ of expensive groups, a controller can
+request one of the early gate sets $J$ in a menu. The largest unavoidable
+remainder $r=\max_S\min_J |S\setminus J|$ adds at least
+$r\log_2(H/L)$ bits over an all-small unread payload. Here $H$ and $L$
+count receiver-distinguishable block values in the two formats. The
+proof allows joint compression. It uses two legal continuations toggling
+one unread gate and charges every address-dependent state.
+
+With four large tiles among eight and four early requests, the best
+remainders for one, two and unrestricted choices are 4, 2 and 0.
+At one deadline a format mask attains 24,832 bits of peak storage,
+while any single early set requires at least 28,416 bits. The argument
+extends to an interleaved scalar reduction with a hard early read budget.
+The established distinction is between fixed and input-dependent logical
+orders. Conditional compiler code can implement the latter. Early pooled
+gates or a delayed allocation can remove the obstruction. The numbers
+are a construction, with no claim about trained-network prevalence.
+
 ## Reading before release
 
 [Packet order, uncertainty and capacity](../notes/core/reading-before-release.pdf) · [TeX](../notes/core/reading-before-release.tex)
