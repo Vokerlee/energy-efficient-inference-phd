@@ -14,9 +14,10 @@ challenge a premise, recover a number or test a change of scope.
 
 ## Quality
 
-**Conclusion.** Equal error norms can have different downstream
-effects. Pairwise tests can miss a conflict at a join. Even a safe
-correction can remove no error at the final reader.
+**Conclusion.** Direction and joint compatibility matter.
+[Collective error](../results.md#collective-error) can force retention
+when no individual contribution exceeds tolerance. Shared signs can
+instead make a row sum sufficient.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)

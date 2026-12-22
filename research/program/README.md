@@ -51,6 +51,9 @@ incompatible fixed choices under a common memory limit.
 [Two outputs and one deadline](../results.md#one-output-deadline)
 derive the conflict from compulsory reads and show why changing
 cross-row dependence can restore a fixed schedule at the same shapes.
+[Collective error](../results.md#collective-error) allows incomplete
+reads and relates the separation to which future signs the graph
+permits and which intermediate values the link can carry.
 
 To decide whether a substitution is legal, establish which intermediate
 distinctions must remain observable and by which physical event.
