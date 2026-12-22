@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reading before release
+
+[Packet order, uncertainty and capacity](../notes/core/reading-before-release.pdf) · [TeX](../notes/core/reading-before-release.tex)
+
+One stream supplies both channel reductions and a matrix product.
+If a common prefix can hide every allowed remaining response, the best
+fixed order matches the best adaptive order for worst-case reserved
+space. This requires mandatory reads, no preview and common service
+costs. The gate domain matters even at identical channel support.
+With orthonormal one-output responses, squared tolerance $\tau<1$
+and $q$ unknown channels, a unit sum of absolute gains needs
+$\lceil q(1-\tau)\rceil$ directions. A signed unit Euclidean ball needs
+all $q$.
+
+Suppose every matrix row visits the same $g$ channel groups in order.
+With $D$ unread packets spanning $h<g$ groups, at least
+$\lceil D/h\rceil$ matrix rows are live. A fixed interleaving attains
+the bound. Compare this storage plus the remaining correction records
+with leaving a whole row untouched. New work using the released memory
+can make an intermediate order optimal. Without that overlap the
+original reservation can dominate and remove the advantage.
+
+For a shared normalization denominator, completed numerators can
+contribute to a separate coefficient tensor. Its extra product, output
+storage and transition must be priced separately. The packet theorem
+alone does not establish a saving for global normalization.
+
 ## Correction budget
 
 [Late gains and affordable corrections](../notes/core/rank-and-row-crossover.pdf) · [TeX](../notes/core/rank-and-row-crossover.tex)

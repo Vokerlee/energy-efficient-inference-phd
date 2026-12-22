@@ -109,9 +109,12 @@ bounds pairwise slack. Prerequisites can generate programs. Gates can
 force state. A common invariant subspace ensures safe correction at
 linear readers, with benefit limited by error in those directions.
 For a symmetric family, early group bits trade exactly against rank.
-The common mean buys nothing.
+The common mean buys nothing. With shared reads, completing groups
+costs live rows. Under a common unrevealing input the best fixed order
+matches adaptation in worst-case capacity.
 
-**Basis.** [Early bits and rank](history/V2.md#v2-167),
+**Basis.** [Read order and live state](history/V2.md#v2-168),
+[early bits and rank](history/V2.md#v2-167),
 [placement and limits](history/V2.md#v2-166),
 [interaction](history/V2.md#v2-165),
 [product accuracy and storage](history/V2.md#v2-164),
@@ -133,5 +136,5 @@ requires reservations and a legal program per closed choice. Neither
 excludes other routes. Safe masks need not be minimal. Representative
 sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** A dependency restricts continuations before eviction
-or a changed representation alters the storage bound.
+**Reopen when.** A causal observation rules out the common worst
+case and changes the feasible order, or the storage contract changes.

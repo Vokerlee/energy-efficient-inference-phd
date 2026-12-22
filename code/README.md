@@ -15,6 +15,11 @@ give one such test. Charging two dense factors and BF16 row exceptions
 excludes 16 of 18 placements before the projection and 13 after it on
 one image. The other cases have no demonstrated schedule or quality gain.
 
+[Step 26](../notes/core/reading-before-release.pdf) prices an early signal
+when matrix rows and channel reductions share the same reads. Its capacity
+example is analytic. The captured projection outputs above contain no
+packet schedule with which to validate that example.
+
 ## 1. Would a better precision decision save time?
 
 **Theory.** [Safe admission](../notes/supporting/safe-admission-coverage.pdf)
