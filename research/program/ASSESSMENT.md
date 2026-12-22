@@ -40,13 +40,13 @@ unpriced.
 
 ## V2
 
-**Answer.** Partial. Shared inputs can remove a branch signal or force
-refinements across readers. A single request can attain optimal serial
-service. With fixed physical endpoints, progressive knowledge of reader
-data bounds even coded prefetch after relocating operations. An ideal
-link attains the integral allocation.
+**Answer.** Partial. Reader information constrains feedback, order
+and prefetch. With resident operands, one rank bound favors complete
+outputs for spatial recovery and mixed partial sums for a late choice
+among independent rows.
 
-**Basis.** [Placement and prefetch](../results.md#feedback-and-prefetch),
+**Basis.** [Arithmetic](../results.md#arithmetic-recovery),
+[prefetch](../results.md#feedback-and-prefetch),
 [feedback](../results.md#precision-feedback),
 [finite codes](../results.md#finite-activation-codes),
 [score constraints](../results.md#score-observations),
@@ -64,10 +64,11 @@ link attains the integral allocation.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Establish the independent input variations, final packet
-requirements and exposed paths on a domain graph with finite resources.
+**Missing.** Connect the exact product model to finite arithmetic,
+exposed deadlines and trained graphs. Frozen coefficients can remove
+its lower bound. Joint inputs and final distinctions need validation.
 
-**Reviewed through.** [V2-174](history/V2.md#v2-174).
+**Reviewed through.** [V2-175](history/V2.md#v2-175).
 
 ## V3
 

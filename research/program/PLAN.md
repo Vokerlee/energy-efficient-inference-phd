@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Which part of the recovery cost remains when the whole source is accessible but matrix and vector work must still finish on time?
-- **Known.** [Limited reads](../results.md#limited-reconstruction) can force expansion. Wide ports and early knowledge may remove that restriction. [Shared conditioning](../results.md#shared-conditioning) and [boundary replay](../results.md#recomputable-data) make this a practical distinction.
-- **Next.** Separate access to data from the cost of using it. Seek a common criterion across projection reuse and spatial reuse. Require a real restriction on legal operations and compare precomputation, changes of basis and fusion.
-- **Stop.** Identify a decision that survives the best bypass or delimit the claim to the read model. Avoid more support examples or counts of nominal MACs.
+- **Focus V4** · [Cumulative answer](ASSESSMENT.md#v4). What does the [recovery law](../results.md#arithmetic-recovery) add to existing bilinear complexity and preprocessing results?
+- **Known.** Full-tile counting is established. The argument here prices arbitrary smooth retained state, irregular remaining outputs and a late choice of one row. Frozen coefficients bypass the model.
+- **Next.** Try to derive the two storage optima from the closest existing results under identical operands, preprocessing freedom and deadlines. Test the proof against a stronger legal decoder. Identify the exact step still needed or the reduction that subsumes it.
+- **Stop.** Record one defensible mathematical distinction or a precise equivalence. Return to the architectural decision. Avoid a general literature survey and further tile examples.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Late read limits can force storage beyond source size. | Separate physical access from computation limits. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Physical inputs and deadlines bound coded prefetch. | Verify the separation and final demand on a domain graph. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Late demand changes the optimal arithmetic record. | Verify arithmetic and input assumptions on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Isolate the retained-state result from existing bilinear complexity. |
 | [V5 · Application](ASSESSMENT.md#v5) | A common caption rules out independent LTX refinement planes. | Compare retention with the cost of regeneration. |
 
 ## Route through the work
