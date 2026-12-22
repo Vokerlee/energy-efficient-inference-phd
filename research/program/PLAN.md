@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Determine when earlier publication changes final completion without prescribing an intermediate deadline.
-- **Known.** The [SANA audit](../results.md#recomputable-data) rules out a hidden branch bit at this join. Its large conditional bank savings come from changing the feasible static schedule. The first useful row deadline is external to that comparison.
-- **Next.** Derive the downstream demand for a partial tensor from the graph and shared resources. Compare a streaming reader with a reader that needs a complete reduction. Require the same final output contract and allow static fusion, recomputation and materialization. Apply the result to precision or placement choices only where it changes an optimum.
-- **Stop.** Require a transferable condition for a change in final completion or a counterexample to inferring it from first-row timing. Do not select a convenient deadline or tune another SANA schedule.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). When does a causal precision choice improve guaranteed completion over the best static plan for the same graph?
+- **Known.** [Final completion](../results.md#final-completion) compares plans selected with graph knowledge. The [shared producer](../results.md#shared-matrix-producer) limits what a controller can know before discarding data.
+- **Next.** Separate variation known to the compiler from variation observable only on the current input. Require joint output accuracy and timing for the same input. Charge observation, conversion, storage and service. Allow static fusion, replay and materialization.
+- **Stop.** Give a structural separation or an equivalence with static choice. Reject gains that require future information, unattainable workloads or an imposed first-row deadline.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A shared input gives an observation threshold and an optimal scalar approximation. | Establish scope under physical placement. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Shared inputs limit observation. Downstream paths can certify or exclude a final gain. | Establish scope under physical placement. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Joint final errors can determine the cost of one branch bit. | Justify the attainable joint inputs and observation cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |

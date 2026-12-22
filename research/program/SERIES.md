@@ -98,6 +98,9 @@ The [SANA comparison](../results.md#recomputable-data) rejects the
 missing sign premise. Retaining expansion rows saves recomputation.
 Most of the largest conditional bank gain comes from admitting a
 different static schedule under a first-row deadline.
+[Final completion](history/V1.md#v1-031) instead depends on the
+remaining paths and usable slots. Relaxing path correlations can create
+a fictitious advantage even after both compilers reoptimize.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),
@@ -107,7 +110,7 @@ different static schedule under a first-row deadline.
 [mixed widths](history/V2.md#v2-157) and
 [causal policy](history/V2.md#v2-158).
 
-**Defense impact.** Supports V2 and V5 by ruling out savings based on
+**Defense impact.** Supports V1, V2 and V5 by ruling out savings based on
 incompatible numerical and physical witnesses. The Winograd/im2col bank
 and return comparisons are applications of this obligation.
 

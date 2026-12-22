@@ -40,6 +40,11 @@ The [SANA audit](../results.md#recomputable-data) rejects this premise
 for the timestep gate. There, an extra memory bank can make a different
 static schedule feasible. Its value depends on when the next operation
 can actually use the first row.
+The [final completion theorem](../results.md#final-completion) derives
+that value from downstream paths. A single workload can test a new plan
+against all old alternatives when path differences describe the graph
+family exactly. Otherwise the distance to an attainable workload bounds
+how much of the predicted advantage may disappear.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

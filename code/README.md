@@ -30,6 +30,11 @@ In the [SANA graph check](../research/results.md#recomputable-data) the
 gate is resident. The [archived schedules](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-normalized-receiver/result.json)
 instead distinguish faster execution from admission of a different
 static plan. The larger differences require a tight first-row deadline.
+With only two releases and a freely shiftable reader, the
+[final-time bound](../research/results.md#final-completion) is 4,608
+model ticks. Reusing this bound for a shared engine requires the same
+downstream opportunities. Record which slots remain free after each
+prerequisite, including any restoration or decoding service.
 
 Before comparing schedules, check whether the proposed record can fit.
 [Step 25](../notes/core/rank-and-row-crossover.pdf) and the [matched INT8 control](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover)
