@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). Decide how much of the joint precision and service result follows from a matrix producer shared by the data and control paths.
-- **Known.** [Finite codes](../results.md#finite-activation-codes) separate identical per-channel tests and price a branch bit. The proof lets every route accompany every payload. A selector determined by data already at the encoder can defeat that premise.
-- **Next.** Consolidate the placement, score and final-tensor results into one graph decision. From a shared matrix input, certify either an attainable family forcing a paid signal or an equally accurate implementation that derives it from already available data. Count the cost of that derivation.
-- **Stop.** Require a choice that changes under a legal producer or interface. If the bound cannot survive this control, narrow the claim before looking for a workload. Avoid another independent selector example.
+- **Focus V5** · [Cumulative answer](ASSESSMENT.md#v5). Determine whether a real mixed graph leaves a decision missing when its matrix result must be released.
+- **Known.** The [shared producer test](../results.md#shared-matrix-producer) compares local recovery, a sign signal and an approximation. Its lower bound assumes a specific set of visible rows and a fixed communication cut.
+- **Next.** Audit a documented matrix-to-vector path from the existing image or video work. Identify the true decision, last useful time, available operands and final reader. Compare the strongest legal static fusion or reordering before pricing a signal. A continuous operation without a discrete choice cannot be treated as an independent hidden sign.
+- **Stop.** Require a graph-derived service conflict or identify the bypass or missing premise. If the example does not qualify, retain the conditional result and reconsider the application class before any measurements.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A one-cut placement and selection law is constructive. | Establish its scope and distinct contribution. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A shared input gives an observation threshold and an optimal scalar approximation. | Establish scope under physical placement. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Joint final errors can determine the cost of one branch bit. | Justify the attainable joint inputs and observation cost. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |

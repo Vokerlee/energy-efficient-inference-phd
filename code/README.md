@@ -21,6 +21,10 @@ The [finite code test](../notes/core/finite-activation-codes-at-branch-boundarie
 then prices keeping one branch bit. Check that the encoder lacks the
 route, the joint input grid is attainable, and control and transfer
 share the stated budget before using its impossibility result.
+With a [shared matrix input](../notes/core/shared-producer-and-branch-information.pdf),
+test whether local rows already determine the score. Charge the row
+reads and reduction, a delivered bit, or the scalar approximation.
+Include any exact values a legal compiler schedule can keep live.
 
 Before comparing schedules, check whether the proposed record can fit.
 [Step 25](../notes/core/rank-and-row-crossover.pdf) and the [matched INT8 control](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover)

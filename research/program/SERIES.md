@@ -23,6 +23,10 @@ A partial maximum may require far more work than a bit of the final index.
 missing selector to precision at the final tensor. Jointly critical
 rows determine the leading bit cost on a ball when their projected
 midpoints have positive rank.
+For a [shared input](../results.md#shared-matrix-producer), incomplete
+linear observations cannot lower the worst-case message count for one
+sign. The tie plane determines both the error floor and the projected
+rows for the bit calculation.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -39,9 +43,9 @@ establish possibilities, not their prevalence in neural networks.
 Its relationship to known mathematical frameworks still needs a precise
 comparison. No general efficient architecture synthesis follows yet.
 
-**Reopen when.** The producer restricts which routes and activations
-coexist, or a legal rewrite removes the need to transmit a selector.
-Check the new reachable set before using a product-domain bound.
+**Reopen when.** A real interface changes the available observations,
+input support or cost of local reconstruction. A further independent
+selector example cannot settle those premises.
 
 ## Representation
 

@@ -14,24 +14,29 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** Partial. At one handoff, a shared receiver record gives a
-constructive test for exact linear transfers. For independent candidate
-blocks the test yields the maximum number of routes under a shared
-deadline, including variable-depth decisions and arbitrary exact finite
-codes. Partial selection can be compulsory. A sharp error example shows
-where linear mixing first saves storage in a specified family.
+**Answer.** Partial. At one handoff a shared receiver record gives a
+constructive placement test. Independent candidate blocks admit an
+exact route capacity law. The producer restricts which route questions
+can be answered. For one binary gate on a shared matrix input, extra
+linear observations below the cost of spanning the score cannot reduce
+the worst-case message count. Projection onto the tie plane gives the
+exact error floor, a scalar approximation and a reduction to the finite
+code law for linear outputs.
 
-**Basis.** [Routing law](../results.md#routing-and-retention),
+**Basis.** [Shared producer](../results.md#shared-matrix-producer),
+[finite codes](../results.md#finite-activation-codes),
+[score test](../results.md#score-observations),
+[routing law](../results.md#routing-and-retention),
 [read obligation](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Separate the joint decision from existing placement and
-communication results at matched assumptions. Establish which real
-graph supplies the route queries and the residual service capacities.
-A one-cut solution does not compose automatically across a graph.
+**Missing.** Determine whether the observation and service restrictions
+survive legal placement on a real graph. The message-count optimum
+allows arbitrary encoding. A fixed-length handoff does not establish a
+device gain or compose automatically across multiple cuts.
 
-**Reviewed through.** [V1-029](history/V1.md#v1-029).
+**Reviewed through.** [V1-030](history/V1.md#v1-030).
 
 ## V2
 
