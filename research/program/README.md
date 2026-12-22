@@ -25,6 +25,9 @@ takes a family of downstream requests and returns a placement and a
 route decision for independent blocks. It also gives a threshold at
 which a dense approximation can change that placement. Its applicability
 depends on the actual graph allowing the assumed early decisions.
+For a [maximum over scores](../results.md#score-observations), the
+rank of early observations limits how many requests can be discarded.
+This turns the cost of computing a selector into a placement decision.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

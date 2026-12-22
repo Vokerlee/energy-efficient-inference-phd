@@ -13,10 +13,10 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–30. Start at step 30
-to choose how much of a future branch to identify before transfer.
-Use step 29
-for a memory bound when no single activation decides the output.
+For the current design argument, read steps 17–31. Start at step 31
+for a maximum computed from scores. Step 30 allows arbitrary questions
+about the final index. Step 29 bounds memory when no single activation
+decides the output.
 Step 28 derives a conflict from output dependencies and a common deadline.
 Step 27 prices the choice of order at a fixed handoff.
 Step 26 gives conditions under which one fixed order suffices.
@@ -73,6 +73,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 28. [When a common output deadline forces precision-dependent issue order](core/deadline-and-precision-order.pdf) · [TeX](core/deadline-and-precision-order.tex) | Derive mandatory reads from final output sensitivity. Compare a causal pair rule to arbitrary fixed gate lists and construct a row-wise bypass. |
 | 29. [What must survive when each contribution is smaller than the output tolerance?](core/collective-error-and-unread-inputs.pdf) · [TeX](core/collective-error-and-unread-inputs.tex) | Bound the information left after partial reads. Compare independent and shared signs, then transfer row sums across the interface at the same deadline. |
 | 30. [How much of a future branch should a device resolve before moving activations?](core/routing-and-retained-activations.pdf) · [TeX](core/routing-and-retained-activations.tex) | Choose a shared receiver record and an early route partition under two deadlines. Derive when approximation permits a smaller record. |
+| 31. [How the computation of a maximum changes activation placement](core/score-observations-and-placement.pdf) · [TeX](core/score-observations-and-placement.tex) | Separate the caching bound from the cost of resolving a maximum. Optimize comparisons and transfers under one deadline. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
@@ -119,6 +120,8 @@ uncertainty bounds how many can remain while future responses determine
 which distinctions the device must preserve.
 Step 30 gives a joint test for the two records and two transfers once
 the cut is known. The finite-alphabet result needs independent blocks.
+Step 31 derives the possible winners from the rank of early observations
+and identifies when one more comparison saves service.
 A bit bound alone does not establish a cycle saving.
 
 ## Supporting

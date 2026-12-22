@@ -31,6 +31,8 @@ conflict from the two branches and gives a counterexample at the same shapes.
 small contributions and a consumer that can accept intermediate sums.
 The [routing decision](results.md#routing-and-retention) then asks
 how much selection work can precede a transfer when both share a deadline.
+The [score test](results.md#score-observations) prices what a maximum
+can actually reveal in that window.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

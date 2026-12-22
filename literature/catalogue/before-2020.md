@@ -245,6 +245,7 @@
 | 2016 | [A Tutorial on the Operational Validation of Simulation Models](../papers/2016-sargent-operational-validation.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [Unified LMI-based design of Delta-Sigma modulators](../papers/2016-tariq-weighted-noise-shaping.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [The Complexity of Finite-Valued CSPs](../papers/2016-thapper-finite-valued-csp.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2016 | [Information-Theoretic Caching: Sequential Coding for Computing](../papers/2016-wang-sequential-coding.md) | [12](../topics/12-adaptive-execution-control.md) · [Related](../related.md) |
 | 2016 | [Nonnegative Rank vs. Binary Rank](../papers/2016-watson-nonnegative-binary-rank.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2017 | [Reconstructing Binary Matrices under Window Constraints from Their Row and Column Sums](../papers/2017-alpers-window-reconstruction.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Improved Algorithms for Computing the Cycle of Minimum Cost-to-Time Ratio in Directed Graphs](../papers/2017-bringmann-cycle-ratio.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

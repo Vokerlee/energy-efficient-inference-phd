@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Cumulative answer](ASSESSMENT.md#v4). Identify what the two-deadline construction adds to the nearest placement and communication model.
-- **Known.** The [routing law](../results.md#routing-and-retention) constructs a shared record and selects a question depth. Full early selection can miss the deadline.
-- **Next.** Match a single-receiver placement model to the same early output, two finite stores, late transfer and cost of learning a route. Derive an equivalence or isolate a constraint that changes a feasible design.
-- **Stop.** If the existing formulation gives the same decision, retain the reduction and narrow the contribution. A vocabulary difference or a further parameter sweep cannot decide this.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Determine when unresolved branches require distinct data at the final receiver.
+- **Known.** [Score observations](../results.md#score-observations) limit how quickly a maximum can be resolved. The placement cost assumes independent blocks and exact recovery. A near tie in scores need not imply a small difference in the selected output.
+- **Next.** For a shared matrix input, compare a selected block with a downstream operation that makes competing branches agree near a tie. Derive when the receiver tolerance removes a storage or transfer requirement and when the same score ambiguity still forces it.
+- **Stop.** Require a graph condition changing the feasible execution or a counterexample to the proposed reduction. Do not substitute score error or an arbitrary tolerance for the final output test.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | A one-cut placement and selection law is constructive. | Establish its scope and distinct contribution. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One causal execution must satisfy numerical and resource obligations. | Show which structural assumptions transfer to a domain. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Dissertation-level priority remains open. | Compare the precise central claim with the nearest framework. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |
 | [V5 · Application](ASSESSMENT.md#v5) | Several conditional device choices are available. | Price the proposed precision path against legal alternatives. |
 
 ## Route through the work

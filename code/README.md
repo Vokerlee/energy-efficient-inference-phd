@@ -14,6 +14,9 @@ only partial route selection fits. Before applying it, identify which
 route decisions can actually be issued early and charge their shared
 service with the activation transfer. The comparisons below do not test
 this prediction.
+For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
+distinguishes computing one comparison from reading a bit of a completed
+index. Count partial reductions already available before applying it.
 
 Before comparing schedules, check whether the proposed record can fit.
 [Step 25](../notes/core/rank-and-row-crossover.pdf) and the [matched INT8 control](https://github.com/Vokerlee/tensor-inference-experiments/tree/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-22-grn-precision-crossover)
