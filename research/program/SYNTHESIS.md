@@ -50,9 +50,9 @@ histories may share a representation.
 can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
 can determine issue. [Output deadlines](../results.md#one-output-deadline)
 can force issue order even with free activation reordering.
-[Paths](../results.md#final-completion) govern completion.
-[Prefetch](../results.md#feedback-and-prefetch) needs timely input.
-[Late reads](../results.md#limited-reconstruction) can force extra storage.
+[Paths](../results.md#final-completion) limit [prefetch](../results.md#feedback-and-prefetch).
+[Reads](../results.md#limited-reconstruction) and
+[arithmetic](../results.md#arithmetic-recovery) can each force storage.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

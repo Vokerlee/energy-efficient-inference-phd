@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cost}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{How much work can retained state save\\when all operands are still available?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A short recovery window can limit arithmetic even if every input is
+resident. For a family of matrix and spatial products we derive the
+minimum remaining nonlinear work after keeping $s$ scalar results of
+arbitrary smooth preprocessing. If all outputs are needed, an optimal
+record consists of selected outputs. If the reader arrives later and
+selects one row, mixtures of unfinished products can strictly improve
+the optimum.
+
+\section{What is charged}
+Consider exact real arithmetic on a nonempty open set of both operands
+$x$ and $w$. They are available before and after the storage boundary.
+A compiler can keep $s$ extra real scalars $z(x,w)$ across it. Everything
+else computed before the boundary must be discarded or counted, including
+transformed operands, accumulators and data-dependent coefficients.
+The task is to produce the required output again after the boundary.
+
+Count one unit for multiplication of two computed scalars and one for
+a smooth scalar unary operation. Give arbitrary affine combinations
+with fixed coefficients, copying and operand access for free. A scalar
+multiply-add with variable factors costs one unit. Include piecewise
+affine vector operations such as ReLU for free on a fixed branch.
+All retained functions and executed operations must be twice continuously
+differentiable on some common open patch with fixed control. Finite
+piecewise smooth implementations are covered when such a patch exists.
+Data-dependent table lookups with unrestricted encoding are outside
+the model.
+
+The count measures recovery alone. It is most useful when an earlier
+pass already produced candidate records. If storage needs additional
+preparation, price that work separately. A fixed trained matrix known
+to the compiler is an affine operation here and costs zero. The laws
+below require variable operands, as in activation products or a uniform
+program accepting a filter as data. They cannot establish a cost for a
+single frozen projection with arbitrary free linear transforms.
+
+Unlike the \href{storage-under-limited-reconstruction.pdf}{read bound},
+the lower bound allows every original coordinate to be used in every
+late operation. It restricts what can be computed with those coordinates.
+
+\newpage
+\section{Remove the contribution of the stored scalars}
+Let $F(x,w)\in\R^m$ be bilinear. For a matrix $L$ acting on outputs
+write $r_x(LF)$ for the rank of the linear map
+\[
+             x\longmapsto \bigl[w\mapsto LF(x,w)\bigr].
+\]
+Equivalently, stack the coefficients of $x$ for every output and every
+coordinate of $w$ into a matrix and take its rank.
+
+\begin{theorem}
+If recovery uses $T$ charged operations, then for $r=(m-s)_+$,
+\[
+               T\ \ge\ \min_{\substack{L\in\R^{r\times m}\\
+                                  \rank L=r}} r_x(LF).
+               \tag{1}
+\]
+The bound holds for products mixing both operands and previously
+computed features. It also applies with the roles of $x,w$ exchanged.
+\end{theorem}
+\begin{proof}
+Work at one point of the smooth patch. Use independent differentials
+$dx,dw$. For a product of two scalars $a,b$,
+\[
+          d^2(ab)=b\,d^2a+a\,d^2b+2\,da\,db .
+\]
+For a unary map $g(a)$ the new term is $g''(a)(da)^2$.
+Propagating these identities to the output gives
+\[
+        d^2 F=C\,d^2 z+\sum_{j=1}^T v_j\,\ell_j\,h_j ,
+\]
+where $C$ has $s$ columns, $v_j\in\R^m$ and $\ell_j,h_j$ are
+linear forms in $(dx,dw)$. Factors include all first derivatives,
+even through the retained scalars. Choose $r$ independent rows of
+$L$ annihilating $C$ on the left. Discard terms with $Lv_j=0$ and
+denote the remaining count by $t$. If $t=0$ the claim follows.
+
+Take a scalar combination of the projected outputs giving every
+remaining term a nonzero coefficient $\alpha_j$. Such a choice avoids
+finitely many proper hyperplanes. Let $P$ have as columns the
+$dx$-coefficient vectors of $\ell_j,h_j$ in pairs. Because $LF$ has
+no pure $dx$ quadratic term,
+\[
+ PDP^\top=0,\qquad
+ D=\operatorname{diag}_{j=1}^t
+      \begin{pmatrix}0&\alpha_j\\\alpha_j&0\end{pmatrix}.
+\]
+Thus the image of $DP^\top$ lies in the kernel of $P$. Since $D$ is
+invertible, $\rank P\le 2t-\rank P$, or $\rank P\le t$.
+Every mixed coefficient vector in the projected differential lies
+in the column span of $P$. The mixed part is exactly $2LF(dx,dw)$,
+so $r_x(LF)\le t\le T$. This proves (1).
+\end{proof}
+
+\newpage
+\section{Exact law for a family of spatial products}
+Let $P$ now be a finite set of output positions, $K$ a nonempty
+finite set of filter offsets in the same integer lattice, and $c$
+the number of input channels. Write $U+K=\{u+k:u\in U,k\in K\}$.
+All variables on the following right side are freely varying inputs,
+with one shared filter and one output channel:
+\[
+         F_p=\sum_{\gamma=1}^c\sum_{k\in K}
+                    x_{p+k,\gamma}\,w_{k,\gamma},\qquad p\in P.
+\]
+There is no padding alias, wraparound or forced equality between
+distinct input sites. Stride and dilation can be encoded in $P,K$.
+
+\begin{theorem}
+With the entire output required after the boundary, the optimal cost is
+\[
+ \boxed{\displaystyle
+       T_s=c\min_{\substack{U\subseteq P\\ |U|=(|P|-s)_+}} |U+K| .}
+                                                        \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound represent each row of $L$ in (1) by a Laurent
+polynomial $f(z)=\sum_{p\in P}L_{ip}z^p$, using one indeterminate per
+spatial axis. Eliminate rows to get distinct leading exponents $U$
+under lexicographic order. For one channel the coefficient rows in
+$r_x(LF)$ are precisely the shifted polynomials $z^k f(z)$ for each
+row and offset. Lexicographic order is translation invariant. Choose
+one polynomial for each distinct leading exponent in $U+K$. They are
+independent. Channels have disjoint coordinates, giving the factor $c$.
+
+Store the outputs in $P\setminus U$ for a minimizing $U$. For the
+remaining outputs consider one channel and $N=|U+K|>0$. Introduce
+formal coefficients $a_p$ and form
+\[
+            \left(\sum_{p\in U}a_p z^p\right)
+            \left(\sum_{k\in K}w_k z^k\right).
+\]
+Its coefficients lie on $U+K$. Choose $N$ real positive evaluation
+points whose evaluation matrix $E$ on these monomials is invertible.
+Such points exist since a Laurent polynomial vanishing on the positive
+orthant is zero, so evaluation rows span the coefficient space.
+Let $E_U,E_K$ evaluate the indicated smaller lists at those points.
+Pairing the interpolated coefficients with $x$ yields
+\[
+ \sum_{p\in U}a_p F_p
+ = (E_U a)^\top\big[(E^{-\top}x)\odot(E_K w)\big]
+\]
+for this channel, where $\odot$ is elementwise multiplication.
+Thus applying $E_U^\top$ to the bracket computes all needed values
+with $N$ products. Sum over channels. Empty $U$ needs no work.
+\end{proof}
+
+\newpage
+\section{What should stay in memory?}
+For $m$ independent rows of length $k$ sharing a vector, the windows
+are disjoint. Equation (2) gives $k(m-s)_+$ products for $c=1$.
+For $m$ consecutive one-dimensional windows with $k$ consecutive
+offsets and $s<m$, it gives $m-s+k-1$. Each additional start expands
+the union by at least one, attained by consecutive starts. Relative
+to an optimized replay, the first saved output removes just one
+product in this second case.
+
+\paragraph{A $2\times2$ output tile with a $3\times3$ filter.}
+For one channel and unit strides, the residual work is
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Retained scalars $s$ & 0 & 1 & 2 & 3 & 4 \\ \hline
+Direct products for remaining rows & 36 & 27 & 18 & 9 & 0\\
+Best transformed recovery & 16 & 15 & 12 & 9 & 0\\
+Extra products saved by the last scalar & --- & 1 & 3 & 3 & 9\\ \hline
+\end{tabular}
+\end{center}
+Three remaining windows miss one corner of the $4\times4$ input.
+Two neighboring windows use 12 inputs, versus 14 for a diagonal pair.
+For this table the usual full-tile transform count is only the first
+entry of the optimized row. The others permit a different transform
+after each storage choice.
+
+For several such tiles with disjoint input footprints and the same
+filter, the union cost adds across tiles. Allocate records to complete
+tiles first. Indeed the cost for $r=0,\ldots,4$ remaining outputs is
+$0,9,12,15,16$. Its successive increments decrease weakly. Moving a
+remaining output from the smaller of two partially occupied tiles to
+the larger cannot increase cost. Iterating leaves at most one partial
+tile. On four tiles, retaining four outputs in one tile saves 16
+products, versus four products if one output per tile is kept.
+Equation (1) also rules out cheaper mixtures across these tiles.
+Overlapping footprints require the joint union in (2).
+
+\paragraph{Scope for accelerator design.}
+A valid result for exact unrectified outputs also applies before a
+ReLU that is the identity on a common open input patch with all
+outputs positive. The construction applies ReLU after reconstruction.
+A receiver that discards directions, an error tolerance or finite
+arithmetic can change the necessary distinctions. A transform may
+have enormous coefficients or poor conditioning. The table counts
+variable products only. Actual im2col and Winograd implementations
+also pay for linear transforms, stored formats, vector work, padding,
+ports and array occupancy.
+
+\newpage
+\section{When a later choice makes mixed records optimal}
+Let independent rows $x_i\in\R^k$, $1\le i\le m$, share the variable
+vector $w\in\R^k$. Before selection we may keep $s$ scalars. A later
+request selects exactly one $y_i=x_i^\top w$ and allows $t_i\ge0$
+integer products or charged unary operations. Every request is
+possible with the same operands and state. Assume a common smooth
+patch for the finite collection of continuations.
+
+\begin{theorem}
+The minimum number of retained scalars is
+\[
+            \boxed{\displaystyle
+                  s_*=\left\lceil\frac{\sum_i(k-t_i)_+}{k}
+                       \right\rceil .}                    \tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Run the decoders for all $i$ with $t_i<k$ on the same initial record
+and operands. For their index set $I$, the disjoint case of (2) gives
+$\sum_{i\in I}t_i\ge k(|I|-s)$. This proves necessity.
+
+Let $d_i=(k-t_i)_+$ and $s=s_*$. The case $s=0$ is direct.
+Assign row $i$ to $d_i$ distinct coordinates by taking the next
+$d_i$ positions in a cyclic list of the $k$ coordinates, continuing
+where the preceding row stopped. No coordinate gets more than $s$
+rows. Let $I_j$ be the rows assigned to coordinate $j$.
+
+Choose fixed vectors $a_i\in\R^s$ such that any at most $s$ are
+independent, for example powers $0,\ldots,s-1$ of distinct real
+numbers. For each coordinate $j$ choose $s$ linear combinations
+$u_j$ of the entries $x_{ij}$ with $i\in I_j$, such that
+$a_i^\top u_j=x_{ij}$ for $i\in I_j$. A right inverse of the matrix
+with rows $a_i^\top$ exists by independence. For empty $I_j$ use zero.
+Keep $z=\sum_j w_j u_j$. On request $i$, return
+\[
+      a_i^\top z+\sum_{j:i\notin I_j}(x_{ij}-a_i^\top u_j)w_j .
+\]
+The decoder reforms the $u_j$ linearly from resident data. The sum
+uses $k-d_i\le t_i$ products.
+\end{proof}
+
+For two rows, even $k$ and $t_1=t_2=k/2$, store the first half of
+one dot product plus the second half of the other. Correct the unwanted
+half with differences of row entries. Storing either complete output
+alone leaves the other row needing $k$ products: fix the stored row
+to zero and apply (2) to the other row with no record. This restriction
+is immediate for decoders smooth on that slice; the next page gives a
+slice-free test for arbitrary linear combinations of completed outputs.
+
+\newpage
+\section{Comparing with a compressed table of complete results}
+The example on page 5 permits a stronger comparison. Let the retained
+state be $z=Ay$ for a fixed matrix $A$, where $y$ collects the complete
+dot products. If $e_i^\top$ is outside the row span of $A$, even a
+nonlinear decoder needs at least $k$ charged operations for request $i$.
+Here $e_i$ is the $i$th coordinate vector.
+
+Indeed, at a smooth point the second differential argument for this
+scalar request subtracts $\beta^\top d^2 z$ for some $\beta$.
+The remaining bilinear form has coefficients
+$e_i^\top-\beta^\top A\ne0$. Its flattening in the row variables has
+rank $k$: each of the $k$ vector coordinates has its own nonzero
+combination of independent row entries. The pure row second derivative
+vanishes, so the proof of (1) gives the claim. Consequently a linear
+table of completed results must have at least $|I|$ scalars to save
+even one product for every row in $I$. Equation (3) can cost less by
+mixing products \emph{before} the reductions finish.
+
+\paragraph{Interpretation.}
+The same pair of operands supports two different rules. If the entire
+spatial output is needed again, choose the remaining windows by their
+joint input footprint. If only one of several independent rows will
+be needed, distribute partial products across the possible requests
+according to their deadlines. The second construction can require
+substantial linear arithmetic and operand fanout. It does not imply
+a corresponding reduction in cycles.
+
+\paragraph{Translating the bound.}
+If the hardware can perform at most $p$ charged scalar operations per
+tick across all usable paths, a window of $L$ ticks permits at most
+$pL$ such operations. A violated lower bound excludes the schedule
+within the model. Meeting it alone does not establish feasibility.
+A fair comparison also charges preprocessing, all linear operations,
+cross-boundary storage and any preissued work. Storing previous
+outputs is useful only if those outputs were already computed or the
+earlier work fits elsewhere. A fixed coefficient path, approximate
+codes or a decoder with different primitives needs a separate analysis.
+
+\paragraph{Basis and boundaries.}
+The arithmetic model follows the study of bilinear operations in
+S. Winograd, \href{https://doi.org/10.1137/1.9781611970364}{\emph{Arithmetic
+Complexity of Computations}} (1980). For full convolution tiles and
+transform costs see A. Lavin and S. Gray,
+\href{https://arxiv.org/abs/1509.09308v2}{\emph{Fast Algorithms for
+Convolutional Neural Networks}} (2016), and the
+\href{../supporting/winograd-im2col-hardware-comparison.pdf}{hardware comparison}.
+The retained-state bound, arbitrary residual support construction and
+late-row allocation are derived above. The
+\href{../supporting/shared-source-of-attention-refinements.pdf}{fixed-prompt audit}
+motivates the recovery question but does not establish open variable
+operands for a frozen text projection. There are no device measurements.
+\end{document}

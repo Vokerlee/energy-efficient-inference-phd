@@ -57,6 +57,9 @@ The [limited reconstruction bound](notes/core/storage-under-limited-reconstructi
 shows when a short read window requires more stored state than the
 source itself. The result depends on overlap between possible matrix
 rows and the error allowed after the vector operation.
+With [full operand access](notes/core/reconstruction-with-full-operand-access.pdf)
+the remaining arithmetic can still force storage. A complete spatial
+output and a late choice of one matrix row favor different records.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -62,6 +62,12 @@ bounds all retained encodings when the remaining computation can access
 only a few words. A family of translated windows and freely selectable
 matrix rows can have the same arithmetic count and different storage
 requirements. The conditioning examples do not establish this read limit.
+The [arithmetic bound](../results.md#arithmetic-recovery) permits all
+operand reads. With two variable operands, projecting away the stored
+state leaves a rank requirement on the remaining computation. For a
+whole spatial output it is attained by keeping selected outputs. A
+late row choice can require a mixture formed before reduction. Free
+affine work excludes a conclusion for a frozen text projection.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

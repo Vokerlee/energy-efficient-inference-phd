@@ -57,6 +57,9 @@ the source before treating layers as independent.
 A [short recovery window](results.md#limited-reconstruction) can still
 force expansion. The required storage depends on which outputs remain
 possible and how the final operation separates them.
+With [all operands resident](results.md#arithmetic-recovery), a joint
+input footprint determines the residual product count for a variable
+filter. A late choice of one row can instead favor mixed partial sums.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

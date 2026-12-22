@@ -7,6 +7,37 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Arithmetic recovery
+
+[Proof and constructions](../notes/core/reconstruction-with-full-operand-access.pdf) · [TeX](../notes/core/reconstruction-with-full-operand-access.tex)
+
+Allow all operand reads and free affine work, with exact real outputs and
+two independently varying operands. At a smooth point, a projection
+removes the direct second derivatives of the stored scalars. The rank
+of the remaining mixed coefficients bounds the number of charged
+products and smooth unary operations, even for nonlinear preprocessing.
+
+For a shared variable filter, keep s scalars and require all output
+positions again. Select the remaining positions to minimize the union
+of their input windows. Its size times the number of input channels
+is the exact cost. Interpolation attains it for irregular sets too.
+For a 2 by 2 output tile and a 3 by 3 filter, the optimum per channel
+is 16, 15, 12, 9 or 0 as the retained count runs from zero to four.
+With disjoint input footprints, concentrating records on complete
+tiles can outperform spreading them equally.
+
+If a later request selects one independent matrix row, partial products
+from different rows can instead share a scalar. The storage requirement
+is the sum of the product deficits divided by the common row length,
+rounded up. A linear table of completed answers can require more slots.
+
+These are recovery costs. Fixed trained weights, limited precision,
+linear transforms, preparation and port timing need separate treatment.
+The [read bound](#limited-reconstruction) and the [conditioning audit](#shared-conditioning)
+address different restrictions. For the arithmetic baselines see
+[Winograd](../literature/papers/1980-winograd-arithmetic-complexity.md) and
+[Lavin and Gray](../literature/papers/2016-lavin-fast-convolution.md).
+
 ## Limited reconstruction
 
 [Proof and construction](../notes/core/storage-under-limited-reconstruction.pdf) · [TeX](../notes/core/storage-under-limited-reconstruction.tex)

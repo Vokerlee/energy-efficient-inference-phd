@@ -137,6 +137,8 @@ signs allow cancellation. Moving a transformation can restore fixed issue.
 For varying demands and wide packets one [request](history/V2.md#v2-173)
 can attain optimal serial service. [Coded prefetch](history/V2.md#v2-174)
 obeys a fractional bound even after moving operations.
+[Arithmetic recovery](history/V2.md#v2-175) favors complete tiles
+or mixed partial sums depending on what the reader will need.
 
 **Basis.** [Collective error and bypass](history/V2.md#v2-171),
 [common deadline](history/V2.md#v2-170),

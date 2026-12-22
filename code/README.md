@@ -36,6 +36,13 @@ data-dependent values that can reach it from that point, including
 preissued results and complete vector transfers. A count of scalar
 reads is valid only for a scalar interface.
 
+For [arithmetic recovery](../notes/core/reconstruction-with-full-operand-access.pdf)
+check which operands vary and when the reader becomes known. Compare
+against an optimized transform for the remaining outputs. Count the
+linear transforms, numerical overhead, memory and packed issues before
+translating fewer variable products into cycles. A compiler that can
+absorb frozen weights into free linear maps breaks the product bound.
+
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.
