@@ -45,6 +45,10 @@ that value from downstream paths. A single workload can test a new plan
 against all old alternatives when path differences describe the graph
 family exactly. Otherwise the distance to an attainable workload bounds
 how much of the predicted advantage may disappear.
+Within one graph, [feedback](../results.md#precision-feedback) can let
+the receiver choose which activations to refine. A final error condition
+can force a family of packet demands. This family determines the best
+trade between reverse control and forward service on a serial interface.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

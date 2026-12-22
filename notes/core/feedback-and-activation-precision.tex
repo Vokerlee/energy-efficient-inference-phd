@@ -1,0 +1,256 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\title{How much feedback should control activation precision?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A matrix engine has narrow activation codes. A second region still holds
+their refinement bits. Several readers share each activation. Can an
+input-dependent request reduce worst-case completion time, even if a
+compiler may mix all refinements into a fixed code? Can repeated requests
+based on partial replies do better? We give an exact service law for a
+class of graph cuts, derive such a cut from dense attention, and identify
+when a coarser request is optimal.
+
+\section{What the final output must distinguish}
+Fix one graph and common information, including its narrow codes and
+weights. The sender holds $n$ refinement packets
+$z=(z_1,\ldots,z_n)$ of $d$ bits each. A packet might be one bit plane
+across a row. The receiver knows its local input $s$, which may include
+matrix scores and the results of nonlinear vector operations. Before
+any feedback the sender has no information about $s$ beyond the common
+data. Use a deterministic final quality condition. Require two properties.
+
+\begin{enumerate}
+\item From $s$ and \emph{any} acceptable final output one can determine
+$z_i$ for all $i$ in a set $D(s)$. This is a necessity test on the
+graph output, independent of how it was computed.
+\item Knowing $s$ and those packets suffices to construct an acceptable
+output. This requires an actual decoder or evaluation rule.
+\end{enumerate}
+
+Let $\D$ be the distinct inclusion-maximal demands and $M=|\D|\ge1$.
+For the lower bound choose one representative $s$ per maximal demand.
+Assume a common set $Z$ of at least $2^{nd-h}$ sender strings is
+possible with \emph{each} representative, where $h\ge0$. This is a
+count of joint possibilities. It needs no probability model. The upper
+bound must work for all legal pairs, including smaller demands.
+
+In the full product case $h=0$, a fixed transmission without feedback
+needs exactly $|\bigcup\D|$ packets. Otherwise two strings differing on
+this union could produce the same message. A reader requiring a differing
+packet could then fail. Sending the union suffices. This argument allows
+any nonlinear fixed encoder. The question below is what changes when the
+sender learns something about this particular input.
+
+\newpage
+\section{One request suffices for wide refinement packets}
+On a serial interface each reverse symbol has $B\ge2$ possibilities
+and costs one slot. A forward symbol has $2^d$ possibilities and
+costs $a\ge1$ integer slots. A deterministic protocol tree specifies
+the next direction or termination from the public transcript. Either
+side may adapt each symbol to its local data and all preceding symbols.
+No other timing, address, silence or control channel conveys information.
+Charge all slots through the last symbol. Local operations are free in
+this communication problem. Section 5 translates it to final time.
+
+A cover $\U$ is a collection of subsets of packet indices such that each
+$D\in\D$ lies in at least one $U\in\U$. A request naming $U$ asks for
+every packet in $U$, possibly including some unused refinements.
+Define
+\[
+  W_*=\min_{\U\ {\rm covers}\ \D}\sum_{U\in\U} B^{a|U|},
+  \qquad L_*=\left\lceil\log_B W_*\right\rceil .
+\]
+
+\begin{theorem}
+If $d>h+\log_2 M$, the minimum worst-case number of slots over all
+interactive protocols equals $L_*$. A single prefix-coded request
+followed by raw packets attains it. For arbitrary $d$ the optimum $L$
+satisfies
+\[
+ L_*-a\left\lfloor\frac{h+\log_2 M}{d}\right\rfloor\le L\le L_* .
+\]
+\end{theorem}
+
+\paragraph{Construction.}
+Use a minimizing cover. For each member allow a request of length
+$\ell_U=L_*-a|U|$. These lengths are nonnegative and satisfy
+$\sum_U B^{-\ell_U}\le1$. They fit as leaves of a $B$-ary tree.
+Indeed, allocate in increasing length order. Each earlier leaf of depth
+$j$ excludes $B^{\ell_U-j}$ positions at depth $\ell_U$, leaving space
+for the current leaf by the sum bound. Conversely any prefix tree
+satisfies the bound by counting descendants at its greatest depth.
+A single member permits the empty request.
+
+The receiver chooses a containing member from its available input.
+After decoding the request the sender returns the specified packets
+in a fixed order. The receiver uses its actual demand to evaluate the
+output. This construction needs no subsequent information from the
+remaining graph. It may require a large table to select a cover member.
+
+\paragraph{Why interleaving is a serious alternative.}
+The sender could first transmit a coded mixture. The receiver could then
+select a different request for each mixture, so a fixed partition of
+demands cannot simply be assumed. The converse extracts a cover from
+one sender string that works simultaneously for the whole family.
+
+\newpage
+\section{Converse for arbitrary interaction}
+Fix a protocol of worst cost $L$ and restrict it to $Z$ times the $M$
+representatives. At a reachable leaf $t$, the possible pairs form a
+product $Z_t\times S_t$. At the root this holds by assumption. At each
+edge only the active party's set is restricted since the transcript
+is fixed. Write
+\[
+ U_t=\bigcup_{s\in S_t}D(s),\qquad f_t=\text{number of forward symbols},
+ \qquad b_t=\text{number of reverse symbols}.
+\]
+For fixed $s\in S_t$ the receiver produces the same output throughout
+$Z_t$. Necessity forces agreement on $D(s)$. Applying this to each
+$s$ forces agreement on all of $U_t$, even for coded transfers. Thus
+\[
+ |Z_t|\le 2^{d(n-|U_t|)}.
+\]
+
+Fix one representative $s$. Along its paths the reverse replies are
+determined by the forward symbols already received. Suppressing these
+forced steps leaves a prefix tree over the forward alphabet, hence
+$\sum_{t:s\in S_t}2^{-df_t}\le1$. Choose a string uniformly from $Z$
+only for this counting argument. For any positive integer $q$,
+\begin{align*}
+ \Pr_z\{|U_t|\ge f_t+q\mid s\}
+ &\le \sum_{\substack{t:s\in S_t\\ |U_t|\ge f_t+q}}
+                2^{h-d|U_t|}\\
+ &\le 2^{h-dq}\sum_{t:s\in S_t}2^{-df_t}
+ \le 2^{h-dq}.
+\end{align*}
+Take $r=\lfloor(h+\log_2 M)/d\rfloor$ and $q=r+1$.
+The sum of these bounds over the $M$ representatives is strictly below
+one. Some \emph{single} $z^*$ therefore satisfies $|U_t|\le f_t+r$
+at every leaf it reaches with any representative.
+
+Now fix $z^*$. The forward symbols are forced. The reverse strings
+form a prefix tree with $\sum_t B^{-b_t}\le1$ over the remaining
+leaves. Their $U_t$ cover the demands. Since $b_t+af_t\le L$,
+\[
+ W_*\le\sum_t B^{a|U_t|}
+      \le B^{L+ar}\sum_t B^{-b_t}\le B^{L+ar}.
+\]
+Taking logarithms and rounding gives $L_*\le L+ar$, completing the
+proof. For wide packets $r=0$. The proof does not give a computationally
+efficient search for a minimum cover. A feasible cover gives a usable
+upper bound even when the search is incomplete.
+
+\newpage
+\section{A mixed tensor graph that forces the requests}
+Consider a dense attention product $Y=AV$ with row-wise softmax
+$A$ computed at the receiver. The narrow approximation $V^0$ is
+already there. Let $V=V^0+\delta R$, where $\delta>0$ and each row
+of $R$ consists of $d$ independent signs. This models two refinements
+of one coarse code per scalar. All sign arrays are possible independently
+of the scores. Require a final entrywise bound
+$\|\widehat Y-Y\|_{\max}\le\epsilon\delta$ in real arithmetic.
+
+Suppose each query $j$ has a dominant position $i(j)$ of mass at least
+$\alpha>2/3$, and choose a contract satisfying
+\[
+          1-\alpha\le\epsilon<2\alpha-1 .
+\]
+For every coordinate, the signed contribution of the dominant position
+has magnitude at least $\alpha$ in units of $\delta$. All remaining
+terms together have magnitude at most $1-\alpha$. Thus the signs of
+$\widehat Y_j-(AV^0)_j$ recover every bit of $R_{i(j)}$ even at the
+permitted error. Conversely adding only the dominant term to each
+baseline row misses at most $(1-\alpha)\delta$. Both tests hold for
+\[
+                     D(A)=\{i(j):j\text{ is a query}\}.
+\]
+No attention coefficient needs to vanish. The proof uses a final
+error contract for this product. A later mixing or normalization can
+remove the sign distinction and requires a new necessity test.
+
+\paragraph{Realizable simultaneous demands.}
+For $n\ge2$ assign distinct sign vectors of length $\lceil\log_2 n\rceil$
+as keys. Take each query equal to its desired key and multiply the dot
+products by $\lambda>0$. Its winning logit exceeds every other logit by
+at least $2\lambda$. Its mass is at least
+$1/(1+(n-1)e^{-2\lambda})$, which can meet the chosen $\alpha$.
+With $k\le n$ independent queries all $k$-subsets are possible. This
+constructs a graph input family with $h=0$. It makes no distributional
+claim about trained networks.
+
+\paragraph{Effect of reuse.}
+If the queries are constrained to agree, the maximal demands are the
+singletons regardless of the query count. If $n$ simultaneous queries
+can select all positions, the full set is itself demanded. Even a
+controller told the complete demand for free must transfer $n$ packets
+in the worst case by counting the $2^{nd}$ possible outputs distinguished
+by their signs. The same row-wise concentration permits both extremes.
+The relevant object is the family of simultaneous demands across readers.
+
+\newpage
+\section{Choosing the granularity of feedback}
+For all $k$-subsets, a request for $u\ge k$ packets covers at most
+$\binom uk$ demands. Counting covered demands gives
+\[
+  W_*\ge \binom nk\min_{k\le u\le n}\frac{B^{au}}{\binom uk}.
+\]
+The ratio of consecutive terms inside this minimum is
+$B^a(u+1-k)/(u+1)$. If $B^a\ge k+1$, the minimum is at $u=k$.
+Naming the exact set is then optimal under the wide-packet condition,
+with cost $ak+\lceil\log_B\binom nk\rceil$. This can tie the static
+plan. For smaller reverse alphabets partial disclosure can strictly win.
+
+\paragraph{Example.}
+Take $n=7$, $k=2$, $B=2$, $a=1$, $d\ge5$ and $h=0$. The 21 pairs
+give $W_*\ge21\cdot8/3=56$. Label the indices by the seven nonzero
+binary triples. The three indices $x,y,x\mathbin{\mathrm{xor}}y$
+for each distinct pair form a set in which every pair gives the same
+third member. The resulting seven triples cover each pair exactly once,
+so $W_*=56$. A three-bit request and three refinement packets finish
+in six slots. A fixed transmission takes seven. Naming the exact pair
+first needs five bits in the worst case and two packets, also seven.
+Thus the cheapest protocol deliberately transmits an extra refinement.
+The example separates policies by one model slot. Its purpose is to
+show why restricting either baseline can change the design decision.
+
+\paragraph{From service to final time.}
+If the communication is a mandatory serial phase with a common prefix
+and suffix, the slot difference is the final saving. More generally
+suppose the static lower bound is $P+a|\bigcup\D|+Q$, where $P,Q$
+are unavoidable nonoverlapping costs in slot units. A construction
+finishing within $P+L_*+Q+c$ strictly wins if
+\[
+                    c<a|\bigcup\D|-L_* .
+\]
+Here $c$ must include every extra exposed cost of score observation,
+request selection, turnaround, packet access, conversion, arithmetic
+and stalls. Check concurrent capacity for live refinements, baseline,
+scores and control tables. In the example one extra serialized slot
+erases the certified gap. Independent links, speculative transfer during
+score computation or a different placement can invalidate the serial
+lower bound. In particular a producer already seeing the scores can
+send selected refinements without a reverse request. A device claim
+must compare all such bypasses at the same final quality.
+
+\paragraph{Basis.}\small
+The \href{routing-and-retained-activations.pdf}{earlier routing analysis}
+assumes a route transcript and no subsequent feedback.
+The \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/f61f4f825d0e2f06c00cc15ba111dee324c77036/research/program/ARCHITECTURE.md\#minimum-early-descriptor-for-a-family-of-width-assignments}{fixed-width descriptor analysis}
+uses covering designs (Bailey et al., 2011,
+\href{https://arxiv.org/abs/1011.3804v2}{Definition 2.1}).
+For deterministic indexing see Roughgarden,
+\href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Lecture 2, Sections 3--4}.
+The variable-length objective, interactive bounds and graph reduction
+are derived here. The \href{end-to-end-value-of-early-results.pdf}{final-time test}
+addresses overlap under fixed timing profiles.
+\end{document}

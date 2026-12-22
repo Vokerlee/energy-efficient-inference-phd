@@ -45,18 +45,18 @@ device gain or compose automatically across multiple cuts.
 ## V2
 
 **Answer.** Partial. Gates and shared sums can force state. A common
-worst case can make fixed order sufficient. A deadline can force adaptive
-issue even for small terms. Different readers can force reads and
-retention. Moving mixing across the link can restore a fixed order. For linear final maps, joint error limits also determine
-when a paid branch signal can reduce the required payload budget.
-Individual channel tests alone miss this choice.
+worst case or relocating a matrix product can restore fixed issue. Joint output error
+can price a branch bit or force packets across readers. For wide packets
+with sufficient common support, one request attains optimal interactive
+service on a serial link. A dense attention family realizes the test.
 
-**Basis.** [Finite codes](../results.md#finite-activation-codes),
+**Basis.** [Feedback](../results.md#precision-feedback),
+[finite codes](../results.md#finite-activation-codes),
 [score constraints](../results.md#score-observations),
-[collective error](../../notes/core/collective-error-and-unread-inputs.tex),
-[deadline](../../notes/core/deadline-and-precision-order.tex),
-[order](../../notes/core/precision-and-issue-order.tex),
-[schedule](../../notes/core/reading-before-release.tex),
+[collective error](../results.md#collective-error),
+[deadline](../results.md#one-output-deadline),
+[order](../results.md#precision-and-issue-order),
+[schedule](../results.md#reading-before-release),
 [rank](../../notes/core/rank-and-row-crossover.tex),
 [placement](../../notes/core/safe-correction-before-matrix-readers.tex),
 [interaction](../../notes/core/observations-and-correction-modes.tex),
@@ -67,10 +67,10 @@ Individual channel tests alone miss this choice.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Which joint inputs and observation costs follow from an
-actual producer graph? A product domain can overprice the selector.
+**Missing.** Which demands survive shared inputs and placement?
+A serial saving needs a mandatory cut and an exposed service cost.
 
-**Reviewed through.** [V2-172](history/V2.md#v2-172).
+**Reviewed through.** [V2-173](history/V2.md#v2-173).
 
 ## V3
 

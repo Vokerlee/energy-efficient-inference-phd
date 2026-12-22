@@ -26,8 +26,8 @@ the output rows onto the score tie plane before applying this test.
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
 govern which errors are safe.
-The [width-assignment cover](ARCHITECTURE.md#minimum-early-descriptor-for-a-family-of-width-assignments)
-bounds early mode count at fixed storage.
+[Feedback](../results.md#precision-feedback) prices both the
+request and the refinements forced by simultaneous readers.
 The [placement test](../../notes/core/safe-correction-before-matrix-readers.tex)
 constructs a common safe projection and bounds its benefit.
 [Late gains](../results.md#correction-budget) can require a full basis

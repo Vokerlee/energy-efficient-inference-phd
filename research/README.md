@@ -45,6 +45,9 @@ cost of recomputing it.
 The [final-time test](results.md#final-completion) asks whether any
 continuation can exploit earlier data after both schedules are optimized.
 It also bounds the error from admitting impossible continuations.
+For a single graph [runtime precision feedback](results.md#precision-feedback)
+can reduce service when different inputs require different refinements.
+The union across simultaneous readers determines the demand on each input.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

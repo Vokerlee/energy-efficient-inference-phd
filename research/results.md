@@ -7,6 +7,34 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision feedback
+
+[Theorem and construction](../notes/core/feedback-and-activation-precision.pdf) · [TeX](../notes/core/feedback-and-activation-precision.tex)
+
+For a fixed graph, suppose any acceptable final output identifies the
+same packets that suffice to evaluate it, given the reader input. A
+static sender must cover their union across inputs when the packets
+vary freely. A receiver can instead request a set containing the actual
+demand. On one serial link the optimal cover weights each set by the
+reverse alphabet size raised to its forward cost in slots. The rounded
+logarithm of the minimum total weight gives the worst service time for
+wide packets. Even interleaved coded exchanges obey this bound. The proof
+extracts a single sender input on which every demand is covered.
+
+This extends the [fixed descriptor](program/ARCHITECTURE.md#minimum-early-descriptor-for-a-family-of-width-assignments)
+to variable requests, charged replies and arbitrary interaction. A
+common support condition quantifies the required packet width. The
+[numerical example](../notes/core/feedback-and-activation-precision.pdf)
+uses dense softmax rows and one refinement bit per value. The worst
+demand changes with simultaneous query coverage even when individual
+rows are equally concentrated.
+
+The service saving transfers to final time only under a mandatory serial
+phase or additional scheduling bounds. A producer with the scores, a
+later operator that removes the required distinction or a placement
+that avoids the link can invalidate the comparison. No measured model
+or device gain follows from the construction.
+
 ## Final completion
 
 [Proof and examples](../notes/core/end-to-end-value-of-early-results.pdf) · [TeX](../notes/core/end-to-end-value-of-early-results.tex)
