@@ -32,19 +32,15 @@ identified contribution relative to the closest existing apparatus.
 
 ## V2
 
-**Answer.** Partial. One schedule must satisfy the readers and the
-resource limits. Shared sums and gates can force extra state. Linear
-reader Gram operators determine safe projection placement. At padded
-windows the safe action may move to the lowered representation.
-Safety alone permits zero benefit.
+**Answer.** Partial. Gates and shared sums can force state. Linear
+reader Gram operators locate safe corrections without promising gain.
+Early bits can replace directions but may cost live matrix rows.
+A common worst case can make fixed order optimal. With variable
+precision patterns, a covering bound instead separates one, two
+and unrestricted early choices at a common deadline.
 
-In a symmetric family early group bits can replace spatial directions.
-When the stream also supplies a matrix product, reducing unresolved
-channels can force simultaneous partial sums. If a common input can
-hide every remaining response, a fixed order is optimal for worst-case
-reserved capacity. This is a restriction on when adaptation can help.
-
-**Basis.** [Schedule and rank](../../notes/core/reading-before-release.tex),
+**Basis.** [Precision and order](../../notes/core/precision-and-issue-order.tex),
+[schedule and rank](../../notes/core/reading-before-release.tex),
 [rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
 [placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
 [interaction](../../notes/core/observations-and-correction-modes.tex),
@@ -55,11 +51,11 @@ reserved capacity. This is a restriction on when adaptation can help.
 [programs](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Establish a positive advantage from an attainable early
-signal over the best fixed order at the same deadline. Correlations,
-switch costs and a shared denominator can change the conclusion.
+**Missing.** Derive when a domain forces the overlap and limited early
+access even after compiler transformations. Input-dependent order
+alone does not require a dedicated hardware unit.
 
-**Reviewed through.** [V2-168](history/V2.md#v2-168).
+**Reviewed through.** [V2-169](history/V2.md#v2-169).
 
 ## V3
 

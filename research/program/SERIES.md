@@ -103,17 +103,16 @@ alternatives and needs a specific unresolved service comparison.
 
 **Status.** active
 
-**Conclusion.** A device for a family can cost more than its hardest
-graph. For two integer resources the largest gap in witnessed splits
-bounds pairwise slack. Prerequisites can generate programs. Gates can
-force state. A common invariant subspace ensures safe correction at
-linear readers, with benefit limited by error in those directions.
-For a symmetric family, early group bits trade exactly against rank.
-The common mean buys nothing. With shared reads, completing groups
-costs live rows. Under a common unrevealing input the best fixed order
-matches adaptation in worst-case capacity.
+**Conclusion.** A common device can cost more than its hardest graph.
+Prerequisites can generate programs. Gates and shared sums force
+state. Linear readers restrict safe placement. Early information can
+replace correction directions but acquiring it can cost live rows.
+With a common worst case a fixed order can suffice. Varying precision
+patterns can instead force a minimum number of early choices under
+a capacity limit.
 
-**Basis.** [Read order and live state](history/V2.md#v2-168),
+**Basis.** [Precision and order](history/V2.md#v2-169),
+[read order and live state](history/V2.md#v2-168),
 [early bits and rank](history/V2.md#v2-167),
 [placement and limits](history/V2.md#v2-166),
 [interaction](history/V2.md#v2-165),
@@ -136,5 +135,5 @@ requires reservations and a legal program per closed choice. Neither
 excludes other routes. Safe masks need not be minimal. Representative
 sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** A causal observation rules out the common worst
-case and changes the feasible order, or the storage contract changes.
+**Reopen when.** The graph forces or avoids the late gate and live
+allocation together, or a change to the interface alters their cost.

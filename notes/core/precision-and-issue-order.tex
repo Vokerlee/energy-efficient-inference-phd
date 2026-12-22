@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cV}{\mathcal V}
+\setlength{\emergencystretch}{2em}
+\title{When should activation precision change\\the order of matrix updates?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can choose a representation for each activation block at
+runtime while leaving the issue order fixed. Is there a reason to let
+the format decisions control issue as well? We give a lower bound for
+every encoding under a fixed menu of orders and a construction that
+separates three levels of scheduling freedom at one deadline.
+
+\section{A mixed graph with a shared store}
+A projection is split along its contraction dimension into $g$ groups.
+The first branch produces $X_j\in\R^{P\times n}$ and the second supplies
+a scalar gate $a_j$ for each group. With fixed weights
+$W_j\in\R^{n\times N}$ and an incoming residual $R\in\cR$, the receiver is
+\[
+             Y=R+\sum_{j=1}^g a_j X_j W_j .
+\]
+An independent live tensor $V\in\cV$ is needed unchanged by a later
+consumer. All input alphabets used for counting are finite. The device
+must deliver $Y$ within absolute error $\epsilon$ in every entry.
+
+The activation and residual inputs arrive first. A port then delivers
+exactly $t$ distinct gate values, $0<t<g$, by logical group address.
+The device must admit $V$ before the port delivers the other $g-t$ gates.
+Each gate is read once. No external copy, output release, preview,
+off-chip spill or replay is available at this barrier. All variable
+state counts, including controller state, pending requests, partial
+results and any persistent state of the port. No service is hidden in
+the order history. A legal program must finish every read on every
+input. These are assumptions on an interface, not properties of all
+matrix engines.
+
+Let $\cJ$ be the set of possible first $t$ logical group sets. A fixed
+order has $|\cJ|=1$. The order within a set need not be fixed. Both
+sides may observe the same activations and vary all stored formats.
+A program that permutes the gate addresses using the input has made
+an adaptive choice even if the physical loop looks identical.
+
+\newpage
+\section{Why already observed precision can change the order}
+Each block belongs to a small alphabet $\mathcal L$ or a larger
+disjoint alphabet $\mathcal H$, of sizes $L$ and $H$ with $H>L>0$.
+Let $S$ be the set of large blocks. For each admitted $S\in\cS$ all
+values inside its indicated alphabets vary independently. Define
+\[
+ r(\cJ)=\max_{S\in\cS}\min_{J\in\cJ}|S\setminus J|.
+\]
+This measures how many expensive records the best available early
+set can still leave behind. For a memory budget it gives a covering
+problem on the possible precision patterns.
+
+\paragraph{Distinguishability at the receiver.}
+Assume the gates independently admit two values $\alpha,\beta$.
+For any two distinct blocks $x,x'$ of the same type at group $j$ require
+\[
+ |\beta-\alpha|\ \|(x-x')W_j\|_{\max}>4\epsilon,
+ \qquad \|Z\|_{\max}=\max_{i,k}|Z_{ik}|.
+\]
+Distinct residuals must differ by more than $2\epsilon$ in this norm.
+For an approximate problem any separated subalphabets suffice for the
+lower bound. Exact representability is one way to attain separation.
+
+\begin{theorem}
+Any deterministic implementation confined to $\cJ$, including one
+that chooses a set using the actual activation values and the gates
+already seen, needs at least the following number of bits at the barrier:
+\[
+ \left\lceil
+ \log_2|\cR|+\log_2|\cV|+(g-t)\log_2 L+
+                  r(\cJ)\log_2(H/L)
+ \right\rceil .
+\]
+\end{theorem}
+\noindent
+A fixed order may compress across groups, change the rounding policy,
+or compute partial products in advance. The claim does not assume
+separate records for those groups. It uses the freedom of the unread
+gate to change the required answer.
+
+\paragraph{Comparison to a supplied hint.}
+The \href{rank-and-row-crossover.pdf}{early information bound} concerned
+a message about a later normalization. Here the signal comes from the
+activations themselves. It describes the cost of waiting for each gate,
+without predicting a single future gate value.
+
+\newpage
+\section{A counting proof and a matching payload rule}
+\begin{proof}[Proof of Theorem 1]
+Choose a worst pattern $S$ and set every gate to $\alpha$. Vary all
+activation blocks, $R$ and $V$. Two histories sharing a state must
+have the same early set $J$. Otherwise, with all further values equal
+to $\alpha$, identical states would generate the same suffix of
+requests, which cannot complete two different sets exactly once.
+This uses the inclusion of any input-dependent address remapping or
+port state in the storage charge.
+
+The state fixes $V$. It must also fix every block outside $J$. Indeed,
+consider the all-$\alpha$ suffix and a second suffix changing just one
+unread gate $j$ to $\beta$. Both are legal for both histories and give
+identical decoded answers across the histories for each suffix.
+The two true outputs must be within $2\epsilon$ of each other for each
+suffix. Subtracting these differences gives
+\[
+        |\beta-\alpha|\,\|(X_j-X'_j)W_j\|_{\max}\le 4\epsilon .
+\]
+Separation forces $X_j=X'_j$. Finally, once the early blocks are fixed,
+the all-$\alpha$ answer determines $R$ by its separation.
+
+If $u=|S\setminus J|$, at most $H^{|S|-u}L^{t-|S|+u}$ histories can
+share one state. This is largest at the smallest allowed $u$, which
+is $r(\cJ)$ for this pattern. Divide the total number
+$|\cR||\cV|H^{|S|}L^{g-|S|}$ by that multiplicity and take logarithms.
+\end{proof}
+
+\paragraph{A constructive rule.}
+When $S$ is known at issue time, choose $J$ maximizing $|S\cap J|$.
+Accumulate the contributions of $J$ and reuse their records for $V$.
+Pack the unread blocks by their actual alphabets. Their maximum ideal
+payload is exactly the last two terms of the bound, up to coding
+roundoff. This does not yet price the accumulator, metadata, detection,
+or the peak before the barrier. A concrete reservation follows below.
+
+For all patterns with exactly $s$ large blocks, one fixed set gives
+$r=\min(s,g-t)$. Unrestricted choice gives $r=\max(0,s-t)$.
+If $s=g$ these coincide. The order advantage depends on which
+blocks are expensive changing across inputs.
+
+\newpage
+\section{A test for deciding how much choice to expose}
+Let $\Delta=\log_2(H/L)$ and
+$C_0=\log_2|\cR|+\log_2|\cV|+(g-t)\log_2 L$.
+For a family of candidate early sets allowed by a port or compiler,
+let $r_K$ be the smallest $r(\cJ)$ among menus containing at most
+$K$ of them. A physically implemented richer policy has a verified
+peak upper bound $U$, including intake, live outputs and control.
+At the same deadline, the inequality
+\[
+                       U<C_0+\Delta r_K
+\]
+rules out every such $K$-choice controller. For integer capacity $U$,
+the ceiling in Theorem 1 gives exactly the same strict test. If the
+richer policy leaves at most $r_*$ large records, its entire overhead
+above $C_0+\Delta r_*$ must be smaller than $\Delta(r_K-r_*)$ to
+certify a separation this way. An early staging peak can consume
+this margin even with very cheap control. Failure of the test proves
+no equivalence.
+
+\paragraph{Deriving a menu from the budget.}
+For a bit budget $M\ge C_0$, put
+$u=\lfloor(M-C_0)/\Delta\rfloor$. Each pattern must have at least one
+available set leaving at most $u$ large blocks. For all $s$-element
+patterns and $t$-element early sets, one choice covers at most
+\[
+              \sum_{i=0}^{u}\binom{t}{s-i}\binom{g-t}{i}
+\]
+patterns, with impossible binomial coefficients taken as zero.
+Choose the $s-i$ large blocks inside the early set and the other $i$
+outside. Multiplying by $K$ must cover at least $\binom{g}{s}$.
+Overlaps can make that condition insufficient. In the particularly
+useful case $t=s$ and $0\le M-C_0<\Delta$, the only compatible set
+for each pattern is the pattern itself. Every admitted pattern must
+be selectable. A compact mask may implement this without a table.
+
+\paragraph{What a quantizer must establish.}
+The bound concerns distinguishable responses at the receiver. A wide
+storage label cannot on its own supply $H$ such responses. For example,
+if the gate multiplies a zero weight block, the entire label can be
+irrelevant. For lossy formats use separated representative inputs for
+the lower bound and a uniform reconstruction guarantee on the entire
+admitted input set for the upper bound. These two steps need not use
+the same approximation rule.
+
+\newpage
+\section{How many choices does a controller need?}
+Take $g=8$ and $s=t=4$. A large block left unread costs roughly one
+extra small block in the implementation below.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Available early sets & Best worst remainder $r$ & Example rule\\
+\hline
+One & 4 & Fixed half\\
+Two & 2 & Choose the heavier half\\
+All four-element sets & 0 & Take the large blocks\\
+\hline
+\end{tabular}
+\end{center}
+For one set the complementary pattern defeats it. Two complementary
+sets always capture at least two large blocks. To guarantee three
+matches, each candidate covers just $1+4\cdot4=17$ patterns, counting
+itself and all single exchanges. Two cannot cover all
+$\binom84=70$ patterns. Zero misses require every pattern as a possible
+early set. This counts logical choices, not stored programs. An eight-bit
+mask and a priority selector can generate all 70 choices.
+
+\paragraph{Where the format comes from.}
+Use $P=n=N=16$, so $D=Pn=256$. Each activation is a signed eight-bit
+integer. The small alphabet consists of tiles in which every value is
+a multiple of 16. Division by 16 gives exact signed four-bit codes.
+Every other tile belongs to the large alphabet. Thus
+\[
+         L=2^{4D},\quad H=2^{8D}-2^{4D},\qquad H/L=2^{1024}-1 .
+\]
+An OR of the low nibbles while the tile arrives tells the device
+whether it needs the wider format. All groups contribute to the
+product and the gates are nonzero. No group is skipped.
+
+Let each $W_j$ be a dense $16\times16$ sign matrix with
+$W_jW_j^\top=16I$, obtained by four tensor factors of
+$\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Use $\alpha=1,\ \beta=2$. A nonzero integer row difference cannot
+vanish after multiplication by an invertible integer matrix. The
+largest absolute entry of the difference is at least one. Any
+$0\le\epsilon<1/4$ therefore suffices. The construction below is exact.
+The coefficient choices serve the separation proof. No distribution
+of trained weights or real activation patterns is asserted.
+
+\newpage
+\section{Peak storage at one common service deadline}
+Let $R$ contain $D$ independent signed 31-bit integers and let $V$
+carry 12,288 independent bits. The accumulator uses signed 32-bit
+words. Each entry receives at most $8\cdot16$ terms of magnitude at
+most $2\cdot128$. This fits even at the extrema of $R$, in every
+order. We compare variable storage. Identical read-only weights,
+fixed code and arithmetic units are common. No variable storage may
+escape the count.
+
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Order freedom & Necessary bits & Sufficient peak bits\\
+\hline
+One fixed set & 28,416 & 28,928\\
+At most two sets & 26,368 & 26,880\\
+All sets & 24,320 & 24,832\\
+\hline
+\end{tabular}
+\end{center}
+The lower column is $31D+12{,}288+4\cdot1024+1024r$.
+Rounding the logarithm in Theorem 1 gives this integer exactly since
+$(1-2^{-1024})^r>1/2$ for $0\le r\le4$.
+
+\paragraph{Sufficient reservation.}
+Use 1024-bit pages and reserve $32D$ accumulator bits and 256 bits
+of control and short-lived scalar state throughout. At intake, reserve
+12 pages for four large and four small tiles plus two pages to stage
+one unclassified tile. Before the barrier this costs at most 22,784 bits.
+Use two page indices per tile. The store has at most 20 pages, so
+sixteen five-bit indices suffice. After four gate services the unread
+tiles occupy at most $4+r$ pages. The incoming tensor uses twelve.
+Write it to free pages in increasing address order. Freeze the unread
+page mask until its consumer can recover the layout. No compaction
+copy is needed.
+
+A possible 256-bit allowance uses 80 bits for tile indices, 20 for
+the frozen page mask, 24 for wide, issued and selected masks, 32 for
+loop counters, 32 for a scalar register and 68 for gate, address,
+detection and control. Read-modify-write of the accumulator uses
+the scalar register and combinational arithmetic. Page and accumulator
+banks are distinct. The post-cut reservation is therefore
+$32D+256+1024(16+r)$ bits. A menu missing any four-element set
+has $r\ge1$ and needs at least 25,344 bits. At 24,832 bits every
+logical choice is necessary, even for an arbitrary encoder.
+
+\newpage
+\section{What the comparison charges}
+The following is a common abstract service calendar. It fixes a
+deadline in operation slots, without assuming a device frequency.
+\begin{itemize}
+\item Load $R$ into the accumulator. For each tile allow 256 scalar
+input slots for staging and low-bit detection, then 256 slots to
+pack the staged values. No additional read of the source is required.
+\item Allow eight mask-inspection slots before the first gate request.
+A controller can count marked positions in the first half, compare
+against two and select a half, or copy the wide mask. The fixed
+order may use the same interval. Gates are unavailable during intake.
+\item Each of the eight gate services includes an address selection,
+a gate read and $16^3$ scalar updates. Each update uses one activation
+and one resident weight, sign change and optional doubling, then an
+accumulator update. Decode narrow values by a shift. A slot permits
+one such update using the stated separate banks. Select the next
+index from the unissued part of the chosen mask or its complement.
+\item Admit the twelve pages of $V$ between the fourth and fifth
+services. Allow a scan of 20 page positions to select the free pages
+and 12,288 serial bit writes. The gate port is closed during this
+transfer. Both outputs are released only after the eighth service.
+\end{itemize}
+The fixed order receives the same detector, arbitrary computation
+within the slots, the same time and the same port. Its lower bound
+holds even with unlimited computation. The example changes neither
+the product count nor the number of coefficient requests. It gives
+a storage separation at a deadline, not a measured speedup.
+
+\newpage
+\section{Can a fixed schedule read a little of every group?}
+If the eight scalar gates are already available together, one wide
+load might reveal them all. The preceding port model would then be a
+poor comparison. Here is a version in which the late coefficients
+must be produced from another operand.
+
+Let group $j$ have $f$ independent signed eight-bit samples $z_{ji}$.
+Use a reduction and threshold
+\[
+           a_j=1+\mathbf 1_{\{\sum_{i=1}^{f}z_{ji}>0\}} .
+\]
+There are $tf$ individual sample reads before admission of $V$ and
+$(g-t)f$ after. Every sample is visited exactly once. Allow any
+interleaving and arbitrary partial computation. No sums are supplied
+at the input. Count the possible sets of groups fully read by the
+barrier. A set of fewer than $t$ groups may be padded to size $t$ in
+a prescribed way for the lower bound.
+
+\begin{theorem}
+Theorem 1 applies with the menu of padded completed groups, even if a
+schedule distributes its reads over every group. The sufficient storage
+bounds in the example still hold for $f=256$ under the extended calendar.
+\end{theorem}
+\begin{proof}
+Use all-zero samples for counting. Histories sharing a state must have
+the same unread sample addresses by the same completion argument.
+Every incomplete group has an unread sample that can independently
+change from zero to one. This toggles its gate and leaves all previous
+observations unchanged. At most $t$ groups can be complete. Padding
+only gives the controller more freedom to forget blocks. The proof
+of Theorem 1 therefore applies to the complement of the padded set.
+
+For the construction, replace each gate read by 256 serial sample
+reads and additions followed by a threshold slot. A signed 16-bit sum
+covers the entire range. Reuse the scalar register between products.
+All controllers receive the same number of reduction and update slots.
+Completing one group at a time implements the three choices above.
+\end{proof}
+This conclusion needs a limit on total early sample service. A separate
+prefetch path or earlier access to pooled features can invalidate it.
+
+\newpage
+\section{Limits and provenance}
+\paragraph{A lossy extension.}
+For $0<\epsilon<1/4$ allow a fixed-point perturbation of at most
+$\epsilon/(2gn)$ per activation entry around every admitted integer
+tile, including zero perturbation. Round to the nearest integer during
+staging. Each output entry changes by at most
+$gn\cdot 2\epsilon/(2gn)=\epsilon$ since the weights have unit magnitude.
+The integer subset preserves the lower bound. This extension assumes
+the input port delivers one perturbed scalar per slot with combinational
+rounding before storage. It establishes stability in a neighborhood
+only. A slower port or additional rounding storage must be charged.
+
+\paragraph{A direct bypass.}
+Suppose all gates are available before the first tile, with service
+for the product as each tile arrives. For each arriving
+tile compute its weighted contribution immediately in a fixed order.
+The accumulator and at most one staging tile suffice until $V$ arrives.
+There is no unread block whose future multiplier can change the answer.
+This uses a different delivery contract. In a real graph, check that
+the producer cannot expose the gate through a cheaper path before
+proposing an adaptive issue mechanism.
+
+\paragraph{What would invalidate the design inference?}
+The \href{reading-before-release.pdf}{previous fixed-order result}
+used one input retaining all unresolved demands. Here no admitted
+pattern makes all eight groups expensive. If the expensive positions
+are known at compile time, one order covers them. If $V$ can wait,
+the barrier no longer forces the displayed peak. Earlier access to
+more gates, replay, side storage or coded queries of the gate vector
+change the problem. A compiler that emits a conditional schedule
+already implements the requisite adaptation. The proof does not
+require a dedicated hardware selector.
+
+\paragraph{Basis of the argument.}
+The \href{decision-memory-across-cuts.pdf}{state distinction principle}
+counts histories with incompatible future outputs. Here the continuation
+changes an unread gate. The additional counting step allows the chosen
+prefix itself to depend on data, while charging the state that identifies
+which services remain.
+\end{document}

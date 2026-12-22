@@ -7,9 +7,9 @@
 ## Current decision
 
 - **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Establish which graph obligations warrant a specialized device at matched quality and deadlines.
-- **Known.** [Early bits](../results.md#correction-budget) can replace correction directions. [Shared reads](../results.md#reading-before-release) price that information in live matrix rows. When one input hides every remaining response, a fixed order attains the best worst-case reservation.
-- **Next.** Identify when the graph reveals incompatible future needs early enough to favor different schedules. Require a strict improvement over the best fixed order with the same observations, storage, output error and service deadline. Count any cost of acquiring that distinction.
-- **Stop.** A hidden worst case or one common feasible order closes the branch for that class. Restrict the claim to the compiler if no adaptive advantage survives. Do not start a workload sweep.
+- **Known.** [Shared reads](../results.md#reading-before-release) can make a fixed order optimal. [Precision patterns](../results.md#precision-and-issue-order) can force different orders even with arbitrary compression. The separation requires late coefficients and simultaneous live tensors.
+- **Next.** Determine whether the graph and its deadlines force those conditions after the compiler may move either branch. Compare producing the coefficients early, admitting the other tensor later and changing the issue order at runtime. Derive which capability changes feasibility.
+- **Stop.** A legal fixed schedule bypassing the overlap defeats this argument for that class. Require an unavoidable conflict before proposing a device extension or opening a measurement series.
 
 ## Questions for the defense
 

@@ -23,6 +23,8 @@ to a particular branch. The [correction budget](results.md#correction-budget)
 tests whether the error directions fit before the gain is known.
 [Read order and live state](results.md#reading-before-release) derive
 the cost of learning a gain from the same stream that feeds a product.
+[Precision and issue order](results.md#precision-and-issue-order) show
+when the activation format must also influence which gate arrives first.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.
