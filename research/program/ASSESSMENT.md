@@ -44,13 +44,14 @@ device gain or compose automatically across multiple cuts.
 
 ## V2
 
-**Answer.** Partial. Gates and shared sums can force state. A common
-worst case or relocating a matrix product can restore fixed issue. Joint output error
-can price a branch bit or force packets across readers. For wide packets
-with sufficient common support, one request attains optimal interactive
-service on a serial link. A dense attention family realizes the test.
+**Answer.** Partial. Shared inputs can remove a branch signal or force
+refinements across readers. A single request can attain optimal serial
+service. With fixed physical endpoints, progressive knowledge of reader
+data bounds even coded prefetch after relocating operations. An ideal
+link attains the integral allocation.
 
-**Basis.** [Feedback](../results.md#precision-feedback),
+**Basis.** [Placement and prefetch](../results.md#feedback-and-prefetch),
+[feedback](../results.md#precision-feedback),
 [finite codes](../results.md#finite-activation-codes),
 [score constraints](../results.md#score-observations),
 [collective error](../results.md#collective-error),
@@ -67,10 +68,10 @@ service on a serial link. A dense attention family realizes the test.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Which demands survive shared inputs and placement?
-A serial saving needs a mandatory cut and an exposed service cost.
+**Missing.** Establish the independent input variations, final packet
+requirements and exposed paths on a domain graph with finite resources.
 
-**Reviewed through.** [V2-173](history/V2.md#v2-173).
+**Reviewed through.** [V2-174](history/V2.md#v2-174).
 
 ## V3
 

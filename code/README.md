@@ -20,6 +20,10 @@ identify the packets forced by the final error across simultaneous
 readers. Verify who knows the demand, whether the source can reconstruct
 it, and how long refinements must stay live. The serial comparison
 breaks if the transfers can overlap with score computation.
+For [overlap](../notes/core/precision-feedback-under-compiler-placement.pdf)
+locate every input copy and the final output. Bound the first influence
+of reader data on any transmission, including indirect routes. Count
+all forward traffic before that time, even speculative messages.
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.

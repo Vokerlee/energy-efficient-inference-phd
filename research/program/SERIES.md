@@ -128,14 +128,12 @@ alternatives and needs a specific unresolved service comparison.
 **Status.** active
 
 **Conclusion.** The hardest graph may underprice a shared device.
-Safe modes need not capture useful error. Early information can
-replace directions but cost live rows. Collective errors can force
-adaptive issue even when each individual effect fits the tolerance.
-A common sign allows cancellation. Moving a transformation across
-the link can restore a fixed schedule at the same deadline.
-[Feedback](history/V2.md#v2-173) can reduce refinement traffic
-when simultaneous demands differ from their union. For wide packets
-on a serial link a single request attains optimal interactive service.
+Safe modes can miss useful error. Early information can trade directions
+for live rows. Small errors can jointly force adaptive issue. Shared
+signs allow cancellation. Moving a transformation can restore fixed issue.
+For varying demands and wide packets one [request](history/V2.md#v2-173)
+can attain optimal serial service. [Coded prefetch](history/V2.md#v2-174)
+obeys a fractional bound even after moving operations.
 
 **Basis.** [Collective error and bypass](history/V2.md#v2-171),
 [common deadline](history/V2.md#v2-170),
