@@ -36,30 +36,32 @@ A one-cut solution does not compose automatically across a graph.
 ## V2
 
 **Answer.** Partial. Gates and shared sums can force state. A common
-worst case can make fixed order sufficient. Otherwise a deadline may
-force adaptive issue even when each contribution is below tolerance.
-One receiver limits unread data. Another limits joint compression.
-Moving mixing across the link can restore a fixed order.
+worst case can make fixed order sufficient. A deadline can force adaptive
+issue even for small terms. Different readers can force reads and
+retention. Moving mixing across the link can restore a fixed order. For linear final maps, joint error limits also determine
+when a paid branch signal can reduce the required payload budget.
+Individual channel tests alone miss this choice.
 
-**Basis.** [Collective error](../../notes/core/collective-error-and-unread-inputs.tex),
+**Basis.** [Finite codes](../results.md#finite-activation-codes),
+[score constraints](../results.md#score-observations),
+[collective error](../../notes/core/collective-error-and-unread-inputs.tex),
 [deadline](../../notes/core/deadline-and-precision-order.tex),
-[order choices](../../notes/core/precision-and-issue-order.tex),
-[schedule and rank](../../notes/core/reading-before-release.tex),
-[rank and exceptions](../../notes/core/rank-and-row-crossover.tex),
-[placement rule](../../notes/core/safe-correction-before-matrix-readers.tex),
+[order](../../notes/core/precision-and-issue-order.tex),
+[schedule](../../notes/core/reading-before-release.tex),
+[rank](../../notes/core/rank-and-row-crossover.tex),
+[placement](../../notes/core/safe-correction-before-matrix-readers.tex),
 [interaction](../../notes/core/observations-and-correction-modes.tex),
 [gate](../../notes/core/precision-placement-for-gated-tensors.tex),
-[shared sums](../../notes/core/state-for-shared-reductions.tex),
+[sums](../../notes/core/state-for-shared-reductions.tex),
 [fallback](../../notes/core/precision-fallback-on-graphs.tex),
-[family cost](../../notes/core/price-of-generality.tex),
-[programs](derivations/graph-to-precision-design.md) and
+[family](../../notes/core/price-of-generality.tex),
+[design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Identify the admitted future directions, error criterion
-and interface in a real domain. Independent sign choices and final-only
-delivery are decisive assumptions in the separation.
+**Missing.** Which joint inputs and observation costs follow from an
+actual producer graph? A product domain can overprice the selector.
 
-**Reviewed through.** [V2-171](history/V2.md#v2-171).
+**Reviewed through.** [V2-172](history/V2.md#v2-172).
 
 ## V3
 

@@ -9,7 +9,7 @@ to record an answer.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
-Then follow [steps 20–31](notes/README.md#core) from coordinated rounding to
+Then follow [steps 20–32](notes/README.md#core) from coordinated rounding to
 the [choice of observations and corrections](notes/core/observations-and-correction-modes.pdf).
 The [placement test](notes/core/safe-correction-before-matrix-readers.pdf)
 shows why the same correction can be safe before a matrix product and
@@ -33,6 +33,8 @@ a future branch to resolve before transferring activations. Partial
 selection can be the only way to meet both deadlines.
 The [score test](notes/core/score-observations-and-placement.pdf)
 derives which early choices an actual maximum over linear scores permits.
+The [finite code bound](notes/core/finite-activation-codes-at-branch-boundaries.pdf)
+determines how the final tensor changes the price of omitting a branch bit.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

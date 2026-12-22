@@ -7,6 +7,35 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Finite activation codes
+
+[Joint precision bound and construction](../notes/core/finite-activation-codes-at-branch-boundaries.pdf) · [TeX](../notes/core/finite-activation-codes-at-branch-boundaries.tex)
+
+An encoder sees a payload on a Euclidean ball. Every route is possible
+for every payload. The decoder sees a finite message and a group of
+possible routes. For linear final maps and a common absolute tolerance
+per coordinate, let $D$ be the smallest error with the full payload but
+without the missing route information. On a unit ball this is half
+the largest distance between corresponding rows inside a group.
+
+For $D>0$, find each direction where a pair reaches this distance.
+Project the corresponding row midpoints onto the tangent plane and
+take the maximum rank $r$ across directions, stacking all pairs active
+at the same direction. If $r>0$, the minimum fixed-length record at
+error $D(1+\delta)$ costs $(r/2)\log_2(1/\delta)+O(1)$ bits as
+$\delta$ decreases to zero. A volume argument covers arbitrary encoders.
+Quantizing radial depth and the relevant tangent coordinates attains
+that order. The proof treats zero rank and zero floor separately.
+
+Broadcasting one signed component and applying a common sign to
+separate components give equal individual row tests, yet the leading
+bit coefficients are $n/2$ and $1/2$ for $n$ outputs. A finite input
+grid also separates paid route delivery from every payload-only code
+at an explicit budget. A branch returning an absolute value can omit
+the signal on the same score interval. The asymptotic law assumes fixed
+matrices. Applying the finite test requires reachable joint inputs and
+a charged selector. Neither result assigns a workload tolerance.
+
 ## Score observations
 
 [Placement proof](../notes/core/score-observations-and-placement.pdf) · [TeX](../notes/core/score-observations-and-placement.tex) · [Single-user caching comparison](../literature/papers/2016-wang-sequential-coding.md)

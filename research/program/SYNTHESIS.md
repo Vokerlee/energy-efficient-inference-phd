@@ -16,9 +16,10 @@ challenge a premise, recover a number or test a change of scope.
 
 **Conclusion.** [Collective error](../results.md#collective-error)
 can force retention even for individually negligible terms. Shared signs
-can make one sum sufficient. For independent blocks the
-[routing test](../results.md#routing-and-retention) gives an error range
-where only partial branch selection fits.
+can make one sum sufficient. The [routing test](../results.md#routing-and-retention)
+can force partial selection. For [finite codes](../results.md#finite-activation-codes)
+the channels reaching their limits together determine how quickly
+payload precision must grow when the selector is missing.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
