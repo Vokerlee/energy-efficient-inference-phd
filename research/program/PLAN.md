@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Cumulative answer](ASSESSMENT.md#v1). When does a compact source still force retention of expanded results because reconstruction cannot finish in time?
-- **Known.** [Text conditioning](../results.md#shared-conditioning) and [convolution boundaries](../results.md#recomputable-data) permit replay. Information alone cannot price the required matrix work or weight access.
-- **Next.** Seek one structural bound from shared producers, overlapping reader demands and available reconstruction service. Allow partial records, precomputation, fusion and relocation. Compare to the strongest static option at equal final quality.
-- **Stop.** Require a prediction beyond enumerating fixed cache entries. If arbitrary coding or local replay defeats the bound, identify the necessary computational assumption. Avoid another channel variant or model sweep.
+- **Focus V2** · [Cumulative answer](ASSESSMENT.md#v2). Which part of the recovery cost remains when the whole source is accessible but matrix and vector work must still finish on time?
+- **Known.** [Limited reads](../results.md#limited-reconstruction) can force expansion. Wide ports and early knowledge may remove that restriction. [Shared conditioning](../results.md#shared-conditioning) and [boundary replay](../results.md#recomputable-data) make this a practical distinction.
+- **Next.** Separate access to data from the cost of using it. Seek a common criterion across projection reuse and spatial reuse. Require a real restriction on legal operations and compare precomputation, changes of basis and fusion.
+- **Stop.** Identify a decision that survives the best bypass or delimit the claim to the read model. Avoid more support examples or counts of nominal MACs.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Shared inputs limit observation. Downstream paths can certify or exclude a final gain. | Establish scope under physical placement. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Late read limits can force storage beyond source size. | Separate physical access from computation limits. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Physical inputs and deadlines bound coded prefetch. | Verify the separation and final demand on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Fixed-set placement reduces to caching and joint storage. | Distinguish the graph-dependent rule from search bounds. |

@@ -14,19 +14,15 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** Partial. At one handoff a shared receiver record gives a
-constructive placement test. Independent candidate blocks admit an
-exact route capacity law. The producer restricts which route questions
-can be answered. For one binary gate on a shared matrix input, extra
-linear observations below the cost of spanning the score cannot reduce
-the worst-case message count. Projection onto the tie plane gives the
-exact error floor, a scalar approximation and a reduction to the finite
-code law for linear outputs.
-For completion under exact path difference bounds, a single workload
-tests each new plan against the whole old menu. A sharp bound quantifies
-the risk of admitting unattainable graphs.
+**Answer.** Partial. Shared inputs restrict route choices and can yield
+an exact error floor. Downstream paths can test whole schedule menus.
+With a late choice of matrix row, overlap and final accuracy determine
+a lower bound on stored words even with arbitrary coding and adaptive
+access. Matching constructions show when storage can exceed the source
+by a polynomial factor under fixed read limits.
 
-**Basis.** [Final completion](../results.md#final-completion),
+**Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
+[final completion](../results.md#final-completion),
 [shared producer](../results.md#shared-matrix-producer),
 [finite codes](../results.md#finite-activation-codes),
 [score test](../results.md#score-observations),
@@ -35,12 +31,12 @@ the risk of admitting unattainable graphs.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Determine whether the observation and service restrictions
-survive legal placement on a real graph. The message-count optimum
-allows arbitrary encoding. A fixed-length handoff does not establish a
-device gain or compose automatically across multiple cuts.
+**Missing.** Derive effective read or computation limits for a physical
+graph. The access bound can become weak with wide vector ports or a
+statically known selection. Full source access leaves arithmetic time
+unpriced.
 
-**Reviewed through.** [V1-031](history/V1.md#v1-031).
+**Reviewed through.** [V1-032](history/V1.md#v1-032).
 
 ## V2
 

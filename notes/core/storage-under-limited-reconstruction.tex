@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pck}{P_k(\F)}
+\newcommand{\Cov}{C_k(\F)}
+\setlength{\emergencystretch}{2em}
+\title{When does a short reconstruction window\\force more storage than the source?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compact input can determine a large family of matrix results. If the
+reader arrives late, retaining that input can still leave too little
+time to recover the requested result. We derive a storage law from
+three properties of a tensor graph: which supports a reader can select,
+how a final vector operation changes the error tolerance, and how many
+records can influence the answer after selection. The lower bound allows
+arbitrary preprocessing and adaptive decoding.
+
+\section{A mixed graph and a physical restriction}
+Let $x\in\{-1,1\}^n$ be an array of independent refinement signs of
+magnitude $\delta>0$. Here independence means that every combination
+is admissible. A later input selects a support $S$ from a known
+nonempty family $\F$ of $r$-subsets of $\{1,\ldots,n\}$, independently
+of $x$. One required output is
+\[
+        y_S(x)=\phi\left(\delta\sum_{i\in S}x_i\right),
+        \qquad |\widehat y_S-y_S|\le\epsilon .
+\]
+This is a row of a binary selection matrix applied to an activation
+column, followed by a scalar operation. A common known offset can be
+absorbed into $\phi$. Take $\phi$ nondecreasing and convex on the
+argument interval, including identity and ReLU. Require correctness
+for every pair $(x,S)$, with $\epsilon\ge0$.
+
+Before $S$ is available the compiler may compute any $s$ retained
+words from $x$, each with at most $B\ge2$ states. The original signs
+may also remain accessible. After disclosure, at most $a$ original
+signs and $b$ retained words can be inspected per answer, in any
+adaptive order. Arithmetic and input-independent addressing are free.
+Charge every data-dependent bit of control, address selection, scale
+or partial sum available at disclosure to the stored state. There is
+no other path from $x$ to the answer. Count the raw source separately
+from $s$. All claims concern deterministic worst-case recovery.
+
+A time budget implies such limits only after accounting for all ports,
+broadcasts, concurrent readers and precomputed state. One vector read
+is not one sign read. Section 5 gives the corresponding boundary test.
+
+\newpage
+\section{How many terms must be distinguished?}
+For $0\le j\le r$ define the largest possible change when $j$ signs
+are unknown,
+\[
+   \Delta_j=\phi(\delta r)-\phi\bigl(\delta(r-2j)\bigr),\qquad
+   t=\max\{j:\Delta_j\le 2\epsilon\},\qquad k=r-t .
+\]
+Indeed, if the known signs sum to $u$, the two extreme outputs use
+arguments $\delta(u-j)$ and $\delta(u+j)$. Convexity makes their
+difference largest at the greatest possible $u=r-j$. Returning the
+midpoint of the two outputs incurs at most half their difference.
+Assume this midpoint can be represented, or reserve its rounding error
+in advance. If $k=0$, a constant answer suffices. Below take $k\ge1$.
+
+For the identity, $t=\min(r,\lfloor\epsilon/\delta\rfloor)$.
+For ReLU the same expression applies below $\epsilon=\delta r/2$.
+At and above that threshold the whole output interval fits a single
+estimate. The rule is exact for omission of signs. A more general
+encoder need not recover any particular sign.
+
+\paragraph{From a numerical contract to distinct answers.}
+Let $\Pck$ be the maximum size of a subfamily $\mathcal P$ in which
+distinct sets intersect in fewer than $k$ indices. For each
+$T\in\mathcal P$ use the source $x^T$ that is positive on $T$ and
+negative elsewhere. For the matching query $S=T$ the output equals
+$\phi(\delta r)$. For every other $S\in\mathcal P$ it is at most
+\[
+  \phi\bigl(\delta(2(k-1)-r)\bigr)
+   =\phi\bigl(\delta(r-2(t+1))\bigr).
+\]
+The gap is $\Delta_{t+1}>2\epsilon$. Thresholding each returned
+estimate halfway between these two levels must therefore give the
+identity matrix on these inputs and queries. Its real rank is $\Pck$.
+Only the indicated input and query pairs are needed for this lower
+bound. They can be used as a restricted witness inside a larger graph
+if the final contract preserves the separation.
+
+\paragraph{A constructive cover.}
+Let $\Cov$ be the minimum number of $k$-subsets such that every allowed
+$S$ contains one of them. A largest packing is maximal, so taking all
+$k$-subsets of its members covers the family. Each selected $k$-subset
+can cover at most one member of a packing. Consequently
+\[
+                 \Pck\le\Cov\le\binom rk\Pck .
+\]
+Store the sum on each chosen subset. One word with $k+1$ states suffices
+for each sum. With one lookup the reader can use the midpoint rule.
+
+\newpage
+\section{Why arbitrary mixtures cannot evade the deadline}
+Write
+\[
+       D_q(m,A)=\sum_{j=0}^{\min(q,m)}\binom mj(A-1)^j .
+\]
+This counts products of tests on at most $q$ different $A$-ary words,
+using all but one symbol at each position. The empty product is one.
+
+\begin{theorem}
+Any implementation obeying the read limits in Section 1 satisfies
+\[
+          \boxed{\Pck\ \le\ D_a(n,2)\,D_b(s,B).}             \tag{1}
+\]
+With no raw reads, one retained read and $B\ge k+1$, the optimal
+word count obeys
+\[
+    \frac{\Pck-1}{B-1}\le s_{\rm opt}\le\Cov\le\binom rk\Pck .
+\]
+\end{theorem}
+
+\begin{proof}
+For each query, threshold the answer as in Section 2. A path through
+its decision tree tests the symbols read along that path. Its indicator
+is a product of equality tests. Repeated tests on a word reduce to
+one test or zero. The omitted symbol's indicator is one minus the sum
+of the other indicators. Expanding and summing the accepting paths
+places every thresholded answer in a common space spanned by at most
+$D_a(n,2)D_b(s,B)$ products. This applies also to adaptive addresses:
+on each path the earlier replies fix all later addresses.
+
+Substitute the actual retained words as functions of $x$ and restrict
+to the witness inputs. Neither step increases the dimension. The
+identity matrix requires at least $\Pck$ independent columns. This
+proves (1). The one-read upper bound is the cover construction.
+\end{proof}
+
+The proof uses the classical decision-tree dimension argument of
+Radhakrishnan, Sen and Venkatesh [1, Section 3.2, Theorem 5, Claim 6].
+The graph provides the separated rows through the final tolerance.
+The two read budgets distinguish raw recovery from retained computation.
+
+\paragraph{A sharper resource test.}
+If the hardware permits only certain combinations of addresses on a
+path, take their downward closure $\mathcal A$ (all subsets of legal
+address sets). With alphabet $B_i$ at physical address $i$, the same
+proof replaces the right side of (1) by
+$\sum_{I\in\mathcal A}\prod_{i\in I}(B_i-1)$.
+A bank conflict can remove products even at unchanged total bandwidth.
+The family used for the bound must include all legal paths across all
+queries.
+
+\newpage
+\section{Same source and arithmetic, different storage laws}
+Suppose every $r$-subset is possible. Count all $r$-sets containing
+one $k$-subset. Each covers $\binom{n-k}{r-k}$ supports, hence
+\[
+  \Cov\ge \frac{\binom nr}{\binom{n-k}{r-k}}
+       =\frac{\binom nk}{\binom rk},\qquad
+  \Pck\ge\frac{\binom nk}{\binom rk^2}.
+\]
+Fix $r,a,b,B$ as $n$ grows, with $b\ge1$. If $a\ge k$, read just $k$
+original signs. Otherwise (1) gives
+\[
+                  s_{\rm opt}=\Omega\left(n^{(k-a)/b}\right).
+\]
+For an upper bound choose $a$ raw signs from the support and divide
+$k-a$ more signs into $b$ groups as evenly as possible. Let
+$g=\lceil(k-a)/b\rceil$. Precompute all subset sums of sizes one
+through $g$. If $B\ge g+1$, one retained word per nonempty group gives
+the required sum and the remaining $t$ signs may be omitted. This uses
+$O(n^g)$ words. Therefore
+\[
+     \boxed{s_{\rm opt}=\Theta(n^{(k-a)/b})}
+     \qquad\text{if } b\mid(k-a),\quad B\ge (k-a)/b+1,\quad a<k .
+\]
+The exponent here is for additional retained words. The raw source
+has only $n$ bits. If $b=0$ and $a<k$, even a single query is impossible
+without other state: answer every raw probe positively, then complete
+the unobserved support with either sign. The gap exceeds $2\epsilon$.
+
+\paragraph{A matrix example.}
+Take four selected signs, one raw read, one retained read and four-state
+words. Before the support is known any representation must use the
+orders of storage below. The constructions attain them.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Receiver & $\epsilon/\delta$ & $k$ & Additional words\\ \hline
+Identity & $[0,1)$ & 4 & $\Theta(n^3)$\\
+Identity & $[1,2)$ & 3 & $\Theta(n^2)$\\
+Identity & $[2,3)$ & 2 & $\Theta(n)$\\
+Identity & $[3,\infty)$ & 0 or 1 & 0\\
+ReLU & $[2,\infty)$ & 0 & 0\\ \hline
+\end{tabular}
+\end{center}
+These are model thresholds, not proposed tolerances for a trained
+network. At exact precision, allowing three retained reads instead
+of one reduces the order to $\Theta(n)$ by storing copies of individual
+signs on the retained path.
+
+\newpage
+\section{Spatial reuse and architectural scope}
+For comparison keep the same $r$-term row and final operation but
+permit only translations of a fixed stencil at valid positions. There
+are at most $n$ such positions. Even with $a$ raw reads one can store
+one sum of $k-a$ selected signs per position if $a<k$ and $B\ge k-a+1$.
+This costs $O(n)$ words. It already rules out a universal cubic law
+for four-term rows. With no raw read, one retained read and a linear
+number of disjoint windows, (1) gives a matching linear lower bound
+for fixed $r,B$ and $k>0$.
+
+\paragraph{A continuum of geometries.}
+Divide $n$ sites into $n/w$ disjoint regions of size $w\ge r$, with
+$w$ dividing $n$. Allow any $r$ sites within one region.
+For $a=0$, $b=1$ and fixed $B\ge k+1$, pack each region independently.
+Packings combine since different regions have no common site. Storing
+all $k$-sums within each region gives
+\[
+           s_{\rm opt}=\Theta\big((n/w)\binom wk\big)
+                       =\Theta(nw^{k-1}).
+\]
+Here $r$ is fixed. Region size, tolerance and the number of late reads
+act on the same storage requirement. The location of the requested
+sites must genuinely be unavailable before the retained state is built.
+
+\paragraph{Applying the result to an execution schedule.}
+\begin{enumerate}
+\item Identify a cut at which the output selection is still unknown.
+Include all source copies, in-flight operands and preissued partial
+sums. If the selection is statically known, precompute just its answer.
+\item Trace every source-dependent value that can influence the
+output before its deadline. If $p$ single-word ports are usable for
+$L$ ticks and no other path exists, at most $pL$ such reads can occur.
+For a packed vector use its full alphabet or a justified bound on the
+number of coordinates accessible. Lanes available in parallel can
+make the scalar bound ineffective.
+\item Derive the tolerance at the actual output and verify the witness
+inputs. A later contraction or correlations can destroy the identity
+test. Check the time, storage and arithmetic of any proposed construction.
+\end{enumerate}
+
+Implicit im2col and Winograd may expose different records, reads and
+arithmetic for the same convolution. The lower bound permits either
+encoding under the stated access limits. It does not choose a faster
+lowering. With full source access and unrestricted arithmetic, replay
+needs no extra record. Establishing a lower bound from arithmetic
+throughput alone remains a separate problem.
+
+\paragraph{Basis.}\small
+[1] J. Radhakrishnan, P. Sen and S. Venkatesh,
+\href{https://arxiv.org/abs/quant-ph/0007021v4}{The Quantum Complexity of Set Membership},
+v4, 2001, Section 3.2 (classical schemes).
+The \href{../supporting/shared-source-of-attention-refinements.pdf}{conditioning audit}
+motivates the recovery question. Its token inputs do not establish the
+independent sign family used here. All examples above are analytical.
+\end{document}
