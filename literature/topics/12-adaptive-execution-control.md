@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Sequential coding for computing](../papers/2016-wang-sequential-coding.md) gives the single-receiver cache and update comparison. A selector must still produce any assumed early information within its service window.
+
 [`zheng2026trustworthyexecution`](../papers/2026-zheng-efficient-trustworthy-embodied.md): Joint precision, computation and verification decisions already have a cross-layer survey formulation.
 
 [Weighted matroid greedy](../papers/1971-edmonds-matroid-greedy.md): Matching-constrained additive observation gains admit an exact offline control when compatibility and weights are known.

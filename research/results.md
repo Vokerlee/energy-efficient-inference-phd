@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Score observations
+
+[Placement proof](../notes/core/score-observations-and-placement.pdf) · [TeX](../notes/core/score-observations-and-placement.tex) · [Single-user caching comparison](../literature/papers/2016-wang-sequential-coding.md)
+
+For a fixed set of independent candidate blocks, the receiver term below
+also follows from the static caching region. Finite sender storage adds
+a joint capacity test. The next question is which candidate sets can be
+produced by the graph.
+
+For $q$ scores varying near a tie independently of the payload, some
+path of an adaptive tree of scalar observations leaves at least $q-h$
+possible winners, where $h$ is the rank of the affine observations on
+that path. Finite-valued quantizers are allowed. A perturbation invisible
+to all those rows would otherwise produce a new winner on the same path.
+
+Write $k(t)=\max(t(m-\ell),tm-r)$ for the placement cost below.
+If an observation costs at least $c$ early slots and a pair comparison
+costs exactly $c$, the least early budget is
+$1+\min_{1\le t\le q,\ k(t)\le d}(c(q-t)+k(t))$ for receiver capacity
+$d$. A comparison eliminates one candidate. Perform it when needed to
+fit storage or when the transfer saving exceeds its cost. Under the
+eight-route contract the minimum rises from seven to fifteen slots.
+The bound assumes exact block recovery, a reserved late selector
+and shared early service. A score margin, prior reductions, correlated
+outputs or a tolerance on a later tensor require a different test.
+
 ## Routing and retention
 
 [Joint capacity proof](../notes/core/routing-and-retained-activations.pdf) · [TeX](../notes/core/routing-and-retained-activations.tex)

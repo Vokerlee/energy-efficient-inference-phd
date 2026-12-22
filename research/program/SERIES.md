@@ -16,6 +16,9 @@ future updates and causal decisions. Independent cut minima can conflict.
 For one cut, a common receiver space yields an exact linear construction.
 With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
 also prices arbitrary binary route queries and exact finite codes.
+The [caching comparison and score bound](../results.md#score-observations)
+separate the receiver term from the cost of producing a request partition.
+A partial maximum may require far more work than a bit of the final index.
 
 **Basis.** [Partial reads and joint error](../results.md#collective-error),
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex),
@@ -32,9 +35,9 @@ establish possibilities, not their prevalence in neural networks.
 Its relationship to known mathematical frameworks still needs a precise
 comparison. No general efficient architecture synthesis follows yet.
 
-**Reopen when.** A graph supplies a restricted family of early queries or
-correlated records that changes the predicted placement, or a matched
-framework already derives the same decision.
+**Reopen when.** A downstream error test changes which possible routes
+require separate payloads, or a different graph permits the same decision
+with fewer observations.
 
 ## Representation
 

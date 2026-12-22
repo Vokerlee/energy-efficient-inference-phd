@@ -8,6 +8,7 @@ These questions connect fields that use different assumptions. Each link opens t
 
 Compare the order of information, the time it arrives and the legal responses to each observation.
 
+- 2016 · [Information-Theoretic Caching: Sequential Coding for Computing](papers/2016-wang-sequential-coding.md)
 - 1953 · [Equivalent Comparisons of Experiments](papers/1953-blackwell-comparison-experiments.md)
 - 2026 · [Strong Dominance for Dynamic Signals](papers/2026-whitmeyer-dynamic-signal-dominance.md)
 - 2018 · [Group Invariance and Computational Sufficiency](papers/2018-vu-computational-sufficiency.md)

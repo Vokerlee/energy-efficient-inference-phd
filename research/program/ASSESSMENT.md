@@ -78,22 +78,26 @@ tested on evidence not used to formulate it, with a strong static control.
 
 ## V4
 
-**Answer.** Open at dissertation level. The record distinguishes several
-numeric and service constraints that a single-cost comparison misses.
-That usefulness does not establish priority or make a renamed feasibility,
-information or scheduling formulation a new scientific method. The matched
-affine comparison closes the proposed new shift-and-correction mechanism;
-live origins also have a direct antecedent in CentriQ.
+**Answer.** Partial. For independent candidate blocks, the receiver term
+follows from single-user caching. The sender term follows from joint
+storage. At matched leaf conditions these give the same placement.
+The graph must supply the request partitions. For a maximum over scores
+we derive an observation rank bound and an attainable early service
+minimum. This comparison isolates a graph assumption. It does not settle
+priority relative to decision trees. Earlier affine and live-origin
+comparisons also constrain which mechanisms can be claimed.
 
-**Basis.** [Closest comparisons](../../literature/README.md#closest-comparisons)
-and [scope of the segmented construction](history/V4.md#v4-018), with the
+**Basis.** [Score proof](../results.md#score-observations),
+[static caching](../../literature/papers/2016-wang-sequential-coding.md),
+[closest comparisons](../../literature/README.md#closest-comparisons),
+[segmented construction](history/V4.md#v4-018) and
 [affine control](derivations/affine-baseline-equivalence.md).
 
-**Missing.** Compare a precise central claim with the nearest existing
-framework under matched assumptions. Broad literature accumulation cannot
-substitute for this comparison.
+**Missing.** Determine whether the graph-dependent service rule survives
+a receiver that permits different routes at equal quality. Separate the
+joint rule from established search bounds before claiming priority.
 
-**Reviewed through.** [V4-019](history/V4.md#v4-019).
+**Reviewed through.** [V4-020](history/V4.md#v4-020).
 
 ## V5
 

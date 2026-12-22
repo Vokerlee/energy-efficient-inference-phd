@@ -90,6 +90,9 @@ When one live prefix must support multiple late routes, the
 gives a separate requirement. A shared written layout can
 force moves even though a compiler knowing the route before
 materialization could use the smaller device for either one.
+The [score bound](../results.md#score-observations) prices the work
+of narrowing the routes before that choice. One affine measurement can
+guarantee the elimination of at most one candidate near a complete tie.
 
 **Limit.** The size bound assumes known monotone costs. A structural restriction
 supports only the family and interface it describes. The [open issue](history/V1.md#v1-003)

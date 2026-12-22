@@ -1,0 +1,186 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\title{How the computation of a maximum\\changes activation placement}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+A device that can ask two arbitrary yes/no questions about a future
+index can narrow eight possibilities to two. Can a device obtain the
+same guarantee from two observations of the scores producing that index?
+We determine the exact cost for a class of matrix and vector graphs.
+
+\section{Separate placement from learning the request}
+A producer has a required early scalar $x_0$ and $q$ candidate blocks
+$x_j$ of $m$ symbols each. A receiver must output $x_0$ by the early
+deadline. The late answer is one block $x_j$. Its index becomes known
+to both sides after the handoff. No replay or feedback is allowed.
+Use either arbitrary deterministic codes on independent, unrestricted
+finite symbols of one alphabet, or linear real records and messages
+on a product neighbourhood of zero. Both answers are exact.
+
+The sender retains $r$ symbols and the receiver $d$. After the handoff
+the link carries $\ell$ symbols, $0\le\ell<m$. An early service window
+of $P$ slots must fit observations and payload transfers, one slot per
+symbol sent. Observations precede encoding and concern scores alone.
+Only their shared transcript may guide placement. All other costs,
+including the later completion of the selector, have fixed reservations.
+Addresses, timing and control carry no extra payload information.
+
+If $t$ indices remain possible independently of all payloads, the least
+required receiver storage from \href{routing-and-retained-activations.pdf}
+{Note 30, Theorem 2} is
+\[
+ k(t)=\max\{t(m-\ell),\,tm-r\}.
+\]
+The transfer needs $1+k(t)$ early slots including the independent scalar.
+Indeed the receiver record and all $t$ possible late messages recover
+the $tm$ symbols, as do the receiver and sender records together.
+For finite symbols fix the early answer with the fewest possible
+messages to reserve its slot. For linear records restrict to $x_0=0$.
+Send $m-\ell$ positions per candidate and add positions until the
+sender can hold the complement. This attains both bounds.
+
+\newpage
+\section{What the caching comparison already gives}
+In the static single-user model of Wang, Lim and Gastpar~\cite{wang},
+one cache is populated before the request. The update encoder can use
+the source when the request arrives. Theorem 5 and Corollary 4 of the
+cited version impose the following constraints in alphabet units for
+a cache auxiliary $V$, source $X$ and worst-case update rate $R_u$:
+\[
+ R_c\ge I(X;V),\qquad R_u\ge\max_j H(X_j\mid V)
+\]
+for the particular request functions returning $X_j$. Take the source
+to be $t$ independent uniform blocks. Then
+\[
+ tm=H(X)\le R_c+\sum_{j=1}^t H(X_j\mid V)\le R_c+tR_u.
+\]
+At integer $R_u=\ell$, caching $m-\ell$ positions per block attains
+this bound. The cited model uses asymptotically vanishing error.
+The finite counting argument on page one yields the same boundary
+here for zero error. We do not infer a finite converse from a rate
+formula alone.
+
+\paragraph{Matched reduction.}
+Give the cache problem a finite sender record replacing subsequent
+source access and charge its placement link for the independent early
+answer. A record of size $K$ now also needs $K+r\ge tm$. The same
+uncoded construction attains the intersection. With a fixed observation
+transcript and $p$ remaining early slots the entire decision is
+$k(t)\le\min(d,p-1)$. Thus the receiver term is standard, and the
+second term is a joint storage bound. Any model supplied with the
+same feasible transcript tree can apply these tests leaf by leaf.
+The substantive missing input is which trees a computation can produce.
+
+\paragraph{Selector supplied by a graph.}
+Let a vector stage return the unique maximum index of scores
+$s\in\R^q$, $q\ge2$. Only inputs with a unique maximum are required.
+For every admitted payload the scores can range independently over
+the same neighbourhood of a complete tie, taken as zero.
+One early observation returns any finite-valued function of
+$a^\top s+\beta$, costing at least $c>0$ integer slots including
+distribution. Coefficients and functions may depend on previous
+answers. Pairwise score comparisons are available for exactly $c$.
+No precomputed partial maxima are provided. The observation policy
+is a finite deterministic tree. This includes scalar quantizers with
+many levels and comparisons of two linear projections.
+
+\newpage
+\section{How many winners can an observation exclude?}
+\begin{theorem}\label{th:rank}
+There is a reachable leaf at which $b$ observations of coefficient
+rank $h$ leave at least $\max(1,q-h)$ possible winners. In particular,
+with at most $b$ observations on every path the smallest achievable
+worst-case count is $\max(1,q-b)$.
+\end{theorem}
+\begin{proof}
+Choose a vector $u$ with all entries distinct. Along a sequence
+$s=\lambda u$ with $\lambda>0$ tending to zero, some leaf occurs
+infinitely often. Keep this subsequence. Let $A$ be the matrix of
+coefficient rows used on that path and $J$ the set of possible winners
+there. Suppose $|J|<q-\operatorname{rank}A$. There is a nonzero vector
+$v$ satisfying
+\[
+              Av=0,\qquad v_i=0\quad(i\in J).
+\]
+Choose its sign so some coordinate outside $J$ is positive. Fix
+$\delta>0$ small enough to stay inside the score neighbourhood after
+adding $\delta v$ to sufficiently small $\lambda u$. Every affine
+observation on the path is unchanged, so induction gives the same
+adaptive transcript. For small enough $\lambda$, an outside coordinate
+beats all of $J$. Ties among equal entries of $v$ are broken by $u$,
+and strict differences in $v$ persist. This gives a unique outside
+winner at the same leaf, a contradiction.
+
+For the matching policy compare two surviving candidates and discard
+the loser, with a fixed rule for equal scores. Each comparison removes
+one candidate without removing the unique maximum. Stop after $b$
+comparisons or when only one remains.
+\end{proof}
+
+\paragraph{Which matrices supply the premise?}
+For a common input $z$, let $x=W_x z$ include all payload coordinates
+and $s=W_s z$ be the scores. If the input contains a neighbourhood
+of zero, full row rank of the stacked matrix gives a local product by
+a linear right inverse. To check this, require full row rank of $W_x$
+and $W_s(\ker W_x)=\R^q$. One can then vary scores while keeping all
+payloads fixed. This is a sufficient certificate. If a data set occupies
+a smaller set or the selector can inspect the payload, the proof needs
+a new domain argument. For finite payloads the stated product must
+hold for all symbols used in counting.
+
+\newpage
+\section{A hardware choice from the graph}
+\begin{theorem}\label{th:budget}
+With the score observations above, the minimum early service budget is
+\[
+ P_{\min}=1+\min_{\substack{1\le t\le q\\k(t)\le d}}
+       \bigl\{c(q-t)+k(t)\bigr\}.
+\]
+The minimum over an empty set is infinite. Variable stopping depths
+and higher resolution scalar observations cannot improve this guarantee.
+\end{theorem}
+\begin{proof}
+Take the leaf in Theorem~\ref{th:rank}. If it leaves $t$ winners,
+its depth is at least $q-t$. Its transfer needs $1+k(t)$ slots, with
+$k(t)\le d$. Conversely, compare $q-t$ times and use the placement on
+page one for the survivors. This works for every input.
+\end{proof}
+
+\paragraph{Decision rule.}
+Removing one more candidate saves $k(t)-k(t-1)$ early payload slots
+at price $c$. These savings are nondecreasing in $t$, since $k$ is the
+maximum of two affine functions. Start with the largest $t$ fitting
+$d$. While $t>1$ and the saving exceeds $c$, reduce $t$ by one.
+Equality permits either adjacent choice. For $0<\ell<m$ and
+$m-\ell<c<m$, the optimum is at one of the integers bracketing
+$r/\ell$, clipped to the feasible interval. This follows from the
+change of slope where the sender can hold all late remainders.
+The rule prices the competing uses of a shared window.
+
+\paragraph{Same task, different observation hardware.}
+Use $q=8$, $m=4$, $\ell=3$, $r=6$, $d=2$, $c=2$.
+Only $t=1,2$ fit. Their early budgets are $16$ and $15$ slots.
+In contrast, an interface answering arbitrary binary questions about
+the final index at the same price needs only seven slots by Note 30.
+For instance two questions identify a pair. That interface assumes
+access to information a score comparison cannot generally provide.
+Even unlimited receiver memory leaves the score optimum at $15$.
+An already computed group maximum, a guaranteed margin, a finite
+score grid or overlapping service can change the comparison. The
+numbers describe a service model, without a measured device speedup.
+
+\begin{thebibliography}{1}
+\bibitem{wang} C.-Y. Wang, S. H. Lim and M. Gastpar.
+\emph{Information-Theoretic Caching: Sequential Coding for Computing}.
+\href{https://arxiv.org/abs/1504.00553v2}{arXiv:1504.00553v2},
+2016, pp.~18--20, Theorem~5 and Corollary~4.
+\end{thebibliography}
+\end{document}
