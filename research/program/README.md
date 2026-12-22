@@ -53,6 +53,10 @@ With [overlapping prefetch](../results.md#feedback-and-prefetch), start
 from all input copies and trace the earliest influence of the reader on
 the sender. A weighted allocation test then rules out deadlines even if
 the compiler changes the transmitted representation or moves operations.
+The [conditioning audit](../results.md#shared-conditioning) tests
+the premise on two denoisers. With a fixed prompt a small common input
+can determine many large tensors. The cost of reconstructing them
+becomes the relevant architectural constraint.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

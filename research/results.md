@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Shared conditioning
+
+[Source bound and graph audit](../notes/supporting/shared-source-of-attention-refinements.pdf) · [TeX](../notes/supporting/shared-source-of-attention-refinements.tex)
+
+With fixed weights and deterministic text conditioning, all refinements
+derived solely from the caption have at most as many joint states as
+their source. In the archived LTX-Video text pipeline one 128-position
+branch needs at most 2,048 bits for identifiers and masks. Even a single
+4,096-channel value row cannot vary freely in all bits of a binary plane.
+This excludes the independent-row premise of the [prefetch bound](#feedback-and-prefetch)
+on this input family. It does not exclude useful precision feedback.
+
+LTX and SANA project one caption into many per-block keys and values.
+If weights and replay time permit, a reader can regenerate them from
+that caption. With unchanged prompts, LTX can also reuse the projections
+across calls. In the archived guided LTX shapes the BF16 caption occupies
+2 MiB versus 96 MiB for all value tables. Dense value projections span
+about 18% to 0.10% of denoiser MACs across the video geometries. These
+are analytic costs. No arithmetic saving establishes exposed latency,
+and an error limit on the final image need not force individual bits.
+
 ## Feedback and prefetch
 
 [Allocation theorem and construction](../notes/core/precision-feedback-under-compiler-placement.pdf) · [TeX](../notes/core/precision-feedback-under-compiler-placement.tex)

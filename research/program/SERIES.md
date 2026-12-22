@@ -101,6 +101,9 @@ different static schedule under a first-row deadline.
 [Final completion](history/V1.md#v1-031) instead depends on the
 remaining paths and usable slots. Relaxing path correlations can create
 a fictitious advantage even after both compilers reoptimize.
+[Shared conditioning](history/V5.md#v5-008) limits independent
+refinements. Replay from a common source still costs weight access
+and matrix service.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),

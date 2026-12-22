@@ -50,6 +50,9 @@ needs of their readers. A short request for extra data can save time.
 The [placement bound](notes/core/precision-feedback-under-compiler-placement.pdf)
 allows a compiler to move operations and prefetch coded mixtures. It
 identifies the transfer windows in which earlier feedback can help.
+The [text-conditioning check](research/results.md#shared-conditioning)
+shows how a common prompt limits independent refinements across layers.
+The remaining choice depends on what it costs to regenerate them.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

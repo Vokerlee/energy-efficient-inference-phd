@@ -26,8 +26,8 @@ the output rows onto the score tie plane before applying this test.
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)
 govern which errors are safe.
-[Feedback](../results.md#precision-feedback) prices both the
-request and the refinements forced by simultaneous readers.
+[Feedback](../results.md#precision-feedback) prices joint demand.
+[Shared sources](../results.md#shared-conditioning) limit its support.
 The [placement test](../../notes/core/safe-correction-before-matrix-readers.tex)
 constructs a common safe projection and bounds its benefit.
 [Late gains](../results.md#correction-budget) can require a full basis

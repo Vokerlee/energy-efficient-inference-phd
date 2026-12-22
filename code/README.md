@@ -24,6 +24,12 @@ For [overlap](../notes/core/precision-feedback-under-compiler-placement.pdf)
 locate every input copy and the final output. Bound the first influence
 of reader data on any transmission, including indirect routes. Count
 all forward traffic before that time, even speculative messages.
+
+For [fixed conditioning](../research/results.md#shared-conditioning)
+compare retaining the projected caption, retaining per-block values and
+regenerating selected rows. Check weight residency and prompt changes.
+The archived costs count dense work and payload only.
+
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.
