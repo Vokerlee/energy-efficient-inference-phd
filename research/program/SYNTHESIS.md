@@ -42,10 +42,10 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** Fewer bytes need not save time. [Shared reads](../results.md#reading-before-release)
-can trade correction rank for live rows. One fixed order can be optimal,
-yet [changing formats](../results.md#precision-and-issue-order) can
-require a choice of early gate sets.
+**Conclusion.** [Shared reads](../results.md#reading-before-release)
+can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
+can determine issue. [Output deadlines](../results.md#one-output-deadline)
+can force that choice even with free reordering of activations.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

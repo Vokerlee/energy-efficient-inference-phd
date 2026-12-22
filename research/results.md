@@ -7,6 +7,32 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One output deadline
+
+[Forced reads and a causal schedule](../notes/core/deadline-and-precision-order.pdf) · [TeX](../notes/core/deadline-and-precision-order.tex)
+
+At a time when the remaining output capacity cannot carry both results,
+some final entries must have left. If one branch still has an unresolved
+gate that can change every entry, they belong to the other branch.
+Intersect the inputs required by every legal choice of those entries.
+Values already consumed there must remain distinguishable whenever the
+unresolved branch can later expose their differences. This derives a
+storage test without prescribing an intermediate allocation.
+
+In a one-pass family with $2q$ activation tiles, half wide, and
+$D=q^2$ codes per tile, a fixed gate-sample list needs at least
+$\lceil(q-\ell)\log_2(2^{8D}-2^{4D})\rceil$ bits by a deadline of
+$3q+\ell$ service epochs. The online rule settles one tile per pair,
+preferentially the wide one, without a future mask. With $q=128$ and
+1762 KiB it finishes in 384 epochs. The bound rules out every fixed
+list through 401 epochs. It gives no matching schedule at 402.
+
+Only final outputs can be transmitted, with no reread or spill. The
+rule pays for recomputation. With the same dimensions and deadline,
+replacing global mixing by row independence gives a fixed schedule
+using at most 754 KiB. The numbers are analytical service and state
+bounds. They are not measurements of a device or trained network.
+
 ## Precision and issue order
 
 [Order choices and the memory bound](../notes/core/precision-and-issue-order.pdf) · [TeX](../notes/core/precision-and-issue-order.tex)

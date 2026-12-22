@@ -103,15 +103,15 @@ alternatives and needs a specific unresolved service comparison.
 
 **Status.** active
 
-**Conclusion.** A common device can cost more than its hardest graph.
-Prerequisites can generate programs. Gates and shared sums force
-state. Linear readers restrict safe placement. Early information can
-replace correction directions but acquiring it can cost live rows.
-With a common worst case a fixed order can suffice. Varying precision
-patterns can instead force a minimum number of early choices under
-a capacity limit.
+**Conclusion.** A shared device can cost more than its hardest graph.
+Gates and sums force state. Safe modes need not capture useful error.
+Early information can replace directions but cost live rows.
+A common worst case favors a fixed order. With changing precision
+patterns, final output dependencies can force adaptive issue under
+a capacity limit. A row-wise bypass shows that shapes are insufficient.
 
-**Basis.** [Precision and order](history/V2.md#v2-169),
+**Basis.** [Common deadline](history/V2.md#v2-170),
+[precision and order](history/V2.md#v2-169),
 [read order and live state](history/V2.md#v2-168),
 [early bits and rank](history/V2.md#v2-167),
 [placement and limits](history/V2.md#v2-166),
@@ -135,5 +135,5 @@ requires reservations and a legal program per closed choice. Neither
 excludes other routes. Safe masks need not be minimal. Representative
 sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** The graph forces or avoids the late gate and live
-allocation together, or a change to the interface alters their cost.
+**Reopen when.** A receiver obligation or permitted intermediate
+representation changes the forced-read test or the feasible order.
