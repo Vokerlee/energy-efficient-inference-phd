@@ -7,6 +7,16 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Separate store prices
+
+At equal total storage the [joint law](#operand-residency) gives 16 and 17
+weight programs for two allocations with the same prefix cost. The first
+completed output distinguishes them. Adding the same accumulator capacity
+saves one or three programs depending on input storage. This rules out a
+pooled capacity summary and independent additive prices for separate stores.
+A scheduler retaining store types and order can represent both cases.
+[Proof](../notes/supporting/memory-split-and-weight-programs.pdf) · [TeX](../notes/supporting/memory-split-and-weight-programs.tex)
+
 ## Gate-dependent choice
 
 [Ratio proof and stability](../notes/supporting/when-a-gate-changes-the-precision-choice.pdf) · [TeX](../notes/supporting/when-a-gate-changes-the-precision-choice.tex) · [Frozen control](https://github.com/Vokerlee/tensor-inference-experiments/blob/ce89e554e6d36a0a2da1a09ff578939ca7d9708e/reports/statistics/2026-12-23-protected-gate/README.md)

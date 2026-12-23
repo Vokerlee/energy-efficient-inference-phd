@@ -1,0 +1,97 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{What is lost by pooling argument and result memory?\\
+\large A separation for the number of weight programs}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+Two devices can have the same total storage, identical matrix work
+and identical numbers of weight blocks forced to repeat by a prefix
+cut. They can still need different numbers of weight programs. The
+first completions distinguish the devices. Even separate additive
+prices for the two stores miss the interaction.
+
+\section{Matched comparison}
+Use the
+\href{../core/choosing-which-operand-to-retain.pdf}{joint programming theorem}.
+There are $T$ positions, $n$ output blocks and $M$ ordered panels.
+Every update adds one input times a programmed weight block to one
+sum. A weight is shared by all positions. There is one cold weight
+slot, an incoming plane, $C$ slots for older inputs and $Q$ sum slots
+including the executing state. No backing, compression, reordering
+of terms within a sum or regeneration is allowed. Only weight
+programs are minimized. Choose equal-size input and sum slots, for
+example vectors of equal physical word width. Hold the incoming plane
+and weight slot fixed.
+
+For $T\le Q<Tn$, $C<T(M-1)$, put $d=M-1$. The preceding theorem
+minimizes $Mn+rs+c(M-r)$ over integers
+$\lceil(Td-C)/d\rceil\le x\le\lfloor Q/n\rfloor$, where
+\[
+ r=\left\lceil\frac{Td-C}{x}\right\rceil,\quad
+ s=\left\lceil\frac{Tn-Q}{T-x}\right\rceil,\quad
+ c=\max(0,n-1-\lfloor(Q-T)/x\rfloor).
+\]
+Here $x$ rows have all sums open before the first final-panel update.
+At least $s$ output blocks still lack some rows. For each of these
+blocks at least $r$ weights must be repeated. For the first $c$ blocks
+to complete, a program serving every row would need more sum slots
+than the device has. They must repeat all $M$ weights. The cited
+construction attains the full minimum by delaying selected rows and
+completing selected columns first.
+
+\newpage
+\section{Two distinctions}
+\begin{theorem}
+For every integer $k\ge1$ fix $T=6k$, $n=M=3$. The minimum number
+of weight programs cannot be recovered from $C+Q$ alone or from
+a sum of independent functions of $C$ and $Q$.
+\end{theorem}
+\begin{proof}
+The following are exact counts. An entry $(r,s,c)$ identifies
+one attaining choice. The last column includes the nine cold programs.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$C/k$ & $Q/k$ & $x/k$ & $(r,s,c)$ & Programs\\
+\midrule
+8 & 7 & 2 & $(2,3,2)$ & 17\\
+8 & 8 & 2 & $(2,3,1)$ & 16\\
+9 & 7 & 2 & $(2,3,2)$ & 17\\
+10 & 7 & 1 & $(2,3,1)$ & 16\\
+10 & 8 & 1 & $(2,2,0)$ & 13\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first three rows every feasible $x$ gives $r=2$, $s=3$.
+At $Q=7k$ one has $x>k$ and $c=2$. At $Q=8k$ one has $x\ge2k$
+and the least $c$ is one. The second and third rows have the same
+total capacity $16k$ and the same prefix term $rs=6$. Only the
+completion term differs.
+
+For $C=10k$ the least feasible $x$ is $k$. With $Q=7k$ one has
+$s=3$ throughout. Above $k$, $c=2$ and $r\ge1$, giving at least
+seven repeats, already attained at $k$. With $Q=8k$, all $x>k$
+give $s=3$ and $c\ge1$, hence at least five repeats. Four suffice
+at $k$. Increasing $Q$ from $7k$ to $8k$ therefore saves one
+program when $C=8k$, but three when $C=10k$. An additive model
+would give equal differences.
+\end{proof}
+
+\paragraph{Scope of the distinction.}
+\href{https://arxiv.org/pdf/2506.10854v1#page=3}{Papp, Sobczyk and Yzelman,
+Section 3} already model partial computation through marked edges
+and fast and slow copies. A translation retaining the same graph
+and only a common fast-memory budget gives the same input for
+the two equal-total devices. It cannot infer their split. A richer
+model can preserve store types and the fixed order, or search
+individual updates. Such a model is not excluded. The separation
+concerns lost information and independent pricing. It is not a
+claim that general scheduling tools cannot solve the enriched model,
+or that a genuinely shared physical store has the same constraints.
+\end{document}

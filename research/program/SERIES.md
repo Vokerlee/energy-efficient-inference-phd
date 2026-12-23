@@ -117,7 +117,7 @@ Local retention can expose an arithmetic advantage.
 [LTX](history/V3.md#v3-008) benefits from retention in the model,
 but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
-Expensive programming can reverse the preference for local sums.
+[Store split](history/V4.md#v4-022) changes program cost.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay and can favor
 retaining a source while writing intermediates to backing.
