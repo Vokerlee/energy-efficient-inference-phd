@@ -19,7 +19,9 @@ an exact error floor. Downstream paths can test whole schedule menus.
 With a late choice of matrix row, overlap and final accuracy determine
 a lower bound on stored words even with arbitrary coding and adaptive
 access. Matching constructions show when storage can exceed the source
-by a polynomial factor under fixed read limits.
+by a polynomial factor under fixed read limits. For a dense panel,
+[exact traffic](../results.md#matrix-panel-traffic) links arithmetic
+order to which operand should stay near the array.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -36,7 +38,7 @@ graph. The access bound can become weak with wide vector ports or a
 statically known selection. Full source access leaves arithmetic time
 unpriced.
 
-**Reviewed through.** [V1-032](history/V1.md#v1-032).
+**Reviewed through.** [V1-033](history/V1.md#v1-033).
 
 ## V2
 

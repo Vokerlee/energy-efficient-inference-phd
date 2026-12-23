@@ -96,8 +96,7 @@ copies, bank conflicts, decoder work or delayed roots. Offline feasibility
 for each trace does not guarantee a common causal policy.
 The [SANA comparison](../results.md#recomputable-data) rejects the
 missing sign premise. Retaining expansion rows saves recomputation.
-Most of the largest conditional bank gain comes from admitting a
-different static schedule under a first-row deadline.
+A different static schedule explains much of the bank gain.
 [Final completion](history/V1.md#v1-031) instead depends on the
 remaining paths and usable slots. Relaxing path correlations can create
 a fictitious advantage even after both compilers reoptimize.
@@ -121,15 +120,15 @@ and static weight bounds. Packed capacity alone cannot establish speed.
 Local retention can expose an arithmetic advantage.
 [LTX](history/V3.md#v3-008) benefits from retention in the model,
 but a stable step removes the need for correction.
+[One weight slot](history/V1.md#v1-033) gives an exact panel trade.
+Expensive programming can reverse the preference for local sums.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.
-The SANA ledger stops before QKV and does not establish a first-row
-requirement. Its materialization control has modeled cache service.
+The SANA comparison stops before QKV and assumes a first-row deadline.
 
-**Reopen when.** A service condition is necessary to finish a selected
-cross-graph claim, or a proposed device decision survives compiler-only
-alternatives and needs a specific unresolved service comparison.
+**Reopen when.** A graph or architecture decision survives compiler
+controls and requires an unresolved service condition.
 
 ## Family
 

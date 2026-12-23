@@ -13,7 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–39. Step 39 derives a
+For the current design argument, read steps 17–40. Step 40 finds the cheapest legal
+trade between retaining weights and keeping partial sums. Step 39 derives a
 streaming integer projection and the exact cost of delaying the scale
 decision under a one-bank constraint. Step 38 derives
 the cost of arithmetic recovery with full access. The
@@ -95,6 +96,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 37. [When does a short reconstruction window force more storage than the source?](core/storage-under-limited-reconstruction.pdf) · [TeX](core/storage-under-limited-reconstruction.tex) | Link final accuracy, support overlap and raw versus retained reads. Derive matching storage orders for selected matrix rows and spatial regions. |
 | 38. [How much work can retained state save when all operands are still available?](core/reconstruction-with-full-operand-access.pdf) · [TeX](core/reconstruction-with-full-operand-access.tex) | Derive the minimum remaining variable products for spatial outputs and the optimal mixed partial sums for a late row choice. |
 | 39. [Projecting activations before the scale is known](core/shared-preprocessing-and-late-scales.pdf) · [TeX](core/shared-preprocessing-and-late-scales.tex) | Choose between deferred weight reads and a narrow correction sum. Prove the traffic tradeoff and an exact state minimum for a specified width. |
+| 40. [When should a matrix unit keep its partial sums?](core/weight-programming-and-accumulator-spills.pdf) · [TeX](core/weight-programming-and-accumulator-spills.tex) | Derive the exact transfer budget for fixed order and for freely permuted full groups. Separate exposure to weight traffic from the cost of arithmetic. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

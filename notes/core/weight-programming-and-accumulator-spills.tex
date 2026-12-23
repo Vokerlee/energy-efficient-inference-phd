@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{When should a matrix unit keep its partial sums?\\
+\large Exact transfer budgets under two arithmetic contracts}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can keep a weight block in the array and stream partial sums
+through memory, or keep sums local and repeatedly program weights. We
+minimize spills over all legal interleavings. Changing only the
+admissible order of additions can reverse which endpoint minimizes
+serialized service. We also give the intermediate schedules needed
+when the two resources have separate limits.
+
+\section{What can move}
+For $T\ge1$ independent rows $i$, form $Y_i=\sum_{k=1}^M X_{ik}W_k$
+with $M\ge2$ distinct weight blocks. The input slices $X_{ik}$ are
+ready in any order. Each pair $(i,k)$ is executed once. An update
+needs the programmed block $W_k$ and one local row accumulator.
+There is one initially empty weight slot and $q\ge1$ accumulator
+slots, including the executing state. A program loads one block.
+Any number of rows may use it before replacement. The schedule may
+interleave rows and evict a sum even within one program.
+
+An unfinished row absent between two consecutive updates incurs one
+write and one reload, called a spill pair. Further copies in the same
+gap cannot help. Fresh starts and final outputs cost the same in
+every schedule. There is no hidden state, recomputation or coding
+across rows. We count transfers rather than time overlapped with
+input production. A word of weight labels describes the programs,
+including any unused loads. Its length is at most the budget $L\ge M$.
+
+Under \emph{fixed order}, every row visits $1,\ldots,M$ in sequence.
+Under \emph{free order}, each row can use a different permutation.
+For instance, exact integer products accumulated without overflow for
+every partial sum admit free order. Matching a specified rounded
+sum can require fixed order. Quantization alone does not grant a
+permutation if intermediate scaling, saturation or rounding intervenes.
+
+\section{The complete result for full groups}
+Write $d=M-1$, $\pos{x}=\max(0,x)$ and let $S(L)$ be the minimum
+number of spill pairs. A row has $d$ gaps. Call a gap retained if
+its state stays local throughout.
+\begin{theorem}
+If $T=qG$ for integer $G\ge1$, the exact minima are
+\[
+ S_{\rm free}(L)=q\pos{Gd-(L-1)},\qquad
+ S_{\rm fixed}(L)=q\pos{Gd-(L-\lceil L/M\rceil)}.
+\]
+\end{theorem}
+\noindent
+Each formula applies to an upper limit on programs. Extra budget
+may be left unused. The proofs below also cover incomplete groups
+in the fixed case.
+
+\newpage
+\section{Proof and construction}
+\paragraph{Counting retained gaps.}
+Every retained gap crosses a weight change. Charge one such change.
+The slot limit permits at most $q$ charges per change. In fixed order
+the later label exceeds the earlier one, so a charge can always be
+assigned to a strict ascent. A word of length $\ell$ decomposes into
+at least $\lceil\ell/M\rceil$ maximal strictly increasing runs.
+Consequently at most $\ell-\lceil\ell/M\rceil$ transitions are ascents.
+Both charge bounds are nondecreasing in $\ell$. Subtract them from
+$Td$ and truncate at zero to obtain the two lower bounds.
+
+\paragraph{Free order.}
+Bundle $q$ rows into one group. Consider a $G$ by $M$ grid of updates,
+one cell for a group and a weight label. Visit every cell once.
+A step in the same group changes the weight and retains all $q$
+sums. A step at the same weight changes the group, evicting any
+unfinished sums. The two cells of a step need not be adjacent in the
+grid. With $H$ steps that change weights this costs $1+H$ programs
+and $q(Gd-H)$ spill pairs.
+
+Every integer $M-1\le H\le G(M-1)$ is possible. Induct on the grid
+size. One group or one column is immediate. Otherwise either
+\begin{itemize}
+\item traverse one entire group first, ending at the starting label
+of a path on the remaining groups. This adds $M-1$ changes and covers
+$[2(M-1),G(M-1)]$, or
+\item traverse one entire column first, ending in the starting group
+of a path on the remaining columns. This adds one change and covers
+$[M-1,G(M-2)+1]$.
+\end{itemize}
+The two integer ranges have no hole since $(G-2)(M-2)\ge0$.
+Taking $H=\min(L-1,Gd)$ proves attainability.
+
+\paragraph{Fixed order, including a partial group.}
+Write $L=zM+h$ with $0\le h<M$, and $R=\pos{T-zq}$. For any $T$,
+\begin{equation}
+ S_{\rm fixed}(L)=dR-\pos{h-1}\min(q,R).
+ \label{eq:fixed}
+\end{equation}
+For $R\ge q$ the ascent bound gives this expression. For $0<R<q$,
+at least $M-h$ labels occur at most $z$ times. For each adjacent
+pair of labels touching such a label, at most $zq$ rows can retain
+their gap. Charge the slot on exit from the earlier label or on
+entry to the later one, whichever occurs at most $z$ times.
+At most $\pos{h-1}$ adjacent pairs avoid all such labels.
+Each other pair costs at least $R$ spills. This proves the bound.
+If $R=0$, process batches of at most $q$ rows separately.
+
+\newpage
+\paragraph{Attaining (\ref{eq:fixed}) for $R>0$.}
+Use $z-1$ full passes on $q$ fresh rows each. There remain $q+R$ rows.
+For $h=0$ or $1$, sweep them once per label, reversing the row order
+between sweeps. The last $q$ rows of a sweep start the next sweep
+from local slots. Exactly $R$ rows spill at each boundary.
+
+For $h\ge2$, sweep the first $M-h$ labels together. Designate the
+last $q$ rows as set $A$, and the other $R$ as set $B$.
+Finish the last $h$ labels on $A$ first and then on $B$, reversing
+the order within $B$ between sweeps. The prefix contains $M-h-1$
+internal boundaries. At each of these and at the split, $R$ rows
+spill. There are $h-1$ further gaps per row of $B$, costing
+$\pos{R-q}$ each per boundary. Thus
+\[
+ S=(M-h)R+(h-1)\pos{R-q}=dR-(h-1)\min(q,R).
+\]
+The word uses $(z-1)M+(M-h)+2h=L$ programs.
+For $T=qG$ the expression reduces to the theorem.
+
+\section{What an incomplete group changes}
+\paragraph{No spills, arbitrary row count.}
+Free order needs precisely $1+d\lceil T/q\rceil$ programs.
+Each row with no spill stays resident over an interval of at least
+$d$ successive transitions. At most $q$ intervals overlap. Assign
+intervals in order of start to the first free lane, releasing it
+after its last transition. This needs at most $q$ lanes, so one
+lane contains at least $\lceil T/q\rceil$ disjoint intervals.
+Conversely complete batches of at most $q$ rows in alternating
+forward and reverse label order, sharing the joining label. Fixed
+order needs $M\lceil T/q\rceil$ by (\ref{eq:fixed}).
+
+\paragraph{Free order with $q<T\le2q$.}
+Let $r=T-q$ and $L=M+h$ with $0\le h\le d$. Then
+\[
+ S_{\rm free}(L)=r(d-h).
+\]
+At least $M-h$ labels occur exactly once. Between each two successive
+single occurrences, every row must bridge the intervening programs.
+At most $q$ rows stay local throughout. A spill cannot pay for two
+such intervals because the intervening mandatory update ends its
+gap. For attainment reserve $q-r$ slots permanently for $q-r$
+rows, updating them on the first occurrence of each label. Use the
+remaining $r$ slots for $2r$ rows via the two-group grid construction.
+This achieves the bound with the same word.
+
+For example, $M=5$, $T=5$, $q=4$, $L=6$ gives three spills. Counting
+only total slot capacity would permit zero. The timing of compulsory
+uses matters. We do not extrapolate the intermediate free-order
+formula to arbitrary incomplete batches beyond two groups.
+
+\newpage
+\section{How to choose a device or a schedule}
+For $T=qG$ and a separate spill budget $B\ge0$, let
+$H=\max(d,Gd-\lfloor B/q\rfloor)$. Inverting the theorem gives
+\[
+ L_{\rm free}^{\min}=1+H,\qquad
+ L_{\rm fixed}^{\min}=H+\lceil H/d\rceil .
+\]
+This test can rule out a local store size before simulating a device.
+Passing it establishes a transfer schedule for this panel. It does
+not establish a latency target, simultaneous port availability or
+legal producer order in a larger graph.
+
+Suppose programs and spill pairs share one serialized resource
+with positive costs $p$ and $b$ respectively. Minimize $pL+bS$
+for $G>1$. Under free order each extra program saves $q$ spill
+pairs until none remain. Under fixed order a complete extra pass
+costs $Mp$ and saves $qd$ pairs. A partial pass of $h<M$ programs
+saves only $q\pos{h-1}$, at or below the straight line joining
+complete passes. Hence some endpoint always minimizes serialized
+cost. At equal endpoint costs there can be ties.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Cost regime & Fixed order & Free order\\
+\midrule
+$p/b<qd/M$ & keep sums & keep sums\\
+$qd/M<p/b<q$ & keep weights & keep sums\\
+$p/b>q$ & keep weights & keep weights\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle interval isolates the value of legal reordering at equal
+transfer widths. A change of data type can separately change $p/b$.
+Independent channels or overlap require their own service model.
+
+\paragraph{A panel from a recorded comparison.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ed213aeb59508aa3838d1e3df08ceca5618b30d8/reports/statistics/2026-12-20-gradient-streamed-landing/README.md}{ConvNeXt FC2 producer report}
+uses $T=48$ rows, $M=6$ blocks and pairs of rows. Taking $q=2$
+and permitting individual row issue gives the following panel limits.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Constraint & Programs & Spill pairs (one row each)\\
+\midrule
+Keep weights, either contract & 6 & 230\\
+Keep sums, fixed order & 144 & 0\\
+Keep sums, free order & 121 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The recorded six-program schedule spills all 240 row gaps. The
+ten-pair improvement requires an order that its producer might
+forbid. Reordering the sum itself would additionally require a
+different numerical contract. For a $128\times128$ BF16 block and
+two transfers of 128 FP32 values per spill, equal byte pricing
+gives $p/b=32$. This is far outside the switching interval
+$(5/3,2)$. The panel therefore favors keeping weights at that price.
+The numbers above are deductions from the model, not measured speedups.
+
+\end{document}

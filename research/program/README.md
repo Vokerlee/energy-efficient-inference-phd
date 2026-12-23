@@ -7,6 +7,9 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For a worked link from a numerical constraint to a resource decision,
+see [weight programming and spills](../results.md#matrix-panel-traffic).
+
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require
 more temporary data. A smaller activation can still require the original

@@ -7,6 +7,10 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+The [panel scheduling proof](notes/core/weight-programming-and-accumulator-spills.pdf) gives the minimum
+partial-sum traffic at a fixed budget of weight loads. It shows when
+the numerical contract changes the cheaper schedule.
+
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
 Then follow [steps 20–33](notes/README.md#core) from coordinated rounding to
