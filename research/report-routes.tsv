@@ -1,4 +1,4 @@
-# e2837e39a86b239eade8d4021a7a1c86c316a339
+# c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -132,3 +132,4 @@ reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency	receiver/application-s
 reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window	receiver/application-sdxl.md
 reports/statistics/2026-12-20-sdxl-groupnorm-stream	receiver/application-sdxl.md
 reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.md
+reports/statistics/2026-12-23-staged-operands	memory/application-sana.md

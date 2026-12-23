@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Critical prediction](ASSESSMENT.md#v3). Can the proposed operand path save exposed service over an ordinary vector copy and a compiler with the same storage?
-- **Known.** [The joint result](../results.md#operand-residency) derives a placement and rules out a simultaneous optimum for fixed partitions. The guaranteed traffic advantage shrinks when the compiler interleaves groups.
-- **Next.** Try to falsify the joint bound independently. Price the controls at identical codes, count both storage endpoints and test whether the proposal changes the resource that determines completion.
-- **Stop.** If the benefit disappears with a legal staged copy or compiler order, retain the allocation rule and withdraw the hardware recommendation. Do not collect another model trace to confirm a placement.
+- **Focus V2** · [Numerical and physical decision](ASSESSMENT.md#v2). Where does the producer order let us preserve more precision at the same traffic budget, and when can that harm the final receiver?
+- **Known.** [The shared source result](../results.md#operand-residency) distinguishes early and late records. A [staged copy](../results.md#staged-operands) can remove the direct timing advantage. Neither alone selects what information to preserve.
+- **Next.** Connect the marginal traffic of a precision choice to the combined error after the actual receiving operations. Give the compiler every legal order and distinguish a causal decision from hindsight.
+- **Stop.** Require a general selection rule, an attaining schedule and a counterexample to local error ranking. Avoid another port or width sweep.
 
 ## Questions for the defense
 
@@ -17,9 +17,9 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Include the constraints on upstream delivery. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Shared inputs pin memory until the last sum starts. | Verify the actual producer and arithmetic contract. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | The frozen LTX test favors retention over correction. | Check generality beyond one clip and resource model. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A staged copy preserves direct deadlines in the declared interface. | Validate release and contention outside the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
-| [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Can a staged transfer remove the need for a new path? |
+| [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Justify a hardware change beyond the staged control. |
 
 ## Route through the work
 

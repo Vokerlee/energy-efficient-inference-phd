@@ -10,6 +10,7 @@ The [shared input bound](results.md#opening-shared-projections) then asks
 which memory is needed while the producer is still issuing inputs.
 The [joint result](results.md#operand-residency) gives a design rule
 for a nonlinear stage between two matrix products.
+Check the [copy schedule](results.md#staged-operands) before adding a bypass.
 
 The [family design question](program/derivations/price-of-generality.md)
 links the information required by later readers to choices about which
