@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When does a gate change the precision choice?\\
+\large A finite comparison for all positive gains and a test of the actual receiver}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can place one activation group last so that storing it
+at full precision costs no additional general-memory traffic in a
+\href{../core/precision-by-producer-order.pdf}{specified sweep schedule}.
+Should the group depend on a runtime gate? The answer depends on
+which receiver errors matter, which gains can occur and what is
+known when the producer must commit.
+
+\section{The numerical decision}
+Let $g=1,\ldots,G$ label groups of input channels. Projection
+coordinate $j$ has weight row $W_{jg}$ on group $g$. The receiver
+multiplies the projection by a gate with magnitude $v_j\ge0$ and
+adds an unchanged residual. For coordinate errors bounded by
+$\eta_g$ on each unprotected input group, put
+\[
+ a_{jg}=\eta_g\|W_{jg}\|_1,\qquad
+ s_j=\sum_g a_{jg},\qquad R_{jg}=s_j-a_{jg}.
+\]
+Protecting $g$ removes its term. For independent coordinate boxes
+and exact affine arithmetic, the worst output error in maximum norm
+is $f_g(v)=\max_j v_j R_{jg}$. A sign choice attains the largest
+row bound. For a finite gate-dependent choice among a nonempty
+set $M$, let $F_M(v)=\min_{g\in M} f_g(v)$. The complete set is
+$U=\{1,\ldots,G\}$. A singleton $M$ represents a static compiler.
+All comparisons assume the same resources for every choice.
+
+These bounds also accept any independently justified table $R$ of
+nonnegative per-coordinate error radii before the gate. If radii
+are upper bounds only, the comparison applies to those certificates,
+not necessarily to the exact error. A nonlinear or rounded receiver
+requires a separate check. For the ratio calculation below assume
+all $R_{jg}>0$ and arbitrary nonzero nonnegative $v$.
+
+\newpage
+\section{Testing every gate with a finite set of witnesses}
+\begin{theorem}
+The largest loss in restricting the available choices is
+\[
+ \sup_{v\ge0,\ v\ne0}\frac{F_M(v)}{F_U(v)}
+ =\max_{h\in U}\min_{g\in M}\max_j\frac{R_{jg}}{R_{jh}}.
+\]
+At most $G$ test vectors suffice. The witness for column $h$ has
+entries $v_j=1/R_{jh}$.
+\end{theorem}
+\begin{proof}
+For any $v$, let $h$ minimize the full objective. For each $g$,
+$f_g(v)$ is at most $f_h(v)$ times the largest ratio of corresponding
+entries of the two columns. Minimize over $g$ and maximize over
+$h$ for the upper bound. Conversely the witness for $h$ gives
+$f_h(v)=1$, so $F_U(v)\le1$. The numerator is precisely the
+minimum over $g$ of the largest column ratio for $h$. Taking the
+largest of these lower bounds gives equality.
+\end{proof}
+This test evaluates a given set in $O(JG|M|)$ operations for $J$
+coordinates. It holds for a restricted gate family if the necessary
+witness directions remain possible. Otherwise it is an upper bound.
+For a fixed $g$ the factor simplifies to
+$\max_j R_{jg}/\min_h R_{jh}$. If every group contributes at most
+a fraction $\beta<1$ of each positive $s_j$, even an arbitrary
+static choice loses at most a factor $1/(1-\beta)$ in this metric.
+
+\paragraph{Connection to early information.}
+For a permitted factor $\rho\ge1$ say $g$ covers $h$ if
+$R_{jg}\le\rho R_{jh}$ for every $j$. Let $k_\rho$ be the fewest
+columns covering all columns. Finding this minimum is a set cover
+problem. At factor one it suffices to retain one copy of each
+distinct nondominated column, and each such copy is necessary.
+
+Suppose $\ell$ low groups must be published before the gate becomes
+available. Only a group left among the other $G-\ell$ can receive
+the single protection. Assume every suffix of that size is possible
+and an early sender knows $v$. Then exactly
+$\lceil k_\rho/(G-\ell)\rceil$ messages suffice for factor $\rho$.
+Indeed, partition a covering set into batches that fit the suffix
+and select one containing a good action for $v$. Conversely the
+union of all message suffixes must attain the factor for every
+$v$. By the theorem it must cover the columns. With no informed
+sender, test the actual observation cells instead.
+
+\newpage
+\section{When a fixed choice is enough}
+The covering test deliberately admits a wide range of gains.
+For a more restricted domain let $p_j=v_js_j$ and choose a largest
+coordinate $j_*$, breaking ties by index. Let $g_*$ maximize
+$a_{j_*g}$ at that coordinate. If
+\[
+      v_{j_*} R_{j_*g_*} \ge \max_{j\ne j_*} p_j ,
+\]
+then $g_*$ is optimal. No protection can push the dominant row lower,
+and every other row already lies below that floor.
+
+For fixed $j_*,g_*$ these inequalities are linear in the gate
+magnitudes. The same choice remains optimal on their nonnegative
+cone of certified examples with unchanged $R$ and $s$. In particular,
+if the protected dominant row is at least twice the runner-up,
+independent relative changes of at most one third in every gate
+magnitude preserve the inequality. The worst decrease of the left
+side multiplies it by $2/3$ and the largest increase on the right
+by $4/3$. This is a sufficient stability test. A failed test does
+not prove a switch.
+
+\paragraph{What can be implemented.}
+For a fixed envelope the compiler can store $s_j$, the best group
+index for each row and its residual radius. At runtime, compute
+the two largest $v_js_j$ values and read one winning entry. For
+1152 outputs and 45 groups, two 32-bit coefficients and a byte
+index per row take 10368 bytes before alignment. The runtime
+scan needs 1152 products plus a reduction and a final comparison
+with one more product. The coefficients in the proof are exact.
+A rounded implementation needs conservative bounds for the winner,
+runner-up and final test. Loading this table from general memory
+would itself consume transfers. A known constant choice avoids
+those reads and the selector.
+
+\paragraph{Relation to previous methods.}
+The column ratio on page two is the established multiplicative
+binary $\epsilon$-indicator of Zitzler et al.,
+\href{https://sop.tik.ee.ethz.ch/publicationListFiles/ztlf2003a.pdf#page=6}{Definition 5}.
+The weighted maximum is a standard Chebyshev scalarization,
+as in \href{https://arxiv.org/abs/2305.15173}{Helfrich et al., Table 1}.
+The derivation here identifies the columns supplied by the
+activation problem, exhibits the worst gate directions and
+connects coverage to the available production suffix. Those
+directions need not be reachable in a trained network.
+
+\newpage
+\section{Check against the rounded receiver}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ce89e554e6d36a0a2da1a09ff578939ca7d9708e/reports/statistics/2026-12-23-protected-gate/README.md}{frozen SANA test}
+used two blocks and two denoising stages with 16 sampled spatial
+rows per call. Each choice keeps one group of 64 values in BF16.
+Other groups use signed bytes with individual power-of-two scales.
+The selector uses unit radii, so its score has units of amplification
+per unit component error. A common positive radius would scale all
+scores equally. Actual group rounding errors are not uniform.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Call & Block & Static & Gated & Protected row & Runner-up\\
+\midrule
+000 & 0 & 38 & 26 & 2444.12 & 1160.85\\
+028 & 0 & 38 & 26 & 3231.49 & 1288.49\\
+014 & 14 & 0 & 31 & 4303.06 & 1433.39\\
+042 & 14 & 0 & 31 & 5689.28 & 1585.42\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two group columns give zero-based indices. Static means the
+best equal-gain guarantee computed from weights. In all four calls
+coordinate 446 remains dominant even after protection. The shortcut
+matches exhaustive gate-aware selection. Each block keeps one
+choice on both samples and on the corresponding certified cone.
+This does not show that an unobserved trajectory stays inside it.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Call & All bytes & Last group & Static & Gated\\
+\midrule
+000 & 0.423502 & 0.411476 & 0.424195 & 0.413283\\
+028 & 0.532702 & 0.527967 & 0.530832 & 0.280440\\
+014 & 17.626333 & 18.425293 & 17.016845 & 17.451164\\
+042 & 27.214013 & 27.136466 & 27.046858 & 27.125874\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are sums of squared errors after projection, gate and
+residual, rounded in sequence to BF16 against the same recurrence
+on original inputs. Only call 028 beats both fixed policies and
+does not increase the worst relative row error after centered
+normalization. Restoring one group even raised the squared error
+of some rows relative to restoring none. The metric, realized
+input errors and finite arithmetic all differ from the certificate.
+The test does not isolate a single explanation.
+
+Keep the certificate for its declared guarantee. Reject this
+selector for the tested empirical objective. Reconsider a runtime
+choice when actual possible gate directions force distinct actions
+and that distinction survives the required receiver and service.
+\end{document}

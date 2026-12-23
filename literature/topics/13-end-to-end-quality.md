@@ -1,5 +1,7 @@
 # 13 — End-to-end quality under runtime approximation
 
+[Zitzler et al.](../papers/2003-zitzler-epsilon-indicator.md) define multiplicative coverage. [Helfrich et al.](../papers/2023-helfrich-scalarizations.md) compare scalarizations including the weighted maximum. For activation formats, derive the objective columns from the actual receiver and test whether the graph can produce the required gains.
+
 [Zero-padding spectral bounds](../papers/2024-delattre-zero-padding-spectral-norm.md): Existing structured preparation; finite-matrix and filter-envelope sequences need separate convergence checks.
 
 [Gram iteration](../papers/2023-delattre-gram-iteration.md): Established preparation-time spectral bounds; source-specific runtime observation is a separate task.
