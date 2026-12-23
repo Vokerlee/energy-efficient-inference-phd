@@ -70,6 +70,9 @@ determines which rows each early threshold crossing resolves.
 The [serial control](notes/supporting/when-a-second-projection-pays.pdf)
 forms the same compact state on one matrix unit. Local accumulation
 determines when parallel arithmetic can shorten a finite pass.
+In the [two-frame video test](research/applications.md#temporal-projection),
+local sums improved modeled completion. The second projection was
+unnecessary for the observed scales.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

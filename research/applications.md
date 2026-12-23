@@ -329,6 +329,27 @@ improves the packed control by eliminating a full temporary. Both return
 the same narrow symbols. This isolates reading prepared packets. ConvNeXt
 above adds the separate question of whether to use the narrow operation.
 
+## Temporal projection
+
+[Protocol](https://github.com/Vokerlee/tensor-inference-experiments/blob/0b0388ea1bcdc997403877d3bb07f013122ca79d/data/ltx-temporal-admission-20261223/README.md)
+· [Reproducible comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/67a6480403e7b5fe3c23faed40f0a1feae77a5e3/reports/statistics/2026-12-23-ltx-temporal-admission/README.md)
+· [Finite pass](results.md#projection-service)
+
+For the two LTX decoder windows, repeated boundary frames share the same
+scale. Four temporal products serve both outputs. Their integer answers
+match 40,960 values of direct 3D convolution. In all 160 spatial windows
+the first frame already supplied the final dyadic step. The two
+resolutions come from the same clip.
+
+For both primary cuts, an ordinary causal fine prediction needs 94,336
+modeled ticks with a return at every K panel and 35,264 with retention.
+The paired path with retention takes 35,552. Compared with serial
+evaluation of both candidates it saves 384 ticks, yet it loses 288 to
+predicting just one. No explicit optimization of the two projections
+can recover a benefit from a correction that the trace never needs.
+Measurements of native step changes, bank service and publication times
+are outside this experiment.
+
 ## Convolution
 
 [Convolution mapping](../notes/supporting/winograd-im2col-hardware-comparison.pdf)

@@ -80,10 +80,16 @@ a rule does not independently validate that rule on a new graph.
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
 
-**Missing.** One frozen, device-relevant prediction from a general result,
-tested on evidence not used to formulate it, with a strong static control.
+The [frozen transfer test](../applications.md#temporal-projection)
+supports local retention in the modeled video cuts. A causal fine
+projection beats concurrent correction because neither input changes
+the step. The transfer uses a different graph from the SDXL derivation.
 
-**Reviewed through.** [V3-007](history/V3.md#v3-007).
+**Missing.** A device decision that survives realistic weight switching
+and input variation. This single clip provides no step changes or
+native release times.
+
+**Reviewed through.** [V3-008](history/V3.md#v3-008).
 
 ## V4
 
@@ -126,6 +132,8 @@ bounds can decide whether a signed correction admits extra batches.
 [Two ordinary issues](../results.md#projection-service) can form that
 same state. Local retention can make parallel arithmetic useful even
 when a shared return port otherwise hides it.
+[Video replay](../applications.md#temporal-projection) favors retaining
+the ordinary result. The sample never needs both alternatives.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -134,9 +142,8 @@ when a shared return port otherwise hides it.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Determine when local expansion, precomputed tables and
-selective restoration differ in attainable completion time under the
-same capacity, weight access and final quality constraints. Establish
-whether extra completed records matter after the flag removes work.
+**Missing.** Compare expansion, lookup and selective recovery at equal
+capacity and accuracy. Price weight reprogramming when retention is
+limited, and remove redundant work after disclosure.
 
 **Reviewed through.** [V5-010](history/V5.md#v5-010).
