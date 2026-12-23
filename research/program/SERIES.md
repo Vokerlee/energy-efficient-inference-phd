@@ -118,6 +118,8 @@ incompatible numerical and physical witnesses. The Winograd/im2col bank
 and return comparisons are applications of this obligation.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
+[Serial issue](history/V5.md#v5-010) reproduces the same state.
+Local retention can expose an arithmetic advantage.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.

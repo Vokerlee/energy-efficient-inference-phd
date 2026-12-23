@@ -123,6 +123,9 @@ SANA allow regeneration from a shared caption given weights and time.
 For [SDXL](../results.md#spatial-admission), ready GroupNorm channels
 expose a Conv2 prefix. At fixed histogram, spatial overlap and weight
 bounds can decide whether a signed correction admits extra batches.
+[Two ordinary issues](../results.md#projection-service) can form that
+same state. Local retention can make parallel arithmetic useful even
+when a shared return port otherwise hides it.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -134,6 +137,6 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 **Missing.** Determine when local expansion, precomputed tables and
 selective restoration differ in attainable completion time under the
 same capacity, weight access and final quality constraints. Establish
-whether useful extra batches occur and survive partial admission.
+whether extra completed records matter after the flag removes work.
 
-**Reviewed through.** [V5-009](history/V5.md#v5-009).
+**Reviewed through.** [V5-010](history/V5.md#v5-010).

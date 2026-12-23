@@ -62,6 +62,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [When does a second projection pay?](when-a-second-projection-pays.pdf) · [TeX](when-a-second-projection-pays.tex) | Test serial evaluation of the same state and identify when local accumulation exposes extra arithmetic. | Exact finite schedule · compiler control · SDXL resource assumptions |
 | [Service value of recomputable data](service-value-of-recomputable-data.pdf) · [TeX](service-value-of-recomputable-data.tex) | Can retaining a spatial boundary change the best schedule even when the source remains available? | Conditional bound · SANA graph and deadline comparison |
 | [Shared source of attention refinements](shared-source-of-attention-refinements.pdf) · [TeX](shared-source-of-attention-refinements.tex) | Can a fixed prompt supply independent refinements across layers? | Source bound and static alternatives · LTX-Video and SANA-Sprint |
 | [Graphs that preserve resource requirements](graphs-preserving-resource-requirements.pdf) · [TeX](graphs-preserving-resource-requirements.tex) | Which graphs certify a family across memory capacities, with a stated allowance for extra transfers? | Tight bound · two-plan construction |

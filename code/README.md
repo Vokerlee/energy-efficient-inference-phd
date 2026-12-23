@@ -53,6 +53,10 @@ The [spatial test](../research/results.md#spatial-admission) needs
 the joint mask of ready sites, weight bounds, row packing and producer
 order. A shape trace cannot supply the mask. Keep modeled BF16 times
 separate from any proposed integer execution.
+Allow the ordinary engine to issue coarse codes and signed differences
+on the same weights. Compare [identical records](../research/results.md#projection-service)
+at the same retention length. Price context switching and the occupied
+scratch banks. Late selection can eliminate a second issue entirely.
 
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed

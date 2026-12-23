@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5) · [Spatial admission](../results.md#spatial-admission). Does the extra live state change useful matrix work on an actual image or video graph?
-- **Known.** SDXL has a partial channel release. For the proposed scale, the spatial arrangement of crossings and known weights determine whether extra prefixes fit. The archive has shape and BF16 schedule evidence only.
-- **Next.** Before implementing hardware or collecting activations, check whether a compiler can admit the same useful work with independent widths, partial rows and earlier reductions. Identify the minimum deployment evidence that would distinguish the paths at matched output and cost.
-- **Stop.** If the best ordinary path covers the useful window, drop this device proposal. Otherwise require a real joint distribution of masks and weights and a completion comparison. Avoid further invented layouts.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3) · [Finite service](../results.md#projection-service). Does moving the return boundary change which capability improves final completion?
+- **Known.** Serial issues reproduce the compact state. A shared port can hide a second issue. Local retention changes this threshold. Earlier SDXL times describe a different arithmetic contract.
+- **Next.** Freeze an architectural prediction before inspecting independent outcomes. Compare the same numerical answer with late selection, local retention and concurrent correction. Let both compilers choose partial work. Price the release of inputs, weight service, producer delays and live state.
+- **Stop.** If the effect disappears with these controls, reject the proposed use and preserve the reason. If evidence cannot distinguish the alternatives, identify the missing observation. No more parameter variants of the same ideal pass.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Late demand changes the optimal arithmetic record. | Verify arithmetic and input assumptions on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
-| [V5 · Application](ASSESSMENT.md#v5) | SDXL admits early Conv2 work under a spatial mask. | Can extra admission shorten completion? |
+| [V5 · Application](ASSESSMENT.md#v5) | Ordinary issues can produce the same compact record. | Does local retention change the best device? |
 
 ## Route through the work
 

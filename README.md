@@ -67,6 +67,9 @@ The comparison proves a storage limit and leaves device timing open.
 For [overlapping windows](notes/supporting/spatial-admission-before-scale-selection.pdf),
 the same histogram can lead to different storage decisions. The graph
 determines which rows each early threshold crossing resolves.
+The [serial control](notes/supporting/when-a-second-projection-pays.pdf)
+forms the same compact state on one matrix unit. Local accumulation
+determines when parallel arithmetic can shorten a finite pass.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from
