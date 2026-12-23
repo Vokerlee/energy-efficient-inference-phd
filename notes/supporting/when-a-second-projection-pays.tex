@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When does a second projection pay?\\
+\large A compiler alternative and an exact finite return schedule}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compact pair of partial sums can be useful without a dedicated
+arithmetic path. An ordinary matrix unit can form the same pair in
+two issues. We derive when the second issue is completely hidden by
+moving the partial sums, even with a finite number of ready records.
+Keeping intermediate sums near the array changes the answer.
+
+\section{Reconsidering a late activation scale}
+Consider a convolution row whose ready input channels can be projected
+while the remaining channels await a vector reduction. Let $q_i$ round
+an input $x$ directly to the nearest integer multiple of $2^i\Delta$,
+returning the integer code with ties to even and clipping to $[-127,127]$.
+Here $\Delta>0$ is fixed. The final row selects $i=1$ if any input
+exceeds $126\Delta$ in magnitude and $i=0$ otherwise.
+This is the two-step contract of
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/8701bf5aad3bc6beec67aa3710effb6cb0d847a9/notes/core/shared-preprocessing-and-late-scales.pdf}{note 39}.
+
+For unresolved rows let $X$ contain the ready inputs and $W$ their
+signed integer weights. Form
+\[
+ A=q_1(X),\qquad D=2q_1(X)-q_0(X),\qquad Q=AW,\qquad G=DW .
+\]
+On these inputs $|x|\le126\Delta$. The errors of the two lifted
+roundings are bounded by one and one half, respectively, in units of
+$\Delta$. Their difference is integral, so $D$ is ternary.
+The coarse prefix is $Q$ and the fine prefix is $2Q-G$.
+Rows already known to be coarse require only $Q$. In a mixed batch
+mask their $D$ to zero. Use exact accumulation with enough headroom
+through the final conversion.
+
+\paragraph{The necessary compiler comparison.}
+Keep the weights resident, issue $A$ and then $D$ on the ordinary
+matrix path, and store their results in the same format as a concurrent
+signed update. Each reduction panel adds to the corresponding field.
+Distributivity gives identical records after any number of panels,
+including at early termination. Both paths need the activation codes,
+packing and a final selection. The serial path needs another issue and
+access to the weights for that issue. A comparison against two full
+candidate sums alone credits the layout advantage to the arithmetic
+hardware. The
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/58238cb25aa85fc87c53fc8b55d79630513dd4d0/notes/supporting/spatial-admission-before-scale-selection.pdf}{spatial admission test}
+therefore distinguishes storage formats, not the need for a second unit.
+
+\newpage
+\section{An exact schedule with one shared port}
+At an interior reduction step there are $n\ge1$ independent records.
+All their source operands and old partial sums are ready. Each record
+must pass through three nonpreemptive stages in order:
+\[
+ \text{load partials }(s)\quad\longrightarrow\quad
+ \text{update }(c)\quad\longrightarrow\quad
+ \text{store partials }(s).
+\]
+The two transfers use one exclusive bidirectional port. Updates use one
+exclusive engine independent of the port. Times $s,c$ are positive.
+Three local slots suffice, each holding one record from read start
+through write completion. Distinct slots can be accessed concurrently.
+Input feeding is included in $c$ or guaranteed independently. There is
+no external contention, turnaround cost, initial local state or
+additional release constraint. This model describes one pass between
+two common storage boundaries.
+
+\begin{theorem}
+The minimum time until every updated record is back in storage is
+\[
+ \boxed{T(n,c,s)=\max\{2ns,\;2s+nc\}.}
+\]
+\end{theorem}
+\begin{proof}
+The port serves $2n$ transfers. The engine cannot start before the
+first read ends, and the final write follows its last update. These
+give both lower bounds. Write $R_i,W_i$ for the transfers of record $i$.
+One record takes $2s+c$. Assume $n\ge2$.
+
+If $c\ge2s$, after $R_1$ run the engine without gaps. During update
+$i$, write the previous record if present and load the next if present.
+The two transfers fit. Finish by writing record $n$.
+
+If $c\le2s$, keep the engine in index order and start each update as
+soon as possible. On the port run $R_1,R_2$ followed by
+\[
+ (R_3,W_1),\ (R_4,W_2),\ \ldots,\ (R_n,W_{n-2}),
+\]
+then write the last two records as soon as possible. The middle list
+is empty for $n=2$. The proposed read completions are $r_1=s$,
+$r_2=2s$ and $r_i=(2i-3)s$ for $i\ge3$. The engine finishes at
+$C_i=\max_{j\le i}\{r_j+(i-j+1)c\}$. Since $r_j\le(2j-1)s$ and
+$c\le 2s$, $C_i\le(2i+1)s$, exactly the planned start bound of each
+middle write. Each such write frees the third slot before the next read.
+
+The last two writes finish by
+$\max\{2ns,C_{n-1}+2s,C_n+s\}$. For $s\le c\le2s$,
+$C_n\ge C_{n-1}+s$ and $C_n=\max\{s+nc,(2n-3)s+c\}$ for $n\ge3$
+by the read times above. For $n=2$ use $C_2=s+2c$.
+Hence the bound is at most $\max\{2ns,2s+nc\}$.
+For $c<s$, successive reads are at least $s$ apart, so $C_i=r_i+c$,
+and both final terms are at most $2ns$. All schedules use at most
+three slots.
+\end{proof}
+
+\newpage
+\section{A compiler test for partial admission}
+Let $c_o$ be the time for an ordinary engine to form both fields and
+$c_p<c_o$ the time for a concurrent path. Hold $s$ and the number of
+slots fixed. Subtracting the two exact makespans gives
+\[
+ T(n,c_o,s)-T(n,c_p,s)=
+ \min\big\{n(c_o-c_p),\ [nc_o-2(n-1)s]_+\big\},
+ \qquad [x]_+=\max(x,0).
+\]
+Consequently the extra path cannot shorten this stage when
+$c_o\le2s(1-1/n)$. Even an arbitrarily fast arithmetic unit would
+leave the port busy for the entire interval in that case. With just
+one record, filling and draining the pipeline expose every update.
+The limiting throughput comparison alone misses this distinction.
+
+\paragraph{A deadline instead of a fixed batch count.}
+Let $H$ be the interval available before the scale becomes known.
+An ordinary compiler may admit any subset of the $n$ interchangeable
+records. The maximum number of complete records in storage by $H$ is
+\[
+ J(H,c)=\min\left\{n,\ \left\lfloor\frac{H}{2s}\right\rfloor,\
+ \max\left(0,\left\lfloor\frac{H-2s}{c}\right\rfloor\right)\right\}
+ \qquad (H\ge0).
+\]
+For a lower bound on time, remove all actions for records that did
+not finish. The remaining schedule is feasible for the completed subset.
+Conversely apply the theorem to any subset of the stated size.
+Partially completed records cannot improve this count. They can still
+reduce work after the decision. The formula does not count locally
+resident results as returned.
+
+\paragraph{A design variable.}
+Let $h$ consecutive inner-dimension panels update a local record between
+transfers. If a single ordinary projection takes $t$ per panel, the
+two-pass compiler costs $c_o=2ht$ and ideal concurrency costs $c_p=ht$.
+This assumes a common weight context per panel, no switching penalty
+and sufficient local update bandwidth. The smallest integer retention
+length at which the additional path can shorten this pass is
+\[
+ h_{\min}=1+\left\lfloor \frac{s}{t}(1-1/n)\right\rfloor .
+\]
+If measured update times include programming and bank stalls, use
+$c_o,c_p$ directly. If transfer sizes differ, compare the two makespans
+with their respective $s$. A faster unit cannot be justified by
+multiplication counts without specifying which partials travel how often.
+
+\paragraph{Scope of the minimum.}
+The optimum concerns a prescribed pair of updates per record and
+declared resources. It is not a lower bound against all algorithms for
+computing the final convolution. A compiler that can avoid forming
+the pair is an additional competitor.
+
+\newpage
+\section{A conditional architecture comparison}
+Reuse the twelve unresolved 128-row batches of the constructed
+middle case in the spatial note. Each of two tiles has six such
+batches. Take one tile and split each batch into two 64-row pieces
+with 128 output columns. This yields $n=12$ equal records. Restrict
+the comparison to an interior portion of the nine ready K128 panels
+with prior sums already in storage. Resolved rows and the second tile
+are outside this local service interval.
+
+The illustrative prefix weight bound is $32{,}768$ in column absolute
+sum. A common 23-bit coarse field and a 17-bit correction give
+$64\cdot128\cdot40/8=40$ KiB per record. These widths cover every
+partial prefix because the full absolute sum bounds every subset.
+The 256-byte-per-tick shared port in the archived schedule gives
+$s=160$ ticks. Assume a proposed integer mode issuing one K128 row
+per tick, $t=64$. The ordinary implementation issues the coarse codes
+and the differences consecutively on the same weights. The paired
+implementation updates both fields in the same 64 ticks.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+$h$ & $c_o$ & $c_p$ & Ordinary pass & Paired pass & Difference\\
+\hline
+1 & 128 & 64  & 3840 & 3840 & 0\\
+2 & 256 & 128 & 3840 & 3840 & 0\\
+3 & 384 & 192 & 4928 & 3840 & 1088\\
+\hline
+\end{tabular}
+\end{center}
+All entries after $h$ are model ticks. Each row handles a different
+amount of reduction work. Compare columns within a row. At $h=3$
+and $H=3840$, the ordinary path can return nine records, the paired
+path twelve. The 1,088-tick difference applies only when all twelve
+records must complete. It is not a prediction of final speedup.
+
+\paragraph{Compare equal work across rows.}
+For three panels, forcing a transfer out and back between every panel
+requires at least $3\cdot3840=11{,}520$ ticks of port service, with
+identical initial and final storage. Retaining the record for all
+three requires only 4,928 ticks on the ordinary path under these
+assumptions. This is the first design change to test. Both competitors
+must be allowed the same retention length.
+
+\paragraph{Sensitivity.}
+A 64-bit aligned record per output instead of the packed 40 bits makes
+$s=256$ and the no-gain threshold $2s(1-1/12)>469$ ticks. Even the
+three-panel ordinary update fits beneath it. This erases the paired
+advantage in this interval. A layout that reduces traffic can make
+the arithmetic path useful for the first time.
+
+\newpage
+\section{What the device would have to provide}
+Three 40 KiB slots use 120 KiB. The archived ledger reserves two
+64 KiB scratch batches, so the byte count fits if this region can be
+repartitioned at this stage. The slots need independent access for the
+engine and the return port. If this scratch is still serving a live
+producer, it cannot also be donated to these records. A shared capacity
+does not guarantee independent banks.
+
+Three K128 by N128 byte-weight panels occupy 48 KiB. Two archived
+32 KiB weight stages have enough aggregate bytes. Switching among
+three programmed panels without bubbles is a separate capability.
+Two byte-coded input fields per K128 row use 256 bytes. One 64-row
+input pair uses 16 KiB. Streaming the next pair while the current pair
+is consumed fits two input stages in bytes. At one row per tick the
+paired path uses the entire 256-byte input rate. Fetching weights on
+the same link, im2col bank conflicts or packing during issue can break
+the assumed service. The ordinary path can keep a weight panel for
+both issues. It must still be able to route the difference codes and
+address both accumulator fields.
+
+\paragraph{The end-to-end objection.}
+If the scale is disclosed before a record starts, an ordinary compiler
+can compute only the selected branch. A final consumer may accept a
+local result without a store. Other groups can hide late work. The
+next comparison must permit these actions and charge any delay to the
+producer, setup, field packing, vector selection and storage reclamation.
+For an isolated pass with one common downstream join at time $D$
+and no interference, its exposed gain is exactly
+\[
+ \max\{D,T_o\}-\max\{D,T_p\}
+ =\min\{T_o-T_p,[T_o-D]_+\},
+\]
+where $T_o,T_p$ are measured from the same origin. If $D\ge T_o$ the
+gain vanishes. A shared port or a moving producer completion requires
+a new calendar, as in the
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/58238cb25aa85fc87c53fc8b55d79630513dd4d0/notes/core/end-to-end-value-of-early-results.pdf}{final completion analysis}.
+
+\paragraph{Basis and limits.}
+The archived
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md}{SDXL comparison},
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/sdxl_groupnorm_prefix_window.py}{reservation ledger},
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/sdxl_shortcut_layer_calendar.py}{port configuration} and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/sdxl_shortcut_retention_frontier.py}{weight block size}
+provide the dependencies and reference resource counts. Their BF16
+schedule does not implement these integer operations. The two-issue
+control, scheduling proof, slot reassignment and numerical substitutions
+are derived here. The result is a design test conditional on the stated
+service contract. No native timing or activation distribution is inferred.
+\end{document}

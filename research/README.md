@@ -64,6 +64,8 @@ For a [late scale](results.md#late-activation-scale), the kind of
 information stored determines whether the weights must be read twice.
 [Spatial admission](results.md#spatial-admission) shows how the window
 dependencies and known weights determine the live storage comparison.
+[Projection service](results.md#projection-service) separates that
+storage decision from the need for concurrent arithmetic.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

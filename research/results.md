@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Projection service
+
+[Exact schedule and compiler control](../notes/supporting/when-a-second-projection-pays.pdf) · [TeX](../notes/supporting/when-a-second-projection-pays.tex)
+
+Two ordinary projections can produce exactly the same coarse sum and
+correction as a simultaneous update. With three local slots, one shared
+port, equal transfer times s and n independent updates of length c,
+the minimum returned completion is the larger of 2ns and 2s + nc.
+A deadline therefore bounds even a compiler that returns only a subset.
+
+In the 40 KiB record example, retaining three K panels locally exposes
+an arithmetic benefit that is hidden at one or two panels. A padded
+record can remove it. Only the return stage is priced. Both competitors
+must be allowed the same retention, earlier selection and omission of
+irrelevant work before drawing a graph-level conclusion.
+
 ## Spatial admission
 
 [Derivation and controls](../notes/supporting/spatial-admission-before-scale-selection.pdf) · [TeX](../notes/supporting/spatial-admission-before-scale-selection.tex)

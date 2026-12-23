@@ -18,7 +18,9 @@ streaming integer projection and the exact cost of delaying the scale
 decision under a one-bank constraint. Step 38 derives
 the cost of arithmetic recovery with full access. The
 [spatial application](supporting/spatial-admission-before-scale-selection.pdf)
-uses step 39 to decide which convolution prefixes fit. Step 37 prices storage
+uses step 39 to decide which convolution prefixes fit. The
+[serial control](supporting/when-a-second-projection-pays.pdf) tests whether a
+second arithmetic path improves their service. Step 37 prices storage
 under limited access after a late choice. Step 36 tests feedback
 after prefetch and compiler placement. Step 35 derives the
 value of feedback for activation precision. Step 34 tests whether

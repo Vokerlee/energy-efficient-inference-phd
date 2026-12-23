@@ -77,8 +77,11 @@ weight-dependent correction changes that conclusion. Practical value
 requires an exposed delay in a real producer and consumer schedule.
 The [SDXL application](../results.md#spatial-admission) has a producer
 cut with early channels. It yields an admission condition depending on
-the spatial threshold mask and the known weight bounds. The unresolved
-question is whether the additional batches improve completion time.
+the spatial threshold mask and the known weight bounds.
+[Serial evaluation](../results.md#projection-service) achieves the same
+compact state. First test how long partial sums can stay local. The
+unresolved question is whether any additional work shortens the graph
+when disclosure itself can eliminate one of the two projections.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
