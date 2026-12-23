@@ -48,31 +48,32 @@ histories may share a representation.
 
 **Conclusion.** [Shared reads](../results.md#reading-before-release)
 can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
-can determine issue. [Output deadlines](../results.md#one-output-deadline)
-can force issue order even with free activation reordering.
+and [deadlines](../results.md#one-output-deadline)
+can fix issue order.
 [Paths](../results.md#final-completion) limit [prefetch](../results.md#feedback-and-prefetch).
 [Reads](../results.md#limited-reconstruction) and
 [arithmetic](../results.md#arithmetic-recovery) can each force storage.
+A [late scale](../results.md#late-activation-scale) trades reads for adds.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the
 [result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
 shows savings at matched deadlines.
 The [Wan queue](history/V2.md#v2-011) can move a reservation
-between ends of a link. The
+across a link. The
 [local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
 changes the feasible tile period. Its
 [cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
-separates resident weights from weights selectable on issue.
+separates residency from readiness.
 The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
 and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
-show how competing edges fill a service window. The
+price contention. The
 [critical cut and calendar](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar)
 price early state and slots together. The
 [labeled return test](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)
 distinguishes bypass, queue depth and a missed deadline.
 The [remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
-derives exact logical state at each cut.
+determines logical state.
 
 **Limit.** Rule out every legal
 bypass or fix the order. The proposed interface

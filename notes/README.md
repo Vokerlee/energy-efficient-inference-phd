@@ -13,7 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–38. Step 38 derives
+For the current design argument, read steps 17–39. Step 39 derives a
+streaming integer projection and the exact cost of delaying the scale
+decision under a one-bank constraint. Step 38 derives
 the cost of arithmetic recovery with full access. Step 37 prices storage
 under limited access after a late choice. Step 36 tests feedback
 after prefetch and compiler placement. Step 35 derives the
@@ -88,6 +90,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 36. [Can a compiler eliminate feedback for activation precision?](core/precision-feedback-under-compiler-placement.pdf) · [TeX](core/precision-feedback-under-compiler-placement.tex) | Bound arbitrary coded transfers from physical input locations and reveal times. Construct an optimal prefetch policy on a single ideal interface. |
 | 37. [When does a short reconstruction window force more storage than the source?](core/storage-under-limited-reconstruction.pdf) · [TeX](core/storage-under-limited-reconstruction.tex) | Link final accuracy, support overlap and raw versus retained reads. Derive matching storage orders for selected matrix rows and spatial regions. |
 | 38. [How much work can retained state save when all operands are still available?](core/reconstruction-with-full-operand-access.pdf) · [TeX](core/reconstruction-with-full-operand-access.tex) | Derive the minimum remaining variable products for spatial outputs and the optimal mixed partial sums for a late row choice. |
+| 39. [Projecting activations before the scale is known](core/shared-preprocessing-and-late-scales.pdf) · [TeX](core/shared-preprocessing-and-late-scales.tex) | Choose between deferred weight reads and a narrow correction sum. Prove the traffic tradeoff and an exact state minimum for a specified width. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

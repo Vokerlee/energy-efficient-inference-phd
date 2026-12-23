@@ -95,6 +95,10 @@ we derive an observation rank bound and an attainable early service
 minimum. This comparison isolates a graph assumption. It does not settle
 priority relative to decision trees. Earlier affine and live-origin
 comparisons also constrain which mechanisms can be claimed.
+[Quadratic complexity](../../literature/papers/2013-blaeser-quadratic-complexity.md)
+explains the product reduction. Shared preparation adds a common
+subspace constraint. A [finite proof](../results.md#late-activation-scale)
+separately bounds adaptive weight reads and sizes a signed correction.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -106,7 +110,7 @@ comparisons also constrain which mechanisms can be claimed.
 a receiver that permits different routes at equal quality. Separate the
 joint rule from established search bounds before claiming priority.
 
-**Reviewed through.** [V4-020](history/V4.md#v4-020).
+**Reviewed through.** [V4-021](history/V4.md#v4-021).
 
 ## V5
 

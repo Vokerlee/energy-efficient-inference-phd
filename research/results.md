@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Late activation scale
+
+[Algorithm and proofs](../notes/core/shared-preprocessing-and-late-scales.pdf) · [TeX](../notes/core/shared-preprocessing-and-late-scales.tex)
+
+A vector reduction selects one of two adjacent dyadic steps. The matrix
+unit can project whole panels under alternating choices, retain ternary
+differences and correct the mismatches exactly. For one row of 256-entry
+panels with a single 32-bit weight-dependent word per output, saving one
+worst-case late read costs two early slots and one additional total read.
+The proof permits adaptive addresses and arbitrary encoding.
+
+A second path accumulates signed weight corrections while the weights
+are present. For 1,280 pending coordinates, retaining the coarse sum
+and correction takes 44 bits per output against 51 for two ordinary
+range-sized sums. The exact minimum is 42 at disclosure for one
+independently encoded output with free activation information. These
+are analytic limits. Concurrent updates and real scheduling remain
+the application test.
+
 ## Arithmetic recovery
 
 [Proof and constructions](../notes/core/reconstruction-with-full-operand-access.pdf) · [TeX](../notes/core/reconstruction-with-full-operand-access.tex)

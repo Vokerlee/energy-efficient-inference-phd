@@ -69,6 +69,13 @@ whole spatial output it is attained by keeping selected outputs. A
 late row choice can require a mixture formed before reduction. Free
 affine work excludes a conclusion for a frozen text projection.
 
+A [late activation scale](../results.md#late-activation-scale) gives
+a specific design question. Should the matrix path wait, revisit panels
+or accumulate a narrow signed correction while each weight is present?
+The access law rules out a gain at fixed traffic with one bank. A
+weight-dependent correction changes that conclusion. Practical value
+requires an exposed delay in a real producer and consumer schedule.
+
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
 when earlier information and finer precision control must work together.
