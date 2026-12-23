@@ -58,6 +58,13 @@ on the same weights. Compare [identical records](../research/results.md#projecti
 at the same retention length. Price context switching and the occupied
 scratch banks. Late selection can eliminate a second issue entirely.
 
+The [temporal replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/67a6480403e7b5fe3c23faed40f0a1feae77a5e3/reports/statistics/2026-12-23-ltx-temporal-admission/README.md)
+checks 40,960 exact integer outputs and prices both prediction and
+selective replay. At the primary resolution, predicting the first-frame
+step and retaining partials costs 35,264 ticks. Computing both records
+concurrently costs 35,552. Both refer to modeled completion of two
+N128 outputs. No measured native speedup is implied.
+
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.

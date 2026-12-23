@@ -113,13 +113,14 @@ and matrix service.
 [mixed widths](history/V2.md#v2-157) and
 [causal policy](history/V2.md#v2-158).
 
-**Defense impact.** Supports V1, V2 and V5 by ruling out savings based on
-incompatible numerical and physical witnesses. The Winograd/im2col bank
-and return comparisons are applications of this obligation.
+**Defense impact.** V1, V2 and V5 need one numerical and physical
+witness, including for Winograd and im2col.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
 Local retention can expose an arithmetic advantage.
+[LTX](history/V3.md#v3-008) benefits from retention in the model,
+but a stable step removes the need for correction.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.

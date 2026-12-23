@@ -66,6 +66,8 @@ information stored determines whether the weights must be read twice.
 dependencies and known weights determine the live storage comparison.
 [Projection service](results.md#projection-service) separates that
 storage decision from the need for concurrent arithmetic.
+The [temporal test](applications.md#temporal-projection) preserves the
+integer output while distinguishing the two hardware decisions.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

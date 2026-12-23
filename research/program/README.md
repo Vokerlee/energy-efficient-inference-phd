@@ -82,6 +82,10 @@ the spatial threshold mask and the known weight bounds.
 compact state. First test how long partial sums can stay local. The
 unresolved question is whether any additional work shortens the graph
 when disclosure itself can eliminate one of the two projections.
+The [temporal comparison](../applications.md#temporal-projection)
+finds a useful retention choice and no need for the extra arithmetic
+on the tested clip. The cost of reprogramming weights must also be
+included when choosing which partials to retain.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
