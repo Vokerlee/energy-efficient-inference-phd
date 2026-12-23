@@ -124,6 +124,7 @@ reports/statistics/2026-12-19-panel-hint-receiver	decision/foundation-all.md
 reports/statistics/2026-12-19-routing-components	method/case-other.md
 reports/statistics/2026-12-20-glu-halo-layout	memory/case-other.md
 reports/statistics/2026-12-20-glu-normalized-receiver	receiver/application-sana.md
+reports/statistics/2026-12-20-gradient-streamed-landing	receiver/case-other-2.md
 reports/statistics/2026-12-20-sana-native-receiver	receiver/application-sana.md
 reports/statistics/2026-12-20-sana-residual-bank-last-read	receiver/application-sana.md
 reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency	receiver/application-sdxl.md

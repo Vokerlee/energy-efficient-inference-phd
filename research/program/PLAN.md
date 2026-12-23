@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Physical lower bound](ASSESSMENT.md#v1) · [Earlier tradeoff](SERVICE.md#a-tradeoff-across-weight-and-accumulator-orders). When is repeated weight programming unavoidable if the device keeps partial sums local?
-- **Known.** In [LTX](../applications.md#temporal-projection) a stable scale removed the need for concurrent correction. Retention helped in a model with room for every active row. A larger graph can force a choice between retaining weights and retaining sums.
-- **Next.** Derive a boundary valid across legal compiler orders. Find an attaining schedule or a counterexample. Compare exact reordered integer accumulation with a fixed floating-point order. Distinguish the execution register from spare storage.
-- **Stop.** Require a change in the architecture decision under priced weight programming and partial transfers. Avoid more masks or clips until a different decision requires them.
+- **Focus V2** · [Graph and hardware](ASSESSMENT.md#v2). When can an upstream vector operation actually feed a transfer-optimal matrix schedule?
+- **Known.** [The panel proof](../results.md#matrix-panel-traffic) permits arbitrary input access. [LTX](../applications.md#temporal-projection) prices a retained output when every active row fits. Neither licenses free input reordering.
+- **Next.** Derive how a dependency in the producer changes the memory needed to attain a panel schedule. Give both an attaining order and a counterexample to using the isolated panel bound alone.
+- **Stop.** Require a choice between storing operands, keeping sums and replaying work that follows from the graph. Defer more individual layer measurements.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Late read limits can force storage beyond source size. | Separate physical access from computation limits. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Include the constraints on upstream delivery. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Late demand changes the optimal arithmetic record. | Verify arithmetic and input assumptions on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The frozen LTX test favors retention over correction. | Check generality beyond one clip and resource model. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |

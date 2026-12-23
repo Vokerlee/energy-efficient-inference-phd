@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+The [matrix panel bound](results.md#matrix-panel-traffic) connects arithmetic
+order to the traffic needed to keep intermediate results local.
+
 The [family design question](program/derivations/price-of-generality.md)
 links the information required by later readers to choices about which
 hardware capabilities to retain together. The

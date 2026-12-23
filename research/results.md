@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Matrix panel traffic
+
+[Proof and constructive schedules](../notes/core/weight-programming-and-accumulator-spills.pdf) · [TeX](../notes/core/weight-programming-and-accumulator-spills.tex)
+
+One cold weight slot serves T independent output rows, each using the
+same M blocks. The q local slots include the executing sum. For T a
+multiple of q, each weight change can avoid q spill pairs. If every
+row must visit the blocks in order, only ascending changes count.
+Both lower bounds are attained for every programming budget. The note
+also handles incomplete groups in fixed order.
+
+With serialized service and T greater than q, permitting reordering
+changes the preferred endpoint exactly between q(M−1)/M and q units
+of spill-pair cost per weight program, apart from ties. Weights win
+above this interval and local sums below it. The [archived panel](program/SERVICE.md#archived-control-and-design-implication)
+is outside this interval at equal byte prices. Other producer orders,
+extra programmed contexts and overlapping service require a new check.
+
 ## Projection service
 
 [Exact schedule and compiler control](../notes/supporting/when-a-second-projection-pays.pdf) · [TeX](../notes/supporting/when-a-second-projection-pays.tex)
