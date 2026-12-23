@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{How much local memory must change role?\\
+\large A graph cut, a service bound and two exact design thresholds}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Consider two projections separated by a vector phase. In a contraction
+many input panels feed few outputs. In an expansion few panels feed
+many outputs. Can a different schedule in each phase always compensate
+for a fixed division of local storage? We derive a test allowing all
+legal schedules on the fixed device. For one scalable family, the
+number of slots worth making switchable depends on the price of
+loading weights even though the graph and total capacity stay fixed.
+
+\section{Execution contract}
+A phase has $T$ positions, $M=d+1$ ordered input panels and $n$ output
+blocks. An update of sum $(i,j)$ uses input $X_{ik}$ and weight $W_{kj}$.
+Each sum takes its $M$ updates once in increasing $k$. The arithmetic,
+including the rounding of the accumulation, is fixed. Distinct blocks
+have distinct weight identities. Positions share weights and output
+blocks share inputs. The compiler chooses all other update orders,
+which inputs to keep, whether to evict records, when to issue commands
+and how often to program a weight. There is one initially empty weight
+slot per phase. Leaving a weight installed costs no extra program.
+
+A vector producer supplies each panel once, in order, as a complete
+plane of $T$ records. The next plane replaces the previous one before
+any use of the new panel. The current plane is dedicated, read-only
+and common to both designs. It is not extra workspace. At a handover
+a live earlier record must be saved elsewhere. Results may drain upon
+completion. The two phases have a genuine boundary, for example a
+required materialization followed by a global vector operation. Their
+local states are empty at the boundary. All service on the common
+boundary path is charged equally. Free fusion across it would change
+the question.
+
+\newpage
+\section{Where a displaced record costs time}
+The remaining $B$ bytes are split between $x$ bytes for retained inputs
+and $B-x$ for sums. A sum occupies storage from its first update through
+its last. All live state, including any parked pipeline values, counts.
+Records can also reside in backing storage. No input starts there.
+A transfer is exact. No recomputation, alternative encoding, persistent
+bypass or use of the other local store as an unpriced cache is permitted.
+
+\paragraph{Matched service model.}
+Use one blocking command stream. Both designs have one operand read
+and one accumulator read and write per ordinary update frame, with
+initialization and final drain in their prescribed slots. One copy
+into argument memory can be made in a plane delivery frame, one record
+per incoming record. A delivery frame permits saving the outgoing
+plane before replacement. Reserve the same delivery, update and drain
+times even for unused slots. A restored operand can feed its charged
+update directly. A transient operand latch cannot persist across
+commands. Reads and writes to backing, additional programs and mode
+changes each occupy extra service. There are no concurrent commands
+hiding them in the exact examples. A change of role never creates
+an additional port.
+
+Let $L_0$ include all mandatory service, in particular one program of
+each weight, ordinary frames and vector work. An additional program
+costs $p\ge0$. A write followed by at least one read costs at least
+$\alpha$ per input byte or $\beta$ per sum byte. Latency beyond $L_0$
+is called excess. In a pipelined implementation the following transfer
+counts still apply at the specified cuts. Converting them to excess
+time requires a bottleneck or a bound on hidden service.
+
+\paragraph{Design variable.}
+Only $f$ bytes may switch role at the boundary. Thus the two input
+capacities $x_1,x_2$ satisfy $|x_2-x_1|\le f$. Conversely such a pair
+can be installed with a fixed input region of $\min(x_1,x_2)$,
+a fixed sum region of $B-\max(x_1,x_2)$ and the difference switchable.
+Use legal bank multiples for an actual implementation. The compiler
+can know both phases in advance. Runtime classification is unnecessary.
+
+\newpage
+\section{A certificate from the graph}
+Let $a$ be the size of one input and $z$ that of one sum. Set
+$D=Tda$, $U=Tnz$ and $[v]_+=\max(v,0)$. These are the earlier input
+volume and the volume of all open outputs, respectively.
+
+\begin{lemma}
+At the last plane handover the excess service is at least
+\[
+ P(x)=\min(\alpha D,\beta U)
+       \pos{1-\frac{x}{D}-\frac{B-x}{U}} .
+\]
+This holds even with costless weight reprogramming.
+\end{lemma}
+\begin{proof}
+For each position either some earlier input has already served all
+its readers, so all $n$ sums have started, or each of its $d$ earlier
+inputs has an unfinished reader. Nothing has finished before the last
+panel. If a fraction $t$ of positions is in the first case, at least
+$[Ut-(B-x)]_+$ sum bytes and $[D(1-t)-x]_+$ input bytes need backing.
+Each such byte must have been written and must be read again. Multiply
+the terms by their prices and factor out the smaller of $\beta U$ and
+$\alpha D$. The sum of the two remaining positive parts is at least
+the positive part of their sum.
+\end{proof}
+
+For a contraction with $D_1>U_1=B$ and an expansion with
+$U_2>B>D_2$, set
+\[
+ \ell=\frac{1-B/U_2}{1/D_2-1/U_2},\qquad
+ \lambda_i=\min(\alpha_i D_i,\beta_i U_i)
+                \left|1/D_i-1/U_i\right| .
+\]
+The two penalties are $\lambda_1 x_1$ and
+$\lambda_2[\ell-x_2]_+$. Their sum gives the device bound
+\[
+ \boxed{\quad E(f)\ \ge\ \min(\lambda_1,\lambda_2)[\ell-f]_+ .\quad}
+\]
+Here $E(f)$ is the least total excess before charging a role change.
+The proof lets each phase select its own schedule. If
+$D_2+T_2z_2\le B$, switching $D_2$ bytes suffices for zero excess:
+use all sums in phase one, then retain all earlier inputs and finish
+one output block at a time in phase two. Each weight is loaded once.
+A switch cheaper than the fixed lower bound certifies a strict gain.
+
+\newpage
+\section{Exact thresholds on the same pair of graphs}
+Count equal-size records as units, take $B=2T$ and use the following
+ordered phases. The vector stage hands the two output blocks to the
+next producer under the boundary contract. Each write costs $w>0$,
+each read $r>0$, and $b=w+r$.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Phase & $M$ & $n$ & $D$ & $U$\\
+\midrule
+A, contraction & 4 & 2 & $3T$ & $2T$\\
+B, expansion & 2 & 3 & $T$ & $3T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{theorem}
+Let $T$ be a positive multiple of 12 and $f$ a nonnegative multiple
+of six slots. For the minimum excess with at most $f$ slots changing
+role,
+\[
+ \begin{aligned}
+ E_0(f)&=\frac b3 [T/2-f]_+ && (p=0),\\
+ E_p(f)&=\min\{bT,(b+r)[T-f]_+\} && (p\ge bT).
+ \end{aligned}
+\]
+The second expression holds for all integer $T,f$ with $T>0$.
+\end{theorem}
+\begin{proof}[Proof for free programs]
+The lemma gives penalties $bx_1/3$ and $2b[T/2-x_2]_+/3$.
+Choose $x_2=T/2$ and $x=x_1=[T/2-f]_+$. For B, start all
+three sums of half the rows on the first plane and save the other
+half of that plane. Finish the started rows first, then the rest.
+
+For A, keep both sums for $T-x/2$ rows through panels one and two.
+The remaining $x/2$ rows retain those two inputs each. Both stores
+are full. Apply panel three to the started rows. Write both sums of
+$x/6$ of those rows to backing, freeing $x/3$ sum slots. Use these
+slots to process $x/6$ delayed rows through all three panels. This
+frees $x/3$ input slots, exactly enough to save the third inputs of
+the $x/3$ still delayed rows. On panel four finish local sums, then
+restore and finish the displaced sums, then process the retained
+inputs. The sole extra traffic is $x/3$ write and read pairs.
+\end{proof}
+
+\newpage
+\paragraph{Lower bound for expensive programs.}
+The fixed plan below costs $bT$ in excess, so a schedule with even
+one repeated program cannot improve the stated minimum. Consider
+schedules with no repeats. At the cut immediately before the first
+update on a new plane, its weight has displaced the previous block.
+Every earlier weight already used has served all $T$ rows, since
+it will never be programmed again. Hence a started column contains
+all rows. We apply this observation twice.
+
+\paragraph{A with $x$ input slots.}
+At the fourth-plane cut, an unstarted column would require all three
+earlier planes. For $x\le T$ this displaces at least $T$ records.
+If both columns have started, at least $x$ sums are displaced. For
+$x>T$ either alternative costs at least $bT$, since $x\le2T$.
+
+Now take $x\le T$ with both columns started at the fourth cut. If
+a third-panel weight is still unused, all $T$ third inputs remain
+necessary, displacing at least $T-x$ in addition to the $x$ sums.
+Otherwise both third-panel weights have run. At the third-plane cut,
+an unstarted column would displace at least $2T-x\ge T$ inputs.
+If both had started, at least $x$ sums were in backing at that cut.
+Every sum has been updated on panel three between the two cuts.
+A sum displaced at both cuts thus needs a new write after its read.
+The lower bound for A is $\min(bT,2bx)$.
+
+\paragraph{B with $y$ input slots.}
+It suffices to treat $y<T$. At the second-plane cut let $m$ count
+columns not yet started. If $m=0$, at least $T+y$ sums are displaced.
+If $m=1$, at least $y$ sums and $T-y$ inputs are displaced. If
+$m\ge2$, at least $T-y$ inputs were written out. Each unstarted
+column now needs a separate complete pass over the first inputs.
+At most $y$ are local at the start of each pass. Even an optimal
+replacement order pays for at least $T-y$ reads per pass. The bound
+for B is therefore $\min(bT,(b+r)[T-y]_+)$.
+
+Since $2b\ge b+r$ and $x+[T-y]_+\ge[T-f]_+$, the sum of the two
+bounds is at least the claimed expression. The two cuts of A were
+charged together only when an intervening update forced fresh traffic.
+The matching schedules follow on the next page.
+
+\newpage
+\section{Schedules and the design decision}
+For expensive programs take $x=0$ and $y=\min(f,T)$. A updates both
+columns for all rows on each successive panel. In B the compiler may
+choose either of the following plans.
+
+\begin{enumerate}
+\item Start two columns. Displace $y$ of their $2T$ sums, saving the
+other $2T-y$. Keep $y$ first inputs and write $T-y$ to backing.
+Finish the started columns on plane two, doing a fully local column
+first. Process the remaining column from saved inputs and the current
+plane. This costs $bT$.
+\item Start one column, keep its $T$ sums, and save the first inputs
+as above. Finish the started column first. For each of the two other
+columns, read the $T-y$ missing first inputs once and use the resident
+$y$. A single column fits since $2T-y\ge T$. The cost is
+$(w+2r)(T-y)$. No column needs a repeated weight program.
+\end{enumerate}
+These schedules attain the second formula, completing the proof.
+
+\paragraph{Pricing a real change.}
+For a nondecreasing change cost $H(g)$ with $H(0)=0$, use
+$\min_{0\le g\le f}\{E_p(g)+H(g)\}$ over legal distances. The
+identity holds because a plan witnessing $E_p(g)$ can move at most
+$g$ slots. Compare with $E_p(0)$ and add any unavoidable device
+overhead separately. With equal read and write costs, expensive
+programs give no service saving up to $T/3$ switchable slots.
+Free programs benefit from the first six-slot increment and saturate
+at $T/2$. Full relief with expensive programs needs $T$ slots.
+Thus at the same graph shape, total memory and ports a relatively
+small switchable region can be either useful or worthless.
+
+\paragraph{Basis and boundary.}
+The \href{memory-while-opening-shared-projections.pdf}{shared-input cut}
+and \href{choosing-which-operand-to-retain.pdf}{weight residency argument}
+supply the starting observations. The new comparison allows backing,
+prices repeated reads, and optimizes both phases over all fixed splits.
+The intermediate $0<p<bT$ optimum is left open. A different arrival
+order, a second resident weight, cross-role reads or hidden transfers
+can change the decision. This is a constructive service model, not
+device timing or an area comparison.
+\end{document}

@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Switchable storage
+
+A cut before the final panel charges a position for either its earlier
+inputs or its live sums. Opposite requirements in two consecutive phases
+give a lower bound against all legal schedules on every fixed split.
+For a four-to-two projection followed by a two-to-three projection,
+the proof gives matching schedules in two regimes. At equal read and
+write prices, with T positions and 2T slots, switching up to T/3 slots
+saves no service when an extra weight program costs at least a full
+plane round trip. Free programming already benefits from the first
+six-slot increment on the stated grid and saturates at T/2. Compare the
+saving with the actual change cost.
+
+The result assumes complete incoming planes, a hard phase boundary,
+typed storage and blocking issue. Subtiling, free cross-role access
+or overlap can invalidate the comparison.
+[Proof](../notes/core/how-much-local-memory-must-change-role.pdf) · [TeX](../notes/core/how-much-local-memory-must-change-role.tex)
+
 ## Separate store prices
 
 At equal total storage the [joint law](#operand-residency) gives 16 and 17

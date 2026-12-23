@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Changing the role of memory](results.md#switchable-storage) compares a
+family of switchable interfaces with all fixed splits. It prices both
+displaced sums and repeated reads of a displaced input.
+
 The [matrix panel bound](results.md#matrix-panel-traffic) connects arithmetic
 order to the traffic needed to keep intermediate results local.
 The [shared input bound](results.md#opening-shared-projections) then asks

@@ -118,6 +118,8 @@ Local retention can expose an arithmetic advantage.
 but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 [Store split](history/V4.md#v4-022) changes program cost.
+[Role changes](history/V1.md#v1-034) have different exact thresholds
+at the same capacity when the cost of loading weights changes.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay and can favor
 retaining a source while writing intermediates to backing.

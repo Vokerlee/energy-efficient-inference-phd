@@ -17,6 +17,8 @@ records to keep and which to write to backing. The
 record can stay precise and how early the receiver has to narrow the choice.
 The [gated receiver](../results.md#gate-dependent-choice) tests which
 choices actually change with the input.
+[Switchable storage](../results.md#switchable-storage) then tests whether a
+fixed assignment of ports to local storage can serve two phases as cheaply.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require
