@@ -91,10 +91,14 @@ the step. The transfer uses a different graph from the SDXL derivation.
 367 small budgets. A staged copy matches direct operand deadlines
 under two-bank and early-read conditions.
 
-**Missing.** Validate actual early-read opportunities and a device
-choice beyond the interface. One clip provides no scale changes.
+The [gate selector](../results.md#gate-dependent-choice) matches the
+full bound in four SANA calls but passes both finite controls in one.
+The group stays fixed within each sampled block.
 
-**Reviewed through.** [V3-009](history/V3.md#v3-009).
+**Missing.** A device decision that changes on genuinely reachable
+inputs and improves the declared receiver over the best fixed choice.
+
+**Reviewed through.** [V3-010](history/V3.md#v3-010).
 
 ## V4
 

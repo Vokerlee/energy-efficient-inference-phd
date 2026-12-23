@@ -18,6 +18,8 @@ The [compiler control](notes/supporting/when-staged-reads-match-a-direct-route.p
 replaces direct operand reads with bank-aware copies under explicit timing conditions.
 [Precision by producer order](notes/core/precision-by-producer-order.pdf)
 connects the final error allowance to which group should be emitted last.
+The [gate comparison](notes/supporting/when-a-gate-changes-the-precision-choice.pdf)
+asks when a runtime choice improves on a static one.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).

@@ -62,6 +62,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [When does a gate change the precision choice?](when-a-gate-changes-the-precision-choice.pdf) · [TeX](when-a-gate-changes-the-precision-choice.tex) | Reduce a positive gate family to finite coverage and test whether a static choice suffices. | Proof · SANA gate replay · negative receiver result |
 | [When staged reads match a direct operand route](when-staged-reads-match-a-direct-route.pdf) · [TeX](when-staged-reads-match-a-direct-route.tex) | Test whether bank-aware copies can reproduce a direct calendar with two earlier reads. | Proof · line ownership replay · late-release counterexample |
 | [When does a second projection pay?](when-a-second-projection-pays.pdf) · [TeX](when-a-second-projection-pays.tex) | Test serial evaluation of the same state and identify when local accumulation exposes extra arithmetic. | Exact finite schedule · compiler control · SDXL resource assumptions |
 | [Service value of recomputable data](service-value-of-recomputable-data.pdf) · [TeX](service-value-of-recomputable-data.tex) | Can retaining a spatial boundary change the best schedule even when the source remains available? | Conditional bound · SANA graph and deadline comparison |

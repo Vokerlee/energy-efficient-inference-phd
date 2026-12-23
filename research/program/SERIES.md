@@ -72,16 +72,14 @@ its payload and direct-origin execution; this closes the claim of a new
 shift-and-correction mechanism, retaining a supporting correctness construction.
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
-Provides candidate sufficient conditions and exclusions rather than an
-established universal activation-quantization algorithm.
+[SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
+An exact affine optimum fails the rounded deployment rule.
 
 **Limit.** Several results assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission frequency, final-task accuracy and device
 cost are not established by these constructions. The synthesis has no
-independent payload mechanism beyond matched affine coding. Optional reduced
-origin state may change service, but its rank antecedent is known and a useful
-graph-level synthesis guarantee is missing. Small metadata can matter at a
-capacity threshold; it cannot be dismissed or counted as a win without pricing.
+independent payload mechanism beyond matched affine coding. Origin state and
+metadata still require a physical price at a capacity threshold.
 
 **Reopen when.** A required step in the central theorem needs one of these
 conditions, or an identified application bottleneck survives the strongest

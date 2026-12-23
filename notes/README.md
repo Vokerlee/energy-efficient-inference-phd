@@ -4,7 +4,7 @@
 
 [Research map](../research/README.md) · [Claims and limits](../research/limitations.md) · [Related experiments](../research/applications.md) · [Look up a report](../research/evidence.md)
 
-To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/guide/README.md),
+To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/ce89e554e6d36a0a2da1a09ff578939ca7d9708e/reports/guide/README.md),
 search its title in the [citation index](../research/evidence.md).
 The topic gives the shared conclusion and limit. The collection lists
 related cases. The report itself opens at the evidence revision.
@@ -14,7 +14,9 @@ Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For the current design argument, read steps 17–43. Step 43 uses a receiver
-contract to choose which group to protect and when to produce it. Step 42 combines both sharing axes
+contract to choose which group to protect and when to produce it.
+The [gate test](supporting/when-a-gate-changes-the-precision-choice.pdf)
+checks whether the choice has to change at runtime. Step 42 combines both sharing axes
 and prices source eviction across a nonlinear chain. The
 [staging control](supporting/when-staged-reads-match-a-direct-route.pdf)
 tests whether a direct route is necessary. Step 41 prices the

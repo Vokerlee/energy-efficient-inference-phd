@@ -15,6 +15,8 @@ varies rows sharing weights. The second varies outputs sharing inputs.
 records to keep and which to write to backing. The
 [precision rule](../results.md#precision-by-producer-order) chooses which
 record can stay precise and how early the receiver has to narrow the choice.
+The [gated receiver](../results.md#gate-dependent-choice) tests which
+choices actually change with the input.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require
@@ -225,6 +227,6 @@ static deadline control. [Derivation and scope](SERVICE.md#wan-the-cache-hint-an
 
 **Read selectively.** For the live scientific gap, open the [plan](PLAN.md).
 For a derivation, use the [notes](../../notes/README.md). For one empirical
-test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/guide/README.md).
+test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/ce89e554e6d36a0a2da1a09ff578939ca7d9708e/reports/guide/README.md).
 For implementation semantics, start with the [operator map](https://github.com/Vokerlee/tensor-inference-engine/blob/b25c302f04d732205f2e28c765002dba86e78749/docs/README.md).
 These navigation snapshots are independent of the historical reproduction pins.

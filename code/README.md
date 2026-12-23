@@ -21,6 +21,8 @@ can equal the direct deadlines at an additional local transfer cost.
 [Step 43](../research/results.md#precision-by-producer-order) keeps the
 consumer order fixed and tests whether changing production order can
 protect more precision with the same general memory traffic.
+The [SANA control](../research/results.md#gate-dependent-choice) found
+the same optimum in each block across the two sampled stages.
 
 For a late branch, [step 30](../notes/core/routing-and-retained-activations.pdf) predicts when
 only partial route selection fits. Before applying it, identify which

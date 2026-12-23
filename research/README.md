@@ -13,6 +13,8 @@ for a nonlinear stage between two matrix products.
 Check the [copy schedule](results.md#staged-operands) before adding a bypass.
 [Precision by producer order](results.md#precision-by-producer-order)
 links the receiving operation to the placement, format and timing of a record.
+The [gate comparison](results.md#gate-dependent-choice) separates a
+robust guarantee from error after the actual rounded operation.
 
 The [family design question](program/derivations/price-of-generality.md)
 links the information required by later readers to choices about which

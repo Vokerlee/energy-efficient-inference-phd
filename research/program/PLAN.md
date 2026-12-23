@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V3** · [Receiver prediction](ASSESSMENT.md#v3). Can an already available vector gate select a more useful group than the best gate-independent guarantee at identical storage?
-- **Known.** [Producer order](../results.md#precision-by-producer-order) can preserve one group at the same general memory traffic in the repeated-sweep regime. A better box guarantee can still worsen a realized residual.
-- **Next.** Discriminate a cheap gate-based selection from a static compiler and the exact affine bound. Check the real order of availability and the downstream finite computation.
-- **Stop.** If the certificate does not transfer, retain it as a bound and reject that selector for observed quality. No new width sweep.
+- **Focus V4** · [Distinct contribution](ASSESSMENT.md#v4). Which part of the [joint programming law](../results.md#operand-residency) survives the strongest known scheduling formulation at equal storage and arithmetic?
+- **Known.** [Producer order](../results.md#precision-by-producer-order) translates a receiver contract into a placement. A [staged copy](../results.md#staged-operands) can meet direct deadlines. The [tested selector](../results.md#gate-dependent-choice) fails the rounded objective. Keep the placement result independent of that selector.
+- **Next.** Match the exact schedule theorem against an existing two-operand movement model. Require either a reduction with identical premises or a pair of legal instances that the competing bound cannot distinguish.
+- **Stop.** Do not seek another local gain until that distinction changes a defense answer. If equivalent, keep the construction as a tool and narrow the claim.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Include the constraints on upstream delivery. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The receiver can select which group to preserve at constant general traffic. | Derive a useful observable rule for a trained block. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A staged copy preserves direct deadlines in the declared interface. | Validate release and contention outside the interface. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Distinguish the joint minimum from existing traffic models. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The receiver can select which group to preserve at constant general traffic. | Validate the receiver beyond a uniform error box. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Coverage has a known optimization interpretation. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Justify a hardware change beyond the staged control. |
 
 ## Route through the work

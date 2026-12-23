@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Gate-dependent choice
+
+[Ratio proof and stability](../notes/supporting/when-a-gate-changes-the-precision-choice.pdf) · [TeX](../notes/supporting/when-a-gate-changes-the-precision-choice.tex) · [Frozen control](https://github.com/Vokerlee/tensor-inference-experiments/blob/ce89e554e6d36a0a2da1a09ff578939ca7d9708e/reports/statistics/2026-12-23-protected-gate/README.md)
+
+For positive residual error profiles, reciprocal columns witness the
+worst relative loss over arbitrary nonnegative gains. The comparison
+is a [known multiplicative indicator](../literature/papers/2003-zitzler-epsilon-indicator.md).
+The profiles and reachable gains determine which choices need to
+remain possible at disclosure. A dominant output can make a single
+choice sufficient throughout a region of gate magnitudes.
+
+On four SANA calls a single coordinate gives the exact affine minimax
+choice, always the same within each block. Only one call passes the
+predeclared rounded-error test against both fixed controls. Reject
+this selector for that objective. The bound and the observation about
+gate stability still hold within their domains.
+
 ## Precision by producer order
 
 [Proof and construction](../notes/core/precision-by-producer-order.pdf) · [TeX](../notes/core/precision-by-producer-order.tex)
