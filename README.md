@@ -64,6 +64,9 @@ A [streaming projection](notes/core/shared-preprocessing-and-late-scales.pdf)
 turns this choice into an integer design. A late activation scale can
 be handled by revisiting weight panels or accumulating a narrow correction.
 The comparison proves a storage limit and leaves device timing open.
+For [overlapping windows](notes/supporting/spatial-admission-before-scale-selection.pdf),
+the same histogram can lead to different storage decisions. The graph
+determines which rows each early threshold crossing resolves.
 
 After a break, run `python3 -B research/navigate.py --resume` or use the
 [phd-resume skill](.agents/skills/phd-resume/SKILL.md). Both start from

@@ -50,6 +50,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [Spatial admission before scale selection](spatial-admission-before-scale-selection.pdf) · [TeX](spatial-admission-before-scale-selection.tex) | Translate threshold crossings into live convolution state. Check when known weights change the decision. | Proof · archived SDXL dependencies · analytical layouts |
 | [Scale and resolution](scaling-range-and-resolution.pdf) · [TeX](scaling-range-and-resolution.tex) | Distinguish a change in numerical range from a change in spacing between representable values. | Analysis · references |
 | [Later integer quantization](quantization-query-compatible-storage.pdf) · [TeX](quantization-query-compatible-storage.tex) | A BF16 value must support several possible future quantization scales. Check which scales are admissible. | Proof · bibliography |
 | [Late mode or early layout](late-choice-and-layout-information.pdf) · [TeX](late-choice-and-layout-information.tex) | Separate the value of a later precision decision from the value of preparing data in a different layout. | Analysis |

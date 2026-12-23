@@ -16,7 +16,9 @@ to revisit one assumption. Consult [Others](#others) for a specific case.
 For the current design argument, read steps 17–39. Step 39 derives a
 streaming integer projection and the exact cost of delaying the scale
 decision under a one-bank constraint. Step 38 derives
-the cost of arithmetic recovery with full access. Step 37 prices storage
+the cost of arithmetic recovery with full access. The
+[spatial application](supporting/spatial-admission-before-scale-selection.pdf)
+uses step 39 to decide which convolution prefixes fit. Step 37 prices storage
 under limited access after a late choice. Step 36 tests feedback
 after prefetch and compiler placement. Step 35 derives the
 value of feedback for activation precision. Step 34 tests whether

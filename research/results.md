@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Spatial admission
+
+[Derivation and controls](../notes/supporting/spatial-admission-before-scale-selection.pdf) · [TeX](../notes/supporting/spatial-admission-before-scale-selection.tex)
+
+For a row-wide two-step scale, a threshold crossing certifies the
+coarse choice for all convolution windows containing it. The unresolved
+rows determine how many batches need a second record. A compiler can
+also price each record from the column sums of absolute weights.
+
+The [SDXL schedule](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md)
+supplies a concrete producer cut with 1152 KiB for parked results.
+At an illustrative weight bound of 32,768 and sixteen batches,
+ordinary sums fit through nine undecided batches and the proposed
+layout through twelve. Three constructed arrangements with the same
+histogram cross both boundaries. This predicts storage admission only.
+The archived model used BF16 and supplies no measured integer occupancy.
+
 ## Late activation scale
 
 [Algorithm and proofs](../notes/core/shared-preprocessing-and-late-scales.pdf) · [TeX](../notes/core/shared-preprocessing-and-late-scales.tex)
