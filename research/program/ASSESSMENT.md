@@ -22,6 +22,8 @@ access. Matching constructions show when storage can exceed the source
 by a polynomial factor under fixed read limits. For a dense panel,
 [exact traffic](../results.md#matrix-panel-traffic) links arithmetic
 order to which operand should stay near the array.
+[Switchable storage](../results.md#switchable-storage) gives two exact
+regimes against all fixed splits with a mandatory plane handover.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -33,12 +35,11 @@ order to which operand should stay near the array.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive effective read or computation limits for a physical
-graph. The access bound can become weak with wide vector ports or a
-statically known selection. Full source access leaves arithmetic time
-unpriced.
+**Missing.** Derive the cut from graph dependencies or a physical
+interface. A compiler may avoid a plane handover by changing the tile.
+The blocking service bound does not imply a gain with hidden transfers.
 
-**Reviewed through.** [V1-033](history/V1.md#v1-033).
+**Reviewed through.** [V1-034](history/V1.md#v1-034).
 
 ## V2
 

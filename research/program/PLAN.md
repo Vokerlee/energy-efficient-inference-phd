@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). When can an accelerator benefit from lending input storage to partial sums?
-- **Known.** [Split stores](../results.md#separate-store-prices) interact at first completion. [Staged copies](../results.md#staged-operands) can meet direct deadlines. The [tested selector](../results.md#gate-dependent-choice) fails the rounded objective.
-- **Next.** Compare lending with the best fixed split across graph phases at equal bytes, ports and arithmetic. Include handover service and the strongest ordinary schedule.
-- **Stop.** Require a strict service gain after handover or an equivalence construction. A smaller program count alone is insufficient.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which vector dependencies force a storage decision even if the compiler may retile the projection?
+- **Known.** [Switchable storage](../results.md#switchable-storage) prices competing schedules under a complete plane handover. This premise can manufacture the conflict if rows are independent.
+- **Next.** Derive a cut from a graph dependency, grant row streaming to both devices and try to eliminate the gain with a legal reorder or an alternative numerical representation.
+- **Stop.** Require a graph property giving a nonzero bound and a matching escape condition, or restrict the application to mandatory physical handovers.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Distinguish the joint minimum from existing traffic models. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two exact bank thresholds hold on the same phased graph. | Establish which graphs actually require the handover. |
 | [V2 · Unity](ASSESSMENT.md#v2) | The receiver can select which group to preserve at constant general traffic. | Validate the receiver beyond a uniform error box. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
