@@ -16,6 +16,8 @@ The producer must also support that order.
 capacity required during the conversion of shared inputs into sums.
 [Step 42](../research/results.md#operand-residency) compares a path from
 result storage to operands against interleaved expansion groups.
+A [staged implementation](../research/results.md#staged-operands)
+can equal the direct deadlines at an additional local transfer cost.
 
 For a late branch, [step 30](../notes/core/routing-and-retained-activations.pdf) predicts when
 only partial route selection fits. Before applying it, identify which

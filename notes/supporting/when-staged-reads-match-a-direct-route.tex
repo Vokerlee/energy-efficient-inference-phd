@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When staged reads match a direct operand route\\
+\large A constructive compiler control for two argument banks}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+Making stored results available to a matrix input can reduce traffic
+to a larger memory. Must the result store feed the operand decoder
+directly? We show how to remove that timing advantage for an entire
+class of streams, at an explicit cost in local accesses and staging
+space. This qualifies the design in the
+\href{../core/choosing-which-operand-to-retain.pdf}{shared projection analysis}.
+
+\section{Matched interface}
+Time is discrete. A direct execution reads at most one line per
+tick for an operand decoder. Each request is an ordinary argument
+store (ARG) read or a result store (RES) read. Idle ticks are
+permitted. Reads at tick $t$ deliver at $t+1$. The staged alternative
+reads RES, writes the line to ARG the next tick and can read ARG
+starting one tick after the write. It can initiate one copy per tick.
+Both versions feed the same decoder, in the same order.
+
+ARG has two independently addressed banks, one read or write per
+bank per tick. The baseline uses at most one bank per tick during
+the transformation, including setup. The compiler may allocate two
+temporary line addresses per bank. RES requests may substitute a
+different line at the same tick without disturbing another access.
+This requires a usable port and bank, not just free aggregate bytes.
+Two RES opportunities at ticks $-4,-3$ are available during weight
+setup. Operand ticks start at zero.
+
+Number direct RES requests from zero and let $t_i$ be their increasing
+ticks. Set $t_{-2}=-4$, $t_{-1}=-3$. The contents needed for request
+$i$ must already be readable and their identity known at $t_{i-2}$.
+The surrounding schedule and scratch assignments are fixed, or known
+sufficiently early to implement the same choices. An early read does
+not change visible state. Enrollment of copies must not displace
+vector work required by the original execution.
+
+\newpage
+\section{Replacing the entire route}
+\begin{theorem}
+Under the stated contract every direct operand calendar has a staged
+implementation with the same delivery ticks. For $r$ routed lines
+the replacement adds exactly $r$ ARG writes and $r$ ARG reads.
+At most two additional line values reside in ARG at any time.
+\end{theorem}
+\begin{proof}
+Read line $i$ from RES at $t_{i-2}$, write it to ARG at
+$w_i=t_{i-2}+1$, and read it there at $t_i$. Since $w_i<t_i$ the
+content is ready. This replaces each direct delivery at $t_i+1$
+exactly. The first two source slots are in setup. No later source
+slot is invented and the last two original slots can go unused.
+With a shorter stream only the needed setup reads occur.
+
+Choose addresses in increasing $i$. At $w_i$ an operand read is
+either ordinary or a previously assigned staged read. Indeed
+$w_i\le t_{i-1}$ for $i\ge2$. Use the opposite bank if there is
+a read. At most one other staged line can still be live when a new
+write is assigned, because line $i-2$ has retired. Two addresses
+in each bank therefore suffice, even when the remaining line
+occupies the preferred bank. All writes are distinct in time.
+No consumer, partial-sum update or output deadline needs to move.
+\end{proof}
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Tick & $-4$ & $-3$ & $-2$ & $-1$ & 0 & 1 & 2\\
+\midrule
+Direct RES read & & & & & A & B & C\\
+Staged RES read & A & B & & & C & &\\
+ARG write & & A & B & & & C &\\
+ARG operand read & & & & & A & B & C\\
+\bottomrule
+\end{tabular}
+\end{center}
+At tick one the banks for B and C must differ. Setup writes also
+avoid any weight reads. The table shows requests. Both routes
+deliver A, B and C at ticks one, two and three.
+
+If the device with the bypass also supports copies, the optimal
+times are equal over a common menu of calendars satisfying the
+hypotheses and the same reserved space. The proof transfers even
+an optimal calendar in that menu. It does not assert that the
+unrestricted optimal direct calendar belongs to the menu.
+
+\newpage
+\section{When the replacement fails}
+\paragraph{Late release.}
+A word created immediately before its direct read can be delivered
+one tick later. The same three-stage move requires at least three
+ticks. An unknown address is different. Speculation might stage all
+possible candidates. If three independent lines could be requested
+at tick zero, with only two earlier reads and no other copies or
+encoding, a continuation can request the line left behind.
+
+\paragraph{Saturated bank.}
+For a single bank and three successive routed requests at ticks
+zero, one and two, every operand tick needs a read. Only two
+source reads were allowed in setup, hence at least one staging
+write would conflict. A second bank removes this obstruction.
+These witnesses concern the prescribed deadlines. A compiler that
+can move the consumer or release data earlier deserves a new test.
+
+\paragraph{Numerical choices.}
+A late scale is harmless to the operand schedule if the decoder
+can apply it to a common line already fetched. A late choice
+between distinct records can be costly. Distinguish readiness of
+the source, knowledge of the address and knowledge of the
+decoder setting. A reduction that sets the scale before a record
+can even be encoded belongs to the first case of late release.
+
+\section{Independent checks and design decision}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/statistics/2026-12-23-staged-operands/README.md}{hosted verification}
+checked 174,762 stream and starting-color combinations. It also
+expanded both starting colors of the 612 weight epochs in the
+archived SANA operand order. With four available staging addresses,
+100,836 routed reads preserved all deadlines among 521,640 operand
+requests. The copies added 201,672 local operations. Charging
+four additional addresses against ARG instead raises the general
+memory ledger from 22,436 to 22,444 lines and changes placement.
+A separate enumeration of individual matrix updates matched the
+joint programming formula for 367 small budget pairs, including
+111 impossible cases. These checks use different controls for
+the storage claim and the service claim.
+
+The line replay fixes request times at the interface. It does not
+establish simultaneous readiness of the weight, vector and matrix
+pipelines on a physical accelerator. Retain the placement rule.
+Do not justify a direct route by traffic savings available to a
+copy schedule. For a speed claim identify an exposed violation
+of the substitution conditions. For an energy claim price the
+avoided accesses against routing and control.
+\end{document}

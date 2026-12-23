@@ -97,7 +97,8 @@ included when choosing which partials to retain.
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts
 when earlier information and finer precision control must work together.
-The proposed result-memory path still requires application evidence.
+A [staged copy](../results.md#staged-operands) can meet direct operand
+deadlines. A direct path needs a benefit beyond placement alone.
 A [receiver-derived rule](derivations/graph-to-precision-design.md#which-decision-should-the-signal-control)
 explains when to coordinate several precision decisions or choose a
 different decoder instead.
@@ -222,6 +223,6 @@ static deadline control. [Derivation and scope](SERVICE.md#wan-the-cache-hint-an
 
 **Read selectively.** For the live scientific gap, open the [plan](PLAN.md).
 For a derivation, use the [notes](../../notes/README.md). For one empirical
-test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/guide/README.md).
+test, follow a record from the [experiment guide](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/guide/README.md).
 For implementation semantics, start with the [operator map](https://github.com/Vokerlee/tensor-inference-engine/blob/b25c302f04d732205f2e28c765002dba86e78749/docs/README.md).
 These navigation snapshots are independent of the historical reproduction pins.

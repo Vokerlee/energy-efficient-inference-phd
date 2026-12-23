@@ -123,9 +123,9 @@ Expensive programming can reverse the preference for local sums.
 [Joint residency](history/V5.md#v5-011) prices replay and can favor
 retaining a source while writing intermediates to backing.
 
-**Limit.** Most exact scheduling criteria fix the resource order, slots
-or permitted bypasses. They do not prove an architecture-wide exclusion.
-The SANA comparison stops before QKV and assumes a first-row deadline.
+**Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
+Port access and early knowledge matter. The earlier SANA comparison
+assumes a first-row deadline.
 
 **Reopen when.** A graph or architecture decision survives compiler
 controls and requires an unresolved service condition.

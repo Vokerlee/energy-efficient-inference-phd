@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Staged operands
+
+[Replacement theorem](../notes/supporting/when-staged-reads-match-a-direct-route.pdf) · [TeX](../notes/supporting/when-staged-reads-match-a-direct-route.tex) · [Verification](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/statistics/2026-12-23-staged-operands/README.md)
+
+When two earlier reads are available, each known result-store request
+can use the slot two requests before it. With two independent argument
+banks, the staged write avoids the bank needed for the simultaneous read.
+Four addresses suffice. This preserves deadlines and adds a local write
+and read for each copied line. Late data and a saturated single bank
+can prevent the substitution.
+
+The ownership replay checked both bank colors of 612 SANA streams and
+174,762 short stream/color combinations. A separate enumerator matched
+the [joint formula](#operand-residency) on 367 small budgets. The
+verification covers the line interface. It gives no measured timing
+advantage to a direct path or to staging.
+
 ## Operand residency
 
 [Joint bound and SANA placement](../notes/core/choosing-which-operand-to-retain.pdf) · [TeX](../notes/core/choosing-which-operand-to-retain.tex)

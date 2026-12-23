@@ -4,7 +4,7 @@
 
 [Research map](../research/README.md) · [Claims and limits](../research/limitations.md) · [Related experiments](../research/applications.md) · [Look up a report](../research/evidence.md)
 
-To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/guide/README.md),
+To follow a note into the [experiment tree](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/guide/README.md),
 search its title in the [citation index](../research/evidence.md).
 The topic gives the shared conclusion and limit. The collection lists
 related cases. The report itself opens at the evidence revision.
@@ -14,7 +14,9 @@ Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For the current design argument, read steps 17–42. Step 42 combines both sharing axes
-and prices source eviction across a nonlinear chain. Step 41 prices the
+and prices source eviction across a nonlinear chain. The
+[staging control](supporting/when-staged-reads-match-a-direct-route.pdf)
+tests whether a direct route is necessary. Step 41 prices the
 transition from shared inputs to live outputs. Step 40 finds the cheapest legal
 trade between retaining weights and keeping partial sums. Step 39 derives a
 streaming integer projection and the exact cost of delaying the scale

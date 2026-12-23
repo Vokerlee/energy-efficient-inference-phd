@@ -87,11 +87,14 @@ supports local retention in the modeled video cuts. A causal fine
 projection beats concurrent correction because neither input changes
 the step. The transfer uses a different graph from the SDXL derivation.
 
-**Missing.** A device decision that survives realistic weight switching
-and input variation. This single clip provides no step changes or
-native release times.
+[Independent issue search](../results.md#staged-operands) agrees on
+367 small budgets. A staged copy matches direct operand deadlines
+under two-bank and early-read conditions.
 
-**Reviewed through.** [V3-008](history/V3.md#v3-008).
+**Missing.** Validate actual early-read opportunities and a device
+choice beyond the interface. One clip provides no scale changes.
+
+**Reviewed through.** [V3-009](history/V3.md#v3-009).
 
 ## V4
 
