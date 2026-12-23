@@ -122,20 +122,16 @@ joint rule from established search bounds before claiming priority.
 
 ## V5
 
-**Answer.** Partial. The resident SANA gate allows static reuse. A bank
-can admit another schedule under a first-row deadline. A shiftable
-reader seeing two events limits that gain to 4,608 model ticks.
-Text conditioning gives another bypass. In LTX, a fixed prompt
-cannot supply independent full-row refinement planes. Both LTX and
-SANA allow regeneration from a shared caption given weights and time.
-For [SDXL](../results.md#spatial-admission), ready GroupNorm channels
-expose a Conv2 prefix. At fixed histogram, spatial overlap and weight
-bounds can decide whether a signed correction admits extra batches.
-[Two ordinary issues](../results.md#projection-service) can form that
-same state. Local retention can make parallel arithmetic useful even
-when a shared return port otherwise hides it.
-[Video replay](../applications.md#temporal-projection) favors retaining
-the ordinary result. The sample never needs both alternatives.
+**Answer.** Partial. The SANA gate allows static reuse. A shiftable
+reader limits the first-row gain to 4,608 model ticks. SANA and LTX
+allow regeneration from a shared caption given weights and time.
+In [SDXL](../results.md#spatial-admission), partial GroupNorm readiness
+and weight bounds affect correction admission. [Serial issue](../results.md#projection-service)
+reproduces the state. [Video replay](../applications.md#temporal-projection)
+needs no correction. [Shared storage](../results.md#operand-residency)
+can protect a repeatedly read source in SANA. The joint input and
+weight schedule bounds spill-free execution. A strong interleaved
+control sharply limits the guaranteed margin for an operand route.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -144,8 +140,8 @@ the ordinary result. The sample never needs both alternatives.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Compare expansion, lookup and selective recovery at equal
-capacity and accuracy. Price weight reprogramming when retention is
-limited, and remove redundant work after disclosure.
+**Missing.** Price shared ports, ordinary vector copies and changes of
+producer order at matched resources. Verify final accuracy when
+changing codes.
 
-**Reviewed through.** [V5-010](history/V5.md#v5-010).
+**Reviewed through.** [V5-011](history/V5.md#v5-011).

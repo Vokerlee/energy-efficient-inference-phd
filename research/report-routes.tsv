@@ -6,6 +6,7 @@ reports/2026-11-24-controller-replay.md	decision/case-observations-1.md
 reports/2026-11-24-selective-reference.md	decision/case-observations-1.md
 reports/2026-12-04-winograd-reduction-and-output-cost.md	convolution/application-all.md
 reports/2026-12-05-grn-paired-inference.md	receiver/application-grn.md
+reports/2026-12-09-glu-storage-residency.md	memory/case-encoding-2.md
 reports/2026-12-12-consumer-group-refinement.md	precision/case-rounding-2.md
 reports/2026-12-12-contextual-winograd.md	convolution/case-winograd-3.md
 reports/2026-12-12-dyadic-continuation.md	precision/case-formats-1.md

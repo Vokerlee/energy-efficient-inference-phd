@@ -95,9 +95,8 @@ repacking. Per-trace feasibility need not give a common causal policy.
 The [SANA comparison](../results.md#recomputable-data) rejects the
 missing sign premise. Retaining expansion rows saves recomputation.
 A different static schedule explains much of the bank gain.
-[Final completion](history/V1.md#v1-031) instead depends on the
-remaining paths and usable slots. Relaxing path correlations can create
-a fictitious advantage even after both compilers reoptimize.
+[Final completion](history/V1.md#v1-031) requires path correlations
+and usable slots even after compiler optimization.
 [Shared conditioning](history/V5.md#v5-008) limits independent
 refinements. Replay from a common source still costs weight access
 and matrix service.
@@ -120,8 +119,9 @@ Local retention can expose an arithmetic advantage.
 but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 Expensive programming can reverse the preference for local sums.
-[Shared inputs](history/V2.md#v2-176) may need twice the storage
-predicted by isolated cuts while opening sums.
+[Shared inputs](history/V2.md#v2-176) may double peak storage.
+[Joint residency](history/V5.md#v5-011) prices replay and can favor
+retaining a source while writing intermediates to backing.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.
