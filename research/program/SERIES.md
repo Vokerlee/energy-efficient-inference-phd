@@ -55,8 +55,9 @@ selector example cannot settle those premises.
 intermediate state. Later arithmetic can expose discarded bits. Exact or
 bounded-error narrowing needs a reachable-domain guarantee and a cheap,
 timely way to establish it. Additional readers can invalidate the summary.
-Restoring selected values can break cancellation. A different decoder
-can change the observation required even with the same narrow codes.
+Restoring values can break cancellation. [Producer order](history/V2.md#v2-177)
+can protect a group without extra general traffic if the receiver
+leaves an acceptable choice for the end. Local costs remain.
 
 **Basis.** [Precision fallback](../../notes/core/precision-fallback-on-graphs.tex),
 [joint observation](history/V2.md#v2-135),

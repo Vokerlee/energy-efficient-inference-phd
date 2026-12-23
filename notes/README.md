@@ -13,7 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–42. Step 42 combines both sharing axes
+For the current design argument, read steps 17–43. Step 43 uses a receiver
+contract to choose which group to protect and when to produce it. Step 42 combines both sharing axes
 and prices source eviction across a nonlinear chain. The
 [staging control](supporting/when-staged-reads-match-a-direct-route.pdf)
 tests whether a direct route is necessary. Step 41 prices the
@@ -103,6 +104,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 40. [When should a matrix unit keep its partial sums?](core/weight-programming-and-accumulator-spills.pdf) · [TeX](core/weight-programming-and-accumulator-spills.tex) | Derive the exact transfer budget for fixed order and for freely permuted full groups. Separate exposure to weight traffic from the cost of arithmetic. |
 | 41. [Memory while opening shared projections](core/memory-while-opening-shared-projections.pdf) · [TeX](core/memory-while-opening-shared-projections.tex) | Given a producer footprint, determine when to open every output sharing the same inputs. Prove a sharp gap between separate cuts and peak capacity. |
 | 42. [Which operand should occupy the spare memory?](core/choosing-which-operand-to-retain.pdf) · [TeX](core/choosing-which-operand-to-retain.tex) | Derive the minimum number of weight programs for a streamed projection. Prove when backing some records preserves a more valuable source. |
+| 43. [Precision by producer order](core/precision-by-producer-order.pdf) · [TeX](core/precision-by-producer-order.tex) | Derive the traffic price of a precision guarantee, the minimum number of early messages and the cost of delayed recoding. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

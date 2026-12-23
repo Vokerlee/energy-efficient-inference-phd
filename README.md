@@ -16,6 +16,8 @@ The [joint test](notes/core/choosing-which-operand-to-retain.pdf)
 asks which operand to retain across a nonlinear chain.
 The [compiler control](notes/supporting/when-staged-reads-match-a-direct-route.pdf)
 replaces direct operand reads with bank-aware copies under explicit timing conditions.
+[Precision by producer order](notes/core/precision-by-producer-order.pdf)
+connects the final error allowance to which group should be emitted last.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).

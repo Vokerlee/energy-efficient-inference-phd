@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Precision by producer order
+
+[Proof and construction](../notes/core/precision-by-producer-order.pdf) · [TeX](../notes/core/precision-by-producer-order.tex)
+
+For an affine receiver with independent bounded input errors, test all
+coordinates to identify which groups can meet the target if protected.
+Coordinatewise monotone operations admit an endpoint test. Restoring
+one group can still increase the error of an individual sample.
+
+When repeated sweeps can be permuted and the projection consumes in
+its original order, putting a single larger group last need not cost
+any general memory transfers. The full set must still fit. In the
+saturated regime an early message must leave at least one safe group
+available for the end. The minimum message count follows from the
+number of group identities needed to cover all receiver cases and
+the number of remaining producer slots. A recoding strategy prices
+the alternative of waiting. The SANA geometry illustrates costs,
+without asserting the existence of the hypothetical late gate.
+
 ## Staged operands
 
 [Replacement theorem](../notes/supporting/when-staged-reads-match-a-direct-route.pdf) · [TeX](../notes/supporting/when-staged-reads-match-a-direct-route.tex) · [Verification](https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/statistics/2026-12-23-staged-operands/README.md)

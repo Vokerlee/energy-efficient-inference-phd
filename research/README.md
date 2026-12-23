@@ -11,6 +11,8 @@ which memory is needed while the producer is still issuing inputs.
 The [joint result](results.md#operand-residency) gives a design rule
 for a nonlinear stage between two matrix products.
 Check the [copy schedule](results.md#staged-operands) before adding a bypass.
+[Precision by producer order](results.md#precision-by-producer-order)
+links the receiving operation to the placement, format and timing of a record.
 
 The [family design question](program/derivations/price-of-generality.md)
 links the information required by later readers to choices about which
