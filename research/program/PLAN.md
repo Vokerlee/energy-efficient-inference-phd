@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Graph and hardware](ASSESSMENT.md#v2). When can an upstream vector operation actually feed a transfer-optimal matrix schedule?
-- **Known.** [The panel proof](../results.md#matrix-panel-traffic) permits arbitrary input access. [LTX](../applications.md#temporal-projection) prices a retained output when every active row fits. Neither licenses free input reordering.
-- **Next.** Derive how a dependency in the producer changes the memory needed to attain a panel schedule. Give both an attaining order and a counterexample to using the isolated panel bound alone.
-- **Stop.** Require a choice between storing operands, keeping sums and replaying work that follows from the graph. Defer more individual layer measurements.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a vector-to-matrix interface exploit earlier input release without assuming a free change of layout or precision?
+- **Known.** [Sharing weights](../results.md#matrix-panel-traffic) and [sharing inputs](../results.md#opening-shared-projections) constrain different axes of a contraction. Their independent minima need not fit one graph.
+- **Next.** Work from an existing graph. Determine the real last reader, allowed compiler transformations, competing memory layouts, fixed arithmetic and cost of moving or regenerating data. Seek one device decision or a reason to reject it.
+- **Stop.** Require the application to change a physical resource choice against a compiler allowed to wait, fuse or reorder. Avoid measuring a new layer solely to restate a bound.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Arithmetic order can reverse the panel traffic decision. | Include the constraints on upstream delivery. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Late demand changes the optimal arithmetic record. | Verify arithmetic and input assumptions on a domain graph. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared inputs pin memory until the last sum starts. | Verify the actual producer and arithmetic contract. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The frozen LTX test favors retention over correction. | Check generality beyond one clip and resource model. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
 | [V5 · Application](ASSESSMENT.md#v5) | Ordinary issues can produce the same compact record. | Does local retention change the best device? |

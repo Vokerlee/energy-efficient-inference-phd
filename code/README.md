@@ -12,6 +12,8 @@ ticks and capacity limits. None measures end-to-end hardware speed or energy.
 Before pricing a new buffer, [step 40](../research/results.md#matrix-panel-traffic)
 checks whether another issue order avoids it at the same transfer budget.
 The producer must also support that order.
+[Step 41](../research/results.md#opening-shared-projections) derives the
+capacity required during the conversion of shared inputs into sums.
 
 For a late branch, [step 30](../notes/core/routing-and-retained-activations.pdf) predicts when
 only partial route selection fits. Before applying it, identify which

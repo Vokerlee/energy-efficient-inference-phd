@@ -90,10 +90,8 @@ static control and has a justified receiver tolerance.
 
 **Status.** paused
 
-**Conclusion.** Information must fit an executable calendar. Repacking,
-early work and narrower records can lose their advantage through live
-copies, bank conflicts, decoder work or delayed roots. Offline feasibility
-for each trace does not guarantee a common causal policy.
+**Conclusion.** Live copies, banks, decoding and delayed roots can defeat
+repacking. Per-trace feasibility need not give a common causal policy.
 The [SANA comparison](../results.md#recomputable-data) rejects the
 missing sign premise. Retaining expansion rows saves recomputation.
 A different static schedule explains much of the bank gain.
@@ -122,6 +120,8 @@ Local retention can expose an arithmetic advantage.
 but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 Expensive programming can reverse the preference for local sums.
+[Shared inputs](history/V2.md#v2-176) may need twice the storage
+predicted by isolated cuts while opening sums.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.

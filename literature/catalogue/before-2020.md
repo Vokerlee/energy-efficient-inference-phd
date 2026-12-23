@@ -265,6 +265,7 @@
 | 2017 | [High Performance Implementation of 3D Convolutional Neural Networks on a GPU](../papers/2017-lan-winograd-3d-gpu.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [10](../topics/10-fast-matrix-multiplication.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [QAPPA: A Framework for Navigating Quality-Energy Tradeoffs with Arbitrary Quantization](../papers/2017-moreau-qappa.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [SCNN: An Accelerator for Compressed-sparse Convolutional Neural Networks](../papers/2017-parashar-scnn.md) | [07](../topics/07-quantization-and-structured-sparsity.md) |
+| 2017 | [On Oblivious Branching Programs with Bounded Repetition that Cannot Efficiently Compute CNFs of Bounded Treewidth](../papers/2017-razgon-matching-width.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2017 | [Feedback Refinement Relations for the Synthesis of Symbolic Controllers](../papers/2017-reissig-feedback-refinement.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Minimization of Symbolic Transducers](../papers/2017-saarikivi-symbolic-transducer-minimization.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Analytical Guarantees on Numerical Precision of Deep Neural Networks](../papers/2017-sakr-analytical-precision.md) | [13](../topics/13-end-to-end-quality.md) |

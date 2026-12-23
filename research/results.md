@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Opening shared projections
+
+[Derivation and counterexample](../notes/core/memory-while-opening-shared-projections.pdf) · [TeX](../notes/core/memory-while-opening-shared-projections.tex)
+
+A weighted cover prices the inputs or partial sums needed across each
+cut. Consistency between covers has a [graph-theoretic precedent](../literature/papers/2017-razgon-matching-width.md).
+A one-pass stream can require nearly twice the largest minimum
+because old inputs and new sums must briefly coexist.
+
+For outputs sharing all inputs, none of those inputs can be freed
+until the last output starts. A linear scan over switch points
+and a terminal alternative gives the exact peak. A declining
+producer footprint gives a tight external byte bound at aligned
+budgets. The numerical example uses identical codes in two storage
+widths. It tests a capacity decision under an assumed release profile.
+The graph must justify that profile and the physical device must
+support pooled storage.
+
 ## Matrix panel traffic
 
 [Proof and constructive schedules](../notes/core/weight-programming-and-accumulator-spills.pdf) · [TeX](../notes/core/weight-programming-and-accumulator-spills.tex)
