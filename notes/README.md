@@ -16,7 +16,8 @@ to revisit one assumption. Consult [Others](#others) for a specific case.
 For the current design argument, read steps 17–43. Step 43 uses a receiver
 contract to choose which group to protect and when to produce it.
 The [gate test](supporting/when-a-gate-changes-the-precision-choice.pdf)
-checks whether the choice has to change at runtime. Step 42 combines both sharing axes
+checks whether the choice has to change at runtime.
+The [memory split](supporting/memory-split-and-weight-programs.pdf) explains why store prices interact. Step 42 combines both sharing axes
 and prices source eviction across a nonlinear chain. The
 [staging control](supporting/when-staged-reads-match-a-direct-route.pdf)
 tests whether a direct route is necessary. Step 41 prices the

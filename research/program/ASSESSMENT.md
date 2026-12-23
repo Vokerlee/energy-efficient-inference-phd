@@ -121,11 +121,13 @@ separately bounds adaptive weight reads and sizes a signed correction.
 [segmented construction](history/V4.md#v4-018) and
 [affine control](derivations/affine-baseline-equivalence.md).
 
+[Split stores](../results.md#separate-store-prices) defeat a pooled budget and additive prices.
+
 **Missing.** Determine whether the graph-dependent service rule survives
 a receiver that permits different routes at equal quality. Separate the
 joint rule from established search bounds before claiming priority.
 
-**Reviewed through.** [V4-021](history/V4.md#v4-021).
+**Reviewed through.** [V4-022](history/V4.md#v4-022).
 
 ## V5
 
