@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Operand residency
+
+[Joint bound and SANA placement](../notes/core/choosing-which-operand-to-retain.pdf) · [TeX](../notes/core/choosing-which-operand-to-retain.tex)
+
+For streamed inputs with one active weight context, the rows that
+have released inputs and the output blocks missing rows together
+force repeated programs. A further term prices the first completions
+when the sum store cannot hold one full column beside the live rows.
+The proof gives a schedule attaining the minimum.
+
+For repeated full sweeps a different optimum deliberately writes some
+activations to backing. Keeping the original source through all but
+the last sweep avoids displacing data read repeatedly. On the archived
+SANA geometry a proposed operand route uses 22,436 general memory
+lines for source and intermediate data. Allowing interleaving gives
+a lower bound of 25,226 lines without that route under one program
+per expansion weight. The comparison leaves only a small guaranteed
+margin for servicing the additional result-store accesses. It does
+not establish a time or quality advantage.
+
 ## Opening shared projections
 
 [Derivation and counterexample](../notes/core/memory-while-opening-shared-projections.pdf) · [TeX](../notes/core/memory-while-opening-shared-projections.tex)

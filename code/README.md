@@ -14,6 +14,8 @@ checks whether another issue order avoids it at the same transfer budget.
 The producer must also support that order.
 [Step 41](../research/results.md#opening-shared-projections) derives the
 capacity required during the conversion of shared inputs into sums.
+[Step 42](../research/results.md#operand-residency) compares a path from
+result storage to operands against interleaved expansion groups.
 
 For a late branch, [step 30](../notes/core/routing-and-retained-activations.pdf) predicts when
 only partial route selection fits. Before applying it, identify which

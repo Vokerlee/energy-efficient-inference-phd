@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a vector-to-matrix interface exploit earlier input release without assuming a free change of layout or precision?
-- **Known.** [Sharing weights](../results.md#matrix-panel-traffic) and [sharing inputs](../results.md#opening-shared-projections) constrain different axes of a contraction. Their independent minima need not fit one graph.
-- **Next.** Work from an existing graph. Determine the real last reader, allowed compiler transformations, competing memory layouts, fixed arithmetic and cost of moving or regenerating data. Seek one device decision or a reason to reject it.
-- **Stop.** Require the application to change a physical resource choice against a compiler allowed to wait, fuse or reorder. Avoid measuring a new layer solely to restate a bound.
+- **Focus V3** · [Critical prediction](ASSESSMENT.md#v3). Can the proposed operand path save exposed service over an ordinary vector copy and a compiler with the same storage?
+- **Known.** [The joint result](../results.md#operand-residency) derives a placement and rules out a simultaneous optimum for fixed partitions. The guaranteed traffic advantage shrinks when the compiler interleaves groups.
+- **Next.** Try to falsify the joint bound independently. Price the controls at identical codes, count both storage endpoints and test whether the proposal changes the resource that determines completion.
+- **Stop.** If the benefit disappears with a legal staged copy or compiler order, retain the allocation rule and withdraw the hardware recommendation. Do not collect another model trace to confirm a placement.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Shared inputs pin memory until the last sum starts. | Verify the actual producer and arithmetic contract. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The frozen LTX test favors retention over correction. | Check generality beyond one clip and resource model. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
-| [V5 · Application](ASSESSMENT.md#v5) | Ordinary issues can produce the same compact record. | Does local retention change the best device? |
+| [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Can a staged transfer remove the need for a new path? |
 
 ## Route through the work
 

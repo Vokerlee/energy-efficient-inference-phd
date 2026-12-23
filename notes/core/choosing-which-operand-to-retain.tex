@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{Which operand should occupy the spare memory?\\
+\large Shared projections in a matrix--vector--matrix chain}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+A linear expansion reads the same source repeatedly. A nonlinear
+operation produces narrower records. A second projection consumes
+each record for several output blocks. Holding all intermediate
+records locally may displace a more valuable input. We first price
+the weight reloads required by a spill-free projection. We then
+derive when deliberately writing some records to backing minimizes
+traffic for the chain. A final comparison allows the compiler to
+interleave several expansion groups.
+
+\section{Rows and output blocks play different roles}
+Use $T$ spatial positions, $M\ge2$ successive input panels and $n$
+output blocks. Each update adds $X_{ik}W_{kj}$ to the sum $Y_{ij}$
+for position $i$, panel $k$ and output block $j$. For each sum,
+$k=1,\ldots,M$ is mandatory in that order. Weights are shared across
+positions. Inputs are shared across output blocks. The
+\href{weight-programming-and-accumulator-spills.pdf}{single-block tradeoff}
+and the \href{memory-while-opening-shared-projections.pdf}{shared-input bound}
+treat these axes separately.
+
+All $T$ records of a panel arrive before the next panel. There is a
+dedicated incoming plane, reused at each arrival and kept through
+the final panel. Earlier input storage holds $C$ whole position-panel
+records. It must accommodate every still needed record of panels
+$1,\ldots,d$ with $d=M-1$ before the last arrival. The sum store
+holds $Q\ge T$ whole accumulators including execution. No spills,
+regeneration, recoding, in-place changes or shared slots between
+stores are allowed. There is one cold weight slot. All uses of a
+weight block in a single residency count as one program. Other
+operations may interrupt the projection. We grant that they leave
+its weight slot usable and never force extra programs.
+
+If $Q\ge Tn$, sweep each arriving panel across all outputs.
+If $C\ge Td$, wait and finish one output block at a time.
+Both take $Mn$ programs, which is compulsory. The interesting case
+is $T\le Q<Tn$ and $0\le C<Td$.
+
+\newpage
+\section{A joint minimum over both axes}
+Let $x$ range over integers satisfying
+\[
+ \left\lceil\frac{Td-C}{d}\right\rceil\le x\le
+ \left\lfloor\frac{Q}{n}\right\rfloor .
+\]
+For each such $x$, define
+\[
+ r=\left\lceil\frac{Td-C}{x}\right\rceil,\quad
+ s=\left\lceil\frac{Tn-Q}{T-x}\right\rceil,\quad
+ c=\max\left(0,n-1-\left\lfloor\frac{Q-T}{x}\right\rfloor\right).
+\]
+\begin{theorem}
+If the range is empty the projection cannot be completed without
+additional storage or transfers. Otherwise the minimum program count is
+\[
+ L^*=Mn+\min_x\{rs+c(M-r)\}.
+\]
+\end{theorem}
+\begin{proof}[Lower bound]
+Cut just before the first update with $k=M$, after its weight has
+replaced the old block and the last input plane has arrived. No sum is complete.
+Let $x$ count rows with all $n$ sums open. Any other row needs
+all $d$ earlier inputs for an unopened output. Open rows use
+$nx$ slots, proving the range.
+
+At least $Td-C$ inputs have been released. Only the $x$ fully
+open rows can release them. Some row has released at least $r$.
+By fixed order every one of its outputs has used the first $r$
+weights of that output. At least $Tn-Q$ sums are unopened,
+spread over at least $s$ output blocks, since each block misses at
+most $T-x$ rows. Every one of those $s$ blocks must use all $r$
+weights again. The cut breaks the previous weight residency.
+
+Order output blocks by their first completed row. For block $j$
+in this order, a weight programmed only once would require all $T$
+of its sums to be simultaneously live no later than its first
+completion. For an earlier panel this holds at the end of its sole
+residency. For the last panel all rows must already have started
+before its sole residency. If that simultaneous use precedes the
+cut, all these sums are still live at the cut. In either case
+at least $(n-j)x$ other sums of later blocks coexist with them.
+Thus for $T+(n-j)x>Q$ every weight of the block must repeat.
+These are the first $c$ blocks. They must be among the deficient
+blocks at the cut, since a fully open block there requires at least
+$T+(n-1)x$ slots. This proves the lower bound.
+\end{proof}
+\noindent
+The construction below supplies the matching upper bound.
+
+\newpage
+\section{A schedule attaining the bound}
+Partition the rows into $x$ early rows and $T-x$ delayed rows.
+For the first $r$ panels update every output of the early rows,
+and the same $n-s$ outputs of every delayed row. The latter rows
+retain all inputs. Store the remaining $d-r$ panels for every row.
+This requires
+\[
+ Td-rx\le C,\qquad nx+(n-s)(T-x)\le Q .
+\]
+During arrival the current plane provides the staging space. The
+earlier records only grow to the stated counts. Once panel $M$
+is available, use one of the following orders.
+
+\paragraph{At least one output block is fully open ($s<n$).}
+Here $c=0$. Complete those $n-s$ blocks for all rows first.
+A completed block frees $T$ slots. For each of the other $s$ blocks,
+replay the first $r$ weights for the delayed rows. All rows now meet
+at the same panel. Finish the suffix on all rows together. This
+costs $rs$ repeat programs.
+
+\paragraph{Every output block is missing some rows ($s=n$).}
+Complete $c$ blocks on the early rows alone. This frees $cx$ slots.
+If another block remains, the defining inequality
+$T+(n-c-1)x\le Q$ permits its delayed rows to start. Finish each
+remaining block by the same catch-up and joint suffix as before.
+Finally process the delayed rows of the first $c$ blocks from the
+beginning. This costs $cM+(s-c)r$ repeat programs. No row changes
+its own order and no update is executed twice. This proves attainment.
+
+\paragraph{Why the product alone can be optimistic.}
+For a projection shaped like the application below, use $T=1024$,
+$M=23$, $n=9$. Give it 7950 lines of 256 bytes for inputs. Reserve
+one full plane of $1024\cdot132$ bytes, even though the last one
+is shorter. With dense record packing this leaves $C=14394$ records.
+Grant $Q=4096$ FP32 vector slots. The admissible range is
+$370\le x\le455$. Within each row of the table $s,c$ are fixed,
+so the largest $x$ minimizes $r$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Range of $x$ & $s$ & $c$ & Minimum $r$ & Extra programs\\
+\midrule
+370--384 & 8 & 0 & 22 & 176\\
+385--438 & 9 & 1 & 19 & 175\\
+439--455 & 9 & 2 & 18 & 172\\
+\bottomrule
+\end{tabular}
+\end{center}
+The projection alone needs at least $207+172=379$ programs.
+Reserving 1024 slots permanently for the expansion leaves $Q=3072$.
+The range then ends at 341 and is empty. This rejection concerns
+that partition. Releasing the plane or lending slots changes the test.
+
+\newpage
+\section{The cost of displacing a repeatedly read source}
+Now allow backing and count transfers in equal lines. An expansion
+makes $G\ge3$ complete sweeps of a cold source of size $X$. Each
+sweep generates a group of new activation records. The vector stage
+may be nonlinear. Write $Z_g$ for their cumulative size after group
+$g$, with $Z_0=0$. All groups feed a final dense projection. The
+following result concerns a store of $F$ lines shared between source
+and generated data after subtracting scratch and other reservations.
+
+Assume $X\le F$, $Z_G\le F$. At the end of each of the first $G-1$
+sweeps the data needed for future projection must occupy at least
+$Z_g$ lines in local or backing storage. This holds for distinct
+whole records when replacing all earlier inputs of any row by its
+full set of open sums would take at least as much space. If any
+output is still unopened all its inputs must remain. No alternate
+coding, recomputation or regeneration is included. Generated records
+start on chip. An evicted record must be written and later retrieved.
+A source line can bypass local retention. Projection can use the
+entire local store once the source dies.
+\begin{theorem}
+Let $H=F-X$, $D_g=\pos{Z_g-H}$. The minimum traffic for source
+and intermediate state between this store and backing is
+\[
+ X+D_{G-2}+D_{G-1}.
+\]
+\end{theorem}
+\begin{proof}
+The cold source costs $X$. At each of the last two cuts before
+completion, a missing source line costs another read in the following
+sweep. If $e_g$ live intermediate lines are in backing, then
+the missing source and $e_g$ together number at least $D_g$.
+The source reads belong to disjoint sweeps. One backed line can
+appear in both charges, paid for by a write and a read. Hence the
+sum of the charges is a lower bound.
+
+Keep the source and the first $H$ lines of generated records.
+Through group $G-2$ write any overflow to backing. For group $G-1$
+keep the additional overflow locally by dropping that many source
+lines after their use. This requires $D_{G-1}-D_{G-2}$ reloads
+in the last sweep. That sweep releases the remaining source.
+Bring back the $D_{G-2}$ written lines once and retain the whole
+projection input. Its size fits by assumption. Total traffic is
+$X+2D_{G-2}+D_{G-1}-D_{G-2}$.
+\end{proof}
+\noindent
+This counts source and intermediate transfers only. Weight traffic,
+sum service, computation and delivery to the next reader remain payable.
+
+\newpage
+\section{A candidate route in a video or image accelerator}
+The worked geometry comes from the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/2026-12-09-glu-storage-residency.md}{SANA GLUMBConv report}
+and its
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/glu_residency.py}{allocation model}.
+An expansion over 1152 channels yields 45 paired groups of 64
+values and 64 gates. SiLU, depthwise filtering and gating produce
+2880 values per position. For this comparison each group of 64
+stores signed 8-bit codes with a two-byte exponent, decoded to
+BF16 before projection. Two groups give a 132-byte record.
+A single group forms the tail. The nine output blocks each have
+128 FP32 accumulation lanes. We keep the same codes, cast points
+and per-output arithmetic throughout the comparison.
+
+\paragraph{Schedule.}
+Use 256-byte lines. For 1024 positions $X=9216$, $G=45$ and
+$Z_g=264g$. The last prefix has 2904 bytes per row, less than
+the 4608 bytes required for nine sums. Argument memory (ARG) has
+7950 usable lines after the archived reservations. Result memory
+(RES) has 8192 lines. Reserve 2048 for one expansion plane and
+four for a return queue, leaving 6140. These reservations are
+unavailable for persistent data between sweeps. Give the controller
+a route from RES to the operand path, including the code decoder,
+and allow source fills and generated records to land in RES.
+This allocates $F=14090$ usable lines, $H=4874$.
+
+\begin{enumerate}
+\item Keep 7950 source lines in ARG and 1266 in RES. Fill the
+remaining 4874 RES lines with generated data. The first 43 groups
+write $11352-4874=6478$ overflow lines to backing.
+\item Put group 44 in ARG by releasing 264 source lines. Bypass
+those lines on the last source pass. The source now dies. Put
+group 45 and the returned 6478 lines in ARG, using 7006 lines.
+\item For each output block, stream 23 input panels from the two
+stores, using one weight program per panel. The released expansion
+scratch holds all 1024 FP32 rows of this output block. Other rows
+and codes stay in their assigned stores.
+\end{enumerate}
+
+The schedule uses $9216+6478+6742=22436$ lines of general on-chip
+memory service for source and intermediate data. It requires
+$45\cdot9+23\cdot9=612$ pointwise weight programs. With cold,
+distinct, padded 32 KiB weights loaded once, add 78336 lines
+to both sides. No off-chip traffic or measured timing is implied.
+
+\newpage
+\section{What a stronger compiler can remove}
+A separate-store compiler without a path from RES to operands need
+not follow 45 serial sweeps. Grant all 8192 result lines for sums
+and allow arbitrary interleaving and spill. Source operands can
+persist only in the 7950 ARG lines. Retain the same per-update order
+and require one uninterrupted program per distinct expansion weight.
+Each program must serve all positions. There is one active weight.
+The compiler may begin the second projection early. Charge all
+backing transfers. Each completed expansion group must have published
+its records before another expansion group completes, or retain other
+distinct state of at least their size for the same future uses.
+
+Order groups by completion of their last expansion weight. The first
+costs at least $X$ source reads. Split the remaining 44 into eleven
+consecutive batches of four. Cut just after each preceding completion.
+\begin{itemize}
+\item If any of the next four groups starts after the cut, it consumes
+the full source. There are at least $9216-7950=1266$ new source reads
+inside the batch. At cuts after 33 and 41 completions, also charge
+$\pos{264g-8192}$ for $g=33,41$, respectively. Even granting all
+RES to those completed groups, additional live records either displace
+source lines in ARG or occupy backing. As in Theorem 2, the two
+selected charges together can use at most one write and one read per
+backed line.
+\item Otherwise all four groups had started before that preceding
+completion. Just before the last weight of the completing group
+starts its updates, five expansion planes require $5\cdot2048$
+lines. Each started group already used its first weight for all
+positions. At least 2048 lines of expansion sums must be outside
+RES. Here unfinished expansion sums can reside only in RES or
+backing. This requires at least 4096 transfers. The completing plane itself
+could be spilled, so consecutive witnesses may overlap.
+\end{itemize}
+
+Assign a charge $u_g$ to each batch. Use 1266 except
+$u_{33}=1786$ and $u_{41}=2830$. The source case pays each charge,
+including the two selected cuts. In the spill case assign fraction
+$u_g/4096$ of the indicated transfers to this batch. Any expansion
+spill can occur in two such witnesses only for adjacent batches,
+and adjacent charges sum to at most 4096. Expansion sums before
+the last weight are distinct from records of completed groups.
+Thus the comparison costs at least
+\[
+ 9216+9\cdot1266+1786+2830=25226
+\]
+lines, even before weight service. The route saves at least 2790
+lines in this comparison. Against serial sweeps, the source alone
+costs at least $9216+44\cdot1266=64920$ lines without the route.
+
+\newpage
+\section{What the comparison licenses}
+\paragraph{Price the route.}
+The proposed placement reads $1266\cdot45=56970$ source lines from
+RES and $4874\cdot9=43866$ generated lines from RES. It also writes
+$1266+4874=6140$ such lines. The latter can replace writes to
+another bank or to backing. The construction prescribes no extra
+SRAM capacity. It needs addressable ranges in RES, routing of DMA
+fills and vector output, operand selection and a path to the
+existing input staging and decode logic. Use the existing result
+port with arbitration or explicitly charge another port.
+
+For a conservative serialized comparison charge each of these
+106976 RES accesses an incremental price $p$ measured in general
+memory line transfers. Write $h$ for all other incremental costs
+in the same units, including changed issue, control, decoding,
+weight traffic, bank stalls and drain. A sufficient condition against
+the interleaved lower bound is
+\[
+ 106976p+h<2790 .
+\]
+This is a demanding sufficient condition, not the actual break-even
+price. At $h=0$ the guaranteed margin is only about 0.026 general
+line transfers per routed access. A comparison restricted to serial
+sweeps would suggest a much more permissive 0.397. Overlapped
+channels require a calendar. No saved cycle follows from either
+transfer inequality.
+
+\paragraph{Alternatives and limits.}
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-glu-halo-layout/README.md}{stripe schedules}
+repeat weights or expansion work. They fall outside the interleaved
+lower bound. So do extra weight contexts, narrower partial sums,
+cross-record compression and earlier final consumers. If vector
+instructions already copy from RES to ARG, give the compiler this
+option and price its source read, staging write and operand read.
+The result supports a placement policy. A dedicated bypass requires
+a separate advantage over that implementation.
+
+The archived 8-bit diagnostic on 896 sampled rows reports a median
+relative residual discrepancy of 0.2533\% and a maximum of 1.3759\%.
+Those are local observations. Using the same codes makes the storage
+comparison meaningful without licensing their use at a required final
+image quality. For a convolutional producer the actual window
+buffers and transform order must fit the reserve. The depthwise
+stage here uses the archived direct line layout. The pointwise
+projection has no spatial stencil to accelerate by a Winograd
+transform.
+
+\end{document}

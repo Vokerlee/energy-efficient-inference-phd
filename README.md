@@ -12,6 +12,8 @@ partial-sum traffic at a fixed budget of weight loads. It shows when
 the numerical contract changes the cheaper schedule.
 The [streaming bound](notes/core/memory-while-opening-shared-projections.pdf)
 accounts for keeping inputs until every output can start.
+The [joint test](notes/core/choosing-which-operand-to-retain.pdf)
+asks which operand to retain across a nonlinear chain.
 
 Which hardware capabilities does a family of graphs need? Start with
 [family cost](notes/core/price-of-generality.pdf) and [program construction](research/program/derivations/graph-to-precision-design.md).
