@@ -62,6 +62,8 @@ input footprint determines the residual product count for a variable
 filter. A late choice of one row can instead favor mixed partial sums.
 For a [late scale](results.md#late-activation-scale), the kind of
 information stored determines whether the weights must be read twice.
+[Spatial admission](results.md#spatial-admission) shows how the window
+dependencies and known weights determine the live storage comparison.
 
 An accelerator receives an activation, uses it in a matrix product and
 releases its storage. A later residual addition can cancel a discrepancy.

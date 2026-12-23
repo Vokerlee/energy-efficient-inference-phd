@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\setlength{\emergencystretch}{2em}
+\title{Which convolution windows can start\\before the activation scale is known?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two feature maps can have identical activation histograms and require
+different amounts of live matrix state. The missing quantity is the
+set of output windows whose scale is still undecided. We derive a test
+for a specific hardware choice, then give a compiler control that can
+eliminate the need for the proposed path. The graph and storage budget
+come from an archived SDXL study. The integer execution contract and
+the two spatial arrangements below are analytical constructions.
+
+\section{Separate readiness of data from readiness of a choice}
+Consider a convolution implemented by implicit im2col. Each output
+location $p$ has a row of inputs at offsets $s\in S$ and channels $c$.
+Suppose one channel subset is ready for all these offsets and the
+remaining channels depend on a later producer. The weights are signed
+integers with magnitude at most 127. Use one scale per spatial row
+across \emph{all} input channels and offsets, shared by its output
+channels. For a fixed positive step $\Delta$, use the contract of
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/8701bf5aad3bc6beec67aa3710effb6cb0d847a9/notes/core/shared-preprocessing-and-late-scales.pdf}{note 39}:
+\[
+ \beta_p=\mathbf{1}\{\max_{s,c}|x_{p+s,c}|>126\Delta\},
+ \qquad
+ q_i(x)=\operatorname{clip}_{[-127,127]}
+    \left(\operatorname{RN}_{\rm even}\frac{x}{2^i\Delta}\right).
+\]
+The reference accumulates $q_{\beta_p}(x)$ times the corresponding
+weight in exact integers before rescaling and adding bias. Both branches
+round the original value directly. The inputs here are the activations
+after the vector operations and before im2col. No accuracy comparison
+with BF16 or unrestricted scale selection is assumed.
+
+Let $\Omega$ be the set of ready source locations where at least one
+ready channel exceeds the threshold in magnitude. For the output set $P$,
+\[
+ R=P\cap\bigcup_{s\in S}(\Omega-s),\qquad U=P\setminus R .
+\]
+Every row in $R$ is irrevocably coarse. For $p\in U$ the observed
+values alone do not rule out either flag if a missing value may cross
+the threshold. A producer-side threshold reduction can give this mask
+as soon as the values arrive. It cannot certify a fine row from those
+values alone. An upstream range guarantee or existing complete reduction
+can invalidate this premise. If all rows share a single scale, one
+crossing suffices for the entire group and the spatial test changes.
+\newpage
+
+\section{A storage test for an entire set of pending rows}
+Split the output rows into $B$ batches of $m$ rows and use one physical
+record type per batch. A batch fully contained in $R$ needs only its
+coarse prefix sum $Q$. On the other batches keep $Q$ and a correction
+$G$ for each output, using the $k$ ready terms with weights $w_i$:
+\[
+ Q=\sum_{i=1}^{k} q_1(x_i)w_i,\qquad
+ G=\sum_{i=1}^{k} (2q_1(x_i)-q_0(x_i))w_i .
+\]
+For unresolved rows each difference is in $\{-1,0,1\}$, since the two
+unclipped representations differ by an integer of magnitude at most
+$1+1/2$. For already coarse rows in mixed batches, explicitly mask
+the correction to zero. Their fine codes may have saturated.
+Once the flag arrives, resume from $Q$ for coarse and $2Q-G$ for fine.
+The remaining terms use the selected scale. The matrix path needs
+access to each weight for both updates, or a separately priced replay.
+
+\begin{proposition}
+Let $b$ count batches intersecting $U$, and let $N$ be the output
+width. Reserve $a$ bits for each coarse sum and $g$ additional bits
+for every output of an unresolved batch. Under fixed packed batch
+records, the number of bits needed to park all prefixes is
+\[
+  H=mN(Ba+bg).
+\]
+If $C$ usable bits remain after other reservations, all prefixes fit
+exactly when $b\le\lfloor(C/(mN)-Ba)/g\rfloor$ for $g>0$.
+With arbitrary regrouping of rows the smallest possible $b$ is
+$\lceil |U|/m\rceil$.
+\end{proposition}
+\begin{proof}
+Every batch has the common field. Exactly the batches touched by $U$
+require the second field under this policy. Packing all unresolved
+rows first attains the counting lower bound for free regrouping.
+\end{proof}
+
+\paragraph{Scope.}
+The count is exact for this layout. A compiler can try other
+groupings, exploit zero corrections, store inputs, shorten prefixes
+or leave some rows for later. Regrouping can change operand traffic,
+bank order and result placement. If records require alignment, round
+each record size separately. Deduct mask, addressing and scratch
+reservations from the appropriate memory. Admission does not imply
+timely service.
+
+\paragraph{Architectural operation.}
+Compare absolute values during activation production, reduce threshold
+bits over channels, and OR the source bits over the existing window
+addresses. Reduce the complement over each output batch. This avoids
+materializing im2col for the test. The additional bit path, record
+selection, vector merge and signed accumulation still require service.
+\newpage
+
+\section{Instantiating a real dependency and a proposed format}
+The archived SDXL residual block has Conv1, GroupNorm, SiLU and Conv2.
+In the larger case the first 128 channels complete sixteen of 32 groups
+once their spatial statistics are available. The next 128 channels can
+still be pending. In a channel-outer traversal a $3\times3$ Conv2
+then has $k=9\cdot128=1152$ ready terms per row. The spatial-outer
+order in the archive exposes only one consecutive block of 128 terms.
+The smaller case produces all 128 channels together. It supplies no
+such early channel half. These are dependencies under a specified
+publication order. The archive has no native observation of our flags.
+
+The prior schedule used BF16 and FP32 continuations. At the modeled
+DMA rate of 128 bytes per tick with two producer tiles left, early
+preparation alone finished in 782,528 model ticks. One resident prefix
+finished in 747,864 and two compact resident prefixes in 736,144.
+They establish a scheduling opportunity in that model. These times
+cannot be reused for the integer path.
+
+\paragraph{Capacity inherited from the producer phase.}
+Keep the archived 2 MiB result arena and its concurrent reservations
+during the last producer tile, with no early shortcut. For two
+$32\times32$ interior tiles, $N=128$ and $m=128$, the remaining budget is
+\[
+ \underbrace{2048}_{\rm arena}
+ -\underbrace{256}_{\rm packed\ tile}
+ -\underbrace{512}_{\rm producer\ partials}
+ -\underbrace{128}_{\rm two\ scratch\ batches}
+ =1152\ \text{KiB}.
+\]
+This is a fixed comparison at the storage cut. Retiling or narrowing
+the producer changes it. Each bit per output in a batch costs 2 KiB,
+so the budget is 576 bit positions summed over all 16 batches.
+Assume bit-packed fields within each batch. Each such field occupies
+an integer number of 256-byte transfers. The mask and controller are
+separate. Two $34\times34$ binary source masks and two $32\times32$
+row masks together need 545 packed bytes before alignment.
+
+\paragraph{Universal signed widths.}
+Define $w(z)=1+\lceil\log_2(z+1)\rceil$ for a symmetric integer
+bound $z$. A known coarse row may clip. Its width is
+$w(127^2k)=26$. For an unresolved row the coarse and fine bounds
+give $w(63\cdot127k)=25$ and $w(126\cdot127k)=26$. The correction
+takes $w(127k)=19$. Use a uniform 26-bit coarse field even in mixed
+batches, plus 19 bits where needed. For the ordinary two-sum control
+allow the cheaper 25-bit coarse field on wholly unresolved batches.
+An unresolved batch then costs at least 51 bits under these
+independently range-sized fields, with 26 for known batches. This
+is a format comparison, not a lower bound for arbitrary encoders.
+\newpage
+
+\section{A prediction from geometry and a compiler bypass}
+For each of two disjoint interior tiles, use source coordinates
+$0,\ldots,33$ and output coordinates $0,\ldots,31$ along both axes.
+Each output starts a $3\times3$ window at its own coordinates.
+Select 66 ready sites per tile with one crossing each. Permute the
+same multiset of ready site vectors between the following layouts.
+The remaining sites are below threshold. Leave the suffix unknown.
+
+\begin{itemize}
+\item Dispersed in a strip. Use the Cartesian product of horizontal
+coordinates $2+3i$ for $0\le i\le9$ plus 31, and vertical
+coordinates $2+3i$ for $0\le i\le4$ plus 15. The affected windows cover all 32 columns of output
+rows 0 through 15. Four of eight raster batches per tile are resolved.
+\item Clustered. Use all sites in columns 2 through 12 and rows
+2 through 7. Only $13\cdot8=104$ windows per tile are resolved.
+Every four-row raster batch still contains undecided windows.
+Even free regrouping across tiles needs at least
+$\lceil 2(1024-104)/128\rceil=15$ unresolved batches.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\hline
+Layout & Pending & Two sums (min.) & Correction\\
+\hline
+Strip & 8 & 1232 KiB & 1136 KiB\\
+Cluster, raster & 16 & 1632 KiB & 1440 KiB\\
+Cluster, regrouped & 15 & 1582 KiB & 1402 KiB\\
+\hline
+\end{tabular}
+\end{center}
+For example, the strip costs $2(16\cdot26+8\cdot19)=1136$ KiB.
+The 16 KiB margin must cover any extra local state charged here.
+The ordinary format fits seven of the eight undecided batches alongside
+all eight decided batches in the strip. Only one more full batch is
+admitted by the correction in that comparison.
+
+\paragraph{A competing schedule.}
+A direct path may also leave just one batch until later, or move
+its eligible rows into a different tile. Credit only the marginal
+work completed earlier, after paying the cost of the same matrix
+array producing the remaining channels. Counting the whole early
+prefix as saved work would overstate the improvement.
+
+\newpage
+\section{A compiler control moves the admission boundary}
+A fixed model exposes a much stronger control than independent
+worst-case weight magnitudes. Let $L=\max_n\sum_{i=1}^k |w_{in}|$
+for the prefix of this output panel. To compare uniformly packed
+fields, apply the same bound to both candidates. Define
+\[
+ a=w(127L),\qquad h=w(63L),\qquad f=w(126L),\qquad g=w(L).
+\]
+Here $a$ covers an already resolved coarse sum, $h$ an unresolved
+coarse sum, $f$ a fine sum and $g$ a signed correction. For wholly
+resolved or wholly unresolved batches, with the same 576 positions,
+\begin{align*}
+ \text{two ordinary sums fit}\quad &\Longleftrightarrow\quad
+ (16-b)a+b(h+f)\le576,\\
+ \text{common coarse field and correction fit}\quad
+ &\Longleftrightarrow\quad16a+bg\le576 .
+\end{align*}
+Use the first test as an optimistic lower budget for mixed batches
+under this field policy. The second keeps the same coarse field
+width on every batch.
+
+\paragraph{The first distinction can disappear.}
+In the strip with $b=8$ the ordinary test reduces to $a+h+f\le72$.
+The largest integer $L$ satisfying this test is $66{,}576$.
+At that value the widths are $25,23,24$. Increasing $L$ by one
+raises both $h$ and $f$ by one. All three are nondecreasing. Exact
+equality leaves no room here for additional metadata.
+
+\paragraph{The useful region can move instead.}
+For a hypothetical panel with $L=32{,}768$ the widths $(a,h,f,g)$
+are $(23,22,23,17)$. Ordinary storage passes for up to nine
+undecided batches, signed correction for up to twelve. In the
+intervening region the same proof predicts a different decision.
+Keep the eleven horizontal coordinates of the strip but use vertical
+coordinates 2 through 7. These 66 sites now resolve only the first
+eight complete output rows per tile, giving $b=12$.
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Layout & $b$ & Ordinary & Correction\\
+\hline
+16 resolved rows per tile & 8 & 1088 KiB & 1008 KiB\\
+8 resolved rows per tile & 12 & 1264 KiB & 1144 KiB\\
+Cluster, raster & 16 & at least 1440 KiB & 1280 KiB\\
+\hline
+\end{tabular}
+\end{center}
+The middle case has 8 KiB left. The two outer cases give no unique
+admission benefit. Per-column widths, input-specific bounds or
+packing the two answers jointly can change the tests. $L$ here is
+an illustrative parameter, not a measured SDXL weight statistic.
+
+
+\newpage
+\section{Where the result applies}
+\paragraph{What is known at each point.}
+The compiler knows the group and window dependencies, the publication
+order it proposes, and the per-column weight bounds. The device sees
+the threshold bits of each ready source site. Before admitting a batch
+it needs the OR over the corresponding footprints, the state already
+reserved and the cost of parking another partial. At the final scale
+decision the consumer can retire its selected prefix and continue
+with the remaining channels. All competing paths use the same direct
+rounding, selected step and accumulation target. A sum of at most
+$2304$ products of magnitude at most $127^2$ fits signed 32 bits.
+
+\paragraph{Boundaries of the comparison.}
+The test charges only parked state in the producer phase. It does
+not certify a conflict-free sequence of matrix issues, the number of
+cycles to pack narrow sums, the peak at resumption, or an end-to-end
+quality level for the quantizer. The observation can be redundant if
+the producer already exposes the group maximum. A per-channel-group
+scale can remove the dependence on future channels but changes the
+numerical reference. Spatial Winograd combines different windows and
+changes the inputs to rounding. Transferring this mask to transformed
+coefficients would require a new dependency and numerical argument.
+
+\paragraph{How to falsify the proposed use.}
+Reject a dedicated path for this cut if weight bounds, early threshold
+information or a different legal traversal give the ordinary implementation
+the same useful early schedule. Reject it also if preparation and
+producer overlap hide the delayed work. The proposed integer design
+requires a real source of uncertain rows in the admission interval,
+not merely a large number of outliers. The constructed arrangements
+establish possibility for a class of post-activation inputs. They are
+not observations from SDXL.
+
+\paragraph{Evidence and derivation.}
+All linked experiments below are at revision \texttt{e2837e39a86b}.
+They supply the graph, resource envelope and earlier BF16 comparison.
+The mask rule, activation permutations, widths and capacity predictions
+above are derived in this note.
+\begin{itemize}
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency/README.md}{GroupNorm dependencies and the two im2col orders}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window/README.md}{Two-prefix control, output compaction and modeled completion times}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/sdxl_groupnorm_prefix_window.py}{Producer and consumer reservations} and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/scripts/sdxl_shortcut_layer_calendar.py}{tile and batch dimensions}.
+\item \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e2837e39a86b239eade8d4021a7a1c86c316a339/reports/statistics/2026-12-20-sdxl-groupnorm-stream/README.md}{Activation source and limits of the archived trace}.
+\end{itemize}
+\end{document}

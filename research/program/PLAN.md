@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5) · [Proof and construction](../results.md#late-activation-scale). Can a late activation scale justify a dedicated signed accumulation path on a local image or video workload?
-- **Known.** With one bank and no extra traffic, early projection cannot cut worst-case late panel reads in the stated model. A second narrow sum changes the feasible schedule. The storage proof alone gives no latency result.
-- **Next.** Identify an actual producer and matrix consumer where the unresolved scale delays issue. First try to eliminate that delay by producer-side reduction or scheduling. Compare the remaining window with waiting, two width-matched sums and concurrent correction at the same final output, ports and total traffic.
-- **Stop.** Reject this application if no window survives or ordinary paths dominate. Otherwise report the resource boundary and predicted decision before testing. The defense needs an implemented solution with results for a defined class.
+- **Focus V5** · [Application](ASSESSMENT.md#v5) · [Spatial admission](../results.md#spatial-admission). Does the extra live state change useful matrix work on an actual image or video graph?
+- **Known.** SDXL has a partial channel release. For the proposed scale, the spatial arrangement of crossings and known weights determine whether extra prefixes fit. The archive has shape and BF16 schedule evidence only.
+- **Next.** Before implementing hardware or collecting activations, check whether a compiler can admit the same useful work with independent widths, partial rows and earlier reductions. Identify the minimum deployment evidence that would distinguish the paths at matched output and cost.
+- **Stop.** If the best ordinary path covers the useful window, drop this device proposal. Otherwise require a real joint distribution of masks and weights and a completion comparison. Avoid further invented layouts.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Late demand changes the optimal arithmetic record. | Verify arithmetic and input assumptions on a domain graph. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Conditional failures and archive counterexamples exist. | Independently test a frozen consequence of the general rule. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Common preparation couples the reader subspaces. | Distinguish the shared decision from offline coding. |
-| [V5 · Application](ASSESSMENT.md#v5) | Late-scale correction trades state for weight access. | Establish a useful scheduling window on a real graph. |
+| [V5 · Application](ASSESSMENT.md#v5) | SDXL admits early Conv2 work under a spatial mask. | Can extra admission shorten completion? |
 
 ## Route through the work
 

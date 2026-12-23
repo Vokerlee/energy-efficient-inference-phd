@@ -120,6 +120,9 @@ reader seeing two events limits that gain to 4,608 model ticks.
 Text conditioning gives another bypass. In LTX, a fixed prompt
 cannot supply independent full-row refinement planes. Both LTX and
 SANA allow regeneration from a shared caption given weights and time.
+For [SDXL](../results.md#spatial-admission), ready GroupNorm channels
+expose a Conv2 prefix. At fixed histogram, spatial overlap and weight
+bounds can decide whether a signed correction admits extra batches.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -130,6 +133,7 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 
 **Missing.** Determine when local expansion, precomputed tables and
 selective restoration differ in attainable completion time under the
-same capacity, weight access and final quality constraints.
+same capacity, weight access and final quality constraints. Establish
+whether useful extra batches occur and survive partial admission.
 
-**Reviewed through.** [V5-008](history/V5.md#v5-008).
+**Reviewed through.** [V5-009](history/V5.md#v5-009).

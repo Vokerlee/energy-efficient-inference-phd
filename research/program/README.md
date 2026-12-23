@@ -75,6 +75,10 @@ or accumulate a narrow signed correction while each weight is present?
 The access law rules out a gain at fixed traffic with one bank. A
 weight-dependent correction changes that conclusion. Practical value
 requires an exposed delay in a real producer and consumer schedule.
+The [SDXL application](../results.md#spatial-admission) has a producer
+cut with early channels. It yields an admission condition depending on
+the spatial threshold mask and the known weight bounds. The unresolved
+question is whether the additional batches improve completion time.
 
 The [constructive argument](derivations/graph-to-precision-design.md)
 generates programs from local choices in a restricted class and predicts

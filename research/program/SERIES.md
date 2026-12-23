@@ -116,6 +116,8 @@ and matrix service.
 **Defense impact.** Supports V1, V2 and V5 by ruling out savings based on
 incompatible numerical and physical witnesses. The Winograd/im2col bank
 and return comparisons are applications of this obligation.
+[Spatial admission](history/V5.md#v5-009) depends on the window mask
+and static weight bounds. Packed capacity alone cannot establish speed.
 
 **Limit.** Most exact scheduling criteria fix the resource order, slots
 or permitted bypasses. They do not prove an architecture-wide exclusion.

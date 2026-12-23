@@ -49,6 +49,10 @@ prefix from the suffix. Compare waiting with a producer maximum,
 alternating panels, two range-sized sums and a concurrent signed correction.
 Charge peak live bits, ports, total reads and exposed service separately.
 The 42-bit limit concerns one encoded output at disclosure only.
+The [spatial test](../research/results.md#spatial-admission) needs
+the joint mask of ready sites, weight bounds, row packing and producer
+order. A shape trace cannot supply the mask. Keep modeled BF16 times
+separate from any proposed integer execution.
 
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed

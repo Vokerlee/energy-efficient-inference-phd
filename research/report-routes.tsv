@@ -126,4 +126,7 @@ reports/statistics/2026-12-20-glu-halo-layout	memory/case-other.md
 reports/statistics/2026-12-20-glu-normalized-receiver	receiver/application-sana.md
 reports/statistics/2026-12-20-sana-native-receiver	receiver/application-sana.md
 reports/statistics/2026-12-20-sana-residual-bank-last-read	receiver/application-sana.md
+reports/statistics/2026-12-20-sdxl-groupnorm-k-dependency	receiver/application-sdxl.md
+reports/statistics/2026-12-20-sdxl-groupnorm-prefix-window	receiver/application-sdxl.md
+reports/statistics/2026-12-20-sdxl-groupnorm-stream	receiver/application-sdxl.md
 reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.md
