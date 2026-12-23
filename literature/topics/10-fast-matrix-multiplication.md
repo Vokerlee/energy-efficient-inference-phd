@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Quadratic complexity](../papers/2013-blaeser-quadratic-complexity.md) explains why divisions alone cannot bypass the continuous product bound. A shared record must serve all later choices.
+
 [Restricted biclique covers](../papers/2018-epasto-restricted-biclique.md): Verify which resource is restricted before importing complexity results.
 
 [Generalized covering designs](../papers/2011-bailey-generalized-covering.md): Cover availability and executable zero-padded partial products have separate obligations.

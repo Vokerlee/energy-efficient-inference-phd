@@ -25,6 +25,8 @@ A09 and A10 govern how new evidence revises the first two groups.
 | A12 · Graph information | Direct matrix-to-vector transfer illustrates a choice of connections based on dependencies. | What can the compiler realize on the existing paths? |
 | A13 · Price of generality | Relate A01 and A06 through the cost of incompatible hardware requirements. | How much does joint support add beyond the hardest graph? |
 | A14 · Demonstration | Derive one original architecture with hardware quantization for an application class. A second domain can test transfer. | Which design choices change under different graph constraints? |
+| A15 · Design depth | Specify the data path and conditions that determine feasibility. | Which implementation detail can reverse the decision? |
+| A16 · Applied result | Anchor the defense in a bounded problem with a working solution and a comparison at matched quality and resources. | Where does the proposed solution win, tie or lose on a real workload? |
 
 The design space also includes alternative arithmetic, memory layouts and
 instruction support. No specific circuit, multiplication technology or hybrid

@@ -139,6 +139,8 @@ can attain optimal serial service. [Coded prefetch](history/V2.md#v2-174)
 obeys a fractional bound even after moving operations.
 [Arithmetic recovery](history/V2.md#v2-175) favors complete tiles
 or mixed partial sums depending on what the reader will need.
+A [late scale](history/V4.md#v4-021) trades extra reads for a
+narrow weight-dependent sum.
 
 **Basis.** [Collective error and bypass](history/V2.md#v2-171),
 [common deadline](history/V2.md#v2-170),
@@ -158,8 +160,7 @@ or mixed partial sums depending on what the reader will need.
 [family certificate](METHODS.md#certifying-choices-for-the-family) and
 [causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** V1, V2 and V5 connect through substitution costs
-in complete graph programs for a domain.
+**Defense impact.** V1, V2 and V5 share a substitution cost across graphs.
 
 **Limit.** Pairwise budgets assume known programs. Local construction
 requires reservations and a legal program per closed choice. Neither

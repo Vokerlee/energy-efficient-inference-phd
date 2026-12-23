@@ -1,0 +1,431 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\title{Projecting activations before the scale is known\\
+\large Shared preprocessing and the exact cost of revisiting weight panels}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+A vector producer streams activation panels to a matrix unit. A reduction
+over the whole group selects one of two scales. Should the matrix unit
+wait? We give a schedule that starts early, uses one accumulator per
+output and preserves the exact integer answer. We prove an optimal
+worst-case panel count under an explicit storage constraint, then
+identify when the extra work makes waiting preferable.
+
+\section{Contract and point of decision}
+Let $X$ have $M$ rows and $K$ columns, with finite entries. The integer
+matrix $W$ has shape $K\times N$ and entries in $[-127,127]$. Split the
+inner dimension into panels indexed by $j$. For a positive known step
+$\Delta$ define, elementwise,
+\[
+ q_\beta(x)=\operatorname{clip}_{[-127,127]}
+ \left(\operatorname{RN}_{\rm even}\left(\frac{x}{2^\beta\Delta}\right)\right),
+ \qquad
+ \beta=\mathbf 1\{\max_{x\in X}|x|>126\Delta\}.
+\]
+The reference computes $Y=q_\beta(X)W$ in exact integers and applies
+the selected scale and any bias once. The threshold reserves room for
+doubling a coarse code. This is a specified two-step quantizer. It may
+clip even at the larger step. We make no quality claim against other
+quantizers.
+
+A panel is pending if the threshold check for its entries has passed
+and the final flag is still unknown. Let $p$ denote the number of such panels before disclosure.
+First suppose all $p$ can finish projection before the flag arrives. A later entry can
+still force either decision. Check each incoming panel before using it
+speculatively. The first violation locks the coarse choice and its
+panel belongs to the ordinary suffix. An end marker without a violation
+locks the fine choice. Buffering and backpressure during repair must be
+priced.
+
+\paragraph{Two representations in the same units.}
+For a pending entry put $b_0=q_0(x)$, $b_1=2q_1(x)$ and $d=b_1-b_0$.
+Both representations have magnitude at most 126. They are within
+$1/2$ and $1$ of $x/\Delta$, respectively. Their integral difference
+therefore lies in $\{-1,0,1\}$. Compute both from the original input.
+For $x/\Delta=1.25$, rounding $q_0/2$ gives zero while $q_1=1$.
+Guard and sticky information must survive the first rounding.
+\newpage
+
+\section{One accumulator and a ternary correction}
+Use the same label $t_j\in\{0,1\}$ for an entire panel and alternate
+labels starting at zero. Let $B_{ij}=2^i q_i(X_j)$ and
+$D_j=B_{1j}-B_{0j}$ for the pending part. Retain the ternary
+matrices $D_j$ and one integer output matrix $H$. No weight-dependent
+information about this prefix is required in the side records.
+
+\begin{verbatim}
+H = 0
+for each pending panel j:
+    t = j mod 2                         # zero-based
+    form B0, B1 directly from X[j]
+    save D[j] = B1 - B0
+    H += B[t] @ W[j]
+when beta is known:
+    for each pending j with (j mod 2) != beta:
+        H += (beta - (j mod 2)) * D[j] @ W[j]
+    if beta == 1: H = H / 2             # exact signed division
+    for each remaining j: H += q_beta(X[j]) @ W[j]
+return H
+\end{verbatim}
+
+\paragraph{Correctness.}
+The update replaces $B_{t_j j}$ by
+$B_{t_j j}+(\beta-t_j)D_j=B_{\beta j}$. Consequently the repaired
+prefix equals $2^\beta\sum_{j<p}q_\beta(X_j)W_j$. When $\beta=1$,
+every prefix entry is even. Divide before adding the ordinary suffix,
+which may contain coarse codes of magnitude 127. The conservative
+condition $127^2 K\le 2^{31}-1$ suffices for signed 32-bit accumulation
+starting at zero, even during repair. Each pending term contributes at
+most $(126+1)127$ in absolute value across both passes. Reserve separate
+headroom for bias. Saturating intermediate arithmetic or floating-point
+reassociation would require a new proof.
+
+\paragraph{Example.}
+Take two scalar panels with $X_j/\Delta=1,3$ and weights $5,7$.
+Their lifted pairs are $(1,0)$ and $(3,4)$. Early accumulation gives
+$H=5+28=33$. Fine selection subtracts 7 and gives 26. Coarse selection
+subtracts 5 and divides 28 by two, giving 14. Both agree with direct
+quantization, including ties. The unknown suffix contributes separately.
+
+\paragraph{Cost in whole panels.}
+There are $p$ early projections and at most $\lceil p/2\rceil$ late
+corrections. Panels with zero correction may be skipped. The bound
+holds even when the violation time is unknown. A correction still
+needs the corresponding weights. A two-bit unpacker feeding an ordinary
+integer matrix path does not by itself reduce matrix service time.
+\newpage
+
+\section{Why adaptive rereads cannot always do better}
+At disclosure, let $B$ bits include \emph{all} state depending on the
+prefix weights that remains accessible without rereading them. This
+includes any cached weights, control choices and precomputed metadata.
+Other retained data may be arbitrary functions of the activations.
+A probe reveals one whole original weight panel. Each answer may
+determine the next address. The algorithm is deterministic and exact
+for every allowed weight matrix. There is no hidden weight-specific
+program. Suffix weights can be zero, with the suffix activation chosen
+to force either flag from an identical prefix.
+
+\begin{theorem}
+Suppose each pending panel independently admits $R$ different pairs
+of prefix contributions at fixed activations, one contribution per
+flag. Let $t_0,t_1$ bound the number of late probes under each choice.
+If $B<\log_2 R$, then $t_0+t_1\ge p$. Hence some input and
+choice require at least $\lceil p/2\rceil$ probes.
+\end{theorem}
+\begin{proof}
+Choose one representative weight panel per pair at each position,
+giving $R^p$ independent configurations. Run both continuations from
+the same saved state. Record only the answer at the first access to
+each distinct panel across the two executions. The state and preceding
+answers determine the addresses, repeats and stopping decisions.
+Suppose $t_0+t_1<p$. After both executions, extend the transcript
+by revealing unseen panels in index order until exactly $p-1$ distinct
+panels have been revealed. The two outputs give the two sums of
+contributions. Subtract the known $p-1$ pairs to recover the last
+pair and hence its representative. Thus the original configuration
+is encoded injectively by the state and $p-1$ symbols, implying
+$R^p\le 2^B R^{p-1}$, a contradiction.
+\end{proof}
+
+\paragraph{Finite integer witness.}
+For one row in a 256-entry panel take 128 entries equal to $\Delta$,
+127 equal to $126\Delta$ and one equal to $2\Delta$.
+In one output column let $a,b$ be the weight sums on the first two
+groups and $c$ the last weight restricted to $0,\ldots,62$.
+The fine and coarse integer contributions are
+\[
+  (a+126b+2c,\ 63b+c).
+\]
+The second coordinate recovers $b,c$ by Euclidean division and the
+first then recovers $a$. All sums from $-127n$ to $127n$ occur for
+$n$ signed weights. Independent columns give
+\[
+ R=\big[(254\cdot128+1)(254\cdot127+1)\,63\big]^N > 2^{32N}.
+\]
+Thus one 32-bit accumulator per output and weight-independent side
+data attain the minimax count. The proof covers nonlinear encoding
+and adaptive addresses. It bounds panel access, even if arithmetic
+after a probe is free. Two full saved results can bypass it entirely.
+\newpage
+
+\section{How much late service can early work buy?}
+Consider $p$ pending panels in the integer witness model. Allow at most
+$U$ panel accesses before disclosure and $p+F$ in total, on every
+execution. Here $U,F$ are nonnegative integers. Each early access allows
+one complete panel projection. All information about these weights
+must be obtained by the counted accesses, starting from a common
+weight-independent state. Allow storage of the activations or both
+codes for panels left untouched. Count only probes of these $p$ panels.
+
+\begin{theorem}
+With one 32-bit accumulator per output as the weight-dependent budget
+and the one-row witness dimensions, the exact minimum worst-case late
+access count is
+\[
+  T^*(p,U,F)=p-\min\{\lfloor U/2\rfloor,F,\lfloor p/2\rfloor\}.
+\]
+\end{theorem}
+\begin{proof}
+The encoding proof implies that on some one prefix configuration
+the union of the two late executions covers all $p$ panels. Otherwise
+the same $p-1$ symbol encoding would always work. Let $u$ be the number
+of distinct early panels on that configuration. Each of the $p-u$
+untouched panels must be read by \emph{both} continuations. Indeed,
+changing an unread panel can change the requested sum while leaving
+the entire execution unchanged. Each flag has a nonconstant contribution
+on each panel of the witness. Thus the sum of late counts is at least
+$p+(p-u)$. One execution needs at least $p-\lfloor u/2\rfloor$ late
+accesses, and at least $p+\lceil u/2\rceil$ accesses in total. Apply
+$u\le \min(U,p)$ and the total cap.
+
+Conversely, let $g$ denote the minimum in the formula. Issue $2g$
+panels early with alternating labels. Repair $g$ and process the
+remaining $p-2g$ normally after disclosure. This uses $p+g$ accesses
+in total and $p-g$ late. No early information about the flag is needed.
+\end{proof}
+
+\paragraph{A decision with a negative answer.}
+Each guaranteed late panel removed costs two early slots and one
+additional access overall. With a fixed traffic budget $F=0$, starting
+early cannot improve worst-case late access under this state contract.
+For $p=4$, four early slots and just one extra access, issue two panels
+early and leave three late. Issuing four early would violate the
+budget. The formula prices accesses at a declared memory boundary.
+A retained weight tile, a compressed weight-dependent cache or an
+earlier maximum can change the contract.
+
+\newpage
+\section{When would the design change?}
+For several rows the upper bound still holds with a common flag.
+For $M\le3$ rows in a 256-entry panel, allocate disjoint groups of
+$40,39,1$ entries per row in the witness and set all other activations
+in that row to zero. Each row-column pair then has
+$(254\cdot40+1)(254\cdot39+1)\,63>2^{32}$ possibilities.
+Independence gives $R>2^{32MN}$. For a large jointly encoded batch
+the proof can fail. For instance, a $128\times N$ bank of 32-bit words
+has room for an entire $256\times N$ byte panel. A row-local restriction
+would require architectural justification. A fixed network with
+weight-specific tables also requires separate analysis.
+
+\begin{center}
+\small
+\begin{tabular}{lccc}
+\hline
+Prefix policy & Early panels & Worst late panels & Early output banks\\
+\hline
+Wait for the flag & 0 & $p$ & 0\\
+Predict fine, retain differences & $p$ & $p$ & 1\\
+Alternate, retain differences & $p$ & $\lceil p/2\rceil$ & 1\\
+Keep two disjoint partial sums & $p$ & $\lceil p/2\rceil$ & 2\\
+Finish both candidates & $2p$ & 0 & 2\\
+\hline
+\end{tabular}
+\end{center}
+The two partial sums each need the missing code panels or a reread.
+Waiting can keep both candidate codes in nine bits per pending entry.
+Store the eight-bit fine code and, for an odd code, one bit selecting
+the adjacent even value. For even codes the lifted coarse code is fixed.
+Source retention or an earlier producer maximum may make that buffer
+unnecessary.
+
+\paragraph{Illustrative budget.}
+For one row, $N=128$ and four pending panels of 256 entries,
+the mixed schedule holds 512 bytes of accumulator and 256 bytes of
+packed differences. Packed waiting holds 1,152 bytes for the candidate
+codes before disclosure. These are simultaneous prefix payloads.
+A waiting path can reuse source memory and also needs output space
+when it starts. Two late dense corrections read 64 KiB of byte weights
+after 128 KiB of early reads. Waiting reads 128 KiB once. Total weight
+traffic can therefore rise by half at the chosen boundary.
+
+\paragraph{Decision rule.}
+Let $L$ be exposed service time for a waiting panel, $C$ for a
+correction, and $E$ the net additional exposed time for displacement,
+packing, shift, stalls, rereads outside panel service and suffix
+interference. For additive service and equal common work the mixed path
+beats waiting in worst-case latency exactly when
+$\lceil p/2\rceil C+E<pL$. With $p=4$ and $C=L$ this requires $E<2L$.
+A busy matrix path with $E\ge pL$ loses. Test producer-side maximum
+reduction, retention, earlier scheduling and two-bank alternatives
+before attributing any gain to this design. No measured latency
+or deployment advantage follows from the count.
+\newpage
+
+\section{A way around the bound with a narrow accumulator}
+The previous lower bound limits weight-dependent state. The same
+number of physical bits can serve a different purpose. While $W_j$
+is available, accumulate both
+\[
+ H_0=\sum_{j<p} B_{0j}W_j,\qquad
+ G=\sum_{j<p}D_jW_j .
+\]
+Keep $H_0$ in the usual output bank. Store $G$ instead of $D_0,\ldots,
+D_{p-1}$. On disclosure return $H_0$ or $(H_0+G)/2$ for the prefix.
+The latter division is exact by the identity on page 2. The suffix is
+unchanged. This exchanges rereads for concurrent signed additions.
+The proof on page 3 no longer applies because $G$ depends on weights.
+
+\paragraph{Sizing from the graph.}
+Let $k$ be the total number of pending input coordinates per row.
+Each signed correction contributes at most 127 in magnitude, so an
+ordinary signed lane of width
+\[
+ b(k)=1+\lceil\log_2(127k+1)\rceil
+\]
+suffices at every prefix. This is tight for an independent two's
+complement lane since all $k$ products can equal $+127$. With $M$
+rows, $N$ outputs and dense two-bit differences, the extra payloads
+are $MNb(k)$ and $2Mk$ bits, respectively. Prefer the narrow sum on
+payload grounds exactly when $Nb(k)<2k$. Size from the largest
+permitted pending prefix, or specify an overflow path. The comparison
+does not apply to entropy-coded or rereadable differences.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$k$ & $N$ & $b(k)$ & Differences per row & Narrow sum per row\\
+\hline
+1024 & 128 & 18 & 256 bytes & 288 bytes\\
+1280 & 128 & 19 & 320 bytes & 304 bytes\\
+1280 & 256 & 19 & 320 bytes & 608 bytes\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Architectural decision.}
+For a known 1,280-coordinate prefix and 128 outputs, a 320-byte
+side budget can hold 128 packed 19-bit lanes. With a concurrent
+correction path and five early slots, five panel reads suffice and
+none are late. The same traffic cap forces five late reads under the
+single-bank contract on page 4. A 32-bit second bank needs 512 bytes.
+Rounding each lane up to 24 bits would cost 384 bytes and reverse the
+capacity decision. Both ordinary answers also fit in 51 bits with
+tailored widths. Page 7 compares tighter encodings.
+
+A sign-controlled add or subtract is needed per nonzero correction
+and output, with local weight reuse, independent accumulation bandwidth
+and a final vector merge. If the weight path must issue twice, or
+if a producer reduction already resolves the flag, the service case
+can disappear. A result about packed payloads alone cannot establish
+area, cycles or energy on a device.
+
+\newpage
+\section{How many bits are really needed to avoid rereads?}
+Consider a single row of $k$ pending entries and one output, allowing
+arbitrary encodings at disclosure. All activation-only information is
+free. The weights can vary independently. Let $Q=\sum_i q_1(x_i)w_i$
+and $G=\sum_i d_iw_i$. The two possible integer answers are $2Q-G$
+and $Q$. Recovering both is equivalent to recovering $(Q,G)$.
+
+\begin{theorem}
+For $k=1280$ the minimum fixed number of weight-dependent bits for
+zero late reads is exactly 42 per independently encoded output.
+\end{theorem}
+\begin{proof}
+For a lower bound take $a=640$ entries of $125\Delta$, $b=639$
+of $123\Delta$ and one of $2\Delta$. Ties to even give respective
+$(q_1,d)$ pairs $(62,-1),(62,1),(1,0)$. Write $r,s$ for the
+first two weight sums and restrict the last weight $c$ to $0,\ldots,123$.
+Then $Q=62(r+s)+c$ and $G=s-r$. Since $Q-62G=124r+c$,
+all triples are distinguishable. An exact record must distinguish
+\[
+ 124(254a+1)(254b+1)>2^{41}
+\]
+pairs, even if the two choices are never requested together.
+
+For any activation row let $U=Q+63G$, $V=Q-63G$ and let $A,C$
+be sums of the absolute input coefficients of $U,V$, respectively.
+Since $|q_1|\le63$ and $|d|\le1$,
+\[
+ A+C=\sum_i 2\max\{|q_1(x_i)|,63|d_i|\}\le126k.
+\]
+There are at most $254A+1$ integers $U$. For each such value,
+$V\equiv U\pmod{126}$ and $|V|\le127C$, giving at most
+$\lfloor254C/126\rfloor+1$ choices. Index $U$ by its offset from
+$-127A$, then index $V$ from the first admissible residue in its
+interval. Pack the two indices in mixed radix. The number of codes is
+\[
+ (254A+1)(\lfloor254C/126\rfloor+1)
+ \le \frac{(254\cdot126k+127)^2}{4\cdot126}<2^{42}.
+\]
+The bound uses the arithmetic and geometric mean inequality.
+Unpacking recovers $Q=(U+V)/2$ and $G=(U-V)/126$.
+\end{proof}
+
+\paragraph{Choice of implementation.}
+At this width, independent fine and coarse signed accumulators need
+$26+25=51$ bits. Keeping $Q$ and $G$ takes $25+19=44$ bits with
+simple signed lanes. The last two bits saved by packing require
+row-dependent bounds and coding. The theorem concerns the state at
+disclosure, not peak arithmetic scratch space. Joint encoding across
+columns can change whole-bit rounding. The general upper bound above
+and the lower construction with $a+b=k-1$ apply to other lengths
+without asserting that both round to the same width.
+
+\newpage
+\section{Relation to arithmetic preprocessing}
+There is a complementary continuous problem. A common record is
+prepared before a reader is chosen. Afterward all inputs are available
+but the reader has a limited number of nonlinear operations. The
+following reduction separates the shared choice from the classical
+quadratic complexity in Bl\"aser, Theorem 4.1, crediting Strassen.
+
+Let $F_i(u)$ be finitely many vector-valued homogeneous quadratic maps
+over $\R$. Write $\mu(G)$ for the minimum number of products of
+homogeneous linear forms whose linear span contains every component
+of $G$. Common preprocessing may store $s$ arbitrary twice continuously
+differentiable scalars $z$. All readers are possible on the same open
+set. On a common smooth patch let affine operations be free and each
+scalar product, division by a nonzero scalar expression, or smooth
+unary gate cost one. A reader must return its map exactly.
+
+\begin{theorem}
+Reader budgets $t_i$ are jointly feasible if and only if there are
+$s$ common scalar homogeneous quadratics $Z$ and constant matrices
+$A_i$ such that $\mu(F_i-A_i Z)\le t_i$ for every $i$.
+\end{theorem}
+\begin{proof}
+At one common point take the quadratic Taylor part
+$Q(g)=\tfrac12 d^2g[u,u]$ in direction $u$ and set $Z=Q(z)$.
+A product adds only the product of first differentials to the span
+of earlier quadratic parts. A smooth unary gate adds at most one
+square. For $y=a/b$, differentiating $by=a$ gives
+\[
+ Q(y)=(Q(a)-y Q(b)-db[u]\,dy[u])/b.
+\]
+Undifferentiated values here are constants at the chosen point.
+Thus each reader adds at most $t_i$ products to the same $Z$.
+Homogeneity gives $Q(F_i)=F_i(u)$. Conversely store $Z$ and evaluate
+the residual products of the selected reader.
+\end{proof}
+
+For a single $m$-output map the optimal remaining cost is
+$\min_L\mu(LF)$ over full row rank $L$ with $(m-s)_+$ rows.
+Annihilate the stored coefficient matrix for necessity. For sufficiency
+complete $L$ to a basis and store the missing components. The spatial
+result in note 38 still needs minimization over output subspaces.
+For late selection individual minima need not coexist. Each of two
+independent scalar quadratics fits in one slot separately, but no
+single quadratic spans both. This motivates shared partial sums.
+The discrete proof on page 3 uses its own finite alphabet and access
+contract because rounding and frozen weights invalidate the smooth
+arithmetic argument.
+
+\paragraph{Sources.}
+\href{https://theoryofcomputing.org/articles/gs005/gs005.pdf\#page=14}
+{M. Bl\"aser, \emph{Fast Matrix Multiplication} (2013), Sect.~4.1},
+for the classical arithmetic comparison.
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/3159ee8b6c693f7ce0a5ae6a1635d7e4d29bdc26/notes/core/reconstruction-with-full-operand-access.pdf}
+{Note 38, \emph{How much work can retained state save?}},
+for the earlier two recovery problems. The schedule, counting argument
+and service example above are derived here.
+\end{document}

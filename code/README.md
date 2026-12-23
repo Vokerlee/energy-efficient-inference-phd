@@ -43,6 +43,13 @@ linear transforms, numerical overhead, memory and packed issues before
 translating fewer variable products into cycles. A compiler that can
 absorb frozen weights into free linear maps breaks the product bound.
 
+For [late quantization](../notes/core/shared-preprocessing-and-late-scales.pdf)
+match direct ties-to-even rounding at both steps. Separate the pending
+prefix from the suffix. Compare waiting with a producer maximum,
+alternating panels, two range-sized sums and a concurrent signed correction.
+Charge peak live bits, ports, total reads and exposed service separately.
+The 42-bit limit concerns one encoded output at disclosure only.
+
 For a maximum over scores, [step 31](../notes/core/score-observations-and-placement.pdf)
 distinguishes computing one comparison from reading a bit of a completed
 index. Count partial reductions already available before applying it.

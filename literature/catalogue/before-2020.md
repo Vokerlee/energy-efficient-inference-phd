@@ -176,6 +176,7 @@
 | 2013 | [Real-Time Coding With Limited Lookahead](../papers/2013-asnani-real-time-lookahead.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2013 | [Nested Product Decomposition of Quasiseparable Matrices](../papers/2013-bella-nested-product.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2013 | [On the concentration of the missing mass](../papers/2013-berend-kontorovich-kearns-saul.md) | [04](../topics/04-dynamic-activation-quantization.md) · [13](../topics/13-end-to-end-quality.md) |
+| 2013 | [Fast Matrix Multiplication](../papers/2013-blaeser-quadratic-complexity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2013 | [On Ziv's rounding test](../papers/2013-dinechin-ziv-test.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2013 | [Robustness analysis of finite precision implementations](../papers/2013-goubault-fluctuat-unstable-tests.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2013 | [A Level Set Approach to Integer Nonlinear Optimization](../papers/2013-hubner-level-set-rounding.md) | [13](../topics/13-end-to-end-quality.md) |
