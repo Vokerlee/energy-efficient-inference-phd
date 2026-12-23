@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Memory while opening shared projections\\
+\large Why a stream can need twice its largest static cover}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+A vector operation emits a stream of activation panels. Several matrix
+outputs use each panel. Keeping an input is an alternative to opening
+each sum that needs it. Can the cheapest choice at each instant be
+realized over time? We give a lower bound for arbitrary incidence
+patterns, an exact switching rule for common inputs, and a family in
+which the transient occupancy determines whether compression helps.
+
+\section{Storage and arithmetic contract}
+The inputs $x_1,\ldots,x_m$ arrive once, in that order. Record $i$
+occupies $a_i>0$ bytes. A bipartite graph specifies which output
+accumulators $j$ consume each record. Output $j$ occupies $b_j>0$
+bytes from its first contribution until its last. It then leaves
+immediately. A typical update adds $x_i W_{ij}$ to an output vector.
+Nonlinear vector operations may generate the records or consume the
+results. Each output processes its own incident edges once, in input
+order. Weight access, edge time and output drain time are unrestricted
+in the capacity calculation.
+
+There is one fungible store. Inputs and accumulators have disjoint
+allocations through an update, including its first and last contribution.
+Until stated otherwise there is no spill, regeneration, alternate
+representation, partial release within a record or in-place overwrite.
+Whole records have their declared aligned sizes. The producer may wait
+between emissions. At event $t$ it replaces its previous reserved
+footprint by $D_t\ge0$ bytes and delivers the next record, before
+any matrix action at that event. A producer with an internal transient
+must charge it separately. The initial reserve is $D_0$.
+
+\paragraph{Question.}
+Let $B^*$ be the least peak storage achievable by a legal schedule.
+Opening a sum means giving it its first contribution. We allow a
+compiler to delay opening, to choose which outputs to open first
+and to issue updates one edge at a time. The memory of a sum cannot
+be reassigned until the result is complete. For now take $D_t=0$.
+
+\newpage
+\section{From one cut to an executable stream}
+At the cut after input $t$, write $P_t$ for the inputs delivered so
+far and $U_t$ for outputs with at least one future input. For any set
+$S$ of outputs, $N(S)$ denotes all their input neighbors. Use $a$
+and $b$ on sets to denote sums of the corresponding sizes.
+If $S\subseteq U_t$ remains unopened, all inputs in $P_t\cap N(S)$
+must survive, along with the sums in $U_t\setminus S$. Put
+\[
+ f_t(S)=a(P_t\cap N(S))+b(U_t\setminus S),\qquad
+ C_t=\min_{S\subseteq U_t} f_t(S),\qquad C=\max_t C_t .
+\]
+This is a weighted vertex cover of the crossing edges. A minimum
+can be found by a cut with input and output capacities equal to
+their sizes and an arc larger than the total size on each dependency.
+The source connects to inputs, inputs to outputs and outputs to the sink.
+
+\begin{theorem}
+Let $a_*=\max_i a_i$ and $b_*=\max_j b_j$. Then
+\[
+ C\le B^*\le 2C+a_*+b_* .
+\]
+If every input has at most one consumer, the upper bound improves
+to $C+a_*+b_*$.
+\end{theorem}
+\begin{proof}
+The covering argument proves necessity. For sufficiency, take the
+largest minimizing set $S_t$ under inclusion. Such a set exists
+because the cost of a union of neighborhoods is submodular and the
+second term is modular. More explicitly, for $S\subseteq U_t$ and
+$R\subseteq U_{t+1}$,
+\[
+ f_t(S\cup R)+f_{t+1}(S\cap R)\le f_t(S)+f_{t+1}(R).
+\]
+Each old input verifies the inequality by its two incidence indicators.
+A newly delivered input is counted on the left only for the intersection.
+Output costs balance since $U_{t+1}\subseteq U_t$. Taking both sets
+optimal proves union closure at a single cut by the same argument,
+and gives $S_{t+1}\subseteq S_t$ by maximality.
+
+Thus an open sum never has to close and reopen. An old input required
+by the new cover was also kept by the old one. On arrival, finish
+departing outputs first, one at a time. For a newly opened output,
+all its previous inputs are available. Process them in order and
+include the new input if needed. Extend existing sums and discard
+unneeded inputs. The union of consecutive covers, the incoming panel
+and at most one temporary final output suffice. If inputs are private,
+each surviving output can switch from its own old inputs to a sum
+independently. Apply all reductions in footprint first, then increases,
+with one temporary output. Old inputs used in such a conversion are
+disjoint. The peak apart from the two temporary records is then at
+most the larger endpoint cost.
+\end{proof}
+
+\newpage
+\section{Exact switching rule for dense projection groups}
+Now include the producer reserve. Let every one of $n$ outputs use
+all $m\ge2$ inputs. This includes one activation row feeding several
+blocks of output channels. Write $A_i=\sum_{k=1}^i a_k$, $A_0=0$,
+$O=\sum_{j=1}^n b_j$. Work may occur between successive arrivals.
+The final reserve $D_m$ remains until the group drains.
+
+\begin{theorem}
+It suffices to compare one switch after arrival $s$ for each
+$1\le s<m$ and a terminal policy that waits for all inputs. Their
+optimal peak is
+\begin{align*}
+ B_s&=\max\left\{
+   \max_{0\le i<s}(D_i+A_i),\
+   D_s+A_s+O,\
+   \max_{s<i\le m}(D_i+O+a_i)\right\},\\
+ B_{\rm end}&=\max\left\{\max_{0\le i<m}(D_i+A_i),\
+                         D_m+A_m+b_*\right\},\\
+ B^*&=\min\{B_{\rm end}, B_1,\ldots,B_{m-1}\}.
+\end{align*}
+Prefix and suffix maxima give all choices in linear time.
+\end{theorem}
+\begin{proof}
+Consider the first event $s$ after which every output has started
+before the final arrival. Until the last output starts, every input
+is still needed by that output. No earlier opening frees even one
+of them. At its first contribution, all input records seen so far
+coexist with all $n$ output allocations. At each subsequent arrival,
+every output is still live just before processing the incoming panel,
+including the final one. These are precisely the three lower bounds
+in $B_s$.
+
+Wait until $s$, allocate the sums and sweep the buffered inputs in
+order across every output. Release each panel after its last use.
+Apply later inputs to all sums on arrival. This achieves $B_s$
+without changing any output's addition order.
+
+If some output is unopened at the last arrival, all inputs reach that
+arrival. The largest output either is already live or needs its first
+allocation before the inputs can be discarded. Waiting and computing
+one complete output at a time attains $B_{\rm end}$.
+\end{proof}
+\noindent
+When several outputs are unopened at the end, every input is still
+needed until the last of those outputs starts. The terminal choice
+may be substantially slower on a matrix array. The formula says when
+it fits, without assigning it free weight programming.
+
+\newpage
+\section{A sharp gap and a cost of spilling}
+Consider $n\ge2$ equal sums of size $b$, equal records of size
+$0<a\le b$, $m>n$, and a producer with
+\[
+ D_i=(n-i)_+ b,\qquad (x)_+=\max(0,x).
+\]
+For example, the producer consumes one reserved vector of size $b$
+per emission for the first $n$ events. It may keep earlier data live
+for another branch until then. This profile must follow from a
+dependency or a specified interface. If the compiler can release
+that branch earlier, it must be allowed to do so.
+
+At each cut the best separate choice costs $D_i+\min(ia,nb)$ for
+$i<m$. Including $D_0$, the largest such cost is $nb$. For the
+actual transition, $D_s+sa$ decreases up to $n$ and increases
+thereafter. The other terms at $s=n$ fit. Hence
+\[
+ B^*=\min\{n(b+a),\,\max(nb,ma+b)\}.
+\]
+For a long enough stream, $ma+b\ge n(b+a)$, this is $n(b+a)$.
+At $a=b$ it is twice the largest minimum at any cut. Even with
+perfectly matched precision and no reorder restrictions within an
+arrival, the conversion itself can dominate.
+
+\paragraph{Realizing the gap without a reserved footprint.}
+First emit $n$ independent unit records. Each has one private output
+which also needs a private second unit record. Emit a common unit
+input and then a private second record to finish one private output,
+repeating this $n$ times. Continue the common stream to $m\ge 2n$
+inputs. Every common input feeds $n$ common unit outputs.
+With all sizes one and $D_i=0$, the maximum cover costs $n+1$.
+If all common sums start before the last common arrival, consider
+the last opening, after $t$ common inputs. At least $(n-t)_+$
+private records or sums, all $t$ common inputs and all $n$ common
+sums must then coexist. Otherwise the final common input meets at
+least $2n$ common inputs including itself. Thus $B^*\ge2n$.
+The ratio tends to two. No smaller universal factor can replace
+two in Theorem 1 with constant scratch for unit records.
+
+\paragraph{External service.}
+Return to the reserved profile with a long stream. If a local budget
+$B$ is supplemented by $E$ bytes of writes to backing, replacing
+backing by $E$ extra local bytes can reproduce the schedule. Thus
+$E\ge B^*-B$. Every evicted live record must also be read back.
+For $B=nb+ka$ with integer $1\le k\le n$, keep the first $k$ inputs
+and evict the other $n-k$ of the first $n$. Open all sums on the
+retained prefix and reload the rest in order, one at a time. This
+uses exactly $(n-k)a$ bytes in each direction and fits the budget.
+
+\newpage
+\section{A decision about precision, storage and issue}
+Take $n=8$ output blocks, each holding 128 signed 32-bit sums
+($b=512$ bytes), and $m=32$ input panels of 128 signed 8-bit codes.
+Compare the same codes sign-extended to 16 bits in storage and packed
+as bytes. The arithmetic, addition order and group of outputs are
+identical. Only storage changes. Assume the packed path can sign-extend
+at consumption without an additional persistent copy. The producer
+releases one reserved vector per event for the first eight events.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity & Extended & Packed\\
+\midrule
+Bytes per panel $a$ & 256 & 128\\
+Largest separate cut including reserves & 4096 & 4096\\
+Peak for joint opening & 6144 & 5120\\
+Peak if waiting for all inputs & 8704 & 4608\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 4608 local bytes, only the packed terminal schedule fits without
+spilling. For the extended path $k=2$, so an optimal spilling schedule
+writes 1536 bytes and reads them again. Increase $m$ to 40 with the
+same block widths. The joint peaks stay fixed, but waiting with packed
+panels now needs 5632 bytes. Both paths are in the long-stream regime.
+The packed path needs 512 bytes in each direction at the same local
+budget. At 5120 bytes it can instead open all sums at event eight and
+use no backing. These are analytical predictions for a specified
+profile. They are neither timings nor a quality comparison of different
+quantizers.
+
+\paragraph{Consequences for a device.}
+A store sized from independent cut minima misses the decision in the
+table. The producer's release profile and whether panels are needed
+by several outputs determine the extra storage. A separate input and
+output SRAM cannot automatically lend space in either direction.
+Realizing the pooled result requires a shared allocation mechanism
+or explicit bank placement. The
+\href{weight-programming-and-accumulator-spills.pdf}{panel scheduling bound}
+prices repeated weights for rows with one common set of weight blocks.
+Here different output channels use different blocks. It would be
+incorrect to insert their count as the number of rows in that bound.
+The next physical check must include both indices, staging, decoding,
+weight access and time constraints. If the scale is unavailable at
+arrival, the source must retain a valid precursor or delay packing.
+
+\paragraph{Basis and scope.}
+Razgon's \href{https://arxiv.org/pdf/1510.02951}{Section 5, Lemma 4 and
+Theorem 7} relates consistent covers on successive cuts of a vertex
+order to path decompositions. Theorem 1 adapts that proof pattern to
+weighted input arrivals and prescribed output retirement, giving the
+derivation explicitly. Partial reductions are also modeled by
+\href{https://arxiv.org/abs/2506.10854}{Papp, Sobczyk and Yzelman}.
+The timing of the joint allocation, the terminal alternative and the
+spill formula above follow from the stated one-pass contract. Neither
+prior result supplies a timing model for this device.
+\end{document}

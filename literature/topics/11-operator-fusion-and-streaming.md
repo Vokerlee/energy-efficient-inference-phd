@@ -418,6 +418,8 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
 
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Streaming state as a one-way message is an established acquisition-memory lower-bound method; a small completed observation does not guarantee small forward working state.
+- [Razgon](../papers/2017-razgon-matching-width.md) relates consistent covers on consecutive cuts to pathwidth. In a streamed tensor projection, charge the storage needed to turn held inputs into live sums between those cuts.
+
 - [Radhakrishnan, Sen and Venkatesh](../papers/2001-radhakrishnan-membership.md) bound how many independent membership tests a limited number of adaptive bit reads can support. For a tensor reader, derive the distinctions from numerical tolerance and count the full accessible word.
 
 - [`budiu2023dbsp`](../papers/2023-budiu-dbsp.md): General incremental composition and custom primitive optimization are prior; numerical efficiency needs a specific proof.

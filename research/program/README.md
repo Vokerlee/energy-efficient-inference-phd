@@ -8,7 +8,9 @@ a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
 For a worked link from a numerical constraint to a resource decision,
-see [weight programming and spills](../results.md#matrix-panel-traffic).
+see [weight programming and spills](../results.md#matrix-panel-traffic)
+and [streamed inputs](../results.md#opening-shared-projections). The first
+varies rows sharing weights. The second varies outputs sharing inputs.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require

@@ -43,11 +43,12 @@ unpriced.
 ## V2
 
 **Answer.** Partial. Reader information constrains feedback, order
-and prefetch. With resident operands, one rank bound favors complete
-outputs for spatial recovery and mixed partial sums for a late choice
-among independent rows.
+and prefetch. Rank favors full spatial outputs or mixed sums for late
+row choice. With streamed inputs the last opening forces overlap.
+A dense group admits an exact peak under fixed releases.
 
-**Basis.** [Arithmetic](../results.md#arithmetic-recovery),
+**Basis.** [Opening sums](../results.md#opening-shared-projections),
+[arithmetic](../results.md#arithmetic-recovery),
 [prefetch](../results.md#feedback-and-prefetch),
 [feedback](../results.md#precision-feedback),
 [finite codes](../results.md#finite-activation-codes),
@@ -66,11 +67,10 @@ among independent rows.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Connect the exact product model to finite arithmetic,
-exposed deadlines and trained graphs. Frozen coefficients can remove
-its lower bound. Joint inputs and final distinctions need validation.
+**Missing.** Validate finite arithmetic, trained graph inputs, final
+distinctions and deadlines. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-175](history/V2.md#v2-175).
+**Reviewed through.** [V2-176](history/V2.md#v2-176).
 
 ## V3
 
