@@ -18,6 +18,9 @@ capacity required during the conversion of shared inputs into sums.
 result storage to operands against interleaved expansion groups.
 A [staged implementation](../research/results.md#staged-operands)
 can equal the direct deadlines at an additional local transfer cost.
+[Step 43](../research/results.md#precision-by-producer-order) keeps the
+consumer order fixed and tests whether changing production order can
+protect more precision with the same general memory traffic.
 
 For a late branch, [step 30](../notes/core/routing-and-retained-activations.pdf) predicts when
 only partial route selection fits. Before applying it, identify which

@@ -42,13 +42,13 @@ unpriced.
 
 ## V2
 
-**Answer.** Partial. Reader information constrains feedback, order
-and prefetch. Rank favors full spatial outputs or mixed sums for late
-row choice. With streamed inputs the last opening forces overlap.
-A dense group admits an exact peak under fixed releases.
+**Answer.** Partial. Shared operands can force overlap. With
+independent error boxes, [receiver constraints](../results.md#precision-by-producer-order)
+select groups worth protecting. Producer order then determines
+the cost and how much information is needed before release.
 
-**Basis.** [Opening sums](../results.md#opening-shared-projections),
-[arithmetic](../results.md#arithmetic-recovery),
+**Basis.** [Overlap](../results.md#opening-shared-projections),
+[rank](../results.md#arithmetic-recovery),
 [prefetch](../results.md#feedback-and-prefetch),
 [feedback](../results.md#precision-feedback),
 [finite codes](../results.md#finite-activation-codes),
@@ -70,7 +70,7 @@ A dense group admits an exact peak under fixed releases.
 **Missing.** Validate finite arithmetic, trained graph inputs, final
 distinctions and deadlines. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-176](history/V2.md#v2-176).
+**Reviewed through.** [V2-177](history/V2.md#v2-177).
 
 ## V3
 

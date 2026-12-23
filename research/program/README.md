@@ -12,7 +12,9 @@ see [weight programming and spills](../results.md#matrix-panel-traffic)
 and [streamed inputs](../results.md#opening-shared-projections). The first
 varies rows sharing weights. The second varies outputs sharing inputs.
 [The combined case](../results.md#operand-residency) determines which
-records to keep and which to write to backing.
+records to keep and which to write to backing. The
+[precision rule](../results.md#precision-by-producer-order) chooses which
+record can stay precise and how early the receiver has to narrow the choice.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require

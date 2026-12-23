@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{Precision by producer order\\
+\large How much must be known before an activation is published?}
+\date{}
+\author{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can change the order in which activation groups are
+generated without changing the order in which a later matrix product
+adds them. In a repeated expansion, the last group can sometimes
+retain its original precision at no increase in general-memory
+traffic. We derive which group to protect from the downstream
+contract, and how much advance information is needed when the
+contract is revealed late. The result is a statement about one
+traffic budget. Local storage, computation and time are separate.
+
+\section{Start at the receiver}
+Let $G\ge3$ groups $x_g$ be inputs to a matrix projection with
+weight blocks $W_g$. A downstream condition $c$ selects an affine
+operation with matrix $A_c$ and offset $v_c$. For example, a known
+gate multiplies each projected coordinate and then adds a residual.
+The reference is
+\[
+ y_c=A_c\sum_{g=1}^G W_gx_g+v_c .
+\]
+Coordinate $j$ has absolute error allowance $\tau_{cj}$. The offsets
+are identical on both routes. A protected group keeps the reference
+input exactly. For each other group let the possible input errors
+range over $\|e_g\|_\infty\le\eta_g$. Assume a Cartesian product
+of these boxes. Define
+\[
+ r_{cjg}=\eta_g\|(A_cW_g)_{j,:}\|_1,\qquad
+ R_{cj}=\sum_g r_{cjg}.
+\]
+For a set $S$ of protected groups the exact worst error of coordinate
+$j$ is $R_{cj}-\sum_{g\in S}r_{cjg}$. The triangle bound is attained
+by taking the signs of the corresponding row of each group map.
+Different coordinates need not attain their maxima on one input.
+All coordinate tests must hold, so their separate maxima suffice.
+
+For discrete dependent errors the same expression is a certificate
+if the boxes contain the true support. Necessity can be lost. In
+particular, the arithmetic here is exact affine arithmetic. A device
+with rounding must bound those errors as well.
+
+\newpage
+\section{From a numerical contract to acceptable groups}
+Consider conditions where using only low precision fails but
+protecting one group can succeed. Set
+\[
+ D_c=\{g:\ r_{cjg}\ge R_{cj}-\tau_{cj}
+               \text{ for every coordinate }j\}.
+\]
+This test retains all eligible choices, including ties. An empty set
+rules out the one-group option in the box model. A condition already
+safe without protection imposes no choice. With several readers use
+all their constraints together. If no one-group choice exists, the
+minimum number $h$ of protected groups solves
+\[
+ \min\sum_g u_g,\quad
+ \sum_g r_{cjg}u_g\ge R_{cj}-\tau_{cj}\quad(\text{all }j),
+ \qquad u_g\in\{0,1\}.
+\]
+For one coordinate take the largest contributions first by exchange.
+For multiple coordinates a single ranking can fail. The one-group
+test takes linear work in the table size. No claim of a cheap general
+integer optimizer is required.
+
+\paragraph{A nonlinear receiver.}
+For a known input reference and a coordinatewise nondecreasing
+operation $\phi_j$ applied to the affine result, let $d_j$ be the
+remaining radius. Compare both endpoints $\phi_j(y_{cj}\pm d_j)$
+with $\phi_j(y_{cj})$. This is exact under the same box assumptions.
+It need not be available before the projection. A known Lipschitz
+constant gives a sufficient bound without the reference. For a
+chain of rounded monotone scalar operations, propagate the endpoints
+through those same operations. A negative multiplier exchanges
+endpoints. This does not account for a rounded dot product unless
+its input interval to the chain is already sound.
+
+\paragraph{Why restoring a group can make one sample worse.}
+The \href{../supporting/activation-error-direction.pdf}{direction of error}
+matters after the matrix and vector operations. Suppose three
+scalar contributions to the realized error are $3,-2,-1$.
+Restoring the largest one changes the total from zero to $-3$.
+For general realized output error $e$ and contribution $v_g$ the
+reduction in squared norm is $2\langle e,v_g\rangle-\|v_g\|_2^2$.
+The box argument improves a worst-case certificate. It never uses
+an extra reference multiplication to rank realized errors.
+
+\paragraph{When one named group is mandatory.}
+Use positive scalar radii equal to one, and projection rows with
+diagonal coefficient 1 and every off-diagonal coefficient $\delta$
+where $(G-1)\delta<1$. A late gate keeps coordinate $c$ at gain 1
+and multiplies the others by a positive gain small enough that their
+full radii meet the same tolerance $\tau\in[(G-1)\delta,1)$.
+Only protecting group $c$ suffices by itself. Any solution omitting
+$c$ fails, even if it protects all other groups.
+
+\newpage
+\section{The physical price of the decision}
+Use the full-sweep contract of
+\href{choosing-which-operand-to-retain.pdf}{the shared projection analysis}.
+Every group is generated by a complete pass over the same source of
+$X$ lines. Groups can be permuted independently, with their own
+weights and metadata. A local nonlinear stage may act inside each
+group. Store each group at its canonical address and keep the
+consumer's original reduction order. A low record uses $z$ lines,
+a protected record $z+\Delta$ with $\Delta>0$. These sizes include
+alignment and scale metadata. The local store after scratch is $F$,
+$H=F-X\ge0$. Both the source and the final record set must separately
+fit. Producer reservations, staging, output delivery and control
+are paid outside this store.
+
+For every allowed order the live intermediate state after sweep $i<G$
+must occupy at least the cumulative record size $Z_i$ in local and
+backing memory together. This holds with no alternate coding or
+regeneration if a row's full set of open output sums is at least as
+large as its earlier records. Demand for all outputs is fixed even
+when their accuracy allowances differ.
+
+\begin{theorem}
+For a known choice of $h$ protected groups with $Gz+h\Delta\le F$,
+the minimum number of general-memory line transfers for source and
+intermediate data is
+\[
+ B(h)=X+\pos{(G-2)z+\Delta\pos{h-2}-H}
+        +\pos{(G-1)z+\Delta\pos{h-1}-H}.
+\]
+\end{theorem}
+\begin{proof}
+At cuts $G-2$ and $G-1$ the absent source plus backed intermediate
+data must total at least $\pos{Z_i-H}$. The two subsequent source
+passes are distinct. A backed line can pay both charges through a
+write and a reload. Start with the source resident. Keep up to $H$
+generated lines, write the overflow through $G-2$, and displace source
+lines for the additional overflow at $G-1$. Reload those source lines
+on the last pass. Use the released space to bring back the written
+records. This attains the sum of the charges plus the cold source.
+Putting the $h$ larger records last minimizes both prefixes at once.
+\end{proof}
+For $H\le(G-2)z$ the first protected group costs zero additional
+general-memory transfers, the second costs $\Delta$ and each further
+one costs $2\Delta$. Hence the minimum-cardinality numerical solution
+attains the physical minimum for known $c$. The highest affordable
+cardinality also obeys $h\le\lfloor(F-Gz)/\Delta\rfloor$.
+The argument breaks if groups share a reduction before publication,
+if another reader forces their arrival order or if the producer
+permutation changes its own rounded result.
+
+\newpage
+\section{How early does the receiver have to speak?}
+Assume the saturated regime $H\le(G-2)z$ and enough space for one
+protected group. The goal is the baseline traffic $B(0)$. Every
+condition under consideration needs one protection and admits a
+nonempty set $D_c$. The condition becomes known after $\ell$ groups
+are emitted, $0\le\ell\le G-2$. Before then only a message about
+$c$ is available. Given the message, earlier emissions supply no
+further distinguishing information. Publication is irreversible.
+The producer cannot wait for the full disclosure without first
+emitting $\ell$ groups.
+
+\begin{theorem}
+Let $\nu$ be the minimum size of a set of group identities meeting
+every $D_c$. If a sender knows the condition, the least number
+of early messages for traffic $B(0)$ is
+\[
+             N=\left\lceil\frac{\nu}{G-\ell}\right\rceil .
+\]
+For a given physical observation, each possible observation value
+must leave a family with hitting number at most $G-\ell$.
+\end{theorem}
+\begin{proof}
+Any protected group in the first $G-1$ positions adds at least
+$\Delta$ to the second charged prefix. Therefore exactly one group
+is protected and it must be last. Each message fixes a common
+low-precision prefix and leaves at most $G-\ell$ identities still
+available. These must meet all acceptable sets in its cell. The
+union over messages must meet every $D_c$, proving necessity.
+
+Partition a minimum hitting set into batches of at most $G-\ell$
+identities. Send the index of a batch containing an acceptable
+identity. Emit $\ell$ low groups outside it. On disclosure leave
+one acceptable remaining group to the end and protect it. The
+traffic construction is causal because these first $\ell$ records
+have identical sizes for every continuation. For a fixed observation,
+apply the same construction within each cell.
+\end{proof}
+This evaluates the earlier
+\href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/dcab28682db69bae85fa10983d7c671990ddc909/research/program/SERVICE.md#price-early-information-by-feasible-action-coverage}{action coverage condition}
+for this physical memory model. A message count is a requirement,
+not evidence that the sender exists. For singleton choices covering
+all $G$ identities, $\nu=G$. With $G=45$ and $\ell=22$, one bit
+suffices although naming the final group would require six bits.
+At $\ell=23$ two bits are needed. For a restricted compiler order,
+replace the arbitrary batch by an actually reachable suffix.
+
+\newpage
+\section{A strong alternative when the hint is absent}
+Suppose every group can be the unique mandatory choice and there
+is no early information. Every one of the first $\ell$ groups must
+then be published protected if irreversible. The worst continuation
+requires a further protected group at the end. Consequently the
+peak final set requires $Gz+(\ell+1)\Delta$ lines and the worst
+traffic is $B(0)+2\ell\Delta$ if it fits. The prefix premiums are
+present at both charged cuts. This statement concerns the fixed
+one-pass, final-set-resident contract.
+
+\paragraph{Allow recoding.}
+Let $1\le\ell\le G-2$, $\ell(z+\Delta)\le H$. Hold the early
+groups in their reference representation. At disclosure encode
+every unneeded early group into its ordinary low format. Assume
+recoding uses reserved scratch, can reproduce the original codes
+exactly, and finishes before the next sweep. If the required group
+was early, its premium contributes at both cuts. Otherwise leave
+the required group until last. This achieves worst traffic
+$B(0)+2\Delta$ with just one final premium. An adversary can select
+an early mandatory group, so both increments are necessary as long
+as it cannot be regenerated or represented more compactly.
+The temporary reads, encoding, in-place layout and control require
+service. Charging every unneeded early group one full local read
+and one low-format write gives at most $\ell(2z+\Delta)$ local
+transfers for the recoding pass.
+
+\paragraph{A geometry check.}
+Use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c9fe3712c6a2fa6867ffbc0007250ebc4c56ff70/reports/2026-12-09-glu-storage-residency.md}{archived SANA dimensions}
+with $G=45$, $X=9216$, $F=14090$ and 256-byte lines.
+A group has 1024 positions of 64 values. Signed byte codes and
+two exponent bytes per position give $z=264$ lines. Original
+BF16 costs 512 lines, so $\Delta=248$. The final set has room
+for eight premiums. A single known protected group leaves traffic
+at 22436 lines and adds 248 resident lines. With $\ell=8$ and
+the hypothetical singleton family, irreversible publication
+requires nine premiums and fails. Recoding fits the early 4096
+lines within $H=4874$, with 22932 worst-case general transfers
+and at most 6208 local recoding transfers. A one-bit partition
+would suffice to restore the baseline traffic.
+
+These are capacity and transfer predictions. The geometry supplies
+neither the hypothetical late gate nor the error boxes. A deployment
+must derive them, price changes to packing and decoder service,
+and compare with ordinary static protection and delayed recoding
+before adding a hint to the instruction interface.
+\end{document}
