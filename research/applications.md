@@ -8,6 +8,36 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Expansion budget
+
+The [two-cut calculation](results.md#two-cuts-of-an-expansion)
+uses the first [archived shape](#finite-projection). Add the producer
+and a pinned residual. Use dense 96-lane inputs, sums and residuals.
+An eight-bit vector with a scale uses 130 bytes. In an illustrative
+one-context design with 2 KiB changes, the same deadline needs 41
+units of 64 KiB with switching or 43 with any fixed split. These
+are rounded payload minima under the stated ports and timing.
+A 94-byte record could reopen static placement at the smaller budget.
+No task accuracy, physical timing or area is inferred. In the BF16
+case the direct raw placement already removes the capacity gap.
+
+## Empty sectors after expansion
+
+[Two cuts](results.md#two-cuts-of-an-expansion) distinguish a
+vector route from a programmable bank role. Both machines may put
+the final expansion panel in space released by the input. If that
+panel is narrower, a contiguous suffix can remain empty. Assign
+only those empty sectors to partial sums after the last input read.
+The compiler records the last input use, suffix length and copies
+that can overlap reprogramming. Changing the roles of occupied
+sectors is forbidden.
+
+[The proposed budget](#expansion-budget) should be
+rejected if a narrower admissible representation, larger ordinary
+store or extra overlap reaches the same deadline for less cost.
+An independent transfer lane and an extra weight context are concrete
+controls. The calculation does not price their physical implementation.
+
 ## Finite projection
 
 [One statistic](results.md#one-global-dependency) can leave a complete

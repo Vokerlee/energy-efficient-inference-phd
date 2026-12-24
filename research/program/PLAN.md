@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Does the complete graph permit the ordinary placement that ties the best post-reduction service?
-- **Known.** [Finite service](../results.md#finite-service-after-a-reduction) prices a ready cut. [Persistent values](../results.md#permanent-slots-and-live-copies) determine the flexibility and copy cost for fixed lifetimes.
-- **Next.** Derive a joint condition on the producer, shared live branches and the consumer. Compare fixed placement and readable paths with changing bank roles under the same port and representation budget.
-- **Stop.** Require a specific architectural distinction or a proof of equivalence for a graph family. Repeating the projection with more sizes cannot answer this question.
+- **Focus V4** · [Distinctive contribution](ASSESSMENT.md#v4). Which part of the two-cut result survives when the competing implementation can spend the same resources differently?
+- **Known.** [Two cuts](../results.md#two-cuts-of-an-expansion) give a strict region and an ordinary alternative under a specified service contract. [The example](../applications.md#expansion-budget) uses archived dimensions and assumed widths.
+- **Next.** Challenge the condition underlying the lower bound. Test a stronger compiler or interface, then distinguish a structural restriction from a consequence of the chosen service model.
+- **Stop.** Require a general decision rule or a counterexample changing the architecture choice. Do not extend the same timing table.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two exact bank thresholds hold on the same phased graph. | Establish which graphs actually require the handover. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two cuts force common records across panel orders. | Separate essential restrictions from interface choices. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Lifetimes determine actual flexible slots and copy costs. | Bound the full producer and consumer across legal schedules. |
+| [V5 · Application](ASSESSMENT.md#v5) | Expansion and contraction give a conditional sector design. | Price stronger routes and justify intermediate codes. |
 
 ## Route through the work
 

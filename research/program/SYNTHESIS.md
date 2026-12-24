@@ -12,6 +12,12 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**Worked decision.** [Two cuts](../results.md#two-cuts-of-an-expansion)
+count records that must bridge a shared vector statistic under every
+single-visit order. The producer can leave a provably empty suffix
+where a change of access role is useful. Compare its price with copies
+and denser storage at the same deadline.
+
 **Architectural control.** The [finite projection](../results.md#finite-service-after-a-reduction)
 separates space required for partial sums from space that a vector-readable
 suffix can replace. Check the producer and other live branches before

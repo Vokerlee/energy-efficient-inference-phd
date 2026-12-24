@@ -13,7 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read step 47 first. It derives the compiler
+For the complete worked argument, read step 50 first. It derives the
+choice between compression, copies and changing the memory interface.
+Step 47 derives the compiler
 and the architecture decision. Step 48 tests finite service and
 shows when ordinary placement can replace reassignment. Step 49 derives
 how many physical slots must change role when live data persist.
@@ -124,6 +126,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 47. [What must cross a global vector dependency?](core/one-global-dependency-and-many-local-graphs.pdf) · [TeX](core/one-global-dependency-and-many-local-graphs.tex) | Compile repeated mixed DAGs into resource loads, recover schedules and derive when input compression can replace switchable storage. |
 | 48. [What is a result bank worth after a global reduction?](core/finite-panel-schedules-after-a-reduction.pdf) · [TeX](core/finite-panel-schedules-after-a-reduction.tex) | Derive the exact cost of weight changes and show which part of the peak a vector-readable raw suffix can replace. |
 | 49. [Which live values force a bank to change role?](core/which-live-values-force-a-bank-change.pdf) · [TeX](core/which-live-values-force-a-bank-change.tex) | Recover permanent assignments, price copies and distinguish equal demand traces that require different amounts of flexible hardware. |
+| 50. [What survives between two matrix operations?](core/two-cuts-for-an-expansion-and-contraction.pdf) · [TeX](core/two-cuts-for-an-expansion-and-contraction.tex) | Derive the storage gap over all single-visit orders. Construct a sector assignment, charge copies and bound the narrower code that can overturn the design. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

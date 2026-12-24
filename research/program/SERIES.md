@@ -92,8 +92,9 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Overlap](history/V5.md#v5-012) can hide a transfer
-penalty or leave a strict advantage after paying for a role change.
+**Conclusion.** [Two cuts](history/V5.md#v5-014) price a switch
+against ordinary placement and copies. [Overlap](history/V5.md#v5-012)
+can remove the advantage.
 [Final completion](history/V1.md#v1-031) depends on path correlations,
 port access and compiler freedom. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.

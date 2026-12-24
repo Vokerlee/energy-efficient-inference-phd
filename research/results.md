@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two cuts of an expansion
+
+[Proof and construction](../notes/core/two-cuts-for-an-expansion-and-contraction.pdf) · [TeX](../notes/core/two-cuts-for-an-expansion-and-contraction.tex)
+
+For an expansion into K panels, a global statistic and an ordered
+contraction, at least K−2 panels survive from just before the last
+expansion sweep until just after the first contraction sweep. Count
+argument storage at the first cut and result storage at the second.
+Each missing survivor must have moved. This bounds all panel orders
+in the first interval before the next weight change can be afforded.
+
+At zero copy volume, flexible capacity saves the positive part of the
+smaller of input and partial widths minus the record width, per row.
+The last expansion sweep constructs an empty suffix to reassign.
+A cheaper code, free transfer service or more usable payload can
+remove the effect. The [worked budget](applications.md#expansion-budget)
+prices all three alternatives. This is a fixed-width scheduling rule,
+even if the scale itself depends on the activation.
+
 ## Permanent slots and live copies
 
 [Derivation](../notes/core/which-live-values-force-a-bank-change.pdf) · [TeX](../notes/core/which-live-values-force-a-bank-change.tex)

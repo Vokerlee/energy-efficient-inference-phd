@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{What survives between two matrix operations?\\
+\large Choosing a local memory interface for expansion, normalization and contraction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Starting at a ready vector statistic can hide a resource conflict.
+An input still in use during expansion occupies space where the
+compiler would like to leave records for contraction. The first
+contraction panel then opens wide partial sums. We identify the
+records present at \emph{both} times, derive the minimum storage at
+fixed service, and construct the assignment achieving it. This
+distinguishes changing a bank role from merely writing activations
+to an argument store. The distinction depends on the physical
+width of the activation code, including its scale.
+
+\section{Graph, numerical contract and machine}
+For $N$ rows a first matrix projection emits $K\ge3$ panels per row.
+A vector transform of each panel, such as a nonlinear activation
+followed by a fixed encoder, gives a record. A global reduction
+over these records is needed for normalization. A second matrix
+projection accumulates the normalized panels into one output vector
+per row in a fixed order. The last update drains to a sink that can
+also consume a residual branch. Write
+\[
+ X=Nx,\quad Y=Ny,\quad Z=Nz,\quad S=Ns .
+\]
+Here $x$ is one input row reused by all expansion panels, $y$ one
+stored intermediate record, $z\ge y$ one partial sum and $s$ a pinned
+residual per row, possibly zero. Sizes include any per-record scale.
+Dimensions and sizes need not be equal. The contract stores exactly
+these records until their last reader. A shared scale with a different
+lifetime needs a separate charge. Arithmetic, scale rule, reduction
+association and per-row contraction order are fixed for the comparison.
+
+\paragraph{Access.}
+There are $C$ payload bytes. Argument storage A feeds the first
+matrix unit input. Result storage R holds partial sums. Both stores
+can receive and supply the intermediate records at full vector rate.
+This gives the fixed machine a strong ordinary placement choice.
+Reserve the same $S$ bytes in both designs for the residual, outside
+the assignable A and R split but inside $C$. They are occupied through
+the first contraction sweep. Each record may be striped across
+independently addressable storage units. The witness below also
+admits whole-record transfers. Weight storage, reduction state and
+fixed arithmetic pipeline registers have the same separate reservation.
+A queue of prepared records, if used, comes out of $C$. No code is
+narrower after preparation. In the baseline no additional data survive
+in backing storage or in spare execution registers. An explicit
+relaxation is given below.
+
+\paragraph{Service.}
+One weight panel is active. The first weight is resident, and each
+change costs $p>0$ frames during which the vector path is available.
+All $2K$ weight panels are distinct. One matrix issue processes one
+row in one panel per frame. Expansion reads the input, transforms and
+deposits one record and updates the reduction. Contraction prepares
+one record and updates its sum. These are assumed pipelined at one
+per frame with immediate reuse of released space. The vector service
+required per ordinary record exhausts its lane at that rate. There is
+no independent free migration path. At a pause it can move at most
+$v$ bytes per frame. In the basic case $v=y$, and preparing an extra
+record uses that same lane. Copies do not change numerical values.
+The statistic is ready at the end of expansion. The final drain and
+residual operation have separate, equally provisioned service.
+These frame and port assumptions are requirements for a mapping.
+
+A compiler may reorder rows independently, choose any legal expansion
+panel order, split panels into runs and allocate records to either
+store. An expansion input is resident in A until its last panel has
+read it. Each partial stays in R until its row drains. There is no
+reassociation, spill or replay in the base result. The common floor is
+\begin{equation}
+ T_0=2KN+(2K-1)p .                                      \label{eq:t}
+\end{equation}
+A time strictly below $T_0+p$ allows only one visit per panel, in
+every legal order. An extra visit costs at least $p$. We will bound
+\emph{all} schedules within this first interval. A schedule attaining
+it uses ordinary forward row order for both projections.
+
+\section{A lower bound that uses two instants}
+Cut 1 is just before issue of the last expansion panel, after any
+work during its weight programming. Cut 2 is immediately after all
+rows of the first contraction panel, before changing weights again.
+At cut 1 the whole input and $K-1$ records per row are live. At cut 2
+every row has a partial and $K-1$ records are still needed. Therefore
+\begin{equation}
+ C\ \ge\ P=S+(K-1)Y+\max(X,Z).                         \label{eq:pool}
+\end{equation}
+A prepared but unconsumed record is charged at least its raw width.
+Each of these two sets contains $K-1$ panels from the same $K$.
+Their intersection contains at least $K-2$ panels, even when the
+compiler chooses which is produced last.
+
+\begin{theorem}[Two cuts]\label{th:cuts}
+Let $f$ bound how many bytes can change from A at cut 1 to R at
+cut 2. Let $d$ bound how many bytes of the common records can be
+relocated in between. In addition to (\ref{eq:pool}), every schedule
+in the first time interval requires
+\begin{align}
+ S+X+Z &\le C+f,                                      \label{eq:roles}\\
+ M:= S+(K-2)Y+X+Z &\le C+f+d .                         \label{eq:bridge}
+\end{align}
+\end{theorem}
+\begin{proof}
+Count A capacity at cut 1 together with R capacity at cut 2.
+Their sum is at most $C-S+f$. The first must hold $X$, the second
+$Z$. Each common record byte appears in the count if it is in A
+at cut 1 or in R at cut 2. A byte missed by both must go from R
+to A, which requires a transfer when live locations cannot be
+retagged. Thus at least $(K-2)Y-d$ additional bytes are counted.
+A live cross-role read or a free reclassification of occupied
+storage changes this argument. Both are different physical capabilities.
+\end{proof}
+A queue in fixed storage cannot evade the count. It must either fit
+in one store, charge a transfer for advance preparation or consume a
+separate reservation. With $q$ prepared records of size $w\ge y$, a
+separate queue charged to $C$ removes $qw$ bytes of assignable space
+and can release at most $qy$ raw bytes. Direct forwarding is allowed.
+
+\section{A matching compiler}
+For clarity take storage transfers divisible into the chosen physical
+units, and allow a single change of empty units at the global event.
+The construction needs no queue.
+
+\begin{theorem}[Minimum storage and time]\label{th:compiler}
+Within the single-visit regime, without moves or role changes the minimum is
+\[
+ C_{\rm fixed}=\max(P,M).
+\]
+With enough free changes of empty slots it is $P$. The difference is
+\begin{equation}
+ C_{\rm fixed}-P=\pos{\min(X,Z)-Y}.                    \label{eq:gap}
+\end{equation}
+More generally take $C\ge P$ and let $D=\pos{M-C}$. For
+$0\le f\le D$ satisfying (\ref{eq:roles}), the least volume of
+copies needed for one sweep per panel is $D-f$.
+\end{theorem}
+\begin{proof}
+Allocate $X$ to A and $C-S-X$ to R. Produce the panels in contraction
+order. Keep the first $K-1$ in R. They fit by (\ref{eq:pool}).
+On the last panel release each input as it is read.
+
+If $X\le Y$, place the last $X$ bytes of the raw stream in A,
+everything else in R. During the last sweep the remaining input
+and the already deposited suffix fit A: after a fraction $t$ of the
+rows they require $(1-t)X+\pos{X-(1-t)Y}\le X$.
+With $X\le Y\le Z$, the result space holds both the initial image
+minus the suffix and the first-sweep peak minus the suffix.
+Later sweeps only release space.
+
+If $X>Y$, put the entire last panel into the freed input space.
+The destination can grow contiguously from the beginning of A since
+$y<x$. This leaves $X-Y$ empty bytes at its end. Since $C\ge P$,
+$D\le\min(X-Y,Z-Y)$, so $f$ of the empty bytes can be reassigned to R.
+Move a further $d=D-f$ bytes from R into A, choosing the last records
+of panels $2,\ldots,K-1$ in consumption order. Equations
+(\ref{eq:roles}) and (\ref{eq:bridge}) with this choice ensure
+$d\le(K-2)Y$ and $Y+d\le X-f$.
+
+During the first contraction panel each issue replaces $y$ bytes
+with $z$ bytes in R. Its occupancy is largest at the end, when it is
+$(K-2)Y-d+Z\le C-S-X+f$. Subsequent panels keep or close partials
+while consuming raw records. The same sums therefore fit to the end.
+The no-change result takes $f=d=0$ at $C=\max(P,M)$.
+Taking $f=D$ works at $C=P$. The lower bounds prove equality.
+\end{proof}
+
+\section{When a cheaper implementation ties}
+Let $H(f)$ be the blocking price of a change of $f$ bytes, with
+$H(0)=0$. This price cannot overlap vector or weight service. Use
+a nondecreasing price, with the same granularity as the changeable
+units. For $v\ge y$ the additional time of a one-sweep plan with
+a given $f$ is
+\begin{equation}
+ h(f)=H(f)+
+ \pos{\left\lceil\frac{\pos{D-f}}{v}\right\rceil-p}.
+                                                               \label{eq:h}
+\end{equation}
+Use this expression for $0\le f\le X-Y$ when $X>Y$, subject to
+(\ref{eq:roles}) and the permitted granularity. For $X\le Y$ take
+$f=0$. If $f>D$ no copy is needed. The least value strictly below
+$p$ is also the global excess over $T_0$. If all such plans cost at
+least $p$ more, the universal conclusion is only $T\ge T_0+p$.
+
+To prove (\ref{eq:h}), between the cuts the lane must transform the
+last $N$ expansion records and provide the first $N$ consumption
+records. It has only the $p$ frames of the change between projections,
+plus paid stalls, for additional services. An extra prepared record
+still present at cut 2 can replace at most $y$ transferred bytes,
+even if it was prepared during a normal issue by building a lead
+earlier. The lane cannot do that work and copy additional data in
+the same frame. The construction instead moves records at the
+global event. It can overlap exactly $p$ frames of that work with
+programming. With indivisible copies use an attainable packing and
+check capacities again. The byte bound alone is then only necessary.
+
+\paragraph{Giving the alternative more freedom.}
+Suppose some counted units can avoid the two cuts by using backing
+storage, another interface, earlier reconstruction or uncharged
+transfer service. Let $E$ be an upper bound on the total counted bytes
+they can exclude, charging each omitted obligation at its size in
+the proof. The same count gives $M\le C+f+d+E$.
+With fewer than $p$ extra frames, a fixed design that ties a witness
+of excess $h$ must therefore have
+\begin{equation}
+ E\ge\pos{M-C-v(p+h)} .                              \label{eq:e}
+\end{equation}
+This is an exclusion budget. It is not necessarily the traffic on an
+external bus. A compact source can regenerate more than its byte count.
+A different evaluation that invalidates the common panel set needs
+a new bound. The inequality is useful precisely because it states
+how much freedom a stronger control has to exploit.
+
+\section{A finite design decision on an archived shape}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md}{archived GRN comparison}
+supplies the shape only. An expansion from 96 to 384 channels,
+global response normalization and contraction to 96 outputs gives
+$N=3136$, $K=3$ under 128-channel panels. Use densely stored BF16
+inputs and residuals, $x=s=192$ bytes. Keep 96 FP32 outputs in a
+partial, $z=384$ bytes. These assumptions allow padding to be removed
+in storage. The earlier finite comparison padded its sums, started
+later and reserved a queue. Its timings do not transfer.
+
+\paragraph{Format contract.}
+Compare two designs implementing the \emph{same} intermediate code.
+One illustrative code stores 128 signed eight-bit values and a
+two-byte scale computed from that vector at production. Store the
+scale without per-record padding, so $y=130$. Both designs compute
+their statistic and normalized values from the same decoded inputs.
+The code is a conditional application. The argument does not assert
+that this quantized graph can replace the BF16 model at a specified
+task accuracy. In particular a BF16 graph with $y=256$ has $x<y$ and
+no flexibility gap in (\ref{eq:gap}).
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Raw representation & $y$ (bytes) & $P$ (bytes) & $\max(P,M)$ (bytes)\\
+\midrule
+BF16 & 256 & 3,411,968 & 3,411,968\\
+Padded eight-bit code & 160 & 2,809,856 & 2,910,208\\
+Dense eight-bit code & 130 & 2,621,696 & 2,816,128\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are storage thresholds before independent copies. A change
+that looked necessary at $43$ units of 64 KiB with $y=160$ is
+unnecessary with $y=130$, without modifying a single quantized value.
+
+\paragraph{A stricter budget.}
+Take $C=41\cdot65536=2686976$ payload bytes. This is a proposed
+size, not a claim about a fixed reservation on a device.
+Use $p=128$, $v=130$ and a proposed role change of one empty
+2048-byte sector per blocking frame. Then $D=129152$ bytes,
+$T_0=19456$ and the following schedule is legal.
+\begin{enumerate}
+\item Keep $X=602112$ bytes in A. Store the first two panels in R
+and deposit the last one in the released input prefix of A.
+It takes $Y=407680$ bytes. The last 55 sectors of A are empty.
+\item Reassign these 55 sectors, $f=112640$ bytes. During weight
+programming move the final 128 records of panel 2 to A, or 16640
+bytes. The compiler rounds the required 16512 bytes up to whole
+records. A now holds $424320$ bytes in $489472$ available bytes.
+\item At the first-sweep peak, the residual, partials and remaining
+panel 2 records require
+$602112+1204224+407680-16640=2197376$ bytes in R.
+Available space is $2686976-489472=2197504$ bytes.
+There are 128 bytes to spare. The later sweeps release space.
+\end{enumerate}
+A final stripe smaller than a sector may contain different live
+records, but the reassigned sectors must be wholly empty. The
+contiguous prefix in step 1 guarantees this. The result store uses
+separately addressable data and scale entries with scatter permitted.
+The model does not assume that a single physical SRAM port alone
+provides these services.
+
+This schedule costs $T_0+55$ frames. With 54 switches and even one
+additional copy frame the recoverable bytes are only
+$54\cdot2048+129\cdot130=127362<D$. With fewer switches the relief
+is smaller at that deadline. Thus 55 extra frames are optimal in
+the stated model. Even allowing every fixed split, arbitrary row
+and panel orders, and all paid in-lane copies, a fixed machine
+cannot meet a deadline below $T_0+128$ at this payload. The comparison
+is a strict separation of service sets. It is not a measured latency.
+
+\paragraph{Two ways to overturn the separation.}
+A fixed machine matching $T_0+55$ needs at least
+$M-183\cdot130=2792338$ bytes, or 43 units of 64 KiB. At 43 units
+it can already use the no-copy plan. The 41-unit witness saves two
+capacity units at this deadline, before charging the area or timing
+impact of the sector path. Alternatively, at 41 units a fixed design
+needs to exempt at least 105362 bytes by (\ref{eq:e}).
+With the other widths held fixed, the same lane rate of one raw
+record per frame and $y\le192$, a fixed implementation must satisfy
+\[
+  (3136-183)y\le C-S-X-Z =278528,\quad\text{hence}\quad y\le94 .
+\]
+This is a numerical research target. A legal representation within
+94 bytes, including scales and exceptions, could remove the hardware
+requirement. Its accuracy and cost must be established separately.
+Additional available payload, a second resident weight context or an
+independent copy lane can also invalidate the recommendation.
+
+\section{Origin, limits and decision}
+The \href{https://arxiv.org/abs/2301.00808v1}{ConvNeXt V2 paper}
+and the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8b55ac74b53e95502ad4ac5f88195385a2c0a1a4/reports/statistics/2026-12-20-grn-shared-producer/README.md}{earlier producer study}
+motivate the vector dependency. All widths, timing and interface
+choices above are design assumptions. A real implementation may
+make a partial norm available earlier or overlap final preparation
+with the preceding reduction. The cut requires every normalized record
+to wait for a statistic depending on the last contribution.
+
+The \href{finite-panel-schedules-after-a-reduction.pdf}{finite projection}
+derives an ordinary suffix placement after a reduction. The
+\href{which-live-values-force-a-bank-change.pdf}{lifetime argument}
+shows why a live slot cannot be reassigned by aggregate counting.
+Here the overlap of two sets of panels produces the lower bound,
+and the last expansion sweep leaves a contiguous empty region.
+The compiler need only know the format, shape, available routes
+and time budget to request the change. A scale may depend on the
+current vector. The schedule itself is static. No run-time selector
+is required for this fixed-width case.
+\end{document}

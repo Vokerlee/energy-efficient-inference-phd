@@ -7,6 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For a complete design decision follow the
+[two-cut derivation](../results.md#two-cuts-of-an-expansion) and the
+[hardware conditions](../applications.md#empty-sectors-after-expansion).
+This is a compiler choice for a fixed numerical graph.
+
 For one shared vector dependency, start with the
 [compiler and design rule](../results.md#one-global-dependency).
 Apply it to a fixed numerical graph. Changing the statistic inputs
