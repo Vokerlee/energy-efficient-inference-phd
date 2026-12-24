@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the required numerical distinctions, compact storage and an executable reader be demonstrated for one graph?
-- **Known.** [Release bounds](../results.md#early-group-release) price repeated BF16 work for residual decoders. [Exact FP4 storage](../results.md#scale-storage-and-access) fits ordered regions on a different SANA archive. These facts do not add up to a speedup.
-- **Next.** Pick the consumer first. Establish which values it observes, whether they can be stored in its actual order, and whether the compiler can already meet the same demand.
-- **Stop.** A new packing result without a receiver constraint, or a different graph supplying each premise, cannot justify a hardware proposal.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Which observed quantities can reject unsafe changes of precision before the consuming matrix operation?
+- **Known.** [Two representations](../results.md#scale-storage-and-access) preserve the same FP4 values and [feed one projection](../results.md#reuse-and-the-projection-deadline). The wider code meets the deadline with reuse. This settles neither initial conversion error nor device throughput.
+- **Next.** Work backwards from a declared downstream observable, including the residual or nonlinear consumer. Test whether the available summaries can separate admissible from inadmissible cases. Use a matched compiler alternative.
+- **Stop.** No new layout sweep without a binding deadline or capacity. Do not combine the SDXL work bound and SANA storage evidence into one speed claim.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price a change of representation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
-| [V5 · Application](ASSESSMENT.md#v5) | A residual bypass determines the checkpoint choice. | Include headers and working storage. |
+| [V5 · Application](ASSESSMENT.md#v5) | Seven retained lines can replace a narrower code at one deadline. | Establish a binding device constraint. |
 
 ## Route through the work
 

@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{When reuse substitutes for an activation codec\\
+\large A line service test for repeated matrix panels}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A format that saves transfers can still lose a timing comparison.
+The relevant question is how much information has to cross the
+port by each input request, after a compiler has used the local
+memory. We derive a test and apply it to a pair of layouts
+returning identical FP4 activations to a matrix projection.
+
+\section{An order-independent obstruction}
+
+One read slot delivers a complete encoded line. The consumer
+may issue one vector after the read in that slot. It performs
+$J$ passes of $T$ issues each, with no gaps, after $D$ initial
+read slots. A pass has $F$ distinct required lines. By its
+$d$th issue a known set of $u_d$ distinct lines has been
+required. Within-pass repeated uses are free for the lower bound.
+A prefetched line is charged at the port, even if it is fetched
+during another pass.
+
+Call satisfaction of a line demand from an earlier pass without
+a new delivery a reuse credit. Suppose at most $p$ such credits
+are available per pass after the first. The first pass starts
+cold. These are counts of avoided reads, not an assumption that
+all available buffering is used for cross-pass retention.
+
+\begin{theorem}
+Let $H=\max_{1\le d\le T}(u_d-d)$. Then
+\[
+             D\ \ge\ \max\{0,H,H+(J-1)(F-T-p)\}.             \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Through issue $d$ of pass $j$, the required number of line
+deliveries is at least $(j-1)F+u_d-(j-1)p$. The number of
+opportunities is $D+(j-1)T+d$. Take the maximum over $d$
+and the two extreme values of $j$. Earlier prefetches are
+already among the counted opportunities.
+\end{proof}
+
+\newpage
+\section{A constructive test for ordered scans}
+
+Suppose the first $u_d$ lines are precisely the distinct lines
+needed through issue $d$. Pin a set of $p$ lines on their
+first delivery. Write $a_d$ for the number of these among the
+first $u_d$. Read the first scan in full and then successive
+scans in order, omitting only the pinned lines. With enough
+space for prefetch, this choice requires exactly
+\[
+\begin{split}
+ D_{\rm pin}=\max\big\{0,H,\,
+ \max_{\substack{2\le j\le J\\1\le d\le T}}\big[
+ F+(j-2)(F-p)+u_d-a_d-(j-1)T-d\big]\big\}.
+\end{split}                                                     \tag{2}
+\]
+Count the deliveries preceding the indicated issue. The ordered
+read stream attains the condition by using every available slot
+until done. This proof assumes adequate buffering. For a finite
+store one must check live lines, including incomplete records.
+A pinned line saves service where it is used. Keeping the last
+$p$ lines can give too little help early in the scan.
+
+\section{Binding the two formats to one projection}
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/0f1fe8eb63ecbb0cfe9bb77b7f4960a9b3cf92de/reports/statistics/2026-12-25-projection-feed/README.md}{projection check}
+uses 16 sampled post-GLU rows of 2880 channels. The receiving
+matrix has 1152 output channels and issues 128 inputs for each
+128-wide output panel. Thus $J=9$ and $T=23\cdot16=368$.
+Each pass takes 22 full K slices across all rows followed by
+one zero-padded half slice. Keep row order, register the
+same scales and digits, and use the same padding. The
+\href{when-four-bits-can-include-the-scales.pdf}{record and streaming
+codes} differ only in storage and delivery.
+
+Assume one 64-byte encoded line per slot before decoding and
+a separate 256-byte path for the 128 decoded BF16 inputs.
+The latter width does not shrink. Allow 128 FP32 results per
+issue and independent weight service. The test grants ready
+weights, free arithmetic latency and sufficient routing. The
+measured archive supplies operands. The issue calendar is a
+specified opportunity model.
+
+\newpage
+\section{A compiler control using seven lines}
+
+In the fixed format each 128-scalar record occupies 533 bits.
+Two successive tail requests share one record. Number issues
+from one and put
+\[
+  f_d=\begin{cases}
+    d,&d\le352,\\
+    352+\lceil(d-352)/2\rceil,&d>352 .
+  \end{cases}
+  \qquad
+  u_d=\left\lceil533 f_d/512\right\rceil .
+\]
+Pad only the end of the scan. Then $F=375$, and $H=15$.
+Indeed $u_d-d$ cannot decrease during the full slices,
+$u_{352}=367$, and the first tail issue has the same deficit.
+Each further pair advances by at most two lines.
+
+With no reuse, (1) requires 71 startup slots. Six credits
+still require 23. Now pin lines 180 through 186, numbering
+from zero. Thus $a_d=\min(7,(u_d-180)_+)$. Equation (2)
+requires that $u_d-d-a_d\le8$ for all later passes to start
+with $D=15$. Through line count 180 the deficit is at most
+eight. During the seven-line transition $u_d-a_d=180$ and
+$d$ increases. Thereafter use $H-7=8$. Thus seven credits
+suffice. The finite trace attains the absolute lower bound
+of 15 with 17 live raw lines including the seven pinned ones.
+There are $375+8\cdot368=3319$ reads.
+
+\paragraph{Against the variable stream.}
+In sample order one compressed record represents one 32-channel
+block position for four rows. With zero-based slice $k$ and
+row $r$, the last required record, numbered from one, is
+\[
+       b(k,r)=4\min(4k+3,89)+\lfloor r/4\rfloor+1 .
+\]
+Grant a frame of three lines only on receiving its successor,
+with both final frames released together. This gives readiness
+$A(k,r)=\min(360,3(\lceil b(k,r)/3\rceil+1))$.
+The maximum of $A(k,r)-(16k+r+1)$ is 17. It occurs at the
+first issue. The same schedule can start reading the next
+package every 368 slots without a second port. All 360 lines
+are fetched for each pass.
+
+\newpage
+\section{Decision and limits}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Control & Startup & Lines read & Last issue\\
+\midrule
+Fixed, no reuse, lower bound &71&3375&3383\\
+Fixed, seven pinned lines &15&3319&3327\\
+Sequential, no pinning &17&3240&3329\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fixed schedule spends 79 extra reads. Its startup is two
+slots shorter than that particular sequential schedule. It
+meets the latter deadline with the smallest possible number
+of cross-pass credits in the fixed line model. This does not
+prove that 17 is optimal for the sequential layout. A different
+field ordering, earlier decoding or retention of its own can
+improve it.
+
+\paragraph{State and service.}
+The fixed schedule needs 1088 bytes in raw lines. The sequential
+check has a peak of 72 decoded 32-scalar groups, or 1224 bytes
+if stored as nibbles with one scale byte per group. It also
+needs its in-flight frame and parsing state. Its last two
+frames are released together in the model. A real unpacker
+must provide this burst or use the slack in the tail.
+Both require scratch, register capacity and local routing.
+A procedure that keeps the entire expanded operand near the
+array removes the rationale for repeated external reads.
+
+\paragraph{A hardware decision requires a binding constraint.}
+If the memory budget covers both layouts and the deadline is
+the only criterion, this test gives no reason to require a
+special sequential block. If the total line budget is below
+3319, this particular fixed schedule fails it. More retention
+or a different compiler layout must still be considered.
+Slower weight switches can provide spare read slots. Sharing
+the port with other operations can instead remove slots. In
+either case replace elapsed slots in the prefix proof by the
+actual cumulative service available to this operand.
+
+\paragraph{Evidence scope.}
+The linked verifier serializes both representations and recovers
+every requested scale and digit in all 56 archived packages.
+It checks the calendar separately. A sampled package is a
+logical operand batch, without a claim about a contiguous
+whole-image trace. The result concerns delivery at fixed FP4
+inputs. It establishes neither the initial numerical accuracy
+nor the latency of the complete accelerator.
+\end{document}

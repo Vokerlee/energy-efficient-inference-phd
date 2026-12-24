@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reuse and the projection deadline
+
+[When reuse substitutes for an activation codec](../notes/core/when-reuse-substitutes-for-an-activation-codec.pdf) · [TeX](../notes/core/when-reuse-substitutes-for-an-activation-codec.tex) ·
+[Feeder verification](applications.md#projection-feeder)
+
+For a repeated scan compare each prefix of line demand with
+available service after crediting only avoided reads. Repetition
+amplifies the per-pass deficit. Pinning the wrong lines can leave
+an earlier deadline unmet. A finite ordered schedule gives both
+the delivery instants and the peak live line count.
+
+On the same [stored FP4 operands](#scale-storage-and-access)
+the sequential representation saves 79 reads over nine panels.
+A compiler preserving seven lines of the wider fixed representation
+already meets the sequential deadline. Thus fewer transfers do
+not by themselves justify a dedicated decoder. The line budget,
+local state, or actual per-slot service must bind independently.
+
 ## Scale storage and access
 
 [When four bits can include the scales](../notes/core/when-four-bits-can-include-the-scales.pdf) · [TeX](../notes/core/when-four-bits-can-include-the-scales.tex) ·

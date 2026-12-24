@@ -37,6 +37,8 @@ can share scale space across a sequence. A useful numerical
 code must pay for its restart state and the reads required by
 downstream consumers. On the current archive, a compiler with
 preview is already strong enough to meet the capacity target.
+[Panel reuse](../results.md#reuse-and-the-projection-deadline)
+can erase a timing advantage under the same numerical contract.
 
 **What transfers.** [A trained suffix](../results.md#trained-terminal-contrast)
 still needs distinct states when different inputs require different

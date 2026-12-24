@@ -11,7 +11,9 @@ ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
 [Independent records](https://github.com/Vokerlee/tensor-inference-experiments/blob/f7852f69ec444c7c247294dfac7f46041d66f12c/reports/statistics/2026-12-25-e2m1-record/README.md) and [streaming](https://github.com/Vokerlee/tensor-inference-experiments/blob/3196f3d42b54f9467e9fd751862a5f7593900051/reports/statistics/2026-12-25-e2m1-stream/README.md)
 support the [scale access comparison](../research/results.md#scale-storage-and-access).
-The two controls preserve identical FP4 values.
+The [projection reader](https://github.com/Vokerlee/tensor-inference-experiments/blob/0f1fe8eb63ecbb0cfe9bb77b7f4960a9b3cf92de/reports/statistics/2026-12-25-projection-feed/README.md) receives identical FP4 values.
+[Line retention](../research/results.md#reuse-and-the-projection-deadline)
+removes a deadline advantage for this reader.
 
 [The two residual pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) test an
 [optimal placement](../research/results.md#regeneration-across-residual-blocks)

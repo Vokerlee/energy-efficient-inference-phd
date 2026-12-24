@@ -20,6 +20,8 @@ bounds the work remaining after partial accumulation and overlap.
 derives a storage limit and two layouts at fixed FP4 values.
 The [evidence](research/applications.md#e2m1-storage) uses SANA
 activations, separately from the SDXL work bound.
+[The same matrix reader](notes/core/when-reuse-substitutes-for-an-activation-codec.pdf) tests both
+layouts. Retaining seven lines changes the timing decision.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading
