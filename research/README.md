@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Expansion and contraction](results.md#two-cuts-of-an-expansion)
+give the complete chain from a global dependency to a compiler
+construction and a conditional memory design.
+
 [Persistent values](results.md#permanent-slots-and-live-copies)
 determine whether the same physical slot can stay dedicated. This
 changes the price of flexibility even when every peak is unchanged.

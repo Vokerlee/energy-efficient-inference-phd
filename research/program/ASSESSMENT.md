@@ -35,9 +35,9 @@ regimes against all fixed splits with a mandatory plane handover.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive the cut from graph dependencies or a physical
-interface. A compiler may avoid a plane handover by changing the tile.
-The blocking service bound does not imply a gain with hidden transfers.
+**Missing.** [Two cuts](../results.md#two-cuts-of-an-expansion) follow
+from the producer and consumer in the single-visit interval. Bound the
+effect of a second weight context or independent transfers.
 
 **Reviewed through.** [V1-034](history/V1.md#v1-034).
 
@@ -139,9 +139,9 @@ In [SDXL](../results.md#spatial-admission), partial GroupNorm readiness
 and weight bounds affect correction admission. [Serial issue](../results.md#projection-service)
 reproduces the state. [Video replay](../applications.md#temporal-projection)
 needs no correction. [Shared storage](../results.md#operand-residency)
-can protect a repeatedly read source in SANA. The joint input and
-weight schedule bounds spill-free execution. A strong interleaved
-control sharply limits the guaranteed margin for an operand route.
+can protect a repeatedly read source in SANA. Interleaving limits the gain.
+[Two cuts](../results.md#two-cuts-of-an-expansion) price a sector path
+against all fixed splits below an extra weight change.
 [Overlap](../results.md#overlap-and-bank-choice) can favor a switch.
 [Live values](../results.md#permanent-slots-and-live-copies) determine
 the physical slots and copy cost at full occupancy.
@@ -153,8 +153,7 @@ the physical slots and copy cost at full occupancy.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Identify a real graph with the required order freedom.
-Price independent issue, ordinary copies and changes of representation.
-Verify receiver quality when changing codes.
+**Missing.** Bound the best alternative with an independent route or
+another weight context. Verify receiver quality when changing codes.
 
-**Reviewed through.** [V5-013](history/V5.md#v5-013).
+**Reviewed through.** [V5-014](history/V5.md#v5-014).
