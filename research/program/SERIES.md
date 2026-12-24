@@ -121,8 +121,9 @@ but a stable step removes the need for correction.
 [Role changes](history/V1.md#v1-034) have different exact thresholds
 at the same capacity when the cost of loading weights changes.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
-[Joint residency](history/V5.md#v5-011) prices replay and can favor
-retaining a source while writing intermediates to backing.
+[Joint residency](history/V5.md#v5-011) prices replay.
+[Live values](history/V5.md#v5-013) can force every slot to change
+role despite a one-slot difference in demand.
 
 **Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
 [Suffix placement](history/V3.md#v3-011) can replace mixed storage,

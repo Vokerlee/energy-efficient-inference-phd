@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Permanent slots and live copies
+
+[Derivation](../notes/core/which-live-values-force-a-bank-change.pdf) · [TeX](../notes/core/which-live-values-force-a-bank-change.tex)
+
+When every slot stays busy, each permanent slot follows a path through
+lifetimes of the same access role. Starting a value after its birth
+costs a copy. A minimum-cost flow per role attains the minimum copies
+and switches together. Subtract the total number of disjoint full paths
+with no late entries from capacity to obtain the minimum flexibility
+without copies. With copies each role can keep its minimum count fixed.
+
+Two traces with identical loads at every step can require one or all
+slots to be switchable. One extra ordinary slot can beat both designs.
+The flow is conditional on a trace. Holes can be enumerated as idle
+assignments. [General no-move feasibility](../literature/papers/1991-kolen-class-scheduling.md)
+already contains a hard class scheduling problem.
+
 ## Finite service after a reduction
 
 [Finite panel schedules](../notes/core/finite-panel-schedules-after-a-reduction.pdf) derive the

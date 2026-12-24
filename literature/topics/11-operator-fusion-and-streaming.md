@@ -425,6 +425,8 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 
 - [Wu et al.](../papers/2014-wu-layout.md) distinguish the processed vertex boundary from an edge count and explain how execution dependencies constrain order.
 - [Ghazy et al.](../papers/2026-ghazy-pathwidth-deletion.md) give the deletion-to-width problem used when a position can be stored externally.
+- [Kolen and Kroon](../papers/1991-kolen-class-scheduling.md) classify fixed lifetimes on dedicated and shared resources. Their L3 matrix applies to two access roles and one flexible slot class when live values cannot move.
+
 - [Bouchez et al.](../papers/2007-bouchez-spill-everywhere.md) supply the interval integrality precedent. A partial eviction cost still needs a link to interval demand.
 
 - [Razgon](../papers/2017-razgon-matching-width.md) relates consistent covers on consecutive cuts to pathwidth. In a streamed tensor projection, charge the storage needed to turn held inputs into live sums between those cuts.

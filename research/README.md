@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Persistent values](results.md#permanent-slots-and-live-copies)
+determine whether the same physical slot can stay dedicated. This
+changes the price of flexibility even when every peak is unchanged.
+
 [The finite projection](applications.md#finite-projection) tests
 whether a peak actually requires flexible banks. An ordinary placement
 can tie the best service if the producer and vector path support it.

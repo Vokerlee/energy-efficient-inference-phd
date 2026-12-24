@@ -36,6 +36,7 @@
 | 1987 | [Oversampled Sigma-Delta Modulation](../papers/1987-gray-oversampled-sigma-delta.md) | [Related](../related.md) |
 | 1989 | [Suppression of parasitic oscillations due to overflow and quantization in recursive digital filters](../papers/1989-werter-recursive-filter-stability.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1991 | [Successive Refinement of Information](../papers/1991-equitz-successive-refinement.md) | [04](../topics/04-dynamic-activation-quantization.md) |
+| 1991 | [On the computational complexity of (maximum) class scheduling](../papers/1991-kolen-class-scheduling.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1992 | [Synchronization and Linearity](../papers/1992-baccelli-synchronization-linearity.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1992 | [An Optimal On-Line Algorithm for Metrical Task System](../papers/1992-borodin-metrical-task-systems.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1992 | [Some Guidelines and Guarantees for Common Random Numbers](../papers/1992-glasserman-common-random-numbers.md) | [Related](../related.md) |

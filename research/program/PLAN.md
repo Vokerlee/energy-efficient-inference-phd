@@ -7,7 +7,7 @@
 ## Current decision
 
 - **Focus V5** · [Application](ASSESSMENT.md#v5). Does the complete graph permit the ordinary placement that ties the best post-reduction service?
-- **Known.** [The compiler](../results.md#one-global-dependency) prices a global dependency. [Finite service](../results.md#finite-service-after-a-reduction) separates mandatory result capacity from raw records that may move.
+- **Known.** [Finite service](../results.md#finite-service-after-a-reduction) prices a ready cut. [Persistent values](../results.md#permanent-slots-and-live-copies) determine the flexibility and copy cost for fixed lifetimes.
 - **Next.** Derive a joint condition on the producer, shared live branches and the consumer. Compare fixed placement and readable paths with changing bank roles under the same port and representation budget.
 - **Stop.** Require a specific architectural distinction or a proof of equivalence for a graph family. Repeating the projection with more sizes cannot answer this question.
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
-| [V5 · Application](ASSESSMENT.md#v5) | A finite bank change beats all fixed splits under a specified global wait. | Establish the actual graph and port conditions. |
+| [V5 · Application](ASSESSMENT.md#v5) | Lifetimes determine actual flexible slots and copy costs. | Bound the full producer and consumer across legal schedules. |
 
 ## Route through the work
 

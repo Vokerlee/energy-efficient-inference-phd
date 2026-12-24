@@ -142,8 +142,9 @@ needs no correction. [Shared storage](../results.md#operand-residency)
 can protect a repeatedly read source in SANA. The joint input and
 weight schedule bounds spill-free execution. A strong interleaved
 control sharply limits the guaranteed margin for an operand route.
-[Transfer overlap](../results.md#overlap-and-bank-choice) gives a finite
-bank decision against all fixed splits under a global wait.
+[Overlap](../results.md#overlap-and-bank-choice) can favor a switch.
+[Live values](../results.md#permanent-slots-and-live-copies) determine
+the physical slots and copy cost at full occupancy.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -156,4 +157,4 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 Price independent issue, ordinary copies and changes of representation.
 Verify receiver quality when changing codes.
 
-**Reviewed through.** [V5-012](history/V5.md#v5-012).
+**Reviewed through.** [V5-013](history/V5.md#v5-013).
