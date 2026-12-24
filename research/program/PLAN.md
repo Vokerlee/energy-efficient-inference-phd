@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the compiler certify a finite hardware decision with realistic row sizes and a strong ordinary implementation?
-- **Known.** [The compiler](../results.md#one-global-dependency) gives a leading rate. [Overlap](../results.md#overlap-and-bank-choice) gives a finite example with constructed costs.
-- **Next.** Derive a prediction for a previously characterized projection whose result feeds a vector statistic. Price the whole reservation, staging, ordinary replay and variable service before claiming architecture value.
-- **Stop.** Require a falsifiable domain of advantage or a constructive ordinary plan closing the gap. A selected trace cannot certify a family.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Does the complete graph permit the ordinary placement that ties the best post-reduction service?
+- **Known.** [The compiler](../results.md#one-global-dependency) prices a global dependency. [Finite service](../results.md#finite-service-after-a-reduction) separates mandatory result capacity from raw records that may move.
+- **Next.** Derive a joint condition on the producer, shared live branches and the consumer. Compare fixed placement and readable paths with changing bank roles under the same port and representation budget.
+- **Stop.** Require a specific architectural distinction or a proof of equivalence for a graph family. Repeating the projection with more sizes cannot answer this question.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Two exact bank thresholds hold on the same phased graph. | Establish which graphs actually require the handover. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | A finite bank change beats all fixed splits under a specified global wait. | Establish the actual graph and port conditions. |
 

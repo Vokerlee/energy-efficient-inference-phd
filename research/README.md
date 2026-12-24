@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[The finite projection](applications.md#finite-projection) tests
+whether a peak actually requires flexible banks. An ordinary placement
+can tie the best service if the producer and vector path support it.
+
 [Start with the compiler](results.md#one-global-dependency) for a
 repeated local DAG with one shared event. It derives when a matrix
 operation can move, when it must run twice and when a narrower

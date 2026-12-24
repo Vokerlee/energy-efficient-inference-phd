@@ -1,4 +1,4 @@
-# ce89e554e6d36a0a2da1a09ff578939ca7d9708e
+# 6a172c53f3e3397cc59be38f5ff6c4a04eeffe39
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -136,3 +136,4 @@ reports/statistics/2026-12-20-sdxl-groupnorm-stream	receiver/application-sdxl.md
 reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.md
 reports/statistics/2026-12-23-protected-gate	precision/application-sana.md
 reports/statistics/2026-12-23-staged-operands	memory/application-sana.md
+reports/statistics/2026-12-24-panel-release	memory/application-grn.md

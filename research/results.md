@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Finite service after a reduction
+
+[Finite panel schedules](../notes/core/finite-panel-schedules-after-a-reduction.pdf) derive the
+minimum service time for one projected output block. A finite queue
+can build a lead during a weight change. For fixed panel labels,
+saturating each run and preparing in the order of consumption is exact.
+With three panels and no lookahead the reachable row count grows in
+discrete jumps with the allowed number of weight changes.
+
+When changes cost time, a single sweep per panel reaches the absolute
+floor precisely when all partial sums fit the result store and the
+remaining raw records fit alongside them or in vector-readable space.
+Place the last raw records in preparation order there. Compression
+of those records cannot substitute for missing space for sums.
+The [archived projection](applications.md#finite-projection) gives a
+constructive fixed partition. The theorem starts after the statistic
+is available and does not price the producer.
+
+[TeX](../notes/core/finite-panel-schedules-after-a-reduction.tex)
+
 ## One global dependency
 
 A repeated local DAG can contain matrix operations, nonlinearities,

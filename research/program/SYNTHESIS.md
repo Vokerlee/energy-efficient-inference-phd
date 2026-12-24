@@ -12,6 +12,11 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**Architectural control.** The [finite projection](../results.md#finite-service-after-a-reduction)
+separates space required for partial sums from space that a vector-readable
+suffix can replace. Check the producer and other live branches before
+attributing any gain to a bank switch.
+
 ## Quality
 
 **Conclusion.** [Collective error](../results.md#collective-error)
