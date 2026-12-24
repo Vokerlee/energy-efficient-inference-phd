@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When saving a matrix issue changes the inverse transform\\
+\large A two-bank schedule for variable-length volume filtering}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A short representation can double the arrival rate at the next
+operation without changing the amount of work that operation must do.
+We ask when an exact downstream computation can keep up with every
+realization of the short and long cases. We allow its graph to change.
+The example is the integer inverse for a $2\times2\times2$ output
+tile of a three-dimensional convolution with a $3\times3\times3$
+kernel. Throughout, a frame is a unit of service in a proposed model.
+
+\section{A bound that survives reordering}
+
+Let $n$ tiles share a weight panel. Each transformed coordinate
+(plane) requires $p$ programming frames once, then one or two
+issues per tile. The same port serves programming and issues.
+One issue sends a 256-entry vector to a matrix unit with 128 output
+channels. A long product uses two consecutive issues under the same
+weights. Count $S$ short products across the $64n$ plane--tile
+pairs. Through the last issue the port requires
+\[
+             T=64p+128n-S
+\]
+frames. A duration is known when its first issue is sent.
+Return service is measured in a copy of this interval translated
+by a common delay. We allow the entire first programming interval
+as slack even when a causal receiver cannot use it.
+
+For a fixed tile write $P_{ijk}$ for the recombined 128-entry
+return, with $i,j,k\in\{0,1,2,3\}$. The eight result vectors
+are the coordinates of $D^{\otimes3}P$, where
+\[
+        D=\begin{pmatrix}2&1&1&0\\0&1&-1&-2\end{pmatrix}.
+\]
+Divide by eight after accumulation. In a direct implementation,
+each return updates every affected coordinate in some invertible
+basis of these eight sums. A lane can update one destination per
+frame, including a first write. The basis may depend on the tile
+and weights, but is fixed during its accumulation. The linear map
+must be valid for independent inputs. There is no joint preaddition
+or data-dependent deletion of known zero products in this class.
+
+\begin{theorem}
+With two lanes, a direct implementation needs at least $108n$
+service frames in any order. If $p=n/2$, it cannot finish within
+$T$ when $S>52n$. In contrast, with two extra banks of $n$
+vectors each, a partial factorization finishes within $T$ for
+every pattern of lengths, for even $n$ and $p\ge n/2$, under
+the ports below.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+A nonzero row $(a,b)$ gives $(2a,a+b,a-b,-2b)$ with at least
+three nonzeros over the rationals. For a higher-dimensional row
+take two slices along one axis and apply the same statement at
+a coordinate where they are not both zero. At least three slices
+remain nonzero. Repeat on the other axes. Each of the eight rows
+therefore needs at least $3^3$ updates. This is the work bound
+of the \href{a-four-destination-inverse-for-volume-filtering.pdf}{fixed-basis analysis}.
+
+For an invertible basis over the integers modulo $2^{32}$,
+every row has an odd entry. At a coordinate attaining the lowest
+power of two dividing all entries, factor out that power.
+If just one of $a,b$ is odd, both sums are odd and one endpoint
+is twice an odd integer. If both are odd, both endpoints and
+one of the two sums are twice odd integers. Three descendants
+thus increase the lowest exponent by at most one at each axis.
+After three axes they remain nonzero modulo $2^{32}$. This
+justifies the same bound for that implementation.
+Dividing $8\cdot27n$ by two and comparing with $T$ proves the
+claim. Losing the bound at $S\le52n$ gives no sufficiency result.
+\end{proof}
+
+\section{A schedule attaining the input bound}
+
+A face fixes $(j,k)$ and visits $i=0,1,2,3$ in order. Write
+$h$ for the number of nonzeros in $D_{:j}\otimes D_{:k}$.
+There are four light faces ($h=1$), eight medium ($h=2$)
+and four heavy ($h=4$). Use four repetitions of
+\[
+             \text{medium, medium, heavy, light}.
+\]
+A light face updates the final banks directly. On every other
+face first compute, for each tile,
+\[
+ U=2P_{0jk}+P_{1jk}+P_{2jk},\qquad
+ V=P_{1jk}-P_{2jk}-2P_{3jk}.
+\]
+Store the two partial sums in separate temporary banks. A completed
+sum contributes to $h$ final banks with signs and shifts from the
+spatial column. The four possible final banks for $U$ are disjoint
+from the four for $V$. A first contribution initializes its address.
+
+\paragraph{Ports and units of work.}
+Two lanes can update two distinct banks in a frame. A selected
+bank admits one read and one write with forwarding. In a frame
+with a free lane one completed temporary can also be sourced from
+a bank not being updated. Its value may feed both lanes. The
+matrix output and this read may be selected independently. Static
+routes carry signs and shifts. The two middle panels of a face
+use both lanes on an arrival. Each endpoint uses one.
+
+Split a completed sum into chunks of $n$ final writes, each
+covering half the tiles and two destinations per tile. There
+are $h$ chunks. A programming gap fits one chunk, using both
+lanes and reading one temporary per frame. An endpoint interval
+also fits one, using one free lane beside each arrival, reading
+each temporary twice. Number the gap before panel $i$ by $g_i$,
+and its spare endpoint capacity by $e_i$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Service opportunities & Writes per tile\\
+\midrule
+Medium $U$ & own $g_3,e_3$ & 2\\
+Medium $V$ & next $g_0,e_0$ & 2\\
+Heavy $U$ & own $g_3,e_3$, light $g_3,e_3$ & 4\\
+Heavy $V$ & light $g_0,e_0,g_1,g_2$ & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Feasibility]
+$U$ is ready at the end of panel 2, $V$ at the end of panel 3.
+A medium face releases its $U$ bank before the next panel 0
+and its $V$ bank before the next panel 1. A heavy face retains
+both until the following light face, which uses neither temporary.
+On that face endpoint 0 updates a first-side final bank while
+the auxiliary lane reads $V$ for the second side. Endpoint 3
+does the reverse. All chunks finish by the last endpoint of the
+quartet. At no point does a pending sum have to be overwritten.
+The six first-axis writes per tile on each face plus the second
+stage total
+\[
+             4\cdot6+8\cdot10+4\cdot14=160
+\]
+writes per tile. Replacing a short issue by a pair inserts a
+frame of slack. Retain the same logical arrival order and idle
+the extra service frame. The construction therefore works without
+a forecast of future lengths.
+\end{proof}
+
+\section{What the comparison licenses}
+
+Use $n=512$, $p=256$. Two alternating 64 KiB weight contexts give
+at least $256+512=768$ frames before reuse, covering a 384-frame
+hold. Allow a pipelined shift-add for consecutive low and high
+returns, a delay-matched short bypass and a common latency measured
+from the first issue of each product. The shift-add accepts pairs
+two frames apart and the bypass accepts consecutive short products.
+With bounded digit sums exact in binary32, convert to integers
+before combination. Wrapping 32-bit updates are sufficient since
+the final numerator is bounded by $8\cdot27\cdot256\cdot127^2<2^{30}$
+for symmetric eight-bit inputs and weights. Saturation would change
+the result.
+
+The final banks occupy 2 MiB. The two extra banks cost 512 KiB
+of separate scratch plus their ports. Both weight contexts and
+the temporary banks together take 640 KiB. A flag per plane and
+tile takes 4 KiB. Preparation can record these flags, store a
+short vector at its first address and omit a second read on the
+short route. Computing the flags, integer conversion, routing,
+delay matching, input preparation and final draining are separate
+requirements. The theorem concerns the shared programming and
+issue interval only.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-24-folded-volume/README.md}{hosted check}
+found 1810 short products out of 2048 on 32 retained tiles of one
+LTX-Video upsampling call. All 262144 integer outputs agreed with
+direct evaluation under identical window codes. The mean of
+56.5625 exceeds 52. Repeating only that mask sixteen times gives
+$T=52960$ against a direct lower bound of 55296. All-short and
+all-long schedules give 49152 and 81920 frames. The check verifies
+signed routes for independent symbols on all 512 tiles. Repetition
+does not measure a full layer. Per-window scales may disagree on
+overlaps. Network quality is outside the comparison.
+
+A \href{../others/convolution/winograd-output-work.pdf}{fully separable graph}
+also escapes the direct lower bound. Its four additions per
+four-input line amount to 112 additions, or 168 updates if each
+of its 56 line outputs also initializes an accumulator. Register
+forwarding, different factorizations or a larger set of coordinates
+can change the service cost. A compiler with the stated ports
+can schedule our construction. Neither minimal scratch nor an
+advantage over all compilers follows. The useful distinction is
+between changing the arrival order and changing which partial
+sums are live when an arrival occurs.
+\end{document}

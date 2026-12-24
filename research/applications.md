@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Short volume products
+
+[Retained windows and formal calendars](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-24-folded-volume/README.md) check
+[the change of inverse graph](results.md#reassociating-the-receiver).
+After [static certification](#trained-filter-control) of trained weights,
+activation range still allows 1810 of 2048 positions to skip a digit.
+Preparation reveals the length before any issue. There is no need
+for a lookahead device. All 262144 outputs match direct integer
+evaluation on the same window codes. The repeated mask needs
+52960 issue and programming frames against at least 55296 service
+frames for direct updates. Two extra banks require 512 KiB, separate
+ports and routing. The sample comes from one capture. Common codes
+across overlaps and a complete network schedule remain open.
+
 ## Result slot control
 
 [Calendar, prefix game and counterexamples](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8d9b1ef2f85c3136afc8656863f851a91b4304f/reports/statistics/2026-12-24-result-credit-information/README.md) check

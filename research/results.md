@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reassociating the receiver
+
+[Work bound and construction](../notes/core/when-saving-a-matrix-issue-costs-an-output-slot.pdf) · [TeX](../notes/core/when-saving-a-matrix-issue-costs-an-output-slot.tex) ·
+[Activation range and scheduling](applications.md#short-volume-products)
+
+A direct inverse from 64 independent products to eight outputs
+requires at least 216 accumulator updates per tile in any fixed
+invertible basis. With two lanes and programming time equal to
+half the tile count per panel, more than 52 short products per
+tile on average exceed the available return service. Two temporary
+banks permit a partial reduction with 160 updates and a schedule
+attaining the issue bound even when every product is short.
+This separates reassociation from changing the order or layout.
+It does not establish a minimum for general arithmetic graphs.
+
 ## When storage replaces prior knowledge
 
 [Theorem and decision rule](../notes/core/when-one-result-slot-replaces-advance-information.pdf) · [TeX](../notes/core/when-one-result-slot-replaces-advance-information.tex) ·

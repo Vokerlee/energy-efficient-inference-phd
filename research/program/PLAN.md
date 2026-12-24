@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a numerical implementation actually force a choice between earlier flags, delayed work and extra storage?
-- **Known.** [The path test](../results.md#when-storage-replaces-prior-knowledge) distinguishes causal and informed decisions. [The LTX check](../applications.md#trained-filter-control) already removes one candidate guard.
-- **Next.** Derive eligibility from a numerical operation and its actual data dependencies. Price the earliest observation, a compiler that records flags while preparing the input and the resulting return schedule.
-- **Stop.** Require an actual change in service or capacity against the strongest available control. If all flags are already visible, retire the lookahead argument for that application.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which restrictions on the consumer survive changes of arithmetic graph?
+- **Known.** [Advance flags](../results.md#when-storage-replaces-prior-knowledge) can matter on fixed schedules. [A volume example](../results.md#reassociating-the-receiver) supplies flags in preparation but changes the downstream graph.
+- **Next.** Reassess the contribution against the strongest compiler. Seek a common limit or design rule across legal realizations, including forwarding and shared partial sums.
+- **Stop.** A better order for the same layer cannot resolve this question. Require a statement that distinguishes a physical limitation from a restriction of the representation.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A slot can change whether advance flags are needed. | Establish when flags actually arrive. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A trained bank rules out a proposed safeguard. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two-context spatial buffering has a sharp service bound. | Price numerical support and readiness. |
+| [V5 · Application](ASSESSMENT.md#v5) | A factored inverse sustains all issue lengths. | Compare more general receiver graphs. |
 
 ## Route through the work
 

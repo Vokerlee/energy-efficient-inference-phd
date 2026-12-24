@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Short activation products](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-24-folded-volume/README.md) test
+[an alternative inverse](../research/results.md#reassociating-the-receiver).
+Earlier flags come from ordinary preparation. Two temporary banks let
+a different graph absorb the faster stream.
+
 [Result credit and advance information](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8d9b1ef2f85c3136afc8656863f851a91b4304f/reports/statistics/2026-12-24-result-credit-information/README.md) tests
 [online placement of flexible work](../research/results.md#when-storage-replaces-prior-knowledge).
 The checked fixture distinguishes slot ownership and information timing.

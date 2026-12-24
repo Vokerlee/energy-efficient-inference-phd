@@ -114,11 +114,11 @@ refinements. Replay consumes matrix service.
 
 **Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
 [layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).
-[Slots](history/V2.md#v2-182) can replace lookahead.
+[Slots](history/V2.md#v2-182) trade for flags. [Folding](history/V5.md#v5-018) changes service.
 [Spatial admission](history/V5.md#v5-009) uses masks and weights.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
-Local retention can expose an arithmetic advantage.
-[LTX](history/V3.md#v3-008) benefits from retention without step correction.
+
+[LTX](history/V3.md#v3-008) benefits from retention.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 [Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
 are substitutes.
