@@ -12,6 +12,9 @@ derives a threshold against the best fixed division of input and sum storage.
 The answer changes with the cost of loading weights.
 [Arbitrary row order](notes/core/graph-release-and-the-price-of-retention.pdf)
 tests whether the conflict survives compiler retiling.
+[Overlap](notes/core/bank-choice-with-overlapping-transfers.pdf)
+derives a bank budget for avoiding transfer stalls on both sides of a
+vector dependency.
 
 The [panel scheduling proof](notes/core/weight-programming-and-accumulator-spills.pdf) gives the minimum
 partial-sum traffic at a fixed budget of weight loads. It shows when

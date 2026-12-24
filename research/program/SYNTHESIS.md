@@ -54,20 +54,18 @@ can fix issue order.
 [Reads](../results.md#limited-reconstruction) and
 [arithmetic](../results.md#arithmetic-recovery) can each force storage.
 A [late scale](../results.md#late-activation-scale) trades reads for adds.
+[Graph release](../results.md#graph-release) prices pending positions.
+[Overlap](../results.md#overlap-and-bank-choice) ties the stored form
+to the time available for transfers.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the
 [result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
 shows savings at matched deadlines.
-The [Wan queue](history/V2.md#v2-011) can move a reservation
-across a link. The
-[local inverse](ARCHITECTURE.md#when-a-local-inverse-changes-the-device-service-budget)
-changes the feasible tile period. Its
-[cold context condition](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
-separates residency from readiness.
-The [shared-port join](COMPOSITION.md#a-star-with-a-shared-receive-port)
-and [first-corner bound](ARCHITECTURE.md#when-a-delayed-result-can-share-an-inverse-bank-update)
-price contention. The
+[Queued reservations](history/V2.md#v2-011) can move.
+[Weight readiness](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
+and [join traffic](COMPOSITION.md#a-star-with-a-shared-receive-port)
+can still delay issue. The
 [critical cut and calendar](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar)
 price early state and slots together. The
 [labeled return test](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)

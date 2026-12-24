@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Transfer overlap](results.md#overlap-and-bank-choice) turns an input
+and sum tradeoff into intervals of bank assignments that can hide traffic.
+The worked example charges staging and the change of role.
+
 [Graph release](results.md#graph-release) distinguishes a mandatory
 wait for a vector result from a wait created by one compiler order.
 

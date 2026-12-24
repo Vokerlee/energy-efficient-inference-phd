@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Overlap and bank choice
+
+Count mandatory early work, contributions that may move past a global
+vector statistic, and final work. The fraction of completed contributions
+bounds both raw inputs still needed and sums already live. Pricing writes
+before the first gated operation and reads after it gives a small linear
+program. For fixed representations, each phase admits an interval of
+input capacities with no leading transfer stalls, possibly empty.
+Intersect those intervals before installing a switchable bank region.
+
+For the specified two-phase example a transfer takes 24 ticks per unit.
+Changing 60 of 720 persistent units at one tick each gives a feasible
+6,182-tick schedule against a fixed lower bound of 6,346 ticks. Both
+designs have four staging units. This is a constructed service model,
+with a shared issue stream, resident weights and overlapping DMA.
+The result needs a fresh test if the statistic consumes the projection
+itself, or if an unpriced route already provides the other role.
+[Derivation and finite schedule](../notes/core/bank-choice-with-overlapping-transfers.pdf) · [TeX](../notes/core/bank-choice-with-overlapping-transfers.tex)
+
 ## Graph release
 
 A position can wait for a vector statistic of other positions. While

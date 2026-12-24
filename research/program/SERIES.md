@@ -89,18 +89,15 @@ static control and has a justified receiver tolerance.
 
 ## Service
 
-**Status.** paused
+**Status.** consolidated
 
-**Conclusion.** Live copies, banks, decoding and delayed roots can defeat
-repacking. Per-trace feasibility need not give a common causal policy.
-The [SANA comparison](../results.md#recomputable-data) rejects the
-missing sign premise. Retaining expansion rows saves recomputation.
-A different static schedule explains much of the bank gain.
-[Final completion](history/V1.md#v1-031) requires path correlations
-and usable slots even after compiler optimization.
+**Conclusion.** [Overlap](history/V5.md#v5-012) can hide a transfer
+penalty or leave a strict advantage after paying for a role change.
+[Final completion](history/V1.md#v1-031) depends on path correlations,
+port access and compiler freedom. [SANA](../results.md#recomputable-data)
+allows sign recovery and alternative static orders.
 [Shared conditioning](history/V5.md#v5-008) limits independent
-refinements. Replay from a common source still costs weight access
-and matrix service.
+refinements. Replay still costs weight access and matrix service.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),
