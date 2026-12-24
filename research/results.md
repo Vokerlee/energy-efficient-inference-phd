@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One test for early and late service
+
+[Exact test and counterexample](../notes/core/a-single-test-for-storage-prefetch-and-response-time.pdf) · [TeX](../notes/core/a-single-test-for-storage-prefetch-and-response-time.tex) ·
+[Finite oracle](applications.md#all-dialogues-on-small-interfaces)
+
+Each context requires a common field and one of several independent
+private fields. The [attention error contract](#precision-feedback)
+can induce these demands. Given a fixed deadline and packet widths
+in both directions, a recurrence computes the maximum number of
+outstanding bits. The total width less the early transfer must fit
+both this capacity and the producer store. No nonlinear early code
+or interactive protocol improves this criterion. Sending common
+bits first and using a request prefix followed by an answer attains
+it. Equal private widths allow a polynomial compiler.
+
+For a row or column broadcast of k values, an orientation bit can
+instead save log₂(k) − 1 bits against every request-first strategy.
+This comparison assumes a power-of-two k, at least four symbols of
+power-of-two cardinality and bit messages. The broadcast direction
+must initially be known only at the producer.
+
 ## When to request a result
 
 [Threshold and packet bounds](../notes/core/when-an-accelerator-should-ask-before-returning-a-result.pdf) · [TeX](../notes/core/when-an-accelerator-should-ask-before-returning-a-result.tex) ·

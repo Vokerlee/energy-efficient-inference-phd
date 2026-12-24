@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## All dialogues on small interfaces
+
+[Full-table oracle and broadcast check](https://github.com/Vokerlee/tensor-inference-experiments/blob/7a6ba88caa443d85734630eea9e05f7f30936c78/reports/statistics/2026-12-24-request-capacity/README.md) challenge the
+[combined service test](results.md#one-test-for-early-and-late-service).
+The oracle allows either party to send a packet and explores all
+partitions recursively. Across 96 interface and deadline pairs it
+agrees on the maximum residual support. The count of 17208 subsets
+includes repeated subsets under different constraints. In the
+separate binary broadcast, 65535 possible request groups exclude
+a four-bit request-first plan. Starting at the producer achieves
+four rather than five bits. This is finite proof scrutiny. It
+provides no independent estimate on a deployed model.
+
 ## The actual residual reader
 
 In the [archived SANA forward method](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py#L276-L289),

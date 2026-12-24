@@ -30,6 +30,14 @@ future separately can also underprice it when a choice is irreversible.
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
 
+**One solved case.** [The combined service test](../results.md#one-test-for-early-and-late-service)
+starts from the [accuracy condition](../results.md#precision-feedback).
+When requests require common and independent private fields, moving
+common bits first is sufficient. A single recurrence prices the
+early transfer, storage and all subsequent packets. Its converse
+permits arbitrary interactive alternatives. An orientation hidden
+at the producer gives a counterexample on correlated fields.
+
 **Use one admissible execution.** First derive the legal joint
 demands. Then group the cases still indistinguishable when each
 action is due. For each group seek a common implementable action,

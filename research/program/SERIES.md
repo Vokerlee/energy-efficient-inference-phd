@@ -145,8 +145,8 @@ signs allow cancellation. Moving a transformation can restore fixed issue.
 For varying demands and wide packets one [request](history/V2.md#v2-173)
 can attain optimal serial service. [Coded prefetch](history/V2.md#v2-174)
 obeys a fractional bound even after moving operations.
-[Recovery](history/V2.md#v2-175) and [requests](history/V3.md#v3-015)
-depend on joint reader demands.
+[Recovery](history/V2.md#v2-175), [requests](history/V3.md#v3-015)
+and [joint service](history/V2.md#v2-184) depend on shared fields.
 A [late scale](history/V4.md#v4-021) trades extra reads for a
 narrow weight-dependent sum.
 

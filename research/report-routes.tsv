@@ -1,4 +1,4 @@
-# ef2398768ec81cd76d57b72875851c53ff1bfd73
+# 7a6ba88caa443d85734630eea9e05f7f30936c78
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -142,6 +142,7 @@ reports/statistics/2026-12-24-grn-overlap-packets	memory/application-grn.md
 reports/statistics/2026-12-24-interleaved-volume-return	convolution/foundation-all.md
 reports/statistics/2026-12-24-narrow-filtering	convolution/foundation-all.md
 reports/statistics/2026-12-24-panel-release	memory/application-grn.md
+reports/statistics/2026-12-24-request-capacity	memory/foundation-all.md
 reports/statistics/2026-12-24-result-credit-information	schedule/foundation-all.md
 reports/statistics/2026-12-24-temporal-store-roles	memory/foundation-all.md
 reports/statistics/2026-12-24-two-cut-roles	memory/foundation-all.md

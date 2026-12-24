@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which design decision survives after price, reachability and compiler controls are applied together?
-- **Known.** [Reads](../results.md#reading-before-overwrite), [early codes](../results.md#early-bits-for-late-arithmetic) and [packets](../results.md#when-to-request-a-result) have different information assumptions. [SANA](../applications.md#the-actual-residual-reader) rejects an extra query.
-- **Next.** Consolidate these results around one observable consequence of a graph. Test whether a legal alternative schedule can undo it before proposing an extra hardware path.
-- **Stop.** A shorter code without a binding deadline or capacity change remains an information result. Do not accumulate independent examples as a substitute for the shared argument.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the required fields be derived without an imposed selector or a single dominant position?
+- **Known.** [The combined test](../results.md#one-test-for-early-and-late-service) turns independent common and private demands into one realizable design. [The actual residual reader](../applications.md#the-actual-residual-reader) excludes a manufactured request.
+- **Next.** Work backwards from the numerical acceptance condition. Determine whether the graph forces individual refinement bits, another sufficient statistic, or neither. Price the strongest joint alternative.
+- **Stop.** A new communication example without a derivation of the demands adds no evidence. Keep the claim restricted if the numerical condition fails.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Actual reader classes set the early bit routes. | Show which classes a deployed graph needs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Reader directions price one-write service. | Relax full-word independence. |
+| [V2 · Unity](ASSESSMENT.md#v2) | One plan prices storage, prefetch and dialogue. | Derive the fields beyond dominant positions. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Trained weights and actual readers remove two guards. | Price a surviving choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
 | [V5 · Application](ASSESSMENT.md#v5) | A factored inverse sustains all issue lengths. | Compare more general receiver graphs. |

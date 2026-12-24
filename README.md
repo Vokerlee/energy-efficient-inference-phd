@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[One design decision from the graph](notes/core/a-single-test-for-storage-prefetch-and-response-time.pdf)
+connects the required numerical distinctions to a deadline. Its test
+returns the early transfer, retained bits and late response, or rules
+out the interface even with arbitrary coding and interaction.
+
 [What a read port buys](notes/core/which-reads-can-save-a-discarded-matrix-result.pdf) gives an exact
 compiler test when each input fills one word. It explains when
 adaptive reads cannot beat static scheduling and why the conclusion

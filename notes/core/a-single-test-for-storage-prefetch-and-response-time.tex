@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A single test for storage, prefetch and response time\\
+\large Replacing arbitrary dialogue by a compiler plan, and a graph that prevents it}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix stage can pass a few bits to its consumer before the
+consumer knows which part of the output it will need. Whatever
+remains must fit locally and be delivered before a deadline.
+A request consumes service on the same interface as the answer.
+We derive an exact test including all three costs. The proof
+permits arbitrary nonlinear encoding and any number of rounds.
+
+\section{Obtain the data contract from the graph}
+
+There are $m$ possible requests. Request $i$ needs the common
+field $C$ of $c$ bits and its own field $X_i$ of $w_i$ bits.
+Recovering these fields must be both sufficient and necessary
+for the required answer given $i$. Let $J=\{1,\ldots,m\}$,
+$W(S)=\sum_{i\in S}w_i$ and $N=c+W(J)$. The complete field
+tuple has $2^N$ legal values. Every request is possible at every
+tuple. This is a support assumption, not a distribution.
+
+A way to establish this representation uses all potential linear
+receivers of a finite-field matrix output. Pull each row space
+back to the independent source variables and call it $L_i$.
+Let $L_0=\bigcap_iL_i$. If
+\[
+  \dim\sum_iL_i=\dim L_0+\sum_i(\dim L_i-\dim L_0),
+\]
+extend a basis of $L_0$ inside each $L_i$. Together these basis
+rows are independent by the dimension equality. Over a field
+of size $2^a$, their evaluations supply $a$ bits each when the
+source ranges over its full space. The receiver can invert the
+basis change. The same contract can be specified directly on
+integer code fields. A many-to-one activation, rounding, correlated
+source, or an earlier observable can defeat a proposed decomposition.
+A change of basis is a calculation with a cost. The following
+test starts when the fields are available.
+
+\paragraph{A numerical example without an exact-output assumption.}
+In the \href{feedback-and-activation-precision.pdf}{earlier attention
+construction}, the vector side knows the score-dependent softmax
+matrix $A$ and coarse values $V^0$. The matrix side holds independent
+signs $R$ refining $V=V^0+\eta R$, with $\eta>0$. Suppose the largest
+coefficient in each attention row is at least $\alpha>2/3$ and
+the permitted entrywise error in $AV$ is $\epsilon\eta$ with
+$1-\alpha\le\epsilon<2\alpha-1$. The omitted terms have magnitude
+at most $(1-\alpha)\eta$. The sign of each corrected coordinate
+relative to $AV^0$ therefore identifies its dominant sign even
+after the allowed error. Conversely those signs alone suffice.
+If the possible sets of dominant positions consist of a fixed
+common set and one of several disjoint groups, their sign bits
+give precisely the fields above. This supplies a family of dense
+nonlinear graphs under a specified tolerance. It assumes the
+coarse data and private scores at the consumer, independent
+refinement choices, and enough local arithmetic for the stated
+error. It makes no claim about trained score distributions.
+
+\paragraph{Interface.}
+Before the request the producer transmits at most $E$ bits on
+a fixed early channel, with $0\le E\le N$, and retains at most
+$B$ bits locally. No replay or other persistent state is available.
+The consumer retains the early message. After it learns $i$, the
+two sides have $T$ serialized frames to communicate. Each frame
+can carry a forward packet of $f\ge1$ bits or a reverse packet of
+$b\ge1$ bits. The speaker and termination are determined by the
+public transcript. Length, address and idle signals cannot leak
+extra information. The consumer must produce the exact answer.
+There is no bound on local combinational work in the converse.
+
+\section{A recurrence with a physical realization}
+
+For each nonempty subset $S$ of requests define an integer $a_t(S)$.
+Initialize $a_0(S)=0$. With $t>0$ the option of a single unrequested
+answer gives the candidate $\min(c+W(S),tf)$. Also try every
+partition of $S$ into two through $2^b$ nonempty children $H$.
+For each put $\delta_H=a_{t-1}(H)-W(H)$ and form
+\[
+ a_t(S)=\max\left\{
+     \min(c+W(S),tf),\
+     \max_{\pi}\left[ W(S)+
+       \min_{\emptyset\ne I\subseteq\pi}\sum_{H\in I}\delta_H
+                         \right]\right\}.                         \tag{1}
+\]
+Omit the second option if no split is possible. The inner minimum
+is the sum of all negative differences if any are negative, and
+the smallest difference otherwise.
+
+\begin{theorem}\label{main}
+A protocol exists if and only if
+\[
+                        N-E\le\min\{B,a_T(J)\}.                   \tag{2}
+\]
+One attaining plan transfers ordinary bits of the fields early,
+retains the rest, then accepts a single prefix-coded request and
+returns a fixed group of fields. The request may be empty.
+Among the early bits it is sufficient to move common bits first.
+\end{theorem}
+
+\begin{proof}
+We first characterize plans in which reverse packets form a
+prefix tree, followed only by forward packets. Each leaf $G$
+is a group of possible requests. At reverse depth $\ell_G$ the
+group can receive $F_G=f(t-\ell_G)$ bits. To cover the group,
+send the outstanding common bits once and all its outstanding
+private fields. If $z$ common bits remain, the maximum total
+retained width is
+\[
+ z+\sum_G \min\{W(G),F_G-z\},\qquad
+                  0\le z\le\min(c,\min_G F_G).                  \tag{3}
+\]
+If any group cannot fit all its private bits even at $z=0$,
+increasing $z$ takes at least as much private capacity as it
+adds. Set $z=0$. Otherwise keep every private bit and as many
+common bits as the smallest spare capacity permits. Thus relative
+to $W(S)$ the capacity is the sum of all negative leaf differences
+$F_G-W(G)$, or the smallest nonnegative difference capped at
+$c$. Applying this rule first to children and then at their parent
+gives exactly the same number. It is nondecreasing in each child
+capacity, so optimizing each subtree independently is valid.
+The leaf and branching options give (1). Unused late capacity
+is harmless. All allocations are integral. Within each group the
+selected private bits may be distributed in any fixed order.
+
+Now consider an arbitrary set $A$ of tuples restricted to the
+fields of $S$. We prove by induction that if all requests in
+$S$ can be served on this set in $t$ frames, then
+$\log_2|A|\le a_t(S)$. The producer may even know the entire
+tuple at the start. With no frames the tuple is determined
+because every requested answer is fixed.
+
+If the consumer speaks first, the requests partition into
+children $H$. Write $A_H$ for the projection retaining the common
+field and the private fields of $H$. The child can serve $A_H$.
+Indeed choose one completion in $A$ per projection and simulate
+the old producer on it. No requested output in $H$ changes.
+By induction $|A_H|\le 2^{a_{t-1}(H)}$. For each nonempty
+collection $I$ of children, their projections and the omitted
+private fields determine the full tuple. Hence
+\[
+ \log_2|A|\le W(S)+
+            \sum_{H\in I}\bigl(a_{t-1}(H)-W(H)\bigr).
+\]
+A constant first message may simply be omitted. This proves
+the reverse branch of the bound.
+
+If the producer speaks first, at least one of its at most $2^f$
+children has size at least $|A|2^{-f}$. The inductive bound gives
+$\log_2|A|\le\min(c+W(S),f+a_{t-1}(S))$. Why can (1) absorb
+this packet even though the recurrence has no forward branching?
+Use a maximizing prefix tree at $t-1$. One extra frame adds $f$
+bits to the response capacity of \emph{every} leaf. Add back up
+to $f$ missing bits in total in any order. Each path needs at
+most the number added, even for bits shared by every leaf.
+This proves the bound for all dialogues.
+
+An early message leaves a class of size at least $2^{N-E}$ on
+one transcript. Apply the result to that class. Two different
+tuples cannot have the same early message and retained state,
+because a request distinguishes them. This proves the storage
+bound. Conversely keep $N-E$ bits using the optimal prefix tree
+and (3), dropping additional common bits first if needed. Send
+the complement early. The retained field positions and group
+routes are static, so the producer need not retain the early
+message as well.
+\end{proof}
+
+\paragraph{Compiler work.}
+Save a maximizing partition with each entry. Arbitrary unequal
+widths can require exponentially many entries. For identical
+private widths the state depends only on the number of requests.
+Two child differences $d,e$ combine as $\min(d,e,d+e)$, an
+associative, nondecreasing operation by the nonempty-subset rule.
+A table indexed by total child size and child count constructs
+the best split by adding one child at a time. This takes at most
+$O(Tm^3)$ integer operations and $O(Tm^2)$ space including
+backtracking, capping the number of children at $m$. No search
+is required at run time.
+
+\section{What changes a hardware choice?}
+
+For an interface with $f=4096$, $b=2048$, take eight choices,
+a common 4096-bit vector and eight private 8192-bit records.
+These correspond to one and two vectors of 128 32-bit entries.
+Take $E=4096$ and $B=65536$. This is a proposed transfer contract.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Late frames & Late capacity (bits) & Minimum early bits &
+Retained bytes\\
+\midrule
+1 &4096&65536&512\\
+2 &32768&36864&4096\\
+3 &65536&4096&8192\\
+4 &69632&0&8704\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At three frames, prefetch the common vector, keep 8 KiB, use one
+reverse packet for the index and two forward packets for the
+selected record. With one fewer early bit, storage must also grow
+by a bit and even unlimited storage cannot rescue the three-frame
+deadline. With only two frames, 4 KiB of retention suffices only
+if the early channel can deliver 36864 bits. Removing the reverse
+path requires all 65536 outstanding bits to cross, taking sixteen
+late frames. These are service requirements. Early time,
+producer occupancy, request formation, record selection and
+receiver storage must be included in an end-to-end comparison.
+If the index is known before issue, compute only what it needs
+whenever the graph permits. Neither extra hardware nor a speedup
+for a specific network follows from the table.
+
+\paragraph{Robustness to a reduced support.}
+If the legal tuple set has $M$ elements and all requests are
+still possible at each, the converse gives
+$\log_2 M-E\le\min(B,a_T(J))$. The full-support construction is
+also a valid upper bound. The difference in the early requirement
+is at most $N-\log_2 M$ bits before integer rounding. A conditional
+request set is a different problem.
+
+\section{A dependence that changes who should speak first}
+
+Take a $k\times k$ array obtained by broadcasting an arbitrary
+length-$k$ word by rows or by columns. The producer knows the
+orientation. The receiver requests a single entry. There is no
+early channel. Take $k\ge2$ a power of two, alphabet size
+$q=2^w\ge4$ and unit bit messages. All queries are legal.
+A request-first plan sends a request prefix followed only by the
+answer. A more general dialogue is allowed to start at the producer.
+
+\begin{theorem}
+The best request-first cost is $2\log_2 k+w$ bits. The best
+unrestricted cost is $1+\log_2 k+w$ bits.
+\end{theorem}
+
+\begin{proof}
+For a group of positions touching $r$ rows and $s$ columns, the
+number of different answer vectors is at least $q^{\max(r,s)}$,
+by allowing either orientation. If $d=\max(r,s)$, this is at
+least $q d^2$ since $4^{d-1}\ge d^2$. The group contains at most
+$d^2$ positions. Summing over request prefixes gives at least
+$qk^2$ leaves. Sending the position and its value attains the bound.
+
+For unrestricted dialogue a leaf holding such a group can contain
+at most $q^{k-r}$ row broadcasts and $q^{k-s}$ column broadcasts.
+This follows by fixing the answer at every position of the group
+on the producer side of the leaf rectangle. Its number of input
+pairs is at most
+\[
+    rs(q^{k-r}+q^{k-s})\le \tfrac32 kq^{k-1}.
+\]
+Indeed each normalized term is at most $k$. If a dimension is
+at least two its term is at most $k/2$ since $d/q^{d-1}\le1/2$
+for $d\ge2$. If both dimensions are one, use $2\le3k/2$.
+There are $(2q^k-q)k^2$ distinct array--position pairs. Dividing
+by the leaf bound gives strictly more than $kq$ leaves, forcing
+one more bit than $\log_2(kq)$. Send the orientation, the needed
+index and then the value. Constant arrays can choose either
+orientation.
+\end{proof}
+
+The advantage is $\log_2 k-1$ bits. It disappears if orientation
+is already known at both ends. The computation of the broadcast
+tag and packet alignment remain separate costs. Independence
+was used to fill the whole tuple space, not to justify treating
+every tensor graph as independent.
+
+\paragraph{Evidence and relationship to prior results.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7a6ba88caa443d85734630eea9e05f7f30936c78/reports/statistics/2026-12-24-request-capacity/README.md}{independent finite oracle}
+tests every residual subset through three source bits for the
+listed interfaces, including unequal packet widths in both
+directions. All 96 interface--deadline pairs match (1).
+The separate binary $4\times4$ broadcast check falls outside
+$q\ge4$ and gives four versus five bits by explicit enumeration
+and a small counting argument.
+
+The \href{precision-feedback-under-compiler-placement.pdf}{prefetch bound}
+grants the information disclosed at each transfer. The
+\href{when-an-accelerator-should-ask-before-returning-a-result.pdf}{packet comparison}
+prices dialogue on an unconditioned balanced source. Here the
+early message can leave highly unbalanced classes, yet the same
+plan must meet memory and deadline constraints. The distinction
+between a \href{routing-and-retained-activations.pdf}{request partition}
+and an arbitrary dialogue is part of the proof.
+\end{document}
