@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Graph release
+
+A position can wait for a vector statistic of other positions. While
+waiting it needs a raw row or its open sums under the specified arithmetic.
+With freely ordered one-shot production and aligned stores, minimum
+backing cost equals the least weight of positions whose removal brings
+the pending width within capacity. The removed positions run first
+and still supply their contributions. Partial spills cannot beat this
+price. Unaligned capacity admits bounds and an exact zero-traffic test.
+
+For two phases using a global statistic the conflict between stores
+persists under arbitrary tiling of rows. With small disjoint groups
+or early admissible compression a fixed split can suffice. The graph
+layout, deletion problem and interval integrality have established
+precedents. The proof gives the two-way cost correspondence for this
+interface. Weight switching and elapsed time need a separate model.
+[Proof](../notes/core/graph-release-and-the-price-of-retention.pdf) · [TeX](../notes/core/graph-release-and-the-price-of-retention.tex)
+
 ## Switchable storage
 
 A cut before the final panel charges a position for either its earlier

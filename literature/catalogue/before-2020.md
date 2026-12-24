@@ -115,6 +115,7 @@
 | 2006 | [A Generic Lazy Evaluation Scheme for Exact Geometric Computations](../papers/2006-pion-fabri-lazy-exact.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [SimFlex: Statistical Sampling of Computer System Simulation](../papers/2006-wenisch-simflex.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [Efficient Rate Control for JPEG-2000](../papers/2006-yu-jpeg2000-rate-control.md) | [10](../topics/10-fast-matrix-multiplication.md) · [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2007 | [On the Complexity of Spill Everywhere under SSA Form](../papers/2007-bouchez-spill-everywhere.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2007 | [Fast Linear Algebra is Stable](../papers/2007-demmel-fast-linear-algebra.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2007 | [Approximation Metrics for Discrete and Continuous Systems](../papers/2007-girard-pappas-approximation-metrics.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2007 | [Optimistic Parallelization of Floating-Point Accumulation](../papers/2007-kapre-optimistic-fp-accumulation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -201,6 +202,7 @@
 | 2014 | [On products and powers of linear codes under componentwise multiplication](../papers/2014-randriambololona-code-powers.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 2014 | [Mathematical Morphology on Hypergraphs Using Vertex-Hyperedge Correspondence](../papers/2014-sebastian-hypergraph-morphology.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2014 | [Democratic Representations](../papers/2014-studer-democratic-representations.md) | [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 2014 | [Inapproximability of Treewidth, One-Shot Pebbling, and Related Layout Problems](../papers/2014-wu-layout.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2015 | [On Sketching Quadratic Forms](../papers/2015-andoni-sketching-quadratic-forms.md) | [09](../topics/09-adaptive-low-rank-computation.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Termination criteria for inexact fixed-point schemes](../papers/2015-birken-inexact-fixed-point.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2015 | [Ellipsoid Bounds for Convex Quadratic Integer Programming](../papers/2015-buchheim-ellipsoid-rounding.md) | [13](../topics/13-end-to-end-quality.md) |

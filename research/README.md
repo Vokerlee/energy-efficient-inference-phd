@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Graph release](results.md#graph-release) distinguishes a mandatory
+wait for a vector result from a wait created by one compiler order.
+
 [Changing the role of memory](results.md#switchable-storage) compares a
 family of switchable interfaces with all fixed splits. It prices both
 displaced sums and repeated reads of a displaced input.

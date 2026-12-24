@@ -1,0 +1,250 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{Which storage conflicts survive arbitrary row order?\\
+\large From vector dependencies to the cost of displaced matrix state}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can often avoid a full intermediate by completing one row
+at a time. Here the last operation on a row depends on a statistic
+of other rows. We let the compiler choose their entire arrival order.
+For a specified execution interface the best traffic equals a weighted
+vertex deletion cost, even if the compiler may displace only parts of
+records and switch between inputs and sums. A peak width alone does
+not determine that cost.
+
+\section{A mixed graph and the permitted rewrites}
+A position $i$ supplies $d$ early records $X_{ik}$ and contributes
+to a vector operation. Its $n$ matrix outputs have the form
+\[
+  Y_{ij}=\Phi_j(S_{ij},g_i),\qquad
+  S_{ij}=\operatorname{acc}_{k=1}^{d} X_{ik}W_{kj}.
+\]
+The accumulation uses the declared order and rounding. Each input has
+all $n$ readers. The late operand $g_i$ is ready when the positions in
+$N_i$, including $i$, have supplied all their early records. A shared
+maximum followed by a nonlinear gate is one example. A reduction over
+disjoint groups gives a different dependency graph. Release must really
+require these contributions. A known constant gate is not an example.
+
+The producer runs once. Each early update runs once. Before release
+a sum cannot leave its accumulator representation. A compiler may
+postpone any update, interleave rows, produce records in smaller tiles,
+change from raw inputs to partial sums, and store selected parts in
+backing. It may not encode away the specified records or use the
+reduction state to reconstruct them. We count traffic, with weights
+available in any order. The cost of this freedom matters on a device.
+
+\newpage
+\section{The graph quantity}
+A row of raw inputs occupies $D$ bytes, a row of sums $U$ bytes.
+There are $x$ bytes for retained inputs and $B-x$ for sums. Both
+designs also reserve the vector state and transient space for one
+arriving row and one finishing row. The transient space can hold either
+representation during its transaction, and cannot retain an unresolved
+row between arrivals. A position contributes its final record before
+the next position completes. All retained parts are charged at these
+boundaries. An output that is ready may drain immediately.
+
+Use an arc $i\to j$ for $j\in N_i\setminus\{i\}$. This is a graph
+of waiting relations. Two rows can wait for each other's contributions
+without forming a cycle in the computation DAG. Given a production
+order $\pi$, a row is pending across cut $t$ precisely when
+\[
+       \pi(i)\le t< \max_{j\in N_i}\pi(j).
+\]
+Its pending interval may be empty. Let $v(G)$ minimize over all orders
+the maximum number pending. No topological restriction is placed on
+the waiting graph. For symmetric relations this is the usual vertex
+separation number, equal to pathwidth under the convention that a
+nonempty edgeless graph has width zero.
+
+\paragraph{Price of removing a position.}
+For row $i$ let $\alpha_i,\beta_i>0$ be the round-trip cost per
+input or sum byte and set $c_i=\min(\alpha_i D,\beta_i U)$.
+All values originate on chip. A live displaced byte must be written
+and read, with additive costs. For integer $k\ge0$ define
+\[
+  \tau(k)=\min_{S\subseteq V(G)}
+    \left\{\sum_{i\in S} c_i : v(G-S)\le k\right\}.
+\]
+The induced graph removes the deleted vertices from both the arrivals
+and the dependencies. In an implementation every row still executes.
+Deleted rows go first and are allowed a round trip through backing.
+This is a structural optimization. Computing it for a general graph
+is not claimed to be cheap.
+
+\newpage
+\section{An exact price from two typed stores}
+\begin{theorem}
+Let $E(x)$ be the minimum additional backing cost over the allowed
+implementations. Define the effective row capacity and its integer
+parts by
+\[
+ K=\frac{x}{D}+\frac{B-x}{U},\qquad
+ k=\lfloor K\rfloor,\quad \theta=K-k,\qquad
+ m=\left\lfloor \frac{x}{D}\right\rfloor+
+   \left\lfloor\frac{B-x}{U}\right\rfloor .
+\]
+Then
+\[
+ (1-\theta)\tau(k)+\theta\tau(k+1)
+       \ \le\ E(x)\ \le\ \tau(m).
+\]
+In particular $E(x)=\tau(K)$ when both stores hold integral row
+counts. Zero traffic is possible exactly when $m\ge v(G)$, including
+unaligned stores with insufficient tails for another whole row.
+\end{theorem}
+
+\paragraph{From a schedule to fractional intervals.}
+Take any schedule and order positions by their last early record.
+Let $e_i$ be the total extra backing cost of row $i$ and
+$t_i=[1-e_i/c_i]_+$. At each pending cut all $d$ inputs of that row
+have appeared. If any one input has served all its readers, all
+$n$ sums have started and none is finished. Otherwise each input
+has an unfinished reader. Thus either a full raw row or a full sum
+row must survive across local and backing storage. With $a_i,s_i$
+its local input and sum bytes at this cut, respectively,
+\[
+                 \frac{a_i}{D}+\frac{s_i}{U}\ge t_i.
+\]
+Indeed a missing fraction $q$ of whichever row is necessary costs
+at least $q c_i$ over the whole execution. This argument uses a
+row's total charge at every cut but sums it only once in the objective.
+It permits different representations at different cuts.
+Consequently $\sum_{i\ {\rm pending}}t_i\le K$ everywhere.
+If there is no traffic, assigning each pending row to one complete
+representation immediately gives the stronger integer bound $m$.
+
+\newpage
+\section{Rounding and construction}
+\paragraph{Lower bound.}
+Use a time line of cuts with a unit-capacity forward arc for every
+nonempty interval, from its start to its end. Put $t_i$ units on the
+arc for row $i$. Use idle arcs between successive points to fill every
+cut to $K$. Their flows are nonnegative by the preceding inequality.
+Close the flow by a return arc carrying $K$, with integer bounds
+$k$ and $k+1$. Idle arcs can have upper bound $k+1$.
+
+This circulation is a mixture of integral ones. To see it, the
+nonintegral edges of a circulation, viewed without direction, have
+no degree-one vertex by conservation. Perturb around a cycle in
+both directions until an edge hits an integer, staying between each
+edge's floor and ceiling. The original is a convex combination of
+the two results. Repetition terminates. The return arc therefore
+has value $k+1$ with probability $\theta$ and $k$ otherwise.
+
+Keep the rows whose arcs carry one, including every empty interval
+automatically. In the induced order their pending intervals can only
+shrink. For return value $j$ the discarded rows cost at least
+$\tau(j)$. Their mean cost is at most
+$\sum_i c_i(1-t_i)\le\sum_i e_i$, proving the lower bound.
+
+\paragraph{Upper bound.}
+Choose a deletion set attaining $\tau(m)$. Produce its rows first.
+If a row cannot finish, store its cheaper complete representation in
+backing and restore it once upon release. Keep its contribution to
+the vector operation. Produce the rest in an order witnessing width
+at most $m$. Every removed dependency has already been supplied.
+
+At each arrival, finish the rows just released before reserving space
+for the new pending row. At most $m$ rows now need slots. Give any
+available slot to the new row. For an input slot, defer all its matrix
+updates until release. For a sum slot, execute them in order during
+arrival. Transient space handles the choice and the final reduction.
+The two types can be used interchangeably at the level of one complete
+pending row. No movement of an already retained row is needed.
+This proves attainability, including the zero-traffic assertion.
+\hfill$\square$
+
+\newpage
+\section{What changes the architecture?}
+For disjoint groups of sizes $s_j$ sharing a final statistic within
+each group, the waiting graph is a union of cliques. With common
+row charge $c$,
+\[
+               \tau(k)=c\sum_j [s_j-1-k]_+ .
+\]
+At most $k+1$ vertices can remain in each clique, and processing
+the remaining cliques separately attains this bound. Two cliques
+of size $h$ and one such clique plus $h$ independent vertices have
+the same position count and peak width. At any $k<h-1$ the first
+graph costs twice as much as the second.
+
+\paragraph{A conflict that survives retiling.}
+Take two phases separated by a required handover, each having
+$H+1$ positions and a global statistic. Use $B=2H$ units of
+persistent storage in addition to the stated scratch. The phases
+have $(D,U)=(3,2)$ and $(1,3)$, respectively. A unit round trip costs
+$b$ for either type. Their effective capacities at input allocations
+$x$ and $y$ are $H-x/6$ and $2H/3+2y/3$. The theorem gives
+\[
+ E_A(x)+E_B(y)
+ \ \ge\ b x/3 + b\pos{H-2y}/3
+ \ \ge\ \frac b3 \pos{H/2-f},\qquad |x-y|\le f .
+\]
+For $H$ a positive multiple of 12 and $f$ a nonnegative multiple
+of six, take $y=H/2$ and $x=[H/2-f]_+$. Both stores align in each
+phase. The construction attains the bound. The graph forces the
+traffic even if the compiler may produce rows in any order.
+The matrix and vector service outside these transfers still needs
+a schedule.
+
+\paragraph{Two escapes.}
+If the second statistic is instead local to groups of at most
+$2H/3+1$ positions, the fixed choice $x=y=0$ suffices for both
+phases. Alternatively, suppose an accepted representation halves
+the input width in both phases, including metadata, while supporting
+the same receivers. Then $x=y=2H$ can keep the raw inputs in both.
+This example assumes the code is available upon arrival. A scale
+selected from the entire group can itself introduce a new waiting
+relation. Neither escape authorizes changing a trained operator
+without a quality check.
+
+\newpage
+\section{Basis, interpretation and falsification}
+The \href{how-much-local-memory-must-change-role.pdf}{plane-based result}
+uses a mandatory replacement of a complete input plane and a priced
+weight slot. Here input availability is flexible and final uses follow
+from the vector dependencies. The numerical agreement in the free
+program example concerns two different execution contracts. Their
+position counts differ by one because the arriving row here may
+finish with the transient workspace.
+
+\begin{itemize}
+\item \href{https://www.cs.utoronto.ca/~toni/Papers/treewidth.pdf\#page=12}
+{Wu, Austrin, Pitassi and Liu}, Sections 2.3--2.4, give the vertex
+layout formulation and distinguish unrestricted orders from
+topological orders of a computation DAG. We use the unrestricted
+order of completed contributions to a separate waiting graph.
+\item \href{https://arxiv.org/abs/2608.09800}{Ghazy, Greilhuber,
+Hartmann and Sharma} define deletion to a prescribed pathwidth.
+For symmetric neighborhoods our unweighted deletion question is an
+instance of that known problem. No complexity improvement is claimed.
+\item \href{https://arxiv.org/pdf/0710.3642\#page=4}{Bouchez, Darte
+and Rastello}, Theorem 2, give integral weighted interval retention
+for the spill-everywhere problem without holes. The time-line
+rounding above spells out this integrality step. The reduction here
+starts with two physical representations, partial displacements
+and compiler-selected orders. Its reverse direction uses the
+freedom to move the removed contributions first.
+\end{itemize}
+
+\paragraph{When to reject the mapping.}
+Check what state is unresolved after the latest contribution.
+A global statistic followed only by one scene-level output may need
+no position records. A cheap recomputation from coordinates can replace
+a stored token. A shared linear transformation can make the early
+result sufficient in fewer words. Conversely an extra reader can
+force both forms of a row to coexist. In each case the row alternative
+or its price must be derived again. The theorem concerns the declared
+dataflow, not every algebraically equivalent implementation.
+The vector state, weight programming, scratch, extra ports, conversions
+and residence times must be included before inferring any speedup.
+\end{document}
