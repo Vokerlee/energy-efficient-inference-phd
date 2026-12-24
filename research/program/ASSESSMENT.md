@@ -24,7 +24,8 @@ by a polynomial factor under fixed read limits. For a dense panel,
 order to which operand should stay near the array.
 [Two instants](../results.md#two-instants-and-both-copy-directions)
 give exact capacity and movement for arbitrary crossing orders.
-[Earlier bounds](../results.md#switchable-storage) price rigid phases.
+[Causal placement](../results.md#causal-storage-after-a-graph-branch)
+prices an early signal against capacity and service.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -36,11 +37,10 @@ give exact capacity and movement for arbitrary crossing orders.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** [Service windows](../results.md#five-cuts-for-a-local-memory-interface)
-permit earlier moves. Derive which schedule and code menus are complete
-for a justified family.
+**Missing.** Derive complete schedule and code menus from a graph
+with reachable, distinguishable demands.
 
-**Reviewed through.** [V1-035](history/V1.md#v1-035).
+**Reviewed through.** [V1-036](history/V1.md#v1-036).
 
 ## V2
 

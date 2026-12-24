@@ -20,6 +20,11 @@ For [a global statistic](../results.md#which-activation-bytes-determine-capacity
 a byte saved on a common record lowers both thresholds. Other bytes
 can lower the pooled peak without lowering fixed capacity.
 
+**Before a branch.** A separate placement on each future trace can
+fail at a common prefix. [Six bounds](../results.md#causal-storage-after-a-graph-branch)
+give all safe states for interchangeable retirements. Message cost
+depends on the reachable demand set and service granularity.
+
 **Common dependency.** [The assignment theorem](../results.md#two-instants-and-both-copy-directions)
 uses the intersection of live sets to recover both movement directions.
 A full handover is more restrictive than early service. Check when a

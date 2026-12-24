@@ -108,8 +108,8 @@ refinements. Replay still costs weight access and matrix service.
 [critical cut](history/V2.md#v2-153),
 [shared windows](history/V2.md#v2-154),
 [labeled returns](history/V2.md#v2-155),
-[mixed widths](history/V2.md#v2-157) and
-[causal policy](history/V2.md#v2-158).
+[mixed widths](history/V2.md#v2-157),
+[policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
 
 **Defense impact.** Test Winograd and im2col at equal quality.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
