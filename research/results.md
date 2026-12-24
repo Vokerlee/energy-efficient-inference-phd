@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Normalization and a projected skip
+
+[What survives a normalized residual join?](../notes/supporting/what-survives-a-normalized-residual-join.pdf) · [TeX](../notes/supporting/what-survives-a-normalized-residual-join.tex) ·
+[Graph evidence](applications.md#transfer-to-a-skip-add-residual)
+
+Two graph edges give no automatic right to budget two separate
+errors. If only the add matters, vary the input by an offset per
+normalization group. The normalized path is unchanged in real
+arithmetic. The shortcut responds by the corresponding group sums
+of its weight columns. Null directions disappear. Spatial contrasts
+of the joined output eliminate all such offsets, even for an
+arbitrary nonlinear main branch after normalization.
+
+When residuals remain separated modulo that offset space, the exact
+return count sums the covering numbers of the attainable projected
+means at each residual. The proof gives a margin test under bounded
+rounding. Known residuals, early projection and rereading the source
+change which information must actually cross a link.
+
 ## Scale selection and the return slot
 
 [Joint choice and return](../notes/core/when-a-range-test-removes-the-scale-field.pdf) · [TeX](../notes/core/when-a-range-test-removes-the-scale-field.tex) ·

@@ -1839,6 +1839,11 @@ after the decision but increases single-read traffic by 320 B.
 The tighter certificate gives no demonstrated advantage over
 the fixed mask on this cut.
 
+The [join test](results.md#normalization-and-a-projected-skip)
+uses the dependency below. A shape trace identifies the shared input
+and the join. It cannot certify the shift response, the attainable
+offsets or the rounding margin.
+
 The [SDXL projected-shortcut comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md)
 uses a different fan-out. The source feeds GroupNorm and a 1×1 convolution
 whose half-width BF16 result feeds the add. When the original is already

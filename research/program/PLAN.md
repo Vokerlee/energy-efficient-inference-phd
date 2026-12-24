@@ -7,8 +7,8 @@
 ## Current decision
 
 - **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a graph force a block decision after the strongest legal static preparation?
-- **Known.** [A joint choice](../results.md#scale-selection-and-the-return-slot) can beat every scalar map. [A real reader](../applications.md#the-actual-residual-reader) removed an assumed obligation. [Reassociation](../results.md#reassociating-the-receiver) can remove a scheduling bottleneck.
-- **Next.** Derive the admissible local error from an actual second use and the remote error from its consumers. Identify a forced pair of inputs and the last useful slot before measuring anything.
+- **Known.** [Block selection](../results.md#scale-selection-and-the-return-slot) can beat every scalar map. [The SDXL join](../results.md#normalization-and-a-projected-skip) supplies two readers but one observed sum. A shape trace cannot establish two accuracy obligations.
+- **Next.** Start from the last required output. Derive a pair that stays distinguishable after recombination and rounding. Establish which information survives early projection and rereads before proposing a new path.
 - **Stop.** Retire the application if fusion, a static certificate or slack already serves it. If no graph needs both contracts, revisit the mathematical premise instead of tuning thresholds.
 
 ## Questions for the defense
