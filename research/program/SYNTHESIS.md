@@ -24,6 +24,7 @@ future separately can also underprice it when a choice is irreversible.
 | Before a matrix issue | [Can warnings occur together?](../results.md#graph-sharing-and-exceptional-returns) | Early information against extra exact returns |
 | Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |
 | Before reserving a result | [Can an earlier transfer ever be worse on a path?](../results.md#when-storage-replaces-prior-knowledge) | Advance flags against a slot or deadline slack |
+| Before releasing window inputs | [Which labels separate otherwise equal sums?](../results.md#activation-labels-and-window-responses) | Joint reduction and packing against return packets |
 | Before merging two branches | [What can the late word still distinguish?](../results.md#early-bits-for-late-arithmetic) | Bank routes against code precision or a later write |
 | Before returning a panel | [Which changes can the receiver witness together?](../results.md#when-to-request-a-result) | Request packets against forward traffic |
 | Before discarding a result | [Can its readers carry its contribution?](../results.md#reading-before-overwrite) | Read ports against extra cells under a one-write limit |
@@ -61,6 +62,14 @@ when flags are late. The [result-slot family](../applications.md#result-slot-con
 cannot justify more storage for a graph with all flags staged.
 
 ## From numerical choices to service
+
+A dominant coefficient is one way to require individual refinement
+bits. [Overlapping sums](../results.md#activation-labels-and-window-responses)
+give another route. A graph may determine all the inputs, or only
+a smaller joint alphabet. An extra vector consumer can change a
+packet deadline even with unchanged matrix shapes and flag width.
+Do not treat the smaller alphabet as independent binary fields
+without a separate code argument.
 
 **From the receiver to arithmetic.** [Window codes](../results.md#minimal-filtering-under-different-window-codes)
 can disagree on the same input. A common filter grid attains the

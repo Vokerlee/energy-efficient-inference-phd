@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Which activation test changes a window packet?\\
+\large Finite response counts for overlapping reductions and a vector branch}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an edge device that can combine quantized matrix outputs
+before returning them to a vector stage. Two neighboring windows
+use the same activations. A second consumer tests one activation.
+We derive which tests can share a packet with the reductions.
+The distinction survives arbitrary joint encoding. The example
+uses neither a single dominant position nor a prescribed layout
+of the transmitted result.
+
+\section{Derive the code contract from the requested accuracy}
+
+Let $x_i\in\{0,\ldots,q-1\}$ be independent attainable integer
+levels, $q\ge2$. The represented value is $v_i=\Delta x_i+\beta$
+with $\Delta>0$ and common known offset $\beta$. A nominal
+window of length $r\ge2$ computes the mean. The actual required
+outputs may differ from the nominal means by at most $\rho$
+in maximum norm. Suppose the decoder can emit a nominal mean
+with implementation error at most $\gamma$. For a required error
+bound $\varepsilon$ assume
+\[
+           \rho+\gamma\le\varepsilon,\qquad
+           \varepsilon+\rho<\frac{\Delta}{2r}.                    \tag{1}
+\]
+Different integer sums give nominal means at least $\Delta/r$
+apart. The allowed answers for distinct sums are disjoint by (1).
+Equal sums admit the same nominal reconstruction. Hence the
+tuple of integer sums is necessary and sufficient. If the receiver
+also needs a discrete predicate, include its label in that tuple.
+The predicate is required exactly, or through continuations with
+disjoint allowed outputs.
+
+This covers a family of numerical operations. For example, take
+an actual coefficient row $a$, a uniform nominal row $u$ on the
+window, and a bound $|v_i|\le M$. The deviation from changing
+the row is at most $M\|a-u\|_1$. Add any arithmetic error to
+this allowance. Thus even a dense row of a softmax matrix can
+qualify when close enough to several equal weights. Neither
+(1) nor independence follows from the operator name. For exact
+integer sums use the sums directly. No empirical tolerance is
+introduced.
+
+For $D$ distinct required tuples and no receiver information,
+the minimum fixed width is $\lceil\log_2 D\rceil$ bits by
+counting and enumeration. This assumes a single producer knows
+all operands before release. If it has to send separate records
+earlier, the count is only a lower bound.
+
+\section{When a connected set of receivers determines every code}
+
+Let a graph on activations have one edge for each required
+two-position sum. The graph describes use of the data. A cycle
+here does not imply a directed cycle in the neural network.
+In a connected component of $m$ vertices, equal answers require
+the change at one endpoint of every edge to be the negative of
+the change at the other.
+
+An odd cycle therefore forces every change to vanish, giving
+$q^m$ responses. On a bipartite component replace $x_i$ on
+one side by $q-1-x_i$. The answers now determine differences
+along edges and leave one common integer translation. Subtract
+the smallest transformed code. The resulting vectors have
+minimum zero and are unique representatives. There are exactly
+\[
+                              q^m-(q-1)^m
+\]
+responses, also valid for an isolated vertex. Multiply the counts
+of the components. One extra request revealing a vertex fixes
+the common translation of its component. The cycle mechanism is
+classical. Compare \href{https://arxiv.org/abs/0904.2600}{Dickenstein
+and Tobis, Theorem 2.9} on modular additive labels. The present
+integer sums have boundaries and do not wrap.
+
+\section{Two overlapping windows and any additional label}
+
+For adjacent stride-one windows write $a=x_0$, $c=x_r$ and
+$b=\sum_{i=1}^{r-1}x_i$. The middle sum takes every value from
+zero through $B-1$, where $B=(r-1)(q-1)+1$. Require
+\[
+                 (s,t,\lambda(a))=(a+b,b+c,\lambda(a)).
+\]
+The label function uses $k$ distinct labels on the $q$ ordered
+levels. In each label class sort its levels and collect the gaps
+between consecutive members. Let $\mathcal D$ be the resulting
+multiset of $q-k$ gaps, including repetitions.
+
+\begin{theorem}
+The exact number of responses and its sharp extremes are
+\begin{align*}
+ D(\lambda)&=q^2B-\sum_{d\in\mathcal D}(q-d)(B-d),\\
+ D_{\min}&=q^2B-(q-k)(q-1)(B-1),\\
+ D_{\max}&=q^2B-(q-k)^2(B-k).
+\end{align*}
+Contiguous classes minimize the required alphabet. Residues
+modulo $k$ maximize it. The two results hold without a balance
+assumption on the classes.
+\end{theorem}
+
+\begin{proof}
+Replace $(s,t)$ by $(s,t-s)$. At fixed $a$ this is the integer
+rectangle
+\[
+             [a,a+B-1]\ \times\ [-a,q-1-a].
+\]
+Within one class insert rectangles in increasing $a$. Their
+intersection with the new rectangle is already covered by
+the immediately preceding one. Indeed membership at two offsets
+implies membership at every intermediate offset in both coordinates.
+The overlap for gap $d$ has size $(B-d)(q-d)$. Rectangles
+from different classes have different labels, proving the count.
+
+The overlap decreases with $d$ for $1\le d\le q-1$, since $B\ge q$.
+All gaps can be one. For the other extremum, sum the ranges
+of the classes. The $k$ distinct maxima sum to at most the sum
+of the $k$ largest levels, and the distinct minima sum to at
+least the sum of the $k$ smallest. Thus $\sum d\le k(q-k)$.
+For $k<q$ the mean gap is at most $k$. Convexity of
+$(B-d)(q-d)$ gives a total overlap of at least
+$(q-k)(B-k)(q-k)$. Residue classes attain it with every gap
+equal to $k$. When $k=q$ the multiset is empty.
+\end{proof}
+
+\section{An exact change of packet count}
+
+Use $q=4$, $r=3$ and the represented levels $-3,-1,1,3$.
+For the sign test the two labels cover the negative and positive
+halves. The magnitude test flags the two outer levels. Both
+are one-bit tests and are balanced under uniform input.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Request & Labels & $D$ & Bits for five & Packets\\
+\midrule
+Sums only & 0000 &58&30&1\\
+Sign &0011&76&32&1\\
+Outer magnitude &1001&90&33&2\\
+Low bit &0101&92&33&2\\
+Both sign and magnitude &0123&112&35&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take five independent groups of 128 lanes each. A service frame
+can carry 128 words of 32 bits. Even an arbitrary code across
+all lanes fits in one packet if and only if $D^{640}\le2^{4096}$,
+or $D^5\le 2^{32}$. In particular
+\[
+                 76^5=2535525376<2^{32}<5904900000=90^5.
+\]
+If the choice between the two tests is learned only after release,
+both distinctions must survive. Their joint label identifies
+the original endpoint. Sending the raw codes takes 5120 bits,
+so two packets suffice throughout. Independently enumerating
+the two entire sum alphabets also exceeds one packet even before
+including a label, since each has ten values and $100^5>2^{32}$.
+
+\paragraph{Constructing the smaller packet.}
+Give the 76 sign responses indices 0 through 75. In each lane
+five low nibbles occupy 20 bits. The five high parts are digits
+0 through 4. Pack two in radix five using five bits and the
+other three in radix five using seven bits. The result is a
+32-bit word. Decode by the inverse tables. Neither variable-length
+codes nor a carry between lanes is required.
+
+\paragraph{One possible costed placement.}
+Assume the quantized levels already exist on the producer side.
+A 128-lane lookup maps four two-bit codes to a seven-bit index.
+A literal replicated table requires $128\cdot256\cdot7$ bits,
+or 28 KiB. Staging five vectors of indices takes 560 bytes.
+Two packing tables per lane with six and nine address bits and
+five and seven output bits cost another 61 KiB in total.
+Unpacking takes 21 KiB with two reverse tables of dimensions
+$32\times6$ and $128\times9$ per lane. A $128\times9$ table
+per lane decodes an index into two four-bit sums and one sign,
+another 18 KiB. Total replicated table contents are 128 KiB.
+This version needs a parallel lookup per active lane and table.
+Equivalent shifts and additions or a programmable vector path
+can compete. Table contents alone are not area or latency.
+
+Number frames from zero. Suppose one 128-entry input vector
+arrives per frame, four successive vectors per group. With each
+lookup taking one frame, read a completed quartet in frames
+4, 8, 12, 16 and 20 while the next quartet starts. Two alternating
+quartet registers take 256 bytes. Pack in frame 21 and send in
+frame 22. Unpack in frame 23 and decode in frames 24 through 28.
+A 512-byte packet register and a 560-byte index buffer at the
+consumer suffice in addition to the stated input and producer
+buffers. Subsequent blocks may repeat every 20 frames if these
+paths and the output sink are available. This prices a proposed
+packed transfer mode. It is not a measured chip frequency.
+
+The schedule fits one reserved packet in each 20-frame period.
+The magnitude contract cannot sustain this service rate on a
+full independent stream even if blocks are coded jointly over
+many periods, since $5\log_2 90>32$. With an additional free
+packet per block raw transmission can be preferable. Earlier
+firing, preexisting side information, a different receiver
+placement or another port changes the comparison.
+
+\section{Algorithm choice and evidence}
+
+The two sums can be computed directly by sharing the middle
+sum. A length-three all-ones filter also gives the same answer
+by the integer $F(2,3)$ Winograd identity. With inputs
+$(a,x_1,x_2,c)$ form
+\[
+ (u,v,w,z)=(a-x_2,\ 3(x_1+x_2),\ x_2-x_1,\ x_1-c).
+\]
+The two sums are $(2u+v+w)/2$ and $(v-w-2z)/2$.
+The bound concerns the answers after exact recombination. It
+does not charge a separate channel for every im2col element or
+every transformed coefficient. It gives no advantage over a
+compiler that already merges the same windows before transmission.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/de291203c2d30cb4a1a69ecd6904ca5537aef1bd/reports/statistics/2026-12-24-window-consumers/README.md}{hosted finite check}
+compares the count and extrema to explicit output sets on 15882
+partition and length cases. It verifies all 256 direct and
+transformed inputs and both independent parts of the packing map.
+The code levels, complete legal support and service window are
+design assumptions. This is a feasibility separation, not a
+claim that a trained model uses this particular filter, that
+two-bit quantization preserves its quality, or that a dedicated
+lookup unit is justified by one transfer.
+\end{document}

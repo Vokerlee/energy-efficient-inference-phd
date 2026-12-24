@@ -19,9 +19,9 @@ also prices arbitrary binary route queries and exact finite codes.
 The [caching comparison and score bound](../results.md#score-observations)
 separate the receiver term from the cost of producing a request partition.
 A partial maximum may require far more work than a bit of the final index.
-[Finite codes](../results.md#finite-activation-codes) price a missing
-selector. [Local fusion](history/V1.md#v1-038) routes early bits
-when each late word is more than half occupied.
+[Codes](../results.md#finite-activation-codes),
+[fusion](history/V1.md#v1-038) and [window labels](history/V1.md#v1-039)
+price reader distinctions.
 The [tie plane](../results.md#shared-matrix-producer) sets the error
 floor for a hidden sign. [Limited reads](history/V1.md#v1-032) can
 force more state than the source. Overlap and final tolerance set

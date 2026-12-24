@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Dickenstein and Tobis](../papers/2009-dickenstein-additive-edge-labelings.md) show how cycles affect reconstruction from modular pair sums. For bounded activations check integer boundaries before treating a missing rank as a saved word.
+
 [Liu et al.](../papers/2019-liu-uniform-volume-cnn.md) reuse spatial convolution with temporal accumulation. Compare this option before attributing an advantage to a separate volume path.
 
 [Ju and Solomonik](../papers/2020-ju-fast-bilinear-convolution.md) give the bilinear rank and transform baseline. The supported operand width determines how many narrow products that baseline costs.
