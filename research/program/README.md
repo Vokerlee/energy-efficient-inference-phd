@@ -19,6 +19,8 @@ The [gated receiver](../results.md#gate-dependent-choice) tests which
 choices actually change with the input.
 [Switchable storage](../results.md#switchable-storage) then tests whether a
 fixed assignment of ports to local storage can serve two phases as cheaply.
+[Graph release](../results.md#graph-release) tests that choice again with
+arbitrary row order and a specified late vector operation.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require

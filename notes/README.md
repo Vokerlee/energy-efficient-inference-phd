@@ -13,7 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–44. Step 44 prices a change of
+For the current design argument, read steps 17–45. Step 45 derives a storage
+conflict from vector dependencies under arbitrary row order.
+Step 44 prices a change of
 bank role against every fixed partition in a blocking service model.
 Step 43 uses a receiver
 contract to choose which group to protect and when to produce it.
@@ -111,6 +113,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 42. [Which operand should occupy the spare memory?](core/choosing-which-operand-to-retain.pdf) · [TeX](core/choosing-which-operand-to-retain.tex) | Derive the minimum number of weight programs for a streamed projection. Prove when backing some records preserves a more valuable source. |
 | 43. [Precision by producer order](core/precision-by-producer-order.pdf) · [TeX](core/precision-by-producer-order.tex) | Derive the traffic price of a precision guarantee, the minimum number of early messages and the cost of delayed recoding. |
 | 44. [How much local memory must change role?](core/how-much-local-memory-must-change-role.pdf) · [TeX](core/how-much-local-memory-must-change-role.tex) | Derive the minimum service of a contraction and expansion with a bounded change of bank roles. |
+| 45. [Which storage conflicts survive arbitrary row order?](core/graph-release-and-the-price-of-retention.pdf) · [TeX](core/graph-release-and-the-price-of-retention.tex) | Convert displacement of raw inputs or sums to a weighted vertex deletion cost. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

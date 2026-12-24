@@ -10,6 +10,8 @@ to record an answer.
 [How much local memory must change role?](notes/core/how-much-local-memory-must-change-role.pdf)
 derives a threshold against the best fixed division of input and sum storage.
 The answer changes with the cost of loading weights.
+[Arbitrary row order](notes/core/graph-release-and-the-price-of-retention.pdf)
+tests whether the conflict survives compiler retiling.
 
 The [panel scheduling proof](notes/core/weight-programming-and-accumulator-spills.pdf) gives the minimum
 partial-sum traffic at a fixed budget of weight loads. It shows when

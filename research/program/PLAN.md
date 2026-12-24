@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which vector dependencies force a storage decision even if the compiler may retile the projection?
-- **Known.** [Switchable storage](../results.md#switchable-storage) prices competing schedules under a complete plane handover. This premise can manufacture the conflict if rows are independent.
-- **Next.** Derive a cut from a graph dependency, grant row streaming to both devices and try to eliminate the gain with a legal reorder or an alternative numerical representation.
-- **Stop.** Require a graph property giving a nonzero bound and a matching escape condition, or restrict the application to mandatory physical handovers.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can an unavoidable transfer change completion when matrix work and DMA overlap?
+- **Known.** [Graph release](../results.md#graph-release) gives a traffic optimum under free row order. [Switchable storage](../results.md#switchable-storage) gives a time gain on a blocking device.
+- **Next.** Price reads and writes on opposite sides of the actual release. Allow advance work and choose the best fixed placement, including ordinary staging. Require a feasible switched schedule with the same resources.
+- **Stop.** Separate a strict time gain after handover from a traffic-only result. Do not select hardware from byte counts alone.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Two exact bank thresholds hold on the same phased graph. | Establish which graphs actually require the handover. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The receiver can select which group to preserve at constant general traffic. | Validate the receiver beyond a uniform error box. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A vector wait can force traffic across all row orders. | Price legal rewrites and the actual receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Justify a hardware change beyond the staged control. |

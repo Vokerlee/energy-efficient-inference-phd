@@ -418,6 +418,10 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
 
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Streaming state as a one-way message is an established acquisition-memory lower-bound method; a small completed observation does not guarantee small forward working state.
+- [Wu et al.](../papers/2014-wu-layout.md) distinguish the processed vertex boundary from an edge count and explain how execution dependencies constrain order.
+- [Ghazy et al.](../papers/2026-ghazy-pathwidth-deletion.md) give the deletion-to-width problem used when a position can be stored externally.
+- [Bouchez et al.](../papers/2007-bouchez-spill-everywhere.md) supply the interval integrality precedent. A partial eviction cost still needs a link to interval demand.
+
 - [Razgon](../papers/2017-razgon-matching-width.md) relates consistent covers on consecutive cuts to pathwidth. In a streamed tensor projection, charge the storage needed to turn held inputs into live sums between those cuts.
 
 - [Radhakrishnan, Sen and Venkatesh](../papers/2001-radhakrishnan-membership.md) bound how many independent membership tests a limited number of adaptive bit reads can support. For a tensor reader, derive the distinctions from numerical tolerance and count the full accessible word.

@@ -47,23 +47,16 @@ The blocking service bound does not imply a gain with hidden transfers.
 independent error boxes, [receiver constraints](../results.md#precision-by-producer-order)
 select groups worth protecting. Producer order then determines
 the cost and how much information is needed before release.
+[Graph release](../results.md#graph-release) turns vector dependencies
+into optimal backing cost over all row orders for two aligned stores.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
-[prefetch](../results.md#feedback-and-prefetch),
-[feedback](../results.md#precision-feedback),
-[finite codes](../results.md#finite-activation-codes),
-[score constraints](../results.md#score-observations),
+[precision and order](../results.md#precision-and-issue-order),
+[receiver tests](SERIES.md#representation),
 [collective error](../results.md#collective-error),
 [deadline](../results.md#one-output-deadline),
-[order](../results.md#precision-and-issue-order),
-[schedule](../results.md#reading-before-release),
-[rank](../../notes/core/rank-and-row-crossover.tex),
-[placement](../../notes/core/safe-correction-before-matrix-readers.tex),
-[interaction](../../notes/core/observations-and-correction-modes.tex),
-[gate](../../notes/core/precision-placement-for-gated-tensors.tex),
-[sums](../../notes/core/state-for-shared-reductions.tex),
-[fallback](../../notes/core/precision-fallback-on-graphs.tex),
+[prior interaction results](history/V2.md),
 [family](../../notes/core/price-of-generality.tex),
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
@@ -71,7 +64,7 @@ the cost and how much information is needed before release.
 **Missing.** Validate finite arithmetic, trained graph inputs, final
 distinctions and deadlines. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-177](history/V2.md#v2-177).
+**Reviewed through.** [V2-178](history/V2.md#v2-178).
 
 ## V3
 
