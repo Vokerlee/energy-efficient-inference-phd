@@ -176,6 +176,7 @@
 | 2012 | [Floating-Point Arithmetic on Round-to-Nearest Representations](../papers/2012-kornerup-rn-representation.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2012 | [The Generalized Wielandt Inequality in Inner Product Spaces](../papers/2012-lin-sinnamon-wielandt.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [Fast Top-K Similarity Queries Via Matrix Compression](../papers/2012-low-holder-compression.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2012 | [Fundamental Limits of Caching](../papers/2012-maddah-ali-niesen-coded-caching.md) | [15](../topics/15-accelerator-memory-and-execution.md) · [Related](../related.md) |
 | 2012 | [Separable Concave Optimization Approximately Equals Piecewise-Linear Optimization](../papers/2012-magnanti-concave-piecewise-approximation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [Base-Delta-Immediate Compression: Practical Data Compression for On-Chip Caches](../papers/2012-pekhimenko-bdi.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2012 | [The Matrix Cookbook](../papers/2012-petersen-matrix-cookbook.md) | [13](../topics/13-end-to-end-quality.md) |
@@ -264,6 +265,7 @@
 | 2016 | [The Complexity of Finite-Valued CSPs](../papers/2016-thapper-finite-valued-csp.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2016 | [Information-Theoretic Caching: Sequential Coding for Computing](../papers/2016-wang-sequential-coding.md) | [12](../topics/12-adaptive-execution-control.md) · [Related](../related.md) |
 | 2016 | [Nonnegative Rank vs. Binary Rank](../papers/2016-watson-nonnegative-binary-rank.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2016 | [The Exact Rate-Memory Tradeoff for Caching with Uncoded Prefetching](../papers/2016-yu-uncoded-prefetching.md) | [15](../topics/15-accelerator-memory-and-execution.md) · [Related](../related.md) |
 | 2017 | [Reconstructing Binary Matrices under Window Constraints from Their Row and Column Sums](../papers/2017-alpers-window-reconstruction.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Improved Algorithms for Computing the Cycle of Minimum Cost-to-Time Ratio in Directed Graphs](../papers/2017-bringmann-cycle-ratio.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Complexity of injective piecewise contracting interval maps](../papers/2017-catsigeras-piecewise-contraction-complexity.md) | [12](../topics/12-adaptive-execution-control.md) |

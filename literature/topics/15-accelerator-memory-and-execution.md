@@ -595,3 +595,5 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [zhang2026certunda](../papers/2026-zhang-certunda.md): A denominator column observes the consumed probability representation; output-panel capacity and alternative vector reductions must be checked before transferring the mechanism.
 
 - [`aws2026neuroncore2vector`](../papers/2026-aws-neuroncore-v2-vector.md): NeuronCore v2 has an explicit vector alternative and shared-memory serialization constraints.
+
+- [Maddah-Ali and Niesen](../papers/2012-maddah-ali-niesen-coded-caching.md) and [Yu et al.](../papers/2016-yu-uncoded-prefetching.md) give the coded delivery and permutation bounds behind a comparison of full-vector replay with selective spilling.

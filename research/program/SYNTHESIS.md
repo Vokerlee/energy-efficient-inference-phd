@@ -32,6 +32,13 @@ future separately can also underprice it when a choice is irreversible.
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
 
+**From the last observation.** [A normalized output](../results.md#whole-vector-replay)
+can impose a large state even if the remaining signals affect
+only the means. A column read serves many potential queries.
+Its value depends on the number of groups and on the cost of
+reading an entire record. A narrow transfer can justify parities
+that are useless at the next physical transfer size.
+
 **One solved case.** [The combined service test](../results.md#one-test-for-early-and-late-service)
 starts from the [accuracy condition](../results.md#precision-feedback).
 When requests require common and independent private fields, moving

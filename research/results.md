@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Whole vector replay
+
+[When normalization forces replay](../notes/core/when-normalization-forces-replay.pdf) · [TeX](../notes/core/when-normalization-forces-replay.tex) ·
+[Finite certificate](applications.md#late-group-certificate)
+
+A late mean can expose one of G independent groups at the last
+rounded output even when every variance and every early moment
+used by normalization is fixed. With P early sites and q independent
+bits per group at each site, an arbitrary code without further source
+access must retain GPq bits. The proof uses the actual output contract.
+
+With an existing backing copy, one reread supplies a full site.
+For m retained bits at least q(G−1)P/2, divisible stripes and
+a common traffic budget, the crossover is q(G+1)²/2 charged bits
+per reread. Below it a parity layout wins. Above it a separate
+compressed write plus selective read wins. A permutation proof
+prices nonlinear state, adaptive addresses and arbitrary combinations
+of these routes. Separate deadlines require the two-budget test.
+
+This conclusion depends on the late alternatives, independently
+variable early data, full-vector read unit and paid metadata.
+[Coded caching](../literature/related.md#which-records-are-read-again)
+supplies the parity principle. A free preview or recomputation changes
+the question. Actual parity bandwidth and timing remain separate.
+
 ## Normalization and a projected skip
 
 [What survives a normalized residual join?](../notes/supporting/what-survives-a-normalized-residual-join.pdf) · [TeX](../notes/supporting/what-survives-a-normalized-residual-join.tex) ·

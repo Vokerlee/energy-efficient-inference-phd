@@ -143,11 +143,10 @@ controls and requires new service.
 Safe modes can miss useful error. Early information can trade directions
 for live rows. Small errors can jointly force adaptive issue. Shared
 signs allow cancellation. Moving a transformation can restore fixed issue.
-For varying demands and wide packets one [request](history/V2.md#v2-173)
-can attain optimal serial service. [Coded prefetch](history/V2.md#v2-174)
-obeys a fractional bound even after moving operations.
-[Recovery](history/V2.md#v2-175), [requests](history/V3.md#v3-015)
-and [joint service](history/V2.md#v2-184) depend on shared fields.
+[Requests](history/V2.md#v2-173), [prefetch](history/V2.md#v2-174),
+[recovery](history/V2.md#v2-175), [dialogue](history/V3.md#v3-015)
+and [service](history/V2.md#v2-184) depend on shared fields.
+[Replay](history/V2.md#v2-185) prices whole records at a final observation.
 A [late scale](history/V4.md#v4-021) trades extra reads for a
 narrow weight-dependent sum.
 

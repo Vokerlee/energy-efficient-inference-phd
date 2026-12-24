@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Late group certificate
+
+[Final RGB and replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md) tests the
+[whole-vector bound](results.md#whole-vector-replay) on the last
+three operators of the SDXL trace. Constructed BF16 coefficients
+make the neutral contribution constant and separate selected signs
+by 157/512 at the final output. No extra sign reader is assumed.
+A 31-bank code holds 1984 KiB. At 128 B per reread it transfers
+2048 KiB versus 2178 KiB for the compressed spill. At 192 B
+per reread the spill wins. The archive establishes the topology,
+not trained reachability or device latency.
+
 ## Scale and window check
 
 [BF16 reconstructions and lower witnesses](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc/reports/statistics/2026-12-24-window-scale/README.md) check

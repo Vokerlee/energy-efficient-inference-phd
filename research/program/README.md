@@ -7,6 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For a calculation from the final observable to a memory layout
+see [whole-vector reads](../results.md#whole-vector-replay).
+The example charges the strongest mixed read and write control.
+The remaining obstacle is coverage of a trained graph.
+
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
 family of policies. A separate lower bound applies even to scalar

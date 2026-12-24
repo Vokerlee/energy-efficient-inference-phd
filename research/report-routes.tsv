@@ -1,4 +1,4 @@
-# b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc
+# 7604593d9dcdd5bfe1c87b934dae311eb137ce92
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -152,3 +152,4 @@ reports/statistics/2026-12-24-window-code-transform	convolution/foundation-all.m
 reports/statistics/2026-12-24-window-consumers	convolution/foundation-all.md
 reports/statistics/2026-12-24-window-layout-menu	convolution/foundation-all.md
 reports/statistics/2026-12-24-window-scale	precision/foundation-all.md
+reports/statistics/2026-12-25-late-group-replay	memory/foundation-all.md
