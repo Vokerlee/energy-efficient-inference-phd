@@ -10,7 +10,9 @@ derivation collections remain reference material, not required startup reading.
 For a device shared by several graphs, start with
 [five cuts](../results.md#five-cuts-for-a-local-memory-interface).
 It returns the legal splits for each implementation. Selecting the
-implementation is an outer compiler decision.
+implementation is an outer compiler decision. For unknown future
+branches use the [causal placement rule](../results.md#causal-storage-after-a-graph-branch)
+within its exchangeability conditions.
 
 For the general assignment result, see
 [two instants](../results.md#two-instants-and-both-copy-directions).

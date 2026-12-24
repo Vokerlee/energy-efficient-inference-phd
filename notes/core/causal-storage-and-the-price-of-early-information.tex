@@ -1,0 +1,300 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{What must the memory controller know before a graph branch?\\
+\large Causal placement, early messages and the size of a switchable sector}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A schedule computed after observing the whole graph execution can
+place activations in whichever store will remain available. A real
+controller must place them before some demands are known. We derive
+a constant-size description of the safe states of each subtree for
+exchangeable records, then price an early message against storage and
+transfer service. Whole sectors can leave gaps between attainable
+loads even if a single initial placement supports both extremes.
+
+\section{Decision and observation model}
+
+A matrix producer deposits records. Later matrix and vector
+operators retain some of them, consume others, and open new private
+inputs and output sums. A program defines a finite tree of
+\emph{observed} histories. The root is known. Each next edge is
+revealed just before its own service window. Decisions preceding
+that edge are identical for all its possible continuations.
+One node must represent an entire indistinguishable history class.
+If even a node's current requirements are hidden, this simple
+model needs a separate description of the possible hidden states.
+
+Of $C$ slots, $a$ are initially available to arguments (A) and
+$C-a$ permanently serve results (R). Every slot in the first
+pool can switch once to R when empty. Starting with some slots
+already switched is permitted unless specified. In a node $t$
+the graph requires $x_t$ private A slots, $z_t$ private R slots
+and $n_t$ transferable units. The private demands can be assigned
+afresh at each boundary. An unchanged private reservation can be
+subtracted throughout if it has separate fixed storage.
+
+At an edge choose which $d$ of the $n$ old transferable records
+retire before $b$ new records arrive, so $n'=n-d+b$.
+They are exchangeable for this choice. Their \emph{values} are
+distinct and must still reach the right consumers. For example,
+the scheduler may select any $d$ ready rows with identical future
+service obligations. A continuing record keeps its physical
+address or pays to change store. The window permits $u$ copies
+to A, $v$ to R and $g$ changes from A to R. A change costs
+$\tau=0$ or $1$ of the $u$ credits for independent or shared
+control. Deaths precede moves and changes, births follow them.
+One temporary slot, charged separately, allows a value to be
+withdrawn before its old address changes role. Service quotas
+include the actual ports and time for these steps.
+
+\section{Six integers per observed history}
+
+Let $h$ count switched slots and $m$ transferable records in A.
+The instantaneous constraints are
+\begin{equation}
+ 0\le h\le a,\qquad 0\le m\le n,\qquad
+ n+z+a-C\le h+m\le a-x .                          \label{eq:local}
+\end{equation}
+An empty interval rejects that state. The sum $h+m$ measures
+relief for R. It cannot replace both coordinates. With $C=2$,
+$a=n=1$ the states $(1,0)$ and $(0,1)$ give equal relief.
+If the next node needs one private A and permits a move to R,
+only $(0,1)$ can restore the argument slot.
+
+\begin{lemma}[Physical step]
+For valid endpoint states put $s=h'-h$, $r=m'-m$. The step is
+possible exactly when
+\begin{align}
+ 0\le s\le g,\qquad &-d-v\le r\le b+u, \nonumber\\
+ &\tau s\le u,\qquad r+\tau s\le b+u .             \label{eq:step}
+\end{align}
+\end{lemma}
+\begin{proof}
+Before movement the number of surviving A records can be any integer
+in $[\max(0,m-d),\min(m,n-d)]$. For the desired endpoint, the
+number of A survivors after movement can be any integer in
+$[\max(0,m'-b),\min(m',n-d)]$. The intervals intersect or their
+nearest endpoints require exactly $\pos{r-b}$ moves to A and
+$\pos{-r-d}$ to R, respectively. At most one direction is needed.
+Charging these moves and $s$ switches gives (\ref{eq:step}).
+
+Every A address can switch. Choose the $s$ addresses outside
+the stationary A survivors, taking holes first, then outgoing
+sources if necessary. There are enough by the final A capacity.
+An outgoing value can be extracted, its slot changed and the
+value deposited there if needed. Other outgoing values use free
+R addresses. Incoming A values use remaining holes. Fill the
+births and private requests last. No advance knowledge of future
+readers is used.
+\end{proof}
+
+Represent an integer set by lower and upper bounds on $h,m,h+m$.
+Call the three lower and upper bounds $L_i,U_i$ for $i=1,2,3$.
+Tighten the third interval by intersecting it with
+$[L_1+L_2,U_1+U_2]$. Intersect the first with
+$[L_3-U_2,U_3-L_2]$ and the second with
+$[L_3-U_1,U_3-L_1]$ using the tightened sum. Reject an empty
+interval. The remaining bounds are attained, since for each fixed
+coordinate the other one lies in an integer interval. Write
+$\mathcal H(L,U)$ for this representation. Both
+(\ref{eq:local}) and (\ref{eq:step}) have this form, using
+$(s,r,s+r)$ for the latter and dropping the redundant sum bound
+when $\tau=0$.
+
+\begin{theorem}[Causal compiler]
+Let $W_t$ be all states permitting a legal continuation for every
+subsequent observation. Let $P_t$ be (\ref{eq:local}) and $E_{tc}$
+the possible increments in (\ref{eq:step}) for edge $tc$. Then
+\begin{equation}
+ W_t=P_t\ \cap\!
+ \bigcap_{c\text{ child of }t}\bigl(W_c+(-E_{tc})\bigr).
+                                                        \label{eq:dp}
+\end{equation}
+An empty child makes its parent impossible. Otherwise each
+predecessor set has the six bounds
+\begin{equation}
+ L_i(W_c)-U_i(E_{tc}),\qquad U_i(W_c)-L_i(E_{tc})       \label{eq:six}
+\end{equation}
+after tightening the operands. Thus a bottom-up pass takes a
+constant number of integer operations per tree edge. Once an edge
+is observed, intersect $W_c$ with $(h,m)+E_{tc}$ and choose
+any integer point. This yields a causal program.
+\end{theorem}
+\begin{proof}
+For each child there must exist a successor, possibly different
+after each disclosure. The physical step and induction from
+leaves give (\ref{eq:dp}).
+
+For (\ref{eq:six}) first take the real polygons. Maximizing a
+linear functional on a sum of two polygons amounts to maximizing
+on each separately. If the maximizing face of the sum is an edge,
+at least one summand has a maximizing edge parallel to it.
+Thus every edge normal of the sum is one of the signed coordinate
+or signed sum normals. Its support bound is the sum of the two
+attained bounds. Segments and points obey the same rule by using
+equal opposite bounds along their affine hull. Finally an integer
+candidate $p$ in this real sum satisfies
+$W_c\cap(p+E_{tc})\ne\varnothing$ over the reals. The intersection
+has the same three interval directions and integer endpoints.
+It contains an integer point by tightening and choosing an
+attainable first coordinate. This proves equality over the integers.
+\end{proof}
+
+The computation is linear in an explicit observation tree. A compact
+program may encode exponentially many histories. The six integers
+summarize the admissible states of each subtree, not the identity
+of the subtree, the addresses of individual records or the cost of
+acquiring an observation.
+
+\section{An exact price for early information}
+
+Suppose the producer can disclose an early message about the next
+branch. After a common placement, the exact branch will be known
+before the next window as usual. For any fixed initial $h$ the
+safe $m$ values for each branch form an integer interval by
+(\ref{eq:six}) and the root constraints. An empty interval is fatal.
+Otherwise the least alphabet size equals the minimum number of
+points meeting all the intervals. Pick the smallest right endpoint
+and discard the intervals containing it. Repeat. Each interval
+that supplied a point is disjoint from all later such intervals,
+proving optimality. This works even when the branch begins a
+multistage subtree. It assumes the producer knows enough to
+supply an appropriate message.
+
+\paragraph{One late split.}
+Keep $k$ records in $k$ switchable A and $k+e$ permanent R slots.
+Here $e\ge0$ is spare storage. A late observation $\ell$ requests
+$k-\ell$ private A and $\ell$ private R slots. The records remain
+live, and a single window intervenes. The graph can realize all
+integers $0\le\ell\le k$. This is a demand model, not an
+assumption about the frequency of each graph branch.
+
+\begin{theorem}[Size of an early message]
+With unit switches set $w=u+(1-\tau)g$. The minimum number of
+early messages is
+\begin{equation}
+ M=\left\lceil\frac{k+1}{1+e+v+w}\right\rceil.            \label{eq:msg}
+\end{equation}
+The corresponding fixed-length signal needs
+$\lceil\log_2 M\rceil$ bits.
+\end{theorem}
+\begin{proof}
+A final relief $q'=h'+m'$ can serve exactly the feasible demands
+in $[q',q'+e]$. Starting from $q=h+m$ it can decrease by at most
+$v$ and increase by at most $w$. One initial placement can thus
+cover at most $1+e+v+w$ integers. The bound even permits switching
+some slots before the message-dependent operation.
+
+Partition the demand range into consecutive groups of at most
+that size. For a group starting at $l$, start with $h=0$ and
+$m=\min(k,l+v)$. Transfers to R reach down to $l$. Transfers to A
+and independent switches reach every relief up to $\min(k,m+w)$.
+Under shared control use moves alone. The extra $e$ covers the
+upper tail of demands. Neither movement nor activation arithmetic
+is needed to determine which group a known demand belongs to.
+\end{proof}
+
+A completely branch-blind final placement requires $e\ge k$,
+since the two extreme demands must use the same relief. With
+perfect advance knowledge even $e=0$ and no service suffice.
+Between these cases, $M=1$ means that the late disclosure alone
+suffices. For a sparse set of reachable demands, use the actual
+intervals. With unequal private widths and still $k$ records,
+the target relief for demands $(x,z)$ is $[z-e,k-x]$ intersected
+with $[0,k]$. If that interval is nonempty, expand it to the left
+by $w$ and to the right by $v$ and clip to $[0,k]$ to recover
+the legal initial $m$ values at $h=0$.
+
+\section{When whole sectors break the interval test}
+
+Let switches operate on aligned sectors of $B$ slots, with $B$
+dividing $k$. A move still changes one slot. A switch consumes one
+command on its lane, even when it changes $B$ slots. Consider
+$M=1$ and the complete split range. Put $W=e+v+u$ and
+\[
+ J=\min(g,k/B) \quad(\tau=0),\qquad
+ J=\min(g,k/B,u)\quad(\tau=1).
+\]
+\begin{theorem}[Coverage without an early signal]
+If $W\ge k$, moves suffice. Otherwise put $G=B-\tau$.
+For $G=0$ full coverage fails. For $G>0$ define
+$j_*=\lceil(k-W)/G\rceil$. Full coverage holds exactly when
+\begin{equation}
+ j_*\le J,\qquad W-(j_*-1)\tau\ge B-1.                \label{eq:gaps}
+\end{equation}
+\end{theorem}
+\begin{proof}
+To serve zero, start with $h=0$ and $m\le v$. With exactly $j$
+switches every demand served must lie in
+\[
+ I_j=[jB,\;W+j(B-\tau)]\cap[0,k],\qquad 0\le j\le J.
+\]
+These simultaneous bounds can all be attained from one placement.
+Start with $\min(v,k)$ records at the lowest A addresses. For
+the desired number of A records, remove from the end or append.
+Before switching the last $j$ sectors, remove any departing
+records from them. They fit R before the switch since R holds
+$k+e$ slots. The remaining records fit the prefix because the
+selected final relief is at most $k$. The reachable count in A
+ranges from zero through $\min(k-jB,v+u-\tau j)$ for $v<k$.
+The case $v\ge k$ needs no switches. This proves attainability
+including the slack of $e$.
+
+The first $j$ whose upper endpoint reaches $k$ is $j_*$.
+No earlier interval may leave a gap before its successor. The
+last required adjacency is the tightest, giving (\ref{eq:gaps}).
+\end{proof}
+
+For $k=8,B=4,g=2$ and $e=u=v=0$ under independent service,
+the attainable demands are $0,4,8$. Both endpoints fit. If
+these three are the only reachable counts the design is sufficient.
+If every count is possible, three units of movement or spare capacity
+in total close the gaps. A larger control rate alone cannot do so.
+This is a reason to extract demand granularity from the graph before
+choosing the physical sector size.
+
+\section{Scope, counterexamples and provenance}
+
+\paragraph{Two restrictions matter.}
+With one dedicated A address, one switchable A address and two
+private inputs filling them, suppose a late observation selects
+which one input dies. A new R sum needs its address. Each known
+trace can place the dying input in the switchable slot. No common
+assignment works if a surviving private input cannot move. Two
+switchable slots would suffice. Thus the
+\href{five-cuts-for-a-local-memory-interface.pdf}{known-trace result}
+cannot simply be intersected over branches. Separately, with one
+A and one R slot holding two named records, an unknown identity
+of the one that dies can leave the wrong address free for a new
+A input. With no moves the count test would falsely accept if
+the scheduler treated this death as its own choice.
+
+\paragraph{Method and checks.}
+The distinction between choices on complete traces and choices
+on observed prefixes also appears in
+\href{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2021.38}{Boker
+and Lehtinen's work on history determinism}. The backward recursion
+and the interval greedy argument are elementary tools. The results
+derived here depend on the physical step, the closed set of six
+bounds and the different granularity of moves and switches.
+The \href{which-activation-bytes-determine-capacity.pdf}{packed
+activation example} supplies an observation available before the
+decision. It does not show all splits are reachable.
+
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/58ebe691a8a424ee9ce5bf870fc3e3f7ed35907f/reports/statistics/2026-12-24-causal-store-roles/README.md}{Independent checks}
+enumerated address assignments on 1120 generated trees, including
+100949 entry placements and 51202 chosen continuations. A separate
+test of 45906 split problems found 1222 where both extremes could
+be served from one placement but no placement covered every demand.
+All 17542 minimum-alphabet comparisons agreed. These finite checks
+test the algebra under its assumptions. They do not measure branch
+probabilities, a silicon signal path or inference speed.
+\end{document}

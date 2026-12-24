@@ -12,6 +12,8 @@ derives all feasible storage splits from a graph schedule. The same
 bounds choose one device across independent execution menus.
 [Which activation bytes determine capacity?](notes/core/which-activation-bytes-determine-capacity.pdf)
 locates the records where a change of encoding affects that choice.
+[Early information](notes/core/causal-storage-and-the-price-of-early-information.pdf) prices what the controller
+must know before a graph branch.
 
 [Two instants determine storage and copy cost](notes/core/two-instants-determine-storage-and-copy-cost.pdf)
 derives a placement algorithm for arbitrary production and final read

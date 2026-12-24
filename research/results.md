@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Causal storage after a graph branch
+
+[Six bounds and the signal law](../notes/core/causal-storage-and-the-price-of-early-information.pdf) · [TeX](../notes/core/causal-storage-and-the-price-of-early-information.tex) ·
+[Independent checks](applications.md#causal-placement)
+
+For exchangeable retirements and a fully switchable argument pool,
+six integers describe all safe states per observation. They bound
+the number of changes, the records held on the argument side and
+their sum. Compute predecessors before intersecting across branches.
+The physical construction keeps stationary records at their addresses.
+
+For k records and a late split into k private units, each early
+message can cover one demand plus the spare units and late service
+in both directions. Independent changes add to that service.
+Shared unit changes add nothing. Whole sectors can leave gaps even
+if the extremes fit. Known-trace assignments can also fail causally
+if a future reader determines which physical address must be free.
+
 ## Which activation bytes determine capacity
 
 [Derivation](../notes/core/which-activation-bytes-determine-capacity.pdf) · [TeX](../notes/core/which-activation-bytes-determine-capacity.tex) ·

@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the controller exploit actual sizes while providing hard guarantees before later records arrive?
-- **Known.** [Common records](../results.md#which-activation-bytes-determine-capacity) identify where a legal packet matters. [Five cuts](../results.md#five-cuts-for-a-local-memory-interface) give the full design region for known schedules.
-- **Next.** Derive a causal rule and its best static alternative under the same encoded input class, memory and service. Charge observation, timing and fallback.
-- **Stop.** Require a general law or a matching impossibility. A retrospective selection of the shortest observed panel cannot establish an online benefit.
+- **Focus V5** · [Architecture](ASSESSMENT.md#v5). Which matrix demands can a graph with overlapping, dynamically quantized windows actually generate?
+- **Known.** [Causal placement](../results.md#causal-storage-after-a-graph-branch) prices unknown demand. [Spatial admission](../results.md#spatial-admission) changes with the mask of windows that require different codes.
+- **Next.** Derive a common exact arithmetic contract for direct and transformed convolution. Establish which operations can be shared across differing quantizers and what a fixed compiler already achieves.
+- **Stop.** Require a general bound that changes a hardware or compilation choice. Charge integer range, transforms, output service and any data-dependent decision.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two instants determine exact event placement and movement. | Characterize causal selection with unknown sizes. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Causal placements price information against hardware. | Derive the reachable requests of a graph. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Five cuts convert execution menus into a common device. | Derive admissible menus from the receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |

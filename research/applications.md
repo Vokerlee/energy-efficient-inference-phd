@@ -8,6 +8,16 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Causal placement
+
+[Tree and coverage checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/58ebe691a8a424ee9ce5bf870fc3e3f7ed35907f/reports/statistics/2026-12-24-causal-store-roles/README.md) compare the
+[causal compiler](results.md#causal-storage-after-a-graph-branch)
+with physical placement on 1120 generated trees. All 100949 entry
+checks and 51202 selected actions agree. Separately, both extreme
+demands fit from one placement while no placement serves the full
+range in 1222 of 45906 split problems. These counts do not estimate
+frequency on actual networks. Use the reachable demands of the graph.
+
 ## Activation packets
 
 [Three early GRN calls](https://github.com/Vokerlee/tensor-inference-experiments/blob/4121acaf0572fad34cd176a0ae008e0b8d8ea05f/reports/statistics/2026-12-24-grn-overlap-packets/README.md) check a
