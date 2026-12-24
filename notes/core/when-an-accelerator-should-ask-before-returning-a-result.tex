@@ -1,0 +1,226 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When should an accelerator ask before returning a result?\\
+\large Exact communication for ordered receivers and a packet bound for shared requests}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+The matrix unit holds a result $p$. The vector unit knows $s$,
+which may include an old residual, a gate, or the identity of
+the next consumer. Only the vector unit needs the answer $F_s(p)$.
+When should it send a request before the result crosses the link?
+A reduction in the forward payload alone cannot answer this question.
+
+\section{The interface and the strongest communication control}
+
+The alphabets $P,S$ are finite and nonempty. Unless restricted
+explicitly, all pairs in $P\times S$ are legal. We count worst-case
+deterministic exact communication. The parties can run arbitrary
+local programs and exchange many messages. Who speaks next and
+whether to stop depend only on the transcript. Any data-dependent
+address, timing observation or silence carrying information must
+be included in it. The two sides have no other uncharged observations.
+
+A protocol leaf is a rectangle $P_t\times S_t$ by induction on
+the messages, as in
+\href{https://www.cs.toronto.ca/~toni/Courses/CommComplexity2022/Lectures/deterministic-cc.pdf}{Pitassi, lecture 2}.
+For every $s\in S_t$, $F_s$ is constant over $P_t$. Different
+$s$ at the same leaf may produce different outputs. We will use
+this weaker, one-sided output condition.
+
+If the vector side sends nothing, two products can share a
+message exactly when their answers agree for all $s$. For
+$G\subseteq S$, $G\ne\varnothing$, let $d(G)$ be the number of
+distinct signatures $(F_s(p):s\in G)$ over $p\in P$. One-way
+transmission needs $\lceil\log_2 d(S)\rceil$ bits. This is the
+compiler control. It may discard distinctions already invisible
+to every receiver.
+
+\section{A case in which even interaction saves no bits}
+
+Let $P=\prod_i P_i$ be a product of ordered coordinate alphabets.
+Suppose $F_s(p)=(f_{si}(p_i))_i$, where each scalar response has
+interval level sets. Increasing and decreasing rounded maps qualify.
+Index each coordinate from zero. Let $B_i(s)$ consist of zero and
+each index at which the response changes from the preceding index.
+Put $B_i=\bigcup_s B_i(s)$. Define
+\[
+ R=\left|\bigcup_{s\in S}\prod_i B_i(s)\right|,\qquad
+ D=\prod_i |B_i|.
+\]
+$D$ counts all distinct joint signatures. $R$ counts those tuples
+of changes that one context can witness simultaneously.
+
+\begin{theorem}\label{ordered}
+Any interactive protocol needs at least $\lceil\log_2 R\rceil$
+bits. If $R=D$, one-way coding is optimal in total bits. Equality
+of $R$ and $D$ holds in particular when coordinate contexts can be
+chosen independently and each response uses only its own context.
+\end{theorem}
+
+\begin{proof}
+For each tuple in the union choose that tuple as the product
+indices and a context witnessing every component. For two
+different tuples choose a coordinate on which one index is larger.
+The response in the context of that larger index differs from its
+response at every smaller index, by the change there and the
+interval property. A common transcript would also contain the
+crossed input in that context, a contradiction. This is a
+one-sided fooling set. Conversely, sending the joint interval
+index in each coordinate identifies one of $D$ signatures.
+Joint enumeration costs $\lceil\log_2 D\rceil$ bits.
+\end{proof}
+
+If legal pairs are constrained, the same lower proof works for
+any retained witness set whose required crossed pairs remain legal.
+A marginal range in each channel does not establish that fact.
+
+\paragraph{Example with rounding.}
+For a skip $s$ within a binade of constant step $u$, suppose every
+exact sum $s+p$ stays in that binade. Use round to nearest with
+ties to even. Let $p/u$ range over the half-integers and integers
+from $-K$ to $K$ for a positive integer $K$. With a known parity
+of $s/u$, there are $2K+1$ possible increments. Across both
+parities, every half step changes one of the two answers. Hence
+$d(S)=4K+1$. Sending the parity first costs a bit even if the
+forward message becomes shorter. Theorem~\ref{ordered} rules out
+a cheaper exact dialogue in total bits. Price directional links
+separately if their capacities differ.
+
+\section{An exact packet comparison for balanced requests}
+
+Now suppose that for every nonempty $G\subseteq S$ the $d(G)$
+signature classes have equal cardinality on $P$. This holds
+when a context selects coordinates of an independent product
+alphabet. It also holds for a family of affine maps of an
+independent vector over a finite field. For a field of size $q$
+and stacked linear part of rank $r_G$, $d(G)=q^{r_G}$ by equal
+coset sizes. Uniform counting is a proof device, not a frequency
+assumption about workloads.
+
+A serialized forward packet carries $f$ bits. A reverse packet
+carries $b$ bits, $0<b\le f$. Each takes one service frame.
+For a partition $\pi$ of the context set define
+\[
+                 Z=\min_{\pi}\sum_{G\in\pi}d(G)^{b/f}.
+\]
+A group is a set of contexts receiving the same forward codebook.
+Merging two groups enlarges the response alphabet but can remove
+a request.
+
+\begin{theorem}\label{pack}
+Let $T$ be the optimal worst-case number of frames with arbitrary
+interaction. Then
+\[
+       \left\lceil\frac{\log_2 Z}{b}\right\rceil
+       \le T\le
+       \left\lceil\frac{\log_2 Z}{b}\right\rceil+1 .
+\]
+If $\log_2 d(G)$ is a multiple of $f$ in every group of a
+minimizing partition, the lower bound is attained. A single
+prefix-coded request followed by a response suffices. For bit
+messages and power-of-two signature counts this is exact.
+\end{theorem}
+
+\begin{proof}
+Write $u_t,v_t$ for the reverse and forward packet counts at
+leaf $t$. The protocol tree gives
+$\sum_t 2^{-b u_t-f v_t}\le1$. For any fixed $p$, its possible
+leaves partition the contexts. Its outgoing messages are then
+determined by the past, so the reverse strings alone satisfy
+$\sum_{t:p\in P_t}2^{-b u_t}\le1$. Put $\alpha=f/b\ge1$.
+For positive $d_t=d(S_t)$, weighted Jensen's inequality, or
+H\"older's inequality, gives
+\[
+ Z^\alpha
+ \le \left(\sum_{t:p\in P_t}d_t^{1/\alpha}\right)^\alpha
+ \le \sum_{t:p\in P_t}d_t\,2^{(f-b)u_t}.
+\]
+For $\alpha=1$ the second inequality is equality. For $\alpha>1$
+apply H\"older to the factors
+$(d_t2^{(f-b)u_t})^{1/\alpha}$ and
+$(2^{-b u_t})^{1-1/\alpha}$.
+Average over uniform $p$. Each $P_t$ lies in one signature class,
+so $|P_t|/|P|\le1/d_t$. It follows that
+\[
+ Z^\alpha\le\sum_t 2^{(f-b)u_t}
+   =\sum_t 2^{f(u_t+v_t)}2^{-b u_t-f v_t}\le 2^{fT}.
+\]
+
+Conversely choose a minimizing partition. Set
+$v_G=\lceil(\log_2 d(G))/f\rceil$ and take
+$T_0=\lceil(\log_2 Z)/b\rceil$ in the aligned case, one more
+otherwise. The proposed request lengths $T_0-v_G$ are nonnegative
+and satisfy
+$\sum_G 2^{-b(T_0-v_G)}\le1$ by the definition of $Z$ and the
+rounding allowance. A prefix code in the alphabet of reverse
+packets exists by the Kraft inequality. Once the group is known,
+the matrix unit sends the index of the joint signature for it.
+\end{proof}
+
+Finding a minimizing partition can be expensive. The theorem
+does not posit such an optimizer in hardware. For disjoint
+equal-sized groups with one requested group out of $g$, let each
+contain $w$ independent bits. A class of $k$ choices has
+$d=2^{kw}$. If $wb/f\ge1$, the inequality
+$2^{(k-1)wb/f}\ge k$ shows that singleton groups minimize $Z$.
+For overlapping requests the rank or union must be recomputed.
+
+\section{What reaches an architecture decision?}
+
+\paragraph{A negative control on a captured graph.}
+In the archived
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py#L276-L289}{SANA block}
+the final feed-forward projection is gated and added to the
+current residual. The block returns the sum. There is no separate
+late query for an old skip bit in those lines. In particular,
+the \href{when-a-quantized-branch-needs-a-side-path.pdf}{branch-bit
+example} cannot justify a copy there. With the gate and skip at
+the vector side, finite ordered arithmetic, a fixed rounding
+contract and no invalid values, the scalar response to the
+projection is monotone. Theorem~\ref{ordered} applies to a
+specified Cartesian interface allowing independent contexts.
+The actual projection uses the normalized skip. Reachability of
+all independent pairs does not follow from the source code.
+
+For an isolated result vector that already fits a single forward
+packet, any charged request followed by a nonconstant reply costs
+at least two serialized frames. This rejection needs no independence
+assumption. It concerns a single transaction, without overlap,
+mask reuse or another consumer of the same port.
+
+\paragraph{A positive control and its failure region.}
+Consider eight independent matrix panels, each with 128 entries
+of 32 bits. At the receiver exactly one of eight disjoint groups
+of 16 entries is needed per panel. Assume the selection becomes
+available after issue, the entire panel exists, and the query is
+unavailable at the producer. This is a specified selective graph,
+not an assertion about SANA. Take $f=4096$, $b=2048$.
+Without requests the eight panels require eight forward frames.
+One isolated panel is already optimal at one frame. Batched over
+eight panels, the selectors use 24 bits in a single reverse packet.
+Eight selected groups fit exactly in one forward packet. Two
+frames are optimal. One reverse packet alone cannot deliver
+unknown results, and one forward packet cannot identify all
+possible signatures. Thus the same link rejects feedback on a
+single panel and benefits from it on a cohort.
+
+Eight completed panels occupy 4096 bytes if held in full. An
+implementation with the request already available could instead
+gather each group as it arrives, using a 512-byte assembly buffer
+and 24 control bits. It needs one 16-entry selection per arrival.
+If requests appear only after the cohort completes, charge the full
+storage or replay. If known before issue, eliminating unused
+matrix work competes with the return optimization. With one
+panel produced per frame, eight production frames still remain.
+The saving concerns serialized link service and can matter when
+other work shares the link. End-to-end acceleration requires a
+binding service window. The theorem prices neither energy nor
+the physical cost of the selector.
+\end{document}

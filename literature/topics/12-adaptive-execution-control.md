@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Deterministic communication](../papers/2022-pitassi-deterministic-rectangles.md) supplies a stronger transfer control than a fixed hint. Permit a dialogue and check what the side computing the answer already knows.
+
 [Zhang, Yang and Guang](../papers/2026-zhang-asymmetric-function-compression.md) give the comparison when one encoder sees only the early operand and another sees both. Separate unrestricted coding from routing to fixed local banks.
 
 [Appuswamy and Franceschetti](../papers/2014-appuswamy-linear-computation.md) give the network computation baseline for fixed linear routes. Check whether a full fresh input at every write precludes a gain from adaptive reads.

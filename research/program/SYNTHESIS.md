@@ -25,6 +25,7 @@ future separately can also underprice it when a choice is irreversible.
 | Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |
 | Before reserving a result | [Can an earlier transfer ever be worse on a path?](../results.md#when-storage-replaces-prior-knowledge) | Advance flags against a slot or deadline slack |
 | Before merging two branches | [What can the late word still distinguish?](../results.md#early-bits-for-late-arithmetic) | Bank routes against code precision or a later write |
+| Before returning a panel | [Which changes can the receiver witness together?](../results.md#when-to-request-a-result) | Request packets against forward traffic |
 | Before discarding a result | [Can its readers carry its contribution?](../results.md#reading-before-overwrite) | Read ports against extra cells under a one-write limit |
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
