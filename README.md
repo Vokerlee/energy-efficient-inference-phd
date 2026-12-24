@@ -11,7 +11,9 @@ to record an answer.
 A trained SDXL suffix can require more information than three
 BF16 words per early site. [Replay control](notes/core/how-many-replay-plans-does-a-decoder-need.pdf)
 extends the argument to changing visit orders on the specified
-operator domain. Transfer to full-model inputs remains open.
+operator domain. [Regeneration](notes/core/checkpoint-placement-across-residual-normalizers.pdf)
+prices a different option for two residual pairs when their
+source is still available.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

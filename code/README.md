@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[The two residual pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) test an
+[optimal placement](../research/results.md#regeneration-across-residual-blocks)
+when a compiler can reopen the segment source.
+
 [The trained suffix](https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md) has a separate verifier for the
 [terminal contrast](../research/results.md#trained-terminal-contrast).
 The input family is specified at the normalization boundary.
