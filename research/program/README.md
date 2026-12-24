@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For the role of graph structure, start with
+[one comparison at fixed matrix sizes](SYNTHESIS.md#which-costs-can-share-a-budget).
+It derives the requests a shared producer can actually generate.
+Follow the hardware alternatives only after checking the numerical
+contract. The memory and filtering examples use different deadlines.
+
 For a device shared by several graphs, start with
 [five cuts](../results.md#five-cuts-for-a-local-memory-interface).
 It returns the legal splits for each implementation. Selecting the

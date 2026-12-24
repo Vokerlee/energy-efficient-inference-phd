@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the fixed-width floating-point return preserve the integer contract without duplicating every wide product?
-- **Known.** [The compiler control](../results.md#when-the-compiler-absorbs-the-burst) relies on exact returned digits. [The schedule](../results.md#a-four-destination-inverse) has little headroom.
-- **Next.** Derive a joint limit on exceptions across related matrix inputs before issuing any dot. Compare a static worst-case split with a certified dynamic choice.
-- **Stop.** Require a proof for all legal inputs and price the exceptional work, observation and return path. No assumption that the existing hardware accepts wider weights.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does any need for dynamic protection survive a weight-aware compiler on the intended edge workload?
+- **Known.** [Shared inputs](../results.md#graph-sharing-and-exceptional-returns) can force an exact information trade at fixed weights. [The map](SYNTHESIS.md#which-costs-can-share-a-budget) separates it from queue and storage conditions.
+- **Next.** Before running a model, certify columns from the retained weights and legal input bounds. Compare integer returns and the same binary32 contract. Derive which decisions can change and whether their cost fits the available margin.
+- **Stop.** If the static proof discharges all reachable demands, keep the static path. If only shape data exist, state the gap. A failed sufficient test alone never proves a need for control.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Causal placements price information against hardware. | Derive the reachable requests of a graph. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Determine the useful regime under real weights. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Receiver label partitions determine common layouts. | Price the alternatives to immediate service. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |

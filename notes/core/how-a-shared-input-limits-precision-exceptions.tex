@@ -1,0 +1,224 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{How a shared input limits precision exceptions\\
+\large From graph dependence to an exact price of early control}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler may know all the weights and still have to protect
+every matrix issue if it chooses the protected set in advance.
+The same graph may allow only one issue to need protection on
+any single input. We derive a test for this distinction and an
+example with a matching converse. Here protection means splitting
+a digit dot into two exact returns. It changes no output codes.
+
+\section{Recover the possible requests from the graph}
+
+For each of $n$ channels, let $x_j$ be a vector of values shared
+by several branches, with $|x_{jk}|\le a_{jk}$. Branch $t$ forms
+$z_{tj}=g_t^\top x_j$, where $g_t$ is its coefficient vector.
+Let $R>0$ be a radix. The high digit $h_{tj}$ rounds $z_{tj}/R$
+to the nearest integer, so $R|h_{tj}|\le |z_{tj}|+R/2$.
+A branch is flagged when $s_t=\sum_j |h_{tj}|$ exceeds an
+integer budget $T_t$ for exact return.
+
+\begin{theorem}[Mutually exclusive warnings]
+For two branches define
+\[
+ B_{it,j}=\max_{\sigma=\pm1}\sum_k a_{jk}|g_{ik}+\sigma g_{tk}|.
+\]
+If
+\[
+ \sum_{j=1}^n\left\lfloor B_{it,j}/R+1\right\rfloor
+ \le T_i+T_t+1,
+\]
+the two branches cannot both be flagged.
+\end{theorem}
+\begin{proof}
+For scalars $u,v$, $|u|+|v|=\max(|u+v|,|u-v|)$.
+Apply the box bound to the two signed sums. The two high digits
+have integer total magnitude at most $\lfloor B_{it,j}/R+1\rfloor$.
+Two flags would require at least $T_i+T_t+2$ after summing.
+\end{proof}
+
+This uses the actual common input. For distinct ancestors one
+must use separate coordinates or prove a joint enclosure first.
+Conservative boxes remain valid through a nonlinear producer
+if they enclose its legal outputs. Missing edges in the graph
+of mutually exclusive warnings do not prove simultaneous
+attainability. Every realized set of flags is an independent set
+of that graph.
+
+\paragraph{Exact message cost.}
+Suppose $q$ branches are pairwise exclusive, and an unflagged
+branch is always safe. A protected branch costs one extra issue.
+The controller sends one of $M$ messages selecting a fixed set
+of branches to protect, with no other data-dependent decisions
+after the message. Suppose for each branch there is a legal
+input on the \emph{same} fixed device and weights where that
+branch actually fails without protection. Then the optimal
+worst-case number of extra issues is
+\[
+                        k(M)=\lceil q/M\rceil.
+\]
+Every vulnerable branch must occur in the union of the $M$
+sets. Conversely partition the branches as evenly as possible
+and signal the group of the only flag. When no flag is raised
+one may still select any group. A separate skip message saves
+work in that case but consumes a code point. This is a minimax
+bound on a specified protection operation. It is not a bound on
+the average traffic of a variable-length code.
+
+\section{One fixed bank of filters, eight different obligations}
+
+Consider the two-output, three-tap transform on three axes
+used in the \href{exact-filtering-at-a-fixed-operand-width.pdf}{digit
+construction}. Use one common activation code on a tile. Across
+256 channels all spatial input and filter codes are integers
+of magnitude at most 127. The 64 input forms use eight signed terms
+each. In the eight central planes they use the same eight inner
+sites with the eight sign rows of
+\[
+ H=\begin{pmatrix}1&1\\-1&1\end{pmatrix}^{\otimes3}.
+\]
+The filter forms have coefficients from the products of endpoint
+selectors or $(1,\pm1,1)$. Their magnitudes are at most
+$27\cdot127=3429$ centrally and $9\cdot127=1143$ elsewhere.
+
+\paragraph{Arithmetic contract.}
+Both integer operands enter exactly. Scalar products and reductions
+are exact whenever the sum of absolute contributions does not
+exceed $2^{24}$. The return is one binary32 number per dot,
+which represents every integer through that limit in magnitude.
+A higher odd integer is not exactly representable. This model
+allows exact integer reduction followed by binary32 conversion,
+or binary32 addition in any order with exact input products
+under the indicated bound. It excludes reduced-precision partial
+accumulation that violates the contract. The wide transformed
+weight requires up to 13 signed bits. Binary32 output alone
+does not establish the operand or accumulator assumptions.
+
+Use $R=32$, $h=\lfloor(z+16)/32\rfloor$ and $l=z-32h$.
+Then $-16\le l\le15$ and $|h|\le32$. The low digit is always
+safe since $256\cdot16\cdot3429<2^{24}$. All noncentral high
+digits are safe since $256\cdot32\cdot1143<2^{24}$. Centrally
+raise a flag only when
+\[
+                        s_t>4096.
+\]
+Below or at the threshold the bound is $4096\cdot3429<2^{24}$.
+For protection split the high dot into two disjoint 128-channel
+halves, padding the other half with zeros in each issue. Each half
+satisfies the same bound. Convert the returned digit sums to
+integers \emph{before} recombination. With low sum $L$ and
+two high sums $A,B$, compute $L+32(A+B)$, not a floating-point
+sum of the reconstructed wide products. The magnitude including
+intermediate absolute contributions is below
+$256(16+32\cdot32)3429<2^{30}$.
+
+\begin{theorem}[Sharp protection cost]
+With the above fixed digit and protection operations, there is
+one fixed bank of 128 output filters for which the worst-case
+extra issues per tile and output group with $b$ bits are exactly
+$\lceil8/2^b\rceil$. The upper bound holds for every such bank.
+\end{theorem}
+\begin{proof}
+Any two distinct rows of $H$ agree on four positions and differ
+on four. Hence $B_{it,j}=8\cdot127=1016$. The pair of high
+digits has total magnitude at most $\lfloor1016/32+1\rfloor=32$.
+Summing gives at most 8192, excluding two flags. This proof
+also permits a tighter threshold $\lfloor2^{24}/3429\rfloor$.
+
+To force each obligation on one fixed bank, assign eight output
+filters, one per central plane. In each filter put $127$ times
+the sign of the corresponding filter form at every tap in every
+channel. Reduce the magnitude of one tap in one channel by one.
+Its targeted column then has 255 entries of 3429 and one of 3428.
+The other output filters can be arbitrary.
+
+For plane $t$ choose the eight inner activation codes in each
+channel as 124 times its row of $H$. This is a legal tile.
+The targeted input form is 992, all other central forms vanish,
+and the targeted digits are $l=0$, $h=31$. Its high dot is
+\[
+                       31(256\cdot3429-1),
+\]
+an odd integer strictly between $2^{24}$ and $2^{25}$.
+A single raw binary32 return for that digit cannot be exact.
+These eight different inputs use the same filter bank. The
+message bound applies even to a compiler that inspects all weights.
+\end{proof}
+
+\paragraph{Where the result stops.}
+The lower bound requires exact raw digit returns, an unchanged
+radix and a fixed choice between issuing once and splitting in
+halves. It does not exclude other encodings, compensation from
+side information, a native integer return, alternative transforms
+or an allowed output error. If the eight planes see independent
+input patches, all eight test inputs can coexist. Then the same
+weights force all eight protections on one instance even with
+unlimited information. This isolates a benefit of graph sharing
+at identical matrix dimensions.
+
+\section{A hardware decision before the matrix issues}
+
+First use the strongest cheap static test. For a transformed
+weight column $w$, $32\|w\|_1\le 2^{24}$ certifies all high
+digits. Exclude any plane with this property on every output.
+For the remaining central planes compute the sum of absolute
+high digits during digit formation. One 14-bit counter suffices
+for a sum up to 8192, or saturate at 4097. A parallel 256-lane
+path needs a reduction tree or a scheduled equivalent. Group
+the remaining planes by their index and record the selected
+group before the first affected issue. A one-bit observer
+need only detect whether the exceptional plane lies in the
+first half. Otherwise protect the second half by default.
+With eight planes at risk this needs four reductions per tile.
+The same decision works across output groups under the uniform
+weight bound. A more precise per-group weight test can reduce work.
+
+\paragraph{Whole-calendar headroom.}
+Use the conditional \href{a-four-destination-inverse-for-volume-filtering.pdf}{volume
+schedule} of 512 complete tiles, eight groups, two resident weight
+contexts, two input digits, prepared weights and 822608 frames.
+Use the immediate integer inverse after recombination.
+Reading the masked high digit twice costs one extra issue per
+protected plane, tile and group. Both use the same resident
+weight. No third stored digit is necessary if a lane mask
+selects the half on each read. Return intervals between
+recombined results can only lengthen. The following accounting
+holds the other costs fixed, including shifted recombination,
+and charges the additional issues:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Bits & Protected & Extra frames & Total & Margin to 848256\\\midrule
+0&8&32768&855376&$-7120$\\
+1&4&16384&838992&9264\\
+2&2&8192&830800&17456\\
+3&1&4096&826704&21552\\\bottomrule
+\end{tabular}
+\end{center}
+A negative margin loses the comparison with the free dense direct
+arithmetic floor. It does not prove a direct schedule is faster.
+For example one bit restores the strict comparison only if all
+unpriced costs together take less than 9264 additional exposed
+frames. These include observation, tag access, conversion, masks,
+pipeline changes and any new memory conflicts. Buffered spatial
+schedules require a new check if issue lengths change. A separate
+integer return mode eliminates this particular loss altogether.
+The example uses common codes. Applying distinct overlapping
+window codes can destroy the shared sign-row premise.
+
+\paragraph{Origin and status.}
+The signed forms and common-calendar assumptions come from the
+two linked derivations. The exclusivity bound, fixed-weight
+counterexample and message trade are analytical results in this
+note. No device timing, distribution of trained weights or network
+quality has been inferred.
+\end{document}

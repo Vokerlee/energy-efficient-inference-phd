@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Graph sharing and exceptional returns
+
+[Analytical proof](../notes/core/how-a-shared-input-limits-precision-exceptions.pdf) · [TeX](../notes/core/how-a-shared-input-limits-precision-exceptions.tex) ·
+[Hardware decision](applications.md#binary32-return-budget)
+
+For two linear branches on a common bounded input, the larger
+absolute row sum of their sum and difference bounds the combined
+magnitude. With rounding included, this can prove that no two
+branches need protection together. Cover the possible requests
+with the choices available before the matrix issues.
+
+On the eight central planes of a volume filter, one fixed filter
+bank makes every high digit vulnerable on some input. At most one
+warning can occur per common-code tile. The exact minimax cost
+with zero through three control bits is eight, four, two and one
+additional issues, respectively. Independent input patches can
+require all eight together. This statement concerns fixed radix-32
+digits, exact raw binary32 returns and protection by channel splitting.
+
 ## When the compiler absorbs the burst
 
 [Bound and construction](../notes/core/when-resident-panels-replace-a-return-queue.pdf) · [TeX](../notes/core/when-resident-panels-replace-a-return-queue.tex) ·

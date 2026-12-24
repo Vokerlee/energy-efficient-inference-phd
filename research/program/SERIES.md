@@ -35,9 +35,9 @@ the required distinctions.
 [late receiver](history/V2.md#v2-099) and
 [causal reserve](history/V2.md#v2-158).
 
-**Defense impact.** Supports V1–V2 by identifying the common obligation
-behind information retention and feasible execution. Synthetic separations
-establish possibilities, not their prevalence in neural networks.
+**Defense impact.** [Shared inputs](history/V1.md#v1-037) give
+an exact price of early control at fixed weights. Synthetic
+separations do not establish prevalence.
 
 **Limit.** The general condition can require an impractical state space.
 Its relationship to known mathematical frameworks still needs a precise

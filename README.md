@@ -7,6 +7,12 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[What graph sharing buys](notes/core/how-a-shared-input-limits-precision-exceptions.pdf) gives a
+fixed-weight example where eight separately necessary precautions
+cannot all be necessary on the same input. It prices the observation
+needed to choose before the dot. Start with the
+[decision and its limits](research/program/SYNTHESIS.md#which-costs-can-share-a-budget).
+
 [Window-dependent quantization](notes/core/window-dependent-quantization-and-minimal-filtering.pdf) gives the exact
 product count for overlapping receivers on a common transform grid.
 The [replay](research/applications.md#window-code-check) separates

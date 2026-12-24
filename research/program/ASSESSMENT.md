@@ -26,6 +26,8 @@ order to which operand should stay near the array.
 give exact capacity and movement for arbitrary crossing orders.
 [Causal placement](../results.md#causal-storage-after-a-graph-branch)
 prices an early signal against capacity and service.
+[Shared sources](../results.md#graph-sharing-and-exceptional-returns)
+exclude simultaneous failures and price each bit on a fixed bank.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -37,10 +39,10 @@ prices an early signal against capacity and service.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive complete schedule and code menus from a graph
-with reachable, distinguishable demands.
+**Missing.** Establish which trained operands survive static
+certification and justify the dynamic path.
 
-**Reviewed through.** [V1-036](history/V1.md#v1-036).
+**Reviewed through.** [V1-037](history/V1.md#v1-037).
 
 ## V2
 
