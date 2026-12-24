@@ -1,4 +1,4 @@
-# 7a6ba88caa443d85734630eea9e05f7f30936c78
+# de291203c2d30cb4a1a69ecd6904ca5537aef1bd
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -148,4 +148,5 @@ reports/statistics/2026-12-24-temporal-store-roles	memory/foundation-all.md
 reports/statistics/2026-12-24-two-cut-roles	memory/foundation-all.md
 reports/statistics/2026-12-24-volume-return-layout	convolution/foundation-all.md
 reports/statistics/2026-12-24-window-code-transform	convolution/foundation-all.md
+reports/statistics/2026-12-24-window-consumers	convolution/foundation-all.md
 reports/statistics/2026-12-24-window-layout-menu	convolution/foundation-all.md

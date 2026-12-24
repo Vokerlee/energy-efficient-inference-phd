@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the required fields be derived without an imposed selector or a single dominant position?
-- **Known.** [The combined test](../results.md#one-test-for-early-and-late-service) turns independent common and private demands into one realizable design. [The actual residual reader](../applications.md#the-actual-residual-reader) excludes a manufactured request.
-- **Next.** Work backwards from the numerical acceptance condition. Determine whether the graph forces individual refinement bits, another sufficient statistic, or neither. Price the strongest joint alternative.
-- **Stop.** A new communication example without a derivation of the demands adds no evidence. Keep the claim restricted if the numerical condition fails.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). What can be derived about response size from a weighted operator beyond a single window family?
+- **Known.** [Windows and labels](../results.md#activation-labels-and-window-responses) show why rank or the bit count of a side test can miss a packet. [Common and private fields](../results.md#one-test-for-early-and-late-service) meet an exact joint service condition.
+- **Next.** Compare finite attainable outputs with standard counts of lattice points and graph dependencies. Derive when choosing quantization scales can actually attain a response bound.
+- **Stop.** A known counting identity alone is insufficient. Require a consequence for a numerical or architectural choice and a clear failure criterion.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Actual reader classes set the early bit routes. | Show which classes a deployed graph needs. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Label geometry changes packets at fixed width. | Show which classes a deployed graph needs. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One plan prices storage, prefetch and dialogue. | Derive the fields beyond dominant positions. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Trained weights and actual readers remove two guards. | Price a surviving choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |

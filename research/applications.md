@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Window label check
+
+[Full output sets and packing](https://github.com/Vokerlee/tensor-inference-experiments/blob/de291203c2d30cb4a1a69ecd6904ca5537aef1bd/reports/statistics/2026-12-24-window-consumers/README.md) check
+[the count and the packet construction](results.md#activation-labels-and-window-responses).
+Across 15882 partitions at three window lengths, the extrema match.
+On four levels and two length-three sums the count is 58 without a
+side reader, 76 with a sign flag, 90 with an outer-magnitude flag
+and 112 if either flag may be requested after release. All 256
+integer inputs agree between direct evaluation and Winograd.
+The split packing check covers all low and high fields. It tests a
+finite numerical interface. The trained activation distribution,
+cost of initial quantization and frequency of binding deadlines
+are separate questions.
+
 ## All dialogues on small interfaces
 
 [Full-table oracle and broadcast check](https://github.com/Vokerlee/tensor-inference-experiments/blob/7a6ba88caa443d85734630eea9e05f7f30936c78/reports/statistics/2026-12-24-request-capacity/README.md) challenge the

@@ -14,8 +14,8 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** Partial. Shared inputs restrict routes and yield
-an exact error floor. Readers can test schedules.
+**Answer.** [Window labels](../results.md#activation-labels-and-window-responses)
+change the packet count at fixed width.
 With a late choice of matrix row, overlap and final accuracy determine
 a lower bound on stored words even with arbitrary coding and adaptive
 access. Matching constructions show when storage can exceed the source
@@ -43,7 +43,7 @@ and [grouped findings](SERIES.md#information).
 **Missing.** Show the code pairs of a
 real consumer.
 
-**Reviewed through.** [V1-038](history/V1.md#v1-038).
+**Reviewed through.** [V1-039](history/V1.md#v1-039).
 
 ## V2
 

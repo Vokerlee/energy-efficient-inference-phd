@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Activation labels and window responses
+
+[Count, sharp extremes and construction](../notes/core/which-activation-test-changes-a-window-packet.pdf) · [TeX](../notes/core/which-activation-test-changes-a-window-packet.tex) ·
+[Finite oracle](applications.md#window-label-check) · [Modular comparison](../literature/papers/2009-dickenstein-additive-edge-labelings.md)
+
+Under a stated separation margin the numerical output determines
+each integer sum. An odd cycle of pair sums can force every code
+to survive even without a dominant coefficient. For neighboring
+stride-one sums of any length, an additional label of one endpoint
+changes the distinguishable outputs according to gaps in each
+label class. Contiguous classes minimize their number. Interleaving
+classes by residue maximizes it. This applies before choosing direct
+or transformed evaluation.
+
+For a concrete four-level contract, five groups of 128 lanes fit
+one 4096-bit packet with a sign flag. A magnitude test of the same
+width forces two. The sign construction uses five low nibbles and
+two small radix-five indices per word. A literal table realization
+costs 128 KiB of replicated tables across both endpoints. A program
+permitted to form the same joint code is a valid competitor.
+
 ## One test for early and late service
 
 [Exact test and counterexample](../notes/core/a-single-test-for-storage-prefetch-and-response-time.pdf) · [TeX](../notes/core/a-single-test-for-storage-prefetch-and-response-time.tex) ·

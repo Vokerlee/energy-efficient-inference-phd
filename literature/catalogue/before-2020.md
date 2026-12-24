@@ -132,6 +132,7 @@
 | 2008 | [Flow-Based Propagators for the SEQUENCE and Related Global Constraints](../papers/2008-maher-sequence-flow.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2009 | [Cardinality Constrained and Multicriteria (Multi)cut Problems](../papers/2009-bentz-cardinality-multicut.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [How to Tackle Integer Weighted Automata Positivity](../papers/2009-boichut-integer-weighted-positivity.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2009 | [Additive Edge Labelings](../papers/2009-dickenstein-additive-edge-labelings.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2009 | [Multi-Functional Compression with Side Information](../papers/2009-feizi-multifunctional-compression.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [A Practical Strategy of an Efficient and Sparse FWL Implementation of LTI Filters](../papers/2009-feng-sparse-finite-word-realization.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2009 | [Tensor Decompositions and Applications](../papers/2009-kolda-tensor-decompositions.md) | [10](../topics/10-fast-matrix-multiplication.md) |
