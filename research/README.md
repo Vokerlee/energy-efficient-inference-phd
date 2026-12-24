@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Start at the final tensor](results.md#whole-vector-replay) to see how
+normalization can force retention even after an arbitrary early
+calculation. [The certificate](applications.md#late-group-certificate)
+separates the topology, numerical witness and memory layout.
+
 [Start with the hardware decision](results.md#five-cuts-for-a-local-memory-interface)
 when positions, lifetimes and service windows are known. Compare
 only schedules that satisfy the same numerical contract.

@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
+derives a choice between storing a compressed copy and reading
+whole input vectors again. The decision changes with the transfer
+granule. It uses a constructed decoder on an archived graph.
+
 [One design decision from the graph](notes/core/a-single-test-for-storage-prefetch-and-response-time.pdf)
 connects the required numerical distinctions to a deadline. Its test
 returns the early transfer, retained bits and late response, or rules

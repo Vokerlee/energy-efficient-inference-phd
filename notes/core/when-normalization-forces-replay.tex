@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{When normalization forces replay\\
+\large From the last three output channels to an optimal memory decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine produces many channels. A last projection reduces
+them to three. Can an accelerator replace the early vectors by
+three running sums before the normalizer sees the remaining sites?
+We give a finite example in which even three arbitrarily encoded
+BF16 words per early site are insufficient. We then derive when
+it is preferable to save a separate compressed copy or to read
+complete source vectors again.
+
+\section{Use the last observation}
+
+Separate early data $X$ from a continuation $u$ that arrives
+after the storage decision. Let $F(X,u)$ be the final tensor.
+The receiver must return each scalar with absolute error at most
+$\epsilon$. Two inputs cannot share a state if a common legal
+continuation separates their answers by more than $2\epsilon$ in
+maximum norm. That bound follows immediately from the triangle
+inequality. Use it at the actual output. Assigning a tolerance
+to each branch of a
+\href{../supporting/what-survives-a-normalized-residual-join.pdf}{residual join}
+can give an invalid requirement.
+
+\begin{lemma}
+Write $X$ as $G$ rows of $P$ independent $q$-bit symbols.
+Suppose for each row $i$ there is a continuation $u_i$ legal for
+every $X$ for which any admissible final answer determines that
+row. Any state with no further access to $X$ needs $GPq$ bits.
+This bound is attained if these are all the early data needed.
+\end{lemma}
+
+\begin{proof}
+Different matrices differ in a row. Apply the corresponding
+continuation to a proposed common state. The answer would have
+to identify two different rows. Conversely, store all symbols.
+\end{proof}
+
+A common obstruction is to introduce the row request by hand.
+Below it arises entirely from ordinary input values in a
+normalization group. All first and second moments of the early
+part are independent of every symbol. The full variance is also
+constant across all the continuations. The means change.
+The lower bound does not require the receiver to recover the
+individual branches, the complete normalized input, or any
+intermediate arithmetic result.
+
+\newpage
+\section{A finite decoder construction}
+
+Use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md}{checked decoder suffix}
+with $G=32$ groups of four channels, $2P=1024^2$ sites,
+GroupNorm with denominator stabilizer $10^{-6}$, SiLU and a
+three-output convolution. Only the topology and sizes come
+from SDXL. The weights and data are constructed. The observed
+tensor is the BF16 output before any further image processing.
+
+At each of the first $P$ sites, each group holds
+$(v,-v,w,-w)$, with independent signs $v,w\in\{-1,1\}$.
+For continuation $i$, every remaining site contains
+$(0,1,1,2)$ in group $i$ and $(1,-1,1,-1)$ elsewhere.
+Counting all positions and channels in a group gives mean
+$\mu=1/2$ in group $i$ and zero otherwise. The variance is
+one in either case. The unrestricted signs give $q=2$.
+
+Let $B$ round to nearest BF16 with ties to even. For gain $a$
+set
+\[
+  f_a(x,\mu)=B\left(\phi\left(B\left(
+  a(x-\mu)/\sqrt{1+10^{-6}}\right)\right)\right),
+  \qquad \phi(t)=t/(1+\exp(-t)).
+\]
+For each pair the normalization gains are $1,3/2$, with zero
+bias. A convolution with only its center tap nonzero takes the
+first pair in each group for red and the second for green.
+Each contributes
+\[
+            H(v,\mu)=3f_1(v,\mu)+2f_{3/2}(-v,\mu)
+\]
+for the corresponding sign. Add bias $-103/2$ to each of the
+two totals. Blue is zero. Use FP32 accumulation and one final
+BF16 rounding. The interval certificate gives
+\[
+\begin{array}{c|cc}
+     & -1 & +1\\\hline
+ H(v,0)&421/256&421/256\\
+ H(v,1/2)&25/128&257/512\\
+ \text{final channel}&-83/256&-9/512
+\end{array}
+\]
+Indeed $\sqrt{1+10^{-6}}$ lies between 1 and $1+5\cdot10^{-7}$.
+For $z\ge0$ the exponential series through term 32 has remaining
+tail at most term 32 times $r/(1-r)$ for $r=z/33<1$.
+Both endpoints of each rounding enclosure agree. The products
+and bias are multiples of $1/1024$ and every scaled partial sum
+has magnitude below $2^{24}$. This covers any FP32 summation order
+under this arithmetic contract.
+
+Each of the first two channels therefore reveals the selected sign
+for $\epsilon<157/1024$. In particular exact output needs
+$32\cdot2=64$ bits per early site without replay, versus 48 bits
+for three BF16 words. Knowing the chosen group early reduces the
+sign requirement to two bits per site. With the activation removed
+in exact arithmetic, the weighted pair is independent of its sign.
+
+\newpage
+\section{Joint cost of retention, spilling and reading again}
+
+Consider any source satisfying the lemma. The unit of replay is a
+whole column, a record determined by its $G$ symbols. The source
+is already backed. At the cut retain $m$ bits and write up to $W$
+bits to a separate store. After disclosure of $i$, an algorithm
+may interleave adaptive reads of individual stored bits and
+complete original records. An original record costs $b>0$ bits
+of service including transfer granularity. For each query the
+late traffic must fit $D$ bits. Locations in the separate store
+are fixed or their metadata is charged. All carried state,
+including any prefix-dependent output or address information,
+counts. There is no free signal from latency, an earlier partial
+output, recomputation or interaction with the original producer.
+
+Write
+\[
+     A=qG(G+1)/2,\qquad \Delta=GPq-m.
+\]
+We take $0\le m\le GPq$. An algorithm may encode the retained
+and written bits jointly by arbitrary functions. Only answer
+recovery must be exact at the symbol level.
+
+\begin{theorem}\label{region}
+Feasibility requires some real $r\ge0$ with
+\[
+   br\le D,\qquad
+   \Delta\le Ar+\min\{W,\,G(D-br)\}.                     \tag{1}
+\]
+For $m\ge q(G-1)P/2$ the conditions suffice in divisible units
+if the selected $r$ can be taken integral with $Gr\le P$ and
+the spare positions split as below. The linear envelope is sharp
+under replication allowing an integral split. For larger $r$
+it suffices to truncate at $P/G$ in divisible units.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be uniform on its full alphabet. For query $i$, denote
+the actual counts of original-record and separate-store reads by
+$R_i,L_i$. Put $r=G^{-1}\sum_i\mathbb E R_i$.
+Fix a permutation of the queries. A virtual decoder first gets
+the $m$ retained bits and simulates every query afresh from this
+same state. At query position $j$ it has already recovered
+$j-1$ complete rows. Each original record can therefore be
+supplied using at most $q(G-j+1)$ fresh bits. The decoder
+chooses the next address by running the original algorithm.
+This holds even when that address depends on previous reads.
+
+Supply either the entire padded store of $W$ bits once, or the
+requested private bits in order on every query. In each version,
+the simulation knows when to stop. The resulting binary
+description is prefix-free since it is parsed deterministically
+and recovers the entire matrix. Its mean length is at least $GPq$.
+Averaging over uniform permutations assigns mean cost $q(G+1)/2$
+to each replay. Thus
+\[
+ GPq\le m+Ar+W,\qquad
+ GPq\le m+Ar+\sum_i\mathbb E L_i.
+\]
+Use $bR_i+L_i\le D$ to obtain (1).
+
+Take $Gr$ columns in $r$ stripes of $G$. Within each stripe keep
+one $q$-bit word per unordered pair of distinct indices,
+\[
+                 X_{i,j}\mathbin{\mathrm{xor}}X_{j,i}.
+\]
+After query $i$, reread column $i$ of each stripe. It contains
+the diagonal symbol and the other operand of every required
+parity. These stripes need $q\binom G2 r\le m$ bits.
+Store the remaining columns directly, spilling
+$E=\max(0,\Delta-Ar)$ bits from these columns equally across rows.
+There is room to do this because the parities fit. It suffices
+that $E$ is integral and divisible by $G$. Read $E/G$ spilled
+bits and $r$ records for each query. Equation (1) pays for both.
+If $r>P/G$, the all-stripe design already fits at $P/G$.
+\end{proof}
+
+\paragraph{Choice under one byte price.}
+For a common link with total charged budget $W+D$, inequality (1)
+gives the lower envelope
+\[
+  \min_{r\ge0}\left\{br+(1+1/G)(\Delta-Ar)_+\right\}.
+\]
+The two endpoints are attainable at the divisible sizes just
+specified. If $\Delta>0$, the crossover in bits per original record is
+\[
+                         b_* = q(G+1)^2/2 .
+\]
+Below it, use $r=\Delta/A$ and no spill. Above it, write the
+missing bits directly and read just the requested row. At
+equality the intervening segment ties. With separate deadlines
+use (1) instead. The cheap total can miss a late deadline.
+
+\paragraph{What can be ordered earlier?}
+For any fixed site order the adversary places the independent
+symbols in its first $P$ positions. This remains true for
+adaptive orders with a mandatory uninterrupted first pass,
+one visit per site, and no store reads until the pass finishes.
+At the cut after $P$ visits the retained state must determine
+the set of visited addresses. Otherwise complete two histories
+in the same state with the same constant continuation. All
+subsequent choices coincide until one history would repeat a
+visit. Completing both permutations is impossible. A free
+external list of visited addresses would break this argument.
+
+For the adaptive case simulate the later pass for each query
+before any rereads. The visited set and the recovered rows in
+physical order determine all original symbols. The chronological
+order follows by rerunning the deterministic prefix algorithm.
+Thus the same descriptions recover $GPq$ independent bits.
+The lower bound concerns a domain allowing these inputs in any
+spatial permutation. The attaining fixed-order code promises the
+specified prefix and suffix layout. A larger domain may cost more.
+A preview of group statistics, a channel-major production order
+or access to prefix data during reordering requires a new test.
+
+\newpage
+\section{Which resource is worth buying?}
+
+For $P=2^{19}$, $G=32$, $q=2$ choose $m=q(G-1)P/2$.
+The uncompressed sign payload is 4096 KiB. Retaining 1984 KiB
+leaves two endpoint schedules.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Construction & Written & Late reads & Total\\
+\midrule
+Direct spill & 2112 KiB & 66 KiB & 2178 KiB\\
+Parity, 128 B per record & 0 & 2048 KiB & 2048 KiB\\
+Parity, 192 B per record & 0 & 3072 KiB & 3072 KiB\\
+Parity, 256 B per record & 0 & 4096 KiB & 4096 KiB\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last three schedules each fetch 16384 original records. The
+crossover is 1089 bits. A 128-byte exact backing record has only
+65 bits of margin. Paying a third 64-byte beat eliminates the
+advantage. Sharing a common link does not imply the same service
+availability before and after the decision. In particular a link
+allowing only 66 KiB late rules out the 128-byte replay schedule.
+
+\paragraph{One possible storage layout.}
+In an even group count, name one index the pivot and number the
+others modulo $G-1$. Assign the pair $i,j$ of nonpivot indices
+to bank $(i+j)/2$ modulo $G-1$, and the pair of $i$ with the
+pivot to bank $i$. For fixed $i$ these bank numbers are distinct.
+Each bank holds $G/2$ words per stripe. The first operand writes
+the word, the second reads and updates it. Here the 31 banks
+hold 64 KiB each and need up to one read and one write per bank
+per site. A read-modify-write with a delayed read must respect
+the next access to the same address. The replay decoder obtains
+32 positions from one vector and 31 bank reads. Contiguous
+stripes mean strided backing access. A burst layout instead needs
+output reordering. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md}{certificate}
+checks the bank mapping and source labels and exhausts all code
+cells for two groups of two one-bit sites.
+
+This comparison prices external bits. Computing normalization,
+creating the first copy, local parity operations, permutation,
+control and real stalls are distinct costs. Retain the reader's
+state, transfer granularity and common work when comparing
+software and hardware. A program meeting the same port schedule
+can implement the code. A full fixed-precision backing store need
+not be the best legal input representation.
+
+\newpage
+\section{Scope and relationship to earlier methods}
+
+\paragraph{Which part is classical?}
+The parity construction is the one-cache-per-fragment case
+of the Maddah-Ali--Niesen scheme \cite{man}. Treat each possible
+query as a virtual user and its chosen original records as
+available fragments of every row. The common broadcast becomes
+the retained state. The proof uses the permutation argument of
+Yu, Maddah-Ali and Avestimehr \cite{yma}. In their prefetching
+model the cache index sets are specified at placement. Here
+different virtual queries can choose their addresses from the
+shared state and from previously read values. The simulation
+must therefore reveal bits as the addresses become known.
+It also prices both a single common write and the actual
+query-specific bits read from that write.
+
+Zero-error computation with information about a future parameter
+at the encoder \cite{ctr} provides another comparison. In the
+example an early declaration of the group would reduce the demand.
+Giving this declaration for free amounts to changing the input
+order or adding a preview path.
+
+\paragraph{What does the graph add?}
+The independent symbols and the possible queries are derived
+from final rounded answers of one normalization and projection
+graph. There is no auxiliary query wire. A linear replacement
+in the same construction removes the need to recover those
+signs. Earlier work on
+\href{a-single-test-for-storage-prefetch-and-response-time.pdf}{preloading and dialogue}
+starts with independent requested fields and a different physical
+access rule. The current tradeoff uses a full source column plus
+a separately charged writable store. The comparison with a pure
+spill is essential even when the parity code fits.
+
+\paragraph{Boundaries.}
+For smaller $m$, (1) remains necessary but the specified
+construction can run out of room for parities. The early signs
+are free inputs of this suffix. Neither their joint reachability
+from a trained decoder's latent representation nor the prevalence
+of these coefficients is established. An additional output
+transform can merge answers. A fixed trained suffix must be
+checked at its own numerical contract before selecting a device.
+
+\begin{thebibliography}{3}
+\bibitem{man} M.\ A. Maddah-Ali and U. Niesen.
+\href{https://arxiv.org/abs/1209.5807}{Fundamental Limits of Caching}.
+Section V, delivery construction.
+\bibitem{yma} Q. Yu, M.\ A. Maddah-Ali and A.\ S. Avestimehr.
+\href{https://arxiv.org/abs/1609.07817}{The Exact Rate-Memory Tradeoff
+for Caching with Uncoded Prefetching}. Definition 1 and permutation converse.
+\bibitem{ctr} N. Charpenay, M. Le Treust and A. Roumy.
+\href{https://doi.org/10.3390/e26040338}{Side Information Design in
+Zero-Error Coding for Computing}. Entropy 26, 338 (2024).
+\end{thebibliography}
+\end{document}

@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[The final RGB comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md) checks rounded outputs and
+a 31-bank layout. [The argument](../research/results.md#whole-vector-replay)
+allows even adaptive accesses. The coefficients are constructed.
+
 [Scale metadata and BF16 covers](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc/reports/statistics/2026-12-24-window-scale/README.md) check
 [the error-dependent minimum](../research/results.md#scale-metadata-at-fixed-error).
 The earlier sign packet requires a different placement when the

@@ -4,6 +4,17 @@
 
 These questions connect fields that use different assumptions. Each link opens the original review with its reading scope. Placement here identifies a comparison to make, without implying equivalence or priority.
 
+## Which records are read again?
+
+[Shared parity](papers/2012-maddah-ali-niesen-coded-caching.md)
+and [successive recovery](papers/2016-yu-uncoded-prefetching.md)
+give the construction and converse to compare with a memory that
+reads all channels at one site. [Knowledge of the query](papers/2024-charpenay-side-information-design.md)
+changes what can be stored early. The
+[decoder calculation](../notes/core/when-normalization-forces-replay.pdf)
+identifies a query through the receiver itself and prices a separate
+writable store.
+
 ## Which observations preserve a decision?
 
 Compare the order of information, the time it arrives and the legal responses to each observation.

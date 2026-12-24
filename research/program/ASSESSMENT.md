@@ -47,7 +47,9 @@ real consumer.
 
 ## V2
 
-**Answer.** [One plan](../results.md#one-test-for-early-and-late-service)
+**Answer.** [Whole-vector reads](../results.md#whole-vector-replay)
+give a sharp traffic decision from a final BF16 answer.
+[One plan](../results.md#one-test-for-early-and-late-service)
 prices early transfer, storage and dialogue for independent fields.
 [Precision](../results.md#precision-by-producer-order) selects groups.
 [Graph release](../results.md#graph-release) optimizes backing over row orders.
@@ -71,9 +73,9 @@ price one-write streams.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive the fields from less restrictive receivers.
+**Missing.** Establish the attainable fields with trained parameters.
 
-**Reviewed through.** [V2-184](history/V2.md#v2-184).
+**Reviewed through.** [V2-185](history/V2.md#v2-185).
 
 ## V3
 
