@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Which live values force a bank to change role?\\
+\large A construction for fixed storage, flexible storage and local copies}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two execution graphs can have identical storage demand at every
+instant and identical numbers of reads, releases and writes per role.
+One can run with a single switchable slot. The other can require
+every slot to be switchable. The difference is which old values
+survive each replacement. We derive the entire trade between these
+slots and local copies for a fully occupied trace, then state how
+to use it when the trace has holes or the compiler has choices.
+
+\section{From the graph to a trace}
+Choose an execution of a tensor graph. Count a value once from the
+boundary at which its producer deposits it through its last reader.
+If a matrix output feeds both a vector statistic and a later
+projection, the first reader cannot by itself free that storage.
+Divide data into independently assignable units. Each unit $j$ has a
+nonempty lifetime $[l_j,r_j)$ on integer boundaries $0,\ldots,T$ and a
+fixed access role $i$. For example, an argument may require the path
+into the matrix unit and a partial sum the result path. If either path
+can implement the same operation, the compiler may have several traces.
+Roles describe the required access, not the numerical type.
+
+There are $C$ physical slots. Of these $b_i$ are permanently wired
+for role $i$ and $F=C-\sum_i b_i$ can use any single role at a time.
+An occupied slot keeps its value and role until its value dies or
+moves. A role change requires an empty switchable slot. Initial roles
+and final teardown are free. At a boundary, values that die release
+their slots before new values are deposited. We charge one copy
+whenever a continuing unit changes physical slots, and one switch
+whenever a flexible slot changes role. A copy preserves the role
+and all bits. Both operations can be serialized. A same-address
+overwrite with a different value of the same role is free.
+Treat the normal graph service as fixed. There is no hidden backing
+store, rematerialization, or transfer of a live unit at zero cost.
+If ports or groups can be configured only bank by bank, the unit
+is a bank carrying a coherent lifetime. Splitting such a bank into
+independently switchable words gives a relaxation.
+
+Write $n_i(t)$ for the number of live units of role $i$ in
+$[t,t+1)$. First assume $\sum_i n_i(t)=C$ for every $0\le t<T$.
+Every physical slot is occupied between consecutive boundaries.
+Define
+\[
+ m_i=\min_t n_i(t),\qquad
+ V=\tfrac12\sum_{t=1}^{T-1}\sum_i |n_i(t)-n_i(t-1)|.
+\]
+Counting alone requires $b_i\le m_i$ and at least $V$ switches.
+Counting cannot determine which slots can stay permanently wired.
+
+\section{A separate flow for each role}
+For role $i$ make an acyclic network with vertices $0,\ldots,T$
+and a private vertex $v_j$ for each of its units. Add these arcs:
+\begin{itemize}
+\item $v_j\to r_j$, capacity one, cost zero.
+\item $t\to v_j$ for $l_j\le t<r_j$, capacity one. The cost is zero
+at $t=l_j$ and one at every later entry.
+\end{itemize}
+A path from 0 to $T$ fills one permanently wired slot. A late entry
+means that its incoming value was held elsewhere until boundary $t$.
+The common exit of $v_j$ prevents two paths from using that unit.
+Let $M_i(b)$ be the minimum cost of $b$ units of integral flow from
+0 to $T$, with $M_i(0)=0$. Let $\lambda_i$ be the maximum number
+of such paths using only zero-cost arcs.
+
+\begin{theorem}[Physical realization]\label{th:slots}
+For a fully occupied trace and $b_i\le m_i$ the minimum number of
+copies and the minimum number of switches are attained together.
+They are respectively
+\begin{equation}
+ \sum_i M_i(b_i) \qquad\text{and}\qquad V.              \label{eq:cost}
+\end{equation}
+A realizing schedule copies only from flexible slots into empty
+permanent slots. A unit need move at most once.
+\end{theorem}
+
+\begin{proof}
+\emph{Lower bound on copies.}
+Relax any physical schedule to the sets of values on permanent
+slots of each role at each time. Exactly $b_i$ values occupy that
+set. Charge one whenever a continuing value enters or leaves it.
+Each such change needs its own physical copy, while changes within
+the permanent set and within the flexible set are ignored.
+
+For one role, link its successive permanent sets into $b_i$ paths by
+keeping all common values on their paths and matching the remaining
+departures and arrivals arbitrarily. We show that an optimal relaxed
+schedule can keep each value on a permanent path until its death once
+it is admitted. Take an earliest boundary $t$ where a continuing value
+$u$ leaves. On the path that lost $u$, replace the following occupants
+with $u$ until its death or its first return to the permanent set,
+whichever comes first. This interval has positive length. During it
+$u$ was absent, so the resulting sets contain $b_i$ distinct values.
+
+At $t$ the exit charge for $u$ disappears. The displaced first
+occupant was new to the set at $t$, so dropping it adds no charge.
+At internal boundaries the displaced portion of the path either
+continued or changed occupants. In either case removing its transitions
+adds nothing. At the far end, the occupant there may have been
+continuous across that boundary and may now need one late entry.
+This costs at most the saved exit. If $u$ returns, its late entry
+also disappears. Relink paths keeping common values. No exit has been
+created at or before $t$. Repeating in chronological order eliminates
+all premature exits at no greater total charge.
+
+The resulting paths consist of suffixes of distinct lifetimes. Each
+continuing value entering from outside the set costs one. These are
+exactly admissible flows in the stated network, so every physical
+schedule pays at least the sum in (\ref{eq:cost}).
+
+\emph{Realization.}
+For each role start $b_i$ paths at time zero. Whenever a path ends
+a lifetime, fill it with an unused live unit of that role, taking its
+suffix through death. This is possible since $n_i(t)\ge b_i$. Thus
+the required flow values exist. Now choose minimum-cost paths for
+each role. Place the early part of every late entrant, and every
+unselected value, in flexible storage. At a boundary release deaths
+first. A late entry moves from its flexible slot into the permanent
+slot whose previous occupant has died. There is no swap cycle and
+no temporary extra slot.
+
+There remain $n_i(t)-b_i$ flexible occupants required per role.
+Keep continuing flexible values in place and use free slots of each
+role for its new occupants before changing any roles. The only
+unmatched free slots are the surpluses of roles whose counts decreased.
+Each can serve one deficit by switching once. Their number is half the
+sum of absolute changes at the boundary, which is necessary because
+each switch decreases one count and increases another. This realizes
+both minima.
+\end{proof}
+
+\paragraph{Computation.}
+The network has at most $T+1$ time vertices and one additional vertex
+per unit. It uses at most $1+\left(r_j-l_j\right)$ arcs per unit.
+Integral path flows suffice. For completeness, if an optimum of the
+continuous flow problem has fractional arcs, the integer balances
+force an undirected cycle among those arcs. Adjust around it in a
+nonincreasing cost direction to the first integral bound. Iteration
+gives an integral optimum. As a function of requested flow, the
+continuous minimum cost is convex by mixing feasible flows. Hence
+$M_i(b)-M_i(b-1)$ is nondecreasing. To reserve $C-F$ permanent slots
+with the fewest copies, take the $C-F$ cheapest marginal increments
+across the roles, resolving ties in prefix order. A fixed per-copy
+price for each role can weight its increments. Switch count remains
+$V$. This gives the full trade curve from the same networks.
+
+\begin{corollary}[Two hardware thresholds]\label{cor:thresholds}
+The least flexibility with unrestricted copies and with no copies is
+respectively
+\begin{equation}
+ F_{\rm move}=C-\sum_i m_i,\qquad
+ F_{\rm stay}=C-\sum_i\lambda_i.                    \label{eq:threshold}
+\end{equation}
+For two roles, $F_{\rm move}$ is the range of the first role's count.
+The gap is the total number of missing continuous paths
+$\sum_i(m_i-\lambda_i)$.
+\end{corollary}
+\begin{proof}
+A permanent slot must be occupied at every time. With copies, its
+count can reach $m_i$ by Theorem~\ref{th:slots}. Without copies only
+paths starting each value at birth can be used, and these are sufficient
+by the same construction. For two roles use $n_2(t)=C-n_1(t)$.
+\end{proof}
+
+\section{Identical demand, different hardware}
+Let $C=2k$ and start with $k$ argument units $A$ and $k$ result
+units $R$. Perform $2k$ replacements, each retiring a single value
+and producing one of the opposite role. Odd steps consume $R$ and
+produce $A$. Even steps consume $A$ and produce $R$. The argument
+count alternates between $k$ and $k+1$. Thus $V=C$ and
+$F_{\rm move}=1$ for every trace below.
+
+\paragraph{One recurring dependency.}
+Consume the newly produced value on the next step. The other $C-1$
+values persist. One flexible slot carries the alternating dependency.
+All $k$ unchanged arguments and $k-1$ unchanged results can stay in
+permanent slots. Thus $F_{\rm stay}=1$.
+
+\paragraph{Different delayed readers.}
+Consume a different original value at each step. Retain every new
+value until the end. Each original lifetime ends at a boundary where
+there is no birth of the same role. Neither role admits a continuous
+zero-copy path, so $F_{\rm stay}=C$. For $1\le F\le C$ the exact
+minimum copy count in this trace is
+\begin{equation}
+ M_{\min}(F)=C-F .                                    \label{eq:linear}
+\end{equation}
+Indeed, every permanent slot requires at least one late entry.
+Start with a flexible result due to die first. At each subsequent
+step, if the original dies in a flexible slot, switch that slot.
+Otherwise copy the preceding step's newly produced value into the
+vacated permanent slot and switch its old flexible slot. That value
+has exactly the required role. Each permanent slot needs this once.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Trace & Fewest flexible slots & Fewest with & Copies with\\
+ & with copies & no copies & one flexible slot\\
+\midrule
+Recurring dependency & 1 & 1 & 0\\
+Delayed readers & 1 & $C$ & $C-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two traces have identical occupancy vectors even at intermediate
+times. For the second trace, treating flexible capacity as a scalar
+that can be redrawn independently at each step underestimates the
+required switchable hardware by a factor $C$ when copies are prohibited.
+
+\paragraph{Realizing the dependency constraint.}
+A graph can enforce the order with a scalar carried by each operation.
+For example a vector update reads a result and produces an argument,
+and a matrix update uses an argument and produces a result. The next
+update requires a statistic of the preceding output and its own
+input. An end reader requires the retained values and the last
+statistic. In the first graph the data edge itself follows the
+sequence. In the second the scalar edge imposes the same order while
+the retained data edges differ. This is a constructed operator
+contract with atomic read-before-write replacement and common,
+separately paid scalar storage. Preloading a long-lived input into
+other free storage, replay, or changing the arithmetic graph changes
+the instance. A trace of an unconstrained implementation cannot certify
+a lower bound on every legal order.
+
+\paragraph{The alternative that can reverse the design.}
+One extra ordinary slot permits $k+1$ fixed argument slots and $k$
+fixed result slots in both traces. Each arrival fits a free slot of
+its role. No switch or copy is needed. To compare designs, let $a$
+price one extra ordinary slot, $h$ the premium for one flexible slot,
+$w$ the price of one role change and $d$ the price of one local copy,
+all nonnegative in a common objective over the trace. In the second
+trace a design at capacity $C$ beats the enlarged fixed design
+precisely when
+\[
+  Cw+\min_{1\le F\le C}\{hF+d(C-F)\}<a .
+\]
+This test assumes identical usable ports and baseline service. If area
+and time have separate budgets, retain the counts in
+(\ref{eq:linear}) instead of adding unlike units.
+
+\section{Holes, other access paths and compiler freedom}
+\paragraph{An exact extension with an explicit cost.}
+Suppose $h_t=C-\sum_i n_i(t)$ slots are unused in frame $t$.
+For every frame independently distribute its $h_t$ holes among roles,
+adding that many one-frame filler lifetimes of each role. Evaluate
+Theorem~\ref{th:slots} on the completed trace and take the best
+feasible distribution under the chosen fixed wiring. With two roles
+there are at most $\prod_t(h_t+1)$ distributions. This is a finite
+reduction, not a polynomial bound for arbitrary traces.
+
+To see equality, assign a filler in each frame the actual current role
+of an idle physical slot, keeping a role during idle time until a
+change is paid. Fillers never cross a boundary. This extends any real
+schedule without charging a copy. Conversely erase all fillers from
+a realizing schedule, retaining the chosen role settings and switches
+during idle time. These arguments require role changes to be allowed
+at boundaries, with the same prices during active and empty frames.
+A physical port deadline inside a frame is a separate constraint.
+
+\paragraph{Connection to class scheduling.}
+In the absence of moves and with two roles, unsaturated feasibility at
+given counts of permanent and flexible slots is exactly
+$\mathrm{CS}(L_3)$ in
+\href{https://repub.eur.nl/pub/6681/eur_kroon_19.pdf}{Kolen and Kroon
+(1991)}, Sections 2 and 5.2, Theorem 10. Its eligibility matrix has
+rows $(1,0,1)$ and $(0,1,1)$. A fixed job is one lifetime, a machine
+is a slot, and assignment to a machine is continuous. The general
+decision problem is NP-complete. The independent flows here exploit
+the extra hypothesis of saturation. No general complexity improvement
+is inferred. If a hardware role has identical eligibility throughout
+the computation, fully interchangeable slots within that role also
+give the familiar interval assignment problem.
+
+\paragraph{How to use the result.}
+First specify which representations and last readers are legal at
+the required output quality. For each admissible schedule and choice
+of routes, derive the lifetimes, any paid raw copies, and the number
+of slots actually available after staging. Use the same wiring for
+every graph run on one device. The flow solves the allocation inside
+a trace. Comparing architectures needs a minimum over legal compiler
+choices for each wiring, including a direct operand path or a static
+\href{finite-panel-schedules-after-a-reduction.pdf}{suffix placement}
+when available. Fixed buffer sizes alone do not describe that minimum.
+
+The \href{how-much-local-memory-must-change-role.pdf}{phase test}
+changes roles on an empty boundary. In that case preserving identities
+across the boundary is automatic. This note addresses surviving data.
+A wide partial, a quantized activation and its scale may have different
+lifetimes. Charge the scale until its last reader, use the actual
+assignment granularity, and rederive the counts. A reduced peak need
+not preserve the same paths. Neither the constructed traces nor
+the copying prices are hardware measurements.
+\end{document}
