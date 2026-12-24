@@ -32,6 +32,7 @@
 | 1983 | [Algorithms for Computing the Sample Variance: Analysis and Recommendations](../papers/1983-chan-sample-variance.md) | [06](../topics/06-range-prediction-and-tracking.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1985 | [An Evaluation of Buffer Management Strategies for Relational Database Systems](../papers/1985-chou-dbmin-buffer-management.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1986 | [Computational-Geometric Methods for Polygonal Approximations of a Curve](../papers/1986-imai-iri-polygonal-approximation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 1986 | [Two Poset Polytopes](../papers/1986-stanley-order-polytope.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1987 | [Oversampled Sigma-Delta Modulation](../papers/1987-gray-oversampled-sigma-delta.md) | [Related](../related.md) |
 | 1989 | [Suppression of parasitic oscillations due to overflow and quantization in recursive digital filters](../papers/1989-werter-recursive-filter-stability.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1991 | [Successive Refinement of Information](../papers/1991-equitz-successive-refinement.md) | [04](../topics/04-dynamic-activation-quantization.md) |
@@ -47,6 +48,7 @@
 | 1993 | [Improving the Performance of Runtime Parallelization](../papers/1993-leung-runtime-inspector.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 1994 | [Division by Invariant Integers using Multiplication](../papers/1994-granlund-invariant-integer-division.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 1994 | [Competitive Randomized Algorithms for Nonuniform Problems](../papers/1994-karlin-competitive-randomized.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 1994 | [Iterative Modulo Scheduling](../papers/1994-rau-modulo-scheduling.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1995 | [Two-Way Rounding](../papers/1995-knuth-two-way-rounding.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1995 | [Bus-Invert Coding for Low-Power I/O](../papers/1995-stan-bus-invert.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1996 | [Implementing Data Cubes Efficiently](../papers/1996-harinarayan-materialized-cubes.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [15](../topics/15-accelerator-memory-and-execution.md) |

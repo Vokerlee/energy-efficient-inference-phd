@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a real reduction leave the choice of retaining inputs or sums to the compiler?
-- **Known.** [Overlap](../results.md#overlap-and-bank-choice) can force a bank change in a priced example. The example allows projection work on either side of the gate.
-- **Next.** Trace where a vector statistic gets its data. Contrast an independent gate with a statistic of the projection itself. Include exact replay, ordinary placement and legal changes of representation before claiming a device benefit.
-- **Stop.** Require a graph-based choice or a counterexample that rules out the planned specialization. No scaling study based on an unverified dependency.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the compiler certify a finite hardware decision with realistic row sizes and a strong ordinary implementation?
+- **Known.** [The compiler](../results.md#one-global-dependency) gives a leading rate. [Overlap](../results.md#overlap-and-bank-choice) gives a finite example with constructed costs.
+- **Next.** Derive a prediction for a previously characterized projection whose result feeds a vector statistic. Price the whole reservation, staging, ordinary replay and variable service before claiming architecture value.
+- **Stop.** Require a falsifiable domain of advantage or a constructive ordinary plan closing the gap. A selected trace cannot certify a family.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Two exact bank thresholds hold on the same phased graph. | Establish which graphs actually require the handover. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A vector wait can force traffic across all row orders. | Price legal rewrites and the actual receiver. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | A finite bank change beats all fixed splits under a specified global wait. | Establish the actual graph and port conditions. |

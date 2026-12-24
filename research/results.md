@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One global dependency
+
+A repeated local DAG can contain matrix operations, nonlinearities,
+joins and multiple readers. Price one crossing copy per value. A
+linear program independent of position count gives the leading
+execution time under the stated staging and resource assumptions.
+A common threshold yields whole-row plans. Periodic issue realizes
+their loads with fixed workspace for each fixed rational instance.
+
+For a uniform projection, three plans suffice. Save all sums, save
+inputs plus mandatory sums, or save inputs and repeat required work.
+In the constructed pair, varying only the inputs to the global
+statistic changes the switchable share needed for the compute floor
+from 1/12 to 2/15 to 7/48. Halving the input width removes the need
+only in the first case, assuming a legal code with no added stalls.
+
+SANA queries and the first ConvNeXt V2 GRN projection illustrate
+different dependencies. Their measured timings do not establish this
+threshold. Test the actual working set, physical issue and legal
+representations before selecting a device.
+[Proof and construction](../notes/core/one-global-dependency-and-many-local-graphs.pdf) · [TeX](../notes/core/one-global-dependency-and-many-local-graphs.tex)
+
 ## Overlap and bank choice
 
 Count mandatory early work, contributions that may move past a global

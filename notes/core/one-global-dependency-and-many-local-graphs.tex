@@ -1,0 +1,406 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\LATE}{\mathrm{L}}
+\setlength{\emergencystretch}{2em}
+\title{What must cross a global vector dependency?\\
+\large Compiling repeated local graphs to an accelerator resource test}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two blocks with identical matrix dimensions can need different memory
+interfaces. A statistic computed from a sibling projection allows work
+to move past the statistic. A statistic computed from the projection
+itself can force a second evaluation. We derive a linear program whose
+size is independent of the number of repeated positions. It prices
+preservation, recomputation and independent service resources, and
+constructs schedules attaining the leading cost.
+
+\section{Scope of the result}
+There are $N$ independent copies of a finite directed acyclic graph
+$G=(V,E)$, one per position, coupled by a single common event. Each
+vertex emits one record. An arc means that the entire record is needed
+for the consumer. Split a record into separate vertices if consumers
+can read different pieces. All vertices are ancestors of required
+results. A specified set must execute early to produce the common
+statistic. Specified late vertices, including output sinks, execute
+only after it becomes available. The statistic is not a free side
+channel for restoring per-position data. Its fixed state is charged
+separately. Forcing a position to wait requires a real dependency.
+
+Use a fixed numerical graph. Local operations may include matrix
+tiles, nonlinear functions, normalization steps, joins and forks.
+Every permitted reevaluation is deterministic on the same operands.
+Stochastic choices, side effects and alternative algebraic graphs
+must be resolved before applying the test. The cut separates early
+and late tasks. Internal tasks on either side may be pipelined freely.
+There is bounded workspace for a fixed number of positions and no
+unpriced storage proportional to $N$.
+
+\newpage
+\section{One record even with several readers}
+Introduce three labels per vertex. Initially they are binary.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$e_v=1$ & evaluate $v$ on the early side\\
+$z_v=1$ & omit evaluation of $v$ on the late side\\
+$q_v=1$ & omit late evaluation and need no crossing copy of $v$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write the following constraints, allowing labels in $[0,1]$:
+\[
+ \begin{aligned}
+  q_v&\le z_v\le e_v &&(v\in V),\\
+  e_v&\le e_u,\qquad q_u\le z_v &&(u\to v).
+ \end{aligned}
+\]
+Set $e_v=1$ for mandatory early tasks. Set $e_v=z_v=0$ for
+late-only tasks. Pin $z_v=1$ on a one-shot early source.
+A source available again at a price instead has a legal late load.
+
+For binary labels the crossing requirement is $s_v=z_v-q_v$.
+A late reader $v$ has $z_v=0$. Each input $u$ then has $q_u=0$,
+so either $u$ is evaluated late or one retained copy is available.
+Use that copy for all readers. A value needed only early can have
+$q_v=z_v=1$. An operation with $e_v=1,z_v=0$ runs on both sides.
+Choosing $q_v$ smaller than necessary merely permits a redundant
+copy. It cannot improve nonnegative costs.
+
+\paragraph{Example.}
+Suppose an activation $X$ feeds a reduction branch and a query
+projection. The projection feeds two late readers. If both use a
+saved query, count one crossing query. A delayed query instead
+needs its input. If $X$ must already cross for an exact skip,
+delaying the query can have zero additional persistent storage
+cost. That conclusion requires the very same operand. A normalized
+version of the skip can require extra work or a different record.
+
+\newpage
+\section{A resource program with no row index}
+Let $j$ index storage types with installed capacities $N b_j$. A
+record of $v$ crossing via route $t$ uses $d_{vtj}$ units in type $j$.
+A route can keep a raw value, encode it reversibly or write it to
+backing. For each crossing choose one route. The routes are independent
+conditional on the labels. Every route must deliver the required
+value at the specified arithmetic. A late decoder executes before
+any late use.
+
+Let $r$ index serial resources that can operate concurrently, such as
+the matrix engine, vector engine and DMA. The service of $v$ is
+$c_{vr}^{\E}$ or $c_{vr}^{\LATE}$ on each side. A route adds
+$p_{vtr}^{\E},p_{vtr}^{\LATE}$ including moves, coding and restoration.
+Count fixed work per position by $a_r^{\E},a_r^{\LATE}$. Each operation
+can be expanded into a fixed acyclic sequence of tasks each occupying
+one resource. Simultaneous multi-resource reservations would require
+an additional scheduling argument.
+
+With nonnegative route fractions $y_{vt}$ and period variables
+$P_{\E},P_{\LATE}$ solve
+\[
+\begin{aligned}
+  &\min\ P_{\E}+P_{\LATE}\\
+  &\sum_t y_{vt}=z_v-q_v &&(v\in V),\\
+  &\sum_{v,t} d_{vtj}y_{vt}\le b_j &&(\text{each }j),\\
+  &P_{\E}\ge a_r^{\E}+\sum_v c_{vr}^{\E}e_v
+                   +\sum_{v,t}p_{vtr}^{\E}y_{vt} &&(\text{each }r),\\
+  &P_{\LATE}\ge a_r^{\LATE}+\sum_v c_{vr}^{\LATE}(1-z_v)
+                   +\sum_{v,t}p_{vtr}^{\LATE}y_{vt} &&(\text{each }r).
+\end{aligned}
+\]
+Include the label constraints on the previous page. The program
+chooses a mixture of ordinary deterministic plans, not fractional
+arithmetic. Fixed routes define the machine under comparison.
+The formula also permits edge-specific moves by expanding the DAG.
+It does not include global setup decisions coupled across all rows.
+
+\newpage
+\section{Why the relaxation is attainable}
+\begin{theorem}
+Assume rational data and a feasible program with optimum $P^*$.
+Assume independent copies on each side of the event, apart from an
+ordered reduction admitting one fixed serial update stage per group.
+For batches divisible by a fixed group size, the least completion time
+with the requisite fixed staging is $NP^*+O(1)$. The staging and
+constant can depend on the instance. They need not be small.
+\end{theorem}
+\paragraph{Lower bound.}
+For each position mark the vertices evaluated on each side. Any
+actual execution obeys early predecessor closure. A late consumer
+without a late evaluation of its input requires that value to cross.
+All vertices are required on at least one side. Count one evaluation
+per active side and one required route per crossing record. Redundant
+tasks cost nonnegative service. Choose $q$ maximally and average
+these labels and route counts over positions. They satisfy the program.
+Loads lower-bound elapsed time on each side. The argument charges all
+persistent state at the cut. Allowing a fixed amount of free carry can
+change the value by a bounded amount for a fixed feasible linear
+program with finite shadow prices.
+
+\paragraph{A common threshold.}
+Take a rational optimum. For every position choose one threshold
+$\xi\in(0,1]$. Set a binary label to one precisely when the original
+label is at least $\xi$. All order inequalities and pins survive
+simultaneously. Vertex $v$ crosses on $(q_v,z_v]$. Divide this interval
+into consecutive pieces of lengths $y_{vt}$ and assign their routes.
+Sort all label and route endpoints once, including zero and one.
+The number of different plans needed is at most the number of
+elementary intervals, linear in the labels and routes. The plan on
+each interval has frequency equal to its length. Thus every service
+load and every storage total is preserved. Rounding the vertices
+independently would allow a reader without its input.
+
+Use a denominator $Q$ common to the interval lengths. Allocate one
+group of $Q$ rows accordingly, then repeat. Persistent buffers can
+be allocated by plan and vertex since the crossing records coexist.
+The construction charges both local and backing routes.
+
+\newpage
+\section{Issuing the plans}
+For one side, form the finite task DAG of one group. Include all
+transfers and decoder dependencies. On each resource place its tasks
+in any serial order within a period of length $Q P_{\rm side}$.
+Such offsets fit by the resource inequalities. They need not yet
+respect data dependencies. Ignore an empty side.
+
+For each task in topological order choose a nonnegative integer
+delay in periods so that all of its predecessors in the same group
+finish before it starts. One more period than the largest predecessor
+delay suffices. If the task offset is $o$, delay is $s$, and group
+index is $g$, its start is
+\[
+                (g+s)Q P_{\rm side}+o.
+\]
+Distinct tasks on one resource have disjoint offsets modulo the
+period. Occurrences of one task cannot overlap either. Therefore
+increasing the delays to restore precedence introduces no resource
+conflict. A serial reduction can use one ordered block of offsets
+with a common delay after all its inputs. Repeat that block in the
+required order across groups. More general loop-carried dependencies
+are outside this sufficient construction.
+
+If the largest delay is $s_{\max}$, at most $s_{\max}+1$ groups
+are simultaneously in flight. Reserve that many copies of a full
+group's transient storage on this side. Drain before crossing the
+common event, then repeat the construction on the late side.
+The two fill and drain penalties are bounded independently of $N$.
+This proves the upper bound.
+\hfill$\square$
+
+\paragraph{Architecture consequence.}
+The sublevel sets of $P^*$ in the installed budgets are projections
+of linear inequalities. At fixed total storage across two types a
+deadline therefore gives an interval, possibly empty. For a sequence
+of separate phases, intersect those intervals before adding switchable
+banks. This uses the
+\href{bank-choice-with-overlapping-transfers.pdf}{bank choice result}
+with a larger set of legal compiler actions. If the compiled plan
+requires too much staging, the lower bound remains useful but the
+asymptotic construction is not a finite deployment certificate.
+
+\newpage
+\section{How many projection schedules are necessary?}
+Take $d$ one-shot input records of total size $D$. They feed all
+$n$ output chains, each with $d$ uniform ordered updates. Sums have
+total size $U$, with the same width per chain whether partial or
+complete. All outputs have a late reader. A fraction $\mu$ of the
+chains must also finish early to form the statistic. Input and sum
+costs are uniform within each type. Normalize one full projection to
+one unit of work. The following three ordinary plans suffice for
+the leading resource program, including arbitrary partial checkpoints
+and exact repeat evaluations in the comparison.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Plan & Inputs & Sums & Early work & Late work\\
+\midrule
+All sums & $0$ & $U$ & $1$ & $0$\\
+Only required sums, plus inputs & $D$ & $\mu U$ & $\mu$ & $1-\mu$\\
+Inputs and replay & $D$ & $0$ & $\mu$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle plan is needed only for $0<\mu<1$. A required sum may
+serve both the statistic and the late reader.
+
+\paragraph{Derivation.}
+Trace each final chain to the prefix whose work survives from before
+the cut. Let $u$ and $t$ be the fractions of such updates within
+the required and optional classes, respectively, averaged across
+rows. Put $h=\mu u+(1-\mu)t$. At least $hU$ sum bytes survive on
+average since a chain carries at most its full work. At least
+$D(1-\min(u,t))$ input bytes survive: count the outstanding
+updates in each class and divide by that class's fanout per input.
+The same input may serve both classes, so take the larger requirement.
+Early work is at least $\mu+(1-\mu)t$, late work at least $1-h$.
+
+If $u\ge t$, mix the table rows in proportions $t,u-t,1-u$. This
+attains all four bounds. If $u<t$, mix the first and last in
+proportions $h,1-h$. This uses the same sums and late work, no more
+input and no more early work. The single-class endpoints use that
+same two-plan mixture. The argument requires interchangeable
+records within a type and no other reader of the input.
+
+\newpage
+\section{Changing just the reduction inputs}
+Use the two numerical phases of the
+\href{bank-choice-with-overlapping-transfers.pdf}{overlap construction}.
+The common compute floor is 17 ticks per row on a single issue
+resource. The independent transfer port spends 24 ticks per unit
+in either direction. The total storage budget is two units per row.
+In A, change only which of its two output chains feed the statistic.
+One may replace an input to a vector reduction by a projected value
+at the same vector price. In B, leave the reduction independent
+of the matrix outputs. Its least input allocation to attain the
+compute floor remains $1/3$ unit per row.
+
+At the compute floor no projection can be replayed on this saturated
+resource. Let $\alpha=1-\mu$ and let $r$ be the fraction of A rows
+delaying all optional chains. The first two plans suffice. If the
+stored input width in A is $D$, the displaced volume and issue times
+at split $x$ are
+\[
+ m=[Dr-x]_+ + [x-2\alpha r]_+,\qquad
+ P=9-6\alpha r,\qquad S=1+6\alpha r.
+\]
+We need $24m\le\min(P,S)$. For $D=3$, $24m-S$ is minimized
+at $r=x/3$. Its value is $(24-18\alpha)x-1$.
+At the zero of this expression the early inequality is slack.
+For $\alpha=0$ use the all-sums plan. Hence the following sizes
+are necessary and sufficient in the leading model.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+A chains used by statistic & Max. A input & Change per row & Share of total\\
+\midrule
+Neither & $1/6$ & $1/6$ & $1/12$\\
+One & $1/15$ & $4/15$ & $2/15$\\
+Both & $1/24$ & $7/24$ & $7/48$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum admissible allocation to the input store falls as more
+outputs become mandatory early. All three comparisons use the same
+weights, shapes, operation counts, ports and total capacity. They
+change the reduction edges, hence the graph being implemented.
+They are architectural predictions for different graphs, not
+interchangeable implementations of one network.
+
+\newpage
+\section{When can a narrower code replace the role change?}
+Suppose only A inputs are compressed for storage after their early
+uses. Let $1/3\le D\le3$ include metadata and padding. First grant a
+codec that fits in existing slots. For $\alpha>0$ the two phases can
+meet the compute floor at a common fixed split exactly when
+\[
+                         D\le \frac{18}{7}\alpha .
+\]
+For sufficiency set $x=1/3$ and $r=x/D$. Then $S=1+2\alpha/D$,
+$P=9-2\alpha/D$ and $24m=8[1-2\alpha/D]_+$. If $D\le2\alpha$
+there is no displacement. Otherwise $S<P$ and the late inequality
+gives the stated test. For necessity suppose $D>18\alpha/7$.
+For any $x\ge1/3$, the piecewise linear function $24m-S$ has its
+minimum on the extended nonnegative $r$ axis at $x/D$: its slope
+before this point is negative and after it positive. Its minimum
+is $(24-54\alpha/D)x-1>0$. No such split can serve A. If both
+chains are required, input compression cannot help at the floor.
+
+For one required chain, the limit is $9/7$ units. Halving the raw
+size from three to $1.5$ fails even with free conversion. For no
+required chain, the limit is $18/7$, so halving can suffice.
+A code must be available before eviction and legal for every later
+reader. If each raw row carries a payload $D_0$ and shares a header
+of $H$ units across $g$ coded rows, use at least $D_0+H/g$ before
+alignment. If producing the header requires all rows, this substitution
+alone is invalid.
+
+\paragraph{Conversion service.}
+For a separate serial codec costing $k_e,k_d$ ticks per coded row,
+the candidate needs $r k_e\le P$ and $r k_d\le S$ as well.
+Include other work sharing that resource. If conversion instead uses
+the saturated compute stream, any positive added work excludes the
+original floor unless it removes other work. Reoptimize elapsed time
+with the actual costs. A lossy code requires a receiver certificate
+or an independently justified tolerance. No accuracy or power saving
+is inferred from the storage threshold.
+
+\newpage
+\section{Where the two kinds of dependence occur}
+\paragraph{A sibling branch.}
+Equation 1 of
+\href{https://arxiv.org/html/2410.10629v1}{Sana} forms the shared
+key--value statistic without the query. A query projection can be
+delayed at the level of data dependencies. In the archived
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8f7d67a17a9e64e73f9a94a502d93f016d64b470/reports/statistics/2026-12-20-sana-attention-consumer/README.md}{attention mapping}
+queries have their own normalization, and the score is accumulated
+by head. Column packing, row regeneration and the separate readiness
+of heads matter. There need not be a single global cut for the
+entire layer. The example supports the dependency distinction, not
+the numerical thresholds on the previous pages.
+
+\paragraph{An ancestor.}
+\href{https://arxiv.org/abs/2301.00808v1}{ConvNeXt V2} computes the
+channel norms in global response normalization from the expanded
+activations. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8b55ac74b53e95502ad4ac5f88195385a2c0a1a4/reports/statistics/2026-12-20-grn-shared-producer/README.md}{charged producer comparison}
+places GELU after the first projection. That projection cannot
+simply move after the statistic. A raw-only crossing must reproduce
+its affected outputs unless a different sufficient state is present.
+Costs of the nonlinearity and the channel reductions belong to
+their own vertices. The archive uses sampled rows and a modeled
+calendar. It does not measure our asymptotic optimum.
+
+\paragraph{What can refute the mapping.}
+A fused primitive that changes attainable cuts, a fixed register
+limit below the constructive staging requirement, dynamic contention
+for weights, or multiple overlapping global dependencies require
+another model. An operation that computes a statistic directly from
+a smaller sufficient input changes the early ancestor set. In
+particular, assigning every globally normalized layer the same
+architecture because it has a reduction ignores where that reduction
+gets its operands.
+
+\newpage
+\section{Basis and boundary of the result}
+\begin{itemize}
+\item \href{https://proceedings.mlsys.org/paper_files/paper/2020/file/0b816ae8f06f8dd3543dc3d9ef196cab-Paper.pdf}{Jain et al., Checkmate},
+Sections 4.1--4.4, model retention and recomputation on computation
+DAGs. \href{https://proceedings.mlr.press/v162/patil22b/patil22b.pdf}{Patil et al., POET},
+Sections 5.4--5.5, combine paging with rematerialization and explicitly
+plan transfer timing. The presence of these alternatives in one
+optimizer is established.
+\item The \href{https://dev-discuss.pytorch.org/t/min-cut-optimal-recomputation-i-e-activation-checkpointing-with-aotautograd/467}{AOTAutograd min-cut explanation}
+relates a saved intermediate to separation in a joint graph under
+fusion assumptions. We likewise price one value once across readers.
+Here the target is the leading service across repeated positions on
+multiple resources under persistent storage budgets.
+\item The threshold argument uses the order-polytope structure of
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf\#page=4}{Stanley,
+Corollary 1.3}. Budget constraints need not preserve integrality for
+one row. They are met by the entire mixture.
+\item Placing tasks by offsets and periods is a restricted use of
+\href{https://shiftleft.com/mirrors/www.hpl.hp.com/techreports/94/HPL-94-115.pdf}{Rau's modulo scheduling framework}.
+Independence between groups and sufficient staging are essential to
+the attainment proof. No general optimality of the resource-load
+bound for loops is invoked.
+\end{itemize}
+The result to test is the two-way correspondence between a legal
+compiler on the specified one-event family and a resource program
+independent of $N$. It gives an explicit architecture decision and
+a way to disprove an attractive claim about input precision.
+The argument does not assert that a more general optimizer could
+not encode these same schedules.
+
+The separate \href{graph-release-and-the-price-of-retention.pdf}{waiting-graph result}
+handles local release and variable order with more restricted
+per-position representations. Applying the common-event program
+to the whole graph when only one group waits would overcharge
+storage. Its converse, applying a free-order traffic calculation
+as a timing prediction, is equally unsafe.
+\end{document}

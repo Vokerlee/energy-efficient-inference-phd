@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Start with the compiler](results.md#one-global-dependency) for a
+repeated local DAG with one shared event. It derives when a matrix
+operation can move, when it must run twice and when a narrower
+input changes the required bank roles.
+
 [Transfer overlap](results.md#overlap-and-bank-choice) turns an input
 and sum tradeoff into intervals of bank assignments that can hide traffic.
 The worked example charges staging and the change of role.

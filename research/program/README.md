@@ -7,6 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For one shared vector dependency, start with the
+[compiler and design rule](../results.md#one-global-dependency).
+Apply it to a fixed numerical graph. Changing the statistic inputs
+can change the value of hardware flexibility at fixed matrix sizes.
+
 For a worked link from a numerical constraint to a resource decision,
 see [weight programming and spills](../results.md#matrix-panel-traffic)
 and [streamed inputs](../results.md#opening-shared-projections). The first

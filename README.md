@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Compiling a graph with one global dependency](notes/core/one-global-dependency-and-many-local-graphs.pdf)
+connects matrix and vector dependencies, recomputation and the amount
+of storage that has to change role. Its worked example varies the
+statistic inputs while keeping matrix dimensions fixed.
+
 [How much local memory must change role?](notes/core/how-much-local-memory-must-change-role.pdf)
 derives a threshold against the best fixed division of input and sum storage.
 The answer changes with the cost of loading weights.
