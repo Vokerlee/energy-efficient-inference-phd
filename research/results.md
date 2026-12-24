@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Early group release
+
+[How early group release changes regeneration](../notes/core/how-early-group-release-changes-regeneration.pdf) · [TeX](../notes/core/how-early-group-release-changes-regeneration.tex) ·
+[Two residual pairs](applications.md#residual-regeneration)
+
+Each completed scalar of a dense convolution needs all normalization
+groups of its input. Earlier products must survive in some partial
+sum. Charging them to distinct targets extends the
+[whole-vector placement law](#regeneration-across-residual-blocks)
+to arbitrary group order, partial accumulation and scalar storage in
+wide layers. A narrow readout can profit from group order. Averaging
+over its release times still forces the same leading regeneration
+cost for deep chains. For the two-pair example more than 83 percent
+of the earlier extra work survives without external storage.
+
+With backing memory, charge incoming reads to disjoint intervals.
+A stored partial can pay at two neighboring cuts, a complete
+scalar at just one. This bounds writes as well. The argument
+requires full direct dots, one target per partial and accounting
+for every path that can retain an intermediate value.
+
 ## Regeneration across residual blocks
 
 [Checkpoint placement across residual normalizers](../notes/core/checkpoint-placement-across-residual-normalizers.pdf) · [TeX](../notes/core/checkpoint-placement-across-residual-normalizers.tex) ·

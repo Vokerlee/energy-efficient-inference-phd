@@ -13,7 +13,8 @@ BF16 words per early site. [Replay control](notes/core/how-many-replay-plans-doe
 extends the argument to changing visit orders on the specified
 operator domain. [Regeneration](notes/core/checkpoint-placement-across-residual-normalizers.pdf)
 prices a different option for two residual pairs when their
-source is still available.
+source is still available. [Early group release](notes/core/how-early-group-release-changes-regeneration.pdf)
+bounds the work remaining after partial accumulation and overlap.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

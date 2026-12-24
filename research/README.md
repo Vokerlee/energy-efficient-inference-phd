@@ -9,6 +9,8 @@ relates the [trained projection](results.md#trained-terminal-contrast)
 to replay. A tighter prediction requires a common request.
 [Regeneration](results.md#regeneration-across-residual-blocks)
 prices a compiler reopening a shorter description.
+[Early group release](results.md#early-group-release) shows
+what can survive a change of schedule.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early

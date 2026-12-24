@@ -39,6 +39,9 @@ then limits how much a compiler can save by rereading. A common
 row request gives a tighter, attainable tradeoff. An earlier source
 can [replace stored records with recomputation](../results.md#regeneration-across-residual-blocks).
 A bypass then changes which saved layer is valuable.
+[Partial sums](../results.md#early-group-release) can hide
+some work at a narrow exit but preserve the leading cost
+when many constant-width residual pairs precede it.
 
 **From the last observation.** [A normalized output](../results.md#whole-vector-replay)
 can impose a large state even if the remaining signals affect
