@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does a legal reduction in matrix work change the deadline of a graph with a vector receiver?
-- **Known.** [The fixed LTX bank](../applications.md#trained-filter-control) excludes adaptive protection of digit returns. [Panel service](../results.md#when-the-compiler-absorbs-the-burst) shows how the compiler can absorb a burst.
-- **Next.** Derive a resource decision for a class of producer and receiver schedules. Include the action deadline, observation time, finite queues and a compiler with the same static knowledge.
-- **Stop.** Require a general bound or a counterexample changing the architecture decision. Do not search more layers for a rare warning.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a numerical implementation actually force a choice between earlier flags, delayed work and extra storage?
+- **Known.** [The path test](../results.md#when-storage-replaces-prior-knowledge) distinguishes causal and informed decisions. [The LTX check](../applications.md#trained-filter-control) already removes one candidate guard.
+- **Next.** Derive eligibility from a numerical operation and its actual data dependencies. Price the earliest observation, a compiler that records flags while preparing the input and the resulting return schedule.
+- **Stop.** Require an actual change in service or capacity against the strongest available control. If all flags are already visible, retire the lookahead argument for that application.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Separate real demand from a possible worst case. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Receiver label partitions determine common layouts. | Price the alternatives to immediate service. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A slot can change whether advance flags are needed. | Establish when flags actually arrive. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A trained bank rules out a proposed safeguard. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two-context spatial buffering has a sharp service bound. | Price numerical support and readiness. |

@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When storage replaces prior knowledge
+
+[Theorem and decision rule](../notes/core/when-one-result-slot-replaces-advance-information.pdf) · [TeX](../notes/core/when-one-result-slot-replaces-advance-information.tex) ·
+[Reservation calendar](applications.md#result-slot-control)
+
+If each event path sees successive decisions in order of increasing
+signed cost, the controller can accept eligible improvements until
+the first one stops helping. It then matches a planner with advance
+knowledge. A fixed sequence of equal work transfers from a producer
+to a consumer admits a one-scalar controller under unlimited storage.
+
+For each fixed depth of at least two, a constructed family needs
+advance information growing linearly in the number of decision pairs
+to meet the informed deadline at a balanced public flag count.
+A single additional result slot admits a fixed policy meeting that
+same deadline. Earlier access to the next flag is also sufficient.
+Check the actual reservation, release and flag times before applying
+this result. A failed path-order test alone proves no separation.
+
 ## Graph sharing and exceptional returns
 
 [Analytical proof](../notes/core/how-a-shared-input-limits-precision-exceptions.pdf) · [TeX](../notes/core/how-a-shared-input-limits-precision-exceptions.tex) ·

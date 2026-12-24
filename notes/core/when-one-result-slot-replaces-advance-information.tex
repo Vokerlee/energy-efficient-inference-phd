@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When one result slot replaces advance information\\
+\large Choosing where to compute under a fixed output deadline}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an accelerator on which some inputs permit a shorter
+matrix computation followed by a longer vector calculation. A
+compiler knows when each decision is due. It cannot in general know
+which future inputs will permit the shorter route. When does it
+matter that the controller sees these opportunities only as they
+arrive?
+
+We give a path test under which current observations suffice for
+exactly optimal completion. A two-stage pipeline with unrestricted
+result storage passes the test. For every fixed depth of at least
+two we then construct a family where the same issue order and the
+same arithmetic choices require a growing amount of advance
+information to meet one deadline. Adding a single result slot admits
+a fixed policy. The mechanism is a change in which event paths can
+control completion.
+
+\section{An observation rule for an event graph}
+
+Represent the placed computation by an acyclic event graph. Include
+data dependencies, serialization on each resource, storage reuse and
+the required outputs. Let $L_p$ be the base length of a path $p$
+from the source to a protected output. Subtract an individual output
+deadline from its lengths if minimizing maximum lateness.
+Index binary decisions $i=1,\ldots,n$ by commitment order.
+At decision $i$ a flag $e_i$ reveals whether action $i$ may be taken.
+For a set $S\subseteq\{i:e_i=1\}$ the objective is
+\[
+ F(S)=\max_p\left(L_p+\sum_{i\in S}\delta_{pi}\right).
+\]
+Here $\delta_{pi}$ sums the signed changes on the edges of $p$.
+The order and edges are fixed. Delays remain physically valid.
+Any combination of eligible actions must satisfy the numerical
+contract. In particular a choice cannot invalidate another flag.
+The calendar must include any observation cost that is incurred
+irrespective of the choice. Unknown durations outside the flags
+are excluded.
+
+\begin{theorem}[Ordered path effects]
+Suppose $\delta_{pi}\le\delta_{p,i+1}$ for every path $p$ and
+consecutive decision indices. At each eligible action compare
+$F(S\cup\{i\})$ with $F(S)$, treating all later actions as absent.
+Accept a strict improvement. At the first eligible action giving
+no improvement, stop. The resulting completion is optimal even
+against a planner with every future flag.
+\end{theorem}
+\begin{proof}
+For any fixed cardinality an exchange of a chosen index with
+an earlier eligible unchosen one cannot increase any path.
+It suffices to consider prefixes of the eligible list. At prefix
+length $q$, each path's successive differences are its ordered
+effects restricted to that list. Linear interpolation between
+integer points is convex for each path. The maximum of these
+interpolants is convex and agrees with the objective at integers.
+Consequently no later prefix improves the first local minimum.
+\end{proof}
+
+The path comparison does not require enumeration of all paths.
+For each adjacent pair find the longest path using just the
+edgewise differences of their effects as weights. A positive
+answer gives a violating path. Negative weights pose no problem
+in an acyclic graph. This is a sufficient test. A failed
+comparison alone proves no need for advance information.
+
+\paragraph{When only some actions are ordered.}
+Partition the decisions into $w$ subsequences satisfying the same
+test internally, of lengths $n_1,\ldots,n_w$. Exchange within each
+subsequence independently. An informed optimum can be conveyed by
+the number to accept in each subsequence using a message alphabet
+of at most $\prod_j(n_j+1)$. Take the indicated number of earliest
+eligible actions in each. This bound does not require the controller
+to see the future positions. The single-chain theorem is stronger
+when $w=1$ because even its count can be dispensed with.
+
+\section{A constant-state matrix and vector controller}
+
+A producer and a consumer each process $n$ jobs in the same fixed
+order. Job $i$ takes $p_i$ producer ticks and $r_i$ consumer ticks.
+If permitted, a transfer replaces them by $p_i-a,r_i+b$ with
+fixed $a,b>0$ and $p_i>a$ on transferable jobs.
+For example, one route issues a second digit dot. The alternative
+uses a certified correction on the vector unit. Legality and the
+relative costs have to be established for that graph.
+
+With unrestricted storage, completion is the maximum over the
+switch index $i$ of producer prefix plus consumer suffix. Put
+\[
+ d_i=\sum_{j\le i}p_j+\sum_{j\ge i}r_j,\qquad
+ D=\max_i d_i,\qquad E_i=\sum_{j\le i}e_j,\quad E_0=0.
+\]
+Action $j$ contributes $-a$ on path $i$ when $j<i$, $b-a$ when
+$j=i$ and $b$ when $j>i$. These are ordered effects.
+For the earliest $q\le E_n$ eligible transfers define
+\[
+ H=\max_i\{d_i-aE_i-bE_{i-1}\}.
+\]
+The exact completion is
+\begin{equation}
+                      F_q=\max(D-aq,H+bq).                 \label{eq:tent}
+\end{equation}
+Indeed, on path $i$ the two selected counts are
+$\min(q,E_i)$ and $\min(q,E_{i-1})$. As the two counts of
+opportunities differ by at most one, the path length is precisely
+the larger of $d_i-aq$ and $d_i-aE_i-bE_{i-1}+bq$.
+
+\paragraph{Offline and causal tests.}
+For a target $T$ let $q_*=\max(0,\lceil(D-T)/a\rceil)$.
+A given flag sequence permits that target exactly when
+\[
+             E_n\ge q_*,\qquad H+bq_*\le T.
+\]
+For a family of legal traces, take the minimum of $E_n$ and the
+maximum of $H$ separately. No joint attainability of the two
+extremes is needed. A causal policy for the common deadline
+just accepts the first $q_*$ eligible transfers.
+A static compiler without access to any flags can instead
+use the same test on the intersection of eligible sets. This
+distinction concerns a fixed selection. A compiled conditional
+controller is itself an adaptive policy.
+
+For minimizing each individual finish, store one scalar $C$,
+initially $D$ for nonnegative durations, and precompute the
+slacks $D-d_i$. At position $i$ set
+\[
+                 C\gets\min(C,D-d_i+a e_i).
+\]
+At a zero flag continue. At a one flag stop if $C\le b$.
+Otherwise take the action and set $C\gets C-a-b$.
+To verify this rule let $q$ count previous acceptances. Immediately
+before the comparison, $C$ is $D-(a+b)q$ minus the running maximum
+defining $H$ through $i$. For a candidate $(q+1)$st action,
+later paths have both opportunity counts at least $q+1$ and
+cannot lift the second line of (\ref{eq:tent}) above the new
+first line. Strict improvement therefore requires and suffices
+that $C>b$. The stored table and flag evaluation still have
+hardware cost.
+
+\section{A finite ring can reverse the result}
+
+A job acquires one of $K$ slots at producer start and releases it
+at consumer completion. Both machines are serial. Let $M_i,V_i$
+denote the respective completion times using the chosen durations
+$p'_i,r'_i$. With free initial slots, $M_0=0$ and $V_j=0$ for
+$j\le0$, the earliest feasible calendar is
+\[
+    M_i=\max(M_{i-1},V_{i-K})+p'_i,\qquad
+    V_i=\max(M_i,V_{i-1})+r'_i .
+\]
+This follows from the same order of issue and release. An earlier
+completion cannot make a future reservation harder. Deliberate
+waiting therefore does not help if it reveals no additional flags.
+
+\begin{theorem}[One additional result slot]\label{th:slot}
+For every $d\ge2$ and $g\ge1$ there is a fixed list with
+$1+3g(d-1)$ jobs. All transfers save and cost exactly $d$ ticks.
+There are $g$ later eligibility flags with a publicly known
+count $h$ of ones. At depth $K=d$ every such trace has the same
+informed optimum $T$. To guarantee $T$ an initial message
+must distinguish exactly $\binom{g}{h}$ cases.
+Without a message the optimal worst finish is
+\[
+                  T+\min\{h,(d-1)(g-h)\}.
+\]
+With $K=d+1$ a fixed, flag-independent policy finishes at $T-h$.
+\end{theorem}
+
+\paragraph{Construction.}
+Fix an integer $r\ge d$ and put $k=d-2$. Start with an anchor,
+then $g$ groups of three main jobs. Insert $k$ mandatory jobs of
+duration $(1,1)$ between each pair of successive main jobs,
+including after the anchor. The following table specifies the
+main jobs before any transfer.
+\begin{center}
+\begin{tabular}{lrrl}
+\toprule
+Job & Producer & Consumer & Transfer eligibility\\\midrule
+Anchor & $r$ & $r$ & never\\
+First & $r+1$ & $r$ & always\\
+Second & $r+d$ & $r$ & current later flag\\
+Reset & $r+2d-2$ & $r$ & never\\\bottomrule
+\end{tabular}
+\end{center}
+The flag of the second job is unavailable until after the first
+choice. Earlier flags remain known. No other observation indicates
+which continuation will follow.
+
+\begin{proof}
+Number main jobs by $t=0,\ldots,3g$ at physical positions
+$i_t=1+t(k+1)$. Let $R_t$ be their consumer start times and set
+\[
+ L_t=V_{i_t-1},\qquad
+ S_t=\max(M_{i_t}+k,V_{i_t-1-\epsilon}),\qquad
+ z_t=S_t-R_t,\qquad \epsilon=K-d\in\{0,1\}.
+\]
+The constant $k$ in $S_t$ accounts for the intervening unit
+jobs. Write $m,v$ for the next main producer duration and the
+current main consumer duration. Then
+\[
+  M_{i_{t+1}}=S_t+m,\qquad L_{t+1}=R_t+v+k.
+\]
+Indeed each intermediate producer wait is for a completion
+at least as many unit steps before $V_{i_t-1-\epsilon}$ as the
+number of unit jobs still to issue, including that one.
+Expanding the producer recurrence gives
+$\max(M_{i_t+k},V_{i_t-1-\epsilon})=S_t$. Initial zero
+indices are dominated by $M_{i_t}+k$. Each unit producer
+finishes by $R_t$ plus its index within the gap, so its
+consumer need never wait after the main consumer.
+
+At depth $d$ this gives
+\[
+ R_{t+1}-R_t=\max(z_t+m,v+k),\qquad
+ z_{t+1}=\min(k,\max(0,z_t+m-v)).
+\]
+Initially $z_0=k$. Substitute the three rows of the table,
+with $x,y$ denoting the two actual transfers, to obtain
+\begin{center}
+\begin{tabular}{ccrrrr}
+\toprule
+$x$&$y$&$z$ after first&after second&after reset&Savings in ticks\\\midrule
+0&0&$k$&$k$&$k$&0\\
+0&1&$k$&$k$&$k$&$d$\\
+1&0&0&0&$k$&$d-1$\\
+1&1&0&0&$k$&$d-1$\\\bottomrule
+\end{tabular}
+\end{center}
+Savings are relative to the all-default group. The last reset
+has the same consumer duration under every choice. Thus the
+savings add. If $T_0$ is completion with no transfers, then
+$T=T_0-(d-1)g-h$. To attain it the first choice must be the
+complement of the later flag. At the first differing flag of
+any two words their observed histories coincide when the first
+choice is due. They must receive different initial messages.
+The word index suffices.
+
+With $o$ ones and $z$ zeros still to come, predicting zero when
+the flag is one loses one tick. The reverse mistake costs $d-1$.
+The better of the two constant predictions loses at most
+$\min(o,(d-1)z)$ ticks.
+For the matching lower bound let $J(z,o)$ be the minimax loss.
+Its boundary values are zero when either count vanishes. Otherwise
+\begin{align*}
+ J(z,o)=\min\{&
+ \max(J(z-1,o),1+J(z,o-1)),\\
+ &\max(d-1+J(z-1,o),J(z,o-1))\}.
+\end{align*}
+Substitution gives $J(z,o)=\min(o,(d-1)z)$ by induction.
+
+At depth $d+1$ always take the first action and never the second.
+The waiting term in $S_t$ is one completion earlier than before.
+For $t>0$, $V_{i_t-2}\le L_t-1$. Starting from $z=k$, the
+three successive values are $-1,-1,k$, since the immediate
+producer terms give these values and the waiting terms cannot
+raise them. Relative to the all-default group at depth $d$
+the saving is $d$ per group. This proves the claimed finish.
+\end{proof}
+
+\section{What the device designer can use}
+
+At $h=\lfloor g/2\rfloor$ the initial message requires at least
+$g-\log_2(g+1)$ bits because the largest binomial coefficient
+is at least $2^g/(g+1)$. This is an amount of information over
+the run. A single reusable wire carrying the next flag before
+each first decision is enough if the graph can produce it in time.
+A count of initial messages alone does not price this wire.
+The extra slot can instead serve without any such signal.
+
+For a permitted loss of $s$ integer ticks, a fixed message covers
+at most $\sum_{j=0}^{\min(s,g)}\binom gj$ words. Under a fixed
+policy the positions of the wrong predictions reconstruct the
+entire word recursively. Every mistake costs at least one.
+Consequently sublinear slack still requires a linear number
+of advance bits on the balanced family. If the count is allowed
+to range over \emph{all} words and the deadline is set to the
+slowest informed finish, always taking the first action meets
+that looser deadline already. This is why the reachable family
+of indications and the deadline must both be specified.
+
+\paragraph{Example.}
+For $d=8$, six groups and three later flags set, the depth-eight
+deadline is 361 ticks. Twenty words need twenty distinct initial
+messages. The best uninformed guarantee is 364. Depth nine permits
+358 with a fixed policy. For a 128-lane result of 32 bits the extra
+payload is 512 bytes if one slot stores one vector. Slot metadata,
+ports and the true number of vectors per reservation are separate.
+
+\paragraph{Limits and checks.}
+The family is an obstruction, not a workload measurement.
+All machines see the same order. Earlier flag access, a different
+release policy, work reordering, a shared observation engine or
+an independent copy of the pending result may change the result.
+Increasing capacity is useful only when the old bound is active.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/d8d9b1ef2f85c3136afc8656863f851a91b4304f/reports/statistics/2026-12-24-result-credit-information/README.md}{independent calendar and decision recursion}
+check 18396 unlimited flag instances, 49968 finite schedules
+and minimax games through six groups. The analytical results
+extend beyond these finite checks.
+
+\paragraph{Relation to earlier work.}
+\href{https://orbi.uliege.be/handle/2268/33162}{Crama and Gultekin}
+study the allocation of flexible operations across two machines
+under different buffer assumptions. Our comparison concerns a
+common deadline with unrevealed eligibility and prescribed order.
+The initial-message accounting uses the online advice model
+surveyed by \href{https://www.cs.toronto.edu/~bor/2421f19/papers/boyar-survey.pdf}{Boyar et al.}
+The counting technique and ordinary two-stage recurrence are
+established tools. The path test and the equal-deadline
+construction above are derived here. The earlier
+\href{when-resident-panels-replace-a-return-queue.pdf}{resident
+panel comparison} allows interleaving and studies unfinished
+returns instead of reservations held through consumption.
+Those queue sizes cannot be inserted into this theorem.
+\end{document}

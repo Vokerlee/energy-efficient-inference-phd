@@ -142,6 +142,7 @@
 | 2010 | [Gossip consensus algorithms via quantized communication](../papers/2010-carli-quantized-gossip.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2010 | [Zigzag Persistence](../papers/2010-carlsson-de-silva-zigzag-persistence.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2010 | [C-Pack: A High-Performance Microprocessor Cache Compression Algorithm](../papers/2010-chen-cpack.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2010 | [Throughput optimization in two-machine flowshops with flexible operations](../papers/2010-crama-flexible-flowshops.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2010 | [Functional Compression Through Graph Coloring](../papers/2010-doshi-functional-compression.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2010 | [Near-Optimal Bayesian Active Learning with Noisy Observations](../papers/2010-golovin-equivalence-class-determination.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2010 | [A survey of the algorithmic aspects of modular decomposition](../papers/2010-habib-modular-decomposition.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
@@ -232,6 +233,7 @@
 | 2016 | [Layer Normalization](../papers/2016-ba-layer-normalization.md) | [04](../topics/04-dynamic-activation-quantization.md) · [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2016 | [Exploiting Binary Floating-Point Representations for Constraint Propagation](../papers/2016-bagnara-maximum-ulp-filtering.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2016 | [Improving the Numerical Stability of Fast Matrix Multiplication](../papers/2016-ballard-fast-matmul-stability.md) | [10](../topics/10-fast-matrix-multiplication.md) |
+| 2016 | [Online Algorithms with Advice: A Survey](../papers/2016-boyar-online-advice.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2016 | [Koopman Invariant Subspaces and Finite Linear Representations of Nonlinear Dynamical Systems for Control](../papers/2016-brunton-koopman-invariant-subspaces.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [Eyeriss: A Spatial Architecture for Energy-Efficient Dataflow for Convolutional Neural Networks](../papers/2016-chen-eyeriss.md) | [01](../topics/01-inference-energy.md) |
 | 2016 | [Query-competitive algorithms for cheapest set problems under uncertainty](../papers/2016-erlebach-cheapest-set-uncertainty.md) | [12](../topics/12-adaptive-execution-control.md) |

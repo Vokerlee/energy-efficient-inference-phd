@@ -114,8 +114,8 @@ refinements. Replay consumes matrix service.
 
 **Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
 [layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).
-[Spatial admission](history/V5.md#v5-009) uses masks
-and weights. Capacity alone cannot prove speed.
+[Slots](history/V2.md#v2-182) can replace lookahead.
+[Spatial admission](history/V5.md#v5-009) uses masks and weights.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
 Local retention can expose an arithmetic advantage.
 [LTX](history/V3.md#v3-008) benefits from retention without step correction.

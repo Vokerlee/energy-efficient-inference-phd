@@ -23,6 +23,7 @@ future separately can also underprice it when a choice is irreversible.
 |---|---|---|
 | Before a matrix issue | [Can warnings occur together?](../results.md#graph-sharing-and-exceptional-returns) | Early information against extra exact returns |
 | Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |
+| Before reserving a result | [Can an earlier transfer ever be worse on a path?](../results.md#when-storage-replaces-prior-knowledge) | Advance flags against a slot or deadline slack |
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
 
@@ -44,6 +45,9 @@ another control.
 The [trained LTX check](../applications.md#trained-filter-control)
 eliminates every split on the selected layer. Stop that branch even
 though the exact separation for constructed weights still holds.
+Similarly, a bounded queue can create a need for lookahead only
+when flags are late. The [result-slot family](../applications.md#result-slot-control)
+cannot justify more storage for a graph with all flags staged.
 
 ## From numerical choices to service
 
