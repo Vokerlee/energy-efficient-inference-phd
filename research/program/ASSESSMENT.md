@@ -153,6 +153,8 @@ against all fixed splits below an extra weight change.
 [Overlap](../results.md#overlap-and-bank-choice) can favor a switch.
 [Live values](../results.md#permanent-slots-and-live-copies) determine
 the physical slots and copy cost at full occupancy.
+[Window codes](../applications.md#window-code-check) attain the
+response rank. Rare mixed steps limit the benefit on this sample.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -162,7 +164,6 @@ the physical slots and copy cost at full occupancy.
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 **Missing.** [A second context](../applications.md#resident-return)
-can reverse the decision. Verify the service rules and receiver quality
-when changing codes.
+can reverse the choice. Derive a narrow-port guarantee.
 
-**Reviewed through.** [V5-014](history/V5.md#v5-014).
+**Reviewed through.** [V5-015](history/V5.md#v5-015).

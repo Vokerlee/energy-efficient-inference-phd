@@ -12,6 +12,11 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**From the receiver to arithmetic.** [Window codes](../results.md#minimal-filtering-under-different-window-codes)
+can disagree on the same input. A common filter grid attains the
+sum of the local response dimensions. Its attainable throughput
+still depends on the width of the intermediate vectors.
+
 **From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 give a common interface over legal implementation menus. The
 deadline and numerical contract must already hold. A transfer path

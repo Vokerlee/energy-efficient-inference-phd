@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Architecture](ASSESSMENT.md#v5). Which matrix demands can a graph with overlapping, dynamically quantized windows actually generate?
-- **Known.** [Causal placement](../results.md#causal-storage-after-a-graph-branch) prices unknown demand. [Spatial admission](../results.md#spatial-admission) changes with the mask of windows that require different codes.
-- **Next.** Derive a common exact arithmetic contract for direct and transformed convolution. Establish which operations can be shared across differing quantizers and what a fixed compiler already achieves.
-- **Stop.** Require a general bound that changes a hardware or compilation choice. Charge integer range, transforms, output service and any data-dependent decision.
+- **Focus V4** · [Comparison](ASSESSMENT.md#v4). Can any exact transform achieve the product bound through a narrow matrix port, or is replay specific to the chosen grid?
+- **Known.** [Window codes](../results.md#minimal-filtering-under-different-window-codes) give the arithmetic optimum. [Replay](../applications.md#window-code-check) charges extra issues after range expansion.
+- **Next.** Derive a width-dependent bound for the whole implementation class. Compare exact alternatives, including a direct path and the best ordinary compiler with the same observations.
+- **Stop.** Require a separation, a matching construction or a counterexample affecting the architecture. A frequency count on more tiles cannot establish a width guarantee.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Five cuts convert execution menus into a common device. | Derive admissible menus from the receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Expansion and contraction give a conditional sector design. | Price stronger routes and justify intermediate codes. |
+| [V5 · Application](ASSESSMENT.md#v5) | The window response rank gives an exact shared grid. | Price narrow operands and all receiver service. |
 
 ## Route through the work
 
