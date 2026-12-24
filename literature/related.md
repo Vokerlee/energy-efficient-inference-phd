@@ -42,6 +42,8 @@ Separate verifying one property from reconstructing a full output. Identify whic
 
 ## Which information must remain available for reuse?
 
+- [Asymmetric function compression](papers/2026-zhang-asymmetric-function-compression.md) defines the joint encoder comparison for information committed before a second operand arrives.
+
 - [Minimal realizations](papers/2010-forney-shortest-basis.md) address the dimension of live state. [Network computation](papers/2014-appuswamy-linear-computation.md) asks whether the available edges can carry the prescribed function. A memory interface constrains which old words are reachable at each write.
 
 Distinguish exact inversion, compression, recomputation and an estimator of a later quantity.
