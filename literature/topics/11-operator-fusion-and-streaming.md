@@ -418,6 +418,11 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 - [`farzan2019modular`](../papers/2019-farzan-modular-parallelization.md): Existing auxiliary-summary synthesis, complexity budgets and adversarial-context storage obstruction; native arithmetic still needs explicit domain construction.
 
 - [`roughgarden2015streaming`](../papers/2015-roughgarden-streaming-communication.md): Streaming state as a one-way message is an established acquisition-memory lower-bound method; a small completed observation does not guarantee small forward working state.
+- [Stanley](../papers/1986-stanley-order-polytope.md) gives the order structure behind common-threshold compilation of many copies of one graph.
+- [Rau](../papers/1994-rau-modulo-scheduling.md) explains periodic issue and dependence constraints. A resource bound needs a feasible period.
+- [AOTAutograd](../papers/2022-he-aotautograd-cut.md) gives a compiler precedent for selecting a shared saved value under fusion assumptions.
+- [POET](../papers/2022-patil-poet.md) jointly plans recomputation and paging, including transfer timing.
+
 - [Wu et al.](../papers/2014-wu-layout.md) distinguish the processed vertex boundary from an edge count and explain how execution dependencies constrain order.
 - [Ghazy et al.](../papers/2026-ghazy-pathwidth-deletion.md) give the deletion-to-width problem used when a position can be stored externally.
 - [Bouchez et al.](../papers/2007-bouchez-spill-everywhere.md) supply the interval integrality precedent. A partial eviction cost still needs a link to interval demand.

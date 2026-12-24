@@ -49,6 +49,9 @@ select groups worth protecting. Producer order then determines
 the cost and how much information is needed before release.
 [Graph release](../results.md#graph-release) turns vector dependencies
 into optimal backing cost over all row orders for two aligned stores.
+[One global event](../results.md#one-global-dependency) gives a
+constructive leading service program for repeated local DAGs. A
+projection feeding the statistic can require replay.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -64,7 +67,7 @@ into optimal backing cost over all row orders for two aligned stores.
 **Missing.** Validate finite arithmetic, trained graph inputs, final
 distinctions and deadlines. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-178](history/V2.md#v2-178).
+**Reviewed through.** [V2-179](history/V2.md#v2-179).
 
 ## V3
 

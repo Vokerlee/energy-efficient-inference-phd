@@ -13,7 +13,9 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-For the current design argument, read steps 17–46. Step 46 derives a service
+For the current design argument, read step 47 first. It derives the compiler
+and the architecture decision. Steps 44–46 establish the underlying
+storage and timing bounds. Step 46 derives a service
 threshold when compute can hide transfers. Step 45 derives a storage
 conflict from vector dependencies under arbitrary row order.
 Step 44 prices a change of
@@ -116,6 +118,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 44. [How much local memory must change role?](core/how-much-local-memory-must-change-role.pdf) · [TeX](core/how-much-local-memory-must-change-role.tex) | Derive the minimum service of a contraction and expansion with a bounded change of bank roles. |
 | 45. [Which storage conflicts survive arbitrary row order?](core/graph-release-and-the-price-of-retention.pdf) · [TeX](core/graph-release-and-the-price-of-retention.tex) | Convert displacement of raw inputs or sums to a weighted vertex deletion cost. |
 | 46. [How much memory should be switchable when transfers overlap compute?](core/bank-choice-with-overlapping-transfers.pdf) · [TeX](core/bank-choice-with-overlapping-transfers.tex) | Derive the split intervals that hide transfers, then test a finite schedule against every fixed partition. |
+| 47. [What must cross a global vector dependency?](core/one-global-dependency-and-many-local-graphs.pdf) · [TeX](core/one-global-dependency-and-many-local-graphs.tex) | Compile repeated mixed DAGs into resource loads, recover schedules and derive when input compression can replace switchable storage. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
