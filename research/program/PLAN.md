@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can an unavoidable transfer change completion when matrix work and DMA overlap?
-- **Known.** [Graph release](../results.md#graph-release) gives a traffic optimum under free row order. [Switchable storage](../results.md#switchable-storage) gives a time gain on a blocking device.
-- **Next.** Price reads and writes on opposite sides of the actual release. Allow advance work and choose the best fixed placement, including ordinary staging. Require a feasible switched schedule with the same resources.
-- **Stop.** Separate a strict time gain after handover from a traffic-only result. Do not select hardware from byte counts alone.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a real reduction leave the choice of retaining inputs or sums to the compiler?
+- **Known.** [Overlap](../results.md#overlap-and-bank-choice) can force a bank change in a priced example. The example allows projection work on either side of the gate.
+- **Next.** Trace where a vector statistic gets its data. Contrast an independent gate with a statistic of the projection itself. Include exact replay, ordinary placement and legal changes of representation before claiming a device benefit.
+- **Stop.** Require a graph-based choice or a counterexample that rules out the planned specialization. No scaling study based on an unverified dependency.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A vector wait can force traffic across all row orders. | Price legal rewrites and the actual receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The gate bound succeeds, the rounded selector fails. | Prove two reachable cases really need different choices. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
-| [V5 · Application](ASSESSMENT.md#v5) | Source retention can outperform keeping every intermediate. | Justify a hardware change beyond the staged control. |
+| [V5 · Application](ASSESSMENT.md#v5) | A finite bank change beats all fixed splits under a specified global wait. | Establish the actual graph and port conditions. |
 
 ## Route through the work
 

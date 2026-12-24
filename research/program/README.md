@@ -21,6 +21,8 @@ choices actually change with the input.
 fixed assignment of ports to local storage can serve two phases as cheaply.
 [Graph release](../results.md#graph-release) tests that choice again with
 arbitrary row order and a specified late vector operation.
+[Transfer overlap](../results.md#overlap-and-bank-choice) derives the
+usable transfer time on each side of the vector operation.
 
 Local image and video generation places a deadline on a computation with
 limited storage. A convolution can use fewer multiplications yet require

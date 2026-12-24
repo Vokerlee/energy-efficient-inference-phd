@@ -135,6 +135,8 @@ needs no correction. [Shared storage](../results.md#operand-residency)
 can protect a repeatedly read source in SANA. The joint input and
 weight schedule bounds spill-free execution. A strong interleaved
 control sharply limits the guaranteed margin for an operand route.
+[Transfer overlap](../results.md#overlap-and-bank-choice) gives a finite
+bank decision against all fixed splits under a global wait.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -143,8 +145,8 @@ control sharply limits the guaranteed margin for an operand route.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Price shared ports, ordinary vector copies and changes of
-producer order at matched resources. Verify final accuracy when
-changing codes.
+**Missing.** Identify a real graph with the required order freedom.
+Price independent issue, ordinary copies and changes of representation.
+Verify receiver quality when changing codes.
 
-**Reviewed through.** [V5-011](history/V5.md#v5-011).
+**Reviewed through.** [V5-012](history/V5.md#v5-012).

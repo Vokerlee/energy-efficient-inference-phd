@@ -1,0 +1,296 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{How much memory should be switchable\\when transfers overlap compute?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A global vector statistic separates early matrix updates from their
+final use. Moving updates across this event changes both the records to
+keep and the time available to move them. We derive a device choice
+without fixing a tile order. In the example, total transfer time fits
+within total compute time in each phase, yet no fixed partition attains
+the compute bound. A small change of bank roles does.
+
+\section{A priced execution interface}
+A phase contains $N$ rows. Each row generates $d$ inputs of total size
+$D$ and updates $n$ sums of total size $U$. Sizes within each type
+are uniform. There is one contribution per input and sum pair, used
+once in a fixed numerical order within each sum. The final vector
+operation needs a statistic of all rows. No row may finish until the
+last contribution to that statistic. A raw input can be discarded
+after its last reader. A started sum stays live until completion.
+Input generation is one-shot. No alternative encoding, regeneration
+or algebraic change of the required updates is assumed.
+
+\paragraph{Time and capacity units.}
+One issue stream spends $a$ ticks per row on mandatory production,
+$c$ ticks on its $dn$ updates of equal cost, and $v$ ticks on work
+requiring the statistic. Necessary local reads, writes and arithmetic
+are included in these prices. An ordinary local update can issue at
+this rate in any legal order. Weights are resident. Separate the
+\emph{availability} of the statistic from the first instruction using
+it. The latter is the cut used below. The compiler may advance or
+delay any updates and choose the order of the rows. The statistic
+is order independent or its required order must admit the construction.
+Every design reserves the same reduction state.
+
+\newpage
+\section{What can actually be hidden?}
+There are $BN$ persistent storage units, $xN$ for earlier inputs and
+$(B-x)N$ for sums. A separate, nonconcurrent read/write transfer
+port can run alongside compute. A displaced unit costs $w$ ticks
+to write and $r$ to return. Native storage is accessible directly.
+Ordinary staging through the other store is allowed if each direction
+uses the charged port at these prices or higher. Free cross-role
+reads would already provide a different interface. Transfers through
+backing at the stated prices are available for the upper bound.
+Both machines have the same staging ports. Count all additional
+state that can carry useful data across the cut, including in-flight
+transactions and outstanding copies, in a separate allowance $J$.
+No other persistent source of these values is available.
+
+Let $h\in[0,1]$ be the fraction of all updates issued before the
+first gated operation. Per row define
+\[
+ \begin{split}
+ P(h)&=a+ch,\qquad S(h)=v+c(1-h),\\
+ m(x,h)&=\pos{D(1-h)-x}+\pos{Uh-(B-x)},\\
+ F(x,h)&=\pos{w m(x,h)-P(h)}+\pos{r m(x,h)-S(h)},\\
+ E(x)&=\min_{0\le h\le1} F(x,h).
+ \end{split}
+\]
+The two positive parts in $F$ are separate because a spare read
+slot after release cannot send a missing write into the past.
+
+\begin{theorem}
+Every schedule at this split takes at least
+\[
+ N(a+c+v)+\pos{N E(x)-(w+r)J}
+\]
+ticks. For fixed rational parameters and split, the leading term
+$N(a+c+v+E(x))$ is attainable to within a constant independent of
+$N$, with a fixed amount of staging given by the construction.
+\end{theorem}
+
+\paragraph{Lower bound.}
+Before the cut $hdnN$ updates can exhaust at most $hdN$ inputs,
+since each has $n$ readers. They start at least $hnN$ sums, since
+one sum accepts at most $d$ updates. These two inequalities allow
+even partially processed rows. At least $Nm(x,h)$ units lack
+native space. Grant $J$ of them free passage across the cut.
+
+\newpage
+The remaining units must cross the transfer port before the cut and
+again afterwards. In those two intervals the issue stream requires
+$NP(h)$ and $NS(h)$ ticks. Taking the maximum of the two resource
+times in each interval and summing proves the lower bound. If a
+crossing state is already in transit, count its entire uncharged
+volume in $J$. A single frozen compute schedule was never imposed.
+
+\paragraph{Attainment.}
+Choose a rational minimizing $h$ and a fixed group of $q$ rows
+clearing its denominator, the two storage allocations and the
+transfer granularity. Such a choice exists for rational costs since
+the objective is piecewise linear. Finish all early updates for $qh$
+rows. Hold the other $q(1-h)$ rows as inputs. Use native space first.
+The remaining volume is exactly $qm$. Whole input or sum records may
+be selected by increasing $q$ to clear the record sizes.
+
+During generation, issue one group in $qP$ ticks while the previous
+group writes its displaced volume in $qwm$ ticks. Two alternating
+staging blocks, each of size $qm$, suffice. At release, reverse
+the pipeline. Read one group while the previous group finishes its
+updates and vector work. An arriving row and a row being finished
+can each use one reserved work area of size $D+U$. Only the transfer
+port accesses backing. The compute stream and transfer port access
+different staging blocks. The required local access to retained data
+is included in the ordinary issue frames.
+
+For $g$ full groups the two pipeline lengths sum to
+\[
+ \begin{split}
+  &gq\big(\max(P,wm)+\max(S,rm)\big)\\
+  &\qquad {}+q\big(\min(P,wm)+\min(S,rm)\big).
+ \end{split}
+\]
+Boundary fill and drain are constant in $g$. A final incomplete
+group may execute serially at bounded extra cost. This proves
+attainment. The group size and the staging reservation must be
+checked for a finite device. The result gives no constant uniform
+over all rational input parameters.
+\hfill$\square$
+
+\newpage
+\section{From the graph to a design}
+For a sequence of phases with the same $N,B$, suppose each phase
+requires the preceding one to finish. Charge all common boundary
+service equally. An additional exposed cost of changing banks is
+charged separately. A device with $fN$ switchable units can realize
+planned splits $x_i$ exactly when
+$\max_i x_i-\min_i x_i\le f$, subject to bank granularity. Use nested
+input regions so that only their differences move.
+
+\paragraph{Design procedure.}
+For each phase compute $E_i(x)$ from its row widths and service.
+The four positive parts in $m$ and $F$ can each be represented by
+a nonnegative variable with a lower bound equal to its argument.
+Minimizing gives a linear program in $x,h$ and these variables.
+Consequently $E_i$ is convex and piecewise linear. The zero-excess
+set $I_i$ is empty or a closed interval $[\ell_i,u_i]$. If every
+interval is nonempty, the least normalized amount of memory that
+can eliminate leading transfer stalls is
+\[
+               f_0=\pos{\max_i\ell_i-\min_i u_i}.
+\]
+Indeed a range of chosen splits must span the gap. If positive, the
+range from the smallest upper endpoint to the largest lower endpoint
+meets every interval. If zero, one static split suffices. An empty
+interval means that even complete reassignment cannot eliminate stalls.
+
+For latency rather than zero stalls minimize
+\[
+       N\sum_i E_i(x_i)+\sum_{i>1}H_i(N|x_i-x_{i-1}|),
+       \qquad \max_i x_i-\min_i x_i\le f ,
+\]
+where $H_i$ prices the additional exposed transition. With linear
+nonnegative prices this is again a linear program. Compare with
+$f=0$, keeping the same compiler freedom. Charge a persistent
+implementation penalty if it changes the clock or issue rates.
+These assignments can be compiled ahead of time.
+
+\paragraph{Origin of the interval test.}
+The interval intersection argument is elementary and already used in
+\href{price-of-generality.pdf}{the family design note}. The essential
+step here is deriving the intervals from mandatory contributions and
+giving an attaining schedule. The linear program requires fixed legal
+representations. A discrete menu of alternative formats may have
+disconnected feasible sets.
+
+\newpage
+\section{An analytic separation}
+Take $B=2$ and a common cost $s=w=r$ per unit. The following
+dimensionless service prices are a construction. They are not fitted
+to a processor. Each input and sum record occupies one unit and
+a matrix update costs one tick.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Phase & $D=d$ & $U=n$ & $a$ & $c$ & $v$\\
+\midrule
+A, contraction & 3 & 2 & 3 & 6 & 1\\
+B, expansion   & 1 & 3 & 1 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete computation takes at least $17N$ ticks. In A the scarce
+time is after release. For $s>6$ minimize $s m-S$ over $h$.
+The input deficit first vanishes at $h=1-x/3$. Below this point
+the slope is at most $6-s$ and above it the slope is positive.
+Substitution gives
+\[
+                 E_A(x)\ge\pos{(s-6)x/3-1}.
+\]
+In B the scarce time is before release. For $0\le y\le1/2$
+the sum deficit starts at $h=(2-y)/3$. For $s>9$ the slopes of
+$s m-P$ change from negative to positive there. Thus
+\[
+                 E_B(y)\ge\pos{(s-9-(2s-3)y)/3}.
+\]
+For $y>1/2$ the right side is zero. At the two stated choices of
+$h$, if the respective lower bound vanishes, the other transfer
+also fits for $x,y\le1/2$. In A, $P=9-2x>S=1+2x$.
+In B, $S=4+y>P=3-y$.
+
+For $s\le9$ use $x=y=0$ and $h_A=1,h_B=2/3$. Otherwise
+\[
+       f_0=\pos{\frac{s-9}{2s-3}-\frac{3}{s-6}} .
+\]
+The first strict conflict is at $s>(21+\sqrt{189})/2$.
+Below it an optimal static schedule can hide the leading transfers.
+The threshold concerns service, not the existence of displaced data.
+
+\newpage
+\section{A finite witness, including carry and handover}
+Set $s=24$. At $x=y=1/3$ the displayed update fractions yield
+$m_A=m_B=1/9$. Total transfers in each phase cost $16N/3$ ticks,
+below both $10N$ and $7N$. Nonetheless,
+\[
+ E_A(x)+E_B(y)\ge\pos{6x-1}+\pos{5-15y}
+                   \ge\pos{1-6f}\quad (|x-y|\le f).
+\]
+The second inequality uses the first argument plus $2/5$ of the
+second. Take $y=1/3$ and $x=1/3-\min(f,1/6)$. The preceding
+fractions attain equality since the other sides are slack.
+Thus each of the first $N/6$ reassigned units saves six leading
+ticks. With a linear exposed cost of six or more per unit, no
+leading saving remains.
+
+\paragraph{Finite schedule for $N=36g$.}
+Take $x=1/6,y=1/3$. Provide four staging units in two pairs.
+Row work areas are transient and drain at the cut. For each group
+of 36 in A, compute 34 rows early and keep two raw. Store 33 local
+sum rows, writing the first pair of sums in 48 ticks during the
+remaining early work. Early work costs $34\cdot9+2\cdot3=312$ ticks.
+After release, read pairs continuously, one every 48 ticks.
+Each group offers $33+2\cdot7=47$ local ticks and one tick using
+the fetched pair. Start with 47 local ticks, wait one tick, then
+consume one pair and execute the next 47 local ticks. The last
+pair needs one tick. Total excess is one tick.
+
+For each group of nine in B, start with one displaced raw row,
+then compute five rows early and retain three more raw.
+The 24 ticks comprise $1+5\cdot4+3$. A write starts one tick
+after each group begins and lasts 24 ticks. Its final drain costs
+one tick. After release each read fits under $5\cdot3+3\cdot6=33$
+local ticks, followed by six ticks for the restored row.
+This is $17N+2$ ticks plus the actual bank change $H$ and common
+boundary work. No weight reload or extra control inference is hidden.
+
+\newpage
+\section{When the witness beats every fixed schedule}
+Grant the fixed device $J$ units of free carry at each cut. The
+calculation on the scarce side of each phase loses at most $24J$
+ticks. Repeating the weighted sum from the previous page, any
+fixed choice $x=y$ needs at least
+\[
+  17N+\pos{N-24J(1+2/5)}
+\]
+ticks, omitting identical boundary work. The finite switched plan
+therefore wins whenever
+\[
+                   2+H+168J/5<N.
+\]
+For example, with $N=360$, $J=4$ and one tick for each of the 60
+reassigned units, the switched plan takes $6{,}182$ ticks. The
+fixed lower bound is $6{,}345.6$, or at least $6{,}346$ integral
+ticks. This is a conservative separation in the stated command
+model. It does not estimate the performance of a particular chip.
+If other scratch, operand queues or ordinary aliases can preserve
+state across the cut, increase $J$ or change the interface.
+
+\paragraph{Why the transfer-only conclusion changes.}
+The \href{graph-release-and-the-price-of-retention.pdf}{graph release bound}
+permits arbitrary row order and isolates storage. The
+\href{how-much-local-memory-must-change-role.pdf}{blocking comparison}
+instead prices a single weight context and fully exposed transfers.
+Here the count of completed contributions ties the legal stored
+representations to the available overlap. Removing transfers alone
+can now save no leading time. The threshold is sensitive to issue
+rates and to the ability to defer the matrix work.
+
+\paragraph{Falsification checks.}
+An additional port, free operand regeneration, finer algebraic
+splitting or quantization available at a different event changes the
+bound. If the vector and matrix blocks can work independently,
+replace the single issue calendar. If the phases can interleave,
+justify the summation of their penalties again. For a fixed number
+of rows compare a concrete upper schedule against the lower bound,
+including stage buffers and control. A positive leading gap with no
+such margin is not a finite hardware recommendation.
+\end{document}
