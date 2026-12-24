@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Sequential packet replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/4121acaf0572fad34cd176a0ae008e0b8d8ea05f/reports/statistics/2026-12-24-grn-overlap-packets/README.md) checks
+[which stored bytes matter](../research/results.md#which-activation-bytes-determine-capacity).
+A lossless code changes the size of the deficit. It leaves all
+three preset calls above the fixed limit.
+
 [Physical slot enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/96807e05e503056e91877f2d38d7cd17d5e1f8e1/reports/statistics/2026-12-24-temporal-store-roles/README.md) tests
 [all feasible splits](../research/results.md#five-cuts-for-a-local-memory-interface)
 on calendars with separate and shared control. A feature that

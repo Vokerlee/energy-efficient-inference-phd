@@ -7,6 +7,21 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Which activation bytes determine capacity
+
+[Derivation](../notes/core/which-activation-bytes-determine-capacity.pdf) · [TeX](../notes/core/which-activation-bytes-determine-capacity.tex) ·
+[Equal-output replay](applications.md#activation-packets)
+
+With a global statistic between projections, every row visits each
+panel once per sweep. Let H be the bytes excluding the last produced
+and first consumed panels, which are distinct. If each excluded
+record fits its corresponding input or sum, fixed no-copy capacity
+is H plus all inputs, sums and the pinned reservation. Packing an
+excluded panel can reduce the pooled peak while saving zero fixed
+capacity. Packing a common record reduces both thresholds equally.
+A known copy tail gives an implementable sector count from one
+observed prefix length. Always charge the raw fallback.
+
 ## Five cuts for a local memory interface
 
 [Proof and construction](../notes/core/five-cuts-for-a-local-memory-interface.pdf) · [TeX](../notes/core/five-cuts-for-a-local-memory-interface.tex)

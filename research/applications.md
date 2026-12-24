@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Activation packets
+
+[Three early GRN calls](https://github.com/Vokerlee/tensor-inference-experiments/blob/4121acaf0572fad34cd176a0ae008e0b8d8ea05f/reports/statistics/2026-12-24-grn-overlap-packets/README.md) check a
+[capacity prediction](results.md#which-activation-bytes-determine-capacity)
+without any further loss relative to the stipulated INT8 inputs.
+All 28,224 packets and the three projected outputs match. The
+preset order needs 1, 10 and 13 sector changes against 55 dense.
+A different expansion order would require 0, 12 and 0, selected
+retrospectively. A fixed extra 64 KiB also covers these observations
+with the codec. Neither the order nor the observations certify the
+next image. No device latency or end-task score was measured.
+
 ## Physical store assignments
 
 [Slot enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/96807e05e503056e91877f2d38d7cd17d5e1f8e1/reports/statistics/2026-12-24-temporal-store-roles/README.md) agrees with the [five-cut rule](results.md#five-cuts-for-a-local-memory-interface)
