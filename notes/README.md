@@ -14,7 +14,8 @@ Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For filtering read steps 56 and 57 together, first the required
-responses and then the width of the multiplier.
+responses and then the width of the multiplier. Step 58 turns the
+three-axis case into a storage and service decision.
 Use step 53 for known schedules and step 55 for late observations. Step 54
 shows how the receiver contract restricts packing. Step 52
 gives explicit copy volumes for a single handover.
@@ -140,6 +141,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 55. [What must the memory controller know before a graph branch?](core/causal-storage-and-the-price-of-early-information.pdf) · [TeX](core/causal-storage-and-the-price-of-early-information.tex) | Compile causal choices on a tree. Price an early signal and detect gaps between sector sizes. |
 | 56. [Minimal filtering with different window codes](core/window-dependent-quantization-and-minimal-filtering.pdf) · [TeX](core/window-dependent-quantization-and-minimal-filtering.tex) | Turn local response dimensions into an exact shared filter grid for image and video stencils. Separate the effect of finite operands. |
 | 57. [Exact filtering through a narrow port](core/exact-filtering-at-a-fixed-operand-width.pdf) · [TeX](core/exact-filtering-at-a-fixed-operand-width.tex) | Derive the two operand widths and the least cost of separate digit recovery. The direct comparison reverses between two and three axes. |
+| 58. [A four-destination inverse for volume filtering](core/a-four-destination-inverse-for-volume-filtering.pdf) · [TeX](core/a-four-destination-inverse-for-volume-filtering.tex) | A change of coordinates trades an immediate eight-way update for four destinations and a final decoder. Compare the spatial queue and the full schedule. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Return layout and queue](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7885221634f80c505049052eb2535c82ce8e0eb/reports/statistics/2026-12-24-volume-return-layout/README.md) checks
+[peak destinations and staged execution](../research/results.md#a-four-destination-inverse).
+The geometry comes from an existing capture. The modular arithmetic
+and service contract are proposed.
+
 [Narrow integer products](https://github.com/Vokerlee/tensor-inference-experiments/blob/a14c22a207e00355184dd271c38a1d8316449f74/reports/statistics/2026-12-24-narrow-filtering/README.md) checks
 [the two operand limits](../research/results.md#exact-filtering-at-a-fixed-operand-width).
 The shape transfer is a conditional resource comparison. The integer
