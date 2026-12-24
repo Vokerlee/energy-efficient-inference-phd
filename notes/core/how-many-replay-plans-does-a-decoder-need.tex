@@ -1,0 +1,308 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{How many replay plans does a decoder need?\\
+\large Observable distinctions, repeated reads and address control}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A normalizer sees its last input after the matrix engine has
+produced many vectors. A compiler can change their order, write
+a compressed copy, or request selected vectors a second time.
+When does information arriving late have to reach the address
+generator? Two different properties of the \emph{final} tensor
+give different answers. We first allow a different distinguishing
+continuation for each pair of inputs. We then assume that a single
+continuation exposes an entire row of independent symbols.
+
+\section{Cut and access rules}
+
+A deterministic machine processes spatial records. A record
+contains all channels at one site. At a cut it holds $m$ bits,
+including control and early answers, and has written up to $W$
+bits to a separate store. Both use fixed capacities including
+any address or timing information. Later data are free to the
+decoder. It can read up to $L$ bits of this store and request
+at most $R$ original, unmodified early records from a backing
+source. A request returns just the record at the chosen address.
+The decoder can mix these two kinds of reads.
+
+For a fixed resident state there are $K$ possible programs for
+reading the original records. Each is a decision tree of depth
+at most $R$, with edges determined by previous record values.
+Each actual sequence must be a prefix of one of these paths.
+For example, $h$ bits of feedback from the later computation
+allow at most $K=2^h$ programs if all other input to the address
+generator is resident state and earlier replies. Pad transcripts
+and count stopping, timing and all other signals. The decoder
+itself can still use the full continuation. A compiler allowed
+to send arbitrary addresses to the source escapes a small $K$.
+
+We compare reservations, each a separate worst case. The cut is
+a boundary of an operator interface. Lower bounds there require
+that the early records range over the stated input domain.
+
+\newpage
+\section{A spatial cut that survives changes of order}
+
+Take an image of $N=2P$ sites. The first pass must read every
+site exactly once before replay. Its order may depend on values
+already seen. All input arrays on the interface are legal, so
+unseen records can always be set to a common constant. Use the
+\href{when-the-last-projection-needs-the-early-channels.pdf}{corner
+contrast test} for a local stencil following global normalization.
+Its hypotheses needed here are as follows.
+
+\begin{itemize}
+\item In each group $g$, $l_g$ allowed words preserve both
+moments. Any $P$ sites can carry such words independently. The
+other $P$ sites supply the required settings of the moments.
+\item Fix one proof scan per group. Except at most $B$ boundary
+sites per group, a site is the last tap of an in-bounds patch in
+that scan. At most $a$ other sites occur in a patch.
+\item For patches of allowed words, if the last word of one
+group differs and all earlier words of that group agree, some
+common settings separate the two final answers. Other groups
+can differ. The test includes all rounding up to observation.
+\end{itemize}
+
+\begin{theorem}
+Cut after $p=P-a$ distinct sites, where $P\ge a$. With
+$b_0=\sum_g\log_2 l_g$ and $t_+=\max(t,0)$,
+\[
+               m+W \ \ge\ (p-B-KR)_+\, b_0.                 \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+Two histories with identical stored bits must have the same set
+$S$ of visited sites. Otherwise give every unseen site a constant
+value in each history. The rest of the mandatory first pass would
+have identical addresses and hence could not finish both sets
+correctly. This step uses the full interface domain and prohibits
+backing reads before completion of the pass.
+
+For counting, branch uniformly at each visit over the allowed
+words for every group valid there. Fix one allowed word for
+the other groups. Write $w_j$ for the sum of $\log_2 l_g$ over
+valid groups at site $j$. A history ending with $S$ has probability
+$2^{-\sum_{j\in S}w_j}$. This follows by multiplication even when
+the machine chooses addresses adaptively.
+
+\newpage
+Consider two different histories in the same state. Their words
+on $S$ differ, since the first pass is deterministic. Choose a
+differing group and its first difference in its \emph{proof}
+scan. Complete any missing neighbors of the patch with identical
+allowed words. Use the rest of the $a$ reserved sites anywhere
+outside $S$ to bring the count to $P$. The remaining $P$ sites
+can supply the common separating settings. Thus this pair needs
+different replay replies.
+
+From a fixed stored state simulate all $K$ programs, memorizing
+each new address's reply. This exposes at most $KR$ distinct
+sites of $S$. Histories giving the same transcript could answer
+every common continuation identically, a contradiction. Indeed,
+replaying one computation with the other input reproduces every
+next address, stored bit and reply. The simulator need not know
+which future will distinguish a particular pair.
+
+For this state, the tree of simulated reads has at most
+$2^D$ transcripts, where $D$ is the sum of the largest
+$\min(KR,p)$ weights in $S$. To see this, give equal probability
+to all allowed replies at each fresh address. Every realized
+leaf then has probability at least $2^{-D}$. Repeated addresses
+do not branch. The state's total probability under the earlier
+history distribution is at most
+\[
+  2^{D-\sum_{j\in S}w_j}\le 2^{-(p-B-KR)_+ b_0},
+\]
+since removing $KR$ sites still leaves each group with at least
+$(p-B-KR)_+$ valid sites. Sum over the possible stored states.
+\end{proof}
+
+For the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md}{trained
+SDXL decoder coefficients}, the corner test uses balanced sign
+words, spatially symmetric moments and a $3\times3$ patch. On a
+$1024^2$ grid, $a=8$, $B=1024^2-1022^2=4092$ and $p-B=520188$.
+The table rounds $b_0$ down. Depth $d$ counts FP32 additions
+along an accumulation path. The byte test observes clipped and
+rescaled BF16 answers rounded to eight bits.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Observation & Bits/site & Bits without replay & $KR$ at 2 MiB\\
+\midrule
+BF16, $d=11$ &52&27\,049\,776&$\ge197\,550$\\
+BF16, $d=1152$ &49&25\,489\,212&$\ge177\,796$\\
+Byte, $d=11$ &38&19\,767\,144&$\ge78\,683$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+With $m+W=2$ MiB and $R=8192$, the first row requires at
+least 25 programs and the byte row at least 10. Thus at least
+five and four bits of late choice, respectively, are necessary
+under the stated feedback rule. At 3 MiB even the first row
+still needs $KR\ge36\,230$. These counts do not guarantee
+a feasible program. The input is the full activation interface.
+A latent generator, restricted tiling, a second backing path
+or a changed numerical contract requires a new argument.
+
+\section{When a continuation exposes a whole row}
+
+Pair separation alone can give no general improvement on the
+$KR$ factor. For example, let the output consist of all retained
+records and one requested block among $K$ disjoint blocks of $R$
+omitted records each. All inputs are distinguishable, but only
+one of the blocks need ever be replayed. A stronger condition
+rules out this example.
+
+Here $P$ denotes the number of early records in a fixed order.
+They form the columns of a $G\times P$ table of independent
+$q$-bit symbols. All backing replies are functions of their
+column alone. For each row $i$, some fixed legal continuation
+$u_i$ allows its entire row to be decoded from any acceptable
+answer. A rounded normalization graph satisfying this assumption
+is constructed in
+\href{when-normalization-forces-replay.pdf}{the row retrieval example}.
+It is a different graph from the trained test above.
+
+\begin{theorem}
+Set $k=\min(K,G)$ and $A_k=qG(k+1)/2$. Then
+\[
+                  GPq\ \le\ m+A_k R+\min(W,GL).              \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+For $K\le G$, encode a table by sending its resident state and
+either the entire separate store or the bits requested by the
+$G$ decoders as needed, whichever reservation is smaller. Start
+all decoders on their fixed continuations. Run them in a fixed
+order until each has finished or waits for an unknown backing
+record. Resolve reads of the separate store immediately.
+
+Visit the $K$ programs in an agreed permutation. Simulate each
+on the table even if no decoder currently requests it. For each
+fresh record send only the symbols of still undecoded rows.
+All others are already known. After each program resume all
+decoders until again finished or blocked. A program is defined
+on every possible reply path, with termination allowed.
+
+\newpage
+Fix a table. Assign each query to one of the programs covering
+its actual path. These assignments are for analysis only. The
+decoder for the proof never needs them. Each row is known by
+the end of its assigned program, possibly earlier. Thus the
+number of bits sent for backing replies is at most
+\[
+        qR\sum_{i=1}^{G}\operatorname{position}(\text{program of }i).
+\]
+A uniform random permutation has mean position $(K+1)/2$ for
+each assignment, even when several rows share a program.
+For $K>G$ run the queries themselves in a random order, sending
+unresolved symbols directly whenever requested. This gives
+mean position $(G+1)/2$.
+
+For each fixed permutation, the entire bit stream is self-parsing.
+The simulation determines which field is needed next and stops
+with every row decoded. Hence the code is prefix-free, and the
+mean length over uniform tables is at least $GPq$ by the Kraft
+inequality. Averaging over permutations proves (2).
+\end{proof}
+
+\section{Matching storage and read schedules}
+
+Suppose any requested row suffices for the required answer,
+the original record permits exact extraction of its symbols,
+and $k$ divides $G$. Split the rows into $k$ equal buckets.
+A bucket at one site is a $Q=qG/k$ bit word. Choose $r\le R$
+with $kr\le P$. Use $r$ stripes of $k$ columns. In a stripe
+write $z_{ij}$ for bucket $i$ in column $j$. Retain
+$z_{ij}\mathbin{\mathrm{xor}}z_{ji}$ for every $i<j$. On a
+request in bucket $i$, fetch column $i$ in each stripe. Its
+words $z_{ji}$ give all $z_{ij}$ using the retained pairs.
+
+This is the single-copy coded caching construction
+\cite{man} with a bucket as the requested file. The permutation
+converse in \cite{yma} motivates (2). Here we have to charge
+an adaptive menu of full-column reads as well as a shared write
+and partial reads of it. For $r$ stripes the retained pairs cost
+$H=qG(k-1)r/2$ bits. If $m\ge H$, keep as many unstriped
+symbols as fit and write the rest directly. The write and
+per-request late read sizes are
+\[
+             E=(GPq-m-A_k r)_+,\qquad E/G
+\]
+when the split is integral, or at most $\lceil E/G\rceil$
+read bits with balanced bit placement. This meets (2) for
+$R=r$ up to the stated rounding.
+
+\newpage
+\section{When is late address control useful?}
+
+Let $b$ be the charged width of a backing record, including
+packing and transfer granularity. Compare the sum $W+L+bR$
+of separately provisioned capacities. Put $\Delta=GPq-m>0$.
+Inequality (2) requires at least
+\[
+         bR+(1+1/G)(\Delta-A_k R)_+.
+\]
+At $R=0$ direct spill attains the bound for a divisible split.
+One more replay lowers the bound up to the breakpoint exactly
+when
+\[
+                 b<b_*(k)=q(G+1)(k+1)/2 .
+\]
+The stripe schedule attains this slope while its space and
+divisibility conditions hold. Compare integral endpoints at the
+breakpoint. This is a decision about reserved payload service.
+If programs, index transmission, parity traffic or stalls are
+charged, include them before choosing a machine.
+
+For the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md}{32-group
+example}, $G=32$, $q=2$, $P=2^{19}$ and $m=1984$ KiB.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Feedback bits $h$ &0&1&2&3&4&5\\
+\midrule
+Programs $k$&1&2&4&8&16&32\\
+Crossover $b_*(k)$ in bits&66&99&165&297&561&1089\\
+\bottomrule
+\end{tabular}
+\end{center}
+Direct spill reserves 2178 KiB in total. With 128-byte records,
+four feedback bits cannot improve that total. Five bits suffice
+using $r=16384$, which reserves 2048 KiB. With 64-byte records,
+three bits cannot improve it and four suffice, for example
+$r=31805$ with no spill. Record widths here must reproduce
+the symbols exactly. The comparison does not imply that changing
+activation precision preserves the answer.
+
+\paragraph{Architecture decision.}
+A selectable address stream is useful only if future observations
+discard enough early alternatives \emph{per request}, and the
+source returns the required information cheaply. A general
+compiler implementing the same schedule gets the same bound.
+When the backing path cannot meet the late deadline, a compressed
+spill may remain preferable. Distinguishability for the trained
+projection provides (1) alone. Applying the stronger threshold to
+that projection would require a separate row retrieval proof.
+
+\begin{thebibliography}{2}
+\bibitem{man} M.\ A. Maddah-Ali and U. Niesen.
+\href{https://arxiv.org/abs/1209.5807}{Fundamental Limits of Caching}.
+Section V, delivery construction.
+\bibitem{yma} Q. Yu, M.\ A. Maddah-Ali and A.\ S. Avestimehr.
+\href{https://arxiv.org/abs/1609.07817}{The Exact Rate-Memory Tradeoff
+for Caching with Uncoded Prefetching}. Definition 1 and permutation converse.
+\end{thebibliography}
+\end{document}

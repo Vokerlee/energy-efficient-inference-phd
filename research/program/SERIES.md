@@ -36,8 +36,9 @@ the required distinctions.
 
 **Defense impact.** [Shared inputs](history/V1.md#v1-037) give
 an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns.
-[LTX](history/V3.md#v3-014) needs no guard.
-[SDXL](history/V3.md#v3-017) preserves a state bound on legal suffix inputs.
+[LTX](history/V3.md#v3-014) needs no guard. The
+[SDXL bound](history/V3.md#v3-017) survives
+[limited replay](history/V1.md#v1-040).
 
 **Limit.** The general condition can require an impractical state space.
 Its relationship to known mathematical frameworks still needs a precise

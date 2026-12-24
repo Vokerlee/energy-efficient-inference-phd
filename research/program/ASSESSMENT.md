@@ -14,10 +14,10 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Window labels](../results.md#activation-labels-and-window-responses)
-change the packet count at fixed width.
-With a late choice of matrix row, overlap and final accuracy determine
-a lower bound on stored words even with arbitrary coding and adaptive
+**Answer.** [Limited replay](../results.md#replay-control) prices
+address control under two observable output conditions.
+Late row selection and accuracy give
+a storage bound under adaptive
 access. Matching constructions show when storage can exceed the source
 by a polynomial factor under fixed read limits. For a dense panel,
 [exact traffic](../results.md#matrix-panel-traffic) links arithmetic
@@ -40,10 +40,9 @@ gives an exact route test for balanced code classes.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Show the code pairs of a
-real consumer.
+**Missing.** Price a source that can regenerate the records.
 
-**Reviewed through.** [V1-039](history/V1.md#v1-039).
+**Reviewed through.** [V1-040](history/V1.md#v1-040).
 
 ## V2
 

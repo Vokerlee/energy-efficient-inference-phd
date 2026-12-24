@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). What can a memory designer infer from distinguishable outputs when the separating continuation depends on the input pair?
-- **Known.** [Trained weights](../results.md#trained-terminal-contrast) preserve a storage lower bound on a constructed domain. [Whole-record replay](../results.md#whole-vector-replay) assumes a common request.
-- **Next.** Derive a resource statement that survives legal order changes, later reads or source restrictions. Expose which assumption buys a stronger claim.
-- **Stop.** A larger catalogue of pair witnesses alone cannot justify a replay path. Do not equate operator-domain guarantees with trained reachability.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer replace the replay store by a smaller state, and what execution does it then owe?
+- **Known.** [Limited replay](../results.md#replay-control) survives a compiler changing the order of whole vectors. The suffix interface admits independent inputs.
+- **Next.** Compare against a compiler retaining an earlier source and regenerating vectors. Establish which conclusion about the hardware still follows.
+- **Stop.** A suffix lower bound alone cannot price a generator. Separate information, work and the timeline of reads.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Label geometry changes packets at fixed width. | Show which classes a deployed graph needs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price replay without assuming independent requests. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Price a regenerating source. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Relate the operator domain to the producer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Block selection changes a slot under two accuracy obligations. | Establish both obligations and contention in one graph. |
