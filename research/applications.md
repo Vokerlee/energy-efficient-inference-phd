@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Projection feeder
+
+[Serialized operands and calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/0f1fe8eb63ecbb0cfe9bb77b7f4960a9b3cf92de/reports/statistics/2026-12-25-projection-feed/README.md) bind both
+[FP4 layouts](#e2m1-storage) to all 368 post-GLU input requests
+per panel on the same 56 reconstructed packages. Under one
+64-byte encoded line per slot, separate weights and 256-byte
+decoded input delivery, fixed storage needs at least 71 startup
+slots without reuse. Seven protected lines reduce this to 15.
+The sequential schedule starts after 17. Their last issues
+are at 3327 and 3329 slots respectively. The [prefix law](results.md#reuse-and-the-projection-deadline)
+explains the change.
+
+Timing here concerns a modeled port. The two schedules need
+different scratch and decoding service. The test verifies
+operand equality under the FP4 contract without measuring
+accuracy against the original generator or device latency.
+
 ## E2M1 storage
 
 [Independent records](https://github.com/Vokerlee/tensor-inference-experiments/blob/f7852f69ec444c7c247294dfac7f46041d66f12c/reports/statistics/2026-12-25-e2m1-record/README.md) and [sequential regions](https://github.com/Vokerlee/tensor-inference-experiments/blob/3196f3d42b54f9467e9fd751862a5f7593900051/reports/statistics/2026-12-25-e2m1-stream/README.md)

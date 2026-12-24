@@ -13,6 +13,8 @@ prices a compiler reopening a shorter description.
 what can survive a change of schedule.
 [Scale storage](results.md#scale-storage-and-access) prices
 the width and access pattern of an alternative representation.
+[Feeding the matrix unit](results.md#reuse-and-the-projection-deadline)
+shows why saved bytes need not advance the last issue.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early

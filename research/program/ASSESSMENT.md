@@ -143,15 +143,16 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [A bypass](../results.md#regeneration-across-residual-blocks)
-can favor older state even at twice the width.
+**Answer.** [Reuse](../results.md#reuse-and-the-projection-deadline)
+can meet a tighter code's deadline. [Bypass](../results.md#regeneration-across-residual-blocks)
+can favor older state.
 [Block selection](../results.md#scale-selection-and-the-return-slot)
-beats every scalar map on a specified return interface. Local
-word widths can erase the value of an extra observation.
+beats scalar maps on one interface. Local
+width can erase its value.
 SANA and LTX allow caption reuse. [SDXL](../results.md#spatial-admission)
 admits [serial issue](../results.md#projection-service).
 [Video](../applications.md#temporal-projection) needs no correction. [Shared storage](../results.md#operand-residency)
-protects a reused SANA source under limited interleaving.
+protects a SANA source.
 [Two cuts](../results.md#two-cuts-of-an-expansion),
 [overlap](../results.md#overlap-and-bank-choice) and
 [live values](../results.md#permanent-slots-and-live-copies)
@@ -170,6 +171,6 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Permit early groups and price the changed interface.
+**Missing.** Validate the FP4 conversion and binding service.
 
-**Reviewed through.** [V5-020](history/V5.md#v5-020).
+**Reviewed through.** [V5-021](history/V5.md#v5-021).

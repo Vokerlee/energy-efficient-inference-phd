@@ -7,18 +7,13 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
-For a calculation from the final observable to a memory layout
-see [whole-vector reads](../results.md#whole-vector-replay).
-The example charges the strongest mixed read and write control.
-The [trained transfer](../applications.md#trained-terminal-test)
-retains a storage bound even with [limited replay](../results.md#replay-control).
-The full-model producer can restrict the input domain.
-[Regenerating two residual pairs](../results.md#regeneration-across-residual-blocks)
-prices reacquisition under whole-site checkpoints.
-[Overlapping groups](../results.md#early-group-release)
-preserve a lower bound even with partial sums.
-[Scale storage](../results.md#scale-storage-and-access) shows
-what can change with a different representation and read order.
+### What can replace local memory?
+
+| Decision | Established result | Boundary |
+|---|---|---|
+| Which distinctions survive? | [Final answers](../results.md#whole-vector-replay) can force retention even after a projection. [Trained weights](../applications.md#trained-terminal-test) retain a weaker [replay bound](../results.md#replay-control). | The operator admits more inputs than a generator may reach. |
+| Can a producer restore them? | [Residual paths](../results.md#regeneration-across-residual-blocks) change what to retain. [Group overlap](../results.md#early-group-release) leaves a leading cost. | Direct products and specified forms of persistent state. |
+| Can precision change that decision? | [Scale storage](../results.md#scale-storage-and-access) depends on the allowed scales and access order. [Matrix delivery](../results.md#reuse-and-the-projection-deadline) can favor a wider code. | One fixed FP4 contract in SANA. The initial conversion and the BF16 SDXL comparison are separate. |
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a

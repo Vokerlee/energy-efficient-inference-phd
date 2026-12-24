@@ -99,9 +99,9 @@ wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 [Overlap](history/V5.md#v5-012) can remove the advantage.
 [Placement](history/V3.md#v3-012) shifts thresholds
 on shared records.
-[Completion](history/V1.md#v1-031) depends on paths,
-ports and scheduling. [SANA](../results.md#recomputable-data)
-allows sign recovery and alternative static orders.
+[Completion](history/V1.md#v1-031) depends on service.
+[SANA](../results.md#recomputable-data) allows sign recovery.
+[Reuse](history/V5.md#v5-021) can replace a codec.
 [Shared conditioning](history/V5.md#v5-008) limits refinements.
 [Recomputation](history/V5.md#v5-020) favors older state.
 [Overlap](history/V2.md#v2-186) preserves the leading cost.
