@@ -152,6 +152,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 61. [How a shared input limits precision exceptions](core/how-a-shared-input-limits-precision-exceptions.pdf) · [TeX](core/how-a-shared-input-limits-precision-exceptions.tex) | Derive incompatible warnings from graph coefficients. One fixed bank of weights separates zero, one, two and three bits of control before the dot. |
 | 62. [When one result slot replaces advance information](core/when-one-result-slot-replaces-advance-information.pdf) · [TeX](core/when-one-result-slot-replaces-advance-information.tex) | Test whether current eligibility suffices to meet a deadline. At fixed finite depth one extra slot can replace a growing advance message. |
 | 63. [When saving a matrix issue changes the inverse transform](core/when-saving-a-matrix-issue-costs-an-output-slot.pdf) · [TeX](core/when-saving-a-matrix-issue-costs-an-output-slot.tex) | A two-bank factorization sustains every activation length under a port contract where all fixed square layouts can fall behind. |
+| 64. [Which reads can save a discarded matrix result?](core/which-reads-can-save-a-discarded-matrix-result.pdf) · [TeX](core/which-reads-can-save-a-discarded-matrix-result.tex) | Test a schedule even against nonlinear adaptive updates. Construct one-write streams and trade cells for read ports at fixed rank. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

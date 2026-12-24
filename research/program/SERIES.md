@@ -11,8 +11,8 @@ condition is necessary but does not itself give priority or authorize work.
 **Status.** consolidated
 
 **Conclusion.** What must survive a cut depends on the later receivers and
-legal continuations. A numerically acceptable summary must also support
-future updates and causal decisions. Independent cut minima can conflict.
+legal continuations. [Reader directions](history/V2.md#v2-183) can rule out even
+adaptive reads. Independent cut minima can conflict.
 For one cut, a common receiver space yields an exact linear construction.
 With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
 also prices arbitrary binary route queries and exact finite codes.

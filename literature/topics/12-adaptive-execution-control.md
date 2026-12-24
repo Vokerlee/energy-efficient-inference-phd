@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Appuswamy and Franceschetti](../papers/2014-appuswamy-linear-computation.md) give the network computation baseline for fixed linear routes. Check whether a full fresh input at every write precludes a gain from adaptive reads.
+
 [Boyar et al.](../papers/2016-boyar-online-advice.md) survey advance information for online decisions. Charge the information needed before an irreversible choice separately from its physical delivery.
 
 [Sequential coding for computing](../papers/2016-wang-sequential-coding.md) gives the single-receiver cache and update comparison. A selector must still produce any assumed early information within its service window.

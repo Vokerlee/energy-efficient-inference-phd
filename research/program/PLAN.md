@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which restrictions on the consumer survive changes of arithmetic graph?
-- **Known.** [Advance flags](../results.md#when-storage-replaces-prior-knowledge) can matter on fixed schedules. [A volume example](../results.md#reassociating-the-receiver) supplies flags in preparation but changes the downstream graph.
-- **Next.** Reassess the contribution against the strongest compiler. Seek a common limit or design rule across legal realizations, including forwarding and shared partial sums.
-- **Stop.** A better order for the same layer cannot resolve this question. Require a statement that distinguishes a physical limitation from a restriction of the representation.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What can quantization change in the read and storage requirement itself?
+- **Known.** [Full-word updates](../results.md#reading-before-overwrite) admit a static compiler on every adaptive trace. Packing two short symbols breaks its converse.
+- **Next.** Price the information that has to survive one or more overwrites using the legal code sets, the actual readers and the final receiver. Require a matching construction or a separation from a strong compiler.
+- **Stop.** A new packing example alone does not settle the question. Identify where width or source dependence actually changes a design decision.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Separate real demand from a possible worst case. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A slot can change whether advance flags are needed. | Establish when flags actually arrive. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Reader directions price one-write service. | Relax full-word independence. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A trained bank rules out a proposed safeguard. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
 | [V5 · Application](ASSESSMENT.md#v5) | A factored inverse sustains all issue lengths. | Compare more general receiver graphs. |
