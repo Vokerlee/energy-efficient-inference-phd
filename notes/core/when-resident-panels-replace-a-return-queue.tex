@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When resident panels replace a return queue\\
+\large A sharp compiler comparison for spatial accumulation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A dense matrix issue can feed several independent vector updates.
+A long run of such results appears to require either a different
+representation or a large return buffer. A compiler can interrupt
+the run by issuing another resident weight panel. The ability to
+overwrite that second panel then limits how much buffering can
+be saved. This note prices that limit under a fixed service contract.
+
+\section{Two resident panels}
+
+A panel is a set of weights loaded together. Its context remains
+occupied until a fixed hold after its last use. Each panel is
+loaded once, produces $n$ vectors and can be selected on every
+issue while resident. One epoch issues one complete vector or
+contributes to programming a context. Each load occupies $p$
+consecutive epochs and excludes all issues. The hold lasts $r$
+epochs, $0\le r\le n$. There is no idle epoch. A fixed pipeline
+delay translates the entire calendar of returns without changing
+the gaps between them.
+
+The vector store serves $c$ units of work per epoch. Every
+arrival costs at least $\ell$ and at most $f$ units, with
+$\ell\le c<f$. Costs can include unusable lanes when two writes
+must share a source. The compiler chooses the panel order and
+may interleave resident panels. No contributions are combined
+before reaching their own final addresses. Let $B$ be the peak
+number of unfinished vectors at epoch boundaries, including any
+delayed head registers. It excludes the current input while being
+served. An unfinished vector accounts for at most $f$ outstanding
+units. The bound concerns ordinary vectors stored intact.
+
+\begin{theorem}[Two ways to expose a burst]
+If at least three panels each require $f$ units for every issue
+and the device has two contexts, every such schedule satisfies
+\[
+ fB\ \ge\
+ \left[\min\left\{(f-c)r,\,
+        (f-c)n-(c-\ell)(n-r)-cp\right\}\right]_+ .
+\]
+Here $[x]_+=\max(0,x)$. The inequality needs no assumption of
+first-in first-out service or of contiguous panel runs.
+\end{theorem}
+\begin{proof}
+Take the first of these heavy panels to finish, denoted by $H$.
+Some later programming is necessary since at most one other
+unfinished panel can be resident at its last issue. Consider the
+interval from the first to the last issue of $H$, inclusive.
+
+If a companion used in this interval is overwritten in the
+interval, or in the first load after it, the last $r$ epochs
+before that overwrite must issue only $H$. Indeed after the
+companion's last use no other slot could be programmed without
+losing $H$. In the second case there is no intervening load by
+definition. A further use of that companion after $H$ finishes
+could not be followed by a positive hold before this load, since
+there would be no work to issue. For $r=0$ the conclusion is
+trivial. The forced run leaves at least $(f-c)r$ work.
+
+Otherwise at most one companion contributes inside the interval.
+At most one load can occur there, programming the other context
+before its first use in the interval. Any panel so loaded must
+eventually be used and cannot be discarded unused. If there is a
+contributing companion, the next load overwrites $H$. At least
+$r$ companion issues must remain after the last $H$, since no
+other work can fill that hold. At most $n-r$ therefore appear in
+the interval. Even granting all their spare service and a full
+programming gap, the remaining work is at least the second term.
+If there is no companion contribution, dropping its spare service
+only strengthens the bound. Divide by the maximum outstanding
+work per vector.
+\end{proof}
+
+The first obstruction is a long forced run. The second is too
+little light work available before the heavy panel retires.
+Counting total input bytes, total writes or peak arithmetic alone
+cannot distinguish these cases.
+
+\section{Attainment on an inverse with eight output sites}
+
+Use the common-code grid from the
+\href{a-four-destination-inverse-for-volume-filtering.pdf}{three-axis inverse}.
+In one dimension the matrix
+$D=\left(\begin{smallmatrix}2&1&1&0\\0&1&-1&-2\end{smallmatrix}\right)$
+has two one-destination and two two-destination columns.
+Thus $D^{\otimes 3}$ gives $8,24,24,8$ panels of fanout
+$1,2,4,8$, respectively. Spatial accumulation updates one bank per
+destination. Each bank accepts one read-modify-write per frame
+with forwarding. Two frames form one epoch. Two independent bank
+updates are available per frame. A return holds 128 signed
+32-bit integers, hence 512 bytes. Assume switching between resident
+weights does not flush the pipeline.
+
+Take $n=512$, $p=128$ and $r=192$, corresponding to 256 programming
+frames and 384 frames of hold. Two address lanes give $c=4$ and
+$f=8$. If the lanes can use two sources, $\ell=1$. If they share
+a source, charge even a single write as two units because the
+other lane cannot serve a different vector in that frame. Then
+$\ell=2$ and $f$ is unchanged.
+\[
+ \begin{array}{c|rrr}
+ \ell & (f-c)r &(f-c)n-(c-\ell)(n-r)-cp & B\text{ at least}\\\hline
+ 1 &768&576&72\\
+ 2 &768&896&96
+ \end{array}
+\]
+
+\paragraph{Two sources, two contexts.}
+Write $P_X$ for a load, $H$ for an eight-destination issue and
+$L$ for a one-destination issue. Superscripts indicate repetition.
+Use this word once per heavy panel, taking a fresh light panel
+each time:
+\[
+ P_H\ H^{128}\ P_L\ (HLHLHLL)^{80}\ H^{144}\ L^{192}.
+\]
+The initial run leaves 64 vectors which the load clears. Each
+seven-issue group consumes exactly its available service.
+The last heavy run leaves 72 vectors. Each light issue frees
+three updates over two frames, so the final 192 issues clear
+all 576 updates. The heavy slot is now reusable. Before the
+next light load, the heavy load and initial run give 256 epochs
+of separation from the previous light issue.
+
+\paragraph{Address feasibility.}
+Number banks cyclically from the light bank. In the repeated
+group write each heavy vector in the order $0,\ldots,7$. Give the
+light result the first write in its first frame and use spare
+lanes for the oldest heavy work. The single heavy writes paired
+with a light write are at banks $4,3,2,5$. For the final 72
+queued vectors, repeat starting offsets $(1,2,0)$ and take the
+eight banks in cyclic order for each. In each three-vector group
+the heavy offsets paired with a light update are respectively
+$(0,3,6)$, $(1,4,7)$ and $(2,5)$ relative to their starting
+positions. None maps to the light bank. The one within-frame
+crossing from the first to the second vector uses banks 0 and 2.
+In the last heavy run serve its first 72 vectors in ordinary
+order and retain the other 72. This needs access to two sources
+at a crossing, including the next queue head.
+
+\paragraph{One source, two contexts.}
+Take distinct two-destination panels $A,B'$:
+\[
+ P_H\ H^{128}\ P_A\ (HAA)^{128}\ A^{256}\
+ H^{192}\ P_{B'}\ H^{64}\ (B')^{512}.
+\]
+Each light arrival consumes one full frame and frees the other.
+The forced heavy run of 192 epochs leaves 96 vectors. Programming
+the next panel drains 64, and the next heavy run adds 32.
+The final light run suffices to drain everything. The hold
+before reusing the companion is exactly 192 epochs.
+
+\paragraph{Two sources, three contexts.}
+With one extra context use
+\[
+ P_H\ P_L\ P_A\ (HLHLA)^{256}\ A^{256}.
+\]
+Unfinished work in each repeated group is $4,1,5,2,0$ units.
+The remaining unit of the first heavy result is finished with
+the next heavy arrival. Only one vector remains at any boundary.
+A heavy arrival cannot finish in one epoch, so one is optimal.
+The last 256 light issues make the earlier contexts reusable.
+After the first two loads of the next group the third context
+is also free.
+
+In all three constructions repeat the word eight times. The
+remaining panels have fanout at most four. Alternate the first
+two contexts for those loads and issue each such panel in full.
+All schedules take $64(256+2\cdot512)=81920$ frames through
+the final issue. No output queue survives the corresponding
+final return interval.
+
+\section{Changing numerical labels without enlarging the queue}
+
+\begin{theorem}[Refinement of a return]
+Suppose a parent result with at most $2c+1$ distinct destinations
+is replaced by products for disjoint destination subsets covering
+that set. All use the same resident weights. Suppose an isolated
+child with at most $c$ destinations fits one issue epoch, and
+any subset of a feasible set of writes is feasible.
+An arbitrary parent schedule can serve all such replacements
+without increasing the number of pending vectors. It needs one
+additional issue epoch per additional child.
+\end{theorem}
+\begin{proof}
+At most one child can exceed $c$ destinations. Keep that child
+in the parent slot, choosing any child if all are small. Delete
+all writes outside its destinations from the original schedule.
+Insert the other children immediately before that issue, serving
+each in its own new return epoch and leaving the old queue alone.
+Inserting before the issue preserves the time from the last use
+of each panel to its overwrite, or lengthens it. Translate all
+new slots by the same pipeline delay for the return stream.
+At most one delayed vector replaces each delayed parent.
+\end{proof}
+
+The theorem applies to
+\href{what-a-window-code-must-tell-the-accumulator.pdf}{different
+window codes} on the specified grid. It needs every label's
+operands ready and an issuer that can group the children. It
+does not require the accumulator to reconstruct their sum as
+a single common-code value. Their numerical contents can differ.
+The disjoint masks route each value to its own output.
+
+Consequently, when common codes remain possible and the number
+of issues may grow by exactly the extra products, the common case
+sets the exact worst-case spatial payload for this family.
+The compiler need only know the current partition before emitting
+its children. It must still supply the labels, addresses and
+corresponding activations. If a parent loses all children, the
+proof permits retaining its empty slot. It does not justify
+compressing that slot out of the calendar.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Control & Contexts & Pending vectors & Payload\\\midrule
+Contiguous spatial, long heavy run &2&256&128 KiB\\
+Interleaved spatial, shared source &2&96&48 KiB\\
+Interleaved spatial, two sources &2&72&36 KiB\\
+Interleaved spatial, two sources &3&1&512 B\\
+Selected integer basis, immediate &2&0&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Architecture decision.}
+With one fixed layout, all partitions and minimum total work,
+the singleton partition forces spatial coordinates up to scaling
+and permutation. Thus the spatial lower bounds also apply to a
+single fixed layout in that contract. With immediate service
+and selectable coordinates, fourteen choices suffice and are
+necessary. These endpoints are exact. They do not determine
+the best intermediate combinations of choice and buffering.
+
+One extra 64 KiB weight context costs more payload storage than
+either two-context queue. If an ordinary queue with the required
+bandwidth is available, spatial scheduling already sustains the
+matrix cadence and avoids the layout decoder. Otherwise the
+selected basis removes the delayed payload. This comparison
+separates the need for an extra connection from the amount
+of storage. It excludes tags, head staging, routing cost, weight
+selection timing, activation preparation and the final output
+drain. A third context already present for another purpose can
+change the preferred implementation. Additional panel loads,
+arbitrary gaps, a shorter hold, fusion of returns, data-dependent
+skips or backpressure change the problem.
+
+\paragraph{Provenance.}
+The \href{a-four-destination-inverse-for-volume-filtering.pdf}{contiguous
+schedule} supplies the integer inverse, queue control and common
+timing assumptions. The two-context lower bound, constructions
+and refinement argument are derived here. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-24-interleaved-volume-return/README.md}{event traces and reproducible checks}
+verify all 110592 destination writes, panel holds and pending
+counts for each common-code construction. They establish attainment
+in the calendar model. Optimality and the extension to split
+labels follow from the proofs above, without a claim about
+measured chip performance.
+\end{document}

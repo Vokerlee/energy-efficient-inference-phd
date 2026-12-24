@@ -26,6 +26,10 @@ schedule can repay activation preparation.
 [Intersect possible window groups](../results.md#information-for-the-accumulator)
 before assigning a layout. A design that respects each grouping
 separately may have no common implementation at the same work.
+[Allowing delayed writes](../results.md#when-the-compiler-absorbs-the-burst)
+turns the same decision into a queue bound. Use interleaved weight
+panels as the compiler control. A larger pending store can eliminate
+the need to select a different basis for each label pattern.
 
 **From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 give a common interface over legal implementation menus. The

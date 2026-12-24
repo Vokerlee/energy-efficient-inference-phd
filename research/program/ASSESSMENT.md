@@ -140,17 +140,17 @@ the result. Test competing schedules at equal quality.
 
 **Answer.** Partial. SANA and LTX allow caption reuse and regeneration.
 In [SDXL](../results.md#spatial-admission), partial GroupNorm readiness
-and weight bounds affect correction admission. [Serial issue](../results.md#projection-service)
-reproduces the state. [Video replay](../applications.md#temporal-projection)
+and weights affect admission. [Serial issue](../results.md#projection-service)
+reproduces the state. [Video](../applications.md#temporal-projection)
 needs no correction. [Shared storage](../results.md#operand-residency)
-can protect a repeatedly read source in SANA. Interleaving limits the gain.
+protects a reused SANA source under limited interleaving.
 [Two cuts](../results.md#two-cuts-of-an-expansion) price a sector path
 against all fixed splits below an extra weight change.
 [Overlap](../results.md#overlap-and-bank-choice) can favor a switch.
 [Live values](../results.md#permanent-slots-and-live-copies) determine
 the physical slots and copy cost at full occupancy.
 [Window codes](../applications.md#window-code-check) attain the
-response rank. Rare mixed steps limit the benefit on this sample.
+response rank. Mixed steps were rare.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -160,8 +160,9 @@ response rank. Rare mixed steps limit the benefit on this sample.
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 [Volume return](../applications.md#volume-return-path) gives a
-conditional schedule and a matching spatial queue control.
+conditional schedule. [Interleaving](../applications.md#interleaved-returns)
+attains the spatial queue lower bound under a fixed hold.
 
 **Missing.** Test the assumptions on live storage and mixed codes.
 
-**Reviewed through.** [V5-016](history/V5.md#v5-016).
+**Reviewed through.** [V5-017](history/V5.md#v5-017).
