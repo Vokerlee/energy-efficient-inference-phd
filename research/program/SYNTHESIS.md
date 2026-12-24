@@ -32,6 +32,11 @@ future separately can also underprice it when a choice is irreversible.
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
 
+**What transfers.** [A trained suffix](../results.md#trained-terminal-contrast)
+still needs distinct states when different inputs require different
+separating continuations. Derive which information survives before
+assuming that one continuation supplies every desired symbol.
+
 **From the last observation.** [A normalized output](../results.md#whole-vector-replay)
 can impose a large state even if the remaining signals affect
 only the means. A column read serves many potential queries.

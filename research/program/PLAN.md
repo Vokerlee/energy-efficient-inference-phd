@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a trained terminal projection still expose separate groups through a change in normalization statistics?
-- **Known.** [A final BF16 output](../results.md#whole-vector-replay) imposes an exact storage decision for constructed coefficients. [Recombination](../results.md#normalization-and-a-projected-skip) can erase intermediate distinctions.
-- **Next.** Seek an output contrast robust to the other groups and finite rounding. Separate legal suffix inputs from reachable trained activations. Price rereads only after establishing what must be retrieved.
-- **Stop.** A shape match, nonzero weight or numerical difference before the final observation is insufficient. Report when the contrast test is inconclusive.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). What can a memory designer infer from distinguishable outputs when the separating continuation depends on the input pair?
+- **Known.** [Trained weights](../results.md#trained-terminal-contrast) preserve a storage lower bound on a constructed domain. [Whole-record replay](../results.md#whole-vector-replay) assumes a common request.
+- **Next.** Derive a resource statement that survives legal order changes, later reads or source restrictions. Expose which assumption buys a stronger claim.
+- **Stop.** A larger catalogue of pair witnesses alone cannot justify a replay path. Do not equate operator-domain guarantees with trained reachability.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Label geometry changes packets at fixed width. | Show which classes a deployed graph needs. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Replace the constructed coefficients. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Trained weights and actual readers remove two guards. | Price a surviving choice on reachable inputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price replay without assuming independent requests. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | Block selection changes a slot under two accuracy obligations. | Establish both obligations and contention in one graph. |
 

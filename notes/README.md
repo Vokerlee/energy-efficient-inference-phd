@@ -14,7 +14,8 @@ Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For a calculation from the final output to a banked memory, start
-with step 71. Compare step 67 for a different rule about access.
+with step 71. Step 72 tests the storage prediction under trained
+coefficients. Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
 decision with arbitrary scalar maps. Step 69 explains the role of
@@ -167,6 +168,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 69. [What does a scale cost at fixed output error?](core/what-a-scale-costs-at-fixed-output-error.pdf) · [TeX](core/what-a-scale-costs-at-fixed-output-error.tex) | Derive the minimum number of legal responses along a direction of ambiguity. A hidden scale changes the packet even when the arithmetic fits. See the [scale test](supporting/when-scaling-attains-the-independent-set-bound.pdf). |
 | 70. [When a range test removes the scale field](core/when-a-range-test-removes-the-scale-field.pdf) · [TeX](core/when-a-range-test-removes-the-scale-field.tex) | Choose the quantizer before counting answers. Derive which error envelopes fit a slot and when no coordinatewise map can match a block decision. |
 | 71. [When normalization forces replay](core/when-normalization-forces-replay.pdf) · [TeX](core/when-normalization-forces-replay.tex) | A change of mean selects the visible group at a rounded RGB output. Derive when to store parities and when to spill compressed rows under adaptive reads. |
+| 72. [When the last projection needs the early channels](core/when-the-last-projection-needs-the-early-channels.pdf) · [TeX](core/when-the-last-projection-needs-the-early-channels.tex) | A two-continuation test through trained normalization, SiLU, convolution and final rounding. A storage lower bound survives without a common group request. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

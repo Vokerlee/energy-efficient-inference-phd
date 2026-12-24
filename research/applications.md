@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Trained terminal test
+
+[Protocol, certificates and audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md) test the
+[contrast condition](results.md#trained-terminal-contrast) on
+the archived SDXL suffix with four trained parameter arrays.
+At the first-half cut the frozen comparison is 25,165,824 bits.
+The verified lower bound is 27,103,440 for BF16 output with
+a depth-11 FP32 sum and 25,539,780 at depth up to 1152.
+A clipped byte output, fixed background or equal-variance
+probes alone did not settle the same budget.
+
+The suffix receives constructed words. Equivalence of the final
+tensor is required. Reachability from a latent, perceptual fidelity,
+specific GPU semantics and performance are separate questions.
+
 ## Late group certificate
 
 [Final RGB and replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md) tests the

@@ -1,0 +1,265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When the last projection needs the early channels\\
+\large A spatial separation test for normalized, rounded outputs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an accelerator that sees the first half of a feature map
+before it knows the statistics of the entire normalization group.
+It could try to keep one three-channel result per site instead of
+the original channels. Even an arbitrary code using that much
+storage can be insufficient. We give a sufficient test under
+trained coefficients and a specified final arithmetic contract.
+The result concerns the input domain of a suffix, without a
+reachability assumption about a preceding generative network.
+
+\section{Only the final tensor is observed}
+
+At a cut, an encoder has the early sites but no later data. It
+keeps one state of at most $m$ bits, counting any early output,
+statistics and side information. No replay or recomputation from
+another copy is allowed. A continuation supplies the remaining
+sites. The final output, including specified rounding, must be
+reproduced for every legal input. If two early inputs have the
+same state, the two outputs must agree for every common
+continuation. Different pairs may be separated by different
+continuations.
+
+Let the early region be rectangular. At each site, group $g$
+has an independently chosen word from a finite alphabet.
+Every word has the same sum and sum of squares within its group.
+The later region permits independent settings $s_g$ for each
+group. These settings specify the later values, hence determine
+the group statistics independently of the early words.
+A sitewise transformation, possibly nonlinear and rounded,
+produces a vector $f_g(x,s_g)$ for word $x$.
+
+For a fixed output channel let $w_{g,k}$ be its convolution
+coefficients on group $g$ at tap $k$. At a position with an
+entirely early receptive field, the ideal pre-rounding result is
+\[
+  Y(X,s)=b+\sum_g\sum_k A_{g,k}(x_{g,k},s_g),
+  \qquad A_{g,k}(x,s_g)=w_{g,k}^{\mathsf T} f_g(x,s_g).
+\]
+Here $x_{g,k}$ denotes the word at the position accessed by tap
+$k$. The later sites affect the result only through the group
+settings. Accumulation error and output rounding are treated
+separately. The following test works one output channel at a
+time. The channel can depend on the pair of words.
+
+\newpage
+\section{How to isolate a group through a dense convolution}
+
+For each group choose one raster scan, with either direction
+on each axis. Use the corner tap $k_*$ that sees the last site
+of the patch in that scan. Vary words only at sites where that
+corner can be used without leaving the early region. Fix the
+remaining words identically across inputs. Different groups can
+use different scans.
+
+\begin{theorem}
+For every pair $x,x'$ of distinct selected words in group $g$,
+suppose two settings $a,b'$ of that group and an output channel
+give a contrast
+\[
+ D=\left|
+ [A_{g,k_*}(x,a)-A_{g,k_*}(x',a)]
+ -[A_{g,k_*}(x,b')-A_{g,k_*}(x',b')]\right|
+\]
+larger than the maximum contrast compatible with a final-output
+collision, using the upper bound in Section 4. If $n_g$ sites vary over $l_g$
+selected words in each group, then
+\[
+                        m\ \ge\ \left\lceil
+            \sum_g n_g \log_2 l_g\right\rceil.             \tag{1}
+\]
+\end{theorem}
+
+\begin{proof}
+Take any two different early tensors. Choose a group in which
+they differ, then its first differing site in the fixed scan.
+Place the chosen corner there. All other words of that group
+in the patch agree. Use the two continuations changing just
+that group, with the same background settings for both.
+The difference of the two ideal output differences equals the
+signed corner contrast. Equal words eliminate the other taps
+in that group. Unchanged settings eliminate the other groups
+even when their early words differ. The collision bound rules
+out identical rounded outputs in both continuations. Distinct
+tensors therefore require distinct states. Count their product.
+\end{proof}
+
+A change of corner for each pair \emph{within} the same group
+would invalidate the first-difference argument. The test builds
+a graph on words separately for each corner, with one edge for
+each certified pair. Choose a clique at a single corner.
+The test does not need the convolution as a whole to be
+invertible. Without the nonlinear operation or rounding, a
+change of mean at a fixed variance simply adds a constant
+independent of the word. Its contrast is then zero. Allowing
+variance to change tests another mechanism as well.
+
+\newpage
+\section{Steering the background without knowing its words}
+
+BF16 has wider bins for larger values. We need an upper bound
+on both ideal results for the \emph{first} early tensor under
+one common background. The background may depend on the
+particular pair under consideration. It need not be transmitted.
+All continuations used by the argument must belong to the
+declared domain.
+
+For a tap table $T_k(x)$ write
+$L(T)=\sum_k\min_x T_k(x)$ and $U(T)=\sum_k\max_x T_k(x)$.
+For each other group $j$ choose a finite path of permitted
+settings $s$. Suppress the output channel index and write
+$T_j(s)$ for its full tap table. Compute
+\[
+ \ell_j=\min_s U(T_j(s)),\qquad h_j=\max_s L(T_j(s)),
+\]
+\[
+ J_j=\max_{s\sim s'}\max\{|L(T_j(s)-T_j(s'))|,
+                         |U(T_j(s)-T_j(s'))|\}.
+\]
+Here $\sim$ means adjacent path settings and a singleton path
+has $J_j=0$. Each actual patch has some setting giving at most
+$\ell_j$ and one giving at least $h_j$. These bounds may overlap
+in the unfavorable order $\ell_j>h_j$.
+
+Let $T,T'$ be the two target tables and set
+\[
+\begin{aligned}
+ M&=(T+T')/2,\qquad V=\max\{|L(T-T')|,|U(T-T')|\}/2,\\
+ R&=\max\left\{0,\ b+U(M)+\sum_{j\ne g}\ell_j,\
+              -b-L(M)-\sum_{j\ne g}h_j,\
+              \tfrac12\max_{j\ne g}J_j\right\},\\
+ B&=R+V .
+\end{aligned}
+\]
+An empty maximum of jumps is zero. Start all other groups at low
+settings and walk to high settings one group at a time. If the
+midpoint of the two outputs crosses zero, one endpoint of the
+crossing has magnitude at most half the largest jump. If the
+midpoint stays positive use the initial endpoint. If negative
+use the final one. In all cases a legal common background has
+midpoint magnitude at most $R$. Both outputs therefore have
+magnitude at most $B$. No monotonicity of the activation or
+assumed distribution of the neighbors is required.
+
+This is an existence argument for separating two inputs.
+A running accelerator does not search for a convenient
+background. If the preceding network restricts the available
+settings or couples groups, this argument requires a new path
+in the restricted domain.
+
+\newpage
+\section{A checked rounding margin}
+
+The activation table already includes exact affine normalization
+followed by BF16 rounding and a correctly rounded BF16 SiLU.
+All weights and biases are rounded from FP32 to BF16.
+Let $E$ bound the remaining FP32 accumulation error for any
+patch and any chosen settings. Put $u=2^{-8}$ and $\eta=2^{-134}$.
+Rounding a finite number $z$ to nearest BF16 with gradual
+underflow changes it by at most $u|z|+\eta$, by the spacing
+within each exponent interval. Exclude overflow.
+
+Suppose two pre-BF16 values $z,z'$ have rounded values at
+distance at most $h$. If $|z|\le B+E$, the triangle inequality
+and $|z'|\le|z|+|z-z'|$ give
+\[
+ |z-z'|\le\frac{2u(B+E)+2\eta+h}{1-u}.
+\]
+Thus equality after both continuations is impossible when
+\[
+                D>4E+2\,\frac{2u(B+E)+2\eta+h}{1-u}.       \tag{2}
+\]
+For exact BF16 use $h=0$. To demand accuracy within $\tau$
+of the reference instead, use $h=2\tau$ as a sufficient test.
+For the optional byte observation, clip to $[-1,1]$, rescale
+to $[0,255]$ and round to nearest. Use $h=2/255$ only when
+$(1+u)(B+E)+\eta<254/255$ so the first input cannot give a
+saturating byte. The other input would have to yield the same
+interior byte.
+
+\paragraph{Accumulation.}
+Bound the sum of absolute product magnitudes by $T_{\rm abs}$
+including the bias. For each group maximize over its possible
+settings after summing tapwise maxima of absolute product sums.
+For a path of at most $d$ FP32 additions use
+\[
+        E=\frac{d\,2^{-24}}{1-d\,2^{-24}}\,T_{\rm abs}+2^{-132}.
+\]
+Indeed each exact product is multiplied by factors in
+$[1-2^{-24},1+2^{-24}]$ along its path, aside from underflow.
+Expand the product and bound the binomial coefficients by
+$d^j$ at order $j$. Products of two BF16 operands fit FP32
+precision away from underflow. There are at most 1152 products
+and 1152 additions. At most $2304$ additive errors of size
+$2^{-150}$ propagated through at most 1152 factors contribute
+less than $2^{-132}$. This calculation does not cover flush
+to zero, reduced precision inside a reduction, or an approximate
+nonlinearity. It gives a reference contract, not a description
+of a vendor kernel.
+
+\newpage
+\section{A trained projection and a failed extension}
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md}{experiment and independent check}
+use the pinned normalization and convolution of the last SDXL
+decoder block. The archive records the trace, source revision,
+array digests, frozen prediction and individual witnesses.
+No preceding model execution is used.
+
+The early sites comprise the first 512 rows of a 1024 by 1024
+map. Each group uses a subset of the four words
+$(v,-v,w,-w)$, $v,w\in\{-1,1\}$. Fix words at the two
+leading rows and columns in each group's scan. The remaining
+$510\cdot1022=521220$ sites per group have a preceding patch.
+Probe a target group by setting all its later entries to
+one of $-4,-2,-1,0,1,2,4$. For each other group the path
+changes the fraction of $+16$ among later values $\pm16$
+in steps of $1/64$. With later mean $a$ and second moment $b_2$,
+the full mean is $a/2$ and the variance is
+$(1+b_2)/2-a^2/4$. The denominator stabilizer is $10^{-6}$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Test & Certified pairs & Necessary bits at least\\
+\midrule
+BF16, $d=11$ &132&27\,103\,440\\
+BF16, $d=1152$ &117&25\,539\,780\\
+Opposite probes only, $d=11$ &99&23\,454\,900\\
+Clipped byte, $d=11$ &64&19\,806\,360\\
+Fixed zero background, $d=11$ &0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each reported count uses $\lfloor\log_2\prod_g l_g\rfloor$
+per variable site. With $d=11$, twenty groups certify four
+symbols each and twelve certify two. Their 52 bits per variable
+site exceed the budget of $48\cdot512\cdot1024=25\,165\,824$
+bits even after including the border in the budget. The larger
+depth still gives 49 bits per variable site. The three remaining
+tests are inconclusive at this budget. A zero lower bound here
+only reflects failure of these particular interval tests.
+
+The conclusion rules out an early three-BF16-channel representation
+at the stated cut. The
+\href{when-normalization-forces-replay.pdf}{earlier parity schedule}
+requires that a single continuation recover a complete group.
+The separating continuations here may depend on the pair of
+inputs. They do not prove that stronger property. Nor does the
+bound establish typical compression, the accuracy of generated
+images or a need for a particular hardware block.
+\end{document}

@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[The trained projection](results.md#trained-terminal-contrast)
+preserves a storage obstruction. Its proof needs only pairwise
+separation. A replay design requires a stronger access claim.
+
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early
 calculation. [The certificate](applications.md#late-group-certificate)

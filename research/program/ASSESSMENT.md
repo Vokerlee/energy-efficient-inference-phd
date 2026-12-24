@@ -79,10 +79,9 @@ price one-write streams.
 
 ## V3
 
-**Answer.** Partial. Predictions address
-late flags and incompatible service windows.
-Reusing development inputs
-cannot validate transfer.
+**Answer.** [A trained SDXL projection](../applications.md#trained-terminal-test)
+rules out a three-BF16-word state on the specified suffix domain.
+The byte test is inconclusive.
 
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
@@ -92,9 +91,8 @@ supports retention. Neither input changes the step.
 [SDXL](../results.md#normalization-and-a-projected-skip) supplies a join,
 without numerical separation evidence.
 
-[Independent issue search](../results.md#staged-operands) agrees on
-367 small budgets. A staged copy matches direct operand deadlines
-under two-bank and early-read conditions.
+[Issue search](../results.md#staged-operands) agrees on 367 budgets.
+Early reads with two banks can absorb the copy.
 
 The [gate selector](../results.md#gate-dependent-choice) matches the
 bound in four SANA calls, both controls in one.
@@ -113,7 +111,7 @@ old-code query in the inspected block.
 
 **Missing.** Price a surviving choice on reachable inputs.
 
-**Reviewed through.** [V3-016](history/V3.md#v3-016).
+**Reviewed through.** [V3-017](history/V3.md#v3-017).
 
 ## V4
 
