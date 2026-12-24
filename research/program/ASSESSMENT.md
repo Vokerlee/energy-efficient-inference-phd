@@ -78,15 +78,15 @@ price one-write streams.
 
 ## V3
 
-**Answer.** [A trained SDXL projection](../applications.md#trained-terminal-test)
-rules out a three-BF16-word state on the specified suffix domain.
-The byte test is inconclusive.
+**Answer.** For the [trained SDXL suffix](../applications.md#trained-terminal-test),
+BF16 rules out 3 MiB. Clipped bytes exclude
+[2 MiB](../results.md#replay-control) but leave 3 MiB open.
+Both use unrestricted inputs and no replay.
 
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
 
-The [video transfer](../applications.md#temporal-projection)
-supports retention. Neither input changes the step.
+[Video](../applications.md#temporal-projection) preserves the step.
 [SDXL](../results.md#normalization-and-a-projected-skip) supplies a join,
 without numerical separation evidence.
 
@@ -105,8 +105,8 @@ the movement law. [Bounded packets](../applications.md#activation-packets)
 preserve the INT8 result but still require a fallback at the chosen split.
 
 [LTX](../applications.md#trained-filter-control) needs no guard.
-[SANA](../applications.md#the-actual-residual-reader) has no extra
-old-code query in the inspected block.
+[SANA](../applications.md#the-actual-residual-reader) needs no extra
+old code in that block.
 
 **Missing.** Price a surviving choice on reachable inputs.
 
