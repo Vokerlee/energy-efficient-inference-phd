@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[An unrestricted protocol search](https://github.com/Vokerlee/tensor-inference-experiments/blob/7a6ba88caa443d85734630eea9e05f7f30936c78/reports/statistics/2026-12-24-request-capacity/README.md) checks
+[one early and late plan](../research/results.md#one-test-for-early-and-late-service).
+The control allows either endpoint to speak after every packet.
+Dependence of the source can change which endpoint should lead.
+
 [Short activation products](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-24-folded-volume/README.md) test
 [an alternative inverse](../research/results.md#reassociating-the-receiver).
 Earlier flags come from ordinary preparation. Two temporary banks let

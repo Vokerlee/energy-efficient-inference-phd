@@ -47,8 +47,9 @@ real consumer.
 
 ## V2
 
-**Answer.** Partial. [Receiver limits](../results.md#precision-by-producer-order)
-select protected groups. Producer order prices observation and release.
+**Answer.** [One plan](../results.md#one-test-for-early-and-late-service)
+prices early transfer, storage and dialogue for independent fields.
+[Precision](../results.md#precision-by-producer-order) selects groups.
 [Graph release](../results.md#graph-release) optimizes backing over row orders.
 [One global event](../results.md#one-global-dependency) prices repeated DAGs.
 [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
@@ -57,7 +58,7 @@ derive hardware from lifetimes and service windows.
 depend on possible receiver groups.
 [Slots](../results.md#when-storage-replaces-prior-knowledge) trade for
 advance flags. [Reader directions](../results.md#reading-before-overwrite)
-yield a compiler and a sharp port bound for one-write streams.
+price one-write streams.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -70,9 +71,9 @@ yield a compiler and a sharp port bound for one-write streams.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive the effect of code width and coupled inputs.
+**Missing.** Derive the fields from less restrictive receivers.
 
-**Reviewed through.** [V2-183](history/V2.md#v2-183).
+**Reviewed through.** [V2-184](history/V2.md#v2-184).
 
 ## V3
 
