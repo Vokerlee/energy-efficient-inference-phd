@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Binary32 return budget
+
+[The joint warning proof](results.md#graph-sharing-and-exceptional-returns)
+adds a numerical interface to the [staged integer plan](#volume-return-path).
+A naive protection of eight planes consumes 32768 extra issue
+frames in the 512-tile, eight-group calculation. With one bit,
+four reductions over high digits during preparation can reduce
+that charge to 16384 frames, leaving 9264 frames before the free
+direct floor. With three bits the remaining margin is 21552.
+The result is a budget for exposed observation and conversion
+costs. It assumes exact operand delivery including 13-bit weights.
+No speed or frequency of warnings is measured. First discharge
+every column that is already safe from a bound on its weights.
+
 ## Interleaved returns
 
 [Frame checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-24-interleaved-volume-return/README.md) attain the

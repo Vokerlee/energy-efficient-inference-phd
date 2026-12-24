@@ -12,6 +12,38 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+## Which costs can share a budget?
+
+The central question is which hardware resources two operations
+can share while meeting a numerical contract and a deadline.
+A local maximum per operation can overprice a device. Planning each
+future separately can also underprice it when a choice is irreversible.
+
+| Decision | What must come from the graph | What the design can exchange |
+|---|---|---|
+| Before a matrix issue | [Can warnings occur together?](../results.md#graph-sharing-and-exceptional-returns) | Early information against extra exact returns |
+| Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |
+| Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
+| Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
+
+**Use one admissible execution.** First derive the legal joint
+demands. Then group the cases still indistinguishable when each
+action is due. For each group seek a common implementable action,
+including its state and ports. Test a compiler with the same
+information before adding hardware. A saving is usable only if the
+residual schedule meets the final deadline and receiver contract.
+
+**Do not add the best numbers.** The binary32 warning proof uses
+a common input code. The fourteen-layout result allows different
+window codes and assumes exact products. The interleaving result
+prices delays under a fixed issue contract. No joint timing claim
+follows by combining the three minima. The immediate test for the
+floating-point path is whether a static weight certificate removes
+the need for dynamic control. An exact native integer return is
+another control.
+
+## From numerical choices to service
+
 **From the receiver to arithmetic.** [Window codes](../results.md#minimal-filtering-under-different-window-codes)
 can disagree on the same input. A common filter grid attains the
 sum of the local response dimensions. Its attainable throughput
