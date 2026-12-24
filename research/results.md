@@ -29,6 +29,9 @@ magnitude above the binary32 consecutive-integer limit. All-even
 columns are safe here. Independent input patches can
 require all eight together. This statement concerns fixed radix-32
 digits, exact raw binary32 returns and protection by channel splitting.
+[The trained LTX bank](applications.md#trained-filter-control)
+gives zero vulnerable columns under the declared weight encoding.
+In that case a static certificate dominates the observer.
 
 ## When the compiler absorbs the burst
 

@@ -12,6 +12,8 @@ fixed-weight example where eight separately necessary precautions
 cannot all be necessary on the same input. It prices the observation
 needed to choose before the dot. Start with the
 [decision and its limits](research/program/SYNTHESIS.md#which-costs-can-share-a-budget).
+[Testing the trained bank](research/applications.md#trained-filter-control)
+eliminates this particular need for adaptation on the selected LTX layer.
 
 [Window-dependent quantization](notes/core/window-dependent-quantization-and-minimal-filtering.pdf) gives the exact
 product count for overlapping receivers on a common transform grid.

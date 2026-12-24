@@ -41,6 +41,9 @@ follows by combining the three minima. The immediate test for the
 floating-point path is whether a static weight certificate removes
 the need for dynamic control. An exact native integer return is
 another control.
+The [trained LTX check](../applications.md#trained-filter-control)
+eliminates every split on the selected layer. Stop that branch even
+though the exact separation for constructed weights still holds.
 
 ## From numerical choices to service
 
