@@ -7,6 +7,10 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Result storage and advance information](notes/core/when-one-result-slot-replaces-advance-information.pdf)
+derive when a controller can match an informed schedule. One extra
+slot can change whether future input flags are needed at all.
+
 [What graph sharing buys](notes/core/how-a-shared-input-limits-precision-exceptions.pdf) gives a
 fixed-weight example where eight separately necessary precautions
 cannot all be necessary on the same input. It prices the observation

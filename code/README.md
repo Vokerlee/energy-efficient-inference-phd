@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Result credit and advance information](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8d9b1ef2f85c3136afc8656863f851a91b4304f/reports/statistics/2026-12-24-result-credit-information/README.md) tests
+[online placement of flexible work](../research/results.md#when-storage-replaces-prior-knowledge).
+The checked fixture distinguishes slot ownership and information timing.
+
 [Static LTX return certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/731a6d6b4cd19dd887e083fd0b6d4cc6454211e1/reports/statistics/2026-12-24-ltx-static-return/README.md) tests
 [fixed-bank vulnerability](../research/results.md#graph-sharing-and-exceptional-returns).
 The norm bound suffices at the chosen upsampler. No adaptive

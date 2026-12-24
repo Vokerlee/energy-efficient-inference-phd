@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Result slot control
+
+[Calendar, prefix game and counterexamples](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8d9b1ef2f85c3136afc8656863f851a91b4304f/reports/statistics/2026-12-24-result-credit-information/README.md) check
+[the path and slot results](results.md#when-storage-replaces-prior-knowledge).
+The tests cover 18396 unlimited flag instances and 49968 finite
+calendars. For six pairs with three later options and depth eight,
+the common informed deadline is 361 ticks. The best uninformed
+guarantee is 364. An additional slot permits 358. The fixture
+fixes issue order and the time when each flag is available. If all
+activations are prepared and labelled before commitment, the
+information obstruction need not exist.
+
 ## Trained filter control
 
 [Fixed-bank audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/731a6d6b4cd19dd887e083fd0b6d4cc6454211e1/reports/statistics/2026-12-24-ltx-static-return/README.md) ·

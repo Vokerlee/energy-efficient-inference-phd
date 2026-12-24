@@ -53,7 +53,9 @@ select protected groups. Producer order prices observation and release.
 [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 derive hardware from lifetimes and service windows.
 [Common layouts](../results.md#information-for-the-accumulator)
-are constrained by all possible receiver groups at decision time.
+depend on possible receiver groups.
+[Ordered effects](../results.md#when-storage-replaces-prior-knowledge)
+permit causal selection. A slot can replace advance information.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -66,10 +68,9 @@ are constrained by all possible receiver groups at decision time.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Validate reachable inputs, deadlines and competing
-schedules. Fixed weights can remove the rank bound.
+**Missing.** Establish actual flag availability and competing orders.
 
-**Reviewed through.** [V2-181](history/V2.md#v2-181).
+**Reviewed through.** [V2-182](history/V2.md#v2-182).
 
 ## V3
 

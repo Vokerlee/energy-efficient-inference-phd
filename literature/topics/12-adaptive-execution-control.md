@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Boyar et al.](../papers/2016-boyar-online-advice.md) survey advance information for online decisions. Charge the information needed before an irreversible choice separately from its physical delivery.
+
 [Sequential coding for computing](../papers/2016-wang-sequential-coding.md) gives the single-receiver cache and update comparison. A selector must still produce any assumed early information within its service window.
 
 [`zheng2026trustworthyexecution`](../papers/2026-zheng-efficient-trustworthy-embodied.md): Joint precision, computation and verification decisions already have a cross-layer survey formulation.
