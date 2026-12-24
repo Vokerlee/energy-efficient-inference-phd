@@ -132,11 +132,13 @@ separately bounds adaptive weight reads and sizes a signed correction.
 [Resident selection](../results.md#weight-residency-as-an-alternative)
 changes the graph cuts themselves at the same numerical contract.
 
-**Missing.** Determine whether the graph-dependent service rule survives
-a receiver that permits different routes at equal quality. Separate the
-joint rule from established search bounds before claiming priority.
+[Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
+prices exact narrow products separately from known precision allocation.
 
-**Reviewed through.** [V4-023](history/V4.md#v4-023).
+**Missing.** Joint digit sharing and nonminimal formulas may improve
+the result. Test competing schedules at equal quality.
+
+**Reviewed through.** [V4-024](history/V4.md#v4-024).
 
 ## V5
 

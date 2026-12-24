@@ -1,5 +1,7 @@
 # 10 — Fast matrix multiplication for neural inference
 
+[Liu](../papers/2026-liu-precision-complexity.md) studies formula choice under precision budgets. Distinguish quantizing a completed product from representing both operands exactly before multiplying.
+
 [Quadratic complexity](../papers/2013-blaeser-quadratic-complexity.md) explains why divisions alone cannot bypass the continuous product bound. A shared record must serve all later choices.
 
 [Restricted biclique covers](../papers/2018-epasto-restricted-biclique.md): Verify which resource is restricted before importing complexity results.

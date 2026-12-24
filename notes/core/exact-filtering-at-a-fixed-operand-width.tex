@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rank}{\operatorname{rank}}
+\setlength{\emergencystretch}{2em}
+\title{What changes when the multiplier accepts only narrow integers?\\
+\large Sharp digit costs for separately reconstructed minimal filters}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A filtering algorithm can minimize the number of products over
+the rationals and require more narrow products than direct
+convolution. We derive two different results. A bound on the
+span of an integer operand applies to any fixed affine lowering.
+A separate result allows nonlinear digit encoders but requires
+each product of a minimum-rank filter to be reconstructed
+independently. It gives sharp counts on both sides of the
+two-dimensional to three-dimensional transition.
+
+\section{An input port as a constraint on the whole algorithm}
+
+Write a bilinear map as
+\[
+             y=\left(\sum_{i=1}^n x_i H_i\right)w .
+\]
+Each $H_i$ maps the weight vector to the output for input basis
+element $i$. The input coordinates vary independently over
+integer intervals of spans $D_i\ge1$ (maximum minus minimum).
+An issued scalar product has a single integer left operand of
+span at most $L_j$ and contributes in one fixed output direction.
+All input and weight preparation is separate, and the receiver
+recombines product results linearly. Allow input-only and
+weight-only offsets. They vanish after taking a difference
+in each argument, called a mixed difference below.
+Weight coordinates also vary independently over intervals of
+at least two consecutive integers.
+
+\begin{theorem}[Span bound]\label{th:span}
+If the left operands are affine on the input box, then
+\[
+             \sum_i D_i\rank H_i\ \le\ \sum_j L_j .
+\]
+When every operand can hold one coordinate but no sum of two
+distinct coordinate spans, at least $\sum_i\rank H_i$
+products are required. Equality is attainable with unrestricted
+rational weight forms and corresponding exact normalization.
+\end{theorem}
+\begin{proof}
+The coefficient of $x_i$ in operand $j$ is an integer because
+changing $x_i$ by one changes an integer code by that coefficient.
+The full box makes the span exactly the sum of absolute coefficients
+times $D_i$. Taking mixed differences with one unit step on coordinate
+$i$ and one on each weight shows that $H_i$ is a sum of rank-one
+matrices, one for each operand containing $i$. This holds even if
+the right codes are nonlinear. Charge each such operand $D_i$.
+No operand is overcharged. If each operand can contain only one
+coordinate, sum the ranks directly. Separate rank decompositions
+of the $H_i$ attain that count.
+\end{proof}
+
+For a direct stencil, $H_i$ has a one in a different tap column
+for each output using site $i$. Its rank equals that number of
+uses. For an ordinary matrix multiplication an input entry
+affects every column of its output row through distinct weights.
+In both examples the rank sum is the classical scalar product
+count. Thus a fixed affine encoder of a full-range signed
+eight-bit source into eight-bit operands cannot save products
+in either example. A range observation can restrict the box.
+A digit decomposition can be nonlinear. A shared auxiliary
+path computing an input-dependent weighted correction must be
+charged as additional coupling. The theorem does not exclude
+those alternatives.
+
+\section{Structure forced at the minimum rank}
+
+Consider $d$ axes, two adjacent outputs and three taps per axis.
+Put $S=\{0,1\}^d$, $K=\{0,1,2\}^d$, $P=\{0,1,2,3\}^d$ and
+$n=4^d$. For one channel and one filter,
+\[
+             y_s=\sum_{k\in K}x_{s+k}w_k,\qquad
+             H(x)_{s,k}=x_{s+k}.
+\]
+All coordinates range over $[-127,127]\cap\mathbb Z$.
+A wide product is the product of a scalar function of $x$ and
+a scalar function of $w$, in a fixed output direction. The same
+formula works for the entire box. Mixed differences require at
+least $n$ products because the $n$ matrices $H_i$ have nonempty
+disjoint supports. The tensor product of the usual $F(2,3)$
+construction attains $n$.
+
+\begin{lemma}[Rigidity at equality]\label{lem:rigid}
+With exactly $n$ products, the input and weight functions of
+each product are linear up to additive constants on their boxes.
+After centering at zero the result has the form
+\[
+ H(x)=\sum_{j=1}^n \ell_j(x) a_j b_j^\top .
+\]
+The rank-one matrices $a_j b_j^\top$ are a basis of the space of
+all $H(x)$, and the $\ell_j$ are the dual coordinate functionals.
+\end{lemma}
+\begin{proof}
+Center both arguments by mixed differences at zero. Evaluate at
+each weight unit vector to obtain a representation of $H(x)$ by
+$n$ fixed rank-one matrices. All must be independent and their
+span must equal the image of $H$, by dimension. The coefficients
+are therefore linear in $x$ with an invertible coefficient matrix.
+Now set $x$ to each input unit vector in the original centered
+formula, keeping $w$ arbitrary. Inverting that coefficient matrix
+isolates the output vector of each product times its centered
+weight function. Each output vector is nonzero and the target
+is linear in $w$, which proves the other assertion.
+\end{proof}
+
+\begin{lemma}[Operand supports]\label{lem:support}
+In any such basis each $\ell_j$ uses at least two input
+coordinates. At least $4^d-2^d$ weight forms use at least
+three taps. At least $2^d$ weight forms use all $3^d$ taps.
+\end{lemma}
+\begin{proof}
+Take one nonzero rank-one matrix $H(z)=a b^\top$. Along a
+chosen axis the overlap identities are
+\[
+ a_{0,s'} b_{i+1,k'}=a_{1,s'} b_{i,k'},\qquad i=0,1.
+\]
+The primes denote the indices on the other axes. If only one
+slice of $a$ is nonzero, the corresponding $b$ fibers are
+supported at just the first or just the last tap. Otherwise,
+choose a nonzero fiber of $b$. The identities force the two
+nonzero slices of $a$ to be proportional with a nonzero ratio
+$\lambda$, and every $b$ fiber then has successive ratio $\lambda$
+or is zero. Indeed a first nonzero entry strictly after tap zero
+would force the first slice of $a$ to vanish.
+Apply this reasoning on every axis. The tensor $z$ is a scalar
+times a product of length-four vectors, each an endpoint unit
+vector or $(1,\lambda,\lambda^2,\lambda^3)$. The weight form has
+the corresponding length-three factors. Its support is one or a
+power of three. Endpoint-only columns span at most $2^d$ dimensions.
+Projecting onto the $2^d$ input coordinates interior on every axis
+annihilates every column having an endpoint factor. This proves
+both weight statements.
+
+Suppose a dual functional used a single coordinate $p$.
+All the other $n-1$ basis columns would vanish at $p$.
+A product column vanishing there has at least one endpoint
+factor incompatible with $p$. On that axis it also vanishes at
+both interior positions. Thus every such column vanishes on the
+entire all-interior subgrid. They can span at most $n-2^d<n-1$
+dimensions, a contradiction.
+\end{proof}
+
+\begin{corollary}[Two-dimensional port widths]
+For $d=2$, exactly 16 single-product issues require at least
+10 signed bits on the activation side and 12 on the weight side.
+Both widths suffice together.
+\end{corollary}
+\begin{proof}
+At nine bits an activation operand has span at most 511 and
+can touch at most two coordinates of span 254. By
+Lemma~\ref{lem:rigid} it is affine. The rank sum in
+Theorem~\ref{th:span} is 36, greater than $2\cdot16$.
+At least one weight form touches all nine taps by
+Lemma~\ref{lem:support}. Its span in integer codes is at
+least $9\cdot254>2047$. Constant rescaling cannot evade the
+unit-step argument on either side. The construction below reaches
+magnitudes at most $4\cdot127$ and $9\cdot127$.
+\end{proof}
+
+\section{Exact digit cost without fixing the interpolation points}
+
+Choose any minimum-rank formula. Require that each of its
+products be recovered separately as a fixed linear combination
+of narrow products. A digit can be an arbitrary function of its
+own operand side. No narrow product is shared by distinct wide
+products. Within one side, allow fixed offsets, reductions and
+rescaling but no additional input--weight coupling. Count a
+fixed list issued for the entire input box. A data-dependent
+list is a different contract.
+
+\begin{theorem}[Sharp digit count]\label{th:digits}
+For $d=1,2,3$ the least number of signed eight-bit products under
+that contract is
+\begin{equation}
+                      3\cdot 4^d-2^d .                 \label{eq:cost}
+\end{equation}
+\end{theorem}
+\begin{proof}
+A linear form involving two independent full-range coordinates
+cannot be proportional to a centered eight-bit digit. Otherwise
+the uncentered digit is affine with at least two nonzero integer
+coefficients and span at least 508.
+
+Consider one nonzero rank-one target function $f(x)g(w)$ after
+centering. One digit product would require both factors to be
+proportional to centered digits. Two digit products still require
+at least one such factor. Indeed, if the two left functions are
+linearly independent and so are the two right functions, their
+two-term sum has rank two as a matrix of values on the two
+finite boxes. If a pair is dependent, the target factor on that
+side is proportional to a single digit. This argument also allows
+additive one-side offsets by taking mixed differences. By
+Lemma~\ref{lem:support}, every wide product requires at least
+two issues and at least $4^d-2^d$ require at least three.
+
+For equality use the one-axis activation and filter vectors
+\begin{align*}
+ u&=(x_0-x_2,\ x_1+x_2,\ x_2-x_1,\ x_1-x_3),\\
+ v&=(w_0,\ w_0+w_1+w_2,\ w_0-w_1+w_2,\ w_2).
+\end{align*}
+The endpoint filter factors have been divided out. With
+$p_i=u_i v_i$ the two outputs are
+\[
+           (2p_0+p_1+p_2)/2,\qquad(p_1-p_2-2p_3)/2.
+\]
+Use these transforms on each axis. Exactly $2^d$ filter forms
+are endpoints on every axis. The other forms have magnitude
+at most $3^d\cdot127\le3429$. All activation forms have magnitude
+at most $2^d\cdot127\le1016$.
+
+Write each wide value as $a=a_0+64a_1$, with $-32\le a_0<32$.
+The high digit has magnitude at most 54 and both the digits
+and their sum fit in eight bits. For a wide pair compute
+\[
+ p=a_0b_0,\quad q=a_1b_1,\quad r=(a_0+a_1)(b_0+b_1),
+ \qquad ab=p+64(r-p-q)+4096q .
+\]
+This is the classical three-product identity. For a narrow
+endpoint weight, two activation digits alone suffice.
+The count is $2\cdot2^d+3(4^d-2^d)$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+Axes & Direct & Minimum rank & Separate digit pairs & Three-product split\\
+\midrule
+1 &6&4&12&10\\
+2 &36&16&56&44\\
+3 &216&64&240&184\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth column multiplies all four pairs of digits when both
+sides are wide. At three axes the treatment of the digit
+products alone changes which method has fewer issues.
+Equation~(\ref{eq:cost}) is not an unrestricted lower bound on
+narrow convolution. Direct execution already beats it in two
+dimensions. It does not cover circuits of intermediate rank,
+cross-product digit sharing, special filters or extra observations.
+
+\section{From arithmetic to matrix service}
+
+Over channels, apply the identities to each term and accumulate
+a dot for each digit pair before reconstruction. An output group
+of independent filters can use the same prepared activation vector.
+The scalar lower bound does not restrict arbitrary joint algorithms
+across channels. For $d=3$ compare four implementations at a
+fixed 256-byte activation issue and 128 integer results. Wide
+activations occupy 16 bits carrying at least 11 signed bits and
+wide filters occupy 16 carrying at least 13. These are assumed
+integer interfaces. A BF16 or FP32 path need not provide the
+stipulated integer products or exact returns.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Wide side & Channels & Issues & Filter panels & KiB per group\\
+\midrule
+Neither &256&184&176&5632\\
+Weights &256&128&64&4096\\
+Activations &128&120&120&1920\\
+Both &128&64&64&2048\\
+\bottomrule
+\end{tabular}
+\end{center}
+Issues cover one $2^3$ tile and one physical reduction group.
+Panel volume is charged once over all tiles, for one such group
+and one output group. At 256 input channels the last two rows
+must be doubled. For example, widening only activations gives
+240 issues, exceeding direct's 216. Widening only weights and
+widening both give the same total matrix issues and programmed
+bytes at this channel count, but have different vector work.
+
+\paragraph{Finite arithmetic.}
+In the narrow implementation the entered digits are exact
+integers. For one group of at most 256 channels even the
+recombined products have magnitude at most
+$6^3\cdot127^2\cdot256<2^{30}$. In the three-product formula
+$|a_1|\le16$, $|b_1|\le54$, so the absolute contribution of all
+low, cross and high terms is bounded by
+$256(32+64\cdot16)(32+64\cdot54)<2^{30}$.
+Apply the inverse one axis at a time. Each exact division by two
+yields an ordinary spatial correlation on that axis, leaving
+integer transforms on the others. After $j$ axes the magnitude
+bound becomes $3^j6^{3-j}\cdot127^2\cdot256$. The intermediate
+sum or difference of two inner coordinates fits signed 32 bits.
+The full numerator is twice the next-stage result and also fits.
+Longer reductions across groups need a separate bound.
+
+\paragraph{A device decision that remains conditional.}
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/a14c22a207e00355184dd271c38a1d8316449f74/reports/statistics/2026-12-24-narrow-filtering/README.md}{The arithmetic and geometry checks}
+match all 48 synthetic channel reductions. The two LTX shape
+manifests supply 90 call instances from one clip, with odd time
+tails excluded equally. With a serialized charge of 128 frames
+per 32 KiB of prepared weights, the all-narrow schedule beats
+the direct comparator in none of them. The wide-weight candidate
+survives a vector work screen in 11 instances. For 256 channels,
+512 tiles and one output group, direct takes 106032 vector issues
+after skipping fully padded taps plus 3456 programming frames.
+The wide-weight matrix path takes 65536 issues plus 16384 frames.
+Its separable input transform needs 98304 vector additions, so
+even full overlap leaves at most 11184 frames of slack against
+direct. A schedule must still pay for storage, weight reuse,
+result order and digit handling. This is a feasibility question,
+not a measured acceleration.
+
+\section{Provenance and comparison}
+The
+\href{window-dependent-quantization-and-minimal-filtering.pdf}{window
+result} fixes a class of receiver codes. Here the independent
+integer box is the contract. The
+\href{../others/convolution/coefficient-ring-and-convolution-lowering-rank-20261217.pdf}{coefficient-ring argument}
+restricts the allowed constants instead of bounding operand spans.
+\href{https://arxiv.org/abs/1910.13367v2}{Ju and Solomonik}
+give the classical rank, evaluation and cost framework.
+\href{https://arxiv.org/abs/2612.21447v1}{Liu} studies precision
+of products and the effect of output perturbations, including
+Winograd interpolation examples. Here exactness is required on a
+finite input box and width limits are imposed \emph{before}
+multiplication. The contributions to examine are the span bound,
+the structure forced at equality, and the sharp digit count in
+the explicitly separated model. The transform and digit identities
+are established methods.
+\end{document}

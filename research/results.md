@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Exact filtering at a fixed operand width
+
+[Proof](../notes/core/exact-filtering-at-a-fixed-operand-width.pdf) · [TeX](../notes/core/exact-filtering-at-a-fixed-operand-width.tex) ·
+[Digit and geometry checks](applications.md#narrow-filtering)
+
+For an independent integer input box, the operand span bounds the
+rank-weighted demand on an affine encoder. In particular a full-range
+eight-bit source leaves no room for a fixed sum of two independent
+codes in one eight-bit input. For four spatial outputs with a 3 by 3
+filter, attaining 16 products on the full symmetric INT8 box requires
+at least 10 activation bits and 12 weight bits. Both suffice.
+
+Require each product of any minimum-rank filter to be reconstructed
+separately. Even nonlinear digit encoders need exactly 10, 44 and
+184 eight-bit products on one, two and three axes respectively.
+Direct requires 6, 36 and 216. Joint digit sharing and intermediate
+ranks are outside this result. The savings on three axes can vanish
+after charging weight programming and vector work.
+
 ## Minimal filtering under different window codes
 
 [Response dimension and construction](../notes/core/window-dependent-quantization-and-minimal-filtering.pdf) · [TeX](../notes/core/window-dependent-quantization-and-minimal-filtering.tex) ·

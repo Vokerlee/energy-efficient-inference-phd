@@ -16,6 +16,9 @@ challenge a premise, recover a number or test a change of scope.
 can disagree on the same input. A common filter grid attains the
 sum of the local response dimensions. Its attainable throughput
 still depends on the width of the intermediate vectors.
+[Exact digit recovery](../results.md#exact-filtering-at-a-fixed-operand-width)
+can reverse the preference between direct and transformed filtering.
+The filter path and the activation path have different reuse.
 
 **From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 give a common interface over legal implementation menus. The
