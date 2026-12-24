@@ -36,7 +36,7 @@ the required distinctions.
 [causal reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Shared inputs](history/V1.md#v1-037) give
-an exact price of early control at fixed weights. Synthetic
+an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns. Synthetic
 separations do not establish prevalence.
 
 **Limit.** The general condition can require an impractical state space.

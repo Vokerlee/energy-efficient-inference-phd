@@ -165,6 +165,55 @@ weights force all eight protections on one instance even with
 unlimited information. This isolates a benefit of graph sharing
 at identical matrix dimensions.
 
+\section{An exact test for an arbitrary fixed bank}
+
+Assume exact integer accumulation with one final binary32 conversion,
+or binary32 addition of exact individual products with no additional
+rounding stages. On the full common-code input alphabet the following
+test determines exactly when the raw high digit of a central plane
+can fail. For a fixed column $w$ set
+\[
+ S=32\sum_j|w_j|,\qquad
+ m=\min_{j:\,w_j\ {\rm odd}}|w_j|,
+\]
+taking $m=+\infty$ when no coefficient is odd.
+
+\begin{theorem}
+The column needs protection on some legal input precisely when
+$S-m>2^{24}$. Let $q$ count central planes containing at least
+one such column in the bank. In the fixed protection protocol
+the exact worst cost with $M$ messages is $\lceil q/M\rceil$.
+\end{theorem}
+\begin{proof}
+Every possible sum and every subset sum has magnitude at most
+$32\cdot256\cdot3429<2^{25}$. All even integers in that range
+are representable. Starting from the positive maximum $S$, the
+loss for an arbitrary digit assignment is a sum of nonnegative
+integer multiples of $|w_j|$. To obtain an odd sum one must lose
+at least $m$. The negative extreme is symmetric. Subset sums
+satisfy the same bound since omitted digits can be set to zero.
+Thus if $S-m\le2^{24}$ all exact partial sums are representable,
+so any binary addition tree is exact by induction.
+
+Conversely, align each high digit of magnitude 32 with its
+weight and decrease the magnitude by one on a smallest odd
+coefficient. The target $S-m$ is attained. Indeed in each
+channel the inner eight spatial codes can independently equal
+the signed transform row times 127 or 124, with an overall sign
+chosen per channel. These produce high digits of magnitude 32
+and 31 respectively. The required odd integer above the limit
+is lost on return. Apply the message argument to just the
+vulnerable planes. Pairwise exclusivity holds without any change
+to the upper proof.
+\end{proof}
+
+A failed norm test alone can therefore be a false alarm.
+For example all 256 entries equal to 3000 give $S>2^{24}$ but
+no odd sum. Such a column is realizable by choosing 25 signed
+tap magnitudes of 120 and two zeros per channel. Trained-input
+restrictions can remove the adversarial witnesses. The sufficient
+part of the test survives any such restriction.
+
 \section{A hardware decision before the matrix issues}
 
 First use the strongest cheap static test. For a transformed
