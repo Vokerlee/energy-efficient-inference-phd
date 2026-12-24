@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When to request a result
+
+[Threshold and packet bounds](../notes/core/when-an-accelerator-should-ask-before-returning-a-result.pdf) · [TeX](../notes/core/when-an-accelerator-should-ask-before-returning-a-result.tex) ·
+[Graph check](applications.md#the-actual-residual-reader) ·
+[Communication baseline](../literature/papers/2022-pitassi-deterministic-rectangles.md)
+
+A result returns to a vector unit that already knows its own context.
+For coordinate maps with interval level sets, count simultaneous
+changes of output. When all change tuples can be witnessed, a one-way
+signature is optimal in total bits even against many-round dialogue.
+
+For balanced joint signatures and serialized packet widths, minimize
+the sum of the signature counts raised to the reverse-to-forward
+width ratio over groups of requests. The logarithm in reverse packet
+units, rounded up, lower-bounds every interactive protocol. A request
+and response cost at most one more packet and attain the bound when
+the group responses align. The reverse packet cannot be wider than
+the forward packet in this result. A packet saving can leave total
+time unchanged when matrix production dominates.
+
 ## Early bits for late arithmetic
 
 [Projection proof and routes](../notes/core/when-a-quantized-branch-needs-a-side-path.pdf) · [TeX](../notes/core/when-a-quantized-branch-needs-a-side-path.tex) ·

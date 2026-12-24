@@ -8,6 +8,23 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## The actual residual reader
+
+In the [archived SANA forward method](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-02-sana-causal-projection-risk/sana-projection-capture-20261202/installed_sana_transformer.py#L276-L289),
+the gate scales the feed-forward output before addition. The block
+returns the new residual. No independent old-code query follows that
+addition in the method. The [branch-bit example](results.md#early-bits-for-late-arithmetic)
+therefore cannot motivate a retained copy here. Earlier
+[extra-reader controls](#a-quantitative-rejection-test) remain
+conditional on their stated extra reader.
+
+For a result fitting one packet, a serialized request followed by
+a necessary reply cannot improve isolated transfer. The
+[interactive comparison](results.md#when-to-request-a-result) also
+treats a separate family of selective consumers. The eight-panel
+example is a model of link occupancy. No such mask distribution
+or independence of skip and projection is inferred from SANA.
+
 ## Short volume products
 
 [Retained windows and formal calendars](https://github.com/Vokerlee/tensor-inference-experiments/blob/ef2398768ec81cd76d57b72875851c53ff1bfd73/reports/statistics/2026-12-24-folded-volume/README.md) check

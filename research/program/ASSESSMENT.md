@@ -76,8 +76,8 @@ yield a compiler and a sharp port bound for one-write streams.
 
 ## V3
 
-**Answer.** Partial. The theory predicts conditional failures, including
-late information and incompatible service windows.
+**Answer.** Partial. Predictions address
+late flags and incompatible service windows.
 Reusing development inputs
 cannot validate transfer.
 
@@ -87,14 +87,14 @@ cannot validate transfer.
 The [frozen transfer test](../applications.md#temporal-projection)
 supports local retention in the modeled video cuts. A causal fine
 projection beats concurrent correction because neither input changes
-the step. The transfer uses a different graph from the SDXL derivation.
+the step. Transfer uses a graph distinct from SDXL.
 
 [Independent issue search](../results.md#staged-operands) agrees on
 367 small budgets. A staged copy matches direct operand deadlines
 under two-bank and early-read conditions.
 
 The [gate selector](../results.md#gate-dependent-choice) matches the
-bound in four SANA calls but passes both controls in one.
+bound in four SANA calls, both controls in one.
 The group stays fixed within each sampled block.
 
 [Finite service](../applications.md#finite-projection) recovers three
@@ -105,12 +105,13 @@ can match the floor. The producer route remains conditional.
 the movement law. [Bounded packets](../applications.md#activation-packets)
 preserve the INT8 result but still require a fallback at the chosen split.
 
-[LTX](../applications.md#trained-filter-control) needs no guarded
-returns at the chosen encoding.
+[LTX](../applications.md#trained-filter-control) needs no guard.
+[SANA](../applications.md#the-actual-residual-reader) has no extra
+old-code query in the inspected block.
 
 **Missing.** Price a surviving choice on reachable inputs.
 
-**Reviewed through.** [V3-014](history/V3.md#v3-014).
+**Reviewed through.** [V3-015](history/V3.md#v3-015).
 
 ## V4
 
