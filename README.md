@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[What survives the final convolution?](notes/core/when-the-last-projection-needs-the-early-channels.pdf)
+A trained SDXL suffix can require more information than three
+BF16 words per early site. The bound is for a specified operator
+domain. Its transfer to inputs from the whole model is open.
+
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading
 whole input vectors again. The decision changes with the transfer

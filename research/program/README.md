@@ -10,7 +10,9 @@ derivation collections remain reference material, not required startup reading.
 For a calculation from the final observable to a memory layout
 see [whole-vector reads](../results.md#whole-vector-replay).
 The example charges the strongest mixed read and write control.
-The remaining obstacle is coverage of a trained graph.
+The [trained transfer](../applications.md#trained-terminal-test)
+retains the lower bound on early storage. It leaves access for
+rereading and full-model reachability unsettled.
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a

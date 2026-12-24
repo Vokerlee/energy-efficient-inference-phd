@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Trained terminal contrast
+
+[When the last projection needs the early channels](../notes/core/when-the-last-projection-needs-the-early-channels.pdf) · [TeX](../notes/core/when-the-last-projection-needs-the-early-channels.tex) ·
+[Prediction and independent verification](applications.md#trained-terminal-test)
+
+At the first differing site in a group, all earlier taps in its
+chosen scan agree. Two continuations change just the group's
+normalization. A difference of differences removes the other
+groups before rounding. A finite path of background settings
+bounds the rounding bins needed for the contrast to survive.
+Different groups may choose different corners. Within one group
+all pairs need a common scan.
+
+This test lower-bounds the information that must cross a cut
+without rereads. It applies to arbitrary early calculations.
+The [replay schedule](#whole-vector-replay) requires more than
+pairwise witnesses. Neither conclusion asserts that early
+activation patterns arise from a trained latent input.
+
 ## Whole vector replay
 
 [When normalization forces replay](../notes/core/when-normalization-forces-replay.pdf) · [TeX](../notes/core/when-normalization-forces-replay.tex) ·

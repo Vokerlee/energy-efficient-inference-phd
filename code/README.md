@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[The trained suffix](https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md) has a separate verifier for the
+[terminal contrast](../research/results.md#trained-terminal-contrast).
+The input family is specified at the normalization boundary.
+
 [The final RGB comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/7604593d9dcdd5bfe1c87b934dae311eb137ce92/reports/statistics/2026-12-25-late-group-replay/README.md) checks rounded outputs and
 a 31-bank layout. [The argument](../research/results.md#whole-vector-replay)
 allows even adaptive accesses. The coefficients are constructed.
