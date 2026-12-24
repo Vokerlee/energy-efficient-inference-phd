@@ -164,10 +164,11 @@ response rank. Mixed steps were rare.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-[Volume return](../applications.md#volume-return-path) gives a
-conditional schedule. [Interleaving](../applications.md#interleaved-returns)
-attains the spatial queue lower bound under a fixed hold.
+[Return](../applications.md#volume-return-path),
+[queues](../applications.md#interleaved-returns) and
+[reassociation](../results.md#reassociating-the-receiver) separate
+static preparation from service at mixed lengths.
 
-**Missing.** Test the assumptions on live storage and mixed codes.
+**Missing.** Compare legal arithmetic graphs and common input codes.
 
-**Reviewed through.** [V5-017](history/V5.md#v5-017).
+**Reviewed through.** [V5-018](history/V5.md#v5-018).
