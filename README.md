@@ -17,6 +17,8 @@ with direct filtering can reverse between image and video stencils.
 demand and gives a full schedule with a buffered spatial control.
 [Window labels and accumulator layouts](notes/core/what-a-window-code-must-tell-the-accumulator.pdf)
 determine when that service is possible under dynamic quantization.
+[A compiler control](notes/core/when-resident-panels-replace-a-return-queue.pdf) gives the least pending
+payload under the stated two-panel overwrite rule.
 
 [Five cuts for a local memory interface](notes/core/five-cuts-for-a-local-memory-interface.pdf)
 derives all feasible storage splits from a graph schedule. The same

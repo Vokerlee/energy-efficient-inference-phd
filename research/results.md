@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When the compiler absorbs the burst
+
+[Bound and construction](../notes/core/when-resident-panels-replace-a-return-queue.pdf) · [TeX](../notes/core/when-resident-panels-replace-a-return-queue.tex) ·
+[Event checks](applications.md#interleaved-returns)
+
+With two resident panels a heavy run can be interrupted. Either
+the post-use hold forces another run or too little light work
+remains to hide the original burst. These alternatives bound the
+queue under every schedule with one load per panel and no idle
+time. For 512 tiles the minimum is 72 pending vectors when two
+updates can use different sources and 96 when both must use one.
+The third weight context permits a single delayed vector with
+independent sources. It consumes more storage than the queue it saves.
+
+A return split into disjoint subsets needs no larger queue if
+at most one child exceeds the per-issue service limit and all can
+use the same resident weights. The additional products keep their
+issue cost. This links [layout information](#information-for-the-accumulator)
+to the alternative with a fixed basis and delayed service.
+
 ## Information for the accumulator
 
 [Theorem and integer construction](../notes/core/what-a-window-code-must-tell-the-accumulator.pdf) · [TeX](../notes/core/what-a-window-code-must-tell-the-accumulator.tex) ·

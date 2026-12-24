@@ -112,16 +112,16 @@ refinements. Replay consumes matrix service.
 [policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
 
 **Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
-[layout selection](history/V2.md#v2-181).
-[Spatial admission](history/V5.md#v5-009) depends on the window mask
-and static weight bounds. Packed capacity alone cannot establish speed.
+[layouts](history/V2.md#v2-181) and [queues](history/V5.md#v5-017).
+[Spatial admission](history/V5.md#v5-009) uses masks
+and weights. Capacity alone cannot prove speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
 Local retention can expose an arithmetic advantage.
 [LTX](history/V3.md#v3-008) benefits from retention without step correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 [Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
 are substitutes.
-[Role changes](history/V1.md#v1-034) depend on loading cost.
+[Roles](history/V1.md#v1-034) depend on load cost.
 [Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.

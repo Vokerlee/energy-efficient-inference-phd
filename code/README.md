@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Interleaved return events](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-24-interleaved-volume-return/README.md) check
+[the service lower bound](../research/results.md#when-the-compiler-absorbs-the-burst)
+against the issue order available to a spatial compiler.
+
 [Window layout certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8af3111ef1de8b65c483412802c8b574e520281/reports/statistics/2026-12-24-window-layout-menu/README.md) enumerate
 [common accumulator choices](../research/results.md#information-for-the-accumulator)
 for indistinguishable labels. The minimum refers to layout selection.

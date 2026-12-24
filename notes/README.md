@@ -17,6 +17,7 @@ For filtering read steps 56 and 57 together, first the required
 responses and then the width of the multiplier. Step 58 turns the
 three-axis case into a storage and service decision. Step 59 prices
 the layout information when overlapping windows choose different codes.
+Step 60 prices the best spatial schedule with resident panels.
 Use step 53 for known schedules and step 55 for late observations. Step 54
 shows how the receiver contract restricts packing. Step 52
 gives explicit copy volumes for a single handover.
@@ -144,6 +145,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 57. [Exact filtering through a narrow port](core/exact-filtering-at-a-fixed-operand-width.pdf) · [TeX](core/exact-filtering-at-a-fixed-operand-width.tex) | Derive the two operand widths and the least cost of separate digit recovery. The direct comparison reverses between two and three axes. |
 | 58. [A four-destination inverse for volume filtering](core/a-four-destination-inverse-for-volume-filtering.pdf) · [TeX](core/a-four-destination-inverse-for-volume-filtering.tex) | A change of coordinates trades an immediate eight-way update for four destinations and a final decoder. Compare the spatial queue and the full schedule. |
 | 59. [What a window code must tell the accumulator](core/what-a-window-code-must-tell-the-accumulator.pdf) · [TeX](core/what-a-window-code-must-tell-the-accumulator.tex) | Intersect possible label groups to decide which coordinates can still mix. Four bits select one of fourteen layouts for eight sites. |
+| 60. [When resident panels replace a return queue](core/when-resident-panels-replace-a-return-queue.pdf) · [TeX](core/when-resident-panels-replace-a-return-queue.tex) | A two-context service lower bound meets explicit spatial schedules. Splitting products can preserve the buffer bound. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

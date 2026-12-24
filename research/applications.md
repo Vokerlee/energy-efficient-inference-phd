@@ -8,6 +8,16 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Interleaved returns
+
+[Frame checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-24-interleaved-volume-return/README.md) attain the
+[two-context bound](results.md#when-the-compiler-absorbs-the-burst).
+Each schedule serves 110592 distinct writes in the shifted return
+calendar for 81920 issue and load frames. The 128 KiB contiguous
+control reduces to 36 or 48 KiB. No queue remains after the last
+service interval. The event check uses a common code. The split
+extension is analytical and assumes ready operands.
+
 ## Layout choice
 
 [Cover and packing certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8af3111ef1de8b65c483412802c8b574e520281/reports/statistics/2026-12-24-window-layout-menu/README.md) check the

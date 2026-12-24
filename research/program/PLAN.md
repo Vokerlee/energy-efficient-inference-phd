@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a strong spatial compiler use resident weights to absorb return bursts?
-- **Known.** [The queue](../results.md#a-four-destination-inverse) assumes contiguous panels. [Layout choices](../results.md#information-for-the-accumulator) guarantee immediate service even on changing labels.
-- **Next.** Price interleaving under the overwrite hold, a fixed number of weight contexts and one shared programming port. Compare delay, payload capacity and control at equal work.
-- **Stop.** Require a schedule or obstruction robust to issue order. Keep the four-bit result separate from the cost of the full operation.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the fixed-width floating-point return preserve the integer contract without duplicating every wide product?
+- **Known.** [The compiler control](../results.md#when-the-compiler-absorbs-the-burst) relies on exact returned digits. [The schedule](../results.md#a-four-destination-inverse) has little headroom.
+- **Next.** Derive a joint limit on exceptions across related matrix inputs before issuing any dot. Compare a static worst-case split with a certified dynamic choice.
+- **Stop.** Require a proof for all legal inputs and price the exceptional work, observation and return path. No assumption that the existing hardware accepts wider weights.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Receiver label partitions determine common layouts. | Price the alternatives to immediate service. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
-| [V5 · Application](ASSESSMENT.md#v5) | A staged integer path wins on one geometry under explicit ports. | Price live branches and varying codes. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two-context spatial buffering has a sharp service bound. | Price numerical support and readiness. |
 
 ## Route through the work
 
