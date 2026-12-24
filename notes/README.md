@@ -13,7 +13,8 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
-Start with step 53 for the device and compiler decision. Step 52
+Start with step 53 for the device and compiler decision. Step 54
+shows how the receiver contract restricts packing. Step 52
 gives explicit copy volumes for a single handover.
 For the worked matrix example, read step 50. It derives the
 choice between compression, copies and changing the memory interface.
@@ -133,6 +134,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 51. [Can a second weight context replace a change of memory role?](core/when-a-second-weight-context-replaces-a-bank-change.pdf) · [TeX](core/when-a-second-weight-context-replaces-a-bank-change.tex) | Derive the best split for a single return and the storage law for several freely selectable panels. |
 | 52. [Two instants determine storage and copy cost](core/two-instants-determine-storage-and-copy-cost.pdf) · [TeX](core/two-instants-determine-storage-and-copy-cost.tex) | Construct a two-store assignment in O(n log n), identify the capacity missing at the handover and count both transfer directions. |
 | 53. [Five cuts for a local memory interface](core/five-cuts-for-a-local-memory-interface.pdf) · [TeX](core/five-cuts-for-a-local-memory-interface.tex) | Map arbitrary lifetimes and service windows to all feasible memory splits. Choose one hardware design and a compiler plan per graph. |
+| 54. [Which activation bytes determine capacity?](core/which-activation-bytes-determine-capacity.pdf) · [TeX](core/which-activation-bytes-determine-capacity.tex) | Locate the panels where lossless packing changes a fixed split and price the fallback. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

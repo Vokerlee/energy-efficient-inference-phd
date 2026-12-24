@@ -10,6 +10,8 @@ to record an answer.
 [Five cuts for a local memory interface](notes/core/five-cuts-for-a-local-memory-interface.pdf)
 derives all feasible storage splits from a graph schedule. The same
 bounds choose one device across independent execution menus.
+[Which activation bytes determine capacity?](notes/core/which-activation-bytes-determine-capacity.pdf)
+locates the records where a change of encoding affects that choice.
 
 [Two instants determine storage and copy cost](notes/core/two-instants-determine-storage-and-copy-cost.pdf)
 derives a placement algorithm for arbitrary production and final read

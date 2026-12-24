@@ -95,6 +95,8 @@ static control and has a justified receiver tolerance.
 **Conclusion.** [Five cuts](history/V2.md#v2-180) recover the common
 wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 [Overlap](history/V5.md#v5-012) can remove the advantage.
+[Packet placement](history/V3.md#v3-012) changes both thresholds
+only on the common records.
 [Final completion](history/V1.md#v1-031) depends on path correlations,
 port access and compiler freedom. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.
@@ -109,23 +111,20 @@ refinements. Replay still costs weight access and matrix service.
 [mixed widths](history/V2.md#v2-157) and
 [causal policy](history/V2.md#v2-158).
 
-**Defense impact.** V1, V2 and V5 need one numerical and physical
-witness, including for Winograd and im2col.
+**Defense impact.** Test Winograd and im2col at equal quality.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
 Local retention can expose an arithmetic advantage.
-[LTX](history/V3.md#v3-008) benefits from retention in the model,
-but a stable step removes the need for correction.
+[LTX](history/V3.md#v3-008) benefits from retention without step correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 [Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
-can substitute for each other.
+are substitutes.
 [Role changes](history/V1.md#v1-034) depend on programming cost.
 [Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.
-[Live values](history/V5.md#v5-013) can force every slot to change
-role despite a one-slot difference in demand.
+[Live values](history/V5.md#v5-013) can force a full change for one extra slot.
 
 **Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
 [Suffix placement](history/V3.md#v3-011) can replace mixed storage,

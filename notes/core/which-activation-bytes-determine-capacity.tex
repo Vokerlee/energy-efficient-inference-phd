@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{2em}
+\title{Which activation bytes determine capacity?\\
+\large Choosing where to encode between two matrix projections}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A byte saved in an activation tensor need not reduce the storage
+required by a fixed interface. We give an exact rule for a family of
+graphs with a global vector operation. We then apply it to a lossless
+representation of a specified quantized graph. The algorithm that
+selects a location to encode and the one that selects a code within
+each location have different information requirements.
+
+\section{Two orders and one overlap}
+
+The first projection expands $N$ rows into $K\ge3$ panels. Each
+intermediate passes through a local operation and contributes to a
+global statistic. The second projection requires that statistic
+before any row can start. Its first panel is $i$, and the last
+panel of expansion is $j\ne i$. All rows of a panel finish before
+the next panel of that projection starts. Every input is read on
+each expansion sweep. Every output sum stays live from its first
+update until the final contraction sweep. This includes a single
+output panel with several reduction panels. It need not describe
+a tiled output with several independent groups of sums.
+
+An input row of $x$ bytes needs argument storage A, a sum of $z$
+bytes needs result storage R. Their totals are $X=Nx$ and $Z=Nz$.
+A separate reservation $S$ remains live throughout. Each intermediate
+can be written to and read from either store. Let $b_{kr}$ include
+the payload, scale, mode, padding and any other charged bytes for
+panel $k$, row $r$. Write
+\[
+ B_k=\sum_{r=1}^N b_{kr},\qquad H=\sum_{k\notin\{i,j\}}B_k .
+\]
+Assume $b_{jr}\le x$ and $b_{ir}\le z$ for every row. There are no
+other readers, offloads or recomputations. Units of storage can be
+striped, released and reused immediately. Record sizes stay fixed
+once produced. A code is legal only if its decoded values meet the
+same receiver contract under the stipulated execution order.
+
+\begin{theorem}[Where encoding changes a capacity threshold]
+The minimum total capacity at a fixed split without copying is
+\[
+ C_{\rm fixed}=S+H+X+Z.
+\]
+If any empty storage can change from A to R at the global barrier,
+the minimum without copying is
+\[
+ P=S+H+\max(X+B_i,Z+B_j).
+\]
+Consequently the value of this capability, measured in bytes of
+capacity, is $\min(Z-B_i,X-B_j)$.
+\end{theorem}
+\begin{proof}
+Immediately before the last expansion sweep the live set costs
+$S+X+H+B_i$. Immediately after the first contraction sweep it
+costs $S+Z+H+B_j$. At a fixed split count A at the earlier time
+and R at the later time. These disjoint physical capacities must
+cover $X+Z$ and every common byte of $H$, as none can move.
+
+Allocate $X$ to A, the remaining nonreserved space to R. Store all
+panels except $j$ in R. On the last expansion, put each new record
+of $j$ in A using the freed input space. Sequential packing fits
+because no record exceeds its input. After expansion the suffix of
+A of size $X-B_j$ is empty. At total capacity $C\in[P,C_{\rm fixed}]$,
+change $C_{\rm fixed}-C$ empty bytes to R. This is feasible because
+$C\ge P$. It leaves R at least $H+Z$. As each record of $i$ is read,
+its sum replaces it. The occupancy in R cannot decrease in this
+sweep, and its maximum fits. Later sweeps need no extra storage.
+At $C_{\rm fixed}$ the construction makes no change.
+\end{proof}
+
+\paragraph{Consequences.}
+For a fixed order, compressing only $i$ or $j$ can reduce the pooled
+peak and leave the fixed threshold unchanged. Compressing a common
+record reduces \emph{both} thresholds by its saving. The latter cancels
+in the gap between the two thresholds but changes whether an actual
+device lies inside that gap. If all records fit both row widths and
+the totals are known, keep $i$ fixed and choose the largest remaining
+panel as $j$ to minimize $C_{\rm fixed}$. Producing $i$ last instead
+leaves every other panel common, so cannot improve that lower bound.
+This optimization concerns fixed storage. An order minimizing $P$
+can be different. A compiler choosing $j$ before the data arrive
+cannot use unobserved lengths.
+
+\section{A causal placement with bounded fallback}
+
+Take a movement lane available during the intervening weight change.
+Reserve a known tail of $p$ records of a common panel in ordinary
+form of $y$ bytes each. Move that tail into A at one record per
+frame in the $p$ available frames. For this placement let $H'$ be
+the bytes of the remaining common records and let
+$E=C-S-X-Z$ be the headroom across the two cuts. The minimum
+number of sectors of $u$ bytes to change, for this fixed set of
+copies, is
+\begin{equation}
+ h=\left\lceil \frac{\pos{H'-E}}{u}\right\rceil .
+ \label{eq:sector}
+\end{equation}
+This holds when the earlier live set fits, the released suffix is
+aligned for the switches and $hu+py+B_j\le X$. Indeed the count
+of A then R still charges all of $H'$. The construction above
+moves the tail to A and leaves $H'+Z$ or more in R. It requires
+no search for the longest records or index of packet offsets.
+
+Only the common prefix needs compression. Accumulate its byte
+count as packets are emitted. Execute the sector change after
+expansion. If every packet is bounded by the ordinary width,
+provisioning (\ref{eq:sector}) for the all-ordinary prefix suffices
+for hard safety. An observed small prefix can save switching time.
+It cannot justify omitting the fallback on a new input.
+
+\section{A fixed numerical receiver}
+
+The first stage of a
+\href{https://arxiv.org/abs/2301.00808v1}{ConvNeXt V2} block
+motivates the dependency. For the check, let $q$ denote a signed
+eight-bit activation code. Quantize each BF16 source vector of
+128 entries by the smallest dyadic step covering its largest absolute
+value with $|q|\le127$, using step one for an all-zero vector and
+rounding ties to even. The receiver reconstructs the values, computes
+channel norms across rows and a common mean, applies global response
+normalization including the learned scale and offset, and accumulates
+three ordered projections with reconstructed eight-bit weights.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4121acaf0572fad34cd176a0ae008e0b8d8ea05f/reports/statistics/2026-12-24-grn-overlap-packets/README.md}{replay and implementation}
+specify the exact arithmetic and scope. The packing check requires
+identity to this graph, with no error margin.
+
+For each $q$ set $a=2q$ if $q\ge0$, otherwise $a=-2q-1$. For
+$b=0,\ldots,7$ store $b$ low bits and a presence bit for each
+symbol. Store $8-b$ more bits for each of the $n_b$ symbols with
+$a\ge2^b$. The header uses one byte each for the exponent and mode.
+In bytes the packet occupies
+\[
+ \min\left(130,\;2+2\min_{0\le b\le7}
+ \left\lceil\frac{128(b+1)+(8-b)n_b}{16}\right\rceil\right).
+\]
+The escape stores all 128 symbols literally. The mask and low bits
+recover each symbol and its sign exactly. This is an example of a
+bounded representation, with no claim that the encoder is optimal.
+Even the vector with all codes $127$ forces the literal escape here.
+
+\paragraph{A decision on stored data.}
+Use $N=3136$, $K=3$, $S=X=192N$, $Z=384N$ and
+$C=41\cdot65536$ bytes as in the
+\href{two-cuts-for-an-expansion-and-contraction.pdf}{fixed-width analysis}.
+With $p=128$, $y=130$ and $u=2048$, the headroom $E$ is 278528
+bytes. Even in the dense case $55u+128y+Ny\le X$ and the earlier
+live set fits. The switch count is known before it is needed.
+Contraction always visits panels $1,2,3$ in order.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Expansion $1,2,3$} &
+   \multicolumn{2}{c}{Expansion $1,3,2$}\\
+ & Panel 2 prefix & $h$ & Panel 3 prefix & $h$\\
+\midrule
+Dense &391040&55&391040&55\\
+Block 0 &280208&1&272984&0\\
+Block 1 &298374&10&301170&12\\
+Block 2 &304732&13&277778&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first order and its threshold were fixed before measuring.
+It misses the fixed budget on every call. In blocks 1 and 2 even
+moving $183\cdot130$ bytes from the fully compressed common panel
+leaves deficits of 8772 and 15500 bytes, respectively. The second
+order is a retrospective alternative. It requires per-channel norm
+accumulation and the final reduction in logical channel order.
+It would eliminate the changes twice while increasing them once.
+The three calls are from one image. Every packet and projected output
+in the replay matched the dense quantized path bitwise. Against a
+BF16 source the relative output differences were about $3.0$--$3.8$\%.
+The check cannot establish a full-model quality target.
+
+\paragraph{The price at which to reject the codec.}
+At one blocking frame per sector the first order saves at most
+$54,45,42$ frames, respectively, against the dense placement with
+the same copy opportunity. Its encoder and decoder together must
+add fewer than 42 unhidden frames for a strict win in all three
+cases. No such latency is measured. A further fixed 64 KiB with
+the codec already removes the observed deficits. For dense records
+a \href{when-a-second-weight-context-replaces-a-bank-change.pdf}{resident
+weight return} can also replace these changes under an earlier
+programming contract. These alternatives limit the practical scope
+of the result. The reusable decision is to locate the shared records
+first, then price the service and safety of a legal representation
+at that location.
+\end{document}

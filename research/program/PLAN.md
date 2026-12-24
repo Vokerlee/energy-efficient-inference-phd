@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can receiver quality exclude a representation that would otherwise change the hardware decision?
-- **Known.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface) choose a common device for legal schedule menus. [Two cuts](../results.md#two-cuts-of-an-expansion) give a width target that can reverse one design decision.
-- **Next.** Derive or exclude an admissible menu at the downstream reader. Distinguish exact equivalence with an existing low-precision graph from an error tolerance against a wider model.
-- **Stop.** Require a general admissibility rule or a counterexample that changes the design choice. More timing sweeps without a receiver contract cannot close this gap.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the controller exploit actual sizes while providing hard guarantees before later records arrive?
+- **Known.** [Common records](../results.md#which-activation-bytes-determine-capacity) identify where a legal packet matters. [Five cuts](../results.md#five-cuts-for-a-local-memory-interface) give the full design region for known schedules.
+- **Next.** Derive a causal rule and its best static alternative under the same encoded input class, memory and service. Charge observation, timing and fallback.
+- **Stop.** Require a general law or a matching impossibility. A retrospective selection of the shortest observed panel cannot establish an online benefit.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two instants determine exact event placement and movement. | Identify which earlier service prevents a swap. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two instants determine exact event placement and movement. | Characterize causal selection with unknown sizes. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Five cuts convert execution menus into a common device. | Derive admissible menus from the receiver. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Expansion and contraction give a conditional sector design. | Price stronger routes and justify intermediate codes. |
 

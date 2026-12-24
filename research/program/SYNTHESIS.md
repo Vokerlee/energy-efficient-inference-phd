@@ -16,6 +16,9 @@ challenge a premise, recover a number or test a change of scope.
 give a common interface over legal implementation menus. The
 deadline and numerical contract must already hold. A transfer path
 and a change of role are substitutes only at their actual service prices.
+For [a global statistic](../results.md#which-activation-bytes-determine-capacity)
+a byte saved on a common record lowers both thresholds. Other bytes
+can lower the pooled peak without lowering fixed capacity.
 
 **Common dependency.** [The assignment theorem](../results.md#two-instants-and-both-copy-directions)
 uses the intersection of live sets to recover both movement directions.

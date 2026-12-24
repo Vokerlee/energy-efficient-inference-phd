@@ -76,9 +76,9 @@ distinctions and deadlines. Fixed weights can remove the rank bound.
 ## V3
 
 **Answer.** Partial. The theory predicts conditional failures, including
-late information, live exact readers and incompatible service windows.
-Archive comparisons help reject assumptions. Reusing an archive to derive
-a rule does not independently validate that rule on a new graph.
+late information and incompatible service windows.
+Reusing an archive to derive
+a rule cannot independently validate transfer.
 
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
@@ -101,10 +101,13 @@ predicted times on archived dimensions. An ordinary suffix placement
 can match the floor. The producer route remains conditional.
 
 [Direct enumeration](../applications.md#two-instant-check) confirms
-the movement law. **Missing.** A profitable run-time choice on
+the movement law. [Bounded packets](../applications.md#activation-packets)
+preserve the INT8 result but still require a fallback at the chosen split.
+
+**Missing.** A profitable run-time choice on
 reachable inputs at the same justified receiver quality.
 
-**Reviewed through.** [V3-011](history/V3.md#v3-011).
+**Reviewed through.** [V3-012](history/V3.md#v3-012).
 
 ## V4
 
