@@ -7,6 +7,22 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Weight residency as an alternative
+
+[Derivation](../notes/core/when-a-second-weight-context-replaces-a-bank-change.pdf) · [TeX](../notes/core/when-a-second-weight-context-replaces-a-bank-change.tex)
+
+A resident return changes the earlier cut by releasing some input
+rows sooner. In the first interval with at most one return, a split
+in expansion suffices. The optimum is at one of the two integer
+neighbors of the ratio of a raw plane to one input row. A return
+in contraction would require another return to preserve row order.
+
+With free selection inside disjoint resident panel groups, each side
+of the dependency contributes an excess over the raw image. A fixed
+split pays their sum. Changing empty units pays their maximum.
+The [design comparison](applications.md#resident-return) accounts
+for the second weight context and distinguishes selection from staging.
+
 ## Two cuts of an expansion
 
 [Proof and construction](../notes/core/two-cuts-for-an-expansion-and-contraction.pdf) · [TeX](../notes/core/two-cuts-for-an-expansion-and-contraction.tex)

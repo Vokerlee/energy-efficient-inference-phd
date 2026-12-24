@@ -7,8 +7,8 @@
 ## Current decision
 
 - **Focus V4** · [Distinctive contribution](ASSESSMENT.md#v4). Which part of the two-cut result survives when the competing implementation can spend the same resources differently?
-- **Known.** [Two cuts](../results.md#two-cuts-of-an-expansion) give a strict region and an ordinary alternative under a specified service contract. [The example](../applications.md#expansion-budget) uses archived dimensions and assumed widths.
-- **Next.** Challenge the condition underlying the lower bound. Test a stronger compiler or interface, then distinguish a structural restriction from a consequence of the chosen service model.
+- **Known.** [Two cuts](../results.md#two-cuts-of-an-expansion) give a strict region. [Another resident weight](../applications.md#resident-return) can reverse the design choice at equal charged storage.
+- **Next.** Check the substitution law independently against legal schedules. Identify which dependency survives when resident groups overlap and which service assumptions are decisive.
 - **Stop.** Require a general decision rule or a counterexample changing the architecture choice. Do not extend the same timing table.
 
 ## Questions for the defense

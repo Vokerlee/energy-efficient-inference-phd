@@ -104,13 +104,11 @@ inputs and improves the declared receiver over the best fixed choice.
 ## V4
 
 **Answer.** Partial. For independent candidate blocks, the receiver term
-follows from single-user caching. The sender term follows from joint
-storage. At matched leaf conditions these give the same placement.
-The graph must supply the request partitions. For a maximum over scores
+follows from single-user caching. Joint storage gives the sender term. Both recover the same placement
+for matched partitions, which the graph must supply. For a maximum over scores
 we derive an observation rank bound and an attainable early service
-minimum. This comparison isolates a graph assumption. It does not settle
-priority relative to decision trees. Earlier affine and live-origin
-comparisons also constrain which mechanisms can be claimed.
+minimum. Priority relative to decision trees remains open. Earlier affine
+and live-origin comparisons limit the claim.
 [Quadratic complexity](../../literature/papers/2013-blaeser-quadratic-complexity.md)
 explains the product reduction. Shared preparation adds a common
 subspace constraint. A [finite proof](../results.md#late-activation-scale)
@@ -122,13 +120,15 @@ separately bounds adaptive weight reads and sizes a signed correction.
 [segmented construction](history/V4.md#v4-018) and
 [affine control](derivations/affine-baseline-equivalence.md).
 
-[Split stores](../results.md#separate-store-prices) defeat a pooled budget and additive prices.
+[Split stores](../results.md#separate-store-prices) defeat additive prices.
+[Resident selection](../results.md#weight-residency-as-an-alternative)
+changes the graph cuts themselves at the same numerical contract.
 
 **Missing.** Determine whether the graph-dependent service rule survives
 a receiver that permits different routes at equal quality. Separate the
 joint rule from established search bounds before claiming priority.
 
-**Reviewed through.** [V4-022](history/V4.md#v4-022).
+**Reviewed through.** [V4-023](history/V4.md#v4-023).
 
 ## V5
 
@@ -153,7 +153,8 @@ the physical slots and copy cost at full occupancy.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** Bound the best alternative with an independent route or
-another weight context. Verify receiver quality when changing codes.
+**Missing.** [A second context](../applications.md#resident-return)
+can reverse the decision. Verify the service rules and receiver quality
+when changing codes.
 
 **Reviewed through.** [V5-014](history/V5.md#v5-014).

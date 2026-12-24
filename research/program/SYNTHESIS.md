@@ -17,6 +17,8 @@ count records that must bridge a shared vector statistic under every
 single-visit order. The producer can leave a provably empty suffix
 where a change of access role is useful. Compare its price with copies
 and denser storage at the same deadline.
+[Resident selection](../results.md#weight-residency-as-an-alternative)
+changes which values have to bridge the dependency.
 
 **Architectural control.** The [finite projection](../results.md#finite-service-after-a-reduction)
 separates space required for partial sums from space that a vector-readable

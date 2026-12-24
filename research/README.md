@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[A second weight context](applications.md#resident-return) can
+reverse the design decision by changing the schedule itself.
+
 [Expansion and contraction](results.md#two-cuts-of-an-expansion)
 give the complete chain from a global dependency to a compiler
 construction and a conditional memory design.
