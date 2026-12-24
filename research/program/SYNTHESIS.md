@@ -23,6 +23,9 @@ The filter path and the activation path have different reuse.
 the return path. A basis change or a spatial queue can sustain
 the same issues. Output-group reuse determines whether the complete
 schedule can repay activation preparation.
+[Intersect possible window groups](../results.md#information-for-the-accumulator)
+before assigning a layout. A design that respects each grouping
+separately may have no common implementation at the same work.
 
 **From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 give a common interface over legal implementation menus. The

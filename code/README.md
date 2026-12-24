@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Window layout certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8af3111ef1de8b65c483412802c8b574e520281/reports/statistics/2026-12-24-window-layout-menu/README.md) enumerate
+[common accumulator choices](../research/results.md#information-for-the-accumulator)
+for indistinguishable labels. The minimum refers to layout selection.
+
 [Return layout and queue](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7885221634f80c505049052eb2535c82ce8e0eb/reports/statistics/2026-12-24-volume-return-layout/README.md) checks
 [peak destinations and staged execution](../research/results.md#a-four-destination-inverse).
 The geometry comes from an existing capture. The modular arithmetic

@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Layout choice
+
+[Cover and packing certificates](https://github.com/Vokerlee/tensor-inference-experiments/blob/d8af3111ef1de8b65c483412802c8b574e520281/reports/statistics/2026-12-24-window-layout-menu/README.md) check the
+[layout bound](results.md#information-for-the-accumulator).
+Seven proper cube representatives suffice for the majority search.
+Thirteen layouts cover all majorities. Spatial coordinates cover
+the rest and are forced when all labels differ. An integer
+implementation needs five arithmetic templates with selectable
+wiring. Row scaling avoids extra guard bits for the supplied
+32-bit contract. The 128-byte majority lookup does not include
+label comparisons, routes, decoder or control storage.
+
 ## Volume return path
 
 [Explicit inverse and finite calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7885221634f80c505049052eb2535c82ce8e0eb/reports/statistics/2026-12-24-volume-return-layout/README.md) verify the
