@@ -39,6 +39,7 @@ Choose one question. Each row gives the condition under which that derivation is
 
 | Note | When to use it | Basis |
 |---|---|---|
+| [What survives a normalized residual join?](what-survives-a-normalized-residual-join.pdf) · [TeX](what-survives-a-normalized-residual-join.tex) | A normalized branch and a pointwise shortcut reconverge. Derive which group shifts and spatial contrasts remain distinguishable at the sum. | Proof · SDXL dependency |
 | [Direction of a matrix error](activation-error-direction.pdf) · [TeX](activation-error-direction.tex) | Equal input errors in norm lead to different output errors. Start with the Gram identity. | Analysis · references |
 | [Bias and fluctuations](systematic-and-random-error-propagation.pdf) · [TeX](systematic-and-random-error-propagation.tex) | Separate mean drift, variance and dependence across operations. | Analysis · references |
 | [Transfer of sensitivity estimates](sensitivity-profiles-and-error-laws-20261211.pdf) · [TeX](sensitivity-profiles-and-error-laws-20261211.tex) | A sensitivity measured under one error distribution is used for another. | Proof · bibliography |

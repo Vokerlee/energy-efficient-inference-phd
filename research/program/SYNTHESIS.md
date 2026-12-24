@@ -76,6 +76,12 @@ can destroy exact coincidences while leaving a one-packet approximate
 answer. A hidden scale can destroy that packet again. Specify
 which endpoint observes it before taking credit for compression.
 
+**Before assigning branch tolerances.** At a
+[normalized residual join](../results.md#normalization-and-a-projected-skip)
+the shortcut alone responds to group shifts. Spatial contrasts
+remove that response. Use distinctions that survive the join
+when the application checks only the sum.
+
 **An inverse question.** [Given a return width](../results.md#scale-selection-and-the-return-slot),
 how much accuracy can the local user demand? A shared range test
 can reduce the remote alphabet beyond every coordinatewise map.

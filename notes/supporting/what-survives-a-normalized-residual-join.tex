@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{What survives a normalized residual join?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two branches reading a tensor do not in general justify two
+accuracy requirements. Consider the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f4db534a116831a381e0125d49cddf7c96b6b2d3/reports/statistics/2026-12-20-sdxl-shortcut-frontier/README.md}{SDXL decoder dependency}
+where GroupNorm and a projected shortcut read the same source
+and the branches later add. What information is necessary if
+only this sum is checked? We derive a test in real arithmetic
+and specify what would invalidate it.
+
+\section{Separate the directions that can cancel}
+
+Let $x=r+Bz$. Here $B$ broadcasts a scalar offset per group,
+$z$ is the vector of group means and $r$ has zero group means.
+Assume the main branch depends on $x$ only through a map $N$
+invariant to the shifts $Bz$. GroupNorm has this property
+because subtraction of the group mean removes the shift and
+leaves the variance unchanged. Fix all other inputs. For a linear
+shortcut $P$, an arbitrary function $H$ and a fixed bias $b$,
+the required answer is
+\[
+  F(x)=Px+b+H(N(x))=g(r)+Az,\qquad
+  g(r)=Pr+b+H(N(r)),\quad A=PB.
+\]
+Only the final answer has an absolute error allowance $\epsilon$
+in a specified norm. If $r$ is fixed, two offsets giving a
+difference in $Az$ larger than $2\epsilon$ must be distinguished.
+No cancellation by $H$ is possible. Conversely the whole kernel
+of $A$ is invisible along these shifts. In a spatially shared
+pointwise projection with channel matrix $W$, column $j$ of $A$
+repeats the sum of columns of $W$ in group $j$ at every site.
+The rank depends on weights and cannot exceed the group count.
+
+For different residuals let $U=\operatorname{im}A$ and set
+\[
+ d_U(r,r')=\inf_{u\in U}\|g(r)-g(r')-u\|.
+\]
+If $d_U>2\epsilon$, no choices of means can permit a shared
+message. A convenient lower certificate uses any linear functional
+of dual norm at most one that vanishes on $U$. In the maximum
+norm, half the difference of the same channel at two spatial
+sites is such a functional. A change above $4\epsilon$ in that
+spatial contrast therefore survives every group shift. This test
+does not require forming an orthogonal projector.
+
+\newpage
+\section{What storage follows from the test?}
+
+\begin{theorem}
+Take a finite set of legal inputs with residuals in $S$.
+For each $r$ let $T_r$ be the set of attainable $Az$ at that
+residual. Suppose $d_U(r,r')>2\epsilon$ for distinct residuals.
+If $c(T)$ is the least number of radius-$\epsilon$ balls with
+unrestricted centers covering $T$, the exact number of messages
+needed to return $F$ is $\sum_{r\in S} c(T_r)$. The receiver has
+no side information and the encoder can use the whole input.
+\end{theorem}
+\begin{proof}
+A message covering two residuals would violate the separation
+test. At a fixed residual, translation by $g(r)$ preserves the
+covering number. Conversely label each ball by the residual and
+its index and reconstruct the translated center.
+\end{proof}
+
+If only a subset is separated, the same sum on that subset is
+a lower bound. If all residuals share the same offset set the
+sum factors. An arbitrary product of the two marginal counts
+is not justified. For example, two residuals with
+$g(r')=g(r)+Av$ and respective offset vectors $z$ and $z-v$
+give the same answer. Even on a fixed residual, assuming all
+channels require their means fails when the corresponding
+weight sums vanish.
+
+\paragraph{Finite arithmetic and scheduling.}
+If the target arithmetic differs from $F$ by at most $\rho$ on
+the selected inputs, apply the separation tests with
+$\epsilon+\rho$ for a lower bound. For an upper bound a real
+construction with error at most $\epsilon-\rho$ suffices when
+$\epsilon\ge\rho$ and the reconstruction is realizable. This
+bracketing does not assume that rounded GroupNorm is invariant.
+Additional rounding of the decoder must also fit the budget.
+
+If $r$ is already available at the receiver, only its own
+$T_r$ needs to be covered. If the skip result was computed
+early, include that state in the cut. Reading the original
+later or using a resident copy changes the problem. A necessary
+distinction at the add does not imply a separate transaction
+or an extra port.
+
+\paragraph{What the trace establishes.}
+The archived graph supplies the two dependencies, spatially
+shared shortcut and join. It does not supply the column sums,
+a reachable set of shifted activations, the numerical error
+envelope or a binding transfer deadline. Test these before
+importing a
+\href{../core/when-a-range-test-removes-the-scale-field.pdf}{two-user quantization contract}.
+If only a later network output is constrained, the intervening
+map must also preserve the claimed distinctions.
+\end{document}

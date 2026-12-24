@@ -58,7 +58,8 @@ timely way to establish it. Additional readers can invalidate the summary.
 Restoring values can break cancellation. [Producer order](history/V2.md#v2-177)
 can protect a group without extra general traffic if the receiver
 leaves an acceptable choice for the end.
-[Graph release](history/V2.md#v2-178) prices arbitrary row order.
+[Joins](history/V3.md#v3-016) can erase reader distinctions.
+[Release](history/V2.md#v2-178) prices row order.
 [One global event](history/V2.md#v2-179) connects the legal crossing
 values to a compiler, replay cost and the budget for bank changes.
 

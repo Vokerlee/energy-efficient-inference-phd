@@ -85,10 +85,10 @@ cannot validate transfer.
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
 
-The [frozen transfer test](../applications.md#temporal-projection)
-supports local retention in the modeled video cuts. A causal fine
-projection beats concurrent correction because neither input changes
-the step. Transfer uses a graph distinct from SDXL.
+The [video transfer](../applications.md#temporal-projection)
+supports retention. Neither input changes the step.
+[SDXL](../results.md#normalization-and-a-projected-skip) supplies a join,
+without numerical separation evidence.
 
 [Independent issue search](../results.md#staged-operands) agrees on
 367 small budgets. A staged copy matches direct operand deadlines
@@ -98,9 +98,8 @@ The [gate selector](../results.md#gate-dependent-choice) matches the
 bound in four SANA calls, both controls in one.
 The group stays fixed within each sampled block.
 
-[Finite service](../applications.md#finite-projection) recovers three
-predicted times on archived dimensions. An ordinary suffix placement
-can match the floor. The producer route remains conditional.
+[Finite service](../applications.md#finite-projection) predicts three
+times. Ordinary suffix placement can match the floor.
 
 [Direct enumeration](../applications.md#two-instant-check) confirms
 the movement law. [Bounded packets](../applications.md#activation-packets)
@@ -112,7 +111,7 @@ old-code query in the inspected block.
 
 **Missing.** Price a surviving choice on reachable inputs.
 
-**Reviewed through.** [V3-015](history/V3.md#v3-015).
+**Reviewed through.** [V3-016](history/V3.md#v3-016).
 
 ## V4
 
