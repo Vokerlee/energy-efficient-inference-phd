@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). What can be derived about response size from a weighted operator beyond a single window family?
-- **Known.** [Windows and labels](../results.md#activation-labels-and-window-responses) show why rank or the bit count of a side test can miss a packet. [Common and private fields](../results.md#one-test-for-early-and-late-service) meet an exact joint service condition.
-- **Next.** Compare finite attainable outputs with standard counts of lattice points and graph dependencies. Derive when choosing quantization scales can actually attain a response bound.
-- **Stop.** A known counting identity alone is insufficient. Require a consequence for a numerical or architectural choice and a clear failure criterion.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). When does a smaller feasible alphabet buy a real service window after charging the controller and a fallback?
+- **Known.** [The numerical test](../results.md#scale-metadata-at-fixed-error) distinguishes visible, independent hidden and paired shared scales. [One schedule](../results.md#one-test-for-early-and-late-service) prices storage and message order on independent fields.
+- **Next.** Challenge the architectural claim with a programmable encoder, explicit releases and a route for unequal scales. Identify which hardware capability remains necessary.
+- **Stop.** A shorter code is insufficient if the missing packet is free, the producer is slower or the receiver already has the data. A dedicated block needs an advantage over a legal program.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Label geometry changes packets at fixed width. | Show which classes a deployed graph needs. |
 | [V2 · Unity](ASSESSMENT.md#v2) | One plan prices storage, prefetch and dialogue. | Derive the fields beyond dominant positions. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Trained weights and actual readers remove two guards. | Price a surviving choice on reachable inputs. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
 | [V5 · Application](ASSESSMENT.md#v5) | A factored inverse sustains all issue lengths. | Compare more general receiver graphs. |
 
 ## Route through the work

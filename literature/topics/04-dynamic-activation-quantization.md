@@ -1,5 +1,11 @@
 # 04 — Hardware-driven dynamic activation quantization
 
+[Vector sums](../papers/1993-brickell-saks-vector-sums.md),
+[tiling vertices](../papers/2017-galashin-postnikov-purity.md) and
+[lattice points](../papers/2011-dadderio-moci-zonotope.md) give three
+controls for counting outputs after scaling. Compare the discrete code
+image, the continuous image and the set of answers allowed by a tolerance.
+
 [Biased rounding](../papers/2020-xia-improved-stochastic-rounding.md): A scalar probability tradeoff is prior; a receiving-error certificate and finite native costs need separate justification. [De-biasing Diffusion](../papers/2025-anonymous-debiasing-diffusion.md) is a directly relevant abstract-only prior lead.
 
 [Lancaster copulas](../papers/2026-koudou-lancaster-copulas.md): Dependence expansions are prior; finite-format error moments require their own attainable source-law argument.

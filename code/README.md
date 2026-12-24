@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Scale metadata and BF16 covers](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc/reports/statistics/2026-12-24-window-scale/README.md) check
+[the error-dependent minimum](../research/results.md#scale-metadata-at-fixed-error).
+The earlier sign packet requires a different placement when the
+decoder lacks the mode. Two lanes can carry one shared mode in 64 bits.
+
 [Overlapping outputs and an activation flag](https://github.com/Vokerlee/tensor-inference-experiments/blob/de291203c2d30cb4a1a69ecd6904ca5537aef1bd/reports/statistics/2026-12-24-window-consumers/README.md) check
 [the packet threshold](../research/results.md#activation-labels-and-window-responses).
 Changing the meaning of one bit can violate an otherwise attainable
