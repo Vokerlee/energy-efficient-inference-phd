@@ -7,6 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For a device shared by several graphs, start with
+[five cuts](../results.md#five-cuts-for-a-local-memory-interface).
+It returns the legal splits for each implementation. Selecting the
+implementation is an outer compiler decision.
+
 For the general assignment result, see
 [two instants](../results.md#two-instants-and-both-copy-directions).
 The [independent comparison](../applications.md#two-instant-check)

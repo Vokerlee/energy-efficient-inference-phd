@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which transfer opportunities actually substitute for a change of memory role?
-- **Known.** [Two instants](../results.md#two-instants-and-both-copy-directions) determine exact placement and movement at one event. [Independent enumeration](../applications.md#two-instant-check) agrees. An earlier copy can avoid a swap.
-- **Next.** Derive the condition for moving a surviving value before the last birth or after the first release. Account for the actual available windows and occupied slots.
-- **Stop.** Require a general replacement rule or a counterexample that distinguishes equal movement budgets. Repeating the same event test cannot resolve timing.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can receiver quality exclude a representation that would otherwise change the hardware decision?
+- **Known.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface) choose a common device for legal schedule menus. [Two cuts](../results.md#two-cuts-of-an-expansion) give a width target that can reverse one design decision.
+- **Next.** Derive or exclude an admissible menu at the downstream reader. Distinguish exact equivalence with an existing low-precision graph from an error tolerance against a wider model.
+- **Stop.** Require a general admissibility rule or a counterexample that changes the design choice. More timing sweeps without a receiver contract cannot close this gap.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Two instants determine exact event placement and movement. | Identify which earlier service prevents a swap. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Five cuts convert execution menus into a common device. | Derive admissible menus from the receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |
 | [V5 · Application](ASSESSMENT.md#v5) | Expansion and contraction give a conditional sector design. | Price stronger routes and justify intermediate codes. |

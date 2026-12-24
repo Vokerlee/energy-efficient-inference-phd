@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Start with the hardware decision](results.md#five-cuts-for-a-local-memory-interface)
+when positions, lifetimes and service windows are known. Compare
+only schedules that satisfy the same numerical contract.
+
 [Two instants](results.md#two-instants-and-both-copy-directions)
 give an assignment and a lower bound for one shared dependency,
 including traces with overlapping groups of resident weights.

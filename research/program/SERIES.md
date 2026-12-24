@@ -92,9 +92,9 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Two cuts](history/V5.md#v5-014) price a switch
-against ordinary placement and copies. [Overlap](history/V5.md#v5-012)
-can remove the advantage.
+**Conclusion.** [Five cuts](history/V2.md#v2-180) recover the common
+wiring. [Two cuts](history/V5.md#v5-014) price one handover.
+[Overlap](history/V5.md#v5-012) can remove the advantage.
 [Final completion](history/V1.md#v1-031) depends on path correlations,
 port access and compiler freedom. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.

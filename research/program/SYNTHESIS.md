@@ -12,6 +12,11 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
+give a common interface over legal implementation menus. The
+deadline and numerical contract must already hold. A transfer path
+and a change of role are substitutes only at their actual service prices.
+
 **Common dependency.** [The assignment theorem](../results.md#two-instants-and-both-copy-directions)
 uses the intersection of live sets to recover both movement directions.
 A full handover is more restrictive than early service. Check when a
