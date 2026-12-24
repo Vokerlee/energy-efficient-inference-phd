@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Finite projection
+
+[One statistic](results.md#one-global-dependency) can leave a complete
+image waiting. [The finite test](results.md#finite-service-after-a-reduction)
+then predicts what happens as wide partials open. On the first archived
+GRN shape, the [panel report](https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md) recovers the predicted 10,432,
+10,048 and 9,664 service frames at 37, 39 and 49 result banks. With
+free weight changes the three times coincide. Small instances use
+independent event search. The full schedules use named-record replay.
+Only the dimensions transfer from the model. A fixed split already
+attains the service floor if the producer can place a readable suffix.
+No gain over that producer or a device measurement follows.
+
 ## What the evidence can support
 
 The question is whether changing the information available at the last

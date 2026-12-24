@@ -92,10 +92,14 @@ The [gate selector](../results.md#gate-dependent-choice) matches the
 full bound in four SANA calls but passes both finite controls in one.
 The group stays fixed within each sampled block.
 
+[Finite service](../applications.md#finite-projection) recovers three
+predicted times on archived dimensions. An ordinary suffix placement
+can match the floor. The producer route remains conditional.
+
 **Missing.** A device decision that changes on genuinely reachable
 inputs and improves the declared receiver over the best fixed choice.
 
-**Reviewed through.** [V3-010](history/V3.md#v3-010).
+**Reviewed through.** [V3-011](history/V3.md#v3-011).
 
 ## V4
 

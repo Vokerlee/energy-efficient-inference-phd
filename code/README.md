@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[The finite projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md) verifies a service prediction on an
+archived shape. A [suffix placement](../research/results.md#finite-service-after-a-reduction)
+lets fixed banks meet the floor if vector access is available. The
+calculation starts after the global statistic.
+
 Before pricing a new buffer, [step 40](../research/results.md#matrix-panel-traffic)
 checks whether another issue order avoids it at the same transfer budget.
 The producer must also support that order.

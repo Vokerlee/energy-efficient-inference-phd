@@ -125,8 +125,8 @@ at the same capacity when the cost of loading weights changes.
 retaining a source while writing intermediates to backing.
 
 **Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
-Port access and early knowledge matter. The earlier SANA comparison
-assumes a first-row deadline.
+[Suffix placement](history/V3.md#v3-011) can replace mixed storage,
+but cannot hold partial sums. Both require timely port access.
 
 **Reopen when.** A graph or architecture decision survives compiler
 controls and requires an unresolved service condition.

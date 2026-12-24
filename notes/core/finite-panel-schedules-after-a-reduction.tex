@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{What is a result bank worth after a global reduction?\\
+\large Finite service, preparation order and an ordinary placement alternative}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A global vector statistic delays normalization. When the statistic is
+ready, the matrix unit sees a full image of raw records. Its first
+projection panel replaces a narrow record with a wider partial sum.
+Can fixed banks sustain the fastest order of weight panels? We derive
+the minimum service time, prove when storage accessible only to the
+vector path suffices, and test the prediction on a projection shape.
+The result is conditional on the access paths and the representation.
+
+\section{Cut and service contract}
+Consider $N\ge1$ independent rows after a common reduction. Each
+has $K\ge2$ records. The vector operation uses the shared statistic
+and one raw record to produce one normalized record. The matrix unit
+updates the same output vector in panel order $1,\ldots,K$ for each
+row. The panel order within a row fixes the numerical association.
+Different rows and normalizations are freely interleaved. The example
+uses BF16 records and a padded FP32 accumulator. The theorem needs
+only a positive integer accumulator width $s$ in record slots.
+
+At the cut all $KN$ raw records are present. A store of $R$ slots
+holds raw records and partial sums. First take $R\ge KN$.
+A partial is live from the first update through the instant before
+the last update. A final vector drains immediately to a sink.
+No reload from backing, external spill, alternative code, recomputation
+or subdivision of a partial is allowed. All costs before this cut
+are separate.
+
+One service frame permits the following concurrent actions:
+\begin{itemize}
+\item Normalize one raw record, releasing its slot. A dedicated
+first-in first-out queue of $A$ normalized records permits one push
+and one pop together, including forwarding when empty.
+\item With the current weight panel, consume one prepared record and
+update one row. The hardware can read and replace a partial, or drain
+the final value. A slot released in the frame is available at its end.
+\end{itemize}
+The two actions may also be used separately. Only one weight panel
+is active. The first is resident initially. A change occupies the
+matrix path for $p\ge0$ integer frames, available to the vector path.
+The queue, weights, statistic, sink and service ports are additional
+resources, identical across schedules. The count is in service frames.
+A bank used below denotes capacity. Individual physical bank conflicts,
+startup latencies and port area are outside the contract.
+
+\section{An exact test for a finite deadline}
+Let $x_i$ count rows that have completed panel $i$. Necessarily
+$N\ge x_1\ge\cdots\ge x_K\ge0$. Define
+\[
+  U=KN-\sum_{i=1}^{K}x_i,\qquad
+  H=s(x_1-x_K),\qquad \delta=R-KN .
+\]
+Here $U$ is the number of unissued records, $H$ the slots occupied
+by open sums. With $q$ prepared records the occupancy is $U-q+H$.
+This charges each open row once even when many panels remain.
+Take a sequence of $L$ panel runs starting with label 1. Let $I$
+be the number of extra frames with neither a change nor an update.
+The total time is
+\begin{equation}
+  T=KN+(L-1)p+I .                                      \label{eq:time}
+\end{equation}
+For a test with up to $L$ runs we may charge a repeated label as
+a wait of $p$ frames. An empty run with its associated change also
+costs time. Such padding cannot improve a minimum.
+
+\begin{theorem}[Saturated runs]\label{th:run}
+Number the runs from $j=1$ and put $c_j=\min\{A,I+(j-1)p\}$.
+Start at $x=0$. On a run of label $i>1$, set $x_i=x_{i-1}$.
+On label 1, set $x_1=N$ if $s=1$. Otherwise set
+\begin{equation}
+ x_1=\min\left\{N,\ x_K+\left\lfloor R/s\right\rfloor,\
+ \left\lfloor
+ \frac{\delta+c_j+\sum_{i=2}^{K-1}x_i+(s+1)x_K}{s-1}
+ \right\rfloor\right\}.                                \label{eq:reach}
+\end{equation}
+An empty sum is zero. The sequence can finish in its charged time
+if and only if this recurrence reaches $x_K=N$. At equal $j$ and
+$I$, a componentwise larger reached vector suffices for every
+continuation of a smaller one, provided the next run is charged.
+\end{theorem}
+
+\begin{proof}
+Every matrix issue consumes one prepared record. With at most one
+preparation per frame, the queue lead cannot exceed the number of
+nonissue frames so far. Hence $q\le\min(c_j,U)$. The necessary
+occupancy tests are
+\[
+ H\le R,\qquad U+H\le R+c_j .
+\]
+Solving these for $x_1$ gives (\ref{eq:reach}). Each update of
+panel 1 weakly increases both left sides until that run ends.
+Each later update weakly decreases both. Thus it suffices to check
+the end of a first-panel run. A later panel can exhaust its predecessor.
+
+Both updates of the recurrence preserve the componentwise order.
+In particular, advancing the last panel releases a sum and consumes
+a record. Induction therefore bounds the progress of every schedule
+using the same labels, even if its idle frames are placed later.
+The current weight identity is immaterial for this dominance test
+because the next transition costs $p$ or can be emulated by a wait
+of $p$ on the same label.
+
+For attainability, first compute the runs. Assign the rows of each
+panel in ascending order, which respects all per-row dependencies.
+Prepare the resulting list of named records in consumption order.
+Place all $I$ idle frames first. In idle and change frames prepare
+until the queue is full or there are no raw records left. In issue
+frames replenish the popped item whenever raw records remain.
+The queue then contains exactly $\min(c_j,U)$ after each issue
+in run $j$. When $A=0$, use forwarding. Both occupancy tests are
+therefore sufficient. No preparation depends on a future input.
+\end{proof}
+
+Enumerate run counts from $K$ to $KN$. For fixed $L$ it suffices to
+retain maximal vectors and bisect on $0\le I\le A$. Extra idle beyond
+$A$ cannot help. In a minimum, changes with no intervening issue can
+be replaced by a single change and ordinary idle, and the first issue
+must use panel 1. Thus the finite enumeration includes an optimum.
+For $p=0$, completing one row at a time gives $KN+I_{\min}$ where
+$I_{\min}=\max(0,s-1-\delta)$. The first update itself requires this
+lead, $A\ge I_{\min}$ and $R\ge s$. If either capacity fails no order
+works. This argument also bounds the minimum total nonissue time
+before the first update for positive $p$.
+
+\section{A closed growth law without lookahead}
+For $K=3$, $s=2$, $A=0$ and $\delta>0$, the number of rows a fixed
+run budget can process has a simple form. Define
+\[
+ M(L)=\max\left\{4^{\lfloor L/3\rfloor},
+             \ 7\cdot4^{\lfloor (L-5)/3\rfloor}\right\},
+\]
+omitting the second term for $L<5$.
+\begin{corollary}
+For a budget of at most $L$ nonempty runs, completion is possible
+exactly when $\delta(M(L)-1)\ge3N$. Thus the minimum slack for that
+budget is $\lceil3N/(M(L)-1)\rceil$ for $L\ge3$.
+\end{corollary}
+\begin{proof}
+With $R\ge3N$ the sum-only bound never binds. Saturate all runs.
+Between visits to panel 3 the useful labels alternate 1 and 2.
+A trailing 1 before a 3 can move just after it, since 3 uses only
+$x_2$ and increases the bound for 1. Merge adjacent equal labels and
+drop empty runs. A completed schedule therefore consists of groups
+$(1,2)^b,3$ with $b\ge1$. At a group boundary $x_1=x_2=x_3=F$.
+Each pair increases $x_2$ by $\delta+3F$ until it reaches $N$.
+Ignoring the cap until the final group, $\delta+3F$ is multiplied by
+$1+3b$ at a cost of $2b+1$ runs. Capping earlier can only finish sooner.
+
+For $b\ge3$, groups of sizes 1 and $b-2$ take one fewer run and
+multiply by $4(3b-5)>1+3b$. Two groups of size 2 are dominated by
+three of size 1, since $49<64$ and $10>9$. The optimum thus consists
+of groups of size 1 with at most one of size 2. Maximizing their product
+within the budget gives $M(L)$. At $\delta=0$ the first update is
+impossible without lookahead.
+\end{proof}
+A small increase of slack can remove multiple changes at once.
+Equal extra bytes elsewhere need not have that value.
+
+\section{An exact substitute for result storage}
+Suppose instead the producer can leave up to $D$ raw records in
+a second store. The vector unit can read from either store with the
+same service. The second store cannot hold any partial sum. We may
+now have $R<KN$, but $R+D\ge KN$ is required.
+
+\begin{theorem}[Suffix placement]\label{th:suffix}
+For any proposed preparation and issue order, its storage conditions
+at every boundary are exactly
+\begin{equation}
+  H\le R,\qquad U-q+H\le R+D .                     \label{eq:suffix}
+\end{equation}
+One static placement achieves all boundaries simultaneously. In
+Theorem~\ref{th:run} replace $\delta$ with $R+D-KN$ and retain
+$R$ in the sum-only bound. For $s=1$ the first run rule
+becomes $x_1=\min(N,x_K+R)$.
+\end{theorem}
+\begin{proof}
+Both inequalities count necessary space. Put the last
+$\min(D,KN)$ records in preparation order in the second store.
+After each prefix the number of unprepared records left in the
+first store is $\pos{U-q-D}$. Its total occupancy is therefore
+$H+\pos{U-q-D}$, which is at most $R$ exactly under
+(\ref{eq:suffix}). No later migration is needed. The placement
+depends on a known order and a producer able to implement it.
+\end{proof}
+
+For $p>0$, the absolute floor $KN+(K-1)p$ requires exactly one
+complete sweep per panel and no extra idle. The first run has zero
+lead. At its end $H=sN$ and $U=(K-1)N$. The optimum hits that floor
+if and only if
+\begin{equation}
+ R\ge sN,\qquad R+D\ge (K+s-1)N .                 \label{eq:floor}
+\end{equation}
+All subsequent updates release space or leave it unchanged.
+A larger queue alone cannot meet this floor when (\ref{eq:floor})
+fails. For $p=0$, a row-at-a-time order need never keep $N$ sums.
+Thus a raw read path substitutes for the \emph{mixed} storage
+requirement but cannot replace the sum-only requirement.
+
+If each raw record occupies $a$ physical units and a partial occupies
+$b\ge a$ units, the first-sweep tests in physical units are
+$R\ge bN$ and $R+D\ge ((K-1)a+b)N$, provided whole-record placement
+is possible. Round $D$ down to a multiple of $a$ before applying this
+test. A narrower raw representation helps only the second inequality
+at fixed $K,b$. A new number of lanes per issue, a group scale used by
+several rows or a lossy code requires a fresh service and quality test.
+
+\section{Prediction on an archived projection}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md}{finite schedule report}
+links the shape source, independently checked small cases and the
+summaries of full-size replays. Only dimensions transfer from the
+trained model. For the first projection after global response
+normalization, $N=3136$, $384$ channels give $K=3$ records of
+$128$ BF16 lanes. Pad the $96$ outputs to a $128$-lane FP32 vector
+so $s=2$. Take $A=512$, $p=128$ and $D=0$. One capacity bank contains
+$256$ records of $256$ bytes. The price is illustrative.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Result banks & Updates & Changes & Extra wait & Minimum frames\\
+\midrule
+37 & 9408 & 7 & 128 & 10432\\
+39 & 9408 & 5 & 0 & 10048\\
+49 & 9408 & 2 & 0 & 9664\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three predictions agreed with the finite solver and replay.
+At zero change cost each takes 9408 frames. For small shapes an
+independent search that permits freely assignable credits and
+arbitrary waits matched 1746 attainable minima and 279 impossibility
+decisions. Large-case optimality uses the proof, not an exhaustive
+event search at 3136 rows.
+
+\paragraph{The architectural control.}
+Consider 64 capacity banks, with separate fixed ports as specified.
+With all raw records in the result store, the floor needs 49 banks
+there. A fixed split of 49 and 15 suffices after the statistic. The
+other 15 cover a two-bank queue, a bank for two 32 KiB weight buffers
+and leave 12 banks for other uses. Only one weight panel is active
+and loading it still costs $p$. With 32 result banks, (\ref{eq:floor})
+requires only $D=12544-8192=4352$ vector-readable raw slots elsewhere,
+exactly 17 banks. This leaves the same 15 banks after placing the
+suffix in the operand store. No change of bank roles is required
+if that route is already present. A copy starting only at this cut
+cannot stand in for the placement, since even the initial raw image
+would not fit in 32 result banks.
+
+The three smaller spatial stages have $(N,K,m)$ equal to
+$(784,6,2)$, $(196,12,3)$ and $(49,24,6)$, where $m$ counts
+128-output blocks. An upper bound for raw records plus all partials
+is $N(K+2m)$, at most 7840 slots. An additional normalized panel of
+at most 784 records can be staged in the other store for repeated
+readers. This verifies capacity for a serial sweep. The one-output
+service theorem does not predict their time.
+
+\paragraph{What remains outside the certificate.}
+A residual branch, a producer still using the operand store,
+a restricted vector input or separate reduction buffers can change
+this decision. Costs of depositing a suffix, arithmetic legality and
+the ability to read it at full speed belong to the preceding graph
+and physical design. With a fixed 32/32 split and no such path even
+the all-raw initial state is infeasible. This is a reason to compare
+routes, replay and producer orders before changing bank roles.
+
+\section{Origin and scope}
+The \href{one-global-dependency-and-many-local-graphs.pdf}{common-event compiler}
+explains why a raw value must wait and when replay is legal.
+Its leading load permits staging. Here we condition on one retained
+representation and price its finite drain. The
+\href{how-much-local-memory-must-change-role.pdf}{phased storage test}
+instead assumes a prescribed panel order. Equations
+(\ref{eq:reach}) and (\ref{eq:suffix}) are derived here from the
+record lifetimes and read contract. The archived runs check the
+derivation and do not establish silicon throughput, energy, or a
+time advantage over a different numerical graph.
+\end{document}
