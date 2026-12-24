@@ -15,6 +15,8 @@ retains a storage bound even with [limited replay](../results.md#replay-control)
 The full-model producer can restrict the input domain.
 [Regenerating two residual pairs](../results.md#regeneration-across-residual-blocks)
 prices reacquisition under whole-site checkpoints.
+[Overlapping groups](../results.md#early-group-release)
+preserve a lower bound even with partial sums.
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a

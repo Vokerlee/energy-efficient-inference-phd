@@ -17,6 +17,7 @@ For a calculation from the final output to a banked memory, start
 with step 71. Step 72 tests the storage prediction under trained
 coefficients. Step 73 prices the choice of replay addresses in
 both models. Step 74 allows regeneration from an earlier source.
+Step 75 permits individual group release and partial sums.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -173,6 +174,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 72. [When the last projection needs the early channels](core/when-the-last-projection-needs-the-early-channels.pdf) · [TeX](core/when-the-last-projection-needs-the-early-channels.tex) | A two-continuation test through trained normalization, SiLU, convolution and final rounding. A storage lower bound survives without a common group request. |
 | 73. [How many replay plans does a decoder need?](core/how-many-replay-plans-does-a-decoder-need.pdf) · [TeX](core/how-many-replay-plans-does-a-decoder-need.tex) | A bound for arbitrary first-pass order and adaptive replay. When one future exposes an entire row, the number of replay programs sets the crossover with direct spill. |
 | 74. [Checkpoint placement across residual normalizers](core/checkpoint-placement-across-residual-normalizers.pdf) · [TeX](core/checkpoint-placement-across-residual-normalizers.tex) | A clipped neighborhood bound and an optimal whole-site recomputation schedule. A residual bypass makes the value of compression depend on source reads. |
+| 75. [How early group release changes regeneration](core/how-early-group-release-changes-regeneration.pdf) · [TeX](core/how-early-group-release-changes-regeneration.tex) | A bound for overlapping normalization groups and arbitrary partial sums per output. A narrow readout changes the final cuts. External reads and writes can replace work. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

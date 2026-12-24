@@ -8,6 +8,16 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Group release and external memory
+
+Applying the [release bound](results.md#early-group-release)
+to the [same segment](#residual-regeneration) with 64 MiB retained
+at the cuts gives more than 6.45 extra planes without backing.
+Eliminating all repeated direct products needs at least 576 MiB
+per direction at BF16 and FP32 partials. Allow one extra plane and
+the floors are 352 MiB read and 320 MiB written. These are derived
+necessary conditions, without any port or latency measurement.
+
 ## Residual regeneration
 
 [Archived trace, masks and placements](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) bind

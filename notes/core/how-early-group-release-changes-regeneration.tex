@@ -1,0 +1,288 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{How early group release changes regeneration\\
+\large A work and transfer bound for residual convolutions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can start a convolution as soon as one normalization
+group is ready. It can keep partial sums, split vectors and
+interleave layers. Does this remove the recomputation forced
+by a whole-layer barrier? For a constant-width residual chain
+we obtain the same optimum up to the narrow readout. At that
+readout a different cut still bounds the possible improvement.
+
+\section{What the machine may do}
+
+Let $N=n^2$ be the number of grid sites. Each of $L$ intermediate
+layers produces $C$ channels via normalization of the preceding
+layer, a pointwise activation and a dense $3\times3$ convolution.
+Even layers then add the two-step skip after the convolution
+has finished. Use the same dependencies as in
+\href{checkpoint-placement-across-residual-normalizers.pdf}{the whole-vector
+placement theorem}. A final dense convolution consumes the last
+normalized activation and can have fewer outputs. Every channel
+at a site contributes to every output channel there.
+
+\begin{itemize}
+\item Every group needs all its sites to publish its statistics.
+Groups can be published in any order. Each use in a convolution
+requires the published statistics of the input group. Previous
+statistics are free for regeneration but do not encode payload.
+\item A saved raw or activated scalar costs one unit. A product
+or partial sum tied to one convolution output costs at least two.
+Think BF16 and FP32. A full record comprises $C$ scalar units.
+Count every place where such data can survive a cut.
+\item Allow arbitrary order, repeated computation, fusion and
+partial accumulation. Require the prescribed direct products for
+each output. No coded state across targets, algebraic basis
+change, early incorporation of a skip into the dot product, or
+prediction of a missing statistic is assumed.
+\end{itemize}
+
+The initial layer's input can be reopened freely. First exclude
+external storage of intermediates. At every publication allow
+$M=s^2\le N/4$ retained record equivalents, with $s$ integral.
+Other workspace is unrestricted between cuts.
+
+\newpage
+\section{Charge products when they are performed}
+
+Let $\tau_i$ be the instant just before publication of the final
+group of layer $i$, after its statistics have been computed.
+By then every scalar of $i$ has been produced at least once.
+No scalar of $i+1$ can yet have finished, since its dot product
+needs that last group. In particular these instants are ordered.
+The last group need not be the same in different layers.
+
+Between $\tau_{r-1}$ and $\tau_r$, call an output scalar
+\emph{fresh} if an evaluation performs its entire dot product in
+the interval. Count a scalar at most once per interval. Measure
+work in complete intermediate site equivalents, or $C$ such dot
+products. A new copy of a saved answer costs no products but
+requires an available scalar. A partially computed sum inherited
+at the cut is conservatively credited the entire dot product.
+
+Let $d_i$ be the number of nonfresh scalar positions at layer
+$i$ divided by $C$. Let $c_i$ count inherited values assigned to
+$i$, including partial results of $i$, in the same units, counting
+a partial as one scalar for now. Thus $\sum c_i\le M$. Set
+$e(x)=(\sqrt x-1)_+^2$ as in the
+\href{checkpoint-placement-across-residual-normalizers.pdf}{corner lemma}.
+For a wide round $2\le r\le L$,
+\[
+        d_r\le c_r,\qquad d_i\le c_i+e(d_{i+1})\quad(1\le i<r).
+                                                               \tag{1}
+\]
+Indeed every required output of $r$ finishes in the interval.
+An earlier scalar absent from the inherited state and never
+evaluated afresh can supply no fresh consumer. Every neighboring
+site of the next layer must therefore have \emph{all} channels
+nonfresh. At most $d_{i+1}$ sites do. Apply the erosion bound
+to these sites. A value available through a carried partial at
+its own layer is already charged.
+
+For even $r$, the post-convolution skip additionally forces
+$d_{r-2}\le c_{r-2}$ when $r>2$. Its operand must still be
+provided after the last group of $r-1$ becomes available.
+
+\paragraph{No double charge.}
+All layers through $r-1$ completed once by $\tau_{r-1}$.
+Fresh products at those depths are therefore additional work.
+The initial $LN$ evaluations are counted separately. Intervals
+have disjoint operations, including when a release triggers
+the next operation immediately.
+
+\newpage
+\section{Full width leaves the optimum unchanged}
+
+Put $F_t=\sum_{j=0}^{t-1}(s-j)_+^2$. Define $t(2)=1$,
+$t(r)=r-2$ at later even rounds, and $t(r)=r-1$ at odd rounds.
+\begin{theorem}
+For wide rounds the minimum extra work through $\tau_L$ is
+\[
+             \sum_{r=2}^{L}\big((r-1)N-F_{t(r)}\big).          \tag{2}
+\]
+If a final layer has at least $C$ channels, include $r=L+1$
+with no new skip, using $t(L+1)=L$.
+\end{theorem}
+\begin{proof}
+Maximize $\sum_{i<r}d_i$ using (1) and the skip reset.
+Making the recurrences equalities gives a convex bound on
+the simplex of stored counts because $e$ is increasing and
+convex. It suffices to compare vertices. Allocating everything
+to inherited partials of $r$ protects at most $e(M)$ sites at
+$r-1$, dominated by $M$ saved at $r-1$. The same argument
+applies at a wider final layer by selecting $C$ of its channels.
+The remaining vertices are exactly the whole-vector comparison.
+Without a reset the latest layer saves $F_{r-1}$. With a reset
+it saves just $M$, while depth $r-2$ saves $F_{r-2}$.
+A corner square at the selected depth realizes the bound.
+Use the simultaneous release schedule from the placement theorem
+and clear the working rows before publication.
+\end{proof}
+
+The equality concerns complete fresh work and is attained by
+a schedule that also spends no extra partial products. It is
+a lower bound on actual direct arithmetic under the contract.
+With a hard limit on temporary space as well, the lower bound
+survives but the square may need to shrink.
+
+\paragraph{Why a narrow output is different.}
+For a single intermediate layer, keep one entire group and
+a plane of partial sums for a $D$-channel readout. With equal
+groups the payload is $N/G+2ND/C$ records for $G$ groups.
+Generate a group once, publish its statistics, contribute it
+to the readout in the required order, then reuse the buffer.
+For $C=128$, $D=3$, $G=32$ this costs $5N/64$ records.
+Repeated source reads are free here. For a deep graph those
+reads are the very operations we must count.
+
+\newpage
+\section{A bound at a narrow readout}
+
+Let $L\ge2$ and let the last intermediate layer have an even
+number $G$ of equal groups. Its readout can have just one
+channel. Write $h=G/2$ and
+\[
+       \Lambda_G=1+\frac{G}{h}\sum_{j=1}^h\frac1{G-j+1}
+                   < 1+2\log 2 < 2.4 ,
+\]
+where the logarithm is natural. The inequality follows by
+integrating $1/x$ on $[G/2,G]$.
+\begin{theorem}
+With $R$ the additional work in site equivalents,
+\[
+ R\ \ge\
+ \sum_{r=2}^{L-1}\big((r-1)N-F_{t(r)}\big)
+           +(L-1)(2N-\Lambda_G M)_+.                         \tag{3}
+\]
+This bound uses the two-unit cost of a carried product or sum.
+\end{theorem}
+\begin{proof}
+Start at $\tau_{L-1}$. All earlier layers have already been
+evaluated and no scalar of $L$ is complete. Suppose $p$ of
+the $M$ record equivalents are assigned to partials of $L$.
+At most $pC/2$ output targets have any such partial.
+Order the groups by their actual release times. Cut again
+just before release $j$ in layer $L$. Ties may have no
+arithmetic between them.
+
+Before this second cut all outputs in the first $j$ groups
+were needed for their statistics. Let $Z_j$ count sites where
+every one of these $jC/G$ targets had a partial at the initial
+cut. Each site counted for $k$ indices requires at least
+$kC/G$ such partials, since the prefixes are nested. Hence
+\[
+                     \sum_{j=1}^h Z_j\le Gp/2.
+\]
+At every other site at least one of the first $j$ targets
+needs a full fresh dot product. That requires all channels
+of the previous layer at the same site. Propagate this
+requirement back along center taps. At each depth $i<L$,
+at least $N-Z_j-(M-p)$ record equivalents are fresh in
+this interval. In detail, at the preceding depth the missing
+fraction is at most the previously missing fraction plus its
+own carried scalar count. Sum these counts back to $i$.
+The bound remains true if its right side is negative.
+
+\newpage
+After the second cut all $G-j+1$ unpublished groups, including
+group $j$, still have to feed the readout. At a site where none
+of their layer-$L$ outputs needs a fresh evaluation, at least
+$(G-j+1)C/G$ values or partials are required at this cut.
+If $a$ record equivalents cover those layer-$L$ targets,
+there are at most $aG/(G-j+1)$ such sites. Propagating the
+remaining demands to each depth $i<L$ costs at most $M-a$
+further missing records. The fresh count at each depth is
+therefore at least
+\[
+       N-aG/(G-j+1)-(M-a)\ \ge\ N-MG/(G-j+1).
+\]
+For each $j$ the before and after intervals are disjoint.
+At any depth $i<L$ add the two demands and average the resulting
+lower bounds over the first $h$ cuts. The mean $Z_j$ is at
+most $p$, cancelling the allowance for early partials.
+The actual work is the same execution for every cut. It is
+bounded below by the average, without adding different cuts'
+work together. This gives $2N-\Lambda_G M$ per depth. Earlier
+wide rounds are disjoint from both intervals.
+\end{proof}
+
+\paragraph{Consequence for depth.}
+With fixed $M/N\le1/4$, even the narrow readout can save at
+most $O(LN)$ relative to the whole-vector schedule, because only
+its last two terms were replaced. That schedule already owes
+at least $L(L+1)(N-M)/2$ extra work for its $L+1$ rounds.
+The relative advantage from early groups alone is thus $O(1/L)$
+in this family. This conclusion requires neither a group latency
+model nor the same release order across inputs.
+
+\paragraph{Four intermediate layers.}
+Use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md}{archived
+two-pair geometry} with $L=4$, $G=32$, $N=1024^2$ and $M=N/4$.
+Since $F_1=M$ and $F_2\le2M$, (3) gives
+\[
+                  R>9N-10.2M=6.45N .
+\]
+This exceeds 83 percent of the $8\,134\,640$ additional
+evaluations in the optimal whole-vector schedule. No statement
+about model quality, latency or generation time follows.
+
+\newpage
+\section{Allowing external memory}
+
+Allow arbitrary intermediate writes and later reads. Express
+traffic in full-record equivalents. Let $B_i$ count all reads
+of intermediate state between $\tau_i$ and $\tau_{i+1}$,
+$1\le i<L$. Write $B$ and $W$ for total reads and writes,
+excluding the source, weights and final outputs. Put $D=N-M$.
+The following bounds hold even with a narrow readout:
+\[
+ R\ge\sum_{i=1}^{L-1}i(D-B_i)_+,\qquad
+                   R+\min(B,W)\ge (L-1)D .                  \tag{4}
+\]
+For the first inequality grant all incoming reads at the start
+of their interval. In (1) a missing site can be charged by
+center taps alone. Each earlier depth then misses at most
+$M+B_i$ records. The intervals are disjoint. Dropping the
+multipliers proves the read part of the second bound.
+
+For writes use just depth $i$ in each interval. A nonfresh
+scalar of $i$ either has its own saved value or partial, or its
+same-channel center consumer at $i+1$ already has a partial.
+Use distinct center targets for distinct channels. Each of
+these witnesses is held locally at $\tau_i$ or comes from an
+earlier external write read in the interval. Within one cut
+charge a witness once. Across all cuts a completed external
+scalar of depth $i$ can pay only at cut $i$. A partial of depth
+$i$ can pay at cuts $i-1$ and $i$, and costs at least two
+scalar units. This also covers repeated reads of a single write.
+The total external charge is therefore at most $W$.
+
+For four layers and $M=N/4$, eliminating extra work requires
+at least $9N/4$ records in each direction, or 576 MiB each
+at 256 bytes per record. Allowing one extra plane $R\le N$
+still forces $W\ge5N/4$ and $B\ge11N/8$.
+To see the latter, credit at most $3N/4$ reads to the largest
+multiplier, three, with the remaining reads worth at most two
+each. These floors are 320 MiB written and 352 MiB read.
+
+The control is stronger than a single predefined schedule.
+It can use partial release, storage and recomputation together.
+Quantization that changes the cost of a retained scalar, shared
+transform coefficients, a different accumulation contract or
+coded measurements across targets require a new accounting.
+In particular the bound does not apply unchanged to Winograd
+products. The potential of partial graph computations is
+discussed by
+\href{https://arxiv.org/abs/2506.10854}{Papp, Sobczyk and Yzelman}.
+\end{document}

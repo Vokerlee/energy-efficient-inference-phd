@@ -94,16 +94,17 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Five cuts](history/V2.md#v2-180) recover the common
+**Conclusion.** [Five cuts](history/V2.md#v2-180) give
 wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 [Overlap](history/V5.md#v5-012) can remove the advantage.
-[Packet placement](history/V3.md#v3-012) changes both thresholds
-only on the common records.
+[Placement](history/V3.md#v3-012) shifts thresholds
+on shared records.
 [Completion](history/V1.md#v1-031) depends on paths,
 ports and scheduling. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.
 [Shared conditioning](history/V5.md#v5-008) limits refinements.
-[Residual recomputation](history/V5.md#v5-020) favors earlier state.
+[Recomputation](history/V5.md#v5-020) favors older state.
+[Overlap](history/V2.md#v2-186) preserves the leading cost.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),

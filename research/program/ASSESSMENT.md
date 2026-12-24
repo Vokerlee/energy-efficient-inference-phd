@@ -46,8 +46,8 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** [Whole-vector reads](../results.md#whole-vector-replay)
-give a sharp traffic decision from a final BF16 answer.
+**Answer.** [Group overlap](../results.md#early-group-release) links
+readiness, arithmetic and traffic through partial sums.
 [One plan](../results.md#one-test-for-early-and-late-service)
 prices early transfer, storage and dialogue for independent fields.
 [Precision](../results.md#precision-by-producer-order) selects groups.
@@ -72,9 +72,9 @@ price one-write streams.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Establish the attainable fields with trained parameters.
+**Missing.** Price alternative representations at the same accuracy.
 
-**Reviewed through.** [V2-185](history/V2.md#v2-185).
+**Reviewed through.** [V2-186](history/V2.md#v2-186).
 
 ## V3
 

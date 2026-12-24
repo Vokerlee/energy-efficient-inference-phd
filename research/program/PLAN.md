@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Which part of the regeneration cost survives when a compiler can use groups before the full normalization barrier?
-- **Known.** [Residual regeneration](../results.md#regeneration-across-residual-blocks) gives a sharp whole-record schedule. Even the best placement restores far more work than a change of checkpoint can save.
-- **Next.** Price the strongest legal alternative with early contributions or partial sums. Identify which hardware action changes the leading cost.
-- **Stop.** A timing claim needs ports and workspace. A precision change needs an output contract.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can a useful numerical representation cross the storage boundary once all scale information is paid?
+- **Known.** [Overlapping groups](../results.md#early-group-release) leave most regeneration in place. The residual segment has 128 channels at 1024² positions. A 64 MiB cut allows exactly four bits per scalar including metadata.
+- **Next.** Derive a feasible format and a boundary at fixed reconstructed values. Include a compiler with the same representation.
+- **Stop.** A compact code does not establish an accuracy guarantee or timing improvement.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Extend the whole-record law to partial work. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Relate the operator domain to the producer. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Allow state shared across targets. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price a change of representation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A residual bypass determines the checkpoint choice. | Allow group release or a cheaper recovery path. |
+| [V5 · Application](ASSESSMENT.md#v5) | A residual bypass determines the checkpoint choice. | Include headers and working storage. |
 
 ## Route through the work
 
