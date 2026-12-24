@@ -102,10 +102,10 @@ can match the floor. The producer route remains conditional.
 the movement law. [Bounded packets](../applications.md#activation-packets)
 preserve the INT8 result but still require a fallback at the chosen split.
 
-**Missing.** A profitable run-time choice on
-reachable inputs at the same justified receiver quality.
+**Missing.** Apply the [column test](../applications.md#binary32-return-budget)
+and price remaining decisions on reachable inputs.
 
-**Reviewed through.** [V3-012](history/V3.md#v3-012).
+**Reviewed through.** [V3-013](history/V3.md#v3-013).
 
 ## V4
 

@@ -21,6 +21,10 @@ The result is a budget for exposed observation and conversion
 costs. It assumes exact operand delivery including 13-bit weights.
 No speed or frequency of warnings is measured. First discharge
 every column that is already safe from a bound on its weights.
+The exact odd-sum test in the proof removes false alarms from the
+norm bound. The [capture manifest](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-02-ltx-native-convolution-captures/README.md)
+identifies a checkpoint but omits full weights. No trained column
+has been classified by this derivation.
 
 ## Interleaved returns
 

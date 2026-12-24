@@ -8,8 +8,8 @@
 
 - **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does any need for dynamic protection survive a weight-aware compiler on the intended edge workload?
 - **Known.** [Shared inputs](../results.md#graph-sharing-and-exceptional-returns) can force an exact information trade at fixed weights. [The map](SYNTHESIS.md#which-costs-can-share-a-budget) separates it from queue and storage conditions.
-- **Next.** Before running a model, certify columns from the retained weights and legal input bounds. Compare integer returns and the same binary32 contract. Derive which decisions can change and whether their cost fits the available margin.
-- **Stop.** If the static proof discharges all reachable demands, keep the static path. If only shape data exist, state the gap. A failed sufficient test alone never proves a need for control.
+- **Next.** Use the [exact odd-sum test](../applications.md#binary32-return-budget) on fixed integer columns with a declared weight encoding. Compare a native integer return and the same binary32 contract. Price only residual choices.
+- **Stop.** If the static proof discharges all reachable demands, keep the static path. A full-domain witness need not be reachable on a trained graph. Do not infer demand from geometry alone.
 
 ## Questions for the defense
 

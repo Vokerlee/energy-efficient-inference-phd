@@ -22,7 +22,11 @@ On the eight central planes of a volume filter, one fixed filter
 bank makes every high digit vulnerable on some input. At most one
 warning can occur per common-code tile. The exact minimax cost
 with zero through three control bits is eight, four, two and one
-additional issues, respectively. Independent input patches can
+additional issues, respectively. For any fixed bank under exact integer
+reduction or full binary32 addition, retain a plane exactly when
+some column has 32 times its absolute sum minus the smallest odd
+magnitude above the binary32 consecutive-integer limit. All-even
+columns are safe here. Independent input patches can
 require all eight together. This statement concerns fixed radix-32
 digits, exact raw binary32 returns and protection by channel splitting.
 
