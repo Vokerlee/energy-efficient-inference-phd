@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Residual regeneration
+
+[Archived trace, masks and placements](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) bind
+[the regeneration law](results.md#regeneration-across-residual-blocks)
+to two SDXL residual pairs plus readout. With a separate 64 MiB
+persistent budget the optimum whole-vector schedule costs 12,328,944
+intermediate site evaluations. Keeping the latest layer instead
+costs 12,590,065. The one-pass count is 4,194,304. Changing placement
+alone addresses a small part of the gap. A fourth-barrier offer of
+half-width records at depth three saves only 1023 evaluations and
+adds 260,100 source reads. No such exact format is assumed to exist.
+
+The small check enumerates arbitrary placements at every depth.
+Trace edges establish the two direct paths. Simultaneous group
+release, workspace and read prices are execution assumptions.
+The counts exclude latent regeneration, common initialization,
+temporary capacity and hardware timing.
+
 ## Trained terminal test
 
 [Protocol, certificates and audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/416ef470505734d12fbbae13c9719b7193c522b5/reports/statistics/2026-12-25-trained-rgb/README.md) test the

@@ -13,6 +13,8 @@ The example charges the strongest mixed read and write control.
 The [trained transfer](../applications.md#trained-terminal-test)
 retains a storage bound even with [limited replay](../results.md#replay-control).
 The full-model producer can restrict the input domain.
+[Regenerating two residual pairs](../results.md#regeneration-across-residual-blocks)
+prices reacquisition under whole-site checkpoints.
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a

@@ -102,8 +102,8 @@ only on the common records.
 [Completion](history/V1.md#v1-031) depends on paths,
 ports and scheduling. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.
-[Shared conditioning](history/V5.md#v5-008) limits independent
-refinements. Replay consumes matrix service.
+[Shared conditioning](history/V5.md#v5-008) limits refinements.
+[Residual recomputation](history/V5.md#v5-020) favors earlier state.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),

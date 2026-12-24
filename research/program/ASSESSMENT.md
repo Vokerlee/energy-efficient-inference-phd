@@ -145,7 +145,9 @@ the result. Test competing schedules at equal quality.
 
 ## V5
 
-**Answer.** Partial. [Block selection](../results.md#scale-selection-and-the-return-slot)
+**Answer.** [A bypass](../results.md#regeneration-across-residual-blocks)
+can favor older state even at twice the width.
+[Block selection](../results.md#scale-selection-and-the-return-slot)
 beats every scalar map on a specified return interface. Local
 word widths can erase the value of an extra observation.
 SANA and LTX allow caption reuse. [SDXL](../results.md#spatial-admission)
@@ -170,6 +172,6 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** A workload needing both contracts and a contested slot.
+**Missing.** Permit early groups and price the changed interface.
 
-**Reviewed through.** [V5-019](history/V5.md#v5-019).
+**Reviewed through.** [V5-020](history/V5.md#v5-020).

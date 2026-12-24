@@ -36,7 +36,9 @@ future separately can also underprice it when a choice is irreversible.
 still needs distinct states when different inputs require different
 separating continuations. [Address selection](../results.md#replay-control)
 then limits how much a compiler can save by rereading. A common
-row request gives a tighter, attainable tradeoff.
+row request gives a tighter, attainable tradeoff. An earlier source
+can [replace stored records with recomputation](../results.md#regeneration-across-residual-blocks).
+A bypass then changes which saved layer is valuable.
 
 **From the last observation.** [A normalized output](../results.md#whole-vector-replay)
 can impose a large state even if the remaining signals affect

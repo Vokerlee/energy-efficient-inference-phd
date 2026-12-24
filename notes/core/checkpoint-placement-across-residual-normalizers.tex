@@ -1,0 +1,298 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{Checkpoint placement across residual normalizers\\
+\large A spatial bound on regeneration and a test for reduced precision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A short description of the input may regenerate a large tensor.
+For instance, a deterministic decoder with a $4\times128\times128$
+BF16 latent and fixed weights has at most $2^{1\,048\,576}$
+possible runs. The latent fits in 128 KiB. A multi-MiB
+\href{how-many-replay-plans-does-a-decoder-need.pdf}{information bound}
+at a later operator with arbitrary inputs cannot be a lower bound
+on the description of this generator's input. How much work
+does regeneration cost?
+
+\section{An execution contract}
+
+Let $X_0$ be a segment source on an $n\times n$ grid. Each later
+$X_i$ has a normalized input, a pointwise activation and a dense
+$3\times3$ convolution. For even $i$, add a direct pointwise
+dependence on $X_{i-2}$ to model the residual path. The last
+stage may be an unpaired projection. Rounding and the order of
+operations are fixed. Assume all indicated dependencies are
+executed, with padding outside the grid.
+
+A round $r$ produces the entire $X_r$ and the statistics needed
+to normalize it for the next round. All groups are released
+together. Start after a common scan giving the statistics of
+$X_0$. Retain earlier statistics exactly. Now an earlier site
+can be regenerated from a local neighborhood. The source can
+be reopened at any site.
+
+Between rounds retain at most $M=s^2$ complete vectors
+at arbitrary depths and positions, where $1\le s\le n/2$ is
+integral. There is no other backing for intermediate values.
+No partial, coded or speculative computations cross a barrier.
+Within each round allow arbitrary fusion, order and temporary
+space. This favors the competing compiler. We separately give
+a line-buffer construction. Count one unit per intermediate
+convolution site, and $\lambda$ per read of $X_0$. Only the
+newest output of a round has a fixed common cost.
+
+\newpage
+\section{The geometric loss at the edge of a saved region}
+
+Let $B(T)$ be the set of sites within Chebyshev distance one
+of some site of $T$, clipped to the grid. Let $I(S)$ be the set
+of sites whose entire clipped neighborhood is inside $S$. Define
+\[
+           e(x)=(\sqrt{x}-1)_+^2,\qquad z_+=\max(0,z).
+\]
+\begin{lemma}
+If $|S|\le n^2/4$, then $|I(S)|\le e(|S|)$. A corner square
+of side $s$ attains the bound, also after any number of erosions.
+\end{lemma}
+\begin{proof}
+Put $T=I(S)$. Then $B(T)\subseteq S$. We may take $T$ nonempty.
+Slide each row of $T$ to a left prefix. This cannot increase
+$|B(T)|$. In an output row, the largest contributing input row
+of length $a>0$ already requires at least $\min(n,a+1)$ columns.
+Aligned prefixes attain that size simultaneously. Repeat upwards
+for columns. The resulting set has nonincreasing row lengths
+and touches the top and left edges.
+
+Write $w,h$ for its width and height, and $t=|T|$. When both
+are less than $n$, dilation first to the right and then down
+adds $h+w+1$ sites. Thus
+\[
+                    |S|\ge t+h+w+1\ge(\sqrt{t}+1)^2 .
+\]
+When just one dimension spans the grid, expansion in the other
+adds at least $n$ sites. If both span, let $a,b$ count full rows
+and full columns before expansion. Each count is at most $n/4$.
+Horizontal expansion adds $n-a$ sites. At most $b+1$ columns
+are now full, so vertical expansion adds at least $n-b-1$.
+Together they add at least $n$. In either spanning case
+$|S|-t\ge n\ge2\sqrt{|S|}$, which suffices. For a corner
+square only two inner sides recede. The next square has
+side $(s-1)_+$.
+\end{proof}
+
+Define $e^j$ by composition, with $e^0(x)=x$. For $M=s^2$,
+$e^j(M)=(s-j)_+^2$. The function $e$ is increasing in the
+weak sense and convex. Above one its derivative is
+$1-1/\sqrt{x}$, and it is constant below one.
+
+\newpage
+\section{Why mixed placements cannot lower the work}
+
+For an upcoming round $r$, let $c_i$ count retained sites at
+depth $i<r$. Let $d_i$ count sites that are neither read from
+the source nor freshly evaluated at depth $i$ during the round.
+This includes retained sites and sites not needed at all.
+Every newly evaluated site demands all neighbors at the
+preceding depth. Consequently
+\[
+      d_r=0,\qquad d_i\le c_i+e(d_{i+1}),\qquad \sum_{i<r}c_i\le M.
+                                                              \tag{1}
+\]
+Indeed an omitted site without a checkpoint must have all its
+consumers omitted on the main path. Inductively $d_i\le M$,
+so the lemma applies. For even $r$ the direct path adds
+\[
+                         d_{r-2}\le c_{r-2}.                 \tag{2}
+\]
+These conditions do not impose any ordering of the retained sites.
+
+\begin{theorem}
+For $0\le\lambda\le1$ an optimal placement on entering round
+$r$ keeps one corner square at depth
+\[
+ t(r)=
+ \begin{cases}
+ r-1,&r\text{ odd or }r=2,\\
+ r-2,&r\ge4\text{ even}.
+ \end{cases}
+\]
+For a chain without residual paths use $r-1$ in every round.
+These choices can be realized together across rounds.
+\end{theorem}
+\begin{proof}
+Replace the inequalities (1) by equality to upper-bound savings,
+resetting the recurrence to $d_{r-2}=c_{r-2}$ in (2).
+Each resulting bound is convex as a function of the vector $c$,
+by monotonicity and convexity of $e$. So is the bound on
+$\lambda d_0+\sum_{i=1}^{r-1}d_i$. A point of the capacity
+simplex is a convex combination of its vertices. Its bound is
+at most the largest vertex bound, even for an integral placement.
+
+For one retained layer $t$ without a reset between it and the
+source, the resulting bound is
+\[
+                 F_t=\sum_{j=0}^{t-1}e^j(M)+\lambda e^t(M).
+\]
+It cannot decrease with $t$, since the increment is
+$(1-\lambda)e^{t-1}(M)+\lambda e^t(M)$.
+
+\newpage
+In an even round the vertex $r-1$ saves just $M$ by the reset.
+For $r=2$ this beats or ties $\lambda M$.
+For $r\ge4$, $F_{r-2}\ge M$, so the best remaining vertex
+wins or ties. In odd rounds use $F_{r-1}$.
+With the selected square the omitted sets at earlier depths
+are its successive erosions. Any older residual edge within
+that cone reaches a subset of the sites already required by
+the two main steps. It adds no work. In round two the direct
+source is read everywhere, as required by the reset.
+Thus the relaxed bound is attained.
+
+The initial source scan can keep its square. Save the first
+layer on its production. From the first completed residual pair
+onwards, retain the even output through both rounds of the
+next pair. Replace it when that pair completes. Each newly
+selected layer is already produced everywhere in the preceding
+round, or remains resident. This realizes all per-round minima.
+\end{proof}
+
+\paragraph{Finite working space.}
+Before a round, the square and its eroded regions specify
+which sites to generate. Stream rows in increasing order.
+At row clock $k$ first obtain row $k$ of depth zero, then row
+$k-i$ of depth $i$ in increasing depth order. Ignore positions
+outside the grid and drain the last rows. A main edge uses
+three rows at the preceding depth. A residual edge consumes a
+row two clocks after its production. A three-row circular store
+per input depth therefore suffices if each depth finishes its
+row before the next starts. Load checkpoint hits into these
+rows. When replacing a square, its old row has already been
+loaded before the corresponding new row overwrites it.
+A retained shortcut is copied into the rolling store as well.
+Normalization on replay uses the archived statistics and
+the specified pointwise arithmetic. Compute new statistics
+in the declared streaming reduction order.
+
+This is a storage construction, without a claim about port
+concurrency. For five input depths of width 1024 with 256-byte
+records, the row payload is 3.75 MiB. A 64 MiB total limit must
+also provide space for statistics, any weights charged to that
+arena, and scratch. A side of 480 uses 56.25 MiB for checkpoints
+and leaves 4 MiB after these rows. The larger example below
+budgets 64 MiB for checkpoints alone.
+
+\newpage
+\section{A precision decision before the second addition}
+
+Take round four. Suppose only $X_3$ can be retained in half the
+usual space per site. This must preserve the required answer
+and include metadata. Assume zero coding cost for the comparison.
+All other saved vectors have ordinary width.
+The optimum in this round is determined by the larger of
+\[
+ \underbrace{M+e(M)+\lambda e^2(M)}_{\text{retain }X_2}
+ \quad\text{and}\quad
+ \underbrace{2M}_{\text{retain }X_3}.
+\]
+Indeed (2) isolates $X_3$. The rest of the simplex still admits
+at most $M$ sites, so the convex argument on earlier depths
+remains valid. No erosion bound at $2M$ is needed. The later
+record wins exactly when
+\[
+                 2s-1>\lambda(s-2)_+^2 .
+\]
+Its possible gain in convolution work scales with the boundary.
+Its extra source demand scales with the area. Thus a smaller
+activation width can lose even with free decoding. This is
+a local offer at the fourth barrier. A format available across
+several barriers changes the optimization.
+
+\paragraph{Binding to a decoder.}
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md}{archived
+trace and independent placement checks}
+identify two constant-width residual pairs followed by a
+three-channel readout in the SDXL decoder. They start at
+storage 234, a 256 MiB activation, distinct from the latent.
+The two additions read storages 234 and 250. For $n=1024$
+and $s=512$, the schedules below have the same checkpoint
+capacity and the same full-group release rule.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Placement & Intermediate site evaluations & Source reads\\
+\midrule
+Keep the last pair output & 12\,328\,944 & 4\,202\,472\\
+Keep the latest layer & 12\,590\,065 & 4\,462\,572\\
+Remove skips, latest layer & 12\,068\,844 & 3\,942\,370\\
+\bottomrule
+\end{tabular}
+\end{center}
+Removing skips changes the function and is only a structural
+control. Computing the four intermediate layers once would cost
+$4\,194\,304$ evaluations. The readout is common. A direct
+lowering charges $9\cdot128^2$ dense MAC slots per intermediate
+site. The half-width offer saves just 1023 evaluations and
+adds $260\,100$ source reads in round four.
+
+\newpage
+\section{Which resource should the designer change?}
+
+The saving from moving the checkpoint in this example is
+$261\,121$ evaluations. The unavoidable excess over computing
+the intermediate layers once under the given contract is
+$8\,134\,640$. An architecture aimed only at choosing a better
+checkpoint misses most of this exposure. To remove it one must
+change the permitted actions, the available capacity, the data
+representation, or the obligation to wait for complete statistics.
+
+\paragraph{Accounting for arithmetic.}
+The proof counts required vector evaluations under structural
+dependencies. A compiler can use direct convolution or an
+im2col schedule without changing those dependencies. A Winograd
+tile can couple several outputs and change the useful unit of
+work. Its transforms, tile closure, numerical equivalence and
+operand traffic must be costed separately. Even a direct count
+does not measure accelerator cycles. Input acquisition may
+itself be a computation with spatial sharing, in which case a
+fixed independent price $\lambda$ is only a model.
+
+\paragraph{What is already expressible?}
+Checkmate \cite{checkmate} formulates retention and recomputation
+with a staged graph optimization. One can expand whole layers
+into spatial actions. Here the clipped geometry and the direct
+edge yield a closed optimum across all mixed site placements
+for one architecture class. It requires no search over subsets
+or numerical tensor values. Partial computations change the
+allowed moves in a graph memory problem \cite{partial}.
+An accelerator that starts group-specific accumulation early
+need not satisfy the all-group rule. The trace establishes
+shapes and connectivity, without establishing this scheduling
+constraint.
+
+\paragraph{Sharp boundary.}
+The geometric argument needs a complete local dependency at
+each computed site and accounting in whole vectors. A coded
+combination serving several sites may violate (1). Retaining
+an intermediate sum of a projection may violate (2) as an
+accounting rule. A separate path that reads a cheaper upstream
+source must be allowed in any end-to-end comparison. This result
+prices one explicitly defined form of regeneration.
+
+\begin{thebibliography}{2}
+\bibitem{checkmate} P.\ Jain et al.
+\href{https://proceedings.mlsys.org/paper_files/paper/2020/file/0b816ae8f06f8dd3543dc3d9ef196cab-Paper.pdf}{Checkmate:
+Breaking the Memory Wall with Optimal Tensor Rematerialization}.
+MLSys, 2020, Sections 4.1--4.4.
+\bibitem{partial} P.\ A. Papp, A. Sobczyk and A.\ N. Yzelman.
+\href{https://arxiv.org/abs/2506.10854}{The Impact of Partial
+Computations on the Red-Blue Pebble Game}, 2025, Section 3.
+\end{thebibliography}
+\end{document}

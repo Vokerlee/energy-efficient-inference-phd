@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Regeneration across residual blocks
+
+[Checkpoint placement across residual normalizers](../notes/core/checkpoint-placement-across-residual-normalizers.pdf) · [TeX](../notes/core/checkpoint-placement-across-residual-normalizers.tex) ·
+[Trace and placement verification](applications.md#residual-regeneration)
+
+A short generator input can bypass an information bound on an
+unrestricted operator domain. Reopening its computation costs work.
+Under whole-site checkpoints and a full normalization barrier,
+a skipped convolution site protects a predecessor only if its
+entire consumer neighborhood is also skipped. On a square grid
+a corner square loses one unit of side per layer. Convexity
+bounds arbitrary mixtures by single-layer placements.
+
+Immediately before a residual addition the earlier block output
+can save work along both paths. The most recent activation can
+only save its own evaluation. A half-width format for that
+activation can save a boundary term in additional convolution work
+while forcing an area term in extra source reads. The result
+prices the dependencies of a prescribed program. It permits any
+within-round order, without permitting a coded state or an early
+release of partial groups.
+
 ## Replay control
 
 [How many replay plans does a decoder need?](../notes/core/how-many-replay-plans-does-a-decoder-need.pdf) · [TeX](../notes/core/how-many-replay-plans-does-a-decoder-need.tex) ·

@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer replace the replay store by a smaller state, and what execution does it then owe?
-- **Known.** [Limited replay](../results.md#replay-control) survives a compiler changing the order of whole vectors. The suffix interface admits independent inputs.
-- **Next.** Compare against a compiler retaining an earlier source and regenerating vectors. Establish which conclusion about the hardware still follows.
-- **Stop.** A suffix lower bound alone cannot price a generator. Separate information, work and the timeline of reads.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Which part of the regeneration cost survives when a compiler can use groups before the full normalization barrier?
+- **Known.** [Residual regeneration](../results.md#regeneration-across-residual-blocks) gives a sharp whole-record schedule. Even the best placement restores far more work than a change of checkpoint can save.
+- **Next.** Price the strongest legal alternative with early contributions or partial sums. Identify which hardware action changes the leading cost.
+- **Stop.** A timing claim needs ports and workspace. A precision change needs an output contract.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Price a regenerating source. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Extend the whole-record law to partial work. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Relate the operator domain to the producer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | Block selection changes a slot under two accuracy obligations. | Establish both obligations and contention in one graph. |
+| [V5 · Application](ASSESSMENT.md#v5) | A residual bypass determines the checkpoint choice. | Allow group release or a cheaper recovery path. |
 
 ## Route through the work
 
