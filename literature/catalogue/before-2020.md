@@ -46,6 +46,7 @@
 | 1992 | [Relaxed verification for continuous problems](../papers/1992-novak-relaxed-verification.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1992 | [Complexity of verification and computation for IBC problems](../papers/1992-wozniakowski-verification.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1993 | [Prefix Sums and Their Applications](../papers/1993-blelloch-prefix-sums.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 1993 | [The number of distinct subset sums of a finite set of vectors](../papers/1993-brickell-saks-vector-sums.md) | [04](../topics/04-dynamic-activation-quantization.md) · [Related](../related.md) |
 | 1993 | [On convex body chasing](../papers/1993-friedman-convex-body-chasing.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1993 | [A Fully Implicit Algorithm for Exact State Minimization](../papers/1993-kam-exact-state-minimization.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1993 | [Improving the Performance of Runtime Parallelization](../papers/1993-leung-runtime-inspector.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [12](../topics/12-adaptive-execution-control.md) |
@@ -154,6 +155,7 @@
 | 2011 | [Minimizing Communication in Numerical Linear Algebra](../papers/2011-ballard-minimizing-communication.md) | [10](../topics/10-fast-matrix-multiplication.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2011 | [Goal-Oriented and Modular Stability Analysis](../papers/2011-bientinesi-modular-stability-analysis.md) | [Related](../related.md) |
 | 2011 | [Flocq: A Unified Library for Proving Floating-point Algorithms in Coq](../papers/2011-boldo-flocq.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2011 | [Ehrhart polynomial and multiplicity Tutte polynomial](../papers/2011-dadderio-moci-zonotope.md) | [04](../topics/04-dynamic-activation-quantization.md) · [Related](../related.md) |
 | 2011 | [Simultaneous Modular Reduction and Kronecker Substitution for Small Finite Fields](../papers/2011-dumas-kronecker-packing.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [10](../topics/10-fast-matrix-multiplication.md) |
 | 2011 | [Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions](../papers/2011-halko-randomized-decompositions.md) | [09](../topics/09-adaptive-low-rank-computation.md) |
 | 2011 | [Block Floating Point Interval ALU for Digital Signal Processing](../papers/2011-hattangady-bfp-interval-alu.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [08](../topics/08-accumulation-and-block-scaling.md) |
@@ -269,6 +271,7 @@
 | 2017 | [MEC: Memory-efficient Convolution for Deep Neural Network](../papers/2017-cho-mec.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Relational Cost Analysis](../papers/2017-cicek-relational-cost.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Sigmoid-Weighted Linear Units for Neural Network Function Approximation in Reinforcement Learning](../papers/2017-elfwing-silu.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [04](../topics/04-dynamic-activation-quantization.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
+| 2017 | [Purity and Separation for Oriented Matroids](../papers/2017-galashin-postnikov-purity.md) | [04](../topics/04-dynamic-activation-quantization.md) · [Related](../related.md) |
 | 2017 | [The Reversible Residual Network: Backpropagation Without Storing Activations](../papers/2017-gomez-reversible-residual-network.md) | [Related](../related.md) |
 | 2017 | [GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](../papers/2017-heusel-frechet-inception-distance.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2017 | [Time for dithering: fast and quantized random embeddings via the restricted isometry property](../papers/2017-jacques-dithered-embeddings.md) | [Related](../related.md) |

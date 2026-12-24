@@ -24,6 +24,7 @@ future separately can also underprice it when a choice is irreversible.
 | Before a matrix issue | [Can warnings occur together?](../results.md#graph-sharing-and-exceptional-returns) | Early information against extra exact returns |
 | Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |
 | Before reserving a result | [Can an earlier transfer ever be worse on a path?](../results.md#when-storage-replaces-prior-knowledge) | Advance flags against a slot or deadline slack |
+| Before aligning scales | [Which answers can share the same reconstruction?](../results.md#scale-metadata-at-fixed-error) | Error allowance and scale visibility against return width |
 | Before releasing window inputs | [Which labels separate otherwise equal sums?](../results.md#activation-labels-and-window-responses) | Joint reduction and packing against return packets |
 | Before merging two branches | [What can the late word still distinguish?](../results.md#early-bits-for-late-arithmetic) | Bank routes against code precision or a later write |
 | Before returning a panel | [Which changes can the receiver witness together?](../results.md#when-to-request-a-result) | Request packets against forward traffic |
@@ -69,7 +70,11 @@ give another route. A graph may determine all the inputs, or only
 a smaller joint alphabet. An extra vector consumer can change a
 packet deadline even with unchanged matrix shapes and flag width.
 Do not treat the smaller alphabet as independent binary fields
-without a separate code argument.
+without a separate code argument. A
+[scale perturbation](../results.md#scale-metadata-at-fixed-error)
+can destroy exact coincidences while leaving a one-packet approximate
+answer. A hidden scale can destroy that packet again. Specify
+which endpoint observes it before taking credit for compression.
 
 **From the receiver to arithmetic.** [Window codes](../results.md#minimal-filtering-under-different-window-codes)
 can disagree on the same input. A common filter grid attains the

@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{What does a scale cost at fixed output error?\\
+\large A one-direction counting law and a packet format for paired channels}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an accelerator returning several functions of quantized
+results. A compiler might align the scales to make more exact
+answers coincide. Can this cost more bits than necessary at the
+same allowed error? When must the scale itself cross the link?
+We derive a condition under which even an arbitrary nonlinear
+encoder and decoder cannot beat a simple grouping of responses.
+
+\section{When different inputs can share an answer}
+
+Let $x$ range over the full box $X=\prod_{i=1}^n\{0,\ldots,q_i-1\}$
+of integer codes. The required numerical vector is $Ax+b$, with
+given real matrix $A$ and offset $b$. Require maximum absolute
+error at most $\varepsilon\ge0$. There is one fixed-width message,
+no other knowledge of $x$ at the receiver and no replay.
+A set can share a message if the allowed output boxes have a common
+point. This holds for real reconstructions precisely when every
+pair has numerical distance at most $2\varepsilon$ in maximum
+norm, by coordinatewise interval intersection.
+
+If all nonzero attainable differences $d$ satisfying
+$\|Ad\|_\infty\le2\varepsilon$ lie on a single line, let $g$ be
+its primitive integer direction. The coordinates of $g$ have
+greatest common divisor one. This hypothesis includes linear
+maps of full rank and need not express an exact null space.
+When there are no such differences, every input needs a separate
+message.
+
+\begin{theorem}\label{line}
+Under the one-direction condition, set
+\[
+ M_t=\prod_{i=1}^n(q_i-t|g_i|)_+,\qquad
+ L=1+\left\lfloor\frac{2\varepsilon}{\|Ag\|_\infty}\right\rfloor,
+ \qquad t=0,1,\ldots
+\]
+where $z_+=\max(z,0)$. For $Ag=0$ take $L=\infty$.
+The minimum number of messages is
+\[
+             D_\varepsilon=\sum_{j\ge0}
+                 \bigl(M_{jL}-M_{jL+1}\bigr).                    \tag{1}
+\]
+For $L=\infty$ keep just $M_0-M_1$.
+\end{theorem}
+
+\begin{proof}
+A message cannot serve two different parallel lines. The legal
+points on one line form consecutive primitive steps. On a line
+with $\ell$ points the span of $k$ successive answers is
+$(k-1)\|Ag\|_\infty$. No message covers more than $L$ points.
+Groups of $L$, with a possible shorter last group, attain the
+minimum by reconstruction at their midpoints.
+There are $M_t$ ordered pairs differing by $tg$, counting equal
+pairs at $t=0$. Each line contributes $(\ell-t)_+$ pairs.
+Thus $M_t-M_{t+1}$ counts lines of length at least $t+1$.
+Summing at $t=0,L,2L,\ldots$ counts exactly the groups used.
+\end{proof}
+
+\paragraph{Additional readers and representable answers.}
+For a required exact label, split each line by label and take its
+remaining points in order. Cover the longest feasible initial
+segment, remove it and repeat. Along this line each numerical
+coordinate is monotone. Any message covering the first point
+and a later point covers all intervening points of that label.
+Extending the first message cannot increase the number needed for
+the suffix. This proves the greedy rule. The same proof permits
+coordinatewise monotone nonlinear responses and a product of
+finite output alphabets, provided the line separation still
+holds, each point admits an answer and the interval intersections
+are tested against representable outputs. Formula (1) itself
+uses a constant step and real midpoints.
+
+\paragraph{A computable certificate.}
+Suppose a nominal linear map $H$ has distinct outputs separated
+by at least $\eta$ on $X$. Uniformly bound the difference of the
+actual and nominal responses by $\rho$, including any change in
+offset. If $2(\varepsilon+\rho)<\eta$, different nominal values
+cannot share a message. If the integer kernel of $H$ is generated
+by $g$, apply the line test inside each nominal class. When
+$\rho\le\varepsilon$ and the nominal reconstructions are legal,
+one message per class already attains the optimum.
+
+The \href{../supporting/when-scaling-attains-the-independent-set-bound.pdf}{scale test}
+constructs a candidate $H$ with a small exact alphabet. If the
+columns of $H$ in a column basis $B$ have integer coordinates,
+choose independent rows $R$ of $B$. Two distinct nominal values
+differ on $R$ by $B_R z$ for some nonzero integer vector $z$.
+Thus $\eta=1/\|B_R^{-1}\|_\infty$ is valid, using the induced
+matrix norm. A larger error may admit coincidences in independent
+directions. In that case the one-direction argument alone is
+inconclusive.
+
+\section{A window contract with a nonuniform endpoint scale}
+
+Take four independently specified levels $a,b_1,b_2,c$ in
+$\{0,1,2,3\}$. Their represented values at unit scale are
+$2x-3$. Require two length-three sums with the last input
+scaled by $1+\theta$, where $0<\theta<1/6$. Write $b=b_1+b_2$,
+$s=a+b$ and $t=b+c$. The requested pair is
+\[
+            y=(2s-9,\ 2t-9+\theta(2c-3)).
+\]
+The three codes $(a,b,c)$ have independent widths in levels
+$(4,7,4)$ since every middle sum occurs. If an extra consumer
+requests the sign or the outer magnitude of $2a-3$, its label
+must also be reproduced.
+
+Use the nominal pair at $\theta=0$. Its gap is two and its
+deviation is at most $3\theta$. Throughout
+$0\le\varepsilon<1-3\theta$, nominally distinct pairs cannot
+share a message. The only possible ambiguities are consecutive
+steps along $g=(1,-1,1)$, with output increment $(0,2\theta)$.
+Equation (1) uses $M_0,\ldots,M_4=112,54,20,4,0$, respectively.
+Consequently $D_\varepsilon$ without a label drops from 112 to
+74, then 62 and finally 58.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\varepsilon/\theta$ & No label & Sign & Magnitude & Low bit\\
+\midrule
+$[0,1)$ &112&112&112&112\\
+$[1,2)$ &74&76&94&112\\
+$[2,3)$ &62&76&94&92\\
+$[3,\infty)$ within the stated range &58&76&90&92\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the label columns each class contains two possible endpoint
+levels. If their distance is $d$, the
+\href{which-activation-test-changes-a-window-packet.pdf}{overlap count}
+is $(4-d)(7-d)$, usable exactly when $d\theta\le\varepsilon$.
+The two gaps are $(1,1)$ for sign, $(3,1)$ for magnitude and
+$(2,2)$ for the low bit. This yields the table. At zero error
+the 112 distinct answers require two packets for five groups
+of 128 lanes and 4096 bits per packet. At $\varepsilon=\theta$,
+a sign request fits one and a magnitude request needs two.
+
+\paragraph{Why equalizing the scales is insufficient.}
+Using the nominal sums as the returned numbers incurs worst error
+$3\theta$. Even a better decoder of just the 58 nominal pairs
+cannot do better on the longest line, whose four points span
+$6\theta$. The one-packet threshold with a finer code is already
+$\theta$. An especially simple implementation reuses the 76
+sign labels. At fixed $(s,t,\text{sign})$ the endpoints $c$
+differ by at most one. Reconstruct the second coordinate as
+\[
+              2t-9+\theta(c_{\min}+c_{\max}-3)
+\]
+using the smallest and largest feasible endpoints. These extrema
+depend only on the label. The correction coefficient fits in
+three signed bits. With $\theta=1/16$, every center used here
+and at the tabulated breakpoints is exactly representable in BF16:
+it is an integer of magnitude below 256 times $2^{-4}$.
+These radii are analytical breakpoints of a specified interface,
+not measured tolerances of a neural network.
+
+\section{When the decoder does not know the scale}
+
+Keep the sign and $\varepsilon=1/16$. The producer observes one
+of two modes, $\theta=0$ or $\theta=1/16$. Suppose the mode is
+shared by $n$ tuples, and no other information reaches the decoder.
+If the mode is known to the decoder the same 76 labels per tuple
+suffice for either value. If it is unknown the cost is different.
+
+\begin{theorem}\label{mode}
+The minimum number of messages for the $n$ tuples, including
+all scale information, is $2\cdot76^n-20^n$.
+\end{theorem}
+
+\begin{proof}
+Different nominal labels remain incompatible even across modes.
+Within a fixed label each mode separately has a legal common
+answer. A single answer across both modes exists if and only
+if neither outer endpoint $c=0,3$ occurs. In fact an outer
+endpoint changes the second result by $3/16$, more than twice
+the radius. Inner endpoints stay within $1/16$ of the nominal
+value. Each outer endpoint occurs in $4\cdot7=28$ distinct
+labels since $(s,t)$ determines $(a,b)$ at fixed $c$. They
+cannot occur together in one sign class at fixed $(s,t)$.
+This leaves $76-56=20$ labels needing no mode information.
+
+Of the $76^n$ label strings, exactly $20^n$ accept a common
+answer. Each other string requires two messages by holding
+the labels fixed and using an incompatible coordinate. Two
+suffice by reporting the mode. Counting gives the result.
+\end{proof}
+
+\paragraph{A hardware consequence.}
+With five tuples per lane and independent hidden modes per lane,
+$2\cdot76^5-20^5=5067850752>2^{32}$. Even joint coding of 128
+such lanes cannot fit one 4096-bit packet. A shared mode per
+pair instead permits packing ten labels and one mode bit into
+64 bits. For each label reserve its two low bits. The remaining
+digit is between zero and 18. Pack two groups of four such
+digits and one group of two in radix 19. Since
+$19^4=130321<2^{17}$ and $19^2=361<2^9$, the cost is
+\[
+                    20+17+17+9+1=64.
+\]
+One construction puts the first four labels of each lane in
+its own 17-bit block. Only the two remaining high digits need
+a cross-lane combination. Split the resulting nine bits and the
+mode across the two words. Each lane uses ten low bits and
+seventeen local high bits, leaving five bits each for this split.
+If the mode was known at the receiver, the previous lane-local
+radix-five format also fits with no cross-lane operation.
+
+An exact quotient by 19 for $0\le u<2^{17}$ is
+$\lfloor220753u/2^{22}\rfloor$. Indeed $19\cdot220753=2^{22}+3$,
+so the excess over $u/19$ is less than $1/19$. A digit is the
+remainder. Decoding the two four-digit blocks in parallel takes
+three successive quotient operations each and the two-digit
+block takes one. Packing requires the corresponding fixed
+multiply-adds. Charge intermediate widths, the neighboring lane
+path, the scale test, correction arithmetic and buffering before
+claiming a timing advantage. A device cannot make two independent
+modes equal by wiring the lanes together. A model may specify a
+shared scale, or a run-time test may identify equality. A failed
+test requires a legal fallback, with its own deadline.
+
+\section{Evidence and limitations}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc/reports/statistics/2026-12-24-window-scale/README.md}{hosted certificate}
+enumerates the input words and records feasible BF16 centers and
+incompatible witnesses at all four tested radii. It also checks
+the two-mode classes and every high-part block for the paired
+format. Products of independent copies preserve these lower
+bounds because a different coordinate of two witness tuples
+already prevents a common answer.
+
+The results concern the exact legal alphabet at the interface.
+An extra reader, unequal local error budgets, feedback, a known
+mode, other arithmetic or input correlations can change it.
+If codes change before this interface, the error introduced
+there needs a separate share of the final budget. The packet
+construction demonstrates what has to be retained. It does
+not establish that a dedicated hardware encoder is faster than
+an available programmable implementation.
+\end{document}

@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Scale metadata at fixed error
+
+[Exact error and scale cost](../notes/core/what-a-scale-costs-at-fixed-output-error.pdf) · [TeX](../notes/core/what-a-scale-costs-at-fixed-output-error.tex) ·
+[Scale test](../notes/supporting/when-scaling-attains-the-independent-set-bound.pdf) · [TeX](../notes/supporting/when-scaling-attains-the-independent-set-bound.tex) ·
+[Interval certificates](applications.md#scale-and-window-check)
+
+For an independent grid the weighted count of independent column
+sets lower-bounds the exact linear response count. A ratio graph
+and a unimodularity check test when allowed scales attain it.
+The count has [combinatorial precedent](../literature/papers/2017-galashin-postnikov-purity.md).
+Optimizing exact coincidences can miss the best approximate code.
+
+If all input differences that can share an answer lie on one line,
+count the legal steps on each parallel line and group by permitted
+diameter. This gives an exact message minimum against arbitrary
+encoders. In two overlapping sums an endpoint perturbation θ admits
+one packet already at error θ. Simply using the nominal sums needs
+3θ. A mode unknown to the receiver can reverse feasibility. Sharing
+the mode across a pair of lanes restores the bound for a specified
+two-mode family. A hardware grouping cannot imply scale equality.
+
 ## Activation labels and window responses
 
 [Count, sharp extremes and construction](../notes/core/which-activation-test-changes-a-window-packet.pdf) · [TeX](../notes/core/which-activation-test-changes-a-window-packet.tex) ·

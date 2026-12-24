@@ -76,7 +76,7 @@ shift-and-correction mechanism, retaining a supporting correctness construction.
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
 [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
-An exact affine optimum fails the rounded deployment rule.
+[Scale visibility](history/V4.md#v4-025) can change packet count.
 
 **Limit.** Several results assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission frequency, final-task accuracy and device

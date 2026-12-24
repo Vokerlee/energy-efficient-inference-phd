@@ -116,12 +116,12 @@ old-code query in the inspected block.
 
 ## V4
 
-**Answer.** Partial. For independent candidate blocks, the receiver term
-follows from single-user caching. Joint storage gives the sender term. Both recover the same placement
-for matched partitions, which the graph must supply. For a maximum over scores
-we derive an observation rank bound and an attainable early service
-minimum. Priority relative to decision trees remains open. Earlier affine
-and live-origin comparisons limit the claim.
+**Answer.** Partial. Caching accounts for receiver information at
+matched partitions. Joint storage prices the sender. The maximum
+has a rank and service bound. Earlier affine and live-origin
+controls limit the claim. [Exact counts](../results.md#scale-metadata-at-fixed-error)
+have combinatorial precedent. At fixed error, scale visibility
+can change the minimum packet count.
 [Quadratic complexity](../../literature/papers/2013-blaeser-quadratic-complexity.md)
 explains the product reduction. Shared preparation adds a common
 subspace constraint. A [finite proof](../results.md#late-activation-scale)
@@ -143,7 +143,7 @@ prices exact narrow products separately from known precision allocation.
 **Missing.** Joint digit sharing and nonminimal formulas may improve
 the result. Test competing schedules at equal quality.
 
-**Reviewed through.** [V4-024](history/V4.md#v4-024).
+**Reviewed through.** [V4-025](history/V4.md#v4-025).
 
 ## V5
 

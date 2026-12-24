@@ -33,6 +33,11 @@ Check the domain, available measurements and ambiguity of the remaining solution
 - 2021 · [Directed discrete midpoint convexity](papers/2021-tamura-directed-midpoint.md)
 - 2024 · [QArray: a GPU-accelerated constant capacitance model simulator for large quantum dot arrays](papers/2024-vanstraaten-qarray-rounding.md)
 
+The [independent-set count](papers/2017-galashin-postnikov-purity.md)
+and [lattice count](papers/2011-dadderio-moci-zonotope.md) agree in
+the unimodular case. Check [discrete sums](papers/1993-brickell-saks-vector-sums.md)
+and the actual level grids before using either to size a return path.
+
 ## How can accuracy be checked?
 
 Separate verifying one property from reconstructing a full output. Identify which operations the verifier pays for.

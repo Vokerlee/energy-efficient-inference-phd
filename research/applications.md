@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Scale and window check
+
+[BF16 reconstructions and lower witnesses](https://github.com/Vokerlee/tensor-inference-experiments/blob/b5e6d3b8d72553ccfcb2fc43b33c73dd747a17bc/reports/statistics/2026-12-24-window-scale/README.md) check
+[the one-direction result](results.md#scale-metadata-at-fixed-error).
+With right endpoint gain 17/16 and absolute radius 1/16, the
+minimum alphabet sizes are 74, 76 and 94 for no label, sign and
+outer magnitude. The radius is a mathematical breakpoint. It is
+not inferred from a trained task. A shared mode per lane pair fits
+64 bits, including the mode. Hidden independent modes need more.
+The proof prices legal inputs and the packet. It does not measure
+the time to form, transfer or decode a packed result.
+
 ## Window label check
 
 [Full output sets and packing](https://github.com/Vokerlee/tensor-inference-experiments/blob/de291203c2d30cb4a1a69ecd6904ca5537aef1bd/reports/statistics/2026-12-24-window-consumers/README.md) check

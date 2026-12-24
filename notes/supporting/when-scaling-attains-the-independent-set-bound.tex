@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{When scaling attains the independent-set bound\\
+\large A test for finite activation grids at a linear receiver}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider a producer returning codes to several linear consumers.
+Stack their response matrices into $A=[a_1\ \cdots\ a_n]$.
+For coordinate $i$ there are $q_i\ge2$ consecutive integer levels
+and a positive scale $s_i$. Known zero points only translate the
+output set. Assume all code tuples are legal. How many different
+exact responses can be produced, and when can allowed scales
+minimize this count?
+
+\section{The count concerns reachable outputs}
+
+Put $v_i=s_i a_i$, $X_i=\{0,\ldots,q_i-1\}$ and
+\[
+  D(s)=\left|\left\{\sum_i x_i v_i:x_i\in X_i\right\}\right|,
+  \qquad
+  P=\sum_{I\text{ independent}}\prod_{i\in I}(q_i-1).
+\]
+Here independence means linear independence of the indexed
+columns over the reals. The empty set contributes one. The
+positive scales cannot change which sets are independent.
+A decoder with no side information needs $\lceil\log_2 D(s)\rceil$
+bits for an exact fixed-length message. This statement does not
+give an efficient rank or unrank routine for the output set.
+
+\begin{theorem}\label{box}
+For every scale vector, $D(s)\ge P$. Equality holds exactly
+when every minimally dependent set of the scaled columns admits
+a dependence whose nonzero coefficients have equal absolute value.
+Equivalently, on expressing the scaled columns in any column basis
+of their span, the coordinate matrix is totally unimodular, meaning
+that every square minor is $0$ or $\pm1$.
+\end{theorem}
+
+\begin{proof}
+A zero column changes neither count and satisfies the criterion
+as a singleton. For a nonzero last column $v$, let $Y$ be the
+output set of the earlier columns. Project it along $v$, denoting
+the projection by $\pi$. Each occupied line with $h$ points
+contains at least $h+q_n-1$ points after adding
+$0,v,\ldots,(q_n-1)v$. For example, each new translate adds
+at least its largest point in the direction of $v$. Thus
+\[
+                     D\ge |Y|+(q_n-1)|\pi Y|.
+\]
+Independent sets split according to whether they contain the last
+column. Those containing it correspond to independent sets after
+projection of the other columns. Applying induction gives $P$.
+
+If a sublist has strict inequality, adding any further column
+preserves strictness by the same recurrence. Consider therefore
+a minimal dependence. Its null space is a line. If the line has
+no nonzero integer vector, all tuples give different outputs.
+Otherwise let $g$ generate its integer points, with coordinates
+having greatest common divisor one. Count one representative per
+line by choosing a tuple without a predecessor $x-g$ in the box.
+Intermediate integer steps between any two legal points remain
+in the box. The count on this sublist is
+\[
+             \prod_i q_i-\prod_i(q_i-|g_i|)_+ ,
+             \qquad t_+=\max(t,0).
+\]
+All proper subsets are independent. Their sum in $P$ is
+$\prod_i q_i-\prod_i(q_i-1)$. Equality requires $|g_i|=1$
+at every position. The irrational-line case is also strict.
+
+Now assume the stated condition on all minimal dependences.
+Represent the columns in a basis drawn from the list. Exchanging
+one basis column for another changes the absolute determinant by
+one as a factor, since the nonzero exchange coefficient belongs
+to a minimal dependence with unit ratios. Any two bases can be
+connected by exchanges. Indeed insert a missing target column
+and remove a participating nontarget column until they agree.
+Thus all nonzero maximal minors have absolute value one. Because
+identity columns are present, a nonzero smaller minor can be
+completed using the complementary identity columns. This proves
+total unimodularity. Conversely, in such coordinates extend all
+but one member of a minimal dependence to a basis. Cramer's rule
+makes all nonzero coefficients of the remaining column $\pm1$.
+
+It remains to show that total unimodularity gives equality in the
+count. Choose a basis containing $v$, so that $v$ is the last
+unit vector. Denote the other columns in this basis by $H$.
+Fix the first coordinates on an occupied line and allow real
+coefficients in the input box. These fixed coordinates are integers.
+The polytope cut out by the first rows of $H$ and the box has
+integer vertices. Independent active equalities have determinant
+$\pm1$ since adjoining unit rows preserves total unimodularity.
+The last coordinate ranges over an interval with integer endpoints.
+Every intermediate integer is attainable by an integer input:
+impose that last equality too and apply the same vertex argument.
+Consequently the occupied line has no holes. Adding the last
+column extends it by exactly $q_n-1$ points. Both the deletion
+and the projection preserve unit circuit ratios because the
+resulting matrices are submatrices of a totally unimodular matrix.
+Induction finishes the proof.
+\end{proof}
+
+\section{From a response matrix to admissible scales}
+
+Choose an unscaled basis indexed by $b_1,\ldots,b_r$ and solve
+$a_j=\sum_i C_{ij}a_{b_i}$. In the corresponding scaled basis
+the coordinate entries are $C_{ij}s_j/s_{b_i}$. Therefore every
+nonzero entry imposes
+\[
+                         s_{b_i}=|C_{ij}|s_j.                  \tag{1}
+\]
+Propagate ratios on the undirected graph of these equations.
+A conflicting cycle proves impossibility. Otherwise every
+connected component has a free common multiplier $t$ and fixed
+positive ratios $s_i=t r_i$. For bounds $\ell_i\le s_i\le u_i$
+intersect $[\ell_i/r_i,u_i/r_i]$ in the component. For discrete
+scale menus intersect the corresponding finite sets instead.
+A shared scale requirement can be inserted as a ratio-one edge.
+Finally check that the resulting sign matrix, zeros retained,
+is totally unimodular. Checking all maximal minors is a finite
+test, potentially expensive. The theorem does not propose that
+enumeration in a data path.
+
+Equation (1) alone is insufficient. In the list
+$e_1,e_2,e_1+e_2,e_1-e_2$ it forces all scales equal.
+The last two columns have determinant of magnitude two.
+No positive diagonal scaling attains $P$.
+In contrast, for $e_1,e_1+e_2,e_1+e_2,e_2$ the same common
+scale attains it. With four levels per input there are four
+singleton terms of weight three and five independent pairs
+of weight nine, giving $1+12+45=58$ outputs.
+
+\paragraph{Pay for the numerical change.}
+For a preexisting centered grid with $|x_i|\le R_i$ and both
+endpoints independently attainable, let $d_i$ be the reference
+scales. The exact maximum change in output row $j$ is
+\[
+          \sum_i |A_{ji}|R_i\,|s_i-d_i|.
+\]
+The triangle inequality gives the upper bound. Choose the
+endpoint signs for that row to attain it. Per-row tolerances
+and the ratio equations can thus be checked with linear
+inequalities using auxiliary absolute-value variables.
+The result only minimizes the exact alphabet among the
+specified scaled linear realizations if the bound is attainable.
+A different compliant nonlinear encoder can need fewer bits.
+If the scale is selected at run time, account for its identity
+at the receiver. The
+\href{../core/what-a-scale-costs-at-fixed-output-error.pdf}{fixed-error
+analysis} gives examples of both limitations.
+
+\section{Origin and limits of the argument}
+
+\href{https://doi.org/10.1016/0097-3165(93)90059-H}{Brickell and Saks}
+study extremal counts of distinct vector sums under dimension and
+size constraints. For a fixed configuration, the vertex count in
+\href{https://www.math.ucla.edu/~galashin/papers/separation.pdf}{Galashin
+and Postnikov, Theorem 2.7} already leads to the independent-set
+lower bound: use $q_i-1$ parallel copies and take the distinct
+vertices of a fine tiling. The elementary recurrence above avoids
+constructing a tiling.
+
+The independent-sublist formula in
+\href{https://arxiv.org/abs/1102.0135v2}{D'Adderio and Moci, proof II
+of Theorem 3.2} counts lattice points of a zonotope with multiplicities
+from the generating columns. In a unimodular basis all those
+multiplicities are one. Outside that setting, a lattice point in
+the continuous image need not be attainable by the finite codes.
+For example two binary coefficients on columns $1,3$ give
+$0,1,3,4$ and miss $2$. This is why the scale test concerns a
+particular representation, its code box and its numerical
+contract. No priority claim is made for the underlying combinatorics.
+\end{document}
