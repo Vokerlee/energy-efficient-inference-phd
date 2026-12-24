@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Direct assignment search](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb07b0d953efbaa070c779f4ef5dd0bba5c8304f/reports/statistics/2026-12-24-two-cut-roles/README.md) tests the
+[two-instant proof](../research/results.md#two-instants-and-both-copy-directions).
+A transfer before the final birth can remove an event swap.
+
 [The finite projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md) verifies a service prediction on an
 archived shape. A [suffix placement](../research/results.md#finite-service-after-a-reduction)
 lets fixed banks meet the floor if vector access is available. The

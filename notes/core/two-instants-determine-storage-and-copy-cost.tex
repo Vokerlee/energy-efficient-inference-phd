@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{Two instants determine storage and copy cost\\
+\large Constructing an assignment across a shared dependency}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler produces intermediate activations before a global statistic
+and releases them after their last downstream use. The order of last
+uses can differ completely from the production order. Which records
+must be copied, which slots must change role, and when is peak occupancy
+alone sufficient? A pair of instants gives an exact answer in the
+two-store model below. The answer includes transfers in \emph{both}
+directions, even when only one direction of role change is useful.
+
+\section{Extracting the instance from a graph}
+Fix a numerical graph, its implementation and a legal execution order.
+At a shared event, $n$ units of data are live. A unit is the smallest
+independently placeable quantity. A record of width $w$ contributes
+$w$ units only if those units can be split. For an indivisible record
+of common width, count whole records instead. Each unit is born once
+and cannot be discarded before its last read. A nonlinear vector
+operation, a matrix update or one of several outgoing edges may set
+that read. Additional coding, replay or a changed order gives a new
+instance.
+
+The device has $C$ slots after subtracting fixed reservations.
+Argument slots (A) serve input values, result slots (R) serve sums.
+The crossing units can use either type at equal service. Before the
+event, after production step $i$:
+\begin{itemize}
+\item $P_i$ is the set of crossing units already born. These sets
+are nested and increasing from the empty set to all $n$ units.
+\item $x_i$ other units need A. No other variable demand needs R.
+\end{itemize}
+After the event, at step $j$, the sets $U_j$ still needed are nested
+and decreasing from all units to none. There are $z_j$ additional
+units requiring R and no other variable A demand. Input and sum
+demands can vary nonmonotonically. Include the event on both sides
+with $x=0$ and $z=0$, respectively. For example, a skip tensor that
+is pinned through the region is a fixed reservation. The counts
+describe elementary boundaries with deaths preceding births.
+Ordinary local lifetimes of the same role can share any slot of
+that role when disjoint.
+
+The initial split may be chosen by the compiler. At most $F$ physical
+slots can change role, only while empty. A transfer of a continuing
+unit to the other store counts once. We minimize this volume for
+placement before and after the event. Transfers and role changes
+can be serialized at the event. A full store with no hole needs a
+one-unit exchange register or an equivalent swap operation, explicitly
+reserved outside $C$ if used. This is a volume result. Counting
+cycles requires a service model for those operations.
+
+\section{Four quantities and the decision}
+Let $X=\max_i x_i$, $Z=\max_j z_j$ and define
+\begin{align}
+ H &= \max\{\max_i(x_i+|P_i|),\ \max_j(z_j+|U_j|)\},\\
+ Q &= \max_{i,j}\{x_i+z_j+|P_i\cap U_j|\},\\
+ D &= \pos{Q-C},\qquad h=C-n.
+\end{align}
+$H$ is the largest simultaneous demand. $Q$ counts the input demand
+at one instant, the sum demand at another and the records that
+survive both. $Q\ge H$ by taking the other instant at the event,
+and $Q\ge X+Z$. The deficit $D$ and free space $h$ refer to the
+chosen payload. Write $[u]_+=\max(u,0)$.
+
+\begin{theorem}[Placement and movement]\label{th:placement}
+For $0\le F\le C$ feasibility with transfers is equivalent to
+\begin{equation}
+ C\ge H,\qquad C+F\ge X+Z .                           \label{eq:feas}
+\end{equation}
+When feasible, the minimum movement from R to A and from A to R
+can be attained simultaneously. It is
+\begin{equation}
+ m_{R\to A}=\pos{D-F},\qquad
+ m_{A\to R}=\pos{D-h}.                                \label{eq:copies}
+\end{equation}
+It suffices to start with $X$ argument slots and change
+$f=\min(F,D)$ empty slots from A to R. No unit needs to move twice.
+\end{theorem}
+\begin{corollary}[No-copy capacity]
+For fixed roles the least capacity without copies is $Q$. With up to
+$F$ assignable role changes the least physical capacity, allowing
+unused flexibility, is
+\begin{equation}
+  C_{\min}=\max\{H,\ Q-F,\ \lceil (Q+n)/2\rceil\}.    \label{eq:cap}
+\end{equation}
+Here $F$ is an upper budget, capped at the installed capacity.
+Even unrestricted role flexibility need not make $H$ attainable
+without copies. The event needs room to expose empty slots.
+\end{corollary}
+
+\section{Why two instants are necessary}
+Suppose the first phase has $a$ argument slots and the second has
+$a-f$ such slots. Allow even a signed net change $f$ for the lower
+bound, with $f\le F$. Counting A at the earlier cut and R at the
+later one gives $C+f$ places. Necessarily $C+f\ge X+Z$ and the
+peak $H$ must fit. Each member of $P_i\cap U_j$ must be counted
+unless it starts in R and ends in A. Let $m$ count these R-to-A
+units across the event and $b$ the opposite direction. Then
+\[
+ m\ge Q-C-f,\qquad b\ge m+f-h .
+\]
+For the second inequality, at least $a-h$ of the $n$ units start in
+A, and at most $a-f$ may finish there. Consequently $m\ge[D-F]_+$
+and $b\ge[D-h]_+$. The second bound uses a common event for migration. Moving a unit
+before the last birth can free a slot for a new arrival without a
+reverse transfer. That service model requires a separate check.
+
+\section{Why the worst pair is sufficient}
+Take $a=X$, $f=\min(F,D)$, $r=C-a$ and $b'=r+f$ late result slots.
+Condition (\ref{eq:feas}) ensures $b'\ge Z$. Also $D\le X$ and
+$D\le Z$, since the intersection cannot exceed either set at the
+two instants. Thus all these store sizes are legal.
+
+\paragraph{First assign one of the useful sides.}
+For each unit $u$, define two integer deadlines
+\begin{equation}
+ d_A(u)=a-\max_{i:u\in P_i} x_i,\qquad
+ d_R(u)=b'-\max_{j:u\in U_j} z_j .
+\end{equation}
+Give it a choice of one slot among the first $d_A(u)$ early A slots
+or the first $d_R(u)$ late R slots. The two lists have disjoint
+labels. They specify assignment constraints, not fixed physical
+addresses. For a set $L$ chosen on the A side, assignment to
+distinct allowed slots is equivalent to
+\[
+ |L\cap P_i|\le a-x_i\quad\text{for all }i.
+\]
+Indeed every unit present at $i$ has deadline at most $a-x_i$.
+Conversely all units with deadline at most $k$ lie in the largest
+prefix whose load is at least $a-k$. They number at most $k$ under
+the inequalities. Sorting deadlines and assigning slots successively
+proves feasibility. The R side is identical with the suffix sets.
+
+Call the minimum possible number of unmatched units the deficit. By
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{Hall's theorem}
+this deficit is the largest excess of a subset's size over its
+neighbor count, or zero. To see the deficient form, add that many
+universal slots and apply the full matching theorem.
+
+For any nonempty subset of units, let $d,e$ be its maximum A and R
+deadlines. It has $d+e$ neighbors. Every member belongs to some
+prefix with $x_i\ge a-d$ and some suffix with $z_j\ge b'-e$.
+Take the largest such prefix and largest such suffix. By nesting,
+the entire subset lies in their intersection. Its excess is at most
+$Q-a-b'=Q-C-f$. Conversely $P_i\cap U_j$ can see at most
+$a-x_i+b'-z_j$ neighbors. Maximizing proves that exactly
+\begin{equation}
+ m=\pos{Q-C-f}
+\end{equation}
+units lack a useful side. Place them in R before the
+event and in A afterwards.
+
+\paragraph{Fit both complements.}
+Let $L$ be the early-A set and $J$ the late-R set in a maximum
+matching. Initially these sets are disjoint and cover $n-m$ units.
+They must also meet the lower bounds
+\begin{equation}
+ |L|\ge l=\pos{n-r},\qquad |J|\ge k_R=\pos{n-(a-f)},     \label{eq:size}
+\end{equation}
+so the other units fit at the event. The early side alone admits
+at least $l$ assignments. Its unmatched count is at most $r$ by the
+single-prefix test $|P_i|+x_i\le C$. Similarly the late side alone
+admits at least $k_R$ assignments.
+
+If a side is short, an augmenting path on that side can add a unit
+to it while keeping all its current units. For completeness, compare
+its matching with a larger one on the same side. Their symmetric
+difference consists of alternating paths and cycles, one of which
+augments the smaller matching. The added unit has to belong to the
+opposite set. Otherwise the overall matching was not maximum.
+Transfer membership from the opposite set while it has surplus
+over its own lower bound. If both sides need the unit, keep its
+membership on both sides. No unmatched unit changes status.
+The least intersection obtained is
+\[
+ |L\cap J|=[l+k_R-(n-m)]_+=[m+f-h]_+=[D-h]_+ .
+\]
+When both lower bounds in (\ref{eq:size}) are positive, the middle
+identity follows by substitution. If either is zero, the other is
+at most $n-m$ by individual feasibility and maximality. Substituting
+the unclipped lower bounds can then only reduce a nonpositive excess.
+An overlap unit starts in A and ends in R, exactly the reverse move.
+
+\paragraph{Assign physical slots.}
+The prefix inequalities give a legal early A layout, and $n-|L|$
+units fit in early R. The suffix inequalities give a legal late R
+layout, and $n-|J|$ units fit in late A. Ordinary single-role
+intervals can be assigned by taking a free slot at each birth.
+Such a slot exists by the corresponding peak test. Independently
+permute slot labels in the two layouts to keep all A-to-A and R-to-R
+units at the same physical address.
+
+It remains to serialize the switch. An R-to-A move uses one A hole
+and creates one R hole. A change of an empty A slot to R has the
+same effect on the hole counts. An A-to-R move has the opposite
+effect. With $h>0$, choose any operation with an available hole.
+There cannot be a dead end: if only operations of one direction
+remain, there must already be enough holes on that side by final
+feasibility. No unit that has just moved needs to move again.
+The $f$ switched slots can be designated from the resulting empty
+positions in advance. If $h=0$, pair one A-to-R move with each
+opposite move or switch. Hold its source temporarily, use the
+newly vacated A slot, then write the held unit into R. The number
+in (\ref{eq:copies}) counts transferred units, not scratch traffic.
+Without a register or simultaneous exchange, a full store cannot
+start a nontrivial handover.
+
+This proves Theorem~\ref{th:placement}. Requiring both counts to be
+zero gives $D\le F$ and $D\le h$, which yields (\ref{eq:cap}).
+
+\section{Computing the assignment without enumerating subsets}
+For $k$ records of arbitrary integral sizes and one load entry per
+birth and last use, both the proof certificate and the assignment
+can be computed in $O(k\log k)$ time and $O(k)$ memory. Byte counts
+are integers that fit in a machine word. Output a number of units
+per record for each store. Explicit enumeration of every physical
+address has a separate output cost.
+
+\paragraph{Critical pair.}
+Start with the array of $z_j$. Sweep the births in order. When a
+record of size $w$ appears, add $w$ to all entries preceding its last
+release. The array now contains $z_j+|P_i\cap U_j|$. A range-add
+maximum tree returns its maximum and an index. Add $x_i$ and keep
+the largest witness. A tree of prefix sums and maxima on differences
+does the same work with point updates. Repeated cuts with identical
+record sets can be contracted by retaining the highest local load.
+
+\paragraph{Two assignment passes.}
+Compute deadlines by suffix and prefix maxima. Visit units in order
+of increasing $d_R$. Take the latest unused A slot at or before
+$d_A$ if possible. Offer failures to the latest available R slot at
+or before $d_R$. This constructs a maximum matching. To prove it,
+first note that latest-slot insertion on a single side keeps a
+maximum assignment after each insertion. If an insertion fails, let
+$k_0$ be the length of the initial full stretch of slots. All those
+slots have occupants with deadlines at most $k_0$, since the next
+slot, if present, was always free. The rejected unit has no later
+deadline. The same argument applies to every earlier rejection
+because the stretch never shrinks. The number rejected is a lower
+bound on the omissions of every assignment.
+
+Consequently, for every R deadline threshold, the A pass takes the
+maximum possible number of units among those with deadlines at most
+that threshold. Its leftovers put the least possible demand on
+every R prefix simultaneously. The R pass therefore leaves the
+minimum unmatched count. The A set already meets its lower bound.
+To meet $k_R$ in (\ref{eq:size}), offer A units to the remaining R
+slots, dropping the corresponding A memberships up to their surplus.
+The single-side argument ensures enough can be added.
+For grouped records use opposite ends of each record for A and R.
+Allocate against blocks of equal deadlines. A search tree locates
+the latest nonempty block, and a fully consumed block is removed
+only once. This gives the stated complexity.
+
+\section{Two instructive failures}
+\paragraph{Peak demand can miss a swap.}
+Let $C=n=3$. Birth order is $a,b,c$. One input unit survives until
+the birth of $c$. One partial opens just after the first last use
+and persists through the other two. Thus $H=3$. If $a$ is released
+first, $Q=3$ and a fixed allocation suffices. If $c$ is released
+first, the two critical sets are both $\{a,b\}$. Then $Q=4$ and
+$D=1$. At fixed roles, $a,b$ start in R, $c$ in A. Copying one of
+$a,b$ to A and $c$ to R is necessary and sufficient. Making one slot
+flexible removes the first move but leaves the second. Reassigning
+empty slots alone cannot help when there is no empty slot.
+
+\paragraph{Changing the transfer window changes the theorem.}
+Permit a separate interval after the input dies and before $c$
+must be deposited. In that interval move $a$ into the free A slot,
+then write $c$ directly into R. Releasing $c$ first makes room for
+the partial. This fixed machine uses just one transfer. It needs a
+release-before-birth window with working copy service. A count of
+total unused frames elsewhere cannot establish that window.
+
+\section{Independent assignment check and a design consequence}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/cb07b0d953efbaa070c779f4ef5dd0bba5c8304f/reports/statistics/2026-12-24-two-cut-roles/README.md}{placement report}
+compares the compiler with direct enumeration of the two argument
+subsets and their permissible physical splits. The latter test uses
+the individual loads, not the joint maximum. It permits net changes
+in either direction. Exhaustive monotone profiles for one to four
+units, all release permutations and zero to two extra slots gave
+6,065,905 comparisons after varying the flexibility budget. Of
+these, 15,887 feasible cases required both directions. Additional
+nonmonotone and unequal-width checks brought the total to 6,088,006.
+All agreed. Enumeration checks the modeling and implementation on
+small instances. The proof covers other sizes.
+
+For the \href{when-a-second-weight-context-replaces-a-bank-change.pdf}{resident-weight comparison},
+a projection shape has 3136 rows, three records per row of 130 bytes
+each and a fixed residual of 602112 bytes. Add that reservation back
+to both $H$ and $Q$ in the table. The budget of 2654208 bytes includes
+the residual and already deducts one extra weight context.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Order & Peak & Fixed, no copies & Fixed, bytes moved\\
+ & $H$ plus residual & $Q$ plus residual & at the budget\\
+\midrule
+All panel sweeps & 2621696 & 2816128 & 161920\\
+One return & 2621696 & 2684568 & 30360\\
+Overlapping groups & 2214146 & 2408448 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the third order the last two expansion panels alternate per row.
+The first two contraction panels also alternate per row. The middle
+panel belongs to both groups, so the disjoint-group construction
+does not apply. The maximizing pair occurs before any record is
+born and after 6272 records have been released. No raw units lie
+in that intersection. Here the largest input and partial loads
+alone decide the fixed capacity. For one return the two peaks of the
+first two schedules agree, but a different intersection removes
+131560 bytes of compulsory movement.
+
+\paragraph{Scope and attribution.}
+Hall's \href{https://deltadbu.github.io/UCAS_algorithm_course/Lectures/Hall1935.pdf\#page=2}{Theorem 1}
+is the distinct-representatives criterion. The use of dummy slots
+for a deficiency and of deadline matching is standard. The steps
+derived here are the reduction to nested early and late sets, the
+two directional volumes and the physical vacancy construction.
+The \href{which-live-values-force-a-bank-change.pdf}{continuous-lifetime analysis}
+has different eligibility rules. Its slots may switch at many
+boundaries and its units have a compulsory role throughout.
+Here the shared event and two legal routes for every crossing unit
+are essential. The full-shape results use assignment replay, not
+device timing or a numerical comparison of codes. The critical pair
+depends on the order. The best compiler must still compare the
+orders and widths it may legally use.
+\end{document}

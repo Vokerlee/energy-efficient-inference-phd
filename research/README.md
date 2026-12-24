@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Two instants](results.md#two-instants-and-both-copy-directions)
+give an assignment and a lower bound for one shared dependency,
+including traces with overlapping groups of resident weights.
+
 [A second weight context](applications.md#resident-return) can
 reverse the design decision by changing the schedule itself.
 

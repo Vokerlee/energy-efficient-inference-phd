@@ -120,8 +120,8 @@ but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
 [Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
 can substitute for each other.
-[Role changes](history/V1.md#v1-034) have different exact thresholds
-at the same capacity when the cost of loading weights changes.
+[Role changes](history/V1.md#v1-034) depend on programming cost.
+[Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.
 [Live values](history/V5.md#v5-013) can force every slot to change

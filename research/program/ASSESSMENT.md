@@ -22,8 +22,9 @@ access. Matching constructions show when storage can exceed the source
 by a polynomial factor under fixed read limits. For a dense panel,
 [exact traffic](../results.md#matrix-panel-traffic) links arithmetic
 order to which operand should stay near the array.
-[Switchable storage](../results.md#switchable-storage) gives two exact
-regimes against all fixed splits with a mandatory plane handover.
+[Two instants](../results.md#two-instants-and-both-copy-directions)
+give exact capacity and movement for arbitrary crossing orders.
+[Earlier bounds](../results.md#switchable-storage) price rigid phases.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -35,11 +36,10 @@ regimes against all fixed splits with a mandatory plane handover.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** [Two cuts](../results.md#two-cuts-of-an-expansion) follow
-from the producer and consumer in the single-visit interval. Bound the
-effect of a second weight context or independent transfers.
+**Missing.** Earlier transfers can avoid a swap. Characterize which
+opportunities suffice when issue order and service interact.
 
-**Reviewed through.** [V1-034](history/V1.md#v1-034).
+**Reviewed through.** [V1-035](history/V1.md#v1-035).
 
 ## V2
 
@@ -96,8 +96,9 @@ The group stays fixed within each sampled block.
 predicted times on archived dimensions. An ordinary suffix placement
 can match the floor. The producer route remains conditional.
 
-**Missing.** A device decision that changes on genuinely reachable
-inputs and improves the declared receiver over the best fixed choice.
+[Direct enumeration](../applications.md#two-instant-check) confirms
+the movement law. **Missing.** A profitable run-time choice on
+reachable inputs at the same justified receiver quality.
 
 **Reviewed through.** [V3-011](history/V3.md#v3-011).
 

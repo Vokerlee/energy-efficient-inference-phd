@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Two instants determine storage and copy cost](notes/core/two-instants-determine-storage-and-copy-cost.pdf)
+derives a placement algorithm for arbitrary production and final read
+orders across a shared event. It also shows when transfers in both
+directions are unavoidable.
+
 [Two cuts of an expansion and contraction](notes/core/two-cuts-for-an-expansion-and-contraction.pdf)
 connect the graph to a concrete choice among compact records, fixed
 placement, local copies and changing the role of empty sectors.
