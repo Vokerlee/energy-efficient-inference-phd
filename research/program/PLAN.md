@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V4** · [Distinctive contribution](ASSESSMENT.md#v4). Which part of the two-cut result survives when the competing implementation can spend the same resources differently?
-- **Known.** [Two cuts](../results.md#two-cuts-of-an-expansion) give a strict region. [Another resident weight](../applications.md#resident-return) can reverse the design choice at equal charged storage.
-- **Next.** Check the substitution law independently against legal schedules. Identify which dependency survives when resident groups overlap and which service assumptions are decisive.
-- **Stop.** Require a general decision rule or a counterexample changing the architecture choice. Do not extend the same timing table.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which transfer opportunities actually substitute for a change of memory role?
+- **Known.** [Two instants](../results.md#two-instants-and-both-copy-directions) determine exact placement and movement at one event. [Independent enumeration](../applications.md#two-instant-check) agrees. An earlier copy can avoid a swap.
+- **Next.** Derive the condition for moving a surviving value before the last birth or after the first release. Account for the actual available windows and occupied slots.
+- **Stop.** Require a general replacement rule or a counterexample that distinguishes equal movement budgets. Repeating the same event test cannot resolve timing.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Two cuts force common records across panel orders. | Separate essential restrictions from interface choices. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Two instants determine exact event placement and movement. | Identify which earlier service prevents a swap. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A compiler for one common event prices shared values and replay. | Verify finite resources and legal precision choices. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Predicted panel times match. Ordinary placement can tie. | Test the producer constraint and distinguish physical routes. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Pooled and additive store summaries lose the completion cost. | Isolate the schedule contribution at matched assumptions. |

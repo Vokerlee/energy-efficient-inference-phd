@@ -12,6 +12,11 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+**Common dependency.** [The assignment theorem](../results.md#two-instants-and-both-copy-directions)
+uses the intersection of live sets to recover both movement directions.
+A full handover is more restrictive than early service. Check when a
+freed slot can first accept a different value.
+
 **Worked decision.** [Two cuts](../results.md#two-cuts-of-an-expansion)
 count records that must bridge a shared vector statistic under every
 single-visit order. The producer can leave a provably empty suffix

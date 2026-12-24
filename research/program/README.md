@@ -7,6 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For the general assignment result, see
+[two instants](../results.md#two-instants-and-both-copy-directions).
+The [independent comparison](../applications.md#two-instant-check)
+separates static layouts, local copies and role changes.
+
 For a complete design decision follow the
 [two-cut derivation](../results.md#two-cuts-of-an-expansion) and the
 [hardware conditions](../applications.md#empty-sectors-after-expansion).

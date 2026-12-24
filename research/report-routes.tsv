@@ -1,4 +1,4 @@
-# 6a172c53f3e3397cc59be38f5ff6c4a04eeffe39
+# cb07b0d953efbaa070c779f4ef5dd0bba5c8304f
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -137,3 +137,4 @@ reports/statistics/2026-12-22-grn-precision-crossover	precision/application-grn.
 reports/statistics/2026-12-23-protected-gate	precision/application-sana.md
 reports/statistics/2026-12-23-staged-operands	memory/application-sana.md
 reports/statistics/2026-12-24-panel-release	memory/application-grn.md
+reports/statistics/2026-12-24-two-cut-roles	memory/foundation-all.md

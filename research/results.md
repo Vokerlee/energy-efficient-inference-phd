@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two instants and both copy directions
+
+[Proof and algorithm](../notes/core/two-instants-determine-storage-and-copy-cost.pdf) · [TeX](../notes/core/two-instants-determine-storage-and-copy-cost.tex)
+
+Every intermediate crossing one event can use either of two stores.
+Count the private input load at one instant and private sum load at
+another, plus all units surviving both. The maximum Q gives the exact
+fixed capacity without moves, for any birth and last-read orders.
+The nested sets reduce [Hall's condition](../literature/papers/1935-hall-representatives.md)
+to pairs of instants. A sweep and two assignment passes recover the
+critical pair and placement in O(n log n) for n grouped records.
+
+If individual peaks and the private split fit, let D be the positive
+excess of Q over capacity. Moving only at the event, the two minimum
+volumes are the positive excesses of D over the flexible budget and
+over the number of free slots, respectively. A full handover can
+require an exchange register. Earlier movement can remove the reverse
+term. [Independent assignments](applications.md#two-instant-check)
+test both directions, including overlapping resident groups.
+
 ## Weight residency as an alternative
 
 [Derivation](../notes/core/when-a-second-weight-context-replaces-a-bank-change.pdf) · [TeX](../notes/core/when-a-second-weight-context-replaces-a-bank-change.tex)

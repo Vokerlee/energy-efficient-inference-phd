@@ -5,6 +5,7 @@
 | Year | Paper | Review links |
 |---|---|---|
 | 1931 | [Graphs and Matrices](../papers/1931-konig-graphs-matrices.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
+| 1935 | [On Representatives of Subsets](../papers/1935-hall-representatives.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1949 | [On a Theorem of Weyl Concerning Eigenvalues of Linear Transformations I](../papers/1949-fan-eigenvalue-maximum.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 1953 | [Equivalent Comparisons of Experiments](../papers/1953-blackwell-comparison-experiments.md) | [Related](../related.md) |
 | 1957 | [Imbedding Conditions for Hermitian and Normal Matrices](../papers/1957-fan-pall-hermitian-compression.md) | [09](../topics/09-adaptive-low-rank-computation.md) |

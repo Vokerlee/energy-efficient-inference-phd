@@ -8,6 +8,17 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two-instant check
+
+[Direct enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb07b0d953efbaa070c779f4ef5dd0bba5c8304f/reports/statistics/2026-12-24-two-cut-roles/README.md) agrees with the [assignment theorem](results.md#two-instants-and-both-copy-directions)
+in 6,088,006 comparisons including unequal sizes and nonmonotone loads.
+In the exhaustive part 15,887 feasible cases need both directions.
+At the first archived projection, one return lowers movement from
+161,920 to 30,360 bytes at equal simultaneous peak. Alternating the
+last two expansion and first two contraction panels lowers the fixed
+no-copy payload to 2,408,448 bytes. The latter is a storage result.
+Repeated selections have to be charged before comparing speed.
+
 ## Resident return
 
 The [one-return proof](results.md#weight-residency-as-an-alternative)
