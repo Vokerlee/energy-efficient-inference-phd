@@ -1,4 +1,4 @@
-# 58ebe691a8a424ee9ce5bf870fc3e3f7ed35907f
+# b6df2f8392a3f4dc9c165616201a466e76c2a566
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -141,3 +141,4 @@ reports/statistics/2026-12-24-grn-overlap-packets	memory/application-grn.md
 reports/statistics/2026-12-24-panel-release	memory/application-grn.md
 reports/statistics/2026-12-24-temporal-store-roles	memory/foundation-all.md
 reports/statistics/2026-12-24-two-cut-roles	memory/foundation-all.md
+reports/statistics/2026-12-24-window-code-transform	convolution/foundation-all.md

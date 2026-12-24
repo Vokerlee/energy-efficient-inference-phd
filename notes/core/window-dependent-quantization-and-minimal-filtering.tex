@@ -1,0 +1,304 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Minimal filtering when overlapping windows use different activation codes}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Two overlapping convolution windows may round the same activation
+differently. A single ordinary Winograd transform of one code image
+can then change the specified result. Running an entire transform per
+code can do unnecessary work. We derive the exact number of products
+for a fixed observation class. The result uses the dimension of the
+responses required by the windows at each input position. One filter
+grid attains this sum for two outputs per axis, including in space
+and time. Accumulator width, transforms and matrix issue are separate
+costs.
+
+\section{What the receiver requires}
+
+Take $d$ axes and kernel lengths $r_i\ge2$. The output positions
+are $S=\{0,1\}^d$, the taps $K=\prod_i\{0,\ldots,r_i-1\}$
+and the input positions $P=\prod_i\{0,\ldots,r_i\}$.
+For one channel and one filter the direct reference is
+\begin{equation}
+ y_s=\sum_{k\in K}w_k f_s(x_{s+k}),\qquad s\in S.          \label{eq:ref}
+\end{equation}
+The same scalar map $f_s$ applies throughout window $s$. It can
+be nonlinear. For instance, a magnitude observer first selects a
+step for each window. Condition on the reported steps, so the maps
+are fixed but the input tile is still variable. A known nonzero
+rescaling of each final output can be applied afterwards.
+
+Write $O_p=\{s:p\in s+K\}$. Each window permits scalar inputs
+in a set $D_s$, so at position $p$ use
+\[
+ D(p)=\bigcap_{s\in O_p}D_s,\qquad
+ V_p=\operatorname{span}\{(f_s(t))_{s\in O_p}:t\in D(p)\},
+ \qquad \rho_p=\dim V_p .
+\]
+The span is over the rationals for the exact codes considered here.
+For a lower bound assume that one-position changes of legal inputs,
+holding all other positions fixed, generate differences spanning
+$V_p$ for each $p$. Different positions may use different witness
+tiles. This condition permits constraints from the observer.
+It is verified below for one quantizer.
+
+Count products that couple input and filter. The algorithm has
+the form
+\begin{equation}
+ y=c(w)+\sum_{\nu=1}^R a_\nu\,g_\nu(x)\,(b_\nu^\top w).
+                                                        \label{eq:alg}
+\end{equation}
+Here $a_\nu,b_\nu$ are fixed output and filter vectors, $g_\nu$
+is an arbitrary scalar function of the input and $c(w)$ is an
+input-independent offset. The circuit may depend on the observed
+class. The filter is arbitrary, so the circuit must work for all
+$w$ with the same input functions. Further data-dependent routing,
+weight-specific shortcuts, nonlinear processing of products and
+joint algorithms across filters can change the problem.
+
+\section{An exact product law}
+
+\begin{theorem}
+Under the stated difference condition, the least $R$ in
+(\ref{eq:alg}) equals
+\begin{equation}
+                         R_*=\sum_{p\in P}\rho_p .        \label{eq:sum}
+\end{equation}
+The upper bound holds even without the difference condition.
+All the input forms belonging to one transform coordinate use
+one common prepared filter value.
+\end{theorem}
+\begin{proof}
+\emph{Necessity.}
+The matrix mapping $w$ to $y$ on one input has entry
+$f_s(x_{s+k})$ at $(s,k)$. A change confined to $p$ can alter
+only the entries with $s+k=p$, giving a space of dimension
+$\rho_p$. These supports are disjoint across $p$. The differences
+of the matrices of (\ref{eq:alg}) belong to the span of the $R$
+rank-one matrices $a_\nu b_\nu^\top$. Hence $R\ge R_*$.
+
+\emph{A grid with the required support.}
+For one axis of length $r+1$, index the columns of a matrix $V$
+by $t=0,\ldots,r$. The first and last columns are the endpoint
+unit vectors. For $1\le t\le r-1$ choose distinct nonzero rationals
+$\lambda_t$ and use the column $(1,\lambda_t,\ldots,\lambda_t^r)^\top$.
+This matrix is invertible: the interior rows on the interior
+columns form a Vandermonde matrix times an invertible diagonal.
+Write $T=V^{-1}$. The interior coordinates of $Tx$ depend only on
+$x_1,\ldots,x_{r-1}$. The first uses only $x_0$ and the interior,
+and the last uses only $x_r$ and the interior.
+
+For an interior column,
+$V_{s+k,t}=\lambda_t^s\lambda_t^k$ for $s=0,1$.
+For the first column this entry is one only at $(s,k)=(0,0)$,
+and for the last only at $(1,r-1)$. Thus each column separates
+as an output vector times a tap vector. Take tensor products over
+all axes and use $V,T$ also for the resulting matrices. We have
+\begin{equation}
+ V_{s+k,t}=A_{st}G_{kt},\qquad A_{st}\ne0\ \Longleftrightarrow\
+ s\in O_t,\qquad T_{tp}\ne0\ \Longrightarrow\ O_t\subseteq O_p .
+                                                        \label{eq:cover}
+\end{equation}
+The last inclusion is the reason for using two outputs per axis.
+
+\emph{Sufficiency.}
+For $s\in O_t$ calculate the coordinate
+\[
+             Z_{ts}=\sum_{p:T_{tp}\ne0}T_{tp} f_s(x_p).
+\]
+Every such $p$ belongs to window $s$. Moreover $D(p)\subseteq D(t)$
+by (\ref{eq:cover}). Consequently the vector $Z_t$ indexed by
+$O_t$ lies in $V_t$. To verify the reconstruction, extend
+$f_s(x_p)$ arbitrarily outside its window, use $VT=I$ and discard
+the zero output coefficients. This gives
+\[
+       y_s=\sum_{t:s\in O_t} A_{st} Z_{ts}
+                         \left(\sum_k G_{kt}w_k\right).
+\]
+Express $Z_t$ in any fixed basis of $V_t$. Multiply its $\rho_t$
+coefficients by the same filter value in parentheses, then
+distribute the answers according to that basis and $A$. Summing
+over $t$ gives (\ref{eq:sum}).
+\end{proof}
+
+For independent input channels the lower bound adds for one
+output filter because each channel has separate tap coefficients.
+With common label geometry across $c$ channels, the construction
+uses $R_*$ length-$c$ dots per output filter. It attains the
+scalar bound in this model. A device may issue several dots
+together or need several cycles per dot. No lower bound on
+joint matrix multiplication across many output filters is implied.
+
+\section{Dynamic dyadic window quantization}
+
+Let the signed code width be $b\ge3$ and $Q=2^{b-1}-1$.
+Use integer source units. Window $s$ chooses the smallest
+$e_s\ge0$ with $\max_{p\in s+K}|x_p|\le Q2^{e_s}$,
+and $f_s(x)$ rounds $x/2^{e_s}$ to nearest with ties to even.
+For multiple channels take the maximum also over channels.
+Take $D_s=[-Q2^{e_s},Q2^{e_s}]\cap\mathbb Z$.
+Fix a tuple of exponents. At position $p$ let
+$m_p=\min_{s\in O_p}e_s$ and $E_p=\{e_s:s\in O_p\}$.
+
+\begin{corollary}
+On the full integer source domain, conditioned on the reported
+exponents, the exact product count is
+\begin{equation}
+ R_*=\sum_{p\in P}\left|\{e\in E_p:e-m_p<b\}\right| .    \label{eq:codes}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Equal exponents give identical codes. For $e-m_p\ge b$ the largest
+possible magnitude at step $2^e$ is strictly less than $1/2$.
+All such codes vanish. For the other distinct exponents in increasing
+order take a probe of size $\lceil3\cdot2^e/4\rceil$.
+It fits the smallest covering interval since $b\ge3$. At exponent
+$e$ it rounds to one and at every larger exponent to zero
+(including the half tie when $e=0$). Against the zero probe the
+responses form a triangular matrix with unit diagonal.
+
+To make these changes legal under the observer, fix the private
+corner of every window $s$ at $Q2^{e_s}$. A private corner has
+all coordinates at endpoints and belongs to no other window.
+Other positions can vary throughout their allowed intervals.
+At a private corner itself vary its value between $Q2^{e_s}$
+and $(Q-1)2^{e_s}$. Both preserve the exponent and the difference
+spans its one-dimensional response. In several channels anchors
+in other channels are also permissible. This proves the required
+difference condition.
+\end{proof}
+The conclusion for a restricted source alphabet requires the
+witnesses to be representable, or another proof of independence.
+Zero padding, fixed statistics or extra observations can reduce
+the attainable dimension. The construction still gives an upper
+bound. If two labeled codes differ only by a known multiplicative
+factor, their shared response can have dimension one even when
+their labels differ.
+
+\section{A two-dimensional implementation}
+
+For $3\times3$ filters the familiar $F(2,3)$ matrices, with
+filter denominators cleared, are
+\[
+ B^\top=\begin{pmatrix}
+ 1&0&-1&0\\0&1&1&0\\0&-1&1&0\\0&1&0&-1
+ \end{pmatrix},\qquad
+ 2G=\begin{pmatrix}2&0&0\\1&1&1\\1&-1&1\\0&0&2\end{pmatrix},\qquad
+ A^\top=\begin{pmatrix}1&1&1&0\\0&1&-1&-1\end{pmatrix}.
+\]
+Here $G$ is written with transform coordinates as rows. These
+row scalings and signs preserve (\ref{eq:cover}). Form
+$(2G)w(2G)^\top$ once. For each coordinate and each surviving
+exponent in (\ref{eq:codes}), issue one transformed activation
+against the corresponding weight coordinate. Accumulate into
+precisely the outputs requesting that exponent, using the signs
+of $A^\top$ in both axes. Divide the final integer by four
+exactly before applying the output step. One four-bit output
+mask per issue suffices to select the destinations. A compiler
+can generate the same procedure.
+
+If the exponent spread is below $b$, a label contributes the
+size of the union of its spatial windows. For instance, two
+horizontally adjacent windows cover 12 input sites, while two
+diagonal windows cover 14. The table uses distinct letters for
+different exponents, in row-major order.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Labels & Direct & Full grid per label & Shared coordinates\\
+\midrule
+aaaa &36&16&16\\
+aaab &36&32&24\\
+aabb &36&32&24\\
+abba &36&32&28\\
+aabc &36&48&30\\
+abca &36&48&32\\
+abcd &36&64&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This rule requires the four local steps before choosing the issue
+list. An implementation may accumulate 16 channel maxima as pixels
+arrive and combine them into four window maxima, or narrow the list
+only after buffering the tile. The input values must then be
+available to the transform. Every relevant output still consumes
+up to nine signed terms per channel group. The reduction in issued
+dots does not eliminate the cost of distributing those terms.
+A conventional implicit im2col path avoids the transform altogether.
+
+\section{Which benefit survives a narrow interface?}
+
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/b6df2f8392a3f4dc9c165616201a466e76c2a566/reports/statistics/2026-12-24-window-code-transform/README.md}{The independent arithmetic check}
+uses all 1250 conditional exponent grids in its bounded suite.
+Direct coefficient differences attain the predicted rank on every
+grid. Separate captured-source checks use 32 groups of 256 channels
+from LTX and SANA with four synthetic signed filters. The spatial
+and transformed outputs agree exactly for both widths.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Quantity over 32 groups & INT4 & INT8\\
+\midrule
+Mixed groups &4&1\\
+Direct dots after zero-vector skipping &1007&1007\\
+Full grids per distinct exponent &576&528\\
+Products from (\ref{eq:codes}) &544&520\\
+Eight-bit issues including high digits &544&587\\
+Input transform additions per channel &1088&1040\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One transformed input can be as large as $4Q$. When a value
+exceeds the signed eight-bit range, the checker uses two input
+digits with radix 128 and combines the results exactly. The
+prepared filters fit in eight bits in this experiment. Wider
+weights need their own price. Per channel group the inverse and
+its intermediate accumulations use sufficiently wide integers.
+A native packed four-bit direct path could have higher throughput
+than the eight-bit transformed path.
+
+Only eight wide products were saved beyond the full-grid control
+at INT8. The 67 extra narrow issues exceed this saving. Even a
+full-grid implementation has to deal with range expansion, so
+these different figures do not compare two equally priced devices.
+At INT4, the relative output error against the wide direct reference
+was about 54 percent on these synthetic filters. The exact equality
+is to the chosen quantized computation. These observations support
+neither a universal precision recommendation nor dedicated
+mask hardware for this sample.
+
+\paragraph{What follows from the earlier footprint bound?}
+If all maps used at a given pixel are independent up to repetition,
+one can group equal labels and apply the
+\href{../others/convolution/coefficient-ring-and-convolution-lowering-rank-20261217.pdf}{footprint bound}
+separately to each set of outputs. For arbitrary finite stencils
+over the rationals this already gives the sum of their footprints.
+It does not require the two-output grid, but each group may need a
+different filter transform. The additional points here are a single
+prepared grid, dependencies among maps on their actual common
+domain and the explicit removal of impossible code contributions.
+
+\paragraph{Relation to prior work.}
+\href{https://arxiv.org/pdf/1509.09308v2}{Lavin and Gray}
+provide the standard small-tile transforms and their arithmetic
+costs. \href{https://arxiv.org/abs/2412.19867v2}{Pan et al.}
+study group-quantized Winograd with learned transform scales and
+dynamic activation scales. \href{https://arxiv.org/abs/2609.28358v1}{MicroQonv}
+reuses compatible source codes before expansion. The question here
+fixes the exact map for each spatial receiver, permits incompatible
+codes on overlapping windows, and derives the number of products
+from their joint response space. See also the
+\href{../supporting/winograd-im2col-hardware-comparison.pdf}{hardware comparison}
+for the distinction between product counts and execution costs.
+\end{document}

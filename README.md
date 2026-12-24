@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Window-dependent quantization](notes/core/window-dependent-quantization-and-minimal-filtering.pdf) gives the exact
+product count for overlapping receivers on a common transform grid.
+The [replay](research/applications.md#window-code-check) separates
+the arithmetic result from the cost of a narrow matrix port.
+
 [Five cuts for a local memory interface](notes/core/five-cuts-for-a-local-memory-interface.pdf)
 derives all feasible storage splits from a graph schedule. The same
 bounds choose one device across independent execution menus.

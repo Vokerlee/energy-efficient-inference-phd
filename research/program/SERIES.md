@@ -111,7 +111,7 @@ refinements. Replay still costs weight access and matrix service.
 [mixed widths](history/V2.md#v2-157),
 [policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
 
-**Defense impact.** Test Winograd and im2col at equal quality.
+**Defense impact.** [Shared filtering](history/V5.md#v5-015) matches direct codes.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.

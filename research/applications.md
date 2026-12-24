@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Window code check
+
+[Direct coefficients and transformed outputs](https://github.com/Vokerlee/tensor-inference-experiments/blob/b6df2f8392a3f4dc9c165616201a466e76c2a566/reports/statistics/2026-12-24-window-code-transform/README.md) match the
+[product law](results.md#minimal-filtering-under-different-window-codes)
+on 1250 conditional exponent grids. Replay uses 32 archived spatial
+groups from LTX and SANA with synthetic filters, at two widths.
+At INT8 only one group had mixed steps. The saved eight products
+beyond full grids are smaller than the 67 extra issues for narrow
+digits. At INT4 exactness against the specified codes coexists
+with about 54 percent relative error against the wide receiver.
+These results motivate a width guarantee rather than a dedicated
+mask unit based on these inputs.
+
 ## Causal placement
 
 [Tree and coverage checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/58ebe691a8a424ee9ce5bf870fc3e3f7ed35907f/reports/statistics/2026-12-24-causal-store-roles/README.md) compare the

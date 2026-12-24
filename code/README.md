@@ -9,6 +9,10 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Exact window-code comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/b6df2f8392a3f4dc9c165616201a466e76c2a566/reports/statistics/2026-12-24-window-code-transform/README.md) tests
+[shared-grid filtering](../research/results.md#minimal-filtering-under-different-window-codes).
+Read the wide product count and the narrow issue count separately.
+
 [Causal placement](https://github.com/Vokerlee/tensor-inference-experiments/blob/58ebe691a8a424ee9ce5bf870fc3e3f7ed35907f/reports/statistics/2026-12-24-causal-store-roles/README.md) checks
 [late observation decisions](../research/results.md#causal-storage-after-a-graph-branch)
 against physical continuations and minimum message alphabets.

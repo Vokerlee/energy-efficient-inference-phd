@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Minimal filtering under different window codes
+
+[Response dimension and construction](../notes/core/window-dependent-quantization-and-minimal-filtering.pdf) · [TeX](../notes/core/window-dependent-quantization-and-minimal-filtering.tex) ·
+[Arithmetic checks](applications.md#window-code-check)
+
+For two outputs per axis, each input position serves a set of
+overlapping windows. Fix the observed scalar maps. Sum the dimensions
+of the response vectors at each position. One filter grid achieves
+that count. It is optimal for arbitrary filters and linear output
+reconstruction when attainable single-position changes span these
+responses. Dyadic rounding gives an explicit mask including forced
+zeros. With two nearby scales, adjacent equal pairs need 24 products
+and diagonal pairs 28 instead of two full grids of 16.
+
+The lower bound concerns products coupling input and filter.
+Restricting input width, specializing weights or making another
+observation can change the decision.
+
 ## Causal storage after a graph branch
 
 [Six bounds and the signal law](../notes/core/causal-storage-and-the-price-of-early-information.pdf) · [TeX](../notes/core/causal-storage-and-the-price-of-early-information.tex) ·
