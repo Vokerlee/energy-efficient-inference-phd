@@ -11,6 +11,8 @@ to record an answer.
 product count for overlapping receivers on a common transform grid.
 The [replay](research/applications.md#window-code-check) separates
 the arithmetic result from the cost of a narrow matrix port.
+[Exact digit counts](notes/core/exact-filtering-at-a-fixed-operand-width.pdf) show why the comparison
+with direct filtering can reverse between image and video stencils.
 
 [Five cuts for a local memory interface](notes/core/five-cuts-for-a-local-memory-interface.pdf)
 derives all feasible storage splits from a graph schedule. The same

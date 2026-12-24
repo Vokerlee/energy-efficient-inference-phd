@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Ju and Solomonik](../papers/2020-ju-fast-bilinear-convolution.md) give the bilinear rank and transform baseline. The supported operand width determines how many narrow products that baseline costs.
+
 [Convolution spectra](../papers/2019-sedghi-convolution-singular-values.md): Spatial operator structure differs from a reshaped kernel; the reviewed exact Fourier result uses wraparound boundaries.
 
 [Bipartite matching and covers](../papers/1931-konig-graphs-matrices.md): Derive actual source-pair geometry before applying a matching certificate to reusable convolution cells.
