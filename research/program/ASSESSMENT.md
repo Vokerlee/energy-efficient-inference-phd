@@ -14,8 +14,8 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** Partial. Shared inputs restrict route choices and can yield
-an exact error floor. Downstream paths can test whole schedule menus.
+**Answer.** Partial. Shared inputs restrict routes and yield
+an exact error floor. Readers can test schedules.
 With a late choice of matrix row, overlap and final accuracy determine
 a lower bound on stored words even with arbitrary coding and adaptive
 access. Matching constructions show when storage can exceed the source
@@ -27,7 +27,8 @@ give exact capacity and movement for arbitrary crossing orders.
 [Causal placement](../results.md#causal-storage-after-a-graph-branch)
 prices an early signal against capacity and service.
 [Shared sources](../results.md#graph-sharing-and-exceptional-returns)
-exclude simultaneous failures and price each bit on a fixed bank.
+exclude joint failures. [Late fusion](../results.md#early-bits-for-late-arithmetic)
+gives an exact route test for balanced code classes.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -39,10 +40,10 @@ exclude simultaneous failures and price each bit on a fixed bank.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Establish which trained operands survive static
-certification and justify the dynamic path.
+**Missing.** Show the code pairs of a
+real consumer.
 
-**Reviewed through.** [V1-037](history/V1.md#v1-037).
+**Reviewed through.** [V1-038](history/V1.md#v1-038).
 
 ## V2
 

@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{When a quantized branch needs a side path\\
+\large A finite-width law for local fusion, routing and delayed encoding}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix result becomes available before a second branch of
+the graph. Its code can be inspected while writing metadata or
+another operand. Later, an arithmetic unit can merge the branches
+and write a narrow word. At that point the original result must be
+released. How much earlier information must cross the interface?
+We allow the decoder to join all stored words and the compiler
+to use arbitrary codebooks. The answer can depend on \emph{which}
+bit a later reader requests even when every tensor size agrees.
+
+\section{A finite interface}
+
+Lane $i$ receives an early symbol $a_i\in A_i$ and a later
+symbol $b_i\in B_i$. All combinations are legal. Write
+$A=\prod_i A_i$ and $B=\prod_i B_i$. The final consumers
+jointly distinguish
+\[
+                        F_i(a_i,b_i).
+\]
+For example, one can read the exact integer residual sum and
+another can test a specified bit of the early activation. Two
+values are distinguishable if at least one permitted continuation
+requires disjoint outputs. Hidden side inputs, tolerance or
+saturation can change this contract.
+
+There are two kinds of write.
+\begin{itemize}
+\item An earlier bank $j$ sees $a_i$ on a prescribed set of
+edges $i\sim j$ and its own independent payload $u_j$ from a
+set of size $U_j$. Its word has $U_j2^{h_j}$ states. The decoder
+must recover $u_j$ as well. The integer $h_j\ge0$ is spare space
+in bits. The bank does not see $b$.
+\item A later local word $z_i$ of at most $Q_i$ states can
+depend on $(a_i,b_i)$ only. The decoder sees all earlier bank
+words and all $z_i$. No additional copy, feedback or informative
+choice of address is available.
+\end{itemize}
+All encoders and the joint decoder can be nonlinear. The adjacency
+is the access possible within the schedule, not just a connection
+in a diagram. Specifying edges assumes the corresponding reads
+and fanout. We count storage and do not assign those operations
+zero cost in a timing comparison.
+
+For a nonempty $S\subseteq A_i$ put
+\[
+ {\cal Y}_i(S)=\{F_i(a,b):a\in S,\ b\in B_i\},\qquad
+ D_i=\max\{|S|:|{\cal Y}_i(S)|\le Q_i\}.
+\]
+Assume at least one admissible set. A class with at most $Q_i$
+outputs can be encoded in the late word if its identity is known
+from the early path. The identity can be calculated locally from
+$a_i$ when assigning labels.
+
+\section{Where a spare bit can be used}
+
+\begin{theorem}\label{route}
+Suppose $F_i(a_i,\cdot)$ is injective for every $a_i$ and
+$2|B_i|>Q_i$ in every lane. For any set of lanes $I$, let
+$N(I)$ denote their neighboring early banks. Every exact
+implementation satisfies
+\[
+          \prod_{i\in I}\frac{|A_i|}{D_i}
+                \ \le\ 2^{\sum_{j\in N(I)}h_j}.                \tag{1}
+\]
+If $A_i$ partitions into $2^{d_i}=|A_i|/D_i$ admissible classes
+for nonnegative integers $d_i$, these inequalities are sufficient.
+An integral flow constructs the routes.
+\end{theorem}
+
+\begin{proof}
+For fixed $a_i$, the late labels as $b_i$ varies must be distinct.
+Otherwise keep all other inputs fixed to get the same stored words
+with different required outputs. Any two early values therefore
+have intersecting sets of late labels in that lane, since both
+sets occupy more than half the label space.
+
+Fix all early inputs outside $I$ and the payloads outside $N(I)$.
+For a fixed tuple of words in $N(I)$ consider all consistent
+early assignments on $I$ and let $S_i$ be their projection to
+lane $i$. One late label in that lane must denote a unique
+$F_i$ value across $S_i$. Indeed, take two witnessing assignments
+for any proposed collision. In every other lane choose the later
+inputs to give a common label by the intersection property. All
+early words already agree. The decoder would receive the same
+data with two different required answers. Hence
+$|{\cal Y}_i(S_i)|\le Q_i$. A tuple of early words admits at most
+$\prod_{i\in I}D_i$ early assignments. For a fixed early assignment,
+distinct mandatory payloads must have different early words because
+the late words do not see them. Counting pairs of assignments and
+payloads gives
+\[
+ \left(\prod_{i\in I}|A_i|\right)\prod_{j\in N(I)}U_j
+ \ \le\ \left(\prod_{i\in I}D_i\right)
+                  \prod_{j\in N(I)} U_j2^{h_j}.
+\]
+This proves (1).
+
+Send $d_i$ units from the source to each lane, connect it to all
+its early banks with unconstrained edges and connect each bank
+to the sink with capacity $h_j$. Condition (1) is precisely the
+cut condition for saturating the lane demands. Integer capacities
+permit routing individual bits of the class index. A bank concatenates
+the assigned bits with its payload. The late encoder labels the
+output in the lane's class and the decoder reverses the lookup.
+\end{proof}
+
+The proof does not assume that a general early encoder exposes
+independent flags. It allows coding across all its neighbors.
+A failed cut names the lanes and banks that need an extra edge,
+a wider word, a different commitment time or a different result
+contract. The partition hypothesis can fail for irregular codebooks.
+Without it, (1) remains necessary under the stated occupancy
+condition. A feasible partition gives a sufficient bit allocation
+with its actual class counts rounded up in bits.
+
+\section{The same one-bit query width, two different prices}
+
+Let $a=0,\ldots,255$, $b=0,\ldots,128$ and $Q=256$ per lane.
+These form a constructed integer contract. In addition to $a+b$,
+a later consumer may require the most significant bit $H$ or the
+least significant bit $L$ of $a$. All sums are exact. No
+saturation or floating-point interpretation is implicit.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Requested output & $D$ & Early bits & Earlier message\\
+\midrule
+$a+b$ &128&1&$H$\\
+$(a+b,H)$ &128&1&$H$\\
+$(a+b,L)$ &64&2&$H,L$\\
+$(a+b,H,L)$ &64&2&$H,L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $s$ distinct offsets the union of the integer intervals of
+length 129 has at least $s+128$ elements. Each additional offset
+in increasing order contributes at least one new maximum.
+Reporting $H$ can only increase the count. Contiguous halves
+attain $D=128$ for both first rows. In one parity class each
+additional offset contributes at least two elements, so the count
+is at least $2s+127$. Two nonempty parity classes give disjoint
+outputs and add their respective bounds. A class of 65 offsets
+is therefore too large. Fixing both $H$ and $L$ gives 64 offsets
+and at most 255 sums per class, proving the last two rows.
+
+In every row the late byte may simply store $(a\bmod128)+b$.
+Recover the sum by adding $128H$. A query for $H$ needs no
+additional route once the sum is supported. A query for $L$
+forces another bit. A caller selecting either query \emph{after}
+release requires both distinctions, at a joint cost of two bits.
+The bit test can stand for a later sign or threshold decision
+in offset coordinates, or a remainder used by an integer
+rounding rule. These are possible consumers, not measured frequencies.
+
+\section{Strong alternative: combine every late lane}
+
+Now allow one early encoder that sees the entire $a$ vector
+and one late encoder that sees \emph{all} of $a,b$. Ignore
+mandatory payloads and physical routing. This strengthens the
+compiler and can be studied by the set-family formulation of
+\href{https://arxiv.org/abs/2612.16398v1}{Zhang, Yang and Guang,
+Theorems 1--3}. We give the finite calculation to make explicit
+the rounding to whole bits and the role of mixed queries.
+
+\begin{lemma}
+For each lane assume $|{\cal Y}_i(S)|\ge c_i\sqrt{|S|}$ for every
+nonempty subset. For an arbitrary correlated set $E\subseteq A$,
+the number of possible output tuples as $a\in E,\ b\in B$ is
+at least $\sqrt{|E|}\prod_i c_i$.
+\end{lemma}
+
+\begin{proof}
+Slice $E$ by its first coordinate with slice sizes $t_a$.
+For a first output $y$, the possible suffixes include all
+those of its largest incident slice. By induction the desired
+factor for this coordinate follows from
+\[
+            \sum_y\max_{a:\, y\in{\cal Y}_1(\{a\})}\sqrt{t_a}
+                         \ge c_1\sqrt{\sum_a t_a},
+\]
+using zero for an empty maximum. To see the inequality, order
+$z_j=\sqrt{t_{a_j}}$ decreasingly and append zero. The left
+side is $\sum_j(z_j-z_{j+1})|{\cal Y}_1(\{a_1,\ldots,a_j\})|$.
+The expansion bound gives at least
+$c_1\sum_j(z_j-z_{j+1})\sqrt{j}$. The triangle inequality for
+the Euclidean norm applied to the decomposition of $z$ into
+weighted initial segments gives the result.
+\end{proof}
+
+Use $s+128\ge\sqrt{512s}$ on each of $n_H$ first-row or
+second-row lanes, and $2s+127\ge\sqrt{1016s}$ on each of
+$n_L$ remaining lanes. Put $n=n_H+n_L$. For one early message
+the possible outputs must fit $256^n$ late labels. The lemma
+bounds its number of early vectors by
+\[
+                  128^{n_H}\left(64\frac{128}{127}\right)^{n_L}.
+\]
+Covering all $256^n$ vectors thus needs at least
+$2^{n_H+2n_L}(127/128)^{n_L}$ early messages. For $n_L\le64$,
+$(128/127)^{n_L}\le \exp(64/127)<2$. The integer number of
+early bits is at least $n_H+2n_L$. The lane construction attains
+this even against arbitrary joint late coding. The lane-local
+theorem has no length restriction and also prices the location
+of the bits. The joint proof supplies no such routing condition.
+
+\section{What changes if the side path can wait?}
+
+For $(a+b,L)$, each of the two parities permits 383 consecutive
+sums. If both writes can depend on both operands, the minimum
+total fixed width on $n$ lanes with unrestricted packing is
+$\lceil n\log_2 766\rceil$ bits by counting and enumeration.
+For five lanes this is 48 bits. Committing early requires
+$5\cdot8+10=50$. A concrete delayed encoder forms
+\[
+             c=2(a+b)-L\in\{0,\ldots,765\}.
+\]
+Its low bit recovers $L$ and the sum is $(c+L)/2$. Store the
+low byte of each $c$ and pack the five high digits in radix three.
+Their $3^5=243$ combinations fit one byte. This prices the
+information saved by delaying a decision. A wider path wins no
+time from these two bits if it uses the same physical transfer.
+
+\paragraph{Scope.}
+The result applies after choosing the activation alphabets.
+It is exact relative to those codes. It does not show that a
+particular network tolerates those alphabets, can reach all pairs,
+or has a consumer for either query. A delayed path must pay for
+simultaneous availability, packing and decoding. A route may be
+unnecessary when the early activation remains resident. The
+\href{which-reads-can-save-a-discarded-matrix-result.pdf}{full-word
+read theorem} used equal input and cell alphabets. Here spare
+capacity and the actual nonlinear request replace that assumption.
+\end{document}

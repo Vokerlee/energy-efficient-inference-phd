@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). What can quantization change in the read and storage requirement itself?
-- **Known.** [Full-word updates](../results.md#reading-before-overwrite) admit a static compiler on every adaptive trace. Packing two short symbols breaks its converse.
-- **Next.** Price the information that has to survive one or more overwrites using the legal code sets, the actual readers and the final receiver. Require a matching construction or a separation from a strong compiler.
-- **Stop.** A new packing example alone does not settle the question. Identify where width or source dependence actually changes a design decision.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a graph force early storage once a compiler can use the actual reader and keep or regenerate a branch?
+- **Known.** [Quantized branch routing](../results.md#early-bits-for-late-arithmetic) depends on the late query. [Read synthesis](../results.md#reading-before-overwrite) rules out a gain from adaptive reads under a different full-word contract.
+- **Next.** Challenge the physical meaning of the result. Compare an early write with a later write, joint coding and the existing residual path on a justified receiver. Identify the shared budget that would force a choice.
+- **Stop.** A contrived bit query and a narrower message are insufficient. Keep the theorem but reject the proposed use if the graph can already avoid this transfer.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Separate real demand from a possible worst case. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Actual reader classes set the early bit routes. | Show which classes a deployed graph needs. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Reader directions price one-write service. | Relax full-word independence. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A trained bank rules out a proposed safeguard. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |

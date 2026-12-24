@@ -1,5 +1,7 @@
 # 12 — Hardware control policies for adaptive execution
 
+[Zhang, Yang and Guang](../papers/2026-zhang-asymmetric-function-compression.md) give the comparison when one encoder sees only the early operand and another sees both. Separate unrestricted coding from routing to fixed local banks.
+
 [Appuswamy and Franceschetti](../papers/2014-appuswamy-linear-computation.md) give the network computation baseline for fixed linear routes. Check whether a full fresh input at every write precludes a gain from adaptive reads.
 
 [Boyar et al.](../papers/2016-boyar-online-advice.md) survey advance information for online decisions. Charge the information needed before an irreversible choice separately from its physical delivery.

@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Early bits for late arithmetic
+
+[Projection proof and routes](../notes/core/when-a-quantized-branch-needs-a-side-path.pdf) · [TeX](../notes/core/when-a-quantized-branch-needs-a-side-path.tex) ·
+[Two unrestricted encoders](../literature/papers/2026-zhang-asymmetric-function-compression.md)
+
+Each late word combines an early code with an independent second
+operand. If the second operand requires more than half the label
+space for each early code, every pair of local label sets intersects.
+A common early message must therefore leave a separately decodable
+class on every lane. For balanced power-of-two partitions the exact
+test is a flow from the class bits to the spare bits of reachable
+banks. Arbitrary joint early codes cannot improve this test.
+
+In the integer example a sum and a high bit require one early bit
+per lane. Replacing the high bit by a low bit requires two. For
+up to 64 low-bit queries even unrestricted joint late coding cannot
+improve the total early width. Delaying the side write until both
+operands arrive saves two bits per five low-bit lanes. This tests
+a code contract, not the distribution of network outputs or device
+speed.
+
 ## Reading before overwrite
 
 [Exact converse, compiler and port law](../notes/core/which-reads-can-save-a-discarded-matrix-result.pdf) · [TeX](../notes/core/which-reads-can-save-a-discarded-matrix-result.tex) ·
