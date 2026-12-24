@@ -13,6 +13,10 @@ From the repository root, try `python3 research/navigate.py --evidence winograd`
 Read [Core](#core) for the main argument. Use [Supporting](#supporting)
 to revisit one assumption. Consult [Others](#others) for a specific case.
 
+For dynamic quantization start with step 70. It compares a block
+decision with arbitrary scalar maps. Step 69 explains the role of
+the scale and step 68 the extra vector reader.
+
 For filtering read steps 56 and 57 together, first the required
 responses and then the width of the multiplier. Step 58 turns the
 three-axis case into a storage and service decision. Step 59 prices
@@ -158,6 +162,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 67. [A single test for storage, prefetch and response time](core/a-single-test-for-storage-prefetch-and-response-time.pdf) · [TeX](core/a-single-test-for-storage-prefetch-and-response-time.tex) | Obtain a compiler plan from a common field and alternative refinements. Arbitrary dialogue cannot improve the deadline. A shared broadcast reverses that conclusion. |
 | 68. [Which activation test changes a window packet?](core/which-activation-test-changes-a-window-packet.pdf) · [TeX](core/which-activation-test-changes-a-window-packet.tex) | Derive the exact alphabet of overlapping reductions with a side reader. Balanced one-bit tests can require different numbers of packets. |
 | 69. [What does a scale cost at fixed output error?](core/what-a-scale-costs-at-fixed-output-error.pdf) · [TeX](core/what-a-scale-costs-at-fixed-output-error.tex) | Derive the minimum number of legal responses along a direction of ambiguity. A hidden scale changes the packet even when the arithmetic fits. See the [scale test](supporting/when-scaling-attains-the-independent-set-bound.pdf). |
+| 70. [When a range test removes the scale field](core/when-a-range-test-removes-the-scale-field.pdf) · [TeX](core/when-a-range-test-removes-the-scale-field.tex) | Choose the quantizer before counting answers. Derive which error envelopes fit a slot and when no coordinatewise map can match a block decision. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

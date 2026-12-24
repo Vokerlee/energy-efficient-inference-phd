@@ -147,19 +147,18 @@ the result. Test competing schedules at equal quality.
 
 ## V5
 
-**Answer.** Partial. SANA and LTX allow caption reuse and regeneration.
-In [SDXL](../results.md#spatial-admission), partial GroupNorm readiness
-and weights affect admission. [Serial issue](../results.md#projection-service)
-reproduces the state. [Video](../applications.md#temporal-projection)
-needs no correction. [Shared storage](../results.md#operand-residency)
+**Answer.** Partial. [Block selection](../results.md#scale-selection-and-the-return-slot)
+beats every scalar map on a specified return interface. Local
+word widths can erase the value of an extra observation.
+SANA and LTX allow caption reuse. [SDXL](../results.md#spatial-admission)
+admits [serial issue](../results.md#projection-service).
+[Video](../applications.md#temporal-projection) needs no correction. [Shared storage](../results.md#operand-residency)
 protects a reused SANA source under limited interleaving.
-[Two cuts](../results.md#two-cuts-of-an-expansion) price a sector path
-against all fixed splits below an extra weight change.
-[Overlap](../results.md#overlap-and-bank-choice) can favor a switch.
-[Live values](../results.md#permanent-slots-and-live-copies) determine
-the physical slots and copy cost at full occupancy.
-[Window codes](../applications.md#window-code-check) attain the
-response rank. Mixed steps were rare.
+[Two cuts](../results.md#two-cuts-of-an-expansion),
+[overlap](../results.md#overlap-and-bank-choice) and
+[live values](../results.md#permanent-slots-and-live-copies)
+price switches and copies.
+[Window codes](../applications.md#window-code-check) attain response rank.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -173,6 +172,6 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Compare legal arithmetic graphs and common input codes.
+**Missing.** A workload needing both contracts and a contested slot.
 
-**Reviewed through.** [V5-018](history/V5.md#v5-018).
+**Reviewed through.** [V5-019](history/V5.md#v5-019).
