@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Which reads can save a discarded matrix result?\\
+\large Exact compilation of one-write streams and a sharp port bound}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine delivers one result each step. Several later
+operations may use different linear combinations of those results.
+Can a compiler absorb the stream with a single write per step?
+How much simultaneous reading does this require, even if a
+controller may choose the reads after seeing the data?
+
+The answer depends on the directions in which each result affects
+the eventual receivers. We first give a local test that constructs
+a controller or proves impossibility. For a class with independent
+small column sets we then derive the minimum storage at each port
+count. The limitations of the word and numerical model are essential.
+
+\section{An exact contract}
+
+There are $N$ independent inputs $x_1,\ldots,x_N$ over a finite
+field $K$. Write $q=|K|$. Let $v_i\ne0$ be a fixed column of
+length $r$ with entries in $K$. The columns span $K^r$. The
+required result is
+\[
+                       y=\sum_{i=1}^{N}v_i x_i .
+\]
+An input may be one coordinate of a matrix product and $v_i$
+the stacked coefficients of all later linear consumers. For
+parallel lanes the model also applies componentwise when lanes
+share a schedule. Independence means that the entire Cartesian
+product of input alphabets is legal. It requires justification
+when products share activations.
+
+In step $i$ the controller sees $x_i$, reads old cells and
+overwrites one predetermined cell $w_i$. Each cell has exactly
+$q$ states. Its initial value is fixed. Reads precede the write
+and may depend on $x_i$ and values already read in this step.
+Timestamps and the program are public. There is no persistent
+control state, skipped write carrying information, separate
+forwarding register, earlier output or replay. The final decoder
+receives only the surviving cells. It may be arbitrary. We count
+distinct old cells consulted in a step. An implicit read in an
+accumulate operation counts.
+
+For a particular execution let $j(i)$ be the next write to $w_i$.
+If there is none, $i$ is terminal. Otherwise define
+\[
+ D_i=\{k:i<k\le j(i),\quad
+                    \text{step }k\text{ reads cell }w_i\}.
+\]
+Include the old value read at the overwriting step itself.
+The span of an empty set is zero.
+
+\section{A test that removes adaptive reads}
+
+\begin{theorem}\label{test}
+For every execution of any deterministic exact controller,
+\[
+           v_i\in\operatorname{span}\{v_k:k\in D_i\}
+                      \qquad\text{for every nonterminal }i.       \tag{1}
+\]
+Conversely, any fixed read schedule satisfying (1) realizes the
+result by linear operations with those write addresses and at most
+those reads. Thus the reads of \emph{any single execution} of an
+exact adaptive algorithm suffice as a static schedule.
+\end{theorem}
+
+\begin{proof}
+Fix a reachable history just before step $k$. The new value written
+at that step is an injective function of $x_k$. Otherwise two
+choices produce identical memory and, with the same suffix, the
+same result despite $v_k\ne0$. Equal alphabet sizes make this map
+a bijection. This argument applies separately at each reachable
+history, including histories other than the original one.
+
+Fix a nonterminal $i$ and any execution. Change $x_i$ by one.
+Up to and including $j(i)$ keep every original write after $i$
+equal to its old value as follows. If step $k$ did not inspect
+$w_i$ in the original execution, leave its input unchanged.
+The read decisions and all values seen are identical by induction.
+If it did inspect $w_i$, choose its new input to restore its
+original write, using bijectivity at the changed history. Its
+new read trace need not agree. The two memories now coincide after
+$j(i)$. An identical suffix gives
+\[
+                  v_i+\sum_{k\in D_i}v_k(x'_k-x_k)=0 .
+\]
+This proves necessity on the original trace, even with adaptive
+probes and nonlinear arithmetic.
+
+For sufficiency choose coefficients $a_{ki}$ such that
+$v_i=\sum_{k\in D_i}a_{ki}v_k$ for every nonterminal $i$.
+At step $k$ write
+\[
+             z_k=x_k+
+              \sum_{\substack{i\text{ nonterminal}\\k\in D_i}}
+                              a_{ki}z_i .
+\]
+All old $z_i$ in this sum are still readable. Substitute for $x_k$
+in $\sum_k v_k x_k$. Each nonterminal coefficient cancels, leaving
+$y=\sum_{i\text{ terminal}}v_i z_i$.
+\end{proof}
+
+For a fixed access pattern (1) takes independent linear solves,
+at most $N$ systems with $r$ rows and $N$ columns each. This is
+a feasibility and construction result. It does not minimize
+coefficient cost, read energy on a distribution, or the logic
+depth of an update. A static trace chosen this way also preserves
+any per-step bank restriction closed under removing reads.
+
+\paragraph{Example beyond ordinary cut counts.}
+Let the three input columns be $e_1,e_2,e_2$, the two distinct
+symbols denoting the standard coordinate vectors. Write $A,B,A$
+and allow steps 2 and 3 to read only $A$. Two final words suffice
+for the output rank. Even a cut count allowing one broadcast
+of the first word and two independent downstream words passes.
+A cut losing only the first source needs one word, a cut losing
+that source and either other source must remove two words, and
+two words cover the total rank. Yet $e_1$ is outside the span
+of its two readers. Writing $A,B,B$ instead and reading $B$
+on the last step succeeds. The directions available to carry the
+discarded value matter even when the peak storage agrees.
+
+\section{What can be synthesized from the columns?}
+
+\paragraph{One write is always enough if reads are available.}
+At least $r$ cells are necessary by counting final results.
+For every $i$ choose the earliest $j>i$ such that
+$v_i\in\operatorname{span}(v_{i+1},\ldots,v_j)$, if it exists.
+Make that $j$ the next write in the same cell. No two indices
+choose the same $j$. Otherwise for $i<i'<j$ the representation
+of $v_{i'}$ uses $v_j$ with nonzero coefficient. Solving for
+$v_j$ would express $v_i$ before $j$, contradicting minimality.
+These links form disjoint chains. Their ends are the columns
+which increase rank when scanning right to left, exactly $r$.
+Use one cell per chain. Reading all live words permits (1).
+The decoder at the end uses $r$ columns. In particular a lower
+bound on writes to a fixed accumulator basis alone cannot rule
+out a one-write implementation.
+
+\begin{theorem}\label{ports}
+Suppose every set of $r$ columns is independent. With $m$ cells
+and a limit of $b$ old-cell reads per step, where $r\le m\le N$
+and $0\le b\le r$, a one-write implementation exists exactly when
+\[
+                        r(N-m)\le b(N-b).                       \tag{2}
+\]
+Every implementation using at most $m$ cells needs at least
+$r(N-m)$ reads in total. Whenever (2) holds this total is attainable.
+\end{theorem}
+
+\begin{proof}
+Each overwritten version needs at least $r$ distinct later readers
+by (1). There are at least $N-m$ such versions. It suffices to
+consider $L=N-m\ge b$ for the necessity of (2). For $L<b$
+the inequality holds since $r\le m$ and
+$b(N-b)-rL=(b-L)(m-b)+L(m-r)\ge0$.
+In step $k$ at most $k-1$ earlier versions can be read. At most
+$N-k+1$ of the live versions can still be overwritten, since each
+has a different next write. Hence the number of useful reads
+summed over the stream is at most
+\[
+             \sum_{k=1}^N \min\{b,k-1,N-k+1\}=b(N-b)
+\]
+when $L\ge b$ and $m\ge b$. Reading a cell twice in one step
+cannot supply two different reader columns.
+
+For sufficiency use the cells cyclically. Each of the $L$
+nonterminal versions $i$ needs $r$ different times in
+$I_i=\{i+1,\ldots,i+m\}$. Each time admits up to $b$ versions.
+This is a bipartite flow problem with unit capacity on each
+version--time edge. The integral flow criterion is, for every
+subset $J$ of versions,
+\[
+         r|J|\le\sum_t \min\{b,\#\{i\in J:t\in I_i\}\}.            \tag{3}
+\]
+Indeed minimizing a cut over time vertices gives the displayed
+minimum for each time. If $b=0$, (2) forces $L=0$.
+Otherwise order $J=\{i_1<\cdots<i_\ell\}$. The first $b$
+intervals each contribute $m$ to the right side, or all do when
+$\ell<b$. Each subsequent interval adds
+$\min(m,i_j-i_{j-b})\ge b$, because only the portion already
+covered by $b$ earlier intervals fails to increase the sum.
+For $\ell\ge b$ the bound is $b(m+\ell-b)$, at least $r\ell$
+by (2) at $\ell=L$ and $r\ge b$. For $\ell<b$ use $m\ge r$.
+Select the integral flow. Each assigned set of $r$ readers spans
+every direction. Theorem~\ref{test} supplies the updates.
+\end{proof}
+
+\paragraph{Design meaning.}
+For a full-independence receiver, $r$ cells can require all $r$
+reads at peak once $N\ge2r$. At $N=64$, $r=8$, two reads require
+at least $64-\lfloor2(64-2)/8\rfloor=49$ cells.
+Eight reads suffice at eight cells. This counts cells of a common
+size and excludes the final decoding reads. This example requires a field
+and columns admitting the stated independence, for instance 64
+distinct evaluation points with eight Vandermonde coordinates over
+the field of 257 elements. It is not a bound for a Winograd matrix,
+whose columns have many short dependencies. Conversely repeated
+coordinate columns allow one running sum per direction with one
+read and one write even for very long streams. Rank alone misses
+this difference.
+
+\section{Scope in a mixed graph}
+
+\paragraph{Later operations.}
+If the result is consumed by a family of operations selected after
+the last write, the proof needs only that any two different $y$
+values must be distinguishable by some legal continuation. A
+coordinate query followed by a threshold test at a later supplied
+threshold suffices on an ordered finite codebook. A fixed clipping
+rule may identify values and invalidate the bound. More generally
+one may stack only the linear quantities that the continuations
+jointly distinguish. Tolerance requires disjoint allowed outputs
+for a distinguishing query.
+
+\paragraph{Integer words.}
+Theorem~\ref{test} also holds over the residue ring modulo $2^w$
+with unit coefficient in at least one entry of every column.
+Then different inputs still produce different required outputs.
+Use module membership in place of the field span. The two further
+constructions used field elimination and independence and do not
+automatically extend. Arithmetic on rounded floating-point values
+does not satisfy the algebraic hypotheses.
+
+\paragraph{Why exact word width matters.}
+Let the first of two inputs carry one bit, the next carry one bit
+and the cell carry two bits. The two independent output coordinates
+are the original bits. One write followed by one read and overwrite
+can pack them in the cell even though the directions are independent.
+A larger cell breaks the bijection step. Likewise the proof does not
+cover data-dependent write addresses or uncharged state. A traffic
+bound for quantized matrix outputs needs the actual code alphabet.
+
+\paragraph{Relationship to existing methods.}
+\href{https://web.eng.ucsd.edu/~massimo/Papers_files/LinearCoding.pdf}{Appuswamy
+and Franceschetti, Theorem II.4} study algebraic solvability for
+linear network computation. Our fixed-trace construction is a
+linear network computation on the time expansion of the memory.
+The extra restriction here is a fresh independent full word at
+every write. It yields the converse even for arbitrary update
+functions and adaptive reads.
+\href{https://arxiv.org/abs/0910.4336}{Forney's shortest-basis
+realizations} relate state and transition dimensions to active
+generators. The earliest-dependence construction uses the same
+linear span principle. We separate physical reads of named old
+cells from state dimension. Our comparison with the
+\href{when-saving-a-matrix-issue-costs-an-output-slot.pdf}{volume inverse}
+concerns which restriction must be priced. Its two-update service
+model permits two writes per step, outside the one-write converse.
+\end{document}

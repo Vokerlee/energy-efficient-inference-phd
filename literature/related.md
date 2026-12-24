@@ -42,6 +42,8 @@ Separate verifying one property from reconstructing a full output. Identify whic
 
 ## Which information must remain available for reuse?
 
+- [Minimal realizations](papers/2010-forney-shortest-basis.md) address the dimension of live state. [Network computation](papers/2014-appuswamy-linear-computation.md) asks whether the available edges can carry the prescribed function. A memory interface constrains which old words are reachable at each write.
+
 Distinguish exact inversion, compression, recomputation and an estimator of a later quantity.
 
 - 2015 · [Gradient-based Hyperparameter Optimization through Reversible Learning](papers/2015-maclaurin-reversible-learning.md)

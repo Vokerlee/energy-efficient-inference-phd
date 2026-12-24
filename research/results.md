@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Reading before overwrite
+
+[Exact converse, compiler and port law](../notes/core/which-reads-can-save-a-discarded-matrix-result.pdf) · [TeX](../notes/core/which-reads-can-save-a-discarded-matrix-result.tex) ·
+[Network computation](../literature/papers/2014-appuswamy-linear-computation.md) ·
+[State dimension](../literature/papers/2010-forney-shortest-basis.md)
+
+Each independent input fills one finite-field cell. One fixed-address
+write occurs at each step. The final linear result must be recoverable.
+A nonterminal input direction must lie in the span of the directions
+of the operations reading its word before replacement, including the
+replacing step. This holds on every adaptive execution, since every
+write is bijective in its own input at a fixed history. Linear updates
+on that trace suffice for all inputs.
+
+Rank r cells and at most r reads always suffice. If every r of N
+columns are independent, m cells and b reads per step suffice exactly
+when r(N−m) ≤ b(N−b), for r ≤ m ≤ N and 0 ≤ b ≤ r.
+Cyclic placement and an integral assignment attain the bound. A
+short-dependency receiver can need fewer reads. A wider cell can pack
+an extra symbol and invalidate the converse. No bound on a two-write
+[volume inverse](#reassociating-the-receiver) follows from this theorem.
+
 ## Reassociating the receiver
 
 [Work bound and construction](../notes/core/when-saving-a-matrix-issue-costs-an-output-slot.pdf) · [TeX](../notes/core/when-saving-a-matrix-issue-costs-an-output-slot.tex) ·

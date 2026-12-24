@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[What a read port buys](notes/core/which-reads-can-save-a-discarded-matrix-result.pdf) gives an exact
+compiler test when each input fills one word. It explains when
+adaptive reads cannot beat static scheduling and why the conclusion
+changes for narrower inputs.
+
 [Result storage and advance information](notes/core/when-one-result-slot-replaces-advance-information.pdf)
 derive when a controller can match an informed schedule. One extra
 slot can change whether future input flags are needed at all.

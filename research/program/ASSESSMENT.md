@@ -54,8 +54,9 @@ select protected groups. Producer order prices observation and release.
 derive hardware from lifetimes and service windows.
 [Common layouts](../results.md#information-for-the-accumulator)
 depend on possible receiver groups.
-[Ordered effects](../results.md#when-storage-replaces-prior-knowledge)
-permit causal selection. A slot can replace advance information.
+[Slots](../results.md#when-storage-replaces-prior-knowledge) trade for
+advance flags. [Reader directions](../results.md#reading-before-overwrite)
+yield a compiler and a sharp port bound for one-write streams.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -68,9 +69,9 @@ permit causal selection. A slot can replace advance information.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Establish actual flag availability and competing orders.
+**Missing.** Derive the effect of code width and coupled inputs.
 
-**Reviewed through.** [V2-182](history/V2.md#v2-182).
+**Reviewed through.** [V2-183](history/V2.md#v2-183).
 
 ## V3
 
