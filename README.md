@@ -9,8 +9,9 @@ to record an answer.
 
 [What survives the final convolution?](notes/core/when-the-last-projection-needs-the-early-channels.pdf)
 A trained SDXL suffix can require more information than three
-BF16 words per early site. The bound is for a specified operator
-domain. Its transfer to inputs from the whole model is open.
+BF16 words per early site. [Replay control](notes/core/how-many-replay-plans-does-a-decoder-need.pdf)
+extends the argument to changing visit orders on the specified
+operator domain. Transfer to full-model inputs remains open.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

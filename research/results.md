@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Replay control
+
+[How many replay plans does a decoder need?](../notes/core/how-many-replay-plans-does-a-decoder-need.pdf) · [TeX](../notes/core/how-many-replay-plans-does-a-decoder-need.tex) ·
+[Trained comparison](applications.md#trained-terminal-test)
+
+A full-domain decoder must finish a single pass in some order.
+Reserve as many future sites as the number of other taps in a
+patch. This lets any pair of different prefixes be tested on a
+complete patch in the proof scan, independently of visit order.
+Enumerating K adaptive address programs of depth R can expose
+at most KR missing sites. The storage bound survives on the rest.
+For the [trained projection](#trained-terminal-contrast), a
+1024-square input needs at least 19,767,144 bits even at the
+specified byte observation without replay. With 2 MiB of total
+state and 8192 repeated vectors it needs at least ten programs.
+
+If [one continuation exposes a whole row](#whole-vector-replay),
+permuting programs bounds the saving per repeated record by
+qG(k+1)/2 bits for G rows of q-bit symbols and k = min(K,G).
+Grouping rows into buckets attains the bound with sufficient
+storage and divisible stripes. In the 32-group example five
+late control bits allow 128-byte replay to beat direct spill on
+reserved external traffic. Four do not. This stronger premise
+has not been shown for the trained projection.
+
 ## Trained terminal contrast
 
 [When the last projection needs the early channels](../notes/core/when-the-last-projection-needs-the-early-channels.pdf) · [TeX](../notes/core/when-the-last-projection-needs-the-early-channels.tex) ·

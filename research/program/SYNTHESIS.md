@@ -34,8 +34,9 @@ future separately can also underprice it when a choice is irreversible.
 
 **What transfers.** [A trained suffix](../results.md#trained-terminal-contrast)
 still needs distinct states when different inputs require different
-separating continuations. Derive which information survives before
-assuming that one continuation supplies every desired symbol.
+separating continuations. [Address selection](../results.md#replay-control)
+then limits how much a compiler can save by rereading. A common
+row request gives a tighter, attainable tradeoff.
 
 **From the last observation.** [A normalized output](../results.md#whole-vector-replay)
 can impose a large state even if the remaining signals affect

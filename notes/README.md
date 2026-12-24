@@ -15,7 +15,8 @@ to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For a calculation from the final output to a banked memory, start
 with step 71. Step 72 tests the storage prediction under trained
-coefficients. Compare step 67 for a different rule about access.
+coefficients. Step 73 prices the choice of replay addresses in
+both models. Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
 decision with arbitrary scalar maps. Step 69 explains the role of
@@ -169,6 +170,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 70. [When a range test removes the scale field](core/when-a-range-test-removes-the-scale-field.pdf) · [TeX](core/when-a-range-test-removes-the-scale-field.tex) | Choose the quantizer before counting answers. Derive which error envelopes fit a slot and when no coordinatewise map can match a block decision. |
 | 71. [When normalization forces replay](core/when-normalization-forces-replay.pdf) · [TeX](core/when-normalization-forces-replay.tex) | A change of mean selects the visible group at a rounded RGB output. Derive when to store parities and when to spill compressed rows under adaptive reads. |
 | 72. [When the last projection needs the early channels](core/when-the-last-projection-needs-the-early-channels.pdf) · [TeX](core/when-the-last-projection-needs-the-early-channels.tex) | A two-continuation test through trained normalization, SiLU, convolution and final rounding. A storage lower bound survives without a common group request. |
+| 73. [How many replay plans does a decoder need?](core/how-many-replay-plans-does-a-decoder-need.pdf) · [TeX](core/how-many-replay-plans-does-a-decoder-need.tex) | A bound for arbitrary first-pass order and adaptive replay. When one future exposes an entire row, the number of replay programs sets the crossover with direct spill. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
