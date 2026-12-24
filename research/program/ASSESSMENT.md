@@ -75,8 +75,8 @@ schedules. Fixed weights can remove the rank bound.
 
 **Answer.** Partial. The theory predicts conditional failures, including
 late information and incompatible service windows.
-Reusing an archive to derive
-a rule cannot independently validate transfer.
+Reusing development inputs
+cannot validate transfer.
 
 **Basis.** [Prediction and outcome](README.md#next-independent-test) and
 [receiver and inverse limits](history/V3.md#v3-007).
@@ -91,7 +91,7 @@ the step. The transfer uses a different graph from the SDXL derivation.
 under two-bank and early-read conditions.
 
 The [gate selector](../results.md#gate-dependent-choice) matches the
-full bound in four SANA calls but passes both finite controls in one.
+bound in four SANA calls but passes both controls in one.
 The group stays fixed within each sampled block.
 
 [Finite service](../applications.md#finite-projection) recovers three
@@ -102,10 +102,12 @@ can match the floor. The producer route remains conditional.
 the movement law. [Bounded packets](../applications.md#activation-packets)
 preserve the INT8 result but still require a fallback at the chosen split.
 
-**Missing.** Apply the [column test](../applications.md#binary32-return-budget)
-and price remaining decisions on reachable inputs.
+[LTX](../applications.md#trained-filter-control) needs no guarded
+returns at the chosen encoding.
 
-**Reviewed through.** [V3-013](history/V3.md#v3-013).
+**Missing.** Price a surviving choice on reachable inputs.
+
+**Reviewed through.** [V3-014](history/V3.md#v3-014).
 
 ## V4
 

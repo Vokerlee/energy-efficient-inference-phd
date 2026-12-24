@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Static LTX return certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/731a6d6b4cd19dd887e083fd0b6d4cc6454211e1/reports/statistics/2026-12-24-ltx-static-return/README.md) tests
+[fixed-bank vulnerability](../research/results.md#graph-sharing-and-exceptional-returns).
+The norm bound suffices at the chosen upsampler. No adaptive
+split or trained network quality measurement follows.
+
 [Interleaved return events](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-24-interleaved-volume-return/README.md) check
 [the service lower bound](../research/results.md#when-the-compiler-absorbs-the-burst)
 against the issue order available to a spatial compiler.

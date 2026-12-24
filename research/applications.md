@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Trained filter control
+
+[Fixed-bank audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/731a6d6b4cd19dd887e083fd0b6d4cc6454211e1/reports/statistics/2026-12-24-ltx-static-return/README.md) ·
+[Column theorem](results.md#graph-sharing-and-exceptional-returns)
+
+The selected LTX decoder call 033 has 256 input channels and
+1024 outputs. The coefficient digest matches the archived capture.
+After symmetric INT8 rounding per output filter, all 8192 central
+columns pass the simpler absolute-sum test. Its maximum is 1973088
+against 16777216. No adaptive split can save a protective issue.
+The odd-sum test would have removed false alarms but finds none here.
+
+Use the static two-digit path under this arithmetic contract.
+The largest central transformed magnitude is 1476, so exact delivery
+of the weights still matters. These results do not test model
+accuracy or a hardware implementation. This was the selected
+eight-group geometry, not an independent sample of layers.
+
 ## Binary32 return budget
 
 [The joint warning proof](results.md#graph-sharing-and-exceptional-returns)
@@ -23,8 +41,9 @@ No speed or frequency of warnings is measured. First discharge
 every column that is already safe from a bound on its weights.
 The exact odd-sum test in the proof removes false alarms from the
 norm bound. The [capture manifest](https://github.com/Vokerlee/tensor-inference-experiments/blob/65ba5f6193c902950e84bf4797f92dd4e0f4ad83/reports/statistics/2026-12-02-ltx-native-convolution-captures/README.md)
-identifies a checkpoint but omits full weights. No trained column
-has been classified by this derivation.
+omits full weights. The [trained filter control](#trained-filter-control)
+checks the separate pinned tensor. The protective issue budgets
+above concern constructed inputs and filters only.
 
 ## Interleaved returns
 

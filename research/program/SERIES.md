@@ -36,8 +36,9 @@ the required distinctions.
 [causal reserve](history/V2.md#v2-158).
 
 **Defense impact.** [Shared inputs](history/V1.md#v1-037) give
-an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns. Synthetic
-separations do not establish prevalence.
+an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed columns.
+[The selected LTX bank](history/V3.md#v3-014) has no vulnerable
+columns. The mathematical separation need not yield demand.
 
 **Limit.** The general condition can require an impractical state space.
 Its relationship to known mathematical frameworks still needs a precise

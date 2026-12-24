@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Does any need for dynamic protection survive a weight-aware compiler on the intended edge workload?
-- **Known.** [Shared inputs](../results.md#graph-sharing-and-exceptional-returns) can force an exact information trade at fixed weights. [The map](SYNTHESIS.md#which-costs-can-share-a-budget) separates it from queue and storage conditions.
-- **Next.** Use the [exact odd-sum test](../applications.md#binary32-return-budget) on fixed integer columns with a declared weight encoding. Compare a native integer return and the same binary32 contract. Price only residual choices.
-- **Stop.** If the static proof discharges all reachable demands, keep the static path. A full-domain witness need not be reachable on a trained graph. Do not infer demand from geometry alone.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). When does a legal reduction in matrix work change the deadline of a graph with a vector receiver?
+- **Known.** [The fixed LTX bank](../applications.md#trained-filter-control) excludes adaptive protection of digit returns. [Panel service](../results.md#when-the-compiler-absorbs-the-burst) shows how the compiler can absorb a burst.
+- **Next.** Derive a resource decision for a class of producer and receiver schedules. Include the action deadline, observation time, finite queues and a compiler with the same static knowledge.
+- **Stop.** Require a general bound or a counterexample changing the architecture decision. Do not search more layers for a rare warning.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Determine the useful regime under real weights. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A shared source yields an exact price of early selection. | Separate real demand from a possible worst case. |
 | [V2 · Unity](ASSESSMENT.md#v2) | Receiver label partitions determine common layouts. | Price the alternatives to immediate service. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A trained bank rules out a proposed safeguard. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two-context spatial buffering has a sharp service bound. | Price numerical support and readiness. |
 
