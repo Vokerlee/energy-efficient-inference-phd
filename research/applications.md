@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Volume return path
+
+[Explicit inverse and finite calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/c7885221634f80c505049052eb2535c82ce8e0eb/reports/statistics/2026-12-24-volume-return-layout/README.md) verify the
+[four-destination bound](results.md#a-four-destination-inverse).
+Of the 11 candidates passing the earlier screen, only the one with
+eight output groups beats the direct floor in the staged comparison.
+At 256 inputs, 1024 outputs and 512 complete tiles, two weight
+contexts give 822608 modeled frames versus 848256 dense direct issues.
+At 256 outputs the same plan loses, 279524 against 212064.
+The 128 KiB queue control needs a return route but can match the
+sustained rate. The alternative coordinates remove this queue and
+add a decoder. The eight-group reservation reaches 63.5 MiB.
+These comparisons exclude the odd tail and measured network quality.
+
 ## Narrow filtering
 
 [Integer and shape checks](https://github.com/Vokerlee/tensor-inference-experiments/blob/a14c22a207e00355184dd271c38a1d8316449f74/reports/statistics/2026-12-24-narrow-filtering/README.md) verify the

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a wide weight path realize the remaining service opportunity in video filtering?
-- **Known.** [Exact digit costs](../results.md#exact-filtering-at-a-fixed-operand-width) change the rank comparison. [Geometry](../applications.md#narrow-filtering) leaves a conditional gap for 512 complete tiles.
-- **Next.** Construct a legal schedule or exclude it using staging memory, address order, input preparation, inverse arithmetic and weight programming. Compare with packed direct and alternative compiler schedules.
-- **Stop.** Require a hardware decision at an explicit service threshold. Do not equate aggregate work or synthetic arithmetic checks with device latency or video quality.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a different code per overlapping window change the information required by the return hardware?
+- **Known.** [Window codes](../results.md#minimal-filtering-under-different-window-codes) select different output subsets. [The inverse](../results.md#a-four-destination-inverse) has an optimal peak of four when all outputs use a common code.
+- **Next.** Identify the least observation needed before committing accumulator coordinates. Test whether a small collection of layouts suffices or some mixed masks force more service.
+- **Stop.** Require a general bound or a constructive policy with an explicit numerical and physical contract. Do not extrapolate rare mixed steps to network speed.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Five cuts convert execution menus into a common device. | Derive admissible menus from the receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Packet identity and the capacity threshold are checked. | Establish a useful causal choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact digit recovery has a sharp separated cost. | Test joint alternatives and the hardware interpretation. |
-| [V5 · Application](ASSESSMENT.md#v5) | The window response rank gives an exact shared grid. | Price narrow operands and all receiver service. |
+| [V5 · Application](ASSESSMENT.md#v5) | A staged integer path wins on one geometry under explicit ports. | Price live branches and varying codes. |
 
 ## Route through the work
 

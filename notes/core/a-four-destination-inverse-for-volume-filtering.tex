@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A four-destination inverse for volume filtering\\
+\large Trading a result queue for a reversible choice of accumulators}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+Consider an array feeding a vector accumulator. The output of
+one matrix issue may contribute to several spatial positions.
+The sum of the update counts measures work. The largest count for
+one arrival determines the service needed without a queue. These
+are different constraints. We minimize both for a three-axis
+filtering example and compare the resulting schedule with an
+ordinary queued implementation.
+
+\section{A general choice of coordinates}
+
+For a fixed receiver $y=\sum_j c_j p_j$, $p_j$ is a scalar
+result or a vector of parallel channel results and $c_j$ gives
+its signed destinations. Store $z=Uy$ for one invertible matrix
+$U$ fixed throughout the stream. Update its nonzero destinations
+$Uc_j$ as $p_j$ arrives. Recover $y$ at the end. Denote the number
+of nonzero entries by $\|\cdot\|_0$. The total and peak costs are
+\[
+           W(U)=\sum_j\|Uc_j\|_0,\qquad
+           H(U)=\max_j\|Uc_j\|_0 .
+\]
+This counts independent accumulator updates. It excludes a change
+of basis during the stream, a second reduction across products
+before admission and joint arithmetic on several arrivals.
+If $q$ independent addresses can be updated each frame and
+arrivals are $l$ frames apart, $H(U)\le ql$ suffices for immediate
+service with no interarrival backlog. It is necessary under a
+deadline at the next arrival. It does not by itself price register
+or bank ports, coefficient multiplication or the decoder.
+
+\paragraph{The inverse studied here.}
+For a length-three filter with two outputs define
+\[
+ D=\begin{pmatrix}2&1&1&0\\0&1&-1&-2\end{pmatrix}.
+\]
+It includes the restored scale factors of endpoint filters in
+\href{exact-filtering-at-a-fixed-operand-width.pdf}{the digit construction}.
+In $d$ dimensions the $4^d$ columns of $D^{\otimes d}$ apply
+to the recombined integer products. The final unnormalized
+output is $2^d$ times the spatial correlation. A general result
+below uses exact arithmetic over the rationals. The particular
+implementation will use integer residues with a checked decoder.
+
+\begin{theorem}[Two sharp costs]\label{th:cost}
+For any invertible $2^d$ by $2^d$ matrix $U$,
+\[
+ W(U)\ge6^d,\qquad H(U)\ge\lceil(3/2)^d\rceil .
+\]
+For $d=3$ there exists an integer matrix with integer inverse
+attaining $W=216$ and $H=4$ simultaneously. It uses only signed
+shifts for the updates. Spatial coordinates give $W=216$ and $H=8$.
+\end{theorem}
+\begin{proof}
+Every nonzero row times $D$ has at least three nonzero entries
+since no two columns are proportional. In $d$ dimensions split
+a row into two shorter rows $a,b$. Before applying the remaining
+axes the four blocks are $2a,a+b,a-b,-2b$. At least three are
+nonzero. Induction gives at least $3^d$ nonzeros per row.
+Sum over the $2^d$ rows and divide by $4^d$ for the peak bound.
+Equality in the row count requires one block to vanish at each
+step. Hence every minimum row is proportional to a tensor product
+of choices from
+\[
+ r_0=(1,0),\quad r_1=(0,1),\quad r_2=(1,1),\quad r_3=(1,-1).
+\]
+Choose the eight words
+\begin{equation}
+ 000,\quad022,\quad103,\quad230,\quad121,\quad212,\quad333,\quad311 .
+ \label{eq:code}
+\end{equation}
+Word $abc$ denotes the row $r_a\otimes r_b\otimes r_c$.
+Each symbol cancels exactly one of the four columns of $D$,
+and each column has a different canceling symbol. A column of the
+three-axis inverse therefore reaches the words differing from its
+canceling word in \emph{all} three positions. For each axis
+the words agreeing with a prescribed symbol form a pair.
+No pair agrees in two axes. The graph of these pairs has no
+triangle, as can be checked directly from (\ref{eq:code}).
+Three such pairs cover at least four of the eight words, so at
+most four destinations remain. The decoder below proves
+invertibility. Each nonzero entry is a product of three signed
+ones or twos.
+\end{proof}
+
+\paragraph{How to find the layout.}
+In a minimum-work solution with peak at most four, suppose a
+symbol is used by at most one row on an axis. Fix that canceling
+symbol. At least seven rows survive. On the next axis some symbol
+occurs at most once among them, leaving at least six. Over four
+choices of the last symbol these yield at least 18 contributions,
+above the allowed 16. Thus all symbols occur exactly twice.
+A pair repeated on two axes leaves six rows after those two
+cancellations and gives the same contradiction. Three differently
+colored pairs forming a triangle would leave five rows. Conversely
+three disjoint-color perfect matchings without repeated edges or
+triangles meet the peak bound. Search these small graphs, label
+their pairs and retain a matrix with a cheap inverse. This
+construction reduces an unbounded basis search to discrete
+choices at minimum work. Orthogonality is unnecessary.
+
+\paragraph{Decoder.}
+Let $z_0,\ldots,z_7$ be the stored accumulators in word order
+and $y_0,\ldots,y_7$ the unnormalized spatial outputs in binary
+order. Set $y_0=z_0$. The following ten lines require at most
+two vector additions or subtractions per line.
+\begin{align*}
+ s&=z_5+z_3 & t&=z_2+z_4\\
+ a&=s-t & b&=z_1-z_0\\
+ y_3&=a-z_0 & c&=z_6-z_0\\
+ y_7&=y_3-z_7 & d'&=b-y_3\\
+ y_4&=t-y_7 & e&=c+z_2\\
+ y_5&=y_4-z_2 & f&=e-z_7\\
+ y_6&=f+d' & h&=z_0+y_4\\
+ j&=h-z_3\\
+ y_2&=j-y_6\\
+ y_1&=d'-y_2 .
+\end{align*}
+Substitution gives $U^{-1}U=I$. Hence this decoder works also
+modulo $2^{32}$. Intermediate encoded values may wrap. The final
+signed numerator obeys
+\[
+       |y_i|\le8\cdot27\cdot256\cdot127^2<2^{30}
+\]
+for 256 channels of symmetric signed INT8 operands. Interpret the
+decoded word as signed and divide by eight exactly. Saturation
+and floating-point rounding in place of wrapping would invalidate
+the argument.
+
+\section{A finite architectural witness}
+
+Use the common-precision volume problem of the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/a14c22a207e00355184dd271c38a1d8316449f74/reports/statistics/2026-12-24-narrow-filtering/README.md}{geometry screen}.
+For a full three-axis tile of eight outputs, take signed eight-bit
+spatial inputs and weights with a common activation scale and
+a scale per output filter. Both paths begin with the same integer
+tensor. The hardware below is a proposed interface. Its timing
+parameters are assumptions. In particular, a frame is a service
+unit in this model.
+
+\begin{itemize}
+\item The matrix input supplies 256 signed eight-bit activations
+per frame. Weights have 13 useful signed bits stored in 16.
+Each issue emits 128 exact signed 32-bit dots. Each coordinate
+uses a low and high input digit against the same prepared weights.
+An independent shift/add path combines the two in two frames.
+A fixed 32-bit return width alone does not provide the required
+integer semantics.
+\item One general memory port serves one aligned 256-byte word
+per frame. The 64 prepared weight panels per output group each
+occupy 64 KiB. Programming a panel takes 256 frames, during
+which this port cannot feed the matrix. Assume 384 frames from
+the end of an issue to its result and the same hold before its
+resident weight slot can be overwritten.
+\item Eight result banks each hold one 512-byte vector per
+tile. Two independent 128-lane updates each reach any one bank,
+with a read and write per selected bank per frame. The first
+contribution to each address overwrites it. Static route words
+select the banks, signs and shifts. Two frames suffice since
+$H=4$. A separate pair of register sets permits decoding one
+tile while serializing its predecessor.
+\end{itemize}
+
+\paragraph{Deriving a reuse threshold.}
+Let $n$ be the number of tiles and $m$ the number of output groups
+of 128 channels. A complete four-frame prefix with $32\times32$
+spatial outputs gives $n=512$. The same prepared activations
+serve all $m$ output groups.
+
+For each tile a vector stage reads 64 vectors, computes 192
+separable sums or differences, and writes 128 low and high digit
+vectors. Allow two wide vector reads and one write in the scratch
+store per addition. Rotate three scratch buffers. The first
+64 frames fetch an input. In the 192-frame addition period of
+tile $i$, fetch the next tile in the first 64 frames and write
+the previous tile in the last 128. No general memory conflict
+occurs. After the last computation write its 128 vectors.
+Thus preparation takes $P=64+192n+128$ frames.
+
+One group takes $64(256+2n)$ frames through the last issue
+with two weight contexts, since $256+2n\ge384$ until reuse.
+The result tail requires 384 frames, two for digit combination
+and two for the last updates. Gather the eight stored vectors
+in four frames and decode in ten. Each tile drains in sixteen
+frames. Since $4+10\le16$, double buffering costs 14 initial
+frames plus $16n$. The total per group is
+\begin{align*}
+ G_2&=64(256+2n)+388+14+16n,\\
+ G_1&=G_2+63\cdot384 .
+\end{align*}
+With one context the hold is exposed before every subsequent
+programming. These are costs of the constructed schedules. A
+different overwrite contract or dynamic overlap changes them.
+
+For a competing direct cost $D$ per group the two-context plan
+wins exactly when $D>G_2$ and $m>P/(D-G_2)$. With valid temporal
+context, one spatial zero border and no data-dependent skipping,
+a dense direct arithmetic floor at this geometry is
+\[
+ D=4\cdot3\cdot(3\cdot32-2)^2=106032 .
+\]
+This allows free weights, full channel packing, no address cost
+and no output overhead. It is a lower bound within direct
+execution of all nonpadding products. A different arithmetic
+factorization need not satisfy it. Here $P=98496$ and $G_2=90514$.
+The minimum integer $m$ is seven. With 128 serialized programming
+frames per direct panel, $D=109488$ and the threshold becomes six.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Groups & $P+mG_1$ & $P+mG_2$ & Direct floor & Direct with loads\\
+\midrule
+2 &327908&279524&212064&218976\\
+8 &1016144&822608&848256&875904\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows are realized shapes of an archived video decoder.
+Ten calls at this geometry have two groups, one has eight.
+The odd fifth frame is outside both plans. Its cost and any
+interaction with that tail still matter for the complete layer.
+
+\paragraph{Memory.}
+At 512 tiles all eight result banks fill exactly 2 MiB.
+Three pairs of 64-vector, 256-lane, 16-bit scratch arrays require
+192 KiB. Two weight panels need 128 KiB. Both fit in a 2 MiB
+argument budget under the specified port contract. For eight
+groups a 64 MiB general store can hold the 1.5 MiB source,
+16 MiB digit stream, 32 MiB prepared weights and seven 2 MiB
+outputs, totaling 63.5 MiB. The last output reuses the digit
+stream after its last read. A concurrent residual, additional
+weights or another live reader can invalidate this placement.
+The margin over the free direct floor is only 25648 frames for
+eight groups. Unmodeled overhead larger than that removes this
+particular guarantee.
+
+\section{When an ordinary queue is enough}
+
+In spatial coordinates eight of the 64 planes have eight
+destinations each. A full contiguous run of $n$ such products
+needs $8n$ address updates. At two frames per arrival and two
+updates per frame only $4n$ are available within the run. At
+least $n/2$ products must remain unfinished at its end even if
+partial updates are allowed. For even $n$ this bound is tight
+for a queue holding ordinary, uncombined products. It assumes
+one contiguous run per weight and unchanged issue rate.
+
+Finish the oldest heavy product first. After a heavy plane
+schedule two light planes with at most two destinations per
+product. Each light arrival takes one frame and frees the other
+for unfinished work. These two planes clear $4n$ updates, and
+there are 32 light planes for the eight heavy ones. The remaining
+planes fit directly. This ignores additional service in programming
+gaps and thus remains feasible with them. A queue of 256 vectors
+plus a current register suffices at $n=512$. Its payload is
+128 KiB. It requires an actual path for queued returns, but it
+can fit in the argument budget if that path exists.
+
+The coded layout eliminates this particular queue and permits
+any panel order at two updates per frame. The spatial queue
+avoids the decoder and matches the sustained rate. Interleaving
+resident panels, changing the bank ports or using a separable
+inverse with different intermediate storage are further
+alternatives. A layout alone does not establish a faster chip.
+
+\paragraph{Scope of the checks.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/c7885221634f80c505049052eb2535c82ce8e0eb/reports/statistics/2026-12-24-volume-return-layout/README.md}{independent artifacts}
+give the integer inverse, all 64 routes, the physical event
+counts, a spatial queue control and a direct arithmetic comparison.
+The largest deliberately constructed intermediate magnitude was
+7134953472. Decoding after modular accumulation matched the exact
+outputs. These are synthetic arithmetic checks and a schedule on
+archived shapes, without prediction of full-network accuracy,
+device clock rate or energy.
+
+\paragraph{Origin.}
+\href{https://sld.cs.columbia.edu/pubs/hattink_hpec20.pdf}{Hattink et al.}
+describe buffered Winograd input and spatial accumulation.
+\href{https://doi.org/10.3390/electronics8010065}{Liu et al.}
+use temporal accumulation to reuse a two-dimensional architecture.
+The \href{../others/convolution/winograd-output-work.pdf}{earlier
+inverse work count} motivates charging output service. Here the
+derived decision concerns the largest number of destinations of
+a single arrival, an integer basis attaining its bound, and the
+buffered alternative under the same arrival contract.
+\end{document}

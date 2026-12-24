@@ -19,6 +19,10 @@ still depends on the width of the intermediate vectors.
 [Exact digit recovery](../results.md#exact-filtering-at-a-fixed-operand-width)
 can reverse the preference between direct and transformed filtering.
 The filter path and the activation path have different reuse.
+[Peak destinations](../results.md#a-four-destination-inverse) price
+the return path. A basis change or a spatial queue can sustain
+the same issues. Output-group reuse determines whether the complete
+schedule can repay activation preparation.
 
 **From schedules to a device.** [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 give a common interface over legal implementation menus. The

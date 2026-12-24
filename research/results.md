@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## A four-destination inverse
+
+[Proof and schedule](../notes/core/a-four-destination-inverse-for-volume-filtering.pdf) · [TeX](../notes/core/a-four-destination-inverse-for-volume-filtering.tex) ·
+[Layout and service checks](applications.md#volume-return-path)
+
+The three-axis inverse takes 216 scalar updates per output channel.
+Ordinary spatial accumulation can require eight destinations for
+a single product. Every fixed invertible accumulator basis needs
+at least four at the peak. An integer construction reaches four
+without increasing these 216 updates. Its decoder uses 17 additions
+and subtractions in ten steps per tile. The same issue rate is
+possible with an ordinary queue holding half a plane plus a register
+under contiguous panel runs. This prices the hardware alternative.
+
+With the stated ports, seven groups repay staged preparation
+against a free direct arithmetic floor at the example geometry.
+One weight slot fails to hide its overwrite hold. The claim covers
+a specific integer graph and a single numerical scale per operand
+group, before the next nonlinear operator.
+
 ## Exact filtering at a fixed operand width
 
 [Proof](../notes/core/exact-filtering-at-a-fixed-operand-width.pdf) · [TeX](../notes/core/exact-filtering-at-a-fixed-operand-width.tex) ·

@@ -111,7 +111,7 @@ refinements. Replay still costs weight access and matrix service.
 [mixed widths](history/V2.md#v2-157),
 [policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
 
-**Defense impact.** [Filtering](history/V5.md#v5-015) and [width](history/V4.md#v4-024) fix the arithmetic.
+**Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) interact.
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.
@@ -124,7 +124,7 @@ are substitutes.
 [Two instants](history/V1.md#v1-035) price both transfer directions.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.
 [Joint residency](history/V5.md#v5-011) prices replay.
-[Live values](history/V5.md#v5-013) can force a full change for one extra slot.
+[Lifetimes](history/V5.md#v5-013) can require every switch.
 
 **Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
 [Suffix placement](history/V3.md#v3-011) can replace mixed storage,

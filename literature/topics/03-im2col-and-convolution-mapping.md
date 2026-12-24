@@ -1,5 +1,7 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[Liu et al.](../papers/2019-liu-uniform-volume-cnn.md) reuse spatial convolution with temporal accumulation. Compare this option before attributing an advantage to a separate volume path.
+
 [Ju and Solomonik](../papers/2020-ju-fast-bilinear-convolution.md) give the bilinear rank and transform baseline. The supported operand width determines how many narrow products that baseline costs.
 
 [Convolution spectra](../papers/2019-sedghi-convolution-singular-values.md): Spatial operator structure differs from a reshaped kernel; the reviewed exact Fourier result uses wraparound boundaries.

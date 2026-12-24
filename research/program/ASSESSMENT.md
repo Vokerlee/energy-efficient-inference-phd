@@ -142,9 +142,7 @@ the result. Test competing schedules at equal quality.
 
 ## V5
 
-**Answer.** Partial. The SANA gate allows static reuse. A shiftable
-reader limits the first-row gain to 4,608 model ticks. SANA and LTX
-allow regeneration from a shared caption given weights and time.
+**Answer.** Partial. SANA and LTX allow caption reuse and regeneration.
 In [SDXL](../results.md#spatial-admission), partial GroupNorm readiness
 and weight bounds affect correction admission. [Serial issue](../results.md#projection-service)
 reproduces the state. [Video replay](../applications.md#temporal-projection)
@@ -165,7 +163,9 @@ response rank. Rare mixed steps limit the benefit on this sample.
 [precision proposal](derivations/graph-to-precision-design.md)
 and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
 
-**Missing.** [A second context](../applications.md#resident-return)
-can reverse the choice. Derive a narrow-port guarantee.
+[Volume return](../applications.md#volume-return-path) gives a
+conditional schedule and a matching spatial queue control.
 
-**Reviewed through.** [V5-015](history/V5.md#v5-015).
+**Missing.** Test the assumptions on live storage and mixed codes.
+
+**Reviewed through.** [V5-016](history/V5.md#v5-016).
