@@ -97,11 +97,11 @@ wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 [Overlap](history/V5.md#v5-012) can remove the advantage.
 [Packet placement](history/V3.md#v3-012) changes both thresholds
 only on the common records.
-[Final completion](history/V1.md#v1-031) depends on path correlations,
-port access and compiler freedom. [SANA](../results.md#recomputable-data)
+[Completion](history/V1.md#v1-031) depends on paths,
+ports and scheduling. [SANA](../results.md#recomputable-data)
 allows sign recovery and alternative static orders.
 [Shared conditioning](history/V5.md#v5-008) limits independent
-refinements. Replay still costs weight access and matrix service.
+refinements. Replay consumes matrix service.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),
@@ -111,7 +111,8 @@ refinements. Replay still costs weight access and matrix service.
 [mixed widths](history/V2.md#v2-157),
 [policy](history/V2.md#v2-158) and [signal price](history/V1.md#v1-036).
 
-**Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) interact.
+**Defense impact.** [Codes](history/V5.md#v5-015), [width](history/V4.md#v4-024) and [return](history/V5.md#v5-016) constrain
+[layout selection](history/V2.md#v2-181).
 [Spatial admission](history/V5.md#v5-009) depends on the window mask
 and static weight bounds. Packed capacity alone cannot establish speed.
 [Serial issue](history/V5.md#v5-010) reproduces the same state.

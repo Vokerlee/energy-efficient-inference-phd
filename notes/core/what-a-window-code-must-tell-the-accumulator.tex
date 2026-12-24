@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{What a window code must tell the accumulator\\
+\large A sharp message bound for a graph of overlapping receivers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine produces vectors. The following vector operation
+may have to send a contribution to several addresses. If overlapping
+windows quantize the same source differently, the set of addresses
+changes with the input. What must be known before the first product
+arrives to keep both the total and the peak number of updates small?
+
+For one fixed three-axis transform the answer is a choice among
+\textbf{fourteen} accumulator layouts. Four bits suffice. This is
+the information required to select the layout alone. Numerical
+scales, product labels, allowed timings and the per-address routing
+are separate. The proof first gives a criterion on groups of
+receivers which holds in every dimension.
+
+\section{Which outputs can still share an accumulator?}
+
+Index the $2^d$ output sites of a correlation tile by binary
+$d$-tuples. Each site uses one length-three filter per axis.
+A partition $\pi$ groups sites using the same input code. Let
+$S$ denote a block of $\pi$, $P_S$ its diagonal coordinate mask,
+and $c_t$ column $t\in\{0,1,2,3\}^d$ of
+\[
+             D^{\otimes d},\qquad
+             D=\begin{pmatrix}2&1&1&0\\0&1&-1&-2\end{pmatrix}.
+\]
+The two endpoint factors include the integer weight scale.
+For each plane $t$ and each $S$ with $P_S c_t\ne0$, one product
+vector contributes with coefficient $P_S c_t$. Columns in the same
+plane are independent since their supports are disjoint.
+The sum gives the output vector $Y$ before a common division by
+$2^d$ and installation of each output's own scale.
+
+This is the grid of the
+\href{window-dependent-quantization-and-minimal-filtering.pdf}{window
+response construction}. Assume all geometrically present labels are
+active. For the dyadic observer with $b$-bit codes, integer inputs,
+rounding to nearest and exponents differing by less than $b$, this
+holds on the conditional input family. For $b=8$ every partition
+here is possible. Assign distinct exponents from 0 through 7 to
+the blocks and fix each private input corner to $127$ times its
+window step. No other window contains that corner. Set the other
+entries to zero to see feasibility. The layout must handle arbitrary
+legal subsequent values with the reported labels. We count scheduled
+work, without opportunistic skips on a particular instance.
+
+\paragraph{Service contract.}
+Store $UY$ for an invertible rational matrix $U$ on the sites.
+Keep it fixed for a tile. An arriving product contributes to every
+nonzero coordinate of its transformed column. Denote the sum of those
+counts by $W$ and the largest by $H$. Allow even a different
+invertible mixing of the active product coordinates within each
+plane, replacing the columns by any basis of the same span.
+There is no mixing across planes or deferred combination of arrivals.
+A label change is known to the issuer. Only a layout identifier
+can affect the choice of $U$. An address permutation that changes
+the physical linear forms is a layout choice too.
+
+\begin{theorem}[Observation and support]
+Given a family of partitions indistinguishable at layout selection,
+intersect their equivalence relations. Call the resulting blocks
+atoms. Simultaneous $W=6^d$ with $H\le h$ is possible exactly when
+one can select, separately inside every atom $A$, a basis of
+$|A|$ rows from tensor products of
+\[
+ r_0=(1,0),\quad r_1=(0,1),\quad r_2=(1,1),\quad r_3=(1,-1)
+\]
+supported inside $A$, satisfying
+\[
+ \sum_{A\subseteq S} n_A(t)\le h
+ \quad\text{for every possible block }S\text{ and every }t.
+\]
+Here $n_A(t)$ counts the chosen rows in $A$ having a nonzero dot
+product with $c_t$. In particular, if $S$ contains more than $h$
+atoms, the all-ones central column precludes this service.
+\end{theorem}
+\begin{proof}
+For a row $u$ count the planes on which at least one entry of the
+vector $(uP_S c_t)_{S\in\pi}$ is nonzero. No invertible mixing
+erases those planes. The count is at least $3^d$ for any nonzero
+row. Indeed the four first-axis blocks for two shorter arrays
+$a,b$ are $2a,a+b,a-b,-2b$. At least three are nonzero.
+Equality at each step forces one of $a,b$ to vanish or $a=\pm b$.
+Inductively, for a scalar row the minimum rows are precisely
+multiples of the indicated tensor words.
+
+If the row meets two blocks, take the two independent restrictions
+$uP_S$ and $uP_{S'}$. The union of their plane supports has size
+at least $4\cdot3^{d-1}$. To see this, apply the previous recursion
+to the array of pairs. Its entries span two dimensions. If all
+four first blocks are nonzero each has at least $3^{d-1}$ hits.
+If only three survive they are proportional copies of a shorter
+array whose entries still span two dimensions. Induction applies,
+with all four hits necessary in one dimension.
+
+Summing over the $2^d$ rows proves $W\ge6^d$. At equality no
+row can cross a block for any possible partition, hence each lies
+within an atom. Invertibility forces exactly $|A|$ independent rows
+there. With single-block rows an invertible plane mixing cannot
+split a live block's product into two contributions without
+increasing work. Thus at equality it just permutes and rescales
+products. The displayed peak test follows. Conversely, stack the
+proposed bases and use the original unmixed products.
+\end{proof}
+
+\paragraph{A quantitative cost of early commitment.}
+Each row split by a partition adds at least $3^{d-1}$ updates over
+the minimum, even with plane mixing. In three dimensions a layout
+with peak four on the common code has at least four rows supported
+on multiple sites, since at most four singleton rows can survive
+the central all-ones column. Under independent fair binary labels
+each such row is split with probability at least one half.
+The expected split count is at least two, and two constant
+assignments have zero. Some binary assignment therefore splits
+at least three rows, forcing $W\ge243$ for that layout. This is an
+existence argument. It assumes no frequency of masks in real data.
+
+\section{An exact four-bit decision}
+
+\begin{theorem}
+For $d=3$, $W=216$, $H\le4$ and all label partitions, the smallest
+number of distinct layouts is fourteen.
+\end{theorem}
+\begin{proof}
+Number the sites $0,\ldots,7$ by their binary words. A strict majority
+$S$ has five to eight members. Make every site outside $S$ a distinct
+singleton. Any layout serving this hardest partition works for
+every partition with the same majority. Indeed the outside rows
+are spatial by the preceding theorem, and even merging all those
+outside sites needs at most three destinations. With no majority,
+spatial coordinates always suffice. They are forced on the partition
+of eight singletons and fail on every majority at the all-ones plane.
+
+It remains to cover 93 majorities. Use cube permutations and
+reflections, which permute the plane family up to signs.
+The following finite certificate gives the orbit sizes, the weights
+in units of $1/6$, and the six possible count profiles after
+dropping contained coverage sets. A profile counts how many demands
+in each orbit a single layout can cover. The letters denote
+orbits of site sets.
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& A&B&C&D&E&F&G&H\\\midrule
+Orbit size &24&12&8&1&12&8&24&4\\
+Weight in sixths &0&0&1&6&3&3&0&0\\\midrule
+1&0&0&0&1&0&0&0&0\\
+2&0&0&2&0&0&0&0&1\\
+3&1&2&3&0&1&0&0&0\\
+4&2&3&0&0&2&0&2&1\\
+5&4&2&0&0&2&0&0&0\\
+6&8&0&0&0&0&2&8&0\\\bottomrule
+\end{tabular}
+\end{center}
+The representatives $A$ through $H$ are respectively
+$01234$, $012345$, $0123456$, $01234567$, $012347$, $01247$,
+$01256$, $012567$, each digit denoting one site.
+The weight of any row is at most six units. The demands weigh
+$8+6+36+24=74$ units, so at least $\lceil74/6\rceil=13$
+majority layouts are needed.
+
+\paragraph{Reproducing the finite lower certificate.}
+For each proper representative $S$ take every $|S|$-subset of
+the 64 tensor words supported on $S$. Drop a partial set as
+soon as five rows hit one plane. Drop singular sets and append
+the missing spatial rows. The numbers of surviving bases for
+$A,B,C,E,F,G,H$ are respectively
+$2382,10212,10692,1728,27,168,532$.
+For each completion let $R$ be the union of sites touched by
+rows supported on two or more sites. For any proposed majority
+$T$ require $R\subseteq T$. Count the hits of the rows inside
+$R$ on each plane plus the live spatial coordinates in $T\setminus R$.
+Keep $T$ if every count is at most four. The other coordinates
+are spatial by invertibility. Restore all 48 symmetries and
+include the family containing only $D$. This covers even layouts
+serving $D$ and no proper majority. Removing duplicate and contained
+sets gives 101 families and the profiles above. Row scalings
+cannot affect this enumeration.
+
+\paragraph{Upper certificate.}
+The following thirteen lists give complete layouts, three digits
+per row. A majority is served if it passes the preceding test.
+Their union covers every majority. Adding the spatial choice
+attains the bound.
+\begin{center}
+\begin{tabular}{rllllllll}
+\toprule
+1 & 000 & 001 & 012 & 013 & 100 & 101 & 110 & 111\\
+2 & 000 & 100 & 201 & 301 & 010 & 110 & 011 & 111\\
+3 & 011 & 002 & 003 & 210 & 310 & 111 & 100 & 101\\
+4 & 102 & 123 & 133 & 210 & 310 & 011 & 000 & 001\\
+5 & 010 & 112 & 113 & 021 & 031 & 000 & 101 & 100\\
+6 & 102 & 203 & 303 & 021 & 031 & 010 & 111 & 110\\
+7 & 110 & 121 & 131 & 200 & 300 & 010 & 001 & 011\\
+8 & 002 & 023 & 033 & 211 & 311 & 110 & 101 & 100\\
+9 & 111 & 012 & 013 & 120 & 130 & 101 & 000 & 001\\
+10 & 110 & 012 & 013 & 121 & 131 & 100 & 001 & 000\\
+11 & 000 & 022 & 103 & 230 & 121 & 212 & 333 & 311\\
+12 & 100 & 101 & 112 & 113 & 000 & 001 & 010 & 011\\
+13 & 001 & 101 & 200 & 300 & 011 & 111 & 010 & 110\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proof}
+
+\section{An integer implementation without an extra guard bit}
+
+Only five arithmetic templates are needed, allowing selectable
+permutations and signs. They are the spatial path, one or two
+disjoint pair transforms, one five-site transform, and layout 11
+from the \href{a-four-destination-inverse-for-volume-filtering.pdf}{uniform
+inverse}. The distinctions between layouts include their wiring.
+The number fourteen does not count replicated decoders.
+
+Every digit 2 or 3 in a tensor word contributes a factor two to
+each nonzero update, since $r_2D=(2,2,0,-2)$ and
+$r_3D=(2,0,2,2)$. Except in layout 11, divide the row by this
+factor per such digit \emph{before} accumulation. Every update
+is still an integer signed shift. A pair stores the half sum and
+half difference. One addition and one subtraction recover it.
+
+For layout 4, with unscaled spatial sums $Y_i$, store
+\begin{align*}
+ a&=(Y_4+Y_5)/2,& b&=(Y_4-Y_5+Y_6-Y_7)/4,\\
+ c&=(Y_4-Y_5-Y_6+Y_7)/4,& d'&=(Y_2+Y_6)/2,\qquad
+ e=(Y_2-Y_6)/2 .
+\end{align*}
+The other three sites are spatial. Decode by
+\begin{align*}
+ Y_4&=a+(b+c),&Y_5&=a-(b+c),\\
+ Y_2&=d'+e,&Y_6&=d'-e,&Y_7&=Y_6-2(b-c).
+\end{align*}
+Layouts 6 and 8 give the same five-site circuit up to a cube
+symmetry and row signs. Layout 11 retains its original unscaled
+integer inverse. Thus decoding requires only integer operations,
+including after wrap modulo $2^{32}$. At 256 input channels and
+integer magnitudes at most 128, every final unscaled spatial sum
+has magnitude at most $8\cdot27\cdot256\cdot128^2 < 2^{31}$.
+Interpret the residue as signed only after decoding and then divide
+exactly by eight. Apply each site's numerical scale afterwards.
+A saturating accumulator or a floating-point return requires its
+own argument.
+
+\paragraph{One possible control path.}
+A majority mask indexes a 256-entry four-bit table, using zero for
+no majority. The table occupies 128 bytes. Store eight four-bit
+entries per layout and plane, encoding zero or a signed shift
+by zero through three. This costs $14\cdot64\cdot4=3584$ bytes.
+Each row also needs a representative site for a label comparison
+(three bits per row, 42 bytes total). A row's support lies within
+one label, so that comparison gates its unmasked coefficient
+correctly. This requires eight label comparisons and a selection
+of at most four live rows per arrival. At two independent addresses
+per frame and two frames per product, updates fit without a queue.
+The decoder and orientation controls, tag storage, first-write
+handling and access ports have their own cost. If the receiver
+already sees the labels it can derive the identifier locally.
+Four bits of choice need not mean four bits of additional traffic.
+
+\paragraph{Scope and source of the result.}
+The support and information bounds above are derived here from
+the two linked grid constructions. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/d8af3111ef1de8b65c483412802c8b574e520281/reports/statistics/2026-12-24-window-layout-menu/README.md}{finite certificates and reproduction instructions}
+supply the exhaustive incidence calculation, exact inverses and
+rational lower certificate. The row scaling argument concerns the
+implementation of those witnesses. Fewer possible labels, zero
+planes, a queue, another grid or a midstream change of coordinates
+can change the minimum. The number of products still increases
+when labels split. A four-destination service guarantee does not
+carry over the uniform case's whole-layer schedule.
+\end{document}

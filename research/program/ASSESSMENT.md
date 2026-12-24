@@ -44,18 +44,14 @@ with reachable, distinguishable demands.
 
 ## V2
 
-**Answer.** Partial. Shared operands can force overlap. With
-independent error boxes, [receiver constraints](../results.md#precision-by-producer-order)
-select groups worth protecting. Producer order then determines
-the cost and how much information is needed before release.
-[Graph release](../results.md#graph-release) turns vector dependencies
-into optimal backing cost over all row orders for two aligned stores.
-[One global event](../results.md#one-global-dependency) gives a
-constructive leading service program for repeated local DAGs. A
-projection feeding the statistic can require replay.
+**Answer.** Partial. [Receiver limits](../results.md#precision-by-producer-order)
+select protected groups. Producer order prices observation and release.
+[Graph release](../results.md#graph-release) optimizes backing over row orders.
+[One global event](../results.md#one-global-dependency) prices repeated DAGs.
 [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
-convert finite lifetimes and service windows into a common hardware
-choice across supplied schedules.
+derive hardware from lifetimes and service windows.
+[Common layouts](../results.md#information-for-the-accumulator)
+are constrained by all possible receiver groups at decision time.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -68,10 +64,10 @@ choice across supplied schedules.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Validate finite arithmetic, trained graph inputs, final
-distinctions and deadlines. Fixed weights can remove the rank bound.
+**Missing.** Validate reachable inputs, deadlines and competing
+schedules. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-180](history/V2.md#v2-180).
+**Reviewed through.** [V2-181](history/V2.md#v2-181).
 
 ## V3
 

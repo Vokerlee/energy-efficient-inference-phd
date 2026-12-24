@@ -15,6 +15,8 @@ the arithmetic result from the cost of a narrow matrix port.
 with direct filtering can reverse between image and video stencils.
 [A bounded return path](notes/core/a-four-destination-inverse-for-volume-filtering.pdf) reduces peak update
 demand and gives a full schedule with a buffered spatial control.
+[Window labels and accumulator layouts](notes/core/what-a-window-code-must-tell-the-accumulator.pdf)
+determine when that service is possible under dynamic quantization.
 
 [Five cuts for a local memory interface](notes/core/five-cuts-for-a-local-memory-interface.pdf)
 derives all feasible storage splits from a graph schedule. The same

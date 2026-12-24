@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Information for the accumulator
+
+[Theorem and integer construction](../notes/core/what-a-window-code-must-tell-the-accumulator.pdf) · [TeX](../notes/core/what-a-window-code-must-tell-the-accumulator.tex) ·
+[Cover certificate](applications.md#layout-choice)
+
+Intersect the equivalence relations on output labels still possible
+when a tile layout is chosen. At minimum update work each row may
+combine only sites within one resulting block. A row split by a
+label change adds at least nine updates in three dimensions, even
+allowing a fresh basis of active products in each plane. A fixed
+fast common-code layout needs at least 243 updates for some
+two-code input, against a minimum of 216.
+
+On the specified three-axis grid, fourteen layouts are necessary
+and sufficient for all eight-site partitions at 216 updates and
+at most four destinations per arrival. Four bits select a layout.
+They exclude the product labels and scales. This is a service
+result, without a speed claim over an interleaved spatial schedule.
+
 ## A four-destination inverse
 
 [Proof and schedule](../notes/core/a-four-destination-inverse-for-volume-filtering.pdf) · [TeX](../notes/core/a-four-destination-inverse-for-volume-filtering.tex) ·
