@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Five cuts for a local memory interface
+
+[Proof and construction](../notes/core/five-cuts-for-a-local-memory-interface.pdf) · [TeX](../notes/core/five-cuts-for-a-local-memory-interface.tex)
+
+For arbitrary lifetimes, take two directional copy calendars and
+slots that can change once from argument to result after release.
+Encode each transferable value by an interval track. Represent
+each switchable slot by a reservation of the opposite role.
+Physical addresses follow from interval assignment in reverse
+order for the shrinking store and forward order for the growing one.
+
+At fixed payload, five minimum cuts either reject the schedule or
+return three bounds. They limit the maximum argument extent from
+below, the dedicated argument count from above and the number of
+configurable slots from below. The third term can decide feasibility
+even when the first two agree. Across schedule menus, test only
+admission thresholds to choose the smallest common flexible budget.
+
+[Physical enumeration](applications.md#physical-store-assignments)
+checks continuing addresses and port competition. This is a fixed
+deadline test for a supplied menu. The result does not assume that
+arbitrary changes of an occupied role or an unpriced reset are legal.
+
 ## Two instants and both copy directions
 
 [Proof and algorithm](../notes/core/two-instants-determine-storage-and-copy-cost.pdf) · [TeX](../notes/core/two-instants-determine-storage-and-copy-cost.tex)

@@ -8,6 +8,18 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Physical store assignments
+
+[Slot enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/96807e05e503056e91877f2d38d7cd17d5e1f8e1/reports/statistics/2026-12-24-temporal-store-roles/README.md) agrees with the [five-cut rule](results.md#five-cuts-for-a-local-memory-interface)
+on 368,941 wiring checks and 400 common-device problems. A shared
+controller can reject every wiring admitted with independent
+service. For a saturated transition that replaces k private inputs
+by k sums while at least k other records remain live, each empty-slot
+switch saves one copy. If the two use the same command credit, the
+transition still needs at least k credits. To beat that requirement
+the implementation needs independent service, a wider command or
+a different graph order. The counts apply to the model only.
+
 ## Two-instant check
 
 [Direct enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb07b0d953efbaa070c779f4ef5dd0bba5c8304f/reports/statistics/2026-12-24-two-cut-roles/README.md) agrees with the [assignment theorem](results.md#two-instants-and-both-copy-directions)

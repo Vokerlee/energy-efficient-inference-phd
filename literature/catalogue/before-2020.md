@@ -26,6 +26,7 @@
 | 1977 | [Some Bilinear Forms Whose Multiplicative Complexity Depends on the Field of Constants](../papers/1977-winograd-field-constants.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 1980 | [Arithmetic Complexity of Computations](../papers/1980-winograd-arithmetic-complexity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 1981 | [A Course in Universal Algebra](../papers/1981-burris-universal-algebra.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [12](../topics/12-adaptive-execution-control.md) |
+| 1981 | [Generalizations of Hoffman's Existence Theorem for Circulations](../papers/1981-hassin-circulations.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1981 | [I/O Complexity: The Red-Blue Pebble Game](../papers/1981-hong-kung-pebble.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1982 | [On the computational complexity of Ising spin glass models](../papers/1982-barahona-ising-complexity.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1982 | [Fast Quantizing and Decoding Algorithms for Lattice Quantizers and Codes](../papers/1982-conway-sloane-lattice-decoding.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

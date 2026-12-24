@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\title{Five cuts for a local memory interface\\
+\large From tensor lifetimes and service windows to a family of feasible devices}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+At fixed payload capacity, one would like to know every feasible
+combination of dedicated and switchable storage. Testing one proposed
+split at a time hides which restriction actually matters. For a
+one-way change of access role, five ordinary minimum cuts suffice for
+the entire integer design region below. Values may move in either
+direction and survive multiple intermediate operations. A separate
+or a shared control path leads to a different cut. The result also
+lets the compiler choose a different implementation of each graph
+while keeping a single device.
+
+\section{Inputs to the design problem}
+Fix an execution satisfying the numerical contract and deadline.
+Index its frames by $t=0,\ldots,T-1$, with boundaries $0,\ldots,T$.
+The compiler extracts the following data.
+\begin{itemize}
+\item Private demand $x_t$ needs the argument path A, and $z_t$
+needs the result path R. These can be matrix inputs or wide partials.
+A private unit keeps its role throughout its lifetime.
+\item Each transferable unit $j$ is live on a half-open interval
+$[b_j,d_j)$. Use its actual last reader, including later vector,
+skip and matrix readers. A unit may use either store while live.
+Let $n_t$ count such live units in frame $t$.
+\item Between consecutive frames the residual service after ordinary
+issue permits $u_t$ unit transfers to A and $v_t$ to R. It also
+permits $g_t$ empty-slot changes from A to R. In a shared window
+each change spends one of the $u_t$ credits as well. A window may
+instead have independent change service. Boundary $t$ lies between
+frames $t-1$ and $t$.
+\end{itemize}
+All quantities are integers. The unit must be independently routable.
+An indivisible bank can be a unit only if its contents share a
+lifetime and access requirement. A switch is never a free change
+of the label of an occupied value. A continuing unit changing store
+pays a copy, including when its address is reassigned.
+
+The payload $C$ excludes equal reservations for weights, pipeline
+state and an exchange register. Each boundary permits deaths first,
+then any moves and empty-slot changes within its quotas, then births.
+Allow serialization and one temporary unit for cyclic exchanges.
+Quotas must already account for the actual read, write and exchange
+service. Shared data directions with a single undivided total quota
+are outside this version unless a directional calendar is selected.
+
+A hardware design is a pair $(a,F)$, $0\le F\le a\le C$:
+\[
+  \underbrace{a-F}_{\text{dedicated A}}\quad
+  \underbrace{F}_{\text{either role}}\quad
+  \underbrace{C-a}_{\text{dedicated R}}.
+\]
+Flexible slots may start in either role. Each can change once from
+A to R while empty. Initial configuration is free. The reset between
+executions must be available or priced separately. Data movement
+can reverse at any allowed time. Slot roles cannot.
+
+\section{The output}
+\begin{theorem}[Design region]\label{th:region}
+At a given $C$, a trace is either impossible or admits exactly
+the physical pairs satisfying
+\begin{equation}
+       a\ge L,\qquad a-F\le U,\qquad F\ge D.             \label{eq:region}
+\end{equation}
+The three integers and feasibility flags can be computed by five
+minimum cuts of a single network with different boundary constraints.
+The least number of flexible slots when the fixed split can be chosen is
+\begin{equation}
+  F_*=\max(0,L-U,D),\qquad a_*=\max(L,F_*).              \label{eq:opt}
+\end{equation}
+Every feasible pair has a physical placement obtained from an integral
+circulation and interval assignment.
+\end{theorem}
+
+$L$ bounds the maximum extent of the argument store from below.
+$U$ bounds the number that can be permanently wired to that store.
+Their difference prices incompatible endpoint requirements.
+$D$ records a separate interior obstruction. It can be positive
+when $L=U$. Neither term is obtained by simply counting tensor bytes.
+
+\section{Circulation for one arbitrary design}
+Let $h_0,\ldots,h_T$ be time vertices. A directed unit of flow
+through a value's track during a frame means it is in A. Zero means
+it is in R. All arcs have lower bound zero unless stated otherwise.
+
+\paragraph{Track of a real value.}
+For each $j$ introduce vertices $j_t$ for $b_j\le t\le d_j$.
+Add unit-capacity arcs
+\[
+ h_{b_j}\to j_{b_j},\qquad j_t\to j_{t+1}
+ \ (b_j\le t<d_j),\qquad j_{d_j}\to h_{d_j}.
+\]
+A value may start and finish on either side. At each internal
+boundary add a common entry gate $h_t\to p_t$ of capacity $u_t$
+and exit gate $q_t\to h_t$ of capacity $v_t$. For every unit alive
+on both sides add arcs $p_t\to j_t$ and $j_t\to q_t$ of capacity one.
+Simultaneous entry and exit on the same unit can be canceled as
+a local cycle. The remaining gate usage is precisely paid movement.
+
+\paragraph{Track for physical roles.}
+Temporarily describe the device by $a$ logical A slots and $C-a+F$
+logical R slots. The apparent extra $F$ slots are removed by $F$
+reservations, each occupying the \emph{opposite} of an actual
+flexible slot's current role. Put one aggregate path
+\[
+ h_0\to s_0\to s_1\to\cdots\to s_T\to h_T
+\]
+of capacity $F$ on every arc. An A reservation reduces the available
+A count by one and exposes one more R slot. Its flow can begin at
+time zero or enter at $s_t$ through a capacity-$g_t$ arc from
+\[
+    w_t=\begin{cases}
+       h_t &\text{for an independent switch lane},\\
+       p_t &\text{for a lane sharing the to-A credit}.
+    \end{cases}
+\]
+There are no early exits. The reservation flow $k_t$ in frame $t$
+is nondecreasing. Actual capacities are $a-k_t$ and $C-a+k_t$.
+No physical slot is added.
+
+\paragraph{The time arcs.}
+Close the network by a backward arc $h_{t+1}\to h_t$ in each frame,
+with bounds
+\begin{equation}
+   n_t+z_t-C+a\ \le y_t\le\ a-x_t .                    \label{eq:arc}
+\end{equation}
+Reject immediately if $n_t+x_t+z_t>C$ in any frame.
+A lower bound can be negative. Flow conservation across the time
+cut makes $y_t$ equal to the sum of all forward tracks, so it is
+automatically nonnegative. Subtracting $k_t$ from $y_t$ gives the number of transferable
+units in A. The two bounds therefore give both physical capacity tests.
+
+\paragraph{Why an integral circulation suffices.}
+Any placement gives a circulation by marking A residence and all
+changes. Conversely read the ordinary tracks of an integral solution
+as maximal consecutive A and R segments. Include private lifetimes.
+Order the flexible addresses by change time so A address sets shrink
+and R address sets grow. Assign A segments backwards from their last
+frame, taking an available address. A slot available then also exists
+at every earlier frame of that segment. The capacity test guarantees
+a free address in this backwards traversal. Assign R segments forwards
+by the same argument. Thus every continuing segment stays in place.
+
+At a boundary remove deaths. Remaining movers have distinct sources
+and distinct destinations. Transfer paths ending at a hole can be
+processed from the hole backwards. For a cycle hold one unit in the
+exchange register. Reconfigure a changing slot after extracting its
+old occupant and before depositing the new one. An address used on
+both sides for the same moving value requires that same operation.
+Births come last. This uses exactly the charged transfers and role
+changes under the boundary contract. The monotone address sets are
+essential. With repeated reversals, a slot available at the last
+frame need not have existed throughout the lifetime.
+
+\section{Eliminate the hardware variables}
+For a vertex subset $B$ define its cut slack as the sum of upper
+bounds on leaving arcs minus the sum of lower bounds on entering
+arcs. The circulation criterion of Hoffman requires every slack to
+be nonnegative. One proof subtracts the lower bounds, then routes
+the resulting node imbalances with a super-source and super-sink.
+An unsatisfied demand gives a negative slack by the minimum-cut
+theorem. Integer capacities give integer flows by augmenting paths.
+This reduction works with signed lower bounds because only the
+difference between the upper and lower bounds is used as capacity.
+
+Remove the reservation path and its incident arcs. Evaluate the
+remaining cut slack at $a=0$ and call it $K(B)$. This is an algebraic
+evaluation, not a proposed physical split. Put
+$e_i=\ind\{h_i\in B\}$ and $G(B)=\sum_{t:w_t\in B}g_t$.
+Every backward arc adds $a(e_{t+1}-e_t)$ to that slack. Their sum
+is $a(e_T-e_0)$. Minimize over how the cut extends to the removed
+reservation vertices. The extra cost is
+\begin{equation}
+ \begin{array}{c|c|l}
+ (e_0,e_T)&\text{extra cost}&\text{reason}\\ \hline
+ (0,1),(1,1)&0&\text{include all reservation vertices}\\
+ (1,0)&F&\text{the full path crosses}\\
+ (0,0)&\min(F,G(B))&\text{cut the path or its admissions}
+ \end{array}                                           \label{eq:path}
+\end{equation}
+Indeed, when $h_T$ is outside, including even one path vertex forces
+a leaving arc of capacity $F$. Including them all attains $F$.
+Excluding them all costs the entering admissions from $B$ and also
+$F$ if $h_0$ is in $B$. For shared service, testing $p_t$ rather than
+$h_t$ is essential. The cut may already pay for the shared gate.
+
+Let $K_{ij}$ be the minimum $K(B)$ subject to $(e_0,e_T)=(i,j)$.
+Let $K_{00}^g$ be the corresponding minimum of $K(B)+G(B)$ with
+both ends outside. By (\ref{eq:path}), reject if
+\[
+  K_{11}<0\quad\text{or}\quad K_{00}^g<0 .
+\]
+The remaining conditions give
+\begin{equation}
+ L=\max(0,-K_{01}),\quad
+ U=\min(C,K_{10}),\quad
+ D=\max(0,-K_{00}).                                    \label{eq:cuts}
+\end{equation}
+For $(0,0)$ both $K(B)+F$ and $K(B)+G(B)$ must be nonnegative.
+This is the origin of the fifth cut. Reject also when
+$L>C$, $U<0$ or $D>C$. Otherwise (\ref{eq:region}) follows and
+substitution verifies the optimum in (\ref{eq:opt}).
+This proves Theorem~\ref{th:region}.
+
+\paragraph{Why these are ordinary minimum cuts.}
+For each arc $i\to j$ with bounds $\ell,u$ at $a=0$ write its
+contribution as
+\[
+ (u-\ell)\ind\{i\in B,j\notin B\}
+       +\ell(\ind\{i\in B\}-\ind\{j\in B\}) .
+\]
+The first term has nonnegative capacity. Collect the second as a
+signed coefficient at each vertex. Positive coefficients are arcs
+to a sink. Negative coefficients use arcs from a source and an
+additive constant. The term $G$ adds only positive coefficients.
+Force the two end memberships by capacities larger than the total
+finite capacity. Thus five ordinary minimum cuts suffice. An
+implementation can avoid later cuts after a rejection. The network
+has size proportional to the frame count plus total live duration
+of the units. Equal lifetimes and service rules may share one
+integral track with the corresponding multiplicity.
+
+\section{Choose one device for a family}
+Each invocation $i$ has a finite menu of legal implementations $j$,
+including different panel orders or codes \emph{only if} they satisfy
+the same numerical and delivery contract. Equal physical capacity,
+weight reservation, service price and deadline must be accounted for
+before comparing regions. Drop impossible entries. For a common $a$,
+the minimum flexible count is
+\begin{equation}
+ F(a)=\max_i\,
+  \min_{\substack{j:\ L_{ij}\le a\\ D_{ij}\le a}}
+       \max\{D_{ij},a-U_{ij}\},                         \label{eq:menu}
+\end{equation}
+where an empty inner minimum means impossibility. Between successive
+admission thresholds $\max(L_{ij},D_{ij})$ every available term is
+nondecreasing. So are their minimum and the outer maximum. It suffices
+to test zero and those thresholds. Recover one minimizing compiler
+choice per invocation. This avoids a Cartesian product of schedules.
+The menu need not contain the globally optimal compilation. A lower
+bound against \emph{all} compilers needs a proof of coverage.
+
+For just one legal implementation per invocation the result reduces to
+\[
+  \max\{0,\ \max_i D_i,\ \max_i L_i-\min_i U_i\}.
+\]
+Different invocations can set the last two endpoint bounds.
+For example two independent one-frame jobs requiring respectively
+all arguments and all results need no flexibility separately.
+A common device of the same capacity needs every slot configurable
+at initialization. This differs from a change inside one execution.
+
+\section{Which capability should be purchased?}
+\paragraph{Interior obstruction.}
+Take $C=2$. One activation survives through frames 0 and 1.
+An input uses the other slot in frame 0, and a partial uses it
+in frame 1. No copy is possible. One change is allowed at boundary
+1. The activation must remain in its original role. The vacated input
+slot must change role. The region is $(L,U,D)=(1,1,1)$, including
+an optional empty final frame. Here $L-U=0$ misses the entire
+requirement.
+
+\paragraph{Independent service versus one shared command lane.}
+Consider two frames with $n$ continuously live activations and
+$k$ private inputs replaced by $k$ private sums. Let $C=n+k$,
+$n\ge k$. If $f$ slots switch, the number of continuing values in
+A must rise by $k-f$. For $0\le f\le k$, this requires $k-f$ copies
+to A. Start with the $k$ inputs in A and all activations in R.
+At the boundary switch $f$ vacated input slots, copy $k-f$ records
+into the others and deposit the sums. Both necessities are attained.
+With transfer quota $u$ and change quota $g$ on separate lanes the
+exact condition with a freely chosen split is
+\[
+              u+\min(F,g)\ge k .
+\]
+If one change uses a full unit of the same service as one copy,
+the necessary and sufficient condition becomes $u\ge k$.
+A dedicated switch feature cannot rescue this shared-lane bottleneck
+at unit granularity. A single command changing a whole empty range
+has a different price. Its benefit needs a certificate of that empty
+range and its service.
+
+\paragraph{Why timing matters.}
+In the first example, move the only switch opportunity to after the
+partial has been deposited. Even unlimited flexibility cannot meet
+the deadline. The three boundary quantities in (\ref{eq:cuts}) need
+the service test $K_{00}^g$ as well. This is a hardware rejection
+at fixed capacity, not a request for more switchable slots.
+
+\section{Evidence, relation to earlier bounds and limits}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/96807e05e503056e91877f2d38d7cd17d5e1f8e1/reports/statistics/2026-12-24-temporal-store-roles/README.md}{physical assignment check}
+enumerates addresses for continuing values independently of the flow
+calculation. Every decision matched in 243216 exhaustive and 125725
+seeded or paired design checks. In 94 exhaustive traces the interior
+term strictly dominates the endpoint difference among traces requiring
+flexibility. In 115 paired controls sharing the lane eliminated all
+feasible pairs. These counts describe the checked calendars only.
+For 400 separate three-invocation menus the common design agreed with
+intersection of physically enumerated choices. These menus test the
+optimization rule. They are not measurements of deployed networks.
+
+The \href{two-instants-determine-storage-and-copy-cost.pdf}{single-event result}
+gives explicit copy volumes for crossing records and no other
+transfer window. The present construction instead decides feasibility
+at given service quotas over arbitrary intervals. Its monotonicity
+restriction explains why the
+\href{which-live-values-force-a-bank-change.pdf}{repeated-switch problem}
+requires a different argument. A fixed sequence of aggregate role
+counts is insufficient for nonmonotone physical lifetimes.
+
+For attribution, the ordinary circulation condition is stated in
+\href{https://www.math.tau.ac.il/~hassin/hoffman.pdf\#page=3}{Hassin (1981),
+Section II, page 245}. Only the classical condition is used here.
+The flow reduction, the opposite-role reservation, elimination of the
+hardware parameters and the service comparison have been derived
+above. Minimum cuts and integral flow are established methods.
+
+\paragraph{How to reject an application.}
+If the compiler only observes the relevant event after allocating a
+slot, a trace selected with hindsight may be impossible online.
+When a nonlinear node changes the required accuracy, recompute its
+legal menu. If changing roles requires emptying an entire bank while
+the flow changes only some of its words, or two windows compete for
+a port outside the clock model, the calculated region is optimistic.
+A circuit-level speed or energy claim does not follow.
+\end{document}

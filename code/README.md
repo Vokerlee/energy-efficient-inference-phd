@@ -9,6 +9,11 @@ or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model
 ticks and capacity limits. None measures end-to-end hardware speed or energy.
 
+[Physical slot enumeration](https://github.com/Vokerlee/tensor-inference-experiments/blob/96807e05e503056e91877f2d38d7cd17d5e1f8e1/reports/statistics/2026-12-24-temporal-store-roles/README.md) tests
+[all feasible splits](../research/results.md#five-cuts-for-a-local-memory-interface)
+on calendars with separate and shared control. A feature that
+uses the same bottleneck as a copy need not improve throughput.
+
 [Direct assignment search](https://github.com/Vokerlee/tensor-inference-experiments/blob/cb07b0d953efbaa070c779f4ef5dd0bba5c8304f/reports/statistics/2026-12-24-two-cut-roles/README.md) tests the
 [two-instant proof](../research/results.md#two-instants-and-both-copy-directions).
 A transfer before the final birth can remove an event swap.

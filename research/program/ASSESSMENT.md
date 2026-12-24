@@ -36,8 +36,9 @@ give exact capacity and movement for arbitrary crossing orders.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Earlier transfers can avoid a swap. Characterize which
-opportunities suffice when issue order and service interact.
+**Missing.** [Service windows](../results.md#five-cuts-for-a-local-memory-interface)
+permit earlier moves. Derive which schedule and code menus are complete
+for a justified family.
 
 **Reviewed through.** [V1-035](history/V1.md#v1-035).
 
@@ -52,6 +53,9 @@ into optimal backing cost over all row orders for two aligned stores.
 [One global event](../results.md#one-global-dependency) gives a
 constructive leading service program for repeated local DAGs. A
 projection feeding the statistic can require replay.
+[Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
+convert finite lifetimes and service windows into a common hardware
+choice across supplied schedules.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
@@ -67,7 +71,7 @@ projection feeding the statistic can require replay.
 **Missing.** Validate finite arithmetic, trained graph inputs, final
 distinctions and deadlines. Fixed weights can remove the rank bound.
 
-**Reviewed through.** [V2-179](history/V2.md#v2-179).
+**Reviewed through.** [V2-180](history/V2.md#v2-180).
 
 ## V3
 

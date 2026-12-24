@@ -425,6 +425,8 @@ Additional comparator: [llvm2026scaledcontract](../papers/2026-llvm-scaled-contr
 
 - [Wu et al.](../papers/2014-wu-layout.md) distinguish the processed vertex boundary from an edge count and explain how execution dependencies constrain order.
 - [Ghazy et al.](../papers/2026-ghazy-pathwidth-deletion.md) give the deletion-to-width problem used when a position can be stored externally.
+- [Hassin](../papers/1981-hassin-circulations.md) restates the classical circulation condition. A memory design argument must separately justify the time network, address assignment and sharing of service windows.
+
 - [Hall](../papers/1935-hall-representatives.md) gives the assignment test. For a common live image, distinguish assignment to an eligible slot from moving a live value when no slot is free.
 
 - [Kolen and Kroon](../papers/1991-kolen-class-scheduling.md) classify fixed lifetimes on dedicated and shared resources. Their L3 matrix applies to two access roles and one flexible slot class when live values cannot move.
