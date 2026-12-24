@@ -15,6 +15,7 @@ to revisit one assumption. Consult [Others](#others) for a specific case.
 
 For the complete worked argument, read step 50 first. It derives the
 choice between compression, copies and changing the memory interface.
+Step 51 challenges it with a second resident weight context.
 Step 47 derives the compiler
 and the architecture decision. Step 48 tests finite service and
 shows when ordinary placement can replace reassignment. Step 49 derives
@@ -127,6 +128,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 48. [What is a result bank worth after a global reduction?](core/finite-panel-schedules-after-a-reduction.pdf) · [TeX](core/finite-panel-schedules-after-a-reduction.tex) | Derive the exact cost of weight changes and show which part of the peak a vector-readable raw suffix can replace. |
 | 49. [Which live values force a bank to change role?](core/which-live-values-force-a-bank-change.pdf) · [TeX](core/which-live-values-force-a-bank-change.tex) | Recover permanent assignments, price copies and distinguish equal demand traces that require different amounts of flexible hardware. |
 | 50. [What survives between two matrix operations?](core/two-cuts-for-an-expansion-and-contraction.pdf) · [TeX](core/two-cuts-for-an-expansion-and-contraction.tex) | Derive the storage gap over all single-visit orders. Construct a sector assignment, charge copies and bound the narrower code that can overturn the design. |
+| 51. [Can a second weight context replace a change of memory role?](core/when-a-second-weight-context-replaces-a-bank-change.pdf) · [TeX](core/when-a-second-weight-context-replaces-a-bank-change.tex) | Derive the best split for a single return and the storage law for several freely selectable panels. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

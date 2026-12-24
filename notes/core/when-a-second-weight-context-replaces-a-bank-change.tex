@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\setlength{\emergencystretch}{2em}
+\title{Can a second weight context replace a change of memory role?\\
+\large A compiler alternative and its price across a vector dependency}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\noindent
+A compiler can shorten the lifetime of an input by returning to
+weights that are still resident. This can avoid changing the role
+of activation memory. The extra weights take space. We charge that
+space, distinguish loading from returning to a panel and derive
+a decision boundary. We also give the complementary limit of free
+selection among multiple resident panels.
+
+\section{What changes in the machine}
+Use the graph and access contract of the
+\href{two-cuts-for-an-expansion-and-contraction.pdf}{two-cut derivation}.
+For each of $N\ge2$ rows, $K\ge3$ expansion panels read a shared
+input. Each emits one record after a vector operation. A global
+statistic over all the records must finish before the first
+contraction update. The $K$ contraction panels consume each row's
+records in order and update a single partial. The last update
+drains. Write $X=Nx$, $Y=Ny$, $Z=Nz$ for input, one plane of
+intermediate records and open partials in bytes. A residual of $S$
+bytes stays pinned through the critical window. Both argument (A)
+and result (R) storage can supply the vector unit. Inputs require A
+until their last use, and sums require R. Each raw record stays at
+its assigned address until read or explicitly copied. All alternatives
+use the same graph arithmetic, record widths and reduction order.
+Independent expansion panels may be visited in any order. If a
+reduction has a prescribed row order per channel, choose that same
+row order in both parts of each split panel.
+
+Only one panel issues at a time. Two distinct weights may now remain
+resident. Let $W$ be the additional storage cost in equivalent payload
+bytes. Starting from a payload budget $C$, the fixed machine has
+$C'=C-W$ bytes left, including $S$. This accounting assumes a given
+conversion price for extra weight capacity. It does not equate physical
+area across different kinds of memory.
+
+\begin{itemize}
+\item Programming a panel costs $p>0$ frames, blocking matrix issue.
+A resident panel need not be active. A program may occur before first
+use, and its cost includes selection on first use. One weight starts
+resident. Each later return to an already used resident panel costs
+$\sigma\ge0$ frames blocking both matrix and vector service.
+Staging a future panel without being able to return to the other
+one would be a different interface.
+\item A matrix issue consumes all normal vector service in the
+aggregate, one transformed or normalized record per frame. During
+programming or extra idle, the lane can instead copy $v\ge y$ bytes
+per frame. Direct forwarding is legal. No spill, extra arithmetic
+or independent movement path is assumed.
+\end{itemize}
+Without extra programs the common floor is
+$T_0=2KN+(2K-1)p$. Below $T_0+p$ every distinct panel is programmed
+only once. Count a return each time a nonempty run of a previously
+issued panel starts again after another panel. Local selection and
+external programming have separate costs.
+
+\section{The cost of one return}
+Assume $y<x<2y$ and $z\ge x$. Define
+\begin{align*}
+ P &= S+(K-1)Y+Z, & \epsilon &= C'-P,\\
+ a_0 &= X-Y, &
+ a(t) &= \max\{X-2Y+ty,\ (N-t)(x-y)\},\\
+ a_1 &= \min_{1\le t<N} a(t).
+\end{align*}
+Take $\epsilon\ge0$. If it is negative the full first contraction
+sweep cannot fit. The positive integer $t$ is the number of rows of
+an expansion panel completed on its first visit. The two affine
+terms meet at $t=Ny/x$. Evaluate only the adjacent integers clipped
+to $[1,N-1]$ to obtain $a_1$.
+
+\begin{theorem}[One additional selection]\label{th:ret}
+Among executions with one programming per panel and $j=0$ or $1$
+returns, the minimum additional service is
+\begin{equation}
+ h_j=j\sigma+
+   \pos{\left\lceil\frac{\pos{a_j-\epsilon}}{v}\right\rceil-2p}.
+                                                        \label{eq:h}
+\end{equation}
+Storage is divisible into the charged transfer units. For whole records,
+round the transfer volume up and check the two stores.
+If $\min(h_0,h_1)\le\min(p,2\sigma)$, adding any number of visits
+cannot improve the minimum.
+\end{theorem}
+
+\begin{proof}
+A return during contraction would require at least two returns.
+If a later panel intervenes, rows still to finish the interrupted
+panel must subsequently use that later panel again. If an earlier
+panel intervenes, it was already used before the interrupted panel.
+Hence one return has to be in expansion. In both cases the first
+contraction panel finishes all rows before any other issues.
+
+For zero returns, the two-cut bound is $C'+d\ge P+a_0$ where $d$
+is the volume moved from R to A between the cuts. Consider one
+return. If the split finishes before the last new expansion panel
+issues, the same bound holds. Otherwise take two possible early
+cuts:
+\begin{enumerate}
+\item Immediately before the first issue of the last new panel,
+all inputs are still live. The other completed panels account for
+$(K-2)Y$ and the split panel for $ty$.
+\item After the last new panel finishes, $N-t$ inputs remain live.
+All records except the $(N-t)y$ bytes yet to be produced are ready.
+\end{enumerate}
+For each of these cuts count A there and R at completion of the
+first contraction panel. At most $Y$ earlier raw bytes have been
+consumed by then. Any further missing byte must have moved.
+The first cut gives $C'+d\ge P+X-2Y+ty$, the second
+$C'+d\ge P+(N-t)(x-y)$. The larger is $P+a(t)$.
+Between either cut and the end of the first contraction panel, at
+most two contraction weights can be programmed without reloading.
+Only one has issued by the late cut. A third would evict a weight
+needed again. All expansion panels have already been programmed at
+the early cuts. At most $2p$ copy frames are therefore available
+without extra idle. A prepared record surviving to the late cut
+requires an extra vector service and gives no greater relief.
+This proves the lower bound.
+
+For the construction, reserve $X$ in A. Complete the first $K-2$
+expansion panels in R. Issue panel $K-1$ on $t$ rows into R,
+panel $K$ on all rows, then return to $K-1$ for the remaining rows.
+While issuing $K$, finish the $t$ rows first. Put their new records
+in A as inputs die. Continue placing panel $K$ there until either
+the panel is complete or the released $tx$ bytes are full. Place
+any remainder in R. Finally, put the returning panel's records
+in A as their inputs die. At the statistic, A holds
+\[
+  \min(Y,tx)+(N-t)y=X-a(t)
+\]
+bytes of the last two panels. Both are still needed after the first
+contraction sweep. A never exceeds $X$. The producer's occupancy
+in R is nondecreasing. At its end, excluding the residual, this
+occupancy is $KY-X+a(t)$, within $C'-S-X$ since
+$a(t)\le X-Y\le Z-Y$. Without a return, put just the last panel
+in A. The corresponding count is $X-a_0$.
+
+Program the first two contraction panels before beginning contraction.
+Move $\pos{a_j-\epsilon}$ further bytes of the last panels into A
+during programming and any required extra idle. There is enough space
+because the spare in A is $a_j$. The two panels contain $2Y>X$.
+At the first-sweep peak A therefore holds at least $X-\epsilon$
+bytes still live. The remaining records and partials fit in R. Later
+updates only release space. This attains (\ref{eq:h}).
+A further program costs at least $p$ and two returns at least
+$2\sigma$. This proves the final statement.
+\end{proof}
+
+\section{Free selection among several resident panels}
+Let $r$ be the number of contexts available during expansion and
+$\ell$ during contraction. Allow arbitrary free returns, no extra
+programs and no copies or advance preparation. Assume
+$1\le r,\ell$ and $r+\ell\le K$. Take $z\ge y$ but drop the earlier
+restriction on $x$. Define
+\[
+ a=\max\{0,x-y,X-rY+(r-1)y\},\quad
+ b=\max\{0,z-y,Z-\ell Y+(\ell-1)y\}.
+\]
+\begin{theorem}[Independent excesses]
+With a fixed split the minimum payload is $S+KY+a+b$.
+With reassignment of empty units at the statistic it is
+$S+KY+\max(a,b)$. The value of flexibility in payload bytes is
+therefore $\min(a,b)$.
+\end{theorem}
+\begin{proof}
+Immediately before the first expansion row finishes, every input
+is live. At least $K-r$ panels are already complete for all rows:
+each must have been programmed, and an evicted panel cannot return.
+Among the remaining panels at least $r-1$ records of the first row
+are present. Just before the very last expansion
+issue there is at least one input and $KY-y$ raw bytes. Include
+also the entire raw image. These three cuts give excess at least $a$.
+
+Immediately after the last row starts contraction, every sum is
+open. No row could finish before this point. Otherwise at least
+one of its panels needed by the last row would have been evicted.
+The other rows have used at most $\ell$ panels each. The last row
+has used only one. At least $(K-\ell)Y+(\ell-1)y$ raw bytes remain.
+After the very first issue $z$ bytes replace $y$.
+The analogous excess is $b$. Both peaks require $S$ additional
+bytes. If both excesses are positive, count the intersection of
+their raw sets by adding the two raw volumes and subtracting $KY$.
+The two-cut argument then gives $C'\ge S+KY+a+b$ for fixed roles.
+When one excess vanishes the individual peaks already give this.
+
+For attainability, produce the first $K-r$ panels by complete sweeps,
+then the final $r$ panels row by row. The excess at each row opening
+is affine in the number of rows completed. Just before a row finishes,
+its last record has yet to replace its input. The maximum over these
+boundaries and the full raw image is exactly $a$. Analogously issue
+the first $\ell$ contraction panels row by row, then the remaining
+panels in full sweeps. Opening each sum is the largest local occupancy
+during that row group. The same affine endpoint test gives the two terms in $b$.
+
+Reserve $X$ for A initially. Put the last $D=X-a$ produced bytes
+there. They lie within the final $r$ panels since $D\le rY$.
+At every production boundary, let $u$ be remaining input bytes and
+$w$ the raw bytes produced. The occupancy in A is
+$u+\pos{w-KY+D}\le X$ because $u\le X$ and $u+w\le KY+a$.
+R holds at most $KY-D$ raw bytes. The entire suffix in A survives
+the first $\ell$ contraction panels by $r+\ell\le K$. Thus during
+the formation of partial sums R needs at most $KY+b-D$ bytes plus
+the residual. Later updates only free slots. The resulting fixed
+total is $S+KY+a+b$. If roles can change, reassign $\min(a,b)$ of
+the $a$ empty bytes in A at the global event, attaining the larger
+individual peak. At both prices A keeps the live suffix in place.
+\end{proof}
+For large $N$ the terms $x-y$ and $z-y$ can be small compared with
+whole planes, yet dropping them would make the finite result false.
+If the resident groups overlap in panel identity, the chosen suffix
+may be needed immediately. The proof does not cover that case.
+
+\section{The same activation code, a different design}
+Use the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6a172c53f3e3397cc59be38f5ff6c4a04eeffe39/reports/statistics/2026-12-24-panel-release/README.md}{first archived shape}
+and the two-cut design point. Take $N=3136$, $K=3$,
+$x=192$, $y=130$, $z=384$, $S=602112$ and
+$C=41\cdot65536=2686976$. The activation code is a vector of 128
+eight-bit values with a two-byte scale. The full numerical contract
+is held equal across designs. Assume $p=128$ and $v=130$.
+Charge $W=32768$ for one additional padded $128$ by $128$ BF16
+weight context, an explicit storage assumption. Then
+\[
+ P=2621696,\quad C'=2654208,\quad \epsilon=32512,\quad a_0=194432 .
+\]
+The two neighboring integers to $Ny/x$ are 2123 and 2124.
+Their excesses are 62806 and 62872 bytes. Choose 2124 to keep
+intermediate records whole.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Run & Rows & Input bytes left & Raw bytes in A\\
+\midrule
+1 & Panel 1, all & 602112 & 0\\
+2 & Panel 2, first 2124 & 602112 & 0\\
+3 & Panel 3, first 2124 & 194304 & 276120\\
+  & Panel 3, last 1012 & 194304 & 407680\\
+4 & Panel 2, last 1012 & 0 & 539240\\
+\bottomrule
+\end{tabular}
+\end{center}
+Within panel 3 the first group releases $2124\cdot192=407808$
+bytes, enough for that entire panel. Program the first two contraction
+weights before issuing either panel. Copy 234 earlier panel 2
+records to A during the 256 available frames. Now A holds 569660
+bytes. At the first-sweep peak R uses
+$S+Z+1890\cdot130=2052036$ bytes out of 2052096. The 60-byte
+margin assumes dense addressing. A requirement for separate rounded
+scale arrays or a restricted simultaneous read can remove it.
+
+Without a return the two programming periods cannot hide the
+$194432-32512=161920$ bytes required. Even granting 127 additional
+idle frames would be insufficient. The one-return plan attains
+$T_0+\sigma$ for $0\le\sigma\le p$ and is optimal in this model.
+The single-context design in the previous derivation spends 55 extra
+frames on changing empty sectors. At equal charged storage the second
+context wins for $\sigma<55$, ties at 55 and loses for larger prices
+through $p$. This compares two specific designs. A parallel bank
+command can reduce the first price. A second weight buffer that
+cannot preserve a usable matrix context does not justify the second.
+
+\paragraph{What the conclusion depends on.}
+If the second contraction program must wait until the first sweep
+ends, only 128 copy frames can be hidden. Even the best split
+requires $\lceil(62806-32512)/130\rceil=234$ frames. The missing
+106 frames preclude this one-return plan from beating 55.
+Two returns could change the order within contraction. This last
+comparison alone does not reject the two-context machine.
+Equivalently, with full early programming and a one-return budget,
+$W\le C-P-a_1+2pv=35754$ bytes is necessary to hide all copies.
+The explicit whole-record plan establishes feasibility at 32768
+bytes, not a physical area estimate.
+
+\paragraph{Origin and stopping boundary.}
+The \href{two-cuts-for-an-expansion-and-contraction.pdf}{two-cut bound}
+supplies the comparison, shapes and arithmetic assumptions. Here
+both the set of early cuts and the number of hidden transfer frames
+are rederived after changing weight residency. The two context
+limits address different prices. Neither estimates accuracy relative
+to a wider model, matrix array latency or measured speed. A speed
+claim would require the price of retaining and selecting a second
+active context, including its access paths.
+\end{document}

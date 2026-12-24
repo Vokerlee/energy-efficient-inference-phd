@@ -118,7 +118,8 @@ Local retention can expose an arithmetic advantage.
 [LTX](history/V3.md#v3-008) benefits from retention in the model,
 but a stable step removes the need for correction.
 [One weight slot](history/V1.md#v1-033) gives an exact panel trade.
-[Store split](history/V4.md#v4-022) changes program cost.
+[Store split](history/V4.md#v4-022) and [resident returns](history/V4.md#v4-023)
+can substitute for each other.
 [Role changes](history/V1.md#v1-034) have different exact thresholds
 at the same capacity when the cost of loading weights changes.
 [Shared inputs](history/V2.md#v2-176) may double peak storage.

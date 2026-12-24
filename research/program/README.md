@@ -10,7 +10,8 @@ derivation collections remain reference material, not required startup reading.
 For a complete design decision follow the
 [two-cut derivation](../results.md#two-cuts-of-an-expansion) and the
 [hardware conditions](../applications.md#empty-sectors-after-expansion).
-This is a compiler choice for a fixed numerical graph.
+This is a compiler choice for a fixed numerical graph. Challenge
+it with the [resident alternative](../applications.md#resident-return).
 
 For one shared vector dependency, start with the
 [compiler and design rule](../results.md#one-global-dependency).

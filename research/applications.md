@@ -8,6 +8,19 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Resident return
+
+The [one-return proof](results.md#weight-residency-as-an-alternative)
+changes the [expansion decision](#expansion-budget). Charging another
+32 KiB of the same budget for resident weights leaves room for a
+fixed-store plan. Split the middle expansion panel after row 2,124,
+finish the last panel, then return to the middle panel. Two early
+weight programs can hide 234 copies. If the return costs fewer than
+55 blocking frames this beats the proposed sequential sector change.
+Without the second early program the one-return plan loses. More
+returns or parallel sector configuration remain separate alternatives.
+This comparison uses assumed service and storage prices throughout.
+
 ## Expansion budget
 
 The [two-cut calculation](results.md#two-cuts-of-an-expansion)
