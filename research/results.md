@@ -7,6 +7,31 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Scale storage and access
+
+[When four bits can include the scales](../notes/core/when-four-bits-can-include-the-scales.pdf) · [TeX](../notes/core/when-four-bits-can-include-the-scales.tex) ·
+[Records and ordered regions](applications.md#e2m1-storage)
+
+A fixed record of four scaled E2M1 blocks needs exactly 533 bits
+over all finite scales, counting distinct real answers and
+identifying signed zeros. Adjacent exponents reduce the minimum
+to 512 bits. A base-15 tree of bounded ranks attains both. A
+span of two already permits more results than a single 64-byte
+line can distinguish.
+
+A sequence has a different test. Given a fixed predictor and
+prefix code, every interval of scale packets must fit within
+the slots reachable under the allowed lookahead. Earliest legal
+placement proves sufficiency, including at a region boundary.
+An index gives another option if the reader can afford extra
+line accesses. The [format comparisons](../literature/topics/08-accumulation-and-block-scaling.md#which-redundancy-can-pay-for-a-scale)
+separate canonical zeros from changes to the numerical grid.
+
+The [regeneration bound](#early-group-release) identifies where
+a storage change would matter. Its BF16 accounting and the
+joint FP4 code have different contracts. They cannot be combined
+into a chip speedup.
+
 ## Early group release
 
 [How early group release changes regeneration](../notes/core/how-early-group-release-changes-regeneration.pdf) · [TeX](../notes/core/how-early-group-release-changes-regeneration.tex) ·

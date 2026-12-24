@@ -114,10 +114,9 @@ old-code query in the inspected block.
 
 ## V4
 
-**Answer.** Partial. Caching accounts for receiver information at
-matched partitions. Joint storage prices the sender. The maximum
-has a rank and service bound. Earlier affine and live-origin
-controls limit the claim. [Exact counts](../results.md#scale-metadata-at-fixed-error)
+**Answer.** [Exact FP4 widths](../results.md#scale-storage-and-access)
+separate changes of access from changes of numerical precision.
+Caching and joint storage remain relevant controls. [Exact counts](../results.md#scale-metadata-at-fixed-error)
 have combinatorial precedent. At fixed error, scale visibility
 can change the minimum packet count.
 [Quadratic complexity](../../literature/papers/2013-blaeser-quadratic-complexity.md)
@@ -138,10 +137,9 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Joint digit sharing and nonminimal formulas may improve
-the result. Test competing schedules at equal quality.
+**Missing.** Establish the cost of the same layout in software.
 
-**Reviewed through.** [V4-025](history/V4.md#v4-025).
+**Reviewed through.** [V4-026](history/V4.md#v4-026).
 
 ## V5
 

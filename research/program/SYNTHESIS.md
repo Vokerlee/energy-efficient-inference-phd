@@ -32,6 +32,12 @@ future separately can also underprice it when a choice is irreversible.
 | Before overwriting weights | [Which other work is still available?](../results.md#when-the-compiler-absorbs-the-burst) | Resident panels against pending payload and routes |
 | Before releasing an activation | [Which records bridge both instants?](../results.md#two-instants-and-both-copy-directions) | Static capacity against movement or a change of access role |
 
+**What changes the storage unit.** [E2M1 records](../results.md#scale-storage-and-access)
+can share scale space across a sequence. A useful numerical
+code must pay for its restart state and the reads required by
+downstream consumers. On the current archive, a compiler with
+preview is already strong enough to meet the capacity target.
+
 **What transfers.** [A trained suffix](../results.md#trained-terminal-contrast)
 still needs distinct states when different inputs require different
 separating continuations. [Address selection](../results.md#replay-control)

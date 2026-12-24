@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can a useful numerical representation cross the storage boundary once all scale information is paid?
-- **Known.** [Overlapping groups](../results.md#early-group-release) leave most regeneration in place. The residual segment has 128 channels at 1024² positions. A 64 MiB cut allows exactly four bits per scalar including metadata.
-- **Next.** Derive a feasible format and a boundary at fixed reconstructed values. Include a compiler with the same representation.
-- **Stop.** A compact code does not establish an accuracy guarantee or timing improvement.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the required numerical distinctions, compact storage and an executable reader be demonstrated for one graph?
+- **Known.** [Release bounds](../results.md#early-group-release) price repeated BF16 work for residual decoders. [Exact FP4 storage](../results.md#scale-storage-and-access) fits ordered regions on a different SANA archive. These facts do not add up to a speedup.
+- **Next.** Pick the consumer first. Establish which values it observes, whether they can be stored in its actual order, and whether the compiler can already meet the same demand.
+- **Stop.** A new packing result without a receiver constraint, or a different graph supplying each premise, cannot justify a hardware proposal.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Allow state shared across targets. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price a change of representation. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
 | [V5 · Application](ASSESSMENT.md#v5) | A residual bypass determines the checkpoint choice. | Include headers and working storage. |
 
 ## Route through the work

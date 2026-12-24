@@ -11,6 +11,8 @@ to replay. A tighter prediction requires a common request.
 prices a compiler reopening a shorter description.
 [Early group release](results.md#early-group-release) shows
 what can survive a change of schedule.
+[Scale storage](results.md#scale-storage-and-access) prices
+the width and access pattern of an alternative representation.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early
