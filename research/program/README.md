@@ -17,6 +17,8 @@ The full-model producer can restrict the input domain.
 prices reacquisition under whole-site checkpoints.
 [Overlapping groups](../results.md#early-group-release)
 preserve a lower bound even with partial sums.
+[Scale storage](../results.md#scale-storage-and-access) shows
+what can change with a different representation and read order.
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a

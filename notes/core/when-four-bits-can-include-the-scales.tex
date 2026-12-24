@@ -1,0 +1,385 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{When four bits can include the scales\\
+\large Exact storage, access granularity and a bounded sequential layout}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A $1024^2$ plane of 128-channel activations fills 64 MiB at
+four bits per scalar. Adding one byte per 32 values costs another
+4 MiB. This is relevant when
+\href{how-early-group-release-changes-regeneration.pdf}{recomputing or
+moving intermediate results} is expensive. Can the storage include
+the scales without changing the reconstructed numerical values?
+
+\section{Separate the numerical and storage decisions}
+
+Fix a quantizer first. A record has four groups of 32 E2M1
+numbers, each group with one finite E8M0 scale $2^e$,
+$-127\le e\le127$. The scale index is $e+127$.
+Following the numerical format in the
+\href{https://www.opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf/}{OCP
+MX specification}, the distinct unscaled real values are
+\[
+             0,\quad\pm\{1/2,1,3/2,2,3,4,6\}.
+\]
+We identify the two signs of zero. Assume that no subsequent
+observation distinguishes them. The 15 digits and all four
+indices are recovered exactly by the constructions below.
+The converse needs only the recovered real values.
+
+A fixed-width independent record has no implicit header, previous
+state or external index. Its width is at least the binary logarithm
+of the number of different required answers, rounded up.
+The specification already permits alternative physical layouts.
+Here the question is how much information fits in a fixed unit.
+
+\begin{theorem}
+The minimum independent record width is 512 bits when the four
+exponents differ by at most one. A span of two can already
+require more. With all finite scales it is exactly 533 bits.
+These assertions concern entire classes, with the same width
+available to every member of a class.
+\end{theorem}
+
+\newpage
+\section{Lower and upper counts}
+
+\begin{proof}
+Use a canonical group with at least one magnitude 4 or 6.
+There are $A=15^{32}-11^{32}$ such groups. After scaling,
+the maximum lies in $[4,6]2^e$. The intervals for different
+$e$ are disjoint, so the scale itself can be recovered.
+Restrict to the $K=253$ exponents from $-127$ through $125$.
+Every test value is exactly representable in BF16 with gradual
+underflow. These examples also arise by choosing the binary
+floor exponent of the maximum minus two and rounding to the
+nearest grid point, since they are already on the grid.
+
+There are $H_1=1+15(K-1)$ scale tuples of span at most one.
+Choose the minimum and a four-bit mask of the entries one
+step above it, excluding the full mask. At the top minimum
+only a zero mask is legal. Span exactly two adds
+$(K-2)(3^4-2\cdot2^4+1)$ tuples, since both endpoints must
+occur. Call the enlarged count $H_2$. Direct integer comparisons
+give
+\[
+             2^{511}< H_1 A^4,\qquad
+             2^{512}< H_2 A^4,\qquad
+             2^{532}< K^4 A^4 .
+\]
+For upper bounds allow all 255 scale indices and all digit
+tuples. There are 3811 headers in the adjacent case, and
+\[
+        3811\cdot15^{128}\le2^{512},\qquad
+        255^4\cdot15^{128}\le2^{533}.
+\]
+Enumerate pairs of header and payload. The next section gives a
+bounded-word realization.
+\end{proof}
+
+\paragraph{Counterexamples to stronger interpretations.}
+If signed zeros must remain distinct, even one common variable
+scale permits $K(16^{32}-12^{32})^4>2^{512}$ canonical records.
+Similarly, an independent 128-bit block of 32 numerical digits
+can accommodate seven given scales, but eight can be too many:
+$7\cdot15^{32}\le2^{128}<8A$. Pairing scales across blocks
+matters. A fixed side table of scale choices or any rank
+information known to the consumer would change the problem.
+
+\newpage
+\section{A tree with 32-bit ranks}
+
+Number each consecutive group of eight digits in base 15.
+The 16 ranks are below $U_0=15^8$. At level $i$ emit the low
+$b_i$ bits of every rank. Pair the upper parts as
+$xD_i+y$ with $D_i=\lceil U_i/2^{b_i}\rceil$.
+The new bound is $U_{i+1}=D_i^2$. The inverse uses division by
+a constant, the remainder and the stored low bits.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Ranks & Strict upper bound $U_i$ & $b_i$ & Bits emitted\\
+\midrule
+16&2\,562\,890\,625&18&288\\
+8&95\,589\,729&14&112\\
+4&34\,047\,225&15&60\\
+2&1\,081\,600&10&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+This emits 480 bits. The final rank $z$ is below
+$U=1\,117\,249$. The remaining 32-bit field stores
+$uU+z$ for $0\le u<\lfloor2^{32}/U\rfloor=3844$.
+Every intermediate arithmetic rank fits an unsigned 32-bit word.
+
+\begin{itemize}
+\item For adjacent exponents, take $u=15m+\text{mask}$,
+where $m$ is the minimum scale index. This gives
+$0\le u<3811$.
+\item With arbitrary scales let $v<255^4$ be their base-255 rank.
+At fixed width store $u=\lfloor v/2^{21}\rfloor$ with $z$,
+and append the 21 low bits. This realizes 533 bits.
+\item In a sequential exception layout keep the adjacent scheme.
+For other tuples use $u=3811+\lfloor v/2^{27}\rfloor$ and append
+the low 27 bits. The 33 spare identifiers suffice. The second
+stream now needs a cursor or an index.
+\end{itemize}
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f7852f69ec444c7c247294dfac7f46041d66f12c/reports/statistics/2026-12-25-e2m1-record/README.md}{integer verifier}
+checks the counts, the tree and all adjacent headers. The
+fixed-width guarantee concerns bit storage. If the interface
+rounds each record up to whole lines, 533 and 544 bits may have
+the same physical cost. Both software and hardware can use the
+same encoding. Arithmetic throughput is a separate comparison.
+
+\newpage
+\section{What changes with sequential access?}
+
+Take three 128-scalar records as a frame, using the same digit
+tree without headers at the roots. Three bare roots occupy
+61 bits since $U^3<2^{61}$. The frame has
+$3\cdot480+61=1501$ body bits and $c=35$ available bits in
+three 512-bit lines. Pool these slots for the 12 scale indices.
+Use one agreed restart per region of $T$ frames.
+
+For a pair of adjacent indices $a,a+1$ put
+$d(e,a)=\max(0,a-e,e-a-1)$, where $e$ here is a scale
+\emph{index}. Encode $d<6$ by $d$ ones, a zero and a side bit.
+The side selects $a-d$ or $a+1+d$. For $d\ge6$ send six ones
+and the original eight bits. This is a capped unary quotient
+with a binary remainder, related to
+\href{https://ccsds.org/wp-content/uploads/gravity_forms/5-448e85c647331d9cbaf66c096458bdd5/2025/01/121x0b3.pdf}{Rice split-sample coding}.
+The word lengths are $2+d$ or 14 bits.
+
+Choose $a$ as the lower median of the previous frame's 24
+endpoints $e-1,e$, clipped to $[0,253]$. The first frame uses
+its own choice and transmits it in eight bits. Indeed
+\[
+         2d(e,a)=|a-e|+|a-(e-1)|-1.
+\]
+Thus the median minimizes the \emph{uncapped} sum of distances
+on the preceding frame. It need not minimize the capped cost
+or predict the best next center. Decoding the same indices
+recreates the next predictor without future information.
+
+\paragraph{Finite-region test.}
+Write $\ell_i$ for the scale packet length at frame $i$,
+including the initial eight bits when $i=1$. A region has
+enough space exactly when $\sum_i\ell_i\le cT$ for these
+packets without alignment. Arbitrary access to an individual
+record is lost. For bounded delay, measure the largest
+post-service backlog
+\[
+      B=\max_i Q_i,\qquad Q_0=0,\qquad
+      Q_i=\max(0,Q_{i-1}+\ell_i-c).
+\]
+The following construction uses the very same scale packets
+and avoids a separate tail area, including at the last frame.
+
+\newpage
+\section{A layout with bounded lookahead}
+
+Number scale bits by their order among the reserved slots,
+starting at zero. A packet may use slots at most $k$ frames
+before or after its own frame. Require an ordered stream.
+\begin{theorem}
+A layout exists exactly when every interval $1\le j\le i\le T$
+satisfies
+\[
+ \sum_{v=j}^{i}\ell_v
+ \le c\big[\min(T,i+k)-\max(0,j-1-k)\big].                   \tag{1}
+\]
+In particular $\sum\ell_i\le cT$ and $B\le kc$ suffice.
+\end{theorem}
+\begin{proof}
+The packets of an interval must fit in the union of their
+allowed slots, giving necessity. Start with $f_0=0$ and use
+the earliest legal position after the preceding packet:
+\[
+  p_i=\max(f_{i-1},c\max(0,i-1-k)),\qquad f_i=p_i+\ell_i.
+\]
+Here $f_i$ is the exclusive end. Expanding the recurrence gives
+the maximum over $j\le i$ of
+$c\max(0,j-1-k)+\sum_{v=j}^i\ell_v$.
+Condition (1) puts this at or before $c\min(T,i+k)$.
+For sufficiency of the simpler test, every interval has
+excess at most $B$ by the queue recurrence. Its allowed
+slots include at least $k$ extra frames unless the union
+already covers the whole region. In that case use total length.
+\end{proof}
+
+Only packets through $i+k$ can start in or before slot frame
+$i$. Hence the writer needs at most $k$ frames of future
+packets to finalize that frame, or fewer at the end.
+The reader knows each start from previous decoded lengths
+and can finish packet $i$ by frame $i+k$. Empty positions
+are skipped by the same recurrence without a padding marker.
+These are data dependencies. They do not prove an issue rate
+for a variable-length decoder.
+
+This result is also a direct application of ordered interval
+service. Its role here is to translate a numerical alphabet
+into a bounded memory-access obligation with a paid restart.
+A zero-lookahead claim requires every individual frame to fit.
+
+\newpage
+\section{Where the storage choice changes}
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/f7852f69ec444c7c247294dfac7f46041d66f12c/reports/statistics/2026-12-25-e2m1-record/README.md}{independent-record test}
+and
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/3196f3d42b54f9467e9fd751862a5f7593900051/reports/statistics/2026-12-25-e2m1-stream/README.md}{sequential test}
+use 56 previously archived SANA-Sprint GLUMBConv packages.
+Each has 16 samples of 2880 channels. Groups are consecutive
+blocks of 32 channels. The two traversals change the order of
+these blocks and preserve their numerical contents. The samples
+are not assumed to be spatial neighbors. Reconstructed operands
+come from archived dyadic INT8 records. For original inputs the
+earlier quantizer bounds the maximum of each half-block, hence
+the possible FP4 scale indices. Propagation through the
+predictor takes a Cartesian superset. It does not certify new
+network outputs.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Channel order & Sample order\\
+\midrule
+Records requiring extensions on reconstruction &9253&8478\\
+Minimum extensions from input intervals &8972&8163\\
+Maximum extensions from input intervals &9698&8933\\
+Worst bounded scale bits per region &3468&3495\\
+Maximum post-service backlog in bits &5&30\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each order has 20\,160 records. Even the upper bound in sample
+order is below the lower bound in channel order. Yet both
+orders need side data under the adjacent-header rule.
+
+For sequential storage each package is one region of
+$T=120$ frames, with $35T=4200$ slots in bits. All 56 packages
+fit in both orders, including the scale uncertainty.
+Both backlog bounds are below 35. The theorem therefore gives
+one-frame lookahead at each end. This is a deduction from the
+verified lengths, without a hardware timing measurement.
+The capacity test alone also passes if three separate 21-bit
+roots replace the 61-bit field, leaving $33T=3960$ bits.
+The reported backlog does not apply unchanged to this variant.
+
+A compiler choosing the best single paid center with a full
+preview fits all reconstructed packages as well. A free palette
+of seven scale indices per package covers 51 of 56. The causal
+choice avoids that preview. Another input can overflow. An
+implementation needs an escape route or a proven input
+envelope before reserving only four bits per scalar.
+
+\newpage
+\section{Restoring bounded access within the same region}
+
+There is an alternative to the ordered slot layout. Charge a
+restart directory and permit several physical reads per logical
+record. The preceding bounds suffice to give a concrete design
+without assuming a distribution of exponents.
+
+\paragraph{Construction.}
+Use a contiguous array of 360 individual bodies, each with
+480 low bits and its own 21-bit rank. This removes the
+three-root calculation. Precede it with a fixed area of 3960
+bits for the scale stream and its directory. Encode the same
+scale packets as before and concatenate them without gaps.
+
+To enter at every fifth frame, split the 120 frames into
+24 runs. The first run starts at offset zero and already pays
+for its initial anchor. For each of the 23 other runs store
+the 12-bit offset from the start of the scale stream and the
+eight-bit predictor value for its first frame. A restart needs
+no earlier scales. All positions lie below $2^{12}$. The
+following field sizes use the larger bound from the two
+traversals.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Field & Start bit & Reserved bits\\
+\midrule
+23 restart entries & 0 &460\\
+Scale stream &460&3495\\
+Unused &3955&5\\
+360 numerical bodies &3960&180\,360\\
+\midrule
+Total & &184\,320\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is exactly 360 lines of 512 bits. The maximum length
+bound alone gives no independent one-line decoder.
+
+\paragraph{Read bound.}
+For a requested record, use the directory entry of the
+containing run. Decode at most five consecutive scale packets.
+Their aggregate length is at most $5\cdot35+30=205$ bits,
+by the backlog bound on every interval. This remains a length
+bound when the packets are concatenated without gaps. The
+directory fits in one aligned line. The scale interval spans at
+most two lines, and the 501-bit body at most two more. Thus an
+aligned region needs at most five line reads for an isolated
+request, counting uncached directory access. Reuse can lower
+that count. Construction may require a second pass or separate
+write streams. Keeping the same capacity does not preserve the
+access cost.
+
+\newpage
+\section{Application and limits}
+
+\paragraph{Which premise changes?}
+With independent access and arbitrary scales, the class of
+reconstructed values alone excludes a 512-bit record. With
+sequential access, scale lengths can be shared and a small
+window can absorb bursts. There is no contradiction. The
+access rule and the certified family of scale sequences have
+both changed. Even joint encoding cannot fit the Cartesian
+product of the unrestricted classes at four bits per scalar.
+
+\paragraph{What would a hardware implementation contain?}
+A candidate store has three 64-byte lines per frame, a tree for
+the numerical digits, a short scale decoder, a predictor register
+and staging for the bounded lookahead. Staging and any temporary
+copies must come from an explicitly costed resource. The physical
+layout can place the 35 bits in a known part of every frame.
+A compiler implementing the same schedule is a valid baseline.
+The directory alternative explicitly trades extra line reads
+for bounded access without a larger region.
+
+\paragraph{How this relates to previous work.}
+\href{https://arxiv.org/abs/2501.04052v4}{RaZeR} uses the second
+zero code to provide an extra quantization value.
+\href{https://arxiv.org/abs/2510.14557}{MX+} redirects exponent
+information to improve an outlier's precision. Here the
+numerical values remain those already chosen.
+\href{https://arxiv.org/abs/2508.19263}{Heilper and Singer}
+report an unsuccessful byte-grouping compression test for FP4.
+The counting argument depends on a canonical zero and the
+admitted scale tuples. It does not assume biased individual
+bit planes. Radix conversion and prefix codes are established
+methods. The specific claims are the capacity edges and the
+access conditions under which they are attainable.
+
+\paragraph{What remains outside the result?}
+The example of 64 MiB uses the SDXL segment geometry. The
+verified scale sequences come from different SANA operands.
+Their use illustrates the layout condition only. No step
+establishes that a trained generator tolerates the initial FP4
+quantization, that its whole plane has the same scale envelope,
+or that a three-line decoder sustains a particular vector rate.
+The earlier BF16 work bound cannot simply be rescaled to a
+representation that shares state across records.
+\end{document}

@@ -77,8 +77,8 @@ reproduces the same payload and direct-origin execution.
 
 **Defense impact.** Connects quantization and finite arithmetic to V2.
 [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
-[Visibility](history/V4.md#v4-025) and [selection](history/V5.md#v5-019)
-price independent modes and input-dependent scale choices separately.
+[Visibility](history/V4.md#v4-025), [selection](history/V5.md#v5-019)
+and [FP4 access](history/V4.md#v4-026) price scale information.
 
 **Limit.** Several results assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission frequency, final-task accuracy and device

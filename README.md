@@ -16,6 +16,11 @@ prices a different option for two residual pairs when their
 source is still available. [Early group release](notes/core/how-early-group-release-changes-regeneration.pdf)
 bounds the work remaining after partial accumulation and overlap.
 
+[When four bits can include the scales](notes/core/when-four-bits-can-include-the-scales.pdf)
+derives a storage limit and two layouts at fixed FP4 values.
+The [evidence](research/applications.md#e2m1-storage) uses SANA
+activations, separately from the SDXL work bound.
+
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading
 whole input vectors again. The decision changes with the transfer

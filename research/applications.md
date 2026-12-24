@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## E2M1 storage
+
+[Independent records](https://github.com/Vokerlee/tensor-inference-experiments/blob/f7852f69ec444c7c247294dfac7f46041d66f12c/reports/statistics/2026-12-25-e2m1-record/README.md) and [sequential regions](https://github.com/Vokerlee/tensor-inference-experiments/blob/3196f3d42b54f9467e9fd751862a5f7593900051/reports/statistics/2026-12-25-e2m1-stream/README.md)
+use the same 56 SANA GLUMBConv archives. With 20,160 records,
+the two orders require at least 8,972 and 8,163 extensions under
+the adjacent-header scheme. A causal scale stream fits **all 56**
+regions in either order, even allowing the archived uncertainty
+in the original block maxima. The worst upper bound is 3,495
+scale bits per 4,200 available. A full-preview static center
+also fits every reconstruction.
+
+The [layout theorem](results.md#scale-storage-and-access) gives
+one-frame lookahead for sequential access, or up to five line
+reads using a directory in the same capacity. These are deductions
+from length bounds. Neither layout has a measured latency. The
+storage result preserves already quantized values. No SDXL
+activation distribution or BF16 accuracy claim follows.
+
 ## Group release and external memory
 
 Applying the [release bound](results.md#early-group-release)

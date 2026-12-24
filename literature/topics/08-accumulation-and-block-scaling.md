@@ -659,3 +659,14 @@ prepares dyadic channel factors and aligns codes before its
 moment reduction. A grouped-moment route based on live exponents
 must compare its retained state, rounding order and publication
 against that existing shift-and-reduce control.
+
+## Which redundancy can pay for a scale?
+
+[RaZeR](../papers/2026-chen-razer-zero-remapping.md) spends the
+redundant zero on another numerical value.
+[MX+](../papers/2025-lee-mx-plus.md) spends outlier exponent bits on
+precision. [Heilper and Singer](../papers/2025-heilper-lossless-low-precision.md)
+report an unsuccessful FP4 byte-packing test. Compare the exact
+numeric contract first, then the code. A variable scale stream can
+use a [Rice-style representation](../papers/2020-ccsds-lossless.md)
+but needs a storage and restart test.
