@@ -7,6 +7,12 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
+It gives the strongest local accuracy requirement that fits in a
+family of policies. A separate lower bound applies even to scalar
+maps with arbitrary levels. The schedule identifies the point at
+which a programmable implementation suffices.
+
 For a complete example start with the [storage and deadline test](../results.md#one-test-for-early-and-late-service).
 A numerical contract determines the requested fields. The same proof
 prices nonlinear prefetching, the local state and arbitrary dialogue.

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). When does a smaller feasible alphabet buy a real service window after charging the controller and a fallback?
-- **Known.** [The numerical test](../results.md#scale-metadata-at-fixed-error) distinguishes visible, independent hidden and paired shared scales. [One schedule](../results.md#one-test-for-early-and-late-service) prices storage and message order on independent fields.
-- **Next.** Challenge the architectural claim with a programmable encoder, explicit releases and a route for unequal scales. Identify which hardware capability remains necessary.
-- **Stop.** A shorter code is insufficient if the missing packet is free, the producer is slower or the receiver already has the data. A dedicated block needs an advantage over a legal program.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a graph force a block decision after the strongest legal static preparation?
+- **Known.** [A joint choice](../results.md#scale-selection-and-the-return-slot) can beat every scalar map. [A real reader](../applications.md#the-actual-residual-reader) removed an assumed obligation. [Reassociation](../results.md#reassociating-the-receiver) can remove a scheduling bottleneck.
+- **Next.** Derive the admissible local error from an actual second use and the remote error from its consumers. Identify a forced pair of inputs and the last useful slot before measuring anything.
+- **Stop.** Retire the application if fusion, a static certificate or slack already serves it. If no graph needs both contracts, revisit the mathematical premise instead of tuning thresholds.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | One plan prices storage, prefetch and dialogue. | Derive the fields beyond dominant positions. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Trained weights and actual readers remove two guards. | Price a surviving choice on reachable inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact scaling and tolerated answers have different optima. | Price the encoder against legal alternatives. |
-| [V5 · Application](ASSESSMENT.md#v5) | A factored inverse sustains all issue lengths. | Compare more general receiver graphs. |
+| [V5 · Application](ASSESSMENT.md#v5) | Block selection changes a slot under two accuracy obligations. | Establish both obligations and contention in one graph. |
 
 ## Route through the work
 

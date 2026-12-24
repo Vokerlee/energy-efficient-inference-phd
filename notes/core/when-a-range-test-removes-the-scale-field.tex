@@ -1,0 +1,455 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{When a range test removes the scale field\\
+\large Choosing a quantizer and a return path together}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A scale can vary independently in each lane even when no separate
+scale field crosses the link. The reason is a restriction on which
+quantized inputs can accompany each scale. We derive the optimal
+number of answers when the producer may choose the scale policy,
+exhibit a case where observing only the maximum is insufficient,
+and determine when that distinction survives packet rounding.
+
+\section{Put the choice before the count}
+
+Let $x$ be an input and $F(x)$ a nonempty set of admissible
+implementations. For $a\in F(x)$ let $B(x,a)$ contain all
+acceptable answers at the receiver. Assume one fixed-width message,
+no other receiver information, no replay and deterministic
+worst-case guarantees. With unrestricted selection and encoding at
+the producer, the minimum number of messages is
+\[
+  \min_{C}\left\{|C|:\quad
+  C\cap\bigcup_{a\in F(x)} B(x,a)\ne\varnothing\quad
+  \text{for every }x\right\}.
+\]
+Indeed, the decoder image must meet every union. Conversely, for
+each input select a message meeting its union and a corresponding
+implementation. We consider instances with a finite solution.
+When selection must use an earlier observation $o(x)$, minimize
+instead over policies $p$ with $p(o(x))\in F(x)$ for every $x$,
+requiring $C$ to meet each $B(x,p(o(x)))$. The encoder may still
+see the full input later. This standard covering formulation alone
+does not say whether a simple observation attains the optimum.
+
+\paragraph{A lower bound that survives joint decisions.}
+If $d$ inputs have pairwise disjoint unions, at least $d$ messages
+are necessary. If a legal policy and code attain $d$, the minimum
+for $n$ parallel copies is exactly $d^n$ whenever all products of
+the witnesses are legal and each coordinate must satisfy its own
+contract. Use the product code for sufficiency. Two products of
+witnesses differ somewhere, which rules out a common answer even
+if the controller sees all lanes and coordinates their choices.
+For a restricted observation the same argument works after excluding
+actions impossible on the whole observation class. This product
+claim needs witnesses. Cover sizes alone need not multiply.
+
+\paragraph{Design question.}
+Can a range guard be chosen so that a mixed graph with quantized
+data and a separate sign reader needs only one result slot?
+The example below lets the controller choose any admissible policy
+in the declared family. A fixed scale, an independently supplied
+scale and a scale inferred from input statistics give different
+comparisons.
+
+\newpage
+\section{A local contract with two accuracy requirements}
+
+One lane has $k\ge2$ positions. At each position take three
+independent codes $a,b_1,b_2\in\{0,1,2,3\}$ representing
+$2x-3$ for code $x$, and one raw real endpoint $u_i$.
+Let $M=\max_i\abs{u_i}$ and assume $M\le R$. Choose one scale
+$s\in\{1,h\}$ for the $k$ endpoints, where
+\[
+ h=1+\delta,\qquad 0<\delta<1/6,\qquad 1+3h<R\le4h.
+\]
+Use the nearest of $s\{-3,-1,1,3\}$, with ties toward the inner
+level and a fixed sign at zero. Denote the endpoint code by $c$
+and the reconstruction by $Q_s(u_i)=s(2c-3)$.
+A local user of these codes requires
+\[
+ \max_i\abs{u_i-Q_s(u_i)}\le D(M).
+\]
+Here $D$ is nondecreasing, $1\le D\le h$, $D(0+)<h$, $D(0)=1$, and
+$D(M)=h$ for $M\ge4$. The local user does not send anything to
+the remote reader. This first requirement prevents an arbitrary
+choice of scale just to make the stream compressible.
+
+The remote reader needs the sign of $2a-3$ exactly and the two
+overlapping sums of the quantized data to absolute error $\delta$
+in each coordinate. With $b=b_1+b_2$, $p=a+b$ and $q=b+c$,
+the sums are
+\[
+             (2p-9,\quad 2q-9+(s-1)(2c-3)).
+\]
+These are two rows of a matrix applied to the four represented
+values. Only the last value has the variable scale. The remote
+error is relative to the quantized computation. Relative to the
+raw second sum the triangle inequality gives $D(M)+\delta$.
+This latter bound alone would define a different optimization.
+
+\paragraph{What a fixed compiler can do.}
+Scale 1 is legal up to $M=4$ and scale $h$ is legal when
+$D(M)=h$. Thus a threshold policy always exists. No fixed scalar
+alphabet of four reconstruction values can meet the local bound,
+even with arbitrary spacing. Choose $1+h<x<R-2h$. The five
+inputs $-R,-x,0,x,R$, used in constant blocks, require disjoint
+reconstruction intervals since $D(0)=1$ and $D\le h$.
+
+\paragraph{What a nominal label tells the receiver.}
+The triple $(p,q,\operatorname{sign}(2a-3))$ has 76 values.
+Different labels cannot share an answer since a nominal gap of
+two can shrink by at most $6\delta$. Within a label $c$ varies
+by at most one since $c-a=q-p$ and the sign fixes a pair of
+adjacent $a$ values. Thus one center per scale suffices.
+Across scales the nominal answer works for $c=1,2$. An outer
+$c=0,3$ at scale $h$ is incompatible with scale 1 since
+$3\delta>2\delta$. These facts also follow from the
+\href{what-a-scale-costs-at-fixed-output-error.pdf}{fixed-scale count}.
+
+\newpage
+\section{Three regimes and the value of an observation}
+
+Of the 76 labels, 32 force an outer endpoint, 20 force an inner
+one and 24 allow either. To count them, there are $4\cdot7\cdot4$
+triples $(a,b,c)$, with $2\cdot6\cdot3$ adjacent duplicates
+$(a+1,b-1,c+1)$ preserving sign and sums. There are no longer
+chains. Each outer value of $c$ gives $4\cdot7$ distinct labels
+of which $2\cdot6$ also allow the adjacent inner value. The two
+outer sets are disjoint.
+
+\begin{theorem}
+Write $N=76^k$, $I=20^k$, $O=32^k$, $J=44^k$.
+In the following table take the first applicable row.
+The two columns give the minimum message count per lane under
+full observation and under selection based only on $M$.
+\[
+\begin{array}{clcc}
+\toprule
+ & \text{Condition} & \text{Full} & \text{Maximum only}\\
+\midrule
+1 & D(m)=h\ \text{for all }m>2 & N+J-I & N+J-I\\
+2 & D(m)\ge m-h\ \text{for }2<m\le2h & 2N-I-O & 2N-I\\
+3 & \text{Otherwise} & 2N-I & 2N-I\\
+\bottomrule
+\end{array}
+\]
+The ranges of $m$ are restricted to $[0,R]$. Each count
+multiplies across independent lanes, including joint selection
+from the indicated observations.
+\end{theorem}
+
+\begin{proof}
+Every string of labels allowing all inner endpoints has a forced
+scale-1 witness. Use magnitudes $\eta>0$ so small that
+$h-\eta>D(\eta)$ and choose signs as required.
+Every string allowing at least one outer endpoint has a forced
+scale-$h$ witness. Set its outer magnitudes to $R$ and the others
+to $\eta$. At $R$, scale 1 fails since $R-3>h$.
+For each chosen label the three other codes can realize the
+required endpoint type. These witnesses are incompatible within
+a string if both exist, and always incompatible across strings.
+They require $J+(N-I)$ messages.
+
+In row 1 use scale 1 for $M\le2$ and $h$ otherwise.
+The smaller scale then gives only inner endpoints.
+One message per string suffices except for the $J-I$ strings
+allowing both an all-inner realization and an outer endpoint.
+This proves row 1.
+
+When row 1 fails there is some $2<m<2h$ with $D(m)<h$,
+by monotonicity. Any string allowing a mixture of inner and
+outer positions has a forced scale-1 witness. Give its outer
+positions magnitude $m$ and the others a sufficiently small
+positive magnitude. The latter exclude scale $h$. A mixture is
+possible for every string outside the two sets of sizes $I$ and
+$O$ since $k\ge2$. Each such string now needs two answers,
+giving $2N-I-O$ altogether.
+
+In row 2 choose $h$ if $M\ge2h$ or if every magnitude exceeds
+two. Otherwise choose 1. In the first case $D(M)=h$. In the
+second case with $M<2h$, every error at scale $h$ is at most
+$M-h$. In the remaining case scale 1 is legal and at least one
+endpoint is inner. Hence a string forcing every endpoint outer
+arises only at scale $h$. Strings forcing all endpoints inner
+need no scale. Two answers for every other string attain the bound.
+
+If only $M$ is observed, at the same $m$ used for a mixture the
+controller must choose 1 even on a block of all outer magnitudes
+$m$. Otherwise it would fail on a mixture with the same maximum.
+This restores the missing $O$ witnesses. The reasoning also holds
+for a controller observing all lane maxima since changing another
+position in one lane preserves the entire observation vector.
+
+In row 3 choose $2<m\le2h$ with $D(m)<m-h$. Magnitude $m$
+in every position rules out scale $h$ even under full observation.
+This again supplies all $O$ witnesses. The universal upper bound
+$2N-I$ follows by using the threshold at four and keeping both
+scale answers except on all-inner labels. The product argument
+in Section 1 applies to the witnesses in each column.
+\end{proof}
+
+\paragraph{Why a second test can help.}
+In row 2 a single small coordinate can prevent use of the larger
+scale. The maximum hides that coordinate. The extra
+predicate $\min_i\abs{u_i}>2$ distinguishes exactly the case
+needed by the construction. In row 1 there is no need to test
+the minimum. In row 3 even complete information cannot remove
+the extra witnesses. This is a distinction between the
+information needed to choose and that needed to return a result.
+
+\paragraph{The role of the scale family.}
+The table uses two uniform quantizers. A vector code, a larger
+fixed alphabet, average error or removal of the local user would
+change the problem. A stronger control is to allow every
+intermediate scale while keeping both accuracy requirements.
+
+\paragraph{A continuum of admissible scales.}
+Let $R=4h$ and $D(m)$ equal 1 through $t$ inclusive and $h$
+above $t$, where $0<t<4$. The rows apply to $t\le2$,
+$2<t\le1+h$ and $t>1+h$, respectively.
+\emph{All six minima still hold when the controller can choose
+any real scale $s\in[1,h]$.} To see this, keep the constructions
+and strengthen the witnesses. The nominal label separation still
+holds. A magnitude $4h$ forces $s=h$ since $4h-3s\le h$.
+For the mixed witness in rows 2 and 3 take
+$m=\min(t,2+\delta/2)$. Use $0<\eta\le\min(t,\delta/8)$
+for small entries, also imposing $\eta\le(m-2)/4$ when mixing.
+Unit tolerance there forces $s\le1+\eta$.
+Then $m>2(1+\eta)$, so every intended outer endpoint stays
+outer. Under maximum-only selection the same restriction on $s$
+holds on a block of all magnitudes $m$. The corrections for
+the smaller scales have magnitude at most $3\eta$. The competing
+outer witness differs there by at least $3\delta-3\eta>2\delta$.
+
+In row 3, for a string forcing every endpoint outer, use both
+magnitudes $\min(t,2+3\delta/2)$ and $2+3\delta/4$, with either repeated
+as necessary and signs chosen per label. Both lie below $2h$.
+At the larger magnitude even the largest inner level violates
+unit tolerance, hence $s\le1+\delta/2$ by the outer error bound.
+The smaller magnitude now also excludes the inner level, forcing
+$s\le1+\delta/4$. Thus at an outer position the gap from the
+scale-$h$ witness is at least $3(\delta-\delta/4)>2\delta$.
+The two magnitudes are essential to this argument. An intermediate
+scale could otherwise close the gap for a constant block.
+
+\paragraph{An independent restriction on the modes.}
+For comparison, suppose modes are supplied externally from
+$S\subseteq\{1,h\}^n$ independently of a full box of endpoint
+codes. For each string of $k$ labels a lane is sensitive if some
+outer endpoint is possible. For the set $T$ of sensitive lanes
+only their projected modes $\pi_T S$ matter. The exact count is
+\[
+  \sum_{T\subseteq\{1,\ldots,n\}}(N-I)^{|T|}I^{n-|T|}
+          \abs{\pi_T S}.
+\]
+For a fixed label array, transmit the projected mode. Conversely,
+choose an outer endpoint in every sensitive lane. Two different
+projections disagree at such a position, proving necessity.
+Applying this formula to all modes seen in a log can overestimate
+the cost if the codes and modes are dependent as in row 1.
+
+\newpage
+\section{From the envelope to an interface}
+
+Set $h=17/16$, $R=17/4$, $k=5$. Take $D(m)=1$ through a
+threshold $t$ inclusive and $h$ thereafter. The following counts
+also hold with BF16 inputs and reconstructions. For these thresholds use $\eta=1/128$, $m=65/32$ for the mixed witness
+and $67/32,131/64$ for the two outer magnitudes in row 3.
+Take $x=67/32$ for the fixed-alphabet test. All are representable. Centers can be
+chosen as nominal sums for inner-only ambiguity or as midpoints
+of the endpoint corrections at fixed scale. These numbers lie
+on the BF16 grid in the stated range.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$t$ & Messages, full & Extra bits, full & Extra bits, maximum only\\
+\midrule
+$2$ & $76^5+44^5-20^5$ & 0 & 0\\
+$33/16$ & $2\cdot76^5-20^5-32^5$ & 30 & 31\\
+$34/16$ & $2\cdot76^5-20^5$ & 31 & 31\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Extra bits are above a single 4096-bit packet for 128 independent
+lanes, with unrestricted joint encoding. For count $d$ the test
+is $\max(0,\lceil\log_2 d^{128}\rceil-4096)$. In the last two
+rows respectively, $2^{4125}<d^{128}<2^{4126}$ and
+$2^{4126}<d^{128}<2^{4127}$, by integer comparison.
+There is no free signal in the choice of packet time or route.
+
+\paragraph{Inverse design.}
+For real inputs, even with a continuum of scales, the same
+counts apply throughout each interval of $t$. With 0 to 29 extra
+bits the largest feasible threshold is 2. With 30 it becomes
+$1+h$ under full observation but remains 2 with maxima alone.
+With 31 every $0<t<4$ is feasible. A larger $t$ keeps the
+tighter error bound on more inputs. These are information limits
+with unrestricted coding. On a discrete grid the witnesses must
+exist. The table lists three such thresholds.
+
+\paragraph{A common payload.}
+Number the 76 labels from zero, putting the 32 forced-outer
+labels first. The first four labels in a lane need 25 bits.
+Take two low bits per label and pack the four remaining digits
+in radix 19, using $19^4=130321<2^{17}$.
+A label lookup has 256 possible four-code inputs.
+For fixed $h$ use the midpoint of the minimum and maximum
+corrections among the codes of that label. Endpoints differ
+by at most $2\delta$. Use nominal results at scale 1.
+
+\paragraph{Row 1, no neighboring path.}
+Combine the last label $j$ and scale in seven bits. Send $j$
+at scale $h$ and $44+j$ at scale 1. The latter requires
+$j\ge32$, so the ranges are 0 to 75 and 76 to 119.
+The last field recovers the scale for the entire lane.
+The word uses $25+7=32$ bits without requiring any agreement
+between neighbors. In general an anchor label with $L$ values,
+of which $f$ force one particular mode each, can carry a binary
+mode and the label in $w$ bits if $2L-f\le2^w$. This criterion
+counts legal pairs for that field. Other fields may allow a
+smaller joint code.
+
+\paragraph{Rows 2 and 3, independent scales.}
+Group four lanes. Their last labels also take 25 bits together.
+Five such groups of four labels and four explicit mode bits
+cost $5\cdot25+4=129$ bits. Since $d>2^{32}$, 129 is optimal
+for an independently decodable, fixed-width group. The 32 groups
+require one extra 32-bit word. The maximum alone suffices at this
+width even in row 2. A smaller answer alphabet need not justify
+an extra observation circuit.
+
+\newpage
+\section{Can an arbitrary scalar map match one slot?}
+
+Keep $R=4h$ and the threshold $t=2$. Allow each position to use
+\emph{any} deterministic scalar reconstruction $f(u)$ satisfying
+the local bound. It may have any number of levels and may differ
+by position. It cannot see another endpoint or the other matrix
+inputs. The return encoder still sees everything and can encode
+jointly. This competitor includes independent per-value scale
+selection. We now show that dependence on other values in the
+block is essential for the single slot.
+
+\begin{theorem}
+The minimum return alphabet in this scalar class is $88^{kn}$
+for $k$ positions and $n$ lanes. This also holds on the specified
+BF16 example. In particular $88^5>2^{32}$, whereas one block
+maximum and the construction of Section 4 suffice for 32 bits.
+\end{theorem}
+
+\begin{proof}
+Fix a sign and a first sum. In four cases across both signs
+there is one possible $b$, and in twelve cases there are two
+consecutive possibilities. Different cases are incompatible.
+Up to translation, the second result ranges over $C$ or
+$C\cup(C+2)$, where $C$ is the image of $f$. A message can
+cover an interval of length at most $2\delta$.
+
+Take the images $v_1,\ldots,v_4$ of $-4h,-3/2,3/2,4h$.
+By the local bound on constant blocks they are ordered with
+gaps larger than $2\delta$, and $v_1\le-3h$, $v_4\ge3h$.
+Thus four messages are necessary for the single case.
+Suppose five intervals cover the double case, even just on
+these inputs and zero. Order the intervals by their left ends,
+extending each to length $2\delta$. The four $v_i$ must use
+distinct intervals, each earlier than the interval for $v_i+2$.
+Thus $v_i$ uses interval $i$ and $v_i+2$ uses interval $i+1$.
+It follows that $v_{i+1}-v_i\le2+2\delta=2h$.
+Since their span is at least $6h$, equality holds throughout,
+so the four values are $-3h,-h,h,3h$.
+
+Every interior interval is now exactly $[v_i+2,v_{i+1}]$.
+The only interval meeting $[-1,1]$ is the third, starting at
+$1-\delta$. But $f(0)\in[-1,1]$ and $f(0)+2$ would then
+fall above that interval and below the fourth, which starts at
+$3+\delta$. This contradiction forces six messages. On this
+finite set the same number of incompatible witnesses exists.
+Select the least remaining value and discard all points through
+that value plus $2\delta$. Each discard is covered by one
+interval, and selected points are incompatible. Products give
+the lower bound $(4\cdot4+12\cdot6)^{kn}$.
+
+For equality use the nearest level from
+$\{-3h,-h,-1+\delta,h,3h\}$. This covers $[-2,2]$ to radius
+one and $[-4h,4h]$ to radius $h$. Four intervals cover the set
+by pairing $-h$ with $-1+\delta$. Six cover its union with its
+translate. Suitable centers are
+\[
+ -3h,\quad -h-\delta,\quad -1+\delta,\quad
+ 1,\quad 3h-\delta,\quad 3h+2 .
+\]
+They also work after translation to the requested sums.
+\end{proof}
+
+\newpage
+\section{A service test and its competing implementation}
+
+Assume one 128-entry input vector per frame. The inputs arrive
+in order $a,b_1,b_2,u_i$ for each of five positions, with two-bit
+codes and BF16 endpoints. One block occupies 20 frames. Consider
+a shared return link with one reserved 4096-bit slot per block.
+In rows 2 and 3 also reserve a simultaneous 32-bit path, or use
+a second slot. These are assumptions about available service.
+
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Frames inclusive & Operation on the first block\\
+\midrule
+0--19 & Capture inputs and accumulate threshold flags.\\
+20 & Finish selection for every lane.\\
+21--25 & Quantize endpoints and obtain one label per lane per frame.\\
+26--40 & Pack five radix blocks per four lanes, three steps each.\\
+41 & Send the result and any required extra word.\\
+42--56 & Unpack by successive quotient and remainder.\\
+57--61 & Reconstruct one position per lane per frame.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Repeat every 20 frames with distinct stages. This schedule
+allows a one-frame decision after capture and one-frame lookup
+including the preceding comparisons. A longer pipeline must
+meet the adjusted dependency and deadline tests. Capture takes $128\cdot5\cdot22$ bits,
+1760 bytes per block. Two banks allow overlap with the next
+capture. A set of seven-bit indices takes 560 bytes per side.
+Keep scale flags, packet registers and arithmetic state as well.
+A literal replicated label table uses 28 KiB. A decoder table
+with eight address bits (label and scale) and twelve output bits
+(two nominal sums, sign and a signed correction in sixteenths)
+uses 48 KiB across 128 lanes. Allow the correction addition and
+routing. None of these tables is a storage lower bound.
+
+For each group of four lanes allow one fixed multiply-add
+$19v+w$ per frame and a corresponding inverse at the receiver.
+For $0\le v<2^{17}$ the quotient is
+$\lfloor220753v/2^{22}\rfloor$, since $19\cdot220753=2^{22}+3$
+and the excess over $v/19$ is less than $1/19$.
+The remainder uses that quotient. The schedule assumes that the
+dependent steps sustain one per frame. A programmable unit with
+the same access, arithmetic and timing suffices. Row 1 needs only
+four radix blocks and permits entirely lane-local packing.
+
+\paragraph{Stop conditions.}
+With two free slots, sending $128(5\cdot8+1)=5248$ raw bits
+including the modes can avoid the packing stages. If the extra
+word travels in a second frame, charge that slot and delay decoding
+or move the mode slot earlier if the release permits. With one slot and no side path rows 2
+and 3 are infeasible for this deadline even for a nonlinear
+encoder. No measured latency, model quality or silicon advantage
+follows. A usable application must identify both users, their
+actual error obligations, the reachable support, and a contested
+slot after the best legal compiler schedule.
+\end{document}

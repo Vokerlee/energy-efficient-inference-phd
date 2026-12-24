@@ -20,6 +20,12 @@ not inferred from a trained task. A shared mode per lane pair fits
 The proof prices legal inputs and the packet. It does not measure
 the time to form, transfer or decode a packed result.
 
+The [selection theorem](results.md#scale-selection-and-the-return-slot)
+uses the same nominal labels but adds a raw endpoint and a local
+accuracy requirement. Its policy bounds and schedule are derived
+analytically. The earlier finite check does not test that policy
+on a model.
+
 ## Window label check
 
 [Full output sets and packing](https://github.com/Vokerlee/tensor-inference-experiments/blob/de291203c2d30cb4a1a69ecd6904ca5537aef1bd/reports/statistics/2026-12-24-window-consumers/README.md) check

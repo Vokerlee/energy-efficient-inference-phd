@@ -7,6 +7,36 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Scale selection and the return slot
+
+[Joint choice and return](../notes/core/when-a-range-test-removes-the-scale-field.pdf) · [TeX](../notes/core/when-a-range-test-removes-the-scale-field.tex) ·
+[Prior numerical check](applications.md#scale-and-window-check)
+
+A block decision changes the possible answers even with no shared
+mode across lanes. First determine the actions allowed by the local
+user. The remote code must cover one acceptable answer for each
+input after that choice. With a restricted observation the action
+must work throughout its observation class. Disjoint witnesses and
+an attaining policy give matching bounds including joint encoders.
+
+For two overlapping reductions and a sign, let a block of five
+endpoints retain unit absolute error through magnitude t and
+allow h = 17/16 thereafter. With real inputs up to 4h and scales
+anywhere in [1,h], a 4096-bit slot for 128 lanes admits t up to 2.
+Thirty more bits raise the limit to 1+h with a second range test.
+Maxima alone cannot use those thirty bits to raise t. With 31
+extra bits every threshold in (0,4) fits under unrestricted coding.
+Independent groups of four instead need 32 extra bits beyond t = 2.
+An explicit return schedule prices storage and the neighboring path.
+
+At t = 2 a scalar map of each endpoint in isolation needs at least
+88 distinct responses per position even with unrestricted levels.
+Five levels attain that bound. The block maximum permits one
+32-bit word per lane including the hidden mode. The comparison
+requires two independent quality obligations. It does not exclude
+more general vector representations or establish a trained graph
+with these obligations. The counts and schedule are analytic.
+
 ## Scale metadata at fixed error
 
 [Exact error and scale cost](../notes/core/what-a-scale-costs-at-fixed-output-error.pdf) · [TeX](../notes/core/what-a-scale-costs-at-fixed-output-error.tex) ·
