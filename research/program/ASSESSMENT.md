@@ -15,13 +15,13 @@ are reported in the conversation unless saving is explicitly requested.
 ## V1
 
 **Answer.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
-attains all storage cuts with equal packet alphabets and a paid
-source. [Late control](../results.md#when-an-address-can-replace-advance-information)
-can replace early knowledge by disjoint omissions.
+attains all cuts for equal alphabets and paid replay. [Late control](../results.md#when-an-address-can-replace-advance-information)
+uses disjoint omissions.
+[Compilation](../results.md#storage-and-traffic-in-one-program)
+prices each prefix.
 [Replay](../results.md#replay-control) prices
 control.
-[Exact traffic](../results.md#matrix-panel-traffic) links arithmetic
-order to operand placement.
+[Exact traffic](../results.md#matrix-panel-traffic) links order to placement.
 [Row splitting](derivations/activation-panel-residency.md)
 can suffice for A8.
 [Two instants](../results.md#two-instants-and-both-copy-directions)
@@ -42,42 +42,43 @@ tests balanced codes.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Price transient state while encoding the packet stream.
+**Missing.** Test recomputation against a live source.
 
 **Reviewed through.** [V1-043](history/V1.md#v1-043).
 
 ## V2
 
-**Answer.** [Approximation](../results.md#distortion-under-limited-early-memory)
+**Answer.** [One program](../results.md#storage-and-traffic-in-one-program)
+trades storage for replies at two scales.
+[Approximation](../results.md#distortion-under-limited-early-memory)
 and [scale choice](../results.md#scale-choice-across-a-stream-boundary)
 price early state.
-[Group overlap](../results.md#early-group-release) prices partial sums.
+[Group overlap](../results.md#early-group-release) prices sums.
 [Early service](../results.md#one-test-for-early-and-late-service),
 [precision](../results.md#precision-by-producer-order) and
 [release](../results.md#graph-release) depend on order.
 [One event](../results.md#one-global-dependency) prices repeated DAGs.
 [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
-derive hardware from lifetimes and service windows.
+link lifetimes to ports.
 [Common layouts](../results.md#information-for-the-accumulator)
-depend on possible receiver groups.
-[Slots](../results.md#when-storage-replaces-prior-knowledge) trade for
-advance flags. [Reader directions](../results.md#reading-before-overwrite)
-price one-write streams.
+depend on reader sets.
+[Slots](../results.md#when-storage-replaces-prior-knowledge) replace flags. [Reader directions](../results.md#reading-before-overwrite)
+price one pass.
 
 **Basis.** [Overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
-[precision and order](../results.md#precision-and-issue-order),
+[order](../results.md#precision-and-issue-order),
 [receiver tests](SERIES.md#representation),
 [collective error](../results.md#collective-error),
 [deadline](../results.md#one-output-deadline),
-[prior interaction results](history/V2.md),
+[interactions](history/V2.md),
 [family](../../notes/core/price-of-generality.tex),
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Relate the bound to a task requirement.
+**Missing.** Justify separation after vector operations.
 
-**Reviewed through.** [V2-188](history/V2.md#v2-188).
+**Reviewed through.** [V2-189](history/V2.md#v2-189).
 
 ## V3
 
@@ -138,9 +139,11 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [Early A4](../applications.md#causal-activation-scales)
-fits one integer input with a 65-byte half. Late selection wins on error.
-[Reuse](../results.md#reuse-and-the-projection-deadline) can meet a deadline.
+**Answer.** [Record placement](derivations/activation-record-placement.md)
+trades reply width for local updates.
+[Early A4](../applications.md#causal-activation-scales)
+fits 65 bytes per half. Late choice cuts error.
+[Reuse](../results.md#reuse-and-the-projection-deadline) can meet time limits.
 [Bypass](../results.md#regeneration-across-residual-blocks) favors older state.
 [Selection](../results.md#scale-selection-and-the-return-slot) depends on width.
 [Serial issue](../results.md#projection-service) can work in SDXL.
@@ -156,13 +159,13 @@ price switches and copies.
 [recomputable data](../results.md#recomputable-data),
 [service](SERIES.md#service), [family](SERIES.md#family),
 [precision proposal](derivations/graph-to-precision-design.md)
-and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-design).
+and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 
 [Return](../applications.md#volume-return-path),
 [queues](../applications.md#interleaved-returns) and
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Validate task quality and binding service.
+**Missing.** Show a shortage after software alternatives.
 
 **Reviewed through.** [V5-022](history/V5.md#v5-022).

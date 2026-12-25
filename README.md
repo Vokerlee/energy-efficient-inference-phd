@@ -15,6 +15,10 @@ the equal-alphabet condition.
 [Late address control](notes/core/when-late-address-control-replaces-early-information.pdf)
 identifies when a program can reach the same retained size even
 if the numerical request arrives after encoding.
+[Compiling the record](notes/core/compiling-activation-storage-through-a-late-choice.pdf)
+also prices memory during production and the reply link.
+[Placement](research/program/derivations/activation-record-placement.md)
+shows when equal traffic still requires different ports.
 
 [What survives the final convolution?](notes/core/when-the-last-projection-needs-the-early-channels.pdf)
 A trained SDXL suffix can require more information than three

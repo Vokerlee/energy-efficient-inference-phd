@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Packed activation stream
+
+The [calendar check](https://github.com/Vokerlee/tensor-inference-experiments/blob/4d6e62f2fcdfa3dd59fb19b8e9ff64894e0ebbe5/reports/statistics/2026-12-25-activation-prefix-storage/README.md)
+compared 190,208 choices of omissions and groupings. One compiled
+program attained every prefix minimum in each of 5,492 feasible
+cases. Another 14,251 full-slot-rank cases failed the initial
+matching test. The [proof](results.md#storage-and-traffic-in-one-program)
+covers adaptive programs beyond this enumeration.
+
+A [packed implementation](https://github.com/Vokerlee/tensor-inference-experiments/blob/d314dd9eb94a36aaa1cbaefca7df67d4c304ff8b/reports/statistics/2026-12-25-activation-prefix-storage/README.md#packed-execution-of-the-17-row-case)
+sent the compiled rows over an explicit byte interface. With two
+early bits the largest group needs four 80-byte and twelve 64-byte
+replies. With a writable record at the source the same 1,088 bytes
+can be sent in seventeen 64-byte transfers. The last uses no extra
+read. The first path needs its initial record at the receiver.
+The [design comparison](program/derivations/activation-record-placement.md)
+accounts separately for moving this record. The example verifies
+output identity on specified patterns, without task or device timing.
+
 ## Adaptive read test
 
 The [independent decoder search](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md)

@@ -137,16 +137,17 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** The hardest graph may underprice a shared device.
+**Conclusion.** One graph can underprice a device.
 Safe modes can miss useful error. Early information can trade directions
-for live rows. Small errors can jointly force adaptive issue. Shared
-signs allow cancellation. Moving a transformation can restore fixed issue.
+for live rows. Small joint errors can force adaptive issue. Signs can cancel.
+Moving an operation can restore fixed issue.
 [Requests](history/V2.md#v2-173), [prefetch](history/V2.md#v2-174),
 [recovery](history/V2.md#v2-175), [dialogue](history/V3.md#v3-015)
 and [service](history/V2.md#v2-184) depend on shared fields.
-[Replay](history/V2.md#v2-185) prices whole records at a final observation.
-A [late scale](history/V4.md#v4-021) trades extra reads for a
-narrow weight-dependent sum.
+[Replay](history/V2.md#v2-185) prices final records.
+[Compilation](history/V2.md#v2-189) prices earlier occupancy
+and the [location of recovery](derivations/activation-record-placement.md).
+A [late scale](history/V4.md#v4-021) trades reads for a narrow sum.
 
 **Basis.** [Collective error and bypass](history/V2.md#v2-171),
 [common deadline](history/V2.md#v2-170),
@@ -173,5 +174,5 @@ requires reservations and a legal program per closed choice. Neither
 excludes other routes. Safe masks need not be minimal. Representative
 sets assume known curves. Archives remain development evidence.
 
-**Reopen when.** A joint placement and order decision follows from
-the bound or a domain changes the admissible future responses.
+**Reopen when.** A domain fixes the output distinctions and a binding
+read shortage survives the best admissible program.

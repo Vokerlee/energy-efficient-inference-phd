@@ -7,6 +7,44 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Storage and traffic in one program
+
+[Proof](../notes/core/compiling-activation-storage-through-a-late-choice.pdf) · [TeX](../notes/core/compiling-activation-storage-through-a-late-choice.tex) ·
+[Execution](applications.md#packed-activation-stream) ·
+[Placement decision](program/derivations/activation-record-placement.md)
+
+The output of a matrix branch and a vector branch can identify
+a quantized row jointly. Even a change from a leaky rectifier to
+ReLU can destroy this property. Start from the required outputs,
+then ask which live copies the program can actually read.
+
+With independent packets, a common set of representatives,
+different response cells there and all reads after the last write,
+fix the final record to the minimum attainable with early knowledge.
+Give each packet R−1 mandatory copies for R requests, and each
+slot R copies. If the mandatory copies match, offer the last copy
+of each packet in producer order. After D rejections exactly
+ceil(D/R) cells are necessary at that prefix. One grouping and
+assignment attains every such minimum. Free production order can
+defer the first live cell. Unequal packet alphabets need a new test.
+
+When each pair of labels distinguishes a common larger set and
+the response cells differ everywhere, a second bound prices the link.
+With k omissions per request, at least (R−1)k replies on one input
+must distinguish that larger set, even under adaptive addressing.
+This assumes a packet-local sender and no extra reads. The same
+program attains the worst-case bound when its pair alphabets fit.
+State at the source changes the available interface.
+
+For two possible scales with m individual labels and q joint pairs
+per packet, section 5 proves a sharper statement. If the two
+omission sets can be disjoint and cells differ everywhere, late
+addresses save k log₂(q/m) bits of retained information over blind
+addresses. At those two optima the additional reply information
+is exactly the same amount. This holds for packet-local replies
+without assuming a common transversal for the two scales. It does
+not equate the physical costs of storage and communication.
+
 ## When an address can replace advance information
 
 [Late control](../notes/core/when-late-address-control-replaces-early-information.pdf) · [TeX](../notes/core/when-late-address-control-replaces-early-information.tex) ·
