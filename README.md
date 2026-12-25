@@ -22,12 +22,12 @@ The [evidence](research/applications.md#e2m1-storage) uses SANA
 activations, separately from the SDXL work bound.
 [The same matrix reader](notes/core/when-reuse-substitutes-for-an-activation-codec.pdf) tests both
 layouts. Retaining seven lines changes the timing decision.
-The [activation analysis](research/results.md#activation-effects-with-quantized-weights)
-separates that delivery question from the effect of quantization itself.
-[One scale decision](research/results.md#scale-choice-across-a-stream-boundary)
-can require state even for discarded activations. An
-[early conversion](research/results.md#early-activation-conversion)
-fits two local scales on one integer operand.
+
+[Activation precision after weight conversion](research/program/README.md#which-activation-result-must-survive)
+links [the numerical interaction](research/results.md#activation-effects-with-quantized-weights)
+to a [two-scale integer input](research/results.md#early-activation-conversion)
+and bounds [approximate reproduction](research/results.md#distortion-under-limited-early-memory)
+under a fixed memory budget.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

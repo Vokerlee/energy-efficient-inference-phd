@@ -15,13 +15,19 @@ derivation collections remain reference material, not required startup reading.
 | Can a producer restore them? | [Residual paths](../results.md#regeneration-across-residual-blocks) change what to retain. [Group overlap](../results.md#early-group-release) leaves a leading cost. | Direct products and specified forms of persistent state. |
 | Can precision change that decision? | [Scale storage](../results.md#scale-storage-and-access) depends on the allowed scales and access order. [Matrix delivery](../results.md#reuse-and-the-projection-deadline) can favor a wider code. | One fixed FP4 contract in SANA. The initial conversion and the BF16 SDXL comparison are separate. |
 
-For [activation precision after weight conversion](../results.md#activation-effects-with-quantized-weights),
-separate stored codes, current scales and final class margins.
-[Two scales](../results.md#scale-choice-across-a-stream-boundary)
-show how the choice of error metric changes the required storage.
-[An early rule](../results.md#early-activation-conversion) trades
-information for a different approximation. [Measured comparisons](../applications.md#causal-activation-scales)
-include a stronger delayed alternative.
+### Which activation result must survive?
+
+The software chooses eligible consumers. The [hardware interface](../../literature/topics/04-dynamic-activation-quantization.md#what-is-dynamic-when-the-weights-are-already-quantized)
+can measure a current range. The information required depends on what the program promises.
+
+| Required result | Consequence for the design | Evidence boundary |
+|---|---|---|
+| Final network decision | [Weight and activation effects](../results.md#activation-effects-with-quantized-weights) can reverse a margin jointly. | [Four complete paths](../applications.md#activation-transfer) test other policies than the proposed early encoding. |
+| Matrix output on the same wide activation | [Changing the loss](../results.md#scale-choice-across-a-stream-boundary) changes the cost of a scale bit. [Early conversion](../results.md#early-activation-conversion) fits one integer argument. | [Observed differences](../applications.md#causal-activation-scales) concern one contribution to each output. |
+| Emulation of an existing quantizer | [A memory bound](../results.md#distortion-under-limited-early-memory) survives approximate answers. | [The 65-byte program](../applications.md#response-profile-program) uses a specified finite law, without a model-quality claim. |
+
+These comparisons share a question about early state. Their errors cannot be substituted for each other.
+
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
 family of policies. A separate lower bound applies even to scalar

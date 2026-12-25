@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a lower bound for a delayed activation conversion survive when approximations are allowed?
-- **Known.** [Two activation scales](../results.md#early-activation-conversion) fit one byte-wide integer argument with a 65-byte first record. Exact late selection can need more information. A [stronger late program](../applications.md#causal-activation-scales) has smaller matrix error. No full-network conclusion follows.
-- **Next.** Replace exact distinguishability by a quantitative bound on response distortion at the same memory budget. State the observable, input law and available side information.
-- **Stop.** Do not introduce a new device operation without a task requirement and a binding storage or service limit. Keep the software version as a baseline.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Which distinctions survive an actual downstream reader, and which state is already paid for by a live branch?
+- **Known.** [Three quality targets](README.md#which-activation-result-must-survive) separate an application decision, matrix loss and emulation of a late scale rule. [Approximation](../results.md#distortion-under-limited-early-memory) has a positive error floor on a finite family. The [early integer program](../applications.md#causal-activation-scales) has no end-to-end guarantee.
+- **Next.** Fix the required reader and access order. Compare retention, another read and early conversion using the same output requirement. Include the strongest program sharing an existing wide activation.
+- **Stop.** Do not add a precision sweep or a device operation based on local error alone. If a surviving copy serves the reader on time, price its access before claiming new storage.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Allow state shared across targets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The error metric can force early storage. | Price approximate control on reachable inputs. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Ordered responses price approximate control. | Relate the bound to a task requirement. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A stable width can hide a change of class. | Test which scale changes reach a reader. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
 | [V5 · Application](ASSESSMENT.md#v5) | A first scale can be fixed in 65 bytes. | Validate task quality and binding service. |

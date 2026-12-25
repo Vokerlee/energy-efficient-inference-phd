@@ -172,14 +172,14 @@ attributing any gain to a bank switch.
 
 ## Quality
 
-**Conclusion.** [Collective error](../results.md#collective-error)
-can force retention even for individually negligible terms. Shared signs
-can make one sum sufficient. The [routing test](../results.md#routing-and-retention)
-can force partial selection. For [finite codes](../results.md#finite-activation-codes)
-the channels reaching their limits together determine how quickly
-payload precision must grow when the selector is missing.
-For a [shared input](../results.md#shared-matrix-producer), project
-the output rows onto the score tie plane before applying this test.
+**Conclusion.** Distinguish [late codes](../results.md#distortion-under-limited-early-memory),
+[matrix loss](../results.md#scale-choice-across-a-stream-boundary)
+and [network decisions](../applications.md#activation-transfer).
+[Small errors](../results.md#collective-error) can jointly force retention.
+[Routing](../results.md#routing-and-retention) may need partial selection.
+[Finite codes](../results.md#finite-activation-codes) depend on simultaneous
+extremes. For [shared inputs](../results.md#shared-matrix-producer),
+first project onto the score tie plane.
 
 **Basis.** [Error direction](../../notes/supporting/activation-error-direction.tex)
 and [joint compatibility](../../notes/core/joint-compatibility-of-receiver-responses.tex)

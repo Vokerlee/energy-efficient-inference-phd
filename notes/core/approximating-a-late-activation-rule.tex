@@ -1,0 +1,274 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\hypersetup{hidelinks}
+\title{Approximating a late activation rule\\
+\large A memory--distortion bound and a program for the same budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A part of an activation vector arrives before its quantization
+scale can be finalized. Exact emulation of a delayed encoder
+can require a large early record. Could a controller with much
+less memory reproduce it to arbitrary accuracy? We give bounds
+for a finite family of monotone responses. They also apply if
+the early record combines coordinates arbitrarily. The target
+is a specified delayed numerical rule, rather than a prediction
+about task quality.
+
+\section{An observation problem}
+
+A prefix contains $n$ coordinates. Each is drawn independently
+and uniformly from $M$ ordered levels. A later input chooses
+one of $p$ probes, independently and uniformly. Probe $j$ asks
+for the vector $Q_j(x)$ with entries $q_j(x_i)$, where each
+$q_j$ is a nondecreasing integer-valued function. The profiles
+$(q_1(v),\ldots,q_p(v))$ must be distinct for distinct levels $v$.
+A program retains at most $B$ bits before learning the probe.
+This includes all prefix-dependent messages or stored state.
+It cannot return to the original input. Static tables are free.
+
+For the requested probe $J$, let $\widehat Q_J$ be the program's
+answer. Define total expected squared error, in response units,
+\[
+   D=\mathbb E\|\widehat Q_J-Q_J(X)\|_2^2.
+\]
+The expectation includes the random prefix $X$ and probe $J$.
+A real reconstruction is allowed even though the targets are
+integers. No independence is assumed between output errors.
+
+\section{A lower bound that survives approximation}
+
+\begin{theorem}
+For $0<r<1$, put $Z_r=(1+r)/(1-r)$. Every program obeys
+\[
+  D\ \ge\
+  \frac{[n\log_2(M/Z_r)-B]_+}{2p\log_2(1/r)} .
+\]
+Here $[x]_+=\max(0,x)$. If the program must answer with
+integers in the target units, the lower bound doubles.
+\end{theorem}
+
+\begin{proof}
+Fix all independent random coins. The result holds for every
+fixed program, so averaging will preserve the bound.
+Use the integer label $a(v)=\sum_j q_j(v)$. Distinctness and
+monotonicity make $a$ one-to-one. The changes between any two
+levels have a common sign across probes. Since integer squares
+dominate absolute values,
+\begin{equation}
+ \sum_{j=1}^p\|Q_j(x)-Q_j(x')\|_2^2
+ \ \ge\ \|a(x)-a(x')\|_1 ,
+ \label{eq:profile}
+\end{equation}
+where $a$ acts coordinatewise.
+
+\paragraph{Counting around an arbitrary center.}
+For a nonempty prefix class $C$ and any $z\in\mathbb Z^n$,
+\[
+ \sum_{x\in C}r^{\|a(x)-z\|_1}
+ \le \left(\sum_{k\in\mathbb Z} r^{|k|}\right)^n=Z_r^n .
+\]
+Injectivity gives the inequality. Convexity of $r^t$ implies
+that the uniform mean distance in this class is at least
+\[
+ \frac{\log_2|C|-n\log_2 Z_r}{\log_2(1/r)} .
+\]
+There are at most $2^B$ classes of equal early state.
+Weighting by their probabilities, the mean of $\log_2|C|$
+is at least $n\log_2 M-B$, by convexity of $t\log_2 t$.
+The bound permits a separate center for each class.
+
+\paragraph{Arbitrary real answers.}
+Conditioned on a class, draw two independent prefixes $X,X'$
+from it. For each probe any common real answer incurs expected
+squared error at least
+$\tfrac12\mathbb E\|Q_j(X)-Q_j(X')\|_2^2$ in that class.
+This follows by expanding about the conditional mean.
+Apply \eqref{eq:profile} and use the counting inequality with
+$z=a(X')$, conditioning first on $X'$. Divide by $p$.
+
+\paragraph{Integer answers.}
+Now the answers for every possible probe are integer vectors.
+Take $z=\sum_j\widehat Q_j$ in each class. The triangle inequality
+and the integer square bound give
+\[
+ \sum_j\|Q_j(x)-\widehat Q_j\|_2^2\ge\|a(x)-z\|_1 .
+\]
+This removes the factor of two. Nonnegativity completes both
+arguments.
+\end{proof}
+
+This bound is positive for every $B<n\log_2 M$ for a suitable
+$r$. It prices a continuous relaxation of the exact response
+requirement. Its numerical size, not positivity alone, matters.
+
+\section{A finite activation instance}
+
+Use the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-lift/prefix.json}{verified profile representatives}
+from the \href{https://github.com/Vokerlee/energy-efficient-inference-phd/blob/ab6eb9d384e655f0e8fcb1e4ef3fc760f1347a75/notes/core/two-activation-scales-on-one-integer-dot.pdf}{two-beat scale analysis}.
+There are $n=127$ variable BF16 entries and one fixed entry
+equal to one. The second beat has 32 entries equal to a peak
+$P_j=(170+j)/64$ and 96 zeros, for $1\le j\le21$.
+The \href{https://arxiv.org/html/2611.32096v1}{token anchor}
+uses the group scale
+\[
+  s_j=3\,\operatorname{up}_{16}(P_j/56),\qquad
+  q_j(v)=\operatorname{RNE}(v/s_j).
+\]
+Here $\operatorname{up}_{16}$ rounds upward to binary16 and
+$\operatorname{RNE}$ rounds to the nearest integer with ties to
+even. The peak convention and the fixed first-beat entry
+make the first multiplier 3. All first entries are covered.
+The same responses hold for the two clipping extensions on this
+family. The 21 probes give $M=132$ distinct profiles. Choose
+one early level per profile. The fixed entry needs no storage.
+
+With $B=520$ bits and $r=1/2$ the lower bound for real answers is
+\[
+ D \ge \frac{127\log_2 44-520}{42}>4 .
+\]
+Here a unit is one integer step of the delayed code. For a
+decoded real answer, divide it by $s_j$ before comparison.
+In particular, the lower bound still applies if the program
+selects a different scale or a different numerical format.
+In original activation units multiply the lower bound by
+$\min_j s_j^2$. The loss is measured against the delayed
+response, which itself contains quantization error.
+
+\section{An explicit program with 65 bytes}
+
+The following construction uses the same finite law, and no
+matrix query. The sum label $a(v)$ lies between 0 and 139.
+Indeed the maximum code is at most 7 for the first 13 probes
+and at most 6 for the last eight since $P_j\ge184/64$ there.
+
+\begin{lemma}
+For two levels whose labels differ by at most 8, their squared
+profile distance equals the absolute difference of labels.
+\end{lemma}
+\begin{proof}
+The largest to smallest scale ratio is at most
+$(191/171)(1+2^{-10})<13/11$.
+If some probe changes from $k$ to at least $k+2$, the two
+inputs bracket the thresholds $(k+1/2)s_j$ and $(k+3/2)s_j$
+with $0\le k\le5$. For a smaller scale the second threshold
+lies strictly between these endpoints, and for a larger scale
+the first one does. This follows from
+$(k+3/2)/(k+1/2)\ge13/11$. An equal scale produces the same
+two changes. Thus every other probe changes by at least one.
+The sum label would change by at least 22. In the claimed
+range every probe therefore changes by zero or one in magnitude.
+Use monotonicity to add those changes.
+\end{proof}
+
+Give 115 coordinates four bits each, and 12 coordinates five
+bits each. Partition the 140 possible sum labels into contiguous
+bins according to the table. The encoder records the bin of each
+label, using $115\cdot4+12\cdot5=520$ bits. The decoder uses
+the requested entry of the mean profile within the bin for
+real output, or of a median profile for integer output. Both
+tables can be prepared from the scale rule. No network weights
+or training sample are needed.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Bits & Bin counts and lengths & Real cost bound & Integer cost bound\\
+\midrule
+4 & $12\times9,\ 4\times8$ & 202 & 304\\
+5 & $12\times5,\ 20\times4$ & 98 & 152\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a full bin of $k$ consecutive labels,
+the sum of squared distances to the mean equals the sum of
+unordered pair distances squared divided by $k$. By the lemma
+this equals $(k^2-1)/6$. The sum of distances squared to
+a median profile equals $\lfloor k^2/4\rfloor$.
+For a bin with gaps, write these same pair and median sums
+as contributions from cuts between consecutive integer labels.
+A cut with $l$ occupied labels to its left and $u$ to its right
+contributes $l u/(l+u)$ to the mean cost and $\min(l,u)$ to
+the median cost. Both expressions are nondecreasing in each
+count. Thus filling all positions in this arithmetic bound
+gives an upper bound even if some labels never occur.
+An empty bin costs zero.
+
+Divide by $132\cdot21$ to convert the costs to expectations
+over one coordinate and a probe. Denoting the best possible
+total errors at 65 bytes by $D^*_{\rm real}$ and $D^*_{\rm int}$,
+we have
+\[
+\begin{aligned}
+ 4 &< D^*_{\rm real}
+      \le \frac{115\cdot202+12\cdot98}{132\cdot21}<9,\\
+ 8 &< D^*_{\rm int}
+      \le \frac{115\cdot304+12\cdot152}{132\cdot21}<14 .
+\end{aligned}
+\]
+These are bounds on the sum across 127 variable entries,
+averaged over early inputs and the late probe. They are not
+per-entry errors or measurements on natural images.
+
+\paragraph{A packed implementation.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4dc29981f468e10be1dd3172dcfd6f77915542dd/reports/statistics/2026-12-25-activation-profile/README.md}{independent rational check}
+implements the program. It uses longer bins first, then
+the shorter ones. At a median tie it chooses the upper median.
+Each 65-byte record contains the 127 indices only. The decoder
+reads a bin and the current probe, without revisiting the input.
+Enumeration gives the following exact total errors for this
+particular construction.
+\[
+  D_{\rm mean}=\frac{1285769}{155232},\qquad
+  D_{\rm median}=\frac{34721}{2772}.
+\]
+It suffices to cycle through all levels at each coordinate
+and through all probes. Linearity of expectation recovers the
+product-law cost because each output coordinate of this program
+uses only its own index and the common probe. This shortcut
+would be insufficient to test a joint encoder.
+The static table and lookup service are outside the 65 bytes.
+
+\section{What changes at a different reader?}
+
+\paragraph{Matrix before rounding.}
+Restrict the variable coordinates to $n$ linearly independent
+columns of a matrix $C$. Compose the reference code answers
+with that matrix, keeping all other channels fixed. For an
+arbitrary real output estimate the pairwise proof still works,
+with the real lower bound multiplied by
+$\sigma_{\min}(C)^2$, the squared least singular value.
+A common offset known given the probe cancels. The verified
+integer banks have 96 independent columns. With $n=96$,
+$r=1/4$ and $B=520$, the scalar factor before the singular
+value exceeds one. A small singular value may nevertheless
+make the bound weak. A subsequent nonlinear operation requires
+a new separation argument.
+
+\paragraph{Other edges of a graph.}
+If the program has a separate prefix-dependent label of at most
+$h$ bits, replace $B$ by $B+h$. If a retained skip already
+contains the original data and can supply them on time, exact
+reconstruction may need no additional record. A late probe
+correlated with the prefix changes the assumed distribution.
+In particular these bounds cannot be used to predict the
+error of an entire deployed network without measuring its inputs.
+
+\paragraph{Basis.}
+The proof uses elementary counting and conditional squared error.
+For the broader problem of functional source coding with decoder
+side information, see
+\href{https://arxiv.org/abs/2204.02586v2}{Basu, Seo and Varshney}.
+The result here uses ordered integer responses and a finite
+expected-error criterion. The constructive program is a comparison
+for that criterion. It is not the earlier integer-compatible
+activation algorithm.
+\end{document}
