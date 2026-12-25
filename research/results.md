@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One schedule for every storage cut
+
+[Activation schedule](../notes/core/from-output-accuracy-to-an-activation-schedule.pdf) · [TeX](../notes/core/from-output-accuracy-to-an-activation-schedule.tex) ·
+[Direct check](applications.md#retention-compiler)
+
+Prove that a label suffices for a packet and give equally many
+distinguishable raw representatives at the required output. With a
+common label count across packets and a separately paid raw copy,
+the minimum extra cells at any boundary are the pending packet
+count minus the maximum matching to later legal reads. Even
+adaptive queries and arbitrary joint encoders need that state.
+Assign opportunities in reverse time, with a private opportunity
+at birth, to attain all those minima simultaneously.
+
+The same calculation at an exact or tolerated output can select
+different hardware. It requires the stated availability of every
+read and an appropriate product of test inputs. One two-bit and
+one one-bit packet suffice to defeat the simultaneous claim for
+unequal widths. A late request that changes the reads needs a
+separate test.
+
 ## Distortion under limited early memory
 
 [Approximate responses](../notes/core/approximating-a-late-activation-rule.pdf) · [TeX](../notes/core/approximating-a-late-activation-rule.tex) ·

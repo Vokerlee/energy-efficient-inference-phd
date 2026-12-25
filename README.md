@@ -7,6 +7,12 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[From output accuracy to one schedule](notes/core/from-output-accuracy-to-an-activation-schedule.pdf)
+starts with a final numerical requirement and returns a storage
+profile and read assignment for an already live source.
+The same assignment reaches the minimum at every cut under
+the equal-alphabet condition.
+
 [What survives the final convolution?](notes/core/when-the-last-projection-needs-the-early-channels.pdf)
 A trained SDXL suffix can require more information than three
 BF16 words per early site. [Replay control](notes/core/how-many-replay-plans-does-a-decoder-need.pdf)

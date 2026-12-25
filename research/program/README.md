@@ -9,6 +9,11 @@ derivation collections remain reference material, not required startup reading.
 
 ### What can replace local memory?
 
+[One schedule for every cut](../results.md#one-schedule-for-every-storage-cut)
+starts with a final output and a live source. It gives the extra
+memory needed under a fixed calendar, including which later reads
+replace local copies.
+
 | Decision | Established result | Boundary |
 |---|---|---|
 | Which distinctions survive? | [Final answers](../results.md#whole-vector-replay) can force retention even after a projection. [Trained weights](../applications.md#trained-terminal-test) retain a weaker [replay bound](../results.md#replay-control). | The operator admits more inputs than a generator may reach. |

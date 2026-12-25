@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[A schedule from the receiver](results.md#one-schedule-for-every-storage-cut)
+derives the extra storage needed when another branch keeps the source.
+
 [Which addresses must remain selectable?](results.md#replay-control)
 relates the [trained projection](results.md#trained-terminal-contrast)
 to replay. A tighter prediction requires a common request.
