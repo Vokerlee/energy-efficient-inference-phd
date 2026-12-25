@@ -15,6 +15,11 @@ output distinguishes the earlier sites across such a cut. Then test
 [patch scheduling](../papers/2021-lin-mcunetv2.md) with its
 actual repeated work before requiring more physical memory.
 
+[Retiming with shared fanout](../papers/1991-leiserson-retiming.md)
+gives the weighted maximum over shared consumers. When moving a strip
+boundary through a graph, first check whether one numerical record
+can actually serve those consumers.
+
 ## Other mapping comparisons
 
 [Dickenstein and Tobis](../papers/2009-dickenstein-additive-edge-labelings.md) show how cycles affect reconstruction from modular pair sums. For bounded activations check integer boundaries before treating a missing rank as a saved word.
