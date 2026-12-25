@@ -205,7 +205,8 @@ histories may share a representation.
 ## Resources
 
 **Conclusion.** With equal alphabets [one schedule](../results.md#one-schedule-for-every-storage-cut)
-attains every cut. [Shared reads](../results.md#reading-before-release)
+attains every cut. [Late control](history/V1.md#v1-043) can match
+early storage. [Shared reads](../results.md#reading-before-release)
 can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
 and [deadlines](../results.md#one-output-deadline)
 can fix issue order.

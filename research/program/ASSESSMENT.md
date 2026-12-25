@@ -16,19 +16,21 @@ are reported in the conversation unless saving is explicitly requested.
 
 **Answer.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
 attains all storage cuts with equal packet alphabets and a paid
-source. [Limited replay](../results.md#replay-control) prices
-address control. For a dense panel,
-[exact traffic](../results.md#matrix-panel-traffic) links arithmetic
-order to which operand should stay near the array.
+source. [Late control](../results.md#when-an-address-can-replace-advance-information)
+can replace early knowledge by disjoint omissions.
+[Replay](../results.md#replay-control) prices
+control.
+[Exact traffic](../results.md#matrix-panel-traffic) links arithmetic
+order to operand placement.
 [Row splitting](derivations/activation-panel-residency.md)
 can suffice for A8.
 [Two instants](../results.md#two-instants-and-both-copy-directions)
-give exact capacity and movement for arbitrary crossing orders.
+fix capacity and transfer costs.
 [Causal placement](../results.md#causal-storage-after-a-graph-branch)
-prices an early signal against capacity and service.
+prices advance information.
 [Shared sources](../results.md#graph-sharing-and-exceptional-returns)
 exclude joint failures. [Late fusion](../results.md#early-bits-for-late-arithmetic)
-gives an exact route test for balanced code classes.
+tests balanced codes.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -40,9 +42,9 @@ gives an exact route test for balanced code classes.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Price reads selected by a late numerical request.
+**Missing.** Price transient state while encoding the packet stream.
 
-**Reviewed through.** [V1-042](history/V1.md#v1-042).
+**Reviewed through.** [V1-043](history/V1.md#v1-043).
 
 ## V2
 

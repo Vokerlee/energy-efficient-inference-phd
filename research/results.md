@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When an address can replace advance information
+
+[Late control](../notes/core/when-late-address-control-replaces-early-information.pdf) · [TeX](../notes/core/when-late-address-control-replaces-early-information.tex) ·
+[Adaptive read test](applications.md#adaptive-read-test)
+
+For each of R possible requests the final answer identifies a
+tuple of independent packet labels. Each request uses the same
+alphabet size per packet. Require the requests to have different
+input equivalence classes at one common input in every packet.
+To achieve the early memory minimum after a late disclosure,
+each group of packets must have at least (R−1)/R as many eligible
+read slots as packets. This is a local condition on every subset.
+
+At equality in the decision-tree count, changing an unread input
+within its response class cannot change the retained record.
+That fixes which requests can omit the same input even under
+adaptive reads. Conversely, expand and match the packet graph,
+split the result into read assignments and encode one sum per
+omission index. A fixed program per request suffices. Failure
+excludes equality, without fixing the intermediate optimum.
+
 ## One schedule for every storage cut
 
 [Activation schedule](../notes/core/from-output-accuracy-to-an-activation-schedule.pdf) · [TeX](../notes/core/from-output-accuracy-to-an-activation-schedule.tex) ·

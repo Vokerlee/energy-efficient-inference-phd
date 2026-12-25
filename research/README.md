@@ -6,6 +6,8 @@
 
 [A schedule from the receiver](results.md#one-schedule-for-every-storage-cut)
 derives the extra storage needed when another branch keeps the source.
+[Late control](results.md#when-an-address-can-replace-advance-information)
+tests whether the request can arrive after the write.
 
 [Which addresses must remain selectable?](results.md#replay-control)
 relates the [trained projection](results.md#trained-terminal-contrast)
