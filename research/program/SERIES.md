@@ -137,28 +137,20 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** One graph can underprice a device.
-Safe modes can miss useful error. Early information can trade directions
-for live rows. Small joint errors can force adaptive issue. Signs can cancel.
-Moving an operation can restore fixed issue.
-[Requests](history/V2.md#v2-173), [prefetch](history/V2.md#v2-174),
-[recovery](history/V2.md#v2-175), [dialogue](history/V3.md#v3-015)
-and [service](history/V2.md#v2-184) depend on shared fields.
-[Replay](history/V2.md#v2-185) prices final records.
-[Compilation](history/V2.md#v2-189) prices earlier occupancy
-and the [location of recovery](derivations/activation-record-placement.md).
-A [late scale](history/V4.md#v4-021) trades reads for a narrow sum.
+**Conclusion.** A device shared across graphs must accommodate
+the live states and routes of each legal program. The
+[receiver](history/V2.md#v2-162) determines which differences
+can matter. [Early information](history/V2.md#v2-167) can save
+live rows. [Windows](history/V2.md#v2-190) bound every spatial
+scan. [Trained taps](history/V3.md#v3-019) pass the numerical
+test on known geometry. [Compilation](history/V2.md#v2-189)
+accounts for occupancy and [where data are restored](derivations/activation-record-placement.md).
 
-**Basis.** [Collective error and bypass](history/V2.md#v2-171),
-[common deadline](history/V2.md#v2-170),
-[precision and order](history/V2.md#v2-169),
-[read order and live state](history/V2.md#v2-168),
-[early bits and rank](history/V2.md#v2-167),
-[placement and limits](history/V2.md#v2-166),
-[interaction](history/V2.md#v2-165),
-[product accuracy and storage](history/V2.md#v2-164),
-[shared sums](history/V2.md#v2-163),
-[receiver constraints](history/V2.md#v2-162),
+**Basis.** [Coupled errors](history/V2.md#v2-171),
+[service](history/V2.md#v2-184),
+[replay](history/V2.md#v2-185),
+[late scale](history/V4.md#v4-021),
+[shared fields and earlier controls](history/V2.md),
 [program construction and design](derivations/graph-to-precision-design.md),
 [family cost and proof](../../notes/core/price-of-generality.tex),
 [application scope](derivations/price-of-generality.md),
