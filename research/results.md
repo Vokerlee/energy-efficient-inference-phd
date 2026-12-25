@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Distortion under limited early memory
+
+[Approximate responses](../notes/core/approximating-a-late-activation-rule.pdf) · [TeX](../notes/core/approximating-a-late-activation-rule.tex) ·
+[Packed program](applications.md#response-profile-program)
+
+Ordered integer responses admit an injective label formed by
+summing over the possible probes. Count the labels near a common
+answer to bound the expected error of any program with limited
+early state. An explicit program groups nearby labels before
+learning the probe. For a finite [delayed scale](#early-activation-conversion)
+family at 65 bytes, the minimum expected squared error is between
+4 and 9 for real answers and between 8 and 14 for integer answers.
+
+Units are squared steps of the requested code, summed across
+127 entries, averaged uniformly over the product family and
+the later probe. The target is a delayed response. A different
+task can erase these distinctions. A retained wide edge can
+provide the missing information.
+
 ## Early activation conversion
 
 [Two scales on one integer dot](../notes/core/two-activation-scales-on-one-integer-dot.pdf) · [TeX](../notes/core/two-activation-scales-on-one-integer-dot.tex) ·

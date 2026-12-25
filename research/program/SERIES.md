@@ -10,9 +10,9 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Status.** consolidated
 
-**Conclusion.** What must survive a cut depends on the later receivers and
-legal continuations. [Reader directions](history/V2.md#v2-183) can rule out even
-adaptive reads. Independent cut minima can conflict.
+**Conclusion.** [Reader directions](history/V2.md#v2-183) constrain replay.
+[Ordered responses](history/V2.md#v2-188) price approximate answers.
+Independent cut minima can conflict.
 For one cut, a common receiver space yields an exact linear construction.
 With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
 also prices arbitrary binary route queries and exact finite codes.
@@ -40,9 +40,8 @@ an exact price of early control. [Parity](history/V3.md#v3-013) filters fixed co
 [SDXL bound](history/V3.md#v3-017) survives
 [limited replay](history/V1.md#v1-040).
 
-**Limit.** The general condition can require an impractical state space.
-Its relationship to known mathematical frameworks still needs a precise
-comparison. No general efficient architecture synthesis follows yet.
+**Limit.** The general state space may be impractical.
+Prior frameworks and efficient synthesis remain open comparisons.
 
 **Reopen when.** A real interface changes the available observations,
 input support or cost of local reconstruction. A further independent

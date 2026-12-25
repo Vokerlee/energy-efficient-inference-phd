@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Response profile program
+
+The [65-byte implementation](https://github.com/Vokerlee/tensor-inference-experiments/blob/4dc29981f468e10be1dd3172dcfd6f77915542dd/reports/statistics/2026-12-25-activation-profile/README.md) verifies the
+[distortion comparison](results.md#distortion-under-limited-early-memory)
+on the moderate peak family. It stores 115 four-bit indices and
+12 five-bit indices. On the specified probe law the mean decoder
+has expected squared error 1285769/155232. The median decoder
+has error 34721/2772. Both reconstruct the requested code in its
+own units. The program can use static profile tables.
+
+This constructive upper bound concerns emulation of a delayed
+activation rule. The [integer experiment](#causal-activation-scales)
+uses a different 65-byte record to minimize input error. It cannot
+inherit these two costs.
+
 ## Causal activation scales
 
 The [fixed-code and recoding controls](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-beats/README.md) show why fitting

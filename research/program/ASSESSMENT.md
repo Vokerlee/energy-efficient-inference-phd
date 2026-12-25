@@ -46,14 +46,14 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** [One scale bit](../results.md#scale-choice-across-a-stream-boundary)
-links the error objective to early state.
+**Answer.** [Approximation](../results.md#distortion-under-limited-early-memory)
+and [scale choice](../results.md#scale-choice-across-a-stream-boundary)
+price early state.
 [Group overlap](../results.md#early-group-release) prices partial sums.
-[One plan](../results.md#one-test-for-early-and-late-service)
-prices early transfer, storage and dialogue for independent fields.
-[Precision](../results.md#precision-by-producer-order) selects groups.
-[Graph release](../results.md#graph-release) optimizes backing over row orders.
-[One global event](../results.md#one-global-dependency) prices repeated DAGs.
+[Early service](../results.md#one-test-for-early-and-late-service),
+[precision](../results.md#precision-by-producer-order) and
+[release](../results.md#graph-release) depend on order.
+[One event](../results.md#one-global-dependency) prices repeated DAGs.
 [Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
 derive hardware from lifetimes and service windows.
 [Common layouts](../results.md#information-for-the-accumulator)
@@ -73,9 +73,9 @@ price one-write streams.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price alternative representations at the same accuracy.
+**Missing.** Relate the bound to a task requirement.
 
-**Reviewed through.** [V2-187](history/V2.md#v2-187).
+**Reviewed through.** [V2-188](history/V2.md#v2-188).
 
 ## V3
 

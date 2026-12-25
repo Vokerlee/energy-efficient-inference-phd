@@ -21,6 +21,8 @@ can interact even at fixed activation widths. The
 links the comparison objective to early storage.
 [An early conversion](results.md#early-activation-conversion) changes
 the map to fit a smaller boundary record.
+[Approximate responses](results.md#distortion-under-limited-early-memory)
+bound the cost of imitating a delayed conversion.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early
