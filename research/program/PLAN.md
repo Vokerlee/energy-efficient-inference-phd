@@ -7,7 +7,7 @@
 ## Current decision
 
 - **Focus V1** · [Contribution](ASSESSMENT.md#v1). Which distinctions survive an actual downstream reader, and which state is already paid for by a live branch?
-- **Known.** [Three quality targets](README.md#which-activation-result-must-survive) separate an application decision, matrix loss and emulation of a late scale rule. [Approximation](../results.md#distortion-under-limited-early-memory) has a positive error floor on a finite family. The [early integer program](../applications.md#causal-activation-scales) has no end-to-end guarantee.
+- **Known.** [Three quality targets](README.md#which-activation-result-must-survive) separate an application decision, matrix loss and emulation of a late scale rule. [Approximation](../results.md#distortion-under-limited-early-memory) has a positive error floor on a finite family. [Row splitting](derivations/activation-panel-residency.md) can admit A8 despite a full-panel capacity gap. The [early integer program](../applications.md#causal-activation-scales) has no end-to-end guarantee.
 - **Next.** Fix the required reader and access order. Compare retention, another read and early conversion using the same output requirement. Include the strongest program sharing an existing wide activation.
 - **Stop.** Do not add a precision sweep or a device operation based on local error alone. If a surviving copy serves the reader on time, price its access before claiming new storage.
 

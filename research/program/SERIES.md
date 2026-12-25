@@ -98,7 +98,8 @@ wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 depend on service.
 [SANA](../results.md#recomputable-data) allows sign recovery.
 [Reuse](history/V5.md#v5-021) can replace a codec.
-[Early A4](history/V5.md#v5-022) trades information for accuracy.
+[Early A4](history/V5.md#v5-022) saves bytes.
+[Row splitting](history/V1.md#v1-041) can suffice.
 [Shared conditioning](history/V5.md#v5-008) limits refinements.
 [Recomputation](history/V5.md#v5-020) favors older state.
 [Overlap](history/V2.md#v2-186) preserves the leading cost.

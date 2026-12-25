@@ -27,6 +27,8 @@ can measure a current range. The information required depends on what the progra
 | Emulation of an existing quantizer | [A memory bound](../results.md#distortion-under-limited-early-memory) survives approximate answers. | [The 65-byte program](../applications.md#response-profile-program) uses a specified finite law, without a model-quality claim. |
 
 These comparisons share a question about early state. Their errors cannot be substituted for each other.
+Check [row splitting and live copies](derivations/activation-panel-residency.md)
+before asking for hardware to hold a smaller record.
 
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
