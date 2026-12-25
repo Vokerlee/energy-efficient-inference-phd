@@ -8,6 +8,20 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Activation transfer
+
+The [paired replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/65eea9e47f6f53610ce9276dd6bea2a72e3f4e18/reports/statistics/2026-12-25-activation-transfer/README.md) matches 100 inputs, 36 ConvNeXt V2
+MLP layers and 5,394,900 group positions across original and W8
+weights. At a local A4 tolerance of 1/4 the coarse count changes
+by 459 while 464,511 positions switch. The A6 rule at 1/16 changes
+the winner on input 25 with W8. Both single changes and their
+additive prediction retain the original winner. Uniform A6 also
+fails there without any width switch. The [four paths](results.md#activation-effects-with-quantized-weights)
+explain what can be inferred from these endpoints.
+
+All cases reconstruct operands before FP32 execution. No inference
+time, population accuracy or isolated internal scale error follows.
+
 ## Projection feeder
 
 [Serialized operands and calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/0f1fe8eb63ecbb0cfe9bb77b7f4960a9b3cf92de/reports/statistics/2026-12-25-projection-feed/README.md) bind both

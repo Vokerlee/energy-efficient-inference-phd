@@ -20,6 +20,7 @@ both models. Step 74 allows regeneration from an earlier source.
 Step 75 permits individual group release and partial sums.
 Step 76 prices a change of representation and of access unit.
 Step 77 tests the two codes against the same matrix reader.
+Step 78 returns to the preceding numerical decision.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -179,6 +180,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 75. [How early group release changes regeneration](core/how-early-group-release-changes-regeneration.pdf) · [TeX](core/how-early-group-release-changes-regeneration.tex) | A bound for overlapping normalization groups and arbitrary partial sums per output. A narrow readout changes the final cuts. External reads and writes can replace work. |
 | 76. [When four bits can include the scales](core/when-four-bits-can-include-the-scales.pdf) · [TeX](core/when-four-bits-can-include-the-scales.tex) | Exact widths for groups of E2M1 digits. The admissible scales and the read order determine whether metadata fits. Includes a sequential slot test and a priced restart directory. |
 | 77. [When reuse substitutes for an activation codec](core/when-reuse-substitutes-for-an-activation-codec.pdf) · [TeX](core/when-reuse-substitutes-for-an-activation-codec.tex) | A delivery deadline prices cross-panel line reuse. The fixed FP4 code meets the stream deadline with seven retained lines even though it needs more transfers. |
+| 78. [Which activation effects transfer to quantized weights?](core/which-activation-effects-transfer-to-quantized-weights.pdf) · [TeX](core/which-activation-effects-transfer-to-quantized-weights.tex) | A changing peak can transmit upstream drift through unchanged codes. Four inference paths separate width placement from the final response. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -15,6 +15,8 @@ derivation collections remain reference material, not required startup reading.
 | Can a producer restore them? | [Residual paths](../results.md#regeneration-across-residual-blocks) change what to retain. [Group overlap](../results.md#early-group-release) leaves a leading cost. | Direct products and specified forms of persistent state. |
 | Can precision change that decision? | [Scale storage](../results.md#scale-storage-and-access) depends on the allowed scales and access order. [Matrix delivery](../results.md#reuse-and-the-projection-deadline) can favor a wider code. | One fixed FP4 contract in SANA. The initial conversion and the BF16 SDXL comparison are separate. |
 
+For [activation precision after weight conversion](../results.md#activation-effects-with-quantized-weights),
+separate stored codes, current scales and final class margins.
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
 family of policies. A separate lower bound applies even to scalar

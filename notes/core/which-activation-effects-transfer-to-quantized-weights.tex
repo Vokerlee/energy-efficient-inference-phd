@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\title{Which activation effects transfer to quantized weights?\\
+\large A graph calculation and a paired inference test}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix may use compressed weights and accept a wide activation.
+Even on this path the inputs of later layers can change. If the
+program also narrows those inputs, two questions arise. Will it
+select the same groups for narrowing? Will narrowing have the same
+effect on the final result? We separate the questions and identify
+a mechanism that survives even when every integer code is fixed.
+
+\section{Four paths through a graph}
+
+Fix an input, all parameters before conversion, the execution
+rules and any random draws. Unroll the required steps as a directed
+acyclic graph. Let $i$ select original ($0$) or deployed ($1$)
+weights, and $j$ select wide ($0$) or locally quantized ($1$)
+activation inputs at specified consumers. Other edges, including
+a skip, need not use that encoding. At each node let $x_{ij}$
+denote its result in a common decoded space. Define
+\[
+  D_j=x_{1j}-x_{0j},\qquad A_i=x_{i1}-x_{i0},\qquad
+  H=D_1-D_0=A_1-A_0.
+\]
+At a join use the tuple of incoming results. All statistics are
+recomputed on their own path. The identity
+\[
+ x_{11}=\underbrace{x_{10}+x_{01}-x_{00}}_{\text{additive prediction}}+H
+\]
+is an exact finite difference. It makes no assumption that the
+quantization errors are independent or small.
+
+\paragraph{Which term belongs to the matrix?}
+For a linear node with matrix $B_i$ and bias $b_i$ write
+$y_{ij}=B_i x_{ij}+b_i$. Comparing the two weight choices and
+then differencing in $j$ gives
+\[
+ D_j^y=B_1D_j^x+(B_1-B_0)x_{0j}+b_1-b_0,\qquad
+ H^y=B_1H^x+(B_1-B_0)A_0^x .
+\]
+The second term in $H^y$ exists even for a fixed decision about
+activation precision. The equations apply to a convolution with
+fixed border rules by taking its linear map. They describe real
+decoded operations. If a rounded kernel returns an additional
+residual, add the corresponding finite difference of that
+residual at the same node.
+
+\paragraph{Which term belongs to the activation input?}
+Insert a separate conversion node. It returns $x_{i0}$ on the wide
+path and $Q(x_{i1})$ on the narrow one, with all current range and
+width decisions included in $Q$. For $e_i=Q(x_{i1})-x_{i1}$,
+\[
+ H^{\mathrm{out}}=H^{\mathrm{in}}+e_1-e_0.
+\]
+In particular a change of upstream weights can alter the activation
+error of a layer whose own weights remain untouched.
+
+\section{A scale is a path for upstream perturbations}
+
+For two sources $x,x'$ at the same narrow interface, write $Q(x)=s c$
+and $Q(x')=s'c'$, with scale $s>0$ and decoded code levels $c$.
+One exact splitting is
+\[
+ Q(x')-Q(x)=s'(c'-c)+(s'-s)c .
+\]
+A width change can alter the level set. Even if $c'=c$, the
+last term can survive. The next statement quantifies it.
+
+\begin{theorem}[Fixed codes with a live maximum]
+Take a nonzero group of $k$ reals. Let $s=\|x\|_\infty/L$
+with positive integer limit $L$, and let $c$ be $x/s$ rounded
+to nearest integer. Suppose both inputs have the same codes,
+the same unique absolute peak at $p$ and the same peak sign
+$\sigma$. For $\delta=x'-x$,
+\[
+ Q(x')-Q(x)=P\delta,\qquad
+ P=\frac{\sigma}{L}c\,e_p^{\mathsf T},\qquad
+ P^2=P,\qquad \|P\|_2=\frac{\|c\|_2}{L}\in[1,\sqrt{k}].
+\]
+Here $e_p$ selects the peak. With fixed weights $B$ the largest
+Euclidean output change per unit input change inside an open
+such region is $\|Bc\|_2/L$.
+\end{theorem}
+
+\begin{proof}
+The scale change is $\sigma\delta_p/L$. Since $c_p=\sigma L$,
+applying $P$ twice returns the same vector. The norm is the
+product of the two vector lengths in this outer product.
+Each code magnitude is at most $L$ and at least one reaches it.
+The bound at the output is attained by varying only the peak
+by a sufficiently small amount. To attain the upper input bound,
+choose one unique positive peak and all other entries strictly
+between $(1-1/(2L))$ times that peak and the peak.
+\end{proof}
+
+Thus a perturbation away from the peak vanishes in this region.
+One at the peak can be copied into every entry. This is a finite
+calculation on two inputs. At a code or peak boundary use the
+two-input splitting instead. With a rounded scale, including a
+power of two, identical codes and identical stored scales give
+zero change. A scale step must be counted separately. In
+particular, the continuous formula does not describe the local
+derivative of a discrete exponent implementation.
+
+\section{Where a graph can suppress or recover the change}
+
+For several disjoint groups, put the zero-extended code vectors in
+the columns of $C$. With unchanged codes the difference at a fixed
+affine reader equals $BC\,\Delta s$, where $\Delta s$ collects the
+scale differences. The rank of $BC$ bounds how many independent
+directions can arrive. It is exact for freely varying small scales
+inside an open region. Restricted weight perturbations may occupy
+only part of this space.
+
+\begin{lemma}[Non-expansion at a fixed matrix reader]
+Within an open region as above, let $P$ be the block diagonal
+projection over all groups. Put $G=B^{\mathsf T}B$. The property
+\[
+  \|BP\delta\|_2\leq \|B\delta\|_2\quad\text{for every small }\delta
+\]
+holds exactly when $P^{\mathsf T}G(I-P)=0$.
+\end{lemma}
+
+\begin{proof}
+Homogeneity extends the inequality to all directions. Write
+$\delta=u+t v$, where $Pu=u$, $Pv=0$ and $t$ is real. It requires
+$2t\langle Bu,Bv\rangle+t^2\|Bv\|^2\geq0$ for both signs of $t$.
+This holds for all such $u,v,t$ exactly when the cross term
+vanishes. Every direction admits this decomposition.
+\end{proof}
+
+For instance take $L=2$, $x=(2,1)^{\mathsf T}$,
+$B=(1,-1)$ and $\delta=(t,t)^{\mathsf T}$ with small nonzero $t$.
+Then $B\delta=0$, but $BP\delta=t/2$. Even equal codes at the
+input of a matrix can destroy cancellation in a weight perturbation.
+This example compares transmission of a perturbation. It does not
+compare errors against the original unquantized output.
+
+\paragraph{Vector operations and residuals.}
+At a sum, add the incoming $D_j$ or $H$ before taking a norm.
+A skip carries its own change. At an unchanged nonlinear function
+$f$, use $f(x_{1j})-f(x_{0j})$ for each $D_j$. A common positive
+rescaling disappears under $z\mapsto z/\|z\|_2$ for nonzero $z$.
+In contrast, for independent vectors $r,u$, two values $r+s u$
+and $r+s'u$ have the same normalized direction only if $s=s'$,
+by comparing the coefficients of $r$ and $u$. A residual can
+therefore expose an otherwise invisible scale. With positive
+stabilizer $\epsilon$, even the radial magnitude
+$t/\sqrt{t^2/k+\epsilon}$ is strictly increasing for $t>0$.
+A whole-graph guarantee must include all such paths.
+
+\section{What actually transfers in a complete inference run?}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/65eea9e47f6f53610ce9276dd6bea2a72e3f4e18/reports/statistics/2026-12-25-activation-transfer/README.md}{paired replay, checker and raw results}
+use archived ConvNeXt V2 Tiny outputs for the same 100 Imagenette
+inputs and all 1,000 output classes. Only the 36 MLP linear layers
+participate. The deployed weights use symmetric INT8 per output
+and group of up to 256 input channels. Both operands are
+reconstructed for FP32 computation. These are numerical controls.
+
+\paragraph{Test one.}
+Compare the lower-width choices for each input, layer, row and
+group. The dynamic rule bounds the extra source change relative
+to the current fine INT8 encoding. A lost choice becomes INT8
+after changing weights, and a gained choice does the reverse.
+The share counts logical products on coarse activations across
+the entire model, including the unmodified operations in the
+denominator.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Candidate and tolerance & Lost & Gained & FP32 share & W8 share\\
+\midrule
+A4, $1/4$  & 232,026 & 232,485 & 58.447\% & 58.429\%\\
+A4, $1/8$  & 32,277 & 32,165 & 7.663\% & 7.657\%\\
+A6, $1/16$ & 107,434 & 108,971 & 60.562\% & 60.578\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Of 5,394,900 positions, 464,511 switch in the first comparison
+while the count changes by only 459. All first-layer choices
+agree, as required for identical incoming activations. Later
+choices were observed on their respective trajectories. Replaying
+the old mask would create a different trajectory.
+
+\paragraph{Test two.}
+Let $m$ denote the logit of class 217 minus that of class 210
+on archived input 25, indexed from zero. The first is the true
+label and the second wins under both joint policies below.
+Subscripts on $m$ indicate the two interventions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & $m_{00}$ & $m_{10}$ & $m_{01}$ & Additive & $H_m$ & $m_{11}$\\
+\midrule
+A6, $1/16$ & .27521 & .17227 & .14780 & .04486 & $-.07334$ & $-.02848$\\
+Uniform A6 & .27521 & .17227 & .14424 & .04130 & $-.18680$ & $-.14550$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In both rows each separate intervention and the additive
+prediction keep the original winner. The interaction reverses
+the predicted ordering. Uniform A6 has no width switches anywhere.
+Conversely the stricter A4 rule switches positions yet preserves
+all 100 original winners with W8. A single norm of $H$ cannot
+determine a class decision without margins and directions.
+
+\paragraph{What the comparison identifies.}
+These endpoints disprove transfer in general. They do not attribute
+a particular reversal to the continuous scale mechanism, separate
+the contributions of individual layers, or establish a population
+accuracy effect. Measuring the contribution of the scale needs
+matched internal tensors or a controlled substitution.
+
+\section{Implication for the accelerator}
+
+A compiler can request a dynamic conversion only for consumers
+that accept it. It may keep a wide residual. A range instruction
+can implement that conversion without deciding whether it meets
+a graph quality target. A comparison must include a program
+using the same current values and a fused conversion where
+available. No change of precision follows from W8 alone.
+
+\paragraph{At which boundary can the narrower form pay?}
+Suppose $k$ BF16 values must cross a memory interface. A group
+of $b$-bit codes needs a header of $h$ bits, including the scale
+and any mode. With transactions of $T$ bits, the change in
+transactions for an independently aligned group is
+\[
+  \left\lceil\frac{16k}{T}\right\rceil-
+  \left\lceil\frac{bk+h}{T}\right\rceil .
+\]
+This count assumes conversion before the interface and no
+mandatory wide copy across it. For $k=128$, $b=8$ and $h=32$,
+one 256-byte transaction is still required on both paths. At
+64-byte granularity the counts are four and three. Packing
+consecutive groups changes the comparison. If a separate reader
+already requires the wide value across this port and can share
+it, converting after the crossing saves no traffic there.
+
+\paragraph{Choice of arithmetic.}
+A weight-only kernel can unpack weights near a wide multiply.
+A narrow kernel may instead collect the current activation
+range, issue narrower products, then rescale accumulated terms.
+Output precision and K-group boundaries must be specified
+separately. A count of bytes cannot establish an issue rate.
+For example, the
+\href{https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/quantized-types-schemes.html}{TensorRT INT4 weight scheme}
+and a specialized W4A4 layer impose different requirements on
+the input even when the stored weight widths agree.
+
+\paragraph{Basis.}
+The derivations use finite differences, projection geometry and
+the stated quantizer. The four paths above use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/65eea9e47f6f53610ce9276dd6bea2a72e3f4e18/docs/integer-precision-budget.md}{integer source rule}.
+For related cross-layer optimization see
+\href{https://arxiv.org/abs/2307.05657v2}{Deng et al.}
+For distinct layer contracts see
+\href{https://huggingface.co/docs/diffusers/en/quantization/nunchaku}{Diffusers}.
+For explicit hardware support see
+\href{https://awsdocs-neuron.readthedocs-hosted.com/en/v2.31.1/nki/api/generated/nki.isa.quantize_mx.html}{AWS Neuron}.
+Those interfaces do not imply this particular INT8 algorithm.
+\end{document}
