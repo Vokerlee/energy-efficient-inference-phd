@@ -12,8 +12,8 @@ condition is necessary but does not itself give priority or authorize work.
 
 **Conclusion.** [Reader directions](history/V2.md#v2-183) constrain replay.
 [Ordered responses](history/V2.md#v2-188) price approximate answers.
-Independent cut minima can conflict.
-For one cut, a common receiver space yields an exact linear construction.
+[Late reads](history/V1.md#v1-043) can replace an early signal.
+Separate cut minima may conflict.
 With independent candidate blocks, the [routing law](../results.md#routing-and-retention)
 also prices arbitrary binary route queries and exact finite codes.
 The [caching comparison and score bound](../results.md#score-observations)

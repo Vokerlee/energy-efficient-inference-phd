@@ -26,6 +26,8 @@ Step 80 constructs an early alternative to waiting for a shared scale.
 Step 81 asks what a fixed memory budget can preserve approximately.
 Step 82 goes from a required output to a program using a surviving
 copy and a minimum amount of local state at every time.
+Step 83 decides when a late choice of read addresses achieves
+the same retained size as knowing the requested operation early.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -190,6 +192,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 80. [Two activation scales on one integer dot product](core/two-activation-scales-on-one-integer-dot.pdf) · [TeX](core/two-activation-scales-on-one-integer-dot.tex) | A bounded ratio permits local A4 scales on one byte input. Early commitment changes both error and the prefix information needed by a common anchor. |
 | 81. [Approximating a late activation rule](core/approximating-a-late-activation-rule.pdf) · [TeX](core/approximating-a-late-activation-rule.tex) | A bound for arbitrary early records and a 65-byte program quantify approximate reconstruction of ordered responses. |
 | 82. [From output accuracy to one activation schedule](core/from-output-accuracy-to-an-activation-schedule.pdf) · [TeX](core/from-output-accuracy-to-an-activation-schedule.tex) | Derive the packet alphabet, then one acquisition schedule attaining all storage cuts. Unequal widths can defeat simultaneous attainment. |
+| 83. [When can late address control replace early information?](core/when-late-address-control-replaces-early-information.pdf) · [TeX](core/when-late-address-control-replaces-early-information.tex) | Compile the read choices and code, or return an overloaded packet set that rules out the early memory optimum. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

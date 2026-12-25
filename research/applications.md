@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Adaptive read test
+
+The [independent decoder search](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md)
+allows an arbitrary bit of early state and later choices of
+addresses depending on earlier replies. It agrees with the
+[late selection test](results.md#when-an-address-can-replace-advance-information)
+in 39 positive and 59 negative cases. Equal requests break the
+necessity implication outside the stated class.
+
+For an exact offset-dependent four-bit readout, one of 17 byte
+rows can be skipped using 16 adjacent-address choices. One
+128-lane stripe needs 64 extra bytes instead of 128 at the
+encoding boundary. The original 2,176 bytes must remain available.
+The coded path performs 49 row conversions instead of 17 and
+32 row XORs. No hardware throughput or application quality follows.
+
 ## Retention compiler
 
 The [independent acquisition search](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md)

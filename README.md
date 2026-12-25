@@ -12,6 +12,9 @@ starts with a final numerical requirement and returns a storage
 profile and read assignment for an already live source.
 The same assignment reaches the minimum at every cut under
 the equal-alphabet condition.
+[Late address control](notes/core/when-late-address-control-replaces-early-information.pdf)
+identifies when a program can reach the same retained size even
+if the numerical request arrives after encoding.
 
 [What survives the final convolution?](notes/core/when-the-last-projection-needs-the-early-channels.pdf)
 A trained SDXL suffix can require more information than three

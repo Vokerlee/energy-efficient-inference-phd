@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{When can late address control replace early information?\\
+\large A constructive decision for quantized activation packets}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A consumer selects a numerical operation after its producer has
+released a tensor. A separate branch still holds the original values,
+but a read port can return only some of them in time. Can a late
+choice of addresses achieve the same retained memory as knowing
+the operation before writing anything? We give an exact test for
+this equality. It allows arbitrary joint encoding and adaptive reads.
+Its constructive direction returns static read programs indexed
+by the request and a common encoder.
+
+\section{A contract obtained from the downstream graph}
+
+Let $x=(x_1,\ldots,x_n)$ contain $n\ge1$ independent packets.
+Independence means that the entire product of the specified finite
+alphabets is admissible. A request $r\in\{1,\ldots,R\}$ can follow
+any input. The system must deliver an acceptable answer to that
+request for every input. An irreversible write happens before $r$
+is available. A retained record $E(x)$ has $L$ possible states.
+It includes every input-dependent bit carried to the read phase.
+
+The original tensor is already kept elsewhere and is charged separately.
+During the read phase each slot can return one original $x_i$ from
+its eligible set, or idle. No other input-dependent path exists.
+Let $G$ be the bipartite graph of packets and slots. Eligibility is
+the same for all requests. A program may choose its next address
+using the record, request and previous replies, with arbitrary
+computation. All slots precede a common answer deadline. The theorem
+counts retained states at the write boundary. It assumes subcomputations
+fit the reserved service and does not give free storage between phases
+to an implementation.
+
+\paragraph{Extract the response classes.}
+For each $i,r$ let $f_{ir}(x_i)$ take all $m$ values in a common
+alphabet, $m\ge2$. The tuple $(f_{ir}(x_i))_i$ must be sufficient
+to form a legal answer and recoverable from any such answer given $r$.
+This includes an injective joint output of several readers.
+For the lower bound alone it suffices to find such a product of test
+inputs. The upper construction requires sufficient labels on the
+entire domain. For exact outputs one can begin by identifying
+replacements of a packet that leave every output invariant for
+all other packets, then checking recovery of the joint tuple.
+The \href{from-output-accuracy-to-an-activation-schedule.pdf}{output-to-schedule
+analysis} gives a separate packing test for tolerated error.
+
+Write $C_{ir}(v)=\{u:f_{ir}(u)=f_{ir}(v)\}$. For the necessity of
+our test we assume that for every $i$ there is some $v_i$ such that
+the $R$ sets $C_{ir}(v_i)$ are pairwise different. These sets all
+contain $v_i$. We require different sets, not disjoint ones.
+The distinction is about the input values a request can confuse,
+not the names or numerical order of the output codes.
+
+\paragraph{Two benchmarks.}
+Let $a$ be the maximum matching size of $G$ and let $k=n-a$.
+No execution can read more than $a$ distinct packets.
+If the request is known at the write, the minimum state count is
+\begin{equation}
+                      L_{\rm early}=m^k .
+  \label{eq:base}
+\end{equation}
+A maximum matching reads $a$ packets. Store the requested labels
+of the other $k$. Conversely choose one raw representative per
+label independently in each packet. There are $m^n$ inputs to
+distinguish. Given one stored state, a decision tree with at most
+$a$ fresh responses, each with at most $m$ outcomes, has at most
+$m^a$ leaves. This proves~\eqref{eq:base} even under adaptive reads.
+
+If the request is hidden from the writer and cannot affect the
+addresses or stopping decisions, one transcript must permit every
+answer. If each packet has $p$ distinct joint profiles
+$(f_{ir}(x_i))_{r=1}^R$, the same argument gives
+$L_{\rm blind}=p^k$. This covers address choices driven by values
+already read. An ordinary software program with timely access to
+$r$ belongs to the stronger model below.
+
+\section{The equality test}
+
+For a packet set $S$, write $N(S)$ for its set of neighboring slots.
+\begin{theorem}[Late selection]
+\label{thm:main}
+Under the stated response-class condition, a record written before
+the request and a program learning it before the reads can attain
+$L=m^k$ if and only if
+\begin{equation}
+               (R-1)|S|\ \le\ R|N(S)|\quad
+               \text{for every } S\subseteq\{1,\ldots,n\}.
+ \label{eq:hall}
+\end{equation}
+Equivalently, there are $R$ maximum matchings whose sets of
+unread packets are pairwise disjoint. The latter condition suffices
+without the assumption about different response classes.
+\end{theorem}
+
+\begin{lemma}[Equality fixes the behavior on an unread packet]
+\label{lem:fixed}
+Assume $L=m^k$. On every input and request the decoder reads
+$a$ distinct packets. If it omits $i$ on $(x,r)$, then changing
+$x_i$ to any member of $C_{ir}(x_i)$ leaves $E(x)$ unchanged.
+\end{lemma}
+
+\begin{proof}
+Fix $r$. In each packet choose one raw representative of every
+requested label, including the values of the specified $x$.
+This gives a product of $m^n$ inputs. The bound~\eqref{eq:base}
+is tight for \emph{every} such choice. Thus every record state
+occurs on exactly $m^a$ inputs in this product. In the tree for
+that state, every possible branch at a fresh read is occupied
+and every leaf uses exactly $a$ distinct packets. Otherwise the
+number of occupied leaves would be less than $m^a$. Each leaf
+identifies exactly one input in the product.
+
+Change just the representative for the label $f_{ir}(x_i)$ to
+the new value. The same saturation argument applies for the same
+state on the new product. Follow the old transcript. At each fresh
+read the packet differs from $i$, and the old reply is still
+available. Every such branch is occupied. Repetitions and decisions
+are fixed by the state and earlier replies. Hence the same leaf
+is reached by some input in the new product. Its answer fixes
+the original tuple of labels. The unique input having those labels
+is precisely the changed $x$. It must have the same record state.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:main}]
+Use the common input $(v_i)_i$ from the response-class condition.
+If requests $r$ and $s$ both omit packet $i$, change it within
+$C_{ir}(v_i)$. The record is unchanged by Lemma~\ref{lem:fixed}.
+The decoder for $s$ never visits that packet on the original path,
+so it sees the same replies and returns the same answer. Recovery
+of the $s$-label gives $C_{ir}(v_i)\subseteq C_{is}(v_i)$.
+Interchanging $r$ and $s$ forces equality, a contradiction.
+
+For each request, assign every distinct read to its first slot.
+These are maximum matchings by the lemma. Each packet occurs in
+at least $R-1$ of them. Counting the reads of $S$ across all
+requests gives~\eqref{eq:hall}. In particular the proof has not
+assumed fixed addresses for each request.
+\end{proof}
+
+\begin{proof}[Construction]
+Give every packet $R-1$ copies and every slot $R$ copies. A copy
+can use any copy of a neighboring slot. Condition~\eqref{eq:hall}
+is precisely Hall's condition for assigning all packet copies,
+since any subset uses at most $R-1$ copies of each represented
+packet. A failed search yields a deficient packet set~\cite{hall}.
+
+Offer one more copy per packet and extend the matching by augmenting
+paths that preserve coverage of the mandatory copies. The maximum
+size with $R$ copies on both sides is $Ra$. Repeating an original
+maximum matching gives the lower bound. For the upper bound project
+a copy matching to a bipartite multigraph of maximum degree $R$.
+Pad its sides to equal size and add dummy edges to pair degree
+deficits until every vertex has degree $R$. Counting incident
+edges proves Hall's condition, so remove a perfect matching and
+repeat. Erasing dummy edges gives $R$ matchings of size at most
+$a$ each. At total size $Ra$ all have size $a$. Every packet
+has real degree at least $R-1$, hence is missing from at most one.
+
+Associate one matching to each request. List its $k$ omitted
+packets as $i_{r,1},\ldots,i_{r,k}$ and number labels from zero.
+Before the request store just
+\begin{equation}
+         z_j=\sum_{s=1}^R f_{i_{s,j},s}(x_{i_{s,j}})\pmod m,
+                 \qquad 1\le j\le k .
+ \label{eq:sum}
+\end{equation}
+On request $r$, read its matched original packets. They provide
+their own $r$-labels and every term for $s\ne r$. Subtract those
+terms to recover the omitted labels, then deliver the answer.
+For binary words one may use bitwise XOR in place of modular
+addition. This uses exactly $m^k$ states. The recovery step is
+the familiar coded side-information operation~\cite{man}.
+\end{proof}
+
+\paragraph{Scope of the converse.}
+Take two packets, one slot that reads only packet one, and two
+identical requests. Keeping the requested label of packet two is
+optimal, although $S=\{2\}$ fails~\eqref{eq:hall}. Conversely
+failure under the theorem's hypotheses excludes equality in
+\emph{states}. It need not increase rounded storage bits unless
+$m^k$ is a power of two. It does not generally imply a full return
+to $p^k$. An extra bit can be decisive.
+
+\section{How early does the request have to arrive?}
+
+The theorem makes timing a design variable. Suppose the encoder
+and decoder can share one of $H$ advice values determined by $r$
+alone before writing. The full request reaches the decoder before
+the reads. For $k>0$ define
+\[
+  \lambda(G)=\min_{S:\,|S|>|N(S)|}
+     \left\lfloor\frac{|S|}{|S|-|N(S)|}\right\rfloor .
+\]
+This is the largest number of requests satisfying~\eqref{eq:hall}.
+If $k=0$ no advice is needed. With an advice value the writer
+may use its own encoder. The minimum number of advice values for
+attaining~\eqref{eq:base} is
+\begin{equation}
+                    H_*=\left\lceil R/\lambda(G)\right\rceil .
+ \label{eq:hint}
+\end{equation}
+Indeed, every group of requests sharing an advice value still
+satisfies the different-cell assumption. Apply the theorem to each
+such group, and conversely partition the requests into groups of
+size at most $\lambda(G)$. The encoder can receive the group
+number over $\lceil\log_2 H_*\rceil$ bits. The decoder recovers
+the group from $r$. Price any persistent copy of that information
+if the interface needs it.
+
+The result gives a compiler without enumerating packet subsets.
+Test a candidate group size by the copy matching. Search over
+integers up to $R$ by monotonicity. For $V$ original vertices
+and $E$ original edges, a direct expanded search uses at most
+$RV$ vertices and $R^2 E$ edges per trial. Each insertion takes
+one alternating search. Completion and extraction of the matchings
+are also polynomial in the explicit calendar and request count.
+The cost of deriving labels from the graph is a separate step.
+An exponential table of independent lane requests is not a cheap
+description.
+
+\paragraph{Only the last slots can react.}
+Consider $n$ packets and $n-1$ slots. Slot $j$ can read $j$ or
+$j+1$, with zero-based numbering. Only the last $s$ slots can
+use the request, where $0\le s\le n-1$. Earlier addresses may
+still depend on the stored state and earlier replies.
+Then \eqref{eq:base} is attainable exactly when
+\begin{equation}
+                         R\le H(s+1).
+ \label{eq:suffix}
+\end{equation}
+At the common input used in the necessity proof, every request
+in an advice group has the same first $n-1-s$ reads. All must
+be fresh and every request needs a different omitted packet.
+Only $s+1$ remain. Conversely, omitting any one $i$ of the last
+$s+1$ packets is possible by reading
+\[
+                  j+\mathbf{1}_{\{j\ge i\}}
+                   \quad\text{in slot }j .
+\]
+Use distinct $i$ within each advice group and apply~\eqref{eq:sum}.
+Even making the earlier slots fully connected could not improve
+this necessity bound. Access to neighboring addresses suffices for
+its construction. If there are several legal alignments of rows,
+include those alternatives in the timing comparison.
+
+\section{A mixed numerical graph}
+
+Take a stripe of $17$ packets, each with $d$ unsigned byte lanes.
+A late integer offset $r$ in zero through sixteen is broadcast across
+the stripe. Each row is requantized by the componentwise map
+\[
+              f_r(x)=\left\lfloor(x+r)/17\right\rfloor .
+\]
+One example of the downstream contract is an exact four-bit image
+output. Another is a vector reader and a matrix reader operating
+on the same $d$-vector $u=f_r(x)$. The vector reader returns
+$\sum_\ell u_\ell$. The matrix reader returns the other $d-1$
+rows of an unnormalized Hadamard transform, deleting its constant
+first row. For $d$ a power of two, use the Sylvester construction
+$W_1=[1]$ and
+\[
+       W_{2d}=\begin{bmatrix}W_d&W_d\\W_d&-W_d\end{bmatrix}.
+\]
+It gives $W_d^{\mathsf T}W_d=dI$ by multiplication. Thus the
+two readers together identify $u$. For $d=128$ the integer
+partial sums have magnitude at most $1{,}920$, so BF16 operands
+with FP32 accumulation can implement these sums exactly with
+the specified integer inputs and signs. The example uses no
+native INT4 multiplication. The transform illustrates a joint
+reader condition. A general trained matrix need not satisfy it.
+
+Every request has $m=16^d$ labels. For a scalar input $x$ with
+label $a$, its class is
+\[
+    [17a-r,\ 17a+16-r]\cap\{0,\ldots,255\}.
+\]
+Interior intervals have distinct endpoints for distinct offsets.
+The clipped first intervals have distinct upper endpoints and
+the clipped last intervals have distinct lower endpoints. No
+two different offsets give the same cell at a common input.
+This property survives a Cartesian product over lanes.
+All offsets together distinguish every raw byte, because some
+offset separates any consecutive pair. Hence $p=256^d$.
+
+\paragraph{Which interface is worth requesting?}
+Reserve 16 replay slots with the adjacent choices above and
+one stripe in flight. For $d=128$, the minimum additional
+record at the write boundary is 128 bytes when addresses are
+blind, 64 bytes when all offsets are known early, and 64 bytes
+with late selection meeting~\eqref{eq:suffix}. For a request
+known only to the decoder there must be 16 responsive slots.
+For fewer slots the least number of advance bits for the
+64-byte target is as follows.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+Responsive suffix $s$ & 0 & 1 & 2 & 4 & 8 & 16 \\
+Advice values $H_*$ & 17 & 9 & 6 & 4 & 2 & 1 \\
+Advance bits & 5 & 4 & 3 & 2 & 1 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+If one row is absent from every slot, even full late selection
+requires 128 bytes. Fix all other rows. The inaccessible row's
+entire joint profile must follow from the record. Reading all
+other rows attains the bound if the remaining 16 rows can be
+matched. A fixed compiler permutation cannot remedy an inaccessible
+position on a product domain.
+
+\paragraph{When quality removes the need.}
+For the image output, allow an integer discrepancy of at most
+two codes per lane. The
+\href{from-output-accuracy-to-an-activation-schedule.pdf}{output
+calculation} gives four labels per lane both early and blind.
+Indeed, one blind label covers 69 consecutive byte values, whose
+output span is at most four at every offset. Four representatives
+spaced five output codes apart force four labels even with a
+known offset. Therefore a 32-byte retained record is optimal
+at the same $d=128$ and slots even with no address control.
+This is a different output contract. No such tolerance is assumed
+for the two exact transform readers.
+
+\section{An execution witness and its costs}
+
+Choose no advance signal and let request $r$ omit row $r$.
+On production of row $i$ compute $f_i(x_i)$ and XOR it into
+a running word of $4d$ bits. At the end keep this word. During
+the 16 later read ticks use the adjacent address rule. Each
+reply $x_j$ serves two purposes. Send $f_r(x_j)$ to its
+destination and XOR $f_j(x_j)$ out of the word. In the next
+tick send the word as the answer of row $r$. A final decoder
+using a different row order must either accept this permutation
+or pay for restoring it. The calculation changes no reduction
+order within a row.
+
+For a byte $x=16a+b$ with nibbles $a,b$, the two conversions
+can share the same decomposition. Explicitly
+\[
+ f_j(x)=a-\mathbf{1}_{\{b+j<a\}}
+             +\mathbf{1}_{\{b+j\ge a+17\}} .
+\]
+This follows by writing $x+j=17a+(b+j-a)$, with the correction
+in $[-15,31]$. The rule needs comparisons and small additions.
+A programmable vector unit performing the same work is a
+valid baseline.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Per stripe, $d=128$ & Blind & Early & Late \\
+\midrule
+Retained bytes between phases &128&64&64\\
+Original bytes kept by the other branch &2176&2176&2176\\
+Original bytes read again &2048&2048&2048\\
+Row conversions on production &0&1&17\\
+Row conversions on consumption &17&16&32\\
+Row XOR accumulations, excluding initialization &0&0&32\\
+Delivered four-bit row vectors &17&17&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the early program knows $r$ at production and always saves
+one fixed row's requested answer. The blind program keeps that
+row raw. All programs can send the stored row last. Each
+consumption stage must accept a row per tick. The late path also
+needs the request at the address selector, the ability to form
+two views of a replay in that tick, a word update and a destination
+index. One may produce the two views by a shared or a replicated
+datapath. This timing is a stated service requirement, not a
+measured property of an accelerator.
+
+The late path can keep the partial XOR in the same 64-byte
+accumulator throughout a stripe. For multiple resident stripes
+include every saved word and any staging register used during a
+load or store. The table excludes common pipeline registers,
+routing logic, downstream computation and the source write.
+The request has 17 possibilities, hence a five-bit fixed field
+if it has to be sent explicitly. A programmable address generator
+and vector path meeting the above deadline remove the argument
+for adding another unit. One additional ordinary read, an earlier
+producer order or regeneration can change the calendar. With
+17 legal reads covering all rows the minimum record is zero.
+Without another live copy, paying 2,176 bytes to save 64 would
+require a different justification.
+
+\section{Checks and relationship to prior work}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md}{finite
+challenge} tests the equality criterion on two or three ternary
+packets with two or three binary functions and $k=1$.
+A separate search over arbitrary one-bit encoders and adaptive
+read trees agrees on all 98 calendars with their request sets.
+It finds 39 attainments and 59 exclusions. Repeated functions
+supply the counterexample to dropping the different-cell
+condition. The same record checks the nibble identity and
+the constructive 17-row schedule. It does not certify
+performance on a trained network.
+
+The \href{how-many-replay-plans-does-a-decoder-need.pdf}{earlier
+replay analysis} used independent fields and a permutation
+bound. Here requests can be different functions of one scalar.
+The class test at a common input supplies an obstruction at
+exact minimum state even when earlier replies choose the next
+address. A static software schedule per request suffices when
+the test passes.
+
+The query-with-sketch model~\cite{garg} already separates retained
+information and adaptive probes. Coded caching supplies the
+algebra of~\eqref{eq:sum}. The shared-block model of Wan et
+al.~\cite{wan} uses independent common blocks and a delivery-load
+objective. The different cells of a quantized scalar require no
+independent decomposition of its requested functions. The result
+here concerns an equality boundary for arbitrary retained records
+and a specified set of legal reads. No claim is made for optimal
+storage between the two benchmarks when equality fails.
+
+\begin{thebibliography}{4}
+\bibitem{hall} P. Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On Representatives of Subsets}.
+J. London Math. Soc., 1935.
+\bibitem{man} M.\ A. Maddah-Ali and U. Niesen.
+\href{https://arxiv.org/abs/1209.5807}{Fundamental Limits of Caching}.
+Section V, delivery construction.
+\bibitem{wan} K. Wan, D. Tuninetti, M. Ji and G. Caire.
+\href{https://arxiv.org/abs/1901.05732v3}{On Coded Caching with Correlated Files}.
+System model, version 3, 2021.
+\bibitem{garg} S. Garg, S. He, Y. Li, P.\ A. Papakonstantinou and X. Yang.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2026.41}{Systematic Data Structure
+Lower Bounds via the Query-With-Sketch Model}. CCC, 2026.
+\end{thebibliography}
+\end{document}

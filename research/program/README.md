@@ -13,6 +13,9 @@ derivation collections remain reference material, not required startup reading.
 starts with a final output and a live source. It gives the extra
 memory needed under a fixed calendar, including which later reads
 replace local copies.
+[Late control](../results.md#when-an-address-can-replace-advance-information)
+tests whether a read path selected after encoding can match the
+early memory optimum, even allowing adaptive software.
 
 | Decision | Established result | Boundary |
 |---|---|---|
