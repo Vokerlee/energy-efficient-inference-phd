@@ -24,6 +24,8 @@ activations, separately from the SDXL work bound.
 layouts. Retaining seven lines changes the timing decision.
 The [activation analysis](research/results.md#activation-effects-with-quantized-weights)
 separates that delivery question from the effect of quantization itself.
+[One scale decision](research/results.md#scale-choice-across-a-stream-boundary)
+can require state even for discarded activations.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

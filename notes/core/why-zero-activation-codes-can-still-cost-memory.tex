@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newtheorem{lemma}{Lemma}
+\hypersetup{hidelinks}
+\title{Why zero activation codes can still cost memory\\
+\large A scale decision with quantized weights and a finite input alphabet}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A feeder for a matrix unit sees two halves of one activation
+group in sequence. Suppose it knows in advance that the first
+half will be encoded entirely as zeros. For a choice between
+two scales, can it discard that half? The answer depends on
+where the error is compared. We derive a condition on the
+receiving matrix and give a finite instance with trained
+weights where a single decision bit requires 768 bits of
+earlier information.
+
+\section{The interface and the two losses}
+
+Let $B=[D\ A]$ be the fixed decoded matrix. The input is
+$(z,y)$, with $z$ early and $y$ late. All quantities are
+column vectors over the reals unless otherwise specified.
+Take two candidate decoded inputs $(0,q_0)$ and $(0,q_1)$
+where the suffixes depend only on $y$. Even the late codes
+may differ. Let $v=q_1-q_0$ and $m=(q_0+q_1)/2$.
+
+Assume one pass and a deterministic decision. At the boundary
+after $z$, count all information that depends on $z$, including
+messages already sent, live storage anywhere and conditionally
+chosen control state. A later source of the original values is
+excluded. Static weights and arbitrary processing are free.
+The question concerns information at this boundary, independently
+of total working memory or elapsed time.
+
+\begin{lemma}[Which discarded values can matter?]
+For the input squared error, the difference between the second
+and first losses is $2v^{\mathsf T}(m-y)$. For the squared
+error relative to the wide result $Dz+Ay$, the difference is
+\[
+  \Delta(z,y)=2v^{\mathsf T}A^{\mathsf T}A(m-y)
+              -2v^{\mathsf T}A^{\mathsf T}Dz .
+\]
+Thus every early dependence of the difference lies in
+$D^{\mathsf T}A v$. Orthogonality to all feasible changes of
+$z$ makes the comparison independent of the early input.
+\end{lemma}
+
+\begin{proof}
+Subtract the two squared distances to the same target. The
+difference equals twice the inner product of the candidate
+difference with the midpoint minus the target. For input error
+the early difference vanishes. For output error it is the
+image of the late difference that must be orthogonal to the
+discarded signal.
+\end{proof}
+
+If the fixed comparison is at a later affine reader $R$,
+replace $B$ by $RB$. Stack several weighted readers to compare
+a sum of squared errors. A common residual added to the reference
+and both candidates cancels before an affine comparison. After
+normalization it need not cancel. A nonlinear suffix requires
+its own analysis.
+
+\section{A finite separation condition}
+
+Restrict $z$ to $d$ variable coordinates and fix any other
+early entries at zero. Retain the symbol $D$ for the active
+columns. Write $X=A^{\mathsf T}D$ and $G=A^{\mathsf T}A$.
+The late reader can supply a peak at coordinate $i$ and use
+other entries for a vector $t$ with $t_i=0$. Consider
+\[
+ y=L e_i+t,\qquad q_0=L e_i,\qquad q_1=(1+\eta)L e_i,\qquad
+ a=\eta L>0 .
+\]
+Here $e_i$ is the $i$th basis vector, $L$ is the highest
+positive code and $\eta$ is a relative scale step. Require
+$G_{ii}>0$ for every probe used. Substitution gives
+\[
+ \Delta=a^2G_{ii}-2a\big((Xz)_i+(Gt)_i\big).
+\]
+The squared output distance between the candidates is $a^2G_{ii}$.
+Use this distance to normalize the excess loss of a wrong choice.
+
+\begin{theorem}[Memory for a binary choice]
+Each early coordinate has $2^b$ levels separated by at least
+$h$. Suppose that for all differences $w$ of legal prefixes,
+\begin{equation}
+ \max_i\frac{|(Xw)_i|}{G_{ii}}\ \geq\ \lambda\|w\|_\infty.
+ \label{eq:separation}
+\end{equation}
+Suppose also that for each pair $z,z'$ and each probe $i$ one
+can choose a legal common suffix with
+\begin{equation}
+ \left|(Gt)_i-\frac{a}{2}G_{ii}
+             +\left(X\frac{z+z'}{2}\right)_i\right|\leq\rho G_{ii}.
+ \label{eq:steering}
+\end{equation}
+If $\lambda h>2\rho$, exact choice requires $db$ bits across
+the boundary. The same holds for any rule whose normalized
+excess is always strictly below
+\[
+  \gamma=\frac{\lambda h-2\rho}{a}.
+\]
+On the restricted prefix alphabet $db$ bits suffice.
+\end{theorem}
+
+\begin{proof}
+Take distinct prefixes and choose $i$ from
+\eqref{eq:separation} for their difference. The two values of
+$\Delta$ differ by at least $2a\lambda hG_{ii}$. With the same
+suffix from \eqref{eq:steering}, their mean has magnitude at
+most $2a\rho G_{ii}$. They have opposite signs and each
+magnitude is at least $a^2G_{ii}\gamma$. If the two early
+states were identical, the continuation would give one answer
+for both. Thus all $2^{db}$ prefixes require distinct states.
+Storing their alphabet indices achieves that count.
+\end{proof}
+
+The suffix in the proof may depend on the pair being separated,
+but is identical for both members of the pair. One suffix
+distinguishing all prefixes is neither needed nor possible with
+a binary decision. Rank alone would not prove the result.
+The threshold in \eqref{eq:steering} must actually be reachable.
+
+\section{An integer certificate on trained matrices}
+
+Use 128 early and 128 late BF16 values. Set $L=7$ and
+$\eta=1/128$. For $1\le b\le8$ take
+\[
+  z_j=-1/16+k_j\,2^{-3-b},\qquad 0\le k_j<2^b
+\]
+with integer $k_j$. Each is exactly BF16. Each nonpeak late
+entry can be $n2^{-p}$ with $|n|\le127$ and $8\le p\le40$,
+for integers $n,p$. These are also BF16. All nonpeak
+magnitudes are strictly below $1/2$. Both scale choices $1$
+and $129/128$ round the peak to 7 and all other entries to
+zero. Both return the same A4 codes under nearest rounding.
+
+\paragraph{Lower bound on distinguishability.}
+Express all decoded weights on a common binary grid.
+The common factor in $G$ and $X$ cancels. For an integer
+matrix $U$ and positive integer $T$ the checker uses
+\[
+ \lambda=
+ \frac{T-\|UX-TI\|_\infty}
+      {\max_j\sum_i |U_{ji}|G_{ii}} .
+\]
+The matrix norm is the maximum absolute row sum. Bound
+$\|UXw\|_\infty$ from below by the numerator times
+$\|w\|_\infty$ and from above by the denominator times the
+left side of \eqref{eq:separation}. Floating elimination
+suggests $U$. Integer arithmetic verifies the inequality.
+
+\paragraph{Upper bound on the steering error.}
+Before any adjustment a uniform bound on the target magnitude is
+$aG_{ii}/2+\sum_j|X_{ij}|/16$. For coefficient $g=G_{ij}$
+with $j\ne i$, use a fresh late coordinate and choose its
+nearest allowed value on a grid with step $u=2^{-p}$.
+A current remainder of magnitude at most $E$ becomes one of
+magnitude at most
+\[
+  \max\big\{E-127|g|u,\ |g|u/2\big\}.
+\]
+The first term covers saturation and the second covers nearest
+rounding in range. The checker selects a spacing minimizing
+this bound and iterates. Dividing the final radius by $G_{ii}$
+and taking the largest ratio proves \eqref{eq:steering}.
+
+\section{What the comparison licenses}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/2d99245a962e0bfdc6c379b50113aa5cfa9b9b37/reports/statistics/2026-12-25-activation-cut/README.md}{finite certificate and reproduction instructions}
+use the first 256 columns of each of the three stage-zero
+ConvNeXt V2 Tiny FC2 matrices. There are 96 outputs per matrix.
+The weights come from the archived W8 preparation, with
+binary32 reconstruction. Losses use exact real sums on these
+values. The table gives conservative lower bounds on $\gamma$
+for each block.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $b$ & Bits & Block 0 & Block 1 & Block 2\\
+\midrule
+96 & 8 & 768 & $6.98\,10^{-7}$ & $5.30\,10^{-6}$ & $4.56\,10^{-8}$\\
+64 & 4 & 256 & $0.00213$ & $0.00286$ & $0.00173$\\
+32 & 1 & 32  & $0.0470$ & $0.0570$ & $0.0376$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For an input-error controller, scale 1 always wins on this
+family. No early state is needed. For the output-error controller
+at exact choice, allocating 64 bytes for the first 128 A4 values
+cannot cover the 96-byte lower bound. A program retaining the
+96 prefix indices needs exactly that much boundary information
+on this family. It can evaluate the comparison after the late
+arrival. It may still pay for an expensive projection. Neither a
+new instruction nor an extra multiplication follows from the
+information bound.
+
+\paragraph{When the conclusion changes.}
+A later reread, a different order with the probe known first,
+a cheaper loss or a tolerated decision gap can remove the
+obstruction. In particular the 768-bit claim at exact choice
+can rely on very small margins. The table normalizes by the
+distance between the alternatives, not by neural task error.
+The constructed activations need not occur in a trained network.
+The examples prove a property of the specified interface.
+
+\paragraph{Basis and distinction.}
+The counting step follows the standard one-way streaming
+argument in \href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{Roughgarden, Lecture 2}.
+\href{https://arxiv.org/abs/2605.12464}{Gupta et al.} search
+scales using current block reconstruction error.
+\href{https://arxiv.org/abs/2606.10890}{Amboage et al.} study
+a calibrated layer objective. Here the object is the information
+that must remain available during an online comparison at a
+specified consumer. The mixed matrix block and the finite
+threshold construction give the separation for that question.
+\end{document}

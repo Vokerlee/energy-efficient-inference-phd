@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Scale choice across a stream boundary
+
+[Zero activation codes and memory](../notes/core/why-zero-activation-codes-can-still-cost-memory.pdf) · [TeX](../notes/core/why-zero-activation-codes-can-still-cost-memory.tex) ·
+[Finite W8 certificates](applications.md#binary-scale-test)
+
+If both candidate codes discard the same early values, those values
+cancel from the difference of squared input losses. At a matrix output
+their relevance depends on cross inner products of early and late
+columns. When late values can place the comparison threshold between
+the responses of any two prefixes, the controller must distinguish
+all prefixes. This condition includes the finite grid of the suffix.
+
+In a BF16 family with 128 early and 128 late entries, comparing
+two scales at the output of a W8 reader requires 768 earlier bits.
+The same comparison at the input needs none. A larger tolerance,
+a different reader or another pass can change the conclusion.
+The result prices a bit of numerical control, independently of
+[how an activation is delivered](#reuse-and-the-projection-deadline).
+
 ## Activation effects with quantized weights
 
 [Four graph paths and the scale calculation](../notes/core/which-activation-effects-transfer-to-quantized-weights.pdf) · [TeX](../notes/core/which-activation-effects-transfer-to-quantized-weights.tex) ·

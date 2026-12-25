@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which changes of scale protect more than one downstream reader when weights are already quantized?
-- **Known.** [Four matched paths](../applications.md#activation-transfer) reject simple transfer of width choices and logit effects. [Fixed codes](../results.md#activation-effects-with-quantized-weights) can transmit peak drift through their scales. The full-network result does not isolate this mechanism.
-- **Next.** Derive when a single scale can avoid amplifying upstream perturbations at all required consumers. Check the criterion with stored weights and activations. Price a software implementation of the same calculation.
-- **Stop.** A better input norm alone cannot justify new hardware. Preserve a wide residual when the consumer contract requires it.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). How much can better scale selection recover at the W8 reader if the activation codes are fixed?
+- **Known.** [Zero A4 codes](../results.md#scale-choice-across-a-stream-boundary) can need 768 earlier bits for a binary scale choice. The worst case concerns legal inputs, with small margins. [Four paths](../applications.md#activation-transfer) show that a stable width does not guarantee a stable response.
+- **Next.** Price the opportunity on stored activations against a strong source-only fit and an output-aware upper bound. Distinguish the effect of code changes from a change of scale at fixed codes.
+- **Stop.** Do not price a new scale controller when even the oracle leaves little recoverable loss. No device claim from decoded matrix errors.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Allow state shared across targets. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price a change of representation. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The error metric can force early storage. | Price approximate control on reachable inputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A stable width can hide a change of class. | Test which scale changes reach a reader. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
 | [V5 · Application](ASSESSMENT.md#v5) | Seven retained lines can replace a narrower code at one deadline. | Establish a binding device constraint. |
