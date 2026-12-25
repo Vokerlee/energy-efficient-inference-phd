@@ -1131,3 +1131,11 @@ generation an explicit vector instruction before a scaled tensor
 operation. The three decisions are which reader may use a narrower
 input, which range the current values require and where that work
 runs. Only the second decision follows from a dynamic scale.
+
+## When can the first group be finalized?
+
+[Kang et al.](../papers/2026-kang-token-anchored-activations.md)
+derive local integer factors from the maximum over a token. The
+first group can have its own range ready while the final scale
+remains unknown. Compare the information needed until the last
+group arrives with the quality cost of an earlier commitment.
