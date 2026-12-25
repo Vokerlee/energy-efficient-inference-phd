@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{When source order can replace memory traffic\\
+\large A capacity and communication separation for quantized local operators}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A producer supplies each site exactly once. The receiver can use
+additional storage, but the path to it is narrow. Is it worth allowing
+the producer to change the order? We give conditions under which
+changing the order reduces the optimal worst-case number of
+\emph{auxiliary transfers} from quadratic to linear in image width.
+The alternative can require more peak storage. More generally, we derive the cost of a bounded range of row
+choices. Neither the number of
+matrix products nor the common input traffic has to change.
+
+\section{What the comparison charges}
+
+Take an even $N$ and an $N$ by $N$ grid. A fixed local operation
+consumes square windows of radius $r\ge1$ with known padding.
+A visit supplies all channels of one site. Output centers can be
+delivered in any coordinate-tagged order, once and irrevocably.
+The controller sees a site only at its visit. The producer
+cannot choose addresses from unseen data or expose hidden state.
+The fast store has $B$ bits of total input-dependent state. This
+includes control, pending arithmetic, address generators and any
+output buffer usable for scratch. A separate auxiliary store is
+the only other writable state. Instructions and immutable parameters
+are given. A new source visit, a recomputation from a hidden copy
+or an uncharged feedback channel is forbidden.
+
+A transaction writes one of at most $2^p$ messages to the auxiliary
+store, or reads one fixed-width line. The write budget $p$ includes
+address, mask and control information insofar as they can change
+future replies. A read cannot change auxiliary state. An implicit counter used
+by a program to address the next write is included in its budget
+or determined by the preceding write sequence. The store
+evolves only by the sequence of writes. A data-dependent delay
+cannot encode additional information there. Count all transfers
+to this store, including partial-result spills. Reads are free
+\emph{in the lower bound on writes only}. We compare worst cases
+of deterministic programs at identical input and output semantics.
+
+\paragraph{The numerical premise.}
+Use the \href{memory-across-unfinished-convolution-windows.pdf}{directed window result}.
+Here is the specific implication needed. The input admits a product
+set of $K$ early vectors per site. Put $\lambda=\log_2 K$.
+For visited sites $i$ and one common sign pair $d$, consider
+centers $i+rd$ in the grid whose windows still have a hole.
+Their required packets must wait. With other visited taps fixed, any
+two early vectors at the corner can be distinguished by some common
+legal completion. Thus $m$ such sites force at least $K^m$ joint
+states when the remaining visited values are fixed. Indeed, the
+differing corner maximizing $d\cdot i$ has equal values on every
+other seen tap of its window. A distinguishing completion for that
+one window suffices. This remains true if products have already
+been accumulated or part of a vector operation was fused.
+
+\section{Paying for a fresh deficit repeatedly}
+
+\begin{lemma}[One interval]\label{le:interval}
+Fix the history just before a group of new visits. Suppose the
+group contains $m$ independently variable sites forcing $K^m$
+distinct joint states at its end. If every extension of the history
+uses at most $w$ auxiliary writes within this interval, then
+\[
+  2^B\sum_{j=0}^w 2^{pj}\ \ge\ K^m .
+\]
+\end{lemma}
+
+\begin{proof}
+The auxiliary store starts the interval in a fixed state. Every
+sequence of $j$ writes can produce at most one final auxiliary
+state, even with arbitrary intervening reads. Multiply by the
+number of fast states and sum over admissible lengths.
+\end{proof}
+
+Define $w(m)$ as the smallest nonnegative $w$ satisfying the
+inequality. In particular $p\,w(m)+1\ge m\lambda-B$ for $p\ge1$.
+This counts information entering a store during the interval.
+Counting the same standing memory deficit at many nearby cuts
+would not by itself prove a traffic bound.
+
+\begin{theorem}[A raster incurs a recurring charge]\label{th:raster}
+For a row-major source the worst-case number of writes is at least
+\[
+ \left\lfloor\frac{N-r}{2r}\right\rfloor
+ w\bigl(2r(N-r)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+Take successive disjoint bands of $2r$ full rows, leaving at least
+$r$ rows below the last band. Just before receiving any data from
+the next band, vary the first $N-r$ sites of every row in the band
+just completed. For each of these sites, the center $r$ rows down
+and $r$ columns right exists and sees a hole on the next row after
+the band. All earlier rows and the last $r$ columns of this band
+are fixed at early values. Lemma~\ref{le:interval} applies with
+$m=2r(N-r)$.
+
+Given any fixed early history, some extension by early values
+incurs the charge in this band. Keep that extension and repeat.
+This constructs one legal input attaining the sum. The completions
+used to distinguish two states need not be the extension chosen
+to incur the next charge. Count writes between successive source
+boundaries, without overlap.
+\end{proof}
+
+\paragraph{What if the original input is still readable?}
+There is a useful extension for a fixed source address schedule
+with fixed repeats. Charge one extra transaction for every repeated
+site. In a given band let $v$ be the number of its $m$ independent
+sites that will be read again after the cut. For a fixed schedule
+the addresses are known. Revealing their values to the decoder
+multiplies the joint state count by at most $K^v$. Together with
+the state, those replies suffice to simulate both histories on
+any common filling because all other earlier variables are fixed.
+If the interval takes at most $w$ writes, then
+\[
+               2^B K^v\sum_{j=0}^w 2^{pj}\ \ge\ K^m .
+\]
+When $\lambda\le p$ this forces $w+v\ge w(m)$ by comparison
+with the longer geometric sum. The bands charge disjoint sites
+and disjoint write intervals. On each extension choose an input
+maximizing the writes after the preceding history. Repeats occur
+as scheduled. The raster lower bound therefore still holds for
+\emph{writes plus extra source transactions} in this model.
+It need not hold for arbitrary future-dependent replay addresses
+or a compressed reply shared between multiple sites.
+
+\section{Changing the source order}
+
+Assume a sufficient local record of $u$ bits per site. Any required
+window output can be computed from its records with $o(N)$ bits
+of serial scratch for this fixed operator. Use the actual packed
+line cost per site for $u$, amortizing unused line tails within a
+long array. Assume bounded information per transaction, fixed
+record size, fixed radius and a fixed number of transactions per
+record in a sequential layout. For growing $N$, a write location
+may follow an implicit program fixed by its write ordinal. Any
+extra choice of location that can carry data must fit the message
+alphabet. A growing address channel outside this assumption
+would change the bound in Lemma~\ref{le:interval}.
+
+\begin{theorem}[A change in the order of growth]\label{th:gap}
+Let $B=bN+o(N)$ and assume
+\[
+                    ru<b<2r\lambda .
+\]
+Allow sufficiently many auxiliary lines of total size $O(N)$ bits.
+Among one-visit programs the optimal worst-case count of auxiliary
+transfers is $\Theta(N^2)$ for raster delivery and $\Theta(N)$
+when the producer can choose the order.
+\end{theorem}
+
+\begin{proof}
+In Theorem~\ref{th:raster}, the number of independent bands is
+linear in $N$ and the remaining information in each band exceeds
+the fast store by $(2r\lambda-b)N-O(1)-o(N)$ bits. A full raster
+ring in auxiliary storage needs $O(N)$ bits and reading each
+window separately gives the matching quadratic upper bound.
+
+For an arbitrary one-visit order there is a cut with at least
+$2rN-13r^2+5r$ exposed sites in one direction, by the directed
+window result. Its stopped state has probability at most
+$K^{-(2rN-13r^2+5r)}$ on the uniform early input. Counting all
+possible write sequences from the initial state as in
+Lemma~\ref{le:interval} forces $\Omega(N)$ worst-case writes.
+The stopping time and order may depend on the input.
+
+For the other direction, split the output after $N/2$ columns.
+Supply the first $N/2+r$ columns in ascending row order. Save
+the last $2r$ columns of this source stripe to auxiliary storage.
+Supply the remaining columns once, in descending row order.
+Prefix each row of this second sweep with its $2r$ saved records,
+restoring the original horizontal order. The second sweep accounts
+for the reversal in its vertical tap indices. The ring of either
+sweep needs at most
+\[
+   \bigl(2r(N/2+r)+2r+1\bigr)u+o(N)=ruN+o(N)
+\]
+bits, which fit. Only $2rN$ records need be written and read once,
+using $O(N)$ transfers.
+\end{proof}
+
+The interval in the theorem exists when $u<2\lambda$. A productive
+use of a numerical test is to prove that this interval exists.
+The lower bound allows arbitrary coding and adaptive side reads.
+It prices writes from a one-shot stream. It does not impose a
+fixed list of rereads on a replayable producer.
+
+\subsection{How far ahead must the producer reach?}
+
+Pure raster and unrestricted order are two endpoints. Index rows
+starting at zero. Let $f$ be the first row not yet fully supplied.
+An order of lookahead $\ell$ may next supply any missing site at
+row at most $f+\ell$. It can choose the site adaptively. At
+$\ell=0$ the order within a row is still free.
+
+\begin{theorem}[Range of spatial choice]\label{th:lookahead}
+Under the hypotheses of Theorem~\ref{th:gap}, uniformly for
+$0\le\ell\le N-1$, the optimal worst-case auxiliary traffic is
+\[
+             \Theta\!\left(\frac{N^2}{1+\ell}\right).
+\]
+In particular a constant number of selectable rows cannot give
+linear traffic under these assumptions.
+\end{theorem}
+
+\begin{proof}
+Put $a=2r+\ell$. For $j=1,\ldots,\lfloor(N-r)/a\rfloor$
+stop just after the first visit that makes all rows strictly
+before $k_j=ja-\ell$ complete. Just before that visit the
+first incomplete row was at most $k_j-1$. No row of index
+$ja$ or greater has been touched. At the previous stop no site
+in rows $(j-1)a$ through $ja-1$ had been supplied.
+
+In each of the first $N-r$ columns take the last $2r$ seen sites.
+They all belong to this fresh band, since its first $2r$ rows
+are complete at the stop. Each has a hole within $2r$ steps
+below it. Otherwise at least $2r$ later sites of the same column
+would be seen. The untouched row $ja$ guarantees that this test
+does not run past the grid. Shifting down and right by $r$ is
+valid. Thus $m=2r(N-r)$ fresh sites are exposed in a common
+direction, though their addresses can depend on the input.
+
+Fix the preceding history and all inputs outside the fresh band
+to early values. Draw the fresh band uniformly. Equal stopped
+joint states must leave the same unvisited set, since a common
+constant reply thereafter must finish both without repeats.
+For any such state, fixing the other seen sites leaves at most
+one assignment on the selected sites by the corner argument.
+The state has conditional probability at most $K^{-m}$, with
+unseen choices still free. The argument counts visited variables
+only in this band. Hence some extension requires $w(m)$ new
+writes. Previously untouched sites in older bands may be fixed
+to early values when needed. The next fresh band has not been
+queried, so this construction iterates.
+
+This gives $\lfloor(N-r)/a\rfloor w(m)$ writes. Together with
+the all-order linear lower bound it has the claimed order even
+when the floor vanishes.
+
+For the upper bound put $h=\min(1+\ell,N/2)$. If $h<2r$ the
+raster implementation already has the required order for fixed
+$r$. Otherwise supply successive horizontal bands of $h$ new
+rows, column by column within each band. No supply is more than
+$h-1$ rows ahead of $f$. Prefix each column by the last $2r$
+rows of the previous band when present. Save the last $2r$ rows
+of each nonfinal band for its successor. At a nonfinal boundary
+ending before row $y$, deliver output rows strictly before $y-r$
+that have not already been delivered. Drain the remaining rows at
+the end, even if the last band is short.
+
+The transposed raster has pitch at most $h+2r$, so its ring fits
+in $ruN+o(N)$ bits. A pair of alternating auxiliary buffers
+suffices. Each of at most $\lceil N/h\rceil-1$ boundaries transfers
+$2rN$ records in each direction. This proves the matching order.
+\end{proof}
+
+This law concerns the size of the choice set in row coordinates.
+A fixed tile height and a producer with access to a fixed fraction
+of the image differ even if both use the same local operator.
+The construction does not grant the producer free out-of-order
+execution in an upstream graph.
+
+\paragraph{Why the source is part of the hypothesis.}
+The producer must deliver a row segment without first materializing
+a raster stream elsewhere. For radius one, a lossless adapter from
+an arbitrary raster input to this first stripe must already have
+held the skipped right columns of the first $N-1$ rows. They
+amount to $(N-1)(N/2-1)$ independent sites. The required storage
+is quadratic. A producer able to compute the two regions in their
+respective orders has a different interface. The output must
+likewise admit coordinate-tagged delivery, or the cost of restoring
+its order enters the comparison.
+
+\section{A finite decision with 256-byte transfers}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory}{layout and certificate}
+use a $1024$ by $1024$ grid, $128$ channels, radius one and
+the trained coefficients of a specified SDXL decoder convolution.
+The operator is a proposed W8A4 interface before residual addition.
+It is not the native SDXL arithmetic. The numbers below are computed
+limits and constructions. No hardware throughput was measured.
+
+\paragraph{Why the numerical premise applies.}
+The input to a vector SiLU stage is finite BF16 and its output
+is rounded to BF16. Each window uses the smallest dyadic step
+covering its peak with digit seven. The final receiver sees only
+the rounded BF16 result of a scaled integer dot with bias.
+The \href{memory-across-unfinished-convolution-windows.pdf}{window proof}
+gives 25 distinguishable early inputs per lane, hence
+$\lambda=128\log_2 25$. A later site can force each of four
+steps. Each W8 corner matrix is injective and for every tap and
+output the attainable offset range defeats constant rounding
+intervals. Thus neither partial accumulation nor a different
+exact convolution transform removes the exposure. The same
+proof supplies a sufficient record of 81 bytes, one exponent and
+five bits per lane for future rounding.
+
+\paragraph{Count a real line.}
+Budget 512 local lines of 256 bytes each. A line holds three
+records, with 13 unused bytes. A record occupies disjoint byte
+positions within the line. In a byte-banked organization, reading
+or writing one record at a time respects one access per addressed
+bank. Serialize writes and reads on a shared port. Masked writes
+or a local read-modify-write are needed for partial lines.
+No sustained issue rate is assumed. The effective record cost
+is $2048/3$ bits. With the budget scaled in proportion to $N$,
+\[
+              2048/3 < 1024 < 2\cdot128\log_2 25 .
+\]
+This is inside the interval of Theorem~\ref{th:gap}. For the
+finite comparison allow 64 additional bits of information per
+auxiliary write, so $p=2112$. The numerical lower bound grants
+all $B=2^{20}$ fast bits to the program.
+
+\paragraph{Raster.}
+Each of 511 bands exposes $2\cdot1023=2046$ independently
+variable sites. Direct integer comparison gives
+\[
+  2^{1048576}\sum_{j=0}^{79}2^{2112j}
+     < 25^{128\cdot2046}
+     \le 2^{1048576}\sum_{j=0}^{80}2^{2112j}.
+\]
+Thus at least $511\cdot80=40880$ writes are necessary on some
+input, before counting any reads. This is feasible with a modest
+auxiliary capacity. Reserve 16 local lines for scratch, leaving
+496. A raster ring of 2051 records fits in 684 lines by extending
+the period to 2052. The remaining 188 lines, or 48128 bytes, can
+reside in the auxiliary store. This proves sufficient capacity
+without claiming that the write bound is attained.
+
+\paragraph{Opposed stripes.}
+First supply columns 0 through 512 in ascending row order. Then
+supply columns 513 through 1023 in descending row order.
+The second output stripe needs two earlier columns, 511 and 512.
+The ring consumes $1029/3=343$ lines. The remaining 153 local
+data lines hold both records from the last 229 rows, with one
+slot left. For the other $1024-229=795$ rows, push the right
+record of each pair before the left onto a packed stack. Popping
+in reverse order gives the left record first and restores the
+row order of the second sweep. The stack has $2\cdot795/3=530$
+lines. It costs 530 writes and 530 reads.
+
+Of the 16 scratch lines reserve one for the incoming vector, one
+for the stack, one for a pair of records, three for nine packed
+records, one for an expanded tap, two for accumulators and one
+for output. Six remain for control and conversion. Immutable parameters
+are separate in both cases. This is a capacity witness for a
+serialized implementation.
+
+\paragraph{A real trade-off.}
+Just before the final row of the first stripe, its seen rectangle
+has 1023 rows and 513 columns. The last two rows and last two
+columns expose $m=2\cdot513+2\cdot1023-4=3068$ sites toward
+the lower right. Thus the split requires auxiliary capacity of
+at least
+\[
+ \left\lceil\frac{3068\lambda-1048576}{8}\right\rceil
+       =96886\text{ bytes}.
+\]
+At 48128 auxiliary bytes the raster fits and the split cannot.
+At 135680 auxiliary bytes both fit, and the split uses only 1060
+transactions including reads. The raster lower bound exceeds
+this total by 39820 transactions. This compares worst cases for
+the two specified delivery contracts. It does not imply a
+per-input saving.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source order & Sufficient extra bytes & Auxiliary transactions\\
+\midrule
+Row-major & 48128 & at least 40880 in the worst case\\
+Two opposed stripes & 135680 & 1060 in the construction\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A falsifiable interface requirement.}
+To match 1060 total transactions, Theorem~\ref{th:lookahead}
+requires
+\[
+  80\left\lfloor\frac{1023}{2+\ell}\right\rfloor\le1060,
+  \qquad\text{hence}\qquad \ell\ge72.
+\]
+At $\ell=71$, 14 bands already force 1120 writes. The converse
+is not implied. Transpose the two-stripe \emph{schedule}, leaving
+the trained tap coordinates unchanged. Supply the first 513 rows
+column by column, then the remaining 511 rows in reverse column
+order. Access to row $f+512$ suffices for all visits, with the
+same ring and stack. This places the least sufficient row lookahead
+between 72 and 512 inclusive under the stated budget. It is an
+address-range condition, not a prescription to buffer 513 rows.
+The example gives a useful rejection rule for a scheduler which
+offers only a few rows of lookahead even if it is otherwise
+adaptive.
+
+\subsection{Which part is caused by late choice?}
+
+Two analytical controls keep the geometry, W8 matrices, bias, final
+floating-point rule, digit range, source order and bit budget.
+They change the activation map explicitly. Consider a serial local
+store with byte access to its banks. Allow arbitrary computation
+time for radix conversion.
+
+\paragraph{One known step.}
+Fix a common dyadic step before the stream. Round to nearest even
+and saturate to $[-7,7]$. Each site is a single word of 128 digits
+in an alphabet of size 15. A group of 16 digits fits in 63 bits
+since $15^{16}<2^{63}$. Eight groups use 504 bits. The entire
+raster ring uses $2051\cdot63=129213$ bytes, fitting in 505 lines
+with seven lines left for scratch. There are no auxiliary transfers.
+
+\paragraph{The same late peak, but nested rounding.}
+Keep the original site and window exponent rules, now truncating
+toward zero. Given a site's truncation at step $2^h$, every later
+coarsening is exact by another truncation of the stored integer:
+\[
+  \operatorname{trunc}(x/2^t)=
+  \operatorname{trunc}(\operatorname{trunc}(x)/2^t)
+        \qquad(t\ge0\text{ integral}).
+\]
+Here $x$ is the lane divided by $2^h$. Apply the integer floor
+identity to its magnitude and restore the sign. Packing the whole
+vector uses 501 bits since $15^{128}<2^{501}$. Add eight bits for
+$h$. This time $2051\cdot509=1043959$ bits fit in 510 lines.
+Two scratch lines suffice for a serialized construction. Use
+256 bytes for either the current input or the outgoing BF16 vector
+at disjoint times, 64 bytes for a packed record, and 192 bytes for
+indices, carry, a dot and scalar rounding. A record occupies at
+most 65 overlapping address bytes including both partial endpoints.
+Read and update the partial bytes serially. During evaluation
+scan the nine exponents first and decode one filter output at a
+time, revisiting local records as needed. Parameters stay
+immutable. No atomic whole-line or issue-rate requirement is
+imposed on this control.
+
+\paragraph{Consequence.}
+With one known scale or a nested quantizer the raster can avoid
+auxiliary traffic altogether. With the very same late peak and
+nearest-even digits, even the most general raster implementation
+needs the repeated writes proved above. Both the delayed decision
+and the arithmetic response to it matter. The asymptotic comparison
+is also strict at $B=1024N$ since two rows at 509 bits per site
+cost $1018N$ bits to leading order. A radix-packed software path
+can be slow. This ablation isolates a cause of the storage demand.
+It does not compare the image quality of truncation and rounding
+or authorize a substitute for the required output.
+
+\paragraph{Hardware or software?}
+A useful interface exposes a programmable producer order and a
+place to keep the boundary until the second sweep. A descriptor
+can specify the source intervals, signed row strides, record layout
+and stack extent. If existing DMA and vector code can perform these
+operations, the proof gives a compiler choice. New ports do not
+follow. A programmed producer restricted to a shallow row range
+is a candidate for an architectural change only after checking
+the upstream graph and the independent bandwidth requirement.
+
+The job still receives $N^2$ BF16 vectors and emits $N^2$ vectors.
+For 256-byte vectors the shared input alone is 256 MiB. A reduction
+in auxiliary transfers cannot be used as a ratio for total traffic
+or wall time. If an order change adds $\Delta$ transactions of the
+same cost elsewhere, $\Delta<39820$ preserves the strict comparison
+against the stated lower bound. With different costs, count each
+link, packing work, stalls and buffer lifetime separately.
+
+\section{Can a graph supply this order?}
+
+A strip choice at one matrix operation is meaningful only if its
+producer can honor it. Consider a finite directed acyclic graph on
+a common $H$ by $W$ grid. An edge $u\to v$ requests horizontal
+offsets from $-l_{uv}$ through $a_{uv}$ and vertical offsets
+within radius $b_{uv}$. Bounds include zero and describe required
+taps under the chosen implementation. Pointwise vector maps have
+all three radii zero. A join has a request on each incoming edge.
+Assume known padding, no stride change and interior boundaries.
+All coordinates and radii are integer.
+
+Give each vertex $v$ a boundary $k_v$. It releases columns
+$0,\ldots,k_v-1$ on the forward row sweep and the rest on
+the reverse row sweep. Inputs of the first phase must be available
+in that phase. Values are produced once. Every saved site of tensor
+$u$ has a common sufficient record of $c_u$ bits for all relevant
+uses. The following calculation concerns explicit per-site records.
+It does not lower-bound arbitrary joint encoders.
+
+\paragraph{Feasibility and the shared interval.}
+The last first-phase output at $v$ can require column
+$k_v-1+a_{uv}$, hence the necessary and sufficient horizontal
+precedence constraints are
+\[
+                       k_u-k_v\ge a_{uv}.
+\]
+In the second phase the earliest requested column is $k_v-l_{uv}$.
+The earlier columns needed by this edge form the interval
+$[k_v-l_{uv},k_u)$ in integer coordinates. The union over all
+successors of $u$ starts at
+\[
+  z_u=\min_{u\to v}(k_v-l_{uv}).
+\]
+One common record per site in that union suffices. If every
+indicated column is requested and the implementation keeps
+individual records without recomputation, there is no smaller
+set of columns. For sparse tap sets this can instead be an envelope.
+When a boundary meets padding, clip the endpoints and rederive
+the constraints for empty phases.
+
+\paragraph{Why both sweeps are executable.}
+For each source set its row delay $d_u$ to zero. In topological
+order let $d_v=\max_{u\to v}(d_u+b_{uv})$ for other vertices.
+At row epoch $t$, release row index $t-d_v$ in sweep order when
+it lies in range. Process nodes in topological order within the epoch.
+On edge $u\to v$, every requested row is available, and keeping
+$d_v-d_u+b_{uv}+1$ rows at $u$ covers the oldest request.
+Use the maximum over its consumers. During the second phase,
+prepend the saved interval to each newly produced row of $u$.
+Reverse the vertical offset signs in sweep coordinates. Delay
+the start of phase two until phase one has drained.
+
+This proves sufficiency with bounded row queues for a fixed graph.
+It allows serialized epochs. These queues compete for local memory.
+Their joint size and the time of a row epoch have to be checked
+before applying any single-operator capacity to the graph.
+
+\paragraph{Choosing where to keep the boundary.}
+For fixed record formats the total payload held between phases is
+minimized by the following linear program, with sink boundaries
+and permitted integer endpoint ranges given:
+\[
+ \begin{aligned}
+ \text{minimize}\quad &H\sum_{u\ {\rm with\ successors}}c_u(k_u-z_u)\\
+ \text{subject to}\quad &k_v-k_u\le-a_{uv},\\
+                         &z_u-k_v\le-l_{uv} \qquad(u\to v).
+ \end{aligned}
+\]
+Restrict $z_u$ to the grid. Positive costs maximize each feasible
+$z_u$ for fixed boundaries, recovering the shared interval. A
+fractional optimum gives an integer one. For a common uniform
+$\theta\in[0,1)$ replace each variable $x$ with
+$\lfloor x+\theta\rfloor$. Every integer difference bound and
+endpoint bound is preserved. Each variable keeps its mean, so
+some rounding costs no more than the optimum. Line ceilings,
+jointly chosen formats and additional simultaneous capacity
+inequalities need not preserve this property.
+
+This is the weighted shared-fanout structure of
+\href{https://www.cs.columbia.edu/~CS6861/handouts/leiserson-algorithmica-88.pdf}{Leiserson and Saxe,
+\emph{Retiming Synchronous Circuitry}, pp.~26--29}.
+In retiming notation the edge depth here is
+$l_{uv}+k_u-k_v$, with lower limit $l_{uv}+a_{uv}$.
+The graph calculation applies an existing optimization structure.
+The extra work is proving which records can serve all users,
+when a physical source can supply these orders and which cost
+a change of order actually avoids.
+
+\paragraph{A fork where the smallest boundaries lose.}
+A source $U$ feeds two pointwise branches $X$ and $Y$.
+The sink at boundary $k$ consumes a radius-one window of $X$
+and the corresponding single value of $Y$. Think of a convolution
+and a shortcut projection whose results are added. Minimal
+boundaries are $k_U=k_X=k+1$ and $k_Y=k$.
+The saved widths of $U,X,Y$ are $1,2,0$.
+Instead set $k_Y=k+1$. The widths become $0,2,1$.
+This moves one column of retained values through the pointwise
+projection. The saving is $H(c_U-c_Y)$ bits, with either sign.
+Horizontal feasibility forces the two columns at $X$. It also
+forces at least one column in total at $U$ and $Y$ since
+$k_U-k\ge1$. Thus the cheaper of these choices is optimal in
+this record model.
+
+A low-precision $Y$ is useful only if the downstream graph accepts
+that record. If two consumers can request incompatible scales,
+calculate their joint response before assigning $c_Y$. A global
+normalizer, a source fixed to raster order or a different output
+ordering requirement may defeat the two sweeps altogether.
+
+\subsection{The boundary of the decoder example}
+
+In the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz}{archived SDXL operator trace},
+event 155 is GroupNorm with 32 groups. SiLU at 156 and inactive
+dropout at 157 precede the tested convolution at 158. Event 159
+adds a skip from storage 250. Division by one at 160 precedes
+another GroupNorm at 161. Both normalizers have spatial reductions.
+The two-sweep local construction does not grant these reductions
+a zero-radius dependency.
+
+One admissible software route, conditional on storage, starts with
+a pre-existing addressable tensor after the first normalization.
+Read it in the chosen order, align the corresponding skip values
+and write each sum to its original address. Execute the following
+normalization in its original reduction order. This can leave
+the numerical order of the reductions intact. It requires the
+actual input, skip and destination lifetimes and their address
+service. If the tensor is already readable, compare replays too.
+For this filter $\lambda<p$, so the fixed-repeat extension applies
+to a raster order of first visits even with an accessible source.
+
+An alternative starts from an unbuffered stream of normalization
+inputs. Its statistics must be obtained and its inputs recovered
+somehow before the normalized values are available. The trace
+establishes neither that this path is fast nor that the independent
+early inputs of the operator test are reachable on this graph.
+Even if the critical convolution outputs are used internally, they
+need not be observable after addition and normalization. A fused
+claim needs a receiver test at that later boundary.
+
+\section{Evidence and limits}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md}{trained-operator report}
+and its
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/storage.json}{layout audit}
+supply the finite premises and comparisons. The audit checks the
+stack order on all boundary records and the emitted digits and
+coordinates on small grids. The source-order law and the graph
+extension are deductions after the coefficient prediction. They
+are not independent hardware measurements. The fork illustrates
+a decision rule, not a measured SDXL subgraph.
+
+Related starting points are
+\href{https://arxiv.org/abs/1205.0606v3}{star stencil I/O},
+\href{https://arxiv.org/abs/2204.08279}{direct convolution
+communication} and
+\href{https://arxiv.org/abs/2110.15352v2}{patch scheduling}.
+Here the numerical readout determines the message alphabet that
+must survive. Comparing the same arithmetic under constrained
+source orders requires neither that all neighbors coexist as
+raw words nor that the convolution use a particular loop nest.
+\end{document}

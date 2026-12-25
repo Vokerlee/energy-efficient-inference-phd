@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Which physical path, if any, must change for a real mixed graph?
-- **Known.** [Window replay](../applications.md#window-replay) removes an order-independent capacity obstruction if the producer remains available.
-- **Next.** With one-shot input, compare required auxiliary traffic for constrained and flexible source orders at the same output.
-- **Stop.** Withdraw a hardware requirement if the reader erases the distinction, the request is known or an ordinary program meets it. Do not prescribe an offset or a tolerance to force it.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer and its actual consumers use the [order advantage](derivations/producer-order-decision.md) without relocating the cost?
+- **Known.** A bounded range of row choices determines [auxiliary traffic](../results.md#source-order-and-auxiliary-traffic) at a rounded convolution. Existing software can exploit it with two sweeps. The proof stops before residual addition.
+- **Next.** Derive both orders across the normalization, convolution and residual boundaries. Fix which result must be exact and which tensors already survive. Compare the best legal compiler program, including reread, regeneration and output ordering, before proposing hardware.
+- **Stop.** Withdraw the hardware claim if a live copy or existing order suffices. Withdraw the graph-level lower bound if the receiver or source domain erases the required distinctions. Do not select more layers to compensate for a failed premise.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A program attains the writer profile. | Challenge the surviving source assumption. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | A row range fixes a traffic law. | Derive the permitted producer order. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded window prices every one-visit order. | Test the required fused receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A different filter passed the frozen coefficient test. | Separate graph transfer from arithmetic checks. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
-| [V5 · Application](ASSESSMENT.md#v5) | A local update can narrow replies. | Establish a binding constraint at matched quality. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Output semantics can replace a stencil residency assumption. | Compare graph schedules with the same freedoms. |
+| [V5 · Application](ASSESSMENT.md#v5) | More boundary storage can save transfers. | Show an advantage across both neighbors. |
 
 ## Route through the work
 

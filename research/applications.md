@@ -8,6 +8,26 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One-shot delivery
+
+[Traffic law](results.md#source-order-and-auxiliary-traffic) ·
+[Layout and audit](https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory) ·
+[Producer and receiver constraints](program/derivations/producer-order-decision.md)
+
+Reuse the same coefficient certificate as [window replay](#window-replay).
+Allow an auxiliary store but supply each input only once. With 128 KiB
+locally and 256-byte transfers, the raster requires at least 40,880
+writes in the worst case. Two opposed stripes use 530 writes and
+530 reads. The split needs at least 96,886 auxiliary bytes. A raster
+already fits with 48,128. The stack uses 135,680. Both programs are
+admitted at that last capacity.
+
+The line layout differs from byte-packed replay. Staging and serial
+conversion are allowed. The follow-up tests the boundary addresses
+and small streams, without another model run. Upstream normalization,
+the skip and the following reduction prevent assuming a free change
+of order. No speed or whole-block traffic ratio follows.
+
 ## Window replay
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/752505c659ba5e4b911c10d5273b6d197cd83511/data/sdxl-window-frontier-20261225/README.md) ·

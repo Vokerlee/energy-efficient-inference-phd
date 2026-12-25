@@ -44,6 +44,7 @@ reports/2026-12-15-source-resolution-order.md	decision/foundation-all.md
 reports/2026-12-15-sparse-binade-order.md	sparsity/case-all.md
 reports/2026-12-15-whole-receiver-scope.md	receiver/case-other-1.md
 reports/2026-12-16-receiver-certified-rounding.md	receiver/foundation-all.md
+reports/statistics/2026-12-01-decoder-source-consumers	workload/case-other.md
 reports/statistics/2026-12-02-ltx-complete-request-work	matrix/application-all.md
 reports/statistics/2026-12-02-sana-causal-projection-risk	decision/application-sana.md
 reports/statistics/2026-12-05-finite-window-feeder	method/foundation-all.md

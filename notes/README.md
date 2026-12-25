@@ -35,6 +35,10 @@ Step 85 derives a spatial cut even when the program chooses its
 order. It separates early inputs using real continuations of a
 rounded window and prices fixed and adaptive rereads separately.
 
+Step 86 turns that result into a traffic law for bounded spatial
+choice. It locates the columns to keep between two phases of a
+local graph and tests when the producer can supply that order.
+
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -202,6 +206,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 83. [When can late address control replace early information?](core/when-late-address-control-replaces-early-information.pdf) · [TeX](core/when-late-address-control-replaces-early-information.tex) | Compile the read choices and code, or return an overloaded packet set that rules out the early memory optimum. |
 | 84. [Compiling activation storage through a late choice](core/compiling-activation-storage-through-a-late-choice.pdf) · [TeX](core/compiling-activation-storage-through-a-late-choice.tex) | Derive one program that fits all producer prefixes and price the replies required even with adaptive addresses. |
 | 85. [Memory across unfinished convolution windows](core/memory-across-unfinished-convolution-windows.pdf) · [TeX](core/memory-across-unfinished-convolution-windows.tex) | Convert possible late scales and a rounded matrix output to an order-independent bit bound. Then test when a replayable source changes the result. |
+| 86. [When source order can replace memory traffic](core/when-source-order-can-replace-memory-traffic.pdf) · [TeX](core/when-source-order-can-replace-memory-traffic.tex) | Match auxiliary transfers to the number of selectable rows. Compare a raster with a packed boundary stack and locate the surviving records in a graph. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

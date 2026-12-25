@@ -7,6 +7,12 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[How far ahead must a producer reach?](notes/core/when-source-order-can-replace-memory-traffic.pdf)
+The numerical rule can determine whether ordinary raster delivery
+forces repeated writes. A [compiler decision](research/program/derivations/producer-order-decision.md)
+compares constrained source orders, retained boundaries and the
+surrounding graph.
+
 [Unfinished windows](notes/core/memory-across-unfinished-convolution-windows.pdf)
 derives a memory bound for every order of spatial visits.
 A peak selected by later activations can force storage even if the
