@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Activation effects with quantized weights
+
+[Four graph paths and the scale calculation](../notes/core/which-activation-effects-transfer-to-quantized-weights.pdf) · [TeX](../notes/core/which-activation-effects-transfer-to-quantized-weights.tex) ·
+[Paired trajectories](applications.md#activation-transfer)
+
+The effect of a weight change can reach later layers before
+their own activation conversion. With fixed integer codes and
+a live real maximum the change transmitted by one group is an
+oblique projection onto its code vector. It can amplify a peak
+perturbation by the square root of the group length. Non-expansion
+after a matrix requires orthogonality of retained and discarded
+directions in that matrix's output metric. Equal discrete scales
+and equal codes instead stop this path. A skip can bypass either.
+
+Crossing the two interventions in a complete inference run
+separates changes of width from changes of output. Uniform A6
+already supplies a failure of the additive prediction. This test
+does not identify the internal cause of that failure.
+
 ## Reuse and the projection deadline
 
 [When reuse substitutes for an activation codec](../notes/core/when-reuse-substitutes-for-an-activation-codec.pdf) · [TeX](../notes/core/when-reuse-substitutes-for-an-activation-codec.tex) ·

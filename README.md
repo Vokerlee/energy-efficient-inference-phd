@@ -22,6 +22,8 @@ The [evidence](research/applications.md#e2m1-storage) uses SANA
 activations, separately from the SDXL work bound.
 [The same matrix reader](notes/core/when-reuse-substitutes-for-an-activation-codec.pdf) tests both
 layouts. Retaining seven lines changes the timing decision.
+The [activation analysis](research/results.md#activation-effects-with-quantized-weights)
+separates that delivery question from the effect of quantization itself.
 
 [From RGB output to a memory decision](notes/core/when-normalization-forces-replay.pdf)
 derives a choice between storing a compressed copy and reading

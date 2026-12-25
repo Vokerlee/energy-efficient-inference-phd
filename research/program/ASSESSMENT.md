@@ -78,39 +78,31 @@ price one-write streams.
 
 ## V3
 
-**Answer.** For the [trained SDXL suffix](../applications.md#trained-terminal-test),
-BF16 rules out 3 MiB. Clipped bytes exclude
-[2 MiB](../results.md#replay-control) but leave 3 MiB open.
-Both use unrestricted inputs and no replay.
+**Answer.** A stable aggregate width does not imply stable
+assignments. Even a fixed width can change the effect of W8 on
+a class margin. A continuous peak scale can transmit drift with
+unchanged codes.
 
-**Basis.** [Prediction and outcome](README.md#next-independent-test) and
-[receiver and inverse limits](history/V3.md#v3-007).
-
+**Basis.** [Four paths](../applications.md#activation-transfer)
+and the [matrix test](../results.md#activation-effects-with-quantized-weights).
+The [trained SDXL suffix](../applications.md#trained-terminal-test)
+excludes 3 MiB for BF16 without replay on its operator domain.
+[Clipped bytes](../results.md#replay-control) exclude only 2 MiB.
 [Video](../applications.md#temporal-projection) preserves the step.
-[SDXL](../results.md#normalization-and-a-projected-skip) supplies a join,
-without numerical separation evidence.
+[Receiver limits](history/V3.md#v3-007) restrict transfer.
 
-[Issue search](../results.md#staged-operands) agrees on 367 budgets.
-Early reads with two banks can absorb the copy.
+[Issue search](../results.md#staged-operands),
+[finite service](../applications.md#finite-projection) and
+[activation packets](../applications.md#activation-packets)
+show when ordinary scheduling can match a floor or need fallback.
+[SANA gates](../results.md#gate-dependent-choice) can stay fixed
+within a block. [LTX](../applications.md#trained-filter-control)
+needs no guard in its control.
 
-The [gate selector](../results.md#gate-dependent-choice) matches the
-bound in four SANA calls, both controls in one.
-The group stays fixed within each sampled block.
+**Missing.** Determine when a cheap activation statistic protects
+the actual matrix reader. The endpoints alone cannot diagnose it.
 
-[Finite service](../applications.md#finite-projection) predicts three
-times. Ordinary suffix placement can match the floor.
-
-[Direct enumeration](../applications.md#two-instant-check) confirms
-the movement law. [Bounded packets](../applications.md#activation-packets)
-preserve the INT8 result but still require a fallback at the chosen split.
-
-[LTX](../applications.md#trained-filter-control) needs no guard.
-[SANA](../applications.md#the-actual-residual-reader) needs no extra
-old code in that block.
-
-**Missing.** Price a surviving choice on reachable inputs.
-
-**Reviewed through.** [V3-017](history/V3.md#v3-017).
+**Reviewed through.** [V3-018](history/V3.md#v3-018).
 
 ## V4
 

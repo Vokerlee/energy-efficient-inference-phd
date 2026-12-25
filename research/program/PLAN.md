@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Which observed quantities can reject unsafe changes of precision before the consuming matrix operation?
-- **Known.** [Two representations](../results.md#scale-storage-and-access) preserve the same FP4 values and [feed one projection](../results.md#reuse-and-the-projection-deadline). The wider code meets the deadline with reuse. This settles neither initial conversion error nor device throughput.
-- **Next.** Work backwards from a declared downstream observable, including the residual or nonlinear consumer. Test whether the available summaries can separate admissible from inadmissible cases. Use a matched compiler alternative.
-- **Stop.** No new layout sweep without a binding deadline or capacity. Do not combine the SDXL work bound and SANA storage evidence into one speed claim.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Which changes of scale protect more than one downstream reader when weights are already quantized?
+- **Known.** [Four matched paths](../applications.md#activation-transfer) reject simple transfer of width choices and logit effects. [Fixed codes](../results.md#activation-effects-with-quantized-weights) can transmit peak drift through their scales. The full-network result does not isolate this mechanism.
+- **Next.** Derive when a single scale can avoid amplifying upstream perturbations at all required consumers. Check the criterion with stored weights and activations. Price a software implementation of the same calculation.
+- **Stop.** A better input norm alone cannot justify new hardware. Preserve a wide residual when the consumer contract requires it.
 
 ## Questions for the defense
 
@@ -17,7 +17,7 @@
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The need for late address control depends on the observable tensor. | Allow state shared across targets. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded final tensor prices retention and adaptive rereads. | Price a change of representation. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | The BF16 storage prediction holds for a trained suffix. | Establish reachability or narrow the interface. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A stable width can hide a change of class. | Test which scale changes reach a reader. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
 | [V5 · Application](ASSESSMENT.md#v5) | Seven retained lines can replace a narrower code at one deadline. | Establish a binding device constraint. |
 

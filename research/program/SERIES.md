@@ -52,11 +52,8 @@ selector example cannot settle those premises.
 
 **Status.** consolidated
 
-**Conclusion.** Smaller output formats do not by themselves justify smaller
-intermediate state. Later arithmetic can expose discarded bits. Exact or
-bounded-error narrowing needs a reachable-domain guarantee and a cheap,
-timely way to establish it. Additional readers can invalidate the summary.
-Restoring values can break cancellation. [Producer order](history/V2.md#v2-177)
+**Conclusion.** Later readers can expose discarded bits or break cancellation.
+Narrowing requires an affordable test on reachable inputs. [Producer order](history/V2.md#v2-177)
 can protect a group without extra general traffic if the receiver
 leaves an acceptable choice for the end.
 [Joins](history/V3.md#v3-016) can erase reader distinctions.
@@ -79,10 +76,11 @@ reproduces the same payload and direct-origin execution.
 [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
 [Visibility](history/V4.md#v4-025), [selection](history/V5.md#v5-019)
 and [FP4 access](history/V4.md#v4-026) price scale information.
+[Four paths](history/V3.md#v3-018) separate the effects of changing
+weights and changing activation precision at the same consumers.
 
-**Limit.** Several results assume exact lattices, known suffix support or a
-fixed arithmetic order. Admission frequency, final-task accuracy and device
-cost are not established by these constructions. The synthesis has no
+**Limit.** Some proofs assume exact lattices, known suffix support or a
+fixed arithmetic order. Admission, task quality and cost require evidence. The synthesis has no
 independent payload mechanism beyond matched affine coding. Origin state and
 metadata still require a physical price at a capacity threshold.
 
