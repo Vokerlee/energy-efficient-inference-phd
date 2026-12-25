@@ -14,12 +14,10 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Limited replay](../results.md#replay-control) prices
-address control under two observable output conditions.
-Late row selection gives
-a bound under adaptive
-access. Storage may exceed the source
-by a polynomial factor under fixed read limits. For a dense panel,
+**Answer.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
+attains all storage cuts with equal packet alphabets and a paid
+source. [Limited replay](../results.md#replay-control) prices
+address control. For a dense panel,
 [exact traffic](../results.md#matrix-panel-traffic) links arithmetic
 order to which operand should stay near the array.
 [Row splitting](derivations/activation-panel-residency.md)
@@ -42,9 +40,9 @@ gives an exact route test for balanced code classes.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Price a source that can regenerate the records.
+**Missing.** Price reads selected by a late numerical request.
 
-**Reviewed through.** [V1-041](history/V1.md#v1-041).
+**Reviewed through.** [V1-042](history/V1.md#v1-042).
 
 ## V2
 

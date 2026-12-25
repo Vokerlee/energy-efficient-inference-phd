@@ -24,6 +24,8 @@ Step 78 returns to the preceding numerical decision.
 Step 79 prices the information needed for one scale bit.
 Step 80 constructs an early alternative to waiting for a shared scale.
 Step 81 asks what a fixed memory budget can preserve approximately.
+Step 82 goes from a required output to a program using a surviving
+copy and a minimum amount of local state at every time.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -187,6 +189,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 79. [Why zero activation codes can still cost memory](core/why-zero-activation-codes-can-still-cost-memory.pdf) · [TeX](core/why-zero-activation-codes-can-still-cost-memory.tex) | A two-scale choice needs 768 earlier bits on a finite W8 example. A mixed Gram block and reachable thresholds explain the difference from input error. |
 | 80. [Two activation scales on one integer dot product](core/two-activation-scales-on-one-integer-dot.pdf) · [TeX](core/two-activation-scales-on-one-integer-dot.tex) | A bounded ratio permits local A4 scales on one byte input. Early commitment changes both error and the prefix information needed by a common anchor. |
 | 81. [Approximating a late activation rule](core/approximating-a-late-activation-rule.pdf) · [TeX](core/approximating-a-late-activation-rule.tex) | A bound for arbitrary early records and a 65-byte program quantify approximate reconstruction of ordered responses. |
+| 82. [From output accuracy to one activation schedule](core/from-output-accuracy-to-an-activation-schedule.pdf) · [TeX](core/from-output-accuracy-to-an-activation-schedule.tex) | Derive the packet alphabet, then one acquisition schedule attaining all storage cuts. Unequal widths can defeat simultaneous attainment. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

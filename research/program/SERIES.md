@@ -91,18 +91,18 @@ static control and has a justified receiver tolerance.
 
 **Status.** consolidated
 
-**Conclusion.** [Five cuts](history/V2.md#v2-180) give
-wiring. [Two cuts](history/V5.md#v5-014) price one handover.
-[Overlap](history/V5.md#v5-012) can remove the advantage.
-[Placement](history/V3.md#v3-012) and [completion](history/V1.md#v1-031)
-depend on service.
+**Conclusion.** [One assignment](history/V1.md#v1-042) minimizes storage
+at every cut for equal alphabets. [Two cuts](history/V5.md#v5-014)
+price a handover and [five](history/V2.md#v2-180) its wiring.
+[Overlap](history/V5.md#v5-012) can erase a gain or
+[keep its order](history/V2.md#v2-186).
+[Placement](history/V3.md#v3-012) governs [completion](history/V1.md#v1-031).
 [SANA](../results.md#recomputable-data) allows sign recovery.
 [Reuse](history/V5.md#v5-021) can replace a codec.
-[Early A4](history/V5.md#v5-022) saves bytes.
-[Row splitting](history/V1.md#v1-041) can suffice.
-[Shared conditioning](history/V5.md#v5-008) limits refinements.
-[Recomputation](history/V5.md#v5-020) favors older state.
-[Overlap](history/V2.md#v2-186) preserves the leading cost.
+[Early A4](history/V5.md#v5-022) saves bytes but
+[row splitting](history/V1.md#v1-041) may suffice.
+[Conditioning](history/V5.md#v5-008) limits refinements.
+[Replay](history/V5.md#v5-020) can favor older state.
 
 **Basis.** [Late recoding](history/V2.md#v2-147),
 [capacity limit](history/V2.md#v2-152),

@@ -21,6 +21,8 @@ with constructed BF16 inputs.
 [Recoding](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-beats/README.md) and [matched integer issue](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-lift/README.md) separate
 a numerical gain from the cost of delaying a scale.
 [Approximate responses](https://github.com/Vokerlee/tensor-inference-experiments/blob/4dc29981f468e10be1dd3172dcfd6f77915542dd/reports/statistics/2026-12-25-activation-profile/README.md) give a separate control at 65 bytes.
+[Retention schedules](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md) compare
+a compiler with direct enumeration of legal acquisitions.
 
 [The two residual pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) test an
 [optimal placement](../research/results.md#regeneration-across-residual-blocks)

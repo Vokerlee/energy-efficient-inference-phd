@@ -8,6 +8,15 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Retention compiler
+
+The [independent acquisition search](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md)
+enumerates 133,025 legal schedules on 12,650 calendars. For each,
+the [reverse assignment](results.md#one-schedule-for-every-storage-cut)
+attains the minimum live count at every cut. This checks the
+implementation against a direct schedule search. The stronger
+statement for arbitrary encoders relies on the proof.
+
 ## Response profile program
 
 The [65-byte implementation](https://github.com/Vokerlee/tensor-inference-experiments/blob/4dc29981f468e10be1dd3172dcfd6f77915542dd/reports/statistics/2026-12-25-activation-profile/README.md) verifies the

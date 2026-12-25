@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{From output accuracy to one activation schedule\\
+\large Which part of a live tensor has to be kept twice?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix or vector stage produces packets that will be used later.
+A separate branch already keeps the original packets. Reusing them
+is possible only at particular times. How much \emph{additional}
+state must survive? An output requirement alone can overprice
+memory by ignoring useful reads. A bandwidth count can underprice
+it by assigning the same read to two obligations. We derive a
+minimum storage profile and compile one program attaining it at
+every time, under an explicit condition on the receiver.
+
+\section{Derive a unit of information from the graph}
+
+A packet can be a row, a spatial position or a group of channels.
+For a first reading, let packet $i$ contain $x_i$ from a finite
+alphabet $X_i$. Use the actual graph on represented values, including
+rounding, branch additions and nonlinear operations. The contract
+specifies acceptable \emph{final} answers. Choose the decision boundary
+at which the controller must commit its contribution to those answers.
+A later context may be unknown at commitment. In that case the same
+commitment must work for every admitted continuation.
+
+We use two certificates, obtained separately.
+
+\begin{enumerate}
+\item \textbf{Sufficiency.} Compute a label $c_i(x_i)$ with at most
+$q$ values at production or on a fresh read. Delivering these labels
+by their respective deadlines permits a legal continuation. Exhibit
+the decoder, numerical operations and order that give this guarantee.
+\item \textbf{Necessity.} Exhibit $q$ raw representatives per packet.
+Every combination must be legal with other sources fixed. From a valid
+commitment one can identify the chosen representative of its packet
+by its deadline on this product. One may use the complete response
+to all still hidden contexts when the choice is already irreversible.
+\end{enumerate}
+
+Here $q\ge2$ is the same for every packet. A sufficient way to check
+necessity is to find disjoint sets of acceptable commitments on the
+representatives. A single joint deadline also permits an injective
+vector of final answers. If reconstruction uses other packets' answers,
+those answers must already be determined at that deadline. A packet
+whose contribution is constant can be removed.
+
+\paragraph{Exact outputs.}
+Let $F(x_1,\ldots,x_n,z)$ denote the output for late context $z$.
+On a product domain identify two values of packet $i$ if replacing
+one by the other leaves $F$ unchanged for every setting of the other
+packets and $z$. The class indices suffice, by changing one coordinate
+at a time. If the joint vector of indices is identified by the
+required response, representatives of the classes give the converse
+at a common deadline. This last test matters. For the sum of two
+independent bits, each bit has two classes, yet the sum itself has
+only three values. A joint encoder can keep the sum.
+
+\paragraph{A computable loss test.}
+Suppose an ordered scalar within a packet may be replaced by an
+action from a finite chain, and the admissible actions for each
+input form a nonempty interval. One obtains such intervals by
+pulling an output band back through a monotone scalar operation,
+then intersecting the requirements of all readers and hidden contexts.
+Choose the smallest right endpoint, assign that action to every
+interval containing it, and repeat on the rest. The intervals
+supplying the chosen endpoints are disjoint. They force as many
+actions as this construction uses. For independent lanes with a
+componentwise requirement the counts multiply. This is the interval
+argument in the \href{../../research/program/COMPOSITION.md}{joint
+continuation analysis}. A general matrix coupling need not give
+intervals or independent lanes. Section~\ref{sec:reader} gives a
+direct alternative using the output itself.
+
+\section{The execution model}
+
+Time is discrete. A record $i$ is available without a second read at
+its birth $b_i$ and is used at $d_i>b_i$. A free opportunity at birth
+means that the producer is already executing. The cost of the
+production is common. A zero-length lifetime uses direct delivery.
+In a legal replay slot $s$ at tick $t_s$ a program may instead ask
+for one original packet from a specified neighborhood. It may read
+$i$ if $b_i<t_s\le d_i$. Each slot is indivisible. A packet can be
+requested again, but the reply is always the same raw value.
+The calendar gives the simultaneous capacity after other required
+traffic and conversion service have been accounted for.
+
+State is measured between ticks. A return on the use tick may bypass
+storage. A value consumed on a tick releases its space before the
+end of that tick. Include every data-dependent bit surviving the
+boundary, even in queues, address choices, pending responses and
+control. The only other access to a pending packet is a declared
+slot. An original retained by the other branch is paid for separately.
+A result already sent downstream cannot be read back for free.
+
+We allow arbitrary joint encoding of the past and adaptive selection
+of addresses from all information so far. Physical timing of choices
+may restrict an implementation further. Assume the fixed program
+constructed below can access the assigned slots and the local store,
+and can compute and consume a label in the reserved stages. This
+is a capacity result for the specified interface.
+
+\section{One calendar attains all cuts}
+
+Just after tick $t$ let $A_t=\{i:b_i\le t<d_i\}$. In the graph
+between $A_t$ and legal slots strictly after $t$, let $\nu_t$ be
+the maximum matching size. Let $N_t(S)$ denote the union of the
+slot neighborhoods of $S\subseteq A_t$.
+
+\begin{theorem}[Simultaneous storage]
+The minimum number of $q$-valued cells after tick $t$ is
+\begin{equation}
+ h_t=|A_t|-\nu_t
+     =\max_{S\subseteq A_t}\{|S|-|N_t(S)|\}.
+ \label{eq:profile}
+\end{equation}
+In fact any program needs at least $q^{h_t}$ distinguishable
+states there. One static acquisition schedule attains all these
+minima simultaneously. Thus an interface offering $C_t$ cells
+after tick $t$ suffices precisely if $C_t\ge h_t$ for every $t$.
+\end{theorem}
+
+\begin{proof}
+Fix a time $t$ and vary the representatives of the active records,
+holding all other inputs fixed. For any one state at the cut, the
+program's later reads form a decision tree. A fresh read of an active
+record can have at most $q$ outcomes. A repeated read contributes
+nothing. If a program can read that packet again after its use,
+its representative is already identified on this test domain.
+Future births of unrelated records are fixed. Every path's first
+informative reads use distinct slots and distinct records before or
+at their deadlines, hence form a matching. Removing deterministic
+steps leaves at most $q^{\nu_t}$ leaves. The commitments must
+distinguish all $q^{|A_t|}$ inputs across starting states and leaves.
+This proves the lower bound. The deficiency identity follows from
+Hall's theorem by adding universal slots until every record can be
+matched~\cite{hall}.
+
+For sufficiency, give each record an additional private acquisition
+opportunity at its birth. Process all opportunities, including the
+private ones, in decreasing time. Accept an opportunity if it and
+all earlier acceptances can be matched to distinct records. Reassign
+accepted opportunities along an alternating path as needed. Only
+the set of accepted opportunities is permanent.
+
+After each insertion the matching has maximum size in the portion
+examined. Indeed adding one vertex can increase size by at most
+one. If a larger matching exists, its symmetric difference with the
+current one contains an augmenting path starting at the new vertex,
+since no such path existed before. This is the matching form of the
+greedy rule for a transversal matroid~\cite{edmonds}.
+
+After processing just the opportunities later than $t$, this size
+equals
+\[
+           |\{i:b_i>t\}|+\nu_t .
+\]
+Future records can use their private births. Active records can
+only use the later replay slots. Expired records cannot use any of
+these opportunities. At termination all records are matched by the
+availability of private births. The number of selected opportunities
+later than $t$ has remained unchanged for every $t$. All future
+records must use such an opportunity, so exactly $\nu_t$ active
+records will be acquired later. The rest store their labels from
+their assigned opportunities through their uses. This gives
+\eqref{eq:profile} for all cuts.
+\end{proof}
+
+\paragraph{Compiler output.}
+For each record, the algorithm returns a private capture or a particular
+read, plus an interval of local residence. Assign a free cell at the
+start of each nonempty interval, releasing cells at their ends. This
+uses at most $\max_t h_t$ cells. For $V$ vertices and $E$ edges
+including private births, a direct implementation sorts opportunities
+and spends $O(V(E+V))$ time on the searches. The schedule can be
+compiled once. For $q=2^w$, $w$ bits per cell attain the bound
+literally. For other alphabets the counting bound is in states.
+A packed base-$q$ representation may cost recoding work. Rounding
+every label separately is a different storage contract.
+
+\paragraph{Repeated readers.}
+One packet may have several successive uses if the same label works
+throughout and every use identifies the same representative on a
+common test set. Split its lifetime at those uses. At each use the
+program has the label, so it can retain it for the next interval
+or discard it. At each cut at most one interval of a packet is
+active. Once the first pending use identifies the representative,
+further queries to that packet add no information to the lower-bound
+tree. This argument fails if an early use needs only a projection
+and a later one requires an independent part of the original.
+
+\paragraph{What a port must buy.}
+Suppose opportunity type $s$ has $c_s$ simultaneous copies and a
+hardware option adds $u a_s$ copies, with nonnegative integers
+$c_s,a_s,u$. Copy counts include every coupled bus or processing
+restriction only if the resulting slots really are independent.
+For a constant local budget $C$, the necessary and sufficient
+inequalities are
+\[
+  C+\sum_{s\in N_t(S)}(c_s+u a_s)\ \ge\ |S|
+       \qquad(t,\ S\subseteq A_t),
+\]
+now using type neighborhoods. For a fixed $u$ the compiler gives
+the entire required profile. A failed matching supplies a deficient
+subset by alternating reachability from the unmatched active records.
+The cuts explain why an extra slot on the wrong bank may save no
+memory. With two independently expandable resources and a common
+linear budget, each graph's feasible splits are an integer interval
+after fixing a common cost unit and an affine integer parameterization
+of the split. Thus pairwise feasibility at that budget suffices for
+a finite family executed one graph at a time, by the
+\href{price-of-generality.pdf}{interval argument for shared devices}.
+The conclusion assumes a fixed calendar per graph. A union over
+alternative schedules may have gaps.
+
+\paragraph{Which schedules are covered?}
+A lower bound that must survive alternative compiler orders can use
+only records unavoidably active at a cut. Give those records the
+union of all later access opportunities over the competing schedules,
+on a common clock, retaining every potential information path.
+The same counting argument then gives an optimistic lower bound
+if the representative product is still legal and every path's
+fresh reads embed in that graph. A concrete schedule meeting the
+bound certifies optimality against that larger program class.
+A nonzero gap leaves this comparison open.
+
+\section{An output contract with two different decisions}
+\label{sec:reader}
+
+Consider $d$ independent byte lanes per row of a matrix result
+after an activation. Add a shared integer offset $r$ in
+$\{0,\ldots,D-1\}$, then requantize. More generally let the source
+per lane be all integers $x$ from zero through $(M-1)D$, for
+integers $M\ge2$ and $D\ge1$. The row's required output has lanes
+\[
+     y_r(x)=\left\lfloor(x+r)/D\right\rfloor
+          \in\{0,\ldots,M-1\}.
+\]
+Accept an integer answer in the same range within $\tau$ codes
+of every required output lane, with $\tau$ a nonnegative integer.
+This is a final output specification for a quantized readout.
+It says nothing about an internal error that a later unknown
+network will accept. A further exact output that identifies the
+same tuple gives the same result for $\tau=0$.
+
+\begin{lemma}[Knowledge at commitment]
+If the offset is known throughout, a sufficient and necessary
+per-lane alphabet has size $K_{\rm early}$. If it is hidden from
+encoding and addressing until the contribution is committed, and
+the receiver then learns it, the size is $K_{\rm blind}$, where
+\[
+ K_{\rm early}=\left\lceil\frac{M}{2\tau+1}\right\rceil,\qquad
+ K_{\rm blind}=\left\lceil\frac{(M-1)D+1}{2D\tau+1}\right\rceil .
+\]
+Each gives both certificates with $q=K^d$.
+\end{lemma}
+
+\begin{proof}
+Every output level occurs at each fixed offset. Group consecutive
+output levels in blocks of $2\tau+1$ and return a middle level.
+Levels separated by $2\tau+1$ have disjoint acceptance sets.
+This proves the first formula.
+
+For $x'\ge x$ the largest output difference over offsets is
+$\lceil(x'-x)/D\rceil$. Addition of $r$ ranges over every residue
+of $x+r$ modulo $D$. Group consecutive inputs in blocks of
+$2D\tau+1$. For each offset the extreme answers in one block
+differ by at most $2\tau$, so an integer midpoint works. For
+necessity use representatives spaced $2D\tau+1$ apart. Any two
+are separated by some offset because their output difference
+then exceeds $2\tau$. A single offset need not separate every
+pair. Two different arrays have a differing lane, whose
+separating offset suffices even for a broadcast. Until commitment
+the same read transcript must work for all offsets. Taking products
+over lanes and rows gives the claims.
+\end{proof}
+
+For $M=16,D=17$ the input domain is one byte and the output
+is four bits. The two alphabets give the following exact counts.
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$\tau$ & $K_{\rm early}$ & $K_{\rm blind}$ & Implication per lane \\
+\midrule
+0 &16&256& Four or eight bits \\
+1 & 6&  8& Different counts, both fit three bits \\
+2 & 4&  4& Two bits in both cases \\
+\bottomrule
+\end{tabular}
+\end{center}
+At $\tau=2$ even perfect advance information cannot improve this
+storage optimum at fixed slots. These tolerances distinguish contracts.
+An application must supply its own. If the offset can affect the
+addresses \emph{after} encoding, a third case arises. The blind converse then
+loses its common transcript and cannot be used.
+
+\section{Limits and checks}
+
+\paragraph{Unequal widths can defeat simultaneous attainment.}
+Two independent packets, a two-bit $A$ and a one-bit $B$, are born
+at zero and due at tick two. Tick one can read only $A$. Tick two
+can read either packet. The required outputs are exact. The initial
+minimum is zero by reading $A$ then $B$. The minimum just after
+tick one is one bit by retaining $B$ from birth and reading $A$ last.
+It cannot be zero since a single final read cannot distinguish the
+eight inputs. Both minima cannot hold together. With no initial
+information the program still knows nothing of $B$ after tick one.
+It must read $B$ last and must therefore already distinguish all
+four values of $A$ at that cut. Allowing a nonlinear one-bit state
+cannot repair this conflict.
+
+\paragraph{Verification and scope.}
+A \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md}{finite schedule search}
+compared the compiled profile with separate minima over 133,025
+legal acquisition assignments on 12,650 calendars. Every comparison
+agreed. This checks the constructive schedule, not the proof for
+arbitrary joint encoders. One slot that returns a sum of several
+independent packets, a cheaper regeneration path, a restricted
+producer domain or a second external copy can invalidate the
+converse. Measuring all such paths is a prerequisite for a device
+claim. Minimizing local state need not minimize the number of reads.
+
+\paragraph{Basis.}
+Hall's theorem and the greedy assignment argument are classical.
+The \href{two-instants-determine-storage-and-copy-cost.pdf}{two-store
+handover} gives a different simultaneous construction at a common
+event. The \href{how-many-replay-plans-does-a-decoder-need.pdf}{limited
+replay analysis} counts decision-tree leaves. Here the output
+packing supplies the branching factor and the reverse assignment
+makes all the cut bounds attainable by one program.
+
+\begin{thebibliography}{2}
+\bibitem{hall} P. Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On Representatives of Subsets}.
+J. London Math. Soc., 1935.
+\bibitem{edmonds} J. Edmonds.
+\href{https://doi.org/10.1007/BF01584082}{Matroids and the greedy algorithm}.
+Mathematical Programming, 1971.
+\end{thebibliography}
+\end{document}
