@@ -362,6 +362,7 @@
 | 2019 | [Winograd-based Real-time Super-Resolution System on FPGA](../papers/2019-shi-winograd-super-resolution.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2019 | [Hardware-Limited Task-Based Quantization](../papers/2019-shlezinger-hardware-task-quantization.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2019 | [Slalom: Fast, Verifiable and Private Execution of Neural Networks in Trusted Hardware](../papers/2019-tramer-slalom.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2019 | [On Coded Caching with Correlated Files](../papers/2019-wan-correlated-files.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2019 | [A None-Sparse Inference Accelerator that Distills and Reuses the Computation Redundancy in CNNs](../papers/2019-wang-cavoluche.md) | [02](../topics/02-matrix-multiplier-architectures.md) |
 | 2019 | [HAQ: Hardware-Aware Automated Quantization with Mixed Precision](../papers/2019-wang-haq.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2019 | [Accelergy: An Architecture-Level Energy Estimation Methodology for Accelerator Designs](../papers/2019-wu-accelergy.md) | [01](../topics/01-inference-energy.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

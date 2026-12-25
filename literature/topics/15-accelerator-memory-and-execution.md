@@ -597,3 +597,14 @@ Additional comparator: [desappan2021dynamicquantization](../papers/2021-desappan
 - [`aws2026neuroncore2vector`](../papers/2026-aws-neuroncore-v2-vector.md): NeuronCore v2 has an explicit vector alternative and shared-memory serialization constraints.
 
 - [Maddah-Ali and Niesen](../papers/2012-maddah-ali-niesen-coded-caching.md) and [Yu et al.](../papers/2016-yu-uncoded-prefetching.md) give the coded delivery and permutation bounds behind a comparison of full-vector replay with selective spilling.
+
+## What is available after a late numerical choice?
+
+[Wan et al.](../papers/2019-wan-correlated-files.md) represent
+correlation by independent blocks shared among files. That comparison
+requires an explicit decomposition of the responses.
+[Garg et al.](../papers/2026-garg-query-with-sketch.md) allow an
+early summary and adaptive probes. For an activation path, specify
+which address each slot can serve, when the request can affect
+that address and whether different numerical requests distinguish
+the same input values.
