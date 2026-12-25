@@ -46,8 +46,9 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** [Group overlap](../results.md#early-group-release) links
-readiness, arithmetic and traffic through partial sums.
+**Answer.** [One scale bit](../results.md#scale-choice-across-a-stream-boundary)
+links the error objective to early state.
+[Group overlap](../results.md#early-group-release) prices partial sums.
 [One plan](../results.md#one-test-for-early-and-late-service)
 prices early transfer, storage and dialogue for independent fields.
 [Precision](../results.md#precision-by-producer-order) selects groups.
@@ -74,7 +75,7 @@ price one-write streams.
 
 **Missing.** Price alternative representations at the same accuracy.
 
-**Reviewed through.** [V2-186](history/V2.md#v2-186).
+**Reviewed through.** [V2-187](history/V2.md#v2-187).
 
 ## V3
 

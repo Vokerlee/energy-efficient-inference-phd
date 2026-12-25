@@ -76,8 +76,8 @@ reproduces the same payload and direct-origin execution.
 [SANA gates](history/V3.md#v3-010) preserve a fixed choice per block.
 [Visibility](history/V4.md#v4-025), [selection](history/V5.md#v5-019)
 and [FP4 access](history/V4.md#v4-026) price scale information.
-[Four paths](history/V3.md#v3-018) separate the effects of changing
-weights and changing activation precision at the same consumers.
+[Four paths](history/V3.md#v3-018) test joint precision.
+[A scale bit](history/V2.md#v2-187) can require earlier state.
 
 **Limit.** Some proofs assume exact lattices, known suffix support or a
 fixed arithmetic order. Admission, task quality and cost require evidence. The synthesis has no

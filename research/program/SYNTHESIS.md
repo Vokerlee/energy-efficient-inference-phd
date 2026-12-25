@@ -21,6 +21,7 @@ future separately can also underprice it when a choice is irreversible.
 
 | Decision | What must come from the graph | What the design can exchange |
 |---|---|---|
+| Before discarding a prefix | [Does the error metric couple the two halves?](../results.md#scale-choice-across-a-stream-boundary) | Exact scale choice against earlier state |
 | Before converting an activation | [What crosses an unchanged code?](../results.md#activation-effects-with-quantized-weights) | Peak sensitivity against the precision of the scale |
 | Before a matrix issue | [Can warnings occur together?](../results.md#graph-sharing-and-exceptional-returns) | Early information against extra exact returns |
 | Before the first update | [Which sites can still share a coordinate?](../results.md#information-for-the-accumulator) | Layout selection against delayed writes |

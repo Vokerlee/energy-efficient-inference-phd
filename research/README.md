@@ -16,7 +16,9 @@ the width and access pattern of an alternative representation.
 [Feeding the matrix unit](results.md#reuse-and-the-projection-deadline)
 shows why saved bytes need not advance the last issue.
 [Weight and activation precision](results.md#activation-effects-with-quantized-weights)
-can interact even at fixed activation widths.
+can interact even at fixed activation widths. The
+[scale decision](results.md#scale-choice-across-a-stream-boundary)
+links the comparison objective to early storage.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early

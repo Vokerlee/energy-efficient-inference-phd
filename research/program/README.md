@@ -17,6 +17,8 @@ derivation collections remain reference material, not required startup reading.
 
 For [activation precision after weight conversion](../results.md#activation-effects-with-quantized-weights),
 separate stored codes, current scales and final class margins.
+[Two scales](../results.md#scale-choice-across-a-stream-boundary)
+show how the choice of error metric changes the required storage.
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
 family of policies. A separate lower bound applies even to scalar

@@ -8,6 +8,22 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Binary scale test
+
+The [integer certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d99245a962e0bfdc6c379b50113aa5cfa9b9b37/reports/statistics/2026-12-25-activation-cut/README.md) verifies the
+[separation condition](results.md#scale-choice-across-a-stream-boundary)
+for three trained W8 projections. Each has 96 rows and uses the first
+256 input columns. A common late suffix separates any two prefixes
+in a family with 96 independent eight-bit indices, though their
+first 128 A4 codes are all zero. Eight late adjustment coordinates
+suffice in the most demanding case. A program retaining 96 bytes
+matches the boundary information on this restricted family.
+
+The activations are constructed. The smallest certified margins
+are tiny even relative to the distance between scale choices.
+Use the proof to identify the relevant state. Real data must
+decide if the target is worth approximating.
+
 ## Activation transfer
 
 The [paired replay](https://github.com/Vokerlee/tensor-inference-experiments/blob/65eea9e47f6f53610ce9276dd6bea2a72e3f4e18/reports/statistics/2026-12-25-activation-transfer/README.md) matches 100 inputs, 36 ConvNeXt V2
