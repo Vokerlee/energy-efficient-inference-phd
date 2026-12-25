@@ -1119,3 +1119,15 @@ offline comparison with different rounding constraints. The
 asks how much memory any fixed production order requires when the same
 codes must preserve several sums. Computing descriptors before the write
 changes the interface and must be compared separately.
+
+## What is dynamic when the weights are already quantized?
+
+[Diffusers](../papers/2026-diffusers-activation-contracts.md) separates
+the weight-only and joint paths down to the target linear module.
+[TensorRT](../papers/2026-tensorrt-weight-activation-schemes.md)
+documents different rules for INT4 and MXFP8.
+[AWS Neuron](../papers/2026-aws-neuron-mx-pair.md) makes scale
+generation an explicit vector instruction before a scaled tensor
+operation. The three decisions are which reader may use a narrower
+input, which range the current values require and where that work
+runs. Only the second decision follows from a dynamic scale.
