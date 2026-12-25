@@ -1,5 +1,22 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+## How much information must cross an unfinished window?
+
+[Online convolution](../papers/2025-andersson-online-convolution.md) starts from
+an encoder of observed inputs. [Stencil I/O](../papers/2012-hupp-star-stencils.md)
+and [direct convolution](../papers/2022-chen-convolution-communication-bounds.md)
+specify what must be resident or evaluated. Check those premises before
+transferring a bound to a coded stream with a different spatial order.
+
+[Boundaries of square grids](../papers/2025-wang-path-products.md)
+and [partial matching width](../papers/2017-razgon-partial-matching-width.md)
+suggest cuts to examine. To charge bits, show that the numerical
+output distinguishes the earlier sites across such a cut. Then test
+[patch scheduling](../papers/2021-lin-mcunetv2.md) with its
+actual repeated work before requiring more physical memory.
+
+## Other mapping comparisons
+
 [Dickenstein and Tobis](../papers/2009-dickenstein-additive-edge-labelings.md) show how cycles affect reconstruction from modular pair sums. For bounded activations check integer boundaries before treating a missing rank as a saved word.
 
 [Liu et al.](../papers/2019-liu-uniform-volume-cnn.md) reuse spatial convolution with temporal accumulation. Compare this option before attributing an advantage to a separate volume path.

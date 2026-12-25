@@ -173,6 +173,7 @@
 | 2012 | [How Robust are Linear Sketches to Adaptive Inputs?](../papers/2012-hardt-adaptive-sketches.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2012 | [Selecting Computations: Theory and Applications](../papers/2012-hay-selecting-computations.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [A tail inequality for quadratic forms of subgaussian random vectors](../papers/2012-hsu-quadratic-tail.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2012 | [Tight Bounds for Low Dimensional Star Stencils in the Parallel External Memory Model](../papers/2012-hupp-star-stencils.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2012 | [Floating-Point Arithmetic on Round-to-Nearest Representations](../papers/2012-kornerup-rn-representation.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2012 | [The Generalized Wielandt Inequality in Inner Product Spaces](../papers/2012-lin-sinnamon-wielandt.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2012 | [Fast Top-K Similarity Queries Via Matrix Compression](../papers/2012-low-holder-compression.md) | [12](../topics/12-adaptive-execution-control.md) |
@@ -284,6 +285,7 @@
 | 2017 | [QAPPA: A Framework for Navigating Quality-Energy Tradeoffs with Arbitrary Quantization](../papers/2017-moreau-qappa.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [SCNN: An Accelerator for Compressed-sparse Convolutional Neural Networks](../papers/2017-parashar-scnn.md) | [07](../topics/07-quantization-and-structured-sparsity.md) |
 | 2017 | [On Oblivious Branching Programs with Bounded Repetition that Cannot Efficiently Compute CNFs of Bounded Treewidth](../papers/2017-razgon-matching-width.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
+| 2017 | [Partial matching width and its application to lower bounds for branching programs](../papers/2017-razgon-partial-matching-width.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2017 | [Feedback Refinement Relations for the Synthesis of Symbolic Controllers](../papers/2017-reissig-feedback-refinement.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Minimization of Symbolic Transducers](../papers/2017-saarikivi-symbolic-transducer-minimization.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [Analytical Guarantees on Numerical Precision of Deep Neural Networks](../papers/2017-sakr-analytical-precision.md) | [13](../topics/13-end-to-end-quality.md) |
