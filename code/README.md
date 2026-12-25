@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[An unfinished 3 by 3 window](https://github.com/Vokerlee/tensor-inference-experiments/blob/6ee7019d076b973a632b0e1de8c8372b75a2073e/reports/statistics/2026-12-25-sdxl-window-frontier/README.md)
+ties an exact rounded response to an 81-byte record, a ring and
+an executable alternative using 1,510 extra visits. The replay
+program presupposes a live source.
+
 A reduction in stored bits matters when it changes the execution schedule
 or lets a workload fit in memory. The three comparisons below isolate
 different reasons a proposed improvement can disappear. They use model

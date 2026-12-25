@@ -205,18 +205,13 @@ histories may share a representation.
 ## Resources
 
 **Conclusion.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
-can attain every cut. [Late control](history/V1.md#v1-043) can match
-early storage. [Compilation](history/V2.md#v2-189) prices the link. [Shared reads](../results.md#reading-before-release)
-can trade rank for live rows. [Formats](../results.md#precision-and-issue-order)
-and [deadlines](../results.md#one-output-deadline)
-can fix issue order.
-[Paths](../results.md#final-completion) limit [prefetch](../results.md#feedback-and-prefetch).
+can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
+can match early storage. [Compilation](history/V2.md#v2-189)
+prices the link. Without a live copy [window cuts](history/V2.md#v2-190)
+price arbitrary spatial scans. [Overlap](../results.md#overlap-and-bank-choice)
+ties the stored form to the time available for transfers.
 [Reads](../results.md#limited-reconstruction) and
-[arithmetic](../results.md#arithmetic-recovery) can each force storage.
-A [late scale](../results.md#late-activation-scale) trades reads for adds.
-[Graph release](../results.md#graph-release) prices pending positions.
-[Overlap](../results.md#overlap-and-bank-choice) ties the stored form
-to the time available for transfers.
+[arithmetic](../results.md#arithmetic-recovery) each constrain storage.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

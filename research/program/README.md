@@ -9,6 +9,11 @@ derivation collections remain reference material, not required startup reading.
 
 ### What can replace local memory?
 
+[An unfinished window](../results.md#unfinished-windows)
+needs enough information to answer possible later scales in any scan order.
+A [replayable producer](../applications.md#window-replay) can remove
+a capacity obstruction.
+
 [One schedule for every cut](../results.md#one-schedule-for-every-storage-cut)
 starts with a final output and a live source. It gives the extra
 memory needed under a fixed calendar, including which later reads

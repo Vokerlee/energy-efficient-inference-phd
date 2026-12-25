@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Unfinished windows
+
+[Proof](../notes/core/memory-across-unfinished-convolution-windows.pdf) · [TeX](../notes/core/memory-across-unfinished-convolution-windows.tex) ·
+[Coefficient test and program](applications.md#window-replay)
+
+A square stencil of radius r on a rectangle of shorter side D has
+a prefix with at least 2rD − 13r² + 5r earlier sites facing holes
+in one corner direction, for D ≥ 6r − 3. If K site values can vary
+independently, outputs must wait and a legal continuation can
+distinguish each corner change, multiply by log2 K for a one-visit
+bit bound. A triangular order of corners prevents cancellation.
+The prefix can depend on the input. No raw-word residency assumption
+or particular convolution implementation enters this result.
+
+For a dyadic window peak, an unseen site can set the scale and
+sweep offsets across the rounding plateaus of a trained filter.
+This proves separation at the delivered BF16 result. Without an
+injective tap or observable readout the calculation may fail.
+Fixed replays can remove at most one site's information each.
+With adaptive addresses a bound from the residual list of possible
+corner values requires a test on the actual continuation.
+
 ## Storage and traffic in one program
 
 [Proof](../notes/core/compiling-activation-storage-through-a-late-choice.pdf) · [TeX](../notes/core/compiling-activation-storage-through-a-late-choice.tex) ·

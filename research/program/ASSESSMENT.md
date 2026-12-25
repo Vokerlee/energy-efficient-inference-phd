@@ -48,24 +48,19 @@ and [grouped findings](SERIES.md#information).
 
 ## V2
 
-**Answer.** [One program](../results.md#storage-and-traffic-in-one-program)
-trades storage for replies at two scales.
-[Approximation](../results.md#distortion-under-limited-early-memory)
-and [scale choice](../results.md#scale-choice-across-a-stream-boundary)
-price early state.
-[Group overlap](../results.md#early-group-release) prices sums.
-[Early service](../results.md#one-test-for-early-and-late-service),
-[precision](../results.md#precision-by-producer-order) and
-[release](../results.md#graph-release) depend on order.
-[One event](../results.md#one-global-dependency) prices repeated DAGs.
-[Five cuts](../results.md#five-cuts-for-a-local-memory-interface)
-link lifetimes to ports.
-[Common layouts](../results.md#information-for-the-accumulator)
-depend on reader sets.
-[Slots](../results.md#when-storage-replaces-prior-knowledge) replace flags. [Reader directions](../results.md#reading-before-overwrite)
-price one pass.
+**Answer.** The receiver and the legal continuations determine
+which inputs must remain distinct. The schedule determines which
+answers must coexist, which can be recovered and when. [One program](../results.md#storage-and-traffic-in-one-program)
+attains the bound for a live source under its stated conditions.
+[Unfinished windows](history/V2.md#v2-190) instead give a lower
+bound through a vector stage and rounded output for any spatial
+order. A continuation for each distinction can suffice in one
+pass. Adaptive rereads require additional information about what
+survives on a single execution.
 
-**Basis.** [Overlap](../results.md#opening-shared-projections),
+**Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
+[scale choice](../results.md#scale-choice-across-a-stream-boundary),
+[overlap](../results.md#opening-shared-projections),
 [rank](../results.md#arithmetic-recovery),
 [order](../results.md#precision-and-issue-order),
 [receiver tests](SERIES.md#representation),
@@ -76,13 +71,16 @@ price one pass.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Justify separation after vector operations.
+**Missing.** Check which distinctions survive a required fused consumer.
 
-**Reviewed through.** [V2-189](history/V2.md#v2-189).
+**Reviewed through.** [V2-190](history/V2.md#v2-190).
 
 ## V3
 
-**Answer.** A stable aggregate width does not imply stable
+**Answer.** A [prior prediction](history/V3.md#v3-019) of a
+memory exclusion survived a different trained filter on known
+geometry. This tests the coefficient premise, not graph transfer.
+A stable aggregate width does not imply stable
 assignments. Even a fixed width can change the effect of W8 on
 a class margin. A continuous peak scale can transmit drift with
 unchanged codes.
@@ -106,7 +104,7 @@ needs no guard in its control.
 **Missing.** Determine when a cheap activation statistic protects
 the actual matrix reader. The endpoints alone cannot diagnose it.
 
-**Reviewed through.** [V3-018](history/V3.md#v3-018).
+**Reviewed through.** [V3-019](history/V3.md#v3-019).
 
 ## V4
 

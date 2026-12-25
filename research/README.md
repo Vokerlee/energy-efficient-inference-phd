@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Unfinished windows](results.md#unfinished-windows) use the
+future values of a local operator to force a scale and expose a
+difference in the rounded output. [Replay](applications.md#window-replay)
+changes the feasible program.
+
 [A schedule from the receiver](results.md#one-schedule-for-every-storage-cut)
 derives the extra storage needed when another branch keeps the source.
 [Late control](results.md#when-an-address-can-replace-advance-information)

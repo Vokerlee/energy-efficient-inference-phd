@@ -1,4 +1,4 @@
-# d314dd9eb94a36aaa1cbaefca7df67d4c304ff8b
+# 8898fc3c48969d5d8bd00c352f07d9083f225c79
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -164,4 +164,5 @@ reports/statistics/2026-12-25-e2m1-record	precision/application-sana.md
 reports/statistics/2026-12-25-e2m1-stream	precision/application-sana.md
 reports/statistics/2026-12-25-late-group-replay	memory/foundation-all.md
 reports/statistics/2026-12-25-projection-feed	precision/application-sana.md
+reports/statistics/2026-12-25-sdxl-window-frontier	memory/foundation-all.md
 reports/statistics/2026-12-25-trained-rgb	memory/foundation-all.md

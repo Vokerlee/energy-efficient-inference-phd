@@ -7,6 +7,12 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Unfinished windows](notes/core/memory-across-unfinished-convolution-windows.pdf)
+derives a memory bound for every order of spatial visits.
+A peak selected by later activations can force storage even if the
+consumer sees only rounded outputs. [Software replay](research/applications.md#window-replay)
+shows where the single-pass restriction matters.
+
 [From output accuracy to one schedule](notes/core/from-output-accuracy-to-an-activation-schedule.pdf)
 starts with a final numerical requirement and returns a storage
 profile and read assignment for an already live source.

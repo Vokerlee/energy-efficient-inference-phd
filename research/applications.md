@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Window replay
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/752505c659ba5e4b911c10d5273b6d197cd83511/data/sdxl-window-frontier-20261225/README.md) ·
+[Audit and reference program](https://github.com/Vokerlee/tensor-inference-experiments/blob/6ee7019d076b973a632b0e1de8c8372b75a2073e/reports/statistics/2026-12-25-sdxl-window-frontier/README.md) · [Proof](results.md#unfinished-windows)
+
+A proposed W8A4 rule on the last square SDXL decoder convolution
+passed the four corner-rank and 4,608 offset tests. The known trace
+fixed the shape. The prediction used a different trained filter
+from the RGB study. Two arithmetic implementations audit the same
+case. The original prediction gives 151,204 bytes. A later geometric
+improvement gives 151,576. The output is before residual addition.
+This is no test of reachable latent inputs or image quality.
+
+At 128 KiB a one-visit program fails. Two opposed stripes and a
+live source suffice with 1,510 extra visits. The same fixed prefix
+requires at least 1,304 repeats. Neither number establishes a need
+for new circuitry. The records use byte packing with serial staging.
+
 ## Packed activation stream
 
 The [calendar check](https://github.com/Vokerlee/tensor-inference-experiments/blob/4d6e62f2fcdfa3dd59fb19b8e9ff64894e0ebbe5/reports/statistics/2026-12-25-activation-prefix-storage/README.md)

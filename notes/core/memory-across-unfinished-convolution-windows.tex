@@ -1,0 +1,685 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\bits}{\log_2}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RN}{\operatorname{RN}}
+\newcommand{\BF}{\operatorname{BF16}}
+\newcommand{\seen}{\mathcal A}
+\newcommand{\alphabet}{\mathcal U}
+\newcommand{\grid}{\mathcal G}
+\setlength{\emergencystretch}{2em}
+\title{Memory across unfinished convolution windows\\
+\large From the values distinguished by a receiver to storage and rereads}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can change the order of spatial visits, accumulate early
+products or retain compressed records. Which part of the working
+memory requirement survives all three changes? We derive a bound
+in bits for a local operator whose numerical rule can depend on the
+last input of each window. The argument combines a spatial cut with
+a test on the required output. It allows a different continuation
+to reveal each earlier distinction.
+
+A second question is what happens if earlier values can be read
+again. Fixed and data-dependent reads require different proofs.
+A software construction and a check on a trained filter show why
+the distinction matters. All results concern worst-case correctness
+at a specified graph boundary.
+
+\section{The output sets the price of an earlier site}
+
+Let $\grid$ be an $H$ by $W$ grid and $D=\min(H,W)$. Each input
+site supplies a whole channel vector. The output at center $p$ is
+a deterministic function of the square of radius $r\ge1$ around
+$p$, cropped to the grid with known padding. The function can include
+vector operations, a data-dependent scale, a matrix product and a
+rounded readout. An output packet is final and write-only. If
+individual components may be committed separately, the argument
+uses components that must all wait. Revisable or readable output
+storage counts as state.
+
+The machine is deterministic. It visits all sites and may choose the
+next address using any information it still holds. In one pass it
+visits each site exactly once. At the cut after a visit, every fact
+available to the continuation, including data-dependent addresses,
+control, partial results and any usable timing information, must
+fit in $B$ bits. Immutable parameters and program text are given.
+There is no other source of input information. The proofs do not
+prescribe a representation or an arithmetic circuit.
+
+\paragraph{A common set of early inputs.}
+Choose a finite set $\alphabet$ of $K>1$ legal site values. Require
+all their independent combinations on the grid to be admissible.
+For a set $\seen$ of visited sites, a center is unfinished if
+its window contains an unvisited site. A sign pair
+$d=(d_1,d_2)\in\{-1,1\}^2$ exposes an earlier corner $i$ if
+\[
+  i\in\seen,\qquad p=i+rd\in\grid,\qquad
+  \text{the window of }p\text{ is unfinished}.
+\]
+Thus $i$ is at offset $-rd$ from its center. Count a site only
+once for a given sign pair. We need two properties on the cuts used.
+
+\begin{enumerate}
+\item \textbf{Delay.} On early inputs from $\alphabet$, the required
+packet at each exposed center can still change with the unseen inputs.
+It cannot have been emitted. For split emission establish this for
+every component needed in the next condition.
+\item \textbf{Separation by a continuation.} Fix the other visited
+values of this window. For any two different values of the exposed
+corner in $\alphabet$, there is a common legal filling of the
+unseen sites which gives different required packets.
+\end{enumerate}
+A filling may depend on the two words, center and component. It must
+be extendible to the graph input for both words. In particular, it
+need not be a member of $\alphabet$. With a tolerance, disjoint sets
+of acceptable answers suffice for separation and no answer valid
+for every completion suffices for delay.
+
+\begin{theorem}[One visit]\label{th:main}
+Suppose $D\ge6r-3$ and both properties hold for all four directions.
+Every such program, including a data-dependent order, needs
+\[
+ B\ \ge\ \left\lceil m_r(D)\bits K\right\rceil,\qquad
+ m_r(D)=\max\{0,\,2rD-13r^2+5r\}.
+\]
+For a $3$ by $3$ window this gives $2D-8$ exposed sites when $D\ge4$.
+\end{theorem}
+
+\section{A cut with one common corner direction}
+
+An unoriented count of neighbors does not specify which submatrix
+of a filter sees each earlier input. We need a single direction
+and a distinct receiving center for each counted site.
+
+\begin{lemma}[Directed spatial cut]\label{le:cut}
+For every ordering of first visits there is a prefix and one
+direction exposing at least $m_r(D)$ sites. The same holds inside
+a rectangular subgrid using only its first visits, holes and centers.
+\end{lemma}
+
+\begin{proof}
+Write one for seen and zero for unseen. In a binary line call a
+one exposed to the right if there is a zero within the next $2r$
+positions. Count left exposures separately. A mixed line with at
+least $2r$ ones has at least $2r$ directed exposures in total.
+Each run of ones contributes at least its length capped at $2r$
+toward an adjacent zero. If there are $2r$ ones before a specified
+zero, the same count holds to the right alone by ending the line
+at that zero.
+
+Discard $r-1$ outer lines on each side for counting. The remaining
+rectangle has dimensions $a,b\ge D-2r+2\ge4r-1$. Its surrounding
+strip is still part of the operator. In one dimension, moving $r$
+steps from a retained one toward a retained zero is safe even if
+the zero is just one step away. In the perpendicular dimension a
+prescribed sign can lose at most the last retained line.
+
+Stop at the first time either axis has $4r-1$ complete lines of
+the retained rectangle. Transpose if necessary so there are $4r-1$
+complete rows and at most $4r-1$ complete columns. Both counts can
+reach the threshold on the same visit.
+
+\paragraph{A row with fewer than $2r$ ones.}
+At least $2r$ complete rows lie on one side of it. Choose the
+vertical sign toward this row. All but at most $2r-1$ columns have
+a zero in the row. Each such column supplies at least $2r$
+exposures with that sign. Either horizontal sign loses at most one
+column. The count is at least $2r(b-2r)$, sufficient for the claim.
+
+\paragraph{Every row has at least $2r$ ones.}
+Choose both signs uniformly and independently. For a fixed vertical
+sign at least $a-4r$ mixed rows admit the vertical shift. The line
+argument gives at least $r$ horizontal exposures per such row in
+expectation. In every counted window there is a hole on the row
+of the earlier corner.
+
+For the other windows form a binary mask $E(i,c)$. It is one
+when every retained entry on row $i$ within $r$ columns of $c$
+is seen. For a fixed horizontal sign $d_2$, use retained center
+columns $c$ with retained source column $c-rd_2$. Discard the at
+most $r$ columns failing this test and the at most $4r-1$ complete
+original columns. Each remaining mask column has a zero because
+an original entry at $c$ is missing. It has at least $4r-1$ ones
+from the complete rows. The expected number of vertical exposures
+is at least $r$ per column. For each such exposure $E(i,c)=1$,
+the source $(i,c-rd_2)$ is seen and a zero of the mask supplies
+a hole elsewhere in the window. This count is disjoint from the
+horizontal one, which had a retained hole on the source row.
+
+A single direction attains at least the average
+\[
+ r(a-4r)+r(b-5r+1)=r(a+b-9r+1)\ \ge\ 2rD-13r^2+5r .
+\]
+All holes used are inside the chosen rectangle. The proof allows
+any first-visit order induced by interleaving other work.
+\end{proof}
+
+\paragraph{Why the coefficient is sharp for this counting rule.}
+With the shorter dimension as row length, raster order leaves only
+the last $2rD+2r$ visited positions within linear address distance
+of an unseen position in the same window. No cut in that order can
+expose more. For fixed $r$, the leading geometric term is $2rD$.
+
+\section{From geometry to bits}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Stop by the rule of Lemma~\ref{le:cut}. Equal states imply equal
+visited sets. Otherwise answer every subsequent visit with the
+same legal constant. The same suffix of addresses cannot finish
+both grids exactly once. If the time or address generator can
+discriminate two prefixes, that information is already in the state.
+
+Given the visited set choose a direction deterministically and
+let $S$ contain the exposed sites for that direction. Fix all
+earlier values outside $S$. Suppose assignments on $S$ differ but
+reach the same state. Choose a differing site $i$ maximizing
+$d\cdot i$. In the window centered at $i+rd$, all other sites $j$
+satisfy $d\cdot j>d\cdot i$. Thus all other visited values in this
+window agree. The two histories must produce the delayed packet
+from the same state. The separating continuation makes that
+impossible. The argument uses no simultaneous choice of a
+distinguishing suffix for all windows.
+
+Finally choose each early site independently and uniformly from
+$\alphabet$. For a fixed stopped state with visited set $\seen$,
+at most $K^{|\seen|-|S|}$ assignments to $\seen$ are possible.
+Each occurs with probability at most $K^{-|\seen|}$, since
+the program is deterministic. This bounds the probability of
+each state by $K^{-m_r(D)}$ even when the cut time depends on
+the observed values. Summing over the states proves the result.
+\end{proof}
+
+\paragraph{Two failure cases.}
+A known constant final map destroys both conditions. A center-only
+filter can produce an answer at the visit even though the same
+nominal square is allocated. A rank calculation for a hypothetical
+full window does not justify a bound in either case. If the system
+reads one channel at a time, or guarantees inputs only on a
+restricted upstream manifold, the atom or the common set must
+also be rederived.
+
+\section{When replay can replace working memory}
+
+Partition the grid into disjoint squares of side $s\ge6r-3$,
+discarding any remainder. Write $R$ for the total visits beyond
+the first visit to each site and $[x]_+=\max(x,0)$. A repeated
+read of a whole site counts once regardless of how its reply is
+used. No other external data-dependent store is free.
+
+\begin{corollary}[Fixed access schedule]\label{cor:fixed}
+Under the two tests of Theorem~\ref{th:main}, a fixed list of
+addresses, including all replays, obeys
+\[
+ R\ \ge\
+ \left\lfloor\frac{H}{s}\right\rfloor
+ \left\lfloor\frac{W}{s}\right\rfloor
+ \left[m_r(s)-\left\lfloor B/\bits K\right\rfloor\right]_+ .
+\]
+For a single rectangle one may instead use its actual exposed
+count at any cut.
+\end{corollary}
+
+\begin{proof}
+For each square take its own cut. Fix values outside it in the
+early alphabet, including those visited later. Give the decoder
+the values of the $u$ earlier sites in this square to be read
+again. Their addresses are fixed. At most $K^u$ messages are
+needed. The same corner argument now works from the augmented
+state. It is enough to use completions inside this square for
+the separating tests, which we require here. Thus
+$2^B K^u\ge K^{m_r(s)}$. Charge each of those $u$ sites once.
+Different squares charge disjoint sites even if their active times
+overlap.
+\end{proof}
+
+If only a union of possible replay addresses is known, the same
+argument prices the size of that union. The number of actual reads
+on one continuation can be much smaller.
+
+\subsection{Data-dependent replays}
+
+A stronger numerical test avoids charging hypothetical addresses.
+Take a product alphabet $\mathcal V$ with $V>1$ choices per site
+and require delay on it. Given the other inputs of a window and
+its exact delivered packet, assume that at most $L<V$ corner values
+from $\mathcal V$ agree with that packet. This must hold for
+\emph{each actual completion}, in all four directions. The decoder
+can use a known list of those values. Set $g=\bits(V/L)$.
+
+\begin{theorem}[Adaptive addresses]\label{th:replay}
+Under this test, for independent uniform inputs in $\mathcal V$,
+\[
+ \EE R\ \ge\
+ \left\lfloor\frac{H}{s}\right\rfloor
+ \left\lfloor\frac{W}{s}\right\rfloor
+ \left[m_r(s)-B/g\right]_+ .
+\]
+The bound also applies to the worst-case number of extra visits.
+\end{theorem}
+
+\begin{proof}
+Fix all sites outside one square. Stop at its first-visit cut.
+Call the number of sites in the square $n=s^2$. Fix the stopped
+state and simulate the suffix. Supply a symbol from $\mathcal V$
+the first time each distinct site of this square is queried by
+the suffix, even if it had already been read in the prefix.
+Answer further queries to the same site from this transcript.
+Outside replies are already known. The resulting transcripts $t$
+of lengths $k_t$ are prefix-free because the simulated program
+decides when to stop. Hence $\sum_t V^{-k_t}\le1$, by counting
+disjoint extensions of these strings to length $n$.
+
+The decoder now knows the suffix addresses and all packets emitted
+in the suffix. Among sites never queried in the suffix, choose one
+direction maximizing the count $q_t$ whose corresponding center
+packet is emitted in the suffix. Use only packets available in
+full, or the required components if their identity is fixed.
+Every never-queried site was visited earlier. Let $u$ be the
+number of sites of this square read on both sides of the cut.
+By delay and the spatial cut,
+\[
+ q_t\ge m_r(s)-u .
+\]
+The decoder need not identify the $u$ sites. The suffix alone
+identifies the $q_t$ sites by their missing queries and observed
+output times.
+
+Fix the $n-k_t-q_t$ still unspecified sites outside the chosen set.
+In decreasing order of $d\cdot i$, each selected site then has at
+most $L$ possibilities given the preceding choices, by the list
+test. At most $V^{n-k_t-q_t}L^{q_t}$ assignments can give this
+state and transcript. Under uniform input, multiplying their
+probability by $(V/L)^{q_t}$ gives at most $V^{-k_t}$.
+Summing first over the transcripts and then over states yields
+\[
+  2^{g\,\EE q_t}\ \le\ \EE\,2^{gq_t}\ \le\ 2^B .
+\]
+The first inequality is the arithmetic-geometric mean inequality.
+Therefore $\EE u\ge m_r(s)-B/g$. Average over outside inputs and
+sum over disjoint squares. Each charged site produces at least
+one extra visit.
+\end{proof}
+
+\paragraph{Why the two tests are different.}
+A receiver can reveal just one of two independent digits according
+to a later selector. Every pair of different words can be separated
+by some choice, giving two bits in a one-visit proof. On one actual
+choice each answer admits two words, giving only one bit in the
+list proof. A state of zero bits can answer a request for any one
+of many discarded words by reading the requested address once.
+Bounding the union of possible reads does not price this program.
+
+\subsection{A scaling consequence}
+
+Let $g$ denote the certified bits per site for the applicable
+access model. Suppose the program has a sufficient record of
+$u_0$ bits per site, enough to reproduce every required window.
+Let $B_0$ cover a bounded serial workspace, including counters.
+Set $b=B/g$ and $t=\lfloor(B-B_0)/u_0\rfloor$. A raster over a
+source stripe of pitch $P$ needs $2rP+2r+1$ records. The oldest
+and newest elements of one window are at most $2rP+2r$ addresses
+apart. With
+\[
+ w=\left\lfloor\frac{t-2r-1}{2r}\right\rfloor-2r>0
+\]
+output columns, an interior stripe including both halos fits.
+Taking disjoint output stripes gives at most
+$2rH(\lceil W/w\rceil-1)$ extra visits.
+
+In the regime $r^2\ll b\ll rD$, with $u_0/g$ bounded and a fixed
+positive fraction of $B$ available for records, take
+$s=\lceil(b+13r^2)/r\rceil$. Each square forces at least $b$
+extra visits in the respective bound. For sufficiently large
+dimensions the number of squares is of order $HW/s^2$. The
+stripe construction and the lower bound thus give the same order
+\[
+ R_{\rm worst}^{*}=\Theta\!\left(\frac{HW\, r^2 g}{B}\right).
+\]
+Here the optimum is over the relevant address class and counts
+\emph{extra source visits}. This conclusion assumes the product,
+delay and numerical hypotheses on the corresponding subgrids.
+It does not count mandatory first reads, weight traffic, result
+writes or computation. The regime need not hold on a finite
+example close to the single-pass threshold.
+
+\section{Testing a quantized convolution at its rounded output}
+
+We now derive the two tests for one pass and fixed rereads.
+Let $C$ be the channel count. Each site is a vector of finite
+BF16 inputs $v$. The vector stage delivers
+$y=\BF(v/(1+\exp(-v)))$ componentwise. The product assumption
+is imposed at $v$, without claiming that every such image can
+occur inside an end-to-end generator.
+
+In a $3$ by $3$ window choose the smallest integer
+$e\in[-127,127]$ with $\max |y|\le7\,2^e$ over all taps and
+channels. At step $s=2^e$ form $q_s(y)=\RN(y/s)$, using nearest
+integer with even ties. Let $W_a$ be the integer matrix at tap
+$a$, with rows indexed by output channel $o$. Quantize each
+nonzero FP32 output filter with scale $\alpha_o$ equal to its
+absolute peak divided by 127 and rounded to FP32. Divide each
+coefficient by this scale, round to nearest even and clamp to
+$[-127,127]$. With FP32 bias $\beta_o$, the required output is
+\[
+ j=\sum_a W_a q_s(y_a),\qquad
+ F_{o,s}(j_o)=\BF\!\left(\RN_{32}(\alpha_o s j_o+\beta_o)\right).
+\]
+The inner expression before FP32 rounding is exact. Both floating
+roundings use nearest with even ties. The proofs use finite ranges
+without overflow. The contract does not expose $j$, the scale,
+the input digits or the partial sums.
+
+\subsection{Forcing a mode rather than supplying a query}
+
+Take four steps $s_t=2^{-5+t}$, $0\le t\le3$.
+For early lanes choose a common set of $k$ BF16 preimages
+whose post-SiLU magnitudes do not exceed $7s_0$ and whose tuples
+$(q_{s_t}(y))_{t=0}^3$ are distinct. This gives $K=k^C$
+early choices per site. The construction below uses $k=25$.
+The target post-values are zero and
+$\pm(n\pm1/4)s_0$ for $n=1,\ldots,6$. They are targets for
+finding inputs. The certificate checks the actual rounded values.
+
+For each step, put zeros at all unseen sites except one in the
+window. Give the first lane of that site a post-value in
+$(7s_t/2,7s_t]$ rounding to digit seven. Give its other lanes
+independently chosen digits from zero to seven, each from an
+attainable value of magnitude at most $7s_t$. The peak rule now
+forces exactly $s_t$ for either early history. This remains true
+when the only hole is at a different tap for each center.
+
+\subsection{When different sums survive the readout}
+
+Fix one channel and step. Suppress their indices, put $u=\alpha_o s$
+and let $M=7\sum_{a,c}|(W_a)_{oc}|$, so every dot has magnitude
+at most $M$. Suppose on these inputs
+\[
+ |F(z)-(uz+\beta_o)|\le\eta .
+\]
+Then every constant run of $F$ has span at most
+$P=\lfloor 2\eta/u\rfloor$ in integer dot units.
+A sufficient bound in the tested range is
+\[
+ \eta=(u M+|\beta_o|)/250+2^{-132}.
+\]
+Indeed the relative errors for the two roundings combine to at most
+$(1+2^{-24})(1+2^{-8})-1<1/250$. The two half-subnormal allowances
+$2^{-150}$ and $2^{-134}$, including the second scaling of the first,
+fit in the additive term.
+
+\begin{lemma}[A late arithmetic witness]\label{le:rounded}
+If the contribution from the chosen unseen tap contains consecutive
+integers $l,\ldots,h$ with $h-l>P$, the component must wait.
+It also distinguishes any two different earlier sums for some
+common completion.
+\end{lemma}
+\begin{proof}
+For fixed earlier sum $z$, $F$ cannot be constant from $z+l$
+through $z+h$. Suppose two sums differ by $a>0$ but agree after
+rounding for every common offset. For each integer $b$ from $l$
+through $h$, monotonicity makes $F$ constant from $z+b$ through
+$z+b+a$. These intervals touch or overlap. Their union contradicts
+the same span bound.
+\end{proof}
+
+To test reachability start from the first digit's fixed contribution.
+For coefficient $w$ in a remaining lane, add the set
+$\{0,w,\ldots,7w\}$. A negative $w$ gives a shift of $7w$
+followed by nonnegative increments of $|w|$. Consecutive runs
+inside this sumset suffice. Neither a gap-free entire sumset nor
+a uniform distribution is required.
+
+Suppose all four integer corner matrices have full column rank
+and Lemma~\ref{le:rounded} holds for every output, tap and step.
+Two different earlier corners give different digit vectors at
+some step, hence different sums in some output channel. The
+lemma gives separation for that channel and delay for every
+channel. This proves the one-visit and fixed-read hypotheses on
+the actual rounded output. The same choice of unseen tap need
+not distinguish all histories.
+
+\paragraph{The adaptive theorem needs an extra premise.}
+For comparison, require the exact vector $j$ and use a fixed first
+digit seven at every site and any of the eight late digits in each
+other lane at a common step. Every window has that step. If each
+tap acts nontrivially on some free lane and corner matrices have
+full column rank, a whole vector packet must wait, and any one
+completion identifies its corner given the other taps. Thus
+Theorem~\ref{th:replay} applies with $g=3(C-1)$ for this stronger
+interface. The rounded-output proof alone does not give this
+list bound. In particular, applying the fixed-read conclusion to
+a controller that chooses its next replay from the outstanding
+windows would require another argument.
+
+\section{A near-matching program and a falsifiable case}
+
+\paragraph{A sufficient lane record.}
+Let the smallest covering exponent of one site be $h$. The patch
+exponent is the maximum of its site exponents. Put
+$x=y/2^h$ and $n=\RN(x)$ in one lane. For a coarser request
+at distance $t=e-h\ge1$, the decision boundaries in units of $x$
+are odd multiples of $2^{t-1}$. These are integers. The interval
+$|x-n|\le1/2$ can meet such a boundary only at $n$ itself.
+For $n\ne0$ this can happen only for
+$t_*=1+\nu_2(|n|)$, where $\nu_2$ counts trailing zero bits.
+Store the integer $n$ and the bit
+\[
+ b=\RN(x/2^{t_*})-\lfloor n/2^{t_*}\rfloor .
+\]
+At $t_*$ return the floor plus $b$. Else use $\RN(n/2^t)$.
+A zero digit needs no extra decision. For $t\ge4$ every result
+is zero. This uses the
+\href{../others/arithmetic/quantization-menus-and-linear-relocation-20261212.pdf}{earlier dyadic derivation}.
+For example $x=3-1/4$ and $3+1/4$ both give three, but at
+distance one give one and two. The bit preserves just the missed
+choice, including exact ties and negative inputs.
+
+There are at most $1+2\cdot14=29$ labels per lane. Packing each
+in five bits costs $5C+8$ bits per site including the exponent.
+A serial implementation can instead rank a vector in radix 29
+using $\lceil C\bits29\rceil+8$ bits. Conversion and random access
+then require extra work.
+
+\paragraph{An exact leading coefficient for a family.}
+Let the input be post-activation BF16 values without the SiLU
+reachability restriction, and take an exact integer vector receiver
+with injective corners and nonzero action of every tap on the
+other lanes. For fixed $s_0$ use the 25 targets above directly
+and add $\pm6.75s_0$ and $\pm7s_0$. These are exact BF16 values.
+The last pair of magnitudes separates at the first coarsening
+because $3.5$ rounds to four. For each $1\le n\le6$ the two
+targets around $n$ separate at $1+\nu_2(n)$. Thus all 29
+labels are forced by real late values. Varying a free lane of
+the unseen site ensures delay for the vector. Theorems above
+and a radix record bound the optimal one-visit memory by
+\[
+ (2D-8)C\bits29 \ \le\ B^*\
+ \le\ (2D+3)(\lceil C\bits29\rceil+8)+B_0 .
+\]
+For $C,D$ growing with $B_0=o(CD)$ this fixes the leading term
+$2DC\bits29$. The same estimate holds for a rounded readout if the
+offset and rank tests above hold on the four steps. The forcing
+digits from the SiLU interface remain available when arbitrary
+post-activation BF16 values are allowed. Thus a standalone
+convolution instruction can use this stronger input-domain test.
+It does not prove that SiLU itself supplies all 29 labels.
+
+\subsection{What the trained coefficients decide}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6ee7019d076b973a632b0e1de8c8372b75a2073e/reports/statistics/2026-12-25-sdxl-window-frontier/README.md}{versioned report} provides
+the exact probes, parameter and trace digests, independent arithmetic
+checks and the streaming reference. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/752505c659ba5e4b911c10d5273b6d197cd83511/data/sdxl-window-frontier-20261225/README.md}{prediction}
+was fixed before the coefficient check. The geometry came from a
+known SDXL decoder trace. Events 156 and 158 connect SiLU and the
+last square convolution of the last decoder residual block. The test
+uses a different filter from the earlier terminal projection study.
+The input side is $D=1024$ and $C=128$. We apply a proposed W8A4
+rule to those coefficients. SDXL was not executed under this rule.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Obligation & Result on the stated interface\\
+\midrule
+All four W8 corners & Rank 128 modulo 65537, confirmed over integers\\
+BF16 after SiLU & 25 early profiles and eight digits at each step\\
+Late offset test & $128\cdot9\cdot4=4608$ passes, no failures\\
+Smallest excess over $P$ & 1692 integer units, at output 13 and tap 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The narrowest certified run spans 2047 units. For the tightest
+comparison the interval is $[-2142,-95]$ and $P=355$ at
+$s=2^{-5}$. A second implementation checked exact integer
+determinants, built its own intervals and verified the probes by
+rational bounds. This audits the same coefficients. It supplies
+no additional independent model.
+
+The frozen prediction used $2D-13=2035$ sites, already forcing
+151204 bytes. The strengthened geometric proof gives
+\[
+  \left\lceil2040\cdot128\bits25\right\rceil
+  =1212604\text{ bits},\qquad B_{\rm bytes}\ge151576 .
+\]
+Thus two lines at four bits per lane, $128$ KiB, cannot suffice
+even for the fused interface. No claim is made that an actual
+accelerator dedicates exactly this amount. At the opposite end,
+$2051$ records of 81 bytes each suffice for the raster, excluding
+scratch. The two computations locate the threshold without
+postulating storage of raw activations. On arbitrary post-activation
+BF16 inputs the same certified readout permits replacing 25 by
+29 in the lower bound. That is a deduction under the broader
+instruction contract, not part of the prediction.
+
+\subsection{Why a software control matters}
+
+Split the $1024$ output columns in half. The first pass sees the
+left 513 input columns in raster order. Immediately before its last
+row the seen rectangle is 1023 by 513. In the lower-right direction
+the last two seen rows and the last two seen columns are exposed.
+Their union has
+\[
+ m=2\cdot513+2\cdot1023-4=3068
+\]
+sites. The whole bit budget represents at most
+$\lfloor 2^{20}/(128\bits25)\rfloor=1764$ earlier sites.
+Corollary~\ref{cor:fixed} forces 1304 repeats for a fixed schedule
+with this prefix. Across all fixed orders the corresponding
+lower bound is $2040-1764=276$.
+
+For an upper bound, keep $2\cdot513+3=1029$ records and reserve
+4096 bytes for one serial datapath. The remaining bytes hold
+two seam columns for the last 269 rows. Traverse the second
+stripe from bottom to top. Map the row indices back to the
+original tap order. The first 269 rows of the second pass now
+use retained seam values. Only $2(1024-269)=1510$ visits repeat.
+The footprint including scratch is
+\[
+ (1029+2\cdot269)\cdot81+4096=131023\text{ bytes}.
+\]
+The lower bound counts all bits for information and the upper
+bound pays for a concrete packing and scratch. Neither assumes
+free replay.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Program & Record bytes & Extra site reads\\
+\midrule
+Raw BF16, full raster & 525056 & 0\\
+Packed, full raster & 166131 & 0\\
+Raw, five balanced stripes & 106752 & 8192\\
+Packed, two stripes & 83349 & 2048\\
+Packed, two opposed stripes with seam & 126927 & 1510\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A BF16 replay returns 256 bytes. The last row of the table therefore
+needs 386560 extra source bytes if the source is addressable.
+Retaining the entire source would itself occupy 256 MiB.
+Regeneration can replace a read only after charging its producer.
+A raw schedule can retain some seam rows as well. The report
+gives the capacity accounting and checks eight small shapes and
+schedules against direct rounding, including reversed traversal.
+
+\paragraph{Architecture decision.}
+A one-shot source and insufficient state exclude the implementation
+independently of tap order or partial arithmetic. With an already
+available source, the software schedule removes that exclusion at
+the chosen capacity. If more memory is available, the packed raster
+also removes replay. Dedicated logic would have to improve deadlines,
+traffic or cost after those alternatives. Each packed input requires
+a peak reduction and encoding. Each output inspects nine exponents
+and can decode nine vectors. The serial capacity calculation is not
+a bound on the number of cycles.
+
+\paragraph{Two matrix implementations.}
+Implicit im2col can deliver the nine digit vectors directly.
+With the \href{https://arxiv.org/abs/1509.09308v2}{Winograd construction
+of Lavin and Gray} evaluated exactly for a two by two output tile
+and a three by three filter, a shared digit patch permits 16
+products per channel pair instead of 36 direct ones before
+transform costs. Different window exponents can assign different
+digits to a shared input. A sufficient implementation repeats the
+transform computation for each distinct scale and keeps only the
+corresponding outputs, using $16d$ products for $d$ scales. It
+may need a specified extension of the digit map outside each
+selected window. Those extension values cancel in exact arithmetic.
+This is an upper construction, not a necessity. Intermediate range,
+transforms, padding and delivery costs still matter. Any exact
+implementation with the original visit rules faces the same state
+bound. Moving quantization after a transform changes the numerical
+question unless equivalence is established.
+
+\section{Basis and boundary of the argument}
+
+\begin{itemize}
+\item \href{https://doi.org/10.1109/TC.2010.134}{Kornerup, Muller and Panhaleux}
+give a precedent for storing rounding information. We use a
+specific dyadic response bit with ties to even. The extra bit
+alone is not the reason for the lower bound.
+\item The \href{compiling-activation-storage-through-a-late-choice.pdf}{earlier scheduling result}
+uses a live source and an explicit assignment of reads. Here the
+unseen values themselves supply the scale. A different suffix for
+each distinction suffices in one pass. No freely programmable
+request port is assumed.
+\item \href{https://arxiv.org/abs/2505.00181v3}{Andersson and Yehudayoff}
+study an online convolution with a real buffer and a continuity
+condition on the encoder. Our finite state may be discontinuous.
+\href{https://arxiv.org/abs/1205.0606v3}{Hupp and Jacob}
+study star stencil transfers under an input residency rule.
+\href{https://arxiv.org/abs/2204.08279}{Chen et al.}
+bound communication of a direct convolution computation. The
+proof here needs neither simultaneous raw neighbors nor prescribed
+products, but does require delayed, distinguishable output packets.
+\item \href{https://arxiv.org/abs/2502.12199v2}{Wang}
+examines boundaries in grids with diagonal neighbors.
+\href{https://arxiv.org/abs/1709.08890v2}{Razgon}
+uses crossings of variable orders for branching programs.
+The directed count, the triangular numerical test and the
+suffix-transcript argument above are derived here. Their separate
+roles matter because a geometric crossing need not change a
+rounded output.
+\item \href{https://arxiv.org/abs/2110.15352v2}{Lin et al.}
+give a patch scheduling alternative. The software control here
+keeps the graph fixed. The hardware comparison ends at a convolution
+output before the residual add. For a fused suffix, repeat the
+delay and separation tests at the actual consumer. A smaller
+allowed input set, approximate downstream quality or an accessible
+earlier copy can invalidate the conclusion.
+\end{itemize}
+\end{document}
