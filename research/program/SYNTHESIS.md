@@ -204,7 +204,10 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
+**Conclusion.** [Source order](history/V1.md#v1-044) links
+rounding, working capacity and auxiliary traffic. A [stack](history/V5.md#v5-023)
+can use more space and fewer transfers.
+[One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
 can match early storage. [Compilation](history/V2.md#v2-189)
 prices the link. Without a live copy [window cuts](history/V2.md#v2-190)

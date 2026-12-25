@@ -4,6 +4,12 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[One-shot delivery](https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory)
+uses one 128 KiB local budget. Row-major order can fit with a
+smaller auxiliary store. A larger stack and two opposed stripes
+use fewer auxiliary transfers. The [decision rule](../research/program/derivations/producer-order-decision.md)
+identifies costs to check outside the operator.
+
 [An unfinished 3 by 3 window](https://github.com/Vokerlee/tensor-inference-experiments/blob/6ee7019d076b973a632b0e1de8c8372b75a2073e/reports/statistics/2026-12-25-sdxl-window-frontier/README.md)
 ties an exact rounded response to an 81-byte record, a ring and
 an executable alternative using 1,510 extra visits. The replay

@@ -14,23 +14,14 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [One schedule](../results.md#one-schedule-for-every-storage-cut)
-attains all cuts for equal alphabets and paid replay. [Late control](../results.md#when-an-address-can-replace-advance-information)
-uses disjoint omissions.
-[Compilation](../results.md#storage-and-traffic-in-one-program)
-prices each prefix.
-[Replay](../results.md#replay-control) prices
-control.
-[Exact traffic](../results.md#matrix-panel-traffic) links order to placement.
-[Row splitting](derivations/activation-panel-residency.md)
-can suffice for A8.
-[Two instants](../results.md#two-instants-and-both-copy-directions)
-fix capacity and transfer costs.
-[Causal placement](../results.md#causal-storage-after-a-graph-branch)
-prices advance information.
-[Shared sources](../results.md#graph-sharing-and-exceptional-returns)
-exclude joint failures. [Late fusion](../results.md#early-bits-for-late-arithmetic)
-tests balanced codes.
+**Answer.** [Bounded choice](history/V1.md#v1-044) turns the
+response of a numerical receiver into a growth law for auxiliary
+traffic. A different [live-source program](../results.md#one-schedule-for-every-storage-cut)
+attains every cut under an equal-alphabet condition.
+[Late control](../results.md#when-an-address-can-replace-advance-information)
+uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
+also prices prefixes. These constructions describe different
+routes to meeting the same kind of receiver obligation.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -42,9 +33,9 @@ tests balanced codes.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Test recomputation against a live source.
+**Missing.** Bound the real producer's ability to supply the required order.
 
-**Reviewed through.** [V1-043](history/V1.md#v1-043).
+**Reviewed through.** [V1-044](history/V1.md#v1-044).
 
 ## V2
 
@@ -108,15 +99,13 @@ the actual matrix reader. The endpoints alone cannot diagnose it.
 
 ## V4
 
-**Answer.** [Exact FP4 widths](../results.md#scale-storage-and-access)
-separate changes of access from changes of numerical precision.
-Caching and joint storage remain relevant controls. [Exact counts](../results.md#scale-metadata-at-fixed-error)
-have combinatorial precedent. At fixed error, scale visibility
-can change the minimum packet count.
-[Quadratic complexity](../../literature/papers/2013-blaeser-quadratic-complexity.md)
-explains the product reduction. Shared preparation adds a common
-subspace constraint. A [finite proof](../results.md#late-activation-scale)
-separately bounds adaptive weight reads and sizes a signed correction.
+**Answer.** [Output distinctions](history/V4.md#v4-027)
+replace a prescribed stencil footprint in a bounded-order
+communication law. Nested rounding can remove the obstruction.
+Locating saved columns in the explicit record model uses known
+shared-fanout retiming. [FP4 widths](../results.md#scale-storage-and-access)
+and [late scale](../results.md#late-activation-scale)
+also distinguish numerical rules from access assumptions.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -131,26 +120,20 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Establish the cost of the same layout in software.
+**Missing.** Show which order advantage survives established graph schedules.
 
-**Reviewed through.** [V4-026](history/V4.md#v4-026).
+**Reviewed through.** [V4-027](history/V4.md#v4-027).
 
 ## V5
 
-**Answer.** [Record placement](derivations/activation-record-placement.md)
-trades reply width for local updates.
-[Early A4](../applications.md#causal-activation-scales)
-fits 65 bytes per half. Late choice cuts error.
-[Reuse](../results.md#reuse-and-the-projection-deadline) can meet time limits.
-[Bypass](../results.md#regeneration-across-residual-blocks) favors older state.
-[Selection](../results.md#scale-selection-and-the-return-slot) depends on width.
-[Serial issue](../results.md#projection-service) can work in SDXL.
-[Shared storage](../results.md#operand-residency) protects a SANA source.
-[Two cuts](../results.md#two-cuts-of-an-expansion),
-[overlap](../results.md#overlap-and-bank-choice) and
-[live values](../results.md#permanent-slots-and-live-copies)
-price switches and copies.
-[Window codes](../applications.md#window-code-check) attain response rank.
+**Answer.** [Source order](history/V5.md#v5-023) can trade
+more auxiliary capacity for fewer transfers in a quantized
+decoder operator. It gives a necessary address range and a
+sufficient program under one budget. [Placement](derivations/activation-record-placement.md)
+trades reply width for local updates. [Early A4](../applications.md#causal-activation-scales)
+saves bytes. [Reuse](../results.md#reuse-and-the-projection-deadline)
+or a [live copy](../results.md#permanent-slots-and-live-copies)
+can remove a proposed hardware need.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -164,6 +147,7 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Show a shortage after software alternatives.
+**Missing.** Establish a binding cost across normalization and
+the skip after giving software the same producer and receiver.
 
-**Reviewed through.** [V5-022](history/V5.md#v5-022).
+**Reviewed through.** [V5-023](history/V5.md#v5-023).

@@ -2,6 +2,11 @@
 
 [Dissertation map](README.md) · [Graph and service bounds](SERVICE.md) · [Plan](PLAN.md)
 
+An alternative [producer-order decision](derivations/producer-order-decision.md)
+applies when an unfinished matrix window has to keep earlier vector
+results. It requires a comparison of both adjacent operators before
+assigning a hardware benefit.
+
 ## Candidate hardware and compiler choice
 
 The candidate is a result-memory interface that lets the compiler

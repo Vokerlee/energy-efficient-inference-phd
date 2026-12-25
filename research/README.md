@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Source order](results.md#source-order-and-auxiliary-traffic)
+links a numerical requirement to a range of selectable rows.
+[Graph feasibility](program/derivations/producer-order-decision.md)
+sets the remaining test before a hardware proposal.
+
 [Unfinished windows](results.md#unfinished-windows) use the
 future values of a local operator to force a scale and expose a
 difference in the rounded output. [Replay](applications.md#window-replay)

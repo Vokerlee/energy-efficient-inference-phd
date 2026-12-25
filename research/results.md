@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Source order and auxiliary traffic
+
+[Proof](../notes/core/when-source-order-can-replace-memory-traffic.pdf) · [TeX](../notes/core/when-source-order-can-replace-memory-traffic.tex) ·
+[Line comparison](applications.md#one-shot-delivery) ·
+[Graph decision](program/derivations/producer-order-decision.md)
+
+For a square of side N, let L be the maximum distance in rows the
+producer may reach ahead of the first incomplete row. At a fixed
+radius r, suppose each earlier site contributes g bits of
+[distinguishable information](#unfinished-windows) and admits a
+sufficient record of u bits. With bN fast bits, ru < b < 2rg, a
+linear-size auxiliary store and bounded message width, optimal
+worst-case auxiliary transfers have order N² / (1 + L).
+
+Disjoint bands supply fresh deficits even under a data-dependent
+order. A transposed raster inside horizontal bands matches the
+growth rate. For W8A4 the same peak with truncation can avoid the
+deficit incurred by nearest rounding. That is a causal control with
+a changed arithmetic contract. The comparison of orders keeps the
+arithmetic fixed. Neither comparison is an execution-time result.
+
 ## Unfinished windows
 
 [Proof](../notes/core/memory-across-unfinished-convolution-windows.pdf) · [TeX](../notes/core/memory-across-unfinished-convolution-windows.tex) ·
