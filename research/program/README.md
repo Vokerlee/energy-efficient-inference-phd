@@ -16,6 +16,13 @@ replace local copies.
 [Late control](../results.md#when-an-address-can-replace-advance-information)
 tests whether a read path selected after encoding can match the
 early memory optimum, even allowing adaptive software.
+[One compiled program](../results.md#storage-and-traffic-in-one-program)
+also fits the producer and counts the wider replies that must
+cross a link. The [placement decision](derivations/activation-record-placement.md)
+compares keeping the update beside the source with sending those
+replies. The two paths can have equal traffic and different peak
+widths at the same deadline. For two scales the information saved
+in the record can reappear exactly in the replies.
 
 | Decision | Established result | Boundary |
 |---|---|---|

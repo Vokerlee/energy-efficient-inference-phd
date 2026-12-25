@@ -1,0 +1,745 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Compiling activation storage through a late choice\\
+\large A common code, a release calendar and a placement decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A tensor arrives in producer order while a second branch gradually
+releases local memory. After the last write, a numerical request
+selects a consumer. Some original packets can then be read again.
+Knowing how many bytes to retain at the last write does not tell
+us whether that record can be built. We derive a test for every
+earlier boundary and one program that passes them all whenever
+possible. An application shows how moving the recovery arithmetic
+changes the required width of a link.
+
+\section{Which execution is being compared?}
+
+Let $I$ be a set of $n$ raw packets with a fixed producer order.
+A prefix $P\subseteq I$ contains the first $|P|$ packets.
+All combinations of the specified packet values are legal.
+The writer sees each once. Its information about the prefix,
+including pending work, addresses and control state, must fit in
+$C(P)$ cells of $m$ states each, $m\ge2$. The budget may change
+because of other live tensors. There is no readback during writing.
+A separate already funded store keeps the original packets.
+
+One request $r\in\{1,\ldots,R\}$ is revealed after production.
+Every request is possible on every input. An eligible read slot
+returns one raw packet. A fixed bipartite graph $G$ connects
+packets to their possible slots. A decoder may adapt its choices
+to the request, the record and past replies. No other information
+about the packets is accessible. All slots precede a common
+deadline. We first specify enough service to execute one label
+update per arriving packet, and later one per replayed packet.
+Section~\ref{sec:wire} challenges the assumption of a full reply.
+
+\paragraph{Derive labels before fitting the calendar.}
+For each request $r$ the tuple of packet labels $f_{ir}(x_i)$
+must suffice for a legal final answer, and be recoverable from any
+such answer. Here $x_i$ is the raw input and each $f_{ir}$ ranges
+over $m$ labels. A joint matrix and vector output may identify
+this tuple even if neither part suffices alone. For arbitrary
+tolerance, the \href{from-output-accuracy-to-an-activation-schedule.pdf}{output
+certificate} must be established first. One may use a product
+subdomain for the lower bound and a sufficient code on the
+full domain. To use the result below, give for every packet
+a common set $T_i$ of $m$ raw values satisfying both conditions.
+
+\begin{enumerate}
+\item Every $f_{ir}$ is bijective on $T_i$.
+\item At every $v\in T_i$ the cells
+$\{w:f_{ir}(w)=f_{ir}(v)\}$ for different $r$ are pairwise
+different. These cells are taken in the original test domain,
+\emph{before} restricting to $T_i$.
+\end{enumerate}
+The second condition uses the values outside the common set.
+On the common set alone every cell would be a singleton.
+
+\paragraph{Storage target.}
+Let $a$ be the maximum matching size in $G$ and $k=n-a$.
+Knowing the request before writing permits a final record of
+$k$ cells by saving the labels of the unmatched packets.
+It cannot use fewer states because $m^n$ possible answer tuples
+must be distinguished with at most $a$ fresh reads on the
+product of the $T_i$. We require this same final minimum $m^k$
+even with late disclosure. A failure below can justify more
+storage, earlier information or a different interface. It does
+not determine the optimum with a larger final record.
+
+\section{One criterion over the whole production order}
+
+For $S\subseteq I$, let $N(S)$ be the set of slots adjacent to
+at least one packet of $S$. Define
+\begin{equation}
+ D(P)=\max_{S\subseteq I}
+ \bigl\{R(|S|-|N(S)|)-|S\setminus P|\bigr\}.
+ \label{eq:D}
+\end{equation}
+Choosing the empty set gives zero. The first term counts the aggregate
+shortage of reads for $S$ across all requests. Each packet outside
+the prefix can absorb at most one omission, as shown below.
+
+\begin{theorem}[Streaming minimum]
+\label{thm:all}
+A program meeting the final minimum and all prefix capacities
+exists exactly when
+\begin{equation}
+ D(\varnothing)=0,\qquad
+ C(P)\ge h(P):=\ceil{D(P)/R}\quad\text{for every prefix }P .
+ \label{eq:condition}
+\end{equation}
+The capacity at the empty prefix may be taken to be zero.
+A single static writer and one address program per request attain
+all $h(P)$ simultaneously. At the final prefix $h(I)=k$.
+\end{theorem}
+
+\paragraph{Why response classes matter.}
+We use the equality lemma of the
+\href{when-late-address-control-replaces-early-information.pdf}{late
+address analysis}. At the final minimum, every request reads
+$a$ distinct packets on each input. A packet omitted at an input
+can be changed within the corresponding response cell without
+changing the final record. Briefly, choose one raw representative
+per requested label in each packet, through that input.
+For each of $m^k$ record states all $m^a$ possible leaves of the
+fresh-read tree must be used. Replacing just the representative
+of an unread label leaves its transcript present. The requested
+tuple uniquely identifies the modified input in the new product,
+so this input still has the same record state.
+
+Consequently, on any input of the common product $\prod_i T_i$
+the sets of omitted packets for different requests are disjoint.
+If two requests omitted the same packet, changing it within the
+first cell would preserve the record and the replies to the
+second request. Its label would stay fixed. By symmetry the two
+cells would coincide.
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:all}]
+Fix the raw values outside a prefix $P$ in their common sets.
+Write $p=|P|$. For each of the $m^p$ test prefixes $x$, let
+$u_r(x)$ count its packets omitted by request $r$. Each request
+reads at most $|N(S)|$ members of $S$. Over all requests, at
+most $|S\setminus P|$ omissions of $S$ can be outside the
+prefix, by disjointness. Hence
+\begin{equation}
+                    \sum_{r=1}^R u_r(x)\ge D(P)
+ \label{eq:omits}
+\end{equation}
+pointwise. At the empty prefix this already forces $D(\varnothing)=0$.
+
+Partition the test prefixes by the state held just after $P$.
+In one class $A$, the fixed remaining input gives the same final
+record. At a fixed request, ignore repeated replies and the
+known suffix in the decoder tree. Every remaining branch has
+at most $m$ outcomes, and the answer identifies the test prefix
+since the labels are bijective there. Give the root mass one
+and each child one $m$th of its parent's mass. Distinct test
+prefixes occupy distinct leaves. Thus
+\[
+        \sum_{x\in A} m^{-(p-u_r(x))}\le1 .
+\]
+This allows different depths and address choices on every input.
+For $D(P)=R\ell+b$, $0\le b<R$, convexity on the integers gives
+\[
+ \frac1R\sum_r m^{u_r(x)}
+    \ge m^\ell\left(1+\frac{b(m-1)}{R}\right)=:K(P).
+\]
+Indeed reducing two counts that differ by at least two toward
+their mean decreases the sum of the exponentials.
+Average the leaf inequality over the requests to get
+$|A|K(P)\le m^p$. There must be at least $K(P)$ prefix states.
+When $b>0$ this is strictly greater than $m^\ell$.
+Whole cells therefore require at least $h(P)$.
+\end{proof}
+
+\paragraph{The bit-granularity qualification.}
+The proof gives a state lower bound even for arbitrary memory
+formats. Let $m=2^w$, and allocate in units of $g$ bits with
+$g$ dividing $w$. When $R\le 2^g$ the same lower bound forces
+the full $w h(P)$ bits at that granularity. For $b>0$,
+$K(P)>m^{\ell+1}/R\ge2^{w h(P)-g}$, ruling out even one
+unit less. For $b=0$ the state count is exact. Smaller units
+can leave a gap between the counting bound and the construction.
+
+\begin{proof}[Compiler and upper bound in Theorem~\ref{thm:all}]
+Give each slot $R$ copies. First offer $R-1$ copies of every
+packet, each adjacent to all copies of its original neighbors.
+Hall's theorem~\cite{hall} makes $D(\varnothing)=0$ exactly
+the test for matching these mandatory copies. Next offer a final
+copy of each packet, one by one in production order. Accept it
+if an augmenting path can keep all previously covered copies
+matched. Earlier acceptances are permanent, while assignments
+to slots can change.
+
+After prefix $P$ the matching has maximum size among offered
+vertices. Adding one left vertex can increase maximum size by
+at most one, and any needed augmenting path must start there.
+The number of uncovered copies is precisely $D(P)$. In the
+deficiency form of Hall's theorem it suffices to take all offered
+copies of each selected packet, since they have identical
+neighbors. Their count for $S$ is $(R-1)|S|+|S\cap P|$ and their
+slot count is $R|N(S)|$. At the end $D(I)=Rk$, since
+$\max_S(|S|-|N(S)|)=n-a$. Each rejection belongs to a different
+packet.
+
+Project matched copies back to the original graph, keeping
+multiplicities. Group the rejected packets into consecutive
+sets of $R$ in production order. For each such group add one
+auxiliary slot joined once to each of its packets. Every packet
+now has degree $R$, and every slot has degree at most $R$.
+Pad the smaller side and pair remaining degree deficits, allowing
+parallel edges, to get an $R$-regular bipartite multigraph.
+Repeated use of Hall's theorem decomposes it into $R$ perfect
+matchings. Delete the padding and assign one matching to each
+request.
+
+Each auxiliary slot sees exactly one packet of each request
+color. Its edges mark the packets omitted from real reads.
+For that group the writer adds each marked packet's label for
+its assigned request into one cell modulo $m$. It allocates the
+cell on the first contribution. After $D(P)$ rejections the
+number of open or completed cells is exactly $\ceil{D(P)/R}$.
+The auxiliary slots are a compiler device. They create no
+physical reads.
+
+When the request arrives, read the real edges of its matching.
+Each reply supplies its requested label. A reply marked with a
+different request also supplies one term to subtract from the
+corresponding cell. The remaining value in each cell is the
+one missing label for the actual request. This gives a complete
+answer and realizes every prefix optimum with the same code.
+\end{proof}
+
+\paragraph{Cost and execution.}
+With $V$ vertices and $E$ edges before expansion, the copy graph
+has at most $RV$ vertices and $R^2E$ edges. A direct compiler uses
+$O(RV)$ alternating searches on that graph followed by $R$
+matching extractions on the completed graph. These are polynomial
+in the explicit calendar and request count. A compact causal
+model with exponentially many different requests may require
+another reduction.
+
+One serial implementation initializes $k$ cells during the
+$Rk$ producer contributions, with $(R-1)k$ later additions.
+Each of the $a$ replies supplies one requested label, and
+$(R-1)k$ replies also update a cell. It needs one read-modify-write
+path, including forwarding on consecutive updates to the same cell.
+Serve the matched labels directly in read order and the $k$
+recovered ones at the end. Reserve those last output opportunities.
+If real slots are simultaneous, provide the corresponding update
+ports or serialize them before constructing $G$. No conclusion
+about total cycles follows from the count of cells.
+
+\section{What can the compiler change?}
+
+\paragraph{Reorder the producer if possible.}
+If the slot graph survives every producer permutation and
+$D(\varnothing)=0$, the best profile over all orders at length $p$ is
+\begin{equation}
+ h_{\rm free}(p)=\ceil{\frac{\max(0,Rk-(n-p))}{R}} .
+ \label{eq:free}
+\end{equation}
+There are $Rk$ distinct omissions and at most $n-p$ can be in
+the suffix. Equivalently, take a set $S$ of deficiency $k$ in
+\eqref{eq:D}. For sufficiency, take a compiled program, emit
+the $n-Rk$ unmarked packets first, then emit the marked groups
+consecutively. Thus a change of layout can replace a change of
+memory capacity. Charge any permutation, write conflicts and
+extended lifetimes before using this alternative.
+
+For example, four slots allow the pairs $\{0,1\},\{1,2\}$ in
+one bank and $\{3,4\},\{4,5\}$ in another. Two requests on
+ternary inputs $0,1,2$ give the label lists $(0,0,1)$ and
+$(0,1,1)$. Choose the common set $\{0,2\}$. With prefix zero
+included, the profiles are
+\[
+\begin{array}{c|rrrrrrr}
+\text{producer order} &0&1&2&3&4&5&6\\ \hline
+0,1,2,3,4,5 &0&0&1&1&1&2&2\\
+0,3,4,1,2,5 &0&0&0&1&1&2&2 .
+\end{array}
+\]
+Only the second of these two orders works if both cells are
+busy through the second arrival and released by the third and
+fifth, respectively. Their final records are equally large.
+
+\paragraph{Buy information before buying storage.}
+Allow an early message with $H$ possible values, determined
+only by the eventual request. Condition the program on that
+message. A group of $L$ remaining requests obeys the theorem
+with $R$ replaced by $L$. For fixed $P$,
+\[
+ \frac{D_L(P)}L=\max_S
+   \left\{|S|-|N(S)|-\frac{|S\setminus P|}L\right\}
+\]
+is nondecreasing in $L$. Therefore a balanced partition is
+optimal and testing $L=\ceil{R/H}$ suffices. This assumes
+request-independent slots and budgets and the same common sets.
+The message needs an actual source, a path and time to arrive.
+It cannot reveal an input-dependent statistic before that
+statistic exists.
+
+\subsection{A closed decision for a quantized activation stream}
+
+Consider 17 packets of 128 unsigned bytes and a broadcast
+offset $r\in\{0,\ldots,16\}$. The downstream computation requires
+the exact tuple of four-bit labels, defined per lane by
+\[
+ f_r(x)=\left\lfloor(x+r)/17\right\rfloor ,
+ \qquad 0\le x\le255 .
+\]
+This is a test of requantization with an integer offset. It
+prescribes neither a trained model nor a useful quality tolerance.
+For every lane the 16 values $17z$, $0\le z\le15$, give
+distinct labels for all requests. The intervals containing each
+representative shift with $r$, including at the clipped ends.
+Their product gives the required common set with $m=2^{512}$.
+One cell holds 64 bytes.
+
+\paragraph{An output test for matrix and nonlinear vector readers.}
+Let $u$ be one label row as a column. Use the signed Hadamard
+matrix of order 128 from the
+\href{when-late-address-control-replaces-early-information.pdf}{joint
+reader example}, separating its constant first row from the
+other rows $B$. Suppose a vector branch reports the sum, and
+a second branch applies a leaky rectifier to the projection.
+For $0<\alpha\le1$ define the scalar map
+$\phi(v)=\max(v,\alpha v)$ and apply it coordinatewise. Then
+\[
+ F(u)=(\mathbf 1^{\mathsf T}u,\phi(Bu)),\qquad
+ \|F(u)-F(v)\|_2\ \ge\ \alpha\sqrt{128}\,\|u-v\|_2.
+\]
+Indeed every scalar slope is at least $\alpha$ and the stacked
+linear map has orthogonal columns of squared length 128. Since
+distinct integer rows have distance at least one, disjoint
+output balls follow for any prescribed per-row radius
+$\epsilon<\alpha\sqrt{128}/2$. Every legal final answer then
+identifies the exact four-bit row. Computing the reference from
+that row suffices. This argument uses the stated mathematical
+operator. If the deployed path changes either branch, certify
+its actual output separation again.
+
+Drop the sum and distinct constant rows have identical
+projections. Keep the sum but set $\alpha=0$ for an ordinary rectifier.
+For any row $b^{\mathsf T}$ of $B$, compare $\mathbf 1$ and
+$\mathbf 1-b$. Both are legal. Both sum to 128, and their
+projections are zero and a single $-128$ component with zeros
+elsewhere. Rectification makes them identical. Thus even a
+change in a vector operation can remove the basis for the
+lower bound. It does not by itself prove a smaller allocation.
+The required output tolerance must come from the task.
+
+\paragraph{Available service.}
+There are 16 slots numbered $0$ through $15$. Slot $j$ reads
+packet $j$ or $j+1$. The writer has no cell for the first $p$
+arrivals, then one cell. The first $16-s$ addresses may use
+the early message, the record and past raw replies. On identical
+inputs within a message group these addresses must agree. The last $s$ addresses may.
+The consumer can use the full request from the first reply.
+Producer order is increasing, or can be selected freely at no
+other cost. Then the final one-cell target is possible exactly when
+\begin{equation}
+               17\le H\min(17-p,s+1).
+ \label{eq:control}
+\end{equation}
+
+\begin{proof}
+Within one message group use the same common input for all
+requests. The single omitted packet must differ for each request.
+Zero prefix capacity forces zero prefix omissions by the leaf
+bound. Only $17-p$ positions remain. Also, the first $16-s$
+distinct reads are shared across the group, leaving at most
+$s+1$ possible omissions. This proves necessity even for
+adaptive addresses and freely reordered production.
+
+For a group of size $L$ assign the requests bijectively to the
+last $L$ packet positions in increasing producer order. Accumulate
+the bitwise XOR of each such packet's label for its assigned
+request. For actual request $r$ with assigned position $i$,
+read $j$ if $j<i$, and $j+1$ otherwise. Only the last $L-1$
+address choices can depend on the assignment of $r$.
+Cancel the other marked terms using the replies. The remaining
+row is the required label of packet $i$.
+\end{proof}
+
+With $p=12$ and $s=8$, one early bit fails even if all 16
+addresses become programmable late. Two bits suffice, with
+groups of at most five. A different remedy is to release the
+cell after eight arrivals instead of twelve and keep one early
+bit. In a group of five the program computes five label rows
+during production and $16+4$ during replay, with eight row XORs
+in total. These are service requirements for the schedule.
+
+With no early message one needs $s=16$ and $p=0$. Even the
+first contribution requires at least
+$\ceil{\log_2(1+(2^{512}-1)/17)}=508$ bits, hence 64 whole
+bytes. With complete early information one can instead wait for
+the last packet. The difference is the starting time of the
+same state, even though its final size stays fixed.
+
+\section{Where must the labels be combined?}\label{sec:wire}
+
+Consider a remote decoder given the final record and a sequence
+of replies. Can each read just send the requested four-bit label?
+This question concerns the link \emph{after} reading raw storage.
+It is separate from the record capacity. We now price exactly
+$a$ reads, with no free timing, address, tag or later message.
+The decoder selects the next slot and address from the request,
+record and prior replies. A packet-local reply may depend on all
+of these and the selected raw packet. The sender retains no other
+information from prior reads. The record is fixed. A field size is
+determined before its packet arrives. Count the number of possible messages in
+that field, including any flags.
+
+\subsection{A lower bound for adaptive software}
+
+Work within one early message group of $L\ge2$ requests. Assume
+that at \emph{every} raw input the response cells for different
+requests are different in every packet. Select a request $r$.
+Suppose each packet $i$ has a set $W_i$ of $q\ge m$ raw values
+on which the map
+\begin{equation}
+       x\longmapsto (f_{ir}(x),f_{it}(x))
+       \quad\text{is injective for every }t\ne r
+ \label{eq:joint}
+\end{equation}
+in the group. The same set must work simultaneously for all $t$.
+The values need not have distinct labels for $r$ alone.
+
+\begin{theorem}[Number of wider replies]\label{thm:wire}
+At the final minimum $m^k$ there is an input for request $r$
+on which at least $(L-1)k$ of the $a$ fields must each support
+at least $q$ messages. Every field must support at least $m$.
+If for each pair of requests and each packet there are at most
+$q$ possible pairs of labels, the compiler attains this bound
+on the worst-case cost for the group. It simultaneously attains
+the prefix capacities of Theorem~\ref{thm:all}.
+\end{theorem}
+
+\begin{proof}
+Fix a final record state. The equality argument in Section~2
+has a useful consequence. Give the decoder the raw replies and
+let it simulate the messages. With this fixed record, one may
+supply any raw value at each fresh address, adaptively. At the
+end complete all unread packets using representatives in $T_i$.
+Such an input exists. Indeed choose for each queried packet a
+set of representatives of the $r$-labels including its supplied
+value, and use $T_i$ for the others. In this product \emph{every}
+fresh-read branch is occupied at the chosen record state. This
+also justifies choosing the representatives as the path grows.
+All $a$ reads are distinct.
+
+At a step reading $i$, if fewer than $q$ messages are possible,
+choose two values in $W_i$ giving the same reply and supply the
+first. Do this at every such step. Supply any value otherwise.
+Complete the path as above. Consider any one of the chosen
+collisions and substitute its second value. The same later raw
+replies give the same transcript since replies are packet-local.
+The completion exists again, at the same record state. The
+decoder gives the same answer for $r$. The unread packets in
+the two completions must therefore be identical, since their
+representatives in $T_i$ are unique for their labels.
+The two inputs differ only at the tested packet.
+
+Its $r$-label agrees. By~\eqref{eq:joint} its label for every
+other request differs. None of those requests can omit this
+packet on the constructed input. Otherwise changing just this
+unread packet at fixed record would leave that request's entire
+transcript unchanged, contradicting recovery. In particular a
+field smaller than $m$ is impossible, by using representatives
+of the $m$ different $r$-labels for the collision instead.
+
+The $L-1$ other requests each omit $k$ packets. On the constructed
+input these omissions are disjoint from one another and from
+the $k$ packets missed by $r$. They must all occur among the
+reads with at least $q$ possible messages. This proves the
+bound on \emph{one} path, without assuming that addresses agree
+across inputs.
+
+Conversely, in the compiled program the $(L-1)k$ marked packets
+read for $r$ send both the requested label and the one used by
+the writer. The remaining reads send only the requested label.
+The same message sizes work for each request if all pair
+alphabets are bounded by $q$. The writer does not change.
+\end{proof}
+
+\paragraph{What if the sender can keep state?}
+If the sender also carries private information across reads,
+the collision argument applies to the pair consisting of the
+reply and the resulting private state. Thus at the indicated
+steps their joint alphabet must have size at least $q$.
+An unused state after the last reply does not count. Allowing
+a final transmission derived from that state is different.
+The joint bound still applies at the reads provided no further
+source access is allowed. Indeed a collision in both message
+and state also makes that final transmission identical. The bound
+no longer requires $q$ values on the wire alone.
+
+\subsection{A joint design decision}
+
+Return to the 17 offsets. In any nontrivial group choose its
+smallest offset $r$. In one lane take
+\[
+  W=\{\max(0,17z-r):0\le z\le15\}
+     \ \cup\ \{17z+16-r:0\le z\le14\}.
+\]
+The first set yields pairs $(z,z)$ and the second $(z,z+1)$
+for every $t>r$. Each coordinate cell is a shifted interval,
+possibly clipped on one end, and determines its offset even
+away from the common representatives. There are exactly 31
+possible pairs per lane for any two distinct offsets, reversing
+the order if necessary. Thus $W^{128}$ works simultaneously
+and $q=31^{128}$. A wider reply needs
+\begin{equation}
+             \ceil{128\log_2(31)/8}=80\ \text{bytes}.
+ \label{eq:width}
+\end{equation}
+Send the four current bits and one flag per lane saying whether
+the other label differs. Its direction is known.
+
+For a balanced partition with largest group $L=\ceil{17/H}$,
+equation~\eqref{eq:control} and Theorem~\ref{thm:wire} now
+give a joint decision. If the program fits, the minimum worst-case
+traffic over the 16 packet-local replies, with whole bytes
+allocated per reply, is
+\begin{equation}
+                  16\cdot64+(L-1)\cdot16\ \text{bytes}.
+ \label{eq:bill}
+\end{equation}
+Every partition has a group at least that large. With $L=1$
+the ordinary $m$-message bound suffices. The compiler reaches
+both the time-of-choice and the traffic limits on the same path.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Early bits & $L$ & Largest $p$ & Least $s$ & Wider replies & Bytes\\
+\midrule
+0 &17& 0&16&16&1280\\
+1 & 9& 8& 8& 8&1152\\
+2 & 5&12& 4& 4&1088\\
+3 & 3&14& 2& 2&1056\\
+4 & 2&15& 1& 1&1040\\
+5 & 1&16& 0& 0&1024\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are payloads. A fixed non-packable port wider than both
+fields may use the same number of transactions in every row.
+A port limited to one 64-byte reply per slot cannot support a
+nontrivial group with packet-local replies. A deadline alone
+cannot create the early bits. The graph must supply them.
+
+\paragraph{A binary shift also exhibits the effect.}
+Replace the conversion by
+$\min(15,\lfloor(x+r)/16\rfloor)$ with offsets $0$ through
+$15$. The common representatives are $16z$. Use $16z+15-r$
+for the second part of $W$ and replace $17z$ by $16z$ in the
+first part. The last label's clipped interval still has a
+distinct starting point for each offset. The same 80-byte
+requirement thus holds with a saturating add and shift. The
+number of requests is now 16. Use $L=\ceil{16/H}$ for the
+same 17 packets and 16 read slots in this variant.
+
+\paragraph{Compare two placements on the same ledger.}
+With no early message, keeping the accumulator by raw memory
+changes the interface. Hold the 64-byte record there, combine
+each extra label locally and send only the requested row,
+followed by the recovered row in a reserved output opportunity.
+This uses 16 raw reads and a local update path. Both placements
+ultimately deliver $17\cdot64=1{,}088$ bytes to the consumer.
+The local variant uses the final output opportunity on the
+link as well.
+
+Grant the remote implementation that final link slot too.
+If each initial reply has only 512 bits, the sender still
+needs at least
+\[
+              \ceil{128\log_2(31)}-512=123
+\]
+bits of distinguishable private state at a step constrained
+by Theorem~\ref{thm:wire}, even allowing this last message.
+This is a lower bound on information carried between reads,
+conditional on the original record and past replies. With zero
+early bits it applies at all 16 steps along one path. A fixed
+record and a stateless converter do not suffice. A mutable
+64-byte cell at the source suffices by the XOR construction.
+The 123 bits need not be \emph{additional} storage if the
+existing cell can be updated. These bounds do not establish
+the minimum state size of a general sender.
+
+The already live original occupies 2,176 bytes. A straightforward
+choice with one \emph{fixed} omission keeps that whole 128-byte
+packet and sends one requested row per read. The coded choice
+saves 64 retained bytes at a different boundary from the reply
+link. Its 17 producer and 32 replay conversions, plus 32 row
+XORs, must compete with 17 conversions for the fixed omission.
+If software can perform the same local update in time it achieves
+the same storage result.
+
+For a group of $L$ offsets the fixed-omission alternative can
+pack more efficiently. The 15 scalar transitions for each
+offset occur at different input locations across offsets. The
+joint monotone response thus takes $15L+1$ values per lane.
+At $L=5$ this requires $\ceil{128\log_2(76)/8}=100$ bytes
+with dense packing. The coded record saves 36 bytes against
+that representation. Here the two coded placements both send
+1,088 bytes before any initial transfer of the record, but one
+needs four 80-byte replies. Equal total traffic need not imply
+equal feasibility at a deadline.
+
+A logical 128-byte row need not consume a full issue opportunity.
+For a 256-byte input path, two compatible rows can fit if the
+banks, alignment, issue logic and downstream service permit it.
+A seventeenth raw read or a free later recomputation removes the
+one-packet shortage. A layout change may alter the slot graph.
+Rebuild it for the strongest legal program before proposing
+another port or a new operation. Neither device cycles nor
+model quality follow from this example.
+
+\section{Two possible activation scales}
+
+The preceding example changes an offset. With two possible
+\emph{scales}, a useful identity holds without a common set
+of representatives for both requests. Assume independent packets,
+$m$ labels for either request per packet, $q$ joint pairs per
+packet, different response cells at every raw value and $k=n-a$.
+Suppose the omission test $D(\varnothing)=0$ holds for $R=2$.
+Retain the same receiver, raw reads and packet-local reply model.
+In this section compare only the final state and reply costs,
+allowing the writer enough earlier space.
+
+\begin{theorem}[Exchange at the two endpoints]
+Measure information as the base-two logarithm of alphabet size,
+summing field costs along a worst-case path. If addresses are
+blind to the request, optimal retained information and ordinary
+replies cost $k\log_2 q$ and $a\log_2 m$, respectively.
+If late addresses can depend on the request, at the smallest
+final record these two costs become
+\[
+           k\log_2 m,\qquad
+           a\log_2 m+k\log_2(q/m).
+\]
+Thus the saving at the write boundary reappears exactly on the
+reply link. This identity concerns the two endpoints. It does
+not add bytes of storage to bytes transferred as a device metric.
+\end{theorem}
+
+\begin{proof}
+Blind addresses give the same raw transcript for either request.
+Knowing the record and that transcript permits both executions,
+so a product of $q$ joint representatives per packet requires
+at least $q^k$ record states. One fixed maximum matching and
+joint labels for the missing packets attain this. The requested
+labels of the matched packets suffice on the link. At equality,
+apply the fresh-read argument to these joint representatives.
+For each address all $q$ pairs are possible. A field merging two
+different current labels would give identical later replies
+by choosing identical future raw reads. Thus each field needs
+at least $m$ messages.
+
+For late control use the two disjoint omission sets, with one
+sum per pair. This needs only $m^k$ states. For either chosen
+request, take one representative for each of the $q$ joint
+pairs as $W_i$. In the collision proof of Theorem~\ref{thm:wire}
+the unread positions need representatives only for the current
+request. The common set across requests was needed for the
+prefix bound, not for that proof. Precisely $k$ wider replies
+are sufficient and at least $k$ are necessary along one path.
+\end{proof}
+
+\paragraph{One missing packet.}
+When $k=1$ the whole-cell prefix criterion also survives without
+common representatives. Its profile takes only values zero and
+one. If $D(P)>0$, at least one request must omit a prefix packet
+on a common input with distinct cells. A writer with zero state
+after $P$ forgets that packet completely. Changing its requested
+label would preserve the record and all reads of that request,
+a contradiction. The compiler provides the upper bound as before.
+
+\paragraph{A clipped four-bit example.}
+Take independent unsigned bytes, with a choice of step
+$\sigma\in\{1,2\}$ revealed by a different branch. Define
+\[
+       u_\sigma(x)=\min(15,\lfloor x/\sigma\rfloor).
+\]
+The two scalar label tables change at $1,\ldots,15$ and at
+$2,4,\ldots,30$. Seven transitions coincide, so $15+15-7+1=24$
+pairs occur. The cells differ everywhere. There is no common
+set of 16 scalar representatives, since any values for coarse
+labels 14 and 15 both give fine label 15. For a row this same
+obstruction follows by counting the representatives with either
+coarse label in the first lane. A bijection for both requests
+would require $2\cdot16^{127}$ different fine rows out of only
+$16^{127}$ with that first lane fixed.
+
+With 128 lanes, $m=16^{128}$ and $q=24^{128}$. A whole-byte
+pair field requires $\ceil{128\log_2(24)/8}=74$ bytes, achievable
+by indexing the pairs as base-24 digits. With 17 rows and 16
+adjacent reads, a blind program keeps 74 bytes and receives
+1,024. Late control keeps 64 and receives $15\cdot64+74=1{,}034$.
+The ten bytes change location. The gain can matter when local
+capacity binds, and disappear when the reply deadline binds.
+Radix conversion is not assumed to be free or fast. This case is
+analytical. A peak computed from these same inputs need not allow
+both choices on every input, and would require a new domain test.
+
+\section{Checks and scope}
+\small
+
+A \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4d6e62f2fcdfa3dd59fb19b8e9ff64894e0ebbe5/reports/statistics/2026-12-25-activation-prefix-storage/README.md}{reproducible
+compiler check} enumerated 190,208 choices of omissions and
+groupings across small calendars. Of 19,743 full-slot-rank
+cases, 5,492 admitted the target. One compiled program reached
+all separate prefix minima in each. The other 14,251 failed
+the initial matching test. The check set aside 4,015 cases
+without full slot rank. In the two-bank example it also tested
+the decoded answers on all 729 ternary vectors for the first
+order under both requests. Enumeration checks the construction.
+The proof handles adaptive programs outside that search.
+A separate \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/d314dd9eb94a36aaa1cbaefca7df67d4c304ff8b/reports/statistics/2026-12-25-activation-prefix-storage/README.md#packed-execution-of-the-17-row-case}{byte
+interface check} passed the actual packed fields between
+producer and decoder at all six table boundaries.
+Two complementary stripes per offset covered every byte value
+per packet. Both programs matched scalar division. The remote
+decoder received no raw inputs. The local program needed no
+final read. The compiler rejected one extra blocked arrival
+or, where applicable, one fewer late address. Optimality
+and the state bound come from the proofs.
+
+The argument uses classical matching~\cite{hall} and the idea
+of combining views recoverable with side information~\cite{cache}.
+Its question concerns an explicitly timed writer and restricted
+subsequent reads. In particular a sketch size by itself, as in
+other query models~\cite{sketch}, does not specify when each
+part of the store must become free. Dependent packets, overlapping
+read and write phases, general lossy outputs lacking a common
+test set and a larger final record remain outside this criterion.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{hall}
+P.~Hall. \href{https://doi.org/10.1112/jlms/s1-10.37.26}{On
+representatives of subsets}. Journal of the London Mathematical
+Society, 1935.
+\bibitem{cache}
+M.~A. Maddah-Ali and U.~Niesen.
+\href{https://arxiv.org/abs/1209.5807}{Fundamental limits of
+caching}. IEEE Transactions on Information Theory, 2014.
+\bibitem{sketch}
+S. Garg, S. He, Y. Li, P.\ A. Papakonstantinou and X. Yang.
+\href{https://doi.org/10.4230/LIPIcs.CCC.2026.41}{Systematic Data Structure
+Lower Bounds via the Query-With-Sketch Model}. CCC, 2026.
+\end{thebibliography}
+\end{document}

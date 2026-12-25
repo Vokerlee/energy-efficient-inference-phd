@@ -1,4 +1,4 @@
-# 9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07
+# d314dd9eb94a36aaa1cbaefca7df67d4c304ff8b
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -155,6 +155,7 @@ reports/statistics/2026-12-24-window-scale	precision/foundation-all.md
 reports/statistics/2026-12-25-activation-beats	precision/application-grn.md
 reports/statistics/2026-12-25-activation-cut	memory/foundation-all.md
 reports/statistics/2026-12-25-activation-lift	precision/application-grn.md
+reports/statistics/2026-12-25-activation-prefix-storage	memory/foundation-all.md
 reports/statistics/2026-12-25-activation-profile	memory/foundation-all.md
 reports/statistics/2026-12-25-activation-replay	memory/foundation-all.md
 reports/statistics/2026-12-25-activation-transfer	precision/application-convnext.md

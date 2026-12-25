@@ -8,6 +8,8 @@
 derives the extra storage needed when another branch keeps the source.
 [Late control](results.md#when-an-address-can-replace-advance-information)
 tests whether the request can arrive after the write.
+[One compiled program](results.md#storage-and-traffic-in-one-program)
+fits the writer and prices the replies to the consumer.
 
 [Which addresses must remain selectable?](results.md#replay-control)
 relates the [trained projection](results.md#trained-terminal-contrast)

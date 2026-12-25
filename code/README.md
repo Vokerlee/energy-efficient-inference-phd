@@ -24,6 +24,8 @@ a numerical gain from the cost of delaying a scale.
 [Retention schedules](https://github.com/Vokerlee/tensor-inference-experiments/blob/9d35fa25466b5e2e6b390ef5ac8b9f55f1188d07/reports/statistics/2026-12-25-activation-replay/README.md) compare
 a compiler with direct enumeration of legal acquisitions and a
 [search over adaptive decoders](../research/applications.md#adaptive-read-test).
+The [compiled stripe](https://github.com/Vokerlee/tensor-inference-experiments/blob/d314dd9eb94a36aaa1cbaefca7df67d4c304ff8b/reports/statistics/2026-12-25-activation-prefix-storage/README.md#packed-execution-of-the-17-row-case)
+compares packed replies with a source-side update.
 
 [The two residual pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) test an
 [optimal placement](../research/results.md#regeneration-across-residual-blocks)
