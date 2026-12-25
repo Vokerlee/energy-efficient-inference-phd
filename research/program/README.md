@@ -19,6 +19,9 @@ For [activation precision after weight conversion](../results.md#activation-effe
 separate stored codes, current scales and final class margins.
 [Two scales](../results.md#scale-choice-across-a-stream-boundary)
 show how the choice of error metric changes the required storage.
+[An early rule](../results.md#early-activation-conversion) trades
+information for a different approximation. [Measured comparisons](../applications.md#causal-activation-scales)
+include a stronger delayed alternative.
 For adaptive precision start with [one return slot](../results.md#scale-selection-and-the-return-slot).
 It gives the strongest local accuracy requirement that fits in a
 family of policies. A separate lower bound applies even to scalar

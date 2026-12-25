@@ -136,16 +136,13 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [Reuse](../results.md#reuse-and-the-projection-deadline)
-can meet a tighter code's deadline. [Bypass](../results.md#regeneration-across-residual-blocks)
-can favor older state.
-[Block selection](../results.md#scale-selection-and-the-return-slot)
-beats scalar maps on one interface. Local
-width can erase its value.
-SANA and LTX allow caption reuse. [SDXL](../results.md#spatial-admission)
-admits [serial issue](../results.md#projection-service).
-[Video](../applications.md#temporal-projection) needs no correction. [Shared storage](../results.md#operand-residency)
-protects a SANA source.
+**Answer.** [Early A4](../applications.md#causal-activation-scales)
+fits one integer input with a 65-byte half. Late selection wins on error.
+[Reuse](../results.md#reuse-and-the-projection-deadline) can meet a deadline.
+[Bypass](../results.md#regeneration-across-residual-blocks) favors older state.
+[Selection](../results.md#scale-selection-and-the-return-slot) depends on width.
+[Serial issue](../results.md#projection-service) can work in SDXL.
+[Shared storage](../results.md#operand-residency) protects a SANA source.
 [Two cuts](../results.md#two-cuts-of-an-expansion),
 [overlap](../results.md#overlap-and-bank-choice) and
 [live values](../results.md#permanent-slots-and-live-copies)
@@ -164,6 +161,6 @@ and [compiler-only alternative](ARCHITECTURE.md#tests-that-could-change-the-desi
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Validate the FP4 conversion and binding service.
+**Missing.** Validate task quality and binding service.
 
-**Reviewed through.** [V5-021](history/V5.md#v5-021).
+**Reviewed through.** [V5-022](history/V5.md#v5-022).
