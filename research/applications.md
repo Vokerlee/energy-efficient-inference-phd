@@ -8,6 +8,25 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Causal activation scales
+
+The [fixed-code and recoding controls](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-beats/README.md) show why fitting
+an existing scale is a weak comparator. A four-candidate program
+with clipping reverses the simple split result on the common grid.
+
+On 9,408 archived positions from one image, the
+[matched W8 comparison](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-lift/README.md) allows clipping on both paths.
+The [integer-compatible split](results.md#early-activation-conversion)
+reduces squared output error by 8.3–17.9% across three blocks
+relative to one BF16 scale with four proposals. It loses to the
+sixteen-proposal late anchor. Its relative L2 errors of 19–25%
+on the isolated contribution do not validate A4 for the network.
+
+The same report verifies a 677-bit prefix lower bound for
+returning the exact integer result of the delayed rule on each
+of these W8 matrices. The inputs for that proof are constructed.
+Neither that bound nor the captured positions measure device time.
+
 ## Binary scale test
 
 The [integer certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d99245a962e0bfdc6c379b50113aa5cfa9b9b37/reports/statistics/2026-12-25-activation-cut/README.md) verifies the

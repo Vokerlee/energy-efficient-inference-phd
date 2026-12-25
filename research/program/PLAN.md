@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). How much can better scale selection recover at the W8 reader if the activation codes are fixed?
-- **Known.** [Zero A4 codes](../results.md#scale-choice-across-a-stream-boundary) can need 768 earlier bits for a binary scale choice. The worst case concerns legal inputs, with small margins. [Four paths](../applications.md#activation-transfer) show that a stable width does not guarantee a stable response.
-- **Next.** Price the opportunity on stored activations against a strong source-only fit and an output-aware upper bound. Distinguish the effect of code changes from a change of scale at fixed codes.
-- **Stop.** Do not price a new scale controller when even the oracle leaves little recoverable loss. No device claim from decoded matrix errors.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a lower bound for a delayed activation conversion survive when approximations are allowed?
+- **Known.** [Two activation scales](../results.md#early-activation-conversion) fit one byte-wide integer argument with a 65-byte first record. Exact late selection can need more information. A [stronger late program](../applications.md#causal-activation-scales) has smaller matrix error. No full-network conclusion follows.
+- **Next.** Replace exact distinguishability by a quantitative bound on response distortion at the same memory budget. State the observable, input law and available side information.
+- **Stop.** Do not introduce a new device operation without a task requirement and a binding storage or service limit. Keep the software version as a baseline.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | The error metric can force early storage. | Price approximate control on reachable inputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A stable width can hide a change of class. | Test which scale changes reach a reader. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Exact FP4 width changes with scale support and access. | Price the same layout in software. |
-| [V5 · Application](ASSESSMENT.md#v5) | Seven retained lines can replace a narrower code at one deadline. | Establish a binding device constraint. |
+| [V5 · Application](ASSESSMENT.md#v5) | A first scale can be fixed in 65 bytes. | Validate task quality and binding service. |
 
 ## Route through the work
 

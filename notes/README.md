@@ -22,6 +22,7 @@ Step 76 prices a change of representation and of access unit.
 Step 77 tests the two codes against the same matrix reader.
 Step 78 returns to the preceding numerical decision.
 Step 79 prices the information needed for one scale bit.
+Step 80 constructs an early alternative to waiting for a shared scale.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
@@ -183,6 +184,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 77. [When reuse substitutes for an activation codec](core/when-reuse-substitutes-for-an-activation-codec.pdf) · [TeX](core/when-reuse-substitutes-for-an-activation-codec.tex) | A delivery deadline prices cross-panel line reuse. The fixed FP4 code meets the stream deadline with seven retained lines even though it needs more transfers. |
 | 78. [Which activation effects transfer to quantized weights?](core/which-activation-effects-transfer-to-quantized-weights.pdf) · [TeX](core/which-activation-effects-transfer-to-quantized-weights.tex) | A changing peak can transmit upstream drift through unchanged codes. Four inference paths separate width placement from the final response. |
 | 79. [Why zero activation codes can still cost memory](core/why-zero-activation-codes-can-still-cost-memory.pdf) · [TeX](core/why-zero-activation-codes-can-still-cost-memory.tex) | A two-scale choice needs 768 earlier bits on a finite W8 example. A mixed Gram block and reachable thresholds explain the difference from input error. |
+| 80. [Two activation scales on one integer dot product](core/two-activation-scales-on-one-integer-dot.pdf) · [TeX](core/two-activation-scales-on-one-integer-dot.tex) | A bounded ratio permits local A4 scales on one byte input. Early commitment changes both error and the prefix information needed by a common anchor. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

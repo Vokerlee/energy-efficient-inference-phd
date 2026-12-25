@@ -7,6 +7,25 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Early activation conversion
+
+[Two scales on one integer dot](../notes/core/two-activation-scales-on-one-integer-dot.pdf) · [TeX](../notes/core/two-activation-scales-on-one-integer-dot.tex) ·
+[Current-input controls](applications.md#causal-activation-scales)
+
+Positive local scales can share a single unit on a signed-byte
+argument for every symmetric A4 code if their primitive integer
+factors fit 18. Choose the first scale locally. Restrict the next
+one to the compatible set. Integer expansion preserves the decoded
+operand and uses one final scale per output when W8 shares its
+scale along the reduction.
+
+This commits the first 128 values to 65 bytes. Reproducing a
+[delayed anchor](../literature/papers/2026-kang-token-anchored-activations.md)
+exactly can need at least 895 bits even at a peak ratio below
+three. The sixteen-candidate late control wins on matrix error.
+The early construction changes the numerical map. The same
+program can implement it without a new instruction.
+
 ## Scale choice across a stream boundary
 
 [Zero activation codes and memory](../notes/core/why-zero-activation-codes-can-still-cost-memory.pdf) · [TeX](../notes/core/why-zero-activation-codes-can-still-cost-memory.tex) ·

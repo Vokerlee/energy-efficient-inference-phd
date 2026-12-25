@@ -19,6 +19,8 @@ shows why saved bytes need not advance the last issue.
 can interact even at fixed activation widths. The
 [scale decision](results.md#scale-choice-across-a-stream-boundary)
 links the comparison objective to early storage.
+[An early conversion](results.md#early-activation-conversion) changes
+the map to fit a smaller boundary record.
 
 [Start at the final tensor](results.md#whole-vector-replay) to see how
 normalization can force retention even after an arbitrary early

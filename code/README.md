@@ -18,6 +18,8 @@ removes a deadline advantage for this reader.
 in a separate vision graph.
 [The finite scale certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/2d99245a962e0bfdc6c379b50113aa5cfa9b9b37/reports/statistics/2026-12-25-activation-cut/README.md) uses trained W8 readers
 with constructed BF16 inputs.
+[Recoding](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-beats/README.md) and [matched integer issue](https://github.com/Vokerlee/tensor-inference-experiments/blob/afc1f10971a337b78f11a8f0753da7f59ca81270/reports/statistics/2026-12-25-activation-lift/README.md) separate
+a numerical gain from the cost of delaying a scale.
 
 [The two residual pairs](https://github.com/Vokerlee/tensor-inference-experiments/blob/73aa3f1d94d831fb504b25e9538b61238051a1fe/reports/statistics/2026-12-25-barrier-regeneration/README.md) test an
 [optimal placement](../research/results.md#regeneration-across-residual-blocks)

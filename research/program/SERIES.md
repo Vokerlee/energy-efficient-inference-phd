@@ -95,11 +95,11 @@ static control and has a justified receiver tolerance.
 **Conclusion.** [Five cuts](history/V2.md#v2-180) give
 wiring. [Two cuts](history/V5.md#v5-014) price one handover.
 [Overlap](history/V5.md#v5-012) can remove the advantage.
-[Placement](history/V3.md#v3-012) shifts thresholds
-on shared records.
-[Completion](history/V1.md#v1-031) depends on service.
+[Placement](history/V3.md#v3-012) and [completion](history/V1.md#v1-031)
+depend on service.
 [SANA](../results.md#recomputable-data) allows sign recovery.
 [Reuse](history/V5.md#v5-021) can replace a codec.
+[Early A4](history/V5.md#v5-022) trades information for accuracy.
 [Shared conditioning](history/V5.md#v5-008) limits refinements.
 [Recomputation](history/V5.md#v5-020) favors older state.
 [Overlap](history/V2.md#v2-186) preserves the leading cost.
@@ -128,12 +128,10 @@ are substitutes.
 [Joint residency](history/V5.md#v5-011) prices replay.
 [Lifetimes](history/V5.md#v5-013) can require every switch.
 
-**Limit.** [Staging](history/V3.md#v3-009) can meet direct deadlines.
-[Suffix placement](history/V3.md#v3-011) can replace mixed storage,
-but cannot hold partial sums. Both require timely port access.
+**Limit.** [Staging](history/V3.md#v3-009) and [suffix placement](history/V3.md#v3-011)
+need timely ports. The suffix cannot hold partial sums.
 
-**Reopen when.** A graph or architecture decision survives compiler
-controls and requires new service.
+**Reopen when.** A measured limit survives compiler controls.
 
 ## Family
 
