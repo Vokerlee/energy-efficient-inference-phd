@@ -20,6 +20,11 @@ gives the weighted maximum over shared consumers. When moving a strip
 boundary through a graph, first check whether one numerical record
 can actually serve those consumers.
 
+[TAESD](../papers/2026-ollin-taesd.md) gives a different decoder
+boundary. A ReLU restricts the activation alphabet before convolution.
+Another ReLU follows the skip addition. Check input support and
+output distinguishability separately.
+
 ## Other mapping comparisons
 
 [Dickenstein and Tobis](../papers/2009-dickenstein-additive-edge-labelings.md) show how cycles affect reconstruction from modular pair sums. For bounded activations check integer boundaries before treating a missing rank as a saved word.
