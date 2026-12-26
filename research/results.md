@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Directional product
+
+[Proof](../notes/core/directional-communication-for-a-matrix-product.pdf) · [TeX](../notes/core/directional-communication-for-a-matrix-product.tex) ·
+[Prior models](../literature/topics/15-accelerator-memory-and-execution.md)
+
+The owner of a k by d contraction needs its product with n
+independent unit-ball columns at another site. Let H be its sent
+bits and R its return budget. For maximum column error ε below one,
+H/k + R/n is at least d log₂(1/ε), and R is at least
+nk log₂(1/ε). Arbitrary deterministic interaction is allowed.
+A row-space description followed by unequal precision in the two
+complementary spaces attains the leading terms at high accuracy.
+
+For exact products of unrestricted signed INT4 operands of shapes
+8 by 512 and 512 by 128 the sum of directional maxima exceeds 28,672
+bits. A two-message plan uses 32,768. Without a description the
+return requires 262,144 bits. The proof does not price the remote
+computation. A fixed replicated operand or an output that collapses
+different products can remove the obstruction.
+
 ## Taps after reuse
 
 [Proof](../notes/core/when-a-narrow-tap-changes-line-service.pdf) · [TeX](../notes/core/when-a-narrow-tap-changes-line-service.tex) ·

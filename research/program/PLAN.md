@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can a compiler avoid the proposed read interface by computing only the final answer?
-- **Known.** [Two widths](../results.md#two-read-widths) are optimal for fixed profiles. [Service](../applications.md#reversible-taps) alone does not establish a hardware need.
-- **Next.** Eliminate the prescribed intermediate digits. Give the compiler arbitrary messages and a later read of the stored source. Bound what must be known before a second input disappears. Look for an exact separation and a case where only the compiler wins.
-- **Stop.** Compare the result with existing communication and coding tools. A renaming of a message lower bound or another schedule on the same block is insufficient.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a nonlinear graph force communication even when no product or score matrix need be returned?
+- **Known.** [Private operands](../results.md#directional-product) give a directional law. A final attention result can identify fewer distinctions than its scores.
+- **Next.** Work backwards from the last observable result. Examine the same graph with a different arrival order of the values. Give the compiler arbitrary messages and check against early aggregation.
+- **Stop.** A bound that requires materialized scores, one that silently changes the output, or one that ignores access to the common producer does not settle the question.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Read widths follow profile class sizes. | Identify the requirements surviving fusion. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A single record serves two paths. | Derive its requirements from the final answer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
+| [V4 · Originality](ASSESSMENT.md#v4) | A directional law survives arbitrary exchange. | Price the observable result after fusion. |
 | [V5 · Application](ASSESSMENT.md#v5) | A code narrows a verified line reservation. | Find a binding resource after fusion. |
 
 ## Route through the work

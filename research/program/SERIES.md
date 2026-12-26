@@ -137,22 +137,18 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** [Both orders](history/V1.md#v1-045) price packets,
-[one](history/V1.md#v1-044) with free delivery.
-[Resources](history/V5.md#v5-023) depend on
-[reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025).
-[Nested reads](history/V1.md#v1-046) share a record
-[chosen after reuse](history/V5.md#v5-026).
+**Conclusion.** Derive [distinctions](history/V2.md#v2-162)
+before [pricing a route](history/V2.md#v2-189).
+[Private operands](history/V4.md#v4-029) constrain arbitrary
+interaction. For prescribed [packets](history/V1.md#v1-045)
+both spatial orders matter, even with [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
 [a justified width](history/V4.md#v4-028).
-Each graph needs a route preserving
-[observable distinctions](history/V2.md#v2-162). [Early information](history/V2.md#v2-167) can save
-live rows. [Windows](history/V2.md#v2-190) admit
-[adaptive replay bounds](history/V2.md#v2-192).
-[Counts](history/V2.md#v2-191) can preserve the raster cost.
+[Reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025)
+change the route. [Nested reads](history/V1.md#v1-046) share a
+record [chosen after reuse](history/V5.md#v5-026).
 [Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
-checks differ in scope. [Compilation](history/V2.md#v2-189)
-accounts for occupancy and [where data are restored](derivations/activation-record-placement.md).
+checks differ in scope.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

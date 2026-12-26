@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bits}{\log_2}
+\setlength{\emergencystretch}{2em}
+\title{Directional communication for a matrix product\\
+\large A limit on trading an operand description for a shorter return}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Suppose a processor retains the left operand and needs the result.
+A second site holds the right operand. The processor can fetch all
+of it, send work to the other site or exchange progressively refined
+messages. How much return traffic can a bit in the opposite direction
+replace? We allow arbitrary local computations, no prescribed tiling,
+and any finite number of interactions. A single inequality prices
+both directions. The geometric and finite-alphabet versions use
+different properties of the matrix product.
+
+\section{The interface and the claim}
+
+Write $A\in\R^{k\times d}$, $Y=[y_1,\ldots,y_n]\in\R^{d\times n}$
+with $1\le k\le d$ and $n\ge1$. The owner of $A$ returns an
+estimate of $AY$ locally. It keeps $A$ throughout. Let $H$ and $R$
+be worst-case numbers of bits sent from the owner to the site
+holding $Y$ and back, respectively. Their maxima may occur on
+different inputs. A deterministic binary protocol specifies the
+speaker and whether to stop from the public transcript. Addresses,
+data-dependent timing, flags and any preparation specific to the
+remote input must be charged if they convey information. There is
+no free copy of the other input. All input pairs in the stated
+product sets are legal. We assume measurable protocols.
+
+\begin{theorem}[Uniform numerical accuracy]\label{th:real}
+Let the rows of $A$ be orthonormal, each $y_j$ belong to the closed
+Euclidean unit ball $\B_d$, and require
+$\max_j\|\widehat z_j-Ay_j\|_2\le\eps$ for every input pair.
+For $0<\eps<1$ put $L=\bits(1/\eps)$. Then
+\begin{equation}\label{eq:real}
+          \frac{H}{k}+\frac{R}{n}\ \ge\ dL,
+          \qquad R\ \ge\ nkL .
+\end{equation}
+For $0\le\theta\le1$ one description and one reply suffice with
+\begin{align}
+ H &\le k(d-k)\theta L+O(k(d-k)+1), \label{eq:h}\\
+ R &\le n\bigl[k+(d-k)(1-\theta)\bigr]L+O(nd+1).
+ \label{eq:r}
+\end{align}
+The constants are independent of dimensions and precision.
+The same statements hold on the larger domain $\|A\|_{2\to2}\le1$.
+\end{theorem}
+
+The slope is $n/k$ bits of return budget per extra bit about $A$,
+until the output itself becomes limiting. The slope describes a
+high-accuracy frontier, not a saving guaranteed at every integer
+bit count. The construction describes the row space, since the
+owner already knows the coefficients for its own rows.
+
+\begin{theorem}[Finite operands, exact output]\label{th:finite}
+Let each entry of $A$ range independently over a real alphabet
+of size $a\ge2$ and each entry of $Y$ over one of size $b\ge2$.
+For the exact real product,
+\begin{equation}\label{eq:finite}
+       \frac{H}{k\bits a}+\frac{R}{n\bits b}\ \ge\ d,
+       \qquad R\ \ge\ nk\bits b .
+\end{equation}
+\end{theorem}
+
+Here a sum of products is exact. Returning a rounded or clipped
+output may weaken the bound. We give a sharper return bound for
+signed integers below. Theorems~\ref{th:real} and~\ref{th:finite}
+use different input sets and error requirements. Substituting
+the bit width of an operand for $L$ does not convert one theorem
+into the other.
+
+\section{A common argument for arbitrary interaction}
+
+Choose independent input distributions $\mu$ and $\nu$ for the
+proof. For a terminal transcript $t$ the consistent pairs form
+a rectangle $S_t\times T_t$. Each successive bit restricts only
+the speaker's factor, as in
+\href{https://yehudayoff.net.technion.ac.il/files/2016/03/book.pdf\#page=19}{Rao and Yehudayoff, Lemma 1.6}.
+Write $p_t=\mu(S_t)$ and $q_t=\nu(T_t)$. Ignore rectangles of
+zero probability. Outputs can vary with $A$ inside a rectangle.
+For each fixed $A\in S_t$ the same answer must work for all
+$Y\in T_t$.
+
+\begin{lemma}\label{lem:rectangle}
+For a random transcript $t$ of probability $p_tq_t$,
+\[
+           \E\bits(1/p_t)\le H,\qquad
+           \E\bits(1/q_t)\le R .
+\]
+Thus any weighted lower bound on these two logarithms valid in
+each rectangle also holds for the directional budgets.
+\end{lemma}
+\begin{proof}
+Fix $Y$. The remaining transcripts partition the possible $A$
+with masses $p_t$. The bits sent by the owner specify a leaf:
+the other site's responses are determined by $Y$ and the prefix.
+There are at most $2^H$ such leaves. Entropy is at most $H$.
+Average over $Y$ and exchange the roles for the other inequality.
+\end{proof}
+
+\section{How many directions can be hidden?}
+
+\begin{proof}[Proof of Theorem~\ref{th:real}, converse]
+Generate the rows of $A$ by orthonormalizing $k$ independent
+uniform points of $\B_d$. They are linearly independent with
+probability one. Take the columns of $Y$ independently and
+uniformly in $\B_d$. Denote the volume of that ball by $v$.
+
+Fix a positive-probability rectangle $S\times T$ of masses $p,q$.
+Form the closed convex hull $K$ of the unit balls in the row
+spaces of all $A\in S$. It is symmetric and contained in $\B_d$.
+If the generated frame belongs to $S$, all $k$ original points
+belong to $K$. Their independence before orthonormalization gives
+\begin{equation}\label{eq:k}
+                     p\le\bigl(\vol(K)/v\bigr)^k .
+\end{equation}
+In particular $K$ has nonempty interior. It need not be a subspace.
+
+For every $Y,Y'\in T$ and every $A\in S$, the same estimate gives
+$\|A(y_j-y'_j)\|_2\le2\eps$ for every $j$.
+The norm on the left is the maximum absolute inner product
+of the difference with a unit vector in the row space.
+Taking the closed convex hull preserves the inequality. Write
+\[
+ K^\circ=\{u:\ |\langle u,x\rangle|\le1\text{ for all }x\in K\}.
+\]
+It follows that $(T-T)/2\subseteq(\eps K^\circ)^n$ where the
+power denotes a Cartesian product. This inclusion survives
+closure. By
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Ball/ball.pdf\#page=28}{Brunn--Minkowski}
+applied to the compact closure and its reflection, the volume
+of the half-difference of the closures is at least $\vol(T)$.
+The symmetric
+\href{https://arxiv.org/pdf/1312.0244\#page=4}{Blaschke--Santal\'o inequality}
+gives $\vol(K)\vol(K^\circ)\le v^2$. Therefore
+\[
+ q \le \left(\eps^d\frac{\vol(K^\circ)}v\right)^n
+   \le \left(\eps^d\frac{v}{\vol(K)}\right)^n
+   \le \eps^{dn}p^{-n/k}.
+\]
+Taking logarithms and using Lemma~\ref{lem:rectangle} gives
+the first bound. For fixed orthonormal $A$ take $y_j=A^\top z_j$
+with arbitrary $z_j\in\B_k$. Each terminal answer covers at most
+an $\eps^{kn}$ fraction of $(\B_k)^n$. There are at most $2^R$
+replies. This proves the second bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:real}, construction]
+Let $\delta=\eps^\theta$. Extend the row space of a contraction
+$A$ to a $k$-plane if necessary. Describe a nearby $k$-plane
+$U$ whose orthogonal projector $P$ satisfies
+$\|A(I-P)\|_{2\to2}\le\delta$.
+By \href{https://arxiv.org/pdf/math/9701213\#page=14}{Szarek, Theorem 8 and the Grassmannian example},
+a net of at most $(C/\delta)^{k(d-k)}$ planes suffices for
+an absolute $C$. Indeed, a rotation within operator distance
+$\delta$ of the identity moves each unit row-space direction by
+at most $\delta$. The intrinsic rotation metric in that cover
+bounds the ambient operator distance. The trivial full plane
+covers $k=d$. For $\theta=0$ choose any public plane at no cost.
+
+Both sites now know a basis of $U$ and its orthogonal complement.
+Approximate $Py_j$ within $\eps/2$ and $(I-P)y_j$ within
+$\eps/(2\delta)$ in their respective unit balls. Applying $A$ to
+the sum incurs error at most $\eps/2+\delta\eps/(2\delta)=\eps$.
+An $m$-dimensional unit ball admits a radius-$r$ net of size at most
+$(1+2/r)^m$, by packing disjoint radius-$r/2$ balls around a
+maximal separated set. Thus the reply uses at most
+\[
+  \ceil{n\left[k\bits(1+4/\eps)
+        +(d-k)\bits(1+4\delta/\eps)\right]}
+\]
+bits, which gives \eqref{eq:r}. Indexing the plane gives
+\eqref{eq:h}. The construction asserts existence of finite
+descriptions. Searching the nets can be computationally expensive.
+\end{proof}
+
+\section{The discrete counterpart}
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Use independent uniform entries. In one rectangle let $U$ be the
+span of every row of every $A\in S$, and $r=\dim U$. Projection onto
+some $r$ coordinates is injective on $U$, by a nonsingular minor
+of a basis. There are at most $a^r$ legal rows in $U$. Hence
+$p\le a^{-k(d-r)}$. All $Y\in T$ must have identical projections
+onto $U$, because each fixed $A\in S$ must return an exact answer.
+Each column lies in a fixed translate of $U^\perp$. The same
+coordinate argument gives $q\le b^{-nr}$. Lemma~\ref{lem:rectangle}
+now gives the first inequality of \eqref{eq:finite}.
+
+For the second, fix $A$ of full row rank. Such a choice exists
+because the grid of possible rows spans $\R^d$ by coordinate
+differences. Vary only the $k$ rows of $Y$ corresponding to a
+nonsingular minor. All $b^{kn}$ products are distinct.
+\end{proof}
+
+\paragraph{Finite return width for signed digits.}
+Let the left alphabet contain $0,1,-M$ with $M$ a positive
+integer. Let the right alphabet be $b$ consecutive integers
+with $b\ge M$. Put $s=\lfloor d/k\rfloor$. Use $k$ disjoint
+supports of length $s$, one per row of $A$, with a single
+coefficient one and $s-1$ coefficients $-M$. The corresponding
+sum of $s-1$ right digits ranges over consecutive integers.
+The last digit fills every gap between successive multiples
+of $M$. Consequently
+\begin{equation}\label{eq:integer}
+ R\ \ge\ kn\bits\bigl(1+(b-1)[1+(s-1)M]\bigr).
+\end{equation}
+This holds for worst-case return width since all these row and
+column choices can be made independently at one fixed $A$.
+
+\paragraph{A constructive interval.}
+Take $k=8$, $d=512$, $n=128$ and two signed four-bit alphabets
+$[-8,7]\cap\mathbb Z$. Equation~\eqref{eq:finite} requires
+$H+R/16\ge16384$. Equation~\eqref{eq:integer} gives
+$R\ge1024\bits7576$, whence
+\[
+             H+R\ge 16384+\tfrac{15}{16}R>28672 .
+\]
+Sending $A$ costs 16384 bits. The other site can return every
+exact integer dot in 16 bits via a fixed offset, since products
+are in $[-56,64]$ and $1+512\cdot120=61441\le2^{16}$.
+This gives $H+R=32768$. The two maxima are budgets, not a
+claim that every run sends at least 28672 bits. With $H=0$,
+returning all $262144$ bits of $Y$ is optimal. The shorter
+exchange requires computation at the other site.
+
+For comparison, if $Y$ is fixed, published to both parties and
+permanently available, $H=R=0$ is possible. Applying this bound
+to a replicated constant weight matrix would be an error.
+
+\section{An architectural decision and its limits}
+
+Assign positive bit prices $\alpha$ to the description and $\beta$
+to the return. For fixed dimensions and $\eps\to0$, minimizing
+$\alpha H+\beta R$ in Theorem~\ref{th:real} gives leading cost
+\[
+ L\min\{\beta nd,\ \alpha k(d-k)+\beta nk\}.
+\]
+Thus for $k<d$ a return-only route is optimal to leading order
+when $\beta n\le\alpha k$. The opposite inequality favors giving
+the remote site directional information. A duplex link minimizing
+a maximum of service times has a different optimum. A large
+covering code or remote matrix computation may cost more than
+the communication it avoids.
+
+The relevant cut separates private operands. It need not coincide
+with a particular intermediate tensor, a quantizer or the ports
+in the \href{when-a-narrow-tap-changes-line-service.pdf}{fixed-record example}.
+To apply either bound to a larger graph, exhibit independent
+legal variations at the two sites and recover the product from
+the final answer and local information at the required accuracy.
+A residual known to the owner can be subtracted in exact arithmetic.
+Rounding, saturation and cancellation can invalidate this reduction.
+
+The proof reuses the rectangle method from
+\href{when-an-accelerator-should-ask-before-returning-a-result.pdf}{earlier feedback analysis}.
+The extra step prices each rectangle by the directions spanned
+or occupied by \emph{all} consistent left operands and by the
+remaining freedom of the right operands. In contrast,
+\href{https://people.lids.mit.edu/yp/homepage/data/2024_matmul.pdf}{Ordentlich and Polyanskiy}
+study separate descriptions at a product decoder, including a
+Gaussian mean-square converse.
+\href{https://www.cs.cmu.edu/afs/cs/user/dwoodruf/www/wz18.pdf}{Woodruff and Zhang}
+consider distributed statistics of a product. Neither comparison
+licenses a uniform full-product bound for a graph whose actual
+receiver retains only a statistic.
+\end{document}
