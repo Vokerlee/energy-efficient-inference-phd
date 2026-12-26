@@ -64,7 +64,8 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Check whether a narrow exact representation can also serve the bypass.
+**Missing.** A [shared record](../applications.md#reversible-taps) fits.
+Determine which of its requirements survive fusion.
 
 **Reviewed through.** [V2-192](history/V2.md#v2-192).
 
@@ -130,7 +131,8 @@ prices exact narrow products separately from known precision allocation.
 ## V5
 
 **Answer.** [A whole block](history/V5.md#v5-025) has a finite
-storage exclusion and a shared-ring tradeoff.
+storage exclusion. [Reversible records](history/V5.md#v5-026)
+lower the scratch reservation without proving a time gain.
 [Source order](history/V5.md#v5-023) trades capacity for transfers. [Placement](derivations/activation-record-placement.md)
 trades reply width for local updates. [Early A4](../applications.md#causal-activation-scales)
 saves bytes. [Reuse](../results.md#reuse-and-the-projection-deadline)
@@ -152,7 +154,6 @@ static preparation from service at mixed lengths.
 [Two reductions](history/V5.md#v5-024) can reverse the program
 ranking. A larger local ring needs no extra feeder.
 
-**Missing.** Keep a narrow first operand without duplicating
-the skip. Compare physical service and the best software layout.
+**Missing.** Derive an unavoidable bottleneck under compiler freedom.
 
-**Reviewed through.** [V5-025](history/V5.md#v5-025).
+**Reviewed through.** [V5-026](history/V5.md#v5-026).

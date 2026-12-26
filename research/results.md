@@ -7,6 +7,18 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Taps after reuse
+
+[Proof](../notes/core/when-a-narrow-tap-changes-line-service.pdf) · [TeX](../notes/core/when-a-narrow-tap-changes-line-service.tex) ·
+[Port schedule](applications.md#reversible-taps)
+
+After one full write and one full skip read, minimize twice the
+record width plus the remaining tap reads times the first field.
+The four-lane interface has just two nondominated pairs. Below
+two reads use 21 bits out of 61. Above two use 20 out of 62.
+They tie at two. A different consumer contract or retained
+state between reads can change the set of feasible codes.
+
 ## Two read widths
 
 [Proof and construction](../notes/core/two-read-widths-for-one-activation.pdf) · [TeX](../notes/core/two-read-widths-for-one-activation.tex) ·

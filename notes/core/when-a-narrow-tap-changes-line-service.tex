@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\emergencystretch}{2em}
+\title{When a narrow tap changes line service\\
+\large Choosing a reversible record after graph scheduling}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A schedule determines how many times a matrix operation must read
+an activation after local reuse. That count can change the best
+encoding even when the arithmetic, memory and output are identical.
+We derive both extremes for a residual input and construct an
+aligned line schedule. We then ask when extra decoding hardware
+could plausibly reduce execution time.
+
+\section{Choosing the record after choosing the schedule}
+
+Consider finite source words and a query profile $y$ with class
+size $m_y$. Each of $r$ narrow reads must be ready for every
+permitted query. The full word is written once and later recovered
+once by a second path. The narrow field is read afresh by the
+second path. Let $h$ denote the number of bits for a narrow read
+and $w$ the total word width. No other information about that word
+is retained, except specified public metadata. The
+\href{two-read-widths-for-one-activation.pdf}{nested-read criterion}
+gives the least feasible $w$ for each $h$:
+\[
+ w(h)=h+\min\left\{s\ge0:\,
+             \sum_y\ceil{m_y/2^s}\le 2^h\right\},
+ \qquad
+ C(r)=\min_h\{2w(h)+rh\}.
+\]
+Widths are integers and infeasible choices cost infinity.
+$C$ counts transferred bits per word. For an invariant format
+and no padding $r$ may be the mean number of reads. For multiple
+values of public metadata one common pair of widths must satisfy
+the inequality for each value separately.
+
+Only the lower convex boundary of the attainable $(h,w)$ pairs
+matters for this cost. For two feasible pairs with $h_1<h_2$ and
+$w_1>w_2$, the narrower tap wins exactly when
+\[
+                      r> \frac{2(w_1-w_2)}{h_2-h_1}.
+\]
+If one width violates capacity, discard it before comparing.
+If two graph schedules have different $r$, the comparison must
+include any other resources consumed by the schedule itself.
+A change in how often the full record is used replaces the
+factor two by its actual count.
+
+\section{The complete choice for four BF16 lanes}
+
+Use signed dyadic activation digits with magnitudes through seven,
+64 BF16 lanes in $[-8,8]$, an eight-bit exponent per site and
+independent groups of four conditioned on that exponent. The
+first read must support every subsequent coarsening with ties
+rounded to even. The bypass needs the original bits.
+
+\begin{theorem}
+The only nondominated pairs for this interface are $(20,62)$
+and $(21,61)$. The second minimizes traffic below two narrow
+reads and the first above two. Both minimize it at two reads.
+\end{theorem}
+\begin{proof}
+The \href{two-read-widths-for-one-activation.pdf}{four-lane bound}
+requires $h\ge20$ and $w\ge62$ at $h=20$. At exponent zero a
+separate anchor of magnitude seven permits every BF16 word of
+magnitude at most seven in each of the four lanes. Including both
+zeros there are 33218 such words per lane. Since $33218^4>2^{60}$,
+every format needs $w\ge61$.
+
+To attain the remaining pair, retain the previous code's zero
+positions and ordered labels. Each nonzero label records sign,
+magnitude and one rounding decision. Each zero uses 15 payload
+bits. Nonzeros use seven, except that a sole nonzero uses seven,
+six or five according as its magnitude is in $1$--$2$, $3$--$4$
+or $5$--$7$. Place all payload beyond the last 40 bits in the
+first field. The numbers of reserved first labels for zero counts
+from zero through four are
+\[
+      614656,\quad 87808,\quad 75264,\quad 245760,\quad 1048576 .
+\]
+Their sum is $2072064<2^{21}$. The resulting 61-bit code and the
+previous 62-bit code attain the claimed frontier.
+\end{proof}
+
+The exponent adds the same $8(2+r)$ bits per site to both
+formats. After including it, the two site records have narrow
+and complete byte widths $(41,125)$ and $(43,123)$.
+A six-bit independent lane reader with ten further bits per lane
+achieves $(49,129)$. Six bits allow 28 nonzero labels and 32
+zero labels carrying five payload bits. With only five bits per
+lane the zero class forces at least 13 additional bits for an
+independent lane. The six-bit reader therefore also minimizes
+independent fixed-lane traffic at $r=2$, since every lane requires
+at least 16 total bits and at least five first bits.
+
+\section{A single-port construction with horizontal reuse}
+
+Let $N=1024$, $D=N+1$. The
+\href{what-an-identity-path-keeps-live.pdf}{residual block}
+has three stride-one padded $3\times3$ convolutions. Stage $j$
+produces site $i$ at logical tick $i+jD$. Stage zero supplies
+the original site. Its skip is read at age $3D$.
+A logical tick is the interval for one site in the schedule,
+with arithmetic service still to be supplied.
+
+At each convolution forward the newest input row directly and
+read two older streams at ages $N$ and $2N$. Hold three adjacent
+columns per row. The three columns for a center are available
+when the right neighbor arrives. At the right boundary mask that
+neighbor and retain the new row's first column for the next
+center. Only the stream at age $2N$ omits the last input row.
+Thus $r=2-1/N$ for the image as a whole. A tap consumed by three
+horizontal windows does not imply three scratch reads.
+
+The intermediate inputs each use 41 bytes and cost
+$2\cdot41(1+r)$ bytes per site together. For the grouped input
+add $2w+rh$ in site bytes. In the interior this gives
+\[
+  246+2\cdot125+2\cdot41
+       =246+2\cdot123+2\cdot43=578.
+\]
+At the boundary the shorter full record saves $2N$ bytes or
+eight aligned lines. Counting nine independent tap requests
+would select the other code.
+
+\paragraph{Meeting the service rate.}
+Store each field densely in a separate circular array of
+256-byte lines. For a stream of width $u$ bytes and maximum age
+$d$ reserve $1+\ceil{(d+1)u/256}$ lines. For each reader fetch
+each line once. Release the read twelve ticks before its first
+byte is needed. Release a write on the tick following the
+availability of its last byte. Each writer and each reader
+counts as one stream.
+
+Let $P$ be the sum of stream widths, including each pass. Supply
+$\lfloor tP/256\rfloor$ slots before tick $t$ in a single queue
+served in release order. Over any interval of $l$ ticks,
+a stream releases at most $\ceil{lu/256}$ jobs, since successive
+line boundaries have spacing $256/u$ before rounding.
+For $k$ streams the excess over the fluid demand is at most $k$.
+Starting from the last empty queue, service over $l$ ticks
+is at least $lP/256-1$. More explicitly, jobs released from
+tick $a$ through tick $b$ require at most
+$(b-a+1)P/256+k$ slots. From $a$ through $b+11$ there are
+at least $(b-a+12)P/256-1$ slots. Here $11P/256\ge k+1$
+for each layout below. This proves service within twelve ticks.
+
+The smallest read age is 1024 ticks, far exceeding the time
+to finish a line and serve the write. A complete new line
+cannot wrap over an older line still needed by a reader.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/service.json}{address check}
+also tests each physical slot on the entire image. In these
+layouts $N$ is divisible by 256, so every stream ends on a
+line boundary. There is no final partial write.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Source program & $P$ & Actual lines & Scratch bytes\\
+\midrule
+Raw shared input & 758 & 3103928 & 586240\\
+Duplicate tap ring with early release & 625 & 2559508 & 669440\\
+Independent six-bit reader & 602 & 2465268 & 589056\\
+Grouped, 20-bit reader & 578 & 2366996 & 576768\\
+Grouped, 21-bit reader & 578 & 2366988 & 570624\\
+Replay the skip externally & 369 & 1510932 & 270336\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/README.md}{reproducible schedule}
+charges packing buffers, staging, horizontal reuse, control space
+and six work lines. It verifies release times and addresses.
+It assumes private staging service for each stream. Replay
+requires a further 128 MiB of timely external input. The table
+excludes its external port and staging. With a single additive
+price for bytes, replay beats the grouped plan in the interior
+if a source byte costs less than $(578-369)/128$ local bytes.
+Separate ports require a joint deadline test instead.
+
+\section{The hardware decision}
+
+Suppose the scratch port supplies $\beta$ lines per physical
+cycle and all other stages require at least $T$ cycles per
+site in steady state. Perfect overlap still requires at least
+\[
+                        \max\{T,P/(256\beta)\}
+\]
+cycles per site. This is a lower bound. Under this model the
+grouped code alone can change feasibility relative to the direct
+six-bit reader at target period $T$ only in the interval
+\[
+                   578\le 256\beta T <602 .
+\]
+Below the interval neither reservation fits. Above it both
+fit. This test assumes uniform interior service, unchanged
+arithmetic and enough space for both programs. If the smaller
+code alone fits in memory, that is a separate reason to use it.
+
+For direct dense evaluation each site represents
+$3\cdot9\cdot64^2=110592$ multiply--accumulates including
+padding. A reference array delivering at most $128^2$ per cycle
+requires at least 6.75 cycles per site. Even at twice this rate
+the bound is 3.375. A dedicated line per cycle can then carry
+even the raw reservation, $758/256<3$. This is a reason to
+decline a speed claim on that configuration. These rates are
+design examples, not measured low-precision modes.
+
+At $T=7$ and one reserved line every three cycles the available
+budget is $256\cdot7/3$ bytes per site, inside the interval.
+This is a candidate for testing arbitration. The grouped program
+must also encode sixteen groups per site and decode up to
+48 groups for the two tap streams and the skip. At period seven
+this requires average service of at least $16/7$ encodes and
+$48/7$ decodes per cycle, with enough buffering for dependencies.
+A special unit is unnecessary if the existing vector path can
+supply that service. The line schedule alone cannot settle this
+question.
+
+\paragraph{Scope.}
+The optimum concerns fixed, independent groups, with the exponent
+paid separately and complete tap profiles exposed on each narrow
+read. Reading only a requested part of a profile, retaining data
+across passes, changing the stencil, or absorbing the reader into
+a later operation changes the optimization problem. A proof for
+this interface does not exclude those alternatives.
+\end{document}

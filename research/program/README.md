@@ -20,6 +20,8 @@ the receiver test adds to static graph widths.
 [The whole block](../applications.md#taesd-shared-input) then couples
 both paths to a single input. [One record](../results.md#two-read-widths)
 answers all later scale queries while preserving the original bypass.
+[Physical service](../applications.md#reversible-taps) changes the
+preferred record after horizontal reuse.
 [Two reductions](../results.md#neighboring-reductions)
 change the best of two schedules. [Graph feasibility](derivations/producer-order-decision.md)
 must be checked before either result supports hardware.

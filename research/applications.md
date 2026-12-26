@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Reversible taps
+
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/README.md) · [Coverage](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/coverage.json) ·
+[Schedules](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/service.json) · [Decision rule](results.md#taps-after-reuse)
+
+The two encoders preserve every scalar digit under coarsening
+and the exact BF16 bypass. The physical schedule reuses three
+columns. The two grouped records need 578 aligned scratch lines
+per 256 interior sites. The independent six-bit reader needs
+602, and a shared raw ring 758. A live external source reduces
+the local requirement to 369 with 128 MiB of extra reads.
+
+On a dedicated scratch line per cycle even the raw reservation
+fits the compute lower bound of a dense 128-square array.
+The code is a compiler option. A time benefit requires contention
+or greater compute throughput and enough decoder service.
+This is the previous block interface, with no new model transfer.
+
 ## TAESD shared input
 
 [Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/e13b68ab0974bab610065a6b4e5573384f2513b0/data/taesd-shared-input-20261226/README.md) ·

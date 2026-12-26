@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the proposed common record reduce a binding physical resource after the best compiler reuse?
-- **Known.** [The grouped code](../results.md#two-read-widths) can retain a reversible 125-byte record but read 41 bytes for every dynamic scale. Decoding involves group ranks and zero positions.
-- **Next.** Check the bitwise promise and search for a simpler layout attaining the same line service. Account for staging, bypass rereads, endpoint overlap and a competing direct lane codec.
-- **Stop.** A compiler layout matching the service removes the need for that hardware claim. A line advantage without a binding port or decode budget does not justify cycle predictions.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can a compiler avoid the proposed read interface by computing only the final answer?
+- **Known.** [Two widths](../results.md#two-read-widths) are optimal for fixed profiles. [Service](../applications.md#reversible-taps) alone does not establish a hardware need.
+- **Next.** Eliminate the prescribed intermediate digits. Give the compiler arbitrary messages and a later read of the stored source. Bound what must be known before a second input disappears. Look for an exact separation and a case where only the compiler wins.
+- **Stop.** Compare the result with existing communication and coding tools. A renaming of a message lower bound or another schedule on the same block is insufficient.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Read widths follow profile class sizes. | Identify the requirements surviving fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A single record serves two paths. | Identify the binding resource for both. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A single record serves two paths. | Derive its requirements from the final answer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
-| [V5 · Application](ASSESSMENT.md#v5) | One residual input excludes 84 KiB. | Compare exact designs at equal service. |
+| [V5 · Application](ASSESSMENT.md#v5) | A code narrows a verified line reservation. | Find a binding resource after fusion. |
 
 ## Route through the work
 

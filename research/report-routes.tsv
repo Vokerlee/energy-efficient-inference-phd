@@ -1,4 +1,4 @@
-# 19d70a11177ffe38e35fca75addda11d94b9c113
+# 121000d0b54b6d5893de0e9861a30923336661f8
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -163,9 +163,10 @@ reports/statistics/2026-12-25-activation-transfer	precision/application-convnext
 reports/statistics/2026-12-25-barrier-regeneration	memory/foundation-all.md
 reports/statistics/2026-12-25-e2m1-record	precision/application-sana.md
 reports/statistics/2026-12-25-e2m1-stream	precision/application-sana.md
-reports/statistics/2026-12-25-late-group-replay	memory/foundation-all.md
+reports/statistics/2026-12-25-late-group-replay	memory/foundation-windows.md
 reports/statistics/2026-12-25-projection-feed	precision/application-sana.md
-reports/statistics/2026-12-25-sdxl-window-frontier	memory/foundation-all.md
-reports/statistics/2026-12-25-trained-rgb	memory/foundation-all.md
-reports/statistics/2026-12-26-taesd-receiver	memory/foundation-all.md
-reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-all.md
+reports/statistics/2026-12-25-sdxl-window-frontier	memory/foundation-windows.md
+reports/statistics/2026-12-25-trained-rgb	memory/foundation-windows.md
+reports/statistics/2026-12-26-bf16-tap-service	memory/foundation-windows.md
+reports/statistics/2026-12-26-taesd-receiver	memory/foundation-windows.md
+reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-windows.md
