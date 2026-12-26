@@ -1,5 +1,10 @@
 # 03 — Efficient hardware im2col and convolution mapping
 
+[MobileNetV2](../papers/2018-sandler-mobilenetv2.md) and its
+[checkpoint](../papers/2026-timm-mobile-trace.md) give a pointwise
+projection where the reduction width exceeds a tile and the
+producer may use the same matrix engine.
+
 ## How much information must cross an unfinished window?
 
 [Online convolution](../papers/2025-andersson-online-convolution.md) starts from

@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One early issue for four scales
+
+[Proof](../notes/core/moving-matrix-issues-before-an-activation-scale.pdf) · [TeX](../notes/core/moving-matrix-issues-before-an-activation-scale.tex) ·
+[Transfer](applications.md#mobile-scale)
+
+When one scalar lane reads a single input, four possible
+rounded digits are independent functions of that input. Count
+their span for every subset of possible replies. For a packet
+spanning at least two tiles this gives the exact early budget
+for any four late caps. The construction permits reuse of
+partial sums. A nonzero weight vector per input is sufficient
+even when the panel has far fewer outputs than inputs.
+
+An early K-wide issue saves one late issue for every scale
+exactly when the last tile has at most K/4 channels. Then each
+first prediction has value one under every reply. Additional
+work buys savings at chosen scales. This is a new converse
+for local conversions and fixed addresses, independent of
+the [spatial rank argument](#one-projection-two-resource-prices).
+Free nonlinear mixing across channels or a precomputed scale
+changes the calculation.
+
 ## One projection, two resource prices
 
 [Proof](../notes/core/speculating-on-the-scale-of-a-matrix-input.pdf) · [TeX](../notes/core/speculating-on-the-scale-of-a-matrix-input.tex) ·

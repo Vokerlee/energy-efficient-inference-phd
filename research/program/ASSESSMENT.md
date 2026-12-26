@@ -67,7 +67,7 @@ at the same information price.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price an attainable matrix instruction after a shared decision.
+**Missing.** Determine which priced issues can receive their weights.
 
 **Reviewed through.** [V2-195](history/V2.md#v2-195).
 
@@ -78,10 +78,8 @@ update at two predicted finite prices. [Context alone](history/V3.md#v3-021)
 separates placements. A [decoder transfer](history/V3.md#v3-020) predicted
 a memory exclusion after skip and ReLU. The [earlier test](history/V3.md#v3-019)
 used another filter on known geometry.
-A stable aggregate width does not imply stable
-assignments. Even a fixed width can change the effect of W8 on
-a class margin. A continuous peak scale can transmit drift with
-unchanged codes.
+Code assignments and class margins can change at fixed width.
+Scales can drift at fixed codes.
 
 **Basis.** [Four paths](../applications.md#activation-transfer)
 and the [matrix test](../results.md#activation-effects-with-quantized-weights).
@@ -94,14 +92,17 @@ excludes 3 MiB for BF16 without replay on its operator domain.
 [Issue search](../results.md#staged-operands),
 [finite service](../applications.md#finite-projection) and
 [activation packets](../applications.md#activation-packets)
-show when ordinary scheduling can match a floor or need fallback.
+test compiler scheduling.
 [SANA gates](../results.md#gate-dependent-choice) can stay fixed
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-**Missing.** Test a change at fixed final ownership.
+[A new projection](history/V3.md#v3-023) passed a frozen
+arithmetic check through all logits. A serial control ties.
 
-**Reviewed through.** [V3-022](history/V3.md#v3-022).
+**Missing.** Independent validation of an execution advantage.
+
+**Reviewed through.** [V3-023](history/V3.md#v3-023).
 
 ## V4
 

@@ -79,7 +79,8 @@ the compiler prepares and reassigns predictions. Step 104 returns
 to the common question of retained bits, separating a graph
 of operations from the topology used to execute it. Step 105
 joins the finite storage and correction questions for the
-same maximum-based scale rule.
+same maximum-based scale rule. Step 106 derives a compiled program
+and its issue budget from the possible conversions.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -273,6 +274,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 103. [Sharing a late correction despite arbitrary early guesses](core/sharing-a-late-correction-despite-arbitrary-early-guesses.pdf) · [TeX](core/sharing-a-late-correction-despite-arbitrary-early-guesses.tex) | A concentration bound certifies the exact worst-case coverage curve even with reassignment. Compare saturation repair against a freely reordered compiler and free retargeting. |
 | 104. [How many bits must survive a graph cut?](core/how-many-bits-must-survive-a-graph-cut.pdf) · [TeX](core/how-many-bits-must-survive-a-graph-cut.tex) | A finite query test gives the exact leading width for a Lipschitz definable graph. All widths are attainable together on streams and on trees without feedback across the priced cut. |
 | 105. [Speculating on the scale of a matrix input](core/speculating-on-the-scale-of-a-matrix-input.pdf) · [TeX](core/speculating-on-the-scale-of-a-matrix-input.tex) | A grouped decision gives an exact correction curve. For dynamic INT4 the scale grouping changes the cost of repair even at identical minimum information. Derive the metadata cost beside an early result. |
+| 106. [How much work can precede a dynamic activation scale?](core/moving-matrix-issues-before-an-activation-scale.pdf) · [TeX](core/moving-matrix-issues-before-an-activation-scale.tex) | Derive the exact early and late issue budgets for four INT4 conversions. One partial product can serve all outcomes. Compare the same shape against direct predictions and a busy producer. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

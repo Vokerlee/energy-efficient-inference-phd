@@ -146,7 +146,8 @@ can coexist. [Placement](history/V3.md#v3-021)
 and [timing](history/V1.md#v1-047).
 [Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195) repairs,
 [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
-price distinct capabilities.
+price distinct capabilities. [Mobile scale](history/V3.md#v3-023)
+preserves the quantized output.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
@@ -154,8 +155,7 @@ price distinct capabilities.
 [Reductions](history/V5.md#v5-024), [skips](history/V5.md#v5-025)
 and [reuse](history/V5.md#v5-026) determine which
 [record](history/V1.md#v1-046) suffices.
-[Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
-checks differ.
+[Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019) differ.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

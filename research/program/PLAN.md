@@ -6,18 +6,18 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can scale prediction move a whole matrix issue before the block maximum is available?
-- **Known.** [Grouped scales](../results.md#one-projection-two-resource-prices) change correction rank at fixed information. Charging a full early prediction could remove the gain.
-- **Next.** Price a partial early product and the exact late width. Check whether ordinary instructions can implement the split. Compare with waiting, preview and storage of several answers.
-- **Stop.** Require the same output, matrix issue shape and producer. State which lower bounds survive panel splitting, which depend on a schedule and when the technique should be disabled.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can software attain the scale program with a single active weight tile?
+- **Known.** [Issue budgets](../results.md#one-early-issue-for-four-scales) and [MobileNetV2](../applications.md#mobile-scale) establish a program and matching arithmetic. The first schedule assumes instant weight selection.
+- **Next.** Price a change of destination inside a resident panel against extra storage, longer prefix writes and multiple earlier predictions.
+- **Stop.** Require the same operands, output and arrival contract. Identify when extra destinations have zero value. Do not extrapolate one panel to the whole network.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared scales change repair at fixed information. | Price the physical instruction. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared scales change repair at fixed information. | Price operand delivery. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | A frozen projection matches the logits. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Price the implementation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Saturation has a conditional solution. | Establish producer and control costs. |
 

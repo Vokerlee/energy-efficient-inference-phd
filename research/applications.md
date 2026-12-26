@@ -8,6 +8,30 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Mobile scale
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/0544be3ed18e7d84586c2454b543e25b225fe26d/data/mobile-scale-20261226/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md) · [Output](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/mobile.json) ·
+[Calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/issue.json) · [Rule](results.md#one-early-issue-for-four-scales)
+
+[MobileNetV2](../literature/papers/2018-sandler-mobilenetv2.md)
+offers a 320 to 1280 pointwise projection selected by shape.
+Each W8 panel retained every input channel. One partial K256
+issue used four predicted shifts. The other corrected three
+groups and included the untouched tail. On one input, all
+62720 integers and 1000 logits matched ordinary late conversion.
+Omitting subtraction changed 61350 head entries. Quantization
+itself changed logits relative to the higher precision control.
+
+A separate producer leaves room to prepare 480 packets. The
+plain split leaves 500 late issues compared with 980 for waiting.
+On this same trace, spending 96 further early issues on the
+current step left 406. Direct forecasts left 416, preview 404.
+These assignments were compared after seeing the trace. In
+a serialized control both programs need 1568 issues. Timing
+depends on operand and result service. This does not estimate
+device time or accuracy on a population.
+
 ## Saturating projection
 
 [Frozen check](https://github.com/Vokerlee/tensor-inference-experiments/blob/36a054b9f45e58f9a37ca59176c4b03fdf79e3a9/data/context-masks-20261226/README.md) ·

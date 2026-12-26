@@ -9,6 +9,13 @@ to record an answer.
 
 ### What can a compiler remove?
 
+**The execution rule.** [A partial product](notes/core/moving-matrix-issues-before-an-activation-scale.pdf)
+can save one issue under every scale when the last input tile
+is at most a quarter full and four shifts remain possible.
+[A MobileNetV2 check](research/applications.md#mobile-scale)
+matches the delayed quantizer through the logits. A fully busy
+producer removes the opportunity.
+
 **Dynamic quantization.** [Split the prediction](notes/core/speculating-on-the-scale-of-a-matrix-input.pdf)
 across channels even if one scale will apply to all of them.
 For four possible scales and a full row rank projection this can
