@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One window for all output panels
+
+[Proof](../notes/core/what-remains-after-all-output-panels.pdf) · [TeX](../notes/core/what-remains-after-all-output-panels.tex) ·
+[Control](applications.md#cold-projection) ·
+[One panel](#choosing-a-refill-destination)
+
+Start with an empty array of q slabs and q possible conversions.
+Each output panel needs q+1 slabs. Loads and issues serialize.
+While the early window fits within a first fill, ordinary
+preloading is optimal. For E extra ticks up to the number
+of ready positions, indexed writes can convert each tick into
+one saved late issue. A prefix loader without repeated transfers
+saves at most floor(E/q) beyond that initial fill. Its first
+lost channel in every early panel gives the lower bound even
+under arbitrary panel order. Repetition costs at least a slab.
+
+If (q−1) max(0,E−τ) ≤ E for a slab cost τ, the exact gap is
+min(τ, E−floor(E/q)). No factor for the number of panels
+appears. The local advantage can therefore be immaterial to
+the full projection. A shadow context or overlap changes the
+model.
+
 ## Choosing a refill destination
 
 [Proof](../notes/core/when-a-weight-refill-needs-an-address.pdf) · [TeX](../notes/core/when-a-weight-refill-needs-an-address.tex) ·

@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Cold projection
+
+[Cost proof](results.md#one-window-for-all-output-panels) ·
+[Earlier transfer](#mobile-scale) · [Single panel](#one-active-weight-tile)
+
+Hold one active 256 by 128 tile for the entire 320 to 1280
+projection. The ten panels require at least 50 loads of 64
+weight rows and 980 issues. At 32 exclusive ticks per load
+this costs 2580 ticks before any preload. With 12 early ticks
+from empty both loaders leave 2568. With 140 early ticks the
+optima are 2449 for ordinary prefix writes and 2440 for indexed
+writes. With 176 they are 2436 and 2404. The largest of
+these gains is about 1.31% of the ordinary remaining horizon.
+This comparison rules out scaling the panel gain tenfold.
+
+These figures follow from a cold analytic model, not the
+independent image replay. They assume the first 48 positions
+are available at the start of the early window, a common
+unknown conversion and serialized loads. They do not measure
+the upstream delay or final inference time.
+
 ## One active weight tile
 
 [Derivation](results.md#choosing-a-refill-destination) · [Calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/issue.json) ·

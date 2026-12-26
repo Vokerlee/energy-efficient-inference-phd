@@ -14,7 +14,10 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Unknown queries](history/V1.md#v1-047) impose a
+**Answer.** [All panels](history/V1.md#v1-048) share a preload
+opportunity. A selective write can help but its relative value
+can vanish as the projection widens.
+[Unknown queries](history/V1.md#v1-047) impose a
 price before exchange that can disappear after pairing.
 [Two orders](history/V1.md#v1-045) jointly set auxiliary traffic
 for spatial packets. [Source choice](history/V1.md#v1-044)
@@ -34,9 +37,9 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Test response sharing beyond prescribed masks.
+**Missing.** Validate material leverage after legal overlap and preload.
 
-**Reviewed through.** [V1-047](history/V1.md#v1-047).
+**Reviewed through.** [V1-048](history/V1.md#v1-048).
 
 ## V2
 
@@ -67,7 +70,7 @@ at the same information price.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Determine which priced issues can receive their weights.
+**Missing.** Establish the transfer to a different producer contract.
 
 **Reviewed through.** [V2-195](history/V2.md#v2-195).
 
@@ -166,6 +169,6 @@ static preparation from service at mixed lengths.
 [Reductions](history/V5.md#v5-024) can reverse the ranking.
 [Bias service](history/V5.md#v5-029) can remove a hardware need.
 
-**Missing.** Check the full producer and consumer with the best available preload.
+**Missing.** Check whether a gain survives full operator service.
 
 **Reviewed through.** [V5-030](history/V5.md#v5-030).

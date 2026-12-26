@@ -135,7 +135,7 @@ need timely ports. The suffix cannot hold partial sums.
 
 ## Family
 
-**Status.** active
+**Status.** consolidated
 
 **Conclusion.** [Responses](history/V2.md#v2-162) constrain
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
@@ -145,8 +145,9 @@ need timely ports. The suffix cannot hold partial sums.
 and [timing](history/V1.md#v1-047).
 [Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195)
 repairs have [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
-limits. [Scale prediction](history/V3.md#v3-023) trades
-[destinations for records](history/V5.md#v5-030).
+limits. [Scale](history/V3.md#v3-023),
+[refill](history/V5.md#v5-030) and [full cost](history/V1.md#v1-048)
+separate accuracy from benefit.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
@@ -163,13 +164,13 @@ and [reuse](history/V5.md#v5-026) determine which
 [controls](history/V2.md),
 [design](derivations/graph-to-precision-design.md),
 [cost](../../notes/core/price-of-generality.tex),
-[application scope](derivations/price-of-generality.md),
-[representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
-[quantifier correction](history/V2.md#v2-002),
-[family certificate](METHODS.md#certifying-choices-for-the-family) and
-[causal restriction](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
+[scope](derivations/price-of-generality.md),
+[representatives](../../notes/supporting/graphs-preserving-resource-requirements.tex),
+[quantifiers](history/V2.md#v2-002),
+[certificate](METHODS.md#certifying-choices-for-the-family) and
+[causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** V1, V2 and V5 share a substitution cost across graphs.
+**Defense impact.** Whole graphs can erase local gains.
 
 **Limit.** Known programs, reservations and safe masks can
 overstate necessary resources. Archived trials guided design.
