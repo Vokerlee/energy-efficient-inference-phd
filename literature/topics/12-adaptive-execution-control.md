@@ -14,6 +14,7 @@
 
 [Weighted matroid greedy](../papers/1971-edmonds-matroid-greedy.md): Matching-constrained additive observation gains admit an exact offline control when compatibility and weights are known.
 [Two rank systems](../papers/2003-schrijver-matroid-intersection.md): A common row witness and a complementary partition certify the optimum with two linear independence constraints.
+[Independent representatives](../papers/1942-rado-independent-transversal.md): Test whether independent column choices can simultaneously force a prescribed number of directions.
 
 [Stable network reduction](../papers/2023-zhong-stable-network-reduction.md): Existing stability-driven elimination is a baseline for certified code masks; real equivalence does not imply native bit or cost preservation.
 
