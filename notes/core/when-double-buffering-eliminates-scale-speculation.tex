@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{When double buffering eliminates the value of scale speculation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+The \href{what-remains-after-all-output-panels.pdf}{cold projection bound}
+requires exclusive loading. Here is a sufficient test for rejecting
+an addressed refill on a different architecture, even if the late
+activation decision is still unknown.
+
+\section{Control with overlapping service}
+
+Keep the same independent channel inputs, visible nonzero weights,
+separate panels and exact packet outputs. There are $N$ positions
+in each panel. One loader must transfer all weight slabs from an
+empty store, beginning $U$ ticks before disclosure. Each slab
+takes $\tau$ ticks. A matrix issue uses one output panel at one
+position, and an unseen weight cannot contribute. Allow early
+predictions. For the lower bound assume even the last distinct
+slab has a required input in every position under every reply.
+No other path introduces that contribution.
+
+Give both implementations two weight banks, each holding $q$
+slabs. The loader can write one while the other supplies one
+matrix issue per tick. The two ports, the operand stream and
+accumulator service must coexist. Full sequential fills from
+address zero are sufficient for the construction. Count through
+the final issue, excluding a common return latency.
+
+\begin{theorem}
+Partition the slabs into a sequence of $m\ge2$ nonempty loads,
+each for one panel and fitting one bank. Write $a_i$ for their
+durations. If
+\[
+  \min_{i\ge2} a_i\ge N,\qquad U+N\le a_1+a_2 ,
+\]
+ordinary waiting for the scale before any product is optimal
+against early prediction and arbitrary indexed writes. The
+optimal remaining horizon is $\sum_i a_i-U+N$.
+\end{theorem}
+
+\begin{proof}
+The last first transfer of a required slab cannot finish before
+$\sum_i a_i-U$. Each of its $N$ positions still needs at least
+one issue. This applies to every load order including repeated
+transfers. For attainment, load continuously into alternating
+banks. Start the first $N$ issues when both the first bank and
+the scale are available. They finish by the end of load two
+since $a_2\ge N$ and $a_1+a_2-U\ge N$. Thereafter issue each
+bank immediately on completion. Every following load hides
+the preceding issues. Accumulate by position and panel.
+Exactly $N$ issues remain after the final load.
+\end{proof}
+
+\section{A reversal at unchanged matrix width}
+
+For the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md}{MobileNetV2 projection shape}
+take $N=49$, ten panels of five slabs, $q=4$ and $\tau=32$.
+Use three slabs of the first panel, three of the second, then
+the two remaining slabs of each, followed by ordinary three
+and two splits. The first pair takes 192 ticks. All loads take
+at least 64 ticks. Two partial panels need $2\cdot49\cdot512$
+bytes at 32 bits per scalar, apart from the output sink.
+Both banks together occupy 64 KiB for 256 by 128 byte weights
+per bank. The loader consumes 256 bytes per tick concurrently
+with operand issue. This concurrency is an assumption.
+
+At $U\le143$, the exact remaining horizon is $1649-U$ ticks.
+In particular at $U=140$ an ordinary schedule attains 1509
+and selective writes cannot improve it. In the serialized
+model the corresponding advantage was nine ticks. Changing the
+service contract changes the decision. For $U=176$ the same
+schedule can start 33 ticks later, leaving a gap of at most
+33 ticks over the lower bound. The sufficient condition does
+not decide that case.
+
+The argument is analytic. The input check does not establish
+port coexistence, accessible bank sizes, consumer readiness
+or measured inference latency. This comparison asks whether
+to add a destination selector when both banks already exist.
+It does not establish the value of buying the second bank.
+\end{document}

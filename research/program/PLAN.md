@@ -8,7 +8,7 @@
 
 - **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a useful early window be certified independently for a whole operator?
 - **Known.** [Four scales](../results.md#one-early-issue-for-four-scales) give an exact issue rule. [A held-out input](../applications.md#mobile-scale) checks the arithmetic. [Whole projection cost](../applications.md#cold-projection) rejects the local gain as evidence for deployment.
-- **Next.** Before another replay, derive a crossover against the best overlapping loader and producer in a complete critical path. Fix the contract and a rejecting prediction before inspecting independent service evidence.
+- **Next.** [Ordinary overlap](../results.md#when-ordinary-overlap-is-optimal) already removes the margin in a stated regime. Fix port and producer assumptions and a rejecting prediction before inspecting independent service evidence.
 - **Stop.** A hidden load, earlier scale or occupied producer can erase the opportunity. Without a material uncovered interval, retain the compiler result and close the hardware claim for that class.
 
 ## Questions for the defense

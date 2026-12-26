@@ -7,6 +7,20 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## When ordinary overlap is optimal
+
+[Proof](../notes/core/when-double-buffering-eliminates-scale-speculation.pdf) · [TeX](../notes/core/when-double-buffering-eliminates-scale-speculation.tex)
+
+For two weight banks and independent loading, the final
+previously unseen slab still needs every position to issue.
+If the second and later loads each hide one panel pass and
+the first two cover the early window plus one pass, alternating
+ordinary sequential fills meet the lower bound. No prediction
+or selective write can improve it. In the [cold example](applications.md#cold-projection)
+a 3, 3, 2, 2 slab order across the first two panels eliminates
+the nine-tick advantage at 140 early ticks. At 176 ticks
+the bound leaves at most 33 ticks unresolved.
+
 ## One window for all output panels
 
 [Proof](../notes/core/what-remains-after-all-output-panels.pdf) · [TeX](../notes/core/what-remains-after-all-output-panels.tex) ·

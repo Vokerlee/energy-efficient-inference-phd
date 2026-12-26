@@ -170,8 +170,7 @@ and [reuse](history/V5.md#v5-026) determine which
 [certificate](METHODS.md#certifying-choices-for-the-family) and
 [causality](METHODS.md#when-one-graph-can-represent-another-in-a-device-comparison).
 
-**Defense impact.** [The whole path](derivations/early-matrix-work.md)
-limits the claim. The synthesis adds no measurement.
+**Defense impact.** [Overlap](history/V5.md#v5-031) can erase the margin.
 
 **Limit.** Known programs, reservations and safe masks can
 overstate necessary resources. Archived trials guided design.
