@@ -17,6 +17,8 @@ and withhold a hardware recommendation for this workload.
 can erase a local advantage. Under serialized weight loading
 a 32-tick margin on one panel remains 32 ticks over ten panels.
 With a short cold window both programs simply preload weights.
+[Two weight banks](notes/core/when-double-buffering-eliminates-scale-speculation.pdf) can make ordinary
+waiting optimal even for a longer window.
 
 **The execution rule.** [A partial product](notes/core/moving-matrix-issues-before-an-activation-scale.pdf)
 can save one issue under every scale when the last input tile

@@ -140,8 +140,10 @@ ten-panel case has a 1.31% ceiling at the longer window and zero
 advantage at the short cold window. This does not justify a
 dedicated MobileNetV2 extension.
 
-The discriminating next test is a complete competing schedule
-in which the producer and loader can overlap. Freeze the legal
+[Double buffering](../../results.md#when-ordinary-overlap-is-optimal)
+already removes the advantage at 140 early ticks if both ports
+can operate concurrently. This is an analytical control. The
+next discriminator is whether that service is legal. Freeze the
 ports, simultaneous consumers and the observable result first.
 If the ordinary program covers the useful window, retain the
 compiler method and drop the proposed hardware advantage for

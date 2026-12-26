@@ -5,7 +5,8 @@
 [How to maintain this map](../CONTRIBUTING.md)
 
 [All output panels](results.md#one-window-for-all-output-panels)
-share the early window. Use the complete projection to decide
+share the early window. [Double buffering](results.md#when-ordinary-overlap-is-optimal)
+can eliminate the margin. Use the complete projection to decide
 whether an addressed weight write is worth pursuing.
 
 [Where a weight load may start](results.md#choosing-a-refill-destination)
