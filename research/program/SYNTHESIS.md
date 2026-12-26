@@ -204,9 +204,9 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** [Both orders](history/V1.md#v1-045) link
-rounding, capacity and auxiliary traffic for packets. A [stack](history/V5.md#v5-023)
-can use more space and fewer transfers.
+**Conclusion.** [Endpoint limits](history/V1.md#v1-045) price
+[observable results](history/V4.md#v4-028). A [stack](history/V5.md#v5-023)
+can trade space for traffic.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
 can match early storage. [Compilation](history/V2.md#v2-189)

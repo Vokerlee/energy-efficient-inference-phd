@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newcommand{\RN}{\operatorname{RN}}
+\newcommand{\ones}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Two dense filters with different memory requirements\\
+\large A separation at fixed graph, formats, ranks and weight histograms}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider selecting the buffer and ordering capability of a convolution
+stage before choosing its implementation. Suppose the designer knows
+the stencil, scalar dependencies, dimensions, numerical formats,
+rounding rule, ranks of all tap matrices, and the histogram of
+weights in every row and column. Even these data together can fail
+to distinguish zero auxiliary transfers from a quadratic requirement.
+We give a constructed pair and a sufficient test a compiler can use
+to tell them apart.
+
+\section{The same computation with two coefficient arrangements}
+
+Take an even $N$ by $N$ image with $C=128$ channels, zero padding
+and nine taps in a $3$ by $3$ square. Each lane is any value
+$k/128$, $k$ an integer with $|k|\le224$. All are exactly
+representable in BF16. Each site is supplied once. For a window
+with peak absolute value $m>0$ choose the smallest integer $e$
+with $m\le7\cdot2^e$. Choose $e=-9$ at zero. Then
+$-9\le e\le-2$. Let $\RN$ denote rounding to nearest integer
+with ties to even. For each tap $a$, form its signed integer vector
+$q_a=\RN(2^{-e}x_a)$, where $x_a$ is its input. Digits have
+magnitude at most seven. Deliver the exponent and the vector
+\[
+            y=\RN\!\left(\frac{1}{127}\sum_a W q_a\right).
+\]
+Use exact dot products, a single final rounding and signed 16-bit
+output lanes. All nine taps have the same dense signed 8-bit matrix
+$W$. Repeating a tap matrix and replacing products by earlier sums
+are allowed in both programs.
+
+Write $J=\ones\ones^\top$ for the all-ones matrix and $I_C$ for
+the identity. Choose a binary matrix $P$ with zero diagonal and
+24 ones in each row and column. Set
+\[
+       D=2P-J,\qquad W=127D+I_C .
+\]
+Each row and each column of $W$ has 24 entries of $127$, 103 of
+$-127$ and one of $-126$. Every such $W$ has full rank since
+$\det W\equiv1\pmod{127}$. None of these gross properties
+depends on the arrangement of the positive entries.
+
+\paragraph{Exact simplification at the receiver.}
+For each output component the identity part contributes at most
+$9\cdot7=63$ in absolute value before division. Since
+$63/127<1/2$, for every legal input
+\[
+                         y=D\sum_a q_a .                 \tag{1}
+\]
+The right side is bounded by $9\cdot128\cdot7=8064$ in magnitude.
+There is no intermediate clipping. Equation (1) is an identity of
+the rounded map. It would in general fail for the unrounded dot.
+
+Each lane of every in-grid tap can change every output component.
+For example, hold a different lane at seven digits to set the
+scale and change the selected digit by one. Its coefficient in (1)
+is either $1$ or $-1$. There are no dead input edges. Moreover for
+any input law invariant under simultaneous permutation of channels
+at all sites, the full marginal law of each scalar output together
+with its exponent is identical between the two filters. A channel
+permutation maps any one row to its counterpart and preserves the
+peak. A single permutation need not do so for all rows at once.
+
+\section{Two arrangements}
+
+\paragraph{A. A sliding selection.}
+In row $i$ select columns $i+j$ modulo 128 for
+$j\in\{1,\ldots,23,25\}$. This gives the stated degrees.
+The matrix $P$ is invertible. On a Fourier vector with entries
+$1,z,\ldots,z^{127}$, $z^{128}=1$, its eigenvalue is
+$\sum_{j=1}^{23}z^j+z^{25}$. At $z=1$ the value is 24.
+For $z\ne1$, a zero would imply, after dividing by $z$ and
+multiplying by $z-1$,
+\[
+                 z^{24}(z+z^{-1}-1)=1.
+\]
+Taking magnitudes leaves $\Re z=0$ or $1$. The first possibility
+gives $z=\pm\mathrm i$ and left side $-1$. The second is excluded.
+These 128 Fourier vectors form a basis. For $D$ the constant
+eigenvalue is $48-128=-80$, and on every other vector the
+eigenvalue is twice that of $P$. Thus $D$ also has full rank.
+
+\paragraph{B. Group selections.}
+Partition the channels into 16 consecutive groups of eight. For row
+$i=8h+j$, $0\le j<8$, select all lanes in the three groups
+\[
+                  h+1,\quad h+2,\quad h+3+j\pmod {16}.
+\]
+None is group $h$. Each group is selected by eight rows at each
+of the three positions. Thus the row and column degrees are 24.
+The 128 selections are distinct. A triple of consecutive groups
+fixes its start. Each other triple has a unique consecutive pair
+and the third group fixes $j$. Nevertheless the action of $D$
+factors through 16 group sums. In particular it has rank at most
+16. No lane of the rounded output has to be a duplicate of another.
+
+\section{What even an optimal program can change}
+
+Use the \href{when-both-ends-constrain-spatial-order.pdf}{two-order model}
+with $B=1024N$ fast bits, including control and scratch. Let
+$L_{\rm in}$ and $L_{\rm out}$ be the maximum row leads over
+the first incomplete row at input and delivery. Packets are atomic
+and write-only. Auxiliary transfers have fixed information limits.
+Arbitrary exact coding, fusion within the operator, partial sums
+and adaptive ordering are legal. We count transfers beyond the
+common site visits and packet deliveries.
+
+\begin{proposition}
+For A the optimal worst-case auxiliary traffic is
+\[
+             \Theta\!\left(\frac{N^2}
+                      {1+\min(L_{\rm in},L_{\rm out})}\right).
+\]
+For B it is zero for all sufficiently large $N$, even with both
+leads zero.
+\end{proposition}
+
+\begin{proof}
+For A use $s=2^{-5}$ and the 25 early lane values
+$0$ and $\pm(n\pm1/4)s$, $1\le n\le6$. These belong to the
+specified grid. Their four digits at steps $s,2s,4s,8s$ distinguish
+them. The first digit gives the signed integer. To distinguish
+the two words near a positive integer $n$, divide by
+$2^{1+\nu_2(n)}$, where $\nu_2(n)$ counts factors of two.
+The integer lands on a half and the two words lie on opposite
+sides. Negative values follow by symmetry.
+
+A hole can force any of these four steps by setting one of its
+lanes to seven times the step and the remaining unseen lanes
+to zero. Every such value is allowed. Varying a second lane of
+the hole by one digit now changes every component, so delivery
+must wait. For two distinct early corner vectors choose a step
+where their digit vectors differ. Keeping all other seen values
+fixed and using this common filling, (1) separates the answers
+by invertibility of $D$.
+
+A sufficient site record for A uses four exponent bits and six
+bits per lane. At the site's own step store the signed nearest
+digit and whether the exact scaled value lies below, on or above
+it. At a coarser dyadic step the half-integer decision boundaries
+in the original units are integers. The digit and side therefore
+resolve every tie. A window uses the largest of the site exponents,
+with all-zero sites assigned the minimum. The
+\href{memory-across-unfinished-convolution-windows.pdf}{directed window test}
+therefore gives
+\[
+            u_A=772 < 1024 < 2\cdot128\log_2 25 .
+\]
+These are the capacity inequalities of the two-order theorem.
+
+For B, at the site's own step and its first three dyadic
+coarsenings, compute the sum of the eight rounded digits in each
+group. At every further coarsening all digits vanish, since
+$7/16<1/2$. Each sum belongs to $[-56,56]$ and fits in seven
+bits. With a four-bit site exponent the record has length
+\[
+                         u_B=4+4\cdot16\cdot7=452.
+\]
+Use the maximum exponent in the window and select the corresponding
+sums. Twice the sum over the three selected groups minus the sum
+over all groups gives the contribution to each output in (1).
+The raster ring needs $2N+3$ records and fixed arithmetic scratch
+plus counters. Its leading cost $904N$ is strictly below $1024N$.
+This program needs no auxiliary transfers.
+\end{proof}
+
+\paragraph{A finite capacity check.}
+At $N=1024$ the fast store has 512 lines of 256 bytes.
+Nine B records fit in two lines, since $9\cdot452=4068<4096$.
+The 2051 records occupy at most 456 lines. The remaining 56 lines
+are enough for a serialized implementation. For example, reserve
+two lines to unpack a group of nine records, one for an incoming site,
+one for a packet vector, two for 32-bit accumulators, one for
+group sums and one for control including the exponent.
+Stream the nine records through this scratch twice, first for
+the peak and then for the sums. The tap signs follow from indices.
+A masked update or a local read-modify-write suffices. For A even
+the arbitrary-order state bound $(2N-8)128\log_2 25$ exceeds
+$2^{20}$ bits, before rounding to physical lines. This comparison
+permits serialization and predicts no throughput advantage.
+
+\paragraph{A second consumer can reverse the design.}
+Keep the weights of B. Give a diagnostic or a second computation
+the additional vector $v=\sum_a Wq_a-127y$. It consists of
+bounded residues, each in $[-63,63]$. Require the pair $(y,v)$
+in one packet. It determines the exact dot vector, with no
+increase in operand precision. By full rank of $W$, the same
+corner test as for A now applies to B as well. A program may
+derive the residues however it likes but cannot rely on the
+452-bit record. The growth law of A holds again. One can give
+both packet interfaces identical physical width by reserving the
+residue field even when the first receiver ignores it.
+
+This control has the same numerical producer, matrix, scales and
+source as B. The change is which information has a future use.
+The resulting increase is in auxiliary traffic even after common
+output writes have been excluded. For example, a compiler must
+establish that no remaining branch needs the unrounded vector
+before applying the grouped rewrite.
+
+\clearpage
+\section{A reusable test and its limits}
+
+For a reference with output $\RN(\sum_a W_a q_a/s_*)$,
+$s_*>0$, try $W_a=s_*D_a+E_a$ with integer $D_a$.
+If $|q_{aj}|\le Q_{aj}$ and
+\[
+           \max_i\sum_{a,j}|(E_a)_{ij}|Q_{aj}<s_*/2 ,
+\]
+the receiver sees exactly $\sum_a D_a q_a$. If all $D_a$
+factor through the same map $G$, evaluate the stored responses
+$Gq$ at each possible future scale. Size these summaries including
+scale and access costs. In the opposite direction, test corner
+separation and delivery delay on the required output. A failed
+sufficient test decides neither side. Bias, clipping, intermediate
+roundings or a change of legal inputs require a new check.
+
+\paragraph{A design decision from the test.}
+Use the same fast store for both filters. With a target of
+$O(N)$ extra transactions the grouped filter alone needs no
+extra order freedom. In the presence of the residue consumer,
+\emph{both} endpoints must support a number of selectable rows
+proportional to $N$. The full site record and the band program
+give a joint fallback for either contract. These statements
+concern a capacity range in which an extra port is only one
+possible implementation. Increasing fast storage enough for two
+full rows or changing the graph contract leads to different
+choices.
+
+The strict inequality in the test matters. If an accumulated
+residue reaches half the divisor, rounding ties can depend on the
+parity of the integer part. Small individual weight differences
+alone give no guarantee. Nor does low rank of a candidate matrix
+prove that its projected records can be stored cheaply at every
+allowed scale.
+
+\paragraph{Closest comparisons.}
+\href{https://arxiv.org/pdf/1205.0606v3}{Hupp and Jacob,
+Sections 1.1 and 5.1} explicitly discuss atomic stencil evaluation
+and the exclusion of compression in their model.
+\href{https://arxiv.org/pdf/2204.08279}{Chen et al.,
+Section 2} bound communication for the seven-loop direct
+convolution, including unequal word lengths.
+\href{https://arxiv.org/pdf/2506.10854}{Papp et al.,
+Section 3} allow partial accumulation along a prescribed graph.
+Those program descriptions, instantiated with the same dependencies
+and widths, have no parameter for the difference between A and B.
+After proving (1), a compiler may construct different graphs and
+use existing schedulers. The missing step in the original descriptors
+is the proof of which data must survive all legal transformations.
+
+The separation is constructive. The integer identity and matrix
+factorization are elementary. Nothing here excludes established
+equivalence methods from deriving them. The claim is about the
+insufficiency of the specified descriptors, not priority over
+all possible methods. Neither filter is a trained example.
+No quality or energy conclusion for a deployed network follows.
+\end{document}

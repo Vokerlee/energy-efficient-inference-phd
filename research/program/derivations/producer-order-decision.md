@@ -10,6 +10,27 @@ instruction, port or compute mode is assumed.
 [Traffic proof and graph construction](../../../notes/core/when-source-order-can-replace-memory-traffic.pdf) ·
 [Trained filter and software stack](https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory).
 
+## What a scheduler needs from the numerical proof
+
+The [constructed pair](../../results.md#two-dense-filters) gives identical
+inputs to a descriptor based only on graph edges, tap ranks, widths,
+weight histograms and row limits. No function of that descriptor can
+predict both optimal traffic rates. This includes the case where the
+scheduler selects the best ordering given those descriptors.
+
+- [Stencil evaluation](../../../literature/papers/2012-hupp-star-stencils.md)
+  explicitly discusses which compression freedom is lost.
+- [Direct convolution](../../../literature/papers/2022-chen-convolution-communication-bounds.md)
+  prices specified updates. [Partial accumulation](../../../literature/papers/2025-papp-partial-computations-pebble.md)
+  can change legal evaluation orders within a specified graph.
+
+A compiler that sees the actual coefficients can prove the integer
+rewrite and then schedule a different graph. This is the intended
+positive control. The distinction concerns what proves the need for
+a record before scheduling and when every exact implementation is
+forced to carry information. It does not claim that schedulers
+cannot use proven rewrites.
+
 ## When delivery can limit the saving
 
 For the [two-endpoint law](../../results.md#two-ordered-interfaces),

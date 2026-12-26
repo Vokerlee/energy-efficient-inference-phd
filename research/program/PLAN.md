@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). What does the [two-endpoint law](../results.md#two-ordered-interfaces) add to existing scheduling and communication bounds?
-- **Known.** Increasing only the larger range cannot change the growth rate for mandatory packets. Fusion into a modular sum breaks the delivery premise. Existing retiming solves placement at given widths.
-- **Next.** Try deriving the result with an existing model under the same freedoms. Isolate a pair with the same dependencies and resource limits where a numerical premise changes the best attainable traffic. Compare with the strongest legal compiler.
-- **Stop.** Credit any recovered part to the existing result. Drop the claim of an independent contribution if that result already predicts the separation with the same assumptions.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the method predict a storage decision on a different decoder graph including a nonlinear receiver?
+- **Known.** [Equal nominal graphs](../results.md#two-dense-filters) can differ after rounding. The previous trained test used known geometry and stopped before the skip.
+- **Next.** Freeze an independently selected graph boundary, legal source, two complete numerical contracts and a common capacity before checking the coefficients. Test survival through the skip and nonlinearity. Keep an unrestricted compiler control.
+- **Stop.** Report failure at the selected boundary without retargeting. Distinguish an interface test from reachability through a trained prefix and a capacity result from quality or speed.
 
 ## Questions for the defense
 
@@ -18,7 +18,7 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion and replay. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded window prices every one-visit order. | Test the required fused receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A different filter passed the frozen coefficient test. | Separate graph transfer from arithmetic checks. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Output semantics can replace a stencil residency assumption. | Compare graph schedules with the same freedoms. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
 | [V5 · Application](ASSESSMENT.md#v5) | Adjacent reductions can reverse the ranking. | Establish a binding interface constraint. |
 
 ## Route through the work

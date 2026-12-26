@@ -7,6 +7,26 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two dense filters
+
+[Proof](../notes/core/two-dense-filters-with-different-memory-requirements.pdf) · [TeX](../notes/core/two-dense-filters-with-different-memory-requirements.tex) ·
+[Comparison](program/derivations/producer-order-decision.md#what-a-scheduler-needs-from-the-numerical-proof)
+
+Two constructed dense W8 filters have the same dimensions, scalar
+dependencies, tap ranks, per-row and per-column histograms, arithmetic
+and packet width. Their marginal outputs agree under channel symmetry.
+After exact rounding one action remains injective, the other factors
+through 16 group sums. At the same fast capacity and row-by-row
+interfaces, the first needs quadratic auxiliary traffic and the
+second needs none for large enough grids. At width 1024 a 128 KiB
+ring budget excludes the first even with arbitrary orders. The
+grouped ring fits using 456 of 512 lines.
+
+With a second reader of the discarded residue, the grouped case
+requires the same traffic rate as the first. These are mathematical
+controls. They give no estimate of the prevalence of this structure
+in trained weights.
+
 ## Two ordered interfaces
 
 [Proof](../notes/core/when-both-ends-constrain-spatial-order.pdf) · [TeX](../notes/core/when-both-ends-constrain-spatial-order.tex) ·

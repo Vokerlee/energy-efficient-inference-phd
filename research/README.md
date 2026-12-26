@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Equal nominal graphs](results.md#two-dense-filters) can require different
+buffers. A second reader of the rounding residue changes the decision.
+
 [Both orders](results.md#two-ordered-interfaces) jointly set the rate of
 auxiliary transfers for mandatory packets. A fused summary can
 remove the delivery obligation.

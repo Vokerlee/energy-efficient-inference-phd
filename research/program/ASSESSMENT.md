@@ -100,9 +100,10 @@ the actual matrix reader. The endpoints alone cannot diagnose it.
 
 ## V4
 
-**Answer.** [Output distinctions](history/V4.md#v4-027)
-replace a prescribed stencil footprint in a bounded-order
-communication law. Nested rounding can remove the obstruction.
+**Answer.** [A matched pair](history/V4.md#v4-028) rules out prediction
+from edges, widths, tap ranks and weight histograms alone.
+[Output distinctions](history/V4.md#v4-027) can replace an
+assumed stencil footprint.
 Locating saved columns in the explicit record model uses known
 shared-fanout retiming. [FP4 widths](../results.md#scale-storage-and-access)
 and [late scale](../results.md#late-activation-scale)
@@ -121,9 +122,9 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Show which order advantage survives established graph schedules.
+**Missing.** Show which numerical test changes a deployment decision after compilation.
 
-**Reviewed through.** [V4-027](history/V4.md#v4-027).
+**Reviewed through.** [V4-028](history/V4.md#v4-028).
 
 ## V5
 
