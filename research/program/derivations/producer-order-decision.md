@@ -47,6 +47,18 @@ range. A serial reference loop does not establish a packet interface.
 Use the finite source bounds below separately. The new asymptotic
 receiver argument does not imply the same finite thresholds.
 
+## When a live tensor replaces the auxiliary store
+
+The [adaptive replay result](../../results.md#adaptive-spatial-replay)
+combines actual repeated visits and auxiliary transfers. A replayable
+source can substitute for the sequential side store in the band
+program. It does not improve the order of growth even when demand
+addresses depend on later values. This holds under the proved
+numerical conditions, mandatory visits and orders of first visits
+and final packets. Recompute the bytes and issuance costs separately.
+Use the finite fixed-order counts below only with their original
+restrictions.
+
 ## Decision at a glance
 
 A local producer sends each site once. One controller reads a small

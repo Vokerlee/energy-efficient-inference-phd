@@ -33,7 +33,7 @@ routes to meeting the same kind of receiver obligation.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive both obligations from a graph after legal fusion and replay.
+**Missing.** Derive both obligations from a graph after legal fusion.
 
 **Reviewed through.** [V1-045](history/V1.md#v1-045).
 
@@ -45,9 +45,8 @@ answers must coexist, which can be recovered and when. [One program](../results.
 attains the bound for a live source under its stated conditions.
 [Unfinished windows](history/V2.md#v2-190) instead give a lower
 bound through a vector stage and rounded output for any spatial
-order. A continuation for each distinction can suffice in one
-pass. Adaptive rereads require additional information about what
-survives on a single execution. [Fixed histograms](history/V2.md#v2-191)
+order. [Adaptive replay](history/V2.md#v2-192) preserves the
+combined growth law via a code for several continuations. [Fixed histograms](history/V2.md#v2-191)
 can suffice without independent sites on a raster.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
@@ -63,9 +62,9 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Check which distinctions survive a required fused consumer.
+**Missing.** Derive finite prices for a shared input after fusion.
 
-**Reviewed through.** [V2-191](history/V2.md#v2-191).
+**Reviewed through.** [V2-192](history/V2.md#v2-192).
 
 ## V3
 

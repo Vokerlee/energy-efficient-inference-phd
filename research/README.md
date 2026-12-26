@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Adaptive source replay](results.md#adaptive-spatial-replay) and
+auxiliary transfers obey the same combined growth law under
+the stated packet and first-visit constraints.
+
 [An independent decoder](applications.md#taesd-residual-output)
 tests the receiver through a skip and ReLU. [Scale spacing](results.md#distance-between-scales)
 gives a further deduction at unchanged arithmetic.
