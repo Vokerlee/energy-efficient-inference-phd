@@ -139,16 +139,17 @@ spans to global bit rates, simultaneously on a tree.
 
 ## V5
 
-**Answer.** [Fixed and adaptive routes](history/V5.md#v5-028) trade
-exactly under independent choices. [Two reads](history/V5.md#v5-027)
-give a compiler partition. [A whole block](history/V5.md#v5-025) has a finite
-storage exclusion. [Reversible records](history/V5.md#v5-026)
-lower the scratch reservation without proving a time gain.
-[Source order](history/V5.md#v5-023) trades capacity for transfers. [Placement](derivations/activation-record-placement.md)
-trades reply width for local updates. [Early A4](../applications.md#causal-activation-scales)
-saves bytes. [Reuse](../results.md#reuse-and-the-projection-deadline)
+**Answer.** [Refill addresses](history/V5.md#v5-030) trade
+against preparation and live predictions. [Routes](history/V5.md#v5-028)
+and [two reads](history/V5.md#v5-027) determine compiler choices.
+[A block](history/V5.md#v5-025) excludes a storage budget.
+[Records](history/V5.md#v5-026) can fit without saving time.
+[Source order](history/V5.md#v5-023),
+[placement](derivations/activation-record-placement.md),
+[early A4](../applications.md#causal-activation-scales),
+[reuse](../results.md#reuse-and-the-projection-deadline)
 or a [live copy](../results.md#permanent-slots-and-live-copies)
-can remove a proposed hardware need.
+can change the hardware decision.
 
 **Basis.** [Conditioning](../results.md#shared-conditioning),
 [completion](../results.md#final-completion),
@@ -165,6 +166,6 @@ static preparation from service at mixed lengths.
 [Reductions](history/V5.md#v5-024) can reverse the ranking.
 [Bias service](history/V5.md#v5-029) can remove a hardware need.
 
-**Missing.** Price early service and validate the application domain.
+**Missing.** Check the full producer and consumer with the best available preload.
 
-**Reviewed through.** [V5-029](history/V5.md#v5-029).
+**Reviewed through.** [V5-030](history/V5.md#v5-030).

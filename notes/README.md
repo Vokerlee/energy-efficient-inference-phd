@@ -80,7 +80,8 @@ to the common question of retained bits, separating a graph
 of operations from the topology used to execute it. Step 105
 joins the finite storage and correction questions for the
 same maximum-based scale rule. Step 106 derives a compiled program
-and its issue budget from the possible conversions.
+and its issue budget from the possible conversions. Step 107
+tests whether the weights can be supplied within that budget.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -275,6 +276,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 104. [How many bits must survive a graph cut?](core/how-many-bits-must-survive-a-graph-cut.pdf) · [TeX](core/how-many-bits-must-survive-a-graph-cut.tex) | A finite query test gives the exact leading width for a Lipschitz definable graph. All widths are attainable together on streams and on trees without feedback across the priced cut. |
 | 105. [Speculating on the scale of a matrix input](core/speculating-on-the-scale-of-a-matrix-input.pdf) · [TeX](core/speculating-on-the-scale-of-a-matrix-input.tex) | A grouped decision gives an exact correction curve. For dynamic INT4 the scale grouping changes the cost of repair even at identical minimum information. Derive the metadata cost beside an early result. |
 | 106. [How much work can precede a dynamic activation scale?](core/moving-matrix-issues-before-an-activation-scale.pdf) · [TeX](core/moving-matrix-issues-before-an-activation-scale.tex) | Derive the exact early and late issue budgets for four INT4 conversions. One partial product can serve all outcomes. Compare the same shape against direct predictions and a busy producer. |
+| 107. [When does a weight refill need an address?](core/when-a-weight-refill-needs-an-address.pdf) · [TeX](core/when-a-weight-refill-needs-an-address.tex) | A sharp deadline trades early issue slots and live predictions against refill destinations. Price a longer ordinary load and identify when software already suffices. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

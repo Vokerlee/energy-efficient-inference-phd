@@ -137,17 +137,16 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** [Responses](history/V2.md#v2-162) price
-[routes](history/V2.md#v2-189), [products](history/V4.md#v4-029)
-and [outputs](history/V2.md#v2-193). [Prefix widths](history/V4.md#v4-031)
-can coexist. [Placement](history/V3.md#v3-021)
-[depends on readers](history/V3.md#v3-022),
+**Conclusion.** [Responses](history/V2.md#v2-162) constrain
+[routes](history/V2.md#v2-189), [products](history/V4.md#v4-029),
+[outputs](history/V2.md#v2-193) and [widths](history/V4.md#v4-031).
+[Placement](history/V3.md#v3-021) depends on [readers](history/V3.md#v3-022),
 [aggregation](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
-[Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195) repairs,
-[service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
-price distinct capabilities. [Mobile scale](history/V3.md#v3-023)
-preserves the quantized output.
+[Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195)
+repairs have [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
+limits. [Scale prediction](history/V3.md#v3-023) trades
+[destinations for records](history/V5.md#v5-030).
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
@@ -161,9 +160,9 @@ and [reuse](history/V5.md#v5-026) determine which
 [service](history/V2.md#v2-184),
 [replay](history/V2.md#v2-185),
 [late scale](history/V4.md#v4-021),
-[shared fields and earlier controls](history/V2.md),
-[program construction and design](derivations/graph-to-precision-design.md),
-[family cost and proof](../../notes/core/price-of-generality.tex),
+[controls](history/V2.md),
+[design](derivations/graph-to-precision-design.md),
+[cost](../../notes/core/price-of-generality.tex),
 [application scope](derivations/price-of-generality.md),
 [representative graphs](../../notes/supporting/graphs-preserving-resource-requirements.tex),
 [quantifier correction](history/V2.md#v2-002),

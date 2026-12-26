@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{When does a weight refill need an address?\\
+\large Trading early issues and live accumulators for destinations in a matrix tile}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A compiler can place different bets on a late activation scale
+in different parts of a matrix input. When the scale is known,
+the compiler would like to evict the rows of weights whose
+contribution has already been computed correctly. Can one
+fixed replacement address do as well? We solve this question
+for an explicitly restricted weight store. A longer ordinary
+load and extra predictions are competing software solutions.
+
+\section{One active tile}
+
+There are $d=K+c$ channels, $K$ active weight rows and $c$
+further rows, $0<c\le K$. A matrix issue consumes one position
+and produces one output panel. Each active row is a nonzero
+vector of weights for its own input channel. Its scalar may be
+any local conversion of that channel at that position. The
+initial $K$ rows may be placed in any order before processing.
+There is one active copy of each, no other accessible matrix
+weights and no context change during preparation.
+
+The scale is still unknown for $n$ positions. At disclosure
+one more position becomes available. All require
+\[
+           Y_t(x)=\sum_{j=1}^d f_t(x_j) w_j
+\]
+for a common choice $t$ among $q$ conversions. A scalar
+conversion may be nonlinear. Assume the $q$ functions are
+linearly independent modulo constants on a common independent
+input domain. A digit and the difference between any two
+digits must fit one lane. In the
+\href{moving-matrix-issues-before-an-activation-scale.pdf}{INT4 example}
+$q=4$ and $f_t(z)$ rounds $z/2^t$ to nearest even.
+Values $0,1,2,4,6$ suffice to check independence for the prefix.
+Require every input contribution in the extra position to be
+nonconstant for each reply. A separate scale input or an
+independent peak witness can ensure this. The measured case
+below uses a dense two-issue contract for that position.
+
+Before disclosure allow $E$ issues and $H$ live full-panel
+records for the prefix. A record is a packet result or a fixed
+scalar linear combination of results at that position. One
+record can be selected on disclosure. Even arbitrary fixed
+linear combinations of retained records per position are
+allowed for the lower bound. After selection require ordinary
+space for one partial per position, including the new one.
+Unused predictions may be overwritten. No records cross
+positions. Schedule, addressing and linear maps can use the
+reply but do not encode additional information about the input.
+All input profiles remain available for local digit generation.
+
+\paragraph{Refill alternatives.}
+Choose one of $P$ disjoint destinations of $c$ rows each,
+$Pc\le K$. Destination $s$ costs $\tau_s$ exclusive ticks.
+It loses those old channels and introduces the $c$ missing
+ones. All other weights remain usable. This includes a load
+that writes back unchanged rows on its way to the desired slot.
+Permit arbitrary matrix issues before and after the refill.
+Issue one packet per tick and include the reply-dependent
+work on both sides of the load. Ignore a common return latency.
+The refill cannot overlap issue or start before disclosure.
+We price one refill, with no free access to omitted channels
+after it. Common output scaling follows the sums.
+
+\section{Exact test for a deadline}
+
+For an integer deadline $D$ after disclosure, define
+\[
+  B=\min(E,H),\qquad h_s=\max(0,2n+2+\tau_s-D).
+\]
+Here $h_s$ counts prefix positions that must require no
+further issue before the load, if the program uses destination
+$s$. The capacity in number of distinct replies is
+\[
+ b_s(D)=
+ \begin{cases}
+ 0, & h_s>n,\\
+ q, & h_s=0,\\
+ \min\{q,\floor{B/h_s}\}, & 1\le h_s\le n .
+ \end{cases}
+\]
+\begin{theorem}\label{refill}
+The deadline is feasible if and only if
+$\sum_{s=1}^P b_s(D)\ge q$.
+If all costs equal $\tau$, the minimum worst-case horizon is
+\[
+    D_* = 2n+2+\tau-
+       \min\left(n,\floor{\frac{B}{\ceil{q/P}}}\right).
+\]
+\end{theorem}
+
+\begin{proof}[Necessity]
+Assign each possible reply to its program's destination.
+Every prefix position needs an issue after the refill because
+a missing input channel is nonconstant and can only enter there.
+The new position requires one issue on each side.
+Thus for each reply assigned to $s$ at least $h_s$ prefix
+positions must need no further issue before the refill.
+
+Fix one old channel in $s$. At any such position, all dependence
+of the answer on that channel must come from the retained
+predictions. Vary only that input, subtract the value at zero
+(or another fixed reference), and select a component with
+nonzero weight. Distinct replies relying on these predictions
+require independent functions of this variable. Each earlier
+issue contributes at most one function for this channel, and
+each stored packet at most one at the selected component.
+There is no other path for that dependence.
+
+Sum over positions for this same destination. Each of its
+assigned replies needs $h_s$ successes. There can be at most
+$E$ successes in total, and at most $H$. This proves the claimed
+capacity. The same issue can contribute to several destinations,
+so summing the work across them would be incorrect.
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Partition the replies into sets of sizes $g_s\le b_s(D)$,
+one per destination. For each of its replies put $h_s$ marks
+on distinct positions. To align the marks, take a cyclic list
+of the $n$ positions starting at the first one, and give
+successive replies consecutive segments of length $h_s$.
+Restart the list at the same first position for every destination.
+For $n=0$ no marks are needed.
+
+Let $B'=\max_s g_s h_s\le B$. Allocate one early issue and
+one record to each of the first $B'$ occurrences in this
+cyclic list. Occurrence $i$ holds the $i$th mark of each
+destination still having marks. In the corresponding matrix
+issue use the marked conversion in the channels of each such
+destination and zeros elsewhere. Disjointness guarantees that
+all assignments fit the same issue.
+
+When $t$ is disclosed, select its destination $s$. At each
+marked position take the retained result covering $t$ on $s$.
+At every unmarked position compute just the contribution of
+$s$ before the refill. Do the same for the extra position.
+Reload. In one issue per position supply all new channels
+and subtract any incorrect early guesses on the surviving
+old channels by local digit differences. The evicted channels
+already have their exact contributions. The horizon is
+$2n+2+\tau_s-h_s\le D$. For equal costs the fullest
+destination needs at least $\ceil{q/P}$ labels and balanced
+groups attain that size, giving the formula.
+\end{proof}
+
+\paragraph{Storage interpretation.}
+The bound counts directly usable predictions. It would be
+wrong to apply it to a general compressed bit store with
+arbitrary nonlinear decoding into result packets. It also
+assumes local digit service, selection of an existing
+accumulator and one addition on return. A design charging
+for these operations must price them before choosing $P$.
+
+\section{Example and a stronger software alternative}
+
+Take a 256 by 128 W8 tile, four slots of 64 rows, 48 prefix
+positions and the extra position. At 256 weight bytes per
+exclusive tick a slot load takes $64\cdot128/256=32$ ticks.
+One pending packet occupies 512 bytes using 32-bit accumulators.
+Assume a resident starting tile. The input profile and the
+final digits are shared by all programs.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$E$ & $H$ & Fixed slot & Two destinations & Four destinations\\
+\midrule
+12 & 48 & 127 & 124 & 118\\
+48 & 48 & 118 & 106 & 82\\
+192 & 192 & 82 & 82 & 82\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Waiting with the same initial weights costs 130 ticks.
+At $E=H=48$, a fixed slot can do better than 118 if the
+ordinary loader can overwrite longer prefixes. Consider
+loads of one to four whole slots from address zero. Assign
+three replies to the first slot and one to the second.
+Give each of the first three replies 16 prepared positions
+and the fourth all 48. Loading slot two rewrites the first
+slot as well. The resulting worst time is
+\[
+       \max(98+32-16,\ 98+64-48)=114 .
+\]
+This is optimal even if the longer loads may arbitrarily
+rearrange the rows they touch. Any horizon below 114 excludes
+every program transferring two or more slots, since at least
+49 issues must consume the initially missing channels and
+the extra position also needs an earlier issue. With just
+one slot transferred the first slot must disappear entirely
+and the fixed-slot lower bound is 118. Thus a selectable
+destination still saves 32 ticks over the stronger control.
+If its extra routing or preparation costs at least that much
+on the critical path the strict advantage is gone.
+
+\paragraph{What a device would have to provide.}
+Keep the initial tile. Let the refill instruction select a
+slot with two bits and let the corresponding input lanes
+select the new group of 64 channels. Other lanes use the
+known conversion and its difference from the chosen prediction.
+The extra features are destination selection and corresponding
+input alignment. If the weight memory already supports a
+suitable addressed write and the operand path can permute
+the groups, this is a compiler schedule. More early records,
+a second resident context, direct weight reads, or an earlier
+scale can also remove the need for the change.
+
+\paragraph{Evidence and boundaries.}
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/mobile.json}{MobileNetV2 transfer}
+found no missing input channels in any panel. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/issue.json}{calendar} gives the counts above.
+Only the 12-tick gap follows from a separate 12-tick row feed
+after the first 48 rows are locked. The other budgets are
+conditional. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md}{report}
+distinguishes the predeclared arithmetic check from this
+subsequent design analysis. No one-panel result certifies
+all ten panels concurrently. On a shared busy engine no
+early gap is guaranteed. These are service assumptions, not
+measurements on a device.
+\end{document}

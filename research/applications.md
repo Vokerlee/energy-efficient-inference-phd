@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## One active weight tile
+
+[Derivation](results.md#choosing-a-refill-destination) · [Calendar](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/issue.json) ·
+[Earlier arithmetic check](#mobile-scale)
+
+Consider one 256 by 128 W8 panel, 48 buffered rows, one final
+row and a 256-byte exclusive refill path per tick. The last row
+requires two issues. With 48 early issues and 48 pending records,
+a selectable 64-row destination admits 82 post-disclosure ticks.
+A fixed single-slot load requires 118. Rewriting longer prefixes
+brings ordinary software to 114. At 192 early slots and records
+a fixed slot also attains 82. In the 12-tick gap from the
+independent feed, the one-slot comparison is 127 versus 118.
+
+This is a post hoc model. The program can be implemented with
+existing addressed writes if the input groups can also be
+aligned. With a fixed loader the proposal adds a destination
+selector and matching operand routing. Hidden loading, early
+weight replacement and independent decoding paths need separate
+pricing. The example by itself implies no network speedup.
+
 ## Mobile scale
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/0544be3ed18e7d84586c2454b543e25b225fe26d/data/mobile-scale-20261226/README.md) ·
