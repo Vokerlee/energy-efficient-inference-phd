@@ -64,7 +64,7 @@ when packets are required.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Price mixed corrections with finite arithmetic.
+**Missing.** Connect retained bits to corrections under the same finite arithmetic.
 
 **Reviewed through.** [V2-194](history/V2.md#v2-194).
 
@@ -126,9 +126,12 @@ changes the graph cuts themselves at the same numerical contract.
 prices narrow products. [Correction sharing](history/V4.md#v4-030)
 survives arbitrary prediction menus and reassignment.
 
-**Missing.** Compare matched claims against the closest general apparatus.
+[Interface widths](history/V4.md#v4-031) match classical gradient
+spans to global bit rates, simultaneously on a tree.
 
-**Reviewed through.** [V4-030](history/V4.md#v4-030).
+**Missing.** Relate the information price to attainable implementation costs.
+
+**Reviewed through.** [V4-031](history/V4.md#v4-031).
 
 ## V5
 

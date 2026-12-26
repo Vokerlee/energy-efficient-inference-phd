@@ -75,7 +75,9 @@ prices which correction routes can be prepared before the reply.
 Step 102 applies a single correction to a two-matrix schedule
 and tests when waiting is competitive. Step 103 derives how
 many packets can share a correction after saturation even if
-the compiler prepares and reassigns predictions.
+the compiler prepares and reassigns predictions. Step 104 returns
+to the common question of retained bits, separating a graph
+of operations from the topology used to execute it.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -267,6 +269,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 101. [How many corrections must wait for activation rounding?](core/how-many-corrections-must-wait-for-activation-rounding.pdf) · [TeX](core/how-many-corrections-must-wait-for-activation-rounding.tex) | Derive the exact trade between fixed spatial routes and adaptive corrections after any early prediction. Positive prices miss feasible designs under hard capacities. |
 | 102. [When a late bias frees matrix issue slots](core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](core/when-a-late-bias-frees-matrix-issue-slots.tex) | A two-product schedule prices the early queue, vector rate and ordinary bias implementation. Saturation breaks the rewrite. |
 | 103. [Sharing a late correction despite arbitrary early guesses](core/sharing-a-late-correction-despite-arbitrary-early-guesses.pdf) · [TeX](core/sharing-a-late-correction-despite-arbitrary-early-guesses.tex) | A concentration bound certifies the exact worst-case coverage curve even with reassignment. Compare saturation repair against a freely reordered compiler and free retargeting. |
+| 104. [How many bits must survive a graph cut?](core/how-many-bits-must-survive-a-graph-cut.pdf) · [TeX](core/how-many-bits-must-survive-a-graph-cut.tex) | A finite query test gives the exact leading width for a Lipschitz definable graph. All widths are attainable together on streams and on trees without feedback across the priced cut. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{How many bits must survive a graph cut?\\
+\large A simultaneous width law for streams and trees of tensor computations}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider a matrix $A\in[-1,1]^{n\times n}$ needed only through
+$u^\top A v$, with $u,v\in[-1,1]^n$. A processor that releases
+$A$ before observing either vector must preserve the information
+in all $n^2$ entries. If it knows either vector, $n$ numbers
+suffice and are necessary at leading order. Both vectors together
+reduce the required dimension to one. The final output has the
+same size throughout.
+
+We derive all these prices from the same rule, even for nonlinear
+graphs with several receivers. Each cut can be priced separately,
+and under a stated communication restriction all prices can be
+attained together. Computation within a stage is free.
+
+\section{A single message before a query}
+
+A sender observes $x$ in a compact box $X\subset\R^a$. A receiver
+knows $y$ in a compact box $Y\subset\R^b$ and needs
+$F(x,y)\in\R^p$. All pairs are allowed. Remove fixed coordinates.
+The output may collect results of several branches of a graph.
+Use worst-case absolute error at most $\eps$ in every component,
+deterministic messages and no other information about $x$. Charge
+control and length. Write $B(\eps)$ for the minimum fixed bit
+capacity, with arbitrary encoders and decoders.
+
+Assume $F$ is Lipschitz and definable in one o-minimal expansion
+of the real field. Here definability supplies finite smooth
+decompositions, dimension and a covering bound. Examples include
+finite graphs of affine maps, products, maxima, normalization
+with a positive variance floor and softmax on bounded inputs.
+Restricted analytic functions suffice for the exponential on a
+compact interval. One can use the semialgebraic case throughout
+if exponential functions are omitted.
+
+The response distance between two possible inputs is
+\[
+  \rho(x,x')=\max_{y\in Y}\norm{F(x,y)-F(x',y)}_\infty.
+\]
+Let $R\subset X$ contain the lexicographically least element of
+each class of $\rho=0$. Each class is closed in a compact box,
+so the representatives exist. Equality for all $y$ and the
+selection rule are definable. The set $R$ need not be closed.
+
+For a finite list $Q=(y_1,\dots,y_s)$ put
+$G_Q(x)=(F(x,y_1),\dots,F(x,y_s))$.
+Take ranks at interior points where the stack is continuously
+differentiable on a neighborhood. Use rank zero for a constant.
+\begin{theorem}\label{single}
+At fixed graph and dimensions, as $\eps\downarrow0$,
+\[
+  B(\eps)=d\bits(1/\eps)+O(1),\qquad
+  d=\dim R=\max_{Q,x}\rk D G_Q(x).
+\]
+If $d>0$, at most $d$ queries at the \emph{same} sender input
+suffice to witness the rank. They need not reconstruct all
+responses globally.
+\end{theorem}
+
+\section{Why finite probes suffice for the exponent}
+
+We use standard o-minimal dimension facts. Finite unions take
+the maximum dimension, closure preserves dimension, and a
+definable image cannot increase dimension. Definable maps admit
+finite $C^1$ cell decompositions. Equivalently, on open domains
+one can read the dimension of a continuous definable image from
+the largest rank on open smooth patches. Indeed, refine smooth
+patches by the ranks of their derivatives and take the interiors.
+These constant-rank patches are dense. Their images have the
+corresponding dimensions by the constant rank theorem, and the
+whole image lies in the closure of their finite union.
+The same argument applies to a closed box by density of its
+interior.
+
+\paragraph{Upper bound on every test.}
+Since $G_Q(X)=G_Q(R)$, every such image has dimension at most
+$d$. A rank $r$ minor produces an open set in $r$ output
+coordinates, so $r\le d$.
+
+\paragraph{Existence of a full test.}
+For $d>0$, take a definable $C^1$ chart
+$h:U\to R$ of a $d$-dimensional cell, one-to-one on an open
+box $U\subset\R^d$. Maximize the rank of $G_Q\circ h$ on open
+smooth patches over all finite lists. Call this integer $k$.
+On a smaller patch of constant maximal rank, use $C^1$ local
+coordinates $(s,t)$, of sizes $k$ and $d-k$, in which the chosen
+stack depends only on $s$. Take a product box in this patch.
+One may choose these coordinates by using $k$ independent
+outputs and retaining $d-k$ old coordinates.
+
+Fix any further query $y$. Where its answer on the chart is
+smooth, every derivative in a $t$ direction vanishes. Otherwise
+adjoining $y$ would increase the rank. The exceptional set has
+measure zero by cell decomposition. On a smaller closed box the
+answer is Lipschitz. By integration along coordinate lines, first
+for almost all parallel lines by Fubini and then for all by
+continuity, the answer is independent of $t$. This argument
+holds separately for each $y$, with the same box. If $k<d$,
+distinct representatives on a fiber would answer every query
+identically. Thus $k=d$.
+
+The image of this finite stack on $X$ has dimension at least
+$d$ by the chart. The open-patch argument gives rank $d$ in the
+original box, even if $R$ lies entirely on its boundary.
+Retain only queries contributing rows to a nonsingular minor.
+
+\paragraph{From rank to bits.}
+The minor supplies a fixed open output cube in $d$ coordinates.
+A grid there with spacing $3\eps$ has
+$\Omega(\eps^{-d})$ points. Choose a preimage of each. Two
+points cannot share a message since answering every query in
+the list would put them within $2\eps$ in every coordinate.
+This lower bound imposes no smoothness on the encoder.
+
+For the converse apply the $C^1$ case of
+\href{https://www.math.ens.psl.eu/~zchatzid/papiers/o-min-21/Pila-WIlkie.pdf#page=8}
+{Pila and Wilkie, Theorem 2.3} to $R$. Finitely many images of
+open unit $d$-cubes with bounded first derivatives cover it.
+A mesh in the cubes therefore gives a Euclidean $\delta$-net
+in $R$ of size $O(\delta^{-d})$. For $d=0$ the set is finite.
+With $L$ a Lipschitz constant of $F$ in $x$, take
+$\delta=\eps/(1+L)$. Send the index of a net point close to
+the representative and evaluate there. Its error bound holds
+uniformly in $y$. This proves Theorem~\ref{single}.
+
+\section{All interfaces in one implementation}
+
+Let the \emph{communication topology} be a finite tree.
+The mathematical function computed may have an arbitrary acyclic
+graph, including joins, shared inputs and multiple outputs. At each
+vertex $v$ a local input lies in a fixed box and the vertex owes
+selected output coordinates. The input domain is the product of
+the boxes. For an oriented edge $e=u\to v$, deletion of the
+edge gives a sender component $S_e$ containing $u$ and a receiver
+component $T_e$ containing $v$. Use the following restriction.
+
+\begin{quote}
+The message $u\to v$ may use the local input of $u$ and the
+messages arriving at $u$ from neighbors other than $v$. It may
+not depend on a message from $v$. No other channel is available.
+\end{quote}
+
+This permits a pass toward a chosen root, then a pass away
+from it. An outward message may use information from the parent
+and all other children, but cannot adapt to the target child's
+data. For $e$ define $F_e$ to collect \emph{all} outputs owed in
+$T_e$. Its sender variable comprises all inputs in $S_e$, and
+its query comprises those in $T_e$. Write $d_e$ for the rank
+in Theorem~\ref{single} for this function, zero for no outputs.
+
+\begin{theorem}\label{tree}
+Every directed message needs at least
+$d_e\bits(1/\eps)-O(1)$ bits. A single protocol achieves
+$d_e\bits(1/\eps)+O(1)$ bits simultaneously on all directions.
+\end{theorem}
+\begin{proof}
+Pool all vertices on either side. The sent message depends only
+on the sender side. Its value and the receiver-side inputs
+determine every receiver-side output, proving necessity.
+
+Let $m\ge1$ be the number of undirected edges. Give each
+direction a net of actual sender inputs in its response distance
+at radius $\eta=\eps/m$, as constructed above. On sending,
+decode the representatives from all other incoming edges.
+Their components are disjoint. Combine them with the local input
+and send the index of a representative for this combined tuple.
+
+The change in \emph{any} answer across an edge is at most
+$\eta$ times the number of vertices on its sender side. Indeed,
+replace incoming components one at a time. For each replacement
+the target answer lies on the required side of that incoming
+edge and the other inputs form a legal query. The inductive
+errors therefore add, and the fresh replacement adds at most
+$\eta$. At an output vertex decode its incident components
+and evaluate using its own input without a fresh replacement.
+The incident sender sides partition the other $m$ vertices.
+The error is at most $m\eta$. The fixed factor $m$ alters the
+bit counts only by constants. An isolated vertex needs no link.
+\end{proof}
+
+\paragraph{Stream corollary.}
+On a path with output only at the end, reverse traffic is empty.
+A forward message is exactly the state retained between stages
+when old inputs cannot be revisited. For a finite choice of
+orders the best peak coefficient is the minimum over orders of
+the maximum prefix rank. The same protocol attains the whole
+vector of widths. This prices retained information, excluding
+temporary work during a transition, bank conflicts and service.
+The constants can grow with graph size.
+
+\section{A consequence for matrix schedules}
+
+For $u^\top A v$, the choices $u=e_i,v=e_j$ of coordinate
+vectors expose all entries for the cut containing only $A$.
+With $A,u$ together the sufficient statistic $A^\top u$ has
+dimension $n$, attained already at any fixed nonzero interior
+$u$ by varying $A$. Exchanging $u,v$ gives the other case.
+The full scalar ranges over an interval. Thus for a set $S$
+of available inputs, its dimension $d(S)$ satisfies
+\[
+ d(A,u)+d(A,v)=2n
+ \quad\text{and}\quad
+ d(A)+d(A,u,v)=n^2+1 .
+\]
+For $n>1$ this violates the submodular inequality by
+$(n-1)^2$. No graph complexity or nonsmooth activation is
+required for the failure. A compiler that can arrange to
+receive either vector before releasing the matrix can reduce
+peak interstage state from quadratic to linear. It cannot
+claim a reduction in the cost of fetching the matrix itself.
+
+\paragraph{Why the assumptions matter.}
+For $F(x,y)=\sqrt{|x-y|}$ on the unit square the response
+distance is $\sqrt{|x-x'|}$, by the square-root inequality
+and the query $y=x$. The coefficient is two although every
+smooth stack has rank at most one. Definability alone does
+not supply Lipschitz control. If replies are allowed before
+sending, a receiver holding both vectors could instead send
+them to the matrix owner and get the scalar back. With
+correlated inputs the component replacements may be illegal.
+A finite input alphabet at fixed graph size eventually saturates
+the bit cost. The limit here does not price a particular FP4
+or BF16 implementation.
+
+\section{What is inherited}
+
+\href{https://www.mit.edu/~jnt/Papers/J047-93-luo-algebr.pdf#page=8}
+{Luo and Tsitsiklis, Section 3.1}, recall Abelson's gradient-span
+test for smooth real communication. The local span in this note
+is the same idea. It does not itself give a global binary
+encoder. \href{https://arxiv.org/abs/1510.07196}{Ma\v{r}\'ikov\'a
+and Walsberg} study Hausdorff dimension for definable metrics,
+a different question from two-sided covering estimates.
+
+For exact finite alphabets,
+\href{https://arxiv.org/pdf/0912.2820#page=8}{Appuswamy et al.,
+Theorem 3.3} already combine equivalence classes on disjoint
+subtrees. \href{https://arxiv.org/abs/1501.01084}{Huang et al.}
+explain why the original general cut bound fails beyond that
+setting. Here we rely on the tree separation explicitly.
+The additional step is equality of a finite local test and the
+global worst-case bit exponent for numerical responses, including
+a simultaneous approximate realization with multiple output
+owners. There is no assertion of an efficient net search.
+\end{document}
