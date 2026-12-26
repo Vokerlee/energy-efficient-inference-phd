@@ -57,7 +57,8 @@ Step 91 keeps both residual branches dependent on one input.
 The bypass preserves distinctions lost by quantization and
 the main branch can keep their delivery pending. Step 92
 derives a shared record with a narrow read for the first branch
-and a lossless read for the bypass.
+and a lossless read for the bypass. Step 93 selects a record
+from the actual read count and checks physical service.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -238,6 +239,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 90. [Paying for adaptive replays of spatial inputs](core/paying-for-adaptive-replays-of-spatial-inputs.pdf) · [TeX](core/paying-for-adaptive-replays-of-spatial-inputs.tex) | Recover the two-endpoint growth law even with arbitrary repeated queries. Use several continuations to bound a single execution and disjoint directed paths to charge many intervals. |
 | 91. [What an identity path keeps live](core/what-an-identity-path-keeps-live.pdf) · [TeX](core/what-an-identity-path-keeps-live.tex) | A single common input can force storage through the skip while the main branch delays delivery. Bound the full residual block and price actual rereads. |
 | 92. [Two read widths for one activation](core/two-read-widths-for-one-activation.pdf) · [TeX](core/two-read-widths-for-one-activation.tex) | Derive a record from several required responses. For four BF16 lanes the shortest tap field uses 20 bits and requires 42 further bits for exact reconstruction. |
+| 93. [When a narrow tap changes line service](core/when-a-narrow-tap-changes-line-service.pdf) · [TeX](core/when-a-narrow-tap-changes-line-service.tex) | Derive the two nondominated record widths. Select by reads left after reuse and verify when packing can affect a binding port. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

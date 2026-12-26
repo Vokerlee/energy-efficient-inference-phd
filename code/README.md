@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Reversible tap records](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/README.md) check both rank maps
+and six line calendars after horizontal reuse.
+[Scope](../research/applications.md#reversible-taps) distinguishes
+local scratch service from time for the complete block.
+
 [Whole residual block](https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/README.md)
 connects three convolution schedules and the common skip.
 [Scope](../research/applications.md#taesd-shared-input) includes

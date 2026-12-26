@@ -208,7 +208,8 @@ histories may share a representation.
 [observable results](history/V4.md#v4-028).
 [Replay](history/V2.md#v2-192) is priced at a
 [shared input](history/V5.md#v5-025).
-[Profile sizes](history/V1.md#v1-046) determine which read widths coexist.
+[Classes](history/V1.md#v1-046) set widths.
+[Reuse](history/V5.md#v5-026) selects a record.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
 can match early storage. [Compilation](history/V2.md#v2-189)

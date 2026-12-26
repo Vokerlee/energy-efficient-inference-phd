@@ -22,6 +22,8 @@ to record an answer.
   rules out 84 KiB in one pass. A 128 KiB target remains open.
   [One code](notes/core/two-read-widths-for-one-activation.pdf) serves a 41-byte
   operand and a bitwise bypass in 125 bytes per site.
+  [After window reuse](notes/core/when-a-narrow-tap-changes-line-service.pdf), both
+  grouped codes need 578 local lines per 256 interior sites.
 
 - **Decision.** Check [both neighbors](notes/supporting/two-orders-between-residual-normalizers.pdf)
   and [compiler options](research/program/derivations/producer-order-decision.md)

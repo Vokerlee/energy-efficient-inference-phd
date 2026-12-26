@@ -141,7 +141,8 @@ need timely ports. The suffix cannot hold partial sums.
 [one](history/V1.md#v1-044) with free delivery.
 [Resources](history/V5.md#v5-023) depend on
 [reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025).
-[Nested reads](history/V1.md#v1-046) can share one record.
+[Nested reads](history/V1.md#v1-046) share a record
+[chosen after reuse](history/V5.md#v5-026).
 [Retiming](history/V4.md#v4-027) needs
 [a justified width](history/V4.md#v4-028).
 Each graph needs a route preserving
