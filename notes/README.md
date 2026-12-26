@@ -41,6 +41,9 @@ local graph and tests when the producer can supply that order.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
+[Neighboring reductions](supporting/two-orders-between-residual-normalizers.pdf)
+show why a fast standalone window need not make a faster block.
+
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer and its actual consumers use the [order advantage](derivations/producer-order-decision.md) without relocating the cost?
-- **Known.** A bounded range of row choices determines [auxiliary traffic](../results.md#source-order-and-auxiliary-traffic) at a rounded convolution. Existing software can exploit it with two sweeps. The proof stops before residual addition.
-- **Next.** Derive both orders across the normalization, convolution and residual boundaries. Check the [permitted input family](../results.md#fixed-histograms-in-a-raster), required output and surviving tensors. Compare the best legal compiler program, including reread, regeneration and output ordering, before proposing hardware.
-- **Stop.** Withdraw the hardware claim if a live copy or existing order suffices. Withdraw the graph-level lower bound if the receiver or source domain erases the required distinctions. Do not select more layers to compensate for a failed premise.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the receiving order alone force auxiliary traffic when the producer can look arbitrarily far ahead?
+- **Known.** [Two programs](../results.md#neighboring-reductions) reverse their ranking across reduction contracts. The [producer bound](../results.md#source-order-and-auxiliary-traffic) does not exclude a clever choice of input order.
+- **Next.** Derive a lower bound with both endpoint freedoms or give a counterexample. Charge early completion of future results. Match any bound with a program and state whether it requires mandatory packet delivery.
+- **Stop.** Do not transfer a bound on an ordered stream to a fused reduction that can summarize early values. Retain the compiler result if the hardware claim fails.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded window prices every one-visit order. | Test the required fused receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A different filter passed the frozen coefficient test. | Separate graph transfer from arithmetic checks. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Output semantics can replace a stencil residency assumption. | Compare graph schedules with the same freedoms. |
-| [V5 · Application](ASSESSMENT.md#v5) | More boundary storage can save transfers. | Show an advantage across both neighbors. |
+| [V5 · Application](ASSESSMENT.md#v5) | Adjacent reductions can reverse the ranking. | Establish a binding interface constraint. |
 
 ## Route through the work
 

@@ -8,6 +8,21 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Two normalizers
+
+[Two programs](../notes/supporting/two-orders-between-residual-normalizers.pdf) ·
+[Original operator](#one-shot-delivery) · [Controls](../code/README.md)
+
+Assume addressable inputs and skip, a materialized residual sum
+and fixed FP32 reduction operations. Above six common site-vector
+transfers per position, the partial-row raster uses 382,602 extra
+line transfers. At the same fast budget of 128 KiB, the split
+program uses 3,108 with a compatible row tree or 524,836 with the
+stated serial reload strategy. With 175 KiB a full raster can avoid
+these auxiliary transfers. These are constructive counts based
+on the same trace geometry. The actual SDXL kernel tree, device
+capacity and throughput were not measured.
+
 ## One-shot delivery
 
 [Traffic law](results.md#source-order-and-auxiliary-traffic) ·

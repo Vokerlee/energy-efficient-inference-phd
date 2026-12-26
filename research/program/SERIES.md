@@ -139,8 +139,8 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Conclusion.** [Spatial order](history/V1.md#v1-044)
 can change the order of growth of auxiliary traffic.
-[Resource choice](history/V5.md#v5-023) requires checking both
-neighbors. [Retiming](history/V4.md#v4-027) prices a shared boundary
+[Resource choice](history/V5.md#v5-023) changes with the
+[neighboring reductions](history/V5.md#v5-024). [Retiming](history/V4.md#v4-027) prices a shared boundary
 only after establishing a sufficient record.
 A device shared across graphs must accommodate
 the live states and routes of each legal program. The

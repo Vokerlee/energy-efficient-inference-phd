@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Full fragment accounting](../research/applications.md#two-normalizers)
+adds the skip, two reductions and an addressable input. It qualifies
+the isolated result below. A tree of ordered row halves and an
+uninterrupted serial accumulator need different controls.
+
 [One-shot delivery](https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory)
 uses one 128 KiB local budget. Row-major order can fit with a
 smaller auxiliary store. A larger stack and two opposed stripes

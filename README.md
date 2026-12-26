@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Two normalizers and a residual path](notes/supporting/two-orders-between-residual-normalizers.pdf)
+show how the next consumer can reverse a comparison of spatial
+orders. The result gives a compiler choice under stated data access,
+with no demonstrated need for an extra hardware port.
+
 [How far ahead must a producer reach?](notes/core/when-source-order-can-replace-memory-traffic.pdf)
 The numerical rule can determine whether ordinary raster delivery
 forces repeated writes. A [compiler decision](research/program/derivations/producer-order-decision.md)
