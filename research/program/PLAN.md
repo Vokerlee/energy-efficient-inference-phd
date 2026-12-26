@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the interaction argument predict a useful placement when scores and values have a shared source?
-- **Known.** [The placement law](../results.md#final-interactions) separates complete and split pairs. A freely movable projection or a common input can destroy that result.
-- **Next.** Derive a prediction in actual token or channel coordinates for a complete normalized context path. Fix the test before checking independent coefficients. Compare against paired production, local recomputation and the cost of changing layout.
-- **Stop.** Do not count projected fields as independent by default. Keep a failure if the trained readout erases the sensitivity or the upstream placement dominates.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer use the placement result without assuming the preferred layout is free?
+- **Known.** [A trained context](../applications.md#shared-source-context) separates two input layouts at finite error. Changing layouts solely for the operator can cost more than the exchange.
+- **Next.** Derive a synthesis rule with the preceding and following layouts fixed. Price conversion, direct distributed aggregation and a change of production together. Preserve both output obligations.
+- **Stop.** A single favorable schedule or an asymptotic coefficient alone does not establish an architectural advantage. Identify what the compiler can do on the unchanged device.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Final interactions bound arbitrary messages. | Derive a decision for a common source. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Product and normalized output share a bit bound. | Test actual private inputs. |
-| [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
-| [V4 · Originality](ASSESSMENT.md#v4) | A rank test prices fused outputs in bits. | Test a shared producer. |
-| [V5 · Application](ASSESSMENT.md#v5) | A code narrows a verified line reservation. | Find a binding resource after fusion. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Products and a trained nonlinear graph share a bit bound. | Derive the design rule. |
+| [V3 · Prediction](ASSESSMENT.md#v3) | Shared-source predictions survive a trained readout. | Include the neighboring placements. |
+| [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
+| [V5 · Application](ASSESSMENT.md#v5) | A finite placement gap survives fusion. | Price the preceding and following routes. |
 
 ## Route through the work
 

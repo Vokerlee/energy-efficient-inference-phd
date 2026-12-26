@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Shared-source context](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md)
+connects a frozen rank and BF16 test to a subsequent
+[full-domain decision](../research/applications.md#shared-source-context).
+The two accuracy contracts are separate.
+
 [Reversible tap records](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/README.md) check both rank maps
 and six line calendars after horizontal reuse.
 [Scope](../research/applications.md#reversible-taps) distinguishes
