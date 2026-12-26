@@ -212,7 +212,8 @@ visible. [Placement](history/V3.md#v3-021) can
 change the optimum. [Coverage](history/V4.md#v4-030),
 [routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
 price early products. [Grouped scales](history/V2.md#v2-195)
-can change the repair rank at fixed information.
+change repair rank at fixed information.
+[Issue budgets](history/V3.md#v3-023) price one local implementation.
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
 
@@ -225,16 +226,12 @@ can attain every cut with a live source.
 gives the ordering test and the
 [result-memory comparison](ARCHITECTURE.md#a-bounded-architectural-prediction)
 shows savings at matched deadlines.
-[Queued reservations](history/V2.md#v2-011) can move.
-[Weight readiness](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
-and [join traffic](COMPOSITION.md#a-star-with-a-shared-receive-port)
-can still delay issue. The
-[critical cut and calendar](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar)
-price early state and slots together. The
-[labeled return test](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)
-distinguishes bypass, queue depth and a missed deadline.
-The [remaining reader response bound](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
-determines logical state.
+[Movable slots](history/V2.md#v2-011), [weights](ARCHITECTURE.md#cold-starts-and-the-cost-of-changing-weight-contexts)
+and [joins](COMPOSITION.md#a-star-with-a-shared-receive-port)
+affect the [shared calendar](SERVICE.md#a-critical-cut-must-fit-one-common-early-calendar).
+Check [return deadlines](SERVICE.md#joint-deadline-and-buffer-test-for-held-returns)
+and [logical state](SERVICE.md#the-remaining-reader-response-determines-live-correction-state)
+separately.
 
 **Limit.** Rule out every legal
 bypass or fix the order. The proposed interface

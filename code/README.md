@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Scale prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md) checks
+[MobileNetV2](../research/applications.md#mobile-scale).
+The precision contract is fixed. A serial producer can erase
+the opportunity even at identical outputs.
+
 [Saturating projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/1201c26b5ef328f0f7909d708e99c5086e74120d/reports/statistics/2026-12-26-context-masks/README.md)
 checks a [conditional design](../research/applications.md#saturating-projection)
 including its free software control. The gate patterns are specified.

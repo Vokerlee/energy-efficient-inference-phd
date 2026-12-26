@@ -1,4 +1,4 @@
-# 1201c26b5ef328f0f7909d708e99c5086e74120d
+# 7e2cca992886a125cf553cf2d1d8cfbd63a1939d
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -172,5 +172,6 @@ reports/statistics/2026-12-26-context-expansion	memory/foundation-interactions.m
 reports/statistics/2026-12-26-context-masks	memory/application-context.md
 reports/statistics/2026-12-26-context-service	memory/application-context.md
 reports/statistics/2026-12-26-global-context-cut	memory/foundation-interactions.md
+reports/statistics/2026-12-26-mobile-scale	schedule/application-mobile.md
 reports/statistics/2026-12-26-taesd-receiver	memory/foundation-windows.md
 reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-windows.md

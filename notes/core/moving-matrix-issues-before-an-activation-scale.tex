@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{How much work can precede a dynamic activation scale?\\
+\large Sharp issue budgets for four possible INT4 conversions}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A maximum is still being reduced while earlier rows await a
+matrix projection. The scale of those rows can change. One
+option is to predict the current scale and replay the entire
+product if the prediction fails. We construct a different
+program. For the appropriate widths, one early issue saves one
+late issue \emph{for every possible scale}. Further early work
+can favor selected scales. We determine all feasible late
+budgets for a packet, including for widths where one early
+issue cannot provide this guarantee.
+
+\section{An instruction model}
+
+One packet is the contribution of one position to one output
+panel. Its $d$ inputs $x_j$ are independently variable BF16
+numbers in $[-7,7]$ in units of a known step. A separate
+part of the source will fix the final step. For each of the
+four still possible distances $t=0,1,2,3$, require the exact
+integer packet
+\[
+  Y_t(x)=\sum_{j=1}^d f_t(x_j) w_j,\qquad
+  f_t(z)=\RNE(z/2^t),\quad w_j\in\R^p\setminus\{0\}.
+\]
+Here $\RNE$ rounds to nearest with ties to even. Multiplication
+by the final step follows accumulation. For example, an external
+anchor of magnitude seven can lock the initial step and an
+unseen row of magnitude $7\cdot2^t$ can select the final one.
+Larger distances return zero for this packet without a product.
+The independent domain is required for the lower bound. If a
+prefix maximum is known, fix it with an outside anchor or use
+the result only as a construction.
+
+A matrix issue sums up to $K$ scalar lanes times public vector
+weights. Each lane may compute an arbitrary function of
+\emph{one} input coordinate. A channel can be repeated.
+Allow arbitrary fixed linear combinations of issued results,
+including reuse across replies and output coordinates. Only
+issued lanes can introduce input dependence. Schedules, operand
+addresses and combining maps are fixed before data arrive,
+except that the late program can depend on $t$. Include
+constants freely. Results of different packets are separate.
+This models weight panels with local operand conversion.
+Branching on hidden activation values, arbitrary mixed-channel
+preprocessing or using the vector unit as an uncharged second
+matrix engine would change the problem.
+
+We charge issued packets. Preloading, packing, output additions,
+temporary storage and control are separate resources. The
+\href{speculating-on-the-scale-of-a-matrix-input.pdf}{repair-rank law}
+allows an arbitrary early matrix and measures shared spatial
+directions. Here a packet can have just one row. The instruction
+constraints, rather than a full-rank panel, supply the lower bound.
+
+\section{The complete region for one packet}
+
+Write $d=(m-1)K+c$ with $m\ge2$ and $1\le c\le K$.
+Fix a nonnegative integer cap $l_t$ for late issues under
+each possible reply. Define
+\[
+  S=\{t:l_t<m\},\qquad r=|S|.
+\]
+\begin{theorem}\label{budget}
+The minimum early issue budget is
+\[
+    e_*=\sum_{t\in S}(m-1-l_t)+\left\lceil\frac{rc}{K}\right\rceil .
+\]
+Equivalently, for every nonempty subset $A$ of the four replies,
+\[
+           e+\sum_{t\in A}l_t
+              \ \ge\ (m-1)|A|+\left\lceil |A|c/K\right\rceil .
+\]
+The bound holds for arbitrary real lane functions. The
+construction uses signed INT4 operands and the original weights.
+\end{theorem}
+
+\paragraph{Lower bound.}
+Evaluate $f_0,f_1,f_2,f_3$ on $1,2,4,6$.
+The resulting matrix in this row order is
+\[
+  \begin{pmatrix}
+  1&0&0&0\\
+  2&1&0&0\\
+  4&2&1&0\\
+  6&3&2&1
+  \end{pmatrix}.
+\]
+They vanish at zero and are linearly independent modulo constants.
+Fix a channel $j$ and vary only $x_j$. Select any output
+component with nonzero weight on that channel. Subtract the
+answer at $x_j=0$. The $|A|$ target functions on that line
+must be spanned by the scalar lanes reading $j$ in the union
+of the early and selected late programs. Even with arbitrary
+linear reuse, at least $|A|$ such lane occurrences are necessary.
+Sum over $j$, counting the early issues once. The result is
+$K(e+\sum_{t\in A} l_t)\ge |A|d$. Use $A=S$ when nonempty.
+The empty case needs no early work.
+
+\paragraph{First save one issue for each selected reply.}
+Choose $c$ channels to match for each $t\in S$. The goal is to
+form an early sum which, for that reply, is already correct
+there. On the other $d-c=(m-1)K$ channels use late differences
+against the early contributions. Only one scalar per other
+channel is needed if the differences fit. Put $a=\lceil rc/K\rceil$.
+The following construction uses exactly $a$ early issues.
+
+When $a$ groups of at most $\lfloor K/c\rfloor$ replies can
+accommodate $r$, give each group one issue. Within that issue
+choose disjoint $c$-channel sets and apply the corresponding
+conversion to each set. For the actual reply use only its
+group's result. The unmatched difference between any two
+digits has magnitude at most seven because their signs agree.
+
+The only remaining cases for four or fewer replies are
+$(r,a)=(3,2)$ and $(4,3)$. In each case reserve a common set
+of $c$ channels for the finest selected conversion. Give each
+other conversion one issue with $c$ matched channels outside
+this common set. These outside sets may overlap since they
+belong to different issues. They fit since $d-c\ge K$.
+Distribute the common set once over the free lanes of all
+$a$ issues, possible because $a(K-c)\ge c$.
+Use its finest conversion there.
+
+A nonfinest reply takes its own issue and corrects all but
+its matched set. The finest reply adds all the early results,
+which agree with the desired sum on the common set. Elsewhere,
+the other conversions have total magnitude at most
+$4+2+1=7$, even when all overlap. They have the same sign as
+the true digit. Subtract their sum from it to obtain a signed
+INT4 difference. This branch uses linear combination of early
+results and extra local conversion work. Its issue count does
+not imply free addition hardware.
+
+\paragraph{Further savings.}
+For each selected label, move $m-1-l_t$ of its own difference
+issues before the decision. Retain the corresponding partial
+results. Use none of them if another reply arrives. Unselected
+labels may run the ordinary $m$ issues. This realizes $e_*$
+and proves all the inequalities sufficient.
+
+\section{Sharing an early window across packets}
+
+Let $T$ packets have the same width, public step and common
+future distance. Suppose $4c\le K$. Write $E$ for the total
+early budget and $L_t$ for the total late cap under $t$.
+\begin{theorem}\label{batch}
+The exact feasible region is
+\[
+       E+\sum_{t\in A}L_t\ \ge\
+                T\big((m-1)|A|+1\big)
+       \quad(\varnothing\ne A\subseteq\{0,1,2,3\}).
+\]
+In particular the minimum worst late count is
+\[
+ \begin{cases}
+  mT-E, & 0\le E\le T,\\
+  \max\{0,(m-1)T-\lfloor(E-T)/4\rfloor\}, & E\ge T .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Sum the packet inequalities. If $E\le T$, predict on $E$
+packets, saving one issue on each for every reply. Singleton
+inequalities prohibit any better count even for one favored
+reply. Otherwise give every packet one prediction. The
+inequality for the set of replies needing further savings
+allows precisely the following allocation
+\[
+    \sum_t\big((m-1)T-L_t\big)_+\le E-T,
+    \qquad z_+=\max(z,0).
+\]
+Move this many difference issues for the corresponding replies.
+Balance the extras for the worst-case optimum.
+\end{proof}
+
+\paragraph{What a likely scale changes.}
+The first $T$ early opportunities have unit value for every
+label. Each additional opportunity may be assigned to any one
+label until its residual is exhausted. For known probabilities,
+assign extras first to the most likely label, subject to any
+required worst-case caps. The earlier forecasts remain usable
+even if all these additional guesses fail. There is no need to
+treat the common and worst cases as separate optimizations.
+
+\section{A projection that fills the inequality}
+
+At $K=256$, $d=320$ gives $m=2$, $c=64$. One early issue
+holds all four guesses on different sets of 64 channels.
+For any scale only three differences and one untouched group
+remain, exactly 256 lanes. At $d=321$, one early issue is
+no longer sufficient to leave one late issue for every scale.
+If the four scales were known to have only two reachable
+values the corresponding boundary would instead be $d=384$.
+At $d\le K$ a single ordinary delayed issue already suffices.
+All these statements concern a fixed panel of nonzero weights.
+
+A \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md}{MobileNetV2 transfer}
+tests the 320-channel construction against an ordinary delayed
+calculation on one input. Each of ten 128-output W8 panels has
+all channels visible. The mixed program reproduced every
+integer output. With 480 eligible packets and 576 available
+early issues the common-distance optimum leaves 456 issues,
+plus 20 for the final row. The observed trace also gave 476
+with a balanced assignment, but two distinct initial exponents
+occurred. This observation is not a test of the common-distance
+converse. On the trace, biasing extra work toward the current
+step left 406, compared with 416 for direct guesses and 404
+with advance knowledge.
+
+A producer already occupying all useful issue slots can make
+the effective early budget zero. A \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/issue.json}
+{serial control} has equal issue counts. Even with spare slots,
+the early and late issues may not have their weights available.
+The bounds apply before imposing that additional restriction.
+\end{document}

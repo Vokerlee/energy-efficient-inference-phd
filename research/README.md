@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Instruction budgets](results.md#one-early-issue-for-four-scales)
+give a sharp width threshold and a choice between common-case
+and worst-case predictions. [MobileNetV2](applications.md#mobile-scale)
+checks the arithmetic and a control with no free issue slots.
+
 [Shared scale decisions](results.md#one-projection-two-resource-prices)
 link retained responses and matrix repair directly. The most
 efficient prediction for repairs can make extra metadata necessary.
