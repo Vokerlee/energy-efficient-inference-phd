@@ -140,7 +140,7 @@ need timely ports. The suffix cannot hold partial sums.
 **Conclusion.** Derive [distinctions](history/V2.md#v2-162)
 before [pricing a route](history/V2.md#v2-189).
 [Private operands](history/V4.md#v4-029) constrain arbitrary
-interaction. For prescribed [packets](history/V1.md#v1-045)
+interaction via the [final response](history/V2.md#v2-193). For prescribed [packets](history/V1.md#v1-045)
 both spatial orders matter, even with [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
 [a justified width](history/V4.md#v4-028).

@@ -60,7 +60,9 @@ derives a shared record with a narrow read for the first branch
 and a lossless read for the bypass. Step 93 selects a record
 from the actual read count and checks physical service.
 Step 94 drops the record interface entirely and prices communication
-between sites with private matrix operands.
+between sites with private matrix operands. Step 95 recovers the
+total cost from a final derivative test and applies the same test
+to softmax followed by aggregation.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -243,6 +245,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 92. [Two read widths for one activation](core/two-read-widths-for-one-activation.pdf) · [TeX](core/two-read-widths-for-one-activation.tex) | Derive a record from several required responses. For four BF16 lanes the shortest tap field uses 20 bits and requires 42 further bits for exact reconstruction. |
 | 93. [When a narrow tap changes line service](core/when-a-narrow-tap-changes-line-service.pdf) · [TeX](core/when-a-narrow-tap-changes-line-service.tex) | Derive the two nondominated record widths. Select by reads left after reuse and verify when packing can affect a binding port. |
 | 94. [Directional communication for a matrix product](core/directional-communication-for-a-matrix-product.pdf) · [TeX](core/directional-communication-for-a-matrix-product.tex) | Allow arbitrary dialogue between the owners of the two operands. Price both directions for exact finite inputs and give the sharp leading tradeoff for uniform numerical error. |
+| 95. [Observable interactions across an accelerator cut](core/observable-interactions-across-an-accelerator-cut.pdf) · [TeX](core/observable-interactions-across-an-accelerator-cut.tex) | A mixed derivative of the final result bounds arbitrary binary protocols. Recover the matrix law and determine the leading cost for every placement of one attention row. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

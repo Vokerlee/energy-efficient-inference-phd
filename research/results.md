@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Final interactions
+
+[Proof](../notes/core/observable-interactions-across-an-accelerator-cut.pdf) · [TeX](../notes/core/observable-interactions-across-an-accelerator-cut.tex) ·
+[Communication models](../literature/topics/11-operator-fusion-and-streaming.md)
+
+A result F stays at the site owning x. The other site holds y.
+Take the derivative in y of the pair consisting of F and the
+gradient in x of a scalar projection of F. A rank r at one smooth
+interior point forces at least r log₂(1/ε) minus a constant
+bits at uniform error ε. The program can exchange arbitrary
+messages. The proof uses an oscillatory integral bound on the
+part of the input domain that can share a transcript.
+
+For matrix products the rank recovers the leading total cost.
+For a row of attention with independently available weights and
+values it gives the exact high-accuracy coefficient in every
+two-site placement. A separate binary example requires at least
+31 lines in a split layout and one suffices with complete pairs
+at the same BF16 receiver. Converting between input layouts can
+itself cost 32 lines. Neither the finite example nor the smooth
+law establishes a separation for a common producer without
+checking actual access and remaining variation.
+
 ## Directional product
 
 [Proof](../notes/core/directional-communication-for-a-matrix-product.pdf) · [TeX](../notes/core/directional-communication-for-a-matrix-product.tex) ·

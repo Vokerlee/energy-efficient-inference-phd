@@ -16,6 +16,10 @@ shape determines the exchange rate between sending a description
 and receiving a shorter answer. A replicated weight can invalidate
 the premise.
 
+[Final interactions](notes/core/observable-interactions-across-an-accelerator-cut.pdf)
+give a test on a smooth fused graph. It explains when one scalar
+attention result can require information about every split pair.
+
 ### What must a spatial accelerator retain?
 
 - **Result.** [The tighter endpoint](notes/core/when-both-ends-constrain-spatial-order.pdf)

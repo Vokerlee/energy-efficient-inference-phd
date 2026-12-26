@@ -16,6 +16,12 @@ return bits a description can save. Exact integer products have a
 separate finite bound. The output requirement matters if a vector
 stage follows the product.
 
+[The derivative of the final result](../results.md#final-interactions)
+recovers the total matrix cost and prices a normalized sum.
+The rank test uses the private inputs after all legal local
+computation. When a producer already knows both fields the
+compiler can pair them before the cut.
+
 ### Which spatial orders are worth supporting?
 
 Use [the two endpoint ranges](../results.md#two-ordered-interfaces)

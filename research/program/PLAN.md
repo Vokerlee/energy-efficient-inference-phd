@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Does a nonlinear graph force communication even when no product or score matrix need be returned?
-- **Known.** [Private operands](../results.md#directional-product) give a directional law. A final attention result can identify fewer distinctions than its scores.
-- **Next.** Work backwards from the last observable result. Examine the same graph with a different arrival order of the values. Give the compiler arbitrary messages and check against early aggregation.
-- **Stop.** A bound that requires materialized scores, one that silently changes the output, or one that ignores access to the common producer does not settle the question.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the interaction argument predict a useful placement when scores and values have a shared source?
+- **Known.** [The placement law](../results.md#final-interactions) separates complete and split pairs. A freely movable projection or a common input can destroy that result.
+- **Next.** Derive a prediction in actual token or channel coordinates for a complete normalized context path. Fix the test before checking independent coefficients. Compare against paired production, local recomputation and the cost of changing layout.
+- **Stop.** Do not count projected fields as independent by default. Keep a failure if the trained readout erases the sensitivity or the upstream placement dominates.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Read widths follow profile class sizes. | Identify the requirements surviving fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A single record serves two paths. | Derive its requirements from the final answer. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Final interactions bound arbitrary messages. | Derive a decision for a common source. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Product and normalized output share a bit bound. | Test actual private inputs. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
-| [V4 · Originality](ASSESSMENT.md#v4) | A directional law survives arbitrary exchange. | Price the observable result after fusion. |
+| [V4 · Originality](ASSESSMENT.md#v4) | A rank test prices fused outputs in bits. | Test a shared producer. |
 | [V5 · Application](ASSESSMENT.md#v5) | A code narrows a verified line reservation. | Find a binding resource after fusion. |
 
 ## Route through the work
