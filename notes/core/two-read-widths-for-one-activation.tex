@@ -1,0 +1,259 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\RNE}{\operatorname{RN}}
+\setlength{\emergencystretch}{2em}
+\title{Two read widths for one activation\\
+\large A fixed-width code for a quantized operand and a lossless bypass}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix unit may consume a quantized neighborhood while a later
+vector addition requires the original activation. A raw ring preserves
+the second operand but makes the first read wide. An extra quantized
+ring narrows the first read at the cost of capacity. Can one record
+meet both requirements? The answer depends on the sizes of the sets
+of inputs that give each possible first answer.
+
+\section{Deriving a record from its readers}
+
+Let $X$ be the finite set of legal source words for a fixed value of
+any public metadata. A first read of $h$ bits must answer every
+permitted query about $x\in X$. Write $f(x)$ for the tuple of answers,
+called the profile. For a convolution these queries may ask how
+each digit rounds once the other sites have set the scale. A second
+read can use the first field again and $s$ additional bits to recover
+$x$ exactly. A fixed format serves every word, with no overflow
+storage. Each query is available at its decoder. Any two words under
+comparison admit the same query set.
+
+\begin{theorem}[Two reads]
+Write $m_y=|\{x:f(x)=y\}|$ for the size of a nonempty profile class.
+The two reads are possible precisely when
+\begin{equation}\label{eq:split}
+                   \sum_y \ceil{m_y/2^s}\le 2^h .
+\end{equation}
+\end{theorem}
+\begin{proof}
+A first field cannot serve two distinct profiles. At most $2^s$
+words with one profile can share a first field, because the second
+decoder has to recover the word. Conversely, split each class into
+groups of at most $2^s$ words. Give every group a distinct first
+field and store the index within the group in the second.
+\end{proof}
+
+This test is stricter than pricing the two alphabets separately.
+With $h=s=1$, classes of sizes $(2,2)$ fit. Classes of sizes
+$(3,1)$ do not fit despite identical counts of inputs and profiles.
+Information discarded by the first reader is most expensive to
+restore in a heavily populated class. This statement concerns the
+number of possible words, independently of their frequency.
+
+\paragraph{Several ordered reads.}
+Let read $i$ see the first $i$ fields of widths $b_1,\ldots,b_i$.
+At depth $i$ partition $X$ by the tuple of profiles required through
+read $i$. Use a single root at depth zero. For every final class set
+$d=1$. At depth $i-1$, set
+\[
+           d(C)=\ceil{2^{-b_i}\sum_{D\text{ child of }C}d(D)} .
+\]
+Then $d(\mathrm{root})=1$ is necessary and sufficient. Indeed,
+$d(D)$ counts distinct prefixes needed at the child. One parent
+prefix can supply up to $2^{b_i}$ extensions. Extensions of a common
+parent prefix may serve \emph{different} children.
+Distinct children cannot share an extension. Packing the required
+extension labels consecutively into parent prefixes attains the
+bound by induction. At the final read, if the original word is
+needed, every final class is a singleton. For two reads this gives
+\eqref{eq:split}.
+
+If only the final vector output is specified, its classes can be
+larger. The criterion requires exact responses to the named queries.
+It does not oblige a fused implementation to expose hidden tensors.
+Queries restricted by private context, approximate answers, or two
+readers that each see a different subset of fields require a new
+test.
+
+\section{A window with a late scale}
+
+Consider the first convolution and identity path of the
+\href{what-an-identity-path-keeps-live.pdf}{shared-input residual block}.
+Each site has 64 finite BF16 lanes in $[-8,8]$, including subnormals
+and both encodings of zero. For a site choose the smallest integer
+$E$ in $[-127,1]$ for which its peak magnitude is at most $7a$,
+where $a=2^E$. One byte stores $E$. The window takes the largest
+exponent of its sites. Thus a tap may require any coarser step
+$2^t a$ through $t=1-E$. Use exact round-to-nearest with ties
+to even, denoted by $\RNE$. The first read must give the integer
+digit of each lane for every such $t\ge0$. The bypass must recover
+the BF16 bits. We price groups of four lanes independently given
+$E$, with no help from the remaining lanes or neighboring records.
+
+\paragraph{One exceptional rounding decision.}
+Let $u=|x|/a$ and $n=\RNE(u)$. For $n=0$, all answers are zero.
+For $1\le n\le7$, the possible interval $[n-1/2,n+1/2]$
+can cross a coarser halfway point only at $n$ itself. Indeed,
+the halfway points at distance $t\ge1$ are odd multiples of
+$2^{t-1}$. The only possible distance is
+$t_*=1+v_2(n)$, where $v_2$ counts the trailing zero bits of
+the positive integer $n$. Keep the sign, $n$, and the bit
+\[
+ b=\RNE(u/2^{t_*})-\lfloor n/2^{t_*}\rfloor .
+\]
+This bit states which side wins at the unique tie, including
+the case $u=n$. Decode other distances by rounding $n/2^t$
+directly, then apply the sign. This is the
+\href{the-distance-between-activation-scales.pdf}{dyadic profile}
+with a uniform label even when $t_*$ is unreachable.
+
+\begin{proposition}[Optimum for four lanes]\label{prop}
+At least 20 first-field bits are necessary. With 20 such bits,
+the minimum second field is 42 bits. Both widths are worst-case
+widths over the allowed exponents.
+\end{proposition}
+
+\begin{proof}[Lower bounds]
+Fix $E=-2$ by placing $7/4$ in an outside lane. The window can
+select each of $t=0,1,2,3$ with another site in the allowed range.
+Each lane has 29 profiles. There is one zero and two decisions for
+each of seven nonzero magnitudes with either sign. For $n<7$ use
+the adjacent BF16 values just below and above $na$. For $n=7$ use
+the predecessor and $7a$, which rounds upward at $t=1$. The four
+lanes vary independently. Since $29^4>2^{19}$, the first field
+needs at least 20 bits.
+
+The all-zero profile contains all values of magnitude at most
+$1/8$. The unsigned magnitude index of $1/8$ in BF16 is
+$\mathtt{3e00}_{16}=15872$. Including both signs gives
+$Z=31746$ choices per lane. Equation~\eqref{eq:split} requires
+at least
+\[
+                 29^4-1+\ceil{Z^4/2^{41}}>2^{20}
+\]
+first fields if $s=41$. This single profile rules out every
+shorter second field as well.
+\end{proof}
+
+\section{An explicit encoder attaining the bound}
+
+\paragraph{Recovering an individual word.}
+For a zero profile retain the sign and 14 magnitude bits. Its
+magnitude is at most $a/2\le1$, of index at most
+$\mathtt{3f80}_{16}<2^{14}$. For a nonzero profile use one of
+28 labels for the sign, $n$ and $b$. The remaining information
+is the offset of the magnitude index from the first BF16 index
+of that label. Both endpoints are known from $E,n,b$.
+For $b=0$ the lower endpoint is $(n-1/2)a$, included exactly
+when $n$ is even. For $b=1$ the lower endpoint is $na$, included
+when $\lfloor n/2^{t_*}\rfloor$ is odd. Start at the endpoint's
+index, adding one when excluded. These dyadic endpoints are
+representable even at $E=-127$.
+
+A nonzero label occupies at most half a step. At magnitude at least
+$a/2$ the spacing is at least $a/256$. The only half-step that
+could contain 129 indices starts at $a/2$, and excludes that
+endpoint. Seven offset bits suffice. For $n=3,4$ the spacing
+is at least $a/64$, hence at most 33 indices. For $n=5,6,7$
+it is at least $a/32$, hence at most 17 indices. Subnormals
+do not decrease those bounds on spacing. We may therefore use
+offset widths $c_n$ of seven, six and five bits respectively
+for the ranges $1$--$2$, $3$--$4$ and $5$--$7$.
+
+\paragraph{Routing excess bits.}
+Let $z$ count zero profiles in a group. Form a header from
+the zero positions and the ordered labels of the nonzero lanes.
+Concatenate offsets and zero-profile payloads in lane order.
+Use seven offset bits except at $z=3$, where the single nonzero
+uses $c_n$. If this string has length $L$, append its first
+$\max(0,L-42)$ bits to the header. Place the rest in the
+42-bit second field, padding on the right as needed. The
+first field is the rank of the extended header. The table
+counts the available ranks including unused payload patterns.
+\begin{center}
+\begin{tabular}{crlr}
+\toprule
+$z$ & $L$ & First-field reservations & Count\\
+\midrule
+0 &28 & $28^4$ &614656\\
+1 &36 & $4\cdot28^3$ &87808\\
+2 &44 & $6\cdot28^2\cdot2^2$ &18816\\
+3 &$45+c_n$ & $4\cdot4(2\cdot2^{10}+2\cdot2^9+3\cdot2^8)$ &61440\\
+4 &60 & $2^{18}$ &262144\\
+\midrule
+ & & Total &1044864\\
+\bottomrule
+\end{tabular}
+\end{center}
+The total is below $2^{20}=1048576$, proving attainability
+in Proposition~\ref{prop}. A decoder can locate the row by
+four comparisons. For $z=3$ use subranges indexed by $n$,
+each with four positions, four sign/decision choices and
+$2^{3+c_n}$ payload fragments. For other rows use lexicographic
+ranks of the zero positions, radix-28 labels and a binary
+fragment. Only the first field and $E$ are needed for a tap.
+For the bypass the decoder prefixes the fragment to the remaining
+payload and restores the original bits.
+
+\paragraph{Why grouping matters.}
+If each lane must answer its queries from its own five bits
+and the exponent alone, at least 28 of 32 lane symbols
+are reserved for nonzero profiles at $E=-2$. The all-zero
+group then has at most $4^4$ first fields, far too few even
+with 44 additional bits, since $4^4\,2^{44}<Z^4$.
+Two independent lanes coded as a pair with ten first bits
+and 22 additional bits fail as well:
+\[
+                29^2-1+\ceil{Z^2/2^{22}}>2^{10}.
+\]
+Thus a direct five-bit lane format cannot attain both the
+narrow read and the raw capacity. Grouping need extend only
+to four lanes in this construction.
+
+\section{An architectural decision with a compiler control}
+
+Sixteen groups with one shared exponent require
+\[
+  (8+16\cdot20)/8=41\ \text{bytes for taps},\qquad
+  16\cdot42/8=84\ \text{additional bytes for the bypass}.
+\]
+The complete record occupies 125 bytes. The bypass reads both
+fields if the first is no longer available. A 128-byte slot has
+three spare bytes. A simpler direct lane control uses six first
+bits and ten extra bits per lane. Reserve 28 symbols for nonzero
+profiles and use 32 for zero with five payload bits. It needs
+49 bytes for taps and 129 overall including the exponent.
+A raw BF16 reader uses 128 bytes for both reads and can compute
+the exponent afresh. A duplicate 41-byte stream can be released
+earlier than the raw skip in a rolling implementation.
+
+These comparisons price the representation. A compiler can
+implement the grouped encoder using integer arithmetic alone.
+A hardware proposal needs a physical layout, a budget for
+ranking and reconstruction, and fewer binding transactions
+after accounting for line boundaries, reuse and scheduling.
+The code preserves the specified quantized operation and the
+original bypass, without making any further approximation.
+It says nothing about the difference between the quantized
+operation and an unquantized network.
+
+\paragraph{Relation to prior work.}
+\href{https://isl.stanford.edu/~cover/papers/paper94.pdf}{Equitz and Cover}
+study successive refinement at rate--distortion limits.
+\href{https://www.mit.edu/~medard/mpapers/spaper1.pdf}{Feizi and M\'edard}
+study descriptions shared by multiple functions with side
+information.
+\href{https://patents.google.com/patent/US20250293703A1/en}{Subramanian and Marolia}
+describe lossless hardware tensor compression with exponent
+dictionaries. Here the relevant object is a fixed finite record
+with a short first read required to answer every late scale query.
+The transferable part is the dependence on class sizes and the
+decoder's locality. The numbers 20 and 42 depend on the exact
+BF16 domain and tie rule.
+\end{document}

@@ -20,7 +20,8 @@ to record an answer.
   preserves the unsigned contract with 1,418 extra vector visits.
 - **Shared input.** [The whole residual block](notes/core/what-an-identity-path-keeps-live.pdf)
   rules out 84 KiB in one pass. A 128 KiB target remains open.
-  A shared raw ring saves capacity but widens the first operand.
+  [One code](notes/core/two-read-widths-for-one-activation.pdf) serves a 41-byte
+  operand and a bitwise bypass in 125 bytes per site.
 
 - **Decision.** Check [both neighbors](notes/supporting/two-orders-between-residual-normalizers.pdf)
   and [compiler options](research/program/derivations/producer-order-decision.md)
