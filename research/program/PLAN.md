@@ -8,7 +8,7 @@
 
 - **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer and its actual consumers use the [order advantage](derivations/producer-order-decision.md) without relocating the cost?
 - **Known.** A bounded range of row choices determines [auxiliary traffic](../results.md#source-order-and-auxiliary-traffic) at a rounded convolution. Existing software can exploit it with two sweeps. The proof stops before residual addition.
-- **Next.** Derive both orders across the normalization, convolution and residual boundaries. Fix which result must be exact and which tensors already survive. Compare the best legal compiler program, including reread, regeneration and output ordering, before proposing hardware.
+- **Next.** Derive both orders across the normalization, convolution and residual boundaries. Check the [permitted input family](../results.md#fixed-histograms-in-a-raster), required output and surviving tensors. Compare the best legal compiler program, including reread, regeneration and output ordering, before proposing hardware.
 - **Stop.** Withdraw the hardware claim if a live copy or existing order suffices. Withdraw the graph-level lower bound if the receiver or source domain erases the required distinctions. Do not select more layers to compensate for a failed premise.
 
 ## Questions for the defense

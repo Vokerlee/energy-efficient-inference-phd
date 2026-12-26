@@ -90,6 +90,12 @@ at the right address and preserve the reduction order of the next
 normalizer, unless its arithmetic contract allows a change. A gain in
 the middle can be consumed entirely by either neighbor.
 
+[Global histograms](../../results.md#fixed-histograms-in-a-raster)
+can be fixed without removing the raster obstruction if the inputs
+admit independent spatial permutations within channels. Check that
+closure and the attainable alphabet separately. A trace of GroupNorm
+proves neither. Exact reduction order also matters.
+
 **Limit.** The proof prices a particular communication boundary.
 The coefficient prediction used known spatial geometry. The order
 law, transposed schedule and graph construction were derived after

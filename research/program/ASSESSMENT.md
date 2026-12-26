@@ -47,7 +47,8 @@ attains the bound for a live source under its stated conditions.
 bound through a vector stage and rounded output for any spatial
 order. A continuation for each distinction can suffice in one
 pass. Adaptive rereads require additional information about what
-survives on a single execution.
+survives on a single execution. [Fixed histograms](history/V2.md#v2-191)
+can suffice without independent sites on a raster.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -64,7 +65,7 @@ survives on a single execution.
 
 **Missing.** Check which distinctions survive a required fused consumer.
 
-**Reviewed through.** [V2-190](history/V2.md#v2-190).
+**Reviewed through.** [V2-191](history/V2.md#v2-191).
 
 ## V3
 

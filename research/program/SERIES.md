@@ -147,7 +147,9 @@ the live states and routes of each legal program. The
 [receiver](history/V2.md#v2-162) determines which differences
 can matter. [Early information](history/V2.md#v2-167) can save
 live rows. [Windows](history/V2.md#v2-190) bound every spatial
-scan. [Trained taps](history/V3.md#v3-019) pass the numerical
+scan. [Permutations](history/V2.md#v2-191) can preserve
+the raster cost at fixed global counts.
+[Trained taps](history/V3.md#v3-019) pass the numerical
 test on known geometry. [Compilation](history/V2.md#v2-189)
 accounts for occupancy and [where data are restored](derivations/activation-record-placement.md).
 

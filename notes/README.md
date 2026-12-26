@@ -39,6 +39,8 @@ Step 86 turns that result into a traffic law for bounded spatial
 choice. It locates the columns to keep between two phases of a
 local graph and tests when the producer can supply that order.
 
+[Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
+test the product assumption behind the raster lower bound.
 Compare step 67 for a different rule about access.
 
 For dynamic quantization start with step 70. It compares a block
