@@ -148,7 +148,10 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-**Missing.** Establish a binding cost across normalization and
-the skip after giving software the same producer and receiver.
+[Two reductions](history/V5.md#v5-024) can reverse the program
+ranking. A larger local ring needs no extra feeder.
 
-**Reviewed through.** [V5-023](history/V5.md#v5-023).
+**Missing.** Derive a cost that survives the order freedom of
+both endpoints and the actual available stores.
+
+**Reviewed through.** [V5-024](history/V5.md#v5-024).

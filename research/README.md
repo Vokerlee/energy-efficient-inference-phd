@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Neighboring reductions](results.md#neighboring-reductions)
+change which software schedule is cheaper even when the arithmetic
+within each comparison is fixed.
+
 [Source order](results.md#source-order-and-auxiliary-traffic)
 links a numerical requirement to a range of selectable rows.
 [Graph feasibility](program/derivations/producer-order-decision.md)

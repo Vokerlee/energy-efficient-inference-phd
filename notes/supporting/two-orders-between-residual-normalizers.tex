@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\title{Two delivery orders between residual normalizers\\
+\large When an internal traffic advantage survives its neighbors}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A change of spatial order can reduce writes around a convolution
+and increase reads at the next reduction. We give two programs for
+the same fragment, with an explicit order of floating-point operations.
+The programs identify both a sufficient interface and a reason to
+decline a hardware change. The cost counted here is the number of
+data-line transfers across one specified boundary. It is not latency.
+
+\section{What has to be reproduced?}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz}{archived SDXL shape trace}
+contains a GroupNorm at event 155, SiLU at 156, inactive dropout at
+157, a convolution at 158, addition from a skip at 159, division
+by one and a second GroupNorm at 161. Both normalizers have 32
+groups. We use this geometry, with side $N=1024$, $C=128$ BF16
+channels per site and four channels per group. The trace establishes
+neither a specific reduction tree nor the availability of any tensor
+in a particular physical store.
+
+Let $X$ enter the first normalization and let $R$ be the skip. Put
+\[
+  V=G_1(X),\qquad A=\operatorname{SiLU}(V),\qquad
+  Y=\operatorname{BF16}\bigl(F(A)+R\bigr),\qquad Z=G_2(Y).
+\]
+Require the final tensor $Z$ bit for bit under the chosen program
+semantics. $Y$ is an addressed intermediate in these programs.
+Each $G_i$ returns a BF16 tensor after normalization with
+$\epsilon=10^{-6}$ and fixed per-channel affine parameters.
+Use the same prescribed scalar operations, precision and rounding
+for both orders. SiLU is rounded to BF16. The division by one
+is retained if required by the reference.
+
+$F$ is the proposed W8A4 operator from the
+\href{../core/memory-across-unfinished-convolution-windows.pdf}{window argument}.
+Each output uses a full three by three patch with zero padding.
+Choose the smallest dyadic step covering the peak with digit seven,
+round activations to nearest with even ties, multiply by the fixed
+signed W8 coefficients, then use the specified scaled integer dot,
+bias and final FP32 and BF16 roundings. Both programs use the same
+weights and use the same tap coordinates. No comparison assumes
+that W8A4 reproduces a native SDXL image.
+
+\paragraph{A common arithmetic contract for each comparison.}
+Use a deterministic state per group consisting of a mean and a sum
+of centered squares, both FP32. Counts follow from the known shape.
+To combine a left block $(n,m,S)$ with a right block $(k,a,T)$,
+a possible ordered formula, following
+\href{https://doi.org/10.1080/00031305.1983.10483115}{Chan, Golub and LeVeque},
+is
+\[
+ d=a-m,\quad m'=m+d\,\frac{k}{n+k},\qquad
+ S'=(S+T)+d^2\frac{nk}{n+k}.
+\]
+Use the displayed parenthesization, FP32 rounding after each
+arithmetic operation, integer counts converted to FP32 before
+the two ratios, and no contraction. Empty blocks pass through
+their other operand. Single values start with zero centered sum.
+Use the same normalization epilogue on $S'/ (n+k)$ in all runs.
+Restrict the comparison to finite data and intermediate results.
+
+Within a site, combine a group's four values in increasing channel
+order. We compare two possible \emph{reference} orders across sites:
+\begin{enumerate}
+\item In the row tree, fold the left and right halves of each row
+independently, in ascending column order. Combine left then right,
+then fold the completed rows in ascending order.
+\item In the serial reference, fold each site state into one
+accumulator in raster order, without restarting at row boundaries.
+\end{enumerate}
+The two contracts need not give the same numbers. Compare delivery
+orders only within one contract. Use the same first reduction
+in both programs of a comparison.
+
+\section{Common work and local storage}
+
+Let $P=N^2$. A 256-byte data line holds a site of 128 BF16 values
+or a complete set of 32 statistic pairs. Assume addressable $X,R$
+and space for $Y$ and $Z$, with coordinate writes, no external
+aliasing hazard and transactions of one line. These are large
+memory obligations. Each tensor occupies 256 MiB. They need not
+all be live at once. Assume the first pass computes $G_1$ statistics
+by reading $X$ in reference order. On the second visit to $X$,
+generate the normalized value and SiLU on demand. Fetch $R$ by
+output coordinate and write $Y$. Accumulate the statistics of $G_2$
+as early as its contract permits. Once they are final, read $Y$ to
+produce $Z$.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Obligation & Line transfers\\
+\midrule
+First statistics and later input generation & $2P$\\
+Skip read and intermediate write & $2P$\\
+Final normalization input and output & $2P$\\
+\midrule
+Common cost of these programs & $6P$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is an accounting identity for the programs, not a universal
+lower bound. It excludes the same initial loading of immutable
+parameters in both orders. It includes a real intermediate and
+two reads of $X$. If $X$ is supplied only once without a recoverable
+copy, first charge its checkpoint or regeneration. If $R$ is a
+locked stream, an extra ordering buffer can dominate the result.
+
+\paragraph{Record and scratch.}
+A sufficient record has one covering exponent and 128 five-bit
+lane labels. A label retains the nearest digit at site scale
+and the decision at its only possible ambiguous coarser dyadic
+midpoint. Taking the maximum of the nine site exponents and
+querying each label reproduces the reference digits. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md}{trained-filter report}
+tests this record and the boundary layout. Three 81-byte records
+fit per line. A pitch of $p$ source sites needs a ring of $2p+3$
+records, since a window spans at most $2p+2$ addresses. At the end
+of the last incoming row, finish the penultimate output row and
+then drain the last output row from the retained two rows. This
+avoids interleaving their reduction states.
+
+Reserve 16 local lines for a serialized program. Ten cover one
+incoming vector or skip, a stack line, a record pair, three
+lines for the nine packed taps, one expanded tap, two FP32
+accumulator lines and a result. The remaining six can hold the
+first reduction's parameters per group, the accumulating global
+second state, current and stored row states, one site state and
+scalar control. Affine parameters and immutable filters are
+separate. Serialize accesses if banks conflict. This proves
+capacity under byte-addressable local banking. A port schedule
+for sustained matrix issue is a stronger requirement.
+
+\section{Order A: ordinary raster}
+
+Supply $X$ in raster order and deliver $Y$ in raster order. Use
+the row tree or the serial reference directly. With 684 data lines
+the ring holds 2052 records. Including scratch, 700 lines or
+175 KiB suffice to eliminate all auxiliary record transfers.
+This control also needs no intermediate reduction transfers.
+
+At the smaller local budget of 512 lines, allocate the remaining
+496 data lines to $3\cdot496=1488$ site records. Keep one previous
+row of 1024 sites and the row before it in 464 columns. For the
+remaining 560 columns, deliver the older record from the auxiliary
+store and replace it by the previous record just removed from the
+local store. Use 187 lines per auxiliary row, padding the last
+triple. Within the first 464 columns read both old records locally
+before replacing the older one. A sliding three by three window
+retains the last horizontal neighbors after these replacements.
+Three consecutive columns are packed into a line when moving the
+auxiliary row. The line and pair scratch slots can act as read
+and write stages.
+
+On incoming row one (zero based), save the omitted part of row
+zero. On each row from two onwards read the older part before
+replacing it. Read the final stored part once more to drain the
+last output row. Every row except the last is written and read
+once for these 560 columns. Thus the program uses
+$2\cdot187\cdot1023=382602$ extra transactions and 47872
+auxiliary bytes. A compiler can instead omit the writes and
+regenerate the missing records by reading $X$ using the live first
+statistics, at $560\cdot1023=572880$ extra input visits. The
+first visits remain raster in either case.
+
+The \href{../core/when-source-order-can-replace-memory-traffic.pdf}{earlier raster lower bound}
+of 40880 worst-case writes assumed the operator's product input
+set and a delayed observable packet. Neither follows from $Z$
+being required. In particular an exact computation of $Z$ need not
+commit a particular internal value if the downstream map discards it.
+A large number of reads in a naive raster implementation also cannot
+establish a lower bound.
+
+\section{Order B: two software stripes}
+
+Read columns 0 through 512 first, then 513 through 1023. Within
+each stripe advance in ascending row order. The first stripe
+produces output columns 0 through 511. The second uses saved
+columns 511 and 512 and produces the rest. The ring now requires
+343 lines. Use the remaining 153 local data lines for 229 pairs
+and put the other 795 pairs into a packed external queue, three
+records per line. This costs 530 writes and 530 reads. The
+address-checked stack in the earlier report reverses rows. Here
+a queue with the same capacity and number of transfers preserves
+row order instead. The arithmetic reason is the fixed order of the
+outer reduction.
+
+\paragraph{Row tree.}
+While producing the left stripe, compute and save its half-row
+summaries. At each right-half completion read the corresponding
+summary and combine left then right. Advance the outer fold
+immediately. There are exactly $N$ additional writes and $N$
+reads. The same scalar operands reach every arithmetic node in
+the same order, including all residual additions and both
+normalization epilogues. The program spends
+\[
+                 6P+1060+2N=6P+3108
+\]
+data transactions. Reserving 530 queue lines and 1024 summary
+lines separately is sufficient. No simultaneous access to them
+is assumed. Storing both consumes 397824 bytes beyond the local
+store and the common tensors. A second compiler choice keeps the
+229 pairs and reads the remaining $1590$ sites of $X$ again.
+It needs $6P+3638$ transfers and regenerates $1590$ site vectors.
+This avoids the external boundary queue.
+
+\paragraph{Serial reference.}
+The first 512 outputs of row zero may advance the accumulator.
+The left halves of later rows cannot. On the second sweep, before
+the first output of each row after row zero, reload that row's
+left half of $Y$ in increasing order and advance the accumulator.
+This uses another $(N-1)N/2=523776$ reads instead of $2N$ summary
+transactions. One can retain a subset locally or use another
+schedule. The count is for this explicit program. It is not
+a proof of the minimum cost of computing a serial function by
+arbitrary means.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Program & Fast KiB & Transfers above $6P$\\
+\midrule
+Full raster, either reference & 175 & 0\\
+Raster, partial second row, either reference & 128 & 382602\\
+Raster, extra input reads, either reference & 128 & 572880\\
+Stripes, row tree, queue & 128 & 3108\\
+Stripes, row tree, extra input reads & 128 & 3638\\
+Stripes, serial order, reload earlier outputs & 128 & 524836\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A ranking reversal.}
+At the same 128 KiB fast budget and with room for the larger
+auxiliary allocation, the partial-row raster loses to the queue
+program under the row tree and wins against the stated reload
+program under the serial reference. In both comparisons all scalar
+operations of the chosen reference are preserved. Other legal
+schedules remain competitors. In particular a serial function
+may admit a compact description of its action on an earlier state.
+
+\section{Decision and scope}
+
+The two sweeps have the same number of matrix products and the
+same arithmetic within a reference. At 128 KiB one can supply the
+stripes and preserve a compatible reduction using ordinary addressed
+reads, a queue and vector operations. At 175 KiB the full raster
+removes this capacity objection. If a separate statistics pass over
+$Y$ is mandatory in both paths, both spend another $P$ reads and no
+half-row messages are needed. If a producer can only emit a full
+raster once, its permutation adapter must be costed before counting
+any savings.
+
+A comparison at the isolated convolution therefore does not justify
+adding hardware to this fragment. Measure the actual available
+fast capacity, reduction graph, source access, skip alignment and
+sustained bandwidth. An addressable store is not necessarily fast
+enough for nine tap deliveries per output. Conversely a 128 KiB
+assumption is not evidence that the whole memory subsystem has
+only that capacity.
+
+The trace, coefficients and previous programs are reused evidence.
+The schedules here are deductions and make no claim that a particular
+library implements either reduction. The construction also leaves open
+whether the post-normalization input family can support the earlier
+indistinguishability argument and whether a consumer constrains the
+order even when the producer has complete freedom.
+\end{document}

@@ -96,6 +96,13 @@ admit independent spatial permutations within channels. Check that
 closure and the attainable alphabet separately. A trace of GroupNorm
 proves neither. Exact reduction order also matters.
 
+[The two reduction programs](../../results.md#neighboring-reductions)
+preserve a prescribed tree or a prescribed serial order in each
+comparison. Switching orders can reverse their traffic ranking.
+When the entire ring fits, ordinary software is sufficient for
+this capacity question. The trace cannot select the physical
+memory budget or the reference tree for us.
+
 **Limit.** The proof prices a particular communication boundary.
 The coefficient prediction used known spatial geometry. The order
 law, transposed schedule and graph construction were derived after

@@ -9,6 +9,10 @@ derivation collections remain reference material, not required startup reading.
 
 ### Which source orders are worth supporting?
 
+[Two software programs](../results.md#neighboring-reductions)
+place the convolution between reductions. The output order
+can determine how much of a saving survives.
+
 [Bounded row choice](../results.md#source-order-and-auxiliary-traffic)
 connects activation rounding to the asymptotic cost of a narrow
 memory path. [Graph feasibility](derivations/producer-order-decision.md)
