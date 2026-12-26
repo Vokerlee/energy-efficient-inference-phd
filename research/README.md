@@ -8,6 +8,8 @@
 gives an exact capability curve for joint quantization and matrix
 execution. [Two projections](applications.md#service-through-the-second-projection)
 show when ordinary bias support suffices and saturation invalidates it.
+[Response classes](results.md#how-many-packets-can-share-a-correction)
+then bound an entire class of reordering and prediction strategies.
 
 [Exchange order](results.md#the-price-of-sending-before-pairing)
 changes the price with both owners fixed. [Final interactions](results.md#final-interactions)

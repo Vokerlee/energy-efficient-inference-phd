@@ -30,6 +30,26 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## How many packets can share a correction?
+
+[Coverage theorem](../notes/core/sharing-a-late-correction-despite-arbitrary-early-guesses.pdf) · [TeX](../notes/core/sharing-a-late-correction-despite-arbitrary-early-guesses.tex) ·
+[Saturation decision](applications.md#saturating-projection)
+
+Group packet functions whose difference is constant over legal
+continuations. If no interclass difference concentrates too much
+at any value relative to the number of early guesses, the sum
+of the largest class sizes gives the exact worst-case coverage
+at every bias capacity. One common reference is optimal even
+against multiple arbitrary predictions and late reassignment.
+A single continuation certifies the whole lower curve for
+each preparation. For affine responses a rank test suffices.
+
+This result counts shared additions at specified packet outputs.
+The [rank curve](#fixed-and-adaptive-corrections) instead permits
+linear combinations of multiple corrections per packet.
+A failure of either sufficient condition does not imply the
+necessity of an indexed table.
+
 ## When to prepare a projection
 
 [Schedule proof](../notes/core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](../notes/core/when-a-late-bias-frees-matrix-issue-slots.tex) ·

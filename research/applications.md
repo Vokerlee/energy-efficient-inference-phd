@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Saturating projection
+
+[Frozen check](https://github.com/Vokerlee/tensor-inference-experiments/blob/36a054b9f45e58f9a37ca59176c4b03fdf79e3a9/data/context-masks-20261226/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/1201c26b5ef328f0f7909d708e99c5086e74120d/reports/statistics/2026-12-26-context-masks/README.md) · [Rank](https://github.com/Vokerlee/tensor-inference-experiments/blob/1201c26b5ef328f0f7909d708e99c5086e74120d/reports/statistics/2026-12-26-context-masks/masks.json) ·
+[Service](https://github.com/Vokerlee/tensor-inference-experiments/blob/1201c26b5ef328f0f7909d708e99c5086e74120d/reports/statistics/2026-12-26-context-masks/retarget.json) · [Proof](results.md#how-many-packets-can-share-a-correction)
+
+The [single-bias schedule](#service-through-the-second-projection)
+failed under input saturation. On a restricted gated domain
+with a separate common shift, one correction per mask and
+panel recovers all 262144 final entries. The joint W8 rank
+certificate makes every bias cover at most 32 packets for
+some shift even with arbitrary reassignment of early guesses.
+
+A 64 KiB table with a read and a write per tick, prepared with
+128 matrix issues, attains a 4225-tick issue horizon. One active
+bias with three exclusive ticks per new value needs at least
+4271 ticks even granting free regrouping. With fully hidden
+changes software matches the table. The masks and shifts are
+specified inputs. Natural incidence, early service and actual
+retargeting cost are separate conditions.
+
 ## Service through the second projection
 
 [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/README.md) · [Calendars](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/calendar.json) ·
