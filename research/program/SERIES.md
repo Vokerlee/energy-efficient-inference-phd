@@ -137,15 +137,16 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** [Responses](history/V2.md#v2-162) constrain
+**Conclusion.** [Responses](history/V2.md#v2-162) price
 [routes](history/V2.md#v2-189), [products](history/V4.md#v4-029)
-and [fused outputs](history/V2.md#v2-193). A [layout effect](history/V3.md#v3-021)
-can [disappear](history/V3.md#v3-022) with a new receiver.
-[Joint synthesis](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
-and [exchange order](history/V1.md#v1-047) price
-[late corrections](history/V5.md#v5-028) with a
-[service limit](history/V5.md#v5-029) and
-[coverage law](history/V4.md#v4-030).
+and [outputs](history/V2.md#v2-193). [Prefix widths](history/V4.md#v4-031)
+can coexist. [Placement](history/V3.md#v3-021)
+[depends on readers](history/V3.md#v3-022),
+[aggregation](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
+and [timing](history/V1.md#v1-047).
+[Correction rank](history/V5.md#v5-028),
+[service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
+price distinct capabilities.
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
@@ -171,10 +172,8 @@ checks differ.
 
 **Defense impact.** V1, V2 and V5 share a substitution cost across graphs.
 
-**Limit.** Pairwise budgets assume known programs. Local construction
-requires reservations and a legal program per closed choice. Neither
-excludes other routes. Safe masks need not be minimal. Representative
-sets assume known curves. Archives remain development evidence.
+**Limit.** Known programs, reservations and safe masks can
+overstate necessary resources. Archived trials guided design.
 
 **Reopen when.** The [producer and consumer](derivations/producer-order-decision.md)
 fix a legal order and a binding shortage survives software.

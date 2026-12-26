@@ -22,6 +22,11 @@ For a uniform error contract, distinguish
 from the [dimension in a different metric](../papers/2015-marikova-definable-metrics.md).
 The responses to every legal future input determine the metric.
 
+[Tree aggregation](../papers/2010-appuswamy-tree-computation.md)
+combines exact response classes. Check
+[the cut correction](../papers/2017-huang-cut-correction.md)
+before transferring this argument to a different topology.
+
 [Forney](../papers/2010-forney-shortest-basis.md) gives the minimal realization comparison. Count active generators and the old words read to update them separately.
 
 [Crama and Gultekin](../papers/2010-crama-flexible-flowshops.md) study throughput with flexible operations on two machines and several intermediate-buffer assumptions. Compare the time when the legal assignment becomes known.

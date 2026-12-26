@@ -4,6 +4,11 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Required bits](results.md#simultaneous-interface-widths)
+follow from the dimension of all future responses for a class
+of real tensor graphs. Pricing a finite activation alphabet or
+a deadline requires a different step.
+
 [Delayed rounding](results.md#fixed-and-adaptive-corrections)
 gives an exact capability curve for joint quantization and matrix
 execution. [Two projections](applications.md#service-through-the-second-projection)

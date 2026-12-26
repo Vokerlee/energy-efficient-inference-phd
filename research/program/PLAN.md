@@ -6,19 +6,19 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Which part of the argument survives comparison to the closest general results?
-- **Known.** [Response variation](../results.md#the-price-of-sending-before-pairing), [fixed routes](../results.md#fixed-and-adaptive-corrections) and [correction sharing](../results.md#how-many-packets-can-share-a-correction) address different freedoms. The [gated schedule](../applications.md#saturating-projection) is conditional.
-- **Next.** Return to the common statement. Identify the inherited bounds and the exact missing implication for final accuracy, prediction and service. Separate genuine held-out evidence from reuse.
-- **Stop.** Do not extend the mask series with another parameter setting. Keep only claims with a matched alternative and an explicit failure condition.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a single finite graph force both retained activation information and a correction capability?
+- **Known.** [Interface widths](../results.md#simultaneous-interface-widths) solve a continuous problem. [Late rounding](../results.md#fixed-and-adaptive-corrections) prices corrections with a known activation. [Bias service](../applications.md#saturating-projection) assumes specified gates.
+- **Next.** Derive both prices on the same integer projection with a late offset. Test whether a sufficient record can actually supply the required corrections.
+- **Stop.** No extrapolation across different domains or resources. Keep a separation or a constructive implication with a matching converse.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A reply can remove the interaction. | Price the state across it. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The continuous cut law is exact. | Unify state and finite corrections. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
-| [V4 · Originality](ASSESSMENT.md#v4) | A coverage bound allows arbitrary guesses. | Compare the closest apparatus. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Price the implementation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Saturation has a conditional solution. | Establish producer and control costs. |
 
 ## Route through the work

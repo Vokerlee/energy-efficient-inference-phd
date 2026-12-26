@@ -22,6 +22,12 @@ reply and the vector throughput can change the decision.
 whether arbitrary early guesses can replace indexed corrections.
 If bias changes can be hidden, grouping already matches the schedule.
 
+**The general result.** [A finite set of queries](notes/core/how-many-bits-must-survive-a-graph-cut.pdf)
+determines the leading number of bits for each interface in a
+stream or tree with no feedback across that interface. All widths
+can be attained together for Lipschitz definable outputs. This
+prices information at high accuracy, leaving service to check.
+
 **Why it happens.** [Matrix operands](notes/core/directional-communication-for-a-matrix-product.pdf)
 and [fused outputs](notes/core/observable-interactions-across-an-accelerator-cut.pdf)
 admit communication bounds without a prescribed intermediate format.

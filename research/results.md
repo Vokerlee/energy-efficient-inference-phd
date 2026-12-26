@@ -7,6 +7,29 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Simultaneous interface widths
+
+[Proof](../notes/core/how-many-bits-must-survive-a-graph-cut.pdf) · [TeX](../notes/core/how-many-bits-must-survive-a-graph-cut.tex) ·
+[Closest results](../literature/topics/11-operator-fusion-and-streaming.md)
+
+On independent compact input boxes, assume a fixed Lipschitz
+definable graph. Before seeing a query, the sender needs
+d log₂(1/ε) + O(1) bits for uniform final error ε. The largest
+stacked Jacobian rank over queries at a common input equals d.
+The local span test is classical. Global sufficiency follows
+by covering representatives of inputs with identical responses.
+The proof also forces a finite stack to witness the full dimension.
+
+These leading widths hold simultaneously on every prefix of
+a stream and in both directions of a tree, when each message
+can depend only on inputs on the sender side. The operation
+graph itself may branch and rejoin. A bilinear read of a
+matrix violates submodularity of this width by a quadratic gap.
+Allowing [an earlier query](#the-price-of-sending-before-pairing)
+can remove the obstruction. The constants need not be small.
+This is neither a bound on codebook search time nor a price
+for a discontinuous [activation code](#fixed-and-adaptive-corrections).
+
 ## Final interactions
 
 [Proof](../notes/core/observable-interactions-across-an-accelerator-cut.pdf) · [TeX](../notes/core/observable-interactions-across-an-accelerator-cut.tex) ·

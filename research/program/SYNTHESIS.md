@@ -212,6 +212,8 @@ visible. [Placement](history/V3.md#v3-021) can
 change the optimum. [Coverage](history/V4.md#v4-030),
 [routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
 give different tests for completing an early product.
+[All widths](history/V4.md#v4-031) are jointly attainable for
+real responses on a communication tree without feedback.
 
 [Spatial order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
 and [reuse](history/V5.md#v5-026) determine what to retain.

@@ -152,6 +152,7 @@
 | 2009 | [Meaningful aggregation functions mapping ordinal scales into an ordinal scale: a state of the art](../papers/2009-marichal-meaningful-aggregation.md) | [Related](../related.md) |
 | 2009 | [Pipelining Saturated Accumulation](../papers/2009-papadantonakis-saturated-accumulation.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [Roofline: An Insightful Visual Performance Model for Multicore Architectures](../papers/2009-williams-roofline.md) | [01](../topics/01-inference-energy.md) |
+| 2010 | [Network Coding for Computing: Cut-Set Bounds](../papers/2010-appuswamy-tree-computation.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2010 | [Gossip consensus algorithms via quantized communication](../papers/2010-carli-quantized-gossip.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 2010 | [Zigzag Persistence](../papers/2010-carlsson-de-silva-zigzag-persistence.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2010 | [C-Pack: A High-Performance Microprocessor Cache Compression Algorithm](../papers/2010-chen-cpack.md) | [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -291,6 +292,7 @@
 | 2017 | [Purity and Separation for Oriented Matroids](../papers/2017-galashin-postnikov-purity.md) | [04](../topics/04-dynamic-activation-quantization.md) · [Related](../related.md) |
 | 2017 | [The Reversible Residual Network: Backpropagation Without Storing Activations](../papers/2017-gomez-reversible-residual-network.md) | [Related](../related.md) |
 | 2017 | [GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium](../papers/2017-heusel-frechet-inception-distance.md) | [13](../topics/13-end-to-end-quality.md) |
+| 2017 | [Comments on Cut-Set Bounds on Network Function Computation](../papers/2017-huang-cut-correction.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2017 | [Time for dithering: fast and quantized random embeddings via the restricted isometry property](../papers/2017-jacques-dithered-embeddings.md) | [Related](../related.md) |
 | 2017 | [Gaussian Variant of Freivalds' Algorithm for Efficient and Reliable Matrix Product Verification](../papers/2017-ji-gaussian-freivalds.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2017 | [In-Datacenter Performance Analysis of a Tensor Processing Unit](../papers/2017-jouppi-tpu.md) | [01](../topics/01-inference-energy.md) · [02](../topics/02-matrix-multiplier-architectures.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
