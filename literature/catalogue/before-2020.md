@@ -346,6 +346,7 @@
 | 2019 | [Error Analysis and Improving the Accuracy of Winograd Convolution for Deep Neural Networks](../papers/2019-barabasz-winograd-error.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2019 | [A Note on Reverse Pinsker Inequalities](../papers/2019-binette-reverse-pinsker.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2019 | [Optimal common resource in majorization-based resource theories](../papers/2019-bosyk-majorization-common-resource.md) | [12](../topics/12-adaptive-execution-control.md) |
+| 2019 | [GCNet: Non-local Networks Meet Squeeze-Excitation Networks and Beyond](../papers/2019-cao-global-context.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2019 | [Eyeriss v2: A Flexible Accelerator for Emerging Deep Neural Networks on Mobile Devices](../papers/2019-chen-eyeriss-v2.md) | [02](../topics/02-matrix-multiplier-architectures.md) |
 | 2019 | [On the Convergence of the Inexact Running Krasnosel’skiĭ-Mann Method](../papers/2019-dallanese-inexact-running-km.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2019 | [Error Analysis of ZFP Compression for Floating-Point Data](../papers/2019-diffenderfer-zfp-error-analysis.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |

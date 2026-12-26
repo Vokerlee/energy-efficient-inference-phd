@@ -1,5 +1,11 @@
 # 11 — Operator fusion and streaming inference
 
+[Global context](../papers/2019-cao-global-context.md)
+has a shared producer for spatial scores and values.
+[The additive timm graph](../papers/2026-timm-gcresnet-context.md)
+also includes channel mixing, normalization, activation and the
+final residual before its output can be observed.
+
 [Ring Attention](../papers/2023-liu-ring-attention.md) circulates paired data.
 [Streaming attention](../papers/2026-chen-tight-streaming-attention.md)
 and [cache I/O](../papers/2024-saha-attention-io.md) use different
