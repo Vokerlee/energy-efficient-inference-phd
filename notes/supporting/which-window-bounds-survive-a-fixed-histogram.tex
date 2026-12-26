@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Which window bounds survive a fixed histogram?\\
+\large A test for dependence introduced by a preceding reduction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A global normalizer can couple every site of the input. Counting
+independent combinations of all normalized values then needs
+justification. We show that even a fixed histogram per channel
+can leave a recurring communication cost. The crucial extra
+requirement is the ability to move a late value to the needed
+place while keeping the observed prefix and the rest of the
+tested window unchanged.
+
+\section{A spatial input promise}
+
+Consider a square image with $C$ lanes per site, a row-major
+one-visit source and a radius-one operator. The fast state has
+$B$ bits. Only writes from an alphabet of size at most $2^p$
+can change the auxiliary state. Immutable parameters and the
+promised global histograms may be known for free. Outputs are
+final and cannot serve as scratch. See the
+\href{../core/when-source-order-can-replace-memory-traffic.pdf}{source-order model}
+for the precise accounting.
+
+Each lane has $k>1$ early values. Several later values are also
+available in that lane. Consider a family containing all
+independent permutations, within each lane, of a specified
+multiset across the grid. This promise permits moving a single
+lane between sites without moving the others. It need not permit
+changing the count of any value. We construct one such multiset
+below. No assertion is made for every histogram.
+
+Let a band consist of two fresh rows. On each row let all but the
+last column vary, so there are $m=2(N-1)$ variable sites on an
+image of side $N$. Put the same counts of early words in every
+band, separately per lane, with counts differing by at most one.
+Fill each last column and any ordinary unused rows with fixed
+early values. Reserve a remote row containing at least one of
+each required later value in each lane. The active bands end
+early enough that the remote row misses all their relevant
+windows. These choices specify the global multisets.
+
+\paragraph{What a late value must do.}
+Consider the window one row down and one column right from
+a variable site. With all other earlier taps fixed, any change
+of that site must be observable for some assignment at one
+unseen site of the window. All other holes can keep prescribed
+early values. The response component used in the test must be
+unable to commit early. The
+\href{../core/memory-across-unfinished-convolution-windows.pdf}{rounded window proof}
+provides this test for an activation-dependent scale: a chosen
+site supplies a peak and an interval of offsets. Other early
+digits only translate the interval. Its length and the bound on
+constant rounded runs remain valid.
+
+\section{Counting choices without independence of sites}
+
+\begin{theorem}
+Assume the family contains the permutations just described and
+the single-site late test holds. With $J$ such bands, some
+admissible input forces at least $Jw_0$ auxiliary writes, where
+$w_0$ is the least nonnegative integer $w$ satisfying
+\[
+  2^B \sum_{j=0}^w 2^{pj}
+    \ \ge\
+    \left(\frac{k^m}{(m+1)^{k-1}}\right)^C .
+\]
+For fixed $k,C$, the loss relative to counting every early site
+independently is at most $C(k-1)\log_2(m+1)$ bits per band.
+\end{theorem}
+
+\begin{proof}
+A length-$m$ string over $k$ letters has at most $(m+1)^{k-1}$
+possible count vectors, since the last count is determined.
+The largest class of strings with the same counts therefore has
+size at least $k^m/(m+1)^{k-1}$. Balanced counts realize a
+largest class. Transferring one count from $a$ to $b$ with
+$a\ge b+2$ multiplies the multinomial count by $a/(b+1)>1$.
+Choose each lane from this class. These choices all use exactly
+the same histograms, even within the current band.
+
+Fix the preceding history to any earlier bands of the constructed
+kind. Suppose two different band assignments give the same joint
+state just before the next row. Choose a differing site with
+maximal sum of its two coordinates. In its down-right window
+all other seen values agree. The window has a hole in the next
+row. Both prefixes have the same residual counts in every lane.
+Give them the same remaining ordinary rows and the same remote
+row. Now exchange each required lane value at the chosen hole
+with its desired later value in the remote row. Different lanes
+may use different columns there.
+
+This exchange preserves every global histogram. It changes no
+other tap of the tested window. It gives a common completion
+because the ordinary suffix was the same. In the proof of
+noncommitment the same exchange can be made with alternative
+late values. Hence the required answer is still due and two
+assignments sharing a state are impossible. Only the global
+histograms are promises to the program. The per-band counts
+were used to select hard prefixes. The exchanged suffix need
+not keep those extra counts.
+
+The required number of joint states is at least the displayed
+right side. For the fixed preceding history the auxiliary store
+starts in a fixed state, so at most $w$ writes give at most the
+left side. Some balanced band therefore incurs at least $w_0$
+writes. Append it and continue. The unexchanged ordinary
+completion is always legal. This constructs a single worst-case
+input for the sum without simultaneously realizing the separate
+late tests.
+\end{proof}
+
+\section{A finite consequence on the same arithmetic}
+
+Use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md}{trained W8 coefficient certificate}
+with a proposed nearest-even A4 window rule. On side $N=1024$
+take $C=128$, $k=25$, $m=2046$, $B=1048576$ and $p=2112$.
+Use rows 0 through 1019 for 510 bands, leave rows 1020 through
+1022 ordinary, and put the remote values in row 1023.
+There are at most 32 required later probes per lane from the
+four steps and the eight digits. Even the final tested window
+ends by row 1021. All probes are BF16 inputs to SiLU.
+
+Since $25^{14}>2^{65}$ and $2047<2^{11}$, the required bits
+in a fresh band exceed
+\[
+  128\bigl(2046\cdot65/14-24\cdot11\bigr)
+  \ >\ 1181633
+  \ =\ 1048576+63\cdot2112+1 .
+\]
+At most 63 writes cannot suffice. Thus at least
+$510\cdot64=32640$ writes are necessary in the worst case
+under this single fixed choice of per-channel histograms.
+The two-stripe control still uses 530 writes and 530 reads
+because it accepts arbitrary inputs. This is a deduction from
+the same certificate. It is not a second held-out prediction.
+The count loses strength relative to the free-input bound, but
+a spatial traffic separation remains.
+
+\section{What this proves about normalization}
+
+Exact grouped means and variances are invariant under independent
+spatial permutations within each channel. Suppose a normalizer uses
+such exact statistics and a fixed per-channel map thereafter,
+including any pointwise rounding. Permuting an admissible input
+within each channel permutes its output the same way. Thus one
+input multiset realizing the required output counts, together
+with closure of the upstream domain under those permutations,
+is a sufficient bridge. A known histogram gives the controller
+strictly more information than the moments alone in general.
+
+There is a simple existence example for a real-valued normalization
+layer. For each group with mean $\mu$ and variance $v$, set the
+affine gain to $\sqrt{v+\epsilon}$ and the shift to $\mu$, where
+$\epsilon>0$ is the normalization constant. On the chosen orbit
+the layer acts as the identity before final rounding. This
+example establishes consistency of the promise. It says nothing
+about the gains and shifts of a particular trained model.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-01-decoder-source-consumers/sdxl-source-consumers-options-20261201.json.gz}{decoder trace}
+includes GroupNorm before the tested SiLU. It does not show
+that a trained prefix produces this orbit. A fixed earlier
+convolution can couple lanes, finite reductions can depend on
+order, and an affine gain of zero can remove every varying
+symbol. If the promise fixed each site's value, no independent
+permutations would remain. If it fixed separate histograms in
+small regions, exchanging a distant value across regions could
+be illegal. Either defect requires a new argument. The result
+ends at the convolution output before the residual add.
+\end{document}

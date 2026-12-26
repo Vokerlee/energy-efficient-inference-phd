@@ -28,6 +28,23 @@ deficit incurred by nearest rounding. That is a causal control with
 a changed arithmetic contract. The comparison of orders keeps the
 arithmetic fixed. Neither comparison is an execution-time result.
 
+## Fixed histograms in a raster
+
+[Supporting proof](../notes/supporting/which-window-bounds-survive-a-fixed-histogram.pdf) · [TeX](../notes/supporting/which-window-bounds-survive-a-fixed-histogram.tex)
+
+For a prescribed multiset per channel, varying only the order of
+balanced early words in a fresh band loses at most C(k − 1) log2(m + 1)
+bits for C channels, k symbols and m variable sites. A remote
+exchange of individual lanes can still force a late step with
+the same completion for both prefixes. On one constructed set of
+histograms with the [existing coefficient premise](applications.md#one-shot-delivery),
+at least 32,640 raster writes remain necessary.
+
+This deduction tests whether the moments themselves explain the
+obstruction. It requires the permitted permutations, a compatible
+multiset and a movable late value. It does not show that the
+trained upstream network produces them.
+
 ## Unfinished windows
 
 [Proof](../notes/core/memory-across-unfinished-convolution-windows.pdf) · [TeX](../notes/core/memory-across-unfinished-convolution-windows.tex) ·
