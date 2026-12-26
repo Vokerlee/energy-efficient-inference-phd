@@ -30,6 +30,27 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## The price of sending before pairing
+
+[Program and proof](../notes/core/what-a-second-exchange-saves-at-fixed-output-owners.pdf) · [TeX](../notes/core/what-a-second-exchange-saves-at-fixed-output-owners.tex) ·
+[One-way principle](../literature/papers/2015-roughgarden-streaming-communication.md) ·
+[Reused response](applications.md#context-message-order)
+
+At fixed channel inputs and complete outputs by position, a message
+chosen before receiving anything must work for all opposite inputs.
+Stack the response derivatives at a common sender input over those
+queries. Independent score and value variation plus the curvature
+of normalization can make every score and centered projected
+coordinate visible, even with inactive units at a single input.
+
+After pairing, each site needs only a summary from the other half.
+Two ordered messages and two simultaneous exchanges have different
+costs. The proof gives three separate coefficients or intervals.
+For finite inputs, a chain of legal queries extends measured
+separation at large distances to distinguish even adjacent balanced
+strings at send time. It does not assert numerical separation of
+every adjacent pair under one fixed query.
+
 ## Anchors across a projection
 
 [Proof](../notes/core/when-the-projection-already-pays-for-the-update.pdf) · [TeX](../notes/core/when-the-projection-already-pays-for-the-update.tex) ·

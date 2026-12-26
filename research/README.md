@@ -4,23 +4,12 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
-[Only final answers](results.md#only-the-fused-answers) separates
-the pointwise and remaining interactions without requiring their
-separate recovery. The rate test covers normalization and pooling.
-[A finite accumulator](applications.md#context-expansion)
-absorbs the whole global update in the mandatory exchange.
-
-[Joint synthesis](results.md#choosing-positions-jointly) selects
-positions using two neighboring reads. A matching lower bound
-holds against arbitrary interactive messages.
-
-[Global context](applications.md#shared-source-context) tests a
-complete learned readout on the original token coordinates.
-The choice of input layout changes a finite communication bound.
-
-[Final interactions](results.md#final-interactions) price the output
-of a nonlinear graph after arbitrary local fusion. Paired and
-split inputs can change communication at the same accuracy.
+[Exchange order](results.md#the-price-of-sending-before-pairing)
+changes the price with both owners fixed. [Final interactions](results.md#final-interactions)
+bound arbitrary messages. [Joint synthesis](results.md#choosing-positions-jointly)
+and [fusion](results.md#only-the-fused-answers) select what can be omitted.
+An [observed layout effect](applications.md#shared-source-context) disappears
+at [another output](applications.md#context-expansion).
 
 [Directional communication](results.md#directional-product)
 allows arbitrary interaction with the owner of the other operand.

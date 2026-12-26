@@ -8,6 +8,24 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Context message order
+
+[Proof](results.md#the-price-of-sending-before-pairing) ·
+[Reused measurements](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md)
+
+Keep the [global context](#shared-source-context) but fix the
+input by channels and both outputs by positions throughout.
+On a restricted family of sixteen windows the exact BF16
+answer requires 64 transfers for simultaneous independent messages.
+Pairing the missing signs first and exchanging the two local
+distances afterwards takes 34. This deduces a new fact from the
+existing distance checks, without another network trial.
+
+On the full input box at high accuracy the one-exchange
+coefficient is 163840. Two ordered messages give 147456 to
+147463. Two exchanges give 131072 to 131088. This is a different
+accuracy regime. No dedicated port or time advantage follows.
+
 ## Context expansion
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/06685a8152411f20a54d9159fa80388a2e642210/data/context-expansion-20261226/README.md) ·

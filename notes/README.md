@@ -69,7 +69,8 @@ reads into an optimal choice of messages at high accuracy.
 Step 98 drops the requirement to return the projections. It
 derives the extra cost of a global operation in a fused graph.
 Step 99 checks when a quantized projection absorbs the update
-in whole transfers.
+in whole transfers. Step 100 fixes both owners and asks which
+dependencies between messages are worth supporting.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -257,6 +258,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 97. [Which positions to aggregate before transmission](core/which-positions-to-aggregate-before-transmission.pdf) · [TeX](core/which-positions-to-aggregate-before-transmission.tex) | Derive the optimum extra communication of softmax pooling with two required linear reads. Compute both the messages and a matching rank certificate from the graph. |
 | 98. [What does a global reduction add after fusion?](core/communication-after-a-global-reduction-is-fused.pdf) · [TeX](core/communication-after-a-global-reduction-is-fused.tex) | Project away the directions already visible pointwise. Match the remaining communication for normalization and exponential pooling even when only their final combinations are observed. |
 | 99. [When the projection already pays for the update](core/when-the-projection-already-pays-for-the-update.pdf) · [TeX](core/when-the-projection-already-pays-for-the-update.tex) | Anchors remove a low-dimensional spatial update. A held-out expansion attains the exact finite transfer minimum with or without global context. |
+| 100. [What a second exchange saves at fixed output owners](core/what-a-second-exchange-saves-at-fixed-output-owners.pdf) · [TeX](core/what-a-second-exchange-saves-at-fixed-output-owners.tex) | Stack responses to queries unknown at send time. Match the simultaneous rate for learned context and reduce 64 transfers to at most 34 at exact BF16 on a restricted family. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

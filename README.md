@@ -9,33 +9,23 @@ to record an answer.
 
 ### What can a compiler remove?
 
-[Directional communication](notes/core/directional-communication-for-a-matrix-product.pdf)
-prices a matrix product even when the program can replace every
-intermediate format. The result site keeps one operand. The
-shape determines the exchange rate between sending a description
-and receiving a shorter answer. A replicated weight can invalidate
-the premise.
+**The decision.** [A dependent exchange](notes/core/what-a-second-exchange-saves-at-fixed-output-owners.pdf)
+can reduce 64 transfers to at most 34 at fixed input and output
+owners on a specified BF16 family. A software schedule is sufficient.
+For unrestricted real inputs the proof uses the set of possible
+responses to an unknown query.
 
-[Final interactions](notes/core/observable-interactions-across-an-accelerator-cut.pdf)
-give a test on a smooth fused graph. It explains when one scalar
-attention result can require information about every split pair.
-[An independent check](notes/core/placing-a-shared-source-before-spatial-pooling.pdf) goes through
-the trained projections, normalization and addition. At matched
-finite error over the full operator box, 16 instances need at
-least 15 lines under a channel split. Four suffice by token.
-This assumes those layouts at entry and exit.
-For [two neighboring reads](notes/core/which-positions-to-aggregate-before-transmission.pdf), a compiler
-can instead choose which positions to aggregate across an existing
-cut. The extra cost can be constant or grow with the number of
-positions at identical read ranks.
+**Why it happens.** [Matrix operands](notes/core/directional-communication-for-a-matrix-product.pdf)
+and [fused outputs](notes/core/observable-interactions-across-an-accelerator-cut.pdf)
+admit communication bounds without a prescribed intermediate format.
+[Two reads](notes/core/which-positions-to-aggregate-before-transmission.pdf)
+can determine an optimal partition. [Fusion](notes/core/communication-after-a-global-reduction-is-fused.pdf)
+can remove the extra price entirely.
 
-[After fusion](notes/core/communication-after-a-global-reduction-is-fused.pdf) even the neighboring
-reads need not be returned. What is left private after the
-direct paths determines the extra cost of a normalization
-or a global weighted update under a visibility test.
-[The next trained projection](notes/core/when-the-projection-already-pays-for-the-update.pdf)
-absorbs the entire extra traffic at an integer accumulator
-interface. Changing the final owners would change the problem.
+**Evidence.** [A trained context](notes/core/placing-a-shared-source-before-spatial-pooling.pdf)
+separates two layouts. [The next projection](notes/core/when-the-projection-already-pays-for-the-update.pdf)
+absorbs the whole update in a mandatory channel exchange.
+These comparisons have different output contracts.
 
 ### What must a spatial accelerator retain?
 

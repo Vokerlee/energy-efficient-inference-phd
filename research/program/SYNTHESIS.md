@@ -211,7 +211,8 @@ A [placement effect](history/V3.md#v3-021) can
 select messages under [directional limits](history/V4.md#v4-029).
 For [packets](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
 and [skips](history/V5.md#v5-025) affect storage.
-[Widths](history/V1.md#v1-046) depend on [reuse](history/V5.md#v5-026).
+[Reuse](history/V5.md#v5-026) sets widths.
+[Queries](history/V1.md#v1-047) price early messages.
 
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut with a live source. [Overlap](../results.md#overlap-and-bank-choice)

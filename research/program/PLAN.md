@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a short dependent reply replace bulk communication even with identical final owners?
-- **Known.** [A projection](../applications.md#context-expansion) absorbs an update on a channel cut. Comparing this to token outputs would silently change the contract.
-- **Next.** Fix the input channel partition and token outputs. Compare arbitrary simultaneous encodings with a second exchange after pairing. Derive when the unknown remote query can expose many input positions and when a summary suffices.
-- **Stop.** Separate the benefit of a second phase from a new hardware requirement. Count the reply and compare a strong software schedule.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the reply save a physical resource after pricing storage, synchronization and ordinary software?
+- **Known.** [Message order](../applications.md#context-message-order) matters with identical final owners. Software can already implement the two exchanges.
+- **Next.** Price a delayed correction at a quantized projection. Compare an early matrix operation and a delayed epilogue with the best program retaining or replaying inputs. Require the same accumulator, resources and deadline.
+- **Stop.** A second exchange alone does not justify a new port. Preserve arithmetic and account for early output storage and clipping.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Anchors price the finite case. | Derive the value of a reply. |
-| [V2 · Unity](ASSESSMENT.md#v2) | A hidden interaction can vanish. | Price a dependent message. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A reply can remove the interaction. | Price the state across it. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
 | [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
-| [V5 · Application](ASSESSMENT.md#v5) | Two neighboring reads give a program. | Find a binding resource after fusion. |
+| [V5 · Application](ASSESSMENT.md#v5) | Software can exploit feedback. | Locate a binding physical resource. |
 
 ## Route through the work
 
