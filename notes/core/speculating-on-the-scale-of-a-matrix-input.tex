@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RNE}{\operatorname{RNE}}
+\title{Speculating on the scale of a matrix input\\
+\large Exact storage and correction costs when channels share a late decision}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A matrix engine could process a block before the last row
+determines its activation scale. Is it best to predict one
+possible scale for the entire block? Can several groups be
+predicted jointly with fewer repairs? What must remain in memory
+after the early product?
+
+For a broad class of integer projections a compiler can deliberately
+use \emph{inconsistent} scale predictions across channels of one
+group. We give an optimal assignment against arbitrary early
+predictions, even predictions that are not matrix products.
+The number of possible activation records can stay fixed while
+the optimal repair cost changes with group size. The price of
+a record \emph{given} the speculative product can change again.
+
+\section{The interface and the attainable curve}
+
+The first $N$ rows have $d$ channels, partitioned into groups
+$g$ of sizes $d_g$. Group $g$ will receive one of $q_g\ge2$
+decisions. Channel $j$ in this group contributes a spatial
+column $a_{jt}\in\R^N$ if the decision is $t$.
+All columns are determined by early data. The replies
+$s=(s_g)_g$ range over the full product of the group menus
+for each early input. With weight rows $w_j^\top$ in a
+$d\times p$ matrix $W$ of row rank $d$, the required final
+matrix is
+\[
+           F_s=\sum_g\sum_{j\in g} a_{j,s_g}w_j^\top .
+\]
+The output is exact before further rounding. Inputs may be
+discrete. The algorithm must work for all legal early data.
+
+As in \href{how-many-corrections-must-wait-for-activation-rounding.pdf}
+{the independent-channel model}, prepare a prediction $C$ and
+at most $k$ fixed spatial columns $U$ before the reply. Afterwards
+allow
+\[
+       F_s=C+U H_s+\sum_{\ell=1}^{h} b_{\ell s}c_{\ell s}^{\top}.
+\]
+Each late term can distribute one vector over the $N$ positions
+in an arbitrary new pattern. Count these terms separately from
+the $k$ prepared patterns. Allow arbitrary real computation
+and arbitrary dependence on the early data. Here the members of
+a group must take the same decision. The independent-channel
+converse cannot vary them separately.
+
+\paragraph{Separation condition.}
+For at least one early input, require all the columns
+\[
+  a_{jt}-a_{j0},\qquad j\in g,\quad 1\le t<q_g,\quad\text{all }g,
+\]
+to be linearly independent together. This entails
+$N\ge\sum_g d_g(q_g-1)$. The condition is verified below for
+scale selection by a running maximum. It is not required for
+the construction.
+
+\begin{theorem}\label{curve}
+Under separation, the minimum worst-case number of adaptive
+terms at fixed capacity $k$ is
+\[
+ h(k)=\min_{\substack{\sum_g k_g\le k\\
+             0\le k_g\le(q_g-1)d_g,\ k_g\ {\rm integer}}}
+      \sum_g\left(d_g-\left\lfloor\frac{d_g+k_g}{q_g}\right\rfloor\right).
+\]
+In particular, with no fixed columns, group $g$ saves
+$\lfloor d_g/q_g\rfloor$ adaptive terms compared to one term
+per channel. With one decision per channel the saving is zero.
+\end{theorem}
+
+\paragraph{Optimal compiler.}
+For each group, consider a grid with one column per channel
+and one row per possible decision. Mark $d_g+k_g$ cells,
+at least one per column, with row counts differing by at most
+one. To do so, advance cyclically through decision labels,
+giving each channel a consecutive nonempty segment of at most
+$q_g$ labels. Give each channel one of its marked labels
+$t_j$ as prediction. Issue the product with input columns
+$a_{j,t_j}$. For every other mark store the spatial difference
+$a_{jt}-a_{j,t_j}$ as a fixed pattern. For the actual reply
+activate the corresponding fixed patterns with weight rows
+$w_j^\top$. Each unmarked cell on the selected row needs just
+one adaptive difference times its weight row. This attains the
+bound and uses integer differences for integer columns.
+
+Allocating $k$ needs only marginal costs. In a group the first
+additional saved term costs $q_g-(d_g\bmod q_g)$ fixed columns,
+then each further saving costs $q_g$ until the group is exhausted.
+Pick the cheapest available savings. Each list is nondecreasing,
+so sorting all costs with local precedence on ties is optimal.
+
+\section{Why mixed early guesses cannot improve the curve}
+
+Right multiply by a right inverse of $W$. Apply a row map
+taking the independent difference columns to distinct coordinate
+vectors. Such changes cannot increase the number of terms.
+Subtract the reference response from the prediction and targets.
+The targets are now block diagonal, with block $g$ of width
+$d_g$ and height $(q_g-1)d_g$. Its alternatives are zero and
+the identity embedded in one of $q_g-1$ separate row blocks.
+The transformed prediction $D$ and fixed columns $U$ can still
+mix every group. The necessary adaptive cost for a reply is
+\[
+          \rk[U\mid F_s-D]-\rk U,
+\]
+where $F_s$ now denotes the transformed target. This is the rank
+in the quotient by the prepared columns. Remove dependent columns
+of $U$.
+
+\paragraph{One diagonal block.}
+Write $m=d_g$, $q=q_g$, and let $A_t$ denote these $q$
+embeddings, including $A_0=0$. Let $P$ kill a fixed subspace of
+dimension $l$ in the block rows. For an arbitrary local prediction
+$D_0$, put $K_t=\ker P(A_t-D_0)$. The map
+\[
+  \bigoplus_t K_t\ \longrightarrow\ \R^m\oplus\ker P,\qquad
+  (v_t)_t\longmapsto
+     \left(\sum_t v_t,\ \sum_t(A_t-D_0)v_t\right)
+\]
+is injective. If the two sums vanish then $\sum_t A_tv_t=0$.
+Disjoint row blocks force $v_t=0$ for every $t>0$, then
+$v_0=0$. Hence $\sum_t\dim K_t\le m+l$.
+Some decision leaves rank at least $m-\lfloor(m+l)/q\rfloor$.
+
+\paragraph{Elimination across groups.}
+Process the groups in any order. In the first row block let the
+remaining prepared columns have rank $l$. Change their basis so
+$l$ columns project independently there and all other prepared
+columns vanish there. Pivot on those $l$ columns, using only
+rows of this group. In the remaining rows of this group this
+amounts to the quotient $P$ just used. Its diagonal block admits
+the indicated number of further pivots for some decision. Choose
+that decision and use these pivots in this group's own columns.
+
+All entries of the pivot rows in future groups' columns are
+constants independent of future decisions. Entries in the pivot
+columns are now fixed as well. Thus elimination changes only
+the constant prediction on the remaining diagonal problem.
+The unused prepared columns vanish in the pivot rows and
+retain their independence on later groups. Discard unused
+rows and ordinary columns of the current group, which can
+only weaken a rank lower bound. Continue. The allocated $l$'s
+sum to $\rk U\le k$. Subtracting these prepared pivots gives
+at least the minimum in Theorem~\ref{curve}. This proves the
+converse even for dense, cross-group predictions.
+
+\section{A dynamic INT4 instance}
+
+Use symmetric digits from $-7$ through $7$, weights of full
+row rank and exact accumulation. Each group uses step $2^t$,
+where $t$ is the smallest integer in $\{0,1,2,3\}$ for which
+the largest magnitude in the group fits $7\cdot2^t$. The first
+$N$ rows may contain arbitrary finite BF16 values in $[-7,7]$.
+A last row can contain $7\cdot2^t$ in one channel of each group
+and zeros elsewhere. Hence \emph{every} scale tuple remains
+possible for \emph{every} such prefix. The last row is handled
+afterward. The required prefix uses dequantized values
+\[
+     A_t(x)=2^t\RNE(x/2^t)
+\]
+where $\RNE$ rounds to nearest with ties to even. This is a
+specified dynamic rule with minimum step one. The method is
+exact relative to this rule, not relative to unrounded inference.
+
+\paragraph{A legal hard prefix.}
+Take $N\ge3d$. In three rows private to each channel put
+$1,2,4$ in that channel and zeros elsewhere. On these rows
+$A_3$ vanishes. The columns for $t=0,1,2$ give
+\[
+   \begin{pmatrix}1&0&0\\2&2&0\\4&4&4\end{pmatrix}.
+\]
+Changing the reference from decision 3 to decision 0 is an
+invertible change of difference basis. This proves separation
+with actual BF16 inputs, including the three halfway cases.
+
+\paragraph{Unconditional logical state.}
+For one element define its profile as the tuple of four answers.
+As in \href{two-read-widths-for-one-activation.pdf}{the earlier
+two-read calculation}, there are 29 profiles. On the positive
+half the fine boundaries are $1/2,3/2,\dots,13/2$. Coarser
+boundaries are the four odd integers, $2,6$, and $4$.
+Every internal crossing changes one answer and there is no
+extra value at the tie. At $7$, rounding $7/2$ to four
+creates the last change. Negative values reflect the positive
+side with a shared zero profile. BF16 represents the boundaries
+and intermediate witnesses. Sign of zero is immaterial.
+
+A full-row-rank product distinguishes every different input
+matrix of dequantized values. Two prefix records with a
+different element profile therefore have a common legal last
+row on which outputs differ. Exactly $29^{Nd}$ logical states
+are necessary and sufficient for all grouping patterns.
+This counts \emph{all} early information including the early
+result. It assumes arbitrary recoding and does not promise a
+compact, directly readable accumulator. Storing the profiles
+also determines the prescribed early prediction and every
+prepared pattern. There is no need to identify the original
+BF16 values.
+
+\section{How much metadata beside an early result?}
+
+Now keep the actual early product as a separate readable field.
+Restrict to a public prediction $t_j$ per channel, constant over
+positions and independent of the data. Use $k=0$.
+The product identifies every predicted digit since $W$ has
+a right inverse. The largest number of remaining profiles per
+element compatible with one predicted value is
+\[
+\begin{array}{c|rrrr}
+ t_j &0&1&2&3\\ \hline
+ m_{t_j}&2&4&8&15 .
+\end{array}
+\]
+Indeed the fibers are contiguous intervals of the ordered
+profiles. For $t=0$ a bin can contain one coarser crossing.
+For $t=1$ it contains at most two fine and one coarser crossing.
+For $t=2$ the maxima are four fine, two at step two and one
+at step eight. The bins centered at $1,2,4$ respectively attain
+these counts. For $t=3$ the central bin $[-4,4]$ crosses eight
+fine, four step-two and two step-four boundaries. The two
+outer bins are smaller. Thus the exact additional fixed
+bit capacity is
+\[
+       \left\lceil N\sum_{j=1}^d \bits m_{t_j}\right\rceil .
+\]
+All worst fibers coexist by the product domain. Send indices
+within the fibers to attain the bound. Decoding may require
+solving for the predicted digits. Retaining full profiles
+instead permits direct lookup at additional cost.
+
+\paragraph{One shared scale, $d$ divisible by four.}
+With all predictions at the finest step, one additional bit
+per element suffices given the product, but $d$ adaptive terms
+can be necessary. With balanced predictions only $3d/4$ terms
+are necessary. They require
+$N(d/4)\bits(2\cdot4\cdot8\cdot15)$ additional bits before
+rounding the total upward. No cheaper \emph{public channel
+assignment} reaches that repair count. On the hard prefix the
+difference for every mismatched prediction is nonzero on its
+own rows. Hence the worst rank equals $d$ minus the smallest
+number of channels assigned to any one scale. Every label must
+be assigned exactly $d/4$ times to attain the optimum.
+If the prediction must itself be a possible shared-scale
+product, even chosen from the data, a different scale on
+that prefix requires $d$ terms.
+
+\paragraph{Implementation boundary.}
+The dequantized prefix entries may reach $\pm8$, so a signed
+four-bit product cannot silently represent this prediction.
+An eight-bit input path suffices. For a single group one may
+instead use integer digits for both predictions and repairs and
+rescale once at the end. The same triangular witness has unit
+diagonal in digit coordinates and the profile counts are
+unchanged. Rank counts joint outer products across the output.
+Panel-specific computation, overlapping later work, generation
+of masks and a delayed ordinary GEMM require their own service
+comparison. An exact quantized interface gives no bound on
+task quality against a different network.
+\end{document}

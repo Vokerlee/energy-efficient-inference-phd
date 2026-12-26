@@ -144,7 +144,7 @@ can coexist. [Placement](history/V3.md#v3-021)
 [depends on readers](history/V3.md#v3-022),
 [aggregation](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [timing](history/V1.md#v1-047).
-[Correction rank](history/V5.md#v5-028),
+[Independent](history/V5.md#v5-028) and [grouped](history/V2.md#v2-195) repairs,
 [service](history/V5.md#v5-029) and [coverage](history/V4.md#v4-030)
 price distinct capabilities.
 

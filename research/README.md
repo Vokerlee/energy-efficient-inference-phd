@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Shared scale decisions](results.md#one-projection-two-resource-prices)
+link retained responses and matrix repair directly. The most
+efficient prediction for repairs can make extra metadata necessary.
+
 [Required bits](results.md#simultaneous-interface-widths)
 follow from the dimension of all future responses for a class
 of real tensor graphs. Pricing a finite activation alphabet or

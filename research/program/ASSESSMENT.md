@@ -51,6 +51,9 @@ price normalization and pooling even when only sums survive.
 and [fixed histograms](history/V2.md#v2-191) treat spatial order
 when packets are required.
 
+[A shared scale](history/V2.md#v2-195) changes optimal repair
+at the same information price.
+
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
 [overlap](../results.md#opening-shared-projections),
@@ -64,9 +67,9 @@ when packets are required.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Connect retained bits to corrections under the same finite arithmetic.
+**Missing.** Price an attainable matrix instruction after a shared decision.
 
-**Reviewed through.** [V2-194](history/V2.md#v2-194).
+**Reviewed through.** [V2-195](history/V2.md#v2-195).
 
 ## V3
 

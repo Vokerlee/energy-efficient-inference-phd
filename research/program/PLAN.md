@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). Can a single finite graph force both retained activation information and a correction capability?
-- **Known.** [Interface widths](../results.md#simultaneous-interface-widths) solve a continuous problem. [Late rounding](../results.md#fixed-and-adaptive-corrections) prices corrections with a known activation. [Bias service](../applications.md#saturating-projection) assumes specified gates.
-- **Next.** Derive both prices on the same integer projection with a late offset. Test whether a sufficient record can actually supply the required corrections.
-- **Stop.** No extrapolation across different domains or resources. Keep a separation or a constructive implication with a matching converse.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can scale prediction move a whole matrix issue before the block maximum is available?
+- **Known.** [Grouped scales](../results.md#one-projection-two-resource-prices) change correction rank at fixed information. Charging a full early prediction could remove the gain.
+- **Next.** Price a partial early product and the exact late width. Check whether ordinary instructions can implement the split. Compare with waiting, preview and storage of several answers.
+- **Stop.** Require the same output, matrix issue shape and producer. State which lower bounds survive panel splitting, which depend on a schedule and when the technique should be disabled.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The continuous cut law is exact. | Unify state and finite corrections. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared scales change repair at fixed information. | Price the physical instruction. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Price the implementation. |
 | [V5 · Application](ASSESSMENT.md#v5) | Saturation has a conditional solution. | Establish producer and control costs. |
