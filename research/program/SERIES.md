@@ -140,8 +140,8 @@ need timely ports. The suffix cannot hold partial sums.
 **Conclusion.** [Both orders](history/V1.md#v1-045) price packets,
 [one](history/V1.md#v1-044) with free delivery.
 [Resource choice](history/V5.md#v5-023) changes with the
-[neighboring reductions](history/V5.md#v5-024). [Retiming](history/V4.md#v4-027) prices a shared boundary
-only after establishing a sufficient record.
+[neighboring reductions](history/V5.md#v5-024). [Retiming](history/V4.md#v4-027) needs
+[a justified width](history/V4.md#v4-028).
 Each graph needs a route preserving
 [observable distinctions](history/V2.md#v2-162). [Early information](history/V2.md#v2-167) can save
 live rows. [Windows](history/V2.md#v2-190) bound every spatial

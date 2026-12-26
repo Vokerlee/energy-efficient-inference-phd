@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[Two dense filters](notes/core/two-dense-filters-with-different-memory-requirements.pdf)
+have the same nominal dependencies, tap ranks and per-channel
+weight histograms. One admits a small exact record. The other
+forces extra traffic. A second consumer can undo the saving.
+
 [How much order freedom is enough?](notes/core/when-both-ends-constrain-spatial-order.pdf)
 When each site is supplied once and each result must arrive as
 a packet, the more restrictive endpoint can determine the cost
