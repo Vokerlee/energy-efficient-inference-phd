@@ -1,5 +1,16 @@
 # 11 — Operator fusion and streaming inference
 
+[Ring Attention](../papers/2023-liu-ring-attention.md) circulates paired data.
+[Streaming attention](../papers/2026-chen-tight-streaming-attention.md)
+and [cache I/O](../papers/2024-saha-attention-io.md) use different
+information and output contracts. For a graph split across sites,
+compare [Abelson](../papers/1980-abelson-information-transfer.md),
+[Luo and Tsitsiklis](../papers/1993-luo-distributed-algebra.md)
+and [algebraic communication](../papers/2026-blanc-algebraic-communication.md)
+before attributing any result to derivative rank. An
+[oscillatory operator bound](../papers/2002-wolff-oscillatory-operators.md)
+can instead constrain the size of a successful binary transcript class.
+
 [Forney](../papers/2010-forney-shortest-basis.md) gives the minimal realization comparison. Count active generators and the old words read to update them separately.
 
 [Crama and Gultekin](../papers/2010-crama-flexible-flowshops.md) study throughput with flexible operations on two machines and several intermediate-buffer assumptions. Compare the time when the legal assignment becomes known.

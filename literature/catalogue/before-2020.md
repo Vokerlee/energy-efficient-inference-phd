@@ -24,6 +24,7 @@
 | 1975 | [Guarded Commands, Nondeterminacy and Formal Derivation of Programs](../papers/1975-dijkstra-guarded-commands.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1976 | [Some simplified NP-complete graph problems](../papers/1976-garey-simple-max-cut.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1977 | [Some Bilinear Forms Whose Multiplicative Complexity Depends on the Field of Constants](../papers/1977-winograd-field-constants.md) | [10](../topics/10-fast-matrix-multiplication.md) |
+| 1980 | [Lower Bounds on Information Transfer in Distributed Computations](../papers/1980-abelson-information-transfer.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1980 | [Arithmetic Complexity of Computations](../papers/1980-winograd-arithmetic-complexity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 1981 | [A Course in Universal Algebra](../papers/1981-burris-universal-algebra.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [12](../topics/12-adaptive-execution-control.md) |
 | 1981 | [Generalizations of Hoffman's Existence Theorem for Circulations](../papers/1981-hassin-circulations.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
@@ -51,6 +52,7 @@
 | 1993 | [On convex body chasing](../papers/1993-friedman-convex-body-chasing.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1993 | [A Fully Implicit Algorithm for Exact State Minimization](../papers/1993-kam-exact-state-minimization.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1993 | [Improving the Performance of Runtime Parallelization](../papers/1993-leung-runtime-inspector.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [12](../topics/12-adaptive-execution-control.md) |
+| 1993 | [On the Communication Complexity of Distributed Algebraic Computation](../papers/1993-luo-distributed-algebra.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 1994 | [Division by Invariant Integers using Multiplication](../papers/1994-granlund-invariant-integer-division.md) | [04](../topics/04-dynamic-activation-quantization.md) |
 | 1994 | [Competitive Randomized Algorithms for Nonuniform Problems](../papers/1994-karlin-competitive-randomized.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1994 | [Iterative Modulo Scheduling](../papers/1994-rau-modulo-scheduling.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
@@ -93,6 +95,7 @@
 | 2002 | [Semiring Frameworks and Algorithms for Shortest-Distance Problems](../papers/2002-mohri-semiring-shortest-distance.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2002 | [Liveness with (0,1, infinity)-Counter Abstraction](../papers/2002-pnueli-counter-abstraction.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2002 | [The Lattice of N-Run Orthogonal Arrays](../papers/2002-rains-orthogonal-arrays.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2002 | [Lectures in Harmonic Analysis](../papers/2002-wolff-oscillatory-operators.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2003 | [Minimal positive realizations: a survey of recent results and open problems](../papers/2003-benvenuti-positive-realizations.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2003 | [Lower Bounds on the Bounded Coefficient Complexity of Bilinear Maps](../papers/2003-burgisser-bounded-coefficients.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2003 | [Counterexample-Guided Abstraction Refinement for Symbolic Model Checking](../papers/2003-clarke-cegar.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
