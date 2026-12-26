@@ -19,6 +19,11 @@ the premise.
 [Final interactions](notes/core/observable-interactions-across-an-accelerator-cut.pdf)
 give a test on a smooth fused graph. It explains when one scalar
 attention result can require information about every split pair.
+[An independent check](notes/core/placing-a-shared-source-before-spatial-pooling.pdf) goes through
+the trained projections, normalization and addition. At matched
+finite error over the full operator box, 16 instances need at
+least 15 lines under a channel split. Four suffice by token.
+This assumes those layouts at entry and exit.
 
 ### What must a spatial accelerator retain?
 

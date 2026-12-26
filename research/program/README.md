@@ -22,6 +22,12 @@ The rank test uses the private inputs after all legal local
 computation. When a producer already knows both fields the
 compiler can pair them before the cut.
 
+[One trained producer](../applications.md#shared-source-context)
+forces a channel interaction even after both projections, normalization
+and addition. The [full-domain comparison](../results.md#placing-a-common-source)
+requires no independence between an estimated score and its own token.
+A layout conversion can defeat a local advantage.
+
 ### Which spatial orders are worth supporting?
 
 Use [the two endpoint ranges](../results.md#two-ordered-interfaces)

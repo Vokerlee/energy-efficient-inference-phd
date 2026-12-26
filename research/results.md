@@ -30,6 +30,25 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## Placing a common source
+
+[Proof](../notes/core/placing-a-shared-source-before-spatial-pooling.pdf) · [TeX](../notes/core/placing-a-shared-source-before-spatial-pooling.tex) ·
+[Trained check](applications.md#shared-source-context)
+
+Use the original coordinates of a token on both sides. A full
+local row rank makes score and centered projected-value changes
+independent in a neighborhood. Two zero-sum spatial couplings
+survive at the complete residual outputs. Curvature of normalization
+adds directions that the derivative of an inactive coordinate
+alone would miss. The two-output proof allows a different local
+decoder on each site.
+
+The same graph admits an eight-field message and a seven-field
+reply when each token is complete at production. A finite protocol
+quantizes projected summaries and their relative mass. The guarantee
+covers an entire bounded operator input, without a claim about
+image accuracy, model-prefix reachability or conversion cost.
+
 ## Directional product
 
 [Proof](../notes/core/directional-communication-for-a-matrix-product.pdf) · [TeX](../notes/core/directional-communication-for-a-matrix-product.tex) ·

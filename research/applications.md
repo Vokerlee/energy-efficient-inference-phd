@@ -8,6 +8,33 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Shared source context
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/12a860199448efef6a0db3603888cee94ba82463/data/global-context-cut-20261226/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md) · [Certificate](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/certificate.json) ·
+[Direct check](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/audit.json) · [Extension](https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/transfer.json) ·
+[Source](../literature/papers/2026-timm-gcresnet-context.md) ·
+[Proof](results.md#placing-a-common-source)
+
+The GCResNet-50t context block was selected before inspecting its
+coefficients. The trained score and the value share each input.
+Both channel halves passed the rank tests. Six hidden coordinates
+are active at the specified input. The high-accuracy coefficient
+is between 8203 and 8204 for channels. At most 15 suffice by token.
+
+At exact final BF16 on a specified binary family, all 1793 frozen
+distance tests succeed. Sixteen instances need at least 15 lines
+by channel and at most two by token. Independently recomputing
+the four token counts gives the same 229,504 decisions.
+
+A subsequent result replaces the binary family with the full
+input box [0,2] at common absolute error on the unrounded result.
+For tolerances from 3807686 × 2⁻³² inclusive to 0.231666561
+exclusive, 15 lines are still necessary by channel and four
+suffice by token. Each line carries 256 bytes. Both bounds keep
+the output partition equal to the input partition. They do not
+establish an advantage if an extra conversion is required.
+
 ## Reversible taps
 
 [Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/README.md) · [Coverage](https://github.com/Vokerlee/tensor-inference-experiments/blob/121000d0b54b6d5893de0e9861a30923336661f8/reports/statistics/2026-12-26-bf16-tap-service/coverage.json) ·

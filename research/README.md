@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Global context](applications.md#shared-source-context) tests a
+complete learned readout on the original token coordinates.
+The choice of input layout changes a finite communication bound.
+
 [Final interactions](results.md#final-interactions) price the output
 of a nonlinear graph after arbitrary local fusion. Paired and
 split inputs can change communication at the same accuracy.

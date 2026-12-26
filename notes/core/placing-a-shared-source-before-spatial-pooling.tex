@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\title{Placing a shared source before spatial pooling\\
+\large A nonlinear communication bound at a trained residual output}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A global context module computes one weighted mean of all tokens
+and broadcasts an update to every token. Does this reduce the
+necessary communication to the dimension of that mean? It depends
+on where the features are produced. We compare two equal splits
+of the \emph{same} input. Both sites know all weights and may
+compute arbitrary local functions of the data they hold.
+Only the complete residual outputs are observable.
+
+\section{Graph and placement}
+
+For $N$ tokens $z_i\in\R^C$, let
+\[
+  p_i=\frac{\exp(w^\top z_i)}{\sum_j\exp(w^\top z_j)},\qquad
+  P=I-\frac1h\one\one^\top,\qquad
+  m=P\left(B\sum_i p_i z_i+b\right).
+\]
+Here $w\in\R^C$ is the score row written as a column, a common
+score bias cancels, $B\in\R^{h\times C}$ is the reduction, $b$
+is its bias and $P$ centers the $h$ coordinates. Thus $m$ belongs
+to a space $E$ of dimension $r=h-1$. The update and output are
+\[
+  s(m)=\sqrt{\norm{m}_2^2/h+\lambda},\qquad
+  g(m)=L\,\mathrm{ReLU}\!\left(\gamma\odot m/s(m)+\beta\right)+c,
+  \qquad f_i=z_i+g(m).
+\]
+The normalization floor $\lambda$ is positive, $\gamma,\beta\in
+\R^h$ are learned affine parameters, and $L\in\R^{C\times h},c\in
+\R^C$ expand the result. This is the additive
+\href{https://arxiv.org/abs/1904.11492}{global context}
+path in the \href{https://github.com/huggingface/pytorch-image-models/blob/3832dfe21084ead36484f368c172be48c8987038/timm/layers/global_context.py}{pinned implementation}.
+We require bounded inputs in a product box with an interior.
+
+In the channel partition each site holds half of every token.
+In the token partition each holds half of the complete tokens.
+In either case each site must return exactly its own portion of
+all $f_i$. Count the worst-case number of communicated bits
+including requests and any data-bearing control. There is no
+free replica. Arbitrary fusion, recomputation and interactive
+binary protocols are allowed. The accuracy requirement in the
+next section is maximum absolute error $\eps$ on the unrounded
+output. A finite BF16 result follows separately.
+
+\section{A prediction from the shared input}
+
+\begin{theorem}\label{th:placement}
+Suppose each channel half of the stacked score and centered
+projection has rank $1+r$, and each half of the expansion
+has column rank $h$. Assume nonzero normalization gains.
+At some common interior token $z_i=z_0$ all pre-ReLU signs are
+strict, at least one positive coordinate has $m_j\ne0$, and
+$e$ is the smaller of $r$ and the number of positive coordinates.
+With $D=\bits(1/\eps)$ the channel communication satisfies
+\[
+       [2(N-1)+r+e]D-O(1)\ \le C_{\rm ch}(\eps)
+                      \le [2(N-1)+2r]D+O(1).
+\]
+The token partition satisfies $C_{\rm tok}(\eps)\le(2r+1)D+O(1)$.
+Constants depend on the fixed graph and domain.
+\end{theorem}
+
+\begin{proof}[Constructions]
+For channel placement, exchange the $N-1$ score differences
+against one token on each side. Both sites can compute $p$.
+Exchange the two centered projected contributions of dimension
+$r$. For token placement each site can compute its local log
+mass and local projected mean. One sends both to the other.
+The recipient combines the means and sends back the global
+centered vector of dimension $r$. On bounded domains the operations
+are Lipschitz, including normalization with a positive floor.
+Each of these scalars costs $D+O(1)$ bits at fixed dimension.
+\end{proof}
+
+\begin{proof}[Converse]
+Each site can subtract its input from its portion of one output,
+recovering the corresponding coordinates of $g$ to the same
+tolerance. Use a scalar phase
+\[
+           \Phi=\xi^\top g_X(m)+\zeta^\top g_Y(m)
+\]
+with small local probes $\xi,\zeta$ at the two sites. The
+\href{observable-interactions-across-an-accelerator-cut.pdf}{mixed derivative bound}
+extends to two output sites. On any terminal rectangle the
+estimated phase is the sum of a local function on each side.
+The exponential of the negative estimate therefore factors
+into two unit-modulus multipliers. The same oscillatory integral
+estimate applies. With fixed dimensions the scalar error changes
+only by a constant factor.
+
+\paragraph{Independent variations at the producer.}
+By the two rank conditions on the input, a linear right inverse
+on each side independently realizes small changes of its local
+score and projected value in $E$. Use zero-sum score perturbations
+$\alpha,\beta'$ over the $N$ tokens. Write the two projected
+value perturbations as means $u,v\in E$ and zero-sum deviations
+$a_i,b_i'\in E$. Locally
+\[
+   m=m_0+u+v+\sum_i \mathrm{softmax}(\alpha+\beta')_i(a_i+b_i').
+\]
+This change of coordinates uses only variations of the original
+token entries. Neither projected field is granted as a new input.
+
+\paragraph{Spatial directions.}
+At zero perturbation the derivatives in scores and deviations
+vanish. The derivative of softmax on the zero-sum subspace is
+$I/N$. The mixed blocks coupling $\alpha$ to $b_i'$ and $a_i$
+to $\beta'$ each have rank $N-1$ whenever the gradient of
+the scalar readout in $m$ is nonzero. Indeed, restrict the
+deviations to one channel direction with nonzero derivative.
+Each block is then a multiple of the identity on the zero-sum
+space. There are no cross terms with the two means or probes
+at this point.
+
+\paragraph{Mean directions.}
+Let $J_X,J_Y$ denote the derivatives of the two output pieces in
+$m\in E$ and $H$ the Hessian of the scalar phase in $m$.
+The remaining mixed block has the form
+\[
+                   \begin{pmatrix} H & J_Y^\top\\ J_X&0\end{pmatrix}.
+\]
+The two Jacobians have rank $e$ and the same kernel $K$.
+Indeed $m\mapsto m/s(m)$ has a positive definite derivative
+on $E$ since $\lambda>0$. Selecting any proper subset of the
+centered coordinates gives independent rows, and either expansion
+half is injective on the hidden vector. The gains do not remove
+a row.
+
+Choose probes to isolate one active coordinate with $m_j\ne0$
+up to a small nonzero scaling and a constant. This is possible
+by the expansion rank. The scalar function is then
+$q(m)=d^\top m/s(m)$ up to a constant for a nonzero $d\in E$
+with $d^\top m\ne0$. Its gradient is nonzero. For $w_0\in K$
+the derivative of $q$ vanishes along $w_0$. Substituting
+$d^\top w_0=(d^\top m)(m^\top w_0)/(h s^2)$ into the second
+derivative gives
+\[
+ w_0^\top H w_0=
+ -\frac{d^\top m}{h s^3}
+ \left(\norm{w_0}_2^2-\frac{(m^\top w_0)^2}{h s^2}\right).
+\]
+Since $h s^2=\norm m_2^2+h\lambda$, this form is definite on
+$K$. A right null vector $(w_0,\eta)$ of the mixed block has
+$w_0\in K$ and $Hw_0+J_Y^\top\eta=0$. Multiplying by
+$w_0^\top$ forces $w_0=0$. The block therefore has rank $r+e$.
+Adding the spatial directions proves the claim.
+\end{proof}
+
+The curvature term matters. An inactive ReLU coordinate can
+remove an output derivative while its influence through the
+normalization scale still forces communication. If the readout
+is constant, or one site can generate the entire token without
+communication, this argument no longer applies.
+
+\section{A check fixed before the weights were inspected}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/12a860199448efef6a0db3603888cee94ba82463/data/global-context-cut-20261226/README.md}{frozen test}
+selects the first additive context operator in GCResNet-50t.
+It uses $N=4096$, $C=64$, $h=8$, $\lambda=10^{-6}$ and the
+input box $[0,2]^{64N}$. The all-ones input was specified in
+advance. The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/certificate.json}{rank and sign certificate}
+uses the actual FP32 coefficients as exact numbers. It confirms
+rank eight for both input and both output checks. Six coordinates
+are active, all off center. The prediction thus gives
+\[
+     8203D-O(1)\le C_{\rm ch}(\eps)\le8204D+O(1),
+     \qquad C_{\rm tok}(\eps)\le15D+O(1).
+\]
+These are asymptotic statements. A different argument is needed
+for a finite operating point.
+
+\section{A finite witness without a derivative approximation}
+
+On the first 32 channels take $x_i=\one+\sigma_i u$ and on
+the others $y_i=\one+\tau_i v$, with signs $\sigma_i,\tau_i$
+in $\{-1,+1\}$. Entries of $u$ alternate $1/2,-1/2$. Entries
+of $v$ equal half the corresponding score weight's sign, choosing
+positive for zero. All these inputs are BF16 values. Let both
+sign strings be balanced. Write $d_0$ for their Hamming distance
+and $\rho=1-2d_0/N$. With $a=\tanh(w_X^\top u)$ and
+$b'=\tanh(w_Y^\top v)$, token weights are proportional to
+$(1+a\sigma_i)(1+b'\tau_i)$. Thus the two displacements of the
+weighted mean from one are
+\[
+           u\,\frac{a+\rho b'}{1+\rho a b'},\qquad
+           v\,\frac{b'+\rho a}{1+\rho a b'}.
+\]
+Only the distance matters for the update. The residual also
+depends on the site's own sign, which it knows.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md}{interval calculation}
+checks all 1793 even distances from 512 to 4096. At every such
+distance at least 121 of 128 channel and local-sign cases change
+after rounding the final sum once to nearest BF16. Every rounding
+interval is unambiguous. A separate
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/audit.json}{four-type calculation}
+agrees on all 229504 change indicators.
+
+\paragraph{Counting transcripts.}
+Use diagonal inputs $\sigma=\tau$. If two diagonal inputs give
+the same transcript then crossing them gives that transcript
+as well. Each site has the same local input it had at one of
+the two diagonal points. Both signs occur. Therefore all
+diagonal strings in a transcript are within distance 511
+of any one of them. The required number of transcripts for
+$B_0$ independent instances is at least
+\[
+        \left(\frac{\binom{4096}{2048}}
+                   {\sum_{j=0}^{511}\binom{4096}{j}}\right)^{B_0}.
+\]
+Indeed the distance restriction holds in every instance even if
+the encoder jointly processes the batch. Taking the ceiling of
+the binary logarithm gives 1872 bits for one and 29945 for
+sixteen. No output approximation error is allowed relative to the
+specified BF16 reference.
+
+For whole tokens, each site sends three counts of the four
+possible joint token types. Each count is in $[0,2048]$, so
+36 bits per direction suffice. Both sites know the total of
+each type and can evaluate the same reference. This upper
+bound is specific to the four types.
+
+\section{Finite accuracy over the entire input box}
+
+This extension followed the frozen tests. Use the unrounded
+reference and a common absolute error tolerance. For every
+crossing above, the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/transfer.json}{certified half-gap}
+in maximum norm is at least $0.231666561$. Thus the same
+channel lower bound holds on the full box at every smaller
+tolerance. No distribution is assumed.
+
+\paragraph{A fixed-width protocol for all inputs.}
+At each site subtract the score at the all-ones vector.
+Compute the log of the mean exponential of these centered scores
+and the weighted local mean of $PB(z_i-\one)$.
+The constant $P(B\one+b)$ is public. Let
+$B_*=\norm{PB}_{\infty\to\infty}$ be the largest absolute
+row sum. The two scalar ranges required for the log mass and
+the projected coordinates are bounded by $\norm w_1$ and
+$B_*$ respectively, both at most 16 here.
+
+Quantize each sent scalar to one of $2^W$ uniform midpoints in
+$[-16,16]$. Its error is at most $\Delta=16\cdot2^{-W}$.
+One site sends its log mass and seven centered coordinates.
+The other forms a convex combination of the two means using
+the sigmoid of the log-mass difference, valid because the
+two halves are equal in size. It sends back seven global
+coordinates. The eighth is always minus the sum of the others.
+
+The first reconstruction costs at most $7\Delta$ in maximum
+norm. The sigmoid derivative is at most $1/4$, so the mass
+error costs at most $B_*\Delta/2$ more. Combining the first
+seven coordinates keeps each in $[-16,16]$. Quantizing the
+reply adds at most $7\Delta$. In Euclidean norm the derivative
+of the normalization before gains is bounded by
+$1/\sqrt\lambda=1000$. Since $\sqrt8<3$, the maximum per-entry
+error is bounded by
+\[
+  3000\norm L_{\infty\to\infty}\norm\gamma_\infty
+            (14+B_*/2)\Delta
+       \le 3807686\cdot2^{-W}.
+\]
+Only communicated scalars are approximated in this construction.
+For $W=32$, either comparison below applies to sixteen independent
+windows on a link carrying 256 bytes per transfer, with data
+packed separately by direction.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Same input and accuracy on both sides of each row & Channels & Tokens\\
+\midrule
+Four token types, exact final BF16 & $\ge15$ & $\le2$\\
+Full box, $3807686\cdot2^{-32}\le\eps<0.231666561$ & $\ge15$ & $\le4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The full-box comparison does not imply identical rounding on
+that box. Both comparisons count communication, excluding local
+arithmetic and memory service. A single instance need not show
+the same gap after rounding to whole lines.
+
+\paragraph{When to change placement.}
+Specify the input and required output partitions at production.
+A direct swap of half the independent sign fields each way over
+sixteen instances would itself need 32 lines. For unrestricted
+BF16 channels the corresponding uncompressed swap costs much more.
+A layout conversion can therefore dominate. The operator boundary
+permits arbitrary bounded token inputs. Reachability from images,
+other bottleneck stages and hardware time are separate questions.
+\end{document}

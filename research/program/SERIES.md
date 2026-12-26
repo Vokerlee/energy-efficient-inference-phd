@@ -148,7 +148,8 @@ both spatial orders matter, even with [replay](history/V2.md#v2-192).
 change the route. [Nested reads](history/V1.md#v1-046) share a
 record [chosen after reuse](history/V5.md#v5-026).
 [Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
-checks differ in scope.
+checks differ. [Global context](history/V3.md#v3-021) tests
+private input coordinates after fusion.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

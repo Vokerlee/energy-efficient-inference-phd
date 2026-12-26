@@ -35,7 +35,7 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive a constructive decision for an actual shared producer.
+**Missing.** Generalize the placement method beyond two fixed layouts.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -66,13 +66,16 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive the private variables of a trained fused graph.
+**Missing.** [Shared context](../applications.md#shared-source-context)
+checks the input. Incorporate the neighboring placements.
 
 **Reviewed through.** [V2-193](history/V2.md#v2-193).
 
 ## V3
 
-**Answer.** A [decoder transfer](history/V3.md#v3-020) predicted
+**Answer.** [Shared context](history/V3.md#v3-021) predicted a
+placement separation through two trained projections and a
+nonlinear residual. A [decoder transfer](history/V3.md#v3-020) predicted
 a memory exclusion after skip and ReLU. The [earlier test](history/V3.md#v3-019)
 used another filter on known geometry.
 A stable aggregate width does not imply stable
@@ -96,10 +99,9 @@ show when ordinary scheduling can match a floor or need fallback.
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-**Missing.** Determine when the programmed interface predicts
-a decision for inputs constrained by the complete prefix.
+**Missing.** Decide when upstream production preserves the gain.
 
-**Reviewed through.** [V3-020](history/V3.md#v3-020).
+**Reviewed through.** [V3-021](history/V3.md#v3-021).
 
 ## V4
 
@@ -126,7 +128,7 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Test the nonlinear claim when the fields share a producer.
+**Missing.** Compare the resulting design to the best legal remapping.
 
 **Reviewed through.** [V4-029](history/V4.md#v4-029).
 
