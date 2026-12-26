@@ -142,7 +142,8 @@ need timely ports. The suffix cannot hold partial sums.
 and [fused outputs](history/V2.md#v2-193). A [layout effect](history/V3.md#v3-021)
 can [disappear](history/V3.md#v3-022) with a new receiver.
 [Joint synthesis](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
-and [message order](history/V1.md#v1-047) price what remains.
+and [exchange order](history/V1.md#v1-047) price
+[late corrections](history/V5.md#v5-028).
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs

@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{How many corrections must wait for activation rounding?\\
+\large Choosing fixed and adaptive routes after an early matrix product}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A global operation returns a channel update after a matrix unit
+could already have processed the local activations. If the update
+is simply added before a linear map, one broadcast can correct
+every output position. Rounding between the update and the matrix
+can break this property. Which routes can be prepared from the
+activations, and how many still have to adapt to the reply?
+
+We derive the exact trade between these capabilities for a
+specified additive output interface. An arbitrary early prediction
+of the result is allowed. A linear price for both resources admits
+a rank optimization. A hard capacity can demand a different
+design, and even a three-bit fractional input gives a hard
+selection problem.
+
+\section{An observable contract}
+
+There are $N$ positions, $d$ input channels and $p$ output
+channels. At the preparation boundary the weights and local
+activations are known. A late decision selects one column
+$a_j$ of final activation codes from each public finite set
+$\mathcal A_j\subset\R^N$. Assume the choices can occur
+independently. The required matrix of accumulators is
+\[
+             F(a)=\sum_{j=1}^d a_j w_j^\top ,
+             \qquad w_j\in\R^p .
+\]
+Thus $w_j^\top$ is row $j$ of the weight matrix. A column menu
+can result from adding one late shift to a whole channel and
+rounding each position. The result is exact and precedes any
+further clipping. The algorithm can see the menus before the
+decision, including the distribution of fractional parts.
+
+\paragraph{Two resources.}
+Before the reply choose an arbitrary baseline $C\in\R^{N\times p}$
+and a matrix $U$ with at most $k$ columns. A legal completion is
+\[
+       F(a)=C+U H(a)+\sum_{\ell=1}^{h} b_\ell(a)c_\ell(a)^\top .
+\]
+Each column of $U$ describes a fixed spatial distribution of
+one late output vector. An adaptive term can also choose its
+spatial distribution after the reply. All late quantities can
+be arbitrary functions of the choices. Count the number of terms,
+allowing real coefficients and arbitrary linear combinations.
+This is a capability model. An instruction restricted to binary
+masks, or a pipeline with bounded fan-in, must separately realize
+the factors. A second full matrix product is outside this interface.
+
+\section{The exact resource curve}
+
+Choose any reference $a_j^0\in\mathcal A_j$ and write
+\[
+ V_j=\spn\{a-a_j^0:a\in\mathcal A_j\},\quad
+ d(J)=\dim\sum_{j\in J} V_j,\quad
+ r(J)=\dim\spn\{w_j:j\in J\}.
+\]
+These dimensions are independent of the references. Complements
+are taken in $\{1,\ldots,d\}$. Zero weights can be discarded.
+
+\begin{theorem}\label{curve}
+The minimum worst-case number of adaptive terms with at most
+$k$ fixed distributions is
+\[
+ \boxed{\quad h(k)=\min_J\left((d(J)-k)_++r(J^c)\right),\qquad
+                   (x)_+=\max\{x,0\}.\quad}
+\]
+The baseline $C=F(a^0)$ is always optimal. With no adaptive terms
+one needs the joint spatial span of all active channels.
+\end{theorem}
+
+\begin{proof}[Construction]
+For a chosen $J$, take a basis of $\sum_{j\in J}V_j$.
+Preassign up to $k$ of its vectors as columns of $U$.
+The remaining basis vectors can use adaptive slots. Expand the
+changes from $J$ in this basis. For all other channels expand
+the weights instead, in a basis of their $r(J^c)$-dimensional
+output span. The coefficients of that basis are spatial
+vectors computed after the reply. These two expansions realize
+the displayed count. They also show what the two kinds of
+routes carry.
+\end{proof}
+
+\begin{proof}[Converse for arbitrary early results]
+Fix $U,C$. Let $P$ be a projection to quotient coordinates with
+$\ker P=\operatorname{im} U$. The projected difference
+$P(F(a)-C)$ has rank at most $h$. Make a finite set of labeled
+pairs
+\[
+        \big(P(a_j-a_j^0),w_j\big),\qquad a_j\in\mathcal A_j.
+\]
+Let $t$ be the maximum size of a selection independent on both
+sides. It selects distinct channels since their right vectors
+would otherwise repeat.
+
+For each selected channel use either the indicated alternative
+or its reference. All $2^t$ corners are legal. Choose $t$ row
+and $t$ column indices witnessing independence on the left and
+right. On this minor the projected difference has form
+\[
+             D+L\operatorname{diag}(\lambda_1,\ldots,\lambda_t)R^\top
+\]
+with $L,R$ invertible and $\lambda_j\in\{0,1\}$. The determinant
+is affine in each variable separately, since each change has
+rank one. The coefficient of the product of all variables is
+$\det L\det R$, independent of the early prediction inside $D$.
+It is the alternating sum over the corners. Some legal corner
+therefore has rank at least $t$. This argument includes a
+baseline outside the set of possible matrix products.
+
+By \href{which-positions-to-aggregate-before-transmission.pdf}{two-matroid intersection},
+$t$ equals the minimum sum of the left rank of a subset of pairs
+and the right rank of its complement. If some but not all pairs
+of one channel are on the left, move all of them to the right.
+The right rank stays unchanged. Hence
+\[
+ t=\min_J\left(\dim P\left(\sum_{j\in J}V_j\right)+r(J^c)\right).
+\]
+The first term is at least $(d(J)-k)_+$. This proves the lower
+bound. It also shows precisely where a correlated choice can
+invalidate it. Independent extrema of single channels alone
+do not certify the necessary corners.
+\end{proof}
+
+\paragraph{Relation to matrix completion.}
+The rank-one connection to matroid intersection is classical.
+See \href{https://arxiv.org/abs/0907.0774}{Ivanyos, Karpinski and
+Saxena, introduction and Theorem 1.1} for affine matrix completion,
+and \href{https://page.math.tu-berlin.de/~felsner/Lehre/SemMatS/Literatur/Schrijver-41%3AMatIntersection.pdf#page=3}{Schrijver, Corollary 41.1c}
+for independent representatives. Here the coefficients of
+different changes of the same channel cannot vary freely.
+The finite-corner argument and the optimization over the early
+spatial subspace yield a trade between two timed capabilities.
+
+\section{Why replacing a capacity by a price can fail}
+
+For positive integer prices $\alpha,\beta$, minimize
+$\alpha k+\beta h(k)$. For fixed $J$ the minimum over $k$
+is at either $0$ or $d(J)$. The resulting problem is
+\[
+       \min_J\{\min(\alpha,\beta)d(J)+\beta r(J^c)\}.
+\]
+It is another two-matroid intersection value. Write
+$q=\min(\alpha,\beta)$. In a direct sum of $q$ copies of
+the spatial space, place each basis vector of $V_j$ separately
+in every copy. In a direct sum of $\beta$ copies of the output
+space, do the same for $w_j$. Include every pairing of left
+and right copies within each channel. In a minimum rank
+partition, if all left vectors of a channel occur on the
+left, move that whole channel left. Otherwise one absent left
+vector forces every right copy to occur on the right, and
+the whole channel can move right. This gives the formula and
+an algorithm polynomial in the expanded size.
+
+Consider two independent weights, with both spatial spans
+equal to $\R^3$. For $k=0,1,2,3$ the adaptive requirements
+are $2,2,1,0$. With two fixed slots the best design needs
+one adaptive slot. No positive weighted sum selects $(2,1)$
+since the segment from $(0,2)$ to $(3,0)$ lies below it.
+Rounding a price-optimal choice can therefore lose a feasible
+design.
+
+\section{A hard limit with three fractional bits}
+
+\begin{theorem}
+For explicitly given rational menus and weights, deciding whether
+$h(k)\le H$ is NP-complete. This holds even for dense weights
+with entries one and two, three fractional bits, a single scalar
+shift per channel, and output activation codes zero or one.
+\end{theorem}
+
+\begin{proof}
+A subset $J$ and the two ranks certify a positive instance in
+polynomial time. Reduce from minimum bisection on a cubic graph,
+using the
+\href{https://users.monash.edu/~nwormald/papers/bisdreg.pdf#page=2}{bounded-degree hardness result cited by D\'iaz, Serna and Wormald}
+from \href{https://doi.org/10.1007/BF02579448}{Bui et al.}
+
+For a graph with $n$ vertices and $d$ edges assign three spatial
+positions to each vertex, one input channel to each edge and
+$k=3n/2$. Take the $d$ by $d$ weight matrix
+$I+\one\one^\top$, which is invertible. In an edge channel
+place the fractions $1-q/8$, $q=1,\ldots,6$, on the six positions
+of its endpoints, in any fixed order. Place zeros elsewhere.
+Add a shift $t/8$ with $t\in\{0,\ldots,6\}$ and take the floor.
+The resulting column consists of the first $t$ endpoint indicators
+summed together. Consecutive choices differ by one unit vector.
+Thus $d(J)=3|V(J)|$ for the vertex set incident to edge set $J$,
+and $r(J^c)=d-|J|$.
+
+Put $s=n/2$. Theorem~\ref{curve} gives
+\[
+ d-h(3s)=\max_J\big\{|J|-3(|V(J)|-s)_+\big\}.
+\]
+If more than $s$ vertices are used, deleting the excess can lose
+at most three edges per deleted vertex. If fewer are used, pad
+to $s$. Conversely take all induced edges of a maximizing
+$s$-vertex set. The expression is therefore exactly the largest
+induced edge count $e_s$ of a half. The minimum bisection has
+$3s-2e_s$ crossing edges. Comparing it with a bound $B$ amounts
+to testing $h(3s)\le d-\lceil(3s-B)/2\rceil$.
+
+This construction even admits binary spatial routes at the
+optimum. Use fixed singleton routes on the selected half of
+the positions. For each edge not internal to it, one adaptive
+prefix mask distributes its weight row. All outputs are integer.
+Thus the obstruction to selection is present without exotic
+linear decoding.
+\end{proof}
+
+\section{Interpreting the graph before adding hardware}
+
+\paragraph{Exact shift after quantization.}
+For integer codes $x_{ij}$ and a common channel shift $g_j$,
+retaining $x_{ij}+g_j$ without clipping gives only the all-ones
+direction. A single broadcast of the projected shift suffices.
+If the shift is fractional and the final quantizer is the floor,
+$\lfloor x_{ij}+g_j\rfloor=x_{ij}+\lfloor g_j\rfloor$ still holds.
+An exact half-step under ties to even instead exposes parity.
+
+\paragraph{Quantization after the shift.}
+For $x_{ij}=m_{ij}+f_{ij}$, $m_{ij}$ integer and $0\le f_{ij}<1$,
+a shift in $[0,1)$ adds the carry
+$\mathbf1\{f_{ij}\ge1-g_j\}$. With a full sweep the span for
+a channel consists of the indicators of its distinct nonzero
+fractional classes. With a restricted menu use differences only
+at reachable thresholds. Clipping also creates classes at the
+ends. These are different numerical contracts. The theorem
+does not authorize changing the order of quantization.
+
+\paragraph{Late masks versus late work.}
+With one nonzero weight row and $N$ distinct phases, $N$ fixed
+directions may be necessary while one adaptive mask suffices.
+Generating that mask can still require inspecting every phase.
+With many independent channels the adaptive construction may
+need one dense addition per channel at each output position.
+A normal delayed matrix pass may be faster. The next comparison
+must charge mask formation, retention through the reply, output
+traffic, vector additions and the best ordinary matrix program.
+The resource theorem does not price any of them implicitly.
+\end{document}

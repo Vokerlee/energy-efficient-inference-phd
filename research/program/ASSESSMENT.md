@@ -131,9 +131,9 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [Two linear reads](history/V5.md#v5-027) determine
-an optimal message partition at high accuracy. The solution uses
-existing operations. [A whole block](history/V5.md#v5-025) has a finite
+**Answer.** [Fixed and adaptive routes](history/V5.md#v5-028) trade
+exactly under independent choices. [Two reads](history/V5.md#v5-027)
+give a compiler partition. [A whole block](history/V5.md#v5-025) has a finite
 storage exclusion. [Reversible records](history/V5.md#v5-026)
 lower the scratch reservation without proving a time gain.
 [Source order](history/V5.md#v5-023) trades capacity for transfers. [Placement](derivations/activation-record-placement.md)
@@ -157,6 +157,6 @@ static preparation from service at mixed lengths.
 [Two reductions](history/V5.md#v5-024) can reverse the program
 ranking. A larger local ring needs no extra feeder.
 
-**Missing.** Locate a binding finite resource after full fusion.
+**Missing.** Compare the route curve to executable schedules.
 
-**Reviewed through.** [V5-027](history/V5.md#v5-027).
+**Reviewed through.** [V5-028](history/V5.md#v5-028).
