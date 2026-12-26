@@ -6,6 +6,7 @@
 
 [Shared residual input](results.md#identity-path-storage) distinguishes
 the branch that preserves a value from the branch that forces a delay.
+[Two read widths](results.md#two-read-widths) derives an exact code from both.
 
 [Adaptive source replay](results.md#adaptive-spatial-replay) and
 auxiliary transfers obey the same combined growth law under

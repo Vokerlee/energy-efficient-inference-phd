@@ -18,7 +18,9 @@ the receiver test adds to static graph widths.
 
 [TAESD](../applications.md#taesd-residual-output) tests a new receiver.
 [The whole block](../applications.md#taesd-shared-input) then couples
-both paths to a single input. [Two reductions](../results.md#neighboring-reductions)
+both paths to a single input. [One record](../results.md#two-read-widths)
+answers all later scale queries while preserving the original bypass.
+[Two reductions](../results.md#neighboring-reductions)
 change the best of two schedules. [Graph feasibility](derivations/producer-order-decision.md)
 must be checked before either result supports hardware.
 

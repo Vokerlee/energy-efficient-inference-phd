@@ -22,6 +22,8 @@ attains every cut under an equal-alphabet condition.
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
 also prices prefixes. These constructions describe different
 routes to meeting the same kind of receiver obligation.
+[Several read widths](../results.md#two-read-widths) admit a
+packing criterion and a code when the reads are nested.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -33,9 +35,9 @@ routes to meeting the same kind of receiver obligation.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive both obligations from a graph after legal fusion.
+**Missing.** Show which read obligations survive legal fusion.
 
-**Reviewed through.** [V1-045](history/V1.md#v1-045).
+**Reviewed through.** [V1-046](history/V1.md#v1-046).
 
 ## V2
 

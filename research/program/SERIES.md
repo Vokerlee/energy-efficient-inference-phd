@@ -140,7 +140,9 @@ need timely ports. The suffix cannot hold partial sums.
 **Conclusion.** [Both orders](history/V1.md#v1-045) price packets,
 [one](history/V1.md#v1-044) with free delivery.
 [Resources](history/V5.md#v5-023) depend on
-[reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025). [Retiming](history/V4.md#v4-027) needs
+[reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025).
+[Nested reads](history/V1.md#v1-046) can share one record.
+[Retiming](history/V4.md#v4-027) needs
 [a justified width](history/V4.md#v4-028).
 Each graph needs a route preserving
 [observable distinctions](history/V2.md#v2-162). [Early information](history/V2.md#v2-167) can save

@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a single reversible record expose every needed quantized answer through a short field?
-- **Known.** [The whole block](../applications.md#taesd-shared-input) trades 84,224 bytes against wider first taps. The raw skip record is 128 bytes. The separate first-convolution record is 41 bytes.
-- **Next.** Derive an exact criterion for a fixed first field and lossless second read. Construct a bounded-group code or show which requirement fails. Compare raw reuse, separate quantization and ordinary packing with the same input alphabet.
-- **Stop.** A shorter logical operand alone does not establish a physical gain. Keep the compiler result if line service or decoding eliminates the case for hardware.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the proposed common record reduce a binding physical resource after the best compiler reuse?
+- **Known.** [The grouped code](../results.md#two-read-widths) can retain a reversible 125-byte record but read 41 bytes for every dynamic scale. Decoding involves group ranks and zero positions.
+- **Next.** Check the bitwise promise and search for a simpler layout attaining the same line service. Account for staging, bypass rereads, endpoint overlap and a competing direct lane codec.
+- **Stop.** A compiler layout matching the service removes the need for that hardware claim. A line advantage without a binding port or decode budget does not justify cycle predictions.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared-input delays force storage. | Synthesize a common code. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Read widths follow profile class sizes. | Identify the requirements surviving fusion. |
+| [V2 · Unity](ASSESSMENT.md#v2) | A single record serves two paths. | Identify the binding resource for both. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
 | [V5 · Application](ASSESSMENT.md#v5) | One residual input excludes 84 KiB. | Compare exact designs at equal service. |

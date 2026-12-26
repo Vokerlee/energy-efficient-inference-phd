@@ -7,6 +7,28 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two read widths
+
+[Proof and construction](../notes/core/two-read-widths-for-one-activation.pdf) · [TeX](../notes/core/two-read-widths-for-one-activation.tex) ·
+[Common input](#identity-path-storage)
+
+Group words by the entire tuple of answers required through the
+first read. With s further bits for a lossless reader, a class of
+m words needs ceil(m / 2^s) first-field labels. The sum must fit.
+The same packing argument works from the last read back for
+several nested fields. Even matching the two alphabet sizes
+does not determine the answer.
+
+For four BF16 words in the specified signed dyadic window the
+minimum first field is 20 bits. At that width the minimum
+supplement is 42 bits. Independent five-bit decoders fail even
+with 44 extra bits. A group rank and offsets give a 41-byte tap
+field and an 84-byte supplement for a site of 64 lanes including
+one shared exponent in the first field. This is a fixed-format
+software construction. Its read widths do not include physical
+transaction or decoding costs. A receiver requiring only the
+final output can allow different representations.
+
 ## Identity path storage
 
 [Proof](../notes/core/what-an-identity-path-keeps-live.pdf) · [TeX](../notes/core/what-an-identity-path-keeps-live.tex) ·
