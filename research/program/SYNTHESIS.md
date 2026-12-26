@@ -12,6 +12,10 @@ Each section links a general claim to a proof or a specific comparison.
 Stop at the first level that answers the question. Follow a link to
 challenge a premise, recover a number or test a change of scope.
 
+[A complete decision](derivations/early-matrix-work.md)
+connects the numerical question to instruction budgets and
+a condition for rejecting a hardware change.
+
 ## Which costs can share a budget?
 
 The central question is which hardware resources two operations

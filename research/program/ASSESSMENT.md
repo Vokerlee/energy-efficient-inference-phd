@@ -109,15 +109,12 @@ arithmetic check through all logits. A serial control ties.
 
 ## V4
 
-**Answer.** [A matched pair](history/V4.md#v4-028) rules out prediction
-from edges, widths, tap ranks and weight histograms alone.
-[Private operands](history/V4.md#v4-029) give a two-direction
-law after arbitrary interaction. Row-space volume prices uniform
-error and joint row span prices exact products.
-Locating saved columns in the explicit record model uses known
-shared-fanout retiming. [FP4 widths](../results.md#scale-storage-and-access)
-and [late scale](../results.md#late-activation-scale)
-also distinguish numerical rules from access assumptions.
+**Answer.** [Matched filters](history/V4.md#v4-028) defeat
+structural tests. [Private operands](history/V4.md#v4-029)
+give a directional price despite interaction. Retiming has
+a classical control. [FP4](../results.md#scale-storage-and-access)
+and [scales](../results.md#late-activation-scale)
+distinguish arithmetic from access assumptions.
 
 **Basis.** [Score proof](../results.md#score-observations),
 [static caching](../../literature/papers/2016-wang-sequential-coding.md),
@@ -136,7 +133,9 @@ survives arbitrary prediction menus and reassignment.
 [Interface widths](history/V4.md#v4-031) match classical gradient
 spans to global bit rates, simultaneously on a tree.
 
-**Missing.** Relate the information price to attainable implementation costs.
+**Missing.** [Comparison](derivations/early-matrix-work.md#what-survives-comparison-with-established-methods)
+separates past-scale prediction and sequential coding from
+local matrix issues. Challenge the allowed lane operations.
 
 **Reviewed through.** [V4-031](history/V4.md#v4-031).
 

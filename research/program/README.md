@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which matrix work can proceed before the activation scale?
+
+[Read the complete argument](derivations/early-matrix-work.md)
+from a vector reduction to exact digits, matrix issues, refill
+addresses and a decision against an extension for the illustrated
+workload. This is the shortest path through the current evidence.
+The broader communication and spatial results below supply other
+models and controls.
+
 ### Which communication survives compilation?
 
 [After the reply](../results.md#fixed-and-adaptive-corrections)
