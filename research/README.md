@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Delayed rounding](results.md#fixed-and-adaptive-corrections)
+gives an exact capability curve for joint quantization and matrix
+execution. Arithmetic and service costs limit its interpretation.
+
 [Exchange order](results.md#the-price-of-sending-before-pairing)
 changes the price with both owners fixed. [Final interactions](results.md#final-interactions)
 bound arbitrary messages. [Joint synthesis](results.md#choosing-positions-jointly)

@@ -13,7 +13,9 @@ to record an answer.
 can reduce 64 transfers to at most 34 at fixed input and output
 owners on a specified BF16 family. A software schedule is sufficient.
 For unrestricted real inputs the proof uses the set of possible
-responses to an unknown query.
+responses to an unknown query. [After a late rounding choice](notes/core/how-many-corrections-must-wait-for-activation-rounding.pdf)
+the allowed number of fixed and adaptive corrections determines
+which early matrix results can be completed.
 
 **Why it happens.** [Matrix operands](notes/core/directional-communication-for-a-matrix-product.pdf)
 and [fused outputs](notes/core/observable-interactions-across-an-accelerator-cut.pdf)

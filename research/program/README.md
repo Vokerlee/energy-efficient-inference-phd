@@ -9,6 +9,12 @@ derivation collections remain reference material, not required startup reading.
 
 ### Which communication survives compilation?
 
+[After the reply](../results.md#fixed-and-adaptive-corrections)
+the matrix output may need correction. Independent channel
+menus give a trade between fixing the spatial distribution
+before the reply and choosing it afterwards. A weighted cost
+can miss a feasible architecture under a hard limit.
+
 [The value of a reply](../results.md#the-price-of-sending-before-pairing)
 can be isolated without changing who owns the answers.
 In a [trained example](../applications.md#context-message-order)

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can the reply save a physical resource after pricing storage, synchronization and ordinary software?
-- **Known.** [Message order](../applications.md#context-message-order) matters with identical final owners. Software can already implement the two exchanges.
-- **Next.** Price a delayed correction at a quantized projection. Compare an early matrix operation and a delayed epilogue with the best program retaining or replaying inputs. Require the same accumulator, resources and deadline.
-- **Stop.** A second exchange alone does not justify a new port. Preserve arithmetic and account for early output storage and clipping.
+- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a late correction be cheaper than waiting for the ordinary matrix unit?
+- **Known.** [The route curve](../results.md#fixed-and-adaptive-corrections) is exact for additive factors. A second [exchange](../applications.md#context-message-order) alone needs no new hardware.
+- **Next.** Compare a concrete quantized epilogue to retaining inputs, replay and the strongest ordinary vector schedule. Include the service of pending outputs and the effect of correlated decisions.
+- **Stop.** A low rank does not imply a fast program. Retain the software solution if the same service is already attainable.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | A reply can remove the interaction. | Price the state across it. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
 | [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
-| [V5 · Application](ASSESSMENT.md#v5) | Software can exploit feedback. | Locate a binding physical resource. |
+| [V5 · Application](ASSESSMENT.md#v5) | Fixed routes trade against adaptive ones. | Price the executable options. |
 
 ## Route through the work
 

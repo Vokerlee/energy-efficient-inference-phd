@@ -30,6 +30,31 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## Fixed and adaptive corrections
+
+[Theorem and construction](../notes/core/how-many-corrections-must-wait-for-activation-rounding.pdf) · [TeX](../notes/core/how-many-corrections-must-wait-for-activation-rounding.tex) ·
+[Classical rank completion](../literature/papers/2009-ivanyos-matrix-completion.md) ·
+[Representatives](../literature/papers/1942-rado-independent-transversal.md) ·
+[Bisection](../literature/papers/1987-bui-cubic-bisection.md)
+
+An arbitrary early matrix result can be corrected by distributing
+late output vectors. Some spatial distributions must be fixed
+before the choice. Others can depend on it. For independent
+channel menus, partition the channels. Pay the span of spatial
+changes for one part, reduced by the fixed capacity down to zero.
+Pay the weight row rank for the rest. The minimum sum is the
+exact number of adaptive terms. A reference product is optimal
+even against arbitrary early predictions.
+
+The proof finds legal finite corners exposing every needed
+rank. The compiler constructs both kinds of factors. Positive
+linear prices permit a matroid intersection formulation. A
+hard capacity can select an unsupported design, and the decision
+is NP-complete even for three-bit fractions and binary carries.
+A real-valued factor need not be a binary hardware mask. Its
+generation, storage and use must still be charged. Correlated
+shifts may remove the corners used by the converse.
+
 ## The price of sending before pairing
 
 [Program and proof](../notes/core/what-a-second-exchange-saves-at-fixed-output-owners.pdf) · [TeX](../notes/core/what-a-second-exchange-saves-at-fixed-output-owners.tex) ·
