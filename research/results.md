@@ -30,6 +30,33 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## Only the fused answers
+
+[Proof and programs](../notes/core/communication-after-a-global-reduction-is-fused.pdf) · [TeX](../notes/core/communication-after-a-global-reduction-is-fused.tex) ·
+[Separate outputs](#choosing-positions-jointly) · [Bit bound](#final-interactions)
+
+At each position a local answer can depend on a projection of
+the remote channels and on a common vector of pooled statistics.
+The final mixed derivative splits into position blocks and a
+correction of rank at most twice the summary width. When the
+direct derivative has full column rank, eliminate its pivots.
+Only interactions on the two hidden input kernels remain. The
+readout decides which of those interactions are visible.
+
+This yields both a lower bound against arbitrary coding and an
+equality test for a constructive program. For normalization of
+a linear mixture the extra rate is the rank of the cross product
+of the hidden images. For exponential pooling it is zero, one
+or two additional fields per position according to the residual
+score and value directions, under the stated readout condition.
+An anchor input resolves a cancellation that defeats a test on
+identical tokens. A constant readout is a counterexample to
+charging every computed moment.
+
+Here rate means bits divided first by log inverse target error
+and then by position count, in that order. No claim follows
+about fixed-width execution from this limit alone.
+
 ## Choosing positions jointly
 
 [Derivation and algorithm](../notes/core/which-positions-to-aggregate-before-transmission.pdf) · [TeX](../notes/core/which-positions-to-aggregate-before-transmission.tex) ·

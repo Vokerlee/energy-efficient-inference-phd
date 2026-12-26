@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Only final answers](results.md#only-the-fused-answers) separates
+the pointwise and remaining interactions without requiring their
+separate recovery. The rate test covers normalization and pooling.
+
 [Joint synthesis](results.md#choosing-positions-jointly) selects
 positions using two neighboring reads. A matching lower bound
 holds against arbitrary interactive messages.

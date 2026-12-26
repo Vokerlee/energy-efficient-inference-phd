@@ -28,6 +28,12 @@ and addition. The [full-domain comparison](../results.md#placing-a-common-source
 requires no independence between an estimated score and its own token.
 A layout conversion can defeat a local advantage.
 
+[A fused projection](../results.md#only-the-fused-answers)
+can already convey some or all of the information needed by a
+global read. Test the direct derivatives and restrict the pooled
+interaction to the two kernels. Match this price with an actual
+decomposition before treating it as an optimum.
+
 ### Which spatial orders are worth supporting?
 
 Use [the two endpoint ranges](../results.md#two-ordered-interfaces)

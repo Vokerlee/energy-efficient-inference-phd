@@ -66,6 +66,8 @@ to softmax followed by aggregation. Step 96 tests both output
 sites of a trained block with a common source and gives a
 finite-width placement decision. Step 97 turns two neighboring
 reads into an optimal choice of messages at high accuracy.
+Step 98 drops the requirement to return the projections. It
+derives the extra cost of a global operation in a fused graph.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -251,6 +253,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 95. [Observable interactions across an accelerator cut](core/observable-interactions-across-an-accelerator-cut.pdf) · [TeX](core/observable-interactions-across-an-accelerator-cut.tex) | A mixed derivative of the final result bounds arbitrary binary protocols. Recover the matrix law and determine the leading cost for every placement of one attention row. |
 | 96. [Placing a shared source before spatial pooling](core/placing-a-shared-source-before-spatial-pooling.pdf) · [TeX](core/placing-a-shared-source-before-spatial-pooling.tex) | A prediction on a trained context module survives shared inputs, LayerNorm, ReLU and addition. Compare two layouts at finite error over a full input box. |
 | 97. [Which positions to aggregate before transmission](core/which-positions-to-aggregate-before-transmission.pdf) · [TeX](core/which-positions-to-aggregate-before-transmission.tex) | Derive the optimum extra communication of softmax pooling with two required linear reads. Compute both the messages and a matching rank certificate from the graph. |
+| 98. [What does a global reduction add after fusion?](core/communication-after-a-global-reduction-is-fused.pdf) · [TeX](core/communication-after-a-global-reduction-is-fused.tex) | Project away the directions already visible pointwise. Match the remaining communication for normalization and exponential pooling even when only their final combinations are observed. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

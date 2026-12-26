@@ -151,6 +151,7 @@ record [chosen after reuse](history/V5.md#v5-026).
 checks differ. [Global context](history/V3.md#v3-021) tests
 private input coordinates after fusion. [Joint synthesis](history/V5.md#v5-027)
 selects positions by the remaining interaction.
+[Fusion](history/V2.md#v2-194) can remove that extra price.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

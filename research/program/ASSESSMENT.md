@@ -35,7 +35,7 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Extend [joint synthesis](history/V5.md#v5-027) to fused sums.
+**Missing.** Turn [fused rates](history/V2.md#v2-194) into a finite choice.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -45,13 +45,12 @@ and [grouped findings](SERIES.md#information).
 which inputs must remain distinct. The schedule determines which
 answers must coexist, which can be recovered and when. [One program](../results.md#storage-and-traffic-in-one-program)
 attains the bound for a live source under its stated conditions.
-[Final interactions](history/V2.md#v2-193) price both a matrix
-product and a nonlinear reduction under arbitrary communication.
-[Unfinished windows](history/V2.md#v2-190) give a lower
-bound through a vector stage and rounded output for any spatial
-order. [Adaptive replay](history/V2.md#v2-192) preserves the
-combined growth law via a code for several continuations. [Fixed histograms](history/V2.md#v2-191)
-can suffice without independent sites on a raster.
+[Final interactions](history/V2.md#v2-193) price the output.
+[After fusion](history/V2.md#v2-194), direct and hidden directions
+price normalization and pooling even when only sums survive.
+[Windows](history/V2.md#v2-190), [replay](history/V2.md#v2-192)
+and [fixed histograms](history/V2.md#v2-191) treat spatial order
+when packets are required.
 
 **Basis.** [Approximation](../results.md#distortion-under-limited-early-memory),
 [scale choice](../results.md#scale-choice-across-a-stream-boundary),
@@ -66,9 +65,9 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Account for reads when only sums survive.
+**Missing.** Bridge the asymptotic rule to a finite design.
 
-**Reviewed through.** [V2-193](history/V2.md#v2-193).
+**Reviewed through.** [V2-194](history/V2.md#v2-194).
 
 ## V3
 

@@ -1,0 +1,294 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\kerx}{K_x}
+\newcommand{\kery}{K_y}
+\title{What does a global reduction add after fusion?\\
+\large Communication through pointwise maps, normalization and pooling}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A global operation can couple every position to every other
+position. Its extra traffic can nevertheless vanish in a block
+whose outputs also depend on a pointwise projection. A compiler
+needs the price of the final result with both dependencies present.
+Adding the costs of two operator interfaces can give the wrong
+coefficient even when each cost is separately optimal.
+
+We give a test and a matching construction. For normalization after
+a linear mixture it prices one restricted matrix. For a normalized
+weighted mean the extra coefficient per position is zero, one or
+two under explicit visibility conditions. The outputs may contain
+only the sums of the pointwise and global paths.
+
+\section{The graph at a cut}
+
+Site $X$ initially knows vectors $x_i$, site $Y$ vectors $y_i$,
+$i=1,\ldots,N$. The inputs range independently over fixed compact
+boxes with interior. All dimensions other than $N$ are fixed.
+Take public maps
+\[
+ m=\frac1N\sum_{i=1}^N f(x_i,y_i)\in\R^d,\qquad
+ F^X_i=R_X(x_i,A y_i,m),\qquad F^Y_i=R_Y(B x_i,y_i,m).
+\]
+Here $A,B$ are matrices of full row ranks $a,b$ after deleting
+redundant rows, possibly zero. The output on each side need only
+be produced on that side. Neither $m$ nor $A y_i,B x_i$ is
+required as a separate output. For example $R_X$ can add a
+broadcast or multiply a local vector by a normalization factor.
+
+Allow arbitrary interactive binary protocols, charging all control
+which can carry data. Speakers and termination are determined
+by the public transcript. Local computation and recomputation are
+free. The worst-case total cost $C_N(\eps)$ gives maximum absolute
+error $\eps$ in all final entries. We study its lower and upper
+coefficients $\underline c_N,\overline c_N$ given by the liminf
+and limsup of $C_N(\eps)/\log_2(1/\eps)$ as $\eps\downarrow0$.
+This limit in accuracy is taken for each fixed $N$ first.
+
+\section{A test on the final outputs}
+
+Use any interior input at which the maps are smooth in a
+neighborhood. At every position require $D_2R_X$ and $D_1R_Y$
+to have full column rank. These are derivatives with the summary
+held fixed. Choose arbitrary local output probes $\xi_i,\zeta_i$.
+Define the scalar function with a temporary free summary $t$ by
+\[
+ L=\sum_i\big(\xi_i^\top R_X(x_i,Ay_i,t)
+            +\zeta_i^\top R_Y(Bx_i,y_i,t)\big).
+\]
+Put $w=N^{-1}\nabla_t L$ evaluated at $t=m$.
+Let $\kerx,\kery$ have columns spanning $\ker B,\ker A$,
+respectively. The relevant interaction orders are
+\[
+ r_i=\rk\big(\kerx^\top D^2_{xy}(w^\top f)(x_i,y_i)\kery\big).
+\]
+Here $w$ is held constant in this derivative. Its attainability
+through the specified readout is essential.
+
+\begin{theorem}\label{lower}
+For any such point and probes,
+\[
+ \underline c_N\ \ge\ N(a+b)+\sum_i r_i-2d.
+\]
+If $M$ positions are identical at the chosen point and their
+probes are identical, and $r$ is their common order, then also
+$\underline c_N\ge (M-1)(a+b+r)$.
+\end{theorem}
+
+\begin{proof}
+Use the
+\href{observable-interactions-across-an-accelerator-cut.pdf}{final derivative bound}
+with its
+\href{placing-a-shared-source-before-spatial-pooling.pdf}{two-site extension}.
+It bounds the lower bit coefficient by the mixed derivative rank
+of $\Phi=L(U,V,m)$ where $U=(x,\xi)$ and $V=(y,\zeta)$ are
+the two sets of variables. Probes can be scaled down together
+without changing rank. They do not appear in the program.
+
+Write $m_U,m_V$ for Jacobians. Holding $t$ fixed in the partial
+derivatives of $L$, the chain rule gives
+\[
+ D^2_{UV}\Phi
+ = L_{UV}+\sum_{j=1}^d L_{t_j}D^2_{UV}m_j
+  +\big(L_{Ut}+m_U^\top L_{tt}\big)m_V +m_U^\top L_{tV}.
+\]
+The last two terms each have rank at most $d$. The first two
+terms together are block diagonal by position. In block $i$,
+the probe-to-input and input-to-probe blocks are
+$(D_2 R_X)A$ and $B^\top(D_1 R_Y)^\top$.
+Their ranks are $a,b$ and their common probe block is zero.
+Eliminating these two pivots restricts the remaining
+input-to-input derivative to $\ker B$ and $\ker A$.
+The direct contribution from $L_{UV}$ then vanishes.
+The other contribution is exactly the restricted derivative
+defining $r_i$. This proves the first inequality.
+
+For the repeated positions restrict each side to variations
+supported there, with zero sum in every input and probe coordinate.
+The two summary Jacobians vanish on these variations. In any
+orthonormal basis of the zero-sum subspace one obtains $M-1$
+copies of the same block, proving the second inequality.
+\end{proof}
+
+\section{An upper program and an equality test}
+
+First exchange $B x_i$ and $A y_i$ at every position. Suppose
+$h$ additional scalar fields per position, each sent by a site
+from available data, allow a decomposition
+\[
+ f(x_i,y_i)=f_X(x_i,\text{shared fields})
+            + f_Y(y_i,\text{shared fields}).
+\]
+The shared fields include the first two projections. Exchange
+two local sums and finish the outputs locally. If the encoders
+and reconstructions are bounded and Lipschitz on neighborhoods
+of the relevant compact sets, quantizing each field to a fixed
+multiple of $\eps$ gives
+\[
+ \overline c_N\le N(a+b+h)+2d.
+\]
+The constant in the quantization step can depend on the graph
+and $N$. The construction allows nonlinear scalar fields.
+It suffices that the displayed decomposition hold on exact inputs
+and that the implementations be stable under small field errors.
+
+For linear extra fields, a sufficient test is that every component
+of $f$ have zero mixed derivative on the two remaining kernels
+throughout each pair of fibers with all shared fields fixed.
+For convex fibers and fixed compatible references $x_0,y_0$,
+integrating on a rectangle gives
+\[
+ f(x,y)= f(x,y_0)+ f(x_0,y)- f(x_0,y_0).
+\]
+One may use linear sections when the identity extends to the
+needed enlarged domain. Stability of the sections must be checked.
+
+If $r_i=h$ except at a bounded number of positions, the bounds
+force
+\[
+ \lim_{N\to\infty}\underline c_N/N
+ =\lim_{N\to\infty}\overline c_N/N=a+b+h .
+\]
+This test compares an explicit decomposition to \emph{all}
+binary protocols. The lower bound does not require the direct
+fields or the two sums to be sent.
+
+\section{A quadratic statistic used in normalization}
+
+Take $f(x,y)=\norm{P x+Q y}_2^2$ and let the readout divide
+the local projected outputs by $\sqrt{\lambda+m}$, $\lambda>0$.
+Assume some interior output numerator is nonzero and the direct
+rank conditions hold there. A probe detects the derivative in $m$.
+At equal positions the extra order is
+\[
+ h=\rk(\kerx^\top P^\top Q\kery).
+\]
+Indeed the only hidden bilinear term is twice the pairing of the
+two remaining projected vectors. Write $x=x_0+\kerx u$ and
+$y=y_0+\kery v$ using independent kernel bases and the two public
+sections. Purely local terms and products against known sections
+can be summed locally. Factor the hidden matrix as $S^\top T$
+with $h$ rows in each factor. Sending $Su$ lets the other side
+form $(Su)^\top Tv$. This attains the lower coefficient per
+position. A wide projection can thus have zero additional cost
+when its two hidden images are orthogonal.
+
+\section{Classification for exponential weighting}
+
+Let $s_x,s_y$ be row vectors, $P,Q$ value matrices and
+\[
+ s=s_x x+s_y y,\quad v=P x+Q y,\quad
+ f(x,y)=(e^s,e^s v),\quad \mu=m_{2:d}/m_1 .
+\]
+Take $R_X$ and $R_Y$ to be sums of local linear maps, full-column
+embeddings of the direct fields and an update
+$g(\mu)=(g_X(\mu),g_Y(\mu))$ split between the outputs.
+Assume $[P,Q]$ is nonzero. At the value of one interior token
+assume $g$ smooth with derivative injective on the span of
+possible value changes. This sufficient condition can be
+weakened by testing the particular directions below. Require
+Lipschitz continuity on the attainable set and a neighborhood.
+
+Classify the two sites after restricting $(s_x,P)$ to $\ker B$
+and $(s_y,Q)$ to $\ker A$. For either side denote the resulting
+row and matrix by $\sigma$ and $T$.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Type & Remaining variation\\
+\midrule
+0 & $\sigma=0$, $T=0$\\
+V & $\sigma=0$, $T\ne0$\\
+S & $\sigma\ne0$, $T=\eta\sigma$ for a column $\eta$, possibly zero\\
+P & $\sigma\ne0$ and some variation preserving the score changes the value\\
+\bottomrule
+\end{tabular}
+\end{center}
+The additional coefficient $h$ per position is given by the
+following symmetric table.
+\[
+\begin{array}{c|rrrr}
+ &0&\mathrm V&\mathrm S&\mathrm P\\\hline
+ 0&0&0&0&0\\
+ \mathrm V&0&0&1&1\\
+ \mathrm S&0&1&1&1\\
+ \mathrm P&0&1&1&2
+\end{array}
+\]
+
+\paragraph{Construction.}
+If either side is type 0 the other can compute both moments.
+When neither has a hidden score, both know the weights and can
+sum their contributions. With a type S site, send its score
+contribution, exposing its entire remaining contribution.
+Otherwise send all hidden score contributions, one for each
+type P site. These programs give the table.
+
+\paragraph{Necessity.}
+For a pair of identical tokens in the repeated group write
+$v_0$ for their common value. Let $\ell$ be a row obtained
+by applying a joint output probe to $Dg(\mu)$. Use the same
+probe at all positions. Apart from a positive scalar, the
+restricted mixed form on hidden variations $u,t$ is
+\[
+ (\sigma_x u)(\ell T_y t)+(\ell T_x u)(\sigma_y t)
+       +\ell(v_0-\mu)(\sigma_x u)(\sigma_y t).
+\]
+It follows by differentiating $e^s(v-\mu)$ with $\mu$ fixed.
+With all positions identical the last term vanishes. For P on
+both sides choose $\ell$ detecting a nonzero score-preserving
+value change on each side. Two proper hyperplanes cannot cover
+the probe space. The form then has rank two. For V paired with
+a hidden score, or S paired with P, the first two terms give
+rank one with a suitable probe. Two S sites give rank one
+if $\eta_x+\eta_y\ne0$.
+
+If both are S and $\eta_x+\eta_y=0$, the leading test at a
+constant input vanishes. Change a single token slightly to make
+$\mu\ne v_0$. Such a change exists by the nonzero value map.
+Injectivity on its image persists nearby. A probe detecting
+$v_0-\mu$ yields rank one on the $N-1$ remaining copies.
+Theorem~\ref{lower} gives $N-2$ copies of the price, sufficient
+for the asserted limit. This argument takes the accuracy limit
+first and gives no uniform finite tolerance as $N$ grows.
+
+\section{What the criterion excludes}
+
+For a concrete family let each side have three coordinates.
+The score is $x_1+y_1$, the value $x_2+y_2$. Each site must
+return one coordinate from the other site plus the same mean.
+If both direct fields carry coordinate 1, the total leading
+cost per position is two. If one carries coordinate 1 and
+the other coordinate 3, it is three. If both carry coordinate
+3, it is four. The dimensions, read ranks and weighted reduction
+are identical. Only the directions delivered by the neighboring
+projection changed.
+
+An inactive update cannot justify charging its hidden moments.
+If $g$ is constant the extra coefficient is zero. Conversely
+a restriction to linear fields can overprice a statistic.
+For $f(x,y)=\norm x_2^2\norm y_2^2$ with no direct fields and
+a visible scalar mean, one nonlinear field per position suffices
+and the mixed rank at nonzero inputs is one. Sending enough
+linear coordinates to fix either entire squared norm could cost
+the full dimension.
+
+The test supplies a program and a converse when the orders match.
+It does not assert equality for every vector statistic or a
+time gain for a specific accelerator. For the distinct problem
+of mandatory linear outputs and independent scores see the
+\href{which-positions-to-aggregate-before-transmission.pdf}{two-read partition result}.
+\end{document}

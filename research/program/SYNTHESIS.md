@@ -207,7 +207,8 @@ histories may share a representation.
 **Conclusion.** [Final interactions](history/V2.md#v2-193)
 price fused outputs. [Shared context](history/V3.md#v3-021)
 confirms a placement split.
-[Two reads](history/V5.md#v5-027) determine an optimal partition. [Matrix operands](history/V4.md#v4-029)
+[Two reads](history/V5.md#v5-027) determine an optimal partition.
+[Fusion](history/V2.md#v2-194) exposes only the remaining directions. [Matrix operands](history/V4.md#v4-029)
 give a directional limit. For [spatial packets](history/V1.md#v1-045),
 [replay](history/V2.md#v2-192) and [shared inputs](history/V5.md#v5-025)
 change the storage choice. [Profile classes](history/V1.md#v1-046)
