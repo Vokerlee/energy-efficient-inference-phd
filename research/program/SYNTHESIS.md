@@ -211,7 +211,8 @@ visible. [Placement](history/V3.md#v3-021) can
 [Joint reads](history/V5.md#v5-027) and [queries](history/V1.md#v1-047)
 change the optimum. [Coverage](history/V4.md#v4-030),
 [routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
-give different tests for completing an early product.
+price early products. [Grouped scales](history/V2.md#v2-195)
+can change the repair rank at fixed information.
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
 

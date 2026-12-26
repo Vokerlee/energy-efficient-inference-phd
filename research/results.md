@@ -7,6 +7,33 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## One projection, two resource prices
+
+[Proof](../notes/core/speculating-on-the-scale-of-a-matrix-input.pdf) · [TeX](../notes/core/speculating-on-the-scale-of-a-matrix-input.tex) ·
+[Independent channels](#fixed-and-adaptive-corrections) ·
+[Earlier activation record](../notes/core/two-read-widths-for-one-activation.pdf)
+
+Let groups of channels receive independent late choices.
+For a group of d channels with q choices, k prepared spatial
+columns leave d − floor((d+k)/q) adaptive terms, clipped at zero.
+Allocate capacity by the cheapest marginal reductions.
+With a full row rank weight matrix and independent difference
+columns on one legal prefix, this is optimal even against arbitrary
+cross-group predictions. Assign different predictions to adjacent
+channels to balance the number of matches under each reply.
+
+For symmetric dynamic INT4 the last row can force any of four
+steps on the same prefix. The earlier 29 profiles per element
+remain necessary at the exact matrix output even when groups
+merge. Yet one common scale for 64 channels requires 48 adaptive
+terms instead of 64 when no patterns are prepared. The balanced
+prediction needs more metadata given an early product than
+predicting the finest scale throughout. This last comparison
+is exact within public fixed per-channel assignments.
+These are three different prices on the same finite domain.
+The witness needs at least three prefix rows per channel.
+A rank reduction may disappear at the matrix instruction width.
+
 ## Simultaneous interface widths
 
 [Proof](../notes/core/how-many-bits-must-survive-a-graph-cut.pdf) · [TeX](../notes/core/how-many-bits-must-survive-a-graph-cut.tex) ·

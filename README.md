@@ -9,6 +9,13 @@ to record an answer.
 
 ### What can a compiler remove?
 
+**Dynamic quantization.** [Split the prediction](notes/core/speculating-on-the-scale-of-a-matrix-input.pdf)
+across channels even if one scale will apply to all of them.
+For four possible scales and a full row rank projection this can
+remove a quarter of the worst-case adaptive terms. The same
+speculation changes the side information needed with an early
+product. No saving in cycles follows from the rank alone.
+
 **The decision.** [A dependent exchange](notes/core/what-a-second-exchange-saves-at-fixed-output-owners.pdf)
 can reduce 64 transfers to at most 34 at fixed input and output
 owners on a specified BF16 family. A software schedule is sufficient.
