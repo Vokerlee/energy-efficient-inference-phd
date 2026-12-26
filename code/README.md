@@ -4,6 +4,10 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Two-projection service](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/README.md)
+checks the arithmetic and the [issue calendar](../research/applications.md#service-through-the-second-projection).
+The second projection creates the competition for matrix slots.
+
 [Held-out expansion](https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/README.md)
 checks four cross minors, then compares projected outputs with
 and without a common update. The [finite decision](../research/applications.md#context-expansion)

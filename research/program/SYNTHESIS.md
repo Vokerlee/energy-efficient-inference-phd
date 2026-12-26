@@ -212,6 +212,7 @@ select messages under [directional limits](history/V4.md#v4-029).
 For [packets](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
 and [skips](history/V5.md#v5-025) affect storage.
 [Reuse](history/V5.md#v5-026) sets widths.
+[Service](history/V5.md#v5-029) limits bias repair.
 [Queries](history/V1.md#v1-047) and [routes](history/V5.md#v5-028)
 price early commitments.
 

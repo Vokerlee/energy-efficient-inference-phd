@@ -34,7 +34,7 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Characterize when the reply saves a physical resource.
+**Missing.** Derive limits on removing a reply by early prediction.
 
 **Reviewed through.** [V1-047](history/V1.md#v1-047).
 
@@ -64,7 +64,7 @@ when packets are required.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Model what must persist through the reply.
+**Missing.** Price mixed corrections with finite arithmetic.
 
 **Reviewed through.** [V2-194](history/V2.md#v2-194).
 
@@ -154,9 +154,9 @@ and [software](ARCHITECTURE.md#tests-that-could-change-the-design).
 [reassociation](../results.md#reassociating-the-receiver) separate
 static preparation from service at mixed lengths.
 
-[Two reductions](history/V5.md#v5-024) can reverse the program
-ranking. A larger local ring needs no extra feeder.
+[Reductions](history/V5.md#v5-024) can reverse the ranking.
+[Bias service](history/V5.md#v5-029) can remove a hardware need.
 
-**Missing.** Compare the route curve to executable schedules.
+**Missing.** Handle saturation and price the producer.
 
-**Reviewed through.** [V5-028](history/V5.md#v5-028).
+**Reviewed through.** [V5-029](history/V5.md#v5-029).
