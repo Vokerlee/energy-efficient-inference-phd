@@ -1,5 +1,15 @@
 # 15 — Modern neural accelerator memory hierarchies and matrix/vector execution
 
+For two independently held operands, [product statistics](../papers/2018-woodruff-distributed-product-statistics.md)
+and [separate quantizers](../papers/2024-ordentlich-optimal-matrix-quantization.md)
+specify different outputs and receivers. If the owner of the left operand
+keeps it, a [protocol rectangle](../papers/2016-rao-protocol-rectangles.md)
+can contain several correct answers. For uniform error,
+[half-differences](../papers/1997-ball-convex-geometry.md)
+and [polar volume](../papers/2013-bianchi-kelly-polar-volume.md)
+bound the inputs still possible. [Subspace covers](../papers/1997-szarek-metric-entropy.md)
+price a description of the relevant directions.
+
 [Peak memory scheduling](../papers/2023-jin-peak-memory-scheduling.md): Weighted allocation and last-release events already model the lifetime of shared outputs. The memory consequences of a lowering depend on its allocation units and reader graph.
 
 [Apple AMX overlap implementation](../papers/2025-zhou-amx-performance.md): Existing in-place overlap relies on masks and retained output-register values.
