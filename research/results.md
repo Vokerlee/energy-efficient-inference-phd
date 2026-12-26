@@ -7,6 +7,24 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Identity path storage
+
+[Proof](../notes/core/what-an-identity-path-keeps-live.pdf) · [TeX](../notes/core/what-an-identity-path-keeps-live.tex) ·
+[Full block test](applications.md#taesd-shared-input)
+
+Find a product input family with K site values for which the output
+at each site reveals its own word. A quantized main path may give a
+constant signal on that family. If changing an unseen axial neighbor
+up to distance d can change the packet, delivery must wait.
+On an L by L interior, the fast bits plus log2 K times expected extra
+visits are at least d(L−d+1) log2 K. For raster first visits the
+information deficit recurs across disjoint d-row groups.
+
+Both conditions are necessary for this argument. An immediate
+identity needs no delayed store. A later saturation can erase earlier
+variation. The lower bound charges only observable distinctions,
+regardless of how the paths are fused.
+
 ## Adaptive spatial replay
 
 [Proof](../notes/core/paying-for-adaptive-replays-of-spatial-inputs.pdf) · [TeX](../notes/core/paying-for-adaptive-replays-of-spatial-inputs.tex) ·

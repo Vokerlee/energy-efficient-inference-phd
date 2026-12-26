@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bits}{\log_2}
+\newcommand{\U}{\mathcal U}
+\setlength{\emergencystretch}{2em}
+\title{What an identity path keeps live\\
+\large A finite storage and replay bound after fusing a residual block}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two inputs can have the same quantized representation for an
+entire convolution branch and require different answers after the
+residual addition. The branch that discards information can also
+be the reason the other branch has to retain it. We derive a
+finite lower bound from these separate roles. The result uses one
+input to the whole block and applies to implementations that
+never materialize the intermediate tensors.
+
+\section{A test for two paths from the same source}
+
+Let $X_i$ denote a word at a spatial site $i$. A block returns
+one exact write-only packet at each site. A representative form is
+\[
+            Y_i=\psi_i\bigl(X_i,\,G_i(X)\bigr),
+\]
+where $G$ can be a sequence of neighborhood operations, matrix
+products and nonlinear vector operations. The two arguments of
+$\psi_i$ need not be separately stored or presented. Require only
+that the packet be committed once. Sites can be read in any
+data-dependent order. An additional visit to a site counts as
+one replay. The controller is deterministic. Its $B$ bits include
+all control, timing and input-dependent state. The original source
+is immutable. No auxiliary state, free preview or feedback from
+outputs is available.
+
+Fix an interior square of side $L$. Keep the exterior fixed and
+let the interior sites vary independently in an early set $\U$
+of $K>1$ words. Write $\lambda=\bits K$. Test two conditions.
+\begin{enumerate}
+\item On this product set, the required packet at each interior
+site determines the word there. In particular this holds if
+$G_i(X)$ is constant on the family and $\psi_i$ is injective
+on the selected representatives.
+\item On the same family, whenever an interior neighbor at any
+horizontal or vertical distance $1,\ldots,d$ from an interior
+site is still unseen, its packet at the original site must wait.
+It suffices that changing just the unseen neighbor can change
+this packet while keeping all other values fixed.
+\end{enumerate}
+The second test may use values outside $\U$ if the program must
+also be correct on those inputs. It does not require the test
+pulses to coexist. In the first condition an injective subfamily
+suffices, even if the operation is usually many-to-one.
+
+\begin{theorem}\label{th:skip}
+Let $1\le d<L$ and set $m=d(L-d+1)$. For the uniform distribution
+on the early product set, the number $D$ of extra source visits
+satisfies
+\[
+           B+\lambda\E D\ \ge\ m\lambda .
+\]
+If first visits are in raster order, even adaptive rereads obey
+\[
+       \E D\ \ge\
+       \left\lfloor\frac{L-1}{d}\right\rfloor
+       \max(0,dL-B/\lambda).
+\]
+In each case there exists a single early input attaining at
+least the corresponding lower bound.
+\end{theorem}
+
+\begin{proof}
+Every interior site must be visited on every early input. Otherwise
+changing it alone to a different representative would change an
+answer without changing any observed data. For an arbitrary
+first-visit order, stop when $d$ interior rows or $d$ interior
+columns are first complete. If rows finish strictly
+first, at least $L-d+1$ columns are incomplete. Each contains at
+least $d$ visited sites. Transpose when columns finish strictly
+first.
+
+If both counts reach $d$ on the same visit, take the cut just
+before that visit, after its address has been selected. There are
+$L-d+1$ incomplete columns. All columns except the chosen one
+already contain $d$ visited sites from the $d-1$ complete rows and
+the nearly complete row. The chosen column itself has $L-1\ge d$
+visited sites. This cut is identifiable without seeing the new
+word.
+
+Each maximal run of visited sites in a mixed column contributes
+its length capped at $d$ sites within distance $d$ of an
+unvisited site. Summing over runs gives at least $d$ delayed
+packets per such column, hence at least $m$ in total.
+
+\paragraph{Coding a single execution.}
+Let $n=L^2$. Describe the input by the stopped state and the
+word returned at the first suffix query of each distinct interior
+address. Reuse earlier suffix replies. Exterior values are fixed.
+The decoder simulates to completion. The reply strings for each
+state are prefix-free because the simulated program decides which
+addresses to query and when to terminate.
+
+Let $k$ be the number of these replies. For each interior site
+not queried in the suffix whose packet appears there, the decoder
+recovers its representative directly. Let $q$ count such sites.
+Supply the remaining $n-k-q$ words in coordinate order. Both $k$
+and the set of omitted positions are known after the simulation.
+If $a$ of the earlier sites are queried again in the suffix,
+$q\ge m-a$. Expected code cost is at most
+$B+(n-\E q)\lambda$ bits. Here each $K$-ary choice carries
+mass $1/K$, so integer powers of two are unnecessary. This cost
+is at least the input entropy $n\lambda$. Since $a\le D$,
+the first claim follows. This is the single-execution read
+argument of the
+\href{memory-across-unfinished-convolution-windows.pdf}{spatial window test},
+using an injective center rather than an injective corner.
+
+\paragraph{Raster first visits.}
+Consider successive groups of $d$ complete interior rows with
+at least one row below the group. At completion of the group,
+every site in it has an unseen site at distance at most $d$
+directly below. Its own output is still pending. Condition on
+all other input values. The fast state and the distinct words
+queried from this group in the suffix determine the group from
+its later outputs. Thus at least $dL-B/\lambda$ such words are
+needed in expectation. Average over the other inputs. Each
+group has disjoint addresses, even though its suffix overlaps
+later suffixes. Sum on the same distribution.
+\end{proof}
+
+\paragraph{Why both conditions matter.}
+A constant main path can leave the identity entirely visible
+but allow immediate delivery. A final clipping operation can
+delay a packet yet erase most of the identity. Neither a count
+of operations on the main path nor an assertion that the skip
+must be stored in full proves a lower bound.
+
+\section{A whole residual block with trained coefficients}
+
+The \href{the-distance-between-activation-scales.pdf}{previous receiver}
+allowed a skip independent of the last convolution input.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/e13b68ab0974bab610065a6b4e5573384f2513b0/data/taesd-shared-input-20261226/README.md}{new test}
+keeps that final arithmetic but derives both operands from a
+single $1024$ by $1024$ input to the
+\href{https://github.com/madebyollin/taesd/blob/fdbae2df989db95761f482efb8977e1182fb68d2/taesd.py\#L14-L27}{TAESD residual block}.
+Its first two trained filters were checked after fixing the test.
+The last filter and source graph were known.
+
+Use BF16 sites with 64 lanes in $[-8,8]$. The main branch has
+three zero-padded radius-one convolutions. Each uses W8
+coefficients rounded with one scale per output and a dyadic scale
+covering the peak of its own activation window. The signed first
+digits have magnitude at most seven. After the first and second
+affine dots, apply ReLU and round to BF16. The following two
+inputs thus use digits from zero to fifteen. Compute each affine
+dot by scaling the exact integer sum, adding the bias and rounding
+once to FP32. At the third dot add the original BF16 input,
+round to FP32, apply ReLU and round to BF16. This is a proposed
+implementation contract. No native quantization policy is assumed.
+
+\paragraph{A common main signal.}
+Fix lane zero to $7/4$ and let each other lane range over the
+191 BF16 words strictly between $1/8$ and $3/8$. The first
+step is $1/4$. The digit vector is always $(7,1,\ldots,1)$.
+Therefore all early variations have exactly the same main path.
+On the interior $L=1018$ square the pre-addition vector is
+constant. For each lane $j$ count the distinct results of
+the final addition, ReLU and BF16 rounding and take one input
+representative per result. The choices form a Cartesian product
+of size $K$ because the value entering the addition from the
+main path is constant.
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/shared.json}{response table}
+has 38 varying lanes out of 64, giving $\lambda\simeq250.178$
+bits per site. The other 26 lanes include the fixed anchor.
+Without the skip only one early packet remains.
+
+\paragraph{Why the answer cannot be sent early.}
+Change just one interior neighbor to the constant vector $+7/4$
+or $-7/4$. Each choice preserves the first step, so the perturbed
+main signal is still independent of the other early variations.
+Test both choices at each horizontal and vertical distance one
+through three in both directions. Each of the 24 probes changes
+at least 24 output lanes for every early value in that lane.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/audit.json}{second calculation}
+uses integer arithmetic on a dyadic grid and independently
+recovers all 25 pre-addition vectors, including the baseline.
+
+\paragraph{What the prediction established.}
+With $d=3$ we have $m=3048$. The resulting minimum state for
+one visit is 762543 bits, or 95318 whole bytes.
+The stronger prediction of exclusion at 128 KiB was unsupported.
+No fitting program at that capacity follows either. For the
+84 KiB comparison the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/README.md}{finite calculation}
+gives the following conservative lower bounds on actual extra
+visits in the worst case.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Fast capacity & Any first visits & Raster first visits\\
+\midrule
+84 KiB & 298 & 102868\\
+128 KiB & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two zero entries are limits of the proof. The earlier
+84 KiB raster for the last convolution alone assumed a freely
+addressable second input. The present result prices storage
+over a different boundary. It does not contradict that program.
+
+\section{An opportunity for a shared representation}
+
+For a raster program, number the sites from zero in row-major
+order. A radius-one convolution at site $i$ needs input sites
+no later than $i+N+1$ and no earlier than $i-N-1$. Pull each
+stage only as far as the largest required input index, finishing
+a packet before starting the next. The maximum over earlier
+requests also satisfies the upper bound. Each convolution ring
+therefore needs $2N+3$ slots. For the skip the first input
+may have advanced to $i+3(N+1)$, so $3N+4$ slots suffice.
+It follows that the raw skip ring can also supply the first
+convolution.
+
+Use the \href{the-distance-between-activation-scales.pdf}{dyadic record}
+of 41 bytes for 64 signed seven-magnitude or unsigned
+fifteen-magnitude digits, including one extra rounding decision
+per lane and a shared exponent. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/rings.json}{address check}
+confirms every tap, the final drain and the maximum lags. Round
+each ring to 256-byte lines. Reserve six work lines in a
+serialized implementation. Immutable weights are separate.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Program & Fast bytes & Extra visits & First tap bytes\\
+\midrule
+Separate skip and three coded rings & 647936 & 0 & 41\\
+Raw skip shared with first convolution & 563712 & 0 & 128\\
+Separate source for skip replay & 254208 & 1048576 & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last column counts one record selected for a direct tap,
+not physical line transfers. Reusing an input across taps,
+obtaining the scale and crossing line boundaries all matter.
+The third program presupposes a live source. The raw shared
+program saves 84224 bytes but widens that operand. A useful
+design target is thus one reversible record no longer than
+the 128-byte site with a first part of at most 41 bytes that
+serves every future scale. A successful construction still
+has to price access to both parts and decoding.
+
+These are results for a complete residual block. Reachability
+from an earlier upsampling operator, a change to the final RGB
+receiver and a tolerance on reconstructed images are separate
+questions. The construction neither measures cycles nor proves
+the optimality of the ring sizes among arbitrary codes.
+\end{document}

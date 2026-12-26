@@ -4,6 +4,11 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Whole residual block](https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/README.md)
+connects three convolution schedules and the common skip.
+[Scope](../research/applications.md#taesd-shared-input) includes
+the unsupported 128 KiB prediction and conditional replay bounds.
+
 [TAESD after skip and ReLU](https://github.com/Vokerlee/tensor-inference-experiments/blob/5c4f7a2e160e7652ac187a6f8e28c078afa0f2e0/reports/statistics/2026-12-26-taesd-receiver/README.md)
 checks 2,880 receiver conditions and three schedules.
 At 68 KiB the range 0–7 fits one pass and 0–15 does not.
