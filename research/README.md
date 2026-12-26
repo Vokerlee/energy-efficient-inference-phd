@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Joint synthesis](results.md#choosing-positions-jointly) selects
+positions using two neighboring reads. A matching lower bound
+holds against arbitrary interactive messages.
+
 [Global context](applications.md#shared-source-context) tests a
 complete learned readout on the original token coordinates.
 The choice of input layout changes a finite communication bound.

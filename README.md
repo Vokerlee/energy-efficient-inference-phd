@@ -24,6 +24,10 @@ the trained projections, normalization and addition. At matched
 finite error over the full operator box, 16 instances need at
 least 15 lines under a channel split. Four suffice by token.
 This assumes those layouts at entry and exit.
+For [two neighboring reads](notes/core/which-positions-to-aggregate-before-transmission.pdf), a compiler
+can instead choose which positions to aggregate across an existing
+cut. The extra cost can be constant or grow with the number of
+positions at identical read ranks.
 
 ### What must a spatial accelerator retain?
 

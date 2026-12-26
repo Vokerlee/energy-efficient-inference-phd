@@ -149,7 +149,8 @@ change the route. [Nested reads](history/V1.md#v1-046) share a
 record [chosen after reuse](history/V5.md#v5-026).
 [Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
 checks differ. [Global context](history/V3.md#v3-021) tests
-private input coordinates after fusion.
+private input coordinates after fusion. [Joint synthesis](history/V5.md#v5-027)
+selects positions by the remaining interaction.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

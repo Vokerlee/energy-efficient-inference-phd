@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a producer use the placement result without assuming the preferred layout is free?
-- **Known.** [A trained context](../applications.md#shared-source-context) separates two input layouts at finite error. Changing layouts solely for the operator can cost more than the exchange.
-- **Next.** Derive a synthesis rule with the preceding and following layouts fixed. Price conversion, direct distributed aggregation and a change of production together. Preserve both output obligations.
-- **Stop.** A single favorable schedule or an asymptotic coefficient alone does not establish an architectural advantage. Identify what the compiler can do on the unchanged device.
+- **Focus V2** · [Unity](ASSESSMENT.md#v2). What remains of the exchange when a projection and a shared context contribute only through their sum?
+- **Known.** [Two neighboring reads](../results.md#choosing-positions-jointly) determine a program when the projections themselves must be recovered. The [trained context](../applications.md#shared-source-context) shares its input with the value.
+- **Next.** Derive the extra communication from hidden input directions after both cross projections, allowing complete fusion. Construct programs and a matching obstruction for repeated tokens.
+- **Stop.** A price that adds separate operator costs cannot justify design. Retreat to explicit readout assumptions if cancellation destroys necessity.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | Final interactions bound arbitrary messages. | Derive a decision for a common source. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Products and a trained nonlinear graph share a bit bound. | Derive the design rule. |
+| [V2 · Unity](ASSESSMENT.md#v2) | The common bound yields a partition. | Handle sums from a shared source. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Shared-source predictions survive a trained readout. | Include the neighboring placements. |
 | [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
-| [V5 · Application](ASSESSMENT.md#v5) | A finite placement gap survives fusion. | Price the preceding and following routes. |
+| [V5 · Application](ASSESSMENT.md#v5) | Two neighboring reads give a program. | Find a binding resource after fusion. |
 
 ## Route through the work
 

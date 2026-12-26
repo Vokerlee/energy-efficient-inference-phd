@@ -64,7 +64,8 @@ between sites with private matrix operands. Step 95 recovers the
 total cost from a final derivative test and applies the same test
 to softmax followed by aggregation. Step 96 tests both output
 sites of a trained block with a common source and gives a
-finite-width placement decision.
+finite-width placement decision. Step 97 turns two neighboring
+reads into an optimal choice of messages at high accuracy.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -249,6 +250,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 94. [Directional communication for a matrix product](core/directional-communication-for-a-matrix-product.pdf) · [TeX](core/directional-communication-for-a-matrix-product.tex) | Allow arbitrary dialogue between the owners of the two operands. Price both directions for exact finite inputs and give the sharp leading tradeoff for uniform numerical error. |
 | 95. [Observable interactions across an accelerator cut](core/observable-interactions-across-an-accelerator-cut.pdf) · [TeX](core/observable-interactions-across-an-accelerator-cut.tex) | A mixed derivative of the final result bounds arbitrary binary protocols. Recover the matrix law and determine the leading cost for every placement of one attention row. |
 | 96. [Placing a shared source before spatial pooling](core/placing-a-shared-source-before-spatial-pooling.pdf) · [TeX](core/placing-a-shared-source-before-spatial-pooling.tex) | A prediction on a trained context module survives shared inputs, LayerNorm, ReLU and addition. Compare two layouts at finite error over a full input box. |
+| 97. [Which positions to aggregate before transmission](core/which-positions-to-aggregate-before-transmission.pdf) · [TeX](core/which-positions-to-aggregate-before-transmission.tex) | Derive the optimum extra communication of softmax pooling with two required linear reads. Compute both the messages and a matching rank certificate from the graph. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

@@ -35,7 +35,7 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Generalize the placement method beyond two fixed layouts.
+**Missing.** Extend [joint synthesis](history/V5.md#v5-027) to fused sums.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -66,8 +66,7 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** [Shared context](../applications.md#shared-source-context)
-checks the input. Incorporate the neighboring placements.
+**Missing.** Account for reads when only sums survive.
 
 **Reviewed through.** [V2-193](history/V2.md#v2-193).
 
@@ -134,7 +133,9 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [A whole block](history/V5.md#v5-025) has a finite
+**Answer.** [Two linear reads](history/V5.md#v5-027) determine
+an optimal message partition at high accuracy. The solution uses
+existing operations. [A whole block](history/V5.md#v5-025) has a finite
 storage exclusion. [Reversible records](history/V5.md#v5-026)
 lower the scratch reservation without proving a time gain.
 [Source order](history/V5.md#v5-023) trades capacity for transfers. [Placement](derivations/activation-record-placement.md)
@@ -158,6 +159,6 @@ static preparation from service at mixed lengths.
 [Two reductions](history/V5.md#v5-024) can reverse the program
 ranking. A larger local ring needs no extra feeder.
 
-**Missing.** Derive an unavoidable bottleneck under compiler freedom.
+**Missing.** Locate a binding finite resource after full fusion.
 
-**Reviewed through.** [V5-026](history/V5.md#v5-026).
+**Reviewed through.** [V5-027](history/V5.md#v5-027).

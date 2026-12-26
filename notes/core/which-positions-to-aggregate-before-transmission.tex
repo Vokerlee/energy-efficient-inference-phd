@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{Which positions to aggregate before transmission\\
+\large An optimal program for a weighted reduction with two neighboring reads}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+In a split computation one site has values and the other has
+the scores that select them. A nearby operation already needs some
+linear measurements of the values. A second operation needs
+measurements of the scores in the reverse direction. Which part
+of the cost of a normalized reduction survives these obligations?
+
+For this graph the answer is both a lower bound against arbitrary
+interactive programs and a prescription for the compiler. One group
+of positions is described by partial sums. The other is described
+by score differences. A partition chosen from the two fixed
+measurement matrices gives the optimum to leading order in bits.
+
+\section{The initial owners and final outputs}
+
+There are $N\ge1$ positions and $p\ge1$ value channels. Let
+$X\in\R^{N\times p}$ and $y\in\R^N$ vary independently over
+fixed bounded boxes with interior. All coordinates can vary.
+The public matrices $E,D$ each have $N$ columns and may have
+zero rows. With $P_i(y)=e^{y_i}/\sum_j e^{y_j}$ the contract is
+\[
+\begin{array}{ccl}
+ \text{site}&\text{initial input}&\text{required outputs}\\
+ \hline
+ A & X & Dy,\quad X^\top P(y)\\
+ B & y & EX .
+\end{array}
+\]
+The two linear outputs may be consumed locally without ever
+being stored. They must be recoverable. If a later operation
+retains only a sum of the three outputs this is a different problem.
+
+Let $T(\eps)$ be the minimum worst-case total number of bits for
+absolute error at most $\eps$ in every output entry. A binary
+protocol chooses speaker and termination from the public transcript.
+All data-dependent control is charged. Local computation is free.
+Allow arbitrary measurable messages, interaction and local decoding
+from the transcript and own input. Dimensions and matrices stay
+fixed as $\eps$ decreases.
+
+\section{The price of the joint graph}
+
+Write $K,H$ for matrices whose columns form bases of $\ker E,\ker D$,
+respectively, and $\one$ for the column of ones. Square brackets
+concatenate columns. Subscript $I$ restricts rows to a subset of
+$[N]=\{1,\ldots,N\}$. Define the two rank functions
+\[
+ u(I)=\min\{|I|,\ \rk[\one,K]_I+p\},\qquad
+ v(I)=\rk[\one,H]_I .
+\]
+Both give zero for the empty set. They depend on the public
+measurements alone.
+
+\begin{theorem}
+Let $b=p\,\rk E+\rk D$. Then
+\[
+ T(\eps)=(b+q)\bits(1/\eps)+O(1),\qquad
+ q=\min_{I\subseteq[N]}\bigl(u(I)+v([N]\setminus I)-1\bigr).
+\]
+The leading coefficient $b$ is necessary and sufficient for the two
+linear reads alone. A minimizer gives an optimal program to leading
+order using at most two rounds. An equally large common independent
+set of size $q+1$ certifies the partition minimum before subtracting one.
+\end{theorem}
+
+\paragraph{Example.}
+Take $N=2m$, $m\ge3$, and $p=1$. Let $E$ return differences
+to the first position within the left half, and $D$ differences to
+the first position within the right half. Each has rank $m-1$.
+For $I$ the left half, $u(I)=2$ and $v(I^c)=1$. Send the mass
+on the left and the weighted sum of its known differences.
+The receiver at $A$ knows the left reference value, every value
+on the right and the conditional weights on the right. Two more
+fields suffice. Two left positions and one right position have
+both ranks three, so $q=2$.
+
+Sending differences everywhere gives $v([N])-1=m$ fields.
+Using the aggregate construction everywhere gives $u([N])-1=m+1$.
+These counts compare the two endpoint programs. If instead both
+reads concern the left half, $K$ and $H$ can be identical. Every
+independent set for $v$ is then independent for $u$, and $q=m$.
+At identical shapes and ranks the extra price changes from two
+to $m$. The common cost $b=2m-2$ still applies.
+
+\section{Constructing the messages}
+
+Exchange coordinates of the two linear images in fixed bases at
+cost $b$ scalar fields. Use fixed linear sections to write
+\[
+ X=X_0+KC,\qquad y=y_0+Hh ,
+\]
+where $X_0$ depends only on $EX$, and $y_0$ only on $Dy$.
+Both sites now know the two particular solutions. The private
+coefficients are $C$ at $A$ and $h$ at $B$. Here and below
+the arithmetic is first described with exact fields.
+
+Fix any partition $I,J$ of the positions. Site $B$ computes $P$.
+When $J$ is nonempty it sends the following data to $A$.
+\begin{enumerate}
+\item For $I$, send the cheaper of all $P_i$ on $I$ or the
+inner products of $P_I$ with a fixed basis for the columns of
+$[\one,K]_I$, together with $X_{0,I}^\top P_I$. This costs
+$u(I)$ fields and determines both the mass $a=\one_I^\top P_I$
+and $X_I^\top P_I$ using $C$.
+\item On $J$, send coordinates of $H_Jh$ modulo constant shifts.
+Subtract the value at a fixed index of $J$ from every component
+and use a fixed basis of the resulting image. This costs $v(J)-1$
+fields. Adding the corresponding differences of $y_{0,J}$ recovers
+the conditional distribution $\operatorname{softmax}(y_J)$.
+\end{enumerate}
+The answer is $X_I^\top P_I+(1-a)X_J^\top
+\operatorname{softmax}(y_J)$. An empty $I$ contributes zero.
+When $J$ is empty use just the first step, saving one field
+because the mass is one. In the basis version include $\one$ in
+the basis, and in the individual version omit one probability.
+
+\paragraph{Finite messages.}
+Use the same quantized images on both sides. Compute $C,h$ from
+the exact local inputs by fixed projections onto the kernel
+components. Replacing the two particular solutions by their decoded
+approximations perturbs each input by at most a fixed multiple
+of the quantization step. The sender can compute the probabilities
+of this perturbed score. Every subsequent reconstruction uses
+fixed linear maps, bounded products and a softmax on bounded
+coordinates. There is no division by the mass of a small subset.
+All fields have fixed bounded ranges. A sufficiently small fixed
+multiple of $\eps$ for their step therefore costs
+$\bits(1/\eps)+O(1)$ bits per field. Conditioning can make this
+constant large.
+
+\section{Why arbitrary coding cannot do better}
+
+Use the
+\href{observable-interactions-across-an-accelerator-cut.pdf}{mixed derivative bound}
+with the
+\href{placing-a-shared-source-before-spatial-pooling.pdf}{two-output extension}.
+A mixed rank $r$ at one smooth interior point forces at least
+$r\bits(1/\eps)-O(1)$ bits. The auxiliary probes used to form
+a scalar phase are private to the site that returns the corresponding
+output. They are absent from the transmitted program.
+
+Give $A$ probes $\alpha,z$ for its two outputs and $B$ a matrix
+probe $\beta$ for its output. The phase is
+\[
+ \Phi=\alpha^\top Dy+z^\top X^\top P(y)
+          +\operatorname{tr}(\beta^\top EX).
+\]
+Differentiate once in $(X,\alpha,z)$ and once in $(y,\beta)$.
+The probe blocks for $EX$ and $Dy$ pivot on independent coordinates
+of ranks $p\,\rk E$ and $\rk D$. Their mutual block is zero.
+Eliminating them restricts the remaining $X$ variations to
+$\ker E$ in each column and the $y$ variations to $\ker D$.
+Without the weighted output this proves the baseline.
+
+For any $z\ne0$, varying $X$ within that kernel varies $Xz$ over
+the column space of $K$. Varying $z$ also gives the columns of $X$.
+Since the derivative of $P$ is $\operatorname{diag}(P)-PP^\top$,
+the remaining rank is exactly
+\[
+ \rk [K,X]^\top\bigl(\operatorname{diag}(P)-PP^\top\bigr)H .
+\]
+Set $U=[\one,K,X]$ and $V=[\one,H]$. This rank plus one equals
+$\rk(U^\top\operatorname{diag}(P)V)$ by eliminating its top-left
+entry $\sum_i P_i=1$.
+
+\paragraph{Finding a point of large rank.}
+Choose $X$ in the interior so that $\rk U_I=u(I)$ simultaneously
+for every $I$. Each condition excludes at most the zero set of
+a nonzero minor polynomial, since the free columns can complete
+the fixed ones on that row set. There are finitely many sets.
+
+The largest possible rank of $U^\top\operatorname{diag}(P)V$ as
+$y$ varies is the largest size of a row set independent in both
+$U$ and $V$. Indeed, remove the common positive denominator.
+By Cauchy--Binet each minor is a sum indexed by row sets $S$,
+with coefficients equal to products of the two corresponding
+minors, multiplying distinct monomials $\prod_{i\in S}e^{y_i}$.
+A common independent set gives a nonzero coefficient for some
+column choices. The exponential coordinates range over an open
+set, so a nonzero polynomial cannot vanish everywhere. Conversely,
+larger minors have all coefficients zero.
+
+\section{Computing and certifying the partition}
+
+The remaining equality is Edmonds' matroid intersection theorem
+(\href{https://page.math.tu-berlin.de/~felsner/Lehre/SemMatS/Literatur/1-A.3.b.pdf}{Schrijver, Theorem 41.1}).
+For clarity the linear case follows. A common independent set
+$S$ has $|S|\le u(I)+v(I^c)$ for every $I$. Starting with the
+empty set, construct a directed graph on positions.
+\begin{itemize}
+\item Outside $S$, sources can be added in $U$, sinks in $V$.
+\item For $a\in S$ and $c\notin S$, draw $a\to c$ if
+$S-a+c$ is independent in $U$, and $c\to a$ if it is independent
+in $V$. Here $S-a+c$ replaces $a$ by $c$.
+\end{itemize}
+All tests use only $u,v$. A shortest source-to-sink path
+$c_0,a_1,c_1,\ldots,a_d,c_d$ increases the common set size by
+one when its membership is toggled. In $U$, $c_0$ lies outside
+the span of $S$. The later $c_j$ lie in that span since none is
+a source. In their unique expansions the coefficient of $a_j$
+is nonzero, while those of $a_i$ with $i<j$ vanish or the path
+would have a shortcut. This triangular system proves independence.
+Reverse the path for $V$. A common source and sink can be added
+directly.
+
+If no path exists, let $J$ be all positions reachable from sources.
+Each outside position in $J$ lies in the $V$ span of $S\cap J$,
+since it is no sink and every nonzero basis coefficient leads to
+a reachable position. Each outside position in $I=J^c$ lies in the
+$U$ span of $S\cap I$ by the reverse argument. Thus
+$u(I)+v(J)=|S|$, proving the theorem. No sampled token values or
+scores are needed to choose the program.
+
+\paragraph{Scope.}
+The contribution is the reduction from the final nonlinear graph
+to two ranks that also specify messages. The intersection algorithm
+is classical. The result concerns bits for high accuracy. Measuring
+a finite link, imposing fixed local arithmetic or requiring that
+the scores be computed from the same values can change the decision.
+The construction requires no new communication primitive.
+\end{document}
