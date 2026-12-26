@@ -18,6 +18,9 @@ the allowed number of fixed and adaptive corrections determines
 which early matrix results can be completed.
 [A service check](notes/core/when-a-late-bias-frees-matrix-issue-slots.pdf) shows why the time of the
 reply and the vector throughput can change the decision.
+[With saturation](notes/core/sharing-a-late-correction-despite-arbitrary-early-guesses.pdf), response classes predict
+whether arbitrary early guesses can replace indexed corrections.
+If bias changes can be hidden, grouping already matches the schedule.
 
 **Why it happens.** [Matrix operands](notes/core/directional-communication-for-a-matrix-product.pdf)
 and [fused outputs](notes/core/observable-interactions-across-an-accelerator-cut.pdf)

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can input saturation be handled exactly without repeating the full expansion?
-- **Known.** [One programmable bias](../applications.md#service-through-the-second-projection) suffices for a linear shift and fails after clipping. Real-valued [routes](../results.md#fixed-and-adaptive-corrections) need not be cheap hardware masks.
-- **Next.** Derive a realizable correction rule and a converse against arbitrary early predictions, reordering and ordinary bias changes. Price state, retargeting and fallback at the same accumulator.
-- **Stop.** Prefer software if grouping already meets the deadline. Identify where a resource advantage survives a stronger compiler or fails.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Which part of the argument survives comparison to the closest general results?
+- **Known.** [Response variation](../results.md#the-price-of-sending-before-pairing), [fixed routes](../results.md#fixed-and-adaptive-corrections) and [correction sharing](../results.md#how-many-packets-can-share-a-correction) address different freedoms. The [gated schedule](../applications.md#saturating-projection) is conditional.
+- **Next.** Return to the common statement. Identify the inherited bounds and the exact missing implication for final accuracy, prediction and service. Separate genuine held-out evidence from reuse.
+- **Stop.** Do not extend the mask series with another parameter setting. Keep only claims with a matched alternative and an explicit failure condition.
 
 ## Questions for the defense
 
@@ -18,8 +18,8 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A reply can remove the interaction. | Price the state across it. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Arbitrary early products admit a rank bound. | Price legal regrouping. |
-| [V5 · Application](ASSESSMENT.md#v5) | An ordinary bias can attain the service bound. | Price saturation and early slots. |
+| [V4 · Originality](ASSESSMENT.md#v4) | A coverage bound allows arbitrary guesses. | Compare the closest apparatus. |
+| [V5 · Application](ASSESSMENT.md#v5) | Saturation has a conditional solution. | Establish producer and control costs. |
 
 ## Route through the work
 

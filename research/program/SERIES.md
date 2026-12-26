@@ -144,7 +144,8 @@ can [disappear](history/V3.md#v3-022) with a new receiver.
 [Joint synthesis](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
 and [exchange order](history/V1.md#v1-047) price
 [late corrections](history/V5.md#v5-028) with a
-[service limit](history/V5.md#v5-029).
+[service limit](history/V5.md#v5-029) and
+[coverage law](history/V4.md#v4-030).
 
 [Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs

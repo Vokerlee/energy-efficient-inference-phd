@@ -4,6 +4,10 @@
 
 [Research map](../research/README.md) · [Related experiments](../research/applications.md) · [Theory](../notes/README.md#core) · [Find notes by report](../research/evidence.md)
 
+[Saturating projection](https://github.com/Vokerlee/tensor-inference-experiments/blob/1201c26b5ef328f0f7909d708e99c5086e74120d/reports/statistics/2026-12-26-context-masks/README.md)
+checks a [conditional design](../research/applications.md#saturating-projection)
+including its free software control. The gate patterns are specified.
+
 [Two-projection service](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/README.md)
 checks the arithmetic and the [issue calendar](../research/applications.md#service-through-the-second-projection).
 The second projection creates the competition for matrix slots.

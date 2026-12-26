@@ -204,22 +204,19 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** [Final interactions](history/V2.md#v2-193)
-price what survives [fusion](history/V2.md#v2-194).
-A [placement effect](history/V3.md#v3-021) can
-[disappear](history/V3.md#v3-022). [Reads](history/V5.md#v5-027)
-select messages under [directional limits](history/V4.md#v4-029).
-For [packets](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
-and [skips](history/V5.md#v5-025) affect storage.
-[Reuse](history/V5.md#v5-026) sets widths.
-[Service](history/V5.md#v5-029) limits bias repair.
-[Queries](history/V1.md#v1-047) and [routes](history/V5.md#v5-028)
-price early commitments.
+**Conclusion.** [Final interactions](history/V2.md#v2-193) survive
+[fusion](history/V2.md#v2-194) when the remaining directions are
+visible. [Placement](history/V3.md#v3-021) can
+[lose its advantage](history/V3.md#v3-022).
+[Joint reads](history/V5.md#v5-027) and [queries](history/V1.md#v1-047)
+change the optimum. [Coverage](history/V4.md#v4-030),
+[routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
+give different tests for completing an early product.
 
+[Spatial order](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
+and [reuse](history/V5.md#v5-026) determine what to retain.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
-can attain every cut with a live source. [Overlap](../results.md#overlap-and-bank-choice)
-ties the stored form to transfer time. [Reads](../results.md#limited-reconstruction)
-and [arithmetic](../results.md#arithmetic-recovery) constrain storage.
+can attain every cut with a live source.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

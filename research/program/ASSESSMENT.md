@@ -34,7 +34,7 @@ admit a packing criterion and a code.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Derive limits on removing a reply by early prediction.
+**Missing.** Test response sharing beyond prescribed masks.
 
 **Reviewed through.** [V1-047](history/V1.md#v1-047).
 
@@ -123,11 +123,12 @@ also distinguish numerical rules from access assumptions.
 changes the graph cuts themselves at the same numerical contract.
 
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
-prices exact narrow products separately from known precision allocation.
+prices narrow products. [Correction sharing](history/V4.md#v4-030)
+survives arbitrary prediction menus and reassignment.
 
-**Missing.** Compare the resulting design to the best legal remapping.
+**Missing.** Compare matched claims against the closest general apparatus.
 
-**Reviewed through.** [V4-029](history/V4.md#v4-029).
+**Reviewed through.** [V4-030](history/V4.md#v4-030).
 
 ## V5
 
@@ -157,6 +158,6 @@ static preparation from service at mixed lengths.
 [Reductions](history/V5.md#v5-024) can reverse the ranking.
 [Bias service](history/V5.md#v5-029) can remove a hardware need.
 
-**Missing.** Handle saturation and price the producer.
+**Missing.** Price early service and validate the application domain.
 
 **Reviewed through.** [V5-029](history/V5.md#v5-029).

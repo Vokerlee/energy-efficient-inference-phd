@@ -73,7 +73,9 @@ in whole transfers. Step 100 fixes both owners and asks which
 dependencies between messages are worth supporting. Step 101
 prices which correction routes can be prepared before the reply.
 Step 102 applies a single correction to a two-matrix schedule
-and tests when waiting is competitive.
+and tests when waiting is competitive. Step 103 derives how
+many packets can share a correction after saturation even if
+the compiler prepares and reassigns predictions.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -264,6 +266,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 100. [What a second exchange saves at fixed output owners](core/what-a-second-exchange-saves-at-fixed-output-owners.pdf) · [TeX](core/what-a-second-exchange-saves-at-fixed-output-owners.tex) | Stack responses to queries unknown at send time. Match the simultaneous rate for learned context and reduce 64 transfers to at most 34 at exact BF16 on a restricted family. |
 | 101. [How many corrections must wait for activation rounding?](core/how-many-corrections-must-wait-for-activation-rounding.pdf) · [TeX](core/how-many-corrections-must-wait-for-activation-rounding.tex) | Derive the exact trade between fixed spatial routes and adaptive corrections after any early prediction. Positive prices miss feasible designs under hard capacities. |
 | 102. [When a late bias frees matrix issue slots](core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](core/when-a-late-bias-frees-matrix-issue-slots.tex) | A two-product schedule prices the early queue, vector rate and ordinary bias implementation. Saturation breaks the rewrite. |
+| 103. [Sharing a late correction despite arbitrary early guesses](core/sharing-a-late-correction-despite-arbitrary-early-guesses.pdf) · [TeX](core/sharing-a-late-correction-despite-arbitrary-early-guesses.tex) | A concentration bound certifies the exact worst-case coverage curve even with reassignment. Compare saturation repair against a freely reordered compiler and free retargeting. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes
