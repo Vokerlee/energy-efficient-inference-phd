@@ -7,6 +7,23 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Distance between scales
+
+[Derivation](../notes/core/the-distance-between-activation-scales.pdf) · [TeX](../notes/core/the-distance-between-activation-scales.tex) ·
+[Prediction and limits](applications.md#taesd-residual-output)
+
+Each nonzero nearest digit can split at only one dyadic coarsening.
+For a nonnegative p-bit ceiling, distance t from 1 through p
+splits up to 2^(p−t) distinct fine digits. The number of allowed
+distances alone misses their contribution to the required record.
+
+After the independent TAESD check, keep its unsigned arithmetic
+and constrain each site peak to one of two bins. For adjacent
+steps the previously verified output tests exclude a single pass
+at 68 KiB. For steps a factor of sixteen apart, a 33-byte record
+fits. The two-bin deduction is conditional on enforced input
+support and was made after seeing the results.
+
 ## Two dense filters
 
 [Proof](../notes/core/two-dense-filters-with-different-memory-requirements.pdf) · [TeX](../notes/core/two-dense-filters-with-different-memory-requirements.tex) ·

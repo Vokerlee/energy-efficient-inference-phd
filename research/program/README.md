@@ -9,6 +9,10 @@ derivation collections remain reference material, not required startup reading.
 
 ### Which spatial orders are worth supporting?
 
+[A decoder transfer test](../applications.md#taesd-residual-output)
+includes the residual readout. [Scale spacing](../results.md#distance-between-scales)
+can matter even at the same selector width.
+
 [Two dense filters](../results.md#two-dense-filters) separate raw ranks
 and actual storage requirements. A consumer of discarded residues
 can invalidate a compiler rewrite.

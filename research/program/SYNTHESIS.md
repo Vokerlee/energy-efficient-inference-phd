@@ -205,8 +205,8 @@ histories may share a representation.
 ## Resources
 
 **Conclusion.** [Endpoint limits](history/V1.md#v1-045) price
-[observable results](history/V4.md#v4-028). A [stack](history/V5.md#v5-023)
-can trade space for traffic.
+[observable results](history/V4.md#v4-028).
+[TAESD](history/V3.md#v3-020) admits [replay](../applications.md#taesd-residual-output).
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
 can match early storage. [Compilation](history/V2.md#v2-189)

@@ -69,9 +69,9 @@ can suffice without independent sites on a raster.
 
 ## V3
 
-**Answer.** A [prior prediction](history/V3.md#v3-019) of a
-memory exclusion survived a different trained filter on known
-geometry. This tests the coefficient premise, not graph transfer.
+**Answer.** A [decoder transfer](history/V3.md#v3-020) predicted
+a memory exclusion after skip and ReLU. The [earlier test](history/V3.md#v3-019)
+used another filter on known geometry.
 A stable aggregate width does not imply stable
 assignments. Even a fixed width can change the effect of W8 on
 a class margin. A continuous peak scale can transmit drift with
@@ -93,10 +93,10 @@ show when ordinary scheduling can match a floor or need fallback.
 within a block. [LTX](../applications.md#trained-filter-control)
 needs no guard in its control.
 
-**Missing.** Determine when a cheap activation statistic protects
-the actual matrix reader. The endpoints alone cannot diagnose it.
+**Missing.** Determine when the programmed interface predicts
+a decision for inputs constrained by the complete prefix.
 
-**Reviewed through.** [V3-019](history/V3.md#v3-019).
+**Reviewed through.** [V3-020](history/V3.md#v3-020).
 
 ## V4
 

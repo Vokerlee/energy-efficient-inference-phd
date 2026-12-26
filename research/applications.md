@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## TAESD residual output
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/bcab5ab3c02152fc1d974daabcee709cdbfa870d/data/taesd-receiver-20261226/README.md) ·
+[Evidence](https://github.com/Vokerlee/tensor-inference-experiments/blob/5c4f7a2e160e7652ac187a6f8e28c078afa0f2e0/reports/statistics/2026-12-26-taesd-receiver/README.md) ·
+[Proof and later deduction](../notes/core/the-distance-between-activation-scales.pdf) ·
+[Decoder source](../literature/papers/2026-ollin-taesd.md)
+
+A 1024 square with 64 nonnegative channels and a BF16 packet
+after addition and ReLU admits a raster program in 69,376 bytes
+for 0–7. With 0–15 every one-visit program needs at least 79,283
+bytes. Keeping 0–15, a two-stripe program fits 69,632 bytes with
+1,418 repeated source visits. A full ring uses 85,760 bytes.
+The new graph and its selected weights passed the predicted
+test. The arithmetic audit uses the same inputs.
+
+The 68 KiB memory budget covers all working state. Source replay
+requires an existing copy. The programmable interface admits
+independent activations and skip. This says nothing about reachability
+from one latent or final RGB quality. Switching digit ranges can
+change the answer.
+
 ## Two normalizers
 
 [Two programs](../notes/supporting/two-orders-between-residual-normalizers.pdf) ·
