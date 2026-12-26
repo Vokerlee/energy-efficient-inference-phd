@@ -58,11 +58,13 @@
 | 1995 | [Bus-Invert Coding for Low-Power I/O](../papers/1995-stan-bus-invert.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1996 | [Implementing Data Cubes Efficiently](../papers/1996-harinarayan-materialized-cubes.md) | [11](../topics/11-operator-fusion-and-streaming.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1996 | [State Minimization of FSM's with Implicit Techniques](../papers/1996-villa-permissive-state-minimization.md) | [Related](../related.md) |
+| 1997 | [An Elementary Introduction to Modern Convex Geometry](../papers/1997-ball-convex-geometry.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1997 | [Data Structures for Mobile Data](../papers/1997-basch-mobile-certificates.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1997 | [Semiring-based constraint satisfaction and optimization](../papers/1997-bistarelli-semiring-constraints.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1997 | [Validated Roundings of Dot Products by Sticky Accumulation](../papers/1997-daumas-sticky-accumulation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1997 | [Finite-State Transducers in Language and Speech Processing](../papers/1997-mohri-weighted-transducer-determinization.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1997 | [Adaptive Precision Floating-Point Arithmetic and Fast Robust Geometric Predicates](../papers/1997-shewchuk-adaptive-predicates.md) | [06](../topics/06-range-prediction-and-tracking.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
+| 1997 | [Metric Entropy of Homogeneous Spaces](../papers/1997-szarek-metric-entropy.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 1998 | [Time-Varying Systems and Computations](../papers/1998-dewilde-time-varying-systems.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1998 | [An Input Dependent Algorithm for the Inverse Discrete Wavelet Transform](../papers/1998-fernandez-input-dependent-idwt.md) | [07](../topics/07-quantization-and-structured-sparsity.md) · [10](../topics/10-fast-matrix-multiplication.md) · [11](../topics/11-operator-fusion-and-streaming.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1998 | [Quantization](../papers/1998-gray-neuhoff-quantization.md) | [Related](../related.md) |
@@ -191,6 +193,7 @@
 | 2013 | [Real-Time Coding With Limited Lookahead](../papers/2013-asnani-real-time-lookahead.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2013 | [Nested Product Decomposition of Quasiseparable Matrices](../papers/2013-bella-nested-product.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2013 | [On the concentration of the missing mass](../papers/2013-berend-kontorovich-kearns-saul.md) | [04](../topics/04-dynamic-activation-quantization.md) · [13](../topics/13-end-to-end-quality.md) |
+| 2013 | [The Blaschke–Santaló Inequality](../papers/2013-bianchi-kelly-polar-volume.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2013 | [Fast Matrix Multiplication](../papers/2013-blaeser-quadratic-complexity.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2013 | [On Ziv's rounding test](../papers/2013-dinechin-ziv-test.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2013 | [Robustness analysis of finite precision implementations](../papers/2013-goubault-fluctuat-unstable-tests.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -262,6 +265,7 @@
 | 2016 | [A Case for Toggle-Aware Compression for GPU Systems](../papers/2016-pekhimenko-toggle-aware-compression.md) | [01](../topics/01-inference-energy.md) |
 | 2016 | [On the exact and epsilon-strong simulation of (jump) diffusions](../papers/2016-pollock-exact-strong-diffusion.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [Lecture Notes on Information Theory: binary hypothesis testing and two-point bounds](../papers/2016-polyanskiy-wu-hypothesis-testing.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
+| 2016 | [Communication Complexity](../papers/2016-rao-protocol-rectangles.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2016 | [A Tutorial on the Operational Validation of Simulation Models](../papers/2016-sargent-operational-validation.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [Unified LMI-based design of Delta-Sigma modulators](../papers/2016-tariq-weighted-noise-shaping.md) | [04](../topics/04-dynamic-activation-quantization.md) · [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2016 | [The Complexity of Finite-Valued CSPs](../papers/2016-thapper-finite-valued-csp.md) | [12](../topics/12-adaptive-execution-control.md) |
@@ -330,6 +334,7 @@
 | 2018 | [Quantization Error as a Metric for Dynamic Precision Scaling in Neural Net Training](../papers/2018-taras-quantization-error-dps.md) | [04](../topics/04-dynamic-activation-quantization.md) · [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) |
 | 2018 | [Eliminating Unstable Tests in Floating-Point Programs](../papers/2018-titolo-eliminating-unstable-tests.md) | [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2018 | [Group Invariance and Computational Sufficiency](../papers/2018-vu-computational-sufficiency.md) | [Related](../related.md) |
+| 2018 | [Distributed Statistical Estimation of Matrix Products with Applications](../papers/2018-woodruff-distributed-product-statistics.md) | [15](../topics/15-accelerator-memory-and-execution.md) |
 | 2018 | [A Faster Algorithm for Reducing the Computational Complexity of Convolutional Neural Networks](../papers/2018-zhao-strassen-winograd.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2019 | [DSOS and SDSOS Optimization: More Tractable Alternatives to Sum of Squares and Semidefinite Optimization](../papers/2019-ahmadi-dsos-diagonal-cones.md) | [13](../topics/13-end-to-end-quality.md) |
 | 2019 | [Dither NN: Hardware/Algorithm Co-Design for Accurate Quantized Neural Networks](../papers/2019-ando-dither-nn.md) | [03](../topics/03-im2col-and-convolution-mapping.md) · [04](../topics/04-dynamic-activation-quantization.md) · [07](../topics/07-quantization-and-structured-sparsity.md) · [13](../topics/13-end-to-end-quality.md) |
