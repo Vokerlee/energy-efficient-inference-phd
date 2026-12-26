@@ -72,6 +72,8 @@ Step 99 checks when a quantized projection absorbs the update
 in whole transfers. Step 100 fixes both owners and asks which
 dependencies between messages are worth supporting. Step 101
 prices which correction routes can be prepared before the reply.
+Step 102 applies a single correction to a two-matrix schedule
+and tests when waiting is competitive.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -261,6 +263,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 99. [When the projection already pays for the update](core/when-the-projection-already-pays-for-the-update.pdf) · [TeX](core/when-the-projection-already-pays-for-the-update.tex) | Anchors remove a low-dimensional spatial update. A held-out expansion attains the exact finite transfer minimum with or without global context. |
 | 100. [What a second exchange saves at fixed output owners](core/what-a-second-exchange-saves-at-fixed-output-owners.pdf) · [TeX](core/what-a-second-exchange-saves-at-fixed-output-owners.tex) | Stack responses to queries unknown at send time. Match the simultaneous rate for learned context and reduce 64 transfers to at most 34 at exact BF16 on a restricted family. |
 | 101. [How many corrections must wait for activation rounding?](core/how-many-corrections-must-wait-for-activation-rounding.pdf) · [TeX](core/how-many-corrections-must-wait-for-activation-rounding.tex) | Derive the exact trade between fixed spatial routes and adaptive corrections after any early prediction. Positive prices miss feasible designs under hard capacities. |
+| 102. [When a late bias frees matrix issue slots](core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](core/when-a-late-bias-frees-matrix-issue-slots.tex) | A two-product schedule prices the early queue, vector rate and ordinary bias implementation. Saturation breaks the rewrite. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

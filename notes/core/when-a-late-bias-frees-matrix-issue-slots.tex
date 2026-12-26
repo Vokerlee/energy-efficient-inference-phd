@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{When a late bias frees matrix issue slots\\
+\large A two-projection schedule with an explicit waiting control}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an expansion, an elementwise operation and a second
+pointwise projection. A common residual $g$ arrives at tick zero
+after the local input $x_i$ could already have been processed.
+For $n$ positions the required output is
+\[
+           V\,\phi_i\big(W(x_i+g)\big),\qquad i=0,\ldots,n-1.
+\]
+Use exact integer accumulators and let $\phi_i$ include a skip
+and requantization. No saturation or rounding intervenes between
+the addition and $W$. Therefore $W x_i$ may be issued early and
+$Wg$ supplied as a per-channel bias. This is the one spatial
+direction case of the
+\href{how-many-corrections-must-wait-for-activation-rounding.pdf}{late correction criterion}.
+It fails for a general saturation before the first product.
+
+A saved matrix issue is valuable only when another operation
+can use the slot. Here $V$ supplies the competing demand inside
+the graph. We ask how many early results are useful and whether
+an ordinary programmable bias suffices.
+
+\section{Instruction and storage assumptions}
+
+A matrix issue produces one packet of up to 128 outputs after
+$\ell$ ticks. The two halves of $W$ require two issues per
+position. The following $V$ consumes the complete 256-byte
+activated row in one issue. This instruction set executes the
+two given products. It excludes replacing them with a different
+network, skipping requested packets or using an uncharged second
+matrix unit. The weights of both products are resident.
+
+The vector path accepts one packet every $u\ge1$ ticks and its
+bytes are available $v\ge1$ ticks after acceptance. It can apply
+a mutable bias before any nonlinear operation in that same issue.
+All $2n$ vector operations depend on the reply in the service
+contract. Model ticks are discrete. The issue horizon $D$ is
+one past the last matrix issue. Add $\ell$ for final completion.
+
+Retain $k$ first-half packets from the first $k$ positions
+at tick zero, $0\le k\le n$. They require $k$ prior issues,
+completed early enough, with $512k$ bytes for INT32. The source
+is still needed for the second half. Each panel also has a
+512-byte bias register. A queue can read and write simultaneously
+with forwarding. Two independent activation banks accept the
+vector results and provide a combined 256-byte read to $V$.
+Provide the skip stream and final destination separately.
+Overlapping uses of the same single port would require a new
+schedule.
+
+\section{A lower bound and a program}
+
+Let $T=(2n-1)u+v+1$. The last of the $2n$ vector issues
+cannot occur before $(2n-1)u$, and its dependent product
+still has to issue. Even granting free corrections, if at most
+$k$ first-product issues are saved then
+\[
+                  D\ \ge\ \max\{3n-k,T\}.
+\]
+This covers arbitrary orders of the listed instructions.
+It is also a lower bound for replay, which consumes extra
+issues. A separately implemented correction costing at least
+one additional exclusive vector tick per saved issue raises
+the second term to $T+k$. This control assumes each such tick
+occupies service otherwise usable by the activation stream.
+
+\begin{theorem}
+Using two ordinary bias products after the reply, the following
+horizon is attainable with sufficient queue space:
+\[
+ D_{\rm bias}(k)=\max\{3n+2-k,\quad
+                       T+\ell+\max(0,2-k)\}.
+\]
+For $k\ge2$ it is optimal in the class requiring those two
+products before their respective activations. At $u=1$ the
+queue needs at most $\max(k,1)$ records in the construction.
+\end{theorem}
+
+\begin{proof}
+Issue the first bias at zero, then its $n-k$ missing products.
+Issue the second bias at $1+n-k$, then all $n$ second-half
+products. No interleaving of weight panels is required.
+Let $s=\ell+\max(0,2-k)$. Activate the two halves in that order,
+row $i$ of half $p\in\{0,1\}$ at $s+(pn+i)u$.
+
+For a missing first packet the data are ready at $\ell+1+i-k$.
+The second packet is ready at $\ell+2+n-k+i$. Both deadlines
+hold, as do the earlier bias deadlines. At unit interval the
+queue starts with $k$ completed results, releases one per tick
+during activation and receives at most one per tick. Before
+the first read at most one additional packet has arrived,
+and that occurs only for $k=0$. Read-before-write and direct
+forwarding therefore suffice.
+
+Start $V$ at
+\[
+             \max\{2+2n-k,\ s+(2n-1)u+v-(n-1)\}
+\]
+and issue one row per tick. The last row is the tightest since
+$u\ge1$. This gives the claimed horizon. With both bias
+products compulsory, the matrix demand is $3n+2-k$ and
+the first activation must wait at least $\ell$ ticks. For
+$k\ge2$ these two lower bounds give equality.
+\end{proof}
+
+\paragraph{Finite queue and preparation.}
+At unit interval and $2\le k\le n$ the program stops improving
+once $k\ge 3n+2-\ell-T$. If this threshold lies above $n$
+there is no plateau in that range. If $E$ completed early
+issues and $B$ bytes are available, use at most
+$\min(n,E,\lfloor B/512\rfloor)$ early packets.
+If obtaining them delays the reply by $\Delta(k)$, add that
+delay to the horizon. A free interval before the reply must
+follow from the producer schedule. It cannot be inferred
+from the presence of a global operation.
+
+\section{A replay through a second trained projection}
+
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/README.md}{service report}
+uses the two pointwise weight tensors that straddle the
+first residual activation in GCResNet-50t.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/repair.json}{integer replay}
+uses deterministic byte inputs and skips. The common signed
+update is a quantized weighted mean. Requantization after the
+first projection shifts by nine bits, adds the skip and clips.
+All 1048576 expansion and 262144 final entries agree in both
+orders. Clipping $x_i+g$ to a byte before $W$ changes 122539
+final entries. These weights are trained. The update, inputs
+and activation rule define a deployment example, not a model
+accuracy test.
+
+Per owner take $n=2048$, $\ell=128$ and $v=1$. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/calendar.json}{event checks}
+include both a fast and a slow vector path.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$u$ & $k$ & Peak queued packets & Matrix issues after reply & $D$\\
+\midrule
+1 & 0 & 1 & 6146 & 6146\\
+1 & 1024 & 1024 & 5122 & 5122\\
+1 & 1921 & 1921 & 4225 & 4225\\
+1 & 2048 & 2048 & 4098 & 4225\\
+2 & 0 & 2048 & 6146 & 8322\\
+2 & 2 & 2048 & 6144 & 8320\\
+2 & 2048 & 3071 & 4098 & 8320\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $u=1$ the first point on the plateau consumes 983552 bytes
+of pending storage. The raw input, activation banks and weights
+occupy another 131072, 524288 and 32768 bytes respectively.
+For comparison a waiting implementation needs at least 6144
+ticks even with free corrections. Charging separate extra vector
+ticks gives
+$\min_{0\le k\le n}\max(6144-k,4097+k)=5121$.
+At $u=2$ a waiting program with the two explicit bias products
+is only two ticks behind the plateau and uses fewer records
+than the fully early program.
+
+\paragraph{Architectural decision.}
+An existing mutable affine offset at the correct rounding
+point can implement the addition. A new arithmetic unit is
+then unnecessary. If every saved issue entails an extra vector
+tick, the lower bound explains when exposing that offset might
+matter. The example grants resident panels, separate ports and
+eligible early work. It prices the interval after the reply,
+not elapsed time for the complete network. When that work
+delays the reply by 1921 ticks the apparent advantage over
+the two-bias waiting schedule disappears.
+\end{document}

@@ -1,4 +1,4 @@
-# 4fa6c806eb2e36a7111340d02981d7e6a3f2cf62
+# 294a1c3cb241053bdb746c5ac3c476082717dd93
 reports/2026-11-23-decoder-feedback.md	precision/case-formats-1.md
 reports/2026-11-23-paired-precision.md	precision/case-scaling-1.md
 reports/2026-11-23-spatial-feedback.md	precision/case-rounding-1.md
@@ -169,6 +169,7 @@ reports/statistics/2026-12-25-sdxl-window-frontier	memory/foundation-windows.md
 reports/statistics/2026-12-25-trained-rgb	memory/foundation-windows.md
 reports/statistics/2026-12-26-bf16-tap-service	memory/foundation-windows.md
 reports/statistics/2026-12-26-context-expansion	memory/foundation-interactions.md
+reports/statistics/2026-12-26-context-service	memory/application-context.md
 reports/statistics/2026-12-26-global-context-cut	memory/foundation-interactions.md
 reports/statistics/2026-12-26-taesd-receiver	memory/foundation-windows.md
 reports/statistics/2026-12-26-taesd-shared-input	memory/foundation-windows.md

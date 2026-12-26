@@ -6,7 +6,8 @@
 
 [Delayed rounding](results.md#fixed-and-adaptive-corrections)
 gives an exact capability curve for joint quantization and matrix
-execution. Arithmetic and service costs limit its interpretation.
+execution. [Two projections](applications.md#service-through-the-second-projection)
+show when ordinary bias support suffices and saturation invalidates it.
 
 [Exchange order](results.md#the-price-of-sending-before-pairing)
 changes the price with both owners fixed. [Final interactions](results.md#final-interactions)

@@ -30,6 +30,19 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## When to prepare a projection
+
+[Schedule proof](../notes/core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](../notes/core/when-a-late-bias-frees-matrix-issue-slots.tex) ·
+[Two trained matrices](applications.md#service-through-the-second-projection)
+
+With a common integer shift and a mutable bias before rounding,
+a pending first-panel packet replaces one late matrix issue until
+the second projection is waiting for its last activated input.
+This gives a finite storage threshold. The proof includes bias
+formation and a control charging a separate vector operation.
+No input clipping is permitted. A delayed reply can consume
+the entire advantage.
+
 ## Fixed and adaptive corrections
 
 [Theorem and construction](../notes/core/how-many-corrections-must-wait-for-activation-rounding.pdf) · [TeX](../notes/core/how-many-corrections-must-wait-for-activation-rounding.tex) ·

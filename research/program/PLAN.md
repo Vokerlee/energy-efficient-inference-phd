@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a late correction be cheaper than waiting for the ordinary matrix unit?
-- **Known.** [The route curve](../results.md#fixed-and-adaptive-corrections) is exact for additive factors. A second [exchange](../applications.md#context-message-order) alone needs no new hardware.
-- **Next.** Compare a concrete quantized epilogue to retaining inputs, replay and the strongest ordinary vector schedule. Include the service of pending outputs and the effect of correlated decisions.
-- **Stop.** A low rank does not imply a fast program. Retain the software solution if the same service is already attainable.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). Can input saturation be handled exactly without repeating the full expansion?
+- **Known.** [One programmable bias](../applications.md#service-through-the-second-projection) suffices for a linear shift and fails after clipping. Real-valued [routes](../results.md#fixed-and-adaptive-corrections) need not be cheap hardware masks.
+- **Next.** Derive a realizable correction rule and a converse against arbitrary early predictions, reordering and ordinary bias changes. Price state, retargeting and fallback at the same accumulator.
+- **Stop.** Prefer software if grouping already meets the deadline. Identify where a resource advantage survives a stronger compiler or fails.
 
 ## Questions for the defense
 
@@ -18,8 +18,8 @@
 | [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A reply can remove the interaction. | Price the state across it. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | The next projection absorbs the update. | Test a change at fixed owners. |
-| [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
-| [V5 · Application](ASSESSMENT.md#v5) | Fixed routes trade against adaptive ones. | Price the executable options. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Arbitrary early products admit a rank bound. | Price legal regrouping. |
+| [V5 · Application](ASSESSMENT.md#v5) | An ordinary bias can attain the service bound. | Price saturation and early slots. |
 
 ## Route through the work
 

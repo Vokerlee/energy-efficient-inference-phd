@@ -8,6 +8,28 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Service through the second projection
+
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/README.md) · [Calendars](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/calendar.json) ·
+[Arithmetic](https://github.com/Vokerlee/tensor-inference-experiments/blob/294a1c3cb241053bdb746c5ac3c476082717dd93/reports/statistics/2026-12-26-context-service/repair.json) · [Proof](../notes/core/when-a-late-bias-frees-matrix-issue-slots.pdf) · [TeX](../notes/core/when-a-late-bias-frees-matrix-issue-slots.tex)
+
+Continue the [W8 expansion](#context-expansion) through a
+requantized residual and the next pointwise matrix. Both weights
+are trained. Inputs and the activation rule belong to an integer
+deployment model. Adding the projected common shift before
+rounding agrees in 262144 final entries. Clipping the input
+sum first changes 122539 of them.
+
+For 2048 complete positions per owner and one vector packet per
+tick, 1921 early results use 983552 bytes. With ordinary mutable
+bias the post-reply issue horizon falls from 6146 to 4225 model
+ticks. This is optimal under the two charged bias products and
+listed issue rules. At one vector packet per two ticks the same
+advance can save at most two ticks in the program. The timing
+comparison excludes any delay of the reply itself, which can
+eliminate the saving. A dedicated bias add is unnecessary when
+the programmable affine stage already admits the rewrite.
+
 ## Context message order
 
 [Proof](results.md#the-price-of-sending-before-pairing) ·
