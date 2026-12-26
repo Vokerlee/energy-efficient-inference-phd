@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Which conclusions belong to one defensible method?
-- **Known.** [Scale choices](../results.md#one-projection-two-resource-prices), [matrix issues](../results.md#one-early-issue-for-four-scales) and [refills](../results.md#choosing-a-refill-destination) have matched constructions. Only [the arithmetic transfer](../applications.md#mobile-scale) has an independent input.
-- **Next.** Consolidate the argument. Identify the weakest premise of the hardware comparison and the control that could eliminate it.
-- **Stop.** End the single-panel series. Admit another investigation only if its outcome can reverse the application decision or change the core claim.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can a useful early window be certified independently for a whole operator?
+- **Known.** [Four scales](../results.md#one-early-issue-for-four-scales) give an exact issue rule. [A held-out input](../applications.md#mobile-scale) checks the arithmetic. [Whole projection cost](../applications.md#cold-projection) rejects the local gain as evidence for deployment.
+- **Next.** Before another replay, derive a crossover against the best overlapping loader and producer in a complete critical path. Fix the contract and a rejecting prediction before inspecting independent service evidence.
+- **Stop.** A hidden load, earlier scale or occupied producer can erase the opportunity. Without a material uncovered interval, retain the compiler result and close the hardware claim for that class.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Unknown queries force disclosure. | Price the physical schedule. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Shared scales change repair at fixed information. | Price operand delivery. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | Cold preload can be optimal. | Test the exposed margin. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Prediction, issue and refill have separate laws. | Test transfer. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A frozen projection matches the logits. | Test service independently. |
-| [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Price the implementation. |
-| [V5 · Application](ASSESSMENT.md#v5) | Refill destinations trade for records. | Check the complete schedule. |
+| [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Challenge the issue model. |
+| [V5 · Application](ASSESSMENT.md#v5) | One active store dilutes a gain. | Validate the bottleneck. |
 
 ## Route through the work
 

@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\title{What remains after all output panels?\\
+\large A sharp limit on the value of selective weight replacement}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A short early window may be spent loading weights or computing
+with an uncertain scale. Counting a saving once per output
+panel can give a wrong architecture decision. We derive the
+optimum for a complete projection from an empty weight store
+under a serialized service contract. The result gives a reason
+to reject a proposed modification even if it helps a single
+panel.
+
+\section{Hardware and output contract}
+
+One activation block has $n$ positions ready at time $-U$.
+The common conversion $t$ is revealed at time zero with a
+further position. Each of the $p$ output panels requires a
+separate packet for every position. Each packet is an exact sum
+over $d=(q+1)c$ channels. There are $q\ge2$ possible scalar
+conversions $f_t$. They are linearly independent modulo constants
+on the common prefix input domain. Inputs can vary independently
+and every channel has a nonzero weight vector in each panel.
+The extra position has nonconstant dependence on every input
+under each reply. A separate scale witness is allowed. The
+\href{moving-matrix-issues-before-an-activation-scale.pdf}{four INT4
+digits} satisfy the conversion assumptions. A digit and the
+difference between any two digits fit the same scalar lane.
+
+\paragraph{One active array.}
+Each panel has $q+1$ slabs of $c$ distinct weight rows.
+An initially empty store has $q$ ordered slots, each holding
+one slab. Loading one slab takes $\tau$ positive integer ticks.
+An issue occupies one tick for one position and one panel,
+using only resident rows of that panel. A row multiplies a
+local function of its own activation. Allow arbitrary fixed
+scalar combinations of packet results within a position and
+panel, local digit generation and enough temporary records.
+No output dependence enters outside these issues. A repeated
+read of an activation is allowed. There is no second matrix path.
+
+Loads and issues use the same timeline. A load takes exclusive
+possession of its destination at the start and cannot stage
+a second copy outside the store. A transaction can straddle
+disclosure. Both programs may fill empty slots in arbitrary
+order, mix panels, reorder the physical slabs before execution,
+start loading before disclosure, perform extra loads and choose
+later operations by $t$. Schedules do not depend on other
+input values. Compare two capabilities.
+\begin{itemize}
+\item Indexed writes may replace any one slot.
+\item Prefix writes replacing slot $i$ must rewrite slots
+$1,\ldots,i$ in one transaction at cost $i\tau$.
+A reload of the same slab counts. Logical relabeling cannot
+preserve a physical slot overwritten by a prefix.
+\end{itemize}
+The required output is available after the last issue up to a
+common drain. The horizon $D$ counts ticks from disclosure to
+the end of issue. There is no credit for final work done on
+another engine. These assumptions deliberately allow all panels
+to compete for preload time.
+
+\section{Two optima}
+
+Put
+\[
+  W=p\big(2(n+1)+(q+1)\tau\big),\qquad
+  E=(U-q\tau)_+,\qquad z_+=\max(z,0).
+\]
+Here $W$ is the duration of a cold ordinary projection starting
+at disclosure. The residual early window $E$ is what remains
+after filling the active store once.
+
+\begin{theorem}
+For $0\le U\le q\tau+n$, the best worst-case indexed horizon is
+\[
+                   D_{\rm index}=W-U .
+\]
+The optimum prefix horizon satisfies
+\[
+ \min\{\tau,E-\floor{E/q}\}\ \le\
+ D_{\rm prefix}-D_{\rm index}
+ \ \le\ E-\floor{E/q}.
+\]
+The lower bound is attained if
+$(q-1)(E-\tau)_+\le E$.
+In particular the gap is zero for $U\le q\tau$. At fixed
+$n,q,c,\tau,U$ the relative advantage vanishes at least
+as fast as $1/p$ as the panel count grows.
+\end{theorem}
+
+\paragraph{An issue and traffic floor.}
+All $(q+1)p$ slabs must be loaded. A single issue can never
+supply one complete packet since at most $q$ slabs are present.
+For each fixed reply every packet therefore uses at least two
+issues over the entire timeline. Total work is at least $W$.
+Any repeated slab transfer raises the floor to $W+\tau$ on
+that branch. Subtract at most $U$ early ticks.
+
+\paragraph{Indexed construction.}
+If the early window does not exceed $q\tau$, spend it entirely
+loading the first panel, finishing the load after disclosure
+if necessary. Every remaining operation can follow ordinary
+order. Otherwise fill the first panel's $q$ slots and run one
+mixed prediction at each of $E\le n$ positions. Give each
+slot a different conversion. On disclosure compute the
+correct contribution of the matching slot for all unprepared
+positions, including the new one. Replace that slot by the
+missing slab. Issue the remaining contribution at every
+position. For a prepared position the surviving slots use
+digit differences, while the new slab uses the true digit.
+All later panels take two ordinary issues per position and
+exactly one load per slab. This attains $W-U$.
+
+\section{Can an ordinary program hide the same work?}
+
+Consider a prefix program with no repeated slab on any branch.
+Otherwise its worst case already costs at least $W-U+\tau$.
+No occupied slot may be lost before the extra position is
+available. Every slab must serve that position. A load begun
+before disclosure that overwrites a needed slot would require
+its later reload. Let $e$ count all early issues. A transfer in progress
+will receive credit only for the ticks already spent.
+
+\paragraph{The first lost channel.}
+For each panel represented in the early slots, mark the
+lowest-address slot among its slabs fully loaded before
+disclosure. Ignore a transfer that straddles disclosure. Consider a prefix
+packet of that panel finished with just one issue after
+disclosure. At least one of its $q+1$ slabs was unavailable
+to all early issues. The single late issue must include
+\emph{all} such slabs. Therefore at least one early slab of
+this panel is absent, and by the prefix rule its marked slab
+must already have been lost. A panel with no usable
+early slab cannot save an issue.
+
+Vary one channel of the marked slab and observe a nonzero
+output coordinate. Any reply on which this packet takes just
+one late issue must recover that channel's dependence entirely
+from early issues. Their scalar functions must span the
+corresponding conversions modulo constants. Hence a packet
+with $e_i$ early issues can save a late issue on at most
+$e_i$ replies. No packet can require zero late issues, since
+not all its slabs were available early. Sum over positions
+and panels. Some common reply saves at most $\floor{e/q}$
+late issues. This bound allows different speculative programs
+in different panels.
+
+\paragraph{Charging partial loads.}
+Let $u$ count actual early load ticks, including any part of
+a transfer in progress. Thus $u\le q\tau$ and $u+e\le U$.
+The remaining loads require at least $(q+1)p\tau-u$ ticks.
+The preceding reply therefore gives
+\[
+     D_{\rm prefix}\ge W-u-\floor{e/q}
+       \ge W-\min(U,q\tau)-\floor{E/q}.
+\]
+The last step holds since an extra preload tick cannot reduce
+the sum of preload credit and one-in-$q$ issue credit.
+Together with the repeated-load alternative this proves the
+lower bound. It also shows why the compiler should be allowed
+to choose between preloading and prediction.
+
+\paragraph{Two ordinary constructions.}
+When $E>0$, use the full preload. At $E$ positions predict
+only the first slot's contribution, balancing the $q$ replies.
+After disclosure, recompute that slot for each miss and cover
+unprepared positions. Rewrite just the first slot. This saves
+at least $\floor{E/q}$ issues beyond preload. It attains the
+upper bound.
+
+If repeating one load may pay, put one special reply in slot
+two for all $E$ predictions. Split the first slot among the
+other $q-1$ replies, using the same issues. The special reply
+requires a two-slot prefix write, rewriting slot one unchanged.
+It saves $E$ issues and spends one extra load. Each ordinary
+reply saves at least $\floor{E/(q-1)}$ issues and writes
+only slot one. Under the stated condition these ordinary
+savings are at least $E-\tau$. Selecting the better of these
+two schedules attains the claimed lower bound. No assumption
+about repeated loads on other branches is needed.
+
+\section{Dilution in a complete pointwise projection}
+
+Use the \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/README.md}{320 to 1280 projection}
+as a shape, with ten 128-output panels. For $n=48$, $q=4$,
+$c=64$ and 256 weight bytes per exclusive tick, each W8 slab
+costs $\tau=32$. Then $W=2580$ including all weight loads
+and $980$ packet issues. A prior fill takes 128 ticks.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$U$ & $E$ & Wait with preload & Prefix optimum & Indexed optimum & Gap\\
+\midrule
+12 & 0 & 2568 & 2568 & 2568 & 0\\
+140 & 12 & 2452 & 2449 & 2440 & 9\\
+176 & 48 & 2452 & 2436 & 2404 & 32\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{when-a-weight-refill-needs-an-address.pdf}{single-panel}
+gap of 32 ticks becomes $32/2436$ of the ordinary projection
+horizon at $U=176$, about $1.31\%$. Any additional unhidden
+cost of 32 ticks consumes the entire advantage. Multiplying
+the single-panel saving by ten would contradict the common
+work floor. With only 12 cold ticks available, simply begin
+the first load. The early slot is already valuable without
+knowing the activation scale.
+
+This is a deduction under the serialized service contract.
+The \href{https://github.com/Vokerlee/tensor-inference-experiments/blob/7e2cca992886a125cf553cf2d1d8cfbd63a1939d/reports/statistics/2026-12-26-mobile-scale/mobile.json}{separate numerical check}
+supports the conversion program and panel visibility. It does
+not measure $U$, establish this loading rule or validate the
+horizon. The proof excludes overlap of loads and issue, free
+input-dependent regrouping, a second resident context and
+an alternative final receiver. A proposal based on this
+mechanism alone needs a real exposed window beyond preload
+and a material share of the complete critical path.
+\end{document}

@@ -82,6 +82,8 @@ joins the finite storage and correction questions for the
 same maximum-based scale rule. Step 106 derives a compiled program
 and its issue budget from the possible conversions. Step 107
 tests whether the weights can be supplied within that budget.
+Step 108 prices every output panel together and determines
+when a local saving should be rejected as a design rationale.
 
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
@@ -277,6 +279,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 105. [Speculating on the scale of a matrix input](core/speculating-on-the-scale-of-a-matrix-input.pdf) · [TeX](core/speculating-on-the-scale-of-a-matrix-input.tex) | A grouped decision gives an exact correction curve. For dynamic INT4 the scale grouping changes the cost of repair even at identical minimum information. Derive the metadata cost beside an early result. |
 | 106. [How much work can precede a dynamic activation scale?](core/moving-matrix-issues-before-an-activation-scale.pdf) · [TeX](core/moving-matrix-issues-before-an-activation-scale.tex) | Derive the exact early and late issue budgets for four INT4 conversions. One partial product can serve all outcomes. Compare the same shape against direct predictions and a busy producer. |
 | 107. [When does a weight refill need an address?](core/when-a-weight-refill-needs-an-address.pdf) · [TeX](core/when-a-weight-refill-needs-an-address.tex) | A sharp deadline trades early issue slots and live predictions against refill destinations. Price a longer ordinary load and identify when software already suffices. |
+| 108. [What remains after all output panels?](core/what-remains-after-all-output-panels.pdf) · [TeX](core/what-remains-after-all-output-panels.tex) | Derive the cold projection optimum with ordinary preload, arbitrary panel order and repeated weight loads. A one-panel advantage can vanish or dilute as the output grows. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

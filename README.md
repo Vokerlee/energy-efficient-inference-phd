@@ -9,6 +9,11 @@ to record an answer.
 
 ### What can a compiler remove?
 
+**Scope.** [The whole projection](notes/core/what-remains-after-all-output-panels.pdf)
+can erase a local advantage. Under serialized weight loading
+a 32-tick margin on one panel remains 32 ticks over ten panels.
+With a short cold window both programs simply preload weights.
+
 **The execution rule.** [A partial product](notes/core/moving-matrix-issues-before-an-activation-scale.pdf)
 can save one issue under every scale when the last input tile
 is at most a quarter full and four shifts remain possible.
