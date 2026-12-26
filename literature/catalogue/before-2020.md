@@ -37,6 +37,7 @@
 | 1985 | [An Evaluation of Buffer Management Strategies for Relational Database Systems](../papers/1985-chou-dbmin-buffer-management.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1986 | [Computational-Geometric Methods for Polygonal Approximations of a Curve](../papers/1986-imai-iri-polygonal-approximation.md) | [08](../topics/08-accumulation-and-block-scaling.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 1986 | [Two Poset Polytopes](../papers/1986-stanley-order-polytope.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
+| 1987 | [Graph bisection algorithms with good average case behavior](../papers/1987-bui-cubic-bisection.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1987 | [Oversampled Sigma-Delta Modulation](../papers/1987-gray-oversampled-sigma-delta.md) | [Related](../related.md) |
 | 1989 | [Suppression of parasitic oscillations due to overflow and quantization in recursive digital filters](../papers/1989-werter-recursive-filter-stability.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 1991 | [Successive Refinement of Information](../papers/1991-equitz-successive-refinement.md) | [04](../topics/04-dynamic-activation-quantization.md) |
@@ -144,6 +145,7 @@
 | 2009 | [Additive Edge Labelings](../papers/2009-dickenstein-additive-edge-labelings.md) | [03](../topics/03-im2col-and-convolution-mapping.md) |
 | 2009 | [Multi-Functional Compression with Side Information](../papers/2009-feizi-multifunctional-compression.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [A Practical Strategy of an Efficient and Sparse FWL Implementation of LTI Filters](../papers/2009-feng-sparse-finite-word-realization.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
+| 2009 | [Deterministic Polynomial Time Algorithms for Matrix Completion Problems](../papers/2009-ivanyos-matrix-completion.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2009 | [Tensor Decompositions and Applications](../papers/2009-kolda-tensor-decompositions.md) | [10](../topics/10-fast-matrix-multiplication.md) |
 | 2009 | [CIFAR-10 and CIFAR-100 datasets](../papers/2009-krizhevsky-cifar.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2009 | [Meaningful aggregation functions mapping ordinal scales into an ordinal scale: a state of the art](../papers/2009-marichal-meaningful-aggregation.md) | [Related](../related.md) |
