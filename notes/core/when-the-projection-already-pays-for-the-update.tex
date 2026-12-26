@@ -1,0 +1,183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{When the projection already pays for the update\\
+\large Finite messages at the output of a quantized matrix operation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Consider an activation vector split across two sites. A pointwise
+projection expands its channels. Before that projection a nonlinear
+operation adds the same vector to every position. Does this update
+require more transfers? The answer can be exactly zero even when
+the update alone requires communication. Fix the output owners
+before deciding which exchange is necessary.
+
+\section{Removing spatially shared terms}
+
+On a given output site subtract any locally known contribution.
+Suppose the remaining response at $n$ positions is
+\[
+             Z_i=M u_i + \sum_{j=1}^r T_{ij} h_j .
+\]
+The remote codes $u_i$ vary independently over a common finite
+alphabet. The public $n\times r$ matrix $T$ has column rank $r$.
+The vectors $h_j$ can be arbitrary functions of all data on both
+sites. They need never be produced. A common residual before
+projection gives $T=\one$, $r=1$.
+
+Let $\mathcal U$ be a subset of remote codes with distinct
+images under $M$. Choose $r$ anchor positions $J$ with $T_J$
+invertible and fix their remote inputs. If two remote arrays
+produce the same outputs at a fixed local input, the anchor
+equations give $T_J\Delta h=0$ and hence $\Delta h=0$.
+Every remaining code is then determined separately.
+
+\begin{theorem}
+Use subscripts $X,Y$ for the two output sites with $n_s,r_s$
+and remote subsets of size $K_s$ as above. Assume the two
+restricted families of remote inputs can vary as a product.
+With exact answers the worst-case total number of communicated
+bits satisfies
+\[
+ C\ \ge\ (n_X-r_X)\log_2 K_X+(n_Y-r_Y)\log_2 K_Y .
+\]
+The same conclusion holds at maximum absolute output error
+$\eps$ if distinct projected codes on each side have separation
+in maximum norm strictly greater than
+$2\eps(1+\|T T_J^{-1}\|_\infty)$, using the induced matrix norm.
+\end{theorem}
+
+\begin{proof}
+Allow any deterministic binary conversation with the next
+speaker, termination and all data-bearing control determined
+by the public transcript. At a fixed transcript each site's
+answer depends only on its local input. Thus two true responses
+at that site with the same local input can differ by at most
+$2\eps$ in each entry. The anchor residuals determine the
+difference of the spatial terms everywhere by multiplication
+by $T T_J^{-1}$. Removing these terms bounds the difference
+of the projected codes by the stated threshold.
+
+A transcript class is a rectangle, since each step restricts
+the inputs at just one site. Neither factor can contain two
+different restricted arrays by the preceding argument. Counting
+the necessary transcripts gives the sum. This lower bound
+charges arbitrary coding, changes of placement and recomputation.
+\end{proof}
+
+The result also applies to an output rounded with a known
+absolute error on the chosen input set. Clipping without this
+guarantee can destroy it. In the exact case $K_s$ can be the
+number of distinct projected symbols. Real column rank is
+only a sufficient test for distinguishability on a finite alphabet.
+
+\section{A matching program in whole transfers}
+
+Suppose both sites must return their channel rows at every
+position. Each owns $c$ input channels of $a$ bits each.
+The cross projection to each site is injective on the other
+site's codes. With a single shared update and $L$ bits per
+transfer the minimum number of transfers $B$ satisfies
+\[
+ \left\lceil\frac{2(N-1)ca}{L}\right\rceil
+ \ \le B\ \le 2\left\lceil\frac{Nca}{L}\right\rceil .
+\]
+The lower bound rounds total bits. For the upper bound pack
+each direction separately. Exchange all input codes once,
+compute the update on both sites and finish only the required
+rows locally. The program uses public weights and may duplicate
+local work. If $Nca$ is divisible by $L$ and $2ca<L$, the two
+bounds agree. Replacing the update by zero gives the same
+minimum. This is the finite counterpart of
+\href{communication-after-a-global-reduction-is-fused.pdf}{a vanishing hidden interaction}.
+
+\paragraph{Real-valued comparison.}
+With full cross column rank, bounded real inputs having interior
+and a Lipschitz update, fix one reference position and pack a
+grid separated by a sufficiently large multiple of $\eps$.
+A fixed left inverse gives the required separation after projection.
+The bit coefficient at high accuracy is between $2(N-1)c$ and
+$2Nc$. This argument does not invoke an exact integer output.
+
+\section{An expansion chosen before the coefficient check}
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/06685a8152411f20a54d9159fa80388a2e642210/data/context-expansion-20261226/README.md}{frozen prediction}
+continued the
+\href{placing-a-shared-source-before-spatial-pooling.pdf}{trained global context}
+through the next pointwise expansion in the first bottleneck of
+GCResNet-50t. The context was known. The expansion tensor was
+held out within that same checkpoint. The two sites each own 32
+input and 128 output channels at $N=4096$ positions.
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/expansion.json}{minor certificates}
+give nonzero determinants modulo 65537 for both $32$-column
+cross blocks. For the FP32 weights viewed as exact dyadics the
+residues are 18017 and 52088. After per-row signed W8 conversion
+they are 26500 and 55454. A nonzero residue proves a nonzero
+real determinant because the denominators are powers of two.
+The real bit coefficient is between 262080 and 262144.
+
+\paragraph{A separate integer deployment contract.}
+Use unsigned activation codes and a signed byte update in common
+units. Add without clipping, multiply by W8 and require exact
+integer accumulators before the next normalization. Even the A8
+bound $64\cdot127(255+128)$ lies below $2^{24}$.
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/README.md}{recorded comparison}
+uses $L=2048$ bits. Both channel counts below are exact.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Input & Channel minimum & Token lower & Token upper & Extra W8 copies\\
+\midrule
+A4 & 512 & 256 & 258 & 64\\
+A8 & 1024 & 512 & 515 & 64\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the other columns differ.}
+Keep the initial inputs. Now each site owes all rows at half
+the positions. Fix one anchor in each half and vary the missing
+channels there except at the anchor. Use $n_X=n_Y=2048$.
+To implement this placement swap the missing inputs once.
+For a specific finite update, give each complete position a
+positive integer weight of at most 16 bits and compute a fixed
+signed-byte vector function of the global weight and weighted
+channel sums. One site sends its total and 64 numerators, in
+2011 bits at A4 or 2267 at A8. The other returns 512 bits.
+The same update is allowed in the channel program.
+
+Starting with divided W8 rows, copying the missing rows in
+both directions costs another 64 transfers. This charge assumes
+the remaining public constants already resident. The finite
+rule need not reproduce the released floating-point network.
+Inputs vary freely at the specified interface.
+
+\paragraph{Design consequence.}
+Returning the token program's full INT32 answers directly to
+the original channel owners would require 8192 extra transfers.
+That is an example of a poor conversion. The lower bound gives
+a stronger conclusion. If those channel answers are mandatory,
+no internal conversion can improve the channel minimum, even
+with free compression and fusion. To make another placement
+useful one must show what the next operation actually consumes
+and compare programs with identical final obligations. Neither
+execution time nor energy follows from the count.
+\end{document}

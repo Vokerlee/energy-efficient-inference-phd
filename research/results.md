@@ -30,6 +30,26 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## Anchors across a projection
+
+[Proof](../notes/core/when-the-projection-already-pays-for-the-update.pdf) · [TeX](../notes/core/when-the-projection-already-pays-for-the-update.tex) ·
+[Held-out expansion](applications.md#context-expansion)
+
+At a receiver the remote input can act through a pointwise
+projection and through arbitrary updates with a known spatial
+basis. Fix one input position per independent basis column
+so the corresponding rows determine the update. Each other
+position independently forces the logarithm of the number of
+distinguishable projected symbols. A rectangle argument adds
+both directional counts. The finite proof also gives a separation
+condition for approximate answers.
+
+For a common residual and injective cross projections the one
+lost position can disappear on rounding to a whole transfer.
+The same input exchange then meets the optimum with or without
+the global branch. No internal layout changes can reduce this
+count at the specified final owners.
+
 ## Only the fused answers
 
 [Proof and programs](../notes/core/communication-after-a-global-reduction-is-fused.pdf) · [TeX](../notes/core/communication-after-a-global-reduction-is-fused.tex) ·

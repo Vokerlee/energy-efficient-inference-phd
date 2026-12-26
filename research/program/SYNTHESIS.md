@@ -205,14 +205,14 @@ histories may share a representation.
 ## Resources
 
 **Conclusion.** [Final interactions](history/V2.md#v2-193)
-price fused outputs. [Shared context](history/V3.md#v3-021)
-confirms a placement split.
-[Two reads](history/V5.md#v5-027) determine an optimal partition.
-[Fusion](history/V2.md#v2-194) exposes only the remaining directions. [Matrix operands](history/V4.md#v4-029)
-give a directional limit. For [spatial packets](history/V1.md#v1-045),
-[replay](history/V2.md#v2-192) and [shared inputs](history/V5.md#v5-025)
-change the storage choice. [Profile classes](history/V1.md#v1-046)
-set widths and [reuse](history/V5.md#v5-026) selects a record.
+price what survives [fusion](history/V2.md#v2-194).
+A [placement effect](history/V3.md#v3-021) can
+[disappear](history/V3.md#v3-022). [Reads](history/V5.md#v5-027)
+select messages under [directional limits](history/V4.md#v4-029).
+For [packets](history/V1.md#v1-045), [replay](history/V2.md#v2-192)
+and [skips](history/V5.md#v5-025) affect storage.
+[Widths](history/V1.md#v1-046) depend on [reuse](history/V5.md#v5-026).
+
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut with a live source. [Overlap](../results.md#overlap-and-bank-choice)
 ties the stored form to transfer time. [Reads](../results.md#limited-reconstruction)

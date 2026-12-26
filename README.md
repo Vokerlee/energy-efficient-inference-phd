@@ -33,6 +33,9 @@ positions at identical read ranks.
 reads need not be returned. What is left private after the
 direct paths determines the extra cost of a normalization
 or a global weighted update under a visibility test.
+[The next trained projection](notes/core/when-the-projection-already-pays-for-the-update.pdf)
+absorbs the entire extra traffic at an integer accumulator
+interface. Changing the final owners would change the problem.
 
 ### What must a spatial accelerator retain?
 

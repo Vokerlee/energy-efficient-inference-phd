@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## Context expansion
+
+[Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/06685a8152411f20a54d9159fa80388a2e642210/data/context-expansion-20261226/README.md) ·
+[Report](https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/README.md) · [Minors](https://github.com/Vokerlee/tensor-inference-experiments/blob/4fa6c806eb2e36a7111340d02981d7e6a3f2cf62/reports/statistics/2026-12-26-context-expansion/expansion.json) ·
+[Anchor proof](results.md#anchors-across-a-projection)
+
+Keep the [trained context](#shared-source-context) and open only
+the next previously unexamined expansion. Both 128 by 32 cross
+blocks have rank 32 before and after the prescribed W8 conversion.
+At exact integer accumulators, 4096 independent positions and
+channel outputs, 512 transfers at A4 and 1024 at A8 are necessary
+and sufficient. A shared signed-byte residual costs no additional
+transfers. This is a separate deployment contract, with no clipping
+or downstream accuracy assertion.
+
+With the same inputs and token outputs a specific integer
+weighted update takes at most 258 or 515 transfers respectively,
+plus 64 to copy missing W8 rows if needed. These are different
+final ownership requirements. The trained model itself is not
+evaluated for task accuracy or latency.
+
 ## Shared source context
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/12a860199448efef6a0db3603888cee94ba82463/data/global-context-cut-20261226/README.md) ·
