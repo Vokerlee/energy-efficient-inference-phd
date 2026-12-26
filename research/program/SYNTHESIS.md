@@ -204,8 +204,8 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** [Source order](history/V1.md#v1-044) links
-rounding, working capacity and auxiliary traffic. A [stack](history/V5.md#v5-023)
+**Conclusion.** [Both orders](history/V1.md#v1-045) link
+rounding, capacity and auxiliary traffic for packets. A [stack](history/V5.md#v5-023)
 can use more space and fewer transfers.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
 can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)

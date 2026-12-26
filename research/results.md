@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Two ordered interfaces
+
+[Proof](../notes/core/when-both-ends-constrain-spatial-order.pdf) · [TeX](../notes/core/when-both-ends-constrain-spatial-order.tex) ·
+[Interface decision](program/derivations/producer-order-decision.md#when-delivery-can-limit-the-saving)
+
+Consider an N by N local operation with fixed radius, fast storage
+linear in N in the proved capacity interval, one visit and final
+packets. Let I and J be permitted leads over the first incomplete row
+of the source and destination, respectively. With the numerical tests
+in the proof, optimal worst-case auxiliary traffic is
+Θ(N² / (1 + min(I, J))). A band program achieves it.
+
+An unfinished window can force retention of many possible responses.
+A completed answer held for later delivery may carry far less.
+Count fresh exposures at the first sample after arrival and decode
+already read sites through the actual deferred packets. Rare legal
+inputs can make the latter test work even when every all-early packet
+is identical. The constants need not give a useful finite estimate.
+A modular sum can accept partial results without ordered packets,
+invalidating the destination bound for that different interface.
+
 ## Neighboring reductions
 
 [Derivation](../notes/supporting/two-orders-between-residual-normalizers.pdf) · [TeX](../notes/supporting/two-orders-between-residual-normalizers.tex) ·

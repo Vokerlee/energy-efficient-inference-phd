@@ -1,0 +1,399 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bits}{\log_2}
+\newcommand{\U}{\mathcal U}
+\setlength{\emergencystretch}{2em}
+\title{When both ends constrain spatial order\\
+\large The cost of deferring rounded packets in a local tensor computation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+A source that can supply an image in a convenient order may save
+much of the traffic to a second store. Can that saving survive an
+ordered consumer? We allow an adaptive program to run ahead, finish
+arbitrary future outputs, compress the answers together and defer
+their delivery. We derive a matching rate for this whole class.
+The difficulty is that one completed packet can carry far less
+information than all the responses still possible at an unfinished
+window.
+
+\section{An interface with two orders}
+
+Index both axes of an even $N$ by $N$ grid from zero. At each center
+deliver once, irrevocably, a coordinate and its exact required packet.
+The packet is a deterministic function of the sites within a square
+of fixed radius $r\ge1$ with fixed padding. A site may be a vector.
+The arithmetic inside the square is unrestricted. A packet might be
+the result of a nonlinear activation, a scale decision, an integer
+convolution and rounded readout. The delivery interface is atomic
+and write-only. A later fusion that removes that interface changes
+the question.
+
+The program visits every input site once and may choose the next
+address from the information it has obtained. For the input let $f$
+be the first incomplete row of visits. The next visit must have
+row at most $f+I$. Independently, if $q$ is the first incomplete
+row of deliveries, the next packet must have row at most $q+J$.
+Here $0\le I,J<N$. Within a row any order is legal. The limit
+$J$ applies to \emph{delivery}, never to computation.
+
+Use the machine of the
+\href{when-source-order-can-replace-memory-traffic.pdf}{source-order result}.
+A deterministic controller has $B=bN+o(N)$ bits of fast state,
+including every accessible fact about the data, time, program
+position, address generators and pending results. Its only other
+writable state is auxiliary memory of unrestricted capacity.
+Its initial contents are fixed. It changes only through writes,
+each of at most $p$ bits including all information affecting future
+replies. Each read is nonmutating and returns at most $p$ bits.
+Use fixed-width messages with any side information included, for
+fixed $p\ge1$. There is no source replay, hidden schedule advice,
+feedback from the destination or clock channel. Common source visits
+and final deliveries are excluded from the count. The comparison
+is of auxiliary transfers, with no bound on arithmetic time.
+
+\paragraph{Numerical conditions.}
+All independent assignments from a fixed finite site alphabet
+$\mathcal A$ are legal. An early subset $\U$ has size $K>1$.
+Write $\lambda=\bits K$. Require the following local tests, including
+at the boundary with padding.
+\begin{enumerate}
+\item With every seen tap of the window in $\U$, any hole prevents
+delivery. The packet has at least two possible answers as its
+unseen taps vary over $\mathcal A$.
+\item For each corner direction and every such unfinished window
+with that corner seen, any two distinct early values there can
+be separated by a common filling of the holes, keeping all
+other seen values fixed.
+\end{enumerate}
+The tests are local even if remote values are outside $\U$.
+The fillings need not be early. Also assume a sufficient $u$-bit
+record per site for computing the packet from the window records,
+with $o(N)$ working bits besides the records. The construction
+uses sequential auxiliary streams of $O(1)$ messages per record
+and $O(N)$ records, which must be available. A fixed cyclic
+sequence of write addresses suffices.
+
+\begin{theorem}[Two ordered interfaces]\label{th:rate}
+Suppose $ru<b<2r\lambda$. Uniformly over $I,J$ the minimum
+worst-case number of auxiliary reads plus writes is
+\[
+             \Theta\!\left(\frac{N^2}{1+\min\{I,J\}}\right).
+\]
+Constants may depend on the numerical operation, both strict
+capacity margins and the transaction format.
+\end{theorem}
+
+\paragraph{What remains to prove.}
+The \href{when-source-order-can-replace-memory-traffic.pdf}{one-sided law}
+already forces $\Omega(N^2/(1+I))$ writes, including $\Omega(N)$
+with completely free orders. It allows arbitrary delivery order,
+so restricting that order cannot lower its bound. We must prove
+$\Omega(N^2/(1+J))$ even for an unrestricted source. Simply
+reversing the computation is invalid. The packet need not
+determine even one of its input taps.
+
+\section{Two different information charges}
+
+All entropies are in bits. We use only the elementary coding
+inequality. If descriptions of outcomes $x$ have assigned masses
+$w_x$ summing to at most one, then
+$H(X)\le\E[-\bits w_X]$. This follows by applying concavity of
+the logarithm to $w_X/\Pr(X)$. A list of $l$ messages can be
+specified in $1+(p+1)l$ bits using a unary length.
+
+\subsection{Unfinished windows require writes}
+
+For a site $i=(y,x)$ use the center $c(i)=i+(r,r)$ when valid.
+Every other tap of this window has strictly larger coordinate sum.
+Call $i$ exposed at a stop if it has been visited, the window
+has a hole and all its seen values are early. Let $F$ count such
+sites first visited since the preceding stop. Take independent
+site values, each uniform on $\U$ conditional on being early.
+
+\begin{lemma}\label{le:write}
+If $W$ writes occur between two successive stops, then
+\[
+                   \lambda\,\E F\le B+1+(p+1)\E W .
+\]
+\end{lemma}
+\begin{proof}
+Condition on the preceding history. For the analysis also fix
+which remaining sites are outside $\U$ and their values. Unvisited
+early words remain independent and uniform. A stopped joint state
+fixes the visited set. Otherwise identical replies on all further
+visits could not finish both histories without a repeat. Hence
+it fixes the fresh exposed set under the conditioning.
+
+Fix the other new visited words. Two assignments on that set
+cannot reach the same state. At a differing site of largest
+coordinate sum, every other seen tap in the chosen window agrees.
+Delivery is still pending. A common separating filling contradicts
+equality of the states. Correctness is required on that filling
+even if it lies outside the conditioning event.
+
+Thus a given stopped state has conditional probability at most
+$K^{-F}$, by counting assignments to the visited early words and
+leaving the others free. The argument allows adaptive addresses
+and a data-dependent stopping time. Its entropy is at least
+$\lambda\,\E F$ under the same conditioning. The fast state and
+the list of intervening writes specify the joint state from the
+fixed initial history. Apply the coding inequality and average.
+\end{proof}
+
+\subsection{Deferred answers can require reads}
+
+Consider two stops such that the packets at $c(i)$, for a
+\emph{fixed} set $U$ of sites, are all delivered between the
+stops on every input. Draw the sites independently with common
+law $\mu$ of full support on $\mathcal A$, or uniform on $\U$
+in the special case below. Let $g$ lower-bound the entropy of
+the packet at $c(i)$ when only its corner $i$ varies with law
+$\mu$ and all other taps are fixed to any early values. Let $A$
+count sites of $U$ already visited at the first stop whose
+\emph{other} taps at $c(i)$ are all early.
+
+\begin{lemma}\label{le:read}
+For $R$ auxiliary reads between the stops,
+\[
+                     g\,\E A \le B+1+(p+1)\E R .
+\]
+\end{lemma}
+\begin{proof}
+Fix all inputs outside $U$ for the decoder. Describe the inputs
+in $U$ by the following code.
+\begin{enumerate}
+\item Give the fast state at the first stop and the list of
+auxiliary replies until the last required packet in the set
+has been delivered. The decoder simulates the program until
+this event, ignoring auxiliary writes. It needs no initial
+auxiliary contents or record of past deliveries.
+\item Whenever a site in $U$ is requested in this simulation,
+give its value with probability mass $\mu$.
+\item For sites of $U$ not requested in the simulation, proceed
+in decreasing order of coordinate sum. The other taps are
+now known. Give the corner word with mass $\mu$ conditioned
+on its already decoded packet, with those taps fixed.
+\end{enumerate}
+The two probability assignments are normalized choices on a
+decoding tree. Impossible histories may be discarded. The simulation
+determines when to switch steps, so the resulting masses for
+distinct input assignments sum to at most one. Let $m_i$ be the
+probability of the actual packet when resampling only corner $i$.
+Relative to sending all the independent words directly, each site
+in the last step saves $-\bits m_i\ge0$ bits. By the coding
+inequality, total expected savings cannot exceed the expected
+length of the first step.
+
+Every site visited by the first stop is absent from the requests
+in step two. Conditional on all other sites, the event of having
+already visited $i$ is independent of its own value. Indeed, the
+program reaches either that visit or the stop first, without yet
+knowing this value. Consequently a site counted in $A$ saves at
+least $g$ bits on average. Average also over the outside words.
+\end{proof}
+
+The proof uses the entropy of a realized packet. It never grants
+the decoder alternative executions with different replies.
+
+\section{Charging disjoint spatial bands}
+
+Write $T_t$ for the instant when all output rows strictly before
+$t$ first become complete. The last delivery up to that instant
+has row at most $t-1+J$, as do all earlier deliveries. Several
+thresholds can in general be crossed at once.
+
+Choose a positive integer $d$, put $P=2r+J+d$ and use the
+$m=\lfloor N/P\rfloor-1$ sample points $t=P,2P,\ldots,mP$
+when $m\ge1$. Include the initial state before the first sample
+and $T_{(m+1)P}$ after the last. For a sample $t$, examine columns
+$0\le x<N-r$. A column is clean for this sample if all in-grid
+sites in the following rectangle are early:
+\[
+      [t-r-1,t+P+r)\ \times\ [x-r,x+2r+1).
+\]
+If one site is outside $\U$ with probability $\epsilon$, a union
+bound gives probability at most
+$\rho=(P+2r+1)(3r+1)\epsilon$ of losing a column.
+
+\paragraph{The moving boundary.}
+For a clean column at $T_t$, the packet at $(t-1,x)$ forces
+visits to the sites of that column from row $t-r$ through
+$t+r-1$. Look for the first unvisited row $z$ in
+$[t+r,t+r+J+d)$. There are two possibilities.
+\begin{enumerate}
+\item If it exists, the $2r$ sites immediately preceding $z$
+have all been seen and are exposed. Their shifted windows contain
+the hole $(z,x)$. These sites belong to rows
+$[t-r,t+P-r)$, disjoint across the samples.
+\item If it does not exist, all $d$ sites of the column with
+rows in $[t+r+J,t+P-r)$ have been seen. Their shifted centers
+have rows in $[t+2r+J,t+P)$, so their packets must be delivered
+strictly after $T_t$ and by $T_{t+P}$.
+\end{enumerate}
+Let $D_t$ count clean columns in the second case. Apply
+Lemma~\ref{le:read} to the fixed rectangle
+$U=[t+r+J,t+P-r)\times[0,N-r)$, including the columns that
+turn out to be dirty. Every counted column contributes $d$
+eligible sites, so for $R_t$ reads in this delivery interval
+\[
+             d g\,\E D_t \le B+1+(p+1)\E R_t .
+\]
+
+\paragraph{Why early visits do not escape the count.}
+A site selected in the first case may have arrived long before
+$T_t$. Charge it at the \emph{first} sample at or after its visit.
+The hole present at $T_t$ was still a hole then. All visited
+taps in the window were early. Thus the site was in the fresh
+set counted by Lemma~\ref{le:write} at that earlier sample.
+Disjoint row bands prevent double counting. No decoder has to
+predict which sites will be selected in the future.
+
+Let $W,R$ now denote total writes and reads. Sum the write
+inequality up to the last sample, and the read inequality over
+the disjoint intervals starting at the samples. For $g>0$ the
+result is the finite bound
+\begin{align}
+  (p+1)\E[W+\gamma R]
+     &\ge m\bigl[2r\lambda (N-r)(1-\rho)
+                    -(1+\gamma)(B+1)\bigr], \label{eq:finite}\\
+  \gamma&=\frac{2r\lambda}{dg}. \nonumber
+\end{align}
+The expectation is over inputs to one program. A lower bound on
+the worst-case sum follows by dividing the right side by
+$(p+1)\max(1,\gamma)$.
+
+\section{Why the answer may be constant on early inputs}
+
+If variation of an early corner alone always gives positive
+entropy bounded away from zero, use $\epsilon=0$ and take $d$
+a sufficiently large constant. But the delay test uses arbitrary
+legal completions. It cannot justify a positive entropy estimate
+on early data alone.
+
+For example, let the early words be $0,\ldots,K-1$ and add
+one special symbol. The packet is a fixed zero if the window
+has no special symbol. Otherwise send a flag and the ordered
+window. Any unseen site can change the answer and reveal an
+earlier word. Every all-early completed packet is still constant.
+
+\paragraph{Rare legal values.}
+When $L=|\mathcal A\setminus\U|>0$, set $d=J+d_0$ and
+$\epsilon=c/P$. Use the uniform early distribution with
+probability $1-\epsilon$ and a uniform outside symbol otherwise.
+Choose $c>0$ small enough that
+$2r\lambda(1-\rho)$ exceeds $b$ by a fixed margin for all $P$.
+For large enough fixed $d_0$, every atom has probability at least
+$a=c/(PL)$. With every other tap fixed early the output is
+nonconstant by delay with one hole. Group one possible packet
+against the others. Both probabilities are at least $a$. Hence
+with $h_2$ binary entropy we can take
+\[
+         g=h_2(a)\ge a\bits(1/a),\qquad
+         dg\ \ge\ \frac{c}{3L}\bits(PL/c)
+\]
+since $d/P\ge1/3$ for $d_0\ge2r$. Thus $\gamma$ can be made
+uniformly small by increasing $d_0$ without increasing $\rho$
+past its allowed margin. When $L=0$, delay already gives a
+uniform positive bound on early packet entropy.
+
+\begin{proof}[Completion of Theorem~\ref{th:rate}]
+Equation~\eqref{eq:finite} now gives $\Omega(mN)$ transfers.
+For $N\ge4P$, $m$ is of order $N/P$ and $P$ is of order $1+J$.
+For $N<4P$ the all-order linear lower bound suffices, with a
+constant that may depend on $d_0$. Take the larger of the
+result and the source-order lower bound.
+
+For the matching program choose
+\[
+       h=\min\{1+I,1+J-r,N/2\}.
+\]
+If $h<2r$, one of the ranges is bounded in terms of $r$.
+Use a raster ring in auxiliary memory, delivering successive
+rows in order, at $O(N^2)$ transfers. Otherwise supply consecutive
+bands of $h$ new rows, the final band possibly shorter. Within
+a band visit the columns in order. Prefix each with its $2r$
+records saved from the previous band when present. Save the last
+$2r$ new records per column in each nonfinal band. Scanning by
+columns requires at most $(2r(h+2r)+2r+1)u+o(N)$ fast bits,
+which fit by the lower capacity margin.
+
+A nonfinal band ending before row $v$ completes precisely the
+remaining output rows strictly before $v-r$. Finish those rows
+before the next band. The final band drains to the bottom.
+The range of rows visited in a band has size at most $h$,
+and that of rows delivered has size at most $h+r$, including
+the final drain. Both orders are legal. Each boundary sends
+$O(N)$ records each way. This gives
+$O(N^2/(1+\min\{I,J\}))$ auxiliary transfers.
+\end{proof}
+
+\section{Consequences and limits}
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Source choices & Delivery choices & Optimal auxiliary traffic\\
+\midrule
+All rows & One row & $\Theta(N^2)$\\
+One row & All rows & $\Theta(N^2)$\\
+All rows & $\Theta(\sqrt N)$ rows & $\Theta(N^{3/2})$\\
+A fixed fraction & A fixed fraction & $\Theta(N)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To achieve $O(N^{1+\alpha})$ for $0\le\alpha\le1$, both interfaces
+need at least order $N^{1-\alpha}$ selectable rows in this model.
+Those ranges also suffice. Increasing just the larger range cannot
+improve the growth rate. This is a joint condition on a producer,
+a store and a receiver. It prescribes no particular physical port.
+An existing addressable destination may already supply the order.
+
+\paragraph{An instance with a rounded readout.}
+The \href{memory-across-unfinished-convolution-windows.pdf}{window derivation}
+and the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md}{trained-filter certificate}
+give $r=1$, $K=25^{128}$ and a sufficient 81-byte record for
+a specified SiLU and dynamic W8A4 interface. Their finite early
+and forcing sites suffice as $\mathcal A$. Restrict the alphabet
+to those sites if necessary. The certificate checks every possible
+tap for the last hole. At this interface even the all-early
+distribution works. Fix one output and a corner weight row $w$.
+Two early corner vectors give digits $\pm6\,\mathrm{sign}(w_j)$
+on its nonzero coefficients, with zero elsewhere. Both force
+the finest tested step regardless of the other early taps. Their
+integer sums differ by $12\sum_j|w_j|$. The certified consecutive
+offset span at that tap is at most $7\sum_j|w_j|$ and exceeds the
+maximum constant span of the rounded output. Thus the packet
+is nonconstant in this corner. A positive entropy follows,
+without any claim that this crude bound prices a finite device.
+
+\paragraph{Which claim survives fusion?}
+If the consumer needs just an aggregate, it might take partial
+reductions in arbitrary spatial order. For example, an exact
+bounded-width modular sum needs only one running word. With a
+free source, two vertical stripes and an $O(N)$ seam suffice
+even if a separately emitted raster would have incurred
+quadratic auxiliary traffic. The
+\href{../supporting/two-orders-between-residual-normalizers.pdf}{comparison between normalizers}
+illustrates why the prescribed arithmetic and legal materializations
+matter. A serial reference loop by itself does not prove a
+mandatory packet interface.
+
+The two-sided law and the rare-input argument are deductions here.
+They are worst-case statements for fixed finite alphabets and
+one visit. The constants for rare values can be extremely poor.
+The law neither estimates typical activation statistics nor implies
+a reduction of common input traffic, wall time or energy. A source
+with correlated legal tensors, a destination with readable feedback,
+an approximate receiver or repeated visits needs a separate test.
+\end{document}

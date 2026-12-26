@@ -7,6 +7,11 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+[How much order freedom is enough?](notes/core/when-both-ends-constrain-spatial-order.pdf)
+When each site is supplied once and each result must arrive as
+a packet, the more restrictive endpoint can determine the cost
+of auxiliary memory. Computing far ahead need not help.
+
 [Two normalizers and a residual path](notes/supporting/two-orders-between-residual-normalizers.pdf)
 show how the next consumer can reverse a comparison of spatial
 orders. The result gives a compiler choice under stated data access,
