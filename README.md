@@ -29,6 +29,11 @@ can instead choose which positions to aggregate across an existing
 cut. The extra cost can be constant or grow with the number of
 positions at identical read ranks.
 
+[After fusion](notes/core/communication-after-a-global-reduction-is-fused.pdf) even the neighboring
+reads need not be returned. What is left private after the
+direct paths determines the extra cost of a normalization
+or a global weighted update under a visibility test.
+
 ### What must a spatial accelerator retain?
 
 - **Result.** [The tighter endpoint](notes/core/when-both-ends-constrain-spatial-order.pdf)

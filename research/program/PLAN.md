@@ -6,17 +6,17 @@
 
 ## Current decision
 
-- **Focus V2** · [Unity](ASSESSMENT.md#v2). What remains of the exchange when a projection and a shared context contribute only through their sum?
-- **Known.** [Two neighboring reads](../results.md#choosing-positions-jointly) determine a program when the projections themselves must be recovered. The [trained context](../applications.md#shared-source-context) shares its input with the value.
-- **Next.** Derive the extra communication from hidden input directions after both cross projections, allowing complete fusion. Construct programs and a matching obstruction for repeated tokens.
-- **Stop.** A price that adds separate operator costs cannot justify design. Retreat to explicit readout assumptions if cancellation destroys necessity.
+- **Focus V3** · [Prediction](ASSESSMENT.md#v3). Can the next matrix consume a global update without any extra transfers?
+- **Known.** [Fused rates](../results.md#only-the-fused-answers) price hidden interactions. The [trained context](../applications.md#shared-source-context) by itself separates two placements.
+- **Next.** Check the held-out expansion at its output accumulator. Compare the direct and updated graphs at fixed input and output ownership. Distinguish quantized inputs, quantized weights and the rounding of the answer.
+- **Stop.** Keep a failed rank or line prediction. Charge replicated weights when changing output ownership. Do not extrapolate the accumulator result through an untested consumer.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | Final interactions bound arbitrary messages. | Derive a decision for a common source. |
-| [V2 · Unity](ASSESSMENT.md#v2) | The common bound yields a partition. | Handle sums from a shared source. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The extra rate can vanish after fusion. | Derive a finite decision. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Fusion leaves a restricted interaction. | Price the finite interface. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | Shared-source predictions survive a trained readout. | Include the neighboring placements. |
 | [V4 · Originality](ASSESSMENT.md#v4) | The bound allows arbitrary binary messages. | Compare legal remapping. |
 | [V5 · Application](ASSESSMENT.md#v5) | Two neighboring reads give a program. | Find a binding resource after fusion. |
