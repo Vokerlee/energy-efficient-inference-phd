@@ -137,22 +137,21 @@ need timely ports. The suffix cannot hold partial sums.
 
 **Status.** active
 
-**Conclusion.** Derive [distinctions](history/V2.md#v2-162)
-before [pricing a route](history/V2.md#v2-189).
-[Private operands](history/V4.md#v4-029) constrain arbitrary
-interaction via the [final response](history/V2.md#v2-193). For prescribed [packets](history/V1.md#v1-045)
-both spatial orders matter, even with [replay](history/V2.md#v2-192).
+**Conclusion.** [Responses](history/V2.md#v2-162) constrain
+[routes](history/V2.md#v2-189), [products](history/V4.md#v4-029)
+and [fused outputs](history/V2.md#v2-193). A [layout effect](history/V3.md#v3-021)
+can [disappear](history/V3.md#v3-022) with a new receiver.
+[Joint synthesis](history/V5.md#v5-027), [fusion](history/V2.md#v2-194)
+and [message order](history/V1.md#v1-047) price what remains.
+
+[Orders](history/V1.md#v1-045) constrain [replay](history/V2.md#v2-192).
 [Retiming](history/V4.md#v4-027) needs
 [a justified width](history/V4.md#v4-028).
-[Reductions](history/V5.md#v5-024) and [skips](history/V5.md#v5-025)
-change the route. [Nested reads](history/V1.md#v1-046) share a
-record [chosen after reuse](history/V5.md#v5-026).
+[Reductions](history/V5.md#v5-024), [skips](history/V5.md#v5-025)
+and [reuse](history/V5.md#v5-026) determine which
+[record](history/V1.md#v1-046) suffices.
 [Residual](history/V3.md#v3-020) and [tap](history/V3.md#v3-019)
-checks differ. [Global context](history/V3.md#v3-021) tests
-private input coordinates after fusion. [Joint synthesis](history/V5.md#v5-027)
-selects positions by the remaining interaction.
-[Fusion](history/V2.md#v2-194) can remove that extra price
-at a [trained expansion](history/V3.md#v3-022).
+checks differ.
 
 **Basis.** [Coupled errors](history/V2.md#v2-171),
 [service](history/V2.md#v2-184),

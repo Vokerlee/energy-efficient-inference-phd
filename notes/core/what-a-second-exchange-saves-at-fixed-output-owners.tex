@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\bits}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\rk}{\operatorname{rank}}
+\title{What a second exchange saves at fixed output owners\\
+\large A rank law and an exact BF16 separation for a learned global update}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two sites hold different channels of every position. Each must
+return complete outputs at half the positions. Initially neither
+knows the scores produced by the other. How much does it cost to
+choose all messages before receiving anything?
+
+For the same trained module, input partition and output owners,
+one simultaneous exchange needs exactly 64 transfers on a finite
+family of 16 windows. Two exchanges suffice with 34. We also give
+a full-dimensional high-accuracy result. A summary with only six
+locally active coordinates can force disclosure of eight fields
+per remote position before pairing. The two results have different
+accuracy contracts.
+
+\section{What the first message must determine}
+
+Write $N=2n$. Site $X$ knows $x_i\in\R^c$, site $Y$ knows
+$y_i\in\R^c$ at all $N$ positions. Site $X$ must output the
+first $n$ positions $I$ and $Y$ the remaining positions $J$,
+each with all channels. A simultaneous exchange means that
+each message depends only on the sender's input and public data.
+After that both sites can compute freely. A second exchange can
+also use the messages from the first. Charge all data-dependent
+control. Use deterministic binary messages with fixed or
+self-delimiting coding.
+
+\paragraph{Response test.}
+If the first message from $Y$ is its entire communication,
+two $Y$ inputs sharing that message must allow the same answer
+at $X$ for \emph{every} choice of the $X$ input. This is the
+usual \href{https://theory.stanford.edu/~tim/w15/l/l2.pdf}{one-way counting principle}.
+No implementation is required to evaluate the graph repeatedly.
+
+For a smooth target with maximum absolute error $\eps$, stack
+the Jacobians of $X$'s response in $Y$ at a fixed interior
+$Y$ input over different choices of $X$. If their row span
+has dimension $k$, the message needs at least
+$k\bits(1/\eps)-O(1)$ bits in the worst case. Indeed a finite
+number of choices gives the same span. A nonsingular minor
+of the stacked response gives a locally Lipschitz inverse on
+a $k$-dimensional slice. A grid there at a sufficiently large
+multiple of $\eps$ requires distinct messages. No derivative
+of a message is assumed.
+
+\section{The complete operator on an input box}
+
+For $z_i=(x_i,y_i)$ let
+\[
+ s_i=a_X x_i+a_Y y_i,\qquad v_i=B_Xx_i+B_Yy_i+b\in E,\qquad
+ p_i=\frac{e^{s_i}}{\sum_j e^{s_j}},\qquad m=\sum_i p_i v_i .
+\]
+Here $a_X,a_Y$ are row vectors and $E$ is an $r$-dimensional
+Euclidean space. The matrices $B_X,B_Y$ and bias $b$ take
+values in $E$. Each output is $z_i+g(m)$ with a common
+$g=(g_X,g_Y)$. The private inputs vary independently on
+bounded boxes with interior. Assume the following conditions.
+\begin{enumerate}
+\item On either side the map to the score and value contribution
+has rank $1+r$.
+\item Either half of the update determines the other by a fixed
+Lipschitz map. The update is Lipschitz on a neighborhood of the
+attainable means.
+\item Near some common interior token the update is smooth and
+on every sufficiently small open ball about its mean
+\[
+              \bigcap_{m\text{ in the ball}}\ker Dg(m)=\{0\}
+              \quad\text{on }E .
+\]
+\end{enumerate}
+The second condition permits $X$ to subtract $x_i$ from one
+local answer, obtain $g_X$ and recover the other half. It can
+then recover $y_I$ at the same order of accuracy.
+
+\begin{theorem}
+Divide total worst-case bits by $\log_2(1/\eps)$ and take
+$\eps\downarrow0$ for fixed dimensions. The coefficient for
+one simultaneous exchange is exactly $2n(c+r+1)$. For two
+simultaneous exchanges the lower and upper limiting coefficients
+lie between $2nc$ and $2nc+2(r+1)$. For two ordered messages,
+one in each direction, they lie between $2nc+n(r+1)$ and
+$2nc+n(r+1)+r$.
+\end{theorem}
+
+\begin{proof}[Programs]
+Without a reply $Y$ sends $y_I$ and the $r+1$ score and value
+coordinates of each $y_j$ for $j\in J$. The other site does
+the symmetric operation. Each can compute the mean and its
+answers. In two exchanges first swap $y_I$ and $x_J$, then
+exchange the log mass and weighted mean of each complete half.
+For two ordered messages let $X$ send the original full description.
+Then $Y$ knows the mean and returns it with $y_I$. All fields
+are bounded and the reconstructions are Lipschitz with fixed
+dimensions. A step proportional to $\eps$ gives the upper bounds.
+\end{proof}
+
+\begin{proof}[One simultaneous exchange]
+Apply the response test to $Y$'s message. The receiver can use
+the decoded answers to recover $y_I$ and $g(m)$, so it suffices
+to stack derivatives of those functions. A direction invisible
+to every query must first have $\delta y_I=0$. On $J$ denote
+the remaining score and value changes by $\beta_i,h_i$,
+extended by zero on $I$. At fixed $Y$, vary $X$ in a neighborhood
+of the common token. Invisibility requires
+\[
+ Dg(m)\sum_i p_i\big(h_i+(v_i-m)\beta_i\big)=0 .
+\]
+Hold the probabilities and mean fixed. At any pair $i,j$ change
+$v_i,v_j$ by small multiples of $u/p_i,-u/p_j$ for $u\in E$.
+These are legal queries by the first condition. Subtracting the
+two identities gives $(\beta_i-\beta_j)Dg(m)u=0$.
+There is some nearby mean and direction with nonzero derivative.
+Thus all $\beta_i$ coincide, and all vanish because $I$ is nonempty.
+
+Next vary the mean on a small ball while holding $p$ fixed.
+The third condition forces $\sum_i p_i h_i=0$. The probabilities
+can vary over an open part of the simplex while retaining that
+same small ball, since the score and value controls are independent
+locally. Therefore each $h_i=0$. The stacked derivative has
+rank $nc+n(r+1)$ by the first condition on $Y$. The reverse
+direction is symmetric. The worst input choices for the two
+messages can be combined because the senders act independently.
+\end{proof}
+
+\begin{proof}[The other schedules]
+Even after interaction each side can recover all missing channels
+of its own positions up to a constant times $\eps$. Vary just
+these two disjoint sets on separated grids. A terminal transcript
+class is a rectangle, and neither factor can contain two grid
+points. This gives $2nc$. With only two ordered messages the
+first must also satisfy the one-way test. At a first input
+attaining its worst length, the answering site must still
+describe all $nc$ missing coordinates to that sender. This gives
+the stated stronger lower bound.
+\end{proof}
+
+\section{Why normalization can expose dormant coordinates}
+
+For the
+\href{placing-a-shared-source-before-spatial-pooling.pdf}{trained context}
+let $E=\{m\in\R^h:\one^\top m=0\}$, $r=h-1$ and
+\[
+ g(m)=L\,\mathrm{ReLU}\!\left(\gamma\odot m/s(m)+\eta\right)+b',
+ \qquad s(m)^2=\norm m_2^2/h+\lambda,\quad\lambda>0.
+\]
+The two halves of $L$ have full column rank, so either observed
+half determines the update. Choose one strictly active index
+$j$ with nonzero gain in a common smooth neighborhood.
+If $u\in E$ belongs to the common kernel, differentiating
+$m_j/s(m)$ gives
+\[
+       (h\lambda+\norm m_2^2)u_j-m_j m^\top u=0 .
+\]
+This polynomial vanishes on an open subset of $E$, hence on
+all of $E$. Setting $m=0$ gives $u_j=0$. Varying $m$ with
+$m_j\ne0$ then gives $u=0$. A single Jacobian at the initial
+input would miss this fact.
+
+The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/certificate.json}{trained rank certificate}
+for the first GCResNet-50t context gives $N=4096$, $c=32$,
+$h=8$ and six active hidden coordinates at the all-ones input.
+Both producer ranks are eight. The coefficients are
+\[
+\begin{array}{lr}
+\text{One simultaneous exchange} & 163840\\
+\text{Two ordered messages} & [147456,147463]\\
+\text{Two simultaneous exchanges} & [131072,131088].
+\end{array}
+\]
+The improved program changes only when information becomes
+available. Different output owners would give a different test.
+
+\section{A finite separation at exact BF16 outputs}
+
+Use the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/README.md}{same measured response}
+at a single final rounding to BF16. At each position take
+$x_i=\one+\sigma_i u$ and $y_i=\one+\tau_i v$, with signs
+$\sigma_i,\tau_i\in\{-1,1\}$. Entries of $u$ alternate $1/2,-1/2$.
+Entries of $v$ equal half the sign of the corresponding $Y$ score
+weight, taking positive sign for zero. Restrict each string to
+be balanced separately on $I,J$.
+
+\paragraph{What is already known.}
+For balanced strings the update depends only on their Hamming
+distance $d$. Indeed the four sign-pair counts are determined by
+$d$ and the marginal counts. Let $F_X(d)$ list the 32 rounded
+$X$-channel outputs for each of the two local signs, and define
+$F_Y$ likewise. Each output owner sees both signs in its own
+coordinates. For every even $d$ from 512 to 4096 the
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/certificate.json}{interval check}
+found at least 121 of the 128 combined entries different from
+their values at zero. Thus both $F_X(d)\ne F_X(0)$ and
+$F_Y(d)\ne F_Y(0)$ on that range. The
+\href{https://github.com/Vokerlee/tensor-inference-experiments/blob/6b10184e5faca78689639c124b066815d222e4f2/reports/statistics/2026-12-26-global-context-cut/audit.json}{independent arithmetic check}
+agreed on all 229504 comparisons.
+
+\paragraph{Why even two different signs matter.}
+Suppose two distinct $Y$ strings at distance $d$ have the same
+message. For every legal $X$ query the observed $X$ coordinates
+must agree. If $d\ge512$, query with the first string itself,
+giving the forbidden equality $F_X(0)=F_X(d)$.
+
+Otherwise let $k=\lceil512/d\rceil$. For each $j=0,\ldots,k-1$
+choose a query by flipping $jd$ positions of the first string
+where the two strings agree. Choose equal numbers of both signs
+in $I$. There are at least $1024-d/2$ agreements of each sign
+there, more than required since $jd<512$. Balance is preserved.
+The two distances are now $jd$ and $(j+1)d$. Equality for every
+query forces
+\[
+   F_X(0)=F_X(d)=\cdots=F_X(kd),
+\]
+contradicting the measured range since $512\le kd<1024$.
+This proves injectivity of the message without assuming any
+separation between nearby outputs at a \emph{fixed} query.
+Interchanging $X,Y$ gives the same conclusion.
+
+\paragraph{Whole transfers.}
+For 16 independent windows each first message must distinguish
+$\binom{2048}{1024}^{32}$ possible strings. The central binomial
+coefficient is at least $2^{2048}/2049$. Thus even with coding
+across windows each direction needs at least 32 transfers of
+2048 bits in the worst case. Sending all signs attains 64 total.
+
+With two exchanges, first exchange the missing halves, 16 transfers
+per direction. Each site then knows its local Hamming distance,
+an even integer from 0 to 2048. Exchange its half in 11 bits
+per window, one more transfer per direction. The total distance
+determines the exact update. Both sites know all local inputs
+needed for the residual. Thus 34 transfers suffice on precisely
+the same input set and output ownership.
+
+\paragraph{Scope.}
+The finite result concerns a restricted input family and the
+specified rounding point. The full-box result takes an accuracy
+limit. Neither estimates network accuracy or time. Two ordinary
+software exchanges already implement the gain. A dedicated path
+needs a separate deadline or resource obstruction. This is a
+deduction from archived measurements, not an independent trial.
+\end{document}

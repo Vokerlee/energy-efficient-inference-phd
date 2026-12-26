@@ -14,16 +14,15 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Two orders](history/V1.md#v1-045) jointly set the
-growth rate of auxiliary traffic for mandatory spatial packets.
-[Source choice](history/V1.md#v1-044) suffices with free delivery. A different [live-source program](../results.md#one-schedule-for-every-storage-cut)
-attains every cut under an equal-alphabet condition.
-[Late control](../results.md#when-an-address-can-replace-advance-information)
+**Answer.** [Unknown queries](history/V1.md#v1-047) impose a
+price before exchange that can disappear after pairing.
+[Two orders](history/V1.md#v1-045) jointly set auxiliary traffic
+for spatial packets. [Source choice](history/V1.md#v1-044)
+suffices with free delivery. [One program](../results.md#one-schedule-for-every-storage-cut)
+can meet every cut. [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
-also prices prefixes. These constructions describe different
-routes to meeting the same kind of receiver obligation.
-[Several read widths](../results.md#two-read-widths) admit a
-packing criterion and a code when the reads are nested.
+also prices prefixes. [Nested reads](history/V1.md#v1-046)
+admit a packing criterion and a code.
 
 **Basis.** [Limited reconstruction](../results.md#limited-reconstruction),
 [final completion](../results.md#final-completion),
@@ -35,9 +34,9 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** At fixed owners, price the order of information.
+**Missing.** Characterize when the reply saves a physical resource.
 
-**Reviewed through.** [V1-046](history/V1.md#v1-046).
+**Reviewed through.** [V1-047](history/V1.md#v1-047).
 
 ## V2
 
@@ -65,7 +64,7 @@ when packets are required.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** [Anchors](history/V3.md#v3-022) price a finite case. Resolve feedback.
+**Missing.** Model what must persist through the reply.
 
 **Reviewed through.** [V2-194](history/V2.md#v2-194).
 

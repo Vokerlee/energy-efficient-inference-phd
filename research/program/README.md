@@ -9,6 +9,12 @@ derivation collections remain reference material, not required startup reading.
 
 ### Which communication survives compilation?
 
+[The value of a reply](../results.md#the-price-of-sending-before-pairing)
+can be isolated without changing who owns the answers.
+In a [trained example](../applications.md#context-message-order)
+the first message must distinguish every balanced input before
+the query is known. Afterwards a distance suffices.
+
 [Two directional budgets](../results.md#directional-product) replace
 a required intermediate format by private inputs and an observable
 product. For uniform error, the row directions determine how many
