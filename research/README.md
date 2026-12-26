@@ -4,6 +4,9 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Shared residual input](results.md#identity-path-storage) distinguishes
+the branch that preserves a value from the branch that forces a delay.
+
 [Adaptive source replay](results.md#adaptive-spatial-replay) and
 auxiliary transfers obey the same combined growth law under
 the stated packet and first-visit constraints.

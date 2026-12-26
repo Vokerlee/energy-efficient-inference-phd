@@ -62,7 +62,7 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** Derive finite prices for a shared input after fusion.
+**Missing.** Check whether a narrow exact representation can also serve the bypass.
 
 **Reviewed through.** [V2-192](history/V2.md#v2-192).
 
@@ -127,10 +127,9 @@ prices exact narrow products separately from known precision allocation.
 
 ## V5
 
-**Answer.** [Source order](history/V5.md#v5-023) can trade
-more auxiliary capacity for fewer transfers in a quantized
-decoder operator. It gives a necessary address range and a
-sufficient program under one budget. [Placement](derivations/activation-record-placement.md)
+**Answer.** [A whole block](history/V5.md#v5-025) has a finite
+storage exclusion and a shared-ring tradeoff.
+[Source order](history/V5.md#v5-023) trades capacity for transfers. [Placement](derivations/activation-record-placement.md)
 trades reply width for local updates. [Early A4](../applications.md#causal-activation-scales)
 saves bytes. [Reuse](../results.md#reuse-and-the-projection-deadline)
 or a [live copy](../results.md#permanent-slots-and-live-copies)
@@ -151,7 +150,7 @@ static preparation from service at mixed lengths.
 [Two reductions](history/V5.md#v5-024) can reverse the program
 ranking. A larger local ring needs no extra feeder.
 
-**Missing.** Derive a cost that survives the order freedom of
-both endpoints and the actual available stores.
+**Missing.** Keep a narrow first operand without duplicating
+the skip. Compare physical service and the best software layout.
 
-**Reviewed through.** [V5-024](history/V5.md#v5-024).
+**Reviewed through.** [V5-025](history/V5.md#v5-025).

@@ -8,6 +8,27 @@ practical relevance. The [mathematical results](results.md) stand on
 their derivations. Follow the first report for the original conditions
 and the last for what changed.
 
+## TAESD shared input
+
+[Fixed test](https://github.com/Vokerlee/tensor-inference-experiments/blob/e13b68ab0974bab610065a6b4e5573384f2513b0/data/taesd-shared-input-20261226/README.md) ·
+[Result](https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/README.md) ·
+[Address check](https://github.com/Vokerlee/tensor-inference-experiments/blob/19d70a11177ffe38e35fca75addda11d94b9c113/reports/statistics/2026-12-26-taesd-shared-input/rings.json) ·
+[Derivation](results.md#identity-path-storage)
+
+The three convolutions and identity path now share one input.
+On a fixed family the main branch alone has one answer while
+38 lanes retain distinctions through the skip. At 84 KiB the
+derived worst case requires at least 298 extra source visits
+in any order and 102,868 with raster first visits if no auxiliary
+store is available. The lower bound of 95,318 bytes without
+repeats **fails to exclude 128 KiB**. The first two filters were
+held out from the earlier receiver check. This is the same decoder.
+
+A shared raw ring saves 84,224 bytes but increases a direct tap
+from 41 to 128 bytes. The next comparison needs both sizes and
+physical access costs. The full decoder input domain and output
+quality remain outside this block test.
+
 ## TAESD residual output
 
 [Prediction](https://github.com/Vokerlee/tensor-inference-experiments/blob/bcab5ab3c02152fc1d974daabcee709cdbfa870d/data/taesd-receiver-20261226/README.md) ·

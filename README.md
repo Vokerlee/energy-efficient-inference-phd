@@ -18,6 +18,10 @@ to record an answer.
 - **Evidence.** A [TAESD prediction](notes/core/the-distance-between-activation-scales.pdf)
   distinguishes two four-bit contracts at 68 KiB. A [replay program](research/applications.md#taesd-residual-output)
   preserves the unsigned contract with 1,418 extra vector visits.
+- **Shared input.** [The whole residual block](notes/core/what-an-identity-path-keeps-live.pdf)
+  rules out 84 KiB in one pass. A 128 KiB target remains open.
+  A shared raw ring saves capacity but widens the first operand.
+
 - **Decision.** Check [both neighbors](notes/supporting/two-orders-between-residual-normalizers.pdf)
   and [compiler options](research/program/derivations/producer-order-decision.md)
   before proposing hardware. An interface limit need not survive fusion.

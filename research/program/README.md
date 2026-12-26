@@ -16,8 +16,9 @@ keeps the growth law even if the program can mix rereads and spills.
 [scale spacing](../results.md#distance-between-scales) show what
 the receiver test adds to static graph widths.
 
-[TAESD](../applications.md#taesd-residual-output) tests the residual
-output at a new decoder boundary. [Two reductions](../results.md#neighboring-reductions)
+[TAESD](../applications.md#taesd-residual-output) tests a new receiver.
+[The whole block](../applications.md#taesd-shared-input) then couples
+both paths to a single input. [Two reductions](../results.md#neighboring-reductions)
 change the best of two schedules. [Graph feasibility](derivations/producer-order-decision.md)
 must be checked before either result supports hardware.
 

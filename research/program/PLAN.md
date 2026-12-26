@@ -6,20 +6,20 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can a shared input itself force storage after fusing an entire residual block?
-- **Known.** [TAESD](../applications.md#taesd-residual-output) treated the skip as an independent operand. [Adaptive replay](../results.md#adaptive-spatial-replay) has an asymptotic price but its constants do not size the buffer.
-- **Next.** Seek inputs identical to the quantized path yet visible through the identity branch. Derive when a later change can delay delivery. Freeze a test of the complete block and compare a shared ring against separate stores and paid repeat reads.
-- **Stop.** If the actual skip erases these distinctions or the packet can retire early, withdraw the exclusion. Do not select another block. State which compiler controls avoid added hardware.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can a single reversible record expose every needed quantized answer through a short field?
+- **Known.** [The whole block](../applications.md#taesd-shared-input) trades 84,224 bytes against wider first taps. The raw skip record is 128 bytes. The separate first-convolution record is 41 bytes.
+- **Next.** Derive an exact criterion for a fixed first field and lossless second read. Construct a bounded-group code or show which requirement fails. Compare raw reuse, separate quantization and ordinary packing with the same input alphabet.
+- **Stop.** A shorter logical operand alone does not establish a physical gain. Keep the compiler result if line service or decoding eliminates the case for hardware.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
 | [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion. |
-| [V2 · Unity](ASSESSMENT.md#v2) | Adaptive reads obey the combined traffic law. | Obtain a finite shared-input bound. |
+| [V2 · Unity](ASSESSMENT.md#v2) | Shared-input delays force storage. | Synthesize a common code. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A decoder prediction survives skip and ReLU. | Bound transfer to correlated inputs. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Equal ranks and histograms do not fix traffic. | Test deployment after legal compiler rewrites. |
-| [V5 · Application](ASSESSMENT.md#v5) | Adjacent reductions can reverse the ranking. | Establish a binding interface constraint. |
+| [V5 · Application](ASSESSMENT.md#v5) | One residual input excludes 84 KiB. | Compare exact designs at equal service. |
 
 ## Route through the work
 
