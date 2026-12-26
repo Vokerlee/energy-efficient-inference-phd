@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\bits}{\log_2}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\emergencystretch}{2em}
+\title{Observable interactions across an accelerator cut\\
+\large A bit bound for a fused graph and an exact placement law for attention}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\noindent
+Two sites hold private inputs $x$ and $y$. The site holding $x$
+must produce a vector $F(x,y)$ to a specified tolerance. A compiler
+can fuse the entire graph, move work to either side and exchange
+arbitrary messages. Which interactions between the inputs must
+still cross the cut?
+
+We give a local test on the final function. It recovers the leading
+total bit cost of a matrix product and determines the leading cost
+of a normalized weighted sum under every placement of its scalar
+scores and vector values. A separate finite example uses a single
+rounding to BF16. No argument requires exposing the scores as a
+matrix in memory.
+
+\section{A lower bound on bits from final derivatives}
+
+Let $x,y$ vary independently over two boxes with interiors. Suppose
+$F$ takes values in $\R^p$ and is smooth near an interior pair.
+A deterministic binary protocol specifies the next speaker and
+termination by the public transcript. At termination the first site
+can still use $x$. Charge all input-dependent information including
+control and addressing. Allow arbitrary measurable messages and
+decoders, unrestricted local computation and any finite number of
+rounds. Let $C_\eps$ be the minimum worst-case number of bits for
+Euclidean error at most $\eps$ on every pair. Define
+\[
+  \Phi(x,z,y)=z^\top F(x,y),\qquad \|z\|_2<1,\qquad
+  M_F(x,z,y)=D_y
+     \begin{pmatrix}F(x,y)\\D_xF(x,y)^\top z\end{pmatrix}.
+\]
+Jacobians act on column perturbations. The probe $z$ is local to
+the output site. It allows one to use every answer coordinate
+without asking for several different executions. The first block
+of $M_F$ is essential. For example, a remote vector copied to the
+output has no mixed derivative in $x,y$ but still needs to cross
+the cut.
+
+\begin{theorem}\label{th:rank}
+If $M_F$ has rank $r$ at one such triple, then for fixed domains
+and dimensions
+\begin{equation}\label{eq:rank}
+                    C_\eps\ \ge\ r\bits(1/\eps)-O(1)
+                  \qquad(\eps\downarrow0).
+\end{equation}
+The same leading lower bound holds with random coins, a worst-case
+bit cap and success probability at least $1-\eta$ at each input
+for any fixed $\eta<1/2$.
+\end{theorem}
+
+\begin{proof}
+Assume $r>0$. The matrix $M_F$ is the mixed derivative of $\Phi$
+in $(z,x)$ and $y$. Fix all but the $r$ coordinates on each side
+selected by a nonsingular minor. Denote the free coordinates by
+$u,v$. Restrict to a small product of boxes $U\times V$ of
+positive volume where the minor stays nonsingular. Take a smooth
+compactly supported cutoff equal to one on the boxes, still
+within that neighborhood.
+
+For the phase restricted to these variables, the
+\href{https://alexiosevich.com/wolffnotes.pdf\#page=50}{nondegenerate oscillatory integral estimate of H\"ormander}
+gives, for $\lambda\ge1$ and functions supported on the boxes,
+\begin{equation}\label{eq:osc}
+ \left|\int e^{i\lambda\Phi(u,v)}g(u)h(v)\,du\,dv\right|
+       \le K\lambda^{-r/2}\|g\|_2\|h\|_2 .
+\end{equation}
+Here $K$ depends on the phase and the chosen neighborhood. To
+see the exponent, compose the cutoff operator with its adjoint.
+The derivative in $v$ of $\Phi(u,v)-\Phi(u',v)$ has norm at least
+$c\|u-u'\|$ on a sufficiently small box by closeness of the mixed
+derivative to a fixed invertible matrix. Integration by parts in
+$v$ gives kernel decay bounded by
+$K_N(1+\lambda\|u-u'\|)^{-N}$ for every fixed $N$. Both row and
+column integrals are $O(\lambda^{-r})$ for $N>r$. Taking the square
+root of the operator bound gives \eqref{eq:osc}.
+
+Fix the coins. At most $2^C$ terminal
+\href{https://yehudayoff.net.technion.ac.il/files/2016/03/book.pdf\#page=19}{rectangles}
+$S_t\times T_t$ partition the boxes for a protocol with cap $C$.
+The estimated scalar on a rectangle is a function $a_t(u)$
+of the local variables and the transcript alone. In \eqref{eq:osc}
+put
+\[
+        g=\ind_{S_t}e^{-i\lambda a_t},\qquad h=\ind_{T_t}.
+\]
+The right side equals $K\lambda^{-r/2}\sqrt{|S_t||T_t|}$.
+Summing over the disjoint rectangles and using Cauchy--Schwarz,
+the modulus of the integrated phase factor is bounded by
+\[
+           K\lambda^{-r/2}2^{C/2}\sqrt{|U||V|}.
+\]
+The same upper bound applies to the expected real part over the coins.
+
+Choose $0<c_0<1$ so that
+$(1-\eta)\cos c_0-\eta>0$. Set $\lambda=c_0/\eps$.
+On success the scalar error is at most $\eps$ and the real part
+is at least $\cos c_0$. On failure it is at least $-1$.
+Integration and expectation therefore give a lower bound of
+$[(1-\eta)\cos c_0-\eta]|U||V|$. Comparison proves
+\eqref{eq:rank}. A deterministic protocol takes $\eta=0$.
+\end{proof}
+
+\paragraph{Scope of the derivative test.}
+The smoothness requirement is on the reference function. Internal
+messages can be discontinuous. A network with piecewise smooth
+operators needs only one admissible open region for the lower bound.
+A fixed finite input alphabet has no such interior. For that case
+one must prove a separate finite claim or justify an embedding at
+the required resolution. Rank zero alone proves no upper bound.
+
+Mixed Hessian lower bounds for the number of smooth real messages
+go back to Abelson, as stated by
+\href{https://www.mit.edu/~jnt/Papers/J047-93-luo-algebr.pdf\#page=17}{Luo and Tsitsiklis, Theorem 5.1}.
+\href{https://arxiv.org/abs/2609.17082}{Blanc et al.}
+study algebraic communication. The argument above uses the
+phase estimate to charge bits under approximation without
+differentiating the protocol.
+
+\section{Recovering the total cost of a matrix product}
+
+For a $k\times d$ contraction $A$ held locally and a $d\times n$
+matrix $Y$ with unit-ball columns held remotely, take $F=AY$
+and $k\le d$. With a local $k\times n$ probe $Z$, the gradient
+of the scalar phase in $Y$ is $A^\top Z$. Its derivative in
+$(A,Z)$ is the transpose of the test matrix, up to ordering.
+Choose an interior point with $A$ of rank $k$ and $Z$ of rank
+$q=\min(k,n)$. Changes in $Z$ span matrices with columns in
+the row space of $A$, a space of dimension $kn$. Changes in
+$A$ add arbitrary components in the other $d-k$ directions
+with rows in the row space of $Z$. Thus
+\[
+           r=kn+(d-k)q=\min\{dn,\ k(d-k)+kn\}.
+\]
+The two routes in the
+\href{directional-communication-for-a-matrix-product.pdf}{directional product bound}
+attain this leading coefficient. Euclidean norm on the flattened
+output and maximum column norm differ by at most $\sqrt n$,
+changing only the additive constant for fixed dimensions.
+The directional bound gives more information when the links
+have different prices.
+
+\section{A placement law for a normalized sum}
+
+Fix one public nonzero query. A token has a scalar logit $\ell_i$,
+positive weight $u_i=\exp(\ell_i)$ and a value $v_i\in\R^p$.
+The receiver wants only
+\[
+                  F=\frac{\sum_i u_i v_i}{D},
+                  \qquad D=\sum_i u_i .
+\]
+This is a row of softmax attention. For this section the weights
+and values range independently over compact intervals or boxes
+with nonempty interior, with weights bounded away from zero.
+Fix the token count and $p\ge1$. Every weight and every value
+is held intact by one of two sites. The result belongs to site X.
+Classify the tokens by \emph{actual access} before communication.
+
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+Symbol & Placement\\
+\midrule
+$s$ & Number with weight at X, value at Y\\
+$t$ & Number with weight at Y, value at X\\
+$a$ & One if X holds any complete pair, zero otherwise\\
+$b$ & One if Y holds any complete pair, zero otherwise\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $m=s+t$. The symbols X and Y now denote sites.
+If a site holds complete pairs, it may replace them by its local
+numerator and denominator. Every small variation of these $p+1$
+coordinates is attainable about an interior point by changing
+just one weight and its value. This follows by solving for that
+positive weight first and then dividing its required numerator
+by the weight. It justifies using independent aggregate variables
+in a lower bound.
+
+\begin{theorem}[Placement]\label{th:placement}
+For this output, $C_\eps=r\bits(1/\eps)+O(1)$ with
+\[
+ r=\begin{cases}
+ m+p+a, & b=1,\\
+ m+p-1, & b=0,\ s>0,\\
+ m-1+a, & b=0,\ s=0 .
+ \end{cases}
+\]
+The constants can depend on the input domain and the token count.
+No score matrix or list of probabilities is required at the output.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Write the local weights of the first $s$ pairs as $\alpha_i$
+and the corresponding remote values as $w_i$. The next $t$
+pairs have remote weights $\gamma_j$ and local values $v_j$.
+For complete pairs write $(N_X,D_X)$ and $(N_Y,D_Y)$ for the
+two local aggregates, using zeros when absent. Then
+\[
+   DF=N_X+N_Y+\sum_i\alpha_i w_i+\sum_j\gamma_j v_j,\qquad
+   D=D_X+D_Y+\sum_i\alpha_i+\sum_j\gamma_j .
+\]
+Fix a nonzero probe $z$ with norm below one and put
+$\beta_j=\gamma_j/D$. The rank in Theorem~\ref{th:rank}
+is the rank, in the remote variables, of the following tuple:
+\begin{equation}\label{eq:tuple}
+ \left(F,\ (\beta_j)_j,\,
+       \left(\frac{z^\top(w_i-F)}{D}\right)_i,\,
+        1/D\ \text{if }a=1\right).
+\end{equation}
+Indeed, local value derivatives give $\beta_j z$, local weight
+derivatives give the third component, and the derivative in
+$N_X$ gives $z/D$. The derivative in $D_X$ adds only
+$-z^\top F/D$.
+
+If $b=1$, the remote variables can vary $D$, all $\beta_j$,
+all $w_i$ and $F$ independently in a neighborhood. Solve first
+for $\gamma_j=\beta_jD$, then $D_Y$ and finally $N_Y$.
+Each $w_i$ supplies an independent scalar to \eqref{eq:tuple}.
+This gives $p+t+s+a$.
+
+If $b=0$ and $s>0$, then
+\[
+             D=\frac{D_X+\sum_i\alpha_i}{1-\sum_j\beta_j}.
+\]
+Thus $\beta$ gives $t$ free coordinates and fixes $D$. With
+$\beta$ fixed, the $s$ remote vectors affect the tuple through
+their weighted sum and their $s$ projections along $z$.
+Exactly one scalar is redundant, since projecting the weighted
+sum gives the weighted sum of projections. Orthogonally to $z$
+the weighted sum ranges freely over $p-1$ directions. The rank
+is $t+s+p-1$.
+
+Finally if $b=s=0$, the only remote variables are $\gamma_j$.
+For $a=1$, the displayed formula for $D$ still holds and the
+$t$ fractions are free. Otherwise they sum to one and have
+$t-1$ degrees of freedom. This also covers a completely local
+output when $a=1$ and $t=0$.
+\end{proof}
+
+\begin{proof}[Matching protocols]
+A bounded scalar sent to accuracy $c\eps$ costs
+$\bits(1/\eps)+O(1)$ bits. The following protocols use smooth
+operations with bounded derivatives on the compact domains.
+Choose $c>0$ small enough for the final tolerance. If necessary
+constrain a reconstructed denominator to its known positive range.
+
+If $b=1$, X sends the $s$ weights. Y now knows the numerator of
+all tokens whose values it holds. For $a=1$ it sends this vector,
+the $t$ weights $\gamma_j$ and $D_Y$. For $a=0$ it knows the
+entire denominator, so it sends the vector divided by $D$ and the
+$t$ fractions $\beta_j$.
+
+If $b=0$ and $s>0$, X sends $s-1$ ratios $\alpha_i/\alpha_1$,
+omitting the known first ratio. Y returns the corresponding
+weighted vector with these ratios and all $t$ weights $\gamma_j$.
+X multiplies the vector by $\alpha_1$ and finishes the sum.
+
+If $b=s=0$, return all $t$ weights when $a=1$. Otherwise Y
+sends $t-1$ fractions and X obtains the last from their sum.
+The counts match in all three cases.
+\end{proof}
+
+\section{Availability, shared sources and counterexamples}
+
+\paragraph{Late values.}
+Suppose all weights are at Y and all values will be supplied at X
+only after access to Y ends. Every early protocol must also work
+in the easier case where X already knows them. For $n$ tokens
+Theorem~\ref{th:placement} therefore requires leading coefficient
+$n-1$. The upper protocol sending $n-1$ fractions does not use
+the values and remains valid. With early complete pairs at Y
+the coefficient is $p$. A scalar result can thus need a description
+growing with $n$ even with arbitrary fusion.
+
+\paragraph{Shared producer.}
+If a bank already holds the token and both projections, it may
+compute both fields before discarding the token. Merely scheduling
+the value projection later cannot impose the late-value bound.
+For linear projections from a shared token, a fixed query gives one
+linear score functional and $p$ linear value coordinates.
+Full joint row rank and a token neighborhood allow their independent
+local variation by a right inverse. Whether these variations are
+\emph{private} is a separate question. A shared producer visible
+on both sides can remove the need for communication altogether.
+
+If all values equal the same vector known at X, every weight can
+be hidden and no communication is necessary. Counting edges
+alone gives a false bound. The cost of converting a channel split
+to a token split must also be charged. Paired updates in
+\href{https://arxiv.org/abs/2205.14135}{FlashAttention},
+\href{https://arxiv.org/abs/2310.01889}{Ring Attention}
+and \href{https://arxiv.org/abs/2606.07205}{streaming attention}
+provide important controls. A two-level
+\href{https://arxiv.org/abs/2402.07443}{cache I/O model}
+answers a different question from the placement of private inputs.
+
+\section{An independent finite argument at BF16 output precision}
+
+Take 1024 logits and scalar values in $\{-1,+1\}$, with the
+reference defined by the exact normalized weighted sum rounded once
+to nearest BF16. Each site holds 1024 independent binary fields.
+Compare two placements of these same fields. Require exact agreement
+with this reference by a deterministic protocol. Since the result
+is in $[-1,1]$, the absolute rounding error is at most $1/512$.
+
+\begin{proposition}
+Splitting all pairs, with 512 weights in each direction, requires
+more than 985 bits in the worst case. With 512 complete pairs on
+each side, 30 bits suffice.
+\end{proposition}
+\begin{proof}
+For the split case consider diagonal inputs where values equal
+logits and each half of the logit vector is balanced in sign.
+There are $\binom{512}{256}^2$ choices. Each exact unrounded
+answer is $\tau=\tanh(1)>3/4$. For two such choices at Hamming
+distance $h$, take the X input of the first and the Y input of
+the second. Both halves remain balanced in logits and in values.
+Writing $\exp(\ell)=\cosh(1)+\ell\sinh(1)$ gives cross answer
+$\tau(1-2h/1024)$.
+
+If the two diagonal inputs have the same transcript, so does the
+cross input, with unchanged local data from the first. Identical
+rounded answers imply $2\tau h/1024\le 2/512$, hence $h\le2$.
+Each transcript thus contains at most
+$1+1024+\binom{1024}{2}<2^{20}$ diagonal choices. Since
+$\binom{512}{256}\ge2^{512}/513$, the number of transcripts
+exceeds $2^{985}$. The diagonal family is used only for counting.
+All cross inputs must be legal.
+
+For paired tokens, Y sends the positive-logit count and the two
+counts of positive values within the two logit groups. Each count
+uses ten bits. These counts determine its entire contribution,
+so X can evaluate and round the same result.
+\end{proof}
+
+For 64 independent windows the same counting proof multiplies
+the per-window ratios: every pair in a transcript must be within
+distance two in \emph{each} window. More than $64\cdot985$ bits
+require at least 31 transfers of 256 bytes with no free side
+channels. The 64 count messages fit in one transfer. This is a
+link comparison with both layouts supplied at entry. Swapping
+512 independent binary fields each way per window would itself
+use 32 transfers over the batch. The comparison gives no reason
+to perform that conversion for a single use. It motivates placing
+the data together at production when the upstream graph permits it.
+No learned distribution, throughput or energy claim follows.
+\end{document}

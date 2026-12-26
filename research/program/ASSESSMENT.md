@@ -35,8 +35,7 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** [Private inputs](../results.md#directional-product) survive
-format changes. Connect them to a nonlinear graph output.
+**Missing.** Derive a constructive decision for an actual shared producer.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -46,7 +45,9 @@ format changes. Connect them to a nonlinear graph output.
 which inputs must remain distinct. The schedule determines which
 answers must coexist, which can be recovered and when. [One program](../results.md#storage-and-traffic-in-one-program)
 attains the bound for a live source under its stated conditions.
-[Unfinished windows](history/V2.md#v2-190) instead give a lower
+[Final interactions](history/V2.md#v2-193) price both a matrix
+product and a nonlinear reduction under arbitrary communication.
+[Unfinished windows](history/V2.md#v2-190) give a lower
 bound through a vector stage and rounded output for any spatial
 order. [Adaptive replay](history/V2.md#v2-192) preserves the
 combined growth law via a code for several continuations. [Fixed histograms](history/V2.md#v2-191)
@@ -65,10 +66,9 @@ can suffice without independent sites on a raster.
 [design](derivations/graph-to-precision-design.md) and
 [joint condition](COMPOSITION.md#joint-continuation-condition).
 
-**Missing.** A [shared record](../applications.md#reversible-taps) fits.
-Determine which of its requirements survive fusion.
+**Missing.** Derive the private variables of a trained fused graph.
 
-**Reviewed through.** [V2-192](history/V2.md#v2-192).
+**Reviewed through.** [V2-193](history/V2.md#v2-193).
 
 ## V3
 
@@ -126,7 +126,7 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Test the claim when only a final nonlinear output is required.
+**Missing.** Test the nonlinear claim when the fields share a producer.
 
 **Reviewed through.** [V4-029](history/V4.md#v4-029).
 

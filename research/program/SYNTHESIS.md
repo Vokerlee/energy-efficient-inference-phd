@@ -204,21 +204,16 @@ histories may share a representation.
 
 ## Resources
 
-**Conclusion.** [Endpoint limits](history/V1.md#v1-045) price
-[observable results](history/V4.md#v4-028).
-[Replay](history/V2.md#v2-192) is priced at a
-[shared input](history/V5.md#v5-025).
-[Interactive products](history/V4.md#v4-029) price both directions.
-[Classes](history/V1.md#v1-046) set widths.
-[Reuse](history/V5.md#v5-026) selects a record.
+**Conclusion.** [Final interactions](history/V2.md#v2-193)
+price fused outputs. [Matrix operands](history/V4.md#v4-029)
+give a directional limit. For [spatial packets](history/V1.md#v1-045),
+[replay](history/V2.md#v2-192) and [shared inputs](history/V5.md#v5-025)
+change the storage choice. [Profile classes](history/V1.md#v1-046)
+set widths and [reuse](history/V5.md#v5-026) selects a record.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)
-can attain every cut under a live-source condition. [Late control](history/V1.md#v1-043)
-can match early storage. [Compilation](history/V2.md#v2-189)
-prices the link. Without a live copy [window cuts](history/V2.md#v2-190)
-price arbitrary spatial scans. [Overlap](../results.md#overlap-and-bank-choice)
-ties the stored form to the time available for transfers.
-[Reads](../results.md#limited-reconstruction) and
-[arithmetic](../results.md#arithmetic-recovery) each constrain storage.
+can attain every cut with a live source. [Overlap](../results.md#overlap-and-bank-choice)
+ties the stored form to transfer time. [Reads](../results.md#limited-reconstruction)
+and [arithmetic](../results.md#arithmetic-recovery) constrain storage.
 
 **Basis.** [In-place consumption](../../notes/supporting/reuse-between-matrix-and-vector-stages.tex)
 gives the ordering test and the

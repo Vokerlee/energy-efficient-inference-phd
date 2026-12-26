@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Final interactions](results.md#final-interactions) price the output
+of a nonlinear graph after arbitrary local fusion. Paired and
+split inputs can change communication at the same accuracy.
+
 [Directional communication](results.md#directional-product)
 allows arbitrary interaction with the owner of the other operand.
 It needs no prescribed internal matrix format.
