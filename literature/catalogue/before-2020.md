@@ -127,6 +127,7 @@
 | 2006 | [Balanced matrices](../papers/2006-conforti-balanced-matrices.md) | [12](../topics/12-adaptive-execution-control.md) |
 | 2006 | [On some remarkable properties of the two-dimensional Hammersley point set in base 2](../papers/2006-kritzer-hammersley-nets.md) | [04](../topics/04-dynamic-activation-quantization.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [Streaming Maximum-Minimum Filter Using No More than Three Comparisons per Element](../papers/2006-lemire-running-extrema.md) | [06](../topics/06-range-prediction-and-tracking.md) · [11](../topics/11-operator-fusion-and-streaming.md) |
+| 2006 | [The rational points of a definable set](../papers/2006-pila-definable-parametrization.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2006 | [A Generic Lazy Evaluation Scheme for Exact Geometric Computations](../papers/2006-pion-fabri-lazy-exact.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [SimFlex: Statistical Sampling of Computer System Simulation](../papers/2006-wenisch-simflex.md) | [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2006 | [Efficient Rate Control for JPEG-2000](../papers/2006-yu-jpeg2000-rate-control.md) | [10](../topics/10-fast-matrix-multiplication.md) · [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
@@ -237,6 +238,7 @@
 | 2015 | [Rumba: An Online Quality Management System for Approximate Computing](../papers/2015-khudia-rumba.md) | [12](../topics/12-adaptive-execution-control.md) · [13](../topics/13-end-to-end-quality.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Gradient-based Hyperparameter Optimization through Reversible Learning](../papers/2015-maclaurin-reversible-learning.md) | [Related](../related.md) |
 | 2015 | [Comparing Stochastic and Deterministic Computing](../papers/2015-manohar-stochastic-deterministic-cost.md) | [01](../topics/01-inference-energy.md) · [02](../topics/02-matrix-multiplier-architectures.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) · [15](../topics/15-accelerator-memory-and-execution.md) |
+| 2015 | [The Hausdorff dimension of metric spaces definable in o-minimal expansions of the real field](../papers/2015-marikova-definable-metrics.md) | [11](../topics/11-operator-fusion-and-streaming.md) |
 | 2015 | [Interval scheduling and weighted dynamic programming](../papers/2015-mit-interval-scheduling.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
 | 2015 | [Fast Exact Summation Using Small and Large Superaccumulators](../papers/2015-neal-exact-superaccumulators.md) | [08](../topics/08-accumulation-and-block-scaling.md) |
 | 2015 | [Monitoring and Debugging the Quality of Results in Approximate Programs](../papers/2015-ringenburg-quality-monitoring.md) | [12](../topics/12-adaptive-execution-control.md) · [14](../topics/14-experimental-and-hardware-evaluation.md) |
