@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Directional communication](results.md#directional-product)
+allows arbitrary interaction with the owner of the other operand.
+It needs no prescribed internal matrix format.
+
 [Shared residual input](results.md#identity-path-storage) distinguishes
 the branch that preserves a value from the branch that forces a delay.
 [Two read widths](results.md#two-read-widths) gives an exact code.

@@ -208,6 +208,7 @@ histories may share a representation.
 [observable results](history/V4.md#v4-028).
 [Replay](history/V2.md#v2-192) is priced at a
 [shared input](history/V5.md#v5-025).
+[Interactive products](history/V4.md#v4-029) price both directions.
 [Classes](history/V1.md#v1-046) set widths.
 [Reuse](history/V5.md#v5-026) selects a record.
 [One schedule](../results.md#one-schedule-for-every-storage-cut)

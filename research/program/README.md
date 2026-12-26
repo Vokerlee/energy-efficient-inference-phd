@@ -7,6 +7,15 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
+### Which communication survives compilation?
+
+[Two directional budgets](../results.md#directional-product) replace
+a required intermediate format by private inputs and an observable
+product. For uniform error, the row directions determine how many
+return bits a description can save. Exact integer products have a
+separate finite bound. The output requirement matters if a vector
+stage follows the product.
+
 ### Which spatial orders are worth supporting?
 
 Use [the two endpoint ranges](../results.md#two-ordered-interfaces)

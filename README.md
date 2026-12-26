@@ -7,6 +7,15 @@ Start with the plan. To see the current decision from a checkout, run
 to choose the next question or the [storage protocol](research/program/STORAGE.md)
 to record an answer.
 
+### What can a compiler remove?
+
+[Directional communication](notes/core/directional-communication-for-a-matrix-product.pdf)
+prices a matrix product even when the program can replace every
+intermediate format. The result site keeps one operand. The
+shape determines the exchange rate between sending a description
+and receiving a shorter answer. A replicated weight can invalidate
+the premise.
+
 ### What must a spatial accelerator retain?
 
 - **Result.** [The tighter endpoint](notes/core/when-both-ends-constrain-spatial-order.pdf)

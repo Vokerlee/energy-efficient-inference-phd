@@ -35,7 +35,8 @@ packing criterion and a code when the reads are nested.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Show which read obligations survive legal fusion.
+**Missing.** [Private inputs](../results.md#directional-product) survive
+format changes. Connect them to a nonlinear graph output.
 
 **Reviewed through.** [V1-046](history/V1.md#v1-046).
 
@@ -104,8 +105,9 @@ a decision for inputs constrained by the complete prefix.
 
 **Answer.** [A matched pair](history/V4.md#v4-028) rules out prediction
 from edges, widths, tap ranks and weight histograms alone.
-[Output distinctions](history/V4.md#v4-027) can replace an
-assumed stencil footprint.
+[Private operands](history/V4.md#v4-029) give a two-direction
+law after arbitrary interaction. Row-space volume prices uniform
+error and joint row span prices exact products.
 Locating saved columns in the explicit record model uses known
 shared-fanout retiming. [FP4 widths](../results.md#scale-storage-and-access)
 and [late scale](../results.md#late-activation-scale)
@@ -124,9 +126,9 @@ changes the graph cuts themselves at the same numerical contract.
 [Operand width](../results.md#exact-filtering-at-a-fixed-operand-width)
 prices exact narrow products separately from known precision allocation.
 
-**Missing.** Show which numerical test changes a deployment decision after compilation.
+**Missing.** Test the claim when only a final nonlinear output is required.
 
-**Reviewed through.** [V4-028](history/V4.md#v4-028).
+**Reviewed through.** [V4-029](history/V4.md#v4-029).
 
 ## V5
 
