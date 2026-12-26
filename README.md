@@ -15,6 +15,9 @@ is at most a quarter full and four shifts remain possible.
 [A MobileNetV2 check](research/applications.md#mobile-scale)
 matches the delayed quantizer through the logits. A fully busy
 producer removes the opportunity.
+[One active tile](notes/core/when-a-weight-refill-needs-an-address.pdf) gives an exact deadline
+test for adding refill destinations or preparing more results
+in software.
 
 **Dynamic quantization.** [Split the prediction](notes/core/speculating-on-the-scale-of-a-matrix-input.pdf)
 across channels even if one scale will apply to all of them.

@@ -6,10 +6,10 @@
 
 ## Current decision
 
-- **Focus V5** · [Application](ASSESSMENT.md#v5). Can software attain the scale program with a single active weight tile?
-- **Known.** [Issue budgets](../results.md#one-early-issue-for-four-scales) and [MobileNetV2](../applications.md#mobile-scale) establish a program and matching arithmetic. The first schedule assumes instant weight selection.
-- **Next.** Price a change of destination inside a resident panel against extra storage, longer prefix writes and multiple earlier predictions.
-- **Stop.** Require the same operands, output and arrival contract. Identify when extra destinations have zero value. Do not extrapolate one panel to the whole network.
+- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Which conclusions belong to one defensible method?
+- **Known.** [Scale choices](../results.md#one-projection-two-resource-prices), [matrix issues](../results.md#one-early-issue-for-four-scales) and [refills](../results.md#choosing-a-refill-destination) have matched constructions. Only [the arithmetic transfer](../applications.md#mobile-scale) has an independent input.
+- **Next.** Consolidate the argument. Identify the weakest premise of the hardware comparison and the control that could eliminate it.
+- **Stop.** End the single-panel series. Admit another investigation only if its outcome can reverse the application decision or change the core claim.
 
 ## Questions for the defense
 
@@ -19,7 +19,7 @@
 | [V2 · Unity](ASSESSMENT.md#v2) | Shared scales change repair at fixed information. | Price operand delivery. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A frozen projection matches the logits. | Test service independently. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Local ranks give simultaneous bit rates. | Price the implementation. |
-| [V5 · Application](ASSESSMENT.md#v5) | Saturation has a conditional solution. | Establish producer and control costs. |
+| [V5 · Application](ASSESSMENT.md#v5) | Refill destinations trade for records. | Check the complete schedule. |
 
 ## Route through the work
 

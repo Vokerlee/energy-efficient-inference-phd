@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Where a weight load may start](results.md#choosing-a-refill-destination)
+determines how many early predictions need to coexist. A fixed
+address can suffice if time and pending storage are both available.
+
 [Instruction budgets](results.md#one-early-issue-for-four-scales)
 give a sharp width threshold and a choice between common-case
 and worst-case predictions. [MobileNetV2](applications.md#mobile-scale)

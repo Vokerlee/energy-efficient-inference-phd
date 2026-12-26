@@ -7,6 +7,27 @@ has its own domain. A result about all deterministic encoders is stronger
 than a result about a chosen arithmetic update. The links provide the
 proofs for scrutiny. They do not certify publication priority.
 
+## Choosing a refill destination
+
+[Proof](../notes/core/when-a-weight-refill-needs-an-address.pdf) · [TeX](../notes/core/when-a-weight-refill-needs-an-address.tex) ·
+[Conditional design](applications.md#one-active-weight-tile)
+
+For each address compute how many positions must be ready
+before the old weight rows disappear in order to meet the
+deadline. Divide the smaller of early issue slots and live
+packet capacity by this required count, rounding down.
+That many independent scale hypotheses can rely on the same
+destination. Zero required positions admits every reply.
+More required positions than exist excludes the address.
+
+For disjoint slots, local lane conversion and one context change,
+the deadline is feasible exactly when these counts cover all
+replies. Cycling assignments through the same list of positions
+lets one issue serve several possible destinations. If a sector
+cannot be replaced selectively, ordinary software may instead
+rewrite a longer prefix or store multiple predictions.
+An overlapping second context changes the premise.
+
 ## One early issue for four scales
 
 [Proof](../notes/core/moving-matrix-issues-before-an-activation-scale.pdf) · [TeX](../notes/core/moving-matrix-issues-before-an-activation-scale.tex) ·

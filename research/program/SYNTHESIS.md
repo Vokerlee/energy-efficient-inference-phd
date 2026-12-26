@@ -213,7 +213,8 @@ change the optimum. [Coverage](history/V4.md#v4-030),
 [routes](history/V5.md#v5-028) and [service](history/V5.md#v5-029)
 price early products. [Grouped scales](history/V2.md#v2-195)
 change repair rank at fixed information.
-[Issue budgets](history/V3.md#v3-023) price one local implementation.
+[Issues](history/V3.md#v3-023) and [refills](history/V5.md#v5-030)
+price implementation.
 [All widths](history/V4.md#v4-031) are jointly attainable for
 real responses on a communication tree without feedback.
 
