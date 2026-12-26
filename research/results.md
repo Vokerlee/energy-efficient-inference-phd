@@ -30,6 +30,28 @@ itself cost 32 lines. Neither the finite example nor the smooth
 law establishes a separation for a common producer without
 checking actual access and remaining variation.
 
+## Choosing positions jointly
+
+[Derivation and algorithm](../notes/core/which-positions-to-aggregate-before-transmission.pdf) · [TeX](../notes/core/which-positions-to-aggregate-before-transmission.tex) ·
+[Classical intersection theorem](../literature/papers/2003-schrijver-matroid-intersection.md)
+
+Two sites own values and scores separately. Suppose the first
+also needs fixed linear measurements of the scores and the
+second needs linear measurements of the values. Account for
+both first. The exact leading bit cost of the weighted mean
+beyond those reads is the size of a largest common independent
+position set minus one. The two independence tests use the
+kernels of the read matrices and the value width.
+
+The certificate is constructive. On one side of the minimizing
+partition transmit a mass and selected moments or individual
+probabilities. On the other side transmit only the remaining
+score differences. At equal ranks, moving a read from one half
+to the other changes the residual price from half the sequence
+length to two. The optimum permits arbitrary interaction.
+It assumes separately recoverable linear outputs and a fixed
+graph as absolute error tends to zero.
+
 ## Placing a common source
 
 [Proof](../notes/core/placing-a-shared-source-before-spatial-pooling.pdf) · [TeX](../notes/core/placing-a-shared-source-before-spatial-pooling.tex) ·
