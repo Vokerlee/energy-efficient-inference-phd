@@ -9,6 +9,10 @@ to record an answer.
 
 ### What can a compiler remove?
 
+[Start with the argument and its strongest controls](research/program/derivations/early-matrix-work.md).
+The current decision is to keep the early computation method
+and withhold a hardware recommendation for this workload.
+
 **Scope.** [The whole projection](notes/core/what-remains-after-all-output-panels.pdf)
 can erase a local advantage. Under serialized weight loading
 a 32-tick margin on one panel remains 32 ticks over ten panels.
