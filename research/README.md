@@ -4,6 +4,10 @@
 
 [How to maintain this map](../CONTRIBUTING.md)
 
+[Both orders](results.md#two-ordered-interfaces) jointly set the rate of
+auxiliary transfers for mandatory packets. A fused summary can
+remove the delivery obligation.
+
 [Neighboring reductions](results.md#neighboring-reductions)
 change which software schedule is cheaper even when the arithmetic
 within each comparison is fixed.

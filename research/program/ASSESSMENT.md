@@ -14,9 +14,9 @@ are reported in the conversation unless saving is explicitly requested.
 
 ## V1
 
-**Answer.** [Bounded choice](history/V1.md#v1-044) turns the
-response of a numerical receiver into a growth law for auxiliary
-traffic. A different [live-source program](../results.md#one-schedule-for-every-storage-cut)
+**Answer.** [Two orders](history/V1.md#v1-045) jointly set the
+growth rate of auxiliary traffic for mandatory spatial packets.
+[Source choice](history/V1.md#v1-044) suffices with free delivery. A different [live-source program](../results.md#one-schedule-for-every-storage-cut)
 attains every cut under an equal-alphabet condition.
 [Late control](../results.md#when-an-address-can-replace-advance-information)
 uses disjoint omissions. [Compilation](../results.md#storage-and-traffic-in-one-program)
@@ -33,9 +33,9 @@ routes to meeting the same kind of receiver obligation.
 [successive cuts](../../notes/core/decision-memory-across-cuts.tex)
 and [grouped findings](SERIES.md#information).
 
-**Missing.** Bound the real producer's ability to supply the required order.
+**Missing.** Derive both obligations from a graph after legal fusion and replay.
 
-**Reviewed through.** [V1-044](history/V1.md#v1-044).
+**Reviewed through.** [V1-045](history/V1.md#v1-045).
 
 ## V2
 

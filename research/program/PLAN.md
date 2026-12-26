@@ -6,16 +6,16 @@
 
 ## Current decision
 
-- **Focus V1** · [Contribution](ASSESSMENT.md#v1). Can the receiving order alone force auxiliary traffic when the producer can look arbitrarily far ahead?
-- **Known.** [Two programs](../results.md#neighboring-reductions) reverse their ranking across reduction contracts. The [producer bound](../results.md#source-order-and-auxiliary-traffic) does not exclude a clever choice of input order.
-- **Next.** Derive a lower bound with both endpoint freedoms or give a counterexample. Charge early completion of future results. Match any bound with a program and state whether it requires mandatory packet delivery.
-- **Stop.** Do not transfer a bound on an ordered stream to a fused reduction that can summarize early values. Retain the compiler result if the hardware claim fails.
+- **Focus V4** · [Originality](ASSESSMENT.md#v4). What does the [two-endpoint law](../results.md#two-ordered-interfaces) add to existing scheduling and communication bounds?
+- **Known.** Increasing only the larger range cannot change the growth rate for mandatory packets. Fusion into a modular sum breaks the delivery premise. Existing retiming solves placement at given widths.
+- **Next.** Try deriving the result with an existing model under the same freedoms. Isolate a pair with the same dependencies and resource limits where a numerical premise changes the best attainable traffic. Compare with the strongest legal compiler.
+- **Stop.** Credit any recovered part to the existing result. Drop the claim of an independent contribution if that result already predicts the separation with the same assumptions.
 
 ## Questions for the defense
 
 | Question | Cumulative state | Main missing result |
 |---|---|---|
-| [V1 · Contribution](ASSESSMENT.md#v1) | A row range fixes a traffic law. | Derive the permitted producer order. |
+| [V1 · Contribution](ASSESSMENT.md#v1) | The tighter endpoint sets the packet traffic law. | Derive constraints after fusion and replay. |
 | [V2 · Unity](ASSESSMENT.md#v2) | A rounded window prices every one-visit order. | Test the required fused receiver. |
 | [V3 · Prediction](ASSESSMENT.md#v3) | A different filter passed the frozen coefficient test. | Separate graph transfer from arithmetic checks. |
 | [V4 · Originality](ASSESSMENT.md#v4) | Output semantics can replace a stencil residency assumption. | Compare graph schedules with the same freedoms. |

@@ -7,7 +7,11 @@ one [group conclusion](SERIES.md). The latest history entry is evidence for
 a local result and does not replace the overall answer. Existing long
 derivation collections remain reference material, not required startup reading.
 
-### Which source orders are worth supporting?
+### Which spatial orders are worth supporting?
+
+[Two endpoints](../results.md#two-ordered-interfaces) give a necessary and
+sufficient order range in a one-visit model. Check the actual consumer
+before using a delivery constraint.
 
 [Two software programs](../results.md#neighboring-reductions)
 place the convolution between reductions. The output order

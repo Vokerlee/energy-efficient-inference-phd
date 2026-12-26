@@ -39,6 +39,10 @@ Step 86 turns that result into a traffic law for bounded spatial
 choice. It locates the columns to keep between two phases of a
 local graph and tests when the producer can supply that order.
 
+Step 87 gives a matching bound when delivery is constrained too.
+The smaller range of selectable rows limits the savings. A fused
+summary can invalidate this conclusion.
+
 [Fixed histograms](supporting/which-window-bounds-survive-a-fixed-histogram.pdf)
 test the product assumption behind the raster lower bound.
 [Neighboring reductions](supporting/two-orders-between-residual-normalizers.pdf)
@@ -212,6 +216,7 @@ in a streaming accumulator. Step 17 returns to a shared device for a family.
 | 84. [Compiling activation storage through a late choice](core/compiling-activation-storage-through-a-late-choice.pdf) · [TeX](core/compiling-activation-storage-through-a-late-choice.tex) | Derive one program that fits all producer prefixes and price the replies required even with adaptive addresses. |
 | 85. [Memory across unfinished convolution windows](core/memory-across-unfinished-convolution-windows.pdf) · [TeX](core/memory-across-unfinished-convolution-windows.tex) | Convert possible late scales and a rounded matrix output to an order-independent bit bound. Then test when a replayable source changes the result. |
 | 86. [When source order can replace memory traffic](core/when-source-order-can-replace-memory-traffic.pdf) · [TeX](core/when-source-order-can-replace-memory-traffic.tex) | Match auxiliary transfers to the number of selectable rows. Compare a raster with a packed boundary stack and locate the surviving records in a graph. |
+| 87. [When both ends constrain spatial order](core/when-both-ends-constrain-spatial-order.pdf) · [TeX](core/when-both-ends-constrain-spatial-order.tex) | Derive the optimal growth rate with two bounded orders. Count deferred answers separately from unfinished windows, even if ordinary early inputs give constant packets. |
 
 The first two notes define what the decision requires and what the encoder
 can compute. Steps 3–5 isolate memory, order and precision. Step 6 optimizes

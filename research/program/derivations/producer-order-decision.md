@@ -10,6 +10,22 @@ instruction, port or compute mode is assumed.
 [Traffic proof and graph construction](../../../notes/core/when-source-order-can-replace-memory-traffic.pdf) ·
 [Trained filter and software stack](https://github.com/Vokerlee/tensor-inference-experiments/blob/8898fc3c48969d5d8bd00c352f07d9083f225c79/reports/statistics/2026-12-25-sdxl-window-frontier/README.md#one-shot-producer-and-auxiliary-memory).
 
+## When delivery can limit the saving
+
+For the [two-endpoint law](../../results.md#two-ordered-interfaces),
+first determine the last mandatory packet boundary. With one visit,
+the proved capacity interval and both numerical tests, a target of
+O(N^(1+a)) auxiliary transfers, 0 ≤ a ≤ 1, requires order N^(1−a)
+selectable rows at **each** endpoint. Those ranges suffice. For
+example, expanding just the input range leaves the growth rate
+quadratic if output delivery remains row by row.
+
+Apply this test only after allowing legal fusion. A write-only
+destination with arbitrary coordinate writes has no narrow delivery
+range. A serial reference loop does not establish a packet interface.
+Use the finite source bounds below separately. The new asymptotic
+receiver argument does not imply the same finite thresholds.
+
 ## Decision at a glance
 
 A local producer sends each site once. One controller reads a small
