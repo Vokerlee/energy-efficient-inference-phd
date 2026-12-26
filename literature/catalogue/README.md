@@ -8,10 +8,10 @@ The year follows the record identifier. Check the card for publication and revis
 |---|---:|
 | [Other](other.md) | 3 |
 | [Before 2020](before-2020.md) | 371 |
-| [2026](2026.md) | 391 |
+| [2026](2026.md) | 392 |
 | [2025](2025.md) | 153 |
 | [2024](2024.md) | 84 |
-| [2023](2023.md) | 72 |
+| [2023](2023.md) | 73 |
 | [2022](2022.md) | 62 |
 | [2021](2021.md) | 64 |
 | [2020](2020.md) | 54 |
