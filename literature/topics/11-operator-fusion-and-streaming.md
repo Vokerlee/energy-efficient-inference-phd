@@ -17,6 +17,11 @@ before attributing any result to derivative rank. An
 [oscillatory operator bound](../papers/2002-wolff-oscillatory-operators.md)
 can instead constrain the size of a successful binary transcript class.
 
+For a uniform error contract, distinguish
+[covering a parameter set](../papers/2006-pila-definable-parametrization.md)
+from the [dimension in a different metric](../papers/2015-marikova-definable-metrics.md).
+The responses to every legal future input determine the metric.
+
 [Forney](../papers/2010-forney-shortest-basis.md) gives the minimal realization comparison. Count active generators and the old words read to update them separately.
 
 [Crama and Gultekin](../papers/2010-crama-flexible-flowshops.md) study throughput with flexible operations on two machines and several intermediate-buffer assumptions. Compare the time when the legal assignment becomes known.
